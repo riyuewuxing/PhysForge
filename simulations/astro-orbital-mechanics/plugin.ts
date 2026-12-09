@@ -132,7 +132,7 @@ function binaryCompactFileOwnerLane(params:AstroOrbitalParams,viewport?:Viewport
   // lower blank band, not the conservative outer framing radius.
   const m=createWorldMapper(viewport);
   if(Math.abs(m.toX(0)-viewport.width*.5)>15||Math.abs(m.toY(0)-viewport.height*.5)>14)return undefined;
-  const top=Math.ceil(viewport.height*.80+4),bottom=viewport.height-5;
+  const top=Math.ceil(viewport.height*.79+2),bottom=viewport.height-2;
   if(!Number.isFinite(top)||bottom-top<47)return undefined;
   return {x:viewport.width*.58,y:top+17,top,bottom,editorWidth:168};
 }

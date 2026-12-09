@@ -16,7 +16,7 @@ const PRESET = 'binary-lagrange-roche';
 const MODE = 'binary-lagrange';
 const OWNER_ID = 'direct-scalar-binary-system-inputs';
 const EXPECTED_BLOBS = {
-  'simulations/astro-orbital-mechanics/plugin.ts': 'bc06ffb4aaf5155e4b57e1114dbf2b6a702ce257',
+  'simulations/astro-orbital-mechanics/plugin.ts': '1a43a1385627f0cd04f4bfee53057b0c50c16501',
   'apps/singlefile-exporter/src/SingleFileApp.tsx': '74c22781c93337dca066b22ae2c88192dfdc5e59',
   'apps/web/src/components/DirectScalarControls.tsx': 'd945bda06657007561fe8df7c890d5403dbf86a3',
   'apps/singlefile-exporter/export.mjs': '0e8099e5bec793ccf75c72a2d57f983a6eec17bc',
@@ -205,8 +205,18 @@ async function auditFile(browser, file, row) {
   const fieldHits = [];
   for (let i = 0; i < fieldCount; i++) {
     const control = fields.nth(i);
-    await control.scrollIntoViewIfNeeded();
-    fieldHits.push(await centerHit(control, page));
+    const rowReadability=await control.evaluate(el=>{
+      const f=el.closest('form'),label=el.labels?.[0],scroll=f?.parentElement;
+      if(!f||!label||!scroll)return null;
+      let p=scroll.getBoundingClientRect(),fr=f.getBoundingClientRect();
+      scroll.scrollTop+=fr.top-p.top-4;
+      p=scroll.getBoundingClientRect();
+      const l=label.getBoundingClientRect(),c=el.getBoundingClientRect();
+      return {label:label.textContent?.trim(),scrollTop:scroll.scrollTop,
+        complete:l.top>=p.top-.5&&l.bottom<=p.bottom+.5&&c.top>=p.top-.5&&c.bottom<=p.bottom+.5};
+    });
+    assert.ok(rowReadability?.label&&rowReadability.complete,'native form label and field must remain visible together, row '+i+' '+JSON.stringify(rowReadability));
+    fieldHits.push({...await centerHit(control, page),rowReadability});
   }
   const editorPixels = await canvasMetrics(canvas, editorBox);
   const openPixels = await canvasMetrics(canvas);
