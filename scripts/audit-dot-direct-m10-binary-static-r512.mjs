@@ -92,12 +92,12 @@ function verifySourceAndScope() {
     assert.equal(actual, expected, 'M10 browser harness source pin mismatch: ' + file);
   }
   const rows = readHeadFile(LEDGER).split(/\r?\n/);
-  const row = rows.find(line => line.startsWith(MODEL + '\\t' + PRESET + '\\t'));
+  const row = rows.find(line => line.startsWith(MODEL + '\t' + PRESET + '\t'));
   assert.ok(row, 'binary preset is missing from the current direct-specialty ledger');
-  assert.ok(row.includes('\\tNOT_RUN\\tNOT_RUN\\t'),
+  assert.ok(row.includes('\tNOT_RUN\tNOT_RUN\t'),
     'this exact binary preset is no longer unpaired; stop rather than duplicate evidence: ' + row);
-  const m10 = readHeadFile(MODEL_LEDGER).split(/\r?\n/).find(line => line.startsWith(MODEL + '\\t'));
-  assert.ok(m10 && m10.endsWith('\\tOPEN'), 'M10 is no longer OPEN; stop and reconcile current ledger');
+  const m10 = readHeadFile(MODEL_LEDGER).split(/\r?\n/).find(line => line.startsWith(MODEL + '\t'));
+  assert.ok(m10 && m10.endsWith('\tOPEN'), 'M10 is no longer OPEN; stop and reconcile current ledger');
   report.ledgerGuard = { presetRow: row, m10ModelRow: m10, result: 'still open; no status changed' };
 }
 function close(label, actual, expected, tolerance) {
