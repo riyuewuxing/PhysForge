@@ -1,0 +1,206 @@
+name: P03 authorized platform outputs, project typechecks, classroom physics and real PWA
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p03-20261209']
+    paths: ['.github/workflows/v4-final-astra-p03-platform.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  PF_UI_PRODUCT: 2b4b4e84a3acd0f634a346044ad21d8d49c5c997
+jobs:
+  engineering:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [typecheck, classroom-contracts]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p03-20261209
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Pin unchanged runtime with one separately verified P02 test-only intake
+        run: |
+          test "$(git diff --name-only "$PF_UI_PRODUCT" "$GITHUB_SHA" -- apps packages simulations pnpm-lock.yaml)" = simulations/mech-spring-separation/native-return.test.ts
+          test "$(git rev-parse HEAD:simulations/mech-spring-separation/native-return.test.ts)" = 360de6409be2993ad573caa44a00b77fa76ca3b3
+          test ! -e simulations/stse-em-launch-regen-brake
+      - name: Run all static typechecks or isolated canonical classroom and archive contracts
+        run: |
+          mkdir -p artifacts/p03-engineering
+          if [ '${{ matrix.lane }}' = typecheck ]; then pnpm typecheck 2>&1 | tee artifacts/p03-engineering/typecheck.log; else node scripts/audit-v4-p03-engineering.mjs; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-platform-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/p03-engineering
+          if-no-files-found: error
+          retention-days: 14
+  browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [subpath-export, root-export, subpath-pwa, root-pwa]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p03-20261209
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Pin unchanged runtime with one separately verified P02 test-only intake
+        run: |
+          test "$(git diff --name-only "$PF_UI_PRODUCT" "$GITHUB_SHA" -- apps packages simulations pnpm-lock.yaml)" = simulations/mech-spring-separation/native-return.test.ts
+          test "$(git rev-parse HEAD:simulations/mech-spring-separation/native-return.test.ts)" = 360de6409be2993ad573caa44a00b77fa76ca3b3
+          test ! -e simulations/stse-em-launch-regen-brake
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-current-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48327195429
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Verify previous same-runtime public dist manifest and native entry
+        run: |
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo '39784e6c27d38a479dab227919f659053ca983e44826bd6781d24e6c59590cab  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+          grep -q '/PhysForge/assets/index-eBpDU4YF.js' apps/web/dist/index.html
+          echo PF_SHELL_EXPECTED_ENTRY=/PhysForge/assets/index-eBpDU4YF.js >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify reference fonts and native browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Select independently built root or byte-pinned subpath with no network at browser runtime
+        run: |
+          if [[ '${{ matrix.lane }}' == root-* ]]; then
+            VITE_BASE_PATH=/ pnpm --filter @physforge/web build
+            echo 'VITE_BASE_PATH=/' >> "$GITHUB_ENV"
+            echo 'PF_E2E_BASE_PATH=/' >> "$GITHUB_ENV"
+          else
+            echo 'VITE_BASE_PATH=/PhysForge/' >> "$GITHUB_ENV"
+            echo 'PF_E2E_BASE_PATH=/PhysForge/' >> "$GITHUB_ENV"
+          fi
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/served-dist.SHA256SUMS
+      - name: Genuine classroom-restricted camera, native recording and visual exports OR actual offline PWA and backup roundtrip
+        run: |
+          if [[ '${{ matrix.lane }}' == *-export ]]; then node --check scripts/audit-v4-p03-safe-export.mjs; timeout 480 node scripts/audit-v4-p03-safe-export.mjs; else node --check scripts/audit-v4-p03-safe-pwa.mjs; timeout 480 node scripts/audit-v4-p03-safe-pwa.mjs; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-platform-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/p03-safe-export
+            artifacts/pwa-vault
+          if-no-files-found: error
+          retention-days: 14
