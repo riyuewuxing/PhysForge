@@ -66,7 +66,15 @@ describe('comp-rigid-rolling-slip hybrid & rotational invariants (C01)', () => {
 
     expect(friction?.origin.y).toBeCloseTo(0, 10);
     expect(friction?.force.x).toBeLessThan(0);
-    expect(handles.map((handle) => handle.id)).toEqual(['initial-velocity', 'initial-omega']);
+    // Radius has been an independent initial geometry input since the canonical
+    // product. Friction remains read-only; never drop the third real handle.
+    expect(handles.map((handle) => handle.id)).toEqual(['initial-velocity', 'initial-omega', 'body-radius']);
+    const radius=handles.find(h=>h.id==='body-radius');
+    const center=radius?.origin;if(!radius||!center)throw Error('missing physical center or radius owner');
+    expect(radius.requiredLayer).toBe('main');expect(radius.handleKind).toBe('radius');
+    expect(Math.hypot(radius.position.x-center.x,radius.position.y-center.y)).toBeCloseTo(params.radiusM,10);
+    expect(radius.onDrag({x:center.x+.18,y:center.y})).toEqual({radiusM:.18});
+    expect(radius.onDrag({x:NaN,y:center.y})).toEqual({radiusM:params.radiusM});
     expect(Number(handles[0]?.onDrag({ x: 1.5, y: 0 })['v0Mps'])).toBeGreaterThan(0);
 
     const rollingParams = { ...params, v0Mps: 1, omega0Radps: 1 / params.radiusM };
