@@ -395,7 +395,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     if (field.key === 'capacitance') return single && p.circuitLoad === 'capacitor';
     return true;
   }),
-  getDirectScalarGroups: (p, viewport, context) => {
+  getDirectScalarGroups: (p, viewport) => {
     const initial=createInitialState(p),g=inductionDiagramGeometry(initial,p);
     const rod1Keys:string[]=['mass1','rodResistance1',...(p.externalForce===0||p.externalForce>5?['externalForce']:[])];
     const groups:DirectScalarGroup[]=[
@@ -417,12 +417,12 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       ? marks.find(q=>Math.abs(q.x-1.2)<1e-9&&q.y<0)
       : marks.find(q=>q.x===0&&q.y===0);
     if(Number.isFinite(p.magneticB)&&field){
-      // On the very shallow standalone canvas the default upward-opening
+      // On a very shallow landscape canvas the default upward-opening
       // editor crosses the force label. Keep the chip at its real field mark;
       // put only the native, 68px-tall editor in the lower shelf.
-      const shortFile=context?.host==='file-origin'&&p.rodMode==='single'&&p.circuitLoad==='battery'&&
+      const shortCanvas=p.rodMode==='single'&&p.circuitLoad==='battery'&&
         viewport&&viewport.height>=185&&viewport.height<=260&&viewport.width>=600&&viewport.width>2.6*viewport.height;
-      const lane=shortFile&&viewport?{...createWorldMapper(viewport).toScreen(field.x,field.y),
+      const lane=shortCanvas&&viewport?{...createWorldMapper(viewport).toScreen(field.x,field.y),
         top:viewport.height-70,bottom:viewport.height-2}:undefined;
       groups.push({id:'field-B',label:'匀强磁场 B',keys:['magneticB'],position:{x:field.x,y:field.y},requiredLayer:'railsAndField',
         ...(lane?{ownerLane:lane}:{})});
