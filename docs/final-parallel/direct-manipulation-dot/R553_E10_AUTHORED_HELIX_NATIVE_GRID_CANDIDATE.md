@@ -1,0 +1,3 @@
+# R553: preserve authored E10 transverse input during native presentation
+
+The existing authored visible classroom helix starts at vPerp=1.5 m/s, which was not representable on a min-0 step-0.2 native control. Make just the model's vPerp numeric step 0.1 m/s. All previously valid 0.2 increments remain valid, physical authored value/units/range and physics equations stay unchanged; vParallel is unchanged. Run a true disconnected file fixture for that one formerly unpaired authored row, real native 1.5→1.6 and five bounded real time advances verifying transverse phase, constant speed/energy and exact axial progression; prior true Web native ray reports are not replayed. No formal or hardware certification.
