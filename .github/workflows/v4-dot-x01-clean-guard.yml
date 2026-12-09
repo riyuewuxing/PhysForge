@@ -1,0 +1,141 @@
+name: X01 exact parent candidate clean integration guard
+on:
+  push:
+    branches: ['cloud/v4-direct-x01-clean-guard-run']
+    paths: ['.github/workflows/v4-dot-x01-clean-guard.yml', 'scripts/audit-dot-x01-clean-guard.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kind: baseline
+            revision: '9a1889381a4c7ec50bb0865dc3697f1e576d0e4b'
+            baseflag: '1'
+          - kind: candidate
+            revision: '92e70f81ff0111352f3c9de5ea9fc220f0782226'
+            baseflag: '0'
+    defaults:
+      run:
+        working-directory: work
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PRODUCT_SHA: ${{ matrix.revision }}
+      GUARD_BASE: ${{ matrix.baseflag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: guard
+          sparse-checkout: scripts/audit-dot-x01-clean-guard.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: work/artifacts/runner-fonts
+      - name: Install known browser font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Exact product tests and dual-host observation
+        run: |
+          test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
+          cp ../guard/scripts/audit-dot-x01-clean-guard.mjs scripts/
+          pnpm --filter @physforge/web typecheck
+          if [ "$GUARD_BASE" = 0 ]; then pnpm exec vitest run simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts simulations/exp-mechanics-error-lab/engine.test.ts; fi
+          pnpm --filter @physforge/web build
+          GITHUB_SHA="$PRODUCT_SHA" node scripts/audit-dot-x01-clean-guard.mjs
+      - name: Candidate B4 hard cap unchanged
+        if: matrix.kind == 'candidate'
+        run: |
+          mkdir -p artifacts/b4-guard
+          for preset in elastic-equal-mass inelastic-collision; do
+            node apps/singlefile-exporter/export.mjs --model builder-mechanics-lab --preset "$preset" --out "artifacts/b4-guard/$preset.html"
+            size=$(wc -c < "artifacts/b4-guard/$preset.html")
+            sha256sum "artifacts/b4-guard/$preset.html" | tee -a artifacts/b4-guard/SHA256SUMS
+            echo "$preset $size" | tee -a artifacts/b4-guard/sizes.txt
+            test "$size" -le 2500000
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: x01-clean-guard-${{ matrix.kind }}
+          path: |
+            work/artifacts/premerge/
+            work/artifacts/x01-narrow-next/
+            work/artifacts/b4-guard/sizes.txt
+            work/artifacts/b4-guard/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+  compare:
+    needs: evidence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: x01-clean-guard-baseline, path: baseline}
+      - uses: actions/download-artifact@v4
+        with: {name: x01-clean-guard-candidate, path: candidate}
+      - name: Compare actual normal and Web originals
+        run: |
+          set -eu
+          for f in web-390-initial.png web-390-stage.png web-1024-initial.png web-1024-stage.png file-1024-initial.png; do
+            a=$(find baseline -name "$f" -print -quit); b=$(find candidate -name "$f" -print -quit)
+            test -n "$a" && test -n "$b"
+            sha256sum "$a" "$b"
+            cmp "$a" "$b"
+          done
+          echo 'Parent/candidate normal and Web originals byte-identical.'
