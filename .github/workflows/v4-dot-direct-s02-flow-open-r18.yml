@@ -85,10 +85,18 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Actual compact Flow Web diagram and native editor
         env:
-          PHYSFORGE_EXPECT_HALL_EDITOR_OVERLAP: observe
+          PHYSFORGE_EXPECT_HALL_EDITOR_OVERLAP: clear
         run: |
           node --check scripts/audit-dot-direct-s02-flow-open-r18.mjs
           timeout 150 node scripts/audit-dot-direct-s02-flow-open-r18.mjs
+      - name: Recheck Hall chart clearance
+        env:
+          PHYSFORGE_EXPECT_HALL_EDITOR_OVERLAP: clear
+        run: timeout 150 node scripts/audit-dot-direct-s02-hall-open-r17.mjs
+      - name: Recheck Hall and Flow file origin compact layout
+        run: |
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          timeout 240 node scripts/audit-dot-direct-s02-file-compact-readout-clearance-r623.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -96,5 +104,7 @@ jobs:
           path: |
             artifacts/premerge/
             artifacts/dot-direct-s02-flow-open-r18/
+            artifacts/dot-direct-s02-hall-open-r17/
+            artifacts/dot-direct-s02-file-compact-readout-clearance-r623/
           if-no-files-found: error
           retention-days: 14
