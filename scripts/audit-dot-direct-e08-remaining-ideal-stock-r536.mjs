@@ -9,14 +9,15 @@ import { launchBrowser,startDistServer,selectPreset } from './visual-audit.mjs';
 
 const model='em-transformer-grid',source=process.env.GITHUB_SHA??'';
 assert.match(source,/^[a-f0-9]{40}$/);
-const stock=[
+const allStock=[
  {id:'high-voltage-10x-vs-20x',U:250,k:20,R:20,P:100000,key:'lineResistanceR',group:'e08-grid-line-resistor',to:21},
  {id:'grid-10x-reference',U:250,k:10,R:20,P:100000,key:'lineResistanceR',group:'e08-grid-line-resistor',to:19},
  {id:'grid-infeasible-request',U:100,k:5,R:50,P:200000,key:'genPowerKw',group:'e08-grid-generator',to:5},
  {id:'grid-zero-power',U:250,k:20,R:20,P:0,key:'genPowerKw',group:'e08-grid-generator',to:5},
  {id:'multi-tap-open-load',U:220,n1:2,n2:1,n3:1,key:'n2Ratio',group:'e08-secondary2-coil',to:2}
 ];
-const out=path.resolve('artifacts/dot-direct-e08-remaining-ideal-stock');
+const stock=process.env.PF_E08_LINE_ONLY==='1'?allStock.filter(c=>c.key==='lineResistanceR'):allStock;
+const out=path.resolve(process.env.PF_E08_LINE_ONLY==='1'?'artifacts/dot-direct-e08-line-only':'artifacts/dot-direct-e08-remaining-ideal-stock');
 fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const near=(x,y,label,t=1e-7)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<=t*Math.max(1,Math.abs(y)),label+': actual='+x+', expected='+y);
@@ -62,6 +63,7 @@ try{
   const bytes=fs.readFileSync(html);assert.ok(bytes.length<=2500000,'raw exact HTML cap');
   report.exports.push({file,bytes:bytes.length,sha256:hash(bytes)});
   for(const offline of [false,true]){
+   let target=c.to;
    const host=offline?'file':'web',cid=offline?'sf-canvas':'simulation-canvas';
    const row={preset:c.id,host,status:'HOLD',images:[],errors:[]};report.rows.push(row);
    const ctx=await browser.newContext({viewport:{width:1440,height:900},locale:'zh-CN',deviceScaleFactor:1,offline,serviceWorkers:'block'});
@@ -95,14 +97,27 @@ try{
     assert.equal(hit,'direct-scalar-'+c.group,'model-local control center directly reachable');
     await trig.click();
     const keyId='direct-scalar-value-'+c.key, field=p.getByTestId(keyId);
-    await field.waitFor({state:'visible'});await field.fill(String(c.to));
+    await field.waitFor({state:'visible'});
+    if(c.key==='lineResistanceR'){
+     const grid=await field.evaluate(e=>({min:e.min,max:e.max,step:e.step,value:e.valueAsNumber}));
+     const direction=c.to>grid.value?'up':'down';row.nativeGrid=grid;
+     const choices=direction==='up'?[21,22,24,25,28,30,35,40,45,50]:[19,18,16,15,12,10,5,0];
+     target=undefined;
+     for(const x of choices){
+      if(direction==='up'?x<=grid.value:x>=grid.value)continue;
+      await field.fill(String(x));
+      if(await field.evaluate(e=>e.checkValidity())){target=x;break;}
+     }
+     assert.ok(Number.isFinite(target),'no genuinely valid alternative in the observed native resistance grid '+JSON.stringify(grid));
+    }else await field.fill(String(target));
+    row.target=target;
     assert.ok(await field.evaluate(e=>e instanceof HTMLInputElement&&e.type==='number'&&e.checkValidity()),'genuine valid native scalar edit');
     await field.press('Enter');await field.waitFor({state:'hidden'});
     const side=(offline?'sf-param-':'param-slider-')+c.key;
-    await p.waitForFunction(({id,value})=>Number(document.querySelector('[data-testid="'+id+'"]')?.value)===value,{id:side,value:c.to});
+    await p.waitForFunction(({id,value})=>Number(document.querySelector('[data-testid="'+id+'"]')?.value)===value,{id:side,value:target});
     row.nativeEvents=await p.evaluate(()=>window.__pfTransformerNative);
     assert.ok(row.nativeEvents.some(e=>e.type==='input'&&e.trusted&&e.id===keyId)&&row.nativeEvents.some(e=>e.type==='keydown'&&e.trusted&&e.key==='Enter'&&e.id===keyId));
-    row.edited=await frame();row.editedOracle=check(row.edited,c,true);
+    row.edited=await frame();row.editedOracle=check(row.edited,{...c,to:target},true);
     row.visibleAfter=(await status.innerText()).trim();assert.ok(row.visibleAfter.length>0);
     if(c.id==='grid-infeasible-request'){
      assert.notEqual(row.visibleBefore,row.visibleAfter,'true visibly distinct unattainable versus boundary state');
@@ -120,7 +135,7 @@ try{
    assert.deepEqual(web.edited,fileRow.edited,'exact host parity for edited renderer');
   }
  }
- if(report.rows.length===10&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
+ if(report.rows.length===stock.length*2&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
 }catch(e){report.error=String(e.stack??e)}
 finally{
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
