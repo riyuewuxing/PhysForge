@@ -76,7 +76,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 74c22781c93337dca066b22ae2c88192dfdc5e59
-          test "$(git rev-parse HEAD:simulations/stse-em-devices-suite/plugin.ts)" = 24bd18d89e54fe29d3c681626e6fe7298e9b69a6
+          test "$(git rev-parse HEAD:simulations/stse-em-devices-suite/plugin.ts)" = bbdc61dc0ae3c643762c4d94f5d64db9ce7382b6
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
