@@ -69,9 +69,9 @@ const sourcePins = {
   'simulations/em-ac-generator-rms/engine.ts': '2d6b0aa7978e2771bdfdfd907e221f897334e06c',
   'simulations/em-ac-generator-rms/presets.ts': 'c16231567d1f286e0eee37d9dfa9f8d10853b942',
   'apps/web/src/App.tsx': '474fb402dd40d8d87cb23c1f59dbfb0173e62480',
-  'apps/web/src/components/SimulationStage.tsx': '3c2eb6900acad517cfc0e536a3c51172ffb63faf',
+  'apps/web/src/components/SimulationStage.tsx': '43f77395234a3bdb571c3477398b4ff2d3c4c285',
   'apps/web/src/components/RightControlPanel.tsx': '6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': '3979d45b89a0dcb3c8a01c54d96649915eb3359c'
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': 'de6afde3a90260d9d6d403c7b61e6f9c2735fc1e'
 };
 for (const [file, expected] of Object.entries(sourcePins)) {
   const actual = execFileSync('git', ['rev-parse', 'HEAD:' + file], { encoding: 'utf8' }).trim();
@@ -362,4 +362,5 @@ try {
 } finally {
   await context.close();
   if (typeof browser.close === 'function') await browser.close();
+  if (site) await new Promise((resolve, reject) => site.server.close(error => error ? reject(error) : resolve()));
 }
