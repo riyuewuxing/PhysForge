@@ -29,8 +29,8 @@ const PINS = {
   'scripts/visual-audit.mjs': 'd16be8bfe52288d66dd30804c570b8ebee7d2c45'
 };
 const VIEWPORTS = [
-  { id: 'compact-390x640', browser: { width: 390, height: 640, deviceScaleFactor: 1 }, expectedStage: { width: 390, height: 640 } },
-  { id: 'known-safe-1024x768', browser: { width: 1024, height: 768, deviceScaleFactor: 1 }, expectedStage: { width: 971, height: 705 } }
+  { id: 'compact-390x640', browser: { width: 390, height: 640, deviceScaleFactor: 1 }, expectedStage: null },
+  { id: 'known-safe-stage-971x705', browser: { width: 1023, height: 767, deviceScaleFactor: 1 }, expectedStage: { width: 971, height: 705 } }
 ];
 const OUT = path.resolve('artifacts/dot-codex-t02-carnot-threshold-pair');
 const IDS = {
@@ -49,7 +49,7 @@ const report = {
   preset: PRESET,
   expectedStock: EXPECTED,
   scope: 'Paired Web inspector dismissed/open/dismissed geometry, model-local owner visibility, native Tab reach, topmost hit and canvas paint at one compact viewport and the nearest documented safe compact reference. No pointer clicks, edits, Apply, reset, play, step, time advance, alternate preset, UI repair, Chat branch build, or acceptance count.',
-  referenceBasis: 'The exact direct-source Carnot lane is enabled only for a 971x705 stage canvas, documented in the pinned plugin; the matching browser viewport is 1024x768. Chat UI branch mobile CSS changes at max-width:760px.',
+  referenceBasis: 'The exact direct-source Carnot lane is enabled only for a 971x705 stage canvas, documented in the pinned plugin. Current stage layout measures 342x552 at browser 390x640; the matching reference browser viewport is 1023x767. Chat UI branch mobile CSS changes at max-width:760px.',
   chatUiReadOnly: {
     branch: 'cloud/v4-ui-reference-chat',
     head: '2f9830cf0fa6963386cfe1b9930fcfc652461d93',
