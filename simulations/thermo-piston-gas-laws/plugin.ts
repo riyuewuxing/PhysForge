@@ -77,11 +77,15 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
       ['mode','pumpDirection','pumpStrokesK','tankVolumeL','pumpDeltaVL','targetTempK'];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
-  getDirectScalarGroups:p=>{
+  getDirectScalarGroups:(p,vp)=>{
     if(p.mode==='stop-pin-cylinder')return [{
       id:'cylinder-gas-load',label:'气体与活塞条件',
       keys:['molesN','initialTempK','targetTempK','heatingRateKPerS','pistonAreaCm2','pistonMassKg'],
-      position:{x:-.55,y:.42},requiredLayer:'apparatus'
+      position:{x:-.55,y:.42},requiredLayer:'apparatus',
+      // On this measured tall/narrow canvas reserve a complete scrollable field above
+      // the displayed cylinder/chart instead of moving any physical tick or axis.
+      ...(vp&&vp.width>=325&&vp.width<=355&&vp.height>=520&&vp.height<=800?
+        {ownerLane:{x:6,y:104,top:7,bottom:86,editorWidth:195}}:{})
     }];
     if(p.mode==='mercury-tube-tilt'){
       const theta=p.tubeTiltDeg*Math.PI/180;

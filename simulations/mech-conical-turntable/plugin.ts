@@ -311,12 +311,16 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
   getTelemetryChannels:p=>p.mode==='turntable-dual'?diskChannels:coneChannels,
   // Scalar groups expose only independent operating conditions. Radii/length remain
   // object-local geometric handles so the host does not show duplicate controls.
-  getDirectScalarGroups:p=>p.mode==='turntable-dual'?[{
+  getDirectScalarGroups:(p,vp)=>p.mode==='turntable-dual'?[{
     id:'turntable-operating-conditions',label:'圆盘初始条件',keys:['omega','massA','massB','mu'],
     position:{x:0,y:-.78*diskRadius(p)},requiredLayer:'turntable'
   }]:[{
     id:'conical-pendulum-operating-conditions',label:'摆的初始条件',keys:['omega','massA'],
-    position:{x:0,y:1.1},requiredLayer:'turntable'
+    position:{x:0,y:1.1},requiredLayer:'turntable',
+    // On a tall portrait presentation keep the two native conditions in a
+    // scrollable field-height shelf between title and actual pendulum pivot.
+    ...(vp&&vp.width>=380&&vp.width<=410&&vp.height>=605&&createWorldMapper(vp).toY(1.1)>=235?
+      {ownerLane:{x:8,y:125,top:143,bottom:211,editorWidth:190}}:{})
   }],
   getControlHandles:(s,p)=>{
     if(!Number.isFinite(s.t)||s.t!==0)return [];
