@@ -93,16 +93,30 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
       return f;
     });
   },
-  getDirectScalarGroups:p=>{
+  getDirectScalarGroups:(p,v)=>{
     const state=createInitialState(p),scene=rollingScene(state,p),b=scene.selected;
     // Keep the small on-object trigger above the race name row. A short
     // rim offset hid the selected body's name in both web and file exports.
     // The upper row is capped to the same physical diagram's safe extent.
-    const position=p.scenario==='incline-race'?{x:b.center.x,y:Math.min(2.28,b.center.y+b.radius+.52)}
+    let position=p.scenario==='incline-race'?{x:b.center.x,y:Math.min(2.28,b.center.y+b.radius+.52)}
       :{x:b.center.x+b.radius+.20,y:b.center.y};
+    // Compact static owner moves into the upper-left canvas corner; the
+    // circuit/energy diagram retains its authored world-space geometry.
+    if(p.scenario!=='incline-race'&&v&&v.width<=500){
+      const ppm=.24*Math.min(v.width,v.height)*v.scale;
+      if(Number.isFinite(ppm)&&ppm>0)position={x:(10-.45*v.width-v.offsetX)/ppm,y:(.5*v.height+v.offsetY-18)/ppm};
+    }
     return p.scenario==='incline-race'
       ?[{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main'}]
-      :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main'}];
+      :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main',
+           // These measured margins can fit a genuine field plus its owner. The short
+           // standalone and expanded short Web scope cannot, so preserve their fallback.
+           ...(v&&((v.width>=325&&v.width<=355&&v.height>=700&&v.height<=800)||
+                   (v.width>=955&&v.width<=990&&v.height>=690&&v.height<=720)||
+                   (v.width>=980&&v.width<=1030&&v.height>=375&&v.height<=422))?
+             {ownerLane:v.width>=955&&v.width<=990&&v.height>=690?
+               {x:v.width-378,y:v.height-66,top:v.height-250,bottom:v.height-84,editorWidth:218}:
+               {x:6,y:108,top:6,bottom:90,editorWidth:195}}:{})}];
   },
   defaultView: {
     scale:(p,v)=>{
@@ -190,8 +204,25 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
       if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const z=screen(p.x,p.y);if(i)ctx.lineTo(z.x,z.y);else ctx.moveTo(z.x,z.y);});ctx.stroke();
     }
     const line=(x1:number,y1:number,x2:number,y2:number)=>trace([{x:x1,y:y1},{x:x2,y:y2}]);
+    // Compact numeric rows are captions, not world coordinates. Keep every
+    // physics value and map the track, tick positions, bodies and input arrows
+    // normally. Only use the full-width value lanes when they fit in CSS px.
+    const tickY=m.toY(-.24),barBottom=m.toY(-.98),barTop=m.toY(-.78);
+    const compactRows=p.scenario==='flat-bowling-slip'&&vp.width>=330&&vp.width<=500&&vp.height>=205&&vp.height<=250&&
+      Number.isFinite(tickY)&&Number.isFinite(barBottom)&&tickY+14<=barTop-6&&barBottom+45<=vp.height-6;
     function label(x:number,y:number,t:string,align:CanvasTextAlign='center',size=font){
-      const a=screen(x,y);ctx.save();ctx.font='500 '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,a.x,a.y);ctx.restore();
+      const a=screen(x,y);let px=a.x,py=a.y,alignCss=align,pxSize=size;
+      if(compactRows){
+        if(y===1.63){px=vp.width-7;py=12;alignCss='right';pxSize=11;}
+        else if(y===-.43||y===-.59){
+          px=y===-.43?7:vp.width-7;py=tickY+14;alignCss=y===-.43?'left':'right';pxSize=11;
+        }else if(y===-1.16){
+          const idx=Math.round((x+1.96)/1.36);px=vp.width*(idx+.5)/3;py=barBottom+11;alignCss='center';pxSize=11;
+        }else if(y===-1.38||y===-1.58){
+          px=vp.width/2;py=barBottom+(y===-1.38?28:45);alignCss='center';pxSize=11;
+        }
+      }
+      ctx.save();ctx.font='500 '+pxSize+'px system-ui,sans-serif';ctx.textAlign=alignCss;ctx.textBaseline='middle';ctx.fillText(t,px,py);ctx.restore();
     }
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
     for(const {role,primitive:d} of rollingItems(s,p)){
