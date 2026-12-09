@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import type { Viewport } from '@physforge/sim-sdk';
+import { resolvePluginParams, type Viewport } from '@physforge/sim-sdk';
 import { kinematicsChasePresets } from './presets.js';
 import { createInitialState, stepKinematicsChase, type KinematicsChaseParams } from './engine.js';
 import { chaseSceneLayout, mechKinematicsChasePlugin } from './plugin.js';
 
-const params = kinematicsChasePresets.find(p => p.id === 'catchup-acceleration')!.params;
+const stock = kinematicsChasePresets.find(p => p.id === 'catchup-acceleration')!;
+const params = resolvePluginParams(mechKinematicsChasePlugin.paramSchema, stock.params);
 const viewport: Viewport = { width: 1280, height: 720, dpr: 1, scale: 1, offsetX: 0, offsetY: 0, canvasControlHandles: true };
 
 describe('M01 direct initial-condition controls', () => {

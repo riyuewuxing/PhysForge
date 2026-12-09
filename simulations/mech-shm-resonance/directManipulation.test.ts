@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { resolvePluginParams } from '@physforge/sim-sdk';
 import { shmResonancePresets } from './presets.js';
 import { checkInvariants, computeObservables, createInitialState, stepShmResonance, type ShmResonanceParams } from './engine.js';
 import { mechShmResonancePlugin } from './plugin.js';
 
-const params = shmResonancePresets.find(p => p.id === 'small-angle-pendulum-reference')!.params;
+const stock = shmResonancePresets.find(p => p.id === 'small-angle-pendulum-reference')!;
+const params = resolvePluginParams(mechShmResonancePlugin.paramSchema, stock.params);
 
 describe('M11 direct pendulum setup', () => {
   it('maps the real bob/rod point to quantized length and angle, with physical energy agreeing', () => {
