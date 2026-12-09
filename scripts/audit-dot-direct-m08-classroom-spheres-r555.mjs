@@ -8,12 +8,14 @@ import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer,selectPreset} from './visual-audit.mjs';
 const source=process.env.GITHUB_SHA,model='mech-collision-recoil';
 assert.match(source??'',/^[a-f0-9]{40}$/);
-const fixtures=[
+const only1d=process.env.PF_M08_FILE_1D_ONLY==='1';
+const allFixtures=[
  {id:'elastic-1d-heavy-hits-light',mode:'collision-1d',hosts:['file'],m1:4,m2:1},
  {id:'oblique-miss',mode:'collision-2d-oblique',hosts:['web','file'],m1:2,m2:2},
  {id:'oblique-grazing',mode:'collision-2d-oblique',hosts:['web','file'],m1:2,m2:2}
 ];
-const out=path.resolve('artifacts/dot-direct-m08-classroom-spheres');fs.mkdirSync(out,{recursive:true});
+const fixtures=only1d?allFixtures.filter(x=>x.mode==='collision-1d'):allFixtures;
+const out=path.resolve(only1d?'artifacts/dot-direct-m08-classroom-collinear-file':'artifacts/dot-direct-m08-classroom-spheres');fs.mkdirSync(out,{recursive:true});
 const H=b=>createHash('sha256').update(b).digest('hex');
 const report={source,model,scope:'Only ideal classroom rolling/sliding spheres; actual restitution rail (contact coefficient only), fixed initial geometry and basic contact/no-impulse controls. No mixed, real weapon, target design, real device or disallowed modes.',rows:[],exports:[],status:'HOLD'};
 const near=(x,y,k,t=1e-7)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<=t,k+': '+x+' vs '+y);
@@ -62,6 +64,7 @@ try{
     await panel(p,host,true);
     const prefix=off?'sf-param-':'param-slider-';
     const radius1=Number(await p.getByTestId(prefix+'radius1').inputValue()),radius2=Number(await p.getByTestId(prefix+'radius2').inputValue());
+    if(c.mode==='collision-1d'){near(radius1,.35,'native authored first radius must not snap');near(radius2,.25,'native authored second radius must not snap');}
     near(Number(await p.getByTestId(prefix+'mass1').inputValue()),c.m1,'authored mass1');near(Number(await p.getByTestId(prefix+'mass2').inputValue()),c.m2,'authored mass2');
     near(Number(await p.getByTestId(prefix+'restitutionE').inputValue()),1,'authored contact coefficient source');
     await panel(p,host,false);await p.evaluate(async()=>{for(let i=0;i<4;i++)await new Promise(requestAnimationFrame);});
@@ -110,7 +113,7 @@ try{
    finally{await ctx.close()}
   }
  }
- if(report.rows.length===5&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
+ if(report.rows.length===(only1d?1:5)&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
 }catch(e){report.error=String(e.stack??e)}
 finally{fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');if(browser)await browser.close();if(site)await new Promise(r=>site.server.close(r))}
 console.log(JSON.stringify({status:report.status,rows:report.rows.map(r=>[r.preset,r.host,r.status,r.error]),error:report.error}));

@@ -1,6 +1,8 @@
 # Dot 接手检查点 — 2026-12-08
 
-## Current checkpoint R556
+## Current checkpoint R558
+
+- [R558](R558_M08_SAFE_SPHERE_PAIRED_AND_AUTHORED_RADIUS.md) verifies two additional safe M08 paired scopes; exact 1D file inspector retest only.
 
 - [R556](R556_E06_WHOLE_E08_COMPACT_LOCAL_LANES.md) closes E06. E08 normal/UHD verified, compact native chips are under a model-only placement recheck.
 
@@ -34,7 +36,7 @@
 
 - [R525 closure](R525_M06_COMPLETE_E07_WEB_ONLY.md): M06 fully paired and signed within direct specialty; E07 sawtooth Web passed, disconnected file remains open. [E05 owner/camera](R523_E05_OWNER_AND_PRESENTATION_SCOPE.md) both hosts verified; responsive pending.
 
-- Exact direct-specialty ledger: **27/42 whole**, **219/256 paired**, **221 Web**, **219 file**; separate from formal V4, no hold reclassification. No code outside the direct lane was changed.
+- Exact direct-specialty ledger: **27/42 whole**, **221/256 paired**, **223 Web**, **221 file**; separate from formal V4, no hold reclassification. No code outside the direct lane was changed.
 - E04 6/6 paired, R479 records 16/16 real Stage/native-file presentation across four sizes and 2/2 actual active touch capture/cancel with owning layer. Remaining general background camera and unsupported point-role contract are open; report serialization defect for earlier reset has been corrected without editing the original archive.
 - B4 6/6 paired, new local restitution validated vs actual four-ball contact on both hosts; raw standalone 2,497,386 bytes and 11/11 discovered tests. Full model presentation/contract not yet closed; do not repeat exact rail exit or existing signed evidence.
 - See [E04 verified scope](E04_PRESENTATION_CAPTURE_AND_RETRY_R479.md) and [B4 cradle witness](R480_B4_CRADLE_PAIRED.md). [C02/M06 scoped audit](R485_C02_SIGNED_M06_BILATERAL.md) verified; no duplicate C02 stock count. [E04 native double point, B5 driven inputs and R481 partials](R487_E04_POINT_B5_DRIVEN_AND_R481_PARTIALS.md) verified, [R491](R491_E07_IDEAL_SINE_AND_CAMERA_DELTAS.md) verifies R486 camera/spring matrix and E07 ideal sine (4/6). [R493](R493_B4_OWNER_E04_WIDTH_N02_CAMERA.md) verifies N02 safe Bohr camera, B4 active capture and driven E04 width roles. R494 closes B4 and pairs B5’s last scope; E04 final physical force/L2 proofs are verified and E04 is closed. [R498](R498_O01_WEDGE_LAYER_VERIFIED.md) verifies already-counted O01 ownership; [R500](R500_M03_CONSTRAINTS_E05_LOOP_PAIRED.md) adds M03 two paired rows and E05 one. B5 four authored models passed full direct scope; M02 added exact sphere and hinged-rod pairings (5/6). [R504](R504_E06_NEUTRAL_AND_M03_CAMERA.md) verifies E06 neutral and both M03 camera/secondary ratio. M03 model remains open for current four-mode presentation and owner/cancel; N02 safe Bohr scoped only. [R506](R506_E10_LOOP_PAIRED_AND_C02_CAMERA.md) verifies E10 current reversal and C02 native camera. M03 and C02 whole direct scopes now closed. [M02](M02_COMPLETE_DIRECT_SPECIALTY_R514.md) now closed after all 48 stage rows and exact final file-only readout. M06 two further ideal contact controls pass paired (5/6); M07 rest, E07 synthetic DC and M09 zero-tangent independently paired in R514; none of those entire models signed yet. M06 final inbound Web/stage and E07 sawtooth/stage are R515 pending. [R517](R517_M09_INITIAL_STIFFNESS_M07_STATIC_SIGNS_PAIRED.md) verifies M09 6/6 paired and M07 4/6. E05 now 8/8 paired; M10 remains separate HOLD. R520 verifies E07 and M06 responsive/gesture gates and runs only their missing preset scopes; M09 camera/cancel proved, responsive candidate still pending.
