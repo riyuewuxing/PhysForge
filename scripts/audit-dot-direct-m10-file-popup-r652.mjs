@@ -216,16 +216,28 @@ async function auditFile(browser, file, row) {
   const editorPath = path.join(OUT, 'file-binary-lagrange-roche-390x844-editor.png');
   fs.writeFileSync(editorPath, editorScreenshot);
 
-  // Real Tab sequence and Escape cancellation; no typing, value edits, Apply, play or step.
+  // Real sequential Tab focus crosses the native Apply buttons without activating
+  // them, reaches all fields, then cancels from the final field with Escape.
   assert.equal(await owner.evaluate(el => document.activeElement === el), true, 'trusted owner click did not focus the trigger');
-  await page.keyboard.press('Tab');
   const tabOrder = [];
   for (let i = 0; i < fieldCount; i++) {
-    const focused = await fields.nth(i).evaluate(el => document.activeElement === el || el.contains(document.activeElement));
-    tabOrder.push({ index: i, focused });
-    assert.equal(focused, true, 'Tab did not reach native field #' + (i + 1));
-    if (i + 1 < fieldCount) await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    let reachedField = false;
+    for (let skip = 0; skip < 3; skip++) {
+      const focused = await fields.nth(i).evaluate(el => document.activeElement === el || el.contains(document.activeElement));
+      if (focused) { reachedField = true; tabOrder.push({ type: 'field', index: i }); break; }
+      const onApply = await editor.locator('button[type="submit"]').evaluateAll(buttons =>
+        buttons.some(button => document.activeElement === button));
+      assert.equal(onApply, true, 'Tab reached an unexpected element before field #' + (i + 1));
+      tabOrder.push({ type: 'apply-button-focus-only', index: i });
+      await page.keyboard.press('Tab');
+    }
+    assert.equal(reachedField, true, 'Tab did not reach native field #' + (i + 1));
   }
+  const valuesAfterTab = await fields.evaluateAll(els => els.map(el => ({
+    tag: el.tagName, name: el.getAttribute('name'), value: el.value, checked: el.checked ?? null
+  })));
+  assert.deepEqual(valuesAfterTab, valuesAtOpen, 'keyboard navigation changed a native field value');
   await fields.last().press('Escape');
   await editor.waitFor({ state: 'hidden' });
   assert.equal(await owner.getAttribute('aria-expanded'), 'false', 'Escape did not close the local editor');
