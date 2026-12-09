@@ -1,0 +1,5 @@
+# C03 static classroom event point: real drag and restoration
+
+Tested source `63265baef9a660c72a6482cd877ac6ad5bbf3860`, isolated branch `cloud/v4-dot-c03-event-terra`, [public workflow 48271905789](https://github.com/riyuewuxing/PhysForge/actions/runs/48271905789), artifact 16267008049, ZIP SHA256 `04ecca467ff67659327a9a4f93a595259758a7407db2da9181996b1d6c6623c1`, CRC clean. Report SHA `105819ce1be36f538aae5c285c819f6c55120b27dce06842e979034a5b287d2b`, six screenshot hashes matched against ZIP. Disconnected HTML 2,182,524 bytes, reported SHA `435a45a89950bbfe92aaa6a0d0574bcaa0f933f19bc422fe4cb81be02eba82b1`.
+
+In both actual Web and file-origin browsers, at 1440×900 paused time 0, native event handle was moved (x,ct) (3,5)→(4,4), then directly dragged back to (3,5). The beta remained 0.6, gamma 1.25, and observed interval equals its transformed value (0 after first move; 16 after restore). No playback, other model modes, beta Apply, hardware or shared UI change. This is new targeted proof for an already paired stock, not new preset or model signoff. Screenshots hash checked; not independently visually inspected on current read-only environment.
