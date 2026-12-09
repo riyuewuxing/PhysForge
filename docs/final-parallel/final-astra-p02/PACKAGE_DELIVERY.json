@@ -1,0 +1,354 @@
+{
+  "schema": "physforge.v4.fixed.p02.delivery.v1",
+  "package": "P02",
+  "scope": "candidate branch deliverable, conservative direct subgroup classification, not formal V4 / L3 / new physical hardware / outside-current-authorization acceptance",
+  "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "earlierT02Joint": "78617c025a095867e43d5e3ec05f995f8f43015d",
+  "rcSourceDifferenceConfirmedThrough": {
+    "from": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "to": "6207afcd80128fd931c0e632028f26c111a1056b",
+    "status": "ahead",
+    "commits": 5,
+    "changed": [
+      "packages/sim-sdk/src/controlHandles-nearest-anchor.test.ts",
+      "simulations/em-induction-double-rod/direct-manipulation.test.ts",
+      "simulations/em-induction-double-rod/plugin.ts",
+      "simulations/mech-spring-separation/native-return.test.ts"
+    ]
+  },
+  "packageWork": "ALL_FIXED_LOCAL_ROWS_DISPOSITIONED_WITH_5_WHOLE_ORIGINAL_SCOPES_OPEN_EXPLICITLY",
+  "denominator": {
+    "models": 22,
+    "namedStocks": 106,
+    "previousWholeDirectScopeCandidates": 16,
+    "newWholeDirectScopeCandidates": 1,
+    "currentWholeDirectScopeCandidates": 17,
+    "originalOpenWholeModels": 5,
+    "historicalPairedSameRows": 93,
+    "inheritedHold": 6,
+    "inheritedNotRun": 7,
+    "newPairedStockRows": 0,
+    "restrictedHistoricalPairedAreNotCurrentPermissions": true,
+    "fullFormalV4SignoffsAdded": 0
+  },
+  "models": [
+    {
+      "id": "mech-block-conveyor",
+      "rows": 4,
+      "paired": 4,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "builder-mechanics-lab",
+      "rows": 6,
+      "paired": 6,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "B4_HARD_CAP_AND_ORIGINALS.json"
+      ]
+    },
+    {
+      "id": "builder-custom-ode-lab",
+      "rows": 4,
+      "paired": 4,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "THREE_COMPOSITE_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "mech-kinematics-chase",
+      "rows": 3,
+      "paired": 3,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "mech-dynamic-equilibrium",
+      "rows": 6,
+      "paired": 6,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "mech-constrained-velocity",
+      "rows": 4,
+      "paired": 4,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "mech-projectile-coupling",
+      "rows": 4,
+      "paired": 2,
+      "hold": 2,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "mech-vertical-circular",
+      "rows": 6,
+      "paired": 6,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "mech-conical-turntable",
+      "rows": 6,
+      "paired": 6,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "mech-spring-separation",
+      "rows": 6,
+      "paired": 6,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "T01_M08_NATIVE_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "mech-collision-recoil",
+      "rows": 9,
+      "paired": 6,
+      "hold": 3,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "astro-orbital-mechanics",
+      "rows": 4,
+      "paired": 3,
+      "hold": 0,
+      "directMarker": "OPEN",
+      "recordedDisposition": "ORIGINAL_WHOLE_OPEN_SAFETY_OR_SCOPE_LIMIT",
+      "currentModelLocalEvidence": [
+        "PASSIVE_FOUR_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "mech-shm-resonance",
+      "rows": 6,
+      "paired": 6,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "thermo-piston-gas-laws",
+      "rows": 8,
+      "paired": 8,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "T01_M08_NATIVE_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "thermo-cycles-kinetic-md",
+      "rows": 7,
+      "paired": 7,
+      "hold": 0,
+      "directMarker": "OPEN",
+      "recordedDisposition": "NEW_WHOLE_DIRECT_SCOPE_CANDIDATE_T02_JOINT",
+      "currentModelLocalEvidence": [
+        "T02_NATIVE_THERMAL_GRID_RECEIPT.json",
+        "T02_COMPACT_RESIDUAL_AND_CANDIDATE.json"
+      ]
+    },
+    {
+      "id": "modern-rutherford-bohr",
+      "rows": 3,
+      "paired": 3,
+      "hold": 0,
+      "directMarker": "OPEN",
+      "recordedDisposition": "ORIGINAL_WHOLE_OPEN_SAFETY_OR_SCOPE_LIMIT",
+      "currentModelLocalEvidence": [
+        "N02_BOHR_NATIVE_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "modern-nuclear-recoil-decay",
+      "rows": 4,
+      "paired": 1,
+      "hold": 1,
+      "directMarker": "OPEN",
+      "recordedDisposition": "ORIGINAL_WHOLE_OPEN_SAFETY_OR_SCOPE_LIMIT",
+      "currentModelLocalEvidence": [
+        "PASSIVE_FOUR_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "stse-gravity-assist-rendezvous",
+      "rows": 3,
+      "paired": 1,
+      "hold": 0,
+      "directMarker": "OPEN",
+      "recordedDisposition": "ORIGINAL_WHOLE_OPEN_SAFETY_OR_SCOPE_LIMIT",
+      "currentModelLocalEvidence": [
+        "PASSIVE_FOUR_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "exp-mechanics-error-lab",
+      "rows": 4,
+      "paired": 4,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "THREE_COMPOSITE_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "comp-rigid-rolling-slip",
+      "rows": 3,
+      "paired": 3,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    {
+      "id": "comp-chaos-normal-coriolis",
+      "rows": 3,
+      "paired": 3,
+      "hold": 0,
+      "directMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "recordedDisposition": "INHERITED_WHOLE_DIRECT_SCOPE_CANDIDATE",
+      "currentModelLocalEvidence": [
+        "THREE_COMPOSITE_JOINT_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "comp-relativity-quantum-tunneling",
+      "rows": 3,
+      "paired": 1,
+      "hold": 0,
+      "directMarker": "OPEN",
+      "recordedDisposition": "ORIGINAL_WHOLE_OPEN_SAFETY_OR_SCOPE_LIMIT",
+      "currentModelLocalEvidence": [
+        "PASSIVE_FOUR_JOINT_RECEIPT.json"
+      ]
+    }
+  ],
+  "proofByStage": {
+    "thermalNative": {
+      "run": 48325393991,
+      "artifact": 16295822082,
+      "fix": "47bdc6aa56fb0ed37219ef015fa56d26a15be871"
+    },
+    "gasSpringBeforeAfter": {
+      "run": 48326506356,
+      "artifacts": [
+        16297450669,
+        16295043477
+      ],
+      "fix": "e990d953200d7a7a35865055f765b3718a72e397",
+      "ancillaryContactStepFailed": true
+    },
+    "combinedGasSpringBohr": {
+      "run": 48327195660,
+      "artifact": 16295573894
+    },
+    "restrictedInitialProof": {
+      "run": 48328528785,
+      "artifact": 16297334648
+    },
+    "thermalSix": {
+      "run": 48330306622,
+      "artifact": 16299625249,
+      "otherSeventhStockP03Run": 48327195429
+    },
+    "compositeThree": {
+      "run": 48331287691,
+      "artifact": 16300145549
+    },
+    "fiveStrict": {
+      "run": 48332032218,
+      "job": 148402841636,
+      "artifact": 16299336628,
+      "zipSha256": "sha256:a1033d00acea052307c4f9f3579c47c2dd908d9f8ac4b41d808ccddd9b960889",
+      "strictTypeCheckExit": 0,
+      "unchangedStrictOptions": true,
+      "tests": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "screenshots": {
+    "periodicPublicArtifactsPngOccurrences": 85,
+    "breakdown": {
+      "originProofRehash": 40,
+      "fourSafeInitials": 16,
+      "thermalResidual": 13,
+      "threeComposite": 16
+    },
+    "notes": "Occurrences in pinned runs, not claimed to be unique screenshot bytes; full PNGs and SHA256 maps accompany the archival ZIPs. Qualitative visual inspection separate from programmatic measurements."
+  },
+  "permittedLimits": [
+    "M04 horizontal school demonstrations only; two original HOLDs; M09 three original HOLDs retained.",
+    "M10 and S04: fixed normalized illustrative initial states only; actual trajectory, planning, tuning and time playback not part of the renewed pass.",
+    "N02: Bohr classroom stocks only. Both qualified jointly; its historical third stock is not authorization or a new pass.",
+    "N03: synthetic half-life only; two other rows not run and one original HOLD.",
+    "C03: static timelike Minkowski event/beta only.",
+    "Real iPad, physical projector/GPU, real credential/BYOK, print, formal admission/signing/main/deploy/release: NOT_RUN or not authorized; no implication from public CI."
+  ],
+  "supersededIndependentScopes": "Prior formal-signoff and independent archive counts have separate versions and denominators; do not sum. No modifications to existing shared or global ledgers. P03 receives scoped evidence. 6207af does not change P02 runtime/hosts relative to the tested product; it is not described as the as-run browser commit."
+}

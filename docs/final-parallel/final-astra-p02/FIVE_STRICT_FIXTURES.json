@@ -1,0 +1,29 @@
+{
+  "testOnlyCommit": "ae8c5c97b4f93f54e50690f49efaf639d61fe3a2",
+  "exactOverlayProduct": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "fixtures": {
+    "simulations/mech-kinematics-chase/directManipulation.test.ts": "76c452c7e35a458c1035f339d4f1b14d8a23c1d6",
+    "simulations/mech-shm-resonance/directManipulation.test.ts": "68b755ae52a5d40ab3d72c3260ac8fc1c5794658",
+    "simulations/modern-rutherford-bohr/bohr-owner-context.test.ts": "a4d4e138ce15383838bbee3a4b32979bce9897f9",
+    "simulations/thermo-cycles-kinetic-md/native-grid.test.ts": "5ef817509d95a2f7c9c2bb0e0f06a7fe8089c484",
+    "simulations/thermo-piston-gas-laws/native-length.test.ts": "21d01f079a450853cb015c783e3ae134306fd5f2"
+  },
+  "oldGlobalRed": {
+    "run": 48330611389,
+    "job": 148398645323
+  },
+  "scopedGreen": {
+    "run": 48332032218,
+    "job": 148402841636,
+    "artifact": 16299336628,
+    "zipSha256": "sha256:a1033d00acea052307c4f9f3579c47c2dd908d9f8ac4b41d808ccddd9b960889",
+    "strictTypeCheckExit": 0,
+    "unchangedStrictOptions": true,
+    "tests": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "description": "Five test-only corrections without deleting assertions. Camera Bohr case resolves just one authored Bohr stock; M01/M11 mirror the application's preset+schema resolution; numeric field checks fail closed."
+}
