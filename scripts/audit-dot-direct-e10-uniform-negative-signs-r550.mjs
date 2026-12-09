@@ -10,7 +10,8 @@ import { launchBrowser, startDistServer, selectPreset } from './visual-audit.mjs
 const BASE = '1943681dbb32c5f23c3408ec5fe677b7db8ca896';
 const SOURCE = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const MODEL = 'em-3d-magnetic-fields';
-const OUT = path.resolve('artifacts/dot-direct-e10-uniform-negative-signs');
+const webOnly=process.env.PF_E10_NEGATIVE_WEB_ONLY==='1', hostSet=webOnly?['web']:['web','file'];
+const OUT = path.resolve(webOnly?'artifacts/dot-direct-e10-uniform-negative-web':'artifacts/dot-direct-e10-uniform-negative-signs');
 const SHA = bytes => createHash('sha256').update(bytes).digest('hex');
 const specs = [
   {
@@ -38,7 +39,7 @@ const sourcePins = {
   'simulations/em-3d-magnetic-fields/plugin.ts': '4d62abe5f5688240508a17b34c02d1524214dc60',
   'simulations/em-3d-magnetic-fields/engine.ts': '63abd781e78423ba7d718c91cabe807105805ed5',
   'simulations/em-3d-magnetic-fields/presets.ts': '9a96f1632662e0e3310340f3448e90c4dbc53493',
-  'apps/web/src/components/SimulationStage.tsx': '43f77395234a3bdb571c3477398b4ff2d3c4c285',
+  'apps/web/src/components/SimulationStage.tsx': 'b01ecda1b2867e36848d2717266c0add165ea6d2',
   'apps/singlefile-exporter/src/SingleFileApp.tsx': '8579995a8c62e0c83dc79f1bcb8169b7d84141d3',
   'apps/singlefile-exporter/export.mjs': '0e8099e5bec793ccf75c72a2d57f983a6eec17bc',
   'apps/singlefile-exporter/package.json': 'fbd199d834391e0b58b32aa9d12ba30bb269bad9',
@@ -290,6 +291,11 @@ async function preparePage(browser, site, spec, host, html) {
     return p?.geometryType === 'uniform-helix' && p?.t === 0 && (p?.fieldDefined === 1 || p?.fieldDefined === true);
   }, canvasId(host), { timeout: 15000 });
   await openParameterPanel(page, host);
+  if(host==='web'&&!await page.getByTestId('param-slider-vParallel').isVisible().catch(()=>false)){
+    const summary=page.getByTestId('right-control-panel').locator('summary').filter({hasText:'更多参数与图层'}).first();
+    await summary.waitFor({state:'visible'});
+    if(!await summary.evaluate(e=>e.parentElement?.open))await summary.click();
+  }
   for (const key of ['qOverM', 'uniformBz', 'vPerp', 'vParallel']) {
     await page.getByTestId(inputId(host, key)).waitFor({ state: 'visible' });
   }
@@ -478,14 +484,13 @@ function checkPair(a, b, label) {
 }
 async function main() {
   const fixtures = {};
-  for (const spec of specs) fixtures[spec.preset] = await exportFixture(spec);
+  if(!webOnly)for (const spec of specs) fixtures[spec.preset] = await exportFixture(spec);
   const site = await startDistServer();
   let browser;
   try {
     browser = await launchBrowser();
     for (const spec of specs) {
-      await auditRow(browser, site, spec, 'web', fixtures[spec.preset]);
-      await auditRow(browser, site, spec, 'file', fixtures[spec.preset]);
+      for(const host of hostSet)await auditRow(browser,site,spec,host,fixtures[spec.preset]);
     }
   } finally {
     if (browser) await browser.close();
@@ -522,8 +527,8 @@ async function main() {
   }
   if (report.externalRequests.length) report.failures.push({ scope: 'external-network', items: report.externalRequests });
   if (report.failedResponses.length) report.failures.push({ scope: 'http-errors', items: report.failedResponses });
-  const allPhysics = report.rows.length === 4 && report.rows.every(row => row.physics?.status === 'PASS_SCOPED_SIGNED_UNIFORM_FIELD_NO_WORK');
-  const allPresentation = report.rows.length === 4 && report.rows.every(row => row.ancillaryPresentationHold?.status === 'PASS_NATIVE_VPARALLEL_READBACK');
+  const allPhysics = report.rows.length === specs.length*hostSet.length && report.rows.every(row => row.physics?.status === 'PASS_SCOPED_SIGNED_UNIFORM_FIELD_NO_WORK');
+  const allPresentation = report.rows.length === specs.length*hostSet.length && report.rows.every(row => row.ancillaryPresentationHold?.status === 'PASS_NATIVE_VPARALLEL_READBACK');
   report.status = allPhysics && allPresentation && report.failures.length === 0
     ? 'PASS_SCOPED_E10_UNIFORM_NEGATIVE_SIGN_NO_WORK'
     : allPhysics && !allPresentation ? 'HOLD_ANCILLARY_VPARALLEL_GRID' : 'HOLD';

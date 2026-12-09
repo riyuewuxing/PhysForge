@@ -25,7 +25,7 @@ em-eddy-vortex-field	7	7	7	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-ac-generator-rms	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-transformer-grid	7	7	7	0	OPEN
 em-lc-rlc-oscillation	9	9	9	0	PASS_DIRECT_SCOPE_CANDIDATE
-em-3d-magnetic-fields	9	7	7	0	OPEN
+em-3d-magnetic-fields	9	7	9	0	OPEN
 wave-2d-ripple-fdtd	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
 optics-wave-interference	11	11	11	0	PASS_DIRECT_SCOPE_CANDIDATE
 thermo-piston-gas-laws	8	8	8	0	PASS_DIRECT_SCOPE_CANDIDATE
