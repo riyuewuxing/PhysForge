@@ -18,11 +18,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        phase: [before, after]
+        phase: [before, after, joint]
     env:
       VITE_BASE_PATH: /PhysForge/
       PF_GRID_PHASE: ${{ matrix.phase }}
       PF_BASELINE: 40d18b73004a9dbf4df0f4415bf51654ff9603bf
+      PF_JOINT: 78617c025a095867e43d5e3ec05f995f8f43015d
       PF_OFFLINE_HTML: artifacts/p02-t02-native/carnot-ideal-cycle.html
     steps:
       - uses: actions/checkout@v4
@@ -40,12 +41,18 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
           p=docs/final-parallel/final-astra-p02/native-thermal-grid.mjs
+          t=simulations/thermo-cycles-kinetic-md/native-grid.test.ts
           cp "$p" "$RUNNER_TEMP/p02-probe.mjs"
-          if [ "$PF_GRID_PHASE" = before ]; then
-            git -c advice.detachedHead=false switch --detach "$PF_BASELINE"
-            mkdir -p "$(dirname "$p")"
-            cp "$RUNNER_TEMP/p02-probe.mjs" "$p"
-          fi
+          cp "$t" "$RUNNER_TEMP/p02-unit.ts"
+          case "$PF_GRID_PHASE" in
+            before) git -c advice.detachedHead=false switch --detach "$PF_BASELINE";;
+            joint) git -c advice.detachedHead=false switch --detach "$PF_JOINT";;
+            after) :;;
+            *) exit 1;;
+          esac
+          mkdir -p "$(dirname "$p")"
+          cp "$RUNNER_TEMP/p02-probe.mjs" "$p"
+          if [ "$PF_GRID_PHASE" = joint ]; then cp "$RUNNER_TEMP/p02-unit.ts" "$t"; fi
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
           echo "PF_PRODUCT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
@@ -53,7 +60,8 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e simulations/stse-em-launch-regen-brake
-          test "$(git config --bool core.sparseCheckoutCone)" = false
+          test "$(git config --bool --get core.sparseCheckout)" = true
+          test "$(git config --bool --default=false --get core.sparseCheckoutCone)" = false
           test "$(cat .git/info/sparse-checkout)" = "$(printf '/*\n!/simulations/stse-em-launch-regen-brake/\n')"
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -89,7 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           inputs=(simulations/thermo-cycles-kinetic-md/engine.test.ts simulations/thermo-cycles-kinetic-md/directManipulation.test.ts)
-          if [ "$PF_GRID_PHASE" = after ]; then inputs+=(simulations/thermo-cycles-kinetic-md/native-grid.test.ts); fi
+          if [ "$PF_GRID_PHASE" != before ]; then inputs+=(simulations/thermo-cycles-kinetic-md/native-grid.test.ts); fi
           pnpm exec vitest run "${inputs[@]}" --reporter=json --outputFile=artifacts/p02-t02-native/vitest.json
           node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync("artifacts/p02-t02-native/vitest.json"));console.log("P02_TESTS",a.numPassedTests,a.numFailedTests,a.numPendingTests); if(a.numFailedTests||a.numPendingTests||a.numPassedTests<19)process.exit(1)'
       - uses: actions/download-artifact@v4

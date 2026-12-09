@@ -10,7 +10,7 @@ describe('T02 authored classroom settings are selectable on the native min-based
       const p=resolvePluginParams(plugin.paramSchema,preset.params);
       for (const f of plugin.getParamFields!(p)) {
         if(f.kind!=='number')continue;
-        for (const value of [f.min,f.max,f.defaultValue,Number(p[f.key])]) {
+        for (const value of [f.min,f.max,f.defaultValue,Number((p as Readonly<Record<string, unknown>>)[f.key])]) {
           expect(Number.isFinite(value),preset.id+':'+f.key).toBe(true);
           const index=(value-f.min)/f.step;
           expect(Math.abs(index-Math.round(index)),preset.id+':'+f.key+'='+value).toBeLessThan(1e-7);
