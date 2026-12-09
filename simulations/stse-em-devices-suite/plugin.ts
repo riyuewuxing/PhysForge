@@ -701,8 +701,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     };
     const subtitle=state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放';
     const subFont=`${subPx}px system-ui, sans-serif`,subColor=viewport.theme==='projector'?'#475569':'#94a3b8';
-    const narrowFileSensor=!area&&viewport.width<=500&&viewport.height<=520&&
-      (params.device==='hall-sensor'||params.device==='em-flowmeter');
+    const narrowFileSensor=!area&&viewport.width<=500&&viewport.height<=520&&params.device==='hall-sensor';
     let paintedInLeftColumn=false;
     if(narrowFileSensor){
       // Match the right-hand compact local editor lane. Word wrapping keeps
@@ -755,7 +754,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       }
       if(upper>=66){
         const top=5,bottom=Math.min(upper,76);
-        return {x,y:bottom-28,top,bottom,editorWidth:132};
+        return {x,y:bottom-28,top,bottom,...(params.device==='hall-sensor'?{editorWidth:132}:{})};
       }
       return undefined;
     };

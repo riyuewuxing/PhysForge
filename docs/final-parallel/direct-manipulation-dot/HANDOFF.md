@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R625 10:23 recovery checkpoint
+
+- **31/42 whole (73.8%); 225/256 paired (87.9%); 225 Web and 225 disconnected.** Last hour +3 whole/+1 pair, all six earlier excluded rows unchanged. [Auditable checkpoint](./R625_ROUND_8_ACTUAL_EVIDENCE.md).
+- Hall's narrow file words and owner clearance were measured directly; the flowmeter's long narrow subtitle remains HOLD. Exact B4 envelope guard passed. Other safe compact receipts and T02 raw views are indexed, not promoted to full models. All changes remain on this independent product/evidence branch.
+
 ## R622 current round-8 boundary
 
 - **31/42 whole, 225/256 paired, 225 Web, 225 file**, unchanged six inherited holds. R618/R621 retain exact verified safe C03/S01/N03/N02/C03 and T02 evidence; narrow file S02 title and this final B4 envelope check remain separate.
