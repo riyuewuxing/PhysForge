@@ -61,6 +61,39 @@ describe('N02 mode-local inputs and initial-condition safety',()=>{
     expect(single.spectralLines).toHaveLength(5);
   });
 
+  it('keeps Bohr physical anchors fixed while placing compact owner chips below the science caption',()=>{
+    const p=getPreset('bohr-balmer-ensemble-vs-single');
+    const ordinary=modernRutherfordBohrPlugin.getDirectScalarGroups!(p);
+    const compact=modernRutherfordBohrPlugin.getDirectScalarGroups!(p,
+      {width:390,height:844,dpr:1,scale:1,offsetX:0,offsetY:0});
+    type OwnerLane={x:number;y:number;top:number;bottom:number;editorWidth?:number};
+    const lanes=compact.map(group=>(group as typeof group & {ownerLane?:OwnerLane}).ownerLane);
+    expect(lanes.every(Boolean)).toBe(true);
+    expect(compact.map(group=>group.position)).toEqual(ordinary.map(group=>group.position));
+    const [emission,probeKind]=lanes as OwnerLane[];
+    expect(emission).toMatchObject({x:12,top:expect.any(Number),bottom:844});
+    expect(probeKind).toMatchObject({x:252,top:emission.top,bottom:844});
+    for(const lane of [emission,probeKind]){
+      expect(lane.bottom-lane.top).toBeGreaterThanOrEqual(132);
+      expect(lane.bottom-lane.top).toBeLessThanOrEqual(174);
+      expect(lane.editorWidth).toBeGreaterThanOrEqual(200);
+      expect(lane.editorWidth).toBeLessThanOrEqual(218);
+      // DirectScalarControls' first candidate is at (x+12,y-15), leaving
+      // a 15px gap before the scrollable editor starts at lane.top.
+      expect(lane.y-15+30).toBeLessThan(lane.top);
+    }
+    const triggerRects=lanes.map(lane=>({left:lane.x+12,right:lane.x+12+114}));
+    expect(triggerRects[0].right).toBeLessThan(triggerRects[1].left);
+    const desktop=modernRutherfordBohrPlugin.getDirectScalarGroups!(p,
+      {width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0});
+    expect(desktop.map(group=>(group as typeof group & {ownerLane?:OwnerLane}).ownerLane))
+      .toEqual([undefined,undefined]);
+    const tooShort=modernRutherfordBohrPlugin.getDirectScalarGroups!(p,
+      {width:390,height:650,dpr:1,scale:1,offsetX:0,offsetY:0});
+    expect(tooShort.map(group=>(group as typeof group & {ownerLane?:OwnerLane}).ownerLane))
+      .toEqual([undefined,undefined]);
+  });
+
   it('preserves photon-resonance versus electron-threshold semantics for the same 12.5 eV probe',()=>{
     const p=getPreset('bohr-photon-vs-electron-excitation');
     const photon=solveBohrTransitions({...p,probeKind:'photon',probeEnergyEv:12.5});
