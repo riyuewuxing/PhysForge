@@ -1,0 +1,203 @@
+{
+  "state": "PINNING_FINAL_PERMITTED_GATES",
+  "sourceCheckoutOfLastLoadedBrowser": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "dist": {
+    "run": 48330611389,
+    "id": 16299246036,
+    "sha256": "e54e54efc0ae49c838785ab72cc8fef820f3be0f0cda34abc4bd93bfa312d147",
+    "manifest": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b"
+  },
+  "intake": [
+    {
+      "owner": "P01",
+      "source": "fe4ffc11f0138c84e3204a2c738f46c261df7f7c",
+      "files": [
+        {
+          "path": "simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts",
+          "sha": "24719746fdcc6b86fac761796955519dd6f6e33b"
+        },
+        {
+          "path": "simulations/exp-electrical-error-lab/emf-axis-ink.test.ts",
+          "sha": "c1cf4e6e65911f1e7d7b5923b75a16455fbf9bc8"
+        },
+        {
+          "path": "simulations/optics-ray-studio/directScalarGroups.test.ts",
+          "sha": "059dcf0e4229fb95ef183393f7fee14783a9d34a"
+        }
+      ]
+    },
+    {
+      "owner": "P02",
+      "source": "ae8c5c97b4f93f54e50690f49efaf639d61fe3a2",
+      "files": [
+        {
+          "path": "simulations/mech-kinematics-chase/directManipulation.test.ts",
+          "sha": "76c452c7e35a458c1035f339d4f1b14d8a23c1d6",
+          "b": 3,
+          "d": 2
+        },
+        {
+          "path": "simulations/mech-shm-resonance/directManipulation.test.ts",
+          "sha": "68b755ae52a5d40ab3d72c3260ac8fc1c5794658",
+          "b": 3,
+          "d": 1
+        },
+        {
+          "path": "simulations/modern-rutherford-bohr/bohr-owner-context.test.ts",
+          "sha": "a4d4e138ce15383838bbee3a4b32979bce9897f9",
+          "b": 4,
+          "d": 3
+        },
+        {
+          "path": "simulations/thermo-cycles-kinetic-md/native-grid.test.ts",
+          "sha": "5ef817509d95a2f7c9c2bb0e0f06a7fe8089c484",
+          "b": 3,
+          "d": 1
+        },
+        {
+          "path": "simulations/thermo-piston-gas-laws/native-length.test.ts",
+          "sha": "21d01f079a450853cb015c783e3ae134306fd5f2",
+          "b": 1,
+          "d": 0
+        }
+      ],
+      "unitRun": 48332032218,
+      "unitArtifact": 16299336628,
+      "fixtureOnly": "13/13"
+    }
+  ],
+  "global": "New candidate has NO intentional JS runtime change since 6207afcd. Rebuild clean and compare full dist manifest rather than claiming equivalence from source alone. Do not rewrite the S02 mixed test, skip any unsupported mixed dynamic operations; preserve canonical whole-project static failures if still real.",
+  "priorOutcomes": {
+    "jobs20of21": true,
+    "blocked": "scoped-static; SDK type and model fixtures not yet adopted last run",
+    "safeEligibility": "S03 never read/checked out; one further mixed test source untouched, full L3 and real device not passed"
+  },
+  "rc3Artifacts": [
+    {
+      "name": "p03-resolution-2-0",
+      "id": 16300190087,
+      "digest": "sha256:1bccdfb07276da0c764ac53165360712f963038deafe0983ca582e6836036efe",
+      "size": 26953132
+    },
+    {
+      "name": "p03-resolution-3-0",
+      "id": 16300075427,
+      "digest": "sha256:ce0627e11a2e35f420f3c8de08a2b1a77e3f57b9e875366baef875232b3eefd3",
+      "size": 46635325
+    },
+    {
+      "name": "p03-rc-export-root",
+      "id": 16300060465,
+      "digest": "sha256:88f29b9fc2abfdc5389598dc98d46a46f6fc79638bd9c68378061e992f1ac5a1",
+      "size": 3050730
+    },
+    {
+      "name": "p03-rc-pwa-root",
+      "id": 16300010138,
+      "digest": "sha256:8f61dd9b6b34cbf87731d11e9ee7a4517960b5159d01de3028f3ca331c163616",
+      "size": 1090460
+    },
+    {
+      "name": "p03-rc-scoped-static",
+      "id": 16299950262,
+      "digest": "sha256:54e282421b5f6cf338feb6de59e017ddf7fdb28110a549c25bc357bb99ae3375",
+      "size": 40919
+    },
+    {
+      "name": "p03-rc-gold",
+      "id": 16299860210,
+      "digest": "sha256:ec0310e9c7cb522ec57861f59944579cdeb04256872e2171ea4d99c2c8836e73",
+      "size": 5719217
+    },
+    {
+      "name": "p03-resolution-2-1",
+      "id": 16299825518,
+      "digest": "sha256:703be229456b078102d44583f7a30eedd760e34556f7724049f9cc4d8863f4cb",
+      "size": 28283492
+    },
+    {
+      "name": "p03-rc-export-pages",
+      "id": 16299346331,
+      "digest": "sha256:7a03861d3124c9feced78f8349c494b5778da485ab3ddb1413440a38103ff15c",
+      "size": 3054485
+    },
+    {
+      "name": "p03-rc-dist",
+      "id": 16299246036,
+      "digest": "sha256:e54e54efc0ae49c838785ab72cc8fef820f3be0f0cda34abc4bd93bfa312d147",
+      "size": 20851625
+    },
+    {
+      "name": "p03-rc-pwa-pages",
+      "id": 16298941395,
+      "digest": "sha256:98def3149afc6d4b9ea3d59b9ffcc3d576466b4ed8aad69c7e429bf9abc118b8",
+      "size": 1090593
+    },
+    {
+      "name": "p03-rc-contracts",
+      "id": 16298931659,
+      "digest": "sha256:07e8a26625bcba7cd13a458a286175d393c586a8e9eaf8264db679e5618e65eb",
+      "size": 56923
+    },
+    {
+      "name": "p03-rc-r19",
+      "id": 16298901440,
+      "digest": "sha256:1a95907cccbf0229913ecc173047650750b78fb442bb40eb2e251a2a4b19aa22",
+      "size": 47104547
+    },
+    {
+      "name": "p03-resolution-0-1",
+      "id": 16298881387,
+      "digest": "sha256:1329806a503a14a86750d6f4fd777aba429d5c14ab04d8a70651d0b483fc4775",
+      "size": 10802589
+    },
+    {
+      "name": "p03-resolution-3-1",
+      "id": 16298766881,
+      "digest": "sha256:bdd4db9ac247c8c9e2500486c3a1949d7d2223e9f1aa6dfb6bfb4737e22eb350",
+      "size": 49048300
+    },
+    {
+      "name": "p03-rc-e04",
+      "id": 16298651366,
+      "digest": "sha256:705b531c54b886a632d75a4f6f264ea1391d3f6c24b38eaf78205188a55e55f8",
+      "size": 7289106
+    },
+    {
+      "name": "p03-rc-vault-byok-mock",
+      "id": 16298576563,
+      "digest": "sha256:abdb7e5c68c14d2926969aa5ec9b7d26e60453a70ea07cb08a880c030aa439f7",
+      "size": 2458690
+    },
+    {
+      "name": "p03-rc-compact",
+      "id": 16298406670,
+      "digest": "sha256:5307a25a73615f62f1d339cc80f178467479ddf704c19327283d1fee057f5af2",
+      "size": 14013068
+    },
+    {
+      "name": "p03-resolution-1-1",
+      "id": 16298406649,
+      "digest": "sha256:ceae9e40fe72d6b34d19fd93f63aa27fa35844fbefc5ad360849ceb6bc19e051",
+      "size": 19178475
+    },
+    {
+      "name": "p03-rc-b4-cap",
+      "id": 16298326732,
+      "digest": "sha256:d14f8837b44907e3a3ed55fe1dccdb09beffd2471b27d34843f81ff0d06ae559",
+      "size": 3077663
+    },
+    {
+      "name": "p03-resolution-0-0",
+      "id": 16298197125,
+      "digest": "sha256:41d3456b6dc30813bceeb502ab0c7dc260ae3167530f8f6332f21e89257e24e6",
+      "size": 10377134
+    },
+    {
+      "name": "p03-resolution-1-0",
+      "id": 16298009651,
+      "digest": "sha256:3de49ba931df4c4542dffe19e8d38e81c3e5c974eac36d1b8d22335c0f011d48",
+      "size": 18341614
+    }
+  ]
+}

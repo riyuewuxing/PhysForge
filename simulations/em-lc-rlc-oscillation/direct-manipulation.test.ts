@@ -80,20 +80,23 @@ describe('E09 direct manipulation contract', () => {
     const fieldsFor = (mode: LcRlcParams['mode']) => emLcRlcOscillationPlugin.getParamFields?.(params(mode)) ?? [];
     const passiveC = fieldsFor('rlc-damped').find(field => field.key === 'capacitanceF');
     expect(passiveC).toMatchObject({ min: .02, max: .5, step: .01 });
+    if (passiveC?.kind !== 'number') throw new Error('Passive capacitance must be an actual numeric field');
 
     const passiveStocks = lcRlcPresets.filter(preset =>
       ['rlc-damped-decay', 'rlc-critical-decay', 'rlc-overdamped-decay'].includes(preset.id));
     expect(passiveStocks.map(preset => preset.params.capacitanceF)).toEqual([.1, .25, .25]);
     for (const capacitance of passiveStocks.map(preset => preset.params.capacitanceF)) {
-      const stepsFromMinimum = (capacitance - Number(passiveC?.min)) / Number(passiveC?.step);
+      if (typeof capacitance !== 'number') throw new Error('Authored passive stock must state its numeric capacitance');
+      const stepsFromMinimum = (capacitance - passiveC.min) / passiveC.step;
       expect(Number.isInteger(stepsFromMinimum)).toBe(true);
     }
 
     for (const mode of ['lc-undamped', 'rlc-ac-resonance'] as const) {
       const field = fieldsFor(mode).find(candidate => candidate.key === 'capacitanceF');
-      expect(field?.step).toBe(.02);
+      if (field?.kind !== 'number') throw new Error('Active capacitance must remain a numeric field');
+      expect(field.step).toBe(.02);
       const stockValue = .1;
-      const originalGridIndex = (stockValue - Number(field?.min)) / Number(field?.step);
+      const originalGridIndex = (stockValue - field.min) / field.step;
       expect(Number.isInteger(originalGridIndex)).toBe(true);
     }
   });
