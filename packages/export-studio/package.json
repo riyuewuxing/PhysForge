@@ -13,7 +13,7 @@
     "@physforge/sim-sdk": "workspace:*"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p tsconfig.tests.json",
     "build": "tsc -p tsconfig.build.json"
   }
 }

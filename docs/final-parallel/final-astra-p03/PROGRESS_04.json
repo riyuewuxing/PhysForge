@@ -1,0 +1,312 @@
+{
+  "before": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "source": "04907234ea84c0b8bb74fcf9de134f2a192375f2",
+  "run": 48329533790,
+  "reads": "All 7 ZIP CRC/SHA; every bound PNG/HTML inspected for SHA; not a claim of visually signing every PNG; builds hosted only on public repository.",
+  "protectedUI": [
+    {
+      "name": "p03-secondary-optics",
+      "id": 16296394432,
+      "digest": "sha256:8edf0b8273ea6c7806ae194e1e276325d091ebb0846492ac93176de60f61c331",
+      "bytes": 14351301,
+      "zip": "8edf0b8273ea6c7806ae194e1e276325d091ebb0846492ac93176de60f61c331",
+      "reports": [
+        {
+          "path": "direct-optics-offline/report.json",
+          "sha": "f8806e4680ec172b077a11b61571979f2b7c7add6d413b1f72e2b3a9d7b82f6d",
+          "status": "PASS",
+          "rows": 13,
+          "issues": 0
+        },
+        {
+          "path": "direct-optics-web/report.json",
+          "sha": "767c0fe2a2f1775322f307a6bdc5f7329657d44e4eb97649519c2bb77787c088",
+          "status": "PASS",
+          "rows": 29,
+          "issues": 0
+        }
+      ],
+      "png": 40,
+      "htmls": [
+        {
+          "path": "p03-direct-files/optics.html",
+          "bytes": 2200202,
+          "sha256": "3c1ba5fb03e163ee4cedcaefccbf6cdace7d3b98bbcd8bacc32f4397123398de"
+        }
+      ],
+      "boundPng": 40
+    },
+    {
+      "name": "p03-secondary-wave",
+      "id": 16296854040,
+      "digest": "sha256:1fed177bbd396e0b0d4dafe7b28b3fa941283caff74946066fffec9fee53d7d3",
+      "bytes": 10796850,
+      "zip": "1fed177bbd396e0b0d4dafe7b28b3fa941283caff74946066fffec9fee53d7d3",
+      "reports": [
+        {
+          "path": "direct-wave-offline/report.json",
+          "sha": "07f8c9749940aa5ed399be61898a3035a85a9c4a5b30ef32ce5c525e2de2ffdd",
+          "status": "PASS",
+          "rows": 10,
+          "issues": 0
+        },
+        {
+          "path": "direct-wave-web/report.json",
+          "sha": "a79c1ebe39052b838cab26f6f799996821768c8b41e0825420c23c9f930ad3d4",
+          "status": "PASS",
+          "rows": 19,
+          "issues": 0
+        }
+      ],
+      "png": 26,
+      "htmls": [
+        {
+          "path": "p03-direct-files/wave.html",
+          "bytes": 2203095,
+          "sha256": "744a21d14bd88f3992599f80e70c3ea4100015158e14a4d35bca2d31305b3f77"
+        }
+      ],
+      "boundPng": 26
+    },
+    {
+      "name": "p03-secondary-units",
+      "id": 16297762882,
+      "digest": "sha256:ee12c68a2934408a75e25952dbc5dd65e631939981a4d5c939abc2b9126677df",
+      "bytes": 51224,
+      "zip": "ee12c68a2934408a75e25952dbc5dd65e631939981a4d5c939abc2b9126677df",
+      "reports": [
+        {
+          "path": "p03-units/discovery.json",
+          "sha": "e1c87c366241f7aad404a5649fa188cb4d2dbe10b47328e4b9f8ebcd57f4ea0c",
+          "status": null,
+          "rows": 37,
+          "issues": 0,
+          "actualTests": 203
+        }
+      ],
+      "png": 0,
+      "htmls": [],
+      "boundPng": 0
+    },
+    {
+      "name": "p03-secondary-secondary",
+      "id": 16298206021,
+      "digest": "sha256:80757741b421b5f0df7c82ea8ed027c7b2efbfcffc474509e1b7b007343bb360",
+      "bytes": 23847174,
+      "zip": "80757741b421b5f0df7c82ea8ed027c7b2efbfcffc474509e1b7b007343bb360",
+      "reports": [
+        {
+          "path": "ui-secondary-candidate/report.json",
+          "sha": "19246bc0719ee866c27ca8b771dbd38acbb0e960c85bee05740aaf6f5e0266c0",
+          "status": "PASS",
+          "rows": 12,
+          "issues": 0
+        }
+      ],
+      "png": 36,
+      "htmls": [],
+      "boundPng": 36
+    },
+    {
+      "name": "p03-secondary-inspector",
+      "id": 16298560741,
+      "digest": "sha256:41e532509ecd7b0a90b0d69c1cce6fed98e2ea9e6a75a44def257f081fa209fb",
+      "bytes": 47949848,
+      "zip": "41e532509ecd7b0a90b0d69c1cce6fed98e2ea9e6a75a44def257f081fa209fb",
+      "reports": [
+        {
+          "path": "ui-t02-inspector-candidate/report.json",
+          "sha": "e347dd0303039d4a14601d2f183866fb08aeffa3d0a06732a6d2aba1d051daaf",
+          "status": "PASS",
+          "rows": 26,
+          "issues": 0
+        }
+      ],
+      "png": 100,
+      "htmls": [],
+      "boundPng": 100
+    },
+    {
+      "name": "p03-secondary-drawers",
+      "id": 16298935790,
+      "digest": "sha256:e83ca5c03e9d218020960100a5193623f229c09debc8dc7a071c2182136c64da",
+      "bytes": 34474474,
+      "zip": "e83ca5c03e9d218020960100a5193623f229c09debc8dc7a071c2182136c64da",
+      "reports": [
+        {
+          "path": "ui-reference-t01-drawers/report.json",
+          "sha": "5b5d8c8975ced1be1d717f5b7438228c19b15408fa6372111df39fe503c684d3",
+          "status": "PASS",
+          "rows": 30,
+          "issues": 0
+        }
+      ],
+      "png": 72,
+      "htmls": [],
+      "boundPng": 72
+    },
+    {
+      "name": "p03-secondary-annotation",
+      "id": 16299400202,
+      "digest": "sha256:1f41bed3bb67cb026d6b38c62520568e7004368c1034b2383c43f5456a7a02cd",
+      "bytes": 27512992,
+      "zip": "1f41bed3bb67cb026d6b38c62520568e7004368c1034b2383c43f5456a7a02cd",
+      "reports": [
+        {
+          "path": "ui-t02-annotation-tools-candidate/report.json",
+          "sha": "77a2e498963b69592d4c6104c38e7a1cd46c7a0a3d4e6f57060da7b010d635f0",
+          "status": "PASS",
+          "rows": 10,
+          "issues": 0
+        }
+      ],
+      "png": 80,
+      "htmls": [],
+      "boundPng": 80
+    }
+  ],
+  "scopes": {
+    "B3": "29 Web + 13 file actual pointer/touch gestures; 40 original PNG",
+    "W01": "19 Web + 10 file actual pointer/touch; 26 original PNG",
+    "panels": "12 secondary, 26 inspector, 30 drawer, 10 drawing initial/edited/cleared; all actual with 36/100/72/80 PNG",
+    "unit": "37 files, 203 actually discovered tests, nonzero in every file"
+  },
+  "candidate": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "candidateRun": 48330611389,
+  "publicDist": {
+    "zipId": 16299246036,
+    "sha256": "e54e54efc0ae49c838785ab72cc8fef820f3be0f0cda34abc4bd93bfa312d147",
+    "manifest": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+    "entry": "/PhysForge/assets/index-BaValxWI.js"
+  },
+  "gold": {
+    "artifact": 16299860210,
+    "zip": "ec0310e9c7cb522ec57861f59944579cdeb04256872e2171ea4d99c2c8836e73",
+    "reportSHA256": "55fb82653cea0927dca8d071a9defafe45da64c792c2df3217b3813e2f6dcadc",
+    "product": "6207afcd80128fd931c0e632028f26c111a1056b",
+    "source": "58ece96186e2e9cc0f854595f9802b643b86a2c8",
+    "rows": [
+      {
+        "m": "em-induction-double-rod",
+        "files": [
+          [
+            "workbench-initial",
+            "01_workbench_em-workbench-initial.png"
+          ],
+          [
+            "workbench-after-play",
+            "01_workbench_em-workbench-after-play.png"
+          ]
+        ],
+        "gold": "ui-reference-t01-gold/reference-01_workbench_em.png",
+        "rowKeys": [
+          "model",
+          "preset",
+          "gold",
+          "mode",
+          "referenceSha256",
+          "status",
+          "files",
+          "errors",
+          "external"
+        ]
+      },
+      {
+        "m": "builder-optics-ray",
+        "files": [
+          [
+            "workbench-initial",
+            "02_optics_clean-workbench-initial.png"
+          ],
+          [
+            "workbench-after-play",
+            "02_optics_clean-workbench-after-play.png"
+          ]
+        ],
+        "gold": "ui-reference-t01-gold/reference-02_optics_clean.png",
+        "rowKeys": [
+          "model",
+          "preset",
+          "gold",
+          "mode",
+          "referenceSha256",
+          "status",
+          "files",
+          "errors",
+          "external"
+        ]
+      },
+      {
+        "m": "builder-circuit-mna",
+        "files": [
+          [
+            "workbench-initial",
+            "03_circuit_mna-workbench-initial.png"
+          ],
+          [
+            "workbench-after-play",
+            "03_circuit_mna-workbench-after-play.png"
+          ]
+        ],
+        "gold": "ui-reference-t01-gold/reference-03_circuit_mna.png",
+        "rowKeys": [
+          "model",
+          "preset",
+          "gold",
+          "mode",
+          "referenceSha256",
+          "status",
+          "files",
+          "errors",
+          "external"
+        ]
+      },
+      {
+        "m": "em-3d-magnetic-fields",
+        "files": [
+          [
+            "workbench-initial",
+            "04_fullscreen_3d-workbench-initial.png"
+          ],
+          [
+            "workbench-after-play",
+            "04_fullscreen_3d-workbench-after-play.png"
+          ],
+          [
+            "fullscreen",
+            "04_fullscreen_3d-fullscreen.png"
+          ],
+          [
+            "fullscreen-tools",
+            "04_fullscreen_3d-fullscreen-tools.png"
+          ],
+          [
+            "fullscreen-details",
+            "04_fullscreen_3d-fullscreen-details.png"
+          ]
+        ],
+        "gold": "ui-reference-t01-gold/reference-04_fullscreen_3d.png",
+        "rowKeys": [
+          "model",
+          "preset",
+          "gold",
+          "mode",
+          "referenceSha256",
+          "status",
+          "files",
+          "errors",
+          "external",
+          "hero",
+          "menu",
+          "details"
+        ]
+      }
+    ],
+    "decision": "Matched shared proportions and functional semantics; P03 personally compared each reference and current in order. E04 force/current at new physical state and chip free; rail/force direction/plots differ from concept. B3 valid incident/refracted ray, interface marker and right inspector differ. B2 implemented editable circuit with different topology, lamp/meters/values. E10 actual live legend and strongly framed tighter procedural wound coil, concept curve/bloom is not identical. 4/4 captured and visually compared; literal four-gold signoff 0/4, not a pass."
+  },
+  "static": {
+    "art": 16299950262,
+    "loss": "original SDK missing dpr FIRST corrected; all package run with no-bail exposed cross-package fixture rootDir and 10 local test typing files. Scripts tsc real 0, packages & canonical real exit 1. General SDK ownerLane type modeled, without runtime change; remaining model tests managed by owners. Preserve library build emission root src.",
+    "officialFullCommands": "Full 43-model validate/execute blocked; repo-wide static constrained, broad dynamic/native only explicitly approved. No physical equipment or keys."
+  }
+}

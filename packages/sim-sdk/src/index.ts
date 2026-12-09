@@ -398,6 +398,8 @@ export interface DirectScalarGroup {
   readonly keys: readonly string[];
   readonly position: { readonly x: number; readonly y: number };
   readonly requiredLayer: string;
+  /** Optional pre-measured host-local CSS pixel lane, never a change to physical position. */
+  readonly ownerLane?: {readonly x:number;readonly y:number;readonly top:number;readonly bottom:number;readonly editorWidth?:number};
 }
 
 /** Host identity for narrowly scoped, presentation-only object-local owner placement. */
