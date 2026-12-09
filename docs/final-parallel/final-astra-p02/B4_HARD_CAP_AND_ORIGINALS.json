@@ -1,0 +1,41 @@
+{
+  "source": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "b4Cap": {
+    "run": 48327195429,
+    "job": 148386266833,
+    "artifact": {
+      "id": 16295983226,
+      "name": "p03-current-b4-cap",
+      "bytes": 3077640,
+      "digest": "sha256:e7088f376d741a89b5d6cd74d2c1942b41dc59685b3606348740a767f91b2497",
+      "expiredAtReceipt": false,
+      "run": 48327195429
+    },
+    "cap": 2500000,
+    "outputs": {
+      "elastic-equal-mass": 2499900,
+      "inelastic-collision": 2499901
+    },
+    "caveat": "Only 100/99 bytes headroom. Re-run after any shared single-file adapter/package change, including fonts."
+  },
+  "reviewedOriginalDigests": {
+    "run": 48327195660,
+    "originalPngsByScope": {
+      "before": 6,
+      "after": 10,
+      "thermal": 6,
+      "joint": 10,
+      "bohr": 8
+    },
+    "count": 40,
+    "location": "verified-originals.json in p02-gas-spring-joint"
+  },
+  "supplementalPassive": {
+    "run": 48328528785,
+    "source": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "count": 16,
+    "noInputs": true
+  },
+  "hardware": "NOT_RUN",
+  "formalV4": "NO_PROMOTION"
+}

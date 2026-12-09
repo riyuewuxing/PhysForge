@@ -1,0 +1,308 @@
+{
+  "candidate": "2839844348a6b5e745e83c137b0e33b10409314d",
+  "referenceBrowserProduct": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "runtimeBinaryProof": {
+    "root": "8a4ea1a7c8b8e428e039b15e237b77dcb619ff689e56aa5a26864f190c803a90",
+    "pages": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+    "done": [
+      "packages/pedagogy-schema build: Done",
+      "packages/physics-core build: Done",
+      "packages/sim-sdk build: Done",
+      "packages/export-studio build: Done",
+      "packages/workspace-vault build: Done",
+      "packages/analysis-lab build: Done",
+      "packages/ai-copilot build: Done",
+      "apps/web build: Done"
+    ],
+    "nroot": 648,
+    "npages": 648
+  },
+  "terminalRun": 48333077791,
+  "fixedHarness": "f193fbd9cd981c268ed2d53ec336250edbd98ee2",
+  "classification": "whole project has separate dimensions, no overall % computed; exact integration candidate only, no tag/merge/deploy",
+  "typecheck": {
+    "zip": "ed370c7bff73b624284f3e99b7e6d41d5ab7cf52b602fa8c3c58cde60990ebb6",
+    "canonical": {
+      "exit": 1,
+      "canonical": "HOLD_3_ERRORS_IN_UNMODIFIED_MIXED_TEST_NOT_EXECUTED",
+      "diagnosticCount": 3
+    },
+    "allowed": {
+      "allowedTypecheck": "PASS",
+      "canonicalIsSeparate": true,
+      "onlyAdditionalExcludedTest": "stse-em-devices-suite/p06-controls.test.ts",
+      "protectedSourceNeverPresent": true
+    },
+    "files": 50,
+    "tests": 249,
+    "discoverySha": "1687504a5a56c4f17c2c43fb9bbb8bfd081ef95887d00e24ed93d5010d21d65c"
+  },
+  "resolutions": {
+    "ordinaryModels": 32,
+    "ordinaryCells": 256,
+    "resolutions": [
+      "1280x720",
+      "1920x1080",
+      "2560x1440",
+      "3840x2160"
+    ],
+    "modes": [
+      "studio",
+      "presentation"
+    ],
+    "theme": "chalkboard",
+    "proof": {
+      "rawZip": "192fdd16fb7302f5d7a2ed4006b8317f3362cbfa3b50fc18db6f6a071c41aa2c",
+      "proof": "882875c255b78e61a78cad01f7a30cd65f41e361660ffc481da98d2f41fd53a8",
+      "models": 32,
+      "originals": 256,
+      "rows": 36,
+      "claims": [
+        {
+          "sz": 0,
+          "shard": 0,
+          "n": 32,
+          "reportSha256": "7f104269496f1b55a32704a6922bda42aef2933813533edb707b73725e56d46f"
+        },
+        {
+          "sz": 0,
+          "shard": 1,
+          "n": 32,
+          "reportSha256": "8f7a36a816926847a766f903e9c26f33242c88ae98892ceb5d8651f86fa0d7d7"
+        },
+        {
+          "sz": 1,
+          "shard": 0,
+          "n": 32,
+          "reportSha256": "e4fc4765e52d2f900791e7241b0b8eca36f638aaa19be188a72ef95c490a93c5"
+        },
+        {
+          "sz": 1,
+          "shard": 1,
+          "n": 32,
+          "reportSha256": "b0fc844256d1599358b79886b460b5f85b810d2282d45228b79967756978c412"
+        },
+        {
+          "sz": 2,
+          "shard": 0,
+          "n": 32,
+          "reportSha256": "2c08e1af35d15116c99b5223b51b3bcf96b7caa523a755ed7585fff47b3d427d"
+        },
+        {
+          "sz": 2,
+          "shard": 1,
+          "n": 32,
+          "reportSha256": "e835888268ef784d51cd53a601b1a2c1c60a2bdca69fcf8f03d808977677f03e"
+        },
+        {
+          "sz": 3,
+          "shard": 0,
+          "n": 32,
+          "reportSha256": "d04b37da63677bfcc3c6ba1ea0ec5a135337377ef293f8eea88088d506278471"
+        },
+        {
+          "sz": 3,
+          "shard": 1,
+          "n": 32,
+          "reportSha256": "55dde20980697cb2ed2eded259ebf04913a3e12fe3fd867f24591a8fdb06e173"
+        }
+      ],
+      "golds": [
+        {
+          "file": "gold-0.jpg",
+          "bytes": 42960,
+          "sha256": "5b5a58e3da15ede35d7d7da90cb495bab6293b67fa6897f77da97d4de9e3fb28"
+        },
+        {
+          "file": "gold-1.jpg",
+          "bytes": 40586,
+          "sha256": "f3ee1547709020c50dd5e3c1679ff674f3cc07f8e624adec7b7fe9dd78babab7"
+        },
+        {
+          "file": "gold-2.jpg",
+          "bytes": 46958,
+          "sha256": "665ac98207159b70c7642c8b5d2e7f727037fa1bc1762a7c266fc451b6b9a5f6"
+        },
+        {
+          "file": "gold-3.jpg",
+          "bytes": 61421,
+          "sha256": "696fcc65fd8724c8a1a539f96b61d4269b5621a9b92710c413cc71d00081a2b3"
+        }
+      ]
+    },
+    "limited": {
+      "models": [
+        "astro-orbital-mechanics",
+        "builder-composite-em-field",
+        "comp-relativity-quantum-tunneling",
+        "mech-projectile-coupling",
+        "modern-nuclear-recoil-decay",
+        "modern-photoelectric-compton",
+        "modern-rutherford-bohr",
+        "stse-em-devices-suite",
+        "stse-gravity-assist-rendezvous",
+        "stse-tokamak-magnetic-mirror"
+      ],
+      "rows": 40,
+      "theme": "chalkboard",
+      "mode": "initial workbench with no input or time progression, not granted presentation/controls/dynamics",
+      "reports": [
+        {
+          "zip": "1db71976866737b10b520c91666d678a688063df99a6e8ea07b3e39d9f1115b3",
+          "report": "1bd640bb3dbc97cfbc299d3719b950d7f86ac196b2ff299b0f797a38e5ed88b5",
+          "status": "PASS_SCREEN",
+          "rows": 10,
+          "png": 10,
+          "imagesBound": 10,
+          "html": [],
+          "id": 16300850230,
+          "name": "p03-terminal-only-passive-0",
+          "digest": "sha256:1db71976866737b10b520c91666d678a688063df99a6e8ea07b3e39d9f1115b3",
+          "size": 3561457
+        },
+        {
+          "zip": "7ac9427ad25d2e987e3bc9712d5ec2ea75514f003a904e4f41c4f4c24079a5d7",
+          "report": "fc44cf4758891497bb14f1ffdc5d9ef7f2efbc7d9ebfb821a260807324802bf5",
+          "status": "PASS_SCREEN",
+          "rows": 10,
+          "png": 10,
+          "imagesBound": 10,
+          "html": [],
+          "id": 16300477761,
+          "name": "p03-terminal-only-passive-1",
+          "digest": "sha256:7ac9427ad25d2e987e3bc9712d5ec2ea75514f003a904e4f41c4f4c24079a5d7",
+          "size": 6299113
+        },
+        {
+          "zip": "609e0091c9ccaee2e243c8689ca9d4559aae43ab71d26b331b5036bde7bc97ef",
+          "report": "d54273916e519e722843e5110b7c46ff57b8002998edd81d0fb127f7eb67217d",
+          "status": "PASS_SCREEN",
+          "rows": 10,
+          "png": 10,
+          "imagesBound": 10,
+          "html": [],
+          "id": 16298283739,
+          "name": "p03-terminal-only-passive-2",
+          "digest": "sha256:609e0091c9ccaee2e243c8689ca9d4559aae43ab71d26b331b5036bde7bc97ef",
+          "size": 9323345
+        },
+        {
+          "zip": "5ae0ea1cde5ec15bc4c769df4a4bfa73bd4a36b0480df05b10935c96ccdb45e3",
+          "report": "7877109549e929dd13955da697e03e27b27adbbd84a8fb1632f79a06b5af373c",
+          "status": "PASS_SCREEN",
+          "rows": 10,
+          "png": 10,
+          "imagesBound": 10,
+          "html": [],
+          "id": 16299207760,
+          "name": "p03-terminal-only-passive-3",
+          "digest": "sha256:5ae0ea1cde5ec15bc4c769df4a4bfa73bd4a36b0480df05b10935c96ccdb45e3",
+          "size": 16031269
+        }
+      ]
+    },
+    "full43by8": "NOT_RUN: 32×8 + 10×4 passive = 296 visible original cases, not 43×8 full; no S03 and no presentation-state substitution in restricted seminar examples."
+  },
+  "smallViewportStockLayout": {
+    "original191Stocks": 191,
+    "ordinaryBeforeE04Screens": 764,
+    "was": "32 ordinary/eligible model cohorts at reference width, 2 themes/2 modes; 65 other stock entries not converted to approved dynamic rows",
+    "latestAffectedE04": {
+      "zip": "51549d87477049c608f885d442a29a6a295db3068b65a0ce8a664e4c456d5ae2",
+      "report": "57931cb1626cc71d85987be18b3319812c1a5c87c2ad54e582793c52ac3995d8",
+      "status": "PASS_SCREEN",
+      "rows": 12,
+      "png": 24,
+      "imagesBound": 24,
+      "html": [],
+      "id": 16300093022,
+      "name": "p03-terminal-e04-layout",
+      "digest": "sha256:51549d87477049c608f885d442a29a6a295db3068b65a0ce8a664e4c456d5ae2",
+      "size": 4095459
+    },
+    "reconstruction": "Only runtime edit from 2b4b4 to 6207 was E04, then compiled root and Pages terminal identical. 24 actually re-tested E04 cases replace prior E04 four-state rows, not 24 additional stocks."
+  },
+  "B4": [
+    [
+      "b4-size-fixtures-r678/elastic-equal-mass.html",
+      2499900,
+      "f3901e62abbaabda4820b16fa9c1b7970cb266688c8dbceef7264cdd6ac8a057"
+    ],
+    [
+      "b4-size-fixtures-r678/inelastic-collision.html",
+      2499901,
+      "8562be5b544875dbd2cc6672c0519f54376aa5cd265427686e5fa48ebe7d48ca"
+    ]
+  ],
+  "publicTerminalArtifacts": [
+    {
+      "id": 16300850230,
+      "name": "p03-terminal-only-passive-0",
+      "digest": "sha256:1db71976866737b10b520c91666d678a688063df99a6e8ea07b3e39d9f1115b3",
+      "size": 3561457
+    },
+    {
+      "id": 16300477761,
+      "name": "p03-terminal-only-passive-1",
+      "digest": "sha256:7ac9427ad25d2e987e3bc9712d5ec2ea75514f003a904e4f41c4f4c24079a5d7",
+      "size": 6299113
+    },
+    {
+      "id": 16300202582,
+      "name": "p03-terminal-build-provenance",
+      "digest": "sha256:4b20fcdebf7cd02ad79ad7dd911ab6225764a230197527d61cc9023c1381b9a1",
+      "size": 91894
+    },
+    {
+      "id": 16300093022,
+      "name": "p03-terminal-e04-layout",
+      "digest": "sha256:51549d87477049c608f885d442a29a6a295db3068b65a0ce8a664e4c456d5ae2",
+      "size": 4095459
+    },
+    {
+      "id": 16300031592,
+      "name": "p03-terminal-b4-file",
+      "digest": "sha256:aa81bfa08447673cf2faabd75c3464648e633ec56425a8f748b350577d6cab9f",
+      "size": 3077671
+    },
+    {
+      "id": 16299352927,
+      "name": "p03-terminal-dist",
+      "digest": "sha256:65d4b0cbce215e9f88aad96c05489d27623dc5de6a938416668a6fe5d4b64a82",
+      "size": 20851625
+    },
+    {
+      "id": 16299207760,
+      "name": "p03-terminal-only-passive-3",
+      "digest": "sha256:5ae0ea1cde5ec15bc4c769df4a4bfa73bd4a36b0480df05b10935c96ccdb45e3",
+      "size": 16031269
+    },
+    {
+      "id": 16298592990,
+      "name": "p03-terminal-review-series",
+      "digest": "sha256:192fdd16fb7302f5d7a2ed4006b8317f3362cbfa3b50fc18db6f6a071c41aa2c",
+      "size": 4544543
+    },
+    {
+      "id": 16298283739,
+      "name": "p03-terminal-only-passive-2",
+      "digest": "sha256:609e0091c9ccaee2e243c8689ca9d4559aae43ab71d26b331b5036bde7bc97ef",
+      "size": 9323345
+    },
+    {
+      "id": 16298203622,
+      "name": "p03-terminal-static-and-50",
+      "digest": "sha256:ed370c7bff73b624284f3e99b7e6d41d5ab7cf52b602fa8c3c58cde60990ebb6",
+      "size": 20604
+    }
+  ],
+  "P02": {
+    "packageSource": "df6962b21e1261719255746902d36849606201c2",
+    "docs": "../final-astra-p02/PACKAGE_DELIVERY.json",
+    "domains": "22 models,106 stock,17/22 direct candidates after one new thermal promotion,93/106 previously paired,6 held and7 not-run; 0 new formal"
+  },
+  "P01": "awaiting final package machine ledger",
+  "realDevices": "NOT_RUN",
+  "realCredentials": "NOT_RUN",
+  "fullUnisolatedGlobalRelease": "HOLD"
+}

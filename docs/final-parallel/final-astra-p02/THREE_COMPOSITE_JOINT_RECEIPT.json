@@ -1,0 +1,443 @@
+{
+  "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "source": "78047cb840082627a8bb2fa13cbb9906a12a11d9",
+  "run": "48331287691",
+  "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+  "manifest": "39784e6c27d38a479dab227919f659053ca983e44826bd6781d24e6c59590cab",
+  "scope": "One named source-risk stock per composite model at 1733x864. Real paint/boxes, local controls and independent science; other stocks/sizes/themes remain their older separate evidence.",
+  "rows": [
+    {
+      "id": "B5",
+      "model": "builder-custom-ode-lab",
+      "stock": "harmonic-undamped",
+      "host": "web",
+      "status": "PASS",
+      "external": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "B5-web-stock.png",
+          "bytes": 461776,
+          "sha256": "59c60ff4781fe6a6a06de6b8000bebcf7764f364150333262c99e8dabe1d71de"
+        },
+        {
+          "file": "B5-web-drag.png",
+          "bytes": 461830,
+          "sha256": "8fd3449f89594da6ecf85ff03ee0049496f38f1331446e21119e1161d634797f"
+        },
+        {
+          "file": "B5-web-paused.png",
+          "bytes": 487952,
+          "sha256": "b1e7807d6da8a268522d89ef07868cd74d1b906c59be46cc50ad3f640cb0ab33"
+        }
+      ],
+      "paint": [
+        {
+          "label": "stock",
+          "size": [
+            1645,
+            770
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 8
+        },
+        {
+          "label": "drag",
+          "size": [
+            1645,
+            770
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 8
+        },
+        {
+          "label": "paused",
+          "size": [
+            1645,
+            770
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 7
+        }
+      ],
+      "edited": {
+        "x": 1.2,
+        "v": 0.4
+      },
+      "analytical": {
+        "t": 0.21666666666666692,
+        "x": 0.8530623956930866,
+        "v": -3.3994930187471817,
+        "expectedX": 0.853062395226126,
+        "expectedV": -3.399493020674853
+      }
+    },
+    {
+      "id": "B5",
+      "model": "builder-custom-ode-lab",
+      "stock": "harmonic-undamped",
+      "host": "file",
+      "status": "PASS",
+      "external": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "B5-file-stock.png",
+          "bytes": 114341,
+          "sha256": "1c1cacee9d593448015f837c86620da46846cfbeea9596707dd979727715d96d"
+        },
+        {
+          "file": "B5-file-drag.png",
+          "bytes": 113973,
+          "sha256": "1bb38d99db4e2bcfd8cc9ef40e7257167db5a850ccc5b1affa2d499ae7a906a5"
+        },
+        {
+          "file": "B5-file-paused.png",
+          "bytes": 134692,
+          "sha256": "b590d7402fd152370b58975f3807ec9cb49ae072f26adc3f4d4c51aefb14695b"
+        }
+      ],
+      "paint": [
+        {
+          "label": "stock",
+          "size": [
+            1393,
+            547
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 7
+        },
+        {
+          "label": "drag",
+          "size": [
+            1393,
+            547
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 7
+        },
+        {
+          "label": "paused",
+          "size": [
+            1393,
+            547
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 7
+        }
+      ],
+      "html": {
+        "bytes": 2185859,
+        "sha256": "b260ab487101af1c958b206d382f92b8cb6cb3347bb5f881a60131d0882db62e"
+      },
+      "edited": {
+        "x": 1.2,
+        "v": 0.4
+      },
+      "analytical": {
+        "t": 0.22916666666666696,
+        "x": 0.8095203306053061,
+        "v": -3.565785937070111,
+        "expectedX": 0.8095203300865473,
+        "expectedV": -3.5657859390077076
+      }
+    },
+    {
+      "id": "C02",
+      "model": "comp-chaos-normal-coriolis",
+      "stock": "chaos-double-pendulum",
+      "host": "web",
+      "status": "PASS",
+      "external": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "C02-web-stock.png",
+          "bytes": 458806,
+          "sha256": "8aceaab51cfc7d5811df0a49501ccb6b2a9b6cb2e490f2d37da03adb5ee09adf"
+        },
+        {
+          "file": "C02-web-mass.png",
+          "bytes": 456977,
+          "sha256": "90c1e2c4b0d698287ff02c8e9f6dbdc12e1dbdfae4821185cb4f1ec7220b611f"
+        },
+        {
+          "file": "C02-web-paused.png",
+          "bytes": 464848,
+          "sha256": "e3d5dcc4393f2137b842eec87eda3a1c6369a09e88cd1bc8aed29ce8827da2ec"
+        }
+      ],
+      "paint": [
+        {
+          "label": "stock",
+          "size": [
+            1645,
+            770
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 14
+        },
+        {
+          "label": "mass",
+          "size": [
+            1645,
+            770
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 14
+        },
+        {
+          "label": "paused",
+          "size": [
+            1645,
+            770
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 12
+        }
+      ],
+      "massAndLengths": [
+        1.5,
+        1,
+        1,
+        1
+      ],
+      "analytical": {
+        "t": 0.22916666666666696,
+        "bobLengths": [
+          1,
+          1
+        ],
+        "angles": [
+          2.165956138474403,
+          2.3633912680321516
+        ],
+        "rk4": [
+          2.1659561384745096,
+          2.363391268032019
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "model": "comp-chaos-normal-coriolis",
+      "stock": "chaos-double-pendulum",
+      "host": "file",
+      "status": "PASS",
+      "external": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "C02-file-stock.png",
+          "bytes": 142391,
+          "sha256": "eedd5ed91658a67f98c7699062abc480319e59c7153251679882f27b8204ed03"
+        },
+        {
+          "file": "C02-file-mass.png",
+          "bytes": 142356,
+          "sha256": "90efd31dc329ada8eb042c486fcc1f698a76d6c083ad94ff6f9d8d2056e4390a"
+        },
+        {
+          "file": "C02-file-paused.png",
+          "bytes": 161004,
+          "sha256": "2505954b65cad87dccd4059c888ace1edc29773b6af57f41ea1c3c60cb4e8b80"
+        }
+      ],
+      "paint": [
+        {
+          "label": "stock",
+          "size": [
+            1393,
+            547
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 12
+        },
+        {
+          "label": "mass",
+          "size": [
+            1393,
+            547
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 12
+        },
+        {
+          "label": "paused",
+          "size": [
+            1393,
+            547
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 12
+        }
+      ],
+      "html": {
+        "bytes": 2189564,
+        "sha256": "f7c7defbab29235b3326e6edfaf9e8ec09e67d0427a51d6a4ba8beec70448034"
+      },
+      "massAndLengths": [
+        1.5,
+        1,
+        1,
+        1
+      ],
+      "analytical": {
+        "t": 0.22916666666666696,
+        "bobLengths": [
+          1,
+          1
+        ],
+        "angles": [
+          2.165956138474403,
+          2.3633912680321516
+        ],
+        "rk4": [
+          2.1659561384745096,
+          2.363391268032019
+        ]
+      }
+    },
+    {
+      "id": "X01",
+      "model": "exp-mechanics-error-lab",
+      "stock": "af-over-compensated-a-intercept",
+      "host": "web",
+      "status": "PASS",
+      "external": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "X01-web-stock.png",
+          "bytes": 498181,
+          "sha256": "91efab0226c7e4c1e8d9896b7b897e7c0b9f8c3aefa54eec0c38792268f0ee8f"
+        },
+        {
+          "file": "X01-web-ruler.png",
+          "bytes": 497872,
+          "sha256": "74a4f74278bd130a799850274c50bcd287f0b6f49c1d428e4a145e6ce895e120"
+        }
+      ],
+      "paint": [
+        {
+          "label": "stock",
+          "size": [
+            1645,
+            770
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 32
+        },
+        {
+          "label": "ruler",
+          "size": [
+            1645,
+            770
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 32
+        }
+      ],
+      "calibration": {
+        "rulerChangeCm": 4,
+        "dots": 7,
+        "positiveForceObservations": 6,
+        "olsIntercept": 0.6086124206551383,
+        "independentOLS": 0.6086124206551383,
+        "theoreticalZeroForce": 0.558613442692428
+      }
+    },
+    {
+      "id": "X01",
+      "model": "exp-mechanics-error-lab",
+      "stock": "af-over-compensated-a-intercept",
+      "host": "file",
+      "status": "PASS",
+      "external": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "X01-file-stock.png",
+          "bytes": 154904,
+          "sha256": "0ead18534867a44d57b2ae380117a147354e3ab08b126839bcbda3f2be744eb2"
+        },
+        {
+          "file": "X01-file-ruler.png",
+          "bytes": 155483,
+          "sha256": "cab3a41211b410f157456a86fa3b6a328166a6462f2981693fd5efbbe8e92dfe"
+        }
+      ],
+      "paint": [
+        {
+          "label": "stock",
+          "size": [
+            1393,
+            547
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 31
+        },
+        {
+          "label": "ruler",
+          "size": [
+            1393,
+            547
+          ],
+          "edge": [],
+          "pairs": [],
+          "labels": 31
+        }
+      ],
+      "html": {
+        "bytes": 2191766,
+        "sha256": "f63f77eb2f290288a08f77aabc70d0cdf9f51c79b60202ca00a04f6e4f4609d5"
+      },
+      "calibration": {
+        "rulerChangeCm": 4,
+        "dots": 7,
+        "positiveForceObservations": 6,
+        "olsIntercept": 0.6086124206551383,
+        "independentOLS": 0.6086124206551383,
+        "theoreticalZeroForce": 0.558613442692428
+      }
+    }
+  ],
+  "status": "PASS_ALL_THREE_COMPOSITE_MODEL_WITNESSES",
+  "browser": "158.0.8127.107",
+  "job": 148400181853,
+  "artifact": {
+    "id": 16300145549,
+    "digest": "sha256:f931602af398621350a982f97850e4dc88849f5410fb9481c9c17e3e7a372ea4",
+    "bytes": 8580786
+  },
+  "labelBoxesAcross16ObservedStates": 246,
+  "visualReview": "Original-derived contacts examined for Web harmonic/pendulum and disconnected ruler. At each measured state the published font roles produced 7–32 identifiable labels. Zero pairwise >1px ink overlaps and no model glyphs crossed the canvas edge. True captures are in the artifact; this is one authored course stock per plugin at 1733×864 and not gold across all themes/sizes.",
+  "sourceReuseThrough": {
+    "from": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "to": "6207afcd80128fd931c0e632028f26c111a1056b",
+    "status": "ahead",
+    "commits": 5,
+    "changed": [
+      "packages/sim-sdk/src/controlHandles-nearest-anchor.test.ts",
+      "simulations/em-induction-double-rod/direct-manipulation.test.ts",
+      "simulations/em-induction-double-rod/plugin.ts",
+      "simulations/mech-spring-separation/native-return.test.ts"
+    ]
+  },
+  "note": "Public 2b4b4 joint web dist independently checked against whole manifest, fresh disconnected classroom files, no offline request, no cosmetic-only substitution."
+}
