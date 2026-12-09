@@ -119,7 +119,8 @@ async function capture(page, host, sizeKey) {
 async function openHost(browser, site, host) {
   const offline = host === 'offline';
   const context = await browser.newContext({
-    viewport: { width: sizes[0].width, height: sizes[0].height },
+    // Select the exact stock in a regular viewport before applying live portrait dimensions.
+    viewport: { width: 1280, height: 720 },
     locale: 'zh-CN',
     offline,
     serviceWorkers: 'block',
