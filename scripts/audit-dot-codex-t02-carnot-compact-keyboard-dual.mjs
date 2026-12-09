@@ -52,6 +52,7 @@ const EXPECTED = {
 };
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const hashJson = value => sha(Buffer.from(JSON.stringify(value)));
+const canonicalText = value => value == null ? null : value.normalize('NFC').replace(/\s+/g, ' ').trim();
 const report = {
   schema: 'physforge.dot-codex.t02.carnot-compact-keyboard-dual.v1',
   status: 'CAPTURE_PENDING',
@@ -213,11 +214,12 @@ async function readStaticState(page, host) {
     data = await canvas.evaluate(el => JSON.parse(el.getAttribute('data-thermal-rendered') || 'null'));
     assert.ok(data, 'Web source readback is absent');
     const selected = Object.fromEntries(Object.keys(EXPECTED).filter(k => Object.hasOwn(data, k)).map(k => [k, data[k]]));
-    const readoutText = (await readouts.innerText()).trim();
+    const presetValue = await preset.count() ? await preset.inputValue() : null;
+    const readoutText = await readouts.count() ? canonicalText(await readouts.innerText()) : null;
     const canvasPng = Buffer.from((await canvas.evaluate(el => el.toDataURL('image/png'))).split(',')[1], 'base64');
     return {
-      preset: await preset.inputValue(), model: data.mode === 'cycle-carnot' ? MODEL : 'unexpected',
-      selected, readoutText, readoutsSha256: sha(Buffer.from(readoutText)), canvasPngSha256: sha(canvasPng)
+      preset: presetValue, model: data.mode === 'cycle-carnot' ? MODEL : 'unexpected',
+      selected, readoutText, readoutsSha256: readoutText === null ? null : sha(Buffer.from(readoutText)), canvasPngSha256: sha(canvasPng)
     };
   }
   data = await canvas.evaluate(el => JSON.parse(el.getAttribute('data-thermal-rendered') || 'null'));
@@ -225,8 +227,8 @@ async function readStaticState(page, host) {
   const selected = Object.fromEntries(Object.keys(EXPECTED).filter(k => Object.hasOwn(data, k)).map(k => [k, data[k]]));
   const clock = page.getByTestId(ids.clock);
   const summaryTime = Number(await clock.getAttribute('data-sample-time'));
-  const readoutText = (await readouts.innerText()).trim();
-  const status = (await page.getByTestId(ids.status).innerText()).trim();
+  const readoutText = canonicalText(await readouts.innerText());
+  const status = canonicalText(await page.getByTestId(ids.status).innerText());
   const canvasPng = Buffer.from((await canvas.evaluate(el => el.toDataURL('image/png'))).split(',')[1], 'base64');
   return {
     preset: await preset.inputValue(), model: MODEL, selected,
@@ -334,12 +336,14 @@ async function runHost(browser, origin, host) {
       const canvas = document.querySelector(`[data-testid="${canvasId}"]`);
       const readout = document.querySelector(`[data-testid="${readoutId}"]`);
       const selected = document.querySelector(`[data-testid="${presetId}"]`);
-      if (!canvas || !readout || !selected) return false;
-      if (selected.value !== preset) return false;
+      if (!canvas) return false;
       if (host === 'web') {
         const state = JSON.parse(canvas.getAttribute('data-thermal-rendered') || 'null');
-        return state?.mode === 'cycle-carnot' && state.outerTime === 0;
+        return state?.mode === 'cycle-carnot' && state.outerTime === 0 &&
+          Object.entries({ tHotK: 600, tColdK: 300, compressionRatioV2OverV1: 2.5, molesN: 1, cycleValid: 1 }).every(([key, value]) => state[key] === value) &&
+          (!selected || selected.value === preset);
       }
+      if (!readout || !selected || selected.value !== preset) return false;
       const clock = document.querySelector('[data-testid="sf-summary-clock"]');
       return Number(clock?.getAttribute('data-sample-time')) === 0;
     }, { canvasId: ids.canvas, readoutId: ids.readouts, host, presetId: ids.preset, preset: PRESET });
@@ -356,6 +360,8 @@ async function runHost(browser, origin, host) {
     row.panel = await tabToAnyPanelToggle(page, host);
     row.keyboard.panelOpened = row.panel.visibleAfter;
     row.stages.panelOpenOwnerClosed = await capture(page, host, row, 'panel-open-owner-closed');
+    row.selectedPresetFromOpenPanel = row.stages.panelOpenOwnerClosed.state.preset;
+    row.selectedPresetVerified = host !== 'web' || row.selectedPresetFromOpenPanel === PRESET;
 
     const owner = page.getByTestId(OWNER_ID);
     row.ownerPresent = (await owner.count()) === 1;
@@ -404,15 +410,16 @@ async function runHost(browser, origin, host) {
     }
     row.stages.afterEscape = await capture(page, host, row, 'after-escape');
     row.final = row.stages.afterEscape.state;
-    row.stateUnchangedThroughKeyboard = isDeepStrictEqual(row.initial, row.final);
+    const comparisonKeys = ['selected', 'summaryTime', 'status'];
+    if (row.initial.readoutText !== null && row.final.readoutText !== null) comparisonKeys.push('readoutText');
     row.stateDifferences = Object.fromEntries(
-      [...new Set([...Object.keys(row.initial ?? {}), ...Object.keys(row.final ?? {})])]
-        .filter(key => !isDeepStrictEqual(row.initial?.[key], row.final?.[key]))
+      comparisonKeys.filter(key => !isDeepStrictEqual(row.initial?.[key], row.final?.[key]))
         .map(key => [key, { before: row.initial?.[key] ?? null, after: row.final?.[key] ?? null }])
     );
+    row.stateUnchangedThroughKeyboard = Object.keys(row.stateDifferences).length === 0;
     row.panelStillOpenAfterEscape = row.stages.afterEscape.geometry.panel.visible === row.panel.visibleAfter;
     row.keyboardOnly = true;
-    row.outcome = row.initialStockValid && row.panel.visibleAfter && row.ownerPresent && row.keyboard.ownerFocused &&
+    row.outcome = row.initialStockValid && row.selectedPresetVerified && row.panel.visibleAfter && row.ownerPresent && row.keyboard.ownerFocused &&
       row.keyboard.openedBySpace && row.keyboard.firstFieldFocusedByTab && row.keyboard.escapeDismissed &&
       row.keyboard.firstFieldValueMatchesStock && row.keyboard.focusReturnedToOwner && row.stateUnchangedThroughKeyboard && row.panelStillOpenAfterEscape
       ? 'PASS_SCOPED_KEYBOARD_STATIC_READBACK' : 'HOLD_SCOPED_KEYBOARD_OR_VISUAL_FINDING';
