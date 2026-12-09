@@ -16,15 +16,15 @@ jobs:
     env:
       VITE_BASE_PATH: /PhysForge/
       P01_BASE: 2b4b4e84a3acd0f634a346044ad21d8d49c5c997
-      P01_VERIFIED_BUILD_SHA: 150e925d19d2ecf7c0fa8554277f36d8cfb3eeb0
-      P01_CANDIDATE: 150e925d19d2ecf7c0fa8554277f36d8cfb3eeb0
-      P01_E04_PLUGIN: 96dad521ba344e3149149a640ac208ae67c9310e
+      P01_VERIFIED_BUILD_SHA: 7532f8711a64762ef3456824825c967c2653328f
+      P01_CANDIDATE: 7532f8711a64762ef3456824825c967c2653328f
+      P01_E04_PLUGIN: 71f2dc0df2ccce542ae964acc43a58d354900c7c
       DOT_N01_OUTPUT_DIR: artifacts/p01-e04
       DOT_N01_FILE_PREFLIGHT_PATH: artifacts/p01-e04/file-preflight.json
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 150e925d19d2ecf7c0fa8554277f36d8cfb3eeb0
+          ref: 7532f8711a64762ef3456824825c967c2653328f
           persist-credentials: false
           fetch-depth: 1
           sparse-checkout-cone-mode: false
