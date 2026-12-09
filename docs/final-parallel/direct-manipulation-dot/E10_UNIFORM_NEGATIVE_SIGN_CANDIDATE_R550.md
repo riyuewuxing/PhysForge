@@ -13,8 +13,8 @@ It does not duplicate the accepted single-loop reversal case from R506 or the ro
 
 - Canonical starting point: `1943681dbb32c5f23c3408ec5fe677b7db8ca896` (R550).
 - Isolated branch: `cloud/v4-direct-dot-e10-negative-sign-r550`.
-- Candidate commit: `b84da2c601e958166679c9c60a9d946894a346ec`.
-- New script blob: `8aa9c46c8e0fd9bb39e44a2d408adfeff2acb7c3`, `scripts/audit-dot-direct-e10-uniform-negative-signs-r550.mjs`.
+- Script introduction commit: `b84da2c601e958166679c9c60a9d946894a346ec`; follow-up accuracy correction commit: `687552a5fcea865bec947e094cfea943c6bdb028`.
+- Current audit script blob: `4d2df3232948150ef188c779c932d79600bc4983`, `scripts/audit-dot-direct-e10-uniform-negative-signs-r550.mjs`.
 - Exact GitHub readback matched the source text; `node --input-type=module --check` on the fetched GitHub blob passed (exit 0).
 - The branch-base product/source pins are encoded inside the script and checked before any runtime audit. Script commit adds only that audit file.
 - R551 later changed standalone `SingleFileApp.tsx` for E06 only (new blob `17ba8478d8d4fa1bd1b91c08e1475a0bc3332cbf`); this candidate intentionally remains pinned to R550. If integrated after R551, update/review the pin only after confirming that exact host change remains E06-only.
