@@ -123,3 +123,5 @@ jobs:
           retention-days: 14
 
 # Rerun finite source-field assertions.
+
+# Rerun with compact drawers explicitly closed.
