@@ -108,11 +108,6 @@ async function main(){
     browser=await launchBrowser();
     report.browserVersion=browser.version();
     context=await browser.newContext({viewport:{width:WIDTH,height:HEIGHT},deviceScaleFactor:DPR,hasTouch:true,locale:'zh-CN',serviceWorkers:'block'});
-    const cdp=await context.newCDPSession(await context.newPage());
-    const page=cdp._target?null:null;
-    // Obtain the Playwright page explicitly (the CDP session is attached below).
-    await context.close();
-    context=await browser.newContext({viewport:{width:WIDTH,height:HEIGHT},deviceScaleFactor:DPR,hasTouch:true,locale:'zh-CN',serviceWorkers:'block'});
     const realPage=await context.newPage();
     const touchCdp=await context.newCDPSession(realPage);
     await touchCdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
