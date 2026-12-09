@@ -577,8 +577,12 @@ export const SingleFileApp: React.FC = () => {
     }
     if(transformerSlice&&drawState!==null&&!(pm.mode==='multi-tap-transformer'&&rollingManualView.current)){
       const model=targetPlugin as unknown as TransformerSlicePlugin,v=viewportRef.current;
-      const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
-      if(!model.transformerBoundsFit(v,safe)){const next=model.fitTransformerViewport(v,safe);if(next)viewportRef.current=next;}
+      // Compact, automatic multi-tap needs an upper blank owner lane
+      // and must fit the portrait science diagram, not faux landscape bounds.
+      const compactMulti=pm.mode==='multi-tap-transformer'&&v.width<=500&&v.height>=440&&v.height>=.8*v.width;
+      const safe={left:26,right:v.width-26,top:compactMulti?180:28,bottom:v.height-28};
+      const portraitParams=compactMulti?pm as import('../../../simulations/em-transformer-grid/engine.js').TransformerGridParams:undefined;
+      if(!model.transformerBoundsFit(v,safe,portraitParams)){const next=model.fitTransformerViewport(v,safe,portraitParams);if(next)viewportRef.current=next;}
     }
     const vp = viewportRef.current;
     if (directScalarRoot.current) {
@@ -743,7 +747,7 @@ export const SingleFileApp: React.FC = () => {
       if(transformerSlice&&frame){
         const model=targetPlugin as unknown as TransformerSlicePlugin;
         canvas.dataset.transformerRendered=JSON.stringify({t:frame.t,mode:pm.mode,sourceU0:pm.sourceU0,primaryR0:pm.primaryR0,n1Ratio:pm.n1Ratio,n2Ratio:pm.n2Ratio,n3Ratio:pm.n3Ratio,loadR2:pm.loadR2,loadR3:pm.loadR3,baselineParallelUsers:pm.baselineParallelUsers,parallelUsersCount:pm.parallelUsersCount,branch3Closed:pm.branch3Closed,genPowerKw:pm.genPowerKw,stepUpRatioK1:pm.stepUpRatioK1,lineResistanceR:pm.lineResistanceR,...frame.observables});
-        canvas.dataset.transformerView=JSON.stringify({bounds:model.transformerDiagramBounds(),width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+        canvas.dataset.transformerView=JSON.stringify({bounds:model.transformerDiagramBounds(vp,pm.mode==='multi-tap-transformer'&&vp.width<=500&&vp.height>=440&&vp.height>=.8*vp.width?pm as import('../../../simulations/em-transformer-grid/engine.js').TransformerGridParams:undefined),width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
       }
       if(acSlice&&frame){
         const model=targetPlugin as unknown as AcSlicePlugin,st=drawState as AcScopeState;
