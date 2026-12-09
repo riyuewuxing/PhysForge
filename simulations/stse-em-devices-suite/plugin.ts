@@ -724,7 +724,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       // subtitle before wrapping. This removes only duplicate "开路", not data.
       const compactTitle=params.device==='em-flowmeter'?'电磁流量计':summaryMap[params.device];
       const compactSubtitle=params.device==='em-flowmeter'
-        ? `开路测量 · 均匀流速理想模型 · ${subtitle.replace(/^开路\\s+/,'')}`
+        ? `开路测量 · 均匀流速理想模型 · ${subtitle.replace(/^开路\s+/,'')}`
         : subtitle;
       const titleFont=ctx.font,ink=ctx.fillStyle,titles=wrap(compactTitle);
       ctx.font=subFont;
