@@ -2,7 +2,7 @@ name: O01 current compact dual-host zero-contact regression
 on:
   push:
     branches: ['cloud/v4-direct-dot-internal-o01-next']
-    paths: ['.github/workflows/v4-dot-o01-compact-current-next.yml']
+    paths: ['.github/workflows/v4-dot-o01-compact-current-next.yml', 'scripts/audit-dot-o01-compact-current-next.mjs']
 permissions:
   contents: read
   actions: read
