@@ -1,0 +1,1644 @@
+{
+  "stage": "C isolated, second durable receipt; later candidate wide edits are not presented as verified here",
+  "baseline": "c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf",
+  "countsBeforeAndAfter": {
+    "whole": [
+      31,
+      42
+    ],
+    "paired": [
+      225,
+      256
+    ],
+    "scope": [
+      61,
+      66
+    ],
+    "newWhole": 0,
+    "newPaired": 0
+  },
+  "m01": {
+    "latestProduct": "cb52ac36bca37739438a8da576ef6fb2fd825fab",
+    "qa": "8c3c284888d8a3a2305f4e0abae3fecf24fcf4fb",
+    "run": 48309776074,
+    "job": 148323543567,
+    "archive": 16288855116,
+    "archiveDigest": "77c7eccf7dde2345371721c8e9f67a87f6512cb9f5ea3403dabad8554c9ff342",
+    "physics": "xA=t²; xB=16+8t; first encounter t=4+4√2 and x=t²≈93.254834 m; actual rendered marker controlled on both origins.",
+    "negative": "48307852544 caught 4.163558 CSS px of initial file overlap. 48309009536 had 8px gap to axis endpoint but visual 100/x unit looked conflated. Latest requires at least 6 measured pixels to every actual numeric tick; real 9.270996px on both compact origins.",
+    "rows": [
+      {
+        "host": "web",
+        "viewportWidth": 390,
+        "status": "PASS_SCOPED",
+        "nativeOwnerMinCss": [
+          56.338846153846134,
+          56.338846153846134
+        ],
+        "axisEndToTitleCss": 16.909452720506692,
+        "paintedNumericTicksToTitleCss": 9.27099609375,
+        "actualEncounterArcs": 20,
+        "initial": {
+          "t": 0,
+          "xA": 0,
+          "xB": 16,
+          "vA": 0,
+          "vB": 8,
+          "aA": 2,
+          "aB": 0,
+          "deltaX": 16,
+          "deltaV": -8,
+          "gap": 16,
+          "minGap": 16,
+          "meetCount": 0,
+          "coVelocityCount": 0,
+          "aStopped": 0,
+          "bStopped": 0,
+          "inferredForceAN": 2000,
+          "inferredForceBN": 0
+        },
+        "originals": [
+          {
+            "file": "initial.png",
+            "sha256": "2ca45f589967507c9b7c9d9aae35351253b53f1f5f89b7bbbd10b4c98e70fad5"
+          },
+          {
+            "file": "before-meet.png",
+            "sha256": "cb647739498be4adc3a6dd40389180741d0e241a9a6da33ef20c69fc015d952c"
+          },
+          {
+            "file": "after-meet.png",
+            "sha256": "2b493b9d2af6a6c30752d1d434bddf072b03bad704ebd3533dcd2c1adbe42d3f"
+          }
+        ]
+      },
+      {
+        "host": "offline",
+        "viewportWidth": 390,
+        "status": "PASS_SCOPED",
+        "nativeOwnerMinCss": [
+          3.836442307692323,
+          35.569805438701934
+        ],
+        "axisEndToTitleCss": 15.335488223465234,
+        "paintedNumericTicksToTitleCss": 9.27099609375,
+        "actualEncounterArcs": 20,
+        "initial": {
+          "t": 0,
+          "xA": 0,
+          "xB": 16,
+          "vA": 0,
+          "vB": 8,
+          "aA": 2,
+          "aB": 0,
+          "deltaX": 16,
+          "deltaV": -8,
+          "gap": 16,
+          "minGap": 16,
+          "meetCount": 0,
+          "coVelocityCount": 0,
+          "aStopped": 0,
+          "bStopped": 0,
+          "inferredForceAN": 2000,
+          "inferredForceBN": 0
+        },
+        "originals": [
+          {
+            "file": "initial.png",
+            "sha256": "19e0cb472058214fbc64f347288888716e263190883c5fda9ea1a459932efe3c"
+          },
+          {
+            "file": "before-meet.png",
+            "sha256": "f42592d4acdd3ff12e6010f45d4a1033aa5c35329a421457e88aadfeffb85771"
+          },
+          {
+            "file": "after-meet.png",
+            "sha256": "932dc08da0f16462ae71d11b106db44df7a689010706b6c3dfd2d07f4977d7de"
+          }
+        ]
+      },
+      {
+        "host": "web",
+        "viewportWidth": 1280,
+        "status": "PASS_SCOPED",
+        "nativeOwnerMinCss": [
+          6.629131610576906,
+          18.93660096153843
+        ],
+        "axisEndToTitleCss": null,
+        "paintedNumericTicksToTitleCss": null,
+        "actualEncounterArcs": 20,
+        "initial": {
+          "t": 0,
+          "xA": 0,
+          "xB": 16,
+          "vA": 0,
+          "vB": 8,
+          "aA": 2,
+          "aB": 0,
+          "deltaX": 16,
+          "deltaV": -8,
+          "gap": 16,
+          "minGap": 16,
+          "meetCount": 0,
+          "coVelocityCount": 0,
+          "aStopped": 0,
+          "bStopped": 0,
+          "inferredForceAN": 2000,
+          "inferredForceBN": 0
+        },
+        "originals": [
+          {
+            "file": "initial.png",
+            "sha256": "206f447c84a14f3e8169e4045b910835eabec500309b852a01e340ba0ba224d0"
+          },
+          {
+            "file": "before-meet.png",
+            "sha256": "138a932c6864b485639a2282498c7edd22e1ea94178a7a927fbf4d9e3e7f28f3"
+          },
+          {
+            "file": "after-meet.png",
+            "sha256": "973c0dac18b44c6d7b9933cfd3456cc7981b01aa208055211ff681f70a726215"
+          }
+        ]
+      },
+      {
+        "host": "offline",
+        "viewportWidth": 1280,
+        "status": "PASS_SCOPED",
+        "nativeOwnerMinCss": [
+          6.6435546875,
+          16.456000000000017
+        ],
+        "axisEndToTitleCss": null,
+        "paintedNumericTicksToTitleCss": null,
+        "actualEncounterArcs": 20,
+        "initial": {
+          "t": 0,
+          "xA": 0,
+          "xB": 16,
+          "vA": 0,
+          "vB": 8,
+          "aA": 2,
+          "aB": 0,
+          "deltaX": 16,
+          "deltaV": -8,
+          "gap": 16,
+          "minGap": 16,
+          "meetCount": 0,
+          "coVelocityCount": 0,
+          "aStopped": 0,
+          "bStopped": 0,
+          "inferredForceAN": 2000,
+          "inferredForceBN": 0
+        },
+        "originals": [
+          {
+            "file": "initial.png",
+            "sha256": "3962b11989627d5c28303254318451f0d5d6af4191c21dd27e994d790ffd818a"
+          },
+          {
+            "file": "before-meet.png",
+            "sha256": "dc69b2e5d94b36ee45d2514178e80e9d3f19290ce9b827ecb2d04d493ffbd6be"
+          },
+          {
+            "file": "after-meet.png",
+            "sha256": "6e50bf40c1dd95389529f3dc51c9deb4277bea4684fb273c15caace18f21cfac"
+          }
+        ]
+      }
+    ]
+  },
+  "c02": {
+    "qa": "0bd487d5735703ea26779a0190a66bac4abe6880",
+    "run": 48308335057,
+    "job": 148318526820,
+    "archive": 16287631561,
+    "archiveDigest": "e1df2206ec5d4d0aec68493316dbed3933608ed03fe0dac4bf9083f1fafa34f4",
+    "scope": "Stock coupled ideal classroom oscillators only. Default E=11.2 J; actual symmetric and antisymmetric excitation submitted via native editor, unfocused modal energy stays zero.",
+    "rows": [
+      {
+        "id": "C02",
+        "host": "web",
+        "viewport": [
+          390,
+          640
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "E": 11.200000000000003
+        },
+        "underlyingHighInkInEditor": 1729,
+        "obscuredScientificLabels": [
+          "1 s",
+          "x₁ 实线=0.8 m · x₂ 虚线=0 m",
+          "K=0 J · U墙=8 J · U耦合=3.2 J",
+          "E同相=4 J · E反相=7.2 J · E总=11.2 J",
+          "ω₁=5 rad/s；ω₂=6.708 rad/s"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-m1Kg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKw",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKc",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-normalExcite",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 19
+          }
+        ],
+        "originals": [
+          [
+            "web-390x640-closed.png",
+            "00c53b64fc7ca8e96f4751d9273cbf1fa17a8a2040a02c55f0d4f596010bbc35"
+          ],
+          [
+            "web-390x640-open.png",
+            "3bf3f1fed76dd784dcf77360d97703efeba6bf5947891b3af0811ce424420f00"
+          ]
+        ]
+      },
+      {
+        "id": "C02",
+        "host": "file",
+        "viewport": [
+          390,
+          640
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "E": 11.200000000000003
+        },
+        "underlyingHighInkInEditor": 2198,
+        "obscuredScientificLabels": [
+          "等质量双振子 · 同一位移比例 · 真实时间波形",
+          "m₁",
+          "m₂",
+          "k_c",
+          "k_w",
+          "1 s",
+          "x₁ 实线=0.8 m · x₂ 虚线=0 m",
+          "K=0 J · U墙=8 J · U耦合=3.2 J",
+          "E同相=4 J · E反相=7.2 J · E总=11.2 J",
+          "ω₁=5 rad/s；ω₂=6.708 rad/s"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-m1Kg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKw",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKc",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-normalExcite",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 19
+          }
+        ],
+        "originals": [
+          [
+            "file-390x640-closed.png",
+            "48efd68202d6a17f97b6bb13b718ba01fd576b9480222b5b4f4134c764b48ef1"
+          ],
+          [
+            "file-390x640-open.png",
+            "7d42ad371746c86011ddc95ec218e710b9b5f19b5e484e3c1836c935e9b80258"
+          ]
+        ]
+      },
+      {
+        "id": "C02",
+        "host": "web",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "PASS_SCOPED_CLEAR",
+        "science": {
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "E": 11.200000000000003
+        },
+        "underlyingHighInkInEditor": 0,
+        "obscuredScientificLabels": [],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-m1Kg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKw",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 55
+          },
+          {
+            "name": "direct-scalar-value-springKc",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 105
+          },
+          {
+            "name": "direct-scalar-value-normalExcite",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 140
+          }
+        ],
+        "afterNativeEdit": [
+          {
+            "mode": "symmetric",
+            "x1": 0.6,
+            "x2": 0.6,
+            "w1": 5,
+            "w2": 6.708203932499369,
+            "Es": 9,
+            "Ea": 0
+          },
+          {
+            "mode": "antisymmetric",
+            "x1": 0.6,
+            "x2": -0.6,
+            "w1": 5,
+            "w2": 6.708203932499369,
+            "Es": 0,
+            "Ea": 16.2
+          }
+        ],
+        "originals": [
+          [
+            "web-390x844-closed.png",
+            "f52fc10593ee3bf1471cf07e6f525923b61147dc746fa86ef9a17fca24e6f91d"
+          ],
+          [
+            "web-390x844-open.png",
+            "fc8646d81df6363b4ec786ecd70fe51673fe02ff03896f71f3bc4cda3e7854e2"
+          ],
+          [
+            "web-390x844-symmetric.png",
+            "0014116f6d8c59fad1e80c311bf9a6724cb1c2272e08a8e86417ff804103778a"
+          ],
+          [
+            "web-390x844-antisymmetric.png",
+            "4738602e507e6c7b7c48c8593deca4a30de94943c0a07c871e2c8be3fed8c86d"
+          ]
+        ]
+      },
+      {
+        "id": "C02",
+        "host": "file",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "E": 11.200000000000003
+        },
+        "underlyingHighInkInEditor": 1514,
+        "obscuredScientificLabels": [
+          "1 s",
+          "x₁ 实线=0.8 m · x₂ 虚线=0 m",
+          "K=0 J · U墙=8 J · U耦合=3.2 J",
+          "E同相=4 J · E反相=7.2 J · E总=11.2 J",
+          "ω₁=5 rad/s；ω₂=6.708 rad/s"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-m1Kg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKw",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKc",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-normalExcite",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 19
+          }
+        ],
+        "originals": [
+          [
+            "file-390x844-closed.png",
+            "c23f400e04a8571bd6a525e11fe8ab81d7434f31182187ca540ab11ed21d0c91"
+          ],
+          [
+            "file-390x844-open.png",
+            "eb6bcecbab76defb2cdf4832b626d1d8a279ff0fcd07e36d7cafd2fa42e1f504"
+          ]
+        ]
+      },
+      {
+        "id": "C02",
+        "host": "web",
+        "viewport": [
+          1280,
+          720
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "E": 11.200000000000003
+        },
+        "underlyingHighInkInEditor": 925,
+        "obscuredScientificLabels": [
+          "m₂",
+          "1 s",
+          "x₁ 实线=0.8 m · x₂ 虚线=0 m",
+          "K=0 J · U墙=8 J · U耦合=3.2 J"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-m1Kg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKw",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKc",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-normalExcite",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 19
+          }
+        ],
+        "originals": [
+          [
+            "web-1280x720-closed.png",
+            "c778d456f7e73a5442960440a95e6b3a7f21bcb6de2bba6b0478b857d2e0d7b2"
+          ],
+          [
+            "web-1280x720-open.png",
+            "bc4683fa88803d3ff17218b33101acb467a6a6332f4b2d4933cd9a7499d1cf23"
+          ]
+        ]
+      },
+      {
+        "id": "C02",
+        "host": "file",
+        "viewport": [
+          1280,
+          720
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "E": 11.200000000000003
+        },
+        "underlyingHighInkInEditor": 826,
+        "obscuredScientificLabels": [
+          "m₂",
+          "1 s",
+          "x₁ 实线=0.8 m · x₂ 虚线=0 m",
+          "K=0 J · U墙=8 J · U耦合=3.2 J",
+          "E同相=4 J · E反相=7.2 J · E总=11.2 J"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-m1Kg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKw",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-springKc",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-normalExcite",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 19
+          }
+        ],
+        "originals": [
+          [
+            "file-1280x720-closed.png",
+            "cc926fd98ab823253e7221c20474632f488297496fa98852457556ce74f7f672"
+          ],
+          [
+            "file-1280x720-open.png",
+            "8098b096baa0cac0872720f4e3f02252a7edab7a675d968b829a707f57e6c013"
+          ]
+        ]
+      }
+    ]
+  },
+  "mixedPortrait": {
+    "qa": "7ef2cfb3bb05bfe8d8228f6e26a244bebe9ae87e",
+    "run": 48307852544,
+    "job": 148316849975,
+    "archive": 16286806618,
+    "archiveDigest": "9b278ad73f7d7c9e99da7e286fc7e4df16837287e3334973e1a260fe9d92f63a",
+    "runConclusion": "failure; M01 initial file failed there. Only explicitly measured C01 label and the M03/M07/T01 Web scopes are positives.",
+    "rows": [
+      {
+        "id": "M07",
+        "host": "web",
+        "viewport": [
+          390,
+          640
+        ],
+        "status": "PASS_SCOPED_CLEAR",
+        "science": {
+          "angle": 59.72736328581813,
+          "R": 1.2954546062263903,
+          "T": 19.44
+        },
+        "underlyingHighInkInEditor": 0,
+        "obscuredScientificLabels": [],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-omega",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-massA",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 50
+          }
+        ],
+        "originals": [
+          [
+            "web-390x640-closed.png",
+            "83d51db4e41a6e92fd2d125896cdaa0ca35e1b8f2466add90f1ff2755d9bb48d"
+          ],
+          [
+            "web-390x640-open.png",
+            "a97baae8119d69c0e5beb465477979924b6bcf5b8802637ec1fa29ddaecfe593"
+          ]
+        ]
+      },
+      {
+        "id": "M07",
+        "host": "file",
+        "viewport": [
+          390,
+          640
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "angle": 59.72736328581813,
+          "R": 1.2954546062263903,
+          "T": 19.44
+        },
+        "underlyingHighInkInEditor": 1466,
+        "obscuredScientificLabels": [
+          "r=L sinθ",
+          "v",
+          "mg",
+          "T (投影)"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-omega",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-massA",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "file-390x640-closed.png",
+            "87cb5931d3b5499eb6cf8d0e3e50df0256759bcdfb867a476d33d069170c7462"
+          ],
+          [
+            "file-390x640-open.png",
+            "ed2adeea50778e64df1b4bb7d381b7bbadbac6814ef3d4c65e3f05742ab23b0f"
+          ]
+        ]
+      },
+      {
+        "id": "M07",
+        "host": "web",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "PASS_SCOPED_CLEAR",
+        "science": {
+          "angle": 59.72736328581813,
+          "R": 1.2954546062263903,
+          "T": 19.44
+        },
+        "underlyingHighInkInEditor": 0,
+        "obscuredScientificLabels": [],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-omega",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-massA",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 50
+          }
+        ],
+        "originals": [
+          [
+            "web-390x844-closed.png",
+            "0b4d8eb7aefa73f55b4215b9040a3a2a4c5efae97ff3285026b5a7aaea009562"
+          ],
+          [
+            "web-390x844-open.png",
+            "aa8f97e4548fd9503ffeffaa9cd422e47c53b07e152ddf78c6502a6ee962d4d6"
+          ]
+        ]
+      },
+      {
+        "id": "M07",
+        "host": "file",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "angle": 59.72736328581813,
+          "R": 1.2954546062263903,
+          "T": 19.44
+        },
+        "underlyingHighInkInEditor": 1466,
+        "obscuredScientificLabels": [
+          "r=L sinθ",
+          "v",
+          "mg",
+          "T (投影)"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-omega",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-massA",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "file-390x844-closed.png",
+            "6a05a709bc52515c1ed67150d3caafb440a9d98565c228f07ecb8d87fac07db0"
+          ],
+          [
+            "file-390x844-open.png",
+            "c4e83875578aa542a233c269f42394a857fec8effd5d1c5e18a1e936a04e8d07"
+          ]
+        ]
+      },
+      {
+        "id": "M07",
+        "host": "web",
+        "viewport": [
+          1024,
+          768
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "angle": 59.72736328581813,
+          "R": 1.2954546062263903,
+          "T": 19.44
+        },
+        "underlyingHighInkInEditor": 1661,
+        "obscuredScientificLabels": [
+          "θ 真倾角",
+          "T (投影)",
+          "L=1.5m"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-omega",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-massA",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "web-1024x768-closed.png",
+            "a47ea30338ef40d91cd7591820e366b31d504f726e540330947854d420eca0f8"
+          ],
+          [
+            "web-1024x768-open.png",
+            "a2f013df17f44082d3521b82fac111125568d877dc28a9dcd12dd78cd5ddfc98"
+          ]
+        ]
+      },
+      {
+        "id": "M07",
+        "host": "file",
+        "viewport": [
+          1024,
+          768
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "angle": 59.72736328581813,
+          "R": 1.2954546062263903,
+          "T": 19.44
+        },
+        "underlyingHighInkInEditor": 1481,
+        "obscuredScientificLabels": [
+          "θ 真倾角",
+          "T (投影)"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-omega",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-massA",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "file-1024x768-closed.png",
+            "072593db48d8532e8a95b69b242c3e6a481a5ed827cb23c46266c75ceab6ca5a"
+          ],
+          [
+            "file-1024x768-open.png",
+            "cce92b4a1f7503607631aeffc414be460e9f5efdd52f1733aa628a7db1bb5d37"
+          ]
+        ]
+      },
+      {
+        "id": "M03",
+        "host": "web",
+        "viewport": [
+          390,
+          640
+        ],
+        "status": "PASS_SCOPED_CLEAR",
+        "science": {
+          "left": 1.5,
+          "right": 0.8999999999999999
+        },
+        "underlyingHighInkInEditor": 0,
+        "obscuredScientificLabels": [],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-secondarySpeedRatio",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "web-390x640-panel-open.png",
+            "2e667f2f57847d8e4c4921eb167f0b4e325381b5f8c8e794ba103e79457c24c7"
+          ],
+          [
+            "web-390x640-closed.png",
+            "4b15ee28f3cedbfd3099111fe5e04463c1bfd214fccb63f2fdf6f8ddb86e255b"
+          ],
+          [
+            "web-390x640-open.png",
+            "9d3956e4cee189731cbbfe9122f21d084b25d93ce906e782ee86e4dae004328f"
+          ]
+        ]
+      },
+      {
+        "id": "M03",
+        "host": "file",
+        "viewport": [
+          390,
+          640
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "left": 1.5,
+          "right": 0.8999999999999999
+        },
+        "underlyingHighInkInEditor": 1025,
+        "obscuredScientificLabels": [
+          "v∥=1.50 m/s",
+          "θ₁=45°",
+          "θ₂=45°",
+          "v",
+          "v∥",
+          "v⊥"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-secondarySpeedRatio",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "file-390x640-panel-open.png",
+            "67be7f1a322428b1f1b18d2d0d085b440037711e3b31d7e9a96fcef26b0b122b"
+          ],
+          [
+            "file-390x640-closed.png",
+            "c130777cfd6d90eb0cbfdf2b2537e3f8bf6fd391e9e6b82cd625ad9f98980ed1"
+          ],
+          [
+            "file-390x640-open.png",
+            "5d4888a5894b53f523923bcc6b01cc2360164a27130737f8725bde82452395ae"
+          ]
+        ]
+      },
+      {
+        "id": "M03",
+        "host": "web",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "PASS_SCOPED_CLEAR",
+        "science": {
+          "left": 1.5,
+          "right": 0.8999999999999999
+        },
+        "underlyingHighInkInEditor": 0,
+        "obscuredScientificLabels": [],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-secondarySpeedRatio",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "web-390x844-panel-open.png",
+            "7de6d0a0a0eb2f8041e1656cd0fcbfe6dd17fbbbdee8b62130cde7bcabb89954"
+          ],
+          [
+            "web-390x844-closed.png",
+            "ea658aa27163b15395f878d1f484ab022fe0734648b5deadc184e9572a07f869"
+          ],
+          [
+            "web-390x844-open.png",
+            "89bdc3b79750c450df4ac21456067f9339746f1daad86331e98cd77ac17f9f2d"
+          ]
+        ]
+      },
+      {
+        "id": "M03",
+        "host": "file",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "left": 1.5,
+          "right": 0.8999999999999999
+        },
+        "underlyingHighInkInEditor": 1048,
+        "obscuredScientificLabels": [
+          "v∥=1.50 m/s",
+          "l₂=2.12 m",
+          "v",
+          "v∥",
+          "v∥"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-secondarySpeedRatio",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "file-390x844-panel-open.png",
+            "c8ed200c89eb6a46ce422f0417240a0ebd820c98e3c41e820d03f3c9f55c133e"
+          ],
+          [
+            "file-390x844-closed.png",
+            "befc7e12a5e5191bfc79098205faba005a10a43a4f1df4cdeb51bf5c32795dbb"
+          ],
+          [
+            "file-390x844-open.png",
+            "7af84c3147726b358b5516275a55bea6ab8e7982ee9394cc9e6284f898304d5e"
+          ]
+        ]
+      },
+      {
+        "id": "M03",
+        "host": "web",
+        "viewport": [
+          1024,
+          768
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "left": 1.5,
+          "right": 0.8999999999999999
+        },
+        "underlyingHighInkInEditor": 615,
+        "obscuredScientificLabels": [
+          "右滑轮",
+          "v∥"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-secondarySpeedRatio",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "web-1024x768-panel-open.png",
+            "3f51b20e0186a07ef25062cac00f3c797878a699f91b492b82ee82b04d65e7ac"
+          ],
+          [
+            "web-1024x768-closed.png",
+            "4cd0ef73a57a33711afb233bd802bc68a4c53652f8d3cfd4d596f11021436dc9"
+          ],
+          [
+            "web-1024x768-open.png",
+            "c9189ba43a966fbbfef1ecd1256451b86a17e925fa0696fb5f680bc524e34318"
+          ]
+        ]
+      },
+      {
+        "id": "M03",
+        "host": "file",
+        "viewport": [
+          1024,
+          768
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "left": 1.5,
+          "right": 0.8999999999999999
+        },
+        "underlyingHighInkInEditor": 710,
+        "obscuredScientificLabels": [
+          "右滑轮",
+          "v",
+          "v∥",
+          "v⊥"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-secondarySpeedRatio",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          }
+        ],
+        "originals": [
+          [
+            "file-1024x768-panel-open.png",
+            "4299caeed9f92d69e90efd8382be85e7888245d1d8d3f8752ce12a197a8425f5"
+          ],
+          [
+            "file-1024x768-closed.png",
+            "1bbe63b519b766dbf961de11bbe042e1ee6ad3ab50fde9b4b24aedd899a0a153"
+          ],
+          [
+            "file-1024x768-open.png",
+            "a7546aa73a9ac33e7939d61385cf8e689ab3591bc7f439af293b4f45d44b4273"
+          ]
+        ]
+      },
+      {
+        "id": "T01",
+        "host": "web",
+        "viewport": [
+          390,
+          640
+        ],
+        "status": "PASS_SCOPED_CLEAR",
+        "science": {
+          "T": 260,
+          "V": 5,
+          "P": 108.0880140359921
+        },
+        "underlyingHighInkInEditor": 0,
+        "obscuredScientificLabels": [],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-initialTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-targetTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 54
+          },
+          {
+            "name": "direct-scalar-value-heatingRateKPerS",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 77
+          },
+          {
+            "name": "direct-scalar-value-molesN",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 154
+          },
+          {
+            "name": "direct-scalar-value-pistonAreaCm2",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 177
+          },
+          {
+            "name": "direct-scalar-value-pistonMassKg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 239
+          }
+        ],
+        "originals": [
+          [
+            "web-390x640-closed.png",
+            "2aa5cbac1ed572532f119863e15a1198e56874dd0453bbd8ee7e61033275fff6"
+          ],
+          [
+            "web-390x640-open.png",
+            "f434b580a7964332fb7047b435b52584f813e928a4031d37addc0c46455488fb"
+          ]
+        ]
+      },
+      {
+        "id": "T01",
+        "host": "file",
+        "viewport": [
+          390,
+          640
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "T": 260,
+          "V": 5,
+          "P": 108.0880140359921
+        },
+        "underlyingHighInkInEditor": 1886,
+        "obscuredScientificLabels": [
+          "等容 · 卡口支持",
+          "V / L",
+          "P / kPa",
+          "实际 P-V 路径 · 气体对外做功",
+          "V₀=5.0 L  ·  T=260.0 K",
+          "0.0",
+          "0",
+          "2.5",
+          "50",
+          "5.0",
+          "100",
+          "7.5",
+          "150",
+          "10.0",
+          "200"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-initialTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-targetTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-heatingRateKPerS",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-molesN",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 21
+          },
+          {
+            "name": "direct-scalar-value-pistonAreaCm2",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 133
+          },
+          {
+            "name": "direct-scalar-value-pistonMassKg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 133
+          }
+        ],
+        "originals": [
+          [
+            "file-390x640-closed.png",
+            "37b06d56413ae4ac1c5ccc2c0306b279f7c9e2f3c1d6d1f0c8134dc1b3958945"
+          ],
+          [
+            "file-390x640-open.png",
+            "8c1d8a99647d584af42c2af6a5544a9d7faa2fe76c8c105fa023039c6c9246b7"
+          ]
+        ]
+      },
+      {
+        "id": "T01",
+        "host": "web",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "PASS_SCOPED_CLEAR",
+        "science": {
+          "T": 260,
+          "V": 5,
+          "P": 108.0880140359921
+        },
+        "underlyingHighInkInEditor": 0,
+        "obscuredScientificLabels": [],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-initialTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-targetTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 54
+          },
+          {
+            "name": "direct-scalar-value-heatingRateKPerS",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 77
+          },
+          {
+            "name": "direct-scalar-value-molesN",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 154
+          },
+          {
+            "name": "direct-scalar-value-pistonAreaCm2",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 177
+          },
+          {
+            "name": "direct-scalar-value-pistonMassKg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 239
+          }
+        ],
+        "originals": [
+          [
+            "web-390x844-closed.png",
+            "dcabda36c7ef2ede4bc1ee3654178cb7ffd59b825905f65282b8d3384064870f"
+          ],
+          [
+            "web-390x844-open.png",
+            "fd6d5a67ed390f4a40a398621b4547148b0990abf80644f36dfb1d407a7b6f8d"
+          ]
+        ]
+      },
+      {
+        "id": "T01",
+        "host": "file",
+        "viewport": [
+          390,
+          844
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "T": 260,
+          "V": 5,
+          "P": 108.0880140359921
+        },
+        "underlyingHighInkInEditor": 1020,
+        "obscuredScientificLabels": [
+          "V / L",
+          "V₀=5.0 L  ·  T=260.0 K",
+          "0.0",
+          "0",
+          "2.5",
+          "50",
+          "5.0",
+          "7.5",
+          "10.0",
+          "200"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-initialTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-targetTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-heatingRateKPerS",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-molesN",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 21
+          },
+          {
+            "name": "direct-scalar-value-pistonAreaCm2",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 133
+          },
+          {
+            "name": "direct-scalar-value-pistonMassKg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 133
+          }
+        ],
+        "originals": [
+          [
+            "file-390x844-closed.png",
+            "230da56e729fb6e0827c17e25b74ae7642ea6cdb8b03e3c28f0ded83380f8ec1"
+          ],
+          [
+            "file-390x844-open.png",
+            "9d754586f477b0e5edd15dcd10c415934fbf7d564d9684c76d6992bc6cb9b89b"
+          ]
+        ]
+      },
+      {
+        "id": "T01",
+        "host": "web",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "T": 260,
+          "V": 5,
+          "P": 108.0880140359921
+        },
+        "underlyingHighInkInEditor": 904,
+        "obscuredScientificLabels": [
+          "50",
+          "100",
+          "卡口限位容积 V₀=5.0 L"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-initialTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-targetTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-heatingRateKPerS",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-molesN",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 21
+          },
+          {
+            "name": "direct-scalar-value-pistonAreaCm2",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 133
+          },
+          {
+            "name": "direct-scalar-value-pistonMassKg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 133
+          }
+        ],
+        "originals": [
+          [
+            "web-1440x900-closed.png",
+            "a12f8910047e1b4a33be9649357a2dd93319b8bdcba80972494b4c108abdbf48"
+          ],
+          [
+            "web-1440x900-open.png",
+            "cf190d15d2fdf67035cf63cf3fc36293b2d10a8328a58f10e68b3db26080e353"
+          ]
+        ]
+      },
+      {
+        "id": "T01",
+        "host": "file",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "MEASURED_ONLY",
+        "science": {
+          "T": 260,
+          "V": 5,
+          "P": 108.0880140359921
+        },
+        "underlyingHighInkInEditor": 689,
+        "obscuredScientificLabels": [
+          "0",
+          "50",
+          "100"
+        ],
+        "sceneChromeHits": [],
+        "fieldReach": [
+          {
+            "name": "direct-scalar-value-initialTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-targetTempK",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-heatingRateKPerS",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 0
+          },
+          {
+            "name": "direct-scalar-value-molesN",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 21
+          },
+          {
+            "name": "direct-scalar-value-pistonAreaCm2",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 133
+          },
+          {
+            "name": "direct-scalar-value-pistonMassKg",
+            "label": true,
+            "field": true,
+            "apply": true,
+            "scroll": 133
+          }
+        ],
+        "originals": [
+          [
+            "file-1440x900-closed.png",
+            "304ab48ca04bfe4be9ecd6c918d94cf079ffe53582406bc7e10c3434a1046a58"
+          ],
+          [
+            "file-1440x900-open.png",
+            "d651e0395613fad989cddef5719729d271af0187c5312c17069d735ffbccc1e0"
+          ]
+        ]
+      }
+    ],
+    "shortC01": {
+      "mode": "disconnected 390x640, backspin",
+      "labelClashesBefore": 11,
+      "labelClashesAfter": 0,
+      "separateNumericReadouts": 7,
+      "minCssFont": 11,
+      "physicalWheelDiameterCss": 10.994413407821229,
+      "physicalRadiusM": 0.12,
+      "status": "numeric closed label clearance only; whole visual and open editor NOT accepted"
+    }
+  },
+  "ownership": {
+    "changedShared": false,
+    "formal": false,
+    "realDevices": "NOT_RUN",
+    "freshCombinedTarget": "NOT_RUN",
+    "C02OtherModes": "untouched; inherited ledger is not a new claim about those modes."
+  }
+}
