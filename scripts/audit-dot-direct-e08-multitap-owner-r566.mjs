@@ -219,8 +219,9 @@ async function readSurface(page, host) {
   }));
 }
 
-async function capture(page, host, stock, size) {
-  const file = path.join(out, host + '-' + stock.id + '-' + size.key + '.png');
+async function capture(page, host, stock, size, suffix) {
+  const name = host + '-' + stock.id + '-' + size.key + (suffix ? '-' + suffix : '') + '.png';
+  const file = path.join(out, name);
   const bytes = await page.screenshot({ path: file, animations: 'disabled' });
   return { file: path.relative(root, file), bytes: bytes.length, sha256: sha256(bytes) };
 }
@@ -510,12 +511,13 @@ async function inspectContextualEditor(page, host, surface, stock, size) {
   const trusted = await page.evaluate(id => window.__pfE08OwnerEvents.some(event =>
     event.type === 'click' && event.trusted && event.testid === 'direct-scalar-' + id), stock.inspectGroup);
   assert.equal(trusted, true, host + ' owner editor was opened with a real trusted pointer/click');
+  const editorScreenshot = await capture(page, host, stock, size, 'editor-' + stock.inspectGroup);
   const firstKey = Object.keys(stock.inspectFields)[0];
   await page.getByTestId('direct-scalar-value-' + firstKey).press('Escape');
   await page.getByTestId('direct-scalar-value-' + firstKey).waitFor({ state: 'hidden' });
   const afterDismiss = await readSurface(page, host);
   assert.deepEqual(afterDismiss.frame, surface.frame, host + ' Escape dismissal did not alter stock or time');
-  return { owner: stock.inspectGroup, fields: observed, trustedOwnerClick: true };
+  return { owner: stock.inspectGroup, fields: observed, trustedOwnerClick: true, editorScreenshot };
 }
 
 async function prepareViewport(run, size) {
