@@ -76,8 +76,8 @@ jobs:
       - name: Pin current direct-operation hosts and scope-owned audit
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 6ff48f5a055565d9bcc5d1ce4d051f41a4105a68
-          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e03-camera-terra.mjs)" = 683e854093d177ab6cea6d67db8ee9ef18a59ef2
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = cd6018de432fe76d773a6ccdbbcb7961ee006c65
+          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e03-camera-terra.mjs)" = b23a8cb967b47e6078749e406d88c275e2368d31
       - name: Typecheck and build exact scoped public Web host
         run: |
           pnpm --filter @physforge/web typecheck
@@ -105,9 +105,9 @@ jobs:
         with:
           name: dot-direct-e03-camera-terra
           path: |
-            artifacts/dot-direct-b4-offline-envelope-r678/\n            artifacts/premerge/
+            artifacts/premerge/
             artifacts/runner-fonts/
             artifacts/direct-offline-html/
-            artifacts/direct-e03-camera-r15*/
+            artifacts/direct-e03-camera-terra*/
           if-no-files-found: error
           retention-days: 14
