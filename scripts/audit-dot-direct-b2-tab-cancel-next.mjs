@@ -31,7 +31,8 @@ try {
    const canvas=offline?'sf-canvas':'simulation-canvas',prefix=offline?'sf-param-':'param-slider-';
    const frame=()=>page.getByTestId(canvas).evaluate(e=>JSON.parse(e.dataset.b2Rendered||'null'));
    await page.waitForFunction(id=>{const f=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.b2Rendered||'null');return f?.topology==='series-parallel-dynamic'&&f.t===0},canvas);
-   const vals=async()=>({r1:Number(await page.getByTestId(prefix+'r1').inputValue()),r2:Number(await page.getByTestId(prefix+'r2').inputValue()),emf:Number(await page.getByTestId(prefix+'emf').inputValue()),r:Number(await page.getByTestId(prefix+'internalR').inputValue()),rp:Number(await page.getByTestId(prefix+'sliderR').inputValue())});
+   const vals=async()=>{if(!offline){const panel=page.getByTestId('right-control-panel');if(!await panel.isVisible()){const rail=page.getByTestId('rail-btn-parameters');if(await rail.isVisible())await rail.click();else {await page.getByTestId('btn-tools-menu').click();await page.getByTestId('btn-tools-parameter-panel').click()}await panel.waitFor({state:'visible'})}}
+    const v={r1:Number(await page.getByTestId(prefix+'r1').inputValue()),r2:Number(await page.getByTestId(prefix+'r2').inputValue()),emf:Number(await page.getByTestId(prefix+'emf').inputValue()),r:Number(await page.getByTestId(prefix+'internalR').inputValue()),rp:Number(await page.getByTestId(prefix+'sliderR').inputValue())}; if(!offline)await page.getByTestId('btn-close-parameter-panel').click();return v};
    const before=await vals();assert.deepEqual(before,{r1:4,r2:6,emf:12,r:2,rp:3});
    const beforeFrame=await frame();assert.equal(beforeFrame.solutionDefined,1);assert.ok(Math.abs(beforeFrame.totalCurrent-1.5)<1e-7);
    const target='direct-scalar-circuit-r1',trigger=page.getByTestId(target);await trigger.waitFor({state:'visible'});let reached=false;
@@ -41,9 +42,8 @@ try {
    let reachedInput=false;for(let i=0;i<10;i++){if(await input.evaluate(e=>document.activeElement===e)){reachedInput=true;break}await page.keyboard.press('Tab')}
    assert.ok(reachedInput,'Tab must reach corresponding R1 input without programmatic focus');
    await page.keyboard.press('Control+A');await page.keyboard.type('9');assert.equal(await input.inputValue(),'9');await capture('r1-draft');
-   await page.keyboard.press('Escape');await input.waitFor({state:'hidden'});assert.deepEqual(await vals(),before);
+   await page.keyboard.press('Escape');await input.waitFor({state:'hidden'});assert.equal(await trigger.evaluate(e=>document.activeElement===e),true,'focus returns to the same R1 owner');assert.deepEqual(await vals(),before);
    const after=await frame();for(const k of ['topology','t','solutionDefined','totalCurrent','terminalVoltage','branchCurrent1','branchCurrent2','outputPower'])assert.equal(after[k],beforeFrame[k],k+' unchanged on cancel');
-   assert.equal(await trigger.evaluate(e=>document.activeElement===e),true,'focus returns to the same R1 owner');
    row.before=before;row.after=await vals();row.current=after.totalCurrent;row.tabFocusReturns=true;assert.deepEqual(row.errors,[]);await capture('cancelled');row.status='PASS_SCOPED_NATIVE_TAB_CANCEL';
   }catch(e){row.error=String(e.stack||e);await capture('HOLD').catch(()=>{})}finally{await ctx.close()}
  }
