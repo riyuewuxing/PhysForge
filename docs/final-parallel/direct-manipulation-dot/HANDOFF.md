@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R684 start of Round 10: T02 popup fixed, compact B4 bundle cap rechecked
+
+- Three actual T02 family scenes now have open local editors clear of the plotted science while their right inspector stays open. [T02 proof](./R684_T02_COMPACT_POPUP_VISUAL_CLEARANCE.md); shared geometric UI/full-model scope not promoted.
+- Two high-tail B4 actual exports still below the fixed 2.5 MB raw cap with current exact standalone owner adapter. [B4 packaging receipt](./R684_B4_CURRENT_HARD_CAP_ENVELOPE.md). 31/42 models, 225/256 pairs unchanged.
+
 ## R677 M10 static compact File popup corrected
 
 - Real safe classroom diagram no longer covered, three native fields readable with their labels while scrolling, Escape restores unchanged scene. [R677 exact proof](./R677_M10_STATIC_COMPACT_FILE_EDITOR_CLEAR.md). M10 and broader gates remain OPEN, totals unchanged.
