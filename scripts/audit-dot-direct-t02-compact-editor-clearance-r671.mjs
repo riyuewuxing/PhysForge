@@ -145,7 +145,7 @@ async function readField(page, key, stateValue) {
       inputHit,
       inputHitIsExact:inputHit.testId===el.getAttribute('data-testid'),
       labelTextHits,
-      labelTextCentersTopmost
+      labelTextCentersTopmost:labelCentersTopmost
     };
   });
   const valueMatchesStock = info.type==='checkbox'
@@ -282,7 +282,11 @@ async function runCase(browser, origin, row) {
 
     // Scroll only the native editor to expose fields; Tab focuses the first field, then Escape closes.
     // No text/value is typed and the Apply/submit button is never activated.
-    const firstId='direct-scalar-value-'+row.fields[0];
+    const editorFor=await owner.getAttribute('aria-controls');
+    const firstControl=page.locator('[id='+JSON.stringify(editorFor)+']').locator('input,select').first();
+    const firstId=await firstControl.getAttribute('data-testid');
+    assert.ok(row.fields.some(f=>'direct-scalar-value-'+f===firstId),'first actual native field belongs to this owner');
+    result.firstDOMField=firstId;
     await page.keyboard.press('Tab');
     result.keyboardFocus=await page.evaluate(()=>({
       tag:document.activeElement?.tagName??null,
