@@ -12,7 +12,8 @@ const chosen=process.argv[2],specs={
  m03:{model:'mech-constrained-velocity',preset:'dual-rope-asymmetric',view:'constrainedViewport',physics:'constrainedRendered',group:'m03-right-rope',initial:s=>s.mode==='dual-rope-pull'&&s.xA===1.5},
  c02:{model:'comp-chaos-normal-coriolis',preset:'coupled-normal-modes-beat',view:'advancedMechanicsView',physics:'advancedMechanicsRendered',group:'normal-mode-inputs',initial:s=>s.mode==='normal-modes'&&s.params.normalExcite==='single-beat'},
  m02:{model:'mech-dynamic-equilibrium',preset:'dead-knot-triangle',view:'equilibriumViewport',physics:'equilibriumRendered',group:null,initial:s=>s.angleDeg===37&&s.solutionDefined===1},
- m06:{model:'mech-vertical-circular',preset:'light-rod-full-loop',view:'verticalViewport',physics:'verticalRendered',group:null,initial:s=>s.mode==='light-rod'&&s.y===-1.4}
+ m06:{model:'mech-vertical-circular',preset:'light-rod-full-loop',view:'verticalViewport',physics:'verticalRendered',group:null,initial:s=>s.mode==='light-rod'&&s.y===-1.4},
+ e07:{model:'em-ac-generator-rms',preset:'sine-ac-neutral-plane',view:'generatorView',physics:'generatorRendered',group:'generator-source',initial:s=>s.waveform==='sine'&&s.sourceEmfV===0}
 },spec=specs[chosen],html=process.argv[3],source=process.env.GITHUB_SHA;
 const webOnly=html==='--web-only';
 assert.ok(spec&&html);assert.match(source??'',/^[a-f0-9]{40}$/);
