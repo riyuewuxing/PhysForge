@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolvePluginParams, type Viewport } from '@physforge/sim-sdk';
+import { resolvePluginParams, resolveInitialCameraTransform, type Viewport } from '@physforge/sim-sdk';
 import { electricalItems, type ElectricalPlotInk } from './geometry.js';
 import { expElectricalErrorLabPlugin } from './plugin.js';
 import { createInitialState, type ElectricalErrorParams } from './engine.js';
@@ -51,7 +51,7 @@ describe('X02 chart-only native pixel geometry',()=>{
 
 describe('compact classroom voltmeter source ownership',()=>{
   const get=(p:ElectricalErrorParams,v?:Viewport)=>expElectricalErrorLabPlugin.getDirectScalarGroups!(p,v);
-  const view=(w:number,h:number):Viewport=>({width:w,height:h,dpr:1,scale:.83,offsetX:-.05*w,offsetY:-.035*h});
+  const view=(w:number,h:number):Viewport=>({width:w,height:h,dpr:1,...resolveInitialCameraTransform(expElectricalErrorLabPlugin,q,w,h)});
   const lane=(g:ReturnType<typeof get>[number])=>(g as typeof g & {ownerLane?:{x:number;y:number;top:number;bottom:number;editorWidth:number}}).ownerLane;
   it('keeps all three live keys and circuit anchors on the measured short Web and file frames',()=>{
     const original=get(q);
