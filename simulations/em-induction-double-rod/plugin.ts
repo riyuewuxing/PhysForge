@@ -395,7 +395,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     if (field.key === 'capacitance') return single && p.circuitLoad === 'capacitor';
     return true;
   }),
-  getDirectScalarGroups: p => {
+  getDirectScalarGroups: (p, viewport) => {
     const initial=createInitialState(p),g=inductionDiagramGeometry(initial,p);
     const rod1Keys:string[]=['mass1','rodResistance1',...(p.externalForce===0||p.externalForce>5?['externalForce']:[])];
     const groups:DirectScalarGroup[]=[
@@ -408,10 +408,25 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       id:'rod2-inputs',label:'杆 2 · 质量与内阻',keys:['mass2','rodResistance2'],
       position:{x:g.x2,y:0},requiredLayer:'rods'
     });
-    const field=inductionFieldPoints(p).find(q=>q.x===0&&q.y===0);
-    if(Number.isFinite(p.magneticB)&&field)groups.push({
-      id:'field-B',label:'匀强磁场 B',keys:['magneticB'],position:{x:field.x,y:field.y},requiredLayer:'railsAndField'
-    });
+    // Attach B to an actual field mark, not to the red force label. On the
+    // battery drawing the centre mark shares the rod/current/force region.
+    // A lower-right field mark gives the chip its own lane without moving
+    // the rod, arrows, labels, field grid, or (for any other stock) controls.
+    const marks=inductionFieldPoints(p);
+    const field=p.rodMode==='single'&&p.circuitLoad==='battery'
+      ? marks.find(q=>Math.abs(q.x-1.2)<1e-9&&q.y<0)
+      : marks.find(q=>q.x===0&&q.y===0);
+    if(Number.isFinite(p.magneticB)&&field){
+      // On a very shallow landscape canvas the default upward-opening
+      // editor crosses the force label. Keep the chip at its real field mark;
+      // put only the native, 68px-tall editor in the lower shelf.
+      const shortCanvas=p.rodMode==='single'&&p.circuitLoad==='battery'&&
+        viewport&&viewport.height>=185&&viewport.height<=260&&viewport.width>=600&&viewport.width>2.6*viewport.height;
+      const lane=shortCanvas&&viewport?{...createWorldMapper(viewport).toScreen(field.x,field.y),
+        top:viewport.height-70,bottom:viewport.height-2}:undefined;
+      groups.push({id:'field-B',label:'匀强磁场 B',keys:['magneticB'],position:{x:field.x,y:field.y},requiredLayer:'railsAndField',
+        ...(lane?{ownerLane:lane}:{})});
+    }
     if(p.rodMode==='single')groups.push({
       id:'single-load-input',label:p.circuitLoad==='resistor'?'外接电阻 R':p.circuitLoad==='capacitor'?'电容 C':'电源 E',
       keys:p.circuitLoad==='resistor'?['resistorR']:p.circuitLoad==='capacitor'?['capacitance']:['batteryEmf'],

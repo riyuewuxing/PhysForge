@@ -1,7 +1,7 @@
 import { createWorldMapper, resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { emInductionDoubleRodPlugin } from './plugin.js';
-import { inductionDiagramGeometry } from './diagramGeometry.js';
+import { inductionDiagramGeometry, inductionFieldPoints } from './diagramGeometry.js';
 import { createInitialState, stepInduction, type InductionParams } from './engine.js';
 
 function params(overrides:Partial<InductionParams>={}):InductionParams{
@@ -47,6 +47,17 @@ describe('E04 direct apparatus controls',()=>{
       .some(x=>x.id==='external-force-rod1')).toBe(false);
     const advanced=stepInduction(s,p,.01).nextState;
     expect(emInductionDoubleRodPlugin.getControlHandles!(advanced,p,viewport)).toEqual([]);
+  });
+
+  it('keeps the battery field owner on a genuine lower outer mark, away from the force annotation, without moving other stock field owners',()=>{
+    for(const preset of emInductionDoubleRodPlugin.presets){
+      const p=params(preset.params as Partial<InductionParams>),owner=emInductionDoubleRodPlugin.getDirectScalarGroups!(p).find(g=>g.id==='field-B');
+      if(!inductionFieldPoints(p).length){expect(owner).toBeUndefined();continue;}
+      expect(owner).toBeDefined();const pos=owner!.position;expect(inductionFieldPoints(p)).toContainEqual(pos);
+      if(p.rodMode==='single'&&p.circuitLoad==='battery'){
+        expect(pos.x).toBeCloseTo(1.2,12);expect(pos.y).toBeLessThan(0);
+      }else expect(pos).toEqual({x:0,y:0});
+    }
   });
 
   it('offers only active, visible apparatus-local numeric groups',()=>{
