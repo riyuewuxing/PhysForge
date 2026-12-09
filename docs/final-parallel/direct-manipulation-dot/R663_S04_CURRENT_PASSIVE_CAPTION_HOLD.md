@@ -1,0 +1,7 @@
+# R663 — confirmed compact S04 caption obstruction (passive Web only)
+
+The exact already-passed R602 static normalized classroom initial view was reopened in a real browser only to measure a separate visual concern. No owner disclosure, model interaction, parameter/time advance, alternate route, disconnected replay or physical system claim.
+
+- [R658 public run 48217116929](https://github.com/riyuewuxing/PhysForge/actions/runs/48217116929), exact source `a15de82e06241419101b993b6b8f2a51b1f97198`; archive artifact 16243147813, CRC SHA-256 `2327b4517c14dcee8c218effba9176321f794cb1b4f65c0ec13c573ff3245ab4` and report `09bc58dc27886d461aa8875a492ea2f17a1a85b3f647702f8c24811181b33500`.
+- Raw Canvas region SHA-256 `24d202e114b9da26cc62b99eab54873baf40e24ebec9725d1bfc18a1575c7523`, measured 4,902 pixels. True hit remains native. Under the exact existing closed 114×42 CSS px owner, 63 threshold-blue pixels at the top edge correspond, by reading the original presentation, to the nearby passive caption. Total pixels with channel ≥70 and alpha ≥32: 177, including muted graphics; do not conflate the entire group with the text. The genuine original PNG `9222d586c818a85d315eebd5008d399c8824e118441044212084571eb218e910` exactly matches the prior R602 frame.
+- The actual R658 runner succeeded at measuring the issue; **visual clearance did not pass**. Scope is one existing static Web presentation only. R661 tests a particular owner anchor offset on an independent branch; no product or ledger change attributed to that candidate before artifact review.
