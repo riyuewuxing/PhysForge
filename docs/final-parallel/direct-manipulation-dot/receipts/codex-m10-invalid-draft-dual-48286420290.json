@@ -1,0 +1,228 @@
+{
+  "schema": "physforge.dot-codex.m10.invalid-draft-dual.v1",
+  "candidateSource": "fc60c63a777da14527507a77cabafe148d606c20",
+  "productBaseline": "7c15d83a0d898798d590fa0aa914c2d84d22672d",
+  "productBlobs": [
+    {
+      "file": "simulations/astro-orbital-mechanics/engine.ts",
+      "expected": "1f97772b7ec172775f8606f0318a27069abfd284",
+      "actual": "1f97772b7ec172775f8606f0318a27069abfd284",
+      "pass": true
+    },
+    {
+      "file": "simulations/astro-orbital-mechanics/presets.ts",
+      "expected": "ce0270ea03c9c58549261fdb96695ab4a23cb7d5",
+      "actual": "ce0270ea03c9c58549261fdb96695ab4a23cb7d5",
+      "pass": true
+    },
+    {
+      "file": "simulations/astro-orbital-mechanics/plugin.ts",
+      "expected": "1a43a1385627f0cd04f4bfee53057b0c50c16501",
+      "actual": "1a43a1385627f0cd04f4bfee53057b0c50c16501",
+      "pass": true
+    },
+    {
+      "file": "apps/web/src/components/SimulationStage.tsx",
+      "expected": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+      "actual": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+      "pass": true
+    },
+    {
+      "file": "apps/web/src/components/RightControlPanel.tsx",
+      "expected": "c5e93d85ab46b2ac8a8898e209e775639122d23e",
+      "actual": "c5e93d85ab46b2ac8a8898e209e775639122d23e",
+      "pass": true
+    },
+    {
+      "file": "apps/web/src/components/DirectScalarControls.tsx",
+      "expected": "d945bda06657007561fe8df7c890d5403dbf86a3",
+      "actual": "d945bda06657007561fe8df7c890d5403dbf86a3",
+      "pass": true
+    },
+    {
+      "file": "apps/web/src/App.tsx",
+      "expected": "474fb402dd40d8d87cb23c1f59dbfb0173e62480",
+      "actual": "474fb402dd40d8d87cb23c1f59dbfb0173e62480",
+      "pass": true
+    },
+    {
+      "file": "apps/web/src/store/useClassroomStore.ts",
+      "expected": "4fd6cc3af64a23ca680c89a3ae60fd7134877d4b",
+      "actual": "4fd6cc3af64a23ca680c89a3ae60fd7134877d4b",
+      "pass": true
+    },
+    {
+      "file": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "expected": "3aad5d21327169aa22163fa3553b8f52c4a504d3",
+      "actual": "3aad5d21327169aa22163fa3553b8f52c4a504d3",
+      "pass": true
+    },
+    {
+      "file": "apps/singlefile-exporter/export.mjs",
+      "expected": "0e8099e5bec793ccf75c72a2d57f983a6eec17bc",
+      "actual": "0e8099e5bec793ccf75c72a2d57f983a6eec17bc",
+      "pass": true
+    },
+    {
+      "file": "scripts/visual-audit.mjs",
+      "expected": "d16be8bfe52288d66dd30804c570b8ebee7d2c45",
+      "actual": "d16be8bfe52288d66dd30804c570b8ebee7d2c45",
+      "pass": true
+    }
+  ],
+  "webDistSha256": "d4a6ed0f6440684820f4b103f2b868673846ccfc2280e3eb057317819c386d11",
+  "testSourceSha256": "bb33968d7c5ef14a07336094e9ab2f6cdfae377a2618ae231814f0171960c5a7",
+  "model": "astro-orbital-mechanics",
+  "preset": "binary-lagrange-roche",
+  "offlineFixture": "/home/runner/work/PhysForge/PhysForge/artifacts/dot-codex-m10-invalid-draft-dual/binary-lagrange-roche.html",
+  "offlineFixtureSha256": "fda6cf43e759870dc96d82074dff5b3b0d5a4c11ef919e471a07309d089c6144",
+  "scope": "Supplemental native rejection and recovery check on the already-paired binary-lagrange-roche static classroom preset; no new acceptance count.",
+  "limits": [
+    "Only an invalid draft q=0.41 is entered; no valid physical parameter is applied or changed.",
+    "The authored q=0.03, r1Ratio=1, solar-au regime, binary-lagrange mode and t=0 are checked before and after rejection/recovery.",
+    "No play, step, trajectory, orbit advancement, task design, other preset, or other model mode is exercised."
+  ],
+  "hosts": [
+    {
+      "host": "web",
+      "origin": "web",
+      "status": "PASS_SUPPLEMENTAL_INVALID_DRAFT_REJECTED_STATIC_T0",
+      "errors": [],
+      "network": [],
+      "before": {
+        "mode": "binary-lagrange",
+        "time": 0,
+        "historyCount": 1,
+        "q": 0.03,
+        "r1Ratio": 1,
+        "scaleRegime": "solar-au",
+        "canvasSha256": "d6dd2d4e5d3f4bebaba9a31e81286f39eb397ad36c59e5220f63f501816bd17b"
+      },
+      "range": {
+        "min": "0.01",
+        "max": "0.4",
+        "step": "0.01",
+        "value": "0.03",
+        "type": "number"
+      },
+      "draftRejected": {
+        "value": "0.41",
+        "rangeOverflow": true,
+        "valid": false
+      },
+      "nativeGuard": {
+        "invalid": 1,
+        "submit": 0
+      },
+      "afterReject": {
+        "mode": "binary-lagrange",
+        "time": 0,
+        "historyCount": 1,
+        "q": 0.03,
+        "r1Ratio": 1,
+        "scaleRegime": "solar-au",
+        "canvasSha256": "d6dd2d4e5d3f4bebaba9a31e81286f39eb397ad36c59e5220f63f501816bd17b"
+      },
+      "afterRecovery": {
+        "mode": "binary-lagrange",
+        "time": 0,
+        "historyCount": 1,
+        "q": 0.03,
+        "r1Ratio": 1,
+        "scaleRegime": "solar-au",
+        "canvasSha256": "d6dd2d4e5d3f4bebaba9a31e81286f39eb397ad36c59e5220f63f501816bd17b"
+      },
+      "ownerClosedAfterRecovery": true
+    },
+    {
+      "host": "file",
+      "origin": "file://",
+      "status": "PASS_SUPPLEMENTAL_INVALID_DRAFT_REJECTED_STATIC_T0",
+      "errors": [],
+      "network": [],
+      "before": {
+        "mode": "binary-lagrange",
+        "time": 0,
+        "historyCount": null,
+        "q": 0.03,
+        "r1Ratio": 1,
+        "scaleRegime": "solar-au",
+        "canvasSha256": "f4b9020947c2fe92391cfb1dbc17e979c27594f957db1e2d72c3617d22424a82"
+      },
+      "range": {
+        "min": "0.01",
+        "max": "0.4",
+        "step": "0.01",
+        "value": "0.03",
+        "type": "number"
+      },
+      "draftRejected": {
+        "value": "0.41",
+        "rangeOverflow": true,
+        "valid": false
+      },
+      "nativeGuard": {
+        "invalid": 1,
+        "submit": 0
+      },
+      "afterReject": {
+        "mode": "binary-lagrange",
+        "time": 0,
+        "historyCount": null,
+        "q": 0.03,
+        "r1Ratio": 1,
+        "scaleRegime": "solar-au",
+        "canvasSha256": "f4b9020947c2fe92391cfb1dbc17e979c27594f957db1e2d72c3617d22424a82"
+      },
+      "afterRecovery": {
+        "mode": "binary-lagrange",
+        "time": 0,
+        "historyCount": null,
+        "q": 0.03,
+        "r1Ratio": 1,
+        "scaleRegime": "solar-au",
+        "canvasSha256": "f4b9020947c2fe92391cfb1dbc17e979c27594f957db1e2d72c3617d22424a82"
+      },
+      "ownerClosedAfterRecovery": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "web-initial.png",
+      "sha256": "564c894a54776b06512adac90db707f4d0bc461dfc3b970a7d153edba058c9b7",
+      "bytes": 471385
+    },
+    {
+      "file": "web-invalid-draft-rejected.png",
+      "sha256": "c3f82227ebf08d1c88f9fb09b6dd299fc69be303415f25f9933fab1a4b4f9be1",
+      "bytes": 473229
+    },
+    {
+      "file": "web-recovered.png",
+      "sha256": "89b71013cc6bbc621ed665f121a915ab82c53acb438bb3d62cce79c3f314c53f",
+      "bytes": 471123
+    },
+    {
+      "file": "file-initial.png",
+      "sha256": "4011e4f31481a5d5b9c8085cba877a5e7f51a795aeb4403f7349d06ccd216334",
+      "bytes": 170633
+    },
+    {
+      "file": "file-invalid-draft-rejected.png",
+      "sha256": "bc12d990d3cb22f2b72d678d6381d3eea8980c68f15afe974027eb11e2906638",
+      "bytes": 175478
+    },
+    {
+      "file": "file-recovered.png",
+      "sha256": "d95e73ed89f9fcb2a97de342e0f74eec685d2759fbfcc164c54a13cc8e58ecdc",
+      "bytes": 170716
+    }
+  ],
+  "errors": [],
+  "ledgerGuard": {
+    "presetRow": "astro-orbital-mechanics\tbinary-lagrange-roche\tmode,scaleRegime,massRatioQ,r1Ratio,simSpeed\tbinary-system-inputs\tOPEN_PRESERVE_EXISTING_EVIDENCE\tSCOPED_PASS\tSCOPED_PASS\t48195757387;48196805328\tScoped static classroom normalized binary only; exact local mass ratio and static reference AU input, independent painted points and invariant shape, Web actual length and disconnected counterpart. No time advance or operational trajectory.",
+    "modelRow": "astro-orbital-mechanics\t4\t3\t3\t0\tOPEN",
+    "acceptanceCountChanged": false
+  },
+  "status": "PASS_SUPPLEMENTAL_STATIC_ONLY_NO_ACCEPTANCE_COUNT"
+}
