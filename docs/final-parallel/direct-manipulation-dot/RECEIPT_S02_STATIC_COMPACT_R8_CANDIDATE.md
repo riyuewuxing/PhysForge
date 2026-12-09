@@ -4,7 +4,7 @@
 - Repository: `riyuewuxing/PhysForge`
 - Exact requested base: R592 `801c60ec42af829a356923e9223dc2af6c271665`
 - Isolated branch: `cloud/v4-direct-dot-s02-static-compact-r8`
-- Candidate: `scripts/audit-dot-direct-s02-static-compact-r8.mjs`
+- Candidate: `scripts/audit-dot-direct-s02-static-compact-r8.mjs` (final source blob `b0d95b27a97a907142d9b2dd3b1950d4fb531b06`; final syntax check was against the fetched committed bytes).
 - Only stocks in the candidate: `hall-electron-vs-hole` and `flowmeter-open-circuit`, at an untouched initial frame in Web and exported standalone-file origin. No other device/preset is selected, exported, or tested.
 
 ## Existing evidence reused
