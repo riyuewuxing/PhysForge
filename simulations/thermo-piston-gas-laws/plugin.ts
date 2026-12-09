@@ -85,7 +85,9 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
       // On this measured tall/narrow canvas reserve a complete scrollable field above
       // the displayed cylinder/chart instead of moving any physical tick or axis.
       ...(vp&&vp.width>=325&&vp.width<=355&&vp.height>=520&&vp.height<=800?
-        {ownerLane:{x:6,y:104,top:7,bottom:86,editorWidth:195}}:{})
+        {ownerLane:{x:6,y:104,top:7,bottom:86,editorWidth:195}}:
+        vp&&vp.width>=1060&&vp.width<=1420&&vp.height>=550&&vp.height<=850?
+        {ownerLane:{x:6,y:100,top:6,bottom:82,editorWidth:195}}:{})
     }];
     if(p.mode==='mercury-tube-tilt'){
       const theta=p.tubeTiltDeg*Math.PI/180;

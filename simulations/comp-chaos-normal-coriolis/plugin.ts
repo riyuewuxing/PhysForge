@@ -143,7 +143,10 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
         // single-form shelf. Do not extrapolate this to the short file host.
         ...(vp&&vp.width>=325&&vp.width<=355&&vp.height>=700&&vp.height<=800&&
           createWorldMapper(vp).toY(1.55)>=90?
-          {ownerLane:{x:6,y:createWorldMapper(vp).toY(-2.89)+19,top:6,bottom:82,editorWidth:195}}:{})}];
+          {ownerLane:{x:6,y:100,top:6,bottom:82,editorWidth:195}}:
+          vp&&vp.width>=940&&vp.width<=1310&&vp.height>=330&&vp.height<=735&&
+          createWorldMapper(vp).toX(-1.8)>190?
+          {ownerLane:{x:6,y:92,top:6,bottom:74,editorWidth:190}}:{})}];
     }
     const frames=coriolisFrames(state,p);
     return [{id:'coriolis-inputs',label:'旋转系初始条件',keys:['diskOmegaRadps','puckSpeedMps'],

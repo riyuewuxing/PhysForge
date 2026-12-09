@@ -300,6 +300,19 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
     }
   }
 
+// Fit only verified classroom surfaces. Natural fields remain scrollable on a short shelf;
+// the actual pivot/camera guard makes unrelated zoom/pan views use the native fallback.
+function conicalConditionsShelf(v:Viewport){
+  const {width:w,height:h}=v,y=createWorldMapper(v).toY(1.1);
+  if(w>=380&&w<=410&&h>=605&&y>=235)return {x:8,y:125,top:143,bottom:211,editorWidth:190};
+  if(w>=358&&w<=382&&h>=323&&h<=345&&Math.abs(y-h*.33)<12)
+    return {x:6,y:134,top:30,bottom:98,editorWidth:190};
+  if(w>=650&&w<=710&&h>=380&&h<=418&&Math.abs(y-h*.33)<14)
+    return {x:6,y:72,top:90,bottom:166,editorWidth:195};
+  if(w>=970&&w<=1080&&h>=720&&h<=800&&Math.abs(y-h*.40)<25)
+    return {x:6,y:202,top:66,bottom:184,editorWidth:218};
+  return undefined;
+}
 export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<ConicalTurntableParams,ConicalTurntableState>({
   meta:{id:'mech-conical-turntable',title:'圆盘与摆',textbookRef:'人教版 必修第二册 第六章 第2–3节',curriculumTags:['物理观念','科学思维'],difficulty:'压轴专题',version:'2.0.0'},
   defaultView:{minScale:.001,scale:(p,v)=>turntableInitialView(createInitialState(p),p,v).scale,offsetRatioX:(p,v)=>turntableInitialView(createInitialState(p),p,v).offsetRatioX,offsetRatioY:(p,v)=>turntableInitialView(createInitialState(p),p,v).offsetRatioY},
@@ -319,8 +332,7 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
     position:{x:0,y:1.1},requiredLayer:'turntable',
     // On a tall portrait presentation keep the two native conditions in a
     // scrollable field-height shelf between title and actual pendulum pivot.
-    ...(vp&&vp.width>=380&&vp.width<=410&&vp.height>=605&&createWorldMapper(vp).toY(1.1)>=235?
-      {ownerLane:{x:8,y:125,top:143,bottom:211,editorWidth:190}}:{})
+    ...(vp?{ownerLane:conicalConditionsShelf(vp)}:{})
   }],
   getControlHandles:(s,p)=>{
     if(!Number.isFinite(s.t)||s.t!==0)return [];
