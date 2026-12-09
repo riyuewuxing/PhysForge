@@ -395,7 +395,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     if (field.key === 'capacitance') return single && p.circuitLoad === 'capacitor';
     return true;
   }),
-  getDirectScalarGroups: p => {
+  getDirectScalarGroups: (p, viewport, context) => {
     const initial=createInitialState(p),g=inductionDiagramGeometry(initial,p);
     const rod1Keys:string[]=['mass1','rodResistance1',...(p.externalForce===0||p.externalForce>5?['externalForce']:[])];
     const groups:DirectScalarGroup[]=[
@@ -416,9 +416,17 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const field=p.rodMode==='single'&&p.circuitLoad==='battery'
       ? marks.find(q=>Math.abs(q.x-1.2)<1e-9&&q.y<0)
       : marks.find(q=>q.x===0&&q.y===0);
-    if(Number.isFinite(p.magneticB)&&field)groups.push({
-      id:'field-B',label:'匀强磁场 B',keys:['magneticB'],position:{x:field.x,y:field.y},requiredLayer:'railsAndField'
-    });
+    if(Number.isFinite(p.magneticB)&&field){
+      // On the very shallow standalone canvas the default upward-opening
+      // editor crosses the force label. Keep the chip at its real field mark;
+      // put only the native, 68px-tall editor in the lower shelf.
+      const shortFile=context?.host==='file-origin'&&p.rodMode==='single'&&p.circuitLoad==='battery'&&
+        viewport&&viewport.height>=185&&viewport.height<=260&&viewport.width>=600&&viewport.width>2.6*viewport.height;
+      const lane=shortFile&&viewport?{...createWorldMapper(viewport).toScreen(field.x,field.y),
+        top:viewport.height-70,bottom:viewport.height-2}:undefined;
+      groups.push({id:'field-B',label:'匀强磁场 B',keys:['magneticB'],position:{x:field.x,y:field.y},requiredLayer:'railsAndField',
+        ...(lane?{ownerLane:lane}:{})});
+    }
     if(p.rodMode==='single')groups.push({
       id:'single-load-input',label:p.circuitLoad==='resistor'?'外接电阻 R':p.circuitLoad==='capacitor'?'电容 C':'电源 E',
       keys:p.circuitLoad==='resistor'?['resistorR']:p.circuitLoad==='capacitor'?['capacitance']:['batteryEmf'],
