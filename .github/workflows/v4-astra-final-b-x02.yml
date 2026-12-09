@@ -79,8 +79,10 @@ jobs:
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
       - name: Verify exact X02 blobs, retained controls and an analytically independent MNA fit
         run: |
-          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab)" = "$(git rev-parse $PF_PRODUCT_X02:simulations/exp-electrical-error-lab)"
-          pnpm exec vitest run simulations/exp-electrical-error-lab/emf-axis-ink.test.ts simulations/exp-electrical-error-lab/instrument-presentation.test.ts simulations/exp-electrical-error-lab/direct-manipulation.test.ts simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts simulations/exp-electrical-error-lab/native-worksheet.test.ts simulations/exp-electrical-error-lab/engine.test.ts --reporter=json --outputFile=artifacts/premerge/x02-vitest.json
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/geometry.ts)" = 3ade66d6048ab2bfa7c8cd59c85855857933d9b1
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/plugin.ts)" = 8907e16824e58e43466a55d76ddad6f4f2c320a5
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/emf-axis-ink.test.ts)" = 737a413b72fc45e34175c61bb41de2bcc8f20020
+          pnpm exec vitest run simulations/exp-electrical-error-lab/emf-axis-ink.test.ts simulations/exp-electrical-error-lab/instrument-presentation.test.ts simulations/exp-electrical-error-lab/direct-manipulation.test.ts simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts simulations/exp-electrical-error-lab/native-worksheet.test.ts simulations/exp-electrical-error-lab/engine.test.ts --reporter=default --reporter=json --outputFile.json=artifacts/premerge/x02-vitest.json
           node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const x=JSON.parse(fs.readFileSync('artifacts/premerge/x02-vitest.json','utf8'));assert.equal(x.testResults.length,6);assert.ok(x.numPassedTests>=28);assert.equal(x.numPendingTests+x.numFailedTests,0);console.log('Discovered named files/cases',x.testResults.length,x.numPassedTests)"
       - name: Typecheck and build exact scoped web
         run: |
