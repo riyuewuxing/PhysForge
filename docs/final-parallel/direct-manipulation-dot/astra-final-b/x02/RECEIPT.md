@@ -1,0 +1,16 @@
+# X02 | tick/arrow and U–I unit repair, including four native originals
+
+**Passed only for the closed, initial classroom chart of `emf-voltmeter-across-source`.** [Public run 48308221013](https://github.com/riyuewuxing/PhysForge/actions/runs/48308221013), validator `7c7523ff5d2dc406e1adbebd97409e4262ae97b8`, exact product `f555567df81ca426379bdef46cc2fcfc5bb75c7d`, [artifact 16285857543](https://github.com/riyuewuxing/PhysForge/actions/runs/48308221013/artifacts/16285857543), 1818381 bytes, GitHub-reported ZIP `sha256:d527270a2f72fd082ab27581baa7b505e3286e9e3e8171e1170304eaa44b4609`. Independently recovered all four native PNGs byte-for-byte from ordered runner records, checked their lengths and SHA-256 against the original report and viewed the pictures. [Scoped machine report](report.json).
+
+The model keeps actual circuit geometry and MNA data. Real font widths, arrow CSS extent, viewport edge and separate measurement/legend lanes now determine annotation placement. Five measured data dots per host matched independent analytic projections and green screenshot pixels. Maximum voltage residual against E_fit − r_fit I was 1.78e−15 V. E=3 V, r=1.5 Ω, R_V=150 Ω, R_A=0.4 Ω; E_fit=2.9702970297 V and r_fit=1.4851485149 Ω. Initial model time stayed zero. The ideal and fitted curves happen to be almost coincident; the labels do not imply that one can distinguish them at every pixel.
+
+| Origin/viewport | Original and SHA-256 | Empty native rows between tip/tick and final digit | U/V ink pixels |
+|---|---|---:|---:|
+| web 390×640 | [web-390x640-initial.png](web-390x640-initial.png) · `66c5a6330388c66224515df12539b736bd20ef320e4647f02aa174a8760dfa7f` | 5 | 60 |
+| file 390×640 | [file-390x640-initial.png](file-390x640-initial.png) · `822ad8c782af006eed79bd2fc01cdaf55fec94d02c63ef1f95c4b3fa845857a3` | 5 | 59 |
+| web 1280×720 | [web-1280x720-initial.png](web-1280x720-initial.png) · `b457a5fbd0106693fee9ed7514e9103859158dd7c7af81ff0f53d3dd90b5f5ce` | 5 | 58 |
+| file 1280×720 | [file-1280x720-initial.png](file-1280x720-initial.png) · `1926901509e3cc93f789c71e294e69094802a7b5764d4fef9ece46cf61386165` | 5 | 57 |
+
+All four retained intact U/V and I/A, the numerical fit, both reference/fit keys and five measured markers. This fixes the former short-file digit collision and independent ordinary-file unit/readout overlap. A preceding candidate was rejected even though its geometry was green: its Web rail clipped the U. The adopted version moves the complete unit inside the Web canvas. Legend text intervals were ~25 px. Web/exporter typechecks and isolated Web build passed; 6 named test files / **49 passing tests**, zero skipped. A previously failing test conflated dragged true length with quantized readout: exact true 15.391 and 8.396 mm now tested separately from actual instrument readings 15.40 and 8.40 mm and errors 0.009/0.004 mm. No runtime instrument mechanics were altered to make a test pass.
+
+Exact disconnected single-file HTML: 2191262 bytes; SHA-256 `066e7435a92bd77738cabd19d68f834207e90481cd8ccd82fffe073a74d864a3`. Browser 158.0.8127.107; no external requests, not physical-device validation. Expanded common source editor remains a shared-host visual HOLD. No new paired stock, whole model, other mode, formal release, shared UI or main change. Previously rejected geometry was not adopted.
