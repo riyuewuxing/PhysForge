@@ -29,7 +29,7 @@ async function run(host){
   let reached=false, tabs=0;
   for(;tabs<100;tabs++){await page.keyboard.press('Tab');if(await owner.evaluate(e=>e===document.activeElement)){reached=true;break;}}
   assert.ok(reached,'native tab order must reach field owner');
-  const focus=await owner.evaluate(e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();return {active:e===document.activeElement,outline:c.outline,boxShadow:c.boxShadow,rect:r.toJSON(),topmost:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.getAttribute('data-testid')};});
+  const focus=await owner.evaluate(e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();return {active:e===document.activeElement,outline:c.outline,boxShadow:c.boxShadow,rect:r.toJSON(),topmost:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.getAttribute('data-testid'),topmostHtml:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,500),center:{x:r.x+r.width/2,y:r.y+r.height/2},viewport:{width:innerWidth,height:innerHeight}};});
   console.log('FOCUS_WITNESS '+host+' '+JSON.stringify(focus));
   await capture(page,host+'-focused.png');
   assert.equal(focus.topmost,'direct-scalar-field-settings','focused owner must be unobstructed');
