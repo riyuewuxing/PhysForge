@@ -7,7 +7,7 @@
     "additionalIsolatedAggregateOnly": 2,
     "authorizedWholeOrPartiallyConditional": 56
   },
-  "warning": "These 56 are lawful within their exact existing authorizations, not 56 fully interactive cases. Conditional/fixed-only stock is never given dynamic obligations beyond original boundary. No blanket formal approval.",
+  "warning": "These 56 are lawful within their exact existing authorizations, not 56 fully interactive cases. Conditional/fixed-only stock is never given dynamic obligations beyond original boundary. No blanket formal approval. No formal change. See current ledger for technical closure; the exact 8 unsigned E01 keys have full technical dispositions.",
   "entries": [
     {
       "id": "builder-composite-em-field/misconception-lorentz-work",
@@ -464,13 +464,17 @@
         "latestOwnerProbe": "BOTH_NATIVE_KEY_EDIT_AND_ORACLE_PASS_48535511703"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file",
-        "F.native_numeric_original"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Original formal status remains unchanged. See E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json and final ledger for current B442 technical decision."
     },
     {
       "id": "em-electrostatic-field/uniform-three-point-trisection",
@@ -486,14 +490,17 @@
         "latestOwnerProbe": "BOTH_NATIVE_KEY_EDIT_AND_ORACLE_PASS_48535511703"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file",
-        "F.native_numeric_original",
-        "G.three_point_oracle"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Original formal status remains unchanged. See E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json and final ledger for current B442 technical decision."
     },
     {
       "id": "em-electrostatic-field/deflection-capacitor-tube",
@@ -509,12 +516,17 @@
         "latestOwnerProbe": "OLDER_KEY_EVIDENCE_RETAINED_SCOPED_DEPENDENCY_RECONCILE"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Original formal status remains unchanged. See E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json and final ledger for current B442 technical decision."
     },
     {
       "id": "em-electrostatic-field/uniform-reordered-potential",
@@ -530,14 +542,17 @@
         "latestOwnerProbe": "BOTH_NATIVE_KEY_EDIT_AND_ORACLE_PASS_48535511703"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file",
-        "F.native_numeric_original",
-        "G.three_point_oracle"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Original formal status remains unchanged. See E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json and final ledger for current B442 technical decision."
     },
     {
       "id": "em-electrostatic-field/uniform-equal-potential",
@@ -553,14 +568,17 @@
         "latestOwnerProbe": "BOTH_NATIVE_KEY_EDIT_AND_ORACLE_PASS_48535511703"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file",
-        "F.native_numeric_original",
-        "G.three_point_oracle"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Original formal status remains unchanged. See E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json and final ledger for current B442 technical decision."
     },
     {
       "id": "em-electrostatic-field/deflection-plate-contact",
@@ -576,12 +594,17 @@
         "latestOwnerProbe": "OLDER_KEY_EVIDENCE_RETAINED_SCOPED_DEPENDENCY_RECONCILE"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Original formal status remains unchanged. See E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json and final ledger for current B442 technical decision."
     },
     {
       "id": "em-electrostatic-field/deflection-negative-charge",
@@ -597,12 +620,17 @@
         "latestOwnerProbe": "OLDER_KEY_EVIDENCE_RETAINED_SCOPED_DEPENDENCY_RECONCILE"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Original formal status remains unchanged. See E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json and final ledger for current B442 technical decision."
     },
     {
       "id": "em-electrostatic-field/deflection-neutral",
@@ -618,12 +646,17 @@
         "latestOwnerProbe": "OLDER_KEY_EVIDENCE_RETAINED_SCOPED_DEPENDENCY_RECONCILE"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Original formal status remains unchanged. See E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json and final ledger for current B442 technical decision."
     },
     {
       "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
@@ -1257,5 +1290,6 @@
   "isolated": {
     "rows": 2,
     "storeOnlyAggregate": true
-  }
+  },
+  "product": "b4428e50e06380cc50bf3ace21e7872363949fd4"
 }
