@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/v4-sol-closure-p01-rational-grid.yml']
 permissions: {contents: read, actions: read}
 env:
-  P01_PRODUCT: 'be70b67867c178acff00d5da3d07ab7ea210163d'
+  P01_PRODUCT: '90f414f2f2c26c979110d69513f1094597f77ee2'
   P03_SDK: 'ea2d1ca3bea12e3f0a7fe62ebf6e5dd270d15d00'
 jobs:
   exact-rational:
