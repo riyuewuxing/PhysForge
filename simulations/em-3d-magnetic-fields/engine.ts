@@ -116,51 +116,32 @@ export function buildConductorSegments(params: Magnetic3dParams): WireSegment3D[
   }
 }
 
-type CircularQuadratureSize = 64 | 96 | 128;
-// Three fixed sampling orders, one most recent radius per order. Cache
-// only geometric quadrature nodes, never fields or state. Eval order,
-// midpoint angles, denominator, domain mask and every node stay intact.
-const circularNodes = new Map<CircularQuadratureSize, { radius: number; data: Float64Array }>();
-
-function getCircularNodes(radius: number, numPts: CircularQuadratureSize): Float64Array {
-  const existing = circularNodes.get(numPts);
-  if (existing && Object.is(existing.radius, radius)) return existing.data;
-  const data = new Float64Array(4 * numPts);
-  const dTh = (2 * Math.PI) / numPts;
-  for (let i = 0; i < numPts; i++) {
-    const th = i * dTh;
-    const cTh = Math.cos(th);
-    const sTh = Math.sin(th);
-    const j = 4 * i;
-    data[j] = radius * cTh;
-    data[j + 1] = radius * sTh;
-    data[j + 2] = -radius * sTh * dTh;
-    data[j + 3] = radius * cTh * dTh;
-  }
-  circularNodes.set(numPts, { radius, data });
-  return data;
-}
-
 function accumulateCircularArcB(
   pos: Vec3,
   zCenter: number,
   radius: number,
   turns = 1,
-  numPts: CircularQuadratureSize = 128
+  numPts = 128
 ): { bx: number; by: number; bz: number } {
-  const data = getCircularNodes(radius, numPts);
-  const rz = pos.z - zCenter;
+  const dTh = (2 * Math.PI) / numPts;
   let bx = 0;
   let by = 0;
   let bz = 0;
-  for (let j = 0; j < data.length; j += 4) {
-    const rx = pos.x - data[j]!;
-    const ry = pos.y - data[j + 1]!;
+  for (let i = 0; i < numPts; i++) {
+    const th = i * dTh;
+    const cTh = Math.cos(th);
+    const sTh = Math.sin(th);
+    const px = radius * cTh;
+    const py = radius * sTh;
+    const rx = pos.x - px;
+    const ry = pos.y - py;
+    const rz = pos.z - zCenter;
     const r2 = rx * rx + ry * ry + rz * rz;
     if (r2 < 1e-8) continue;
     const invR3 = turns / (r2 * Math.sqrt(r2));
-    const dlx = data[j + 2]!;
-    const dly = data[j + 3]!;
+    // dl = (-R * sin(th) * dTh, R * cos(th) * dTh, 0)
+    const dlx = -radius * sTh * dTh;
+    const dly = radius * cTh * dTh;
     bx += (dly * rz) * invR3;
     by += (-dlx * rz) * invR3;
     bz += (dlx * ry - dly * rx) * invR3;
