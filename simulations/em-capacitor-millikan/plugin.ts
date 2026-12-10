@@ -1,6 +1,7 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
+import { measureCompactE02OwnerLayout } from '../../packages/sim-sdk/src/measureOwnerViewport.js';
 import { type Viewport, createWorldMapper, defineSimulationPlugin, type ControlHandle, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
-import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, fittedCapacitorOwnerLanes, isClosedVoltageStudy, isOpenDistanceStudy, type CapOwnerLane } from './layout.js';
+import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, fittedCapacitorOwnerLanes, placeManualCapacitorOwnerLanes, type CapOwnerViewport, isClosedVoltageStudy, isOpenDistanceStudy, type CapOwnerLane } from './layout.js';
 import { capacitorMillikanPresets } from './presets.js';
 import {
   checkInvariants,
@@ -362,7 +363,8 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
   }
 }), {
   liveFormulas,capacitorLayout,capacitorContentBounds,fitCapacitorViewport,capacitorBoundsFit,displayLengthPerM:DISPLAY_LENGTH_PER_M,
-  getDirectScalarGroups:(p:CapacitorMillikanParams,viewport?:Viewport):readonly {
+  getManualDirectScalarLayout:measureCompactE02OwnerLayout,
+  getDirectScalarGroups:(p:CapacitorMillikanParams,viewport?:Viewport,layoutContext?:{readonly host:'web'|'file-origin';readonly ownerViewport?:CapOwnerViewport}):readonly {
     readonly id:string;readonly label:string;readonly keys:readonly string[];
     readonly position:{readonly x:number;readonly y:number};readonly requiredLayer:string;
     readonly ownerLane?:CapOwnerLane;
@@ -387,8 +389,15 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
         keys:['dropChargeSteps','dropMassScale','stokesDrag'],
         position:{x:g.dropX,y:-g.halfD+2*g.halfD*fraction},requiredLayer:'oilDrop'});
     }
-    const lanes=fittedCapacitorOwnerLanes(p,viewport);
-    return lanes?groups.map((group,i)=>({...group,ownerLane:lanes[i]})):groups;
+    const auto=fittedCapacitorOwnerLanes(p,viewport);
+    if(auto)return groups.map((group,i)=>({...group,ownerLane:auto[i]}));
+    if(viewport&&layoutContext?.ownerViewport){
+      const lanes=placeManualCapacitorOwnerLanes(p,viewport,layoutContext.ownerViewport);
+      // The host precision inspector remains available. When the real clip
+      // cannot fit an editor, don't silently fall back to covered stage chips.
+      return lanes?groups.map((group,i)=>({...group,ownerLane:lanes[i]})):[];
+    }
+    return groups;
   }
 });
 

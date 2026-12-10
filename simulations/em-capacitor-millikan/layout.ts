@@ -28,6 +28,99 @@ export function fittedCapacitorOwnerLanes(p:CapacitorMillikanParams,v?:Viewport)
   const fitted=(v as FittedCapViewport|undefined)?.capacitorOwnerFit;
   return v&&fitted?.key===ownerFitKey(p,v)?fitted.lanes:undefined;
 }
+/** A host grant from the current *manual* canvas frame, in CSS pixels. It
+ * does not derive zoom, host clipping, panels or handle bounds from guesses. */
+export interface CapOwnerViewport {
+  readonly clip: CapSafeRect;
+  readonly occupied: readonly CapSafeRect[];
+}
+
+const EDITOR_WIDTH=148, EDITOR_HEIGHT=74, CHIP_WIDTH=114, CHIP_HEIGHT=30, GAP=8;
+const STEP_X=CHIP_WIDTH+GAP;
+const CLEARANCE=6;
+const safeRect=(r:CapSafeRect)=>[r.left,r.top,r.right,r.bottom].every(Number.isFinite)&&r.right>r.left&&r.bottom>r.top;
+const disjoint=(a:CapSafeRect,b:CapSafeRect)=>a.right+CLEARANCE<=b.left||a.left>=b.right+CLEARANCE||a.bottom+CLEARANCE<=b.top||a.top>=b.bottom+CLEARANCE;
+
+export function placeManualCapacitorOwnerLanes(
+  p:CapacitorMillikanParams,v:Viewport,granted:CapOwnerViewport
+):readonly [CapOwnerLane,CapOwnerLane] | undefined {
+  if(p.oilDropEnabled||p.switchMode!=='closed-const-u'||v.width<320||v.width>420||v.height<410||v.height<.90*v.width)return;
+  if(!safeRect(granted.clip)||granted.occupied.some(r=>!safeRect(r)))return;
+  const clip={left:Math.max(0,granted.clip.left),right:Math.min(v.width,granted.clip.right),
+    top:Math.max(0,granted.clip.top),bottom:Math.min(v.height,granted.clip.bottom)};
+  if(!safeRect(clip))return;
+  // Worst-case labels include all known layers. Separately enclose unboxed
+  // plate charge glyphs and force arrows over the complete plate envelope.
+  const state=createInitialState(p),layout=capacitorLayout(state,p,v,allLayers);
+  const top=layout.boxes.find(x=>x.id==='top-plate'),bottom=layout.boxes.find(x=>x.id==='bottom-plate');
+  if(!top||!bottom)return;
+  const apparatus={
+    left:Math.min(top.left,bottom.left)-6,right:Math.max(top.right,bottom.right)+6,
+    top:Math.min(top.top,bottom.top)-layout.glyphOffset-8,bottom:Math.max(top.bottom,bottom.bottom)+layout.glyphOffset+8,
+  };
+  const ink=[...layout.boxes,apparatus],busy=[...ink,...granted.occupied];
+  // One editor opens at a time. Test each conservative trigger and editor
+  // separately so two labels can straddle a narrow central science caption.
+  // Keep both controls available in either editor state and model the host's
+  // existing clamp at the right edge rather than moving the science.
+  const spanY=EDITOR_HEIGHT+GAP+CHIP_HEIGHT;
+  const minX=Math.ceil(Math.max(17,clip.left+CLEARANCE)),maxX=Math.floor(clip.right-CLEARANCE-CHIP_WIDTH);
+  const minY=Math.ceil(clip.top+CLEARANCE);
+  const maxEditorY=Math.floor(clip.bottom-CLEARANCE-EDITOR_HEIGHT),maxChipY=Math.floor(clip.bottom-CLEARANCE-CHIP_HEIGHT);
+  if(minX>maxX||minY>maxEditorY||minY>maxChipY)return;
+  const xCentre=(apparatus.left+apparatus.right)/2;
+  const upper=Math.min(...ink.map(r=>r.top))-CLEARANCE-spanY;
+  const restrict=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
+  const xs=new Set([minX,maxX,Math.round(restrict(xCentre-STEP_X,minX,maxX)),Math.round(restrict(xCentre,minX,maxX))]);
+  for(const b of busy){
+    for(const x of [Math.floor(b.left-CLEARANCE-CHIP_WIDTH),Math.floor(b.left-CLEARANCE-EDITOR_WIDTH),Math.ceil(b.right+CLEARANCE)])if(x>=minX&&x<=maxX)xs.add(x);
+  }
+  const within=(r:CapSafeRect,guard=CLEARANCE)=>r.left>=clip.left+guard&&r.right<=clip.right-guard
+    &&r.top>=clip.top+CLEARANCE&&r.bottom<=clip.bottom-CLEARANCE;
+  const crosses=(r:CapSafeRect,l:number,x:number)=>l<r.right+CLEARANCE&&x>r.left-CLEARANCE;
+  const options:{lane:CapOwnerLane;editor:CapSafeRect;chip:CapSafeRect;score:number}[]=[];
+  for(const left of xs){
+    const clampEditor=(limit:number)=>Math.max(5,Math.min(limit-EDITOR_WIDTH-5,left));
+    // The host right boundary is at least clip.right; certify every
+    // possible native clamp up to v.width. Use the actual 5 px editor
+    // clamp; the trigger still has 6 px clip clearance.
+    const eLeft=clampEditor(clip.right),eRight=clampEditor(v.width)+EDITOR_WIDTH;
+    const eYs=new Set([minY,maxEditorY,Math.floor(restrict(upper,minY,maxEditorY))]);
+    const cYs=new Set([minY,maxChipY]);
+    for(const b of busy){
+      if(crosses(b,eLeft,eRight))for(const y of [Math.floor(b.top-CLEARANCE-EDITOR_HEIGHT),Math.ceil(b.bottom+CLEARANCE)])if(y>=minY&&y<=maxEditorY)eYs.add(y);
+      if(crosses(b,left,left+CHIP_WIDTH))for(const y of [Math.floor(b.top-CLEARANCE-CHIP_HEIGHT),Math.ceil(b.bottom+CLEARANCE)])if(y>=minY&&y<=maxChipY)cYs.add(y);
+    }
+    for(const et of eYs)for(const ct of [et+EDITOR_HEIGHT+GAP,et+EDITOR_HEIGHT+GAP+CHIP_HEIGHT+GAP,et-CHIP_HEIGHT-GAP,et-2*(CHIP_HEIGHT+GAP)])if(ct>=minY&&ct<=maxChipY)cYs.add(ct);
+    for(const et of eYs){
+      const editor={left:eLeft,top:et,right:eRight,bottom:et+EDITOR_HEIGHT};
+      if(!within(editor,5)||!busy.every(r=>disjoint(editor,r)))continue;
+      for(const ct of cYs){
+        const chip={left,top:ct,right:left+CHIP_WIDTH,bottom:ct+CHIP_HEIGHT};
+        if(!within(chip)||!disjoint(chip,editor)||!busy.every(r=>disjoint(chip,r)))continue;
+        const score=2*Math.abs(et-upper)+Math.abs(left+CHIP_WIDTH/2-xCentre)
+          +.45*Math.min(Math.abs(ct-editor.bottom),Math.abs(chip.bottom-et));
+        options.push({lane:{x:left-12,y:ct+CHIP_HEIGHT/2,top:et,bottom:et+EDITOR_HEIGHT,editorWidth:EDITOR_WIDTH},editor,chip,score});
+      }
+    }
+  }
+  options.sort((a,b)=>a.score-b.score);
+  let pair:{score:number;lanes:readonly [CapOwnerLane,CapOwnerLane]}|undefined;
+  for(const a of options){
+    if(pair&&a.score*2>=pair.score)break;
+    for(const b of options){
+      if(a.score>b.score)continue;
+      const score=a.score+b.score;
+      if(pair&&score>=pair.score)break;
+      if(!disjoint(a.chip,b.chip)||!disjoint(a.editor,b.chip)||!disjoint(b.editor,a.chip))continue;
+      const lanes=a.chip.left<=b.chip.left?[a.lane,b.lane] as const:[b.lane,a.lane] as const;
+      pair={score,lanes};
+      break;
+    }
+  }
+  return pair?.lanes;
+}
+
 function compactOwnerShelf(p:CapacitorMillikanParams,v:Viewport,boxes:readonly CapBox[]):CapOwnerShelf|undefined{
   if(p.oilDropEnabled||v.width<320||v.width>420||v.height<410||v.height<.90*v.width||!boxes.length)return undefined;
   const left=Math.min(...boxes.map(b=>b.left))-8;
