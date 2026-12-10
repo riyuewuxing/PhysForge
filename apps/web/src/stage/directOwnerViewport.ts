@@ -1,11 +1,16 @@
-import { worldToScreen, type ControlHandle, type DirectScalarLayoutContext, type DirectScalarPixelRect, type Viewport } from '@physforge/sim-sdk';
+import { worldToScreen, type ControlHandle, type DirectScalarLayoutContext, type DirectScalarPixelRect, type ParamRecord, type Viewport } from '@physforge/sim-sdk';
 
 const clipping = /^(auto|scroll|hidden|clip|overlay)$/;
+
+export function isCompactE02ManualOwner(params: ParamRecord, viewport: Viewport): boolean {
+  const {width,height}=viewport;
+  return params.switchMode==='closed-const-u'&&!params.oilDropEnabled&&width>=320&&width<=420&&height>=410&&height>=.90*width;
+}
 
 /** Measured in the current canvas coordinates; no model physics or fixed host offsets. */
 export function measureDirectOwnerViewport(
   canvas: HTMLCanvasElement, viewport: Viewport, host: DirectScalarLayoutContext['host'],
-  chrome: readonly string[], handles: readonly ControlHandle[]
+  chrome: readonly string[], handles: readonly ControlHandle[], rightLimit = viewport.width
 ): DirectScalarLayoutContext {
   const box=canvas.getBoundingClientRect(), visual=window.visualViewport;
   const occupied: DirectScalarPixelRect[]=[];
@@ -18,7 +23,7 @@ export function measureDirectOwnerViewport(
   const frame=local({left,top,right:left+(visual?.width??document.documentElement.clientWidth),
     bottom:top+(visual?.height??document.documentElement.clientHeight)});
   const clip={left:Math.max(0,frame.left),top:Math.max(0,frame.top),
-    right:Math.min(viewport.width,frame.right),bottom:Math.min(viewport.height,frame.bottom)};
+    right:Math.min(rightLimit,viewport.width,frame.right),bottom:Math.min(viewport.height,frame.bottom)};
   for(let parent=canvas.parentElement;parent;parent=parent.parentElement){
     const st=getComputedStyle(parent);
     const x=clipping.test(st.overflowX),y=clipping.test(st.overflowY);
