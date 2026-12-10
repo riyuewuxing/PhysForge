@@ -1,0 +1,1344 @@
+{
+  "schema": "physforge.p02.p03-intake.v1",
+  "latestLocalProduct": "f45942898d34e1ac52f5a9d5656331aa723d7f06",
+  "baseRuntime": "16a3bbb1e474e58b43083af2e784880eebf88597",
+  "reviewedFiles": [
+    {
+      "path": "simulations/astro-orbital-mechanics/plugin.ts",
+      "gitBlob": "6c94528f6c0c44edf415634f0a71bed480597521",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "path": "simulations/mech-spring-separation/classroomHandle.test.ts",
+      "gitBlob": "54a83ca221b55b97b00852878f9eea1f8331f2df",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 7
+    },
+    {
+      "path": "simulations/modern-nuclear-recoil-decay/plugin.ts",
+      "gitBlob": "2af620eba8cbe43fa0c01f2b03e7aab6701d9369",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 7
+    },
+    {
+      "path": "simulations/modern-nuclear-recoil-decay/portraitLayout.test.ts",
+      "gitBlob": "8f90f992623a7c19ddab4b4a82fb2a88b6fc42fe",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 1
+    },
+    {
+      "path": "simulations/modern-nuclear-recoil-decay/portraitLayout.ts",
+      "gitBlob": "4d3bf0e9d5e908c61e2d5b8362fcaa18a0c08dea",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 0
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/PHYSICS_SPEC.md",
+      "gitBlob": "af7e516cd31f00b0f5c1e57d93ab1e29bbd3991a",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts",
+      "gitBlob": "c7475aac7c0f1f99054d9f3b04ceea8e6cd89386",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/plugin.ts",
+      "gitBlob": "ffcbe9c2f78d3fc619401ed6db8a38d6cf3a4533",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3
+    }
+  ],
+  "import": "Only copy the 8 listed model/fixture paths. Do not merge workflow parents or P02 history into main. P02 workflows remain provenance, not runtime dependencies.",
+  "tests": {
+    "job": 149107648034,
+    "run": 48533779159,
+    "runner": "public ubuntu-latest",
+    "artifact": 16399527986,
+    "digest": "sha256:5df4ab9a1fe8000d81cea00780692bef05b5394e12b0788c93f91c5b64185ee5",
+    "passedLocalUnits": 20,
+    "testFiles": 5,
+    "webTypecheck": "PASS",
+    "pagesBuild": "PASS",
+    "manifestSha256": "9908282248b2c63c191075fc3755bc25b630029aff254bb6dcadfcf68ab9861f"
+  },
+  "baselineT02": {
+    "run": 48533477530,
+    "job": 149106620368,
+    "artifact": 16399102699,
+    "digest": "sha256:a1af437a654cddfa7cb69135d1ad6b7816aec157ba22cd766fbacb4037f68fad",
+    "bothHosts": "actual same-x 400K pointer drag erroneously promoted to 500K"
+  },
+  "linkedP02FinalNative": {
+    "captions": [
+      {
+        "host": "web",
+        "w": 390,
+        "h": 640,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 342,
+          "height": 552,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                276.27093505859375,
+                97
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 47.838803734209705
+        }
+      },
+      {
+        "host": "file",
+        "w": 390,
+        "h": 640,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 370,
+          "height": 220,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                5,
+                276.27093505859375,
+                21
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 25.030769230769238
+        }
+      },
+      {
+        "host": "web",
+        "w": 390,
+        "h": 844,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 342,
+          "height": 756,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                276.27093505859375,
+                97
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 90.55692307692308
+        }
+      },
+      {
+        "host": "file",
+        "w": 390,
+        "h": 844,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 370,
+          "height": 310,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                5,
+                276.27093505859375,
+                21
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 43.86153846153847
+        }
+      },
+      {
+        "host": "web",
+        "w": 1024,
+        "h": 768,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 972,
+          "height": 706,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                276.27093505859375,
+                97
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 56.78325912168833
+        },
+        "fullscreen": {
+          "width": 1024,
+          "height": 768,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                276.27093505859375,
+                97
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 91.25965759821136
+        }
+      },
+      {
+        "host": "file",
+        "w": 1024,
+        "h": 768,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 684,
+          "height": 399,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                5,
+                276.27093505859375,
+                21
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 62.483076923076936
+        }
+      },
+      {
+        "host": "web",
+        "w": 1920,
+        "h": 1080,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 1822,
+          "height": 963,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                294.72186279296875,
+                97
+              ],
+              "font": "15px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 188.8961869944606
+        },
+        "fullscreen": {
+          "width": 1920,
+          "height": 1080,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                119.078125,
+                294.72186279296875,
+                135.078125
+              ],
+              "font": "15px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 351.247367976262
+        }
+      },
+      {
+        "host": "file",
+        "w": 1920,
+        "h": 1080,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 1580,
+          "height": 763,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                276.27093505859375,
+                97
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 291.8721418644832
+        }
+      },
+      {
+        "host": "web",
+        "w": 390,
+        "h": 640,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 342,
+          "height": 552,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                96.25707791758863,
+                116.80973451327442,
+                122.25317166758863,
+                127.8097345132744
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                99.80143737792969,
+                32.147123893805585,
+                242.19854736328125,
+                46.147123893805585
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                135.06371854258865,
+                110.50166403286988,
+                242.70835660411208,
+                124.5016640328699
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                40.45703125,
+                10.390625,
+                302.10595703125,
+                25.390625
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 6.756498893805585,
+          "shapes": {
+            "grid": [
+              102.26659292035414,
+              56.756637168141836,
+              239.30136852085948,
+              101.49226611883704
+            ],
+            "axes": [
+              108.66039823008863,
+              134.76106194690271,
+              233.33960176991138,
+              249.84955752212366
+            ]
+          }
+        },
+        "temporal": {
+          "t": 2.0499999999999967,
+          "sample": 769,
+          "theory": 786.2564788362017,
+          "caption": {
+            "width": 342,
+            "height": 552,
+            "labels": [
+              {
+                "s": "N/N₀",
+                "box": [
+                  96.25707791758863,
+                  116.80973451327442,
+                  122.25317166758863,
+                  127.8097345132744
+                ],
+                "font": "12px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "绿：未衰变 · 灰：已衰变",
+                "box": [
+                  99.80143737792969,
+                  32.147123893805585,
+                  242.19854736328125,
+                  46.147123893805585
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "样本 / 理论（虚线）",
+                "box": [
+                  135.06371854258865,
+                  110.50166403286988,
+                  242.70835660411208,
+                  124.5016640328699
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "N(t) = 769/1600 · t/T₁/₂ = 1.02",
+                "box": [
+                  45.675537109375,
+                  10.390625,
+                  296.887451171875,
+                  25.390625
+                ],
+                "font": "bold 15px ui-sans-serif, system-ui"
+              }
+            ],
+            "overlap": false,
+            "nonzero": 1600,
+            "clearance": 6.756498893805585,
+            "shapes": {
+              "grid": [
+                102.26659292035414,
+                56.756637168141836,
+                239.30136852085948,
+                101.49226611883704
+              ],
+              "axes": [
+                108.66039823008863,
+                134.76106194690271,
+                233.33960176991138,
+                249.84955752212366
+              ]
+            }
+          }
+        }
+      },
+      {
+        "host": "file",
+        "w": 390,
+        "h": 640,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 370,
+          "height": 220,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                172.03216355846774,
+                61.25806451612903,
+                198.02825730846774,
+                72.25806451612902
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                21.301437377929688,
+                36.375,
+                163.69854736328125,
+                50.375
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                219.17767333984375,
+                37.375,
+                326.8223114013672,
+                51.375
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                54.45703125,
+                10.390625,
+                316.10595703125,
+                25.390625
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 10.984375,
+          "shapes": {
+            "grid": [
+              74.35483870967741,
+              78.16129032258064,
+              164.1806451612903,
+              167.98709677419356
+            ],
+            "axes": [
+              184.43548387096774,
+              78.16129032258064,
+              294.5161290322581,
+              179.77419354838707
+            ]
+          }
+        },
+        "temporal": {
+          "t": 2.0624999999999973,
+          "sample": 766,
+          "theory": 782.8576496701609,
+          "caption": {
+            "width": 370,
+            "height": 220,
+            "labels": [
+              {
+                "s": "N/N₀",
+                "box": [
+                  172.03216355846774,
+                  61.25806451612903,
+                  198.02825730846774,
+                  72.25806451612902
+                ],
+                "font": "12px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "绿：未衰变 · 灰：已衰变",
+                "box": [
+                  21.301437377929688,
+                  36.375,
+                  163.69854736328125,
+                  50.375
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "样本 / 理论（虚线）",
+                "box": [
+                  219.17767333984375,
+                  37.375,
+                  326.8223114013672,
+                  51.375
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "N(t) = 766/1600 · t/T₁/₂ = 1.03",
+                "box": [
+                  59.675537109375,
+                  10.390625,
+                  310.887451171875,
+                  25.390625
+                ],
+                "font": "bold 15px ui-sans-serif, system-ui"
+              }
+            ],
+            "overlap": false,
+            "nonzero": 1600,
+            "clearance": 10.984375,
+            "shapes": {
+              "grid": [
+                74.35483870967741,
+                78.16129032258064,
+                164.1806451612903,
+                167.98709677419356
+              ],
+              "axes": [
+                184.43548387096774,
+                78.16129032258064,
+                294.5161290322581,
+                179.77419354838707
+              ]
+            }
+          }
+        }
+      },
+      {
+        "host": "web",
+        "w": 390,
+        "h": 844,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 342,
+          "height": 756,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                54.33722590598847,
+                193.34033613445447,
+                80.33331965598846,
+                204.34033613445447
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                99.80143737792969,
+                51.49474789916178,
+                242.19854736328125,
+                65.49474789916178
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                139.4108666171544,
+                181.86583583433452,
+                247.05550467867783,
+                195.86583583433452
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                40.45703125,
+                19.93054096638903,
+                302.10595703125,
+                34.93054096638903
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 16.56420693277275,
+          "shapes": {
+            "grid": [
+              56.0472689075642,
+              86.85294117647243,
+              285.2301710684262,
+              161.67074729892062
+            ],
+            "axes": [
+              66.74054621848846,
+              217.31092436974842,
+              275.2594537815115,
+              409.78991596638514
+            ]
+          }
+        }
+      },
+      {
+        "host": "file",
+        "w": 390,
+        "h": 844,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 370,
+          "height": 310,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                171.81398737980768,
+                80.07692307692307,
+                197.81008112980768,
+                91.07692307692307
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                21.301437377929688,
+                36.375,
+                163.69854736328125,
+                50.375
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                219.17767333984375,
+                37.375,
+                326.8223114013672,
+                51.375
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                54.45703125,
+                10.390625,
+                316.10595703125,
+                25.390625
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 10.984375,
+          "shapes": {
+            "grid": [
+              31.592307692307685,
+              100.03461538461538,
+              156.1343076923077,
+              224.5766153846154
+            ],
+            "axes": [
+              184.21730769230768,
+              100.03461538461539,
+              336.8423076923077,
+              240.91923076923075
+            ]
+          }
+        }
+      },
+      {
+        "host": "web",
+        "w": 1024,
+        "h": 768,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 972,
+          "height": 706,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                363.68623769854975,
+                111.62005524862063,
+                389.68233144854975,
+                122.62005524862063
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                135.63795671494825,
+                95.06975138121754,
+                278.0350667002998,
+                109.06975138121754
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                458.8114302459194,
+                96.06975138121754,
+                566.4560683074428,
+                110.06975138121754
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                241.31526329419893,
+                39.16769682320714,
+                502.9641890754489,
+                54.167696823207145
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 30.29649171270674,
+          "shapes": {
+            "grid": [
+              101.05337016574907,
+              140.36624309392428,
+              325.48289944751446,
+              364.79577237568964
+            ],
+            "axes": [
+              376.08955801104975,
+              140.36624309392428,
+              651.1257458563504,
+              394.24580110497106
+            ]
+          }
+        },
+        "fullscreen": {
+          "width": 1024,
+          "height": 768,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                403.4519386654005,
+                187.15988950276525,
+                429.4480324154005,
+                198.15988950276525
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                149.16277370389955,
+                167.98549723757222,
+                291.55988368925114,
+                181.98549723757222
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                520.4445345276865,
+                168.98549723757222,
+                628.08917258921,
+                182.98549723757222
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                280.4249421616023,
+                103.33648135359529,
+                542.0738679428523,
+                118.33648135359529
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 35.98201657458492,
+          "shapes": {
+            "grid": [
+              98.17763466851318,
+              218.96751381215714,
+              357.40257610497326,
+              478.19245524861725
+            ],
+            "axes": [
+              415.8552589779005,
+              218.96751381215714,
+              733.5328832872879,
+              512.2083977900531
+            ]
+          }
+        }
+      },
+      {
+        "host": "file",
+        "w": 1024,
+        "h": 768,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 684,
+          "height": 399,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                328.5204296875,
+                91.48499999999996,
+                354.5165234375,
+                102.48499999999996
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                140.57518737792964,
+                78.94499999999998,
+                282.9722973632812,
+                92.94499999999998
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                390.22642333984373,
+                79.94499999999998,
+                497.8710614013672,
+                93.94499999999998
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                207.15203125,
+                36.41062499999995,
+                468.80095703125,
+                51.41062499999995
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 21.6075,
+          "shapes": {
+            "grid": [
+              131.05499999999995,
+              115.55249999999998,
+              302.3079,
+              286.80539999999996
+            ],
+            "axes": [
+              340.92375,
+              115.55249999999998,
+              550.7925,
+              309.27750000000003
+            ]
+          }
+        }
+      },
+      {
+        "host": "web",
+        "w": 1920,
+        "h": 1080,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 1822,
+          "height": 963,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                685.5507557298859,
+                137.14870165745978,
+                726.3779041673859,
+                153.14870165745978
+              ],
+              "font": "19px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                383.5066067083382,
+                117.87646754143785,
+                613.5316616399788,
+                138.87646754143785
+              ],
+              "font": "21px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                784.2714811107982,
+                117.87646754143785,
+                958.6966214916575,
+                138.87646754143785
+              ],
+              "font": "21px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                492.12258977900547,
+                48.573187154697905,
+                910.3608710290055,
+                71.5731871546979
+              ],
+              "font": "bold 24px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 36.451819751380896,
+          "shapes": {
+            "grid": [
+              368.98559392265395,
+              175.32828729281874,
+              643.8038558011052,
+              450.14654917127007
+            ],
+            "axes": [
+              705.7726795580109,
+              175.32828729281874,
+              1042.5597651933679,
+              486.20867403314827
+            ]
+          }
+        },
+        "fullscreen": {
+          "width": 1920,
+          "height": 1080,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                758.5096183313191,
+                274.68306284530496,
+                805.8357902063191,
+                292.68306284530496
+              ],
+              "font": "22px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                397.81298801148245,
+                250.9215296961338,
+                648.7460934802325,
+                273.9215296961338
+              ],
+              "font": "23px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                892.315851605662,
+                250.9215296961338,
+                1082.686945355662,
+                273.9215296961338
+              ],
+              "font": "23px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                539.8724577002763,
+                166.20079419889663,
+                1010.6405241065263,
+                190.20079419889663
+              ],
+              "font": "bold 27px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 46.780196823204165,
+          "shapes": {
+            "grid": [
+              362.9652710635377,
+              320.70172651933797,
+              704.1488256215473,
+              661.8852810773476
+            ],
+            "axes": [
+              781.0823722375691,
+              320.70172651933797,
+              1199.1994734116004,
+              706.6559737569054
+            ]
+          }
+        }
+      },
+      {
+        "host": "file",
+        "w": 1920,
+        "h": 1080,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 1580,
+          "height": 763,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                772.1877575041119,
+                180.15552631578947,
+                804.6828746916119,
+                193.15552631578947
+              ],
+              "font": "15px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                447.8653712543688,
+                156.8802960526316,
+                634.0763850483141,
+                173.8802960526316
+              ],
+              "font": "17px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                917.4837234015214,
+                156.8802960526316,
+                1059.018559216951,
+                173.8802960526316
+              ],
+              "font": "17px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                616.1465378289474,
+                75.07223684210527,
+                948.1685104851975,
+                93.07223684210527
+              ],
+              "font": "bold 19px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 47.08851973684202,
+          "shapes": {
+            "grid": [
+              386.61394736842107,
+              220.96881578947367,
+              714.0975631578948,
+              548.4524315789474
+            ],
+            "axes": [
+              787.9419078947369,
+              220.9688157894736,
+              1189.2698684210527,
+              591.4253947368421
+            ]
+          }
+        }
+      }
+    ],
+    "crossedCarnot": [
+      {
+        "host": "web",
+        "w": 1024,
+        "h": 768,
+        "dpr": 2,
+        "status": "PASS_REAL_NATIVE_STATIC_CARNOT_INVERSE",
+        "states": [
+          {
+            "stage": "before-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "same-x-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "equal-450-no-cycle",
+            "hot": 450,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "explicit-500-closed-cycle",
+            "hot": 500,
+            "cold": 450,
+            "time": 0,
+            "valid": true,
+            "segments": 4,
+            "efficiencyPct": 10.00000000000002,
+            "q": 380.92325187639744,
+            "work": 380.92325187639756,
+            "u": 0
+          }
+        ],
+        "trusted": 9
+      },
+      {
+        "host": "file",
+        "w": 1024,
+        "h": 768,
+        "dpr": 2,
+        "status": "PASS_REAL_NATIVE_STATIC_CARNOT_INVERSE",
+        "states": [
+          {
+            "stage": "before-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "same-x-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "equal-450-no-cycle",
+            "hot": 450,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "explicit-500-closed-cycle",
+            "hot": 500,
+            "cold": 450,
+            "time": 0,
+            "valid": true,
+            "segments": 4,
+            "efficiencyPct": 10.00000000000002,
+            "q": 380.92325187639744,
+            "work": 380.92325187639756,
+            "u": 0
+          }
+        ],
+        "trusted": 9
+      },
+      {
+        "host": "web",
+        "w": 390,
+        "h": 844,
+        "dpr": 1,
+        "status": "PASS_REAL_NATIVE_STATIC_CARNOT_INVERSE",
+        "states": [
+          {
+            "stage": "before-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "same-x-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "equal-450-no-cycle",
+            "hot": 450,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "explicit-500-closed-cycle",
+            "hot": 500,
+            "cold": 450,
+            "time": 0,
+            "valid": true,
+            "segments": 4,
+            "efficiencyPct": 10.00000000000002,
+            "q": 380.92325187639744,
+            "work": 380.92325187639756,
+            "u": 0
+          }
+        ],
+        "trusted": 9
+      },
+      {
+        "host": "file",
+        "w": 390,
+        "h": 844,
+        "dpr": 1,
+        "status": "PASS_REAL_NATIVE_STATIC_CARNOT_INVERSE",
+        "states": [
+          {
+            "stage": "before-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "same-x-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "equal-450-no-cycle",
+            "hot": 450,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "explicit-500-closed-cycle",
+            "hot": 500,
+            "cold": 450,
+            "time": 0,
+            "valid": true,
+            "segments": 4,
+            "efficiencyPct": 10.00000000000002,
+            "q": 380.92325187639744,
+            "work": 380.92325187639756,
+            "u": 0
+          }
+        ],
+        "trusted": 9
+      }
+    ],
+    "b4SizeBytes": [
+      2499900,
+      2499901
+    ],
+    "strictOriginalsVerificationRun": 48534324591
+  },
+  "mustRecheckOnIntegratedHost": "P03 final shared viewport/wrapper, relevant native haptic-independent pointer path on Web and disconnected file, B4 strict cap, and original project gates. No claim of firmware, hardware/BYOK or release.",
+  "formalPromotion": 0
+}
