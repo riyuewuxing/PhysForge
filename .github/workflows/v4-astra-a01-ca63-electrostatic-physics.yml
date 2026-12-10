@@ -1,0 +1,157 @@
+name: 'A01 current nine electrostatic classroom stocks and actual dual-host oscillators'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-ca63-electrostatic-physics.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: ca6370551c4171672be8956e91d7a2a6b929ff28
+  P01_VERIFIED_BUILD_SHA: ca6370551c4171672be8956e91d7a2a6b929ff28
+  P01_X02_PRODUCT: ca6370551c4171672be8956e91d7a2a6b929ff28
+  PHYSFORGE_BUILD_SHA: ca6370551c4171672be8956e91d7a2a6b929ff28
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  physics:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {lane: [field-web, field-file, native-stock, native-touch, native-inspector, native-view, native-4k, oscillators]}
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Bind 648 current Pages runtime files before running a real classroom host
+        uses: actions/download-artifact@v4
+        with:
+          name: a01-final-ca63-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48617117765
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-final-ca63-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48617117765
+          github-token: ${{ github.token }}
+          path: native-manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Bind process, build, origins and fonts with SHA manifests
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web artifacts/premerge
+          mv native-bases/pages-dist apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>artifacts/premerge/pages.SHA256SUMS
+          cmp artifacts/premerge/pages.SHA256SUMS native-manifest/p03-closure-build/pages.SHA256SUMS
+          test "$(wc -l <artifacts/premerge/pages.SHA256SUMS)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          echo "$GITHUB_SHA $PF_PRODUCT" > artifacts/premerge/exact-source-product.txt
+          google-chrome --version
+      - name: Verify positive classroom inventory and scoped runtime; store companion manifest outside served distribution
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+          const dist='apps/web/dist',hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const f=path.join(p,e.name);return e.isDirectory()?walk(f):[[path.relative(dist,f),hash(fs.readFileSync(f))]];});
+          const list=walk(dist);assert.equal(list.length,648);
+          const r={source:process.env.PF_PRODUCT,distSha256:hash(JSON.stringify(list)),indexSha256:hash(fs.readFileSync(dist+'/index.html'))};
+          fs.writeFileSync('artifacts/premerge/exact-selected-build.json',JSON.stringify(r,null,2));
+          const led=JSON.parse(fs.readFileSync(process.env.A01+'/FINAL_CLOSURE_LEDGER.json'));const positive=led.rows.filter(r=>r.model==='em-electrostatic-field');
+          assert.deepEqual(positive.map(x=>x.preset).sort(),['dipole-opposite-charges','equal-same-sign-charges','uniform-three-point-trisection','uniform-reordered-potential','uniform-equal-potential','deflection-capacitor-tube','deflection-negative-charge','deflection-plate-contact','deflection-neutral'].sort());assert.ok(positive.every(x=>x.authorization==='MODEL_LOCAL_CLASSROOM'&&x.technicalStatus!=='BLOCKED_SCOPE'));
+          for(const id of ['builder-custom-ode-lab/harmonic-undamped','comp-chaos-normal-coriolis/coupled-normal-modes-beat'])assert.equal(led.rows.find(x=>x.id===id).authorization,'AUTHORIZED_ORIGINAL_CLASSROOM_STOCK');
+          JS
+          export PHYSFORGE_PRODUCT_SHA="$PF_PRODUCT"
+          case "$LANE" in
+            field-web|field-file) export PF_HOST="${LANE#field-}"; timeout 1150 node "$A01/e01_exact_classroom.mjs" ;;
+            native-stock) timeout 750 node scripts/audit-dot-direct-e01-stock.mjs ;;
+            native-touch) timeout 750 node scripts/audit-dot-direct-e01-native-touch.mjs ;;
+            native-inspector) timeout 750 node scripts/audit-dot-direct-e01-inspector-boundary.mjs ;;
+            native-view|native-4k)
+              df=scripts/audit-dot-direct-e01-stock-view.mjs
+              if [ "$LANE" = native-4k ];then df=scripts/audit-dot-direct-e01-presentation-delta.mjs;fi
+              mkdir -p artifacts/direct-offline-html;node apps/singlefile-exporter/export.mjs --model em-electrostatic-field --preset equal-same-sign-charges --out artifacts/direct-offline-html/e01-stock.html
+              set +e;timeout 650 node "$df" web;x=$?;timeout 650 node "$df" offline;y=$?;set -e
+              printf '%s %s\n' "$x" "$y" >artifacts/premerge/native-web-file-exits.txt;test "$x" = 0 && test "$y" = 0 ;;
+            oscillators) timeout 820 node "$A01/two_classroom_oscillators.mjs" ;;
+            *) exit 2;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-final-ca63-e01-osc-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/a01-oscillators
+            artifacts/a01-e01-field-*
+            artifacts/direct-offline-html
+            artifacts/dot-direct-e01-*
+          retention-days: 30
+          if-no-files-found: error
