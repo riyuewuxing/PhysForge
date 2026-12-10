@@ -5009,7 +5009,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               const { effectiveVp } = computeEffectiveViewport(viewportRef.current, state);
               if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0 && (!capacitorStage||latestRef.current.scrubTime===null) && (plugin.meta.id!=='builder-optics-ray'||(!latestRef.current.isPlaying&&latestRef.current.scrubTime===null))) {
                 const h=pickControlHandle(v2.getControlHandles(state, latestRef.current.params, effectiveVp),effectiveVp,{x:sx,y:sy},readDisplayedLayers(),
-                  handle=>Math.max(e.pointerType==='touch'&&handle.requiredLayer?22:0,14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id)));
+                  handle=>Math.max(e.pointerType==='touch'&&(handle.requiredLayer||
+                    // E01 dipole source markers are always painted, independent of optional layers.
+                    // Match the audited 22px native touch target in standalone without widening other controls.
+                    (plugin.meta.id==='em-electrostatic-field'&&(handle.id==='q1-pos'||handle.id==='q2-pos')))?22:0,
+                    14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id)));
                 if(h){
                   canvas.setPointerCapture?.(e.pointerId);
                   dragModeRef.current = { kind: 'handle', handle: h, pointerId:e.pointerId,
