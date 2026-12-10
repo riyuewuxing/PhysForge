@@ -53,3 +53,60 @@ export class E10FrameDamage {
     return w*h<width*height*.85?{x,y,width:w,height:h}:null;
   }
 }
+
+/**
+ * Optional broad phase for the finite-solenoid damage pass. The draw itself
+ * still uses the original WebGL camera, viewport, blending and scissor. A
+ * cached world-space box (not point samples) may eliminate a static mesh only
+ * when it is entirely outside an expanded crop of that camera's view frustum.
+ */
+export class E10StaticDamageCull {
+  private readonly normalizedCrop=new THREE.Matrix4();
+  private readonly cropProjection=new THREE.Matrix4();
+  private readonly frustum=new THREE.Frustum();
+  private bounds:{mesh:THREE.Mesh;box:THREE.Box3}[]=[];
+  private readonly hidden:THREE.Mesh[]=[];
+
+  rebuild(group:THREE.Group):void{
+    this.bounds=[];
+    const candidates:typeof this.bounds=[];
+    for(const object of group.children){
+      if(!(object instanceof THREE.Mesh)||object.children.length||Object.keys(object.geometry.morphAttributes).length)return;
+      const m:unknown=object.material;
+      // Full frame/off-axis inputs are not valid here: in particular no
+      // material can read the scene behind it through a transmission buffer.
+      if(!(m instanceof THREE.MeshBasicMaterial)&&
+        !(m instanceof THREE.MeshPhysicalMaterial&&m.transmission===0&&m.displacementMap===null))return;
+      const geometry=object.geometry as THREE.BufferGeometry;
+      if(!geometry.boundingBox)geometry.computeBoundingBox();
+      const box=geometry.boundingBox?.clone().applyMatrix4(object.matrixWorld);
+      if(!box||box.isEmpty()||!box.min.toArray().concat(box.max.toArray()).every(Number.isFinite))return;
+      candidates.push({mesh:object,box});
+    }
+    this.bounds=candidates;
+  }
+
+  draw(rect:Readonly<Rect>,width:number,height:number,camera:THREE.Camera,paint:()=>void):number{
+    if(!this.bounds.length||!(width>0&&height>0)){paint();return 0;}
+    // Extra CSS-pixel margin outside the already padded damage rect. It is
+    // only a bound for conservative rejection; no change to the draw area.
+    const l=2*Math.max(0,rect.x-2)/width-1, r=2*Math.min(width,rect.x+rect.width+2)/width-1;
+    const t=1-2*Math.max(0,rect.y-2)/height, b=1-2*Math.min(height,rect.y+rect.height+2)/height;
+    if(!(r>l&&t>b)){paint();return 0;}
+    this.normalizedCrop.set(2/(r-l),0,0,-(r+l)/(r-l),0,2/(t-b),0,-(t+b)/(t-b),0,0,1,0,0,0,0,1);
+    this.cropProjection.multiplyMatrices(this.normalizedCrop,camera.projectionMatrix).multiply(camera.matrixWorldInverse);
+    this.frustum.setFromProjectionMatrix(this.cropProjection);
+    for(const {mesh,box} of this.bounds){
+      if(mesh.visible&&!this.frustum.intersectsBox(box)){
+        this.hidden.push(mesh);
+        mesh.visible=false;
+      }
+    }
+    const count=this.hidden.length;
+    try{paint();}finally{
+      for(const object of this.hidden)object.visible=true;
+      this.hidden.length=0;
+    }
+    return count;
+  }
+}
