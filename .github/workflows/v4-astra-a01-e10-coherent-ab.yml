@@ -1,4 +1,4 @@
-name: A01 E10 coherent projection: identical pixels, independent math and counterbalanced paint
+name: 'A01 E10 coherent projection: identical pixels, independent math, counterbalanced paint'
 on:
   push:
     branches: ['cloud/v4-astra-final-seal-a01-20261210']
