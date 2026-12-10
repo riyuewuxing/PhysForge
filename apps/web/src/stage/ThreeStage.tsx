@@ -1147,14 +1147,14 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let lastSyncedLayers = readLayers();
     syncState(readState(), lastSyncedParams, lastSyncedLayers);
 
-    let e10SeedPaint: number | null = null;
+    let coldSeedPaint: number | null = null;
     const renderLoop = (now: number) => {
       rafId = requestAnimationFrame(renderLoop);
-      let startingE10Seed: number | null = null;
+      let startingColdSeed: number | null = null;
       if (morph) {
-        if (e10SeedPaint !== null) {
-          if (!contextLost) morph.anchorManualToPaint(e10SeedPaint, now);
-          e10SeedPaint = null;
+        if (coldSeedPaint !== null) {
+          if (!contextLost) morph.anchorManualToPaint(coldSeedPaint, now);
+          coldSeedPaint = null;
         }
         const target = morphPropsRef.current.morphTarget;
         const command = storyCameraCommandRef?.current;
@@ -1186,9 +1186,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           if (target === 1 && morph.getMorphT() === 0 && !morph.isAnimating) {
             morph.syncFromOrbitPosition(camera.position, controls.target, camera.fov);
           }
-          const coldE10Raise=isMag3d&&target===0&&initialViewport&&morph.getMorphT()===1&&!morph.isAnimating;
+          const coldRaise=(isMag3d||isInductionStage)&&target===0&&initialViewport&&morph.getMorphT()===1&&!morph.isAnimating;
           morph.startMorphTo(target, now);
-          if(coldE10Raise&&morph.isAnimating)startingE10Seed=now;
+          if(coldRaise&&morph.isAnimating)startingColdSeed=now;
           lastMorphTarget = target;
           flatNotified = false;
           dirty = true;
@@ -1568,7 +1568,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         try{renderer.render(scene,renderCamera);}finally{renderer.setScissorTest(false);}
       }else renderer.render(scene,renderCamera);
       cssRenderer.render(scene, renderCamera);
-      if(startingE10Seed!==null)e10SeedPaint=startingE10Seed;
+      if(startingColdSeed!==null)coldSeedPaint=startingColdSeed;
       if (paintedCameraRef) {
         const view = morph && morph.getMorphT() === 0 && !morph.isAnimating && renderCamera === camera && latestState != null
           ? spatialViewFromOrbit(camera.position.toArray(), controls.target.toArray(), camera.getEffectiveFOV()) : null;
