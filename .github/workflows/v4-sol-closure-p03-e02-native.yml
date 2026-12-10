@@ -1,4 +1,4 @@
-name: PhysForge P03 exact E02 manual-camera dual native retest
+name: PhysForge P03 exact E02 manual-camera and B4 single-file isolation
 on:
   push:
     branches: ['cloud/v4-sol-closure-p03-20261210']
@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 20
     env:
       VITE_BASE_PATH: /PhysForge/
-      E02_BASE: 237988bd4ba8d7ab719ae35fbef04a1ce7bfb4f5
+      E02_BASE: 939c4a3f1ca3bc4e6f11daefde19f43e581ff8f6
     steps:
       - uses: actions/checkout@v4
         with:
@@ -94,6 +94,7 @@ jobs:
           node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset closed-switch-const-u --out artifacts/e02-manual-fixture/e02.html
           node --check scripts/audit-v4-sol-p03-e02-manual-native.mjs
           timeout 280 node scripts/audit-v4-sol-p03-e02-manual-native.mjs
+          node scripts/audit-v4-p03-b4-cap.mjs | tee artifacts/premerge/b4.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -102,5 +103,6 @@ jobs:
             artifacts/premerge/
             artifacts/e02-manual-owner-native/
             artifacts/e02-manual-fixture/
+            artifacts/b4-size-fixtures-r678/
           if-no-files-found: error
           retention-days: 14
