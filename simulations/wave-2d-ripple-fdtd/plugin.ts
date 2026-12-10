@@ -128,7 +128,13 @@ export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveF
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p),f=(n:number|undefined,d=3)=>n===undefined?'\\text{—}':n.toFixed(d),c=p.waveSpeed,lambda=p.wavelengthCells*DX;
     const common=[{id:'fdtd-cfl',label:'实际物理步长与 CFL',latex:'\\begin{gathered}r=\\frac{c_0\\Delta t}{\\Delta x}\\\\r<\\frac{1}{\\sqrt2}\\end{gathered}',substitutedLatex:'\\begin{aligned}\\Delta t&='+s.fdtdRef.dt.toFixed(5)+'\\text{ s}\\\\r&='+s.courantNumber.toFixed(3)+'\\\\t_{\\rm field}&='+s.fieldTime.toFixed(3)+'\\text{ s}\\end{aligned}'},{id:'fdtd-screen',label:'实际时间窗内均方位移（非能流）',latex:'\\begin{gathered}\\langle u^2\\rangle_j=\\\\\\frac{1}{N}\\sum_{k=1}^{N}\\\\u^2(x_S,y_j,t_k)\\end{gathered}',substitutedLatex:'\\begin{aligned}N&='+s.screenAverageSamples+'\\\\\\langle u^2\\rangle_0&='+f(o.centerScreenIntensity,5)+'\\end{aligned}'}];
-    if(!s.geometry.valid)return [{id:'invalid',label:'双缝条件不成立，未启动求解',latex:'a<d',substitutedLatex:'\\begin{gathered}a='+s.geometry.requestedWidth+'\\text{ 格},\\quad d='+s.geometry.requestedSeparation+'\\text{ 格}\\\\\\text{开口重叠，请调整参数}\\end{gathered}'}];
+    if(!s.geometry.valid){
+      const {requestedWidth:a,requestedSeparation:d}=s.geometry;
+      const touching=p.mode==='double-slit'&&a===d&&Number.isSafeInteger(a)&&a>=14&&a<=20;
+      const diagnostic=touching?'两缝相接，请调整参数':'开口重叠，请调整参数';
+      return [{id:'invalid',label:'双缝条件不成立，未启动求解',latex:'a<d',
+        substitutedLatex:'\\begin{gathered}a='+a+'\\text{ 格},\\quad d='+d+'\\text{ 格}\\\\\\text{'+diagnostic+'}\\end{gathered}'}];
+    }
     if(p.mode==='double-slit'){
       const d=s.geometry.separationCells*DX,L=(s.screenI-s.wallI)*DX,first=d>lambda?lambda/2*Math.sqrt(1+4*L*L/(d*d-lambda*lambda)):undefined;
       return [...common,{id:'fdtd-fringe',label:'理想等相位点源参考，非有限缝实测峰值',latex:'|r_2-r_1|=m\\lambda',substitutedLatex:'\\begin{aligned}d&='+d.toFixed(2)+'\\text{ m}\\\\a&='+(s.geometry.widthCells*DX).toFixed(2)+'\\text{ m}\\\\y_{1,\\rm ideal}&='+f(first)+'\\text{ m}\\end{aligned}'},{id:'paraxial',label:'仅在近轴远场的间距近似',latex:'\\Delta y\\approx L\\lambda/d',substitutedLatex:'\\Delta y_{\\rm parax}='+(L*lambda/d).toFixed(3)+'\\text{ m}'}];

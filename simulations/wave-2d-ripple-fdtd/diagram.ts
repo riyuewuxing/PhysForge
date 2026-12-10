@@ -42,7 +42,8 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
       const gridInputs=Number.isSafeInteger(g.requestedWidth)&&g.requestedWidth>=3&&g.requestedWidth<=20
         &&Number.isSafeInteger(g.requestedSeparation)&&g.requestedSeparation>=14&&g.requestedSeparation<=52;
       reason=!gridInputs?'缝宽与中心距须为范围内整格数 · 未启动求解'
-        :g.requestedWidth>=g.requestedSeparation?'缝宽 '+g.requestedWidth+' 格 > 中心距 '+g.requestedSeparation+' 格 · 未启动求解'
+        :g.requestedWidth===g.requestedSeparation?'缝宽 = 中心距 = '+g.requestedWidth+' 格 · 两缝相接，未启动求解'
+        :g.requestedWidth>g.requestedSeparation?'缝宽 '+g.requestedWidth+' 格 > 中心距 '+g.requestedSeparation+' 格 · 未启动求解'
           :'双缝超出有效网格范围 · 未启动求解';
     }else{
       const label=p.mode==='single-slit'?'实际开口宽度':'障碍物半宽';
