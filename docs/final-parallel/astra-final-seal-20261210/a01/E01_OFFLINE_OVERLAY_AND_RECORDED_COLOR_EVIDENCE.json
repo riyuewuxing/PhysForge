@@ -1,0 +1,28 @@
+{
+  "prior": "2ee4e1392258a136663a22a00235ef93f6900ad6",
+  "webVerified": {
+    "run": 48614821697,
+    "scope": "1024,1280 original CSS content now fully visible; before measured V0/E intersections and after measured none on Web."
+  },
+  "fileOriginal": {
+    "run": 48615806742,
+    "artifact": 16438775926,
+    "image": "uniform-three-point-trisection-restored.png",
+    "actual": "Native offline q/m button obscures the middle of v₀ (0.18 s scale) AND E=4.45 V/m on the 1024 projector original. Web corrected in 2ee4; offline equivalent was not assumed. At 1280 reordered potential also approaches the label."
+  },
+  "change": "Reserve actual rendered native controls as obstacles in standalone sf-canvas only for uniform-three-point; no change to physical coordinates, vector values, generated worksheet content, paint area, or magnification.",
+  "video": {
+    "actualRun": 48616052343,
+    "artifact": 16437602913,
+    "stream": {
+      "codec": "vp8",
+      "range": "pc",
+      "matrix": "bt709"
+    },
+    "decoderDefaultFrame": {
+      "range": "tv",
+      "matrix": "bt470bg"
+    },
+    "fidelity": "Default ffmpeg decode darkened authored background; actual state and trail exist. Do not loosen pixel threshold. Compare container-metadata and true browser decodes before classification."
+  }
+}

@@ -554,7 +554,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     // Host chrome can overlap a full-size backing canvas in workbench mode.
     // Read actual bounds only for this preset; the standalone canvas has no
     // floating chrome. Never use guessed breakpoint panel widths.
-    const hostRects = (isEqualStockPair(params)||uniformCaptions) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
+    const hostId=ctx.canvas?.dataset?.testid;
+    const nativeHost=hostId==='simulation-canvas'||(uniformCaptions&&hostId==='sf-canvas');
+    const hostRects = (isEqualStockPair(params)||uniformCaptions) && nativeHost ? (() => {
       const canvas=ctx.canvas,b=canvas.getBoundingClientRect();
       if(!b.width||!b.height)return [];
       return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'+(uniformCaptions?',button[data-testid^="direct-scalar-"][aria-expanded]':'')))
