@@ -1,7 +1,7 @@
 {
   "schema": "physforge.a01.b442.twenty-one.v1",
   "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
-  "asOf": "2026-12-10T19:24Z",
+  "asOf": "2026-12-10T19:33Z",
   "history": "21 original unsigned stable keys; inherited 176 formal admissions, none added. Ledger at creation has nine other whole keys. These fresh receipts alone are not technical/full admissions.",
   "namedStandalone": {
     "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16443007405",
@@ -168,7 +168,8 @@
       "48623620428": 140,
       "48625810770": 4
     },
-    "views": "Both real app-configured studio/presentation views; no claim about OS fullscreen. Five widths × 2 themes × Web/disconnected individual pupil HTML × 2 modes × 21. Review sheets are not pixel-perfect or formal signature."
+    "views": "Both real app-configured studio/presentation views; no claim about OS fullscreen. Five widths × 2 themes × Web/disconnected individual pupil HTML × 2 modes × 21. Review sheets are not pixel-perfect or formal signature.",
+    "review": "42 sheets actually viewed (2 per named stock). Native 1024px crops showed real defects despite full screenshot provenance. No blanket PASS, see PUPIL_NATIVE_COMPACT_DEFECTS.json."
   },
   "exports": "21 x 2 release bases x six independently hashed actual downloads: model-sized SVG + 6x raster print, TikZ, scene JSON, strobe PNG, genuine native WebM. The first ten exercise actual moving scenes; the other eleven are explicitly initial/held exports (not substituted for animation).",
   "artifacts": {
@@ -355,6 +356,59 @@
           "reports_sha256": {
             "equivalence.json": "ee1cd941422da4596c654312e294f86006082dc1796671c2f0f8a87939b93537",
             "origins.json": "15ef6589997da6b2b786d80015b17bf3f8550418288e82f90a52d9c5217d0c25"
+          }
+        }
+      ]
+    },
+    "thermalSevenOwnControls": {
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48627870065",
+      "artifacts": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48627870065/artifacts/16446515601",
+          "zip_sha256": "sha256:9e4c82a076c2b2a8cf3ecad4dbb261027a23486725c44e21fe3beae2c59600f0",
+          "report_sha256": "a6cd06a0593b400dc98f4f25bf87f9aabef4beb15e8c87e9bddfe0f2bd1b6a08",
+          "status": "PASS",
+          "samples": [
+            "idealInitialReusedBaseline",
+            "idealLocalMolesEdit",
+            "idealNativeHotSourceDrag",
+            "idealActualPresetReset",
+            "crossedReservoirsInitial",
+            "crossedReservoirNativeRecovery",
+            "crossedActualPresetReset"
+          ],
+          "images": 14,
+          "calibration": {
+            "hash": "4ab1b88d82f2449f0b8b87bb0ec89b2de8e46bcccf1f999d7f7c6a79de9e522c",
+            "data": {
+              "online": 200,
+              "reason": "net::ERR_INTERNET_DISCONNECTED",
+              "priorToFile": true,
+              "routes": 0
+            }
+          }
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48627870065/artifacts/16444414685",
+          "zip_sha256": "sha256:85430f21d3123e5b9b6350e90e286e4753098d2d829e4e8bbf9b5c8aac5f9773",
+          "report_sha256": "1781df0891a7642731a7aa872705d3f7834f529931de69e894e0e0f1054f8c70",
+          "status": "SCOPED_PASS",
+          "samples": [
+            "kinetic-md-300-maxwell",
+            "md-400-pollen",
+            "md-fast-sample",
+            "rect-pv-thermo-cycle",
+            "rect-pv-wide"
+          ],
+          "images": 26,
+          "calibration": {
+            "hash": "4ab1b88d82f2449f0b8b87bb0ec89b2de8e46bcccf1f999d7f7c6a79de9e522c",
+            "data": {
+              "online": 200,
+              "reason": "net::ERR_INTERNET_DISCONNECTED",
+              "priorToFile": true,
+              "routes": 0
+            }
           }
         }
       ]

@@ -77,3 +77,7 @@ Recomputed the four explicitly approved 405/650-nm classroom cases from [origina
 ## 2026-12-10 19:24 UTC | B442：21个原未签课堂键的实证检查点（不是正式签收）
 - 仍为9个逐项技术闭环、216个授权键未整行关闭。刚取得21个独立学生HTML、42组真实六格式教师实产（252件），以及21×5尺寸×2主题×2宿主×2呈现态=840张经校验和回源确认的PNG。42张接触表正在逐图审阅，暂不提升整行；旧原件中两份UHD低色采样误报与14份热学选择器错认均保留，定向正证有独立来源。
 - [当前热学真实时序](https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120)：14个双宿主场景，三个粒子系共444个可见变化采样，最大相对能量漂移2.72×10⁻¹⁵；四个静态循环无假播放。[当前X02](https://github.com/riyuewuxing/PhysForge/actions/runs/48626489631) 8个逐键物理项及独立原生触控含负对照；[2EE4→B442两基址浏览器真实加载闭包](https://github.com/riyuewuxing/PhysForge/actions/runs/48626553642) 21/21×2，仅观测到的请求零不等价，未触发懒模块不借此推断。明细和ZIP/报告SHA见 CURRENT_B442_TWENTYONE_RECEIPTS.json。下一项：补热学七套原始可编辑控件/复位；把图像实审、历史十键原件与逐项真实证据合账。
+
+## 19:33 UTC | 原生尺寸否决：断网图题字互压，而非物理失败
+- 首次人工浏览42张20格接触表后回源1:1原PNG，发现1024×571 X02标尺真实遮字、C01四刚体互压、部分C02与热学按钮盖物理图。小图看起来正常、像素非空和数学测试通过，均不能抵消。因此没有把21条一键改绿。`PUPIL_NATIVE_COMPACT_DEFECTS.json` 逐行列原图URL、像素哈希及比较对照。
+- [真实T02直接编辑/复位](https://github.com/riyuewuxing/PhysForge/actions/runs/48627870065) 已经成功：两类热循环、三类气体与两类矩形循环；双宿主40张原件；干净文本端点在线200、断网ERR_INTERNET_DISCONNECTED，离线文件没有路由伪造。正在在相同真实尺寸做字形与编辑器遮挡对照，保留滚动可达的示波器、原物理和可操作性。

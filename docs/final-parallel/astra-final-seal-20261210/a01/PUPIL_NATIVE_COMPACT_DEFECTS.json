@@ -1,0 +1,360 @@
+{
+  "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+  "point": "2026-12-10T19:33Z",
+  "scope": "Native-sized public ZIP screenshot crops, not crops of contact sheets. Some rows are comparative controls. Unresolved cases remain NEEDS_WORK; no formal sign.",
+  "kind": "G/L3 visual legibility and true offline classroom presentation, not engine physics",
+  "observations": [
+    {
+      "stock": "harmonic-undamped",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/harmonic-undamped-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 85,
+        "opaque": 5376
+      },
+      "imageSHA256": "5b626d59dae1cb604579e88bd89c2e180baa0ce4d6169335ab29ab0aa08acc57",
+      "note": "Axes, point, initial state and label are distinct at native size; one scalar editor adjacent to zero axis; compare group-wide fix without touching its state."
+    },
+    {
+      "stock": "coriolis-rotating-disk",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/coriolis-rotating-disk-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 186,
+        "opaque": 5376
+      },
+      "imageSHA256": "5f84f638524e9f3e5d16acaa23af227c8f47824d4458c7bcc3192fb22e48e511",
+      "note": "Initial-condition button covers paired coordinate axes near center."
+    },
+    {
+      "stock": "coupled-normal-modes-beat",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/coupled-normal-modes-beat-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 213,
+        "opaque": 5376
+      },
+      "imageSHA256": "3bee21f6d7ca2948e89f621c3db52848e636c0d11c0313d38cc57e5d6accc994",
+      "note": "Parameterized owner button overlays right spring/mass at compact file presentation."
+    },
+    {
+      "stock": "bowling-backspin-return",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/bowling-backspin-return-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 360,
+        "opaque": 5376
+      },
+      "imageSHA256": "9a556ea9d8a8b359e204fac58eddaeeb0d79defe59ee19195fad61a1e131ef8c",
+      "note": "Edit chip sits over lower energy strip in this compact file; compare positive/negative runs."
+    },
+    {
+      "stock": "four-rigid-bodies-incline-race",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/four-rigid-bodies-incline-race-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 283,
+        "opaque": 5376
+      },
+      "imageSHA256": "b45ff7b9f246b87749ff9f54ed36c59e72afbdb098f1d63c0996ca1b2ce47470",
+      "note": "Shortened stage causes adjacent wheel/spatial labels to overlap between rows; owner chip touches upper title."
+    },
+    {
+      "stock": "solid-sphere-slip-to-roll",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/solid-sphere-slip-to-roll-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 338,
+        "opaque": 5376
+      },
+      "imageSHA256": "fb24b2c691b60993529cf70d2d3eafac09c1fbbc3346fed08d8ac4c6488152df",
+      "note": "Same native furniture obscures part of energy strip; do not re-use different physical case."
+    },
+    {
+      "stock": "bulb-divider-vs-limit",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/bulb-divider-vs-limit-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 186,
+        "opaque": 5376
+      },
+      "imageSHA256": "eb664c7e4fb602fcf58eb35ca2bb02d949f100c4ae535623c756a9f6c26189ea",
+      "note": "In small file circuit lower branch touches native chart heading/readout."
+    },
+    {
+      "stock": "caliper-micrometer-drill",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/caliper-micrometer-drill-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 459,
+        "opaque": 5376
+      },
+      "imageSHA256": "9ffaa58c9e4e77cc849a6e476bc5b20882fa72d4b640706f9ecb84b8ca91355c",
+      "note": "Quantitative ruler digits collide with target and micro scale row; formal reading not acceptable despite actual scalar correctness."
+    },
+    {
+      "stock": "emf-voltmeter-across-source",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16444707625",
+      "archiveSHA256": "sha256:eca2ec387d2a8d240aa3718bc5796eb6262605cd7be7369471b608972a9671ec",
+      "file": "classroom-file-1024-projector/emf-voltmeter-across-source-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 230,
+        "opaque": 5376
+      },
+      "imageSHA256": "14e0457a20242ef6562131cef00a66016a616def8c922699990903d5fd545e12",
+      "note": "Three on-stage edit chips obscure native voltage-source symbols/value."
+    },
+    {
+      "stock": "carnot-crossed-reservoirs",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48624763395/artifacts/16443028142",
+      "archiveSHA256": "sha256:7b3effe3267f1e04875a6a9b8bcbe9df0a5d9c47f5a29fd5161d383b8c152085",
+      "file": "classroom-file-1024-projector/carnot-crossed-reservoirs-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 438,
+        "width": 684,
+        "height": 438,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 139,
+        "opaque": 5376
+      },
+      "imageSHA256": "f47b9155d2a499c5a59c0c2cedc1c04be4682537ceb9a9f94f5f0768733bf12b",
+      "note": "Expected invalid 400/450 state is actually legible; no physically impossible path/net value is present."
+    },
+    {
+      "stock": "kinetic-md-300-maxwell",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48624763395/artifacts/16443028142",
+      "archiveSHA256": "sha256:7b3effe3267f1e04875a6a9b8bcbe9df0a5d9c47f5a29fd5161d383b8c152085",
+      "file": "classroom-file-1024-projector/kinetic-md-300-maxwell-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 546,
+        "opaque": 5376
+      },
+      "imageSHA256": "01d5f33844b781ee531693614240b99b4de333330ebe31495d11faefd487e786",
+      "note": "Initial samples editor covers the top of particle view and header."
+    },
+    {
+      "stock": "md-400-pollen",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48624763395/artifacts/16443028142",
+      "archiveSHA256": "sha256:7b3effe3267f1e04875a6a9b8bcbe9df0a5d9c47f5a29fd5161d383b8c152085",
+      "file": "classroom-file-1024-projector/md-400-pollen-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 507,
+        "opaque": 5376
+      },
+      "imageSHA256": "32c3bfec93c41aa5e5bceae03a851493962d3119c19978834b723d754daf8e2a",
+      "note": "Initial samples editor occludes top of 400-particle box label; retain plotting/click capability."
+    },
+    {
+      "stock": "md-fast-sample",
+      "role": "presentation",
+      "W": 1024,
+      "theme": "projector",
+      "host": "file",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48624763395/artifacts/16443028142",
+      "archiveSHA256": "sha256:7b3effe3267f1e04875a6a9b8bcbe9df0a5d9c47f5a29fd5161d383b8c152085",
+      "file": "classroom-file-1024-projector/md-fast-sample-presentation.png",
+      "pose": {
+        "x": 11,
+        "y": 124,
+        "w": 684,
+        "h": 220,
+        "width": 684,
+        "height": 220,
+        "viewport": [
+          1024,
+          571
+        ],
+        "dpr": 1,
+        "colors": 413,
+        "opaque": 5376
+      },
+      "imageSHA256": "b1183ea6c2377b68260650aad8ff31664f23bfc90da19ad89aa7bdb9d0f49a9f",
+      "note": "Visible 200-particle box and plot unobstructed in this particular native capture; do not infer sibling clearance."
+    }
+  ],
+  "next": "Positive isolated controlled CSS A/B on same native 1024/1280 readouts with actual Canvas TextMetrics and chip rectangles. Preserve scroll-reachable real time channel plot and native object editing. Reject failed variant rather than overriding a visual deficit."
+}
