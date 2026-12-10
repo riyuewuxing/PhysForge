@@ -1,0 +1,66 @@
+name: P03 build readable review contacts from already verified public native originals
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p03-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p03-native-contacts.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  contact:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/assemble-v4-sol-p03-contact-review.py
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify no model checkout and identical public source
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p03-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations
+          test -f scripts/assemble-v4-sol-p03-contact-review.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 48536180464
+          github-token: ${{ github.token }}
+          pattern: p03-closure-l3-pages-matrix-*
+          path: evidence-input/broad
+      - uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 48536180464
+          github-token: ${{ github.token }}
+          pattern: p03-closure-l3-pages-size-*
+          path: evidence-input/broad
+      - uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 48536180464
+          github-token: ${{ github.token }}
+          pattern: p03-closure-l3-pages-passive-*
+          path: evidence-input/broad
+      - uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 48537591035
+          github-token: ${{ github.token }}
+          pattern: p03-closure-final-pages-model-delta*
+          path: evidence-input/delta
+      - run: python scripts/assemble-v4-sol-p03-contact-review.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p03-authorized-native-visual-review-contacts
+          path: artifacts/p03-closure-contact/
+          if-no-files-found: error
+          retention-days: 21
