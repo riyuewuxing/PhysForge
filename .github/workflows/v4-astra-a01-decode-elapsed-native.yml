@@ -1,0 +1,69 @@
+name: 'A01 decode all eighteen existing native WebM original files on exact current product and validate held source'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-decode-elapsed-native.yml']
+permissions: {contents: read, actions: read}
+env: {PF_PRODUCT: 2ee4e1392258a136663a22a00235ef93f6900ad6, A01: docs/final-parallel/astra-final-seal-20261210/a01}
+jobs:
+  decode:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 16
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/e01_verify_recorded_video.py
+      - name: Verify positive allowlist before installing any tool; no simulation, registry, app or mixed test material exists
+        run: |
+          set -euxo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/$A01/e01_verify_recorded_video.py"
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null;then
+            sudo apt-get -q update
+            sudo apt-get -qy --no-install-recommends install ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a01-2ee4-e01-teacher-*
+          repository: riyuewuxing/PhysForge
+          run-id: 48614821697
+          github-token: ${{ github.token }}
+          path: inputs
+      - name: Validate the actual upstream outputs and decode the original files instead of recording them again
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence retained
+          decoder="$PWD/$A01/e01_verify_recorded_video.py"
+          for w in root pages;do for n in 0 1 2;do
+            dir="$PWD/inputs/a01-2ee4-e01-teacher-$w-$n/exports-$w-$n"
+            mkdir -p "retained/$w-$n/evidence"; ln -s "$dir" "retained/$w-$n/evidence/exports-$w-$n"
+            python3 - "$dir" "$PF_PRODUCT" <<'PY'
+          import sys,json,pathlib,hashlib
+          d=pathlib.Path(sys.argv[1]);r=json.loads((d/'report.json').read_text());assert r['product']==sys.argv[2] and r['source']=='475ff5ad0e379c8fd8681c465093e11997d1a3b8' and len(r['rows'])==3
+          for q in r['rows']:
+           assert q['status']=='PASS' and len(q['objects'])==6
+           for x in q['objects']+q['sourceFrames']:
+            b=(d/x['file']).read_bytes();assert hashlib.sha256(b).hexdigest()==x['sha256']
+          PY
+            (cd "retained/$w-$n";python3 "$decoder")
+            cp "$dir/decoded-video.json" "evidence/$w-$n.json"
+          done;done
+          dpkg-query -W ffmpeg > evidence/decoder-version.txt || ffmpeg -version > evidence/decoder-version.txt
+          sha256sum evidence/*.json > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-2ee4-e01-original-video-decoding, path: evidence/, if-no-files-found: error, retention-days: 30}
