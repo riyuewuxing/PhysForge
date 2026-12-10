@@ -1,0 +1,1054 @@
+{
+  "schema": "physforge.p02.sol.temporal.v1",
+  "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+  "driver": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
+  "run": "48496552201",
+  "entry": "/PhysForge/assets/index-BaValxWI.js",
+  "effectiveDist": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+  "scope": "All seven T02 stocks: three genuine MD animations and four static physics/transport negatives; one synthetic half-life stock only. No stock or formal promotion.",
+  "rows": [
+    {
+      "stock": "kinetic-md-300-maxwell",
+      "type": "md",
+      "host": "web",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "kinetic-md-300-maxwell-web-initial.png",
+          "bytes": 531232,
+          "sha256": "f1da16e0af510f0b77b95802d8033ac81120b8a097700a659a59923b01211109"
+        },
+        {
+          "file": "kinetic-md-300-maxwell-web-paused.png",
+          "bytes": 540451,
+          "sha256": "ccea342f464deab71b46817a10e7202450a4faf5b1ecd56070b4efc95332e281"
+        },
+        {
+          "file": "kinetic-md-300-maxwell-web-reset.png",
+          "bytes": 531959,
+          "sha256": "df8964f6e63d4a1dd34750ba22b529b45403b78a003e3840cdba4ec24033a513"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "initialRaster": "5176c7347c920b54e1a6ce3b5f5b05798ededff485eb64a8612bcc418aeedf1f",
+      "paused": {
+        "t": 1.5458333333333292,
+        "outerTime": 1.5458333333333292,
+        "wall": 36.74878392594027,
+        "impulse": 2272.2998060873006,
+        "L": 10,
+        "e": 2272.0326530710845,
+        "gasE": 2260.9870120721516,
+        "temperature": 7.536623373573833,
+        "n": 300,
+        "pollen": 1,
+        "particles": 301,
+        "trails": 241,
+        "gap": 0.000888897556418522,
+        "collisions": 2635,
+        "substeps": 2,
+        "energyRelativeError": 1.000750033833772e-15
+      },
+      "pausedRaster": "20ccd949f723f9a856fc51db67746c895b3940a38ffddeeb334cc287a3d50c48",
+      "sampleCount": 79,
+      "science": {
+        "N": 300,
+        "pollen": true,
+        "speed": 1,
+        "E0": 2272.032653071082,
+        "maxRelE": 1.000750033833772e-15,
+        "maxPressureError": 4.547473508864641e-13,
+        "maxPollenEnergy": 17.330789588746484,
+        "maxCollision": 2635,
+        "impulse": 2272.2998060873006
+      },
+      "frameFile": {
+        "file": "kinetic-md-300-maxwell-web-frames.json",
+        "sha256": "2df83c8ea7a8f22b911e490887add4e10745c24ed5664cedf2586f35d068abcb",
+        "bytes": 39283
+      },
+      "pausedInitialOwner": {
+        "visible": false
+      },
+      "trusted": [
+        [
+          "btn-play-pause",
+          "运行"
+        ],
+        [
+          "btn-play-pause",
+          "暂停"
+        ],
+        [
+          "btn-reset",
+          "重置"
+        ]
+      ]
+    },
+    {
+      "stock": "kinetic-md-300-maxwell",
+      "type": "md",
+      "host": "file",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "kinetic-md-300-maxwell-file-initial.png",
+          "bytes": 227774,
+          "sha256": "47158996e1ee0d683199de1dc51cc3a9dc948244353bf35aa8b6407a4a30209f"
+        },
+        {
+          "file": "kinetic-md-300-maxwell-file-paused.png",
+          "bytes": 241583,
+          "sha256": "48f42d3cbc0ac73a96a3a1f3b5791b770a97dc7278e8ebf5220437a946971b97"
+        },
+        {
+          "file": "kinetic-md-300-maxwell-file-reset.png",
+          "bytes": 227774,
+          "sha256": "47158996e1ee0d683199de1dc51cc3a9dc948244353bf35aa8b6407a4a30209f"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "html": {
+        "bytes": 2184570,
+        "sha256": "8a07b86c67aab0dd6ef9025d1028fac996c5ad962eba1b314def54c1a5b07aca"
+      },
+      "initialRaster": "2fb73ad6072a77576653410fdfa3ba58c2d2729dd8bdd59afb406e6e53e45b17",
+      "paused": {
+        "t": 1.3458333333333299,
+        "outerTime": 1.3458333333333299,
+        "wall": 36.47476852837057,
+        "impulse": 1963.5583724439437,
+        "L": 10,
+        "e": 2272.0326530710813,
+        "gasE": 2268.264900062947,
+        "temperature": 7.560883000209832,
+        "n": 300,
+        "pollen": 1,
+        "particles": 301,
+        "trails": 241,
+        "gap": 0.006308373521565436,
+        "collisions": 2294,
+        "substeps": 2,
+        "energyRelativeError": 4.0030001353350887e-16
+      },
+      "pausedRaster": "7b2bf88a1c77ffad90f786eac1512681305fec562266856996d43b704f0a0ba6",
+      "sampleCount": 62,
+      "science": {
+        "N": 300,
+        "pollen": true,
+        "speed": 1,
+        "E0": 2272.032653071082,
+        "maxRelE": 8.006000270670177e-16,
+        "maxPressureError": 4.547473508864641e-13,
+        "maxPollenEnergy": 18.608926920448994,
+        "maxCollision": 2294,
+        "impulse": 1963.5583724439437
+      },
+      "frameFile": {
+        "file": "kinetic-md-300-maxwell-file-frames.json",
+        "sha256": "64f1a18b5f03c1ec7c30a0ffd892105497f0351f8388e099e9d3b2fc50d62f4e",
+        "bytes": 30743
+      },
+      "pausedInitialOwner": {
+        "visible": false
+      },
+      "trusted": [
+        [
+          "sf-play-pause",
+          "运行"
+        ],
+        [
+          "sf-play-pause",
+          "暂停"
+        ],
+        [
+          null,
+          "复位"
+        ]
+      ]
+    },
+    {
+      "stock": "md-400-pollen",
+      "type": "md",
+      "host": "web",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "md-400-pollen-web-initial.png",
+          "bytes": 547458,
+          "sha256": "baaf79afd5fb3de7dbf1b0cdb7cd7c16a29b892602f934c9bfb569f16585970e"
+        },
+        {
+          "file": "md-400-pollen-web-paused.png",
+          "bytes": 557190,
+          "sha256": "184ef7dc1554c954b672d5e356aa41f156ffb358c0ac80979adedb1d28f5343a"
+        },
+        {
+          "file": "md-400-pollen-web-reset.png",
+          "bytes": 548197,
+          "sha256": "b5e3b6905bd4856b4a4fb9d0f4f01d43cd593a3522be808d355c40c242c5de4c"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "initialRaster": "8853acfd2a99fbd3b2aa671f4ce7cb26a600a96cb6934c1d9823b8b7741810df",
+      "paused": {
+        "t": 1.7458333333333285,
+        "outerTime": 1.7458333333333285,
+        "wall": 51.592091857747725,
+        "impulse": 3602.84774806604,
+        "L": 10,
+        "e": 2842.470682138669,
+        "gasE": 2840.7209621815714,
+        "temperature": 7.101802405453924,
+        "n": 400,
+        "pollen": 1,
+        "particles": 401,
+        "trails": 241,
+        "gap": 0.0010032327409513764,
+        "collisions": 6099,
+        "substeps": 2,
+        "energyRelativeError": 6.399325118728231e-16
+      },
+      "pausedRaster": "1f53dbdc6a061cea768113124d59291a2a61c08de55fa77abb5e10e010819662",
+      "sampleCount": 54,
+      "science": {
+        "N": 400,
+        "pollen": true,
+        "speed": 1,
+        "E0": 2842.470682138671,
+        "maxRelE": 2.719713175459498e-15,
+        "maxPressureError": 9.094947017729282e-13,
+        "maxPollenEnergy": 9.101905774322404,
+        "maxCollision": 6099,
+        "impulse": 3602.84774806604
+      },
+      "frameFile": {
+        "file": "md-400-pollen-web-frames.json",
+        "sha256": "0a354ee1a4ffc9b943c0cb719189e3d488a531900f3bcef8fe527ca500cebfb1",
+        "bytes": 26975
+      },
+      "pausedInitialOwner": {
+        "visible": false
+      },
+      "trusted": [
+        [
+          "btn-play-pause",
+          "运行"
+        ],
+        [
+          "btn-play-pause",
+          "暂停"
+        ],
+        [
+          "btn-reset",
+          "重置"
+        ]
+      ]
+    },
+    {
+      "stock": "md-400-pollen",
+      "type": "md",
+      "host": "file",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "md-400-pollen-file-initial.png",
+          "bytes": 237498,
+          "sha256": "ef51dd8af7f52bc8e90d71a407044a7799bf0dcf2567111b0e1d7855cd2b50a5"
+        },
+        {
+          "file": "md-400-pollen-file-paused.png",
+          "bytes": 250747,
+          "sha256": "792a02965a86f1bea7f2e7267306eeb443e5f78c56b091a14f7c01cd07f9f0da"
+        },
+        {
+          "file": "md-400-pollen-file-reset.png",
+          "bytes": 237490,
+          "sha256": "27822f9190330b17c17e4c16748297c08d666d00237759990d02b64059828ab6"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "html": {
+        "bytes": 2184561,
+        "sha256": "7988dc643ae97459d6c15200be6b96d56e4d758ad2a7089038b00f9b45ce863d"
+      },
+      "initialRaster": "4887e0f2cfd02a69ef893e937d014d7d6690dc7382f54a8227bc18e19d732cbf",
+      "paused": {
+        "t": 1.3958333333333297,
+        "outerTime": 1.3958333333333297,
+        "wall": 53.59406572866732,
+        "impulse": 2992.3353365172507,
+        "L": 10,
+        "e": 2842.470682138668,
+        "gasE": 2836.418567820596,
+        "temperature": 7.091046419551487,
+        "n": 400,
+        "pollen": 1,
+        "particles": 401,
+        "trails": 241,
+        "gap": 0.0005342438783474401,
+        "collisions": 4820,
+        "substeps": 2,
+        "energyRelativeError": 9.598987678092346e-16
+      },
+      "pausedRaster": "25da5889991c470eed14b754e55cf301c53d5c527092a3176386b6031cb12492",
+      "sampleCount": 75,
+      "science": {
+        "N": 400,
+        "pollen": true,
+        "speed": 1,
+        "E0": 2842.470682138671,
+        "maxRelE": 2.5597300474912924e-15,
+        "maxPressureError": 4.547473508864641e-13,
+        "maxPollenEnergy": 11.213137457798439,
+        "maxCollision": 4820,
+        "impulse": 2992.3353365172507
+      },
+      "frameFile": {
+        "file": "md-400-pollen-file-frames.json",
+        "sha256": "e1d7fa693ecdf214d31233de0911d9a6d726ed66194e27d526582623d623d0a1",
+        "bytes": 37471
+      },
+      "pausedInitialOwner": {
+        "visible": false
+      },
+      "trusted": [
+        [
+          "sf-play-pause",
+          "运行"
+        ],
+        [
+          "sf-play-pause",
+          "暂停"
+        ],
+        [
+          null,
+          "复位"
+        ]
+      ]
+    },
+    {
+      "stock": "md-fast-sample",
+      "type": "md",
+      "host": "web",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "md-fast-sample-web-initial.png",
+          "bytes": 509867,
+          "sha256": "9955299775d103e1821b5be2ccb4061ce6e41798cef0c109a6476d725de09d40"
+        },
+        {
+          "file": "md-fast-sample-web-paused.png",
+          "bytes": 519260,
+          "sha256": "72858fcec05605ca44583c147ba583d96a7ec81da2d0cc2848bc746f7b317c58"
+        },
+        {
+          "file": "md-fast-sample-web-reset.png",
+          "bytes": 510575,
+          "sha256": "f6b3955f31547efda7436d19ad83df5f040be7b7818c79254068c7d1becfdea1"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "initialRaster": "110eed744ccfe14e25078a2539e9e97e99f986aeee4de7b1308c956bacd11b0b",
+      "paused": {
+        "t": 1.429166666666663,
+        "outerTime": 1.429166666666663,
+        "wall": 78.17126048077304,
+        "impulse": 4468.790390817514,
+        "L": 10,
+        "e": 5706.879887879835,
+        "gasE": 5706.879887879836,
+        "temperature": 28.534399439399177,
+        "n": 200,
+        "pollen": 0,
+        "particles": 200,
+        "trails": 0,
+        "gap": 0.0056111650987015205,
+        "collisions": 1887,
+        "substeps": 2,
+        "energyRelativeError": 0
+      },
+      "pausedRaster": "22b0b594b63eef7409fdfbd3346ded4d448199a4a12ebfe4457226aa9132dd1c",
+      "sampleCount": 80,
+      "science": {
+        "N": 200,
+        "pollen": false,
+        "speed": 2,
+        "E0": 5706.879887879835,
+        "maxRelE": 9.562087021012965e-16,
+        "maxPressureError": 9.094947017729282e-13,
+        "maxPollenEnergy": 9.094947017729282e-13,
+        "maxCollision": 1887,
+        "impulse": 4468.790390817514
+      },
+      "frameFile": {
+        "file": "md-fast-sample-web-frames.json",
+        "sha256": "7081431af348832d84f90b2cdfb48d567c57b6b116a6d81b45b1a17b948a2c9d",
+        "bytes": 39490
+      },
+      "pausedInitialOwner": {
+        "visible": false
+      },
+      "trusted": [
+        [
+          "btn-play-pause",
+          "运行"
+        ],
+        [
+          "btn-play-pause",
+          "暂停"
+        ],
+        [
+          "btn-reset",
+          "重置"
+        ]
+      ]
+    },
+    {
+      "stock": "md-fast-sample",
+      "type": "md",
+      "host": "file",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "md-fast-sample-file-initial.png",
+          "bytes": 209896,
+          "sha256": "7d9c95c4d2d33f66aa42201bfe92c500c0de895996a9fa352dedf45a4988f916"
+        },
+        {
+          "file": "md-fast-sample-file-paused.png",
+          "bytes": 220056,
+          "sha256": "d89701ccac26418202ce5b74e681345cc4cc272176cd63c8d6c971a517bd3d89"
+        },
+        {
+          "file": "md-fast-sample-file-reset.png",
+          "bytes": 209901,
+          "sha256": "c16a4b0978c665a1ba33ddd42e3fa2b33aa1a7e666810975a788dc5d63a3457c"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "html": {
+        "bytes": 2184562,
+        "sha256": "81f3a7a992249b7c599627bf7e65ec86c64c016082b302afac86a332c88d991d"
+      },
+      "initialRaster": "a4f5c3484ef6cb6c1712efd663ab6c19b989d4113b4b20e80b4b065c6296e12d",
+      "paused": {
+        "t": 1.3166666666666633,
+        "outerTime": 1.3166666666666633,
+        "wall": 79.58647144386806,
+        "impulse": 4191.554162710374,
+        "L": 10,
+        "e": 5706.879887879838,
+        "gasE": 5706.879887879838,
+        "temperature": 28.53439943939917,
+        "n": 200,
+        "pollen": 0,
+        "particles": 200,
+        "trails": 0,
+        "gap": 0.009304075872798911,
+        "collisions": 1729,
+        "substeps": 3,
+        "energyRelativeError": 4.781043510506483e-16
+      },
+      "pausedRaster": "cb7f91aa3c73892918b2a9733575ddb662363f07a95677e95da9989137851059",
+      "sampleCount": 68,
+      "science": {
+        "N": 200,
+        "pollen": false,
+        "speed": 2,
+        "E0": 5706.879887879835,
+        "maxRelE": 1.1155768191181792e-15,
+        "maxPressureError": 9.094947017729282e-13,
+        "maxPollenEnergy": 1.8189894035458565e-12,
+        "maxCollision": 1729,
+        "impulse": 4191.554162710374
+      },
+      "frameFile": {
+        "file": "md-fast-sample-file-frames.json",
+        "sha256": "98f9b902f8051d49ff869d7e5e8bf371176fdf4f9fb6b892457ae8f7102b28e6",
+        "bytes": 33615
+      },
+      "pausedInitialOwner": {
+        "visible": false
+      },
+      "trusted": [
+        [
+          "sf-play-pause",
+          "运行"
+        ],
+        [
+          "sf-play-pause",
+          "暂停"
+        ],
+        [
+          null,
+          "复位"
+        ]
+      ]
+    },
+    {
+      "stock": "carnot-ideal-cycle",
+      "type": "carnot",
+      "host": "web",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "carnot-ideal-cycle-web-initial.png",
+          "bytes": 465211,
+          "sha256": "1250c43fcdca13e60aa4782a4752f7cb2bf69b95d274edfe013c694dda7e74cd"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "initialRaster": "8847823b7cec87bb00c9079706d520f87b33b78517b81b8f0b2ebffeadfc9498",
+      "science": {
+        "valid": true,
+        "W": 2285.539511258382,
+        "Q": 2285.539511258381,
+        "dU": 0,
+        "eta": 50.00000000000002,
+        "minK": 299.99999999999994,
+        "maxK": 600,
+        "segments": 4
+      },
+      "stableRaster": "8847823b7cec87bb00c9079706d520f87b33b78517b81b8f0b2ebffeadfc9498",
+      "transport": "PLAY_STEP_SPEED_DISABLED_AND_T_ZERO"
+    },
+    {
+      "stock": "carnot-ideal-cycle",
+      "type": "carnot",
+      "host": "file",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "carnot-ideal-cycle-file-initial.png",
+          "bytes": 184482,
+          "sha256": "45d34a7d5c7a9fd60faef100e0a70de73546ef9c1cb1d6f7e223942fec47808f"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "html": {
+        "bytes": 2184566,
+        "sha256": "64d375f91a272123ae1aec2ca283ad3ff5b324acef3f7daa2efc8a2530f36a35"
+      },
+      "initialRaster": "0501a5011afcfe95c4a9d870faade80f2bce8ca908626fbe078451d7afbd0853",
+      "science": {
+        "valid": true,
+        "W": 2285.539511258382,
+        "Q": 2285.539511258381,
+        "dU": 0,
+        "eta": 50.00000000000002,
+        "minK": 299.99999999999994,
+        "maxK": 600,
+        "segments": 4
+      },
+      "stableRaster": "0501a5011afcfe95c4a9d870faade80f2bce8ca908626fbe078451d7afbd0853",
+      "transport": "PLAY_STEP_SPEED_DISABLED_AND_T_ZERO"
+    },
+    {
+      "stock": "carnot-crossed-reservoirs",
+      "type": "invalid",
+      "host": "web",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "carnot-crossed-reservoirs-web-initial.png",
+          "bytes": 425392,
+          "sha256": "588d2fa5f54d4bf0d50f609878a1e10bc3c26b80884149bb95001ff9eb8b8ee4"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "initialRaster": "412d34160a1764362ad765b06865ab0472728e810aec7c4120932ab430b74b70",
+      "science": {
+        "valid": false,
+        "noEfficiency": true,
+        "request": [
+          400,
+          450
+        ]
+      },
+      "stableRaster": "412d34160a1764362ad765b06865ab0472728e810aec7c4120932ab430b74b70",
+      "transport": "PLAY_STEP_SPEED_DISABLED_AND_T_ZERO"
+    },
+    {
+      "stock": "carnot-crossed-reservoirs",
+      "type": "invalid",
+      "host": "file",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "carnot-crossed-reservoirs-file-initial.png",
+          "bytes": 117872,
+          "sha256": "90152f7ad95a31f24a5d18d079ed43864d1fb4c9945d6237b06c1a9c18066d3d"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "html": {
+        "bytes": 2184573,
+        "sha256": "4ff9c6a93cb17e3dfe840298320630d9746683d40f8e7071426e3321f0495a99"
+      },
+      "initialRaster": "cc9258b9941e369980f0b325e545d98b3a24aa4b5476162b0a3ff6b0b3313dd8",
+      "science": {
+        "valid": false,
+        "noEfficiency": true,
+        "request": [
+          400,
+          450
+        ]
+      },
+      "stableRaster": "cc9258b9941e369980f0b325e545d98b3a24aa4b5476162b0a3ff6b0b3313dd8",
+      "transport": "PLAY_STEP_SPEED_DISABLED_AND_T_ZERO"
+    },
+    {
+      "stock": "rect-pv-thermo-cycle",
+      "type": "rect",
+      "host": "web",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "rect-pv-thermo-cycle-web-initial.png",
+          "bytes": 465225,
+          "sha256": "01e4fe6501ce52a066a76e026558b4840c1b1ddc60c408c16c2e27126847dc00"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "initialRaster": "b2fde133ddaa8fe1f96e48c0290411fddd3823aa9e417d820cb1b6568e18227c",
+      "science": {
+        "valid": true,
+        "W": 2993.2065425351666,
+        "Q": 2993.2065425351684,
+        "dU": 1.8189894035458565e-12,
+        "eta": 15.999999999999998,
+        "minK": 299.99999999999994,
+        "maxK": 1320.0000000000002,
+        "segments": 4
+      },
+      "stableRaster": "b2fde133ddaa8fe1f96e48c0290411fddd3823aa9e417d820cb1b6568e18227c",
+      "transport": "PLAY_STEP_SPEED_DISABLED_AND_T_ZERO"
+    },
+    {
+      "stock": "rect-pv-thermo-cycle",
+      "type": "rect",
+      "host": "file",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "rect-pv-thermo-cycle-file-initial.png",
+          "bytes": 178786,
+          "sha256": "f32900f559463cec8159f73bbccde72d788096ea0289e982576b73f2c24571a6"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "html": {
+        "bytes": 2184568,
+        "sha256": "701a235731d3bf989ec5aafba0345ae385d696e349381dde8fbf1b06801d1628"
+      },
+      "initialRaster": "aef2ce79d17e70299f83020a94cf2c3de19e9e310ddd40328c929c933914896a",
+      "science": {
+        "valid": true,
+        "W": 2993.2065425351666,
+        "Q": 2993.2065425351684,
+        "dU": 1.8189894035458565e-12,
+        "eta": 15.999999999999998,
+        "minK": 299.99999999999994,
+        "maxK": 1320.0000000000002,
+        "segments": 4
+      },
+      "stableRaster": "aef2ce79d17e70299f83020a94cf2c3de19e9e310ddd40328c929c933914896a",
+      "transport": "PLAY_STEP_SPEED_DISABLED_AND_T_ZERO"
+    },
+    {
+      "stock": "rect-pv-wide",
+      "type": "rect",
+      "host": "web",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "rect-pv-wide-web-initial.png",
+          "bytes": 467459,
+          "sha256": "6a57fd89b9a375ee32bd5c550d383d33ee85a26342c65475a6c612cf480f712d"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "initialRaster": "a3851cd47edd3e207921fe833f6f10fce25e1e4473382c9ae53fc0c6e3af872b",
+      "science": {
+        "valid": true,
+        "W": 14966.03271267583,
+        "Q": 14966.032712675835,
+        "dU": 3.637978807091713e-12,
+        "eta": 23.52941176470588,
+        "minK": 299.99999999999994,
+        "maxK": 3600,
+        "segments": 4
+      },
+      "stableRaster": "a3851cd47edd3e207921fe833f6f10fce25e1e4473382c9ae53fc0c6e3af872b",
+      "transport": "PLAY_STEP_SPEED_DISABLED_AND_T_ZERO"
+    },
+    {
+      "stock": "rect-pv-wide",
+      "type": "rect",
+      "host": "file",
+      "model": "thermo-cycles-kinetic-md",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "rect-pv-wide-file-initial.png",
+          "bytes": 179242,
+          "sha256": "b89ca2000dc289a9b00296d82429a13a52fcc2dee0d9a073b7f8fd1fa174d3c8"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "html": {
+        "bytes": 2184560,
+        "sha256": "11bf3ffcc4b37dd60703420a1b6944af5661ff137dffc85a78f0691a5634f878"
+      },
+      "initialRaster": "f2560b7da62501fc7bbc1088231f3556631aa984f7a94ee9a873e8acc92f85ff",
+      "science": {
+        "valid": true,
+        "W": 14966.03271267583,
+        "Q": 14966.032712675835,
+        "dU": 3.637978807091713e-12,
+        "eta": 23.52941176470588,
+        "minK": 299.99999999999994,
+        "maxK": 3600,
+        "segments": 4
+      },
+      "stableRaster": "f2560b7da62501fc7bbc1088231f3556631aa984f7a94ee9a873e8acc92f85ff",
+      "transport": "PLAY_STEP_SPEED_DISABLED_AND_T_ZERO"
+    },
+    {
+      "stock": "half-life-mc-ensemble",
+      "type": "sample",
+      "host": "web",
+      "model": "modern-nuclear-recoil-decay",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "half-life-mc-ensemble-web-initial.png",
+          "bytes": 489254,
+          "sha256": "d899f087a2b05e11ce92134b76f56dd9be3de10b5899e4a8f82b0fdac1d5dca2"
+        },
+        {
+          "file": "half-life-mc-ensemble-web-paused.png",
+          "bytes": 490776,
+          "sha256": "13569ea28eaaeb8177f63bdaacf627472e6c984005c0c2d7bfa78ec90760b8d5"
+        },
+        {
+          "file": "half-life-mc-ensemble-web-reset.png",
+          "bytes": 489952,
+          "sha256": "6c2a1ad1daf2ec0646e61c477de5170afa8dca02235dec67aab6986cea653847"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "initialRaster": "5dba20dad4adcd7b588d3e60f311353e5a00a85bcae1b2d60be7b9e1f3244b78",
+      "paused": {
+        "t": 4.1958333333334155,
+        "outerTime": 4.1958333333334155,
+        "n": 380,
+        "fraction": 0.2375,
+        "expect": 373.7525269222867
+      },
+      "pausedRaster": "c9a961b04331d205448d149a0a34673184421df9e30c0dcb1c858b15cc12564a",
+      "sampleCount": 253,
+      "science": {
+        "maxTheoryError": 2.2737367544323206e-13,
+        "maxStandardizedResidual": 1.8008250324247346,
+        "actual": [
+          {
+            "floor": 0.5,
+            "t": 0.49999999999999944,
+            "outerTime": 0.49999999999999944,
+            "n": 1324,
+            "fraction": 0.8275,
+            "expect": 1345.4342644059436,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          },
+          {
+            "floor": 1,
+            "t": 0.9999999999999977,
+            "outerTime": 0.9999999999999977,
+            "n": 1106,
+            "fraction": 0.69125,
+            "expect": 1131.370849898477,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          },
+          {
+            "floor": 2,
+            "t": 1.9999999999999942,
+            "outerTime": 1.9999999999999942,
+            "n": 786,
+            "fraction": 0.49125,
+            "expect": 800.0000000000016,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          },
+          {
+            "floor": 3,
+            "t": 3.0125000000000446,
+            "outerTime": 3.0125000000000446,
+            "n": 564,
+            "fraction": 0.3525,
+            "expect": 563.2400802393613,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          },
+          {
+            "floor": 4,
+            "t": 4.0125000000000925,
+            "outerTime": 4.0125000000000925,
+            "n": 407,
+            "fraction": 0.254375,
+            "expect": 398.27088017330084,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          }
+        ],
+        "n0": 1600,
+        "halfLife": 2
+      },
+      "frameFile": {
+        "file": "half-life-mc-ensemble-web-frames.json",
+        "sha256": "57e4b24e5c5f65800c5b004e799e92c84c784ac254341eefe6a4d9473ed10c1f",
+        "bytes": 52790
+      },
+      "trusted": [
+        [
+          "btn-play-pause",
+          "运行"
+        ],
+        [
+          "btn-play-pause",
+          "暂停"
+        ],
+        [
+          "btn-reset",
+          "重置"
+        ]
+      ]
+    },
+    {
+      "stock": "half-life-mc-ensemble",
+      "type": "sample",
+      "host": "file",
+      "model": "modern-nuclear-recoil-decay",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "half-life-mc-ensemble-file-initial.png",
+          "bytes": 153451,
+          "sha256": "83cf64fefc70f73486214e58ba1a05a726cb1bc4a14c1e7b806ce927bb143669"
+        },
+        {
+          "file": "half-life-mc-ensemble-file-paused.png",
+          "bytes": 163136,
+          "sha256": "90e0ec03b4543bf334a3ce6be60d58d3f6b43a28da27254bcb4d8854e86a1ff9"
+        },
+        {
+          "file": "half-life-mc-ensemble-file-reset.png",
+          "bytes": 153454,
+          "sha256": "9394763543e424022132721c4e07d3c4308a0a333bf99bdb238a7ebf787eedd3"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "html": {
+        "bytes": 2186075,
+        "sha256": "1b8265f08e9e742c9ed7975d2a62b8324c9c90d28467a573464152ff88c1b1d8"
+      },
+      "initialRaster": "41d537a177f498d943c267bc8b74063a6b63306dbdf939994f6a7076253aa044",
+      "paused": {
+        "t": 4.1958333333334155,
+        "outerTime": 4.1958333333334155,
+        "n": 380,
+        "fraction": 0.2375,
+        "expect": 373.7525269222867
+      },
+      "pausedRaster": "2d2458a1ba5bd5396b29cf547736436ce6eea4c7bb025bb194fc6037642b38f1",
+      "sampleCount": 223,
+      "science": {
+        "maxTheoryError": 2.2737367544323206e-13,
+        "maxStandardizedResidual": 1.6668904740524184,
+        "actual": [
+          {
+            "floor": 0.5,
+            "t": 0.49999999999999944,
+            "outerTime": 0.49999999999999944,
+            "n": 1324,
+            "fraction": 0.8275,
+            "expect": 1345.4342644059436,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          },
+          {
+            "floor": 1,
+            "t": 0.9999999999999977,
+            "outerTime": 0.9999999999999977,
+            "n": 1106,
+            "fraction": 0.69125,
+            "expect": 1131.370849898477,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          },
+          {
+            "floor": 2,
+            "t": 1.9999999999999942,
+            "outerTime": 1.9999999999999942,
+            "n": 786,
+            "fraction": 0.49125,
+            "expect": 800.0000000000016,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          },
+          {
+            "floor": 3,
+            "t": 3.000000000000044,
+            "outerTime": 3.000000000000044,
+            "n": 565,
+            "fraction": 0.353125,
+            "expect": 565.6854249492294,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          },
+          {
+            "floor": 4,
+            "t": 4.000000000000093,
+            "outerTime": 4.000000000000093,
+            "n": 408,
+            "fraction": 0.255,
+            "expect": 399.9999999999871,
+            "q0": 1600,
+            "halfLife": 2,
+            "mode": "half-life-mc"
+          }
+        ],
+        "n0": 1600,
+        "halfLife": 2
+      },
+      "frameFile": {
+        "file": "half-life-mc-ensemble-file-frames.json",
+        "sha256": "317ff750584a7620f6b5d3e0f847e8ef81071b1d52aa564d6d10735aecf8bb4a",
+        "bytes": 46526
+      },
+      "trusted": [
+        [
+          "sf-play-pause",
+          "运行"
+        ],
+        [
+          "sf-play-pause",
+          "暂停"
+        ],
+        [
+          null,
+          "复位"
+        ]
+      ]
+    }
+  ],
+  "status": "PASS_EXACT_CANDIDATE_SCOPED",
+  "browser": "158.0.8127.107",
+  "observedPausedEditor": [],
+  "staticPairs": 4,
+  "job": 148980146081,
+  "workflowBlob": "730e8b78e824ea57dfc7be11a1704667bfdbfc75",
+  "archive": {
+    "id": 16376914161,
+    "name": "p02-sol-exact-temporal",
+    "size_in_bytes": 21044082,
+    "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16376914161",
+    "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16376914161/zip",
+    "expired": false,
+    "created_at": "2026-12-10T07:34:47Z",
+    "expires_at": "2027-01-09T07:34:45Z",
+    "updated_at": "2026-12-10T07:34:47Z",
+    "digest": "sha256:63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
+    "workflow_run": {
+      "id": 48496552201,
+      "repository_id": 1467289841,
+      "head_repository_id": 1467289841,
+      "head_branch": "cloud/v4-final-astra-p02-20261209",
+      "head_sha": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01"
+    }
+  },
+  "runtimeSourceReuse": {
+    "reference": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "head": "2839844348a6b5e745e83c137b0e33b10409314d",
+    "ahead": 9,
+    "behind": 0,
+    "changedP02RuntimeTs": [],
+    "comparison": "Between reference and exact RC, all changed source paths within P02 model domains are test-only; actual P03 host/runtime-dist proof binds 648 terminal Pages files."
+  },
+  "derived": {
+    "distinctTimeSampleRecords": {
+      "t02Md": 418,
+      "syntheticHalfLife": 476
+    },
+    "originals": 32,
+    "pairedPositiveCases": 8,
+    "pauseInertOwnerNotSeen": true,
+    "maxMdRelativeEnergyError": 2.719713175459498e-15,
+    "maxMdWallImpulseResidual": 9.094947017729282e-13,
+    "observedAtSharedSimulationTimes": "at t≈0.5,1,2,4.1958333333334 s both hosts record 1324,1106,786,380 respectively; differing after-checkpoint render timestamps are not treated as contradictory counts"
+  },
+  "visual": {
+    "runnerRehashedOriginalPngs": 32,
+    "reviewedWebFileContactViews": [
+      "md-fast-sample",
+      "half-life-mc-ensemble",
+      "carnot-crossed-reservoirs"
+    ],
+    "scope": "Paired initial and advanced screenshots visually inspected for those named witnesses; not a claim that all cases have all references/themes or physical devices tested."
+  },
+  "accountableCounts": {
+    "models": 22,
+    "namedPresets": 106,
+    "previousDirectCandidates": 17,
+    "currentDirectCandidates": 17,
+    "priorHistoricalPaired": 93,
+    "currentHistoricalPaired": 93,
+    "held": 6,
+    "notRunBoth": 7,
+    "newStockPairedPromotions": 0,
+    "formalPromotions": 0
+  },
+  "cutoff": "Protected S03 absent from sparse checkout and temporary catalog+registry before install/export; model-specific N03 synthetic stock only. M10/S04 static-only, N02 Bohr-only, C03 static-only; no changes in this run. Hardware/BYOK/release not run."
+}
