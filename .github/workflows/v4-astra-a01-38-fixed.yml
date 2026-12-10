@@ -1,0 +1,137 @@
+name: 'A01 restricted-boundary real fixed classroom entries, no inputs or playback'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-38-fixed.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: 'c23f48771ce6756e5aa903afd9048ef4263c1468'
+  PF_PRODUCT: 'c23f48771ce6756e5aa903afd9048ef4263c1468'
+  PF_BUILD_PRODUCT: '3ce7ca1ca116ca8a27bacf342c58d1eb77325563'
+  PF_ENTRY: '/PhysForge/assets/index-DimNGfnY.js'
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_REFERENCE: '8361aed95767a994fab2b07c71b775249c97bbe8'
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  fixed:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {shard: [0,1,2,3,4,5]}
+    env:
+      PF_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 18
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Bind exact authorized stock and build a separate authentic file per stock, without starting any simulation
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          test "$(git diff --name-only "$PF_BUILD_PRODUCT" "$PF_PRODUCT" -- apps packages simulations content pnpm-lock.yaml)" = simulations/circuit-dc-capacitor-mna/dividerIvAnchor.test.ts
+          python3 - <<'PY'
+          import pathlib,json,os,subprocess,hashlib,re
+          root=pathlib.Path(os.environ['A01']);sh=int(os.environ['PF_SHARD']);cfg=json.loads((root/'passive_38_allowlist.json').read_text());rows=cfg['shards'][sh];assert sum(map(len,cfg['shards']))==38
+          allr={r['id']:r for r in json.loads((root/'FINAL_CLOSURE_LEDGER.json').read_text())['rows']}
+          out=pathlib.Path('evidence/r'+str(sh));out.mkdir(parents=True);raw=pathlib.Path('fixed-files');raw.mkdir()
+          proof=[]
+          for r in rows:
+           m,p=r['model'],r['key'];assert all(re.fullmatch('[a-z0-9-]+',i) for i in [m,p]);assert r['id']==m+'/'+p;z=allr[r['id']];assert z['authorization']==r['boundary'] and z['technicalStatus']!='BLOCKED_SCOPE'
+           f=raw/(m+'--'+p+'.html');args=['node','apps/singlefile-exporter/export.mjs','--model',m,'--preset',p,'--out',str(f)]
+           with open(out/(p+'.build.log'),'wb') as log:x=subprocess.run(args,stdout=log,stderr=subprocess.STDOUT,timeout=240)
+           assert x.returncode==0 and f.is_file(),p;b=f.read_bytes();assert 250000<len(b)<2500000
+           proof.append(dict(id=r['id'],argv=args,exit=x.returncode,path=str(f),bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),logSHA=hashlib.sha256((out/(p+'.build.log')).read_bytes()).hexdigest()))
+          (out/'dedicated-exports.json').write_text(json.dumps(proof,indent=2)+'\n')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-joint-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48595360452
+          github-token: ${{ github.token }}
+          path: deployment
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Verify native bytes then passively inspect fixed output on each original host
+        run: |
+          set -euo pipefail
+          mkdir -p display
+          mv deployment/pages-dist display/PhysForge
+          (cd display/PhysForge; find . -type f -print0 | sort -z | xargs -0 sha256sum) >evidence/pages.SHA256SUMS
+          echo '5305d98d770d6e0b2c6a3aa29263246666805c40235fc2fc35b164e3db2a6175  evidence/pages.SHA256SUMS' | sha256sum -c -
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory display > evidence/local-http.log 2>&1 &
+          srv=$!;trap 'kill "$srv" 2>/dev/null || true' EXIT
+          for i in {1..25};do if curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null;then break;fi;sleep .2;done
+          node "$A01/passive_38_native.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-38-fixed-${{ matrix.shard }}
+          path: |
+            evidence/
+            fixed-files/
+          if-no-files-found: error
+          retention-days: 30

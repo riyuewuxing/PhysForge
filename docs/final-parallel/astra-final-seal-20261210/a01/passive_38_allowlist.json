@@ -1,0 +1,246 @@
+{
+  "count": 38,
+  "scope": "Fixed classroom entry only, one dedicated offline artifact per key. All application input and motion prohibited in this harness; individual original authority remains binding.",
+  "shards": [
+    [
+      {
+        "id": "em-ac-field-oscilloscope/square-wave-four-phases",
+        "model": "em-ac-field-oscilloscope",
+        "key": "square-wave-four-phases",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1",
+        "model": "em-ac-field-oscilloscope",
+        "key": "oscilloscope-lissajous-2to1",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-ac-field-oscilloscope/equivalent-gravity-tilted",
+        "model": "em-ac-field-oscilloscope",
+        "key": "equivalent-gravity-tilted",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-ac-field-oscilloscope/sine-wave-acceleration",
+        "model": "em-ac-field-oscilloscope",
+        "key": "sine-wave-acceleration",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-ac-field-oscilloscope/crt-plate-contact",
+        "model": "em-ac-field-oscilloscope",
+        "key": "crt-plate-contact",
+        "boundary": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT"
+      },
+      {
+        "id": "em-ac-field-oscilloscope/crt-screen-miss",
+        "model": "em-ac-field-oscilloscope",
+        "key": "crt-screen-miss",
+        "boundary": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT"
+      },
+      {
+        "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+        "model": "em-ac-field-oscilloscope",
+        "key": "crt-no-acceleration",
+        "boundary": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT"
+      },
+      {
+        "id": "em-ac-field-oscilloscope/equivalent-gravity-zero",
+        "model": "em-ac-field-oscilloscope",
+        "key": "equivalent-gravity-zero",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-ac-field-oscilloscope/equivalent-rod-compression",
+        "model": "em-ac-field-oscilloscope",
+        "key": "equivalent-rod-compression",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      }
+    ],
+    [
+      {
+        "id": "em-eddy-vortex-field/betatron-vortex-acceleration",
+        "model": "em-eddy-vortex-field",
+        "key": "betatron-vortex-acceleration",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum",
+        "model": "em-eddy-vortex-field",
+        "key": "eddy-solid-vs-slotted-pendulum",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-eddy-vortex-field/outer-region-1overr-decay",
+        "model": "em-eddy-vortex-field",
+        "key": "outer-region-1overr-decay",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-eddy-vortex-field/vortex-negative-charge",
+        "model": "em-eddy-vortex-field",
+        "key": "vortex-negative-charge",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-eddy-vortex-field/vortex-neutral-crossing",
+        "model": "em-eddy-vortex-field",
+        "key": "vortex-neutral-crossing",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-eddy-vortex-field/vortex-zero-ramp",
+        "model": "em-eddy-vortex-field",
+        "key": "vortex-zero-ramp",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "em-eddy-vortex-field/eddy-zero-damping",
+        "model": "em-eddy-vortex-field",
+        "key": "eddy-zero-damping",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      }
+    ],
+    [
+      {
+        "id": "mech-collision-recoil/oblique-equal-mass-elastic",
+        "model": "mech-collision-recoil",
+        "key": "oblique-equal-mass-elastic",
+        "boundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+      },
+      {
+        "id": "mech-collision-recoil/elastic-1d-heavy-hits-light",
+        "model": "mech-collision-recoil",
+        "key": "elastic-1d-heavy-hits-light",
+        "boundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+      },
+      {
+        "id": "mech-collision-recoil/boat-person-recoil",
+        "model": "mech-collision-recoil",
+        "key": "boat-person-recoil",
+        "boundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+      },
+      {
+        "id": "mech-collision-recoil/oblique-miss",
+        "model": "mech-collision-recoil",
+        "key": "oblique-miss",
+        "boundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+      },
+      {
+        "id": "mech-collision-recoil/oblique-grazing",
+        "model": "mech-collision-recoil",
+        "key": "oblique-grazing",
+        "boundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+      },
+      {
+        "id": "mech-collision-recoil/boat-zero-speed",
+        "model": "mech-collision-recoil",
+        "key": "boat-zero-speed",
+        "boundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+      }
+    ],
+    [
+      {
+        "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+        "model": "modern-photoelectric-compton",
+        "key": "photoelectric-sodium-violet",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+        "model": "modern-photoelectric-compton",
+        "key": "photoelectric-red-below-cutoff",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+        "model": "modern-photoelectric-compton",
+        "key": "photoelectric-shutter-closed",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+        "model": "modern-photoelectric-compton",
+        "key": "photoelectric-same-frequency-bright",
+        "boundary": "MODEL_LOCAL_CLASSROOM"
+      },
+      {
+        "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+        "model": "comp-relativity-quantum-tunneling",
+        "key": "minkowski-lorentz-twins",
+        "boundary": "AUTHORIZED_STATIC_EVENT_ONLY"
+      },
+      {
+        "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+        "model": "stse-tokamak-magnetic-mirror",
+        "key": "mirror-trapped-bounce",
+        "boundary": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY"
+      }
+    ],
+    [
+      {
+        "id": "mech-projectile-coupling/flat-throw-onto-37deg",
+        "model": "mech-projectile-coupling",
+        "key": "flat-throw-onto-37deg",
+        "boundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+      },
+      {
+        "id": "mech-projectile-coupling/semicircle-trough-hit",
+        "model": "mech-projectile-coupling",
+        "key": "semicircle-trough-hit",
+        "boundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+      },
+      {
+        "id": "stse-em-devices-suite/hall-electron-vs-hole",
+        "model": "stse-em-devices-suite",
+        "key": "hall-electron-vs-hole",
+        "boundary": "APPROVED_CLASSROOM_HALL_FLOW_ONLY"
+      },
+      {
+        "id": "stse-em-devices-suite/flowmeter-open-circuit",
+        "model": "stse-em-devices-suite",
+        "key": "flowmeter-open-circuit",
+        "boundary": "APPROVED_CLASSROOM_HALL_FLOW_ONLY"
+      },
+      {
+        "id": "modern-nuclear-recoil-decay/half-life-mc-ensemble",
+        "model": "modern-nuclear-recoil-decay",
+        "key": "half-life-mc-ensemble",
+        "boundary": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY"
+      }
+    ],
+    [
+      {
+        "id": "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+        "model": "modern-rutherford-bohr",
+        "key": "bohr-balmer-ensemble-vs-single",
+        "boundary": "AUTHORIZED_BOHR_CLASSROOM_ONLY"
+      },
+      {
+        "id": "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+        "model": "modern-rutherford-bohr",
+        "key": "bohr-photon-vs-electron-excitation",
+        "boundary": "AUTHORIZED_BOHR_CLASSROOM_ONLY"
+      },
+      {
+        "id": "astro-orbital-mechanics/binary-lagrange-roche",
+        "model": "astro-orbital-mechanics",
+        "key": "binary-lagrange-roche",
+        "boundary": "AUTHORIZED_PAUSED_CLASSROOM_ONLY"
+      },
+      {
+        "id": "builder-composite-em-field/misconception-lorentz-work",
+        "model": "builder-composite-em-field",
+        "key": "misconception-lorentz-work",
+        "boundary": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY"
+      },
+      {
+        "id": "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox",
+        "model": "stse-gravity-assist-rendezvous",
+        "key": "rendezvous-prograde-paradox",
+        "boundary": "AUTHORIZED_PAUSED_CLASSROOM_ONLY"
+      }
+    ]
+  ]
+}
