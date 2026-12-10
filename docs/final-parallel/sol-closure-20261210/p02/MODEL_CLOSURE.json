@@ -1,0 +1,969 @@
+{
+  "schema": "physforge.p02.sol-closure.per-model.20261210.v1",
+  "scope": "Only model-local work, V4 whole product not signed; no authorization expansion.",
+  "codeProduct": "f45942898d34e1ac52f5a9d5656331aa723d7f06",
+  "p03VerifiedIntake": {
+    "intake": "e9a14548fc58a77aa09a06a4539c40eb1210ba97",
+    "matches": [
+      [
+        "simulations/astro-orbital-mechanics/plugin.ts",
+        true,
+        "6c94528f6c0c44edf415634f0a71bed480597521"
+      ],
+      [
+        "simulations/mech-spring-separation/classroomHandle.test.ts",
+        true,
+        "54a83ca221b55b97b00852878f9eea1f8331f2df"
+      ],
+      [
+        "simulations/modern-nuclear-recoil-decay/plugin.ts",
+        true,
+        "2af620eba8cbe43fa0c01f2b03e7aab6701d9369"
+      ],
+      [
+        "simulations/modern-nuclear-recoil-decay/portraitLayout.test.ts",
+        true,
+        "8f90f992623a7c19ddab4b4a82fb2a88b6fc42fe"
+      ],
+      [
+        "simulations/modern-nuclear-recoil-decay/portraitLayout.ts",
+        true,
+        "4d3bf0e9d5e908c61e2d5b8362fcaa18a0c08dea"
+      ],
+      [
+        "simulations/thermo-cycles-kinetic-md/PHYSICS_SPEC.md",
+        true,
+        "af7e516cd31f00b0f5c1e57d93ab1e29bbd3991a"
+      ],
+      [
+        "simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts",
+        true,
+        "c7475aac7c0f1f99054d9f3b04ceea8e6cd89386"
+      ],
+      [
+        "simulations/thermo-cycles-kinetic-md/plugin.ts",
+        true,
+        "ffcbe9c2f78d3fc619401ed6db8a38d6cf3a4533"
+      ]
+    ]
+  },
+  "historicalP02ModelRatio": {
+    "wholeDirectScopeCandidate": 17,
+    "total": 22
+  },
+  "authorizedLocalRows": 90,
+  "localRowsCurrentScopeExcluded": 16,
+  "stopMedia": "No independent formal admission promotion, app-wide release still pending, real-device tests NOT_RUN.",
+  "models": {
+    "mech-block-conveyor": {
+      "originalKeys": 4,
+      "withPriorValidPair": 4,
+      "authorizedHere": 4,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 4,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "conveyor-horizontal-startup",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "conveyor-inclined-downward-break",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "conveyor-misconception-positive-friction",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "plank-smooth-ground-momentum",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "builder-mechanics-lab": {
+      "originalKeys": 6,
+      "withPriorValidPair": 6,
+      "authorizedHere": 6,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 6,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "elastic-equal-mass",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "inelastic-collision",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "incline-slide-impact",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "newtons-cradle-chain",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "atwood-udwadia-analytical",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "ideal-spring-oscillator",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "B4_HARD_CAP_AND_ORIGINALS.json"
+      ]
+    },
+    "builder-custom-ode-lab": {
+      "originalKeys": 4,
+      "withPriorValidPair": 4,
+      "authorizedHere": 4,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 0,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "harmonic-undamped",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "nonlinear-duffing-expr",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "kepler-elliptical-orbit",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "lagrangian-driven-pendulum",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "THREE_COMPOSITE_JOINT_RECEIPT.json"
+      ]
+    },
+    "mech-kinematics-chase": {
+      "originalKeys": 3,
+      "withPriorValidPair": 3,
+      "authorizedHere": 3,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 3,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "brake-safe-margin",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "catchup-acceleration",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "both-braking-lock",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "mech-dynamic-equilibrium": {
+      "originalKeys": 6,
+      "withPriorValidPair": 6,
+      "authorizedHere": 6,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 6,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "dead-knot-triangle",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "active-pulley-symmetry",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "similar-triangle-support",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "hemisphere-suspended-rope",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "hinged-rod-compression-tension",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "fixed-rod-support-moment",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "mech-constrained-velocity": {
+      "originalKeys": 4,
+      "withPriorValidPair": 4,
+      "authorizedHere": 4,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 4,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "boat-dock-winch",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "ladder-sliding-wall",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "wedge-vertical-rod",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "dual-rope-asymmetric",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "mech-projectile-coupling": {
+      "originalKeys": 4,
+      "withPriorValidPair": 2,
+      "authorizedHere": 2,
+      "excluded": 2,
+      "frozenOriginalSignoffs": 4,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "flat-throw-onto-37deg",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "semicircle-trough-hit",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [
+        {
+          "stock": "oblique-safety-envelope",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION"
+        },
+        {
+          "stock": "oblique-escape-rim",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION"
+        }
+      ],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "mech-vertical-circular": {
+      "originalKeys": 6,
+      "withPriorValidPair": 6,
+      "authorizedHere": 6,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 6,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "smooth-dome-derail",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "inner-loop-subcritical",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "light-rod-full-loop",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "inner-loop-critical",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "outer-launch-release",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "inner-loop-side-turn",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "mech-conical-turntable": {
+      "originalKeys": 6,
+      "withPriorValidPair": 6,
+      "authorizedHere": 6,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 6,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "turntable-friction-flip",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "turntable-breakout",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "conical-pendulum-steady",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "turntable-a-dominant",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "turntable-balanced",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "conical-pendulum-rest",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "mech-spring-separation": {
+      "originalKeys": 6,
+      "withPriorValidPair": 6,
+      "authorizedHere": 6,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 6,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "horizontal-natural-length-sep",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "incline-spring-sep",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "external-pull-early-sep",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "spring-recontact",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "spring-zero-tangent",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "spring-initial-release",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "T01_M08_NATIVE_JOINT_RECEIPT.json"
+      ]
+    },
+    "mech-collision-recoil": {
+      "originalKeys": 9,
+      "withPriorValidPair": 6,
+      "authorizedHere": 6,
+      "excluded": 3,
+      "frozenOriginalSignoffs": 0,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "oblique-equal-mass-elastic",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "elastic-1d-heavy-hits-light",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "boat-person-recoil",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "oblique-miss",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "oblique-grazing",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "boat-zero-speed",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [
+        {
+          "stock": "bullet-hits-block",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION"
+        },
+        {
+          "stock": "bullet-exit",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION"
+        },
+        {
+          "stock": "block-force-pair",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION"
+        }
+      ],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "astro-orbital-mechanics": {
+      "originalKeys": 4,
+      "withPriorValidPair": 1,
+      "authorizedHere": 1,
+      "excluded": 3,
+      "frozenOriginalSignoffs": 4,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "OPEN",
+      "localEvidence": [
+        {
+          "stock": "binary-lagrange-roche",
+          "proof": "P03_INTAKE.json",
+          "stage": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [
+        {
+          "stock": "kepler-ellipse-second-law",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        },
+        {
+          "stock": "hohmann-geo-transfer",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        },
+        {
+          "stock": "solar-escape-velocity",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        }
+      ],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PASSIVE_FOUR_JOINT_RECEIPT.json"
+      ]
+    },
+    "mech-shm-resonance": {
+      "originalKeys": 6,
+      "withPriorValidPair": 6,
+      "authorizedHere": 6,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 6,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "small-angle-pendulum-reference",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "large-angle-nonisochronous",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "damped-phase-spiral",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "forced-resonance-peak",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "zero-angle-equilibrium",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "undamped-resonance",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "thermo-piston-gas-laws": {
+      "originalKeys": 8,
+      "withPriorValidPair": 8,
+      "authorizedHere": 8,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 8,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "cylinder-pin-detach",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "mercury-tube-inverted-spill",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "vacuum-pump-boyle-strokes",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "cylinder-cooling-hit-pin",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "mercury-spill-conserved",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "mercury-horizontal-reference",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "pump-injection-stages",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "pump-zero-stroke",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "T01_M08_NATIVE_JOINT_RECEIPT.json"
+      ]
+    },
+    "thermo-cycles-kinetic-md": {
+      "originalKeys": 7,
+      "withPriorValidPair": 7,
+      "authorizedHere": 7,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 0,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "OPEN",
+      "localEvidence": [
+        {
+          "stock": "kinetic-md-300-maxwell",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "carnot-ideal-cycle",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "rect-pv-thermo-cycle",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "md-400-pollen",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "md-fast-sample",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "carnot-crossed-reservoirs",
+          "proof": "P03_INTAKE.json",
+          "stage": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST"
+        },
+        {
+          "stock": "rect-pv-wide",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "T02_NATIVE_THERMAL_GRID_RECEIPT.json",
+        "T02_COMPACT_RESIDUAL_AND_CANDIDATE.json"
+      ]
+    },
+    "modern-rutherford-bohr": {
+      "originalKeys": 3,
+      "withPriorValidPair": 2,
+      "authorizedHere": 2,
+      "excluded": 1,
+      "frozenOriginalSignoffs": 0,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "OPEN",
+      "localEvidence": [
+        {
+          "stock": "bohr-balmer-ensemble-vs-single",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "bohr-photon-vs-electron-excitation",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [
+        {
+          "stock": "rutherford-gold-foil-scatter",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        }
+      ],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "N02_BOHR_NATIVE_JOINT_RECEIPT.json"
+      ]
+    },
+    "modern-nuclear-recoil-decay": {
+      "originalKeys": 4,
+      "withPriorValidPair": 1,
+      "authorizedHere": 1,
+      "excluded": 3,
+      "frozenOriginalSignoffs": 0,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "OPEN",
+      "localEvidence": [
+        {
+          "stock": "half-life-mc-ensemble",
+          "proof": "P03_INTAKE.json",
+          "stage": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [
+        {
+          "stock": "cloud-chamber-alpha-external",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        },
+        {
+          "stock": "cloud-chamber-beta-internal",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        },
+        {
+          "stock": "chain-fission-control-rod",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION"
+        }
+      ],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PASSIVE_FOUR_JOINT_RECEIPT.json"
+      ]
+    },
+    "stse-gravity-assist-rendezvous": {
+      "originalKeys": 3,
+      "withPriorValidPair": 1,
+      "authorizedHere": 1,
+      "excluded": 2,
+      "frozenOriginalSignoffs": 3,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "OPEN",
+      "localEvidence": [
+        {
+          "stock": "rendezvous-prograde-paradox",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [
+        {
+          "stock": "slingshot-trailing-speedup",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        },
+        {
+          "stock": "slingshot-leading-braking",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        }
+      ],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PASSIVE_FOUR_JOINT_RECEIPT.json"
+      ]
+    },
+    "exp-mechanics-error-lab": {
+      "originalKeys": 4,
+      "withPriorValidPair": 4,
+      "authorizedHere": 4,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 4,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "af-under-compensated-f-intercept",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "af-over-compensated-a-intercept",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "af-heavy-hanger-bend",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "af-ideal-compensated-origin",
+          "proof": "historical confirmed proof indexed by STOCK_LEDGER.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "THREE_COMPOSITE_JOINT_RECEIPT.json"
+      ]
+    },
+    "comp-rigid-rolling-slip": {
+      "originalKeys": 3,
+      "withPriorValidPair": 3,
+      "authorizedHere": 3,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 0,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "solid-sphere-slip-to-roll",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "bowling-backspin-return",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "four-rigid-bodies-incline-race",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PACKAGE_ROWS.json",
+        "SOURCE_REUSE_CLOSURE.json"
+      ]
+    },
+    "comp-chaos-normal-coriolis": {
+      "originalKeys": 3,
+      "withPriorValidPair": 3,
+      "authorizedHere": 3,
+      "excluded": 0,
+      "frozenOriginalSignoffs": 0,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "localEvidence": [
+        {
+          "stock": "chaos-double-pendulum",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "coupled-normal-modes-beat",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        },
+        {
+          "stock": "coriolis-rotating-disk",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "THREE_COMPOSITE_JOINT_RECEIPT.json"
+      ]
+    },
+    "comp-relativity-quantum-tunneling": {
+      "originalKeys": 3,
+      "withPriorValidPair": 1,
+      "authorizedHere": 1,
+      "excluded": 2,
+      "frozenOriginalSignoffs": 0,
+      "authorLocalModelState": "AUTHORIZED_SCOPE_WITH_INDEXED_EXISTING_SCIENCE_AND_ROUND_WITNESS",
+      "priorIndependentDirectMarker": "OPEN",
+      "localEvidence": [
+        {
+          "stock": "minkowski-lorentz-twins",
+          "proof": "HOST_AND_GEOMETRY_EVIDENCE.json",
+          "stage": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST"
+        }
+      ],
+      "remainingOwnedBlockers": [
+        {
+          "stock": "tdse-sub-barrier-tunneling",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        },
+        {
+          "stock": "tdse-double-barrier-resonance",
+          "status": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+          "boundary": "NOT_AUTHORIZED_FOR_THIS_ROUND"
+        }
+      ],
+      "unresolvedShared": "Exact frozen final product not yet available from P03. Marketing release and restricted entities are not reclassified here.",
+      "legalScopes": [
+        "PASSIVE_FOUR_JOINT_RECEIPT.json"
+      ]
+    }
+  },
+  "publicRunnerEvidence": [
+    48530334708,
+    48531067072,
+    48532072503,
+    48532394502,
+    48533477530,
+    48533779159,
+    48534324591,
+    48535017322
+  ]
+}
