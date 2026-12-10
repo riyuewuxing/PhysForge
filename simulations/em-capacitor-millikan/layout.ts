@@ -28,6 +28,68 @@ export function fittedCapacitorOwnerLanes(p:CapacitorMillikanParams,v?:Viewport)
   const fitted=(v as FittedCapViewport|undefined)?.capacitorOwnerFit;
   return v&&fitted?.key===ownerFitKey(p,v)?fitted.lanes:undefined;
 }
+/** A host grant from the current *manual* canvas frame, in CSS pixels. It
+ * does not derive zoom, host clipping, panels or handle bounds from guesses. */
+export interface CapOwnerViewport {
+  readonly clip: CapSafeRect;
+  readonly occupied: readonly CapSafeRect[];
+}
+
+const EDITOR_WIDTH=148, EDITOR_HEIGHT=74, CHIP_WIDTH=114, CHIP_HEIGHT=30, GAP=8;
+const STEP_X=CHIP_WIDTH+GAP;
+const CLEARANCE=6;
+const safeRect=(r:CapSafeRect)=>[r.left,r.top,r.right,r.bottom].every(Number.isFinite)&&r.right>r.left&&r.bottom>r.top;
+const disjoint=(a:CapSafeRect,b:CapSafeRect)=>a.right+CLEARANCE<=b.left||a.left>=b.right+CLEARANCE||a.bottom+CLEARANCE<=b.top||a.top>=b.bottom+CLEARANCE;
+
+export function placeManualCapacitorOwnerLanes(
+  p:CapacitorMillikanParams,v:Viewport,granted:CapOwnerViewport
+):readonly [CapOwnerLane,CapOwnerLane] | undefined {
+  if(p.oilDropEnabled||p.switchMode!=='closed-const-u'||v.width<320||v.width>420||v.height<410||v.height<.90*v.width)return;
+  if(!safeRect(granted.clip)||granted.occupied.some(r=>!safeRect(r)))return;
+  const clip={left:Math.max(0,granted.clip.left),right:Math.min(v.width,granted.clip.right),
+    top:Math.max(0,granted.clip.top),bottom:Math.min(v.height,granted.clip.bottom)};
+  if(!safeRect(clip))return;
+  // Worst-case labels include all known layers. Separately enclose unboxed
+  // plate charge glyphs and force arrows over the complete plate envelope.
+  const state=createInitialState(p),layout=capacitorLayout(state,p,v,allLayers);
+  const top=layout.boxes.find(x=>x.id==='top-plate'),bottom=layout.boxes.find(x=>x.id==='bottom-plate');
+  if(!top||!bottom)return;
+  const apparatus={
+    left:Math.min(top.left,bottom.left)-6,right:Math.max(top.right,bottom.right)+6,
+    top:Math.min(top.top,bottom.top)-layout.glyphOffset-8,bottom:Math.max(top.bottom,bottom.bottom)+layout.glyphOffset+8,
+  };
+  const ink=[...layout.boxes,apparatus],busy=[...ink,...granted.occupied];
+  // Admit only whole safe shelves. One editor opens at a time: the two editor
+  // frames may overlap each other horizontally, but can neither cover actual
+  // ink nor either trigger. Candidates are the true obstacle/clip edges and
+  // the physical plate midpoint, never hard-coded window coordinates.
+  const spanX=STEP_X+EDITOR_WIDTH,spanY=EDITOR_HEIGHT+GAP+CHIP_HEIGHT;
+  const minX=Math.ceil(clip.left+CLEARANCE),maxX=Math.floor(clip.right-CLEARANCE-spanX);
+  const minY=Math.ceil(clip.top+CLEARANCE),maxY=Math.floor(clip.bottom-CLEARANCE-spanY);
+  if(minX>maxX||minY>maxY)return;
+  const wishX=(apparatus.left+apparatus.right-spanX)/2;
+  const wishY=Math.min(...ink.map(r=>r.top))-CLEARANCE-spanY;
+  const xs=new Set([minX,maxX,Math.round(Math.max(minX,Math.min(maxX,wishX)))]);
+  const ys=new Set([minY,maxY,Math.floor(Math.max(minY,Math.min(maxY,wishY)))]);
+  for(const b of busy){
+    for(const x of [Math.floor(b.left-CLEARANCE-spanX),Math.ceil(b.right+CLEARANCE)])if(x>=minX&&x<=maxX)xs.add(x);
+    for(const y of [Math.floor(b.top-CLEARANCE-spanY),Math.ceil(b.bottom+CLEARANCE)])if(y>=minY&&y<=maxY)ys.add(y);
+  }
+  let fit:{score:number;left:number;top:number}|undefined;
+  for(const left of xs)for(const top of ys){
+    const shelf={left,top,right:left+spanX,bottom:top+spanY};
+    if(!busy.every(r=>disjoint(shelf,r)))continue;
+    const score=2*Math.abs(top-wishY)+Math.abs(left-wishX);
+    if(!fit||score<fit.score)fit={score,left,top};
+  }
+  if(!fit)return;
+  const at=(i:number):CapOwnerLane=>{
+    const left=fit!.left+i*STEP_X, top=fit!.top, bottom=top+EDITOR_HEIGHT;
+    return {x:left-12,y:bottom+GAP+CHIP_HEIGHT/2,top,bottom,editorWidth:EDITOR_WIDTH};
+  };
+  return [at(0),at(1)];
+}
+
 function compactOwnerShelf(p:CapacitorMillikanParams,v:Viewport,boxes:readonly CapBox[]):CapOwnerShelf|undefined{
   if(p.oilDropEnabled||v.width<320||v.width>420||v.height<410||v.height<.90*v.width||!boxes.length)return undefined;
   const left=Math.min(...boxes.map(b=>b.left))-8;
