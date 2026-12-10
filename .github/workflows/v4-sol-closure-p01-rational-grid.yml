@@ -1,11 +1,11 @@
-name: P01 native exact finite decimal controls on Web and disconnected HTML
+name: P01 six-model exact stock and analytic controls on native Web and disconnected HTML
 on:
   push:
     branches: ['cloud/v4-sol-closure-p01-20261210']
     paths: ['.github/workflows/v4-sol-closure-p01-rational-grid.yml']
 permissions: {contents: read, actions: read}
 env:
-  P01_PRODUCT: '90f414f2f2c26c979110d69513f1094597f77ee2'
+  P01_PRODUCT: 'bee46591b507d606c7f0d30b96daec1607df88f3'
   P03_SDK: 'ea2d1ca3bea12e3f0a7fe62ebf6e5dd270d15d00'
 jobs:
   exact-rational:
@@ -104,11 +104,11 @@ jobs:
           o=artifacts/p01-rational
           export P01_GRID_OUT="$o"
           export P01_GRID_PRODUCT="$P01_PRODUCT"
-          mapfile -t files < <(find simulations/{em-induction-double-rod,em-electrostatic-field,em-wireframe-rotation,em-eddy-vortex-field,optics-wave-interference} -maxdepth 1 -name '*.test.ts' | LC_ALL=C sort)
+          mapfile -t files < <(find simulations/{em-induction-double-rod,em-electrostatic-field,em-wireframe-rotation,em-eddy-vortex-field,optics-wave-interference,em-lc-rlc-oscillation} -maxdepth 1 -name '*.test.ts' | LC_ALL=C sort)
           test "${#files[@]}" -gt 5
-          files+=('docs/final-parallel/sol-closure-20261210/p01/native-grid-audit.test.ts' 'docs/final-parallel/sol-closure-20261210/p01/rational-native-grid.test.ts')
           printf '%s\n' "${files[@]}" > "$o/test-list.txt"
           pnpm exec vitest run "${files[@]}" --reporter=json --outputFile="$o/vitest.json" --reporter=default | tee "$o/vitest.log"
+          pnpm exec vitest run --config 'docs/final-parallel/sol-closure-20261210/p01/exact-native-changes.config.ts' --reporter=json --outputFile="$o/docs-tests.json" --reporter=default | tee "$o/docs-tests.log"
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import fs from 'node:fs';
@@ -123,21 +123,25 @@ jobs:
           assert.equal(v.testResults.length,desired.length);
           const g=JSON.parse(fs.readFileSync(root+'/stock-param-grids.json','utf8'));
           assert.equal(g.rows.length,122);assert.equal(g.authored,669);
-          const flagged=g.rows.filter(r=>r.flags.length||r.offGridDefault.length);
-          assert.equal(flagged.length,3);
-          for(const q of flagged){
-            assert.equal(q.model,'em-lc-rlc-oscillation');
-            assert.equal(q.flags.length,1);
-            assert.equal(q.flags[0].key,'driveOmega');
-            assert.equal(q.flags[0].value,1/Math.sqrt(.25*.1));
+          const doc=JSON.parse(fs.readFileSync(root+'/docs-tests.json','utf8'));
+          for(const [name,n] of [['native-grid-audit',1],['rational-native-grid',15]]){
+            const t=doc.testResults.find(x=>x.name.endsWith('/'+name+'.test.ts'));
+            assert.equal(t?.assertionResults?.length,n,name);
+            assert.ok(t.assertionResults.every(x=>x.status==='passed'),name);
           }
+          assert.equal(doc.testResults.length,2);
+          const flagged=g.rows.filter(r=>r.flags.length||r.offGridDefault.length);
+          assert.deepEqual(flagged,[]);
           JS
-      - name: Build one public Web fixture and five independent disconnected stock slices
+      - name: Build one public Web fixture and six independent disconnected stock slices
+        id: nativebuild
         shell: bash
         run: |
           set -euo pipefail
           test ! -e simulations/stse-em-launch-regen-brake
           o=artifacts/p01-rational
+          pnpm --filter @physforge/web typecheck | tee "$o/web-types.log"
+          pnpm --filter @physforge/singlefile-exporter typecheck | tee "$o/file-types.log"
           VITE_BASE_PATH=/ pnpm --filter @physforge/web build | tee "$o/web-build.log"
           run_slice() { 
             node apps/singlefile-exporter/export.mjs --model "$1" --preset "$2" --out "$o/$1.html" > "$o/$1.log" 2>&1
@@ -149,11 +153,16 @@ jobs:
           run_slice em-wireframe-rotation rotating-rod-cutting & a=$!
           run_slice em-eddy-vortex-field outer-region-1overr-decay & b=$!
           wait "$a"; wait "$b"
-          run_slice optics-wave-interference air-wedge-flat-fringes
+          run_slice optics-wave-interference air-wedge-flat-fringes & a=$!
+          run_slice em-lc-rlc-oscillation rlc-series-resonance-peak & b=$!
+          wait "$a"; wait "$b"
           sha256sum "$o"/*.html > "$o/html.SHA256SUMS"
           (cd apps/web/dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$o/root.SHA256SUMS"
-      - name: Exercise both native hosts and independent simplified physical oracles
+      - name: Exercise the thirteen finite-decimal native parameters on both hosts
         run: node docs/final-parallel/sol-closure-20261210/p01/rational-native-browser.mjs
+      - name: Exercise the three exact analytic-resonance parameters on both hosts
+        if: ${{ !cancelled() && steps.nativebuild.outcome == 'success' }}
+        run: node docs/final-parallel/sol-closure-20261210/p01/e09-analytic-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
