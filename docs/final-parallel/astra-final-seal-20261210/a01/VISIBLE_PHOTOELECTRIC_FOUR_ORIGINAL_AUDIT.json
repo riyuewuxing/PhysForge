@@ -1,0 +1,340 @@
+{
+  "product": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+  "reportSha": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+  "exports": [
+    {
+      "file": "photoelectric-same-frequency-bright.html",
+      "bytes": 2186951,
+      "sha256": "5dced3660d77343220de28226a352b143aa4d9654053c7b0d1c4e5b3b94467c1"
+    },
+    {
+      "file": "photoelectric-sodium-violet.html",
+      "bytes": 2186943,
+      "sha256": "d840f7ab267231722786d6099d03f9cf12fd75638842daa5e76fc91f08251e86"
+    },
+    {
+      "file": "photoelectric-red-below-cutoff.html",
+      "bytes": 2186946,
+      "sha256": "d5cf9211d54edd1f5af1e5ce7b70a91b722dcf9ba07b9791ccfef218ce8710cb"
+    },
+    {
+      "file": "photoelectric-shutter-closed.html",
+      "bytes": 2186944,
+      "sha256": "093d5e2b489fcc653ba4284e5b024770de9bc028cbd6a3b5f60a3b0c9c994e10"
+    }
+  ],
+  "rows": [
+    {
+      "key": "photoelectric-same-frequency-bright",
+      "host": "web",
+      "visibleNm": 405,
+      "hvEv": 3.0613382329185246,
+      "workFunctionEv": 2.36,
+      "maxPossibleExcessEv": 0.7013382329185247,
+      "detectedEmission": true,
+      "stoppingDefined": 1,
+      "currentMa": 6.660215988561036,
+      "actualEditorIDs": [
+        "n01-photo-source",
+        "n01-photo-cathode",
+        "n01-photo-reference"
+      ],
+      "originalScreens": [
+        {
+          "file": "photoelectric-same-frequency-bright-web-n01-photo-source-opened.png",
+          "bytes": 359283,
+          "sha256": "f517ec644d1674d0dbebc417d9c8dca9009d0119d54e1b84196697e2d1a60708"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-web-n01-photo-cathode-opened.png",
+          "bytes": 357644,
+          "sha256": "29aaa18a1c2ca213e7d8aeb52a707103824319793d42767c1a0744d6e2421504"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-web-n01-photo-reference-opened.png",
+          "bytes": 357361,
+          "sha256": "6641fc5261c63b7caedabcadde6212e7dfa940861929659492d17b86d6a66063"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-web-stage-owner.png",
+          "bytes": 355009,
+          "sha256": "647a2a1bbd26d6b0c3560d72f02359da6ac2a581d683e553f237d5800e52f8a1"
+        }
+      ]
+    },
+    {
+      "key": "photoelectric-same-frequency-bright",
+      "host": "file",
+      "visibleNm": 405,
+      "hvEv": 3.0613382329185246,
+      "workFunctionEv": 2.36,
+      "maxPossibleExcessEv": 0.7013382329185247,
+      "detectedEmission": true,
+      "stoppingDefined": 1,
+      "currentMa": 6.660215988561036,
+      "actualEditorIDs": [
+        "n01-photo-source",
+        "n01-photo-cathode",
+        "n01-photo-reference"
+      ],
+      "originalScreens": [
+        {
+          "file": "photoelectric-same-frequency-bright-file-n01-photo-source-opened.png",
+          "bytes": 173009,
+          "sha256": "52dcd2a6341115f9ec649a3db2664e54321bbeef64c724db1bd71ae2f720af8f"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-file-n01-photo-cathode-opened.png",
+          "bytes": 170945,
+          "sha256": "ea8517e829fa66dafedbbe2919d66bdf386afde7fe2d2043615835bc6096238b"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-file-n01-photo-reference-opened.png",
+          "bytes": 170415,
+          "sha256": "4684732646771c48da17925ccb28e04c7c7de34c299d8eff57070df9620a7d11"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-file-stage-owner.png",
+          "bytes": 166754,
+          "sha256": "f70e815f75b2e42b7095284ad0f2953178ecdfac552b2bcb9fab1fa7ba56a520"
+        }
+      ]
+    },
+    {
+      "key": "photoelectric-sodium-violet",
+      "host": "web",
+      "visibleNm": 405,
+      "hvEv": 3.0613382329185246,
+      "workFunctionEv": 2.36,
+      "maxPossibleExcessEv": 0.7013382329185247,
+      "detectedEmission": true,
+      "stoppingDefined": 1,
+      "currentMa": 2.651345214054432,
+      "actualEditorIDs": [
+        "n01-photo-source",
+        "n01-photo-cathode",
+        "n01-photo-reference"
+      ],
+      "originalScreens": [
+        {
+          "file": "photoelectric-sodium-violet-web-n01-photo-source-opened.png",
+          "bytes": 357072,
+          "sha256": "3fdaae936b4ddc3e79c7d7b40119f554be1e21b36a5a0acc4c2c43096676c6f4"
+        },
+        {
+          "file": "photoelectric-sodium-violet-web-n01-photo-cathode-opened.png",
+          "bytes": 356552,
+          "sha256": "75407826131217b0ed0687fecefaefd9a110b61ac2dbcc4a3b969a0b939f2c67"
+        },
+        {
+          "file": "photoelectric-sodium-violet-web-n01-photo-reference-opened.png",
+          "bytes": 337034,
+          "sha256": "20cc9b3e2f2e04d17c15c8d5e62c0d00804dd2c77f14da3421e83bbb983bd0a4"
+        },
+        {
+          "file": "photoelectric-sodium-violet-web-stage-owner.png",
+          "bytes": 352436,
+          "sha256": "9478e5a8e5076f21fd33601957367e76a6704c9574226645f10753adf2fc6312"
+        }
+      ]
+    },
+    {
+      "key": "photoelectric-sodium-violet",
+      "host": "file",
+      "visibleNm": 405,
+      "hvEv": 3.0613382329185246,
+      "workFunctionEv": 2.36,
+      "maxPossibleExcessEv": 0.7013382329185247,
+      "detectedEmission": true,
+      "stoppingDefined": 1,
+      "currentMa": 2.651345214054432,
+      "actualEditorIDs": [
+        "n01-photo-source",
+        "n01-photo-cathode",
+        "n01-photo-reference"
+      ],
+      "originalScreens": [
+        {
+          "file": "photoelectric-sodium-violet-file-n01-photo-source-opened.png",
+          "bytes": 172585,
+          "sha256": "866f0568348ed6b63e5d7b5dfbcaf6a446a1187adb48dceec76b5898c5dcea06"
+        },
+        {
+          "file": "photoelectric-sodium-violet-file-n01-photo-cathode-opened.png",
+          "bytes": 175014,
+          "sha256": "8538aba7155a8cf45bd6b10cdf7a7afd15517ee8612f545e3ed2988963987df6"
+        },
+        {
+          "file": "photoelectric-sodium-violet-file-n01-photo-reference-opened.png",
+          "bytes": 178093,
+          "sha256": "672facfdcb08972ad5aff7adf205a1b2d8539c92b3cadd23a3c292f712b3079a"
+        },
+        {
+          "file": "photoelectric-sodium-violet-file-stage-owner.png",
+          "bytes": 166431,
+          "sha256": "c0f3338f626a75a109340aaee98186991cec0346d7c4f6e096939e4eab4e9613"
+        }
+      ]
+    },
+    {
+      "key": "photoelectric-red-below-cutoff",
+      "host": "web",
+      "visibleNm": 650,
+      "hvEv": 1.9074492066646194,
+      "workFunctionEv": 4.31,
+      "maxPossibleExcessEv": -2.4025507933353802,
+      "detectedEmission": false,
+      "stoppingDefined": 0,
+      "currentMa": 0,
+      "actualEditorIDs": [
+        "n01-photo-source",
+        "n01-photo-cathode"
+      ],
+      "originalScreens": [
+        {
+          "file": "photoelectric-red-below-cutoff-web-n01-photo-source-opened.png",
+          "bytes": 352457,
+          "sha256": "89203706fd0a5fa65237cf0033a5c92668bfea693bae0c77e9651bd61d28f375"
+        },
+        {
+          "file": "photoelectric-red-below-cutoff-web-n01-photo-cathode-opened.png",
+          "bytes": 351545,
+          "sha256": "c6863ccafe8b6bd85c03b2ef8b4450082d99b3734e441bb70cd1c9256dc1e762"
+        },
+        {
+          "file": "photoelectric-red-below-cutoff-web-stage-owner.png",
+          "bytes": 347161,
+          "sha256": "43df7cb635ae2fb07c7d3cc9befc8859db2088125e2d22eac86d2a80b7a11600"
+        }
+      ]
+    },
+    {
+      "key": "photoelectric-red-below-cutoff",
+      "host": "file",
+      "visibleNm": 650,
+      "hvEv": 1.9074492066646194,
+      "workFunctionEv": 4.31,
+      "maxPossibleExcessEv": -2.4025507933353802,
+      "detectedEmission": false,
+      "stoppingDefined": 0,
+      "currentMa": 0,
+      "actualEditorIDs": [
+        "n01-photo-source",
+        "n01-photo-cathode"
+      ],
+      "originalScreens": [
+        {
+          "file": "photoelectric-red-below-cutoff-file-n01-photo-source-opened.png",
+          "bytes": 165906,
+          "sha256": "f2c7d325932cc27d2068ec25b28d6cfda074467c771e7c137ce32b0226556b60"
+        },
+        {
+          "file": "photoelectric-red-below-cutoff-file-n01-photo-cathode-opened.png",
+          "bytes": 168058,
+          "sha256": "7af8426d38f88553805d21f7bb266985c76a7b6e4a1d2444daae9b2fe3f8bae0"
+        },
+        {
+          "file": "photoelectric-red-below-cutoff-file-stage-owner.png",
+          "bytes": 160001,
+          "sha256": "c664ac8f2d54cf2fb24a67f6b59ff78b70271ebc240d4219869a09052de6c3d2"
+        }
+      ]
+    },
+    {
+      "key": "photoelectric-shutter-closed",
+      "host": "web",
+      "visibleNm": 405,
+      "hvEv": 3.0613382329185246,
+      "workFunctionEv": 2.36,
+      "maxPossibleExcessEv": 0.7013382329185247,
+      "detectedEmission": false,
+      "stoppingDefined": 0,
+      "currentMa": 0,
+      "actualEditorIDs": [
+        "n01-photo-source",
+        "n01-photo-cathode",
+        "n01-photo-reference"
+      ],
+      "originalScreens": [
+        {
+          "file": "photoelectric-shutter-closed-web-n01-photo-source-opened.png",
+          "bytes": 352173,
+          "sha256": "ef925e82c5e3072652ee597bd894ec07b4ef0379220a932528d0ee129f1ee801"
+        },
+        {
+          "file": "photoelectric-shutter-closed-web-n01-photo-cathode-opened.png",
+          "bytes": 351241,
+          "sha256": "88c0802548055f077833fbcb68984c48c30719355e465cd223daaafedef04a3c"
+        },
+        {
+          "file": "photoelectric-shutter-closed-web-n01-photo-reference-opened.png",
+          "bytes": 330293,
+          "sha256": "3a232d21f8f49ed3fb1ca1e746cc88642ff191f155c88f590fbd1ac7bbbd8788"
+        },
+        {
+          "file": "photoelectric-shutter-closed-web-stage-owner.png",
+          "bytes": 346924,
+          "sha256": "513c9f5acc60bc4cbdb639696a0202bbfdd23cdc7442783a6cb7c706a2b3a66a"
+        }
+      ]
+    },
+    {
+      "key": "photoelectric-shutter-closed",
+      "host": "file",
+      "visibleNm": 405,
+      "hvEv": 3.0613382329185246,
+      "workFunctionEv": 2.36,
+      "maxPossibleExcessEv": 0.7013382329185247,
+      "detectedEmission": false,
+      "stoppingDefined": 0,
+      "currentMa": 0,
+      "actualEditorIDs": [
+        "n01-photo-source",
+        "n01-photo-cathode",
+        "n01-photo-reference"
+      ],
+      "originalScreens": [
+        {
+          "file": "photoelectric-shutter-closed-file-n01-photo-source-opened.png",
+          "bytes": 166708,
+          "sha256": "f429a251cde61f0f9123b0b17ac7bc765bb7435551b0efe0c906aabf7612f283"
+        },
+        {
+          "file": "photoelectric-shutter-closed-file-n01-photo-cathode-opened.png",
+          "bytes": 168754,
+          "sha256": "9add2db0fd7d6a0077cc22d56dc33e29ff5c33c8471e856e6aa02a5868d340fc"
+        },
+        {
+          "file": "photoelectric-shutter-closed-file-n01-photo-reference-opened.png",
+          "bytes": 170743,
+          "sha256": "e3a8cad4a3236da8628ee61c3f4414a5c09cdcb9122dd6f0fe21aeac00d37cc2"
+        },
+        {
+          "file": "photoelectric-shutter-closed-file-stage-owner.png",
+          "bytes": 159926,
+          "sha256": "f8f1fde269e810732ff5cce2ccd0747423e007aa7d944503dd40995d8d818311"
+        }
+      ]
+    }
+  ],
+  "scope": "Only four authored visible-wavelength classroom states and genuine owner/editor access; no other configurations and no control values changed. Absolute current law not inferred.",
+  "observedOriginalURL": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+  "archiveDigest": "sha256:8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+  "currentTarget": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+  "metadataOnlyDirectProductComparison": {
+    "6207afcd80128fd931c0e632028f26c111a1056b": {
+      "dir": "15fe0cce3b20daed670609a2d1c79bcadb32fccb",
+      "physicsEngine": "c2924d592167ef34a0301fdd9315ac32c9169b5f",
+      "stockPresets": "91eb183ef180e7099122aa57373d4d98be5a3113",
+      "viewPlugin": "23f99c443d3832838340a7b35ea38e2ccd8de566"
+    },
+    "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0": {
+      "dir": "15fe0cce3b20daed670609a2d1c79bcadb32fccb",
+      "physicsEngine": "c2924d592167ef34a0301fdd9315ac32c9169b5f",
+      "stockPresets": "91eb183ef180e7099122aa57373d4d98be5a3113",
+      "viewPlugin": "23f99c443d3832838340a7b35ea38e2ccd8de566"
+    }
+  },
+  "scopeLimit": "No inspection/execution of other physics modes; original host/editor behavior is linked to its measured product. The numeric thresholds are explicitly independently rechecked and authored educational package hashes coincide. Four original controls were opened/released, not edited."
+}

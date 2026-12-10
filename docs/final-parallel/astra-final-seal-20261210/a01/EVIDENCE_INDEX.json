@@ -632,6 +632,13 @@
       "runAggregate": "failure",
       "run": 48535511703,
       "hash": "sha256:12732683359d526c02bf963ce5c140b9e831d60b58f114925f3c70c7f0dc47b4"
+    },
+    {
+      "name": "Visible photon thresholds only",
+      "file": "VISIBLE_PHOTOELECTRIC_FOUR_ORIGINAL_AUDIT.json",
+      "script": "recheck_visible_photon_receipt.py",
+      "run": 48333039512,
+      "hash": "sha256:8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89"
     }
   ]
 }

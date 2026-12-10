@@ -7565,6 +7565,24 @@
           "html": "0188a553748b971a2721910ecae5e744d31d532d8a4252d902ec1215e8a8c12f",
           "reportHash": "525531fa9aee54c2eca1f298007f2115bbfb7ffe4c9578e63cd93f9dfde3546e",
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
+        },
+        "C.visible_threshold_original": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+          "observedProduct": "6207afcd80128fd931c0e632028f26c111a1056b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+          "hash": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+          "reportHash": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+          "scope": "Exact visible fixed-stock photon energy and threshold/nonemission only, computed independently from SI h,c,e; full authored model folder Git ID identical through the target. No nonvisible source/case observed or inferred, no claim to all live host/performance.",
+          "dependencyClosure": "VISIBLE_PHOTOELECTRIC_FOUR_ORIGINAL_AUDIT.json#/metadataOnlyDirectProductComparison"
+        },
+        "F.compact_native_editor_original": {
+          "product": "6207afcd80128fd931c0e632028f26c111a1056b",
+          "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+          "hash": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+          "reportHash": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+          "scope": "Both historical native 390×640 hosts: complete title, actually hit owner/editor and trusted keyboard Space left clock zero. Stock values not modified; not presented as a complete scalar drag."
         }
       },
       "newFormalApproval": false
@@ -7609,6 +7627,24 @@
           "html": "e6788eda18612b9da29c4d53d5be9f24eb78fd26f69694449ad61e4ed07c40d7",
           "reportHash": "525531fa9aee54c2eca1f298007f2115bbfb7ffe4c9578e63cd93f9dfde3546e",
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
+        },
+        "C.visible_threshold_original": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+          "observedProduct": "6207afcd80128fd931c0e632028f26c111a1056b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+          "hash": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+          "reportHash": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+          "scope": "Exact visible fixed-stock photon energy and threshold/nonemission only, computed independently from SI h,c,e; full authored model folder Git ID identical through the target. No nonvisible source/case observed or inferred, no claim to all live host/performance.",
+          "dependencyClosure": "VISIBLE_PHOTOELECTRIC_FOUR_ORIGINAL_AUDIT.json#/metadataOnlyDirectProductComparison"
+        },
+        "F.compact_native_editor_original": {
+          "product": "6207afcd80128fd931c0e632028f26c111a1056b",
+          "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+          "hash": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+          "reportHash": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+          "scope": "Both historical native 390×640 hosts: complete title, actually hit owner/editor and trusted keyboard Space left clock zero. Stock values not modified; not presented as a complete scalar drag."
         }
       },
       "newFormalApproval": false
@@ -7676,6 +7712,24 @@
           "html": "c4d7b787309d8f4755273227a5ddf15c2cdf023e1c275117930902c2be1026c1",
           "reportHash": "525531fa9aee54c2eca1f298007f2115bbfb7ffe4c9578e63cd93f9dfde3546e",
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
+        },
+        "C.visible_threshold_original": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+          "observedProduct": "6207afcd80128fd931c0e632028f26c111a1056b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+          "hash": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+          "reportHash": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+          "scope": "Exact visible fixed-stock photon energy and threshold/nonemission only, computed independently from SI h,c,e; full authored model folder Git ID identical through the target. No nonvisible source/case observed or inferred, no claim to all live host/performance.",
+          "dependencyClosure": "VISIBLE_PHOTOELECTRIC_FOUR_ORIGINAL_AUDIT.json#/metadataOnlyDirectProductComparison"
+        },
+        "F.compact_native_editor_original": {
+          "product": "6207afcd80128fd931c0e632028f26c111a1056b",
+          "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+          "hash": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+          "reportHash": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+          "scope": "Both historical native 390×640 hosts: complete title, actually hit owner/editor and trusted keyboard Space left clock zero. Stock values not modified; not presented as a complete scalar drag."
         }
       },
       "newFormalApproval": false
@@ -7720,6 +7774,24 @@
           "html": "64bc5cf5118e440712a885f1ed320b01bd70f7fe1e41084fe64af3d361dfd298",
           "reportHash": "525531fa9aee54c2eca1f298007f2115bbfb7ffe4c9578e63cd93f9dfde3546e",
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
+        },
+        "C.visible_threshold_original": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+          "observedProduct": "6207afcd80128fd931c0e632028f26c111a1056b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+          "hash": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+          "reportHash": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+          "scope": "Exact visible fixed-stock photon energy and threshold/nonemission only, computed independently from SI h,c,e; full authored model folder Git ID identical through the target. No nonvisible source/case observed or inferred, no claim to all live host/performance.",
+          "dependencyClosure": "VISIBLE_PHOTOELECTRIC_FOUR_ORIGINAL_AUDIT.json#/metadataOnlyDirectProductComparison"
+        },
+        "F.compact_native_editor_original": {
+          "product": "6207afcd80128fd931c0e632028f26c111a1056b",
+          "source": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48333039512/artifacts/16298832800",
+          "hash": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+          "reportHash": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+          "scope": "Both historical native 390×640 hosts: complete title, actually hit owner/editor and trusted keyboard Space left clock zero. Stock values not modified; not presented as a complete scalar drag."
         }
       },
       "newFormalApproval": false

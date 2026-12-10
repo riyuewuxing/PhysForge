@@ -884,7 +884,9 @@
       },
       "actualSubgates": [
         "A.fixed.web",
-        "A.fixed.file"
+        "A.fixed.file",
+        "C.visible_threshold_original",
+        "F.compact_native_editor_original"
       ],
       "newFormalApproval": false,
       "wholeRow": "NEEDS_WORK",
@@ -905,7 +907,9 @@
       },
       "actualSubgates": [
         "A.fixed.web",
-        "A.fixed.file"
+        "A.fixed.file",
+        "C.visible_threshold_original",
+        "F.compact_native_editor_original"
       ],
       "newFormalApproval": false,
       "wholeRow": "NEEDS_WORK",
@@ -926,7 +930,9 @@
       },
       "actualSubgates": [
         "A.fixed.web",
-        "A.fixed.file"
+        "A.fixed.file",
+        "C.visible_threshold_original",
+        "F.compact_native_editor_original"
       ],
       "newFormalApproval": false,
       "wholeRow": "NEEDS_WORK",
@@ -947,7 +953,9 @@
       },
       "actualSubgates": [
         "A.fixed.web",
-        "A.fixed.file"
+        "A.fixed.file",
+        "C.visible_threshold_original",
+        "F.compact_native_editor_original"
       ],
       "newFormalApproval": false,
       "wholeRow": "NEEDS_WORK",
