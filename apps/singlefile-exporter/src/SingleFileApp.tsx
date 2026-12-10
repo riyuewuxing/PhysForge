@@ -1,3 +1,4 @@
+import { measureDirectOwnerViewport } from '../../web/src/stage/directOwnerViewport.js';
 import { isDirectObservationPatch } from '../../web/src/stage/directObservation.js';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
 import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
@@ -76,6 +77,7 @@ interface SnapshotFrame {
   observables: Record<string, number>;
 }
 
+declare const __PHYSFORGE_E02_OWNER_VIEWPORT__: boolean;
 const FIXED_DT = 1 / 240;
 const FILE_DIRECT_OWNER_LAYOUT_CONTEXT: DirectScalarLayoutContext = { host: 'file-origin' };
 function explicitFileOwnerLayout(mode:unknown,atomic:boolean,binary:boolean):DirectScalarLayoutContext|undefined {
@@ -596,9 +598,12 @@ export const SingleFileApp: React.FC = () => {
       const source=targetPlugin as SimulationPluginV2;
       const layerSet=new Set(layers);
       const editable=!!frame && frame.t === 0 && !latestRef.current.isPlaying && scrub === null && !masked;
+      const handles=editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : [];
       directScalarSurface.current = { source, params:pm, viewport:vp, layers:layerSet, editable,
-        layoutContext:explicitFileOwnerLayout(pm.mode,atomicSlice,astroScope),
-        handles:editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : []};
+        layoutContext:__PHYSFORGE_E02_OWNER_VIEWPORT__&&editable&&rollingManualView.current
+          ? measureDirectOwnerViewport(canvas,vp,'file-origin',['sf-uplot','sf-parameter-panel'],handles)
+          : explicitFileOwnerLayout(pm.mode,atomicSlice,astroScope),
+        handles};
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
     }
     ctx.save();
@@ -897,6 +902,13 @@ export const SingleFileApp: React.FC = () => {
   useLayoutEffect(()=>{
     if(capacitorSlice&&latestRef.current.scrubTime===null){drawCanvas();emitSummary(true);}
   },[params.probeFracP,params.groundMode]);
+  useEffect(()=>{
+    if(!__PHYSFORGE_E02_OWNER_VIEWPORT__)return;
+    const update=()=>{if(rollingManualView.current)drawCanvas();};
+    addEventListener('scroll',update,true);visualViewport?.addEventListener('resize',update);visualViewport?.addEventListener('scroll',update);
+    return()=>{removeEventListener('scroll',update,true);visualViewport?.removeEventListener('resize',update);visualViewport?.removeEventListener('scroll',update);};
+  },[]);
+
   useEffect(()=>()=>{if(simStateRef.current!==null)targetPlugin.engine.disposeState?.(simStateRef.current);},[]);
 
   useEffect(()=>{

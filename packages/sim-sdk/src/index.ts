@@ -402,10 +402,19 @@ export interface DirectScalarGroup {
   readonly ownerLane?: {readonly x:number;readonly y:number;readonly top:number;readonly bottom:number;readonly editorWidth?:number};
 }
 
-/** Host identity for narrowly scoped, presentation-only object-local owner placement. */
+export interface DirectScalarPixelRect {
+  readonly left: number; readonly top: number; readonly right: number; readonly bottom: number;
+}
+
+/** Host identity and current canvas-local CSS-pixel geometry for opt-in owners. */
 export interface DirectScalarLayoutContext {
-  /** The self-contained HTML host; omitted for the regular Web stage and all legacy callers. */
-  readonly host: 'file-origin';
+  readonly host: 'file-origin' | 'web';
+  /** Provided only for current manual owner layout. Clip excludes overflow and browser chrome.
+   * Occupied combines host chrome and conservative hit areas of other model handles. */
+  readonly ownerViewport?: {
+    readonly clip: DirectScalarPixelRect;
+    readonly occupied: readonly DirectScalarPixelRect[];
+  };
 }
 
 export interface SimulationPluginV2<TParams extends ParamRecord = ParamRecord, TState = unknown>

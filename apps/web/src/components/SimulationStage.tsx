@@ -1,3 +1,4 @@
+import { measureDirectOwnerViewport } from '../stage/directOwnerViewport.js';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';
 import { isStockS02Story } from '../presentation/storyCamera.js';
 import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-3d-magnetic-fields/engine.js';
@@ -3049,8 +3050,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const layers=readDisplayedLayers();
       const editable=frame !== null && frame.t === 0 && !cur.isPlaying && scrub === null && !masked && !requestedStoryDeckRef.current;
       const panel=editable?readMeasuredObstacles().find(o=>o.role==='panel'&&o.rect.left>vp.width*.45&&o.rect.right>vp.width*.7):undefined;
-      directScalarSurface.current = {source, params:pm, viewport:vp, layers, editable, right:panel?.rect.left,
-        handles:editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layers) : []};
+      const handles=editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layers) : [];
+      const layoutContext=editable&&p.meta.id==='em-capacitor-millikan'&&userTransformedViewRef.current
+        ? measureDirectOwnerViewport(canvas,vp,'web',
+          ['right-control-panel','floating-scope-dock','stage-tool-dock','fullscreen-title','fullscreen-formula','fullscreen-controls','left-catalog-sidebar','tools-menu'],handles)
+        : undefined;
+      directScalarSurface.current = {source, params:pm, viewport:vp, layers, editable, right:panel?.rect.left, handles, layoutContext};
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
     }
     if (canvas.dataset.m11FollowCardLayout && (drawState === null || p.meta.id !== 'mech-shm-resonance' || pm.mode !== 'pendulum-compare' ||
@@ -4287,6 +4292,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     renderFrameToCanvas();
     emitTelemetrySummary(true);
   }, [activeLayers, strobeEnabled, poeMasked, theme, scrubTime, autoFbdEnabled, fbdComponentsEnabled, activeFrameId]);
+
+  useEffect(()=>{
+    if(!capacitorStage)return;
+    const update=()=>{if(userTransformedViewRef.current)renderFrameToCanvas();};
+    addEventListener('scroll',update,true);visualViewport?.addEventListener('resize',update);visualViewport?.addEventListener('scroll',update);
+    return()=>{removeEventListener('scroll',update,true);visualViewport?.removeEventListener('resize',update);visualViewport?.removeEventListener('scroll',update);};
+  },[capacitorStage]);
 
   useEffect(()=>{if(cradleStage){cradleSafeRef.current=null;renderFrameToCanvas();}else if(chaseStage){chaseSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='mech-constrained-velocity'){constrainedFitKeyRef.current='';renderFrameToCanvas();}else if(plugin.meta.id==='mech-projectile-coupling'){projectileSafeRef.current=null;renderFrameToCanvas();}else if(inductionStage){inductionSafeRef.current=null;renderFrameToCanvas();}else if(contactStage){contactSafeRef.current=null;renderFrameToCanvas();}else if(verticalStage){verticalSafeRef.current=null;renderFrameToCanvas();}else if(turntableStage){turntableSafeRef.current=null;renderFrameToCanvas();}else if(springStage){springSafeRef.current=null;renderFrameToCanvas();}else if(collisionStage){collisionSafeRef.current=null;renderFrameToCanvas();}else if(rollingStage){rollingFitKeyRef.current='';renderFrameToCanvas();}else if(advancedStage){advancedSafeRef.current=null;renderFrameToCanvas();}else if(relativityStage){relativityFitKeyRef.current='';renderFrameToCanvas();}else if(capacitorStage){capacitorSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='builder-custom-ode-lab'){b5SafeRef.current=null;renderFrameToCanvas();}else if(acStage){acSafeRef.current=null;renderFrameToCanvas();}else if(wireStage){wireSafeRef.current=null;renderFrameToCanvas();}else if(eddyStage){eddySafeRef.current=null;renderFrameToCanvas();}else if(generatorStage){generatorSafeRef.current=null;renderFrameToCanvas();}else if(lcStage){lcSafeRef.current=null;renderFrameToCanvas();}else if(waveStage){waveSafeRef.current=null;renderFrameToCanvas();}else if(rippleStage){rippleSafeRef.current=null;renderFrameToCanvas();}else if(transformerStage){transformerSafeRef.current=null;renderFrameToCanvas();}else if(orbitCompareStage){orbitCompareSafeRef.current=null;renderFrameToCanvas();}},[orbitCompareStage,chaseStage,cradleStage,inductionStage,contactStage,verticalStage,turntableStage,springStage,collisionStage,rollingStage,advancedStage,relativityStage,capacitorStage,acStage,wireStage,eddyStage,generatorStage,lcStage,waveStage,rippleStage,transformerStage,plugin.meta.id,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
 
