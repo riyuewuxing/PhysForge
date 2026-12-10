@@ -15,7 +15,8 @@
       "a01Status": "PAIRED_ENTRANCE_225_ALLOWED_ACROSS_EXACT_RECORDED_TUPLES__FULL_OTHER_GATES_OPEN",
       "applicableNewEvidence": [
         "ledger-origins",
-        "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json"
+        "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json",
+        "CURRENT475_VERIFIED_RECEIPTS.json"
       ],
       "officialApproval": false
     },
@@ -30,7 +31,9 @@
         "boundary": "40 个受限演示表面和 8 个 S03 尺寸格未运行；4K CSS 并非实体 GPU/显示器。"
       },
       "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
-      "applicableNewEvidence": [],
+      "applicableNewEvidence": [
+        "CURRENT475_VERIFIED_RECEIPTS.json"
+      ],
       "officialApproval": false
     },
     {
@@ -45,7 +48,8 @@
       },
       "a01Status": "X02_FOUR_JOINT_INDEPENDENT_AND_E10_NINE_SCOPED__OTHER_ROWS_OPEN",
       "applicableNewEvidence": [
-        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425"
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+        "CURRENT475_VERIFIED_RECEIPTS.json"
       ],
       "officialApproval": false
     },
@@ -62,7 +66,8 @@
       "a01Status": "X02_HELD_READINGS_AND_PLATFORM_HYBRID_SCOPED__OTHER_ROWS_OPEN",
       "applicableNewEvidence": [
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
-        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668"
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668",
+        "CURRENT475_VERIFIED_RECEIPTS.json"
       ],
       "officialApproval": false
     },
@@ -79,7 +84,8 @@
       "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
       "applicableNewEvidence": [
         "gold-native",
-        "B3-fixed35"
+        "B3-fixed35",
+        "CURRENT475_VERIFIED_RECEIPTS.json"
       ],
       "officialApproval": false
     },
@@ -97,7 +103,8 @@
       "applicableNewEvidence": [
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963",
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430726496",
-        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16429972711"
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16429972711",
+        "CURRENT475_VERIFIED_RECEIPTS.json"
       ],
       "officialApproval": false
     },
@@ -112,7 +119,9 @@
         "boundary": "独立运行与正式批准分开，不扩大任何范围。"
       },
       "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
-      "applicableNewEvidence": [],
+      "applicableNewEvidence": [
+        "CURRENT475_VERIFIED_RECEIPTS.json"
+      ],
       "officialApproval": false
     },
     {
@@ -261,7 +270,8 @@
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430990323",
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430826348",
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430396365",
-        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430171712"
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430171712",
+        "CURRENT475_VERIFIED_RECEIPTS.json"
       ],
       "officialApproval": false
     },
@@ -280,7 +290,9 @@
         "gold-native",
         "B3-fixed35",
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429843985",
-        "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429149834"
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429149834",
+        "CURRENT475_VERIFIED_RECEIPTS.json",
+        "E10_POSE_EXPERIMENT.json"
       ],
       "officialApproval": false
     },
@@ -319,5 +331,5 @@
       "officialApproval": false
     }
   ],
-  "latestCandidate": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0"
+  "latestCandidate": "f244885358ee08ba98dd5b9b3350cf74ee808bb6"
 }

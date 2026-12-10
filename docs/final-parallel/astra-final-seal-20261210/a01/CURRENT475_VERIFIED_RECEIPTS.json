@@ -1,0 +1,2812 @@
+{
+  "endpoint": "REAL_CURRENT_ORIGINAL_ZIP_REVIEW_RECORDED_AT_475_BEFORE_F244",
+  "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+  "runs": {
+    "48604550264": [
+      {
+        "archives": 14,
+        "png": 8,
+        "html": 1,
+        "reports": [
+          {
+            "path": "byok-audit/report.json",
+            "reportHash": "fe41a6f2259a998696007c3ad69831187de5086efd2a5f97e94606a92bcec9ca",
+            "keys": [
+              "sha",
+              "headSha",
+              "checks",
+              "cors"
+            ],
+            "checks": 4,
+            "checksSample": [
+              "deployment",
+              "cors",
+              "fixtureEndToEnd",
+              "realAuthenticatedProvider"
+            ]
+          },
+          {
+            "path": "byok-audit/vault-report.json",
+            "reportHash": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9",
+            "keys": [
+              "result",
+              "checks"
+            ],
+            "result": "PASS",
+            "checks": 4,
+            "checksSample": [
+              "offlineTool",
+              "importUnlockSwitch",
+              "refreshAndForget",
+              "cloudCiphertextFixture"
+            ]
+          }
+        ],
+        "id": 16434115040,
+        "sha": "sha256:5dec58644f65d7b4af437922241df1cd3bfa405455e72d1049985a7437c49ec3",
+        "name": "a01-final475-platform-pages-vault-synthetic",
+        "run": 48604550264,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16434115040"
+      },
+      {
+        "archives": 12,
+        "png": 7,
+        "html": 0,
+        "reports": [
+          {
+            "path": "p03-benign-presenter-pages/report.json",
+            "reportHash": "ca271d205f570e809942ef2b584a0fc587ae1fef71cdfda00e01640c8af35251",
+            "keys": [
+              "product",
+              "source",
+              "entry",
+              "basePrefix",
+              "model",
+              "preset",
+              "scope",
+              "checks",
+              "shots",
+              "errors",
+              "external",
+              "browser",
+              "status"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "status": "PASS_SCOPED_REAL_DUAL_WINDOW",
+            "basePrefix": "/PhysForge/",
+            "scope": "Real two-window BroadcastChannel; E04 approved frictionless double-rod classroom deck only. Software browser, not a projector device or canonical mixed test.",
+            "external": 0,
+            "errors": 0,
+            "checks": 8,
+            "checksSample": [
+              [
+                "actual base and JS entry confirmed",
+                true
+              ],
+              [
+                "real isolated presenter window contains no second simulation",
+                true
+              ],
+              [
+                "approved actual E04 classroom notes from primary",
+                true
+              ],
+              [
+                "actual playing time published by primary to second window",
+                true
+              ],
+              [
+                "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+                true
+              ],
+              [
+                "actual previous beat resets and pauses via approved authored deck",
+                true
+              ],
+              [
+                "closed primary leaves stale snapshot without active presenter controls",
+                true
+              ],
+              [
+                "zero page/HTTP/external errors",
+                true
+              ]
+            ],
+            "shots": 4,
+            "shotsSample": [
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ]
+            ]
+          },
+          {
+            "path": "pwa-vault/report.json",
+            "reportHash": "78fb683738232a579c99e9f29c8c966bf539123f007720e94962795af9222f2f",
+            "keys": [
+              "source",
+              "product",
+              "scope",
+              "base",
+              "checks",
+              "files",
+              "errors",
+              "external",
+              "failedResponses",
+              "savedRecord"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "scope": "ISOLATED_SAFE_BROWSER_PWA_VAULT_NOT_FULL_L3",
+            "external": 0,
+            "errors": 0,
+            "checks": 9,
+            "checksSample": [
+              [
+                "real service worker controls route and precache",
+                true
+              ],
+              [
+                "real UI saves one IndexedDB record",
+                true
+              ],
+              [
+                "offline reload still controlled",
+                true
+              ],
+              [
+                "IndexedDB exact persisted record after offline reload",
+                true
+              ],
+              [
+                "actual offline UI ZIP download",
+                true
+              ],
+              [
+                "offline lazy model switch and new real record",
+                true
+              ],
+              [
+                "fresh context actual ZIP import restores exact user record",
+                true
+              ],
+              [
+                "import persisted after fresh reload",
+                true
+              ],
+              [
+                "zero page/console/external/HTTP errors",
+                true
+              ]
+            ],
+            "files": 4,
+            "filesSample": [
+              [
+                "synthetic-vault-backup.zip",
+                null
+              ],
+              [
+                "offline-vault.png",
+                null
+              ],
+              [
+                "offline-model.png",
+                null
+              ],
+              [
+                "restored-vault.png",
+                null
+              ]
+            ]
+          }
+        ],
+        "id": 16433472068,
+        "sha": "sha256:bc8737122776eeffca1d03f8e5f8590a9b5b8877d8513dd1235ff851a699d22f",
+        "name": "a01-final475-platform-pages-system",
+        "run": 48604550264,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16433472068"
+      },
+      {
+        "archives": 12,
+        "png": 7,
+        "html": 0,
+        "reports": [
+          {
+            "path": "p03-benign-presenter-root/report.json",
+            "reportHash": "575dd916eedbb991f68b9b9d04bf95b2de6ecd6ce25cffed334dd5cc51a8b14e",
+            "keys": [
+              "product",
+              "source",
+              "entry",
+              "basePrefix",
+              "model",
+              "preset",
+              "scope",
+              "checks",
+              "shots",
+              "errors",
+              "external",
+              "browser",
+              "status"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "status": "PASS_SCOPED_REAL_DUAL_WINDOW",
+            "basePrefix": "/",
+            "scope": "Real two-window BroadcastChannel; E04 approved frictionless double-rod classroom deck only. Software browser, not a projector device or canonical mixed test.",
+            "external": 0,
+            "errors": 0,
+            "checks": 8,
+            "checksSample": [
+              [
+                "actual base and JS entry confirmed",
+                true
+              ],
+              [
+                "real isolated presenter window contains no second simulation",
+                true
+              ],
+              [
+                "approved actual E04 classroom notes from primary",
+                true
+              ],
+              [
+                "actual playing time published by primary to second window",
+                true
+              ],
+              [
+                "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+                true
+              ],
+              [
+                "actual previous beat resets and pauses via approved authored deck",
+                true
+              ],
+              [
+                "closed primary leaves stale snapshot without active presenter controls",
+                true
+              ],
+              [
+                "zero page/HTTP/external errors",
+                true
+              ]
+            ],
+            "shots": 4,
+            "shotsSample": [
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ]
+            ]
+          },
+          {
+            "path": "pwa-vault/report.json",
+            "reportHash": "a7b8646411bf502db6563842323d103ec8199817152937a4eed93a719570a579",
+            "keys": [
+              "source",
+              "product",
+              "scope",
+              "base",
+              "checks",
+              "files",
+              "errors",
+              "external",
+              "failedResponses",
+              "savedRecord"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "scope": "ISOLATED_SAFE_BROWSER_PWA_VAULT_NOT_FULL_L3",
+            "external": 0,
+            "errors": 0,
+            "checks": 9,
+            "checksSample": [
+              [
+                "real service worker controls route and precache",
+                true
+              ],
+              [
+                "real UI saves one IndexedDB record",
+                true
+              ],
+              [
+                "offline reload still controlled",
+                true
+              ],
+              [
+                "IndexedDB exact persisted record after offline reload",
+                true
+              ],
+              [
+                "actual offline UI ZIP download",
+                true
+              ],
+              [
+                "offline lazy model switch and new real record",
+                true
+              ],
+              [
+                "fresh context actual ZIP import restores exact user record",
+                true
+              ],
+              [
+                "import persisted after fresh reload",
+                true
+              ],
+              [
+                "zero page/console/external/HTTP errors",
+                true
+              ]
+            ],
+            "files": 4,
+            "filesSample": [
+              [
+                "synthetic-vault-backup.zip",
+                null
+              ],
+              [
+                "offline-vault.png",
+                null
+              ],
+              [
+                "offline-model.png",
+                null
+              ],
+              [
+                "restored-vault.png",
+                null
+              ]
+            ]
+          }
+        ],
+        "id": 16433347203,
+        "sha": "sha256:79c18f0cc4aed4ee52a89557c48e4e00a0ab363d3d1eb1cb7ed67075c2043649",
+        "name": "a01-final475-platform-root-system",
+        "run": 48604550264,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16433347203"
+      },
+      {
+        "archives": 20,
+        "png": 10,
+        "html": 0,
+        "reports": [
+          {
+            "path": "p03-safe-export/report.json",
+            "reportHash": "8b53f6efd1b137763313b9d85e5d66e72c8d18243546f94ce9bd06f3caed6eaf",
+            "keys": [
+              "status",
+              "source",
+              "product",
+              "basePrefix",
+              "objects",
+              "morph",
+              "perf",
+              "directRecorderCheck",
+              "pngCheck",
+              "webmCheck",
+              "lifecycleAfter",
+              "externalRequests"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+            "basePrefix": "/",
+            "externalRequests": 0,
+            "objects": 5,
+            "objectsSample": [
+              [
+                "strobe-em-induction-double-rod-strobe.png",
+                null
+              ],
+              [
+                "recording-em-induction-double-rod-recording.webm",
+                null
+              ],
+              [
+                "diagram-em-induction-double-rod-diagram.svg",
+                null
+              ],
+              [
+                "typeset-em-induction-double-rod.tex",
+                null
+              ],
+              [
+                "annotation-physforge-em-induction-double-rod-annotated.png",
+                null
+              ]
+            ],
+            "morph": 2,
+            "morphSample": [
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ]
+            ]
+          }
+        ],
+        "id": 16432343349,
+        "sha": "sha256:1295542925a80ac7343efe6ab16d5a32a852056672fb74201531ec789afcf2b1",
+        "name": "a01-final475-platform-root-export",
+        "run": 48604550264,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16432343349"
+      },
+      {
+        "archives": 20,
+        "png": 10,
+        "html": 0,
+        "reports": [
+          {
+            "path": "p03-safe-export/report.json",
+            "reportHash": "003c913a06b34cfc55106236e1b2f6afa91e26a140190fb4452f4f18f73a8116",
+            "keys": [
+              "status",
+              "source",
+              "product",
+              "basePrefix",
+              "objects",
+              "morph",
+              "perf",
+              "directRecorderCheck",
+              "pngCheck",
+              "webmCheck",
+              "lifecycleAfter",
+              "externalRequests"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+            "basePrefix": "/PhysForge/",
+            "externalRequests": 0,
+            "objects": 5,
+            "objectsSample": [
+              [
+                "strobe-em-induction-double-rod-strobe.png",
+                null
+              ],
+              [
+                "recording-em-induction-double-rod-recording.webm",
+                null
+              ],
+              [
+                "diagram-em-induction-double-rod-diagram.svg",
+                null
+              ],
+              [
+                "typeset-em-induction-double-rod.tex",
+                null
+              ],
+              [
+                "annotation-physforge-em-induction-double-rod-annotated.png",
+                null
+              ]
+            ],
+            "morph": 2,
+            "morphSample": [
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ]
+            ]
+          }
+        ],
+        "id": 16432223231,
+        "sha": "sha256:c69cf60b5d1b5240588ae7ce2acfee56c71d930ec47a71fd784af9cd3e95e0d7",
+        "name": "a01-final475-platform-pages-export",
+        "run": 48604550264,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16432223231"
+      }
+    ],
+    "48604550212": [
+      {
+        "archives": 18,
+        "png": 15,
+        "html": 0,
+        "reports": [
+          {
+            "path": "b2/report.json",
+            "reportHash": "3eb8f196f80631a8248eb20415a4c234710d4a4096f5a45fe3d02d0a97c71444",
+            "keys": [
+              "host",
+              "source",
+              "product",
+              "buildProduct",
+              "deploymentBase",
+              "browser",
+              "rows"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "rows": 8,
+            "rowsSample": [
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ]
+            ]
+          }
+        ],
+        "id": 16433636744,
+        "sha": "sha256:9d1efd53375fdbd9f7c228398d7ed5155e4d9759235f39f1ef2aa191ecd2020f",
+        "name": "a01-b2-ink-native-root",
+        "run": 48604550212,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550212/artifacts/16433636744"
+      },
+      {
+        "archives": 18,
+        "png": 15,
+        "html": 0,
+        "reports": [
+          {
+            "path": "b2/report.json",
+            "reportHash": "10e785d660c8b66ddf86e632cc465fc624b31fadbd4176c3fca4246b00b907d5",
+            "keys": [
+              "host",
+              "source",
+              "product",
+              "buildProduct",
+              "deploymentBase",
+              "browser",
+              "rows"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "rows": 8,
+            "rowsSample": [
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ]
+            ]
+          }
+        ],
+        "id": 16430524769,
+        "sha": "sha256:77d34364e4eeded6d83008e45a4d9ee34bd1fa2abbab8ad728c239d52f30a4e2",
+        "name": "a01-b2-ink-native-pages",
+        "run": 48604550212,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550212/artifacts/16430524769"
+      },
+      {
+        "archives": 3,
+        "png": 2,
+        "html": 0,
+        "reports": [
+          {
+            "path": "b2/report.json",
+            "reportHash": "2525e7f0c00999d90d5d51d24f7146ec92abe6c16e9dbbe48dae385d1b12b28e",
+            "keys": [
+              "host",
+              "source",
+              "product",
+              "buildProduct",
+              "deploymentBase",
+              "browser",
+              "rows"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+            "rows": 2,
+            "rowsSample": [
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ]
+            ]
+          }
+        ],
+        "id": 16434070302,
+        "sha": "sha256:e616c896cda89f31b3375e86abb4502d3092964841f1debde14b136d894ac848",
+        "name": "a01-b2-ink-native-file",
+        "run": 48604550212,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550212/artifacts/16434070302"
+      }
+    ],
+    "48605122010": [
+      {
+        "archives": 21,
+        "png": 12,
+        "html": 4,
+        "reports": [
+          {
+            "path": "p01-x02/report.json",
+            "reportHash": "3e9f40376a45cbbd3503b2b5a8f74ad164879e35d38b59b3d924b054123ad62c",
+            "keys": [
+              "source",
+              "validationSource",
+              "product",
+              "run",
+              "status",
+              "exports",
+              "rows",
+              "browser"
+            ],
+            "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "source": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+            "status": "PASS_MODEL_LOCAL",
+            "rows": 8,
+            "rowsSample": [
+              [
+                "emf-voltmeter-across-source",
+                "PASS_MODEL_LOCAL"
+              ],
+              [
+                "emf-voltmeter-across-source",
+                "PASS_MODEL_LOCAL"
+              ],
+              [
+                "half-bias-rg-bias",
+                "PASS_MODEL_LOCAL"
+              ],
+              [
+                "half-bias-rg-bias",
+                "PASS_MODEL_LOCAL"
+              ],
+              [
+                "bulb-divider-vs-limit",
+                "PASS_MODEL_LOCAL"
+              ],
+              [
+                "bulb-divider-vs-limit",
+                "PASS_MODEL_LOCAL"
+              ],
+              [
+                "caliper-micrometer-drill",
+                "PASS_MODEL_LOCAL"
+              ],
+              [
+                "caliper-micrometer-drill",
+                "PASS_MODEL_LOCAL"
+              ]
+            ],
+            "exports": 4,
+            "exportsSample": [
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ],
+              [
+                "?",
+                null
+              ]
+            ]
+          }
+        ],
+        "id": 16431034948,
+        "sha": "sha256:e8b919746b49cc5664b2f9b18dc834eebd13673057c4ea19990708677d22037d",
+        "name": "a01-x02-latest-real-joint",
+        "run": 48605122010,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16431034948"
+      },
+      {
+        "archives": 23,
+        "png": 20,
+        "html": 0,
+        "reports": [
+          {
+            "path": "direct-x02-remaining-scalars/report.json",
+            "reportHash": "8e0375d644c3f53d969947978469aba4de027e589d8149419e6561688b6d5965",
+            "keys": [
+              "schema",
+              "mission",
+              "runMode",
+              "retryMode",
+              "scope",
+              "source",
+              "fixtures",
+              "hosts",
+              "rows",
+              "screenshots",
+              "errors",
+              "status",
+              "completedAt"
+            ],
+            "source": {
+              "githubSha": "7b2e142e949963ab958f5a4f34778846ef58b807",
+              "githubRef": "refs/heads/cloud/v4-astra-final-seal-a01-20261210",
+              "buildSha": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+              "webOrigin": "http://127.0.0.1:35499"
+            },
+            "status": "PASS_SCOPED_X02_REMAINING_SCALARS",
+            "scope": {
+              "model": "exp-electrical-error-lab",
+              "hosts": [
+                "web",
+                "offline"
+              ],
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "modeCases": [
+                {
+                  "name": "source-emf-and-r",
+                  "preset": "emf-voltmeter-across-source",
+                  "mode": "emf-inner-outer",
+                  "groups": [
+                    "emf-source-parameters",
+                    "emf-ammeter-resistance",
+                    "emf-voltmeter-resistance"
+                  ],
+                  "edits": [
+                    {
+                      "group": "emf-source-parameters",
+                      "key": "emfVolts",
+                      "next": 4,
+                      "min": 1.5,
+                      "max": 9,
+                      "step": 0.5,
+                      "start": 3
+                    },
+                    {
+                      "group": "emf-source-parameters",
+                      "key": "rInternalOhm",
+                      "next": 1.7,
+                      "min": 0.2,
+                      "max": 4,
+                      "step": 0.1,
+                      "start": 1.5
+                    }
+                  ]
+                },
+                {
+                  "name": "half-bias-supply-and-meter-resistance",
+                  "preset": "half-bias-rg-bias",
+                  "mode": "half-bias-rg",
+                  "groups": [
+                    "half-bias-source",
+                    "half-bias-galvanometer"
+                  ],
+                  "edits": [
+                    {
+                      "group": "half-bias-source",
+                      "key": "halfBiasSupplyV",
+                      "next": 6,
+                      "min": 1.5,
+                      "max": 12,
+                      "step": 1.5,
+                      "start": 3
+                    },
+                    {
+                      "group": "half-bias-galvanometer",
+                      "key": "rgTrueOhm",
+                      "next": 140,
+                      "min": 20,
+                      "max": 300,
+                      "step": 10,
+                      "start": 120
+                    }
+                  ]
+                },
+                {
+                  "name": "bulb-source-and-rheostat-total",
+                  "preset": "bulb-divider-vs-limit",
+                  "mode": "bulb-iv-curve",
+                  "groups": [
+                    "bulb-source",
+                    "bulb-rheostat-total"
+                  ],
+                  "edits": [
+                    {
+                      "group": "bulb-source",
+                      "key": "emfVolts",
+                      "next": 6,
+                      "min": 1.5,
+                      "max": 9,
+                      "step": 0.5,
+                      "start": 4.5
+                    },
+                    {
+                      "group": "bulb-rheostat-total",
+                      "key": "rheostatMaxOhm",
+                      "next": 30,
+                      "min": 5,
+                      "max": 100,
+                      "step": 5,
+                      "start": 20
+                    }
+                  ]
+                }
+              ],
+              "reusedEvidence": [
+                {
+                  "run": 48077489239,
+                  "artifact": 16173854593,
+                  "scope": "R233 actual Web/file meter-local RA/RV roles, both E/r topologies, layer/state; not re-edited here."
+                },
+                {
+                  "run": 48085037704,
+                  "artifact": 16177748045,
+                  "scope": "R256 bulb rheostat slider touch, both Web wirings and file divider; not replayed."
+                },
+                {
+                  "run": 48087671547,
+                  "artifact": 16178633622,
+                  "scope": "R258 file bulb current-limit touch; not replayed."
+                }
+              ],
+              "excluded": [
+                "E/r meter RA/RV edits",
+                "bulb rheostat-fraction geometry gestures",
+                "caliper/thimble geometry gestures",
+                "camera pan/pinch/wheel",
+                "full X02 model acceptance",
+                "formal ledger changes",
+                "physical hardware"
+              ],
+              "unreplayedEvidenceNote": "Parent reports the R263 precision-instrument workflow and verifies its artifacts; this script deliberately does not replay it."
+            },
+            "errors": 8,
+            "rows": 8,
+            "rowsSample": [
+              [
+                "emf-voltmeter-across-source",
+                "PASS_SCOPED"
+              ],
+              [
+                "half-bias-rg-bias",
+                "PASS_SCOPED"
+              ],
+              [
+                "bulb-divider-vs-limit",
+                "PASS_SCOPED"
+              ],
+              [
+                "caliper-micrometer-drill",
+                "PASS_SCOPED"
+              ],
+              [
+                "emf-voltmeter-across-source",
+                "PASS_SCOPED"
+              ],
+              [
+                "half-bias-rg-bias",
+                "PASS_SCOPED"
+              ],
+              [
+                "bulb-divider-vs-limit",
+                "PASS_SCOPED"
+              ],
+              [
+                "caliper-micrometer-drill",
+                "PASS_SCOPED"
+              ]
+            ],
+            "screenshots": 20,
+            "screenshotsSample": [
+              [
+                "roles-initial",
+                null
+              ],
+              [
+                "after-emfVolts",
+                null
+              ],
+              [
+                "after-rInternalOhm",
+                null
+              ],
+              [
+                "roles-initial",
+                null
+              ],
+              [
+                "after-halfBiasSupplyV",
+                null
+              ],
+              [
+                "after-rgTrueOhm",
+                null
+              ],
+              [
+                "roles-initial",
+                null
+              ],
+              [
+                "after-emfVolts",
+                null
+              ],
+              [
+                "after-rheostatMaxOhm",
+                null
+              ],
+              [
+                "compact-vernier-20",
+                null
+              ],
+              [
+                "roles-initial",
+                null
+              ],
+              [
+                "after-emfVolts",
+                null
+              ]
+            ]
+          }
+        ],
+        "id": 16432988855,
+        "sha": "sha256:fea62a1c372908e60f25699b9da66abc40f968a91315843d99bf73bea8e3f1b4",
+        "name": "a01-x02-latest-native-remaining-scalars",
+        "run": 48605122010,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16432988855"
+      },
+      {
+        "archives": 6,
+        "png": 3,
+        "html": 0,
+        "reports": [
+          {
+            "path": "dot-direct-x02-final-gate/report.json",
+            "reportHash": "ed2b519b92b2183c57b4b2fa8a8ffa7dca493c2f0785570a4db2da06e79adfe0",
+            "keys": [
+              "schema",
+              "source",
+              "branch",
+              "requested",
+              "offlineHtml",
+              "rows",
+              "images",
+              "errors",
+              "parity",
+              "result"
+            ],
+            "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
+            "result": "PASS_SCOPED_ONLY_FOR_NEW_E_R_METER_SCALARS",
+            "errors": 0,
+            "rows": 14,
+            "rowsSample": [
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ]
+            ]
+          }
+        ],
+        "id": 16432983860,
+        "sha": "sha256:363513296c8493a66fd8176193b0b7f72f0a6f4d9d0cf32bbb19546b282d1c0e",
+        "name": "a01-x02-latest-native-final-gate",
+        "run": 48605122010,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16432983860"
+      },
+      {
+        "archives": 11,
+        "png": 8,
+        "html": 0,
+        "reports": [
+          {
+            "path": "direct-x02-precision-touch/report.json",
+            "reportHash": "d865c519e9cd8b117be4dce95ee61ddb45eb385f19f3052055af9317d71b2384",
+            "keys": [
+              "schema",
+              "mission",
+              "runMode",
+              "scope",
+              "source",
+              "fixtures",
+              "rows",
+              "screenshots",
+              "errors",
+              "externalRequests",
+              "status",
+              "completedAt",
+              "hosts"
+            ],
+            "source": {
+              "githubSha": "7b2e142e949963ab958f5a4f34778846ef58b807",
+              "githubRef": "refs/heads/cloud/v4-astra-final-seal-a01-20261210",
+              "buildSha": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+              "webOrigin": "http://127.0.0.1:43953"
+            },
+            "status": "PASS_SCOPED_X02_PRECISION_TOUCH",
+            "scope": {
+              "model": "exp-electrical-error-lab",
+              "preset": "caliper-micrometer-drill",
+              "hosts": [
+                "web",
+                "offline"
+              ],
+              "viewport": {
+                "width": 430,
+                "height": 932,
+                "dpr": 1,
+                "isMobile": true,
+                "maxTouchPoints": 2
+              },
+              "handles": [
+                "vernier-jaw",
+                "micrometer-thimble"
+              ],
+              "targets": {
+                "targetVernierMm": 24.24,
+                "targetMicrometerMm": 6.38
+              },
+              "verification": [
+                "actual native preset selection or exact seeded fixture",
+                "trusted touch pointerdown/move/capture/up on the canvas",
+                "independent instrument quantization oracle",
+                "independent handle/readout preservation",
+                "camera scale and stationary-handle invariance",
+                "actual main-layer hidden touch no-op"
+              ],
+              "reusedEvidence": [
+                {
+                  "run": 48085037704,
+                  "artifact": 16177748045,
+                  "scope": "R256 bulb rheostat/Web topology and bulb main-layer checks; not replayed here."
+                }
+              ],
+              "excluded": [
+                "bulb slider tests already completed in R256",
+                "other X02 modes/presets and whole-model signoff",
+                "physical touch hardware",
+                "full acceptance and formal admission"
+              ]
+            },
+            "externalRequests": 0,
+            "errors": 2,
+            "rows": 6,
+            "rowsSample": [
+              [
+                "caliper-micrometer-drill",
+                "PASS_SCOPED"
+              ],
+              [
+                "caliper-micrometer-drill",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ],
+              [
+                "caliper-micrometer-drill",
+                "PASS_SCOPED"
+              ],
+              [
+                "caliper-micrometer-drill",
+                "PASS_SCOPED"
+              ],
+              [
+                "PASS_SCOPED",
+                "PASS_SCOPED"
+              ]
+            ],
+            "screenshots": 8,
+            "screenshotsSample": [
+              [
+                "vernier-touch",
+                null
+              ],
+              [
+                "micrometer-touch",
+                null
+              ],
+              [
+                "main-hidden",
+                null
+              ],
+              [
+                "main-restored",
+                null
+              ],
+              [
+                "vernier-touch",
+                null
+              ],
+              [
+                "micrometer-touch",
+                null
+              ],
+              [
+                "main-hidden",
+                null
+              ],
+              [
+                "main-restored",
+                null
+              ]
+            ]
+          }
+        ],
+        "id": 16432552823,
+        "sha": "sha256:d5f39d2c8b37c4babe0102fece1278dc8669a88774628257235aae9abf7c7078",
+        "name": "a01-x02-latest-native-precision-touch",
+        "run": 48605122010,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16432552823"
+      }
+    ],
+    "48605690534": [
+      {
+        "r": {
+          "source": "029a419c899d3bcb15edf0e289520ef26bf197d7",
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "scope": "Seven authored classroom ideal circuit teaching scenarios; one native local edit each, steady RMS on",
+          "rows": 14,
+          "exports": 7,
+          "status": "PASS_SCOPED"
+        },
+        "reportHash": "876818cb6645ef7fb257bdc89eef78d6ce50560fdca56969eb068e647a53c004",
+        "path": "a01-e08-seven/report.json",
+        "png": 28,
+        "html": 7,
+        "rows": [
+          [
+            "primary-resistor-parallel-users",
+            "web",
+            "PASS_SCOPED",
+            3,
+            [
+              "kind",
+              "N",
+              "n1",
+              "n2",
+              "n3",
+              "inputW",
+              "loadsW",
+              "lossW"
+            ],
+            2
+          ],
+          [
+            "primary-resistor-parallel-users",
+            "file",
+            "PASS_SCOPED",
+            3,
+            [
+              "kind",
+              "N",
+              "n1",
+              "n2",
+              "n3",
+              "inputW",
+              "loadsW",
+              "lossW"
+            ],
+            2
+          ],
+          [
+            "multi-tap-dual-secondary",
+            "web",
+            "PASS_SCOPED",
+            3,
+            [
+              "kind",
+              "N",
+              "n1",
+              "n2",
+              "n3",
+              "inputW",
+              "loadsW",
+              "lossW"
+            ],
+            2
+          ],
+          [
+            "multi-tap-dual-secondary",
+            "file",
+            "PASS_SCOPED",
+            3,
+            [
+              "kind",
+              "N",
+              "n1",
+              "n2",
+              "n3",
+              "inputW",
+              "loadsW",
+              "lossW"
+            ],
+            2
+          ],
+          [
+            "high-voltage-10x-vs-20x",
+            "web",
+            "PASS_SCOPED",
+            22,
+            [
+              "kind",
+              "I",
+              "P",
+              "max",
+              "recv",
+              "loss",
+              "pUserW"
+            ],
+            2
+          ],
+          [
+            "high-voltage-10x-vs-20x",
+            "file",
+            "PASS_SCOPED",
+            22,
+            [
+              "kind",
+              "I",
+              "P",
+              "max",
+              "recv",
+              "loss",
+              "pUserW"
+            ],
+            2
+          ],
+          [
+            "grid-10x-reference",
+            "web",
+            "PASS_SCOPED",
+            18,
+            [
+              "kind",
+              "I",
+              "P",
+              "max",
+              "recv",
+              "loss",
+              "pUserW"
+            ],
+            2
+          ],
+          [
+            "grid-10x-reference",
+            "file",
+            "PASS_SCOPED",
+            18,
+            [
+              "kind",
+              "I",
+              "P",
+              "max",
+              "recv",
+              "loss",
+              "pUserW"
+            ],
+            2
+          ],
+          [
+            "grid-infeasible-request",
+            "web",
+            "PASS_SCOPED",
+            5,
+            [
+              "kind",
+              "P",
+              "max",
+              "attemptLoss"
+            ],
+            2
+          ],
+          [
+            "grid-infeasible-request",
+            "file",
+            "PASS_SCOPED",
+            5,
+            [
+              "kind",
+              "P",
+              "max",
+              "attemptLoss"
+            ],
+            2
+          ],
+          [
+            "grid-zero-power",
+            "web",
+            "PASS_SCOPED",
+            5,
+            [
+              "kind",
+              "I",
+              "P",
+              "max",
+              "recv",
+              "loss",
+              "pUserW"
+            ],
+            2
+          ],
+          [
+            "grid-zero-power",
+            "file",
+            "PASS_SCOPED",
+            5,
+            [
+              "kind",
+              "I",
+              "P",
+              "max",
+              "recv",
+              "loss",
+              "pUserW"
+            ],
+            2
+          ],
+          [
+            "multi-tap-open-load",
+            "web",
+            "PASS_SCOPED",
+            2,
+            [
+              "ideal",
+              "kind"
+            ],
+            2
+          ],
+          [
+            "multi-tap-open-load",
+            "file",
+            "PASS_SCOPED",
+            2,
+            [
+              "ideal",
+              "kind"
+            ],
+            2
+          ]
+        ],
+        "first": [
+          "preset",
+          "host",
+          "status",
+          "images",
+          "errors",
+          "authored",
+          "authoredOracle",
+          "visibleBefore",
+          "target",
+          "nativeEvents",
+          "edited",
+          "editedOracle",
+          "visibleAfter"
+        ],
+        "id": 16433052704,
+        "sha": "sha256:843157c437bde6542aad973b56f5bc8baa046c37edebb575468ecd17e9f7f7c1",
+        "name": "a01-seven-e08-dual-file-and-web",
+        "run": 48605690534,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605690534/artifacts/16433052704"
+      },
+      {
+        "r": {
+          "source": "029a419c899d3bcb15edf0e289520ef26bf197d7",
+          "build": 3,
+          "result": 7,
+          "photos": 38,
+          "errors": 0,
+          "outside": 0,
+          "layout": 8
+        },
+        "reportHash": "e7fcbd47848df7b4f765006161cec5f74880bc2c6f6cfb7576086f3de495802b",
+        "path": "requalification-e08-grid-branches/report.json",
+        "png": 38,
+        "html": 0,
+        "rows": [],
+        "first": [],
+        "id": 16433029061,
+        "sha": "sha256:a30a7725b1c6ded0a511522cf3c1ce84d1b018c6050c697abf953e296e30bd93",
+        "name": "a01-seven-e08-grid-branches",
+        "run": 48605690534,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605690534/artifacts/16433029061"
+      }
+    ],
+    "48607480203": [
+      {
+        "reports": [
+          {
+            "path": "dot-direct-c01-stock-view-gates-disconnected-file/report.json",
+            "sha256": "c2c6ecae26f5fcdd10e6c609e082566bed6acee8cdfb36fce777986fdee03c66",
+            "structure": [
+              "source",
+              "model",
+              "host",
+              "scope",
+              "limits",
+              "reused",
+              "rows",
+              "images",
+              "holds",
+              "errors",
+              "network",
+              "overallStatus"
+            ],
+            "rows": 2,
+            "row_example": [
+              {
+                "preset": "bowling-backspin-return",
+                "host": "disconnected-file",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "four-rigid-bodies-incline-race",
+                "host": "disconnected-file",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "holds": 0,
+            "errors": 0,
+            "images": 26,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          },
+          {
+            "path": "dot-direct-c01-stock-view-gates-web/report.json",
+            "sha256": "a6895382bf1cb60adad9315643d234da3fd1957b70da0c1b9fce7bc6fb5fc40f",
+            "structure": [
+              "source",
+              "model",
+              "host",
+              "scope",
+              "limits",
+              "reused",
+              "rows",
+              "images",
+              "holds",
+              "errors",
+              "network",
+              "overallStatus"
+            ],
+            "rows": 2,
+            "row_example": [
+              {
+                "preset": "bowling-backspin-return",
+                "host": "web",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "four-rigid-bodies-incline-race",
+                "host": "web",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "holds": 0,
+            "errors": 0,
+            "images": 26,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 52,
+        "html": 2,
+        "zipEntries": 62,
+        "commands": [
+          [
+            "premerge/native-exits.txt",
+            "web=0 file=0\n"
+          ]
+        ],
+        "archive": "sha256:3df3e963aea3c8015845ffa9810460abcabc1fba5cdb3eb9841e56179af2a29d",
+        "id": 16435825561,
+        "name": "a01-classroom-ten-c01-stockviews",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435825561"
+      },
+      {
+        "reports": [
+          {
+            "path": "requalification-b5-dynamics/report.json",
+            "sha256": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
+            "structure": [
+              "source",
+              "harnessSha256",
+              "build",
+              "browser",
+              "status",
+              "failure",
+              "model",
+              "scope",
+              "rows",
+              "invalid",
+              "photos",
+              "errors",
+              "external"
+            ],
+            "status": "pass",
+            "rows": 4,
+            "errors": 0,
+            "photos": 18,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 18,
+        "html": 0,
+        "zipEntries": 23,
+        "commands": [],
+        "archive": "sha256:f293a908e7a4b25d414440d7db5410a6428d4441289f11b937ec9b282c6ba9f5",
+        "id": 16435730595,
+        "name": "a01-classroom-ten-b5-dynamics",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-c02-presentation/report.json",
+            "sha256": "3fec4ed00f4e75f6e070a40b9d868ce8da07335212ed6266aade086df8666d83",
+            "structure": [
+              "source",
+              "status",
+              "scope",
+              "exports",
+              "rows"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 24,
+            "row_example": [
+              {
+                "preset": "chaos-double-pendulum",
+                "host": "web",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "chaos-double-pendulum",
+                "host": "file",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "chaos-double-pendulum",
+                "host": "web",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "exports": 3,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 36,
+        "html": 3,
+        "zipEntries": 44,
+        "commands": [],
+        "archive": "sha256:5d1f6a6d4501861c9abeb7d7f17dadf1bc79e86251094b2dce97499af8b357db",
+        "id": 16435185434,
+        "name": "a01-classroom-ten-c02-presentation",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435185434"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-b5-presentation/report.json",
+            "sha256": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
+            "structure": [
+              "source",
+              "status",
+              "scope",
+              "exports",
+              "rows"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 32,
+            "row_example": [
+              {
+                "preset": "harmonic-undamped",
+                "host": "web",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "harmonic-undamped",
+                "host": "file",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "harmonic-undamped",
+                "host": "web",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "exports": 4,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 48,
+        "html": 4,
+        "zipEntries": 57,
+        "commands": [],
+        "archive": "sha256:23f6f3e2cb152d6242e9e49f8de4e8cde76f42e966bed252e423f2306950e121",
+        "id": 16434996767,
+        "name": "a01-classroom-ten-b5-presentation",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-c01-complete-offline/report.json",
+            "sha256": "c5cc0503f3a95c738f6d0d1ff85649e69e8e6b4dcdc7e99fc42d9e20c09297f5",
+            "structure": [
+              "source",
+              "mode",
+              "reused",
+              "rows",
+              "images",
+              "errors",
+              "pointers"
+            ],
+            "rows": 2,
+            "row_example": [
+              {
+                "preset": "bowling-backspin-return",
+                "mode": "file-touch",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "four-rigid-bodies-incline-race",
+                "mode": "file-touch",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "errors": 0,
+            "images": 8,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          },
+          {
+            "path": "dot-direct-c01-complete-web/report.json",
+            "sha256": "f8c42c548f0c5ca83b75e732a865b33f73f05b14c6051640a2f13d66425a0ed8",
+            "structure": [
+              "source",
+              "mode",
+              "reused",
+              "rows",
+              "images",
+              "errors",
+              "pointers"
+            ],
+            "rows": 2,
+            "row_example": [
+              {
+                "preset": "bowling-backspin-return",
+                "mode": "web-mouse",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "four-rigid-bodies-incline-race",
+                "mode": "web-mouse",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "errors": 0,
+            "images": 8,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 16,
+        "html": 2,
+        "zipEntries": 26,
+        "commands": [
+          [
+            "premerge/native-exits.txt",
+            "web=0 file=0\n"
+          ]
+        ],
+        "archive": "sha256:9918874c2ee9197e0b414ddafe662adefb449fa2aa08cf2f439632ee8313c099",
+        "id": 16434862018,
+        "name": "a01-classroom-ten-c01-events",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434862018"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-b5-ideal-central-conservation/report.json",
+            "sha256": "c5488ad123909ddaa8ec3ae2fad8af105d7beef448ed79259ce7a99b84675a40",
+            "structure": [
+              "source",
+              "model",
+              "preset",
+              "scope",
+              "status",
+              "rows",
+              "html"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 2,
+            "row_example": [
+              {
+                "host": "web",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "host": "file",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 4,
+        "html": 1,
+        "zipEntries": 10,
+        "commands": [],
+        "archive": "sha256:ab448398af0bc6b3da2b1be702b78343e69ebad8509d560173fa6bc84bf682a6",
+        "id": 16434850776,
+        "name": "a01-classroom-ten-b5-conservation",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434850776"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-b5-two-classroom-odes/report.json",
+            "sha256": "7c98c05bf51de89d582fbbb029a2d660c750c5ce144fd55b499648122d6646b4",
+            "structure": [
+              "source",
+              "model",
+              "scope",
+              "status",
+              "rows",
+              "exports"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 4,
+            "row_example": [
+              {
+                "preset": "nonlinear-duffing-expr",
+                "host": "web",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "nonlinear-duffing-expr",
+                "host": "file",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "preset": "lagrangian-driven-pendulum",
+                "host": "web",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "exports": 2,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 8,
+        "html": 2,
+        "zipEntries": 15,
+        "commands": [],
+        "archive": "sha256:4be23437fd464698416bc7d45d4cbbdc8b10262c3bdd0a82d357e0313ee3971d",
+        "id": 16434556117,
+        "name": "a01-classroom-ten-b5-nonlinear",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434556117"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-c02-coriolis-offline/report.json",
+            "sha256": "2163df4f2e9bbbbef62552d853d0b454d14410a53a135e210be8932dd91b9814",
+            "structure": [
+              "source",
+              "sourceBase",
+              "host",
+              "model",
+              "preset",
+              "viewport",
+              "status",
+              "artifact",
+              "authoredStock",
+              "rows",
+              "images",
+              "errors"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 1,
+            "row_example": [
+              {
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "errors": 0,
+            "images": 2,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          },
+          {
+            "path": "dot-direct-c02-coriolis-web/report.json",
+            "sha256": "2a13170e96ea233d6594bf25efb7e95d5a4acecff41a155212516ee359bb5776",
+            "structure": [
+              "source",
+              "sourceBase",
+              "host",
+              "model",
+              "preset",
+              "viewport",
+              "status",
+              "artifact",
+              "authoredStock",
+              "rows",
+              "images",
+              "errors"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 1,
+            "row_example": [
+              {
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "errors": 0,
+            "images": 2,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          },
+          {
+            "path": "dot-direct-c02-double-pendulum-offline/report.json",
+            "sha256": "365fec0c9a1785173ae35e8ab353ed20854a0a47b9bca68f0b20872aaf7060f5",
+            "structure": [
+              "source",
+              "host",
+              "model",
+              "preset",
+              "viewport",
+              "status",
+              "artifact",
+              "rows",
+              "images",
+              "errors"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 1,
+            "row_example": [
+              {
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "errors": 0,
+            "images": 2,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          },
+          {
+            "path": "dot-direct-c02-double-pendulum-web/report.json",
+            "sha256": "254d0157c739eb3a5302ab24c905bad046009b1bb358f9e6e870cf3d94912fed",
+            "structure": [
+              "source",
+              "host",
+              "model",
+              "preset",
+              "viewport",
+              "status",
+              "artifact",
+              "rows",
+              "images",
+              "errors"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 1,
+            "row_example": [
+              {
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "errors": 0,
+            "images": 2,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          },
+          {
+            "path": "dot-direct-c02-signed-vectors-web/report.json",
+            "sha256": "0a81a0f29b415f66843ed29aa8bd1d049690c56efa438641ac9d241411ec6db8",
+            "structure": [
+              "source",
+              "productSourceParent",
+              "model",
+              "preset",
+              "host",
+              "viewport",
+              "status",
+              "scope",
+              "productPins",
+              "authoredParameters",
+              "evidence",
+              "blockedRequests",
+              "errors",
+              "screenshots"
+            ],
+            "status": "PASS_SCOPED_SIGNED_VECTOR_PAINT",
+            "errors": 0,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 9,
+        "html": 2,
+        "zipEntries": 22,
+        "commands": [
+          [
+            "premerge/native-exits.txt",
+            "chaos-double-pendulum web=0 file=0\ncoriolis-rotating-disk web=0 file=0\n"
+          ]
+        ],
+        "archive": "sha256:37fd14b0a61e3a11d008c7fae4501fcaa13fee97901c11439c5282d04d4b9938",
+        "id": 16434356522,
+        "name": "a01-classroom-ten-c02-physics",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434356522"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-c01-qualification-offline/report.json",
+            "sha256": "c1c32c467a34ce23c010374a004943f7affcd4abdefd464cae9ff4b104fa6904",
+            "structure": [
+              "source",
+              "model",
+              "preset",
+              "mode",
+              "reused",
+              "rows",
+              "holds",
+              "errors",
+              "images",
+              "gestures",
+              "overallStatus"
+            ],
+            "rows": 1,
+            "row_example": [
+              {
+                "mode": "standalone-file-touch",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "holds": 0,
+            "errors": 0,
+            "images": 7,
+            "gestures": 14,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          },
+          {
+            "path": "dot-direct-c01-qualification-web/report.json",
+            "sha256": "7d684f689b3de2be7dcc2bee5b3600651dffaf6ad1f026f9d2cd6f709c5ec47c",
+            "structure": [
+              "source",
+              "model",
+              "preset",
+              "mode",
+              "reused",
+              "rows",
+              "holds",
+              "errors",
+              "images",
+              "gestures",
+              "overallStatus"
+            ],
+            "rows": 1,
+            "row_example": [
+              {
+                "mode": "web-browser-mouse-and-touch",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "holds": 0,
+            "errors": 0,
+            "images": 6,
+            "gestures": 14,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 13,
+        "html": 1,
+        "zipEntries": 22,
+        "commands": [
+          [
+            "premerge/native-exits.txt",
+            "web=0 file=0\n"
+          ]
+        ],
+        "archive": "sha256:435149a8566cbc7d4aa8ed6435c42c2d47cfdca319c444530a171acbedb1af25",
+        "id": 16433918408,
+        "name": "a01-classroom-ten-c01-qualified",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16433918408"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-c02-bob-capture/report.json",
+            "sha256": "90adaf8c567bb09e5c81699191591325d3d1fbcc6dba794aa7f5f8c5bf247c3a",
+            "structure": [
+              "source",
+              "model",
+              "preset",
+              "scope",
+              "status",
+              "rows",
+              "html"
+            ],
+            "status": "PASS_SCOPED",
+            "rows": 2,
+            "row_example": [
+              {
+                "host": "web",
+                "status": "PASS_SCOPED"
+              },
+              {
+                "host": "file",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 6,
+        "html": 1,
+        "zipEntries": 12,
+        "commands": [],
+        "archive": "sha256:222f2f03a3453fc9bb664d9da19627db948c97e13710da0be5ab0970175ce935",
+        "id": 16432654095,
+        "name": "a01-classroom-ten-c02-native-bob",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432654095"
+      },
+      {
+        "reports": [
+          {
+            "path": "dot-direct-c01-remaining-inputs-offline/report.json",
+            "sha256": "7d3d7c0ba9a70ca8874a338d681caa0db54ee3c111d9712dac407300fc6f9cdd",
+            "structure": [
+              "source",
+              "workflowRunId",
+              "model",
+              "mode",
+              "productBasis",
+              "reused",
+              "parameterClassification",
+              "rows",
+              "images",
+              "gestures",
+              "errors"
+            ],
+            "rows": 2,
+            "row_example": [
+              {
+                "preset": "bowling-backspin-return",
+                "status": "PASS_BASELINE_SCHEMA_WITH_R36_REUSE"
+              },
+              {
+                "preset": "four-rigid-bodies-incline-race",
+                "mode": "standalone-file-touch",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "errors": 0,
+            "images": 7,
+            "gestures": 2,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          },
+          {
+            "path": "dot-direct-c01-remaining-inputs-web/report.json",
+            "sha256": "2b9a76787eab0e284997a3a569ebead4c4527863cc7b704343e2ccafed5d0fe2",
+            "structure": [
+              "source",
+              "workflowRunId",
+              "model",
+              "mode",
+              "productBasis",
+              "reused",
+              "parameterClassification",
+              "rows",
+              "images",
+              "gestures",
+              "errors"
+            ],
+            "rows": 2,
+            "row_example": [
+              {
+                "preset": "bowling-backspin-return",
+                "status": "PASS_BASELINE_SCHEMA_WITH_R36_REUSE"
+              },
+              {
+                "preset": "four-rigid-bodies-incline-race",
+                "mode": "web-mouse",
+                "status": "PASS_SCOPED"
+              }
+            ],
+            "errors": 0,
+            "images": 7,
+            "gestures": 2,
+            "source": "797caa9a645a2f36b65ae64662f57e61d65df93b"
+          }
+        ],
+        "png": 14,
+        "html": 2,
+        "zipEntries": 24,
+        "commands": [
+          [
+            "premerge/native-exits.txt",
+            "web=0 file=0\n"
+          ]
+        ],
+        "archive": "sha256:7e517b4501fef18c1ef79a62a94a28b8e970acded39d07d0c8dfe5cb940f39d4",
+        "id": 16432464772,
+        "name": "a01-classroom-ten-c01-remaining",
+        "run": 48607480203,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432464772"
+      }
+    ],
+    "48606832392": [
+      {
+        "hash": "2ae32030b373641a8b68c2932803ee1f8c1a9a09a88dd2ffd0544a86d7b0105a",
+        "rows": {
+          "primary-resistor-parallel-users": [
+            [
+              "primary-resistor-parallel-users-adjusted.png",
+              0
+            ],
+            [
+              "primary-resistor-parallel-users-teacher-camera.png",
+              0
+            ],
+            [
+              "primary-resistor-parallel-users-compact-full.png",
+              0
+            ],
+            [
+              "primary-resistor-parallel-users-projection-full.png",
+              0
+            ]
+          ],
+          "multi-tap-dual-secondary": [
+            [
+              "multi-tap-dual-secondary-adjusted.png",
+              0
+            ],
+            [
+              "multi-tap-dual-secondary-teacher-camera.png",
+              0
+            ],
+            [
+              "multi-tap-dual-secondary-compact-full.png",
+              0
+            ],
+            [
+              "multi-tap-dual-secondary-projection-full.png",
+              0
+            ]
+          ],
+          "multi-tap-open-load": [
+            [
+              "multi-tap-open-load-adjusted.png",
+              0
+            ],
+            [
+              "multi-tap-open-load-teacher-camera.png",
+              0
+            ],
+            [
+              "multi-tap-open-load-compact-full.png",
+              0
+            ],
+            [
+              "multi-tap-open-load-projection-full.png",
+              0
+            ]
+          ],
+          "grid-10x-reference": [
+            [
+              "grid-10x-reference-adjusted.png",
+              0
+            ],
+            [
+              "grid-10x-reference-teacher-camera.png",
+              0
+            ],
+            [
+              "grid-10x-reference-compact-full.png",
+              0
+            ],
+            [
+              "grid-10x-reference-projection-full.png",
+              0
+            ]
+          ],
+          "high-voltage-10x-vs-20x": [
+            [
+              "high-voltage-10x-vs-20x-adjusted.png",
+              0
+            ],
+            [
+              "high-voltage-10x-vs-20x-teacher-camera.png",
+              0
+            ],
+            [
+              "high-voltage-10x-vs-20x-compact-full.png",
+              0
+            ],
+            [
+              "high-voltage-10x-vs-20x-projection-full.png",
+              0
+            ]
+          ],
+          "grid-infeasible-request": [
+            [
+              "grid-infeasible-request-adjusted.png",
+              0
+            ],
+            [
+              "grid-infeasible-request-teacher-camera.png",
+              0
+            ],
+            [
+              "grid-infeasible-request-compact-full.png",
+              0
+            ],
+            [
+              "grid-infeasible-request-projection-full.png",
+              0
+            ]
+          ],
+          "grid-zero-power": [
+            [
+              "grid-zero-power-adjusted.png",
+              0
+            ],
+            [
+              "grid-zero-power-teacher-camera.png",
+              0
+            ],
+            [
+              "grid-zero-power-compact-full.png",
+              0
+            ],
+            [
+              "grid-zero-power-projection-full.png",
+              0
+            ]
+          ]
+        },
+        "png": 28,
+        "errors": [],
+        "outside": [],
+        "run": 48606832392,
+        "artifact": "a01-e08-curated-visual-visual-closure",
+        "archive": "sha256:4980c05f2621806943a2b4409d338623d6e9759674442699d2fe64bf77f2d53f",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48606832392/artifacts/16435055037",
+        "id": 16435055037
+      }
+    ],
+    "48606832182": [
+      {
+        "list": [
+          "gold/B2-pair-matched.png",
+          "gold/B3-pair-matched.png",
+          "gold/E04-pair-matched.png",
+          "gold/E10-pair-body.png"
+        ],
+        "rows": [
+          {
+            "id": "E04",
+            "clock": {
+              "reference": 1.42,
+              "measured": 1.42,
+              "nativeSteps": 85,
+              "trace": [
+                0,
+                0.02,
+                0.03,
+                0.05,
+                0.07,
+                0.08,
+                0.1,
+                0.12,
+                0.13,
+                0.15,
+                0.17,
+                0.18,
+                0.2,
+                0.22,
+                0.23,
+                0.25,
+                0.27,
+                0.28,
+                0.3,
+                0.32,
+                0.33,
+                0.35,
+                0.37,
+                0.38,
+                0.4,
+                0.42,
+                0.43,
+                0.45,
+                0.47,
+                0.48,
+                0.5,
+                0.52,
+                0.53,
+                0.55,
+                0.57,
+                0.58,
+                0.6,
+                0.62,
+                0.63,
+                0.65,
+                0.67,
+                0.68,
+                0.7,
+                0.72,
+                0.73,
+                0.75,
+                0.77,
+                0.78,
+                0.8,
+                0.82,
+                0.83,
+                0.85,
+                0.87,
+                0.88,
+                0.9,
+                0.92,
+                0.93,
+                0.95,
+                0.97,
+                0.98,
+                1,
+                1.02,
+                1.03,
+                1.05,
+                1.07,
+                1.08,
+                1.1,
+                1.12,
+                1.13,
+                1.15,
+                1.17,
+                1.18,
+                1.2,
+                1.22,
+                1.23,
+                1.25,
+                1.27,
+                1.28,
+                1.3,
+                1.32,
+                1.33,
+                1.35,
+                1.37,
+                1.38,
+                1.4,
+                1.42
+              ]
+            },
+            "drawings": [
+              {
+                "tag": "matched",
+                "file": "E04-matched.png",
+                "sha256": "31010062cf21c184c9e3a4c9c539344c5b38c17ed00385af50be74d510d7611e"
+              }
+            ]
+          },
+          {
+            "id": "B3",
+            "clock": {
+              "reference": 1.42,
+              "measured": 1.42,
+              "nativeSteps": 85,
+              "trace": [
+                0,
+                0.02,
+                0.03,
+                0.05,
+                0.07,
+                0.08,
+                0.1,
+                0.12,
+                0.13,
+                0.15,
+                0.17,
+                0.18,
+                0.2,
+                0.22,
+                0.23,
+                0.25,
+                0.27,
+                0.28,
+                0.3,
+                0.32,
+                0.33,
+                0.35,
+                0.37,
+                0.38,
+                0.4,
+                0.42,
+                0.43,
+                0.45,
+                0.47,
+                0.48,
+                0.5,
+                0.52,
+                0.53,
+                0.55,
+                0.57,
+                0.58,
+                0.6,
+                0.62,
+                0.63,
+                0.65,
+                0.67,
+                0.68,
+                0.7,
+                0.72,
+                0.73,
+                0.75,
+                0.77,
+                0.78,
+                0.8,
+                0.82,
+                0.83,
+                0.85,
+                0.87,
+                0.88,
+                0.9,
+                0.92,
+                0.93,
+                0.95,
+                0.97,
+                0.98,
+                1,
+                1.02,
+                1.03,
+                1.05,
+                1.07,
+                1.08,
+                1.1,
+                1.12,
+                1.13,
+                1.15,
+                1.17,
+                1.18,
+                1.2,
+                1.22,
+                1.23,
+                1.25,
+                1.27,
+                1.28,
+                1.3,
+                1.32,
+                1.33,
+                1.35,
+                1.37,
+                1.38,
+                1.4,
+                1.42
+              ]
+            },
+            "physics": {
+              "inputDeg": 35,
+              "refractedDeg": 59.357550964153546,
+              "R": 0.086,
+              "T": 0.914,
+              "fresnelR": 0.08613799146881218,
+              "originalContradiction": "reference shaft geometry vs angle labels is a separate decision"
+            },
+            "drawings": [
+              {
+                "tag": "matched",
+                "file": "B3-matched.png",
+                "sha256": "0020fbeebdaef3a8b9d1dbc42b58d1a4b51189ff48a13bfb1275ce075ba5eda5"
+              }
+            ]
+          },
+          {
+            "id": "B2",
+            "clock": {
+              "reference": 1.42,
+              "measured": 1.42,
+              "nativeSteps": 85,
+              "trace": [
+                0,
+                0.02,
+                0.03,
+                0.05,
+                0.07,
+                0.08,
+                0.1,
+                0.12,
+                0.13,
+                0.15,
+                0.17,
+                0.18,
+                0.2,
+                0.22,
+                0.23,
+                0.25,
+                0.27,
+                0.28,
+                0.3,
+                0.32,
+                0.33,
+                0.35,
+                0.37,
+                0.38,
+                0.4,
+                0.42,
+                0.43,
+                0.45,
+                0.47,
+                0.48,
+                0.5,
+                0.52,
+                0.53,
+                0.55,
+                0.57,
+                0.58,
+                0.6,
+                0.62,
+                0.63,
+                0.65,
+                0.67,
+                0.68,
+                0.7,
+                0.72,
+                0.73,
+                0.75,
+                0.77,
+                0.78,
+                0.8,
+                0.82,
+                0.83,
+                0.85,
+                0.87,
+                0.88,
+                0.9,
+                0.92,
+                0.93,
+                0.95,
+                0.97,
+                0.98,
+                1,
+                1.02,
+                1.03,
+                1.05,
+                1.07,
+                1.08,
+                1.1,
+                1.12,
+                1.13,
+                1.15,
+                1.17,
+                1.18,
+                1.2,
+                1.22,
+                1.23,
+                1.25,
+                1.27,
+                1.28,
+                1.3,
+                1.32,
+                1.33,
+                1.35,
+                1.37,
+                1.38,
+                1.4,
+                1.42
+              ]
+            },
+            "drawings": [
+              {
+                "tag": "matched",
+                "file": "B2-matched.png",
+                "sha256": "9540bb042cb7ee56fe9d56810135b0e6c94233586ff47c2dfcc6631bac4bc7db"
+              }
+            ]
+          },
+          {
+            "id": "E10",
+            "clock": {
+              "reference": null,
+              "nativeTime": 0,
+              "note": "Reference has no labelled physical time. Only independently matched camera/layers may be compared; no same-time science claim."
+            },
+            "camera": {
+              "viewport": {
+                "width": 1024,
+                "height": 571
+              },
+              "bounds": {
+                "left": -49.186924231330295,
+                "right": 1165.328552039346,
+                "top": -189.17950761490957,
+                "bottom": 760.2968002514169,
+                "visible": true
+              },
+              "body": {
+                "left": 301.5366071262871,
+                "right": 737.3941155116753,
+                "top": 146.36826993690542,
+                "bottom": 470.5192899021867,
+                "visible": true
+              },
+              "safe": {
+                "left": 215,
+                "right": 824,
+                "top": 117.75,
+                "bottom": 497
+              },
+              "mode": "body",
+              "samples": 4915,
+              "bodySamples": 960,
+              "fitSamples": 960,
+              "overlays": [
+                {
+                  "left": 836,
+                  "right": 1008,
+                  "top": 16,
+                  "bottom": 212
+                },
+                {
+                  "left": 384,
+                  "right": 640,
+                  "top": 497,
+                  "bottom": 558
+                },
+                {
+                  "left": 12,
+                  "right": 820,
+                  "top": 68,
+                  "bottom": 117.75
+                }
+              ],
+              "overlaps": 3,
+              "fitOverlaps": 0
+            },
+            "drawings": [
+              {
+                "tag": "body",
+                "file": "E10-body.png",
+                "sha256": "8f8b828430246b97992a22d8cc638bd42b6a7d16633b1249c89b2566a495a435"
+              }
+            ]
+          }
+        ],
+        "sha256": "09b94945707c98a0822fa65fcdf241f5f320c5f1bf8b9641be64f168d7e346de",
+        "id": 16434002582,
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48606832182/artifacts/16434002582",
+        "archive": "sha256:cb0bd50ac4331ed7b27a3c46b9153a77e44e245be1bc45ca243ad3c9570e15a5"
+      }
+    ]
+  },
+  "success": false,
+  "formal": 176,
+  "formalTotal": 258,
+  "goldApproved": 0,
+  "caveats": [
+    "These are per-subgate, actual verified originals. Remainders are not approvals. The X02 aggregate includes a failed native disconnected touch (new calibration running), E08 first visualization used retired controls and failed; newer native seven-case visualization is independent.",
+    "C01 R36 retained subrows explicitly separate old and new; raw counts are run files, not unique image content or formal rows.",
+    "Technical target advanced to f244885358ee08ba98dd5b9b3350cf74ee808bb6 for E10 alone after these exact 475-native events. Check source/bundle equivalence or run again before carrying them forward as final."
+  ]
+}

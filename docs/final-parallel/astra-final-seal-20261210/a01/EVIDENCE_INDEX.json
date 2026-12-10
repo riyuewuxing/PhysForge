@@ -1,5 +1,5 @@
 {
-  "phase": "ACTIVE_NOT_FINAL",
+  "phase": "ONGOING_NEW_CANDIDATE_UNDER_FULL_IRREPLACEABLE_GATE",
   "candidate": "0899818fff8b32821c8826a2677c5094244826db",
   "frozenHistorical": "8361aed95767a994fab2b07c71b775249c97bbe8",
   "records": [
@@ -576,6 +576,276 @@
       "bytes": 41754152,
       "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429119910",
       "scope": "Real latest product build/static; its first browser stage refused an old embedded HTML hash before launch. Do not use it as native validation."
+    },
+    {
+      "id": 16434115040,
+      "name": "a01-final475-platform-pages-vault-synthetic",
+      "run": 48604550264,
+      "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:5dec58644f65d7b4af437922241df1cd3bfa405455e72d1049985a7437c49ec3",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16434115040",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16433472068,
+      "name": "a01-final475-platform-pages-system",
+      "run": 48604550264,
+      "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:bc8737122776eeffca1d03f8e5f8590a9b5b8877d8513dd1235ff851a699d22f",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16433472068",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16433347203,
+      "name": "a01-final475-platform-root-system",
+      "run": 48604550264,
+      "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:79c18f0cc4aed4ee52a89557c48e4e00a0ab363d3d1eb1cb7ed67075c2043649",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16433347203",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16432343349,
+      "name": "a01-final475-platform-root-export",
+      "run": 48604550264,
+      "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:1295542925a80ac7343efe6ab16d5a32a852056672fb74201531ec789afcf2b1",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16432343349",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16432223231,
+      "name": "a01-final475-platform-pages-export",
+      "run": 48604550264,
+      "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:c69cf60b5d1b5240588ae7ce2acfee56c71d930ec47a71fd784af9cd3e95e0d7",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264/artifacts/16432223231",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16433636744,
+      "name": "a01-b2-ink-native-root",
+      "run": 48604550212,
+      "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:9d1efd53375fdbd9f7c228398d7ed5155e4d9759235f39f1ef2aa191ecd2020f",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550212/artifacts/16433636744",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16430524769,
+      "name": "a01-b2-ink-native-pages",
+      "run": 48604550212,
+      "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:77d34364e4eeded6d83008e45a4d9ee34bd1fa2abbab8ad728c239d52f30a4e2",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550212/artifacts/16430524769",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16434070302,
+      "name": "a01-b2-ink-native-file",
+      "run": 48604550212,
+      "source": "ac39652d537755d6daf5f3c43588300ac64bce1e",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:e616c896cda89f31b3375e86abb4502d3092964841f1debde14b136d894ac848",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48604550212/artifacts/16434070302",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16431034948,
+      "name": "a01-x02-latest-real-joint",
+      "run": 48605122010,
+      "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:e8b919746b49cc5664b2f9b18dc834eebd13673057c4ea19990708677d22037d",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16431034948",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16432988855,
+      "name": "a01-x02-latest-native-remaining-scalars",
+      "run": 48605122010,
+      "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:fea62a1c372908e60f25699b9da66abc40f968a91315843d99bf73bea8e3f1b4",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16432988855",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16432983860,
+      "name": "a01-x02-latest-native-final-gate",
+      "run": 48605122010,
+      "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:363513296c8493a66fd8176193b0b7f72f0a6f4d9d0cf32bbb19546b282d1c0e",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16432983860",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16432552823,
+      "name": "a01-x02-latest-native-precision-touch",
+      "run": 48605122010,
+      "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:d5f39d2c8b37c4babe0102fece1278dc8669a88774628257235aae9abf7c7078",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16432552823",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16433052704,
+      "name": "a01-seven-e08-dual-file-and-web",
+      "run": 48605690534,
+      "source": "029a419c899d3bcb15edf0e289520ef26bf197d7",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:843157c437bde6542aad973b56f5bc8baa046c37edebb575468ecd17e9f7f7c1",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605690534/artifacts/16433052704",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16433029061,
+      "name": "a01-seven-e08-grid-branches",
+      "run": 48605690534,
+      "source": "029a419c899d3bcb15edf0e289520ef26bf197d7",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:a30a7725b1c6ded0a511522cf3c1ce84d1b018c6050c697abf953e296e30bd93",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605690534/artifacts/16433029061",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16435825561,
+      "name": "a01-classroom-ten-c01-stockviews",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:3df3e963aea3c8015845ffa9810460abcabc1fba5cdb3eb9841e56179af2a29d",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435825561",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16435730595,
+      "name": "a01-classroom-ten-b5-dynamics",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:f293a908e7a4b25d414440d7db5410a6428d4441289f11b937ec9b282c6ba9f5",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16435185434,
+      "name": "a01-classroom-ten-c02-presentation",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:5d1f6a6d4501861c9abeb7d7f17dadf1bc79e86251094b2dce97499af8b357db",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435185434",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16434996767,
+      "name": "a01-classroom-ten-b5-presentation",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:23f6f3e2cb152d6242e9e49f8de4e8cde76f42e966bed252e423f2306950e121",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16434862018,
+      "name": "a01-classroom-ten-c01-events",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:9918874c2ee9197e0b414ddafe662adefb449fa2aa08cf2f439632ee8313c099",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434862018",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16434850776,
+      "name": "a01-classroom-ten-b5-conservation",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:ab448398af0bc6b3da2b1be702b78343e69ebad8509d560173fa6bc84bf682a6",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434850776",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16434556117,
+      "name": "a01-classroom-ten-b5-nonlinear",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:4be23437fd464698416bc7d45d4cbbdc8b10262c3bdd0a82d357e0313ee3971d",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434556117",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16434356522,
+      "name": "a01-classroom-ten-c02-physics",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:37fd14b0a61e3a11d008c7fae4501fcaa13fee97901c11439c5282d04d4b9938",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434356522",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16433918408,
+      "name": "a01-classroom-ten-c01-qualified",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:435149a8566cbc7d4aa8ed6435c42c2d47cfdca319c444530a171acbedb1af25",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16433918408",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16432654095,
+      "name": "a01-classroom-ten-c02-native-bob",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:222f2f03a3453fc9bb664d9da19627db948c97e13710da0be5ab0970175ce935",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432654095",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16432464772,
+      "name": "a01-classroom-ten-c01-remaining",
+      "run": 48607480203,
+      "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:7e517b4501fef18c1ef79a62a94a28b8e970acded39d07d0c8dfe5cb940f39d4",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432464772",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "id": 16434002582,
+      "name": "native-archived-evidence",
+      "run": 48606832182,
+      "source": "a8c26593fdf8ce16b4884f48f94e1e9e8b9f77fe",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:cb0bd50ac4331ed7b27a3c46b9153a77e44e245be1bc45ca243ad3c9570e15a5",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48606832182/artifacts/16434002582",
+      "scope": "See detailed per-image/per-command records in CURRENT475_VERIFIED_RECEIPTS.json. Not a whole-row or final product claim."
+    },
+    {
+      "name": "a01-e08-curated-visual-visual-closure",
+      "id": 16435055037,
+      "run": 48606832392,
+      "source": "a8c26593fdf8ce16b4884f48f94e1e9e8b9f77fe",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48606832392/artifacts/16435055037",
+      "digest": "sha256:4980c05f2621806943a2b4409d338623d6e9759674442699d2fe64bf77f2d53f",
+      "scope": "28 actual classroom viewport/layer/edit states, zero listed text collisions; historical rail not used."
     }
   ],
   "fixed35": {
@@ -602,7 +872,7 @@
     "pair": "c92dbbe3feac649b845329125555d307e17ba3ee5ce6ea38562b4f1c6bb6d933",
     "report": "e90e545eb2372fbb86e14eba63e723d5ddae06fb006105466e190fa70a559ee9"
   },
-  "latestCandidate": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+  "latestCandidate": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
   "currentProductReadiness": "BUILD_AND_SCOPED_STATIC_PROVEN__NATIVE_B2_NEW_CAPTION_PENDING",
   "releaseRuntimeComparison": {
     "file": "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json",
@@ -640,5 +910,7 @@
       "run": 48333039512,
       "hash": "sha256:8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89"
     }
-  ]
+  ],
+  "recentNativeReceipts": "CURRENT475_VERIFIED_RECEIPTS.json",
+  "lastVisualProductExperiment": "E10_POSE_EXPERIMENT.json"
 }
