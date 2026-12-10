@@ -148,6 +148,18 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
     // Only the compact, paused classroom voltmeter-across-source sketch has a measured
     // empty shelf here. Keep model anchor/key identities unchanged. A changed camera must
     // fit the real projected bounds again; unknown framing retains the host controls.
+    // On a measured short landscape teaching surface, the native battery label
+    // begins just to the right of its plates. Putting the source editor there
+    // hides its value at 1024 and 1280. Keep each actual world anchor and move
+    // only the chip into adjacent blank space, using the drawn circuit itself.
+    const landscapeLane=(role:'source'|'upperLeft'|'upperRight')=>{
+      if(!viewport||viewport.width<590||viewport.height<300||viewport.height>520)return {};
+      const m=createWorldMapper(viewport),left=m.toScreen(-1.73,.81),right=m.toScreen(1.73,.81),top=m.toScreen(0,1.3).y;
+      if(left.x<128||right.x>viewport.width-14||top<72||left.y<80||left.y>viewport.height-80)return {};
+      const x=role==='source'?left.x-122:role==='upperLeft'?m.toScreen(-.82,1.3).x-96:m.toScreen(-.05,1.3).x+1;
+      const y=role==='source'?left.y:top-43;
+      return {ownerLane:{x,y,top:Math.max(5,y+18),bottom:Math.min(viewport.height-5,y+201),editorWidth:168}};
+    };
     const lane=(i:0|1|2)=>{
       if(!viewport||params.mode!=='emf-inner-outer'||params.emfWiring!=='voltmeter-across-source')return {};
       const {width:w,height:h}=viewport,m=createWorldMapper(viewport);
@@ -156,7 +168,7 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
         return {ownerLane:{x:[7,w*.36,w-123][i]!,y:25,top:48,bottom:135,editorWidth:136}};
       if(w>=360&&w<=380&&h>=215&&h<=230&&right>=237&&right<=246&&summary>=94&&summary<=100)
         return {ownerLane:{x:w-122,y:[119,152,185][i]!,top:5,bottom:82,editorWidth:114}};
-      return {};
+      return landscapeLane((['source','upperRight','upperLeft'] as const)[i]);
     };
     if(params.mode==='emf-inner-outer')return [
       {id:'emf-source-parameters',label:'电源 E / r',keys:['emfVolts','rInternalOhm'],
@@ -169,11 +181,11 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
           :ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterSeries,requiredLayer:'main',...lane(2)}
     ];
     if(params.mode==='half-bias-rg')return [
-      {id:'half-bias-source',label:'电源 E',keys:['halfBiasSupplyV'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
-      {id:'half-bias-galvanometer',label:'表头 R_g',keys:['rgTrueOhm'],position:ELECTRICAL_DIRECT_ANCHORS.halfBiasGalvanometer,requiredLayer:'main'}
+      {id:'half-bias-source',label:'电源 E',keys:['halfBiasSupplyV'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main',...landscapeLane('source')},
+      {id:'half-bias-galvanometer',label:'表头 R_g',keys:['rgTrueOhm'],position:ELECTRICAL_DIRECT_ANCHORS.halfBiasGalvanometer,requiredLayer:'main',...landscapeLane('upperRight')}
     ];
     if(params.mode==='bulb-iv-curve')return [
-      {id:'bulb-source',label:'电源 E',keys:['emfVolts'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
+      {id:'bulb-source',label:'电源 E',keys:['emfVolts'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main',...landscapeLane('source')},
       {id:'bulb-rheostat-total',label:'变阻器 R_p',keys:['rheostatMaxOhm'],
         position:params.bulbWiring==='voltage-divider'?ELECTRICAL_DIRECT_ANCHORS.bulbDividerRheostat:ELECTRICAL_DIRECT_ANCHORS.bulbSeriesRheostat,
         requiredLayer:'main'}

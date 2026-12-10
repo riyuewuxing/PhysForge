@@ -183,7 +183,18 @@ async function main() {
     throw new Error(`Expected singlefile output missing at ${builtHtmlPath}`);
   }
 
-  const builtHtml = fs.readFileSync(builtHtmlPath, 'utf8');
+  let builtHtml = fs.readFileSync(builtHtmlPath, 'utf8');
+  // Native 1024×571 pupil plots used to shrink to 220px; their real labels hit
+  // each other despite smoke tests passing. The scope stays uncut and reachable
+  // by scrolling this pane; no stored curve, physics sample or editor is hidden.
+  // Model-scoped final HTML: B4 and all unaffected distributions stay byte exact.
+  if (['builder-custom-ode-lab','comp-rigid-rolling-slip','comp-chaos-normal-coriolis','thermo-cycles-kinetic-md','exp-electrical-error-lab'].includes(pluginDirName)) {
+    const scope = 'main>section:has(>div:not([hidden]) [data-testid=sf-uplot])';
+    const rule = '@media(min-width:900px) and (max-height:800px){'+scope+'{min-height:0;overflow-y:auto}'+scope+'>div:first-child{flex-shrink:0;min-height:min(100%,430px)}}';
+    const head = /<\/head>(?=\s*<body\b)/i;
+    if (!head.test(builtHtml)) throw new Error('Missing standalone document head/body boundary');
+    builtHtml = builtHtml.replace(head, '<style data-pupil-readable-plot>'+rule+'</style></head>');
+  }
   const html = pluginDirName === 'mech-free-sandbox'
     ? assertB4StandaloneHanHtmlLimit(finalizeB4Html(embedB4StandaloneHan(builtHtml))) : builtHtml;
   const distDir = path.resolve(__dirname, 'dist');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolvePluginParams, resolveInitialCameraTransform, type Viewport } from '@physforge/sim-sdk';
+import { resolvePluginParams, resolveInitialCameraTransform, createWorldMapper, type Viewport } from '@physforge/sim-sdk';
 import { electricalItems, type ElectricalPlotInk } from './geometry.js';
 import { expElectricalErrorLabPlugin } from './plugin.js';
 import { createInitialState, type ElectricalErrorParams } from './engine.js';
@@ -70,5 +70,27 @@ describe('compact classroom voltmeter source ownership',()=>{
     }
     const other={...q,emfWiring:'ammeter-in-series' as ElectricalErrorParams['emfWiring']};
     expect(get(other,file).every(s=>lane(s)===undefined)).toBe(true);
+  });
+});
+
+describe('X02 landscape owner clearance at measured native short frames',()=>{
+  const view=(w:number,h:number):Viewport=>({width:w,height:h,dpr:1,...resolveInitialCameraTransform(expElectricalErrorLabPlugin,q,w,h)});
+  const get=(p:ElectricalErrorParams,v?:Viewport)=>expElectricalErrorLabPlugin.getDirectScalarGroups!(p,v);
+  const box=(g:ReturnType<typeof get>[number])=>(g as typeof g & {ownerLane?:{x:number;y:number}}).ownerLane!;
+  it('leaves the source value and circuit top clear without moving or changing an electrical control',()=>{
+    for(const [w,h] of [[684,430],[940,430],[774,447]] as const){
+      const v=view(w,h),mapper=createWorldMapper(v),a=get(q,v),plain=get(q);
+      expect(a.map(t=>[t.position,t.keys,t.requiredLayer])).toEqual(plain.map(t=>[t.position,t.keys,t.requiredLayer]));
+      const [source,ammeter,voltmeter]=a.map(box),wire=mapper.toScreen(-1.73,.81),top=mapper.toScreen(0,1.3).y;
+      expect(source!.x+12+80).toBeLessThan(wire.x-6);
+      expect(ammeter!.y+15).toBeLessThan(top-22);
+      expect(voltmeter!.y+15).toBeLessThan(top-22);
+      expect(voltmeter!.x+12+80).toBeLessThan(ammeter!.x+12-6);
+    }
+  });
+  it('assigns component-side space only with physically available margins and preserves scalar inputs',()=>{
+    const v=view(684,430),bulb={...q,mode:'bulb-iv-curve' as const},half={...q,mode:'half-bias-rg' as const};
+    for(const p of [bulb,half]){const g=get(p,v),org=get(p);expect(box(g[0]!)).toBeDefined();expect(g.map(x=>[x.position,x.keys])).toEqual(org.map(x=>[x.position,x.keys]));}
+    expect(get(q,{...v,offsetX:v.offsetX-500}).every(g=>!box(g))).toBe(true);
   });
 });
