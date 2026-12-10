@@ -1,0 +1,137 @@
+name: 'A01 E10 comparison of presentation camera poses with original samples, no product mutation'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-e10-current-pose-trial.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  P01_VERIFIED_BUILD_SHA: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  P01_X02_PRODUCT: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  PHYSFORGE_BUILD_SHA: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  physics:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {lane: [control, left, framed]}
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Build same exact source and temporary presentation-only patch; preserve source/sha/build/originals
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          mkdir -p evidence/gold display
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"; fc-cache "$HOME/.local/share/fonts/a01"
+          python3 "$A01/e10_presentation_trial.py" "$LANE" | tee evidence/trial-source.txt
+          git diff -- apps/web/src/stage/ThreeStage.tsx > evidence/presentation-only.patch
+          test "$(git diff --name-only -- apps packages content scripts | paste -sd , -)" = "$(if [ "$LANE" != control ];then echo apps/web/src/stage/ThreeStage.tsx;fi)"
+          echo "$GITHUB_SHA $PF_PRODUCT $LANE" > evidence/source.txt
+          VITE_BASE_PATH=/PhysForge/ pnpm -r --filter '!@physforge/singlefile-exporter' --if-present build > evidence/pages-build.log 2>&1
+          mv apps/web/dist display/PhysForge
+          (cd display/PhysForge; find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/pages.SHA256SUMS
+          test "$(wc -l < evidence/pages.SHA256SUMS)" = 648
+          PF_ENTRY="$(grep -oE 'src="[^"]*/assets/index-[^"]+\.js"' display/PhysForge/index.html|head -1|cut -d '"' -f2)";test -n "$PF_ENTRY";export PF_ENTRY
+          echo "$PF_ENTRY" >evidence/entry.txt
+          google-chrome --version
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory display > evidence/local-http.log 2>&1 &
+          srv=$!;trap 'kill "$srv" 2>/dev/null||true' EXIT
+          for n in {1..25};do curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null && break;sleep .2;done
+          node "$A01/e10_presentation_trial.mjs"
+      - name: Measure real reference and product copper footprint and publish unretouched side-by-side original
+        if: ${{ always() && hashFiles('evidence/gold/E10-body.png') != '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/a01-img"
+          "$RUNNER_TEMP/a01-img/bin/pip" --disable-pip-version-check install Pillow==11.3.0
+          "$RUNNER_TEMP/a01-img/bin/python" - <<'PY'
+          from PIL import Image
+          import pathlib,statistics,hashlib,json
+          o=pathlib.Path('evidence/gold');ref=pathlib.Path('docs/ui-benchmark/04_fullscreen_3d.png')
+          def data(p):
+           im=Image.open(p).convert('RGB');assert im.size==(1024,571);pts=[(x,y) for y in range(126,500) for x in range(236,795) if (lambda r,g,b:r>105 and g>48 and b>33 and r>1.18*g and g>1.08*b and r-g<124)(*im.getpixel((x,y)))];assert len(pts)>9000
+           xs,ys=zip(*pts);bounds=lambda a:[round(v,3) for v in [statistics.quantiles(a,n=100,method='inclusive')[0],statistics.median(a),statistics.quantiles(a,n=100,method='inclusive')[98]]]
+           return {'x':bounds(xs),'y':bounds(ys),'pixels':len(pts),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+          target=data(ref);body=data(o/'E10-body.png')
+          print(target,body)
+          (o/'copper-extent.json').write_text(json.dumps({'ref':target,'body':body,'scope':'fixed copper-tone ROI and 1/50/99 quantiles: this is not a whole-picture metric or a physical model','absEdgeDifference':sum(abs(body[d][i]-target[d][i]) for d in ['x','y'] for i in [0,2])},indent=2))
+          for name in ['body','domain']:
+           f=o/('E10-'+name+'.png')
+           if f.exists():
+            im=Image.new('RGB',(2048,571));im.paste(Image.open(ref),(0,0));im.paste(Image.open(f),(1024,0));im.save(o/('E10-reference-'+name+'.png'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-e10-trial-${{ matrix.lane }}
+          path: evidence
+          retention-days: 30
+          if-no-files-found: error
