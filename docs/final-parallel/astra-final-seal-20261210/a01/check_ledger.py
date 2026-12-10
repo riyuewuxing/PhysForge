@@ -35,6 +35,7 @@ need(ledger['isolated'].get('originalRows')==2 and ledger['isolated'].get('forma
 need(sum(r['formalSigned'] for r in rows)==176 and len(rows)-176+2==82, 'frozen formal tally')
 need(sum(r['in220'] for r in rows)==220 and sum(r['in220'] and not r['formalSigned'] for r in rows)==54,'legacy-open intersection')
 need(len([r for r in rows if r['in220'] or not r['formalSigned']])+2==248, 'legacy union')
+cycles = json.loads((here/'FOUR_STATIC_CYCLES_CURRENT.json').read_text(encoding='utf-8'))
 for r in rows:
     id = r['id']; o = orig.get(id,{}); t = ts.get(id,{})
     need(key(r)==id and r['authorization']==o.get('executionBoundary') and r['previousStatus']==o.get('ownerCurrentStatus'), id+': scope or identity changed')
@@ -52,6 +53,11 @@ for r in rows:
     if status in blocked:
         need(bool(r.get('statusBasis')) and bool(r.get('next')) and (r['statusBasis'] in ledger['terms'] or r.get('blockerEvidence')),id+': no blocker, evidence or remedy')
     if status=='NOT_APPLICABLE': need(bool(r.get('specification')),id+': no specification')
+    if r.get('statusBasis')=='all-authorized-passive-cycle-current':
+        st=cycles['rows'].get(r['preset'],{})
+        need(r['model']=='thermo-cycles-kinetic-md' and status=='VERIFIED_CURRENT' and len(st.get('file',{}).get('sha256',''))==64 and st.get('visuals',{}).get('shaCompact'),id+': missing actual static-cycle originals')
+        need(all(x.get('row',{}).get('kind') in {'rect','carnot','invalid'} and 'disabled' in x.get('row',{}).get('transport','') for x in st.get('science',{}).values()) and set(st.get('science',{}))=={'web','file'},id+': masked static transport')
+        need(len(st.get('teacher',[]))==2 and all(len(x.get('case',{}).get('objects',[]))==6 and x.get('case',{}).get('playback') is True for x in st.get('teacher',[])),id+': missing scoped actual exports')
     if r.get('statusBasis')=='all-authorized-e01-evidence':
         need(r['model']=='em-electrostatic-field' and status=='VERIFIED_EQUIVALENT',id+': unexpected scope')
         need(set(r['gateEvidence'])==set('ABCDEFG') and r.get('historicalAuxiliaryEvidence') is not None,id+': historical/release provenance')

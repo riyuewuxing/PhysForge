@@ -7,7 +7,7 @@
     "additionalIsolatedAggregateOnly": 2,
     "authorizedWholeOrPartiallyConditional": 56
   },
-  "warning": "These 56 are lawful within their exact existing authorizations, not 56 fully interactive cases. Conditional/fixed-only stock is never given dynamic obligations beyond original boundary. No blanket formal approval. No formal change. See current ledger for technical closure; the exact 8 unsigned E01 keys have full technical dispositions.",
+  "warning": "These 56 are lawful within their exact existing authorizations, not 56 fully interactive cases. Conditional/fixed-only stock is never given dynamic obligations beyond original boundary. No blanket formal approval. No formal change. See current ledger for technical closure; eight E01 and four named static thermal cycles (12 originally unsigned keys) have full technical dispositions; other lawful rows remain open.",
   "entries": [
     {
       "id": "builder-composite-em-field/misconception-lorentz-work",
@@ -1136,14 +1136,17 @@
         "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file",
-        "C.numeric_current_equivalent",
-        "D.scoped_original"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_CURRENT",
+      "next": "Formal review of candidate is separate. Reopen if interactive gates, product, type or browser dependencies change."
     },
     {
       "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
@@ -1159,14 +1162,17 @@
         "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file",
-        "C.numeric_current_equivalent",
-        "D.scoped_original"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_CURRENT",
+      "next": "Formal review of candidate is separate. Reopen if interactive gates, product, type or browser dependencies change."
     },
     {
       "id": "thermo-cycles-kinetic-md/md-400-pollen",
@@ -1228,14 +1234,17 @@
         "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file",
-        "C.numeric_current_equivalent",
-        "D.scoped_original"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_CURRENT",
+      "next": "Formal review of candidate is separate. Reopen if interactive gates, product, type or browser dependencies change."
     },
     {
       "id": "thermo-cycles-kinetic-md/rect-pv-wide",
@@ -1251,14 +1260,17 @@
         "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
       },
       "actualSubgates": [
-        "A.web",
-        "A.file",
-        "C.numeric_current_equivalent",
-        "D.scoped_original"
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_CURRENT",
+      "next": "Formal review of candidate is separate. Reopen if interactive gates, product, type or browser dependencies change."
     }
   ],
   "blockedOrdinaryIDs": [

@@ -1,0 +1,891 @@
+{
+  "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+  "driverEvidence": "CURRENT_B442_TWENTYONE_RECEIPTS.json",
+  "scope": "Each named static cycle remained static at t=0, independently recomputed signs and values, disabled fictitious time transport, genuine native local edits and pupil real-file + teacher current distribution. Does not certify any MD sibling or promote official admission.",
+  "rows": {
+    "carnot-ideal-cycle": {
+      "file": {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "carnot-ideal-cycle",
+        "file": "thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+        "bytes": 2184608,
+        "sha256": "578fe880de8c26e170555331512eabe3ca416f6afce45f417af4846d78da651b"
+      },
+      "visuals": {
+        "orig": {
+          "stock": "carnot-ideal-cycle",
+          "role": "presentation",
+          "W": 1024,
+          "theme": "projector",
+          "host": "file",
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48624763395/artifacts/16443028142",
+          "archiveSHA256": "sha256:7b3effe3267f1e04875a6a9b8bcbe9df0a5d9c47f5a29fd5161d383b8c152085",
+          "file": "classroom-file-1024-projector/carnot-ideal-cycle-presentation.png",
+          "pose": {
+            "x": 11,
+            "y": 124,
+            "w": 684,
+            "h": 438,
+            "width": 684,
+            "height": 438,
+            "viewport": [
+              1024,
+              571
+            ],
+            "dpr": 1,
+            "colors": 267,
+            "opaque": 5376
+          },
+          "imageSHA256": "b35eb1ef7a0fd2c01d0556ce6bd9e2f6f9b1e9f419fa0109bd603972249cc457"
+        },
+        "shaCompact": "f76451f89afcc0b1c667c29cb046cc81392c1e11aeeac12f751fecb395fa172d",
+        "owner": "No false pressure path for crossed; graph with nonoccluding input owner and four-state energy table for three valid cycles."
+      },
+      "science": {
+        "web": {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16444302961",
+          "hash": "3eb4505892c6ade5812b69246374691a1b1e1cd461c9e73ce39a3d1d1a641b33",
+          "scope": "Exact thermal state and authored readouts",
+          "row": {
+            "key": "carnot-ideal-cycle",
+            "host": "web",
+            "kind": "carnot",
+            "status": "PASS",
+            "errors": [],
+            "images": [
+              {
+                "file": "carnot-ideal-cycle-initial.png",
+                "sha256": "1250c43fcdca13e60aa4782a4752f7cb2bf69b95d274edfe013c694dda7e74cd",
+                "bytes": 465211
+              }
+            ],
+            "analytic": {
+              "valid": true,
+              "W": 2285.539511258382,
+              "Q": 2285.539511258381,
+              "dU": 0,
+              "eta": 50.00000000000002,
+              "minK": 299.99999999999994,
+              "maxK": 600,
+              "segments": 4
+            },
+            "transport": "play, step, speed disabled; rendered pixels and physical t unchanged"
+          }
+        },
+        "file": {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16442973662",
+          "hash": "f5b60d3b4df8e5d8f9ed0bdf266bbec5aeaebfc5dbb5feb82d995e66a1c8833e",
+          "scope": "Exact thermal state and authored readouts",
+          "row": {
+            "key": "carnot-ideal-cycle",
+            "host": "file",
+            "kind": "carnot",
+            "status": "PASS",
+            "errors": [],
+            "images": [
+              {
+                "file": "carnot-ideal-cycle-initial.png",
+                "sha256": "45d34a7d5c7a9fd60faef100e0a70de73546ef9c1cb1d6f7e223942fec47808f",
+                "bytes": 184482
+              }
+            ],
+            "html": {
+              "bytes": 2184608,
+              "sha256": "578fe880de8c26e170555331512eabe3ca416f6afce45f417af4846d78da651b"
+            },
+            "analytic": {
+              "valid": true,
+              "W": 2285.539511258382,
+              "Q": 2285.539511258381,
+              "dU": 0,
+              "eta": 50.00000000000002,
+              "minK": 299.99999999999994,
+              "maxK": 600,
+              "segments": 4
+            },
+            "transport": "play, step, speed disabled; rendered pixels and physical t unchanged"
+          }
+        }
+      },
+      "teacher": [
+        {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16445122123",
+          "hash": "f53cbda62cbab4e4f3a5f2cd565ac10e69a6434f4560aae4de93f1384676e71c",
+          "scope": "Parsed and hashed six actual stock-specific native exports; held physical state, video played back and decoded natively",
+          "case": {
+            "objects": [
+              {
+                "format": "svg",
+                "file": "carnot-ideal-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "sha256": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6",
+                "bytes": 14365
+              },
+              {
+                "format": "print6x",
+                "file": "carnot-ideal-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "sha256": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523",
+                "bytes": 919197
+              },
+              {
+                "format": "tikz",
+                "file": "carnot-ideal-cycle-tikz-thermo-cycles-kinetic-md.tex",
+                "sha256": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469",
+                "bytes": 8603
+              },
+              {
+                "format": "scene",
+                "file": "carnot-ideal-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+                "sha256": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586",
+                "bytes": 469
+              },
+              {
+                "format": "strobe",
+                "file": "carnot-ideal-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "sha256": "bd90adaab017da57c26ea127de4c01c7f33f40d194b5aacdad5f6dd0d1bd58e6",
+                "bytes": 52896
+              },
+              {
+                "format": "webm",
+                "file": "carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+                "sha256": "5b8c40b4d03025f9d6f30697c0b17deb0d4e8e62491d0d71bd899ace87320507",
+                "bytes": 365985
+              }
+            ],
+            "playback": true,
+            "clock": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16444132113",
+          "hash": "61178cbc7ae8345610c0fdbbc8242a128bab1ff517f1ed094f8eef0dff8a658b",
+          "scope": "Parsed and hashed six actual stock-specific native exports; held physical state, video played back and decoded natively",
+          "case": {
+            "objects": [
+              {
+                "format": "svg",
+                "file": "carnot-ideal-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "sha256": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6",
+                "bytes": 14365
+              },
+              {
+                "format": "print6x",
+                "file": "carnot-ideal-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "sha256": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523",
+                "bytes": 919197
+              },
+              {
+                "format": "tikz",
+                "file": "carnot-ideal-cycle-tikz-thermo-cycles-kinetic-md.tex",
+                "sha256": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469",
+                "bytes": 8603
+              },
+              {
+                "format": "scene",
+                "file": "carnot-ideal-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+                "sha256": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586",
+                "bytes": 469
+              },
+              {
+                "format": "strobe",
+                "file": "carnot-ideal-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "sha256": "bd90adaab017da57c26ea127de4c01c7f33f40d194b5aacdad5f6dd0d1bd58e6",
+                "bytes": 52896
+              },
+              {
+                "format": "webm",
+                "file": "carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+                "sha256": "4fcec43f551cc51329aaa2d3d86739a20763a7073a28fef082479f94a4a36b66",
+                "bytes": 351553
+              }
+            ],
+            "playback": true,
+            "clock": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "direct": {
+        "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+        "source": "75067c3a05bd7f212925d0861fcc91714007c14b",
+        "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48627870065/artifacts/16446515601",
+        "hash": "a6cd06a0593b400dc98f4f25bf87f9aabef4beb15e8c87e9bddfe0f2bd1b6a08",
+        "scope": "Both hosts: request at 400/450 kept invalid without fabricated path or efficiency or valid 600/300 baseline; correct input restored with real native K handle and actual preset reset, including independent values."
+      }
+    },
+    "carnot-crossed-reservoirs": {
+      "file": {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "carnot-crossed-reservoirs",
+        "file": "thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+        "bytes": 2184615,
+        "sha256": "197db80b68ad2b56bc43c49098452073a0bcf2f9322120accd65c1ad7a4c0fe4"
+      },
+      "visuals": {
+        "orig": {
+          "stock": "carnot-crossed-reservoirs",
+          "role": "presentation",
+          "W": 1024,
+          "theme": "projector",
+          "host": "file",
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48624763395/artifacts/16443028142",
+          "archiveSHA256": "sha256:7b3effe3267f1e04875a6a9b8bcbe9df0a5d9c47f5a29fd5161d383b8c152085",
+          "file": "classroom-file-1024-projector/carnot-crossed-reservoirs-presentation.png",
+          "pose": {
+            "x": 11,
+            "y": 124,
+            "w": 684,
+            "h": 438,
+            "width": 684,
+            "height": 438,
+            "viewport": [
+              1024,
+              571
+            ],
+            "dpr": 1,
+            "colors": 139,
+            "opaque": 5376
+          },
+          "imageSHA256": "f47b9155d2a499c5a59c0c2cedc1c04be4682537ceb9a9f94f5f0768733bf12b"
+        },
+        "shaCompact": "715f0a6a74bc63ff5aa8d37ad2aa0588c4515d98f3e851009d72d06baecf06bb",
+        "owner": "No false pressure path for crossed; graph with nonoccluding input owner and four-state energy table for three valid cycles."
+      },
+      "science": {
+        "web": {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16444302961",
+          "hash": "3eb4505892c6ade5812b69246374691a1b1e1cd461c9e73ce39a3d1d1a641b33",
+          "scope": "Exact thermal state and authored readouts",
+          "row": {
+            "key": "carnot-crossed-reservoirs",
+            "host": "web",
+            "kind": "invalid",
+            "status": "PASS",
+            "errors": [],
+            "images": [
+              {
+                "file": "carnot-crossed-reservoirs-initial.png",
+                "sha256": "68fd0267d1891b321a7a50f36f26343606e43df842c680e24ca1300a3571d170",
+                "bytes": 425322
+              }
+            ],
+            "analytic": {
+              "valid": false,
+              "noEfficiency": true,
+              "request": [
+                400,
+                450
+              ]
+            },
+            "transport": "play, step, speed disabled; rendered pixels and physical t unchanged"
+          }
+        },
+        "file": {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16442973662",
+          "hash": "f5b60d3b4df8e5d8f9ed0bdf266bbec5aeaebfc5dbb5feb82d995e66a1c8833e",
+          "scope": "Exact thermal state and authored readouts",
+          "row": {
+            "key": "carnot-crossed-reservoirs",
+            "host": "file",
+            "kind": "invalid",
+            "status": "PASS",
+            "errors": [],
+            "images": [
+              {
+                "file": "carnot-crossed-reservoirs-initial.png",
+                "sha256": "90152f7ad95a31f24a5d18d079ed43864d1fb4c9945d6237b06c1a9c18066d3d",
+                "bytes": 117872
+              }
+            ],
+            "html": {
+              "bytes": 2184615,
+              "sha256": "197db80b68ad2b56bc43c49098452073a0bcf2f9322120accd65c1ad7a4c0fe4"
+            },
+            "analytic": {
+              "valid": false,
+              "noEfficiency": true,
+              "request": [
+                400,
+                450
+              ]
+            },
+            "transport": "play, step, speed disabled; rendered pixels and physical t unchanged"
+          }
+        }
+      },
+      "teacher": [
+        {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16445122123",
+          "hash": "f53cbda62cbab4e4f3a5f2cd565ac10e69a6434f4560aae4de93f1384676e71c",
+          "scope": "Parsed and hashed six actual stock-specific native exports; held physical state, video played back and decoded natively",
+          "case": {
+            "objects": [
+              {
+                "format": "svg",
+                "file": "carnot-crossed-reservoirs-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "sha256": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f",
+                "bytes": 3192
+              },
+              {
+                "format": "print6x",
+                "file": "carnot-crossed-reservoirs-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "sha256": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184",
+                "bytes": 679825
+              },
+              {
+                "format": "tikz",
+                "file": "carnot-crossed-reservoirs-tikz-thermo-cycles-kinetic-md.tex",
+                "sha256": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67",
+                "bytes": 1093
+              },
+              {
+                "format": "scene",
+                "file": "carnot-crossed-reservoirs-scene-thermo-cycles-kinetic-md-preset.json",
+                "sha256": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd",
+                "bytes": 468
+              },
+              {
+                "format": "strobe",
+                "file": "carnot-crossed-reservoirs-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "sha256": "eee226f29ce31717cc80feb089a4ed4ef73e39bb0f85e21bd93b6e7ae3ce6b0c",
+                "bytes": 31919
+              },
+              {
+                "format": "webm",
+                "file": "carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+                "sha256": "c115895d2cfb666d4ceb808a62afd3cf0883eee4bcbc68f14cede11997a5b4fa",
+                "bytes": 278050
+              }
+            ],
+            "playback": true,
+            "clock": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16444132113",
+          "hash": "61178cbc7ae8345610c0fdbbc8242a128bab1ff517f1ed094f8eef0dff8a658b",
+          "scope": "Parsed and hashed six actual stock-specific native exports; held physical state, video played back and decoded natively",
+          "case": {
+            "objects": [
+              {
+                "format": "svg",
+                "file": "carnot-crossed-reservoirs-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "sha256": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f",
+                "bytes": 3192
+              },
+              {
+                "format": "print6x",
+                "file": "carnot-crossed-reservoirs-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "sha256": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184",
+                "bytes": 679825
+              },
+              {
+                "format": "tikz",
+                "file": "carnot-crossed-reservoirs-tikz-thermo-cycles-kinetic-md.tex",
+                "sha256": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67",
+                "bytes": 1093
+              },
+              {
+                "format": "scene",
+                "file": "carnot-crossed-reservoirs-scene-thermo-cycles-kinetic-md-preset.json",
+                "sha256": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd",
+                "bytes": 468
+              },
+              {
+                "format": "strobe",
+                "file": "carnot-crossed-reservoirs-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "sha256": "eee226f29ce31717cc80feb089a4ed4ef73e39bb0f85e21bd93b6e7ae3ce6b0c",
+                "bytes": 31919
+              },
+              {
+                "format": "webm",
+                "file": "carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+                "sha256": "0c84564b93ea88b97affcf43004136a90dd5ee16bf903c4678cda4ddbb91c5b2",
+                "bytes": 258441
+              }
+            ],
+            "playback": true,
+            "clock": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "direct": {
+        "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+        "source": "75067c3a05bd7f212925d0861fcc91714007c14b",
+        "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48627870065/artifacts/16446515601",
+        "hash": "a6cd06a0593b400dc98f4f25bf87f9aabef4beb15e8c87e9bddfe0f2bd1b6a08",
+        "scope": "Both hosts: request at 400/450 kept invalid without fabricated path or efficiency or valid 600/300 baseline; correct input restored with real native K handle and actual preset reset, including independent values."
+      }
+    },
+    "rect-pv-thermo-cycle": {
+      "file": {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "rect-pv-thermo-cycle",
+        "file": "thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+        "bytes": 2184610,
+        "sha256": "ac453c750583249f297176743d5ce57271e0153757a81cd10d89b4297f0b2184"
+      },
+      "visuals": {
+        "orig": {
+          "stock": "rect-pv-thermo-cycle",
+          "role": "presentation",
+          "W": 1024,
+          "theme": "projector",
+          "host": "file",
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48624763395/artifacts/16443028142",
+          "archiveSHA256": "sha256:7b3effe3267f1e04875a6a9b8bcbe9df0a5d9c47f5a29fd5161d383b8c152085",
+          "file": "classroom-file-1024-projector/rect-pv-thermo-cycle-presentation.png",
+          "pose": {
+            "x": 11,
+            "y": 124,
+            "w": 684,
+            "h": 438,
+            "width": 684,
+            "height": 438,
+            "viewport": [
+              1024,
+              571
+            ],
+            "dpr": 1,
+            "colors": 231,
+            "opaque": 5376
+          },
+          "imageSHA256": "ae4725e3a51a27c878db6aac1ed3e0f8a05fb236149a386b554fe8dd75fd5f73"
+        },
+        "shaCompact": "60b28c03ff3bcacfb6233ab80b408aed5d23092e4303032d83fe719565003b5b",
+        "owner": "No false pressure path for crossed; graph with nonoccluding input owner and four-state energy table for three valid cycles."
+      },
+      "science": {
+        "web": {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16444302961",
+          "hash": "3eb4505892c6ade5812b69246374691a1b1e1cd461c9e73ce39a3d1d1a641b33",
+          "scope": "Exact thermal state and authored readouts",
+          "row": {
+            "key": "rect-pv-thermo-cycle",
+            "host": "web",
+            "kind": "rect",
+            "status": "PASS",
+            "errors": [],
+            "images": [
+              {
+                "file": "rect-pv-thermo-cycle-initial.png",
+                "sha256": "01e4fe6501ce52a066a76e026558b4840c1b1ddc60c408c16c2e27126847dc00",
+                "bytes": 465225
+              }
+            ],
+            "analytic": {
+              "valid": true,
+              "W": 2993.2065425351666,
+              "Q": 2993.2065425351684,
+              "dU": 1.8189894035458565e-12,
+              "eta": 15.999999999999998,
+              "minK": 299.99999999999994,
+              "maxK": 1320.0000000000002,
+              "segments": 4
+            },
+            "transport": "play, step, speed disabled; rendered pixels and physical t unchanged"
+          }
+        },
+        "file": {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16442973662",
+          "hash": "f5b60d3b4df8e5d8f9ed0bdf266bbec5aeaebfc5dbb5feb82d995e66a1c8833e",
+          "scope": "Exact thermal state and authored readouts",
+          "row": {
+            "key": "rect-pv-thermo-cycle",
+            "host": "file",
+            "kind": "rect",
+            "status": "PASS",
+            "errors": [],
+            "images": [
+              {
+                "file": "rect-pv-thermo-cycle-initial.png",
+                "sha256": "f32900f559463cec8159f73bbccde72d788096ea0289e982576b73f2c24571a6",
+                "bytes": 178786
+              }
+            ],
+            "html": {
+              "bytes": 2184610,
+              "sha256": "ac453c750583249f297176743d5ce57271e0153757a81cd10d89b4297f0b2184"
+            },
+            "analytic": {
+              "valid": true,
+              "W": 2993.2065425351666,
+              "Q": 2993.2065425351684,
+              "dU": 1.8189894035458565e-12,
+              "eta": 15.999999999999998,
+              "minK": 299.99999999999994,
+              "maxK": 1320.0000000000002,
+              "segments": 4
+            },
+            "transport": "play, step, speed disabled; rendered pixels and physical t unchanged"
+          }
+        }
+      },
+      "teacher": [
+        {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16445122123",
+          "hash": "f53cbda62cbab4e4f3a5f2cd565ac10e69a6434f4560aae4de93f1384676e71c",
+          "scope": "Parsed and hashed six actual stock-specific native exports; held physical state, video played back and decoded natively",
+          "case": {
+            "objects": [
+              {
+                "format": "svg",
+                "file": "rect-pv-thermo-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "sha256": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5",
+                "bytes": 10052
+              },
+              {
+                "format": "print6x",
+                "file": "rect-pv-thermo-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "sha256": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e",
+                "bytes": 868979
+              },
+              {
+                "format": "tikz",
+                "file": "rect-pv-thermo-cycle-tikz-thermo-cycles-kinetic-md.tex",
+                "sha256": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5",
+                "bytes": 3469
+              },
+              {
+                "format": "scene",
+                "file": "rect-pv-thermo-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+                "sha256": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9",
+                "bytes": 470
+              },
+              {
+                "format": "strobe",
+                "file": "rect-pv-thermo-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "sha256": "b5caf93737e10e20281adc3e8d031e34d2585e36d8c31d03b150f53cd4eaac3f",
+                "bytes": 47412
+              },
+              {
+                "format": "webm",
+                "file": "rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+                "sha256": "440ff673234672c4e8a4d50a9b9a4ea2c4a3ad4e772b5e65ef7af18eb655cc1e",
+                "bytes": 336601
+              }
+            ],
+            "playback": true,
+            "clock": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16444132113",
+          "hash": "61178cbc7ae8345610c0fdbbc8242a128bab1ff517f1ed094f8eef0dff8a658b",
+          "scope": "Parsed and hashed six actual stock-specific native exports; held physical state, video played back and decoded natively",
+          "case": {
+            "objects": [
+              {
+                "format": "svg",
+                "file": "rect-pv-thermo-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "sha256": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5",
+                "bytes": 10052
+              },
+              {
+                "format": "print6x",
+                "file": "rect-pv-thermo-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "sha256": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e",
+                "bytes": 868979
+              },
+              {
+                "format": "tikz",
+                "file": "rect-pv-thermo-cycle-tikz-thermo-cycles-kinetic-md.tex",
+                "sha256": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5",
+                "bytes": 3469
+              },
+              {
+                "format": "scene",
+                "file": "rect-pv-thermo-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+                "sha256": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9",
+                "bytes": 470
+              },
+              {
+                "format": "strobe",
+                "file": "rect-pv-thermo-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "sha256": "b5caf93737e10e20281adc3e8d031e34d2585e36d8c31d03b150f53cd4eaac3f",
+                "bytes": 47412
+              },
+              {
+                "format": "webm",
+                "file": "rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+                "sha256": "1f7a97856cfa02fb196617e7480aa39e3a0def7dda5888c1a5e5a54d19f8804f",
+                "bytes": 318705
+              }
+            ],
+            "playback": true,
+            "clock": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "direct": {
+        "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+        "source": "75067c3a05bd7f212925d0861fcc91714007c14b",
+        "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48627870065/artifacts/16444414685",
+        "hash": "1781df0891a7642731a7aa872705d3f7834f529931de69e894e0e0f1054f8c70",
+        "scope": "Both hosts: object-local native parameter scalar and reset, readback cross-checked with independent heat/work; no change of case identity."
+      }
+    },
+    "rect-pv-wide": {
+      "file": {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "rect-pv-wide",
+        "file": "thermo-cycles-kinetic-md--rect-pv-wide.html",
+        "bytes": 2184602,
+        "sha256": "cd4f6e1bd236ff4ac80be8759c4dc764c54c6281c8b6d5b149ed8f6865d2f524"
+      },
+      "visuals": {
+        "orig": {
+          "stock": "rect-pv-wide",
+          "role": "presentation",
+          "W": 1024,
+          "theme": "projector",
+          "host": "file",
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48624763395/artifacts/16443028142",
+          "archiveSHA256": "sha256:7b3effe3267f1e04875a6a9b8bcbe9df0a5d9c47f5a29fd5161d383b8c152085",
+          "file": "classroom-file-1024-projector/rect-pv-wide-presentation.png",
+          "pose": {
+            "x": 11,
+            "y": 124,
+            "w": 684,
+            "h": 438,
+            "width": 684,
+            "height": 438,
+            "viewport": [
+              1024,
+              571
+            ],
+            "dpr": 1,
+            "colors": 246,
+            "opaque": 5376
+          },
+          "imageSHA256": "db283acfcda6cd40c564b9157c4b662c8686cc7450da49a9788208c7854e3b9f"
+        },
+        "shaCompact": "69f9f460a9fad5b4ae838066717afc31cb08d7506332e4d00605b95427819f03",
+        "owner": "No false pressure path for crossed; graph with nonoccluding input owner and four-state energy table for three valid cycles."
+      },
+      "science": {
+        "web": {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16444302961",
+          "hash": "3eb4505892c6ade5812b69246374691a1b1e1cd461c9e73ce39a3d1d1a641b33",
+          "scope": "Exact thermal state and authored readouts",
+          "row": {
+            "key": "rect-pv-wide",
+            "host": "web",
+            "kind": "rect",
+            "status": "PASS",
+            "errors": [],
+            "images": [
+              {
+                "file": "rect-pv-wide-initial.png",
+                "sha256": "6a57fd89b9a375ee32bd5c550d383d33ee85a26342c65475a6c612cf480f712d",
+                "bytes": 467459
+              }
+            ],
+            "analytic": {
+              "valid": true,
+              "W": 14966.03271267583,
+              "Q": 14966.032712675835,
+              "dU": 3.637978807091713e-12,
+              "eta": 23.52941176470588,
+              "minK": 299.99999999999994,
+              "maxK": 3600,
+              "segments": 4
+            },
+            "transport": "play, step, speed disabled; rendered pixels and physical t unchanged"
+          }
+        },
+        "file": {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16442973662",
+          "hash": "f5b60d3b4df8e5d8f9ed0bdf266bbec5aeaebfc5dbb5feb82d995e66a1c8833e",
+          "scope": "Exact thermal state and authored readouts",
+          "row": {
+            "key": "rect-pv-wide",
+            "host": "file",
+            "kind": "rect",
+            "status": "PASS",
+            "errors": [],
+            "images": [
+              {
+                "file": "rect-pv-wide-initial.png",
+                "sha256": "b89ca2000dc289a9b00296d82429a13a52fcc2dee0d9a073b7f8fd1fa174d3c8",
+                "bytes": 179242
+              }
+            ],
+            "html": {
+              "bytes": 2184602,
+              "sha256": "cd4f6e1bd236ff4ac80be8759c4dc764c54c6281c8b6d5b149ed8f6865d2f524"
+            },
+            "analytic": {
+              "valid": true,
+              "W": 14966.03271267583,
+              "Q": 14966.032712675835,
+              "dU": 3.637978807091713e-12,
+              "eta": 23.52941176470588,
+              "minK": 299.99999999999994,
+              "maxK": 3600,
+              "segments": 4
+            },
+            "transport": "play, step, speed disabled; rendered pixels and physical t unchanged"
+          }
+        }
+      },
+      "teacher": [
+        {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16445122123",
+          "hash": "f53cbda62cbab4e4f3a5f2cd565ac10e69a6434f4560aae4de93f1384676e71c",
+          "scope": "Parsed and hashed six actual stock-specific native exports; held physical state, video played back and decoded natively",
+          "case": {
+            "objects": [
+              {
+                "format": "svg",
+                "file": "rect-pv-wide-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "sha256": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251",
+                "bytes": 10071
+              },
+              {
+                "format": "print6x",
+                "file": "rect-pv-wide-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "sha256": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a",
+                "bytes": 877318
+              },
+              {
+                "format": "tikz",
+                "file": "rect-pv-wide-tikz-thermo-cycles-kinetic-md.tex",
+                "sha256": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b",
+                "bytes": 3473
+              },
+              {
+                "format": "scene",
+                "file": "rect-pv-wide-scene-thermo-cycles-kinetic-md-preset.json",
+                "sha256": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f",
+                "bytes": 467
+              },
+              {
+                "format": "strobe",
+                "file": "rect-pv-wide-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "sha256": "a71bdb13139cebfa71d5e6b0f9330892cff7b0b466a71f0c38b5b51b50ca2e16",
+                "bytes": 48937
+              },
+              {
+                "format": "webm",
+                "file": "rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+                "sha256": "fd651799373416838aea533221775bc1f1ecad5abd1fba82091266755f79df49",
+                "bytes": 329975
+              }
+            ],
+            "playback": true,
+            "clock": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+          "source": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16444132113",
+          "hash": "61178cbc7ae8345610c0fdbbc8242a128bab1ff517f1ed094f8eef0dff8a658b",
+          "scope": "Parsed and hashed six actual stock-specific native exports; held physical state, video played back and decoded natively",
+          "case": {
+            "objects": [
+              {
+                "format": "svg",
+                "file": "rect-pv-wide-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "sha256": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251",
+                "bytes": 10071
+              },
+              {
+                "format": "print6x",
+                "file": "rect-pv-wide-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "sha256": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a",
+                "bytes": 877318
+              },
+              {
+                "format": "tikz",
+                "file": "rect-pv-wide-tikz-thermo-cycles-kinetic-md.tex",
+                "sha256": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b",
+                "bytes": 3473
+              },
+              {
+                "format": "scene",
+                "file": "rect-pv-wide-scene-thermo-cycles-kinetic-md-preset.json",
+                "sha256": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f",
+                "bytes": 467
+              },
+              {
+                "format": "strobe",
+                "file": "rect-pv-wide-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "sha256": "a71bdb13139cebfa71d5e6b0f9330892cff7b0b466a71f0c38b5b51b50ca2e16",
+                "bytes": 48937
+              },
+              {
+                "format": "webm",
+                "file": "rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+                "sha256": "43ac1b294246edc3e6b81cce095eb83763a6ef24a9783578416d86557118d02b",
+                "bytes": 325146
+              }
+            ],
+            "playback": true,
+            "clock": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "direct": {
+        "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+        "source": "75067c3a05bd7f212925d0861fcc91714007c14b",
+        "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48627870065/artifacts/16444414685",
+        "hash": "1781df0891a7642731a7aa872705d3f7834f529931de69e894e0e0f1054f8c70",
+        "scope": "Both hosts: object-local native parameter scalar and reset, readback cross-checked with independent heat/work; no change of case identity."
+      }
+    }
+  }
+}

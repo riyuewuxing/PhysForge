@@ -873,7 +873,7 @@
     "report": "e90e545eb2372fbb86e14eba63e723d5ddae06fb006105466e190fa70a559ee9"
   },
   "latestCandidate": "b4428e50e06380cc50bf3ace21e7872363949fd4",
-  "currentProductReadiness": "PARTIAL_OR_BLOCKED while remaining 216 authorisable rows have unfinished A–G evidence; freeze for verification, no main/release/admission action.",
+  "currentProductReadiness": "PARTIAL_OR_BLOCKED. 13 whole technical rows on B442, 212 more authorised open; real compact pupil visual defects under current investigation; original formal unchanged.",
   "releaseRuntimeComparison": {
     "file": "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json",
     "reproduce": "compare_actual_bundles.py",
@@ -1005,5 +1005,8 @@
     }
   },
   "e01ExactClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json",
-  "frozenOwnerEdges": "P03_FROZEN_TO_B442_NATIVE_EDGES.json"
+  "frozenOwnerEdges": "P03_FROZEN_TO_B442_NATIVE_EDGES.json",
+  "fourThermalCurrent": "FOUR_STATIC_CYCLES_CURRENT.json",
+  "current21": "CURRENT_B442_TWENTYONE_RECEIPTS.json",
+  "compactFileNegative": "PUPIL_NATIVE_COMPACT_DEFECTS.json"
 }
