@@ -1,0 +1,129 @@
+name: P02 verify joined native originals and scoped P03 generic platform artifacts
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p02-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p02-joined-evidence.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  proof:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p02-joint-compact-native-proof
+          repository: riyuewuxing/PhysForge
+          run-id: 48536830550
+          github-token: ${{ github.token }}
+          path: joint/
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-l3-pages-system
+          repository: riyuewuxing/PhysForge
+          run-id: 48536180464
+          github-token: ${{ github.token }}
+          path: pages-system/
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-l3-root-system
+          repository: riyuewuxing/PhysForge
+          run-id: 48536180464
+          github-token: ${{ github.token }}
+          path: root-system/
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-l3-pages-export
+          repository: riyuewuxing/PhysForge
+          run-id: 48536180464
+          github-token: ${{ github.token }}
+          path: pages-export/
+      - name: Verify real originals, inspection builds and source hashes without executing any runtime
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -c 'from PIL import Image' || { sudo apt-get -q update && sudo apt-get -q install -y python3-pil; }
+          /usr/bin/python3 - <<'PY'
+          import json,hashlib,zipfile,base64
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageOps
+          def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def get(root,pattern):
+           xs=list(Path(root).rglob(pattern));assert len(xs)==1,(root,pattern,xs);return xs[0]
+          prod='8cd70e1d4efbdf82c617c7db8171bbf5104166e1'
+          src='7f53b136961f287e0524f675fe0cc58648b88715'
+          sha='53553f8009fd79b1d77ddf0c9344da891f40c1cb98f2b1aa0a97025df716d8f8'
+          receipts=[]
+          png={}
+          html={}
+          contact=[]
+          def blob(path,meta):
+           data=path.read_bytes()
+           assert hashlib.sha256(data).hexdigest()==meta['sha256']
+           assert len(data)==meta['bytes']
+           if path.suffix=='.png':
+            with Image.open(path) as im: im.load()
+            png[str(path)]=meta['sha256']
+           else: html[str(path)]=meta['sha256']
+          for area,n in [('p02-joint-captions-M10',4),('p02-joint-captions-N03',2),('p02-joint-static',4),('p02-closure-t02',4)]:
+           path=get('joint',area)/'report.json'
+           r=json.loads(path.read_text())
+           assert r['product']==prod and r.get('driver',r.get('probe'))==src and len(r['rows'])==n
+           if 'html' in r: blob(path.parent/r['html']['file'],r['html'])
+           for x in r['rows']:
+            assert x['status'].startswith('PASS'),x
+            if 'html' in x: blob(path.parent/(x['stock']+'.html'),x['html'])
+            hist=x.get('images',x.get('shots'))
+            for a in hist: blob(path.parent/a['file'],a)
+            if area.startswith('p02-joint-captions') and x['host']=='file' and x['width']==390:
+             contact.append((area[-3:]+' file 390x640',path.parent/hist[-1]['file']))
+            if area=='p02-joint-static' and x['host']=='web':
+             contact.append((x['id']+' web actual compact edit',path.parent/hist[1]['file']))
+            if area=='p02-closure-t02' and x['w']==390 and x['host']=='file':
+             contact.append(('T02 file explicit 500 K cycle',path.parent/hist[-1]['file']))
+           receipts.append({'part':area,'reportSha256':digest(path),'rows':n})
+          assert len(png)==41 and len(html)==5 and len(contact)==5
+          m=get('joint','current.SHA256SUMS');assert len(m.read_text().splitlines())==648 and digest(m)==sha
+          systems={}
+          for mode,base in [('root','/'),('pages','/PhysForge/')]:
+           report=get(mode+'-system','pwa-vault')/'report.json';r=json.loads(report.read_text());files={}
+           assert r['product']==prod and r['base']==base and len(r['checks'])==9 and all(x['ok'] for x in r['checks'])
+           for x in r['files']:
+            o=report.parent/x['name'];assert digest(o)==x['sha256']
+            if o.suffix=='.zip':
+             with zipfile.ZipFile(o) as z: assert z.testzip() is None
+            else:
+             with Image.open(o) as i: i.load()
+            files[x['name']]=x['sha256']
+           systems[mode]={'exactPwaProofSha256':digest(report),'checks':[x['label'] for x in r['checks']],'files':files}
+          present=get('pages-system','p03-benign-presenter-pages')/'report.json';pr=json.loads(present.read_text())
+          assert pr['product']==prod and len(pr['checks'])==8 and all(x['ok'] for x in pr['checks'])
+          systems['pages']['isolatedPresentProofSha256']=digest(present);systems['pages']['presenterChecks']=8
+          exp={}
+          for mode,suffix in [('strobe','.png'),('recording','.webm'),('diagram','.svg'),('typeset','.tex'),('annotation','.png')]:
+           f=get('pages-export',mode+'-*'+suffix);v=f.read_bytes()
+           if suffix=='.png':
+            with Image.open(f) as a: a.load()
+           elif suffix=='.webm': assert v[:4]==bytes.fromhex('1a45dfa3')
+           elif suffix=='.svg': assert b'<svg' in v
+           elif suffix=='.tex': assert b'\\begin{tikzpicture}' in v and b'\\end{tikzpicture}' in v
+           exp[mode]={'name':f.name,'sha256':digest(f),'bytes':len(v)}
+          scope={'product':prod,'scope':'Scoped exact P02 true-browser result plus generic P03 artifacts from the same exact joined build, NOT combined hybrid gate pass. Root presenter preflight and Pages intermediate morph remained red in source run.', 'p02':receipts,'pngSha256':png,'htmlSha256':html,'pagesManifest':sha,'pwa':systems,'nativePagesExports':exp}
+          Path('joined-readback.json').write_text(json.dumps(scope,ensure_ascii=False,indent=2)+'\n')
+          print('P02_JOINED_VERIFY '+json.dumps(scope,separators=(',',':')))
+          c=Image.new('RGB',(750,3*301),'#e5e7eb');dr=ImageDraw.Draw(c)
+          for i,(title,f) in enumerate(contact):
+           with Image.open(f) as im: tile=ImageOps.contain(im.convert('RGB'),(365,278))
+           x,y=i%2*375,i//2*301
+           c.paste(tile,(x+(375-tile.width)//2,y));dr.text((x+5,y+279),title,fill='#111827')
+          c.save('joined-contact.jpg',quality=58,optimize=True)
+          t=base64.b64encode(Path('joined-contact.jpg').read_bytes()).decode()
+          for i in range(0,len(t),3000): print('P02_JOINED_CONTACT '+str(i)+' '+t[i:i+3000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p02-joined-exact-readback
+          path: |
+            joined-readback.json
+            joined-contact.jpg
+          if-no-files-found: error
+          retention-days: 30
