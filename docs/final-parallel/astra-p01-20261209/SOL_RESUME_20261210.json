@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "owner": "P01",
+  "scope": "W02 local teaching boundary and actual ink clearance, no ledger advance or formal release",
+  "previousPackage": "f7ac269d2d62a01ebba9384577724a3ea70e1501",
+  "classification": {
+    "total": 150,
+    "boundary": {
+      "DEFERRED_OUTSIDE_STATIONARY_CLASSROOM": 4,
+      "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY": 1,
+      "MODEL_LOCAL_CLASSROOM": 128,
+      "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT": 3,
+      "DEFERRED_NONVISIBLE_OR_OTHER_UNAPPROVED": 5,
+      "PASSIVE_APPROVED_STATIC_INITIAL_ONLY": 1,
+      "DEFERRED_OTHER_MODE": 6,
+      "APPROVED_CLASSROOM_HALL_FLOW_ONLY": 2
+    },
+    "direct": {
+      "NOT_RUN": 18,
+      "SCOPED_PASS": 132
+    },
+    "currentWeb": {
+      "NOT_RUN_SAFETY": 15,
+      "PASS_AUTHORED_FIXED_ENTRY_ONLY": 13,
+      "PASS_SELECTION_AND_NATIVE_OWNER": 96,
+      "PASS_UNPOWERED_CLASSROOM_CURVE": 3,
+      "PASS_SELECTION_ONLY": 12,
+      "PASS_FIXED_FRAME_VIEWPORT_ONLY": 3,
+      "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE": 4,
+      "PASS_BOUND_STEP_AND_MODEL_ORACLE": 4
+    },
+    "currentFile": {
+      "NOT_RUN_SAFETY": 15,
+      "PASS_AUTHORED_FIXED_ENTRY_ONLY": 12,
+      "PASS_SELECTION_AND_NATIVE_OWNER": 96,
+      "PASS_UNPOWERED_CLASSROOM_CURVE": 3,
+      "PASS_SELECTION_ONLY": 12,
+      "PASS_FIXED_FRAME_VIEWPORT_ONLY": 3,
+      "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE": 4,
+      "PASS_STATIC_PRESENTATION_LAYER": 1,
+      "PASS_BOUND_STEP_AND_MODEL_ORACLE": 4
+    }
+  },
+  "strictWhole": 15,
+  "frozenFormal": 106,
+  "newFormal": 0,
+  "run": 48498862910,
+  "job": 148987869262,
+  "artifact": 16379106815,
+  "independentlyVerifiedPngs": 8,
+  "verified": {
+    "zipBytes": 1635797,
+    "zipSha256": "7093f6d89018f4f5da840918d6c7a945c96965172709e5731e7fc708fd2552f0",
+    "sourceHashes": {
+      "simulations/wave-2d-ripple-fdtd/PHYSICS_SPEC.md": "c8ec6d2caa99a59686d0285c425f706b64177d6179270c919d3305c2d7a54dd2",
+      "simulations/wave-2d-ripple-fdtd/diagram.ts": "b0859a6df3624bba1295276755796a3b607478c99635ddcb1232a6d266d50d88",
+      "simulations/wave-2d-ripple-fdtd/plugin.ts": "e619d9460c1b0db9927298177aeea17a2c0429a6ee54a9248836f45085a8ce98",
+      "simulations/wave-2d-ripple-fdtd/apertureEquality.test.ts": "23d6919b0461009cdc2b7b4f54eb86a89b0cd8d83cc41533dde65a356f34a0d1",
+      "simulations/wave-2d-ripple-fdtd/engine.ts": "a499378f2234e7f1eb1fd0e641ba642b0f99d9b99582fb3d495ba0e2ef6fba31"
+    },
+    "entry": "/PhysForge/assets/index-DMXR51IC.js",
+    "provenance": {
+      "base": "2839844348a6b5e745e83c137b0e33b10409314d",
+      "equality": "39a23ecba1e3d2fb7cddb2a0eccb43f188adfb29",
+      "clearance": "76c0295c2bfa42aba27a4045d19f6cc81ebf7838",
+      "stack": "65aaba32a94f5c8269ce1d732a067d60e2d40d33",
+      "harness": "29e979964e3d4a2c7a947a980e634c9a26565c14"
+    },
+    "tests": {
+      "passed": 39,
+      "filesWithAssertions": [
+        {
+          "name": "apertureEquality.test.ts",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "name": "diagram.test.ts",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "name": "directManipulation.test.ts",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "name": "engine.test.ts",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "name": "parallel-luna-reference.test.ts",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "name": "presentation.test.ts",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "name": "singleSlitGridCaption.test.ts",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "name": "singleSlitStockMeaning.test.ts",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "name": "singleSlitWideInk.test.ts",
+          "status": "passed",
+          "assertions": 2
+        }
+      ]
+    },
+    "reportSha256": "1f051ac56e4c607e69c832aca779c3a56dc348bd77dbdbf9e193c3778ad9da44",
+    "status": "PASS",
+    "cases": [
+      {
+        "width": 1024,
+        "height": 571,
+        "host": "web",
+        "status": "ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS",
+        "restored": {
+          "d": 22,
+          "width": 20,
+          "closedRows": 2,
+          "fieldTime": 0,
+          "sourceChipVisible": true
+        },
+        "inspectorOpenClearance": {
+          "betweenCssPx": 10.700431034482762,
+          "aboveTankCssPx": 12.940193965517238,
+          "topOfActualTank": 95.84859913793102
+        },
+        "inspectorClosedClearance": {
+          "betweenCssPx": 10.700431034482762,
+          "aboveTankCssPx": 12.940193965517238,
+          "topOfActualTank": 95.84859913793102
+        },
+        "png": {
+          "file": "1024-web-equal.png",
+          "sha256": "52f24e0f2590787d3fad7fa40edda685eb76168bdfdf02befd544ce0fb65eb12",
+          "size": 191087
+        },
+        "formulaPng": {
+          "file": "1024-web-formula.png",
+          "sha256": "e08e525e91ae71b699d01ccc09a1821ad0bad1e26f75c08b5c4f06fe01f41355",
+          "size": 15217
+        }
+      },
+      {
+        "width": 1024,
+        "height": 571,
+        "host": "file",
+        "status": "ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS",
+        "restored": {
+          "d": 22,
+          "width": 20,
+          "closedRows": 2,
+          "fieldTime": 0,
+          "sourceChipVisible": true
+        },
+        "inspectorOpenClearance": {
+          "betweenCssPx": 7,
+          "aboveTankCssPx": 6,
+          "topOfActualTank": 65.66502463054186
+        },
+        "inspectorClosedClearance": {
+          "betweenCssPx": 7,
+          "aboveTankCssPx": 6,
+          "topOfActualTank": 65.66502463054186
+        },
+        "png": {
+          "file": "1024-file-equal.png",
+          "sha256": "242f1478994e6b6bbb6eb19abe3ee0568f7e04073121d34a19affd5698f3990a",
+          "size": 51015
+        },
+        "formulaPng": {
+          "file": "1024-file-formula.png",
+          "sha256": "2c095955806c90afdd7ef2b1dec819013349d51549b8ffc2f376cfc179cc1cc3",
+          "size": 11558
+        }
+      },
+      {
+        "width": 390,
+        "height": 640,
+        "host": "web",
+        "status": "ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS",
+        "restored": {
+          "d": 22,
+          "width": 20,
+          "closedRows": 2,
+          "fieldTime": 0,
+          "sourceChipVisible": true
+        },
+        "inspectorOpenClearance": {
+          "betweenCssPx": 7,
+          "aboveTankCssPx": 7.226339285714289,
+          "topOfActualTank": 199.9607142857143
+        },
+        "inspectorClosedClearance": {
+          "betweenCssPx": 7,
+          "aboveTankCssPx": 6.942426801801801,
+          "topOfActualTank": 110.0322822822823
+        },
+        "png": {
+          "file": "390-web-equal.png",
+          "sha256": "1675c64998180b8714a1570df8158acef0ac4e3e8659d87b1c6591b2ea4cc607",
+          "size": 105987
+        },
+        "formulaPng": {
+          "file": "390-web-formula.png",
+          "sha256": "da5d4f7ab3650e9d45957bb943d81f8510cfa1e7169dccacf8b2c39eb7197ea5",
+          "size": 11559
+        }
+      },
+      {
+        "width": 390,
+        "height": 640,
+        "host": "file",
+        "status": "ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS",
+        "restored": {
+          "d": 22,
+          "width": 20,
+          "closedRows": 2,
+          "fieldTime": 0,
+          "sourceChipVisible": true
+        },
+        "inspectorOpenClearance": {
+          "betweenCssPx": 7,
+          "aboveTankCssPx": 6,
+          "topOfActualTank": 65.66502463054186
+        },
+        "inspectorClosedClearance": {
+          "betweenCssPx": 7,
+          "aboveTankCssPx": 6,
+          "topOfActualTank": 65.66502463054186
+        },
+        "png": {
+          "file": "390-file-equal.png",
+          "sha256": "082b60387d08369e2b1d4b57cc8f5675ad1b719bf72a4b30e2c0033bf3763a67",
+          "size": 49463
+        },
+        "formulaPng": {
+          "file": "390-file-formula.png",
+          "sha256": "194851372e416e7fccef40629d118158e7f34192d5c5e99abe76b899c3d005a7",
+          "size": 11551
+        }
+      }
+    ],
+    "standalone": {
+      "bytes": 2196265,
+      "sha256": "6d46b53803e628a550a0f773e01bb1b0ed7f19e5ed7959934c5e0877bcac0881"
+    }
+  },
+  "oldVisualDeferral": {
+    "firstPartialRun": 48497500069,
+    "openPassButOverlapVisibleRun": 48498339312
+  },
+  "cadenceTrial": {
+    "product": "251366c634165b54bb7d772f821118411e75020f",
+    "revertedOwnTrial": "07171dd0c3cae09b09d59c77e4829caf17cff82a",
+    "run": 48496770985,
+    "artifact": 16377730932,
+    "artifactSha256": "069e7b4eabfce2fd14843f044cb52711891c0230e7a0b08e2883093b56bef0d6",
+    "verifiedPngs": 32,
+    "observed1080Web": {
+      "baseMeanHz": 41.15204627400923,
+      "candidateMeanHz": 40.602724893981765,
+      "p95ms": 33.4
+    },
+    "fileTruePresentationHz": 20,
+    "fileHarnessStatus": "FAILED_WRONG_SOURCE_COUNT_EXPECTATION_NOT_PRODUCT_FAULT",
+    "productIntake": false
+  },
+  "frameAttribution": {
+    "run": 48497784400,
+    "job": 148984253654,
+    "artifact": 16379165596,
+    "artifactSha256": "13100f5942d3e0f08b4bb3c895bf72bace1ef56721bf8a9932f867c73b8035f1",
+    "reportSha256": "2ad913a40a3c3a595619df568fc301df9cc303b3b61c0159706c4d8355f11250",
+    "cases": 8,
+    "verifiedCpuProfiles": 4,
+    "plain1080": {
+      "W02": {
+        "fps": 60.002,
+        "p95ms": 16.7,
+        "taskMs": 2195.044,
+        "scriptMs": 608.883
+      },
+      "B3": {
+        "fps": 59.0183,
+        "p95ms": 16.8,
+        "taskMs": 2917.714,
+        "scriptMs": 177.026
+      }
+    },
+    "doesNotAdvanceQualification": true
+  },
+  "otherRestrictions": "P03 shared hosting/integration; do not trigger official release, use real credentials/device, or reopen six scope holds."
+}
