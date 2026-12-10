@@ -1,0 +1,58 @@
+name: 'A01 native codec and fidelity controls from unmodified frozen physical-endpoint pixels'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-native-codec-controls.yml']
+permissions: {contents: read, actions: read}
+env: {PF_PRODUCT: ca6370551c4171672be8956e91d7a2a6b929ff28, A01: docs/final-parallel/astra-final-seal-20261210/a01}
+jobs:
+  codec:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {arm: [auto, auto-quality, vp9, vp9-quality]}
+    env: {PF_ARM: '${{ matrix.arm }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /docs/final-parallel/astra-final-seal-20261210/a01/native_codec_trial.mjs
+      - name: Verify only the browser harness, not models, registrations or mixed tests, is present
+        run: |
+          set -euxo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/$A01/native_codec_trial.mjs"
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - run: pnpm install --ignore-scripts --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ca63-e01-teacher-root-2
+          repository: riyuewuxing/PhysForge
+          run-id: 48617117765
+          github-token: ${{ github.token }}
+          path: input
+      - name: Verify source froze at its exact physical event and sample the native bytes across four encoder options
+        run: timeout 500 node "$A01/native_codec_trial.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-current-native-codec-${{ matrix.arm }}', path: evidence/, if-no-files-found: error, retention-days: 30}
