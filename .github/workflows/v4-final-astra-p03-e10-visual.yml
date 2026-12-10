@@ -1,0 +1,118 @@
+name: P03 exact accelerated E10 WebGL camera and four original references
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p03-20261209']
+    paths: ['.github/workflows/v4-final-astra-p03-e10-visual.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: '3ae9717035661c0cf8c98b252b940b951d8abac8'
+  PF_SHELL_EXPECTED_ENTRY: /PhysForge/assets/index-B71x-slC.js
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  visual:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [gold,transport,camera]
+    env:
+      WHICH: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p03-20261209
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-e10-damage-pages
+          repository: riyuewuxing/PhysForge
+          run-id: 48497209134
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Exact previously compiled product and native browser visuals
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          (cd apps/web/dist;find . -type f -print0 | sort -z | xargs -0 sha256sum)>artifacts/premerge/pages.SHA256SUMS
+          echo 'db58e633d01c858e74690be50228ad6883b9d28743179a861ea66437f2181b6a  artifacts/premerge/pages.SHA256SUMS' | sha256sum -c
+          test "$(wc -l < artifacts/premerge/pages.SHA256SUMS)" = 648
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          case "$WHICH" in
+            gold) timeout 320 node docs/final-parallel/ui-reference-chat/session-t01-gold.mjs ;;
+            transport) timeout 670 node scripts/audit-ui-e10-reference-transport.mjs ;;
+            camera) node --check scripts/audit-v4-p03-e10-damage-camera.mjs; timeout 320 node scripts/audit-v4-p03-e10-damage-camera.mjs ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-e10-damage-visual-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/ui-reference-t01-gold
+            artifacts/ui-s04-t01-e10-transport
+            artifacts/p03-e10-damage-camera
+          if-no-files-found: error
+          retention-days: 14

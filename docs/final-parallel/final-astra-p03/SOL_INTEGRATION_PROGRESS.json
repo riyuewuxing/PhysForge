@@ -1,0 +1,476 @@
+{
+  "schema": "physforge.p03.sol.working-receipt.v1",
+  "lastReleaseCandidate": "2839844348a6b5e745e83c137b0e33b10409314d",
+  "nextProduct": "3ae9717035661c0cf8c98b252b940b951d8abac8",
+  "status": "E10_ACCELERATION_SOFTWARE_MEASURED; WAITING_NEW_PRODUCT_GOLD_AND_NATIVE_CAMERA",
+  "measurement0": {
+    "run": 48496836079,
+    "ref": "52e41c2a6e5d271efacc00bcd1309816243f05a6",
+    "status": "10 tests and Web TS verified; shell heredoc syntax blocked subsequent build; no browser claim",
+    "artifact": 16378195745
+  },
+  "e10": {
+    "run": 48497209134,
+    "harness": "e00c0dac4506bd97c2ca735a86fe0b2bfe433b89",
+    "native": "ubuntu-latest Chrome, ANGLE SwiftShader Vulkan; no physical GPU, iPad, projector or desktop hardware",
+    "changed": [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "apps/web/src/stage/e10FrameDamage.ts",
+      "apps/web/src/stage/e10FrameDamage.test.ts"
+    ],
+    "manifests": {
+      "root": {
+        "entry": "/assets/index-BjxS5mYc.js",
+        "files": 648,
+        "gzip": 349328,
+        "sha256": "6f0d04d9f65926291606c54740520dc732726ed6ecf2c12634d0716209efa35d"
+      },
+      "pages": {
+        "entry": "/PhysForge/assets/index-B71x-slC.js",
+        "files": 648,
+        "gzip": 349335,
+        "sha256": "db58e633d01c858e74690be50228ad6883b9d28743179a861ea66437f2181b6a"
+      }
+    },
+    "testFiles": 2,
+    "tests": 10,
+    "webTypecheck": "PASS",
+    "artifacts": [
+      {
+        "name": "p03-e10-damage-paired-1920",
+        "id": 16379075620,
+        "digest": "sha256:05a09dc2349a4da9dd717a3e735dc0d1ed52bd5d8a593e5be148df95cc21b669",
+        "bytes": 14573155
+      },
+      {
+        "name": "p03-e10-damage-paired-1280",
+        "id": 16378930501,
+        "digest": "sha256:a515022661bfcd73357eaf3ceaa9e088b45c007d7aa54867544be85f31b03511",
+        "bytes": 7297344
+      },
+      {
+        "name": "p03-e10-damage-pages",
+        "id": 16377586541,
+        "digest": "sha256:b5d60235a6be3ede2d782f34320ddf16ae2f08dd93fcf8539e7179771c82e35a",
+        "bytes": 20852600
+      },
+      {
+        "name": "p03-e10-damage-build-proof",
+        "id": 16377491911,
+        "digest": "sha256:3a98dc346c0e0f27eb7a5d5e6be79a13114986fa4fb988c74fae8f9177fe1db7",
+        "bytes": 3135263
+      }
+    ],
+    "readback": [
+      {
+        "path": "p03-cadence-baseline-1280/report.json",
+        "sha": "b0a1abbf624ba625eff6128db51ec81912dd93fff6898d6a0985f3bb73f87954",
+        "status": "MEASURED",
+        "data": {
+          "hz": 9.302710189568561,
+          "p95": 133.39999999999964,
+          "p50": 100,
+          "samples": 181,
+          "areaFractionMedian": 1,
+          "partialRafSamples": 0,
+          "drawCallsPerRaf": 147.23888888888888,
+          "trianglesPerRaf": 102554.26666666666,
+          "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "initial": "t = 0.25 s",
+          "end": "t = 9.30 s"
+        }
+      },
+      {
+        "path": "p03-cadence-candidate-1280/report.json",
+        "sha": "e4f54ae94e4abbc13ccf345b66dec9d29a5a7a4f7517f3b04ba7eb2afefce02b",
+        "status": "MEASURED",
+        "data": {
+          "hz": 14.85602040226802,
+          "p95": 83.40000000000146,
+          "p50": 66.69999999999891,
+          "samples": 181,
+          "areaFractionMedian": 0.37563421745443604,
+          "partialRafSamples": 174,
+          "drawCallsPerRaf": 147.37222222222223,
+          "trianglesPerRaf": 102477.73333333334,
+          "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "initial": "t = 0.10 s",
+          "end": "t = 9.16 s"
+        }
+      },
+      {
+        "path": "p03-e10-pixel-parity-1280/report.json",
+        "sha": "94de51d0dd02d444ab6b95f5694f281bfe9efceb11e5a25f1be4572a287281a0",
+        "status": "BYTE_IDENTICAL",
+        "samples": [
+          [
+            0,
+            1,
+            true
+          ],
+          [
+            0.016666666666666666,
+            0.04021179808445429,
+            true
+          ],
+          [
+            0.06666666666666667,
+            0.04775102793064732,
+            true
+          ],
+          [
+            0.1999999999999999,
+            0.04472221757790345,
+            true
+          ],
+          [
+            0.3999999999999992,
+            0.046300285647040064,
+            true
+          ],
+          [
+            0.5999999999999985,
+            0.058303634701035195,
+            true
+          ]
+        ]
+      },
+      {
+        "path": "p03-cadence-baseline-1920/report.json",
+        "sha": "79659c8f10157ab0ac241a0c5e586fb5bde365f78df1fe169a496427055ef5e7",
+        "status": "MEASURED",
+        "data": {
+          "hz": 4.4703726055566735,
+          "p95": 233.40000000000146,
+          "p50": 216.70000000000073,
+          "samples": 181,
+          "areaFractionMedian": 1,
+          "partialRafSamples": 0,
+          "drawCallsPerRaf": 147.17222222222222,
+          "trianglesPerRaf": 102371.22222222222,
+          "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "initial": "t = 0.00 s",
+          "end": "t = 9.06 s"
+        }
+      },
+      {
+        "path": "p03-cadence-candidate-1920/report.json",
+        "sha": "4c23494d9711f69b1b33c37da1c3b6fc7f2aeb1a41b76a13a8b32c7dfb77693f",
+        "status": "MEASURED",
+        "data": {
+          "hz": 5.72967398155045,
+          "p95": 216.70000000000073,
+          "p50": 183.29999999999927,
+          "samples": 181,
+          "areaFractionMedian": 0.4005863676374385,
+          "partialRafSamples": 154,
+          "drawCallsPerRaf": 146.94444444444446,
+          "trianglesPerRaf": 102537.93333333333,
+          "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "initial": "t = 0.27 s",
+          "end": "t = 9.32 s"
+        }
+      },
+      {
+        "path": "p03-e10-pixel-parity-1920/report.json",
+        "sha": "526014687cfba8934bab616a8088fc82e86853f21a16a10ab2529f96e7f13841",
+        "status": "BYTE_IDENTICAL",
+        "samples": [
+          [
+            0,
+            1,
+            true
+          ],
+          [
+            0.016666666666666666,
+            0.04747111831131601,
+            true
+          ],
+          [
+            0.06666666666666667,
+            0.056795802265324505,
+            true
+          ],
+          [
+            0.1999999999999999,
+            0.05336219504259043,
+            true
+          ],
+          [
+            0.3999999999999992,
+            0.05435831218368286,
+            true
+          ],
+          [
+            0.5999999999999985,
+            0.06966540739193128,
+            true
+          ]
+        ]
+      }
+    ],
+    "deterministicScreensIdentical": 12,
+    "physicsQuality": "Actual clock advances, no removal of grid, line samples, shapes, rendering resolution, anti-aliasing, materials or render order. Full fallback for reset, geometry, resize, camera, clip problems; retained scissor area is reported and not FPS.",
+    "formal60": "NOT_REACHED; one pair per width, no physical GPU inference",
+    "exactB4": {
+      "bytes": [
+        2499900,
+        2499901
+      ],
+      "limit": 2500000,
+      "sha256": [
+        "f3901e62abbaabda4820b16fa9c1b7970cb266688c8dbceef7264cdd6ac8a057",
+        "8562be5b544875dbd2cc6672c0519f54376aa5cd265427686e5fa48ebe7d48ca"
+      ]
+    }
+  },
+  "baselineL3Supplement": {
+    "run": 48497709842,
+    "source": "85e9283e8249728e7913498a40152ed54da5d7f7",
+    "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+    "status": "SCOPED_11_ADDITIONAL_FILES_32_ASSERTIONS_AND_NATIVE_PRESENTER_2_ORIGINS",
+    "awards": "8/8 checks per origin; 4 originals per origin; separate current-baseline exact evidence; no L3 promotion, no progress-percent formula used",
+    "artifacts": [
+      {
+        "name": "p03-l3-complement-pages",
+        "id": 16378321096,
+        "digest": "sha256:29f28f5a5a0ad59fbb6fbaff186d1a0bde93f2cc6cd74056ecdd34c8cf2251ce",
+        "bytes": 531629
+      },
+      {
+        "name": "p03-l3-complement-units",
+        "id": 16378320988,
+        "digest": "sha256:0c355e68f5b528ef1ca3caf50577318213b3c61ec8fad2912f38b6be6af86e37",
+        "bytes": 5160
+      },
+      {
+        "name": "p03-l3-complement-root",
+        "id": 16376504872,
+        "digest": "sha256:4b1338a42661b02560e3c118680b83d8afb4c388fbb3530cf6d15621d94c12a6",
+        "bytes": 540983
+      }
+    ],
+    "readback": [
+      {
+        "path": "p03-benign-presenter-pages/report.json",
+        "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+        "source": "85e9283e8249728e7913498a40152ed54da5d7f7",
+        "sha": "48c7c151ed7b9fb44356162c25fc69df9de82d382c9b018a4cce77aceccda917",
+        "status": "PASS_SCOPED_REAL_DUAL_WINDOW",
+        "base": "/PhysForge/",
+        "checks": [
+          {
+            "ok": true,
+            "label": "actual base and JS entry confirmed",
+            "data": "/PhysForge/assets/index-BaValxWI.js"
+          },
+          {
+            "ok": true,
+            "label": "real isolated presenter window contains no second simulation",
+            "data": "/PhysForge/"
+          },
+          {
+            "ok": true,
+            "label": "approved actual E04 classroom notes from primary"
+          },
+          {
+            "ok": true,
+            "label": "actual playing time published by primary to second window",
+            "data": 0.2
+          },
+          {
+            "ok": true,
+            "label": "real blackout toggles on/off in primary, synchronizes disabling laser affordance"
+          },
+          {
+            "ok": true,
+            "label": "actual previous beat resets and pauses via approved authored deck"
+          },
+          {
+            "ok": true,
+            "label": "closed primary leaves stale snapshot without active presenter controls"
+          },
+          {
+            "ok": true,
+            "label": "zero page/HTTP/external errors"
+          }
+        ],
+        "shots": [
+          {
+            "file": "primary-beat-1.png",
+            "sha256": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+            "bytes": 257699
+          },
+          {
+            "file": "presenter-beat-1.png",
+            "sha256": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+            "bytes": 118798
+          },
+          {
+            "file": "primary-blackout.png",
+            "sha256": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+            "bytes": 9976
+          },
+          {
+            "file": "presenter-primary-closed.png",
+            "sha256": "ea2f450c8827fccc227c3eca48f090d187726daee039979b95a35847f05e9a42",
+            "bytes": 123337
+          }
+        ]
+      },
+      {
+        "path": "p03-l3-platform-complement/report.json",
+        "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+        "source": "85e9283e8249728e7913498a40152ed54da5d7f7",
+        "sha": "6943f0cf3bb0dab320453cc01027d9ef1e1d9f29f07ce5993eef545c77bb94ef",
+        "status": "PASS_SCOPED_ATTESTED_DISCOVERY",
+        "assertions": 32,
+        "rows": [
+          [
+            "apps/web/src/stage/RulerToolboxOverlay.test.ts",
+            4
+          ],
+          [
+            "apps/web/src/stage/atomicCamera.test.ts",
+            3
+          ],
+          [
+            "apps/web/src/stage/dynamicTubeTrail.test.ts",
+            1
+          ],
+          [
+            "apps/web/src/stage/stage.test.ts",
+            2
+          ],
+          [
+            "apps/web/src/presentation/liveFormulaEngine.test.ts",
+            5
+          ],
+          [
+            "packages/pedagogy-schema/src/index.test.ts",
+            3
+          ],
+          [
+            "packages/sim-sdk/src/index.test.ts",
+            1
+          ],
+          [
+            "packages/workspace-vault/src/intentEvidenceDocument.test.ts",
+            3
+          ],
+          [
+            "packages/workspace-vault/src/lessonExchange.test.ts",
+            3
+          ],
+          [
+            "apps/web/src/workers/sweepTask.test.ts",
+            5
+          ],
+          [
+            "apps/web/src/workers/aiAuditTask.test.ts",
+            2
+          ]
+        ]
+      },
+      {
+        "path": "p03-benign-presenter-root/report.json",
+        "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+        "source": "85e9283e8249728e7913498a40152ed54da5d7f7",
+        "sha": "77e6cf971256da4fd2f3b838fa1b6bba04c12fcd42074bb3ac6afab55d04a2e1",
+        "status": "PASS_SCOPED_REAL_DUAL_WINDOW",
+        "base": "/",
+        "checks": [
+          {
+            "ok": true,
+            "label": "actual base and JS entry confirmed",
+            "data": "/assets/index-Dsqfgc7s.js"
+          },
+          {
+            "ok": true,
+            "label": "real isolated presenter window contains no second simulation",
+            "data": "/"
+          },
+          {
+            "ok": true,
+            "label": "approved actual E04 classroom notes from primary"
+          },
+          {
+            "ok": true,
+            "label": "actual playing time published by primary to second window",
+            "data": 0.2
+          },
+          {
+            "ok": true,
+            "label": "real blackout toggles on/off in primary, synchronizes disabling laser affordance"
+          },
+          {
+            "ok": true,
+            "label": "actual previous beat resets and pauses via approved authored deck"
+          },
+          {
+            "ok": true,
+            "label": "closed primary leaves stale snapshot without active presenter controls"
+          },
+          {
+            "ok": true,
+            "label": "zero page/HTTP/external errors"
+          }
+        ],
+        "shots": [
+          {
+            "file": "primary-beat-1.png",
+            "sha256": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+            "bytes": 257699
+          },
+          {
+            "file": "presenter-beat-1.png",
+            "sha256": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+            "bytes": 118798
+          },
+          {
+            "file": "primary-blackout.png",
+            "sha256": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+            "bytes": 9976
+          },
+          {
+            "file": "presenter-primary-closed.png",
+            "sha256": "53e6653a996adbd7cc1b434e7268583d66a77bd93e85562afa6cd399273e65dd",
+            "bytes": 123582
+          }
+        ]
+      }
+    ]
+  },
+  "p02": {
+    "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+    "newFocused": 20,
+    "historicalDirect": "93/106",
+    "candidateModels": "17/22",
+    "promotion": 0,
+    "receipts": [
+      {
+        "file": "SOL_T02_DECAY_TEMPORAL_RECEIPT.json",
+        "commit": "0491699c4643d2fdb86e2b467d8e8b64ab279716",
+        "blob": "b8fe08fe3f6991b0e560bd47620e47186458ea8f"
+      },
+      {
+        "file": "SOL_BOHR_MINKOWSKI_NATIVE_RECEIPT.json",
+        "commit": "cfce1da17d10f9554afef0407bbd86f8a4213cf9",
+        "blob": "3b7e298c5fb473b5e2b9690372616eebf2bad38b"
+      },
+      {
+        "file": "SOL_CONTINUATION.md",
+        "commit": "7721b90734390ca33e1faaefc1efff2edc44b527",
+        "blob": "dea1c74188c482177350fd54b59663f27b428aac"
+      }
+    ],
+    "runtimeIntake": "No P02 runtime change delivered. Do not import driver/workflow or pretend 20 added original strict stock keys."
+  },
+  "blocked": [
+    "Original mixed S02 canonical fixture is not authorized, untouched; canonical diagnostics at prior exact product are unclosed.",
+    "Unmeasured hardware/GPU/projector/iPad/real BYOK tests remain NOT_RUN.",
+    "S03 isolated; never read, checkout, build or test.",
+    "Four reference images need true physics, no source of visual values. Prior 4 compared, none literally signed.",
+    "No main/merge/tag/deploy/formal admission authorized."
+  ]
+}
