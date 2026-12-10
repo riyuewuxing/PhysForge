@@ -8,7 +8,7 @@ describe('B2 outside circuit I–U card only in a measured free lane',()=>{
     expect(v.x).toBeGreaterThanOrEqual(640-150*.65);
   });
   it('never detaches into a real blocked, narrow or insufficient-height slot',()=>{
-    for(const [right,height] of [[620,509],[739,443],[650,409],[380,720]])expect(dividerIvAnchor(original,150,101,returnWire,height,{left:0,right})).toBe(original);
+    for(const [right,height] of [[620,509],[739,443],[650,409],[380,720]] as const)expect(dividerIvAnchor(original,150,101,returnWire,height,{left:0,right})).toBe(original);
     expect(dividerIvAnchor(original,150,101,returnWire,509,{left:600,right:739})).toBe(original);
   });
   it('keeps original fallback for full-screen, offline, open oscilloscope, manual view or tiny cards without a measured lane',()=>{
