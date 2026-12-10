@@ -1,4 +1,4 @@
-name: 'A01 final E10 camera, current physics, both distributions, 4 gold, B2 actual ink and platform receipts'
+name: 'A01 1218 individual assertions, final E10 camera, current physics, both distributions, 4 gold, B2 actual ink and platform receipts'
 on:
   push:
     branches: ['cloud/v4-astra-final-seal-a01-20261210']

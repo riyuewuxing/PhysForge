@@ -24,5 +24,5 @@ const found=v.testResults.length, pass=run.status===0&&found===tests.length&&row
 const data={source,product,scope:expect.scope+' plus 2 A01 files; record each original assertion, not a canonical unrestricted green',files:tests.length,found,exit:run.status,result:pass?'PASS_EXACT_AUTHORIZED_SELECTION':'FAILED_TREND',passes:rows.reduce((n,x)=>n+x.passing,0),rawSha256:createHash('sha256').update(raw).digest('hex'),rows};
 fs.writeFileSync(dir+'/unit-discovery.json',JSON.stringify(data,null,2)+'\n');
 console.log(JSON.stringify({result:data.result,files:data.files,found,passes:data.passes,failures:rows.filter(x=>x.passing!==x.assertions||x.assertions===0)}));
-assert.ok(pass,'authorized unit selection not all discovered/passing');assert.equal(data.passes,1217,'retain 1215 previous assertions plus two new recorder tests');
-const media=rows.find(x=>x.file==='packages/export-studio/src/mediaRecorder.test.ts');assert.equal(media?.assertions,3,'original recorder plus two new independent tests');
+assert.ok(pass,'authorized unit selection not all discovered/passing');assert.equal(data.passes,1218,'retain 1217 previous assertions plus new native-bitrate regression');
+const media=rows.find(x=>x.file==='packages/export-studio/src/mediaRecorder.test.ts');assert.equal(media?.assertions,4,'previous three recorder tests plus native bounded-bit-rate proof');
