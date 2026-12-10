@@ -18,6 +18,8 @@ export function opticalControlHandles(state:OpticsState,params:OpticsParams):Con
     const u=params.objectDistanceM??1.2,f=params.focalLengthM??.65;
     const obj=marker('object-distance','拖动物体 · u='+u.toFixed(2)+' m',p(-u,.55),'medium',
       wp=>({objectDistanceM:quantize(-wp.x,.25,2.5,.05)}),'#fbbf24');
+    // Keep the painted object arrow as the idle affordance.
+    obj.showWhenIdle=false;
     obj.hitSegment={from:p(-u,.55),to:p(-u,.10)};
     return [obj,...([-1,1] as const).map(sign=>marker(sign<0?'focal-length-left':'focal-length-right',
       '拖动焦点 · f='+f.toFixed(2)+' m',p(sign*f,0),'medium',
@@ -33,6 +35,8 @@ export function opticalControlHandles(state:OpticsState,params:OpticsParams):Con
       mode==='optical-fiber'?Math.atan2(dy,dx):Math.atan2(dy,dx)+params.prismApexDeg*Math.PI/360;
     return {incidentAngleDeg:quantize(radToDeg(a),0,85,1),animateSweep:false};
   },'#fbbf24');
+  // Keep the actual incoming ray as the idle affordance, without an extra source-tip control circle.
+  angleHandle.showWhenIdle=false;
   // Do not capture the common incidence vertex, where the direction is undefined.
   angleHandle.hitSegment={from:ray.from,to:interpolate(ray.from,hit,.84)};
   const handles=[angleHandle];
