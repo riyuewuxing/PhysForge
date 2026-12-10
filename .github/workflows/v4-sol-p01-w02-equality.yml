@@ -1,0 +1,132 @@
+name: P01 W02 true equality diagnostic in Web and disconnected export
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p01-20261209']
+    paths: ['.github/workflows/v4-sol-p01-w02-equality.yml', 'scripts/audit-v4-sol-p01-w02-equality.mjs']
+permissions: {contents: read, actions: read}
+env:
+  P01_BASE: '2839844348a6b5e745e83c137b0e33b10409314d'
+  P01_EQUAL: '39a23ecba1e3d2fb7cddb2a0eccb43f188adfb29'
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  verify:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '2839844348a6b5e745e83c137b0e33b10409314d'
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Validate true public base and erase two isolated registrations only
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p01-20261209
+          test "$(git rev-parse HEAD)" = "$P01_BASE"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Apply only the isolated equality-visual delta, not independent renderer work
+        run: |
+          set -euo pipefail
+          git -c credential.helper= fetch --no-tags --depth=2 --filter=blob:none origin "$GITHUB_SHA" "$P01_EQUAL"
+          prefix=simulations/wave-2d-ripple-fdtd
+          files=("$prefix/PHYSICS_SPEC.md" "$prefix/diagram.ts" "$prefix/plugin.ts" "$prefix/apertureEquality.test.ts")
+          git diff "$P01_EQUAL^" "$P01_EQUAL" -- "${files[@]}" > artifacts/premerge/equality.delta.patch
+          git apply --check artifacts/premerge/equality.delta.patch
+          git apply artifacts/premerge/equality.delta.patch
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts,simulations/wave-2d-ripple-fdtd/PHYSICS_SPEC.md,simulations/wave-2d-ripple-fdtd/diagram.ts,simulations/wave-2d-ripple-fdtd/plugin.ts"
+          git diff --check
+          script=scripts/audit-v4-sol-p01-w02-equality.mjs
+          git show "$GITHUB_SHA:$script" > "$script"
+          test "$(git hash-object "$script")" = "$(git rev-parse "$GITHUB_SHA:$script")"
+          sha256sum "${files[@]}" "$prefix/engine.ts" > artifacts/premerge/equality.SHA256SUMS
+          printf 'base %s\npatch %s\nharness %s\n' "$P01_BASE" "$P01_EQUAL" "$GITHUB_SHA" > artifacts/premerge/source.txt
+          node --check "$script"
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare true Chromium and qualified reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Scoped TypeScript and explicit test discovery
+        run: |
+          set -euo pipefail
+          printf '%s\n' '{"extends":"./tsconfig.json","include":["wave-2d-ripple-fdtd/*.ts"]}' > simulations/.p01-equality-check.json
+          pnpm exec tsc -p simulations/.p01-equality-check.json --noEmit
+          pnpm exec vitest run simulations/wave-2d-ripple-fdtd/ --reporter=json --outputFile=artifacts/premerge/vitest.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const x=JSON.parse(fs.readFileSync('artifacts/premerge/vitest.json','utf8'));
+          const t=x.testResults.find(x=>x.name.endsWith('/apertureEquality.test.ts'));
+          assert.equal(t?.assertionResults.length,2);
+          assert.ok(t.assertionResults.every(x=>x.status==='passed'));
+          console.log('Verified '+x.numPassedTests+' assertions across '+x.numPassedTestSuites+' files');
+          JS
+      - name: Build Web and actual file export, then exercise only the touching diagnostic
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/p01-wave-equality
+          pnpm --filter @physforge/web build
+          entry=$(grep -oE '/PhysForge/assets/index-[A-Za-z0-9_-]+\.js' apps/web/dist/index.html | head -n 1)
+          test "$(gzip -cn "apps/web/dist/${entry#/PhysForge/}" | wc -c)" -lt 350000
+          echo "$entry" > artifacts/premerge/served-entry.txt
+          node apps/singlefile-exporter/export.mjs --model wave-2d-ripple-fdtd --preset fdtd-overlap-invalid --out artifacts/p01-wave-equality/fdtd-overlap-invalid.html
+          P01_ENTRY="$entry" timeout 240 node scripts/audit-v4-sol-p01-w02-equality.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-w02-touching-equality
+          path: |
+            artifacts/premerge
+            artifacts/p01-wave-equality
+          retention-days: 14
+          if-no-files-found: error
