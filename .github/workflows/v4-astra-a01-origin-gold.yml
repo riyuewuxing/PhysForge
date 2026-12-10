@@ -1,0 +1,144 @@
+name: A01 exact ledger reconciliation and physical-state flagship capture
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-origin-gold.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 8361aed95767a994fab2b07c71b775249c97bbe8
+jobs:
+  origin:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+            /docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv
+      - name: Check exact branch and disconnected file selection
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations && test ! -e apps
+          mkdir -p evidence
+          python3 "$A01/check_ledger.py" >evidence/ledger-structure.json
+      - name: Retrieve source run and artifact identities (metadata only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$A01/origin_audit.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-stock-origin-identities
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  gold:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 10
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-hybrid-pages-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48539119457
+          github-token: ${{ github.token }}
+          path: display/PhysForge
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-hybrid-provenance
+          repository: riyuewuxing/PhysForge
+          run-id: 48539119457
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Bind deployed bytes, font, exact reference parameters and browser input
+        run: |
+          set -euo pipefail
+          (cd display/PhysForge; find . -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/pages.SHA256SUMS
+          cmp evidence/pages.SHA256SUMS "$(find proof -name pages.SHA256SUMS -print -quit)"
+          test "$(wc -l <evidence/pages.SHA256SUMS)" = 648
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          meta="$(find proof -name pages.json -print -quit)"
+          export PF_ENTRY="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).entry' "$meta")"
+          test -n "$PF_ENTRY" && test "$PF_ENTRY" != undefined
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory display > evidence/local-http.log 2>&1 &
+          srv=$!
+          trap 'kill "$srv" 2>/dev/null || true' EXIT
+          for i in {1..25}; do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null; then break; fi; sleep .2; done
+          node "$A01/matched_gold.mjs"
+      - name: Publish native reference and exact screenshot side by side with no retouching
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from PIL import Image
+          import pathlib, json, os, shutil
+          out=pathlib.Path('evidence/gold')
+          if (out/'result.json').is_file():
+           for row in json.loads((out/'result.json').read_text())['rows']:
+            if not row.get('drawings'):continue
+            ref=pathlib.Path('docs/ui-benchmark')/row['reference']
+            shutil.copyfile(ref,out/(row['id']+'-reference.png'))
+            for d in row['drawings']:
+             a=Image.open(ref).convert('RGB'); b=Image.open(out/d['file']).convert('RGB')
+             assert a.size==b.size==(1024,571)
+             duo=Image.new('RGB',(2048,571));duo.paste(a,(0,0));duo.paste(b,(1024,0));duo.save(out/(row['id']+'-pair-'+d['tag']+'.png'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-reference-state-gold
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
