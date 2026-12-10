@@ -1,0 +1,176 @@
+name: P01 W02 same-moment raster equality and paired honest cadence
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p01-20261209']
+    paths:
+      - '.github/workflows/v4-sol-p01-w02-raster.yml'
+      - 'scripts/audit-v4-sol-p01-w02-cadence.mjs'
+      - 'scripts/audit-v4-sol-p01-w02-pair.mjs'
+permissions: {contents: read, actions: read}
+env:
+  P01_BASE: '2839844348a6b5e745e83c137b0e33b10409314d'
+  P01_BASELINE_BLOB: '011d912b31c36c3e291675483c094631fe87aa08'
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  matched:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '2839844348a6b5e745e83c137b0e33b10409314d'
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public base and erase only isolated module registrations before installing or building
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p01-20261209
+          test "$(git rev-parse HEAD)" = "$P01_BASE"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-terminal-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48333077791
+          github-token: ${{ github.token }}
+          path: artifacts/p01-wave-dist/baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare real browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Bind frozen baseline and export it before applying local delta
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:simulations/wave-2d-ripple-fdtd/diagram.ts)" = "$P01_BASELINE_BLOB"
+          mkdir -p artifacts/p01-wave-cadence
+          (cd artifacts/p01-wave-dist/baseline; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/baseline.SHA256SUMS
+          test "$(wc -l < artifacts/premerge/baseline.SHA256SUMS)" = 648
+          echo '2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b  artifacts/premerge/baseline.SHA256SUMS' | sha256sum -c
+          node apps/singlefile-exporter/export.mjs --model wave-2d-ripple-fdtd --preset fdtd-single-slit-diffraction --out artifacts/p01-wave-cadence/baseline.html
+      - name: Overlay only W02 product and test blobs onto the exact joint candidate
+        run: |
+          set -euo pipefail
+          git -c credential.helper= fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          for f in simulations/wave-2d-ripple-fdtd/diagram.ts simulations/wave-2d-ripple-fdtd/packedRaster.test.ts scripts/audit-v4-sol-p01-w02-cadence.mjs scripts/audit-v4-sol-p01-w02-pair.mjs; do
+            git show "$GITHUB_SHA:$f" > "$f"
+            test "$(git hash-object "$f")" = "$(git rev-parse "$GITHUB_SHA:$f")"
+          done
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts,simulations/wave-2d-ripple-fdtd/diagram.ts"
+          git diff --check
+          {
+            echo "P01_CANDIDATE_BLOB=$(git hash-object simulations/wave-2d-ripple-fdtd/diagram.ts)"
+            echo "P01_ENGINE_BLOB=$(git rev-parse HEAD:simulations/wave-2d-ripple-fdtd/engine.ts)"
+          } >> "$GITHUB_ENV"
+          {
+            printf 'base %s\noverlay %s\n' "$P01_BASE" "$GITHUB_SHA"
+            git hash-object simulations/wave-2d-ripple-fdtd/{diagram.ts,engine.ts,packedRaster.test.ts}
+          } > artifacts/premerge/source.txt
+      - name: Verify focused TypeScript, actual Vitest discovery and unmodified solver/controls predictions
+        run: |
+          set -euo pipefail
+          printf '%s\n' '{"extends":"./tsconfig.json","include":["wave-2d-ripple-fdtd/*.ts"]}' > simulations/.p01-wave-static.json
+          pnpm exec tsc -p simulations/.p01-wave-static.json --noEmit
+          pnpm exec vitest run simulations/wave-2d-ripple-fdtd/ --reporter=json --outputFile=artifacts/premerge/vitest.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const j=JSON.parse(fs.readFileSync('artifacts/premerge/vitest.json','utf8'));
+          for(const f of ['packedRaster','directManipulation','diagram','engine']){
+            const x=j.testResults.find(y=>y.name.endsWith('/'+f+'.test.ts'));
+            assert.ok(x?.assertionResults.length>0,f+' must execute assertions');
+            assert.equal(x.status,'passed');
+            assert.ok(x.assertionResults.every(y=>y.status==='passed'));
+          }
+          console.log(j.numPassedTests+' assertions passed in '+j.numPassedTestSuites+' files');
+          JS
+      - name: Build only one new Web application plus W02 disconnected HTML
+        run: |
+          set -euo pipefail
+          pnpm --filter @physforge/web build
+          node apps/singlefile-exporter/export.mjs --model wave-2d-ripple-fdtd --preset fdtd-single-slit-diffraction --out artifacts/p01-wave-cadence/candidate.html
+          mv apps/web/dist artifacts/p01-wave-dist/candidate
+          (cd artifacts/p01-wave-dist/candidate; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/candidate.SHA256SUMS
+          sha256sum artifacts/p01-wave-cadence/*.html > artifacts/premerge/standalone.SHA256SUMS
+          node --check scripts/audit-v4-sol-p01-w02-cadence.mjs
+          node --check scripts/audit-v4-sol-p01-w02-pair.mjs
+      - name: Real Web and network-disabled file testing, ABBA within each width
+        run: |
+          set -euo pipefail
+          failed=0
+          for width in 1280 1920; do
+            for tag in a1 b1 b2 a2; do
+              if [ "$tag" = a1 ] || [ "$tag" = a2 ]; then phase=baseline; else phase=candidate; fi
+              test ! -e apps/web/dist
+              ln -s "$PWD/artifacts/p01-wave-dist/$phase" apps/web/dist
+              entry=$(grep -oE '/PhysForge/assets/index-[A-Za-z0-9_-]+\.js' apps/web/dist/index.html | head -n 1)
+              test -n "$entry"
+              if [ "$phase" = 'baseline' ]; then test "$entry" = '/PhysForge/assets/index-BaValxWI.js'; fi
+              entry_file="apps/web/dist/${entry#/PhysForge/}"
+              test "$(gzip -cn "$entry_file" | wc -c)" -lt 350000
+              P01_WIDTH="$width" P01_RUN_TAG="$tag" P01_PHASE="$phase" P01_EXPECTED_ENTRY="$entry" timeout 90 node scripts/audit-v4-sol-p01-w02-cadence.mjs || failed=1
+              unlink apps/web/dist
+            done
+          done
+          node scripts/audit-v4-sol-p01-w02-pair.mjs
+          test "$failed" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-w02-raster-public-pair
+          path: |
+            artifacts/premerge
+            artifacts/p01-wave-cadence
+          retention-days: 14
+          if-no-files-found: error
