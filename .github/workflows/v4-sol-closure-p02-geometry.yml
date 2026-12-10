@@ -1,0 +1,187 @@
+name: P02 owned model geometry and independent live stock checks
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p02-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p02-geometry.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  model-geometry:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [C01, C02, B5, M04]
+    env:
+      PF_TARGET: ${{ matrix.target }}
+      PF_PRODUCT_SHA: '16a3bbb1e474e58b43083af2e784880eebf88597'
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Assert scope and retain only the allowlisted probe script
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p02-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          p=docs/final-parallel/sol-closure-20261210/p02/geometry-terminal.mjs
+          cp "$p" "$RUNNER_TEMP/p02-closure-driver.mjs"
+          git -c advice.detachedHead=false switch --detach "$PF_PRODUCT_SHA"
+          test "$(git rev-parse HEAD)" = "$PF_PRODUCT_SHA"
+          mkdir -p "$(dirname "$p")"
+          cp "$RUNNER_TEMP/p02-closure-driver.mjs" "$p"
+          test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
+      - name: Fail closed before installation, tests or any build
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          # actions/checkout non-cone may retain an empty leading line; Git reads
+          # effective patterns, not cosmetic file whitespace. Explicitly reapply the
+          # exact same exclusion before any dependency install or product command.
+          mkdir -p artifacts/p02-closure-geometry
+          printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git sparse-checkout list > artifacts/p02-closure-geometry/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-closure-geometry/sparse-list.txt
+          test "$(git config --bool --get core.sparseCheckout)" = true
+          test "$(git config --bool --get core.sparseCheckoutCone)" = false
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/p02-closure-geometry
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-closure-geometry/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-closure-geometry/product.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install verified CJK font and Chromium
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Reuse read-only exact final Pages build
+        uses: actions/download-artifact@v4
+        with:
+          name: p03-final-joint-pages-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48499142300
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Verify build provenance and exercise only fixed authorized classroom variants
+        run: |
+          set -euo pipefail
+          t=artifacts/p02-closure-geometry
+          (cd apps/web/dist;find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$t/dist.sha256"
+          test "$(wc -l < "$t/dist.sha256")" -eq 648
+          echo "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6  $t/dist.sha256" | sha256sum -c
+          node --check docs/final-parallel/sol-closure-20261210/p02/geometry-terminal.mjs
+          node docs/final-parallel/sol-closure-20261210/p02/geometry-terminal.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p02-closure-geometry-${{ matrix.target }}
+          path: artifacts/p02-closure-geometry/
+          if-no-files-found: error
+          retention-days: 30
+  prior-original-readback:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [M10, S04, N02A, N02B, N03, C03]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p02-closure-passive-${{ matrix.target }}
+          repository: riyuewuxing/PhysForge
+          run-id: 48530334708
+          github-token: ${{ github.token }}
+          path: visuals/
+      - name: Independently read all published P02 original checksums
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -c 'from PIL import Image,ImageDraw' || { sudo apt-get -q update && sudo apt-get -q install -y python3-pil; }
+          /usr/bin/python3 - <<'PY'
+          import os,json,hashlib,base64
+          from PIL import Image,ImageOps,ImageDraw
+          from pathlib import Path
+          d=Path('visuals')
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          r=json.loads((d/'report.json').read_text())
+          assert r['product']=='16a3bbb1e474e58b43083af2e784880eebf88597'
+          assert r['driver']=='993258c96600e721529362b65a9550539e0c0c93'
+          assert r['dist']=='613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6'
+          assert len(r['rows'])==8 and all(x['status'].startswith('PASS') for x in r['rows'])
+          html=d/r['html']['file']
+          assert html.stat().st_size==r['html']['bytes'] and sha(html)==r['html']['sha256']
+          images=[p for x in r['rows'] for p in x['images']]
+          assert len(images)==10 and len({x['file'] for x in images})==10
+          grid=Image.new('RGB',(1050,320*5),'#e5e7eb')
+          draw=ImageDraw.Draw(grid)
+          for i,item in enumerate(images):
+            f=d/item['file']
+            assert f.stat().st_size==item['bytes'] and sha(f)==item['sha256']
+            with Image.open(f) as im:
+              im.load()
+              im=ImageOps.contain(im.convert('RGB'),(515,290))
+              x=(i%2)*525
+              y=(i//2)*320
+              grid.paste(im,(x+(525-im.width)//2,y))
+              draw.text((x+8,y+295),item['file'],fill='#18203b')
+          r['independentlyVerified']={'report':sha(d/'report.json'),'images':len(images),'html':sha(html),'dist':sha(d/'dist.sha256')}
+          Path('readback').mkdir()
+          (Path('readback')/'verified.json').write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          contact=Path('readback')/'contact.jpg'
+          grid.save(contact,format='JPEG',quality=55,optimize=True)
+          print('P02_READBACK '+json.dumps({'fixture':r['fixture']['id'],'result':r['independentlyVerified'],'rows':[(x['host'],x['width'],x['height'],x['theme'],len(x['images'])) for x in r['rows']],'orig':[(x['file'],x['sha256']) for x in images]},separators=(',',':')))
+          b=base64.b64encode(contact.read_bytes()).decode()
+          for i in range(0,len(b),3000): print('P02_CONTACT '+str(i)+' '+b[i:i+3000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p02-closure-readback-${{ matrix.target }}
+          path: readback/
+          if-no-files-found: error
+          retention-days: 30
