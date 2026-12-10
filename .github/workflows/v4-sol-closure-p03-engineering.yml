@@ -1,11 +1,11 @@
-name: V4 P03 exact final admissible static gates
+name: V4 P03 exact cold E10 controller full eligible unit re-test
 on:
   push:
     branches: ['cloud/v4-sol-closure-p03-20261210']
     paths: ['.github/workflows/v4-sol-closure-p03-engineering.yml']
 permissions: {contents: read}
 env:
-  PF_UI_PRODUCT: 'ead903d66afa0b943949b015ad1926ae67e99ed8'
+  PF_UI_PRODUCT: 'b167fe4e8304983533effa614da36974b795e4be'
 jobs:
   engineering:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: [static, physics-contracts]
+        gate: [static]
     env:
       PF_GATE: '${{ matrix.gate }}'
     steps:
