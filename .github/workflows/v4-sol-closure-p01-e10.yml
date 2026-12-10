@@ -1,0 +1,153 @@
+name: P01 exact E10 circular-node parity, native control grid, and two-origin teaching audit
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p01-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p01-e10.yml']
+permissions: {contents: read, actions: read}
+env:
+  P01_PRODUCT: '7b313187bc8e9a9716d8d03150c1a08f98f0b04a'
+  P01_BASE: '16a3bbb1e474e58b43083af2e784880eebf88597'
+jobs:
+  exact-e10:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 12
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-final-joint-root-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48499142300
+          github-token: ${{ github.token }}
+          path: artifacts/old-dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-final-joint-provenance
+          repository: riyuewuxing/PhysForge
+          run-id: 48499142300
+          github-token: ${{ github.token }}
+          path: artifacts/frozen-proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Confirm fixture, tests, distributed baseline and exact candidate bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=simulations/em-3d-magnetic-fields
+          o=artifacts/p01-e10
+          mkdir -p "$o"
+          for path in apps packages simulations content pnpm-lock.yaml; do
+            test "$(git rev-parse "HEAD:$path")" = "$(git rev-parse "$P01_PRODUCT:$path")"
+          done
+          test "$(git rev-parse HEAD:$p/plugin.ts)" = 'fba22de3cff6c43e309a10522678695b4c6ef192'
+          test "$(git rev-parse HEAD:$p/engine.ts)" = '5f8b8283a0d612510e829bdba9739e9e6220df4c'
+          git diff --name-only "$P01_BASE" "$P01_PRODUCT" -- apps packages simulations | tee "$o/runtime-diff.txt"
+          test "$(sort < "$o/runtime-diff.txt" | grep -v "^$p/" | wc -l)" = 0
+          ref_manifest="$(find artifacts/frozen-proof -name root.SHA256SUMS -print -quit)"
+          test -s "$ref_manifest"
+          cp "$ref_manifest" "$o/root-prior.SHA256SUMS"
+          (cd artifacts/old-dist && sha256sum -c "../../$o/root-prior.SHA256SUMS") > "$o/root-prior.checks"
+          test "$(wc -l < "$o/root-prior.SHA256SUMS")" = 648
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          pnpm --filter @physforge/web typecheck | tee "$o/web-types.log"
+          pnpm --filter @physforge/singlefile-exporter typecheck | tee "$o/file-types.log"
+          pnpm exec vitest run "$p/engine.test.ts" "$p/plugin.test.ts" "$p/direct3dTargets.test.ts" "$p/native-worksheet.test.ts" "$p/native-initial-grid.test.ts" "$p/exact-quadrature.test.ts" --reporter=json --outputFile="$o/vitest.json" --reporter=default | tee "$o/vitest.log"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/p01-e10/vitest.json','utf8'));
+          const names=['engine','plugin','direct3dTargets','native-worksheet','native-initial-grid','exact-quadrature'];
+          assert.equal(r.testResults.length,names.length);
+          const counts=names.map(key=>{
+            const t=r.testResults.find(x=>x.name.endsWith('/em-3d-magnetic-fields/'+key+'.test.ts'));
+            assert.ok(t&&t.assertionResults.length>0&&t.assertionResults.every(x=>x.status==='passed'),key);
+            return [key,t.assertionResults.length];
+          });
+          console.log('P01_E10_UNIT_COUNTS '+JSON.stringify(counts));
+          fs.writeFileSync('artifacts/p01-e10/unit-counts.json',JSON.stringify(counts));
+          JS
+          VITE_BASE_PATH=/ pnpm --filter @physforge/web build | tee "$o/web-build.log"
+          (cd apps/web/dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$o/current-dist.SHA256SUMS"
+          node apps/singlefile-exporter/export.mjs --model em-3d-magnetic-fields --preset finite-solenoid-3d --out "$o/new.html"
+          # Reconstruct only the previous model-local inputs in-place for a
+          # paired baseline export. Every other runtime blob is unchanged.
+          git show "$P01_BASE:$p/plugin.ts" > "$p/plugin.ts"
+          git show "$P01_BASE:$p/engine.ts" > "$p/engine.ts"
+          node apps/singlefile-exporter/export.mjs --model em-3d-magnetic-fields --preset finite-solenoid-3d --out "$o/old.html"
+          git show "HEAD:$p/plugin.ts" > "$p/plugin.ts"
+          git show "HEAD:$p/engine.ts" > "$p/engine.ts"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          test "$(wc -c < "$o/new.html")" -lt 2500000
+          test "$(wc -c < "$o/old.html")" -lt 2500000
+          sha256sum "$o/new.html" "$o/old.html" | tee "$o/standalones.SHA256SUMS"
+      - name: Exercise real controls, physics state, and paired rendered cadence
+        run: node docs/final-parallel/sol-closure-20261210/p01/e10-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-e10-exact-audit
+          path: |
+            artifacts/premerge
+            artifacts/p01-e10
+          if-no-files-found: error
+          retention-days: 21
