@@ -467,7 +467,7 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
     // The short standalone classroom has no shell title inside its canvas.
     // A 94px start line drops the caption onto the fixed Roche sketch.
     const shortBinaryCaption = params.mode === 'binary-lagrange' &&
-      viewport.width <= 430 && viewport.height < 360 && !viewport.presentationReadoutArea;
+      viewport.height <= 460 && !viewport.presentationReadoutArea;
     const legendY=shortBinaryCaption ? fontPx+4 : Math.max(94,(viewport.presentationReadoutArea?.top??0)+fontPx);
     const markerRadius = (pixels: number) => Math.max(pixels*mark,Math.min(pixels*mark*1.5,m.len(pixels / (Math.min(viewport.width, viewport.height) * 0.24 * baseViewScale))));
     const labels:CanvasLabel[]=[],obstacles:LabelObstacle[]=[];
