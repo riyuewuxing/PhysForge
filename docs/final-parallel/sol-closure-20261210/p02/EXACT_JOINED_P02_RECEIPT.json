@@ -1,0 +1,1488 @@
+{
+  "browser": {
+    "manifest": {
+      "product": "8cd70e1d4efbdf82c617c7db8171bbf5104166e1",
+      "driver": "1dd7521d86c630428a250cb8ead918dff47c27cb",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-NaO8QGzH.js",
+      "gzip": 349562,
+      "count": 648,
+      "manifestSha256": "53553f8009fd79b1d77ddf0c9344da891f40c1cb98f2b1aa0a97025df716d8f8"
+    },
+    "captionRows": [
+      {
+        "host": "web",
+        "w": 390,
+        "h": 640,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 342,
+          "height": 552,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                276.27093505859375,
+                97
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 47.838803734209705
+        }
+      },
+      {
+        "host": "file",
+        "w": 390,
+        "h": 640,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 370,
+          "height": 220,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                5,
+                276.27093505859375,
+                21
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 25.030769230769238
+        }
+      },
+      {
+        "host": "web",
+        "w": 1024,
+        "h": 768,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 972,
+          "height": 706,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                276.27093505859375,
+                97
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 56.78325912168833
+        },
+        "fullscreen": {
+          "width": 1024,
+          "height": 768,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                81,
+                276.27093505859375,
+                97
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 91.25965759821136
+        }
+      },
+      {
+        "host": "file",
+        "w": 1024,
+        "h": 768,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 684,
+          "height": 399,
+          "labels": [
+            {
+              "s": "共转系 · 实线为各历史点按自身时刻转换",
+              "box": [
+                18,
+                5,
+                276.27093505859375,
+                21
+              ],
+              "font": "14px sans-serif"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 750,
+          "clearance": 62.483076923076936
+        }
+      },
+      {
+        "host": "web",
+        "w": 390,
+        "h": 640,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 342,
+          "height": 552,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                96.25707791758863,
+                116.80973451327442,
+                122.25317166758863,
+                127.8097345132744
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                99.80143737792969,
+                32.147123893805585,
+                242.19854736328125,
+                46.147123893805585
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                135.06371854258865,
+                110.50166403286988,
+                242.70835660411208,
+                124.5016640328699
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                40.45703125,
+                10.390625,
+                302.10595703125,
+                25.390625
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 6.756498893805585,
+          "shapes": {
+            "grid": [
+              102.26659292035414,
+              56.756637168141836,
+              239.30136852085948,
+              101.49226611883704
+            ],
+            "axes": [
+              108.66039823008863,
+              134.76106194690271,
+              233.33960176991138,
+              249.84955752212366
+            ]
+          }
+        },
+        "temporal": {
+          "t": 2.04583333333333,
+          "sample": 770,
+          "theory": 787.3926978992185,
+          "caption": {
+            "width": 342,
+            "height": 552,
+            "labels": [
+              {
+                "s": "N/N₀",
+                "box": [
+                  96.25707791758863,
+                  116.80973451327442,
+                  122.25317166758863,
+                  127.8097345132744
+                ],
+                "font": "12px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "绿：未衰变 · 灰：已衰变",
+                "box": [
+                  99.80143737792969,
+                  32.147123893805585,
+                  242.19854736328125,
+                  46.147123893805585
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "样本 / 理论（虚线）",
+                "box": [
+                  135.06371854258865,
+                  110.50166403286988,
+                  242.70835660411208,
+                  124.5016640328699
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "N(t) = 770/1600 · t/T₁/₂ = 1.02",
+                "box": [
+                  45.675537109375,
+                  10.390625,
+                  296.887451171875,
+                  25.390625
+                ],
+                "font": "bold 15px ui-sans-serif, system-ui"
+              }
+            ],
+            "overlap": false,
+            "nonzero": 1600,
+            "clearance": 6.756498893805585,
+            "shapes": {
+              "grid": [
+                102.26659292035414,
+                56.756637168141836,
+                239.30136852085948,
+                101.49226611883704
+              ],
+              "axes": [
+                108.66039823008863,
+                134.76106194690271,
+                233.33960176991138,
+                249.84955752212366
+              ]
+            }
+          }
+        }
+      },
+      {
+        "host": "file",
+        "w": 390,
+        "h": 640,
+        "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+        "caption": {
+          "width": 370,
+          "height": 220,
+          "labels": [
+            {
+              "s": "N/N₀",
+              "box": [
+                172.03216355846774,
+                61.25806451612903,
+                198.02825730846774,
+                72.25806451612902
+              ],
+              "font": "12px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "绿：未衰变 · 灰：已衰变",
+              "box": [
+                21.301437377929688,
+                36.375,
+                163.69854736328125,
+                50.375
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "样本 / 理论（虚线）",
+              "box": [
+                219.17767333984375,
+                37.375,
+                326.8223114013672,
+                51.375
+              ],
+              "font": "13px ui-sans-serif, system-ui"
+            },
+            {
+              "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+              "box": [
+                54.45703125,
+                10.390625,
+                316.10595703125,
+                25.390625
+              ],
+              "font": "bold 15px ui-sans-serif, system-ui"
+            }
+          ],
+          "overlap": false,
+          "nonzero": 1600,
+          "clearance": 10.984375,
+          "shapes": {
+            "grid": [
+              74.35483870967741,
+              78.16129032258064,
+              164.1806451612903,
+              167.98709677419356
+            ],
+            "axes": [
+              184.43548387096774,
+              78.16129032258064,
+              294.5161290322581,
+              179.77419354838707
+            ]
+          }
+        },
+        "temporal": {
+          "t": 2.0624999999999973,
+          "sample": 766,
+          "theory": 782.8576496701609,
+          "caption": {
+            "width": 370,
+            "height": 220,
+            "labels": [
+              {
+                "s": "N/N₀",
+                "box": [
+                  172.03216355846774,
+                  61.25806451612903,
+                  198.02825730846774,
+                  72.25806451612902
+                ],
+                "font": "12px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "绿：未衰变 · 灰：已衰变",
+                "box": [
+                  21.301437377929688,
+                  36.375,
+                  163.69854736328125,
+                  50.375
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "样本 / 理论（虚线）",
+                "box": [
+                  219.17767333984375,
+                  37.375,
+                  326.8223114013672,
+                  51.375
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "N(t) = 766/1600 · t/T₁/₂ = 1.03",
+                "box": [
+                  59.675537109375,
+                  10.390625,
+                  310.887451171875,
+                  25.390625
+                ],
+                "font": "bold 15px ui-sans-serif, system-ui"
+              }
+            ],
+            "overlap": false,
+            "nonzero": 1600,
+            "clearance": 10.984375,
+            "shapes": {
+              "grid": [
+                74.35483870967741,
+                78.16129032258064,
+                164.1806451612903,
+                167.98709677419356
+              ],
+              "axes": [
+                184.43548387096774,
+                78.16129032258064,
+                294.5161290322581,
+                179.77419354838707
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "staticPackage": {
+      "schema": "physforge.p02.sol.static-native.v1",
+      "product": "8cd70e1d4efbdf82c617c7db8171bbf5104166e1",
+      "probe": "7f53b136961f287e0524f675fe0cc58648b88715",
+      "run": "48536830550",
+      "entry": "/PhysForge/assets/index-NaO8QGzH.js",
+      "distManifest": "53553f8009fd79b1d77ddf0c9344da891f40c1cb98f2b1aa0a97025df716d8f8",
+      "scope": "Independent integrated compact actual Apply/Edit round-trips; only the existing Bohr probe and static Minkowski event.",
+      "rows": [
+        {
+          "id": "N02",
+          "stock": "bohr-photon-vs-electron-excitation",
+          "host": "web",
+          "viewport": {
+            "width": 390,
+            "height": 640
+          },
+          "status": "PASS",
+          "images": [
+            {
+              "file": "N02-web-initial.png",
+              "bytes": 118805,
+              "sha256": "eaeb84dc254143d960cf0ece8d7c564702198af9d383bde6c712bd898f4d5108"
+            },
+            {
+              "file": "N02-web-editor.png",
+              "bytes": 117214,
+              "sha256": "9d7ddad6f09b3733e5c86499d3d7117df96ee1ea1e5c916201915287545ae43d"
+            },
+            {
+              "file": "N02-web-edited.png",
+              "bytes": 118368,
+              "sha256": "fdd88b71fd17e062f3bf83cc539c750d559b091b1660990ad37bbc4ee478f257"
+            },
+            {
+              "file": "N02-web-restored.png",
+              "bytes": 118809,
+              "sha256": "d0e212eb8072b70d15ffc8e53d11e2b1584af043e60cfa986797a0f3e7658c35"
+            }
+          ],
+          "editors": [
+            {
+              "phase": "edited",
+              "layout": {
+                "field": {
+                  "rect": [
+                    177,
+                    368.421875,
+                    157.984375,
+                    22
+                  ],
+                  "hit": true,
+                  "viewport": true
+                },
+                "apply": {
+                  "rect": [
+                    338.984375,
+                    368.421875,
+                    38.015625,
+                    22
+                  ],
+                  "hit": true,
+                  "viewport": true
+                }
+              }
+            },
+            {
+              "phase": "restored",
+              "layout": {
+                "field": {
+                  "rect": [
+                    177,
+                    368.421875,
+                    157.984375,
+                    22
+                  ],
+                  "hit": true,
+                  "viewport": true
+                },
+                "apply": {
+                  "rect": [
+                    338.984375,
+                    368.421875,
+                    38.015625,
+                    22
+                  ],
+                  "hit": true,
+                  "viewport": true
+                }
+              }
+            }
+          ],
+          "errors": [],
+          "external": [],
+          "presetPrecondition": {
+            "exact": "bohr-photon-vs-electron-excitation",
+            "compactPanelDefaultMounted": false,
+            "restoredOriginalPanelState": true
+          },
+          "initial": {
+            "kind": "electron",
+            "eV": 12.5,
+            "n": 3,
+            "accepted": 1,
+            "visibleEmissionCount": 3,
+            "HAlphaNm": 656.3869328816485,
+            "absorbed": 12.088888888888889,
+            "electronResidual": 0.4111111111111114
+          },
+          "edited": {
+            "kind": "photon",
+            "eV": 12.5,
+            "n": 1,
+            "accepted": 0,
+            "visibleEmissionCount": 3,
+            "HAlphaNm": 656.3869328816485,
+            "photonTransmitted": 12.5
+          },
+          "restored": {
+            "kind": "electron",
+            "eV": 12.5,
+            "n": 3,
+            "accepted": 1,
+            "visibleEmissionCount": 3,
+            "HAlphaNm": 656.3869328816485,
+            "absorbed": 12.088888888888889,
+            "electronResidual": 0.4111111111111114
+          },
+          "native": [
+            {
+              "type": "click",
+              "id": "direct-scalar-n02-bohr-probe-kind",
+              "k": null
+            },
+            {
+              "type": "keydown",
+              "id": "direct-scalar-value-probeKind",
+              "k": "Home"
+            },
+            {
+              "type": "input",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "change",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "submit",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-n02-bohr-probe-kind",
+              "k": null
+            },
+            {
+              "type": "keydown",
+              "id": "direct-scalar-value-probeKind",
+              "k": "End"
+            },
+            {
+              "type": "input",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "change",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "submit",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            }
+          ]
+        },
+        {
+          "id": "N02",
+          "stock": "bohr-photon-vs-electron-excitation",
+          "host": "file",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "status": "PASS",
+          "images": [
+            {
+              "file": "N02-file-initial.png",
+              "bytes": 73060,
+              "sha256": "b4f73e0f0b3f667ad5af106d32fcd317fe4c49d61af1f181ce5b4c35fc54dd4d"
+            },
+            {
+              "file": "N02-file-editor.png",
+              "bytes": 76280,
+              "sha256": "08361e25e5902bf6977e6a5957236da0e806d199d41664c0f295bcb041eff6aa"
+            },
+            {
+              "file": "N02-file-edited.png",
+              "bytes": 72915,
+              "sha256": "b79bc89f3d800c868b81344e99cdc5033065c02b9f8eda49dcd9bcd9e6d1d323"
+            },
+            {
+              "file": "N02-file-restored.png",
+              "bytes": 73060,
+              "sha256": "b4f73e0f0b3f667ad5af106d32fcd317fe4c49d61af1f181ce5b4c35fc54dd4d"
+            }
+          ],
+          "editors": [
+            {
+              "phase": "edited",
+              "layout": {
+                "field": {
+                  "rect": [
+                    220,
+                    270,
+                    104.984375,
+                    22
+                  ],
+                  "hit": true,
+                  "viewport": true
+                },
+                "apply": {
+                  "rect": [
+                    328.984375,
+                    270,
+                    38.015625,
+                    22
+                  ],
+                  "hit": true,
+                  "viewport": true
+                }
+              }
+            },
+            {
+              "phase": "restored",
+              "layout": {
+                "field": {
+                  "rect": [
+                    220,
+                    270,
+                    104.984375,
+                    22
+                  ],
+                  "hit": true,
+                  "viewport": true
+                },
+                "apply": {
+                  "rect": [
+                    328.984375,
+                    270,
+                    38.015625,
+                    22
+                  ],
+                  "hit": true,
+                  "viewport": true
+                }
+              }
+            }
+          ],
+          "errors": [],
+          "external": [],
+          "html": {
+            "bytes": 2190886,
+            "sha256": "1d61ef44c9273248d1d6570a0db5abfb7bb52dcf1048f19d115cf41432b80fbf"
+          },
+          "initial": {
+            "kind": "electron",
+            "eV": 12.5,
+            "n": 3,
+            "accepted": 1,
+            "visibleEmissionCount": 3,
+            "HAlphaNm": 656.3869328816485,
+            "absorbed": 12.088888888888889,
+            "electronResidual": 0.4111111111111114
+          },
+          "edited": {
+            "kind": "photon",
+            "eV": 12.5,
+            "n": 1,
+            "accepted": 0,
+            "visibleEmissionCount": 3,
+            "HAlphaNm": 656.3869328816485,
+            "photonTransmitted": 12.5
+          },
+          "restored": {
+            "kind": "electron",
+            "eV": 12.5,
+            "n": 3,
+            "accepted": 1,
+            "visibleEmissionCount": 3,
+            "HAlphaNm": 656.3869328816485,
+            "absorbed": 12.088888888888889,
+            "electronResidual": 0.4111111111111114
+          },
+          "native": [
+            {
+              "type": "click",
+              "id": "direct-scalar-n02-bohr-probe-kind",
+              "k": null
+            },
+            {
+              "type": "keydown",
+              "id": "direct-scalar-value-probeKind",
+              "k": "Home"
+            },
+            {
+              "type": "input",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "change",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "submit",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-n02-bohr-probe-kind",
+              "k": null
+            },
+            {
+              "type": "keydown",
+              "id": "direct-scalar-value-probeKind",
+              "k": "End"
+            },
+            {
+              "type": "input",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "change",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            },
+            {
+              "type": "submit",
+              "id": "direct-scalar-value-probeKind",
+              "k": null
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "stock": "minkowski-lorentz-twins",
+          "host": "web",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "status": "PASS",
+          "images": [
+            {
+              "file": "C03-web-initial.png",
+              "bytes": 135187,
+              "sha256": "0cc790b2efa09f90597072db3f32a19530082cb22508a44c37c45ecdac06db82"
+            },
+            {
+              "file": "C03-web-editor.png",
+              "bytes": 136192,
+              "sha256": "b8b4a0af1d3eb7201db78c5ce148ecefefdcf4938513d0e6c37ceaa6d7c77028"
+            },
+            {
+              "file": "C03-web-edited.png",
+              "bytes": 135399,
+              "sha256": "55444a76e3336e746c1bdd5a02554518075b85719d1cedb8c9534cb2848b860c"
+            },
+            {
+              "file": "C03-web-restored.png",
+              "bytes": 135187,
+              "sha256": "0cc790b2efa09f90597072db3f32a19530082cb22508a44c37c45ecdac06db82"
+            }
+          ],
+          "editors": [
+            {
+              "phase": "edited",
+              "layout": {
+                "field": {
+                  "rect": [
+                    78,
+                    559.921875,
+                    55.984375,
+                    24
+                  ],
+                  "hit": true,
+                  "viewport": true
+                },
+                "apply": {
+                  "rect": [
+                    137.984375,
+                    559.921875,
+                    38.015625,
+                    24
+                  ],
+                  "hit": true,
+                  "viewport": true
+                }
+              }
+            },
+            {
+              "phase": "restored",
+              "layout": {
+                "field": {
+                  "rect": [
+                    78,
+                    559.921875,
+                    55.984375,
+                    24
+                  ],
+                  "hit": true,
+                  "viewport": true
+                },
+                "apply": {
+                  "rect": [
+                    137.984375,
+                    559.921875,
+                    38.015625,
+                    24
+                  ],
+                  "hit": true,
+                  "viewport": true
+                }
+              }
+            }
+          ],
+          "errors": [],
+          "external": [],
+          "presetPrecondition": {
+            "exact": "minkowski-lorentz-twins",
+            "compactPanelDefaultMounted": false,
+            "restoredOriginalPanelState": true
+          },
+          "initial": {
+            "beta": 0.6,
+            "gamma": 1.25,
+            "x": 3,
+            "ct": 5,
+            "xPrime": 0,
+            "ctPrime": 4,
+            "s2": 16,
+            "s2Prime": 16
+          },
+          "edited": {
+            "beta": 0.2,
+            "gamma": 1.0206207261596576,
+            "x": 3,
+            "ct": 5,
+            "xPrime": 2.041241452319315,
+            "ctPrime": 4.4907311951024935,
+            "s2": 16,
+            "s2Prime": 16.000000000000004
+          },
+          "restored": {
+            "beta": 0.6,
+            "gamma": 1.25,
+            "x": 3,
+            "ct": 5,
+            "xPrime": 0,
+            "ctPrime": 4,
+            "s2": 16,
+            "s2Prime": 16
+          },
+          "native": [
+            {
+              "type": "click",
+              "id": "direct-scalar-minkowski-boost-speed",
+              "k": null
+            },
+            {
+              "type": "input",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "change",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "submit",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-minkowski-boost-speed",
+              "k": null
+            },
+            {
+              "type": "input",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "change",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "submit",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "stock": "minkowski-lorentz-twins",
+          "host": "file",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "status": "PASS",
+          "images": [
+            {
+              "file": "C03-file-initial.png",
+              "bytes": 78503,
+              "sha256": "65105d28f9ec0ee7215aa0ad833f95aa762b741ae6aff0a9418f92e419ac29c7"
+            },
+            {
+              "file": "C03-file-editor.png",
+              "bytes": 80274,
+              "sha256": "a5ff737699b3dc5c534b3856273582ff4e1fa8960965c91fa53ced5136ec33dc"
+            },
+            {
+              "file": "C03-file-edited.png",
+              "bytes": 79321,
+              "sha256": "295f0a3ddb83c74ccf642fdbd734fbb7cc7e1aab24df85198eed613210a8f4ce"
+            },
+            {
+              "file": "C03-file-restored.png",
+              "bytes": 78503,
+              "sha256": "65105d28f9ec0ee7215aa0ad833f95aa762b741ae6aff0a9418f92e419ac29c7"
+            }
+          ],
+          "editors": [
+            {
+              "phase": "edited",
+              "layout": {
+                "field": {
+                  "rect": [
+                    40,
+                    665.40625,
+                    55.984375,
+                    24
+                  ],
+                  "hit": true,
+                  "viewport": true
+                },
+                "apply": {
+                  "rect": [
+                    99.984375,
+                    665.40625,
+                    38.015625,
+                    24
+                  ],
+                  "hit": true,
+                  "viewport": true
+                }
+              }
+            },
+            {
+              "phase": "restored",
+              "layout": {
+                "field": {
+                  "rect": [
+                    40,
+                    665.40625,
+                    55.984375,
+                    24
+                  ],
+                  "hit": true,
+                  "viewport": true
+                },
+                "apply": {
+                  "rect": [
+                    99.984375,
+                    665.40625,
+                    38.015625,
+                    24
+                  ],
+                  "hit": true,
+                  "viewport": true
+                }
+              }
+            }
+          ],
+          "errors": [],
+          "external": [],
+          "html": {
+            "bytes": 2182803,
+            "sha256": "c2e3b401578534f70e248c855a94c250d9090d286abef903ee9e4a74ba6358b6"
+          },
+          "initial": {
+            "beta": 0.6,
+            "gamma": 1.25,
+            "x": 3,
+            "ct": 5,
+            "xPrime": 0,
+            "ctPrime": 4,
+            "s2": 16,
+            "s2Prime": 16
+          },
+          "edited": {
+            "beta": 0.2,
+            "gamma": 1.0206207261596576,
+            "x": 3,
+            "ct": 5,
+            "xPrime": 2.041241452319315,
+            "ctPrime": 4.4907311951024935,
+            "s2": 16,
+            "s2Prime": 16.000000000000004
+          },
+          "restored": {
+            "beta": 0.6,
+            "gamma": 1.25,
+            "x": 3,
+            "ct": 5,
+            "xPrime": 0,
+            "ctPrime": 4,
+            "s2": 16,
+            "s2Prime": 16
+          },
+          "native": [
+            {
+              "type": "click",
+              "id": "direct-scalar-minkowski-boost-speed",
+              "k": null
+            },
+            {
+              "type": "input",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "change",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "submit",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-minkowski-boost-speed",
+              "k": null
+            },
+            {
+              "type": "input",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "change",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "click",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            },
+            {
+              "type": "submit",
+              "id": "direct-scalar-value-lorentzBeta",
+              "k": null
+            }
+          ]
+        }
+      ],
+      "status": "PASS_REAL_BOTH_HOSTS_4_STATIC_ROUNDTRIPS",
+      "browser": "158.0.8127.88"
+    },
+    "thermalStates": [
+      {
+        "host": "web",
+        "w": 1024,
+        "h": 768,
+        "dpr": 2,
+        "status": "PASS_REAL_NATIVE_STATIC_CARNOT_INVERSE",
+        "states": [
+          {
+            "stage": "before-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "same-x-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "equal-450-no-cycle",
+            "hot": 450,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "explicit-500-closed-cycle",
+            "hot": 500,
+            "cold": 450,
+            "time": 0,
+            "valid": true,
+            "segments": 4,
+            "efficiencyPct": 10.00000000000002,
+            "q": 380.92325187639744,
+            "work": 380.92325187639756,
+            "u": 0
+          }
+        ],
+        "trusted": 9
+      },
+      {
+        "host": "file",
+        "w": 1024,
+        "h": 768,
+        "dpr": 2,
+        "status": "PASS_REAL_NATIVE_STATIC_CARNOT_INVERSE",
+        "states": [
+          {
+            "stage": "before-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "same-x-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "equal-450-no-cycle",
+            "hot": 450,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "explicit-500-closed-cycle",
+            "hot": 500,
+            "cold": 450,
+            "time": 0,
+            "valid": true,
+            "segments": 4,
+            "efficiencyPct": 10.00000000000002,
+            "q": 380.92325187639744,
+            "work": 380.92325187639756,
+            "u": 0
+          }
+        ],
+        "trusted": 9
+      },
+      {
+        "host": "web",
+        "w": 390,
+        "h": 844,
+        "dpr": 1,
+        "status": "PASS_REAL_NATIVE_STATIC_CARNOT_INVERSE",
+        "states": [
+          {
+            "stage": "before-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "same-x-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "equal-450-no-cycle",
+            "hot": 450,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "explicit-500-closed-cycle",
+            "hot": 500,
+            "cold": 450,
+            "time": 0,
+            "valid": true,
+            "segments": 4,
+            "efficiencyPct": 10.00000000000002,
+            "q": 380.92325187639744,
+            "work": 380.92325187639756,
+            "u": 0
+          }
+        ],
+        "trusted": 9
+      },
+      {
+        "host": "file",
+        "w": 390,
+        "h": 844,
+        "dpr": 1,
+        "status": "PASS_REAL_NATIVE_STATIC_CARNOT_INVERSE",
+        "states": [
+          {
+            "stage": "before-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "same-x-400",
+            "hot": 400,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "equal-450-no-cycle",
+            "hot": 450,
+            "cold": 450,
+            "time": 0,
+            "valid": false,
+            "segments": 0,
+            "efficiencyPct": null
+          },
+          {
+            "stage": "explicit-500-closed-cycle",
+            "hot": 500,
+            "cold": 450,
+            "time": 0,
+            "valid": true,
+            "segments": 4,
+            "efficiencyPct": 10.00000000000002,
+            "q": 380.92325187639744,
+            "work": 380.92325187639756,
+            "u": 0
+          }
+        ],
+        "trusted": 9
+      }
+    ],
+    "run": 48536830550,
+    "job": 149118273364,
+    "artifact": {
+      "name": "p02-joint-compact-native-proof",
+      "id": 16401204342,
+      "digest": "sha256:2969384c46a475264a5d534a9f37c1d6936a732300ea9b173ee4053d056b2125"
+    }
+  },
+  "originalReadback": {
+    "product": "8cd70e1d4efbdf82c617c7db8171bbf5104166e1",
+    "scope": "Scoped exact P02 true-browser result plus generic P03 artifacts from the same exact joined build, NOT combined hybrid gate pass. Root presenter preflight and Pages intermediate morph remained red in source run.",
+    "p02": [
+      {
+        "part": "p02-joint-captions-M10",
+        "reportSha256": "c73086052b41b92407cd5605fb57b56466217aa64bceb79836c3335fef8cf0fb",
+        "rows": 4
+      },
+      {
+        "part": "p02-joint-captions-N03",
+        "reportSha256": "11b14718f97d9676d7e50a43c384d0c1c2bc1c603782cb1c21ae78ce23ca031c",
+        "rows": 2
+      },
+      {
+        "part": "p02-joint-static",
+        "reportSha256": "daa39602e5607139e7f72bb74a482d8df6e234a98efd7312db4fb34c68efcb29",
+        "rows": 4
+      },
+      {
+        "part": "p02-closure-t02",
+        "reportSha256": "01163e27d689bca7cd2cc466c0e9a4bf7d0b14a5ff8d30863968f94c1bb92f4f",
+        "rows": 4
+      }
+    ],
+    "pngSha256": {
+      "joint/p02-joint-captions-M10/M10-web-390-640-chalkboard-workbench.png": "e2a6714cedac266dd3dc9506aa564967bb6e06c61e4ded51a12db191027ff452",
+      "joint/p02-joint-captions-M10/M10-file-390-640-chalkboard-workbench.png": "9a7906a071a5169980e754976fa37eac3ef29922c5a9196172f804d30482b010",
+      "joint/p02-joint-captions-M10/M10-web-1024-768-chalkboard-workbench.png": "e24bd8e2eb6269a1021b1c4cf7354056b44d4eb6ed637002daf9e5c52cebf434",
+      "joint/p02-joint-captions-M10/M10-web-1024-768-chalkboard-fullscreen.png": "e3c2d1c961315a1a5797998616ac1d0c81b109cd067bfca5a1d90dbdac8b8540",
+      "joint/p02-joint-captions-M10/M10-file-1024-768-chalkboard-workbench.png": "ce7f50148603c117439529d00dd0c26580286e4ba3576cf5d7e1a7d48a885b5f",
+      "joint/p02-joint-captions-N03/N03-web-390-640-chalkboard-workbench.png": "534259bebc1a922628811afedd54f3afcaaa0560eac5447b5dea510e3f944244",
+      "joint/p02-joint-captions-N03/N03-web-390-640-chalkboard-synthetic-paused-actual.png": "588365fa02cba219d6393d0644849e5828a93f4714bbaf9dc83a3883caab6e4a",
+      "joint/p02-joint-captions-N03/N03-file-390-640-chalkboard-workbench.png": "9cf361c3cdfc38cec754c19f6fc7188270b95cae61fa7a283b7fd2bdc04628e0",
+      "joint/p02-joint-captions-N03/N03-file-390-640-chalkboard-synthetic-paused-actual.png": "8290df4035e07aa68ff23d72e1e590b52e5683ed21b1b3bf057602bcfe046abc",
+      "joint/p02-joint-static/N02-web-initial.png": "eaeb84dc254143d960cf0ece8d7c564702198af9d383bde6c712bd898f4d5108",
+      "joint/p02-joint-static/N02-web-editor.png": "9d7ddad6f09b3733e5c86499d3d7117df96ee1ea1e5c916201915287545ae43d",
+      "joint/p02-joint-static/N02-web-edited.png": "fdd88b71fd17e062f3bf83cc539c750d559b091b1660990ad37bbc4ee478f257",
+      "joint/p02-joint-static/N02-web-restored.png": "d0e212eb8072b70d15ffc8e53d11e2b1584af043e60cfa986797a0f3e7658c35",
+      "joint/p02-joint-static/N02-file-initial.png": "b4f73e0f0b3f667ad5af106d32fcd317fe4c49d61af1f181ce5b4c35fc54dd4d",
+      "joint/p02-joint-static/N02-file-editor.png": "08361e25e5902bf6977e6a5957236da0e806d199d41664c0f295bcb041eff6aa",
+      "joint/p02-joint-static/N02-file-edited.png": "b79bc89f3d800c868b81344e99cdc5033065c02b9f8eda49dcd9bcd9e6d1d323",
+      "joint/p02-joint-static/N02-file-restored.png": "b4f73e0f0b3f667ad5af106d32fcd317fe4c49d61af1f181ce5b4c35fc54dd4d",
+      "joint/p02-joint-static/C03-web-initial.png": "0cc790b2efa09f90597072db3f32a19530082cb22508a44c37c45ecdac06db82",
+      "joint/p02-joint-static/C03-web-editor.png": "b8b4a0af1d3eb7201db78c5ce148ecefefdcf4938513d0e6c37ceaa6d7c77028",
+      "joint/p02-joint-static/C03-web-edited.png": "55444a76e3336e746c1bdd5a02554518075b85719d1cedb8c9534cb2848b860c",
+      "joint/p02-joint-static/C03-web-restored.png": "0cc790b2efa09f90597072db3f32a19530082cb22508a44c37c45ecdac06db82",
+      "joint/p02-joint-static/C03-file-initial.png": "65105d28f9ec0ee7215aa0ad833f95aa762b741ae6aff0a9418f92e419ac29c7",
+      "joint/p02-joint-static/C03-file-editor.png": "a5ff737699b3dc5c534b3856273582ff4e1fa8960965c91fa53ced5136ec33dc",
+      "joint/p02-joint-static/C03-file-edited.png": "295f0a3ddb83c74ccf642fdbd734fbb7cc7e1aab24df85198eed613210a8f4ce",
+      "joint/p02-joint-static/C03-file-restored.png": "65105d28f9ec0ee7215aa0ad833f95aa762b741ae6aff0a9418f92e419ac29c7",
+      "joint/p02-closure-t02/web-1024-768-before-400.png": "434dbd17f3c68602afc1429e0a00a6a208c5e573ca5b28b3d6d7b18fb8ae7b5e",
+      "joint/p02-closure-t02/web-1024-768-same-x-400.png": "a662c93def9f79c785ff92e8d63e670986bb811798b6421451ec3c65c8dfa8f5",
+      "joint/p02-closure-t02/web-1024-768-equal-450-no-cycle.png": "fc0061710911b338f803220ff444e5dca22fc3fa497bb07245539edcca8af9e6",
+      "joint/p02-closure-t02/web-1024-768-explicit-500-closed-cycle.png": "fa135df9a3b996417948103a0520f4ef300742ad0f12664594c138cf5a02d4b0",
+      "joint/p02-closure-t02/file-1024-768-before-400.png": "04aa6ee9a2eb8134bf2aa9c809fd792d17aaa07911d1131a9b25f7ba06a41eed",
+      "joint/p02-closure-t02/file-1024-768-same-x-400.png": "04aa6ee9a2eb8134bf2aa9c809fd792d17aaa07911d1131a9b25f7ba06a41eed",
+      "joint/p02-closure-t02/file-1024-768-equal-450-no-cycle.png": "72663834b62cfbbcb64de2b1ba942f1b91f32d66eb6fdb3daa88a5b2bb1474e8",
+      "joint/p02-closure-t02/file-1024-768-explicit-500-closed-cycle.png": "602c149a1c340349a95e045dd8d1f68cfe1b61f74f8f4644edb6538cec95d4ae",
+      "joint/p02-closure-t02/web-390-844-before-400.png": "ae9dc6ec236b6dbc2edb124a7d17eea69a1ec2e79ec8bbc8e239af0457adf838",
+      "joint/p02-closure-t02/web-390-844-same-x-400.png": "a32be2c2ea12c561c5c8bc7182793cef8ff279f86fb198470e1923262087d6fc",
+      "joint/p02-closure-t02/web-390-844-equal-450-no-cycle.png": "bae33ccd584cc57bccad3385939dab0593acb1e25f7ed1771496b632dce2556a",
+      "joint/p02-closure-t02/web-390-844-explicit-500-closed-cycle.png": "1235662c3ed52a78a52b6baa44183f8e3d56a493f4c38b93e7ffbca54cc05155",
+      "joint/p02-closure-t02/file-390-844-before-400.png": "b56f5b7e36dd273f8d78c7c6500b5547e0f3707e60884e22987cfcf22f1b336b",
+      "joint/p02-closure-t02/file-390-844-same-x-400.png": "b56f5b7e36dd273f8d78c7c6500b5547e0f3707e60884e22987cfcf22f1b336b",
+      "joint/p02-closure-t02/file-390-844-equal-450-no-cycle.png": "813c756b72bc7a657bacc070bd635faaa49ba12f42cc85dc1bee90478ac0b329",
+      "joint/p02-closure-t02/file-390-844-explicit-500-closed-cycle.png": "c143a3c24e61400c7d898bd4514f01bc3ebb33fa5f3eadd4a9169b12463938f7"
+    },
+    "htmlSha256": {
+      "joint/p02-joint-captions-M10/binary-lagrange-roche.html": "5f78e83c08902dd5ab42433eabae615b9aaba096e569779a719ae198486a8ae2",
+      "joint/p02-joint-captions-N03/half-life-mc-ensemble.html": "02478e24b258b88681883c578c1ff10e463a8ee4cd3e1781468a42bea851df1a",
+      "joint/p02-joint-static/bohr-photon-vs-electron-excitation.html": "1d61ef44c9273248d1d6570a0db5abfb7bb52dcf1048f19d115cf41432b80fbf",
+      "joint/p02-joint-static/minkowski-lorentz-twins.html": "c2e3b401578534f70e248c855a94c250d9090d286abef903ee9e4a74ba6358b6",
+      "joint/p02-closure-t02/carnot-crossed-reservoirs.html": "197db80b68ad2b56bc43c49098452073a0bcf2f9322120accd65c1ad7a4c0fe4"
+    },
+    "pagesManifest": "53553f8009fd79b1d77ddf0c9344da891f40c1cb98f2b1aa0a97025df716d8f8",
+    "pwa": {
+      "root": {
+        "exactPwaProofSha256": "03e547e17083858e1cd517287514fb70385dd6c8b6265feb135b89f44bddaeab",
+        "checks": [
+          "real service worker controls route and precache",
+          "real UI saves one IndexedDB record",
+          "offline reload still controlled",
+          "IndexedDB exact persisted record after offline reload",
+          "actual offline UI ZIP download",
+          "offline lazy model switch and new real record",
+          "fresh context actual ZIP import restores exact user record",
+          "import persisted after fresh reload",
+          "zero page/console/external/HTTP errors"
+        ],
+        "files": {
+          "synthetic-vault-backup.zip": "376da0094a30db87b052c0d271542e0a3ee4ca9e6a00e24504a80aac8a2e326a",
+          "offline-vault.png": "afa4e82dcb214702c9fa6bce110ad8d79c29293321d9b2df6562902b5bf833d9",
+          "offline-model.png": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08",
+          "restored-vault.png": "58ceec7863279c16e8ca41f9bc4a5b43b646a0c25e294b8f26077bdc3ceac2c4"
+        }
+      },
+      "pages": {
+        "exactPwaProofSha256": "4b699b2e6c6a2a9451eb6b980be29fded4dcadf3765f195c99b03fe5c5b9a6d7",
+        "checks": [
+          "real service worker controls route and precache",
+          "real UI saves one IndexedDB record",
+          "offline reload still controlled",
+          "IndexedDB exact persisted record after offline reload",
+          "actual offline UI ZIP download",
+          "offline lazy model switch and new real record",
+          "fresh context actual ZIP import restores exact user record",
+          "import persisted after fresh reload",
+          "zero page/console/external/HTTP errors"
+        ],
+        "files": {
+          "synthetic-vault-backup.zip": "e2a6e02b32972e9fa800fe8a9f0bf8d2e3e25016251b0a6dde0d0237be51b637",
+          "offline-vault.png": "387028e332b0e58dae3609e6e40e99c2506f49274895628cb0593d1223597762",
+          "offline-model.png": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08",
+          "restored-vault.png": "48efd02c33a13ce6691bb9c253d62ce81b7df1466615d6768916ac12f41cba6b"
+        },
+        "isolatedPresentProofSha256": "4f31c875854e0700208fd4d7c8c786d6c38ee0061aa4c6d7d5b4c0cfbc878385",
+        "presenterChecks": 8
+      }
+    },
+    "nativePagesExports": {
+      "strobe": {
+        "name": "strobe-em-induction-double-rod-strobe.png",
+        "sha256": "855b6678133a98d02e8911537fdf9eef52fb60b19304d34cdf95209bb588697a",
+        "bytes": 132027
+      },
+      "recording": {
+        "name": "recording-em-induction-double-rod-recording.webm",
+        "sha256": "95e27cf9daccb59715cbabd4f6571b4b43d93bd534cf8bfbc35999ab1d7a9d10",
+        "bytes": 20937
+      },
+      "diagram": {
+        "name": "diagram-em-induction-double-rod-diagram.svg",
+        "sha256": "b9015adb1392a6b699c3ff71ed732c93e6fb1b4debae983dbb15732872afb201",
+        "bytes": 7730
+      },
+      "typeset": {
+        "name": "typeset-em-induction-double-rod.tex",
+        "sha256": "d1896ceefc942b9381b4c695e993cda9982303be8c076f1ae3c3ced8ea7e0144",
+        "bytes": 1888
+      },
+      "annotation": {
+        "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+        "sha256": "e3213b9fa1910902e6902ced5db0a9f9e25773c1dbf73caf8846b6eec80f0833",
+        "bytes": 683183
+      }
+    },
+    "run": 48537405603,
+    "job": 149120279208,
+    "artifact": {
+      "id": 16402780895,
+      "digest": "sha256:466b26b12ff9b1a76c66fa5d666f16f67a6877a34ec1c5667df75050f86c42a5"
+    }
+  }
+}

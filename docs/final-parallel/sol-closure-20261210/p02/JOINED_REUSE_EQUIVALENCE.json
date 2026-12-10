@@ -1,0 +1,30 @@
+{
+  "schema": "physforge.p02.final.affected-dependency-equivalence.v1",
+  "exactVerifiedProduct": "8cd70e1d4efbdf82c617c7db8171bbf5104166e1",
+  "reviewedLaterIntegrationHead": "ead903d66afa0b943949b015ad1926ae67e99ed8",
+  "conclusion": "No P02 model-, SDK-, offline exporter-, or shared asset/source change in this diff. Only shared Stage runtime edit is scoped by exact model ID and two E01 handle IDs, otherwise the prior predicate is algebraically identical. Reuse P02 physical/interaction records by scope, not asset hash equivalence. Later whole-build product and hardware/overall release still require their own actual evidence.",
+  "changedRuntimeAndSpecs": [
+    "apps/web/src/components/SimulationStage.tsx",
+    "simulations/em-eddy-vortex-field/PHYSICS_SPEC.md",
+    "simulations/em-eddy-vortex-field/direct-manipulation.test.ts",
+    "simulations/em-eddy-vortex-field/plugin.ts",
+    "simulations/em-electrostatic-field/PHYSICS_SPEC.md",
+    "simulations/em-electrostatic-field/plugin.ts",
+    "simulations/em-induction-double-rod/PHYSICS_SPEC.md",
+    "simulations/em-induction-double-rod/plugin.ts",
+    "simulations/em-lc-rlc-oscillation/PHYSICS_SPEC.md",
+    "simulations/em-lc-rlc-oscillation/exact-natural-frequency-input.test.ts",
+    "simulations/em-lc-rlc-oscillation/plugin.ts",
+    "simulations/em-wireframe-rotation/PHYSICS_SPEC.md",
+    "simulations/em-wireframe-rotation/plugin.ts",
+    "simulations/optics-wave-interference/PHYSICS_SPEC.md",
+    "simulations/optics-wave-interference/engine.test.ts",
+    "simulations/optics-wave-interference/plugin.ts"
+  ],
+  "sharedChangedSlot": {
+    "file": "apps/web/src/components/SimulationStage.tsx",
+    "gitBlob": "d9c41edce8115bf055033fe417e3362affeea7db",
+    "branchGuard": "plugin.meta.id==='em-electrostatic-field'&&(handle.id==='q1-pos'||handle.id==='q2-pos')",
+    "impactOwner": "P03/P01"
+  }
+}
