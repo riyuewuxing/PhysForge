@@ -47,13 +47,34 @@ const bounds={minX:-3.15,maxX:3.15,minY:-2.46,maxY:1.65};
 const rail={left:-2.6,right:2.6,y:-2.18};
 const DRIVE_OMEGA_MIN=1,DRIVE_OMEGA_MAX=35,DRIVE_OMEGA_STEP=.1;
 const freqX=(w:number)=>rail.left+(rail.right-rail.left)*(w-DRIVE_OMEGA_MIN)/(DRIVE_OMEGA_MAX-DRIVE_OMEGA_MIN);
-/** Map the visible drive-frequency rail onto the inspector's 0.1 rad/s grid.
- * Invalid pointer samples preserve the last valid input rather than poisoning
- * the oscillator with NaN. */
-export function driveOmegaFromWorldX(worldX:number,currentOmega:number):number{
+const naturalRailSnapRadPerS=.30;
+const onDriveRail=(w:number)=>Number.isFinite(w)&&w>=DRIVE_OMEGA_MIN&&w<=DRIVE_OMEGA_MAX;
+
+/** Retain a finite exact frequency within the original rail domain. At an off-grid
+ * value, tenths are relative to that value's physical decimal residue, not
+ * rounded to the base-grid at input creation. Rail ends still accept 1 and 35. */
+export function driveOmegaNativeRange(w:number):{min:number;max:number;step:number}{
+  const ordinary={min:DRIVE_OMEGA_MIN,max:DRIVE_OMEGA_MAX,step:DRIVE_OMEGA_STEP};
+  if(!onDriveRail(w))return ordinary;
+  const slots=(w-DRIVE_OMEGA_MIN)/DRIVE_OMEGA_STEP;
+  if(Math.abs(slots-Math.round(slots))<1e-10)return ordinary;
+  // Remove the tenths digit without repeating binary subtraction each keypress.
+  // The frequency domain is [1,35], so ordinary decimal spelling is guaranteed.
+  const remainder=String(w).split('.')[1]?.slice(1);
+  if(!remainder||!/^\d+$/.test(remainder))return ordinary;
+  const min=Number(String(DRIVE_OMEGA_MIN)+'.0'+remainder),
+    max=Number(String(DRIVE_OMEGA_MAX-1)+'.9'+remainder);
+  return w>=min&&w<=max?{min,max,step:DRIVE_OMEGA_STEP}:ordinary;
+}
+
+/** On the actual frequency rail, the visible analytic ω₀ tick returns the exact
+ * value; elsewhere use the normal 0.1 rad/s grid and preserve invalid samples. */
+export function driveOmegaFromWorldX(worldX:number,currentOmega:number,naturalOmega?:number):number{
   if(!Number.isFinite(worldX))return Number.isFinite(currentOmega)?currentOmega:DRIVE_OMEGA_MIN;
   const raw=DRIVE_OMEGA_MIN+(worldX-rail.left)/(rail.right-rail.left)*(DRIVE_OMEGA_MAX-DRIVE_OMEGA_MIN);
   const bounded=Math.max(DRIVE_OMEGA_MIN,Math.min(DRIVE_OMEGA_MAX,raw));
+  if(naturalOmega!==undefined&&onDriveRail(naturalOmega)&&raw>DRIVE_OMEGA_MIN&&raw<DRIVE_OMEGA_MAX&&
+    Math.abs(raw-naturalOmega)<=naturalRailSnapRadPerS)return naturalOmega;
   return Number((DRIVE_OMEGA_MIN+Math.round((bounded-DRIVE_OMEGA_MIN)/DRIVE_OMEGA_STEP)*DRIVE_OMEGA_STEP).toFixed(1));
 }
 const dampLabels=['无阻尼','欠阻尼','临界阻尼','过阻尼'];
@@ -190,6 +211,8 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
   if(driven){
     line(rail.left,rail.y,rail.right,rail.y,'gold');
     for(const w of [1,5,10,15,20,25,30,35]){const x=freqX(w);line(x,rail.y-.035,x,rail.y+.035,'gold');}
+    const natural=computeLcNaturalOmega(p);
+    if(onDriveRail(natural)){const x=freqX(natural);line(x,rail.y-.065,x,rail.y+.065,'electric');}
     circle(freqX(p.driveOmega),rail.y,.035,'gold',true);
     label(Math.max(-1.8,Math.min(1.8,freqX(p.driveOmega))),rail.y+.24,'ω='+p.driveOmega.toFixed(2)+' rad/s','gold',2.0);
   }
@@ -220,9 +243,13 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     // The passive RLC stocks include C=0.25 F, which is off the global C step of 0.02 F.
     // A mode-local 0.01 F step makes that authored value exactly reachable without changing
     // the LC or driven-RLC control grid or any physical equations.
-    return p.mode==='rlc-damped'
-      ?fields.map(field=>field.key==='capacitanceF'?{...field,step:.01}:field)
-      :fields;
+    if(p.mode==='rlc-damped')return fields.map(field=>field.key==='capacitanceF'?{...field,step:.01}:field);
+    if(p.mode!=='rlc-ac-resonance')return fields;
+    const natural=computeLcNaturalOmega(p), range=driveOmegaNativeRange(p.driveOmega);
+    return fields.map(field=>field.key==='driveOmega'?{...field,...range,
+      label:Math.abs(natural-p.driveOmega)<1e-12?'驱动角频率 ω = ω₀':field.label,
+      description:'每步增减 0.1 rad/s，保留当前频率余数。调节轨的蓝色自然频率刻线可恢复精确 ω₀。'
+    }:field);
   },
   engine:{createInitialState,step:stepLcRlcOscillation,computeObservables,checkInvariants},
   layers:[{id:'circuit',label:'真实 LC/RLC 回路',defaultVisible:true},{id:'energyBars',label:'电磁能与功—热账本',defaultVisible:true},{id:'phasorPlot',label:'受迫解析阻抗与响应参考',defaultVisible:true}],
@@ -237,7 +264,7 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     keys:p.mode==='rlc-ac-resonance'?['capacitanceF','inductanceH','resistanceR','driveVoltAmpUm']:p.mode==='rlc-damped'
       ?['capacitanceF','inductanceH','resistanceR','initialChargeC']:['capacitanceF','inductanceH','initialChargeC']}],
   getControlHandles:(s,p)=>p.mode==='rlc-ac-resonance'&&s.t===0?[{id:'drive-omega',label:'ω='+p.driveOmega.toFixed(2)+' rad/s',position:{x:freqX(p.driveOmega),y:rail.y},handleKind:'point',requiredLayer:'phasorPlot',showWhenIdle:false,color:'#fbbf24',
-    onDrag:wp=>({driveOmega:driveOmegaFromWorldX(wp.x,p.driveOmega)})}]:[],
+    onDrag:wp=>({driveOmega:driveOmegaFromWorldX(wp.x,p.driveOmega,computeLcNaturalOmega(p))})}]:[],
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-lc-rlc-oscillation',title:'LC 电磁振荡与 RLC 谐振',params:p}),importScene:dsl=>dsl.params as Partial<LcRlcParams>},
   exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:stockCriticalRate(s,p)!==null?'RLC 临界阻尼：非振荡衰减与能量':
       stockOverdampedRates(s,p)?'RLC 过阻尼：非振荡衰减与能量':

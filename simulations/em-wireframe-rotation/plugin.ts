@@ -12,6 +12,8 @@ import {
   type WireframeState
 } from './engine.js';
 
+const CIRCUIT_RESISTANCE_STEP_OHM = .1;
+
 const paramSchema: readonly ParamFieldSpec<WireframeParams>[] = [
   {
     key: 'mode',
@@ -50,7 +52,7 @@ const paramSchema: readonly ParamFieldSpec<WireframeParams>[] = [
   { key: 'loopSizeL', kind: 'number', label: '线框尺寸/杆长 L', unit: 'm', min: 0.3, max: 1.4, step: 0.1, defaultValue: 0.8 },
   { key: 'zoneHeightH', kind: 'number', label: '单磁场区高度 H', unit: 'm', min: 0.5, max: 2.0, step: 0.1, defaultValue: 1.0 },
   { key: 'massM', kind: 'number', label: '线框质量 m', unit: 'kg', min: 0.1, max: 3, step: 0.1, defaultValue: 0.5 },
-  { key: 'resistanceR', kind: 'number', label: '线框总电阻 R', unit: 'Ω', min: 0.2, max: 5, step: 0.2, defaultValue: 1.0 },
+  { key: 'resistanceR', kind: 'number', label: '线框总电阻 R', unit: 'Ω', min: 0.2, max: 5, step: CIRCUIT_RESISTANCE_STEP_OHM, defaultValue: 1.0 },
   { key: 'initialVy', kind: 'number', label: '初始下落速度 v₀', unit: 'm/s', min: 0, max: 6, step: 0.5, defaultValue: 2.0 },
   { key: 'omegaRadS', kind: 'number', label: '有向转动角速度 ω', unit: 'rad/s', min: -10, max: 10, step: 0.5, defaultValue: 4.0 },
   { key: 'gravityEnabled', kind: 'boolean', label: '包含重力自由下落', defaultValue: true }
@@ -69,7 +71,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [{
       "unit": "Ω",
       "min": 0.2,
       "max": 5,
-      "step": 0.2,
+      "step": CIRCUIT_RESISTANCE_STEP_OHM,
       "precision": 2
     }
   ]

@@ -86,6 +86,7 @@
     "simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts",
     "simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts",
     "simulations/em-lc-rlc-oscillation/engine.test.ts",
+    "simulations/em-lc-rlc-oscillation/exact-natural-frequency-input.test.ts",
     "simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.test.ts",
     "simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.test.ts",
     "simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts",

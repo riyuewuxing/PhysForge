@@ -15,6 +15,9 @@ import {
   type ElectrostaticState
 } from './engine.js';
 
+const PROBE_RATIO_STEP = .1;
+const INITIAL_VY_STEP_MPS = .1;
+
 const paramSchema: readonly ParamFieldSpec<ElectrostaticParams>[] = [
   {
     key: 'mode',
@@ -31,9 +34,9 @@ const paramSchema: readonly ParamFieldSpec<ElectrostaticParams>[] = [
   { key: 'q2MicroC', kind: 'number', label: '源电荷 q₂', unit: 'μC', min: -5, max: 5, step: 0.5, defaultValue: -3 },
   { key: 'x1', kind: 'number', label: 'q₁ 位置 x₁', unit: 'm', min: -2.2, max: -0.3, step: 0.1, defaultValue: -1.2 },
   { key: 'x2', kind: 'number', label: 'q₂ 位置 x₂', unit: 'm', min: 0.3, max: 2.2, step: 0.1, defaultValue: 1.2 },
-  { key: 'testChargeRatio', kind: 'number', label: '试探荷质比 q/m', unit: '', min: -2, max: 2, step: 0.2, defaultValue: 0.4 },
+  { key: 'testChargeRatio', kind: 'number', label: '试探荷质比 q/m', unit: '', min: -2, max: 2, step: PROBE_RATIO_STEP, defaultValue: 0.4 },
   { key: 'v0x', kind: 'number', label: '试探初速 vx₀', unit: 'm/s', min: -4, max: 5, step: 0.2, defaultValue: 2.2 },
-  { key: 'v0y', kind: 'number', label: '试探初速 vy₀', unit: 'm/s', min: -3, max: 3, step: 0.2, defaultValue: 0.2 },
+  { key: 'v0y', kind: 'number', label: '试探初速 vy₀', unit: 'm/s', min: -3, max: 3, step: INITIAL_VY_STEP_MPS, defaultValue: 0.2 },
   { key: 'startY', kind: 'number', label: '试探入射高度 y₀', unit: 'm', min: -1.6, max: 1.6, step: 0.1, defaultValue: 0.9 },
 
   { key: 'uAccelV', kind: 'number', label: '加速电压 U₁', unit: 'V', min: 4, max: 32, step: 2, defaultValue: 16 },
@@ -131,7 +134,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "",
         "min": -2,
         "max": 2,
-        "step": 0.2,
+        "step": PROBE_RATIO_STEP,
         "precision": 2
       },
       {
@@ -391,7 +394,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         requiredLayer:'particle',showWhenIdle:false,
         onDrag:wp=>({
           v0x:snapParam((wp.x-origin.x)/INITIAL_VELOCITY_ARROW_SECONDS,-4,5,.2,1),
-          v0y:snapParam((wp.y-origin.y)/INITIAL_VELOCITY_ARROW_SECONDS,-3,3,.2,1)
+          v0y:snapParam((wp.y-origin.y)/INITIAL_VELOCITY_ARROW_SECONDS,-3,3,INITIAL_VY_STEP_MPS,1)
         })
       });
     }

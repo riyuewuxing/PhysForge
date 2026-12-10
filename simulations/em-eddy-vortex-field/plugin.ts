@@ -11,6 +11,9 @@ import {
   type EddyVortexState
 } from './engine.js';
 
+const INITIAL_MAGNETIC_STEP_T = .1;
+const INITIAL_ORBIT_RADIUS_STEP_M = .05;
+
 const paramSchema: readonly ParamFieldSpec<EddyVortexParams>[] = [
   {
     key: 'mode',
@@ -24,9 +27,9 @@ const paramSchema: readonly ParamFieldSpec<EddyVortexParams>[] = [
   },
   { key: 'cylinderRadiusR', kind: 'number', label: '圆柱磁场半径 R', unit: 'm', min: 0.4, max: 1.8, step: 0.1, defaultValue: 1.2 },
   { key: 'bDotRate', kind: 'number', label: '磁感应强度变化率 dB/dt', unit: 'T/s', min: -3, max: 3, step: 0.1, defaultValue: 1.5 },
-  { key: 'bField0', kind: 'number', label: '初始有向磁场 B₀', unit: 'T', min: -3, max: 3, step: 0.2, defaultValue: 1.0 },
+  { key: 'bField0', kind: 'number', label: '初始有向磁场 B₀', unit: 'T', min: -3, max: 3, step: INITIAL_MAGNETIC_STEP_T, defaultValue: 1.0 },
   { key: 'particleChargeRatio', kind: 'number', label: '示教有向荷质比 q/m', unit: 'C/kg', min: -4, max: 4, step: 0.2, defaultValue: 1.6 },
-  { key: 'particleInitRadius', kind: 'number', label: '初始轨道半径 r₀', unit: 'm', min: 0.3, max: 1.8, step: 0.1, defaultValue: 0.9 },
+  { key: 'particleInitRadius', kind: 'number', label: '初始轨道半径 r₀', unit: 'm', min: 0.3, max: 1.8, step: INITIAL_ORBIT_RADIUS_STEP_M, defaultValue: 0.9 },
   { key: 'pendulumLengthL', kind: 'number', label: '铜板摆长 L', unit: 'm', min: 0.5, max: 1.6, step: 0.1, defaultValue: 1.0 },
   { key: 'solidDampingGamma', kind: 'number', label: '整块铜板涡流阻尼系数', unit: 's⁻¹', min: 0, max: 4, step: 0.2, defaultValue: 2.2 },
   { key: 'slottedDampingGamma', kind: 'number', label: '开槽铜板等效阻尼系数', unit: 's⁻¹', min: 0, max: 0.5, step: 0.02, defaultValue: 0.06 },
@@ -208,12 +211,12 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
             const value=snapEddyInput(Math.hypot(wp.x,wp.y),.4,1.8,.1);
             return value===undefined?{}:{cylinderRadiusR:value};
           }},
-        {id:'particle-initial-radius',label:'r₀='+p.particleInitRadius.toFixed(1)+' m',
+        {id:'particle-initial-radius',label:'r₀='+p.particleInitRadius.toFixed(2)+' m',
           position:{x:s.px,y:s.py},handleKind:'radius' as const,color:'#4ade80',
           showWhenIdle:false,requiredLayer:'particle',
           onDrag:(wp):Record<string,number>=>{
             if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
-            const value=snapEddyInput(Math.hypot(wp.x,wp.y),.3,1.8,.1);
+            const value=snapEddyInput(Math.hypot(wp.x,wp.y),.3,1.8,INITIAL_ORBIT_RADIUS_STEP_M);
             return value===undefined?{}:{particleInitRadius:value};
           }}
       ];
