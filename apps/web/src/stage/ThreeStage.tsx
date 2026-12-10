@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { getPixelsPerMeter, isSimulationPluginV3, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type ThreeSceneBridge, type Viewport } from '@physforge/sim-sdk';
 import { DynamicTubeTrail } from './dynamicTubeTrail.js';
-import { E10FrameDamage, E10StaticDamageCull } from './e10FrameDamage.js';
+import { E10FrameDamage } from './e10FrameDamage.js';
 import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraDirection, separateScreenLabelBoxes } from './cameraMorphController.js';
 import { spatialViewFromOrbit, type StorySpatialCommand, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
 import { brushedCopperMaterial, magneticFluxMaterial, dielectricGlassMaterial, coilCopperMaterial, coilFluxCoreMaterial, coilFluxHaloMaterial, createParticleGlow, applyFluxEndpointFade, createMagneticBackdrop, e10ConductorRadius, e10CopperMaterial, e10FluxCoreMaterial, e10FluxHaloMaterial, e10GridLineGeometry } from './spatialMaterials.js';
@@ -597,7 +597,6 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     // Only E10's finite-solenoid scene has the audited static / moving mesh split.
     const e10Damage=isMag3d&&renderer.getContext().getContextAttributes()?.preserveDrawingBuffer
       ? new E10FrameDamage() : null;
-    const e10StaticCull=e10Damage&&!renderer.shadowMap.enabled?new E10StaticDamageCull():null;
     const movingWorldBounds=new THREE.Box3(),movingObjectBounds=new THREE.Box3();
     const movingCenter=new THREE.Vector3(),movingScale=new THREE.Vector3();
     const e10RenderSize=new THREE.Vector2();
@@ -1036,7 +1035,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           if(isMag3d||isTokamak3d){
             container.dataset.fieldLineCount = String(renderedFieldCount);
             container.dataset.conductorCount = String(renderedConductorCount);
-            if(isMag3d){container.dataset.currentArrowCount=String(renderedCurrentArrowCount);container.dataset.currentArrowDirection=String(renderedCurrentDirection);container.dataset.e10MeridianCount=String(meridianCount);container.dataset.e10ContextCount=String(contextCount);staticGroup.updateMatrixWorld(true);if((curParams as Magnetic3dParams).geometryType==='finite-solenoid')e10StaticCull?.rebuild(staticGroup);}
+            if(isMag3d){container.dataset.currentArrowCount=String(renderedCurrentArrowCount);container.dataset.currentArrowDirection=String(renderedCurrentDirection);container.dataset.e10MeridianCount=String(meridianCount);container.dataset.e10ContextCount=String(contextCount);staticGroup.updateMatrixWorld(true);}
           }
         }
 
@@ -1554,14 +1553,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         delete container.dataset.e10RenderArea;
       }
       if(damage){
-        // Clear and redraw the complete composited image inside the union.
-        // Only static meshes geometrically outside the padded region may be skipped.
+        // Clear and redraw the SAME complete scene and ordering inside the union.
+        // Keep the original viewport, antialiasing, samples, tone mapping and every layer.
         renderer.setScissor(damage.x,rh-damage.y-damage.height,damage.width,damage.height);
         renderer.setScissorTest(true);
-        try{
-          if(e10StaticCull)e10StaticCull.draw(damage,rw,rh,renderCamera,()=>renderer.render(scene,renderCamera));
-          else renderer.render(scene,renderCamera);
-        }finally{renderer.setScissorTest(false);}
+        try{renderer.render(scene,renderCamera);}finally{renderer.setScissorTest(false);}
       }else renderer.render(scene,renderCamera);
       cssRenderer.render(scene, renderCamera);
       if (paintedCameraRef) {

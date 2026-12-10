@@ -23,7 +23,6 @@
     "apps/web/src/stage/dynamicTubeTrail.test.ts",
     "apps/web/src/stage/e10FrameDamage.test.ts",
     "apps/web/src/stage/e10SceneFocus.test.ts",
-    "apps/web/src/stage/e10StaticDamageCull.test.ts",
     "apps/web/src/stage/inductionSpatialFrame.test.ts",
     "apps/web/src/stage/measuredDiagramLane.test.ts",
     "apps/web/src/stage/o01NewtonPresentation.test.ts",
