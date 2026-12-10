@@ -14,7 +14,8 @@
       },
       "a01Status": "PAIRED_ENTRANCE_225_ALLOWED_ACROSS_EXACT_RECORDED_TUPLES__FULL_OTHER_GATES_OPEN",
       "applicableNewEvidence": [
-        "ledger-origins"
+        "ledger-origins",
+        "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json"
       ],
       "officialApproval": false
     },
@@ -219,7 +220,8 @@
         "E10-ab-build",
         "E10-candidate-Pages",
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429149834",
-        "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429119910"
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429119910",
+        "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json"
       ],
       "officialApproval": false
     },
@@ -238,7 +240,8 @@
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48596384736",
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664",
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48592025985",
-        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425"
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+        "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json"
       ],
       "officialApproval": false
     },

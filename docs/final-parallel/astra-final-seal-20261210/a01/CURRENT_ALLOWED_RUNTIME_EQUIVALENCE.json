@@ -1,0 +1,1376 @@
+{
+  "scope": "Runtime-asset adjudication only for existing authorized original native runs; no newly claimed user interactions, no blanket 220 or whole-project status.",
+  "candidate": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+  "previous": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+  "sourceBuilds": [
+    {
+      "run": 48597826915,
+      "id": 16428389994,
+      "digest": "sha256:254594f54389755682b6e976a8912bcfd1b45c1d9b6d92616877ea18371aa99f",
+      "artifact": "a01-b2-clear-bases"
+    },
+    {
+      "run": 48600018928,
+      "id": 16429119910,
+      "digest": "sha256:2a70e5271811443fe57b390bf8d86958d380cb871cc92ba077190aead9fbe041",
+      "artifact": "a01-b2-ink-bases"
+    }
+  ],
+  "normalizedEntryAndPluginComparison": {
+    "root-dist/": {
+      "manifestCounts": [
+        648,
+        648
+      ],
+      "namedMap": 563,
+      "unmapped1": 85,
+      "entry": [
+        "assets/index-MU3MNqrD.js",
+        "assets/index-DoO4yMPl.js"
+      ],
+      "preloadSlots": 41,
+      "tagged": {
+        "builder-circuit-mna": [
+          "assets/plugin-BIhi1_W4.js",
+          "assets/plugin-DREWJdC9.js"
+        ],
+        "builder-custom-ode-lab": [
+          "assets/plugin-Dc86J6fZ.js",
+          "assets/plugin-BTCzUd1V.js"
+        ],
+        "builder-mechanics-lab": [
+          "assets/plugin-xQrX2Xo6.js",
+          "assets/plugin-BQLxdzHN.js"
+        ],
+        "builder-optics-ray": [
+          "assets/plugin-C2rRdREK.js",
+          "assets/plugin-Bka05bO-.js"
+        ],
+        "comp-chaos-normal-coriolis": [
+          "assets/plugin-WCe5wpmH.js",
+          "assets/plugin-Jd880TXr.js"
+        ],
+        "comp-rigid-rolling-slip": [
+          "assets/plugin-CQODLY7a.js",
+          "assets/plugin-y12tFuaE.js"
+        ],
+        "em-ac-generator-rms": [
+          "assets/plugin-2x953gtw.js",
+          "assets/plugin-C72mzXph.js"
+        ],
+        "em-capacitor-millikan": [
+          "assets/plugin-D_GpheXD.js",
+          "assets/plugin-Dhclbji-.js"
+        ],
+        "em-electrostatic-field": [
+          "assets/plugin-CIUBh8-g.js",
+          "assets/plugin-Cpk87l7L.js"
+        ],
+        "em-induction-double-rod": [
+          "assets/plugin-BT3PAxR1.js",
+          "assets/plugin-ILdhXhDo.js"
+        ],
+        "em-lc-rlc-oscillation": [
+          "assets/plugin-OVykYcXV.js",
+          "assets/plugin-1ASonZio.js"
+        ],
+        "em-transformer-grid": [
+          "assets/plugin-DtsYPnID.js",
+          "assets/plugin-rQzxWum0.js"
+        ],
+        "em-wireframe-rotation": [
+          "assets/plugin-CJJDybyW.js",
+          "assets/plugin-Sp1byE5Q.js"
+        ],
+        "exp-electrical-error-lab": [
+          "assets/plugin-D9DVtrFY.js",
+          "assets/plugin-DpFpShI3.js"
+        ],
+        "exp-mechanics-error-lab": [
+          "assets/plugin-sCqNadH_.js",
+          "assets/plugin-CrMassOQ.js"
+        ],
+        "mech-block-conveyor": [
+          "assets/plugin-BT3PAxR1.js",
+          "assets/plugin-ILdhXhDo.js"
+        ],
+        "mech-conical-turntable": [
+          "assets/plugin-KbaD0xaO.js",
+          "assets/plugin-Dd6EQbfs.js"
+        ],
+        "mech-constrained-velocity": [
+          "assets/plugin-DIqLHtBB.js",
+          "assets/plugin-kgemrBVw.js"
+        ],
+        "mech-dynamic-equilibrium": [
+          "assets/plugin-DBm3-uOQ.js",
+          "assets/plugin-qZNyyjOD.js"
+        ],
+        "mech-kinematics-chase": [
+          "assets/plugin-CJ_BpAY1.js",
+          "assets/plugin-CiwE1kUG.js"
+        ],
+        "mech-shm-resonance": [
+          "assets/plugin-B4xXFMnU.js",
+          "assets/plugin-_UHKLq-Z.js"
+        ],
+        "mech-spring-separation": [
+          "assets/plugin-DsnEflhb.js",
+          "assets/plugin-DD53msSs.js"
+        ],
+        "mech-vertical-circular": [
+          "assets/plugin-DAtcEyml.js",
+          "assets/plugin-C8JWWSO5.js"
+        ],
+        "optics-wave-interference": [
+          "assets/plugin-Cz6SV3WX.js",
+          "assets/plugin-lE7L-9OM.js"
+        ],
+        "thermo-cycles-kinetic-md": [
+          "assets/plugin-DUSPWLYR.js",
+          "assets/plugin-BgyjBEsT.js"
+        ],
+        "thermo-piston-gas-laws": [
+          "assets/plugin-B_jJBhL5.js",
+          "assets/plugin-uPTMRz1W.js"
+        ],
+        "wave-2d-ripple-fdtd": [
+          "assets/plugin-CUaQl4GC.js",
+          "assets/plugin-dtPYSTvX.js"
+        ],
+        "wave-vibration-coupling": [
+          "assets/plugin-C360XniF.js",
+          "assets/plugin-CwMRndZx.js"
+        ]
+      },
+      "selection": [
+        {
+          "old": "assets/engine-CATROB9G.js",
+          "new": "assets/engine-CwZmls2n.js",
+          "actualSHA1": "835df804cc41506571f4879786263eec13709394ab69f333b290c9e538935431",
+          "actualSHA2": "b3de7862be6914bc10ef9cefb80af6260da2fd9702222a88a908ec99621f716f",
+          "newIfOnlyMappedNames": "b3de7862be6914bc10ef9cefb80af6260da2fd9702222a88a908ec99621f716f",
+          "equal": true,
+          "exact": false,
+          "len1": 6784,
+          "len2": 6784
+        },
+        {
+          "old": "assets/index-B5WVw7-d.css",
+          "new": "assets/index-B5WVw7-d.css",
+          "actualSHA1": "6919891887bbca1025295057e1de7942859598b5ab362ad859fdba13d15f6bb3",
+          "actualSHA2": "6919891887bbca1025295057e1de7942859598b5ab362ad859fdba13d15f6bb3",
+          "newIfOnlyMappedNames": "6919891887bbca1025295057e1de7942859598b5ab362ad859fdba13d15f6bb3",
+          "equal": true,
+          "exact": true,
+          "len1": 156645,
+          "len2": 156645
+        },
+        {
+          "old": "assets/index-MU3MNqrD.js",
+          "new": "assets/index-DoO4yMPl.js",
+          "actualSHA1": "9e4d229659bd425947006a87c847b945229ec4bf69728562acdc37d6913db7fe",
+          "actualSHA2": "0958f37efdd1eb19c70460b34d37d06b1f0ced7ba2f59e44116d8aa84206a3eb",
+          "newIfOnlyMappedNames": "0958f37efdd1eb19c70460b34d37d06b1f0ced7ba2f59e44116d8aa84206a3eb",
+          "equal": true,
+          "exact": false,
+          "len1": 1138883,
+          "len2": 1138883
+        },
+        {
+          "old": "assets/marchingSquares-C8OgX60W.js",
+          "new": "assets/marchingSquares-C8OgX60W.js",
+          "actualSHA1": "f27f332ba7329f69a95a7522e8398cc7c4e0a871e652043f38be637962bff65c",
+          "actualSHA2": "f27f332ba7329f69a95a7522e8398cc7c4e0a871e652043f38be637962bff65c",
+          "newIfOnlyMappedNames": "f27f332ba7329f69a95a7522e8398cc7c4e0a871e652043f38be637962bff65c",
+          "equal": true,
+          "exact": true,
+          "len1": 1242,
+          "len2": 1242
+        },
+        {
+          "old": "assets/nonlinearMna-D6aZdNhq.js",
+          "new": "assets/nonlinearMna-D6aZdNhq.js",
+          "actualSHA1": "74c1e6f88d13dcaaa96f723eb70ae9ea50a175862dce446bafb10c5e60d2d1af",
+          "actualSHA2": "74c1e6f88d13dcaaa96f723eb70ae9ea50a175862dce446bafb10c5e60d2d1af",
+          "newIfOnlyMappedNames": "74c1e6f88d13dcaaa96f723eb70ae9ea50a175862dce446bafb10c5e60d2d1af",
+          "equal": true,
+          "exact": true,
+          "len1": 3761,
+          "len2": 3761
+        },
+        {
+          "old": "assets/percentages-BXMCSKIN-BcAUh2Nm.css",
+          "new": "assets/percentages-BXMCSKIN-BcAUh2Nm.css",
+          "actualSHA1": "454fd73ef2e9106e2232c3d98ae5a4960e331841afde9ca40cc0e339c3ecf2cb",
+          "actualSHA2": "454fd73ef2e9106e2232c3d98ae5a4960e331841afde9ca40cc0e339c3ecf2cb",
+          "newIfOnlyMappedNames": "454fd73ef2e9106e2232c3d98ae5a4960e331841afde9ca40cc0e339c3ecf2cb",
+          "equal": true,
+          "exact": true,
+          "len1": 145581,
+          "len2": 145581
+        },
+        {
+          "old": "assets/plugin-2x953gtw.js",
+          "new": "assets/plugin-C72mzXph.js",
+          "actualSHA1": "254e78bfa7a3da737c3fd6c00a01958328272237219b7a2cb6a519b58315d116",
+          "actualSHA2": "853f760241642e1145ebdfe4778f9c6386c3a6e2b6de3bf1930268d51b4f1d0e",
+          "newIfOnlyMappedNames": "853f760241642e1145ebdfe4778f9c6386c3a6e2b6de3bf1930268d51b4f1d0e",
+          "equal": true,
+          "exact": false,
+          "len1": 22955,
+          "len2": 22955
+        },
+        {
+          "old": "assets/plugin-B4xXFMnU.js",
+          "new": "assets/plugin-_UHKLq-Z.js",
+          "actualSHA1": "6d5f42c2dafd414b8f742d36b503b01fe274ba8ee79e1bcd9d19c5c5f341d535",
+          "actualSHA2": "83e79b6535e72a7b3355b13fa151d2c3cd140bc3f48db3a15c4b5fa96f614d5c",
+          "newIfOnlyMappedNames": "83e79b6535e72a7b3355b13fa151d2c3cd140bc3f48db3a15c4b5fa96f614d5c",
+          "equal": true,
+          "exact": false,
+          "len1": 26893,
+          "len2": 26893
+        },
+        {
+          "old": "assets/plugin-BIhi1_W4.js",
+          "new": "assets/plugin-DREWJdC9.js",
+          "actualSHA1": "6139fd176af0d09b3eaa51db9e83e19d099b01372fbdcc521915f41ee32bb4c6",
+          "actualSHA2": "f3cdd1a8e7920ddc672a95059fcd1c938ee7fbab4bed14a14bdcfb7d6cfb3368",
+          "newIfOnlyMappedNames": "caabbb94111746e3a493ba198d2d5fb2a9026f8bd7c08a5eea38ad2e995087ee",
+          "equal": false,
+          "exact": false,
+          "len1": 46650,
+          "len2": 46875
+        },
+        {
+          "old": "assets/plugin-BT3PAxR1.js",
+          "new": "assets/plugin-ILdhXhDo.js",
+          "actualSHA1": "5e0ea6921baaece4f2e679968210fea2b69a0672799f219a5cc2e602646d099b",
+          "actualSHA2": "0ac99e7c872e165fccb90c86597a67144aa41859ea52e546dd1309cacce1dd9b",
+          "newIfOnlyMappedNames": "0ac99e7c872e165fccb90c86597a67144aa41859ea52e546dd1309cacce1dd9b",
+          "equal": true,
+          "exact": false,
+          "len1": 25030,
+          "len2": 25030
+        },
+        {
+          "old": "assets/plugin-B_jJBhL5.js",
+          "new": "assets/plugin-uPTMRz1W.js",
+          "actualSHA1": "a5cf605cfd70ad1a66a766d29c3e2f8be0bc0abccb9a45776701b2199409d007",
+          "actualSHA2": "2016efd40bf1dae68734adf28096bc7ec5d488ad829f6581e477dd959f44d15f",
+          "newIfOnlyMappedNames": "2016efd40bf1dae68734adf28096bc7ec5d488ad829f6581e477dd959f44d15f",
+          "equal": true,
+          "exact": false,
+          "len1": 19171,
+          "len2": 19171
+        },
+        {
+          "old": "assets/plugin-C2rRdREK.js",
+          "new": "assets/plugin-Bka05bO-.js",
+          "actualSHA1": "3938d3a1c6547bfe02c7d056314bdca24030741fc843c513319cb5ec0351144f",
+          "actualSHA2": "c3903b06026d45b32212292c6cac937fdfd4a59f0a7d34dddd3cc4281c7b0444",
+          "newIfOnlyMappedNames": "c3903b06026d45b32212292c6cac937fdfd4a59f0a7d34dddd3cc4281c7b0444",
+          "equal": true,
+          "exact": false,
+          "len1": 43023,
+          "len2": 43023
+        },
+        {
+          "old": "assets/plugin-C360XniF.js",
+          "new": "assets/plugin-CwMRndZx.js",
+          "actualSHA1": "dad1042225ab6ab656aa17191e8494dbf25a9a808a48034ba866f17d76cd6274",
+          "actualSHA2": "3c4bcc104bb02f0f1eaa1cf16c89c2552948e50110c5d62d1e6c4e9de7d2baee",
+          "newIfOnlyMappedNames": "3c4bcc104bb02f0f1eaa1cf16c89c2552948e50110c5d62d1e6c4e9de7d2baee",
+          "equal": true,
+          "exact": false,
+          "len1": 43127,
+          "len2": 43127
+        },
+        {
+          "old": "assets/plugin-CIUBh8-g.js",
+          "new": "assets/plugin-Cpk87l7L.js",
+          "actualSHA1": "c37856065bd4ad8012f430d86836de0289ec25f709de15b6b700b0079085d22e",
+          "actualSHA2": "4531a155b72cae40a660a134ea68d5524a5954995193b5afbfcf8e4e307ea213",
+          "newIfOnlyMappedNames": "4531a155b72cae40a660a134ea68d5524a5954995193b5afbfcf8e4e307ea213",
+          "equal": true,
+          "exact": false,
+          "len1": 41391,
+          "len2": 41391
+        },
+        {
+          "old": "assets/plugin-CJJDybyW.js",
+          "new": "assets/plugin-Sp1byE5Q.js",
+          "actualSHA1": "80637d474b9a2fa66ab84ded2bcf40b342489ae5a783303180d4031583fd709c",
+          "actualSHA2": "15915a44c1842422099d20cc39814999c0a545db455e845055cdcce03de92d04",
+          "newIfOnlyMappedNames": "15915a44c1842422099d20cc39814999c0a545db455e845055cdcce03de92d04",
+          "equal": true,
+          "exact": false,
+          "len1": 30882,
+          "len2": 30882
+        },
+        {
+          "old": "assets/plugin-CJ_BpAY1.js",
+          "new": "assets/plugin-CiwE1kUG.js",
+          "actualSHA1": "9b2e0a9b3adeef241c8007731eb5de6af142a0a54034e0a26610e14f0cd68fba",
+          "actualSHA2": "022bbb6899c1fba4fc351ae58d854b3fd8fb0ce48a8eaac7bf4bb6f39e307e7d",
+          "newIfOnlyMappedNames": "022bbb6899c1fba4fc351ae58d854b3fd8fb0ce48a8eaac7bf4bb6f39e307e7d",
+          "equal": true,
+          "exact": false,
+          "len1": 12992,
+          "len2": 12992
+        },
+        {
+          "old": "assets/plugin-CQODLY7a.js",
+          "new": "assets/plugin-y12tFuaE.js",
+          "actualSHA1": "57a17ec896674756e2ef6865ecfb1ea04da9f32e9f6764a362912a62c487d491",
+          "actualSHA2": "b667386c164a7abd8c5cbe5130ec6d66cc5ee3f3ff61f26c9c1b65ef55097c73",
+          "newIfOnlyMappedNames": "b667386c164a7abd8c5cbe5130ec6d66cc5ee3f3ff61f26c9c1b65ef55097c73",
+          "equal": true,
+          "exact": false,
+          "len1": 23917,
+          "len2": 23917
+        },
+        {
+          "old": "assets/plugin-CUaQl4GC.js",
+          "new": "assets/plugin-dtPYSTvX.js",
+          "actualSHA1": "ae4169d594ef80908b9e3ae22c674d35cb1bb0004b63ad9ff7ab0cc4d0495f1b",
+          "actualSHA2": "f8eaa779372db965372c7a53bd5b06eb6f77a0b1200653e81411a4af8a9e869c",
+          "newIfOnlyMappedNames": "f8eaa779372db965372c7a53bd5b06eb6f77a0b1200653e81411a4af8a9e869c",
+          "equal": true,
+          "exact": false,
+          "len1": 35860,
+          "len2": 35860
+        },
+        {
+          "old": "assets/plugin-Cz6SV3WX.js",
+          "new": "assets/plugin-lE7L-9OM.js",
+          "actualSHA1": "0b3587c2cfebbf01094c7fedf0012b68126e2452b2e2b6872ba5836365bb9703",
+          "actualSHA2": "ea0afa50e553b0a1dc59bb8e847bd0b658ec6aec194bb4f5c2dc7c83323eb808",
+          "newIfOnlyMappedNames": "ea0afa50e553b0a1dc59bb8e847bd0b658ec6aec194bb4f5c2dc7c83323eb808",
+          "equal": true,
+          "exact": false,
+          "len1": 33398,
+          "len2": 33398
+        },
+        {
+          "old": "assets/plugin-D9DVtrFY.js",
+          "new": "assets/plugin-DpFpShI3.js",
+          "actualSHA1": "60cc9a003d2dbb1a3f7684c20321e0bc995776921817cfac890e3f024d727319",
+          "actualSHA2": "ed3ceee4bab5d0597b12441af99efd324a6e501832e704443dbe8cd298876054",
+          "newIfOnlyMappedNames": "ed3ceee4bab5d0597b12441af99efd324a6e501832e704443dbe8cd298876054",
+          "equal": true,
+          "exact": false,
+          "len1": 31401,
+          "len2": 31401
+        },
+        {
+          "old": "assets/plugin-DAtcEyml.js",
+          "new": "assets/plugin-C8JWWSO5.js",
+          "actualSHA1": "0c89dae43360c681f16791370f2f5a793d31af019cc9719584823f8eb489c31c",
+          "actualSHA2": "e49bfc2ca48544e3386e4c39726c36128305046cb2a4d4d6b1b568ae6d570b50",
+          "newIfOnlyMappedNames": "e49bfc2ca48544e3386e4c39726c36128305046cb2a4d4d6b1b568ae6d570b50",
+          "equal": true,
+          "exact": false,
+          "len1": 28027,
+          "len2": 28027
+        },
+        {
+          "old": "assets/plugin-DBm3-uOQ.js",
+          "new": "assets/plugin-qZNyyjOD.js",
+          "actualSHA1": "d86c674e0bc9874f6baa41076048579e308383e7520c5c927d9b9e52167c712f",
+          "actualSHA2": "bfc9ac76da8e1b6db6d34ac1c384ba1abb550295b3b16c73ca4019137a933212",
+          "newIfOnlyMappedNames": "bfc9ac76da8e1b6db6d34ac1c384ba1abb550295b3b16c73ca4019137a933212",
+          "equal": true,
+          "exact": false,
+          "len1": 30794,
+          "len2": 30794
+        },
+        {
+          "old": "assets/plugin-DIqLHtBB.js",
+          "new": "assets/plugin-kgemrBVw.js",
+          "actualSHA1": "3a27deb26ebc636569f3c321863ebd6285b85141972edf07f1c278fb3aa294ac",
+          "actualSHA2": "d2526b75147e3206d465ef833cde7af7f4cb2ef70aad43344c0bdd19f993af78",
+          "newIfOnlyMappedNames": "d2526b75147e3206d465ef833cde7af7f4cb2ef70aad43344c0bdd19f993af78",
+          "equal": true,
+          "exact": false,
+          "len1": 28957,
+          "len2": 28957
+        },
+        {
+          "old": "assets/plugin-DUSPWLYR.js",
+          "new": "assets/plugin-BgyjBEsT.js",
+          "actualSHA1": "d93c8cc551df6769ff1867421cf69f3e33c64701a076f694b322fc4d7fecff88",
+          "actualSHA2": "c4f05028a211bea0caffc66d99d08809b03fe974e2305f8d300dccbb4fe90a0a",
+          "newIfOnlyMappedNames": "c4f05028a211bea0caffc66d99d08809b03fe974e2305f8d300dccbb4fe90a0a",
+          "equal": true,
+          "exact": false,
+          "len1": 26781,
+          "len2": 26781
+        },
+        {
+          "old": "assets/plugin-D_GpheXD.js",
+          "new": "assets/plugin-Dhclbji-.js",
+          "actualSHA1": "be52532934d52da32bc04d398a31c11b8d31531aa35afe4bc5e53dca202cda03",
+          "actualSHA2": "506ff7187f7cb471eb662712c1d2a9fb5dd16ba02d60de01ec2c4c83fe197f40",
+          "newIfOnlyMappedNames": "506ff7187f7cb471eb662712c1d2a9fb5dd16ba02d60de01ec2c4c83fe197f40",
+          "equal": true,
+          "exact": false,
+          "len1": 31755,
+          "len2": 31755
+        },
+        {
+          "old": "assets/plugin-Dc86J6fZ.js",
+          "new": "assets/plugin-BTCzUd1V.js",
+          "actualSHA1": "75af5863d8e81d1fcc8f351e3860fcfa67b464b0659459b907ed1ab7e3ab651c",
+          "actualSHA2": "ad9b5df2cd4bac1301a2ade8b36ebd527617816e4e273136d08f8f5f381a96d3",
+          "newIfOnlyMappedNames": "ad9b5df2cd4bac1301a2ade8b36ebd527617816e4e273136d08f8f5f381a96d3",
+          "equal": true,
+          "exact": false,
+          "len1": 25763,
+          "len2": 25763
+        },
+        {
+          "old": "assets/plugin-DsnEflhb.js",
+          "new": "assets/plugin-DD53msSs.js",
+          "actualSHA1": "37a9627744f9b3d29d14b972bcb0aff14061f97eb02d0c0e7eb56a668b2ea6f1",
+          "actualSHA2": "99ff25666b0e80811ca4ddb0e280557aa70f6fb0936a3cfd3d8572defc5dcb52",
+          "newIfOnlyMappedNames": "99ff25666b0e80811ca4ddb0e280557aa70f6fb0936a3cfd3d8572defc5dcb52",
+          "equal": true,
+          "exact": false,
+          "len1": 18965,
+          "len2": 18965
+        },
+        {
+          "old": "assets/plugin-DtsYPnID.js",
+          "new": "assets/plugin-rQzxWum0.js",
+          "actualSHA1": "79514b058bd5cbe914b82cfd59cb2da538c49bfe90e8ae5e030a756282d6def4",
+          "actualSHA2": "10c10e543413e9700c7bbb793d2c2673e1a37776228feb93126798e093a91c43",
+          "newIfOnlyMappedNames": "10c10e543413e9700c7bbb793d2c2673e1a37776228feb93126798e093a91c43",
+          "equal": true,
+          "exact": false,
+          "len1": 28349,
+          "len2": 28349
+        },
+        {
+          "old": "assets/plugin-KbaD0xaO.js",
+          "new": "assets/plugin-Dd6EQbfs.js",
+          "actualSHA1": "0c05d9c3a529f3c7edecbfc032760391b7033bf5201c82bd71c4bb83cb8c68af",
+          "actualSHA2": "0ae330c45e822d8565235d62e90aaa9f2a090a76f95837b954c7121af6c97093",
+          "newIfOnlyMappedNames": "0ae330c45e822d8565235d62e90aaa9f2a090a76f95837b954c7121af6c97093",
+          "equal": true,
+          "exact": false,
+          "len1": 36449,
+          "len2": 36449
+        },
+        {
+          "old": "assets/plugin-OVykYcXV.js",
+          "new": "assets/plugin-1ASonZio.js",
+          "actualSHA1": "519e4d60260393f44cfeea9d3492c7501ece5c4aba83b037d3e33b6eb8c664f4",
+          "actualSHA2": "7971a8e8314cfe743b100e57938169bf8e0c339e7dd664d5cf088ca7735028b0",
+          "newIfOnlyMappedNames": "7971a8e8314cfe743b100e57938169bf8e0c339e7dd664d5cf088ca7735028b0",
+          "equal": true,
+          "exact": false,
+          "len1": 30270,
+          "len2": 30270
+        },
+        {
+          "old": "assets/plugin-WCe5wpmH.js",
+          "new": "assets/plugin-Jd880TXr.js",
+          "actualSHA1": "9deff0337ed2deb514156516971bbf7190adb3c7c7bcefd6b32ddd36fbfb1c1d",
+          "actualSHA2": "1f68fa3ecac2c604b4b763301b65deade45d998a8e4a61620a839d6e3c789c21",
+          "newIfOnlyMappedNames": "1f68fa3ecac2c604b4b763301b65deade45d998a8e4a61620a839d6e3c789c21",
+          "equal": true,
+          "exact": false,
+          "len1": 28175,
+          "len2": 28175
+        },
+        {
+          "old": "assets/plugin-sCqNadH_.js",
+          "new": "assets/plugin-CrMassOQ.js",
+          "actualSHA1": "1f942cdc585619c8581c16db76ecd81104a93aaad93e0bcc70f13069cae3e480",
+          "actualSHA2": "d3103fca48bf1d00155a59a1232aa4a7ed28c24fc0a7e4a31c30f82da358db80",
+          "newIfOnlyMappedNames": "d3103fca48bf1d00155a59a1232aa4a7ed28c24fc0a7e4a31c30f82da358db80",
+          "equal": true,
+          "exact": false,
+          "len1": 32114,
+          "len2": 32114
+        },
+        {
+          "old": "assets/plugin-xQrX2Xo6.js",
+          "new": "assets/plugin-BQLxdzHN.js",
+          "actualSHA1": "c3abc83c04e703161fefcd4a0328dad6d598e77e79fbbf749d9c96a9cf9ee358",
+          "actualSHA2": "b1865b4789be557be58397c25a96e42afdad198b15c9d3f48e84847380569b9c",
+          "newIfOnlyMappedNames": "b1865b4789be557be58397c25a96e42afdad198b15c9d3f48e84847380569b9c",
+          "equal": true,
+          "exact": false,
+          "len1": 25649,
+          "len2": 25649
+        },
+        {
+          "old": "assets/secondary-reference-CaMHiFwg.css",
+          "new": "assets/secondary-reference-CaMHiFwg.css",
+          "actualSHA1": "c53ebe2ea8c5353e575fd8ba50d0ea808dc0343389139be341adc522d2c286fa",
+          "actualSHA2": "c53ebe2ea8c5353e575fd8ba50d0ea808dc0343389139be341adc522d2c286fa",
+          "newIfOnlyMappedNames": "c53ebe2ea8c5353e575fd8ba50d0ea808dc0343389139be341adc522d2c286fa",
+          "equal": true,
+          "exact": true,
+          "len1": 18229,
+          "len2": 18229
+        },
+        {
+          "old": "assets/seededPrng-dlgGtn-y.js",
+          "new": "assets/seededPrng-dlgGtn-y.js",
+          "actualSHA1": "97d5a51c04af97b00a760a3cc77142e718885fbb461c91f4948447c4b01e5368",
+          "actualSHA2": "97d5a51c04af97b00a760a3cc77142e718885fbb461c91f4948447c4b01e5368",
+          "newIfOnlyMappedNames": "97d5a51c04af97b00a760a3cc77142e718885fbb461c91f4948447c4b01e5368",
+          "equal": true,
+          "exact": true,
+          "len1": 459,
+          "len2": 459
+        },
+        {
+          "old": "assets/udwadiaKalaba-BuZuqGxh.js",
+          "new": "assets/udwadiaKalaba-BuZuqGxh.js",
+          "actualSHA1": "540bb4046d4082384b3785a6c25bfb12051555b1b32a01deea9370e93a6feb4f",
+          "actualSHA2": "540bb4046d4082384b3785a6c25bfb12051555b1b32a01deea9370e93a6feb4f",
+          "newIfOnlyMappedNames": "540bb4046d4082384b3785a6c25bfb12051555b1b32a01deea9370e93a6feb4f",
+          "equal": true,
+          "exact": true,
+          "len1": 2420,
+          "len2": 2420
+        },
+        {
+          "old": "index.html",
+          "new": "index.html",
+          "actualSHA1": "54f74019e93ebc1f79e7285e812ec1965f041f568b1fe50111a204a47a4119c2",
+          "actualSHA2": "b472357baaa8d075890007c7818d2fded37dd420d6e178ed6528844c1487d78e",
+          "newIfOnlyMappedNames": "b472357baaa8d075890007c7818d2fded37dd420d6e178ed6528844c1487d78e",
+          "equal": true,
+          "exact": false,
+          "len1": 671,
+          "len2": 671
+        }
+      ]
+    },
+    "pages-dist/": {
+      "manifestCounts": [
+        648,
+        648
+      ],
+      "namedMap": 563,
+      "unmapped1": 85,
+      "entry": [
+        "assets/index-g19x9zvW.js",
+        "assets/index-DQX96l28.js"
+      ],
+      "preloadSlots": 41,
+      "tagged": {
+        "builder-circuit-mna": [
+          "assets/plugin-pbgYDE7Z.js",
+          "assets/plugin-DVq01ZuI.js"
+        ],
+        "builder-custom-ode-lab": [
+          "assets/plugin-DmQ1i4EV.js",
+          "assets/plugin-4gO4q__l.js"
+        ],
+        "builder-mechanics-lab": [
+          "assets/plugin-B8e1s_0u.js",
+          "assets/plugin-DlxKCEm4.js"
+        ],
+        "builder-optics-ray": [
+          "assets/plugin--TNWgKJT.js",
+          "assets/plugin-CAHxkqIs.js"
+        ],
+        "comp-chaos-normal-coriolis": [
+          "assets/plugin-CIiMWqAt.js",
+          "assets/plugin-MJicVMgj.js"
+        ],
+        "comp-rigid-rolling-slip": [
+          "assets/plugin-BNcXFviF.js",
+          "assets/plugin-C7kcfvlV.js"
+        ],
+        "em-ac-generator-rms": [
+          "assets/plugin-D4nMzfZG.js",
+          "assets/plugin-Dhacif7i.js"
+        ],
+        "em-capacitor-millikan": [
+          "assets/plugin-ChSLup8J.js",
+          "assets/plugin-BLJ7Apxu.js"
+        ],
+        "em-electrostatic-field": [
+          "assets/plugin-CZLp_bze.js",
+          "assets/plugin-D732lv5D.js"
+        ],
+        "em-induction-double-rod": [
+          "assets/plugin-DWiPulyn.js",
+          "assets/plugin-Dq_ACKDb.js"
+        ],
+        "em-lc-rlc-oscillation": [
+          "assets/plugin-DPGsxVNu.js",
+          "assets/plugin-BnUr4h3V.js"
+        ],
+        "em-transformer-grid": [
+          "assets/plugin-vs_NVynb.js",
+          "assets/plugin-BErNmpo8.js"
+        ],
+        "em-wireframe-rotation": [
+          "assets/plugin-BZKXqLAi.js",
+          "assets/plugin-BR7XWQnO.js"
+        ],
+        "exp-electrical-error-lab": [
+          "assets/plugin-BxVxliXR.js",
+          "assets/plugin-DOCo_yWJ.js"
+        ],
+        "exp-mechanics-error-lab": [
+          "assets/plugin-D7HIOi7m.js",
+          "assets/plugin-BwqNmnmA.js"
+        ],
+        "mech-block-conveyor": [
+          "assets/plugin-DWiPulyn.js",
+          "assets/plugin-Dq_ACKDb.js"
+        ],
+        "mech-conical-turntable": [
+          "assets/plugin-FMwxFemM.js",
+          "assets/plugin-ClIdrKzI.js"
+        ],
+        "mech-constrained-velocity": [
+          "assets/plugin-7PGwcmtu.js",
+          "assets/plugin-d7JmNMDk.js"
+        ],
+        "mech-dynamic-equilibrium": [
+          "assets/plugin-Cb9HjbrF.js",
+          "assets/plugin-DBL9RlZa.js"
+        ],
+        "mech-kinematics-chase": [
+          "assets/plugin-BwrPnPti.js",
+          "assets/plugin-C86NgmaY.js"
+        ],
+        "mech-shm-resonance": [
+          "assets/plugin-Cl1GQgpC.js",
+          "assets/plugin-Cm4DoEqw.js"
+        ],
+        "mech-spring-separation": [
+          "assets/plugin-Bg27Im4T.js",
+          "assets/plugin-D4vPBapc.js"
+        ],
+        "mech-vertical-circular": [
+          "assets/plugin-BFaneOo2.js",
+          "assets/plugin-CyPZQBBe.js"
+        ],
+        "optics-wave-interference": [
+          "assets/plugin-BsBasQDe.js",
+          "assets/plugin-BLc1pnnF.js"
+        ],
+        "thermo-cycles-kinetic-md": [
+          "assets/plugin-Ci9qvzea.js",
+          "assets/plugin-CptMTvwj.js"
+        ],
+        "thermo-piston-gas-laws": [
+          "assets/plugin-KY1mdhyh.js",
+          "assets/plugin-B82YHcMl.js"
+        ],
+        "wave-2d-ripple-fdtd": [
+          "assets/plugin-B7lGWrL5.js",
+          "assets/plugin-CXK9AC3z.js"
+        ],
+        "wave-vibration-coupling": [
+          "assets/plugin-WKWDCZnQ.js",
+          "assets/plugin-BRcJnsEx.js"
+        ]
+      },
+      "selection": [
+        {
+          "old": "assets/engine-KM2p_ciS.js",
+          "new": "assets/engine-CIq25Jc1.js",
+          "actualSHA1": "f414cf6c92c48053d6b52751d17014bd2598956527dab9abadf3c0e6af742da9",
+          "actualSHA2": "b7d7e86c6c78fc0fe96a82a9d0abea423cb8d59676758a9c63297396b314ad9c",
+          "newIfOnlyMappedNames": "b7d7e86c6c78fc0fe96a82a9d0abea423cb8d59676758a9c63297396b314ad9c",
+          "equal": true,
+          "exact": false,
+          "len1": 6784,
+          "len2": 6784
+        },
+        {
+          "old": "assets/index-8jRMPINh.css",
+          "new": "assets/index-8jRMPINh.css",
+          "actualSHA1": "0dbf6f690a039e4bad0857d35269488c4994477307d62b9591a32a4feb8beae6",
+          "actualSHA2": "0dbf6f690a039e4bad0857d35269488c4994477307d62b9591a32a4feb8beae6",
+          "newIfOnlyMappedNames": "0dbf6f690a039e4bad0857d35269488c4994477307d62b9591a32a4feb8beae6",
+          "equal": true,
+          "exact": true,
+          "len1": 157245,
+          "len2": 157245
+        },
+        {
+          "old": "assets/index-g19x9zvW.js",
+          "new": "assets/index-DQX96l28.js",
+          "actualSHA1": "e39d46fc0d3ac009ac683cd0df1959d64cab809a4bbdc79ecc7969e25b572df1",
+          "actualSHA2": "41a142fd7393f491d6502f880050075b7563d640f2bd5516b36e7645f69f4d38",
+          "newIfOnlyMappedNames": "41a142fd7393f491d6502f880050075b7563d640f2bd5516b36e7645f69f4d38",
+          "equal": true,
+          "exact": false,
+          "len1": 1138923,
+          "len2": 1138923
+        },
+        {
+          "old": "assets/marchingSquares-C8OgX60W.js",
+          "new": "assets/marchingSquares-C8OgX60W.js",
+          "actualSHA1": "f27f332ba7329f69a95a7522e8398cc7c4e0a871e652043f38be637962bff65c",
+          "actualSHA2": "f27f332ba7329f69a95a7522e8398cc7c4e0a871e652043f38be637962bff65c",
+          "newIfOnlyMappedNames": "f27f332ba7329f69a95a7522e8398cc7c4e0a871e652043f38be637962bff65c",
+          "equal": true,
+          "exact": true,
+          "len1": 1242,
+          "len2": 1242
+        },
+        {
+          "old": "assets/nonlinearMna-D6aZdNhq.js",
+          "new": "assets/nonlinearMna-D6aZdNhq.js",
+          "actualSHA1": "74c1e6f88d13dcaaa96f723eb70ae9ea50a175862dce446bafb10c5e60d2d1af",
+          "actualSHA2": "74c1e6f88d13dcaaa96f723eb70ae9ea50a175862dce446bafb10c5e60d2d1af",
+          "newIfOnlyMappedNames": "74c1e6f88d13dcaaa96f723eb70ae9ea50a175862dce446bafb10c5e60d2d1af",
+          "equal": true,
+          "exact": true,
+          "len1": 3761,
+          "len2": 3761
+        },
+        {
+          "old": "assets/percentages-BXMCSKIN-DLejSqV9.css",
+          "new": "assets/percentages-BXMCSKIN-DLejSqV9.css",
+          "actualSHA1": "afdeb600deff496419745cf24f5d8f1f3dea606a5c32ee27f779030849db0f59",
+          "actualSHA2": "afdeb600deff496419745cf24f5d8f1f3dea606a5c32ee27f779030849db0f59",
+          "newIfOnlyMappedNames": "afdeb600deff496419745cf24f5d8f1f3dea606a5c32ee27f779030849db0f59",
+          "equal": true,
+          "exact": true,
+          "len1": 145621,
+          "len2": 145621
+        },
+        {
+          "old": "assets/plugin--TNWgKJT.js",
+          "new": "assets/plugin-CAHxkqIs.js",
+          "actualSHA1": "8c775b161f8cf939e4bce112d5ded6b0d1cf303a8e8e968e9b1b18fdcd64915d",
+          "actualSHA2": "54f7fbf1da9aefa6b0cf991e1299106603ea2c7698a70a926bc4fc26715969c0",
+          "newIfOnlyMappedNames": "54f7fbf1da9aefa6b0cf991e1299106603ea2c7698a70a926bc4fc26715969c0",
+          "equal": true,
+          "exact": false,
+          "len1": 43023,
+          "len2": 43023
+        },
+        {
+          "old": "assets/plugin-7PGwcmtu.js",
+          "new": "assets/plugin-d7JmNMDk.js",
+          "actualSHA1": "e37e22ead70da3dc4c1f9c7387db6ed1c196ccb52221290e7d8fd2cef7eba6aa",
+          "actualSHA2": "bc4da676f056ccae482c97012b856fbf491c14d65ede1856088b24b893bae3c3",
+          "newIfOnlyMappedNames": "bc4da676f056ccae482c97012b856fbf491c14d65ede1856088b24b893bae3c3",
+          "equal": true,
+          "exact": false,
+          "len1": 28957,
+          "len2": 28957
+        },
+        {
+          "old": "assets/plugin-B7lGWrL5.js",
+          "new": "assets/plugin-CXK9AC3z.js",
+          "actualSHA1": "d5cf3909d4f66c849f5c2e4b8460db278561bb4d8718056793e00303e55121ee",
+          "actualSHA2": "aab16f1cc8db5fc924e14d3e6b140ec89a2772d4aa1e5fe4e25cc6df53d24517",
+          "newIfOnlyMappedNames": "aab16f1cc8db5fc924e14d3e6b140ec89a2772d4aa1e5fe4e25cc6df53d24517",
+          "equal": true,
+          "exact": false,
+          "len1": 35860,
+          "len2": 35860
+        },
+        {
+          "old": "assets/plugin-B8e1s_0u.js",
+          "new": "assets/plugin-DlxKCEm4.js",
+          "actualSHA1": "1b91c57b33c45aa1cfbd6b684629111be65825dcdaebfe2c1ba0ebebbc2c7487",
+          "actualSHA2": "94a17e3e5245b46e1c6853596fb8e8684db7f7e47c2ab05de49bd1d501833c37",
+          "newIfOnlyMappedNames": "94a17e3e5245b46e1c6853596fb8e8684db7f7e47c2ab05de49bd1d501833c37",
+          "equal": true,
+          "exact": false,
+          "len1": 25649,
+          "len2": 25649
+        },
+        {
+          "old": "assets/plugin-BFaneOo2.js",
+          "new": "assets/plugin-CyPZQBBe.js",
+          "actualSHA1": "6e70cb19b309f3344b7881c777b475bc18f951c1cdcf262134bbd2f49247ce42",
+          "actualSHA2": "7e73daae169f7b74e5e31644b67ebf80e172acd064cfc5fcf03ea8fcf81242c7",
+          "newIfOnlyMappedNames": "7e73daae169f7b74e5e31644b67ebf80e172acd064cfc5fcf03ea8fcf81242c7",
+          "equal": true,
+          "exact": false,
+          "len1": 28027,
+          "len2": 28027
+        },
+        {
+          "old": "assets/plugin-BNcXFviF.js",
+          "new": "assets/plugin-C7kcfvlV.js",
+          "actualSHA1": "508e5ddb828407c89e40777bcb290ad98121751118ba12f93019f34776354099",
+          "actualSHA2": "29879699318f73abe2bb66570da1fcc668a176b3ad41bda88bb366f9bad3fff9",
+          "newIfOnlyMappedNames": "29879699318f73abe2bb66570da1fcc668a176b3ad41bda88bb366f9bad3fff9",
+          "equal": true,
+          "exact": false,
+          "len1": 23917,
+          "len2": 23917
+        },
+        {
+          "old": "assets/plugin-BZKXqLAi.js",
+          "new": "assets/plugin-BR7XWQnO.js",
+          "actualSHA1": "f4d311ee0c888196b94914768f13e49d281febcc70e9e44fb2a70dfa5f1e9ef4",
+          "actualSHA2": "f94dd36f481bddd6024ff634c46da3438b90be717c534856c667d17e85322900",
+          "newIfOnlyMappedNames": "f94dd36f481bddd6024ff634c46da3438b90be717c534856c667d17e85322900",
+          "equal": true,
+          "exact": false,
+          "len1": 30882,
+          "len2": 30882
+        },
+        {
+          "old": "assets/plugin-Bg27Im4T.js",
+          "new": "assets/plugin-D4vPBapc.js",
+          "actualSHA1": "96c402cb3dd91c6b7b067e2b066741c8c5af4f29ceca19d0411064254ecb6430",
+          "actualSHA2": "416bce3abf1d93dba63f73027ab5ef00f84e3dba25b69bea72cd5a63e6ea9d4c",
+          "newIfOnlyMappedNames": "416bce3abf1d93dba63f73027ab5ef00f84e3dba25b69bea72cd5a63e6ea9d4c",
+          "equal": true,
+          "exact": false,
+          "len1": 18965,
+          "len2": 18965
+        },
+        {
+          "old": "assets/plugin-BsBasQDe.js",
+          "new": "assets/plugin-BLc1pnnF.js",
+          "actualSHA1": "1683416f55cbda63e1034f36896ca53df295214f068b4afe6d91a28a926b9a0e",
+          "actualSHA2": "97678176f3672e806960442cbaebd363c9c486e5d9fde715145ff5d430013838",
+          "newIfOnlyMappedNames": "97678176f3672e806960442cbaebd363c9c486e5d9fde715145ff5d430013838",
+          "equal": true,
+          "exact": false,
+          "len1": 33398,
+          "len2": 33398
+        },
+        {
+          "old": "assets/plugin-BwrPnPti.js",
+          "new": "assets/plugin-C86NgmaY.js",
+          "actualSHA1": "9c9dce630ed41990b7d90a0291247aea2276d7513b60e83807578d4919df5b9d",
+          "actualSHA2": "005a6236e26b56d5afedb8e67cfda5ab15e394364b1322609126e9a3eb92ced5",
+          "newIfOnlyMappedNames": "005a6236e26b56d5afedb8e67cfda5ab15e394364b1322609126e9a3eb92ced5",
+          "equal": true,
+          "exact": false,
+          "len1": 12992,
+          "len2": 12992
+        },
+        {
+          "old": "assets/plugin-BxVxliXR.js",
+          "new": "assets/plugin-DOCo_yWJ.js",
+          "actualSHA1": "4b9d700862d0af8fdb83810e481b759dd8c39096e8a89dd89ba17a95aaddb4d5",
+          "actualSHA2": "d27e60c18b214bd2faf1311fd21bd6e1da0665b9a6277b22fb8396b47c09d8cd",
+          "newIfOnlyMappedNames": "d27e60c18b214bd2faf1311fd21bd6e1da0665b9a6277b22fb8396b47c09d8cd",
+          "equal": true,
+          "exact": false,
+          "len1": 31401,
+          "len2": 31401
+        },
+        {
+          "old": "assets/plugin-CIiMWqAt.js",
+          "new": "assets/plugin-MJicVMgj.js",
+          "actualSHA1": "8f5731cd182f80deaedb754680cb7bc457329e664435a3ec52f5127283d5e8d0",
+          "actualSHA2": "8daae47d36de8f36fd7d1f4c9a44cc94dd4b661cb8a43efbe00bf8700d092a81",
+          "newIfOnlyMappedNames": "8daae47d36de8f36fd7d1f4c9a44cc94dd4b661cb8a43efbe00bf8700d092a81",
+          "equal": true,
+          "exact": false,
+          "len1": 28175,
+          "len2": 28175
+        },
+        {
+          "old": "assets/plugin-CZLp_bze.js",
+          "new": "assets/plugin-D732lv5D.js",
+          "actualSHA1": "efc49cc2f9d2eb2d0535688e3ee4f5f055b74af071a6b3bad519fe39f3892362",
+          "actualSHA2": "b5bdd4cd8eef79b4638f88f6f9111dfad1c85f9e2757f88d7aca9672ac180825",
+          "newIfOnlyMappedNames": "b5bdd4cd8eef79b4638f88f6f9111dfad1c85f9e2757f88d7aca9672ac180825",
+          "equal": true,
+          "exact": false,
+          "len1": 41391,
+          "len2": 41391
+        },
+        {
+          "old": "assets/plugin-Cb9HjbrF.js",
+          "new": "assets/plugin-DBL9RlZa.js",
+          "actualSHA1": "002826d20894ddf79116bedbd8297f21d74acf625087daaca5b64e6414e0d648",
+          "actualSHA2": "088521d258513b46febb4716fc58fec937341f7267dcdb5f3da0810757108826",
+          "newIfOnlyMappedNames": "088521d258513b46febb4716fc58fec937341f7267dcdb5f3da0810757108826",
+          "equal": true,
+          "exact": false,
+          "len1": 30794,
+          "len2": 30794
+        },
+        {
+          "old": "assets/plugin-ChSLup8J.js",
+          "new": "assets/plugin-BLJ7Apxu.js",
+          "actualSHA1": "f55699903d653326a86a7a4d776611347b3c1d8d7142bd9eb7ca3a7d298eb266",
+          "actualSHA2": "60521bc5f6a63b28cc6755b5a9a3e65b28255d5bc6450e52d61cb203cd074718",
+          "newIfOnlyMappedNames": "60521bc5f6a63b28cc6755b5a9a3e65b28255d5bc6450e52d61cb203cd074718",
+          "equal": true,
+          "exact": false,
+          "len1": 31755,
+          "len2": 31755
+        },
+        {
+          "old": "assets/plugin-Ci9qvzea.js",
+          "new": "assets/plugin-CptMTvwj.js",
+          "actualSHA1": "8bd16a91f58f403b58aca8683e71d5ad4da1d8157fad66b6c1fa484cd5a3fd25",
+          "actualSHA2": "3964b3d5db66ceb329287d38643cbe1e6bbbff016c1bd8cf98205c6584b3762f",
+          "newIfOnlyMappedNames": "3964b3d5db66ceb329287d38643cbe1e6bbbff016c1bd8cf98205c6584b3762f",
+          "equal": true,
+          "exact": false,
+          "len1": 26781,
+          "len2": 26781
+        },
+        {
+          "old": "assets/plugin-Cl1GQgpC.js",
+          "new": "assets/plugin-Cm4DoEqw.js",
+          "actualSHA1": "fdc918d8a34579f4928ea12253a79e553acabd2f0206a23f2daa9c36eaa0c1a2",
+          "actualSHA2": "07e59b5ebf0a50c894eecf041e41596dbada2be6560201202c9a2c60f8627ec4",
+          "newIfOnlyMappedNames": "07e59b5ebf0a50c894eecf041e41596dbada2be6560201202c9a2c60f8627ec4",
+          "equal": true,
+          "exact": false,
+          "len1": 26893,
+          "len2": 26893
+        },
+        {
+          "old": "assets/plugin-D4nMzfZG.js",
+          "new": "assets/plugin-Dhacif7i.js",
+          "actualSHA1": "6240f927eb65b45143b7a51e4272bff056f9716b6f0a0e4ca635f79654e03037",
+          "actualSHA2": "9ae45f85f8c2dd7d5682ffad1fc41eff37b00baf276cbe43f1aa7a1ae9f85ed3",
+          "newIfOnlyMappedNames": "9ae45f85f8c2dd7d5682ffad1fc41eff37b00baf276cbe43f1aa7a1ae9f85ed3",
+          "equal": true,
+          "exact": false,
+          "len1": 22955,
+          "len2": 22955
+        },
+        {
+          "old": "assets/plugin-D7HIOi7m.js",
+          "new": "assets/plugin-BwqNmnmA.js",
+          "actualSHA1": "c5c38e3e6ef53f1fcfed99298ed990bcec7fbf615a036e5f97f9a177518e47b9",
+          "actualSHA2": "2c53dca2a38fec0c03986a50874cf00b9365f8e8bec3759bc41a72561411c495",
+          "newIfOnlyMappedNames": "2c53dca2a38fec0c03986a50874cf00b9365f8e8bec3759bc41a72561411c495",
+          "equal": true,
+          "exact": false,
+          "len1": 32114,
+          "len2": 32114
+        },
+        {
+          "old": "assets/plugin-DPGsxVNu.js",
+          "new": "assets/plugin-BnUr4h3V.js",
+          "actualSHA1": "e2034772e7bd8e979d14f462e250295b4c85ac1c2b07fac55854fc0819a76ee7",
+          "actualSHA2": "702f0f3fda225eb9bf832609c5b26d783df5fa2675e31c2eb924dedb9615a9fb",
+          "newIfOnlyMappedNames": "702f0f3fda225eb9bf832609c5b26d783df5fa2675e31c2eb924dedb9615a9fb",
+          "equal": true,
+          "exact": false,
+          "len1": 30270,
+          "len2": 30270
+        },
+        {
+          "old": "assets/plugin-DWiPulyn.js",
+          "new": "assets/plugin-Dq_ACKDb.js",
+          "actualSHA1": "6764a5527941cc74f09bd7721b3eec65ad07defe5ec87784593bf7f5e4924545",
+          "actualSHA2": "c50f64392ed4c9771e557f01aa8211cd3a0f4c44e700bd8046e73cdc2092265d",
+          "newIfOnlyMappedNames": "c50f64392ed4c9771e557f01aa8211cd3a0f4c44e700bd8046e73cdc2092265d",
+          "equal": true,
+          "exact": false,
+          "len1": 25030,
+          "len2": 25030
+        },
+        {
+          "old": "assets/plugin-DmQ1i4EV.js",
+          "new": "assets/plugin-4gO4q__l.js",
+          "actualSHA1": "f22a564bc27c6ae838cc734c848c63afe476b476208d6b619de8a1f5a9c57d25",
+          "actualSHA2": "7c7e8fd3c35bf5517c375506357cff338a6e8c13f9495959231cbbcf50653129",
+          "newIfOnlyMappedNames": "7c7e8fd3c35bf5517c375506357cff338a6e8c13f9495959231cbbcf50653129",
+          "equal": true,
+          "exact": false,
+          "len1": 25763,
+          "len2": 25763
+        },
+        {
+          "old": "assets/plugin-FMwxFemM.js",
+          "new": "assets/plugin-ClIdrKzI.js",
+          "actualSHA1": "24a4a3b277929866a361603071c9b034bf5018b064384a45ef34cd80c4a8f391",
+          "actualSHA2": "bb8f570af81904ba2ef14c3b6e5b260100630d7135a9152522a34f6925ca5d3f",
+          "newIfOnlyMappedNames": "bb8f570af81904ba2ef14c3b6e5b260100630d7135a9152522a34f6925ca5d3f",
+          "equal": true,
+          "exact": false,
+          "len1": 36449,
+          "len2": 36449
+        },
+        {
+          "old": "assets/plugin-KY1mdhyh.js",
+          "new": "assets/plugin-B82YHcMl.js",
+          "actualSHA1": "52bd4cbbe7018cbd32b5e8d33f7a713e452cee47cf690467479f47feaa682482",
+          "actualSHA2": "1a739137564f596f9d92c7f0d7d2bc591f9cb698024eded835bc238154644332",
+          "newIfOnlyMappedNames": "1a739137564f596f9d92c7f0d7d2bc591f9cb698024eded835bc238154644332",
+          "equal": true,
+          "exact": false,
+          "len1": 19171,
+          "len2": 19171
+        },
+        {
+          "old": "assets/plugin-WKWDCZnQ.js",
+          "new": "assets/plugin-BRcJnsEx.js",
+          "actualSHA1": "55dd49995399e5385521e6347e4c0eb59285321da40eb834a6ae7a65607b0bdf",
+          "actualSHA2": "5126332ed33a06be4c28bc886df8a434e32ead0f2a9b52561ec9dc7df7c6aefc",
+          "newIfOnlyMappedNames": "5126332ed33a06be4c28bc886df8a434e32ead0f2a9b52561ec9dc7df7c6aefc",
+          "equal": true,
+          "exact": false,
+          "len1": 43127,
+          "len2": 43127
+        },
+        {
+          "old": "assets/plugin-pbgYDE7Z.js",
+          "new": "assets/plugin-DVq01ZuI.js",
+          "actualSHA1": "5bed31c801d06699786b34e2865a571ea2809ed9f11a6274a9f34607d6c79041",
+          "actualSHA2": "88f3074b8eea96ea452c06338bfdfe951fbdf50eef8fb357c1a0d71b6d0b18fa",
+          "newIfOnlyMappedNames": "c032482590d2b339a4554057cfcb9bbfb30689a8b77adaa26978a9802817efe9",
+          "equal": false,
+          "exact": false,
+          "len1": 46650,
+          "len2": 46875
+        },
+        {
+          "old": "assets/plugin-vs_NVynb.js",
+          "new": "assets/plugin-BErNmpo8.js",
+          "actualSHA1": "5609777fabd92ab935b58809a34953dbf4bbbac2e6a3bfe2688e447aebb06ab6",
+          "actualSHA2": "817ac09938cebd3ed846d134ae2be7dc9ffde75fd4a20c0e9f8209df72eb863a",
+          "newIfOnlyMappedNames": "817ac09938cebd3ed846d134ae2be7dc9ffde75fd4a20c0e9f8209df72eb863a",
+          "equal": true,
+          "exact": false,
+          "len1": 28349,
+          "len2": 28349
+        },
+        {
+          "old": "assets/secondary-reference-CaMHiFwg.css",
+          "new": "assets/secondary-reference-CaMHiFwg.css",
+          "actualSHA1": "c53ebe2ea8c5353e575fd8ba50d0ea808dc0343389139be341adc522d2c286fa",
+          "actualSHA2": "c53ebe2ea8c5353e575fd8ba50d0ea808dc0343389139be341adc522d2c286fa",
+          "newIfOnlyMappedNames": "c53ebe2ea8c5353e575fd8ba50d0ea808dc0343389139be341adc522d2c286fa",
+          "equal": true,
+          "exact": true,
+          "len1": 18229,
+          "len2": 18229
+        },
+        {
+          "old": "assets/seededPrng-dlgGtn-y.js",
+          "new": "assets/seededPrng-dlgGtn-y.js",
+          "actualSHA1": "97d5a51c04af97b00a760a3cc77142e718885fbb461c91f4948447c4b01e5368",
+          "actualSHA2": "97d5a51c04af97b00a760a3cc77142e718885fbb461c91f4948447c4b01e5368",
+          "newIfOnlyMappedNames": "97d5a51c04af97b00a760a3cc77142e718885fbb461c91f4948447c4b01e5368",
+          "equal": true,
+          "exact": true,
+          "len1": 459,
+          "len2": 459
+        },
+        {
+          "old": "assets/udwadiaKalaba-BuZuqGxh.js",
+          "new": "assets/udwadiaKalaba-BuZuqGxh.js",
+          "actualSHA1": "540bb4046d4082384b3785a6c25bfb12051555b1b32a01deea9370e93a6feb4f",
+          "actualSHA2": "540bb4046d4082384b3785a6c25bfb12051555b1b32a01deea9370e93a6feb4f",
+          "newIfOnlyMappedNames": "540bb4046d4082384b3785a6c25bfb12051555b1b32a01deea9370e93a6feb4f",
+          "equal": true,
+          "exact": true,
+          "len1": 2420,
+          "len2": 2420
+        },
+        {
+          "old": "index.html",
+          "new": "index.html",
+          "actualSHA1": "b5092f5ffc4d26fb832d127a697912082477bb195c82514923f913f9bb61af30",
+          "actualSHA2": "cf3831a1dad1e59921932891dd604080874b4c0b2e20c3d75334f951ea098a71",
+          "newIfOnlyMappedNames": "cf3831a1dad1e59921932891dd604080874b4c0b2e20c3d75334f951ea098a71",
+          "equal": true,
+          "exact": false,
+          "len1": 711,
+          "len2": 711
+        }
+      ]
+    }
+  },
+  "rawConfigAndSourceTreeHashes": {
+    "0899818fff8b32821c8826a2677c5094244826db": {
+      "rootConfig": {
+        "package.json": "5a081f64af07ef1e07b9082db3aae743daece39e",
+        "pnpm-lock.yaml": "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+        "pnpm-workspace.yaml": "95979bd6743ecdc5de2dfc7b442eeb1dcf456741",
+        "tsconfig.base.json": "9fc8e1bdb386dc9568e21e1bec85fa9384b1fa5e",
+        "vitest.config.ts": "16c68a6f407e09446874d4d552a7d953a9e174b9"
+      },
+      "packages": "69e54a4a27379f20c6fca6418889e408dfc04bb5",
+      "content": "b63de9b06d75bc87d5c6964ccbccbe28339e216d",
+      "singlefile": "19aea44fd89a9a1c02385b07df802758193c4a8d",
+      "webConfig": {
+        "index.html": "7b3baffe7a9627fb1306b9d4cc3b36715e4b061e",
+        "package.json": "d8daa8ee7c97f9e3d3ff27389105b0dc4be76912",
+        "public": "28428a62127fb575cd697e5a2f9a948789b67ab8",
+        "scripts": "4eb69b5f05c8b4bbe4153c73dd0a1e0c4e764e92",
+        "tsconfig.json": "3253e2c3129dc53bbeb28e49cc838eee937e12cb",
+        "typography": "5fa04cf886cf5253af867ba04e22730fd628a7f2",
+        "vite.config.ts": "3c3ab83a94654fc67c346c4bc98f13e2d11beae7"
+      },
+      "selectedModelDirectory": {
+        "astro-orbital-mechanics": "7bdf1b9f9dc4ff27f7031782dc76a62f09ae4e3b",
+        "builder-custom-ode-lab": "255b235b28de0a9593fb6c359efd2c63305f7f70",
+        "circuit-dc-capacitor-mna": "84db542738e9bf5ef901a7bd82914b67e14db2e8",
+        "comp-chaos-normal-coriolis": "58d92b3e259d5ea0b79548ccec26e4a878ebdc7e",
+        "comp-relativity-quantum-tunneling": "9002a05989997b5a27b2b47253445f47c1519bf7",
+        "comp-rigid-rolling-slip": "4e040495866331b3ed019c9c4d7df10983924806",
+        "em-3d-magnetic-fields": "213f67d04b92c8250c8ab888970d37a94f415d66",
+        "em-ac-field-oscilloscope": "a67e05caaf1b3e91bcfd43dab033aaa195dde1b8",
+        "em-ac-generator-rms": "b0c92d5f92a4d83ed0b3b4e462a461d4d42134b1",
+        "em-capacitor-millikan": "b93be4557d81d96812ffb31fcc7e4767aed0cdc8",
+        "em-eddy-vortex-field": "6d2c3f69df0f5f60d261ad6060dab3940bd2a3b1",
+        "em-electrostatic-field": "2b7462c4a21a828ff627f0065a9e2904eb1bdbce",
+        "em-induction-double-rod": "c67abb71abd0ee36b00f0e6b03d558a192fe1ee2",
+        "em-lc-rlc-oscillation": "49c2ca864952425e33e03b057249fece5a2c41a6",
+        "em-transformer-grid": "d14ef07c187f334ba5e8eed6f29c80e8636c1048",
+        "em-wireframe-rotation": "629d76de6744a1c2f1ba11a5dcd98fc3bca36520",
+        "exp-electrical-error-lab": "c70c30df70b10b115b75c7c9314e9c26037ba64e",
+        "exp-mechanics-error-lab": "4ffd7dd213816dc476852a6d650622746f820ed9",
+        "mech-block-conveyor": "f1f8daf3b7619ca02b296bb1a04b8b971ab237cb",
+        "mech-collision-recoil": "362c31813a979708c483a485a84902da24db616c",
+        "mech-conical-turntable": "526be5b51bb75b1c6dc4fb22874adab0a4a9962a",
+        "mech-constrained-velocity": "7a60303b6958d68eb5341768e1e3dea061d87c8b",
+        "mech-dynamic-equilibrium": "43306bb531c968030317705bcd2e773c4ec2024d",
+        "mech-kinematics-chase": "7a2f9a1d072827cc2f59615105321588e6df59d5",
+        "mech-projectile-coupling": "3019ecc095fd2556f0fa363123d545ab7fed6e1a",
+        "mech-shm-resonance": "eecb8ba6f0c2aa321c80b21c784c95b8d3b63269",
+        "mech-spring-separation": "e44d8786960139050c48531c9ba9f0054ae00816",
+        "mech-vertical-circular": "e1cb88ffe9bf26a0dce5143873563528c0f3b136",
+        "modern-nuclear-recoil-decay": "25cf1f7975be14ad70836620651afd454dea8fda",
+        "modern-photoelectric-compton": "15fe0cce3b20daed670609a2d1c79bcadb32fccb",
+        "modern-rutherford-bohr": "46b26fdb0a3e34ca88966298c8241f45c342d530",
+        "optics-ray-studio": "fd38d710ab6af4e4d551c26a9a3662352f5abf02",
+        "optics-wave-interference": "5270d68da137a6b5b0aa23d1fb77b897fd34ed51",
+        "stse-em-devices-suite": "3d9008040694fd2d569ffb390dddb98b44961be1",
+        "stse-gravity-assist-rendezvous": "a9fd83f62a6818fa503b2e7b938193ac85d1f08d",
+        "stse-tokamak-magnetic-mirror": "c513312c5a1b18365d6daec5e6d6a146b1b6ba2d",
+        "thermo-cycles-kinetic-md": "2a71cb345e808ec440de652319a8c5b41c646efd",
+        "thermo-piston-gas-laws": "d908508536bb21525066d21200e6f07224bed76c",
+        "wave-2d-ripple-fdtd": "7712944cda0e0de361b1afa497c5b8f99efacfad",
+        "wave-vibration-coupling": "891f9a4e3a32aa4f612d7414c96f24756eeb3a17"
+      }
+    },
+    "c23f48771ce6756e5aa903afd9048ef4263c1468": {
+      "rootConfig": {
+        "package.json": "5a081f64af07ef1e07b9082db3aae743daece39e",
+        "pnpm-lock.yaml": "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+        "pnpm-workspace.yaml": "95979bd6743ecdc5de2dfc7b442eeb1dcf456741",
+        "tsconfig.base.json": "9fc8e1bdb386dc9568e21e1bec85fa9384b1fa5e",
+        "vitest.config.ts": "16c68a6f407e09446874d4d552a7d953a9e174b9"
+      },
+      "packages": "69e54a4a27379f20c6fca6418889e408dfc04bb5",
+      "content": "b63de9b06d75bc87d5c6964ccbccbe28339e216d",
+      "singlefile": "19aea44fd89a9a1c02385b07df802758193c4a8d",
+      "webConfig": {
+        "index.html": "7b3baffe7a9627fb1306b9d4cc3b36715e4b061e",
+        "package.json": "d8daa8ee7c97f9e3d3ff27389105b0dc4be76912",
+        "public": "28428a62127fb575cd697e5a2f9a948789b67ab8",
+        "scripts": "4eb69b5f05c8b4bbe4153c73dd0a1e0c4e764e92",
+        "tsconfig.json": "3253e2c3129dc53bbeb28e49cc838eee937e12cb",
+        "typography": "5fa04cf886cf5253af867ba04e22730fd628a7f2",
+        "vite.config.ts": "3c3ab83a94654fc67c346c4bc98f13e2d11beae7"
+      },
+      "selectedModelDirectory": {
+        "astro-orbital-mechanics": "7bdf1b9f9dc4ff27f7031782dc76a62f09ae4e3b",
+        "builder-custom-ode-lab": "255b235b28de0a9593fb6c359efd2c63305f7f70",
+        "circuit-dc-capacitor-mna": "5bc066f0a949c3a767ffa78aaee31eb66a1bcc48",
+        "comp-chaos-normal-coriolis": "58d92b3e259d5ea0b79548ccec26e4a878ebdc7e",
+        "comp-relativity-quantum-tunneling": "9002a05989997b5a27b2b47253445f47c1519bf7",
+        "comp-rigid-rolling-slip": "4e040495866331b3ed019c9c4d7df10983924806",
+        "em-3d-magnetic-fields": "213f67d04b92c8250c8ab888970d37a94f415d66",
+        "em-ac-field-oscilloscope": "a67e05caaf1b3e91bcfd43dab033aaa195dde1b8",
+        "em-ac-generator-rms": "b0c92d5f92a4d83ed0b3b4e462a461d4d42134b1",
+        "em-capacitor-millikan": "b93be4557d81d96812ffb31fcc7e4767aed0cdc8",
+        "em-eddy-vortex-field": "6d2c3f69df0f5f60d261ad6060dab3940bd2a3b1",
+        "em-electrostatic-field": "2b7462c4a21a828ff627f0065a9e2904eb1bdbce",
+        "em-induction-double-rod": "c67abb71abd0ee36b00f0e6b03d558a192fe1ee2",
+        "em-lc-rlc-oscillation": "49c2ca864952425e33e03b057249fece5a2c41a6",
+        "em-transformer-grid": "d14ef07c187f334ba5e8eed6f29c80e8636c1048",
+        "em-wireframe-rotation": "629d76de6744a1c2f1ba11a5dcd98fc3bca36520",
+        "exp-electrical-error-lab": "c70c30df70b10b115b75c7c9314e9c26037ba64e",
+        "exp-mechanics-error-lab": "4ffd7dd213816dc476852a6d650622746f820ed9",
+        "mech-block-conveyor": "f1f8daf3b7619ca02b296bb1a04b8b971ab237cb",
+        "mech-collision-recoil": "362c31813a979708c483a485a84902da24db616c",
+        "mech-conical-turntable": "526be5b51bb75b1c6dc4fb22874adab0a4a9962a",
+        "mech-constrained-velocity": "7a60303b6958d68eb5341768e1e3dea061d87c8b",
+        "mech-dynamic-equilibrium": "43306bb531c968030317705bcd2e773c4ec2024d",
+        "mech-kinematics-chase": "7a2f9a1d072827cc2f59615105321588e6df59d5",
+        "mech-projectile-coupling": "3019ecc095fd2556f0fa363123d545ab7fed6e1a",
+        "mech-shm-resonance": "eecb8ba6f0c2aa321c80b21c784c95b8d3b63269",
+        "mech-spring-separation": "e44d8786960139050c48531c9ba9f0054ae00816",
+        "mech-vertical-circular": "e1cb88ffe9bf26a0dce5143873563528c0f3b136",
+        "modern-nuclear-recoil-decay": "25cf1f7975be14ad70836620651afd454dea8fda",
+        "modern-photoelectric-compton": "15fe0cce3b20daed670609a2d1c79bcadb32fccb",
+        "modern-rutherford-bohr": "46b26fdb0a3e34ca88966298c8241f45c342d530",
+        "optics-ray-studio": "fd38d710ab6af4e4d551c26a9a3662352f5abf02",
+        "optics-wave-interference": "5270d68da137a6b5b0aa23d1fb77b897fd34ed51",
+        "stse-em-devices-suite": "3d9008040694fd2d569ffb390dddb98b44961be1",
+        "stse-gravity-assist-rendezvous": "a9fd83f62a6818fa503b2e7b938193ac85d1f08d",
+        "stse-tokamak-magnetic-mirror": "c513312c5a1b18365d6daec5e6d6a146b1b6ba2d",
+        "thermo-cycles-kinetic-md": "2a71cb345e808ec440de652319a8c5b41c646efd",
+        "thermo-piston-gas-laws": "d908508536bb21525066d21200e6f07224bed76c",
+        "wave-2d-ripple-fdtd": "7712944cda0e0de361b1afa497c5b8f99efacfad",
+        "wave-vibration-coupling": "891f9a4e3a32aa4f612d7414c96f24756eeb3a17"
+      }
+    },
+    "5da12eb555eb571ad2d04d8bca91ef55434cccf9": {
+      "rootConfig": {
+        "package.json": "5a081f64af07ef1e07b9082db3aae743daece39e",
+        "pnpm-lock.yaml": "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+        "pnpm-workspace.yaml": "95979bd6743ecdc5de2dfc7b442eeb1dcf456741",
+        "tsconfig.base.json": "9fc8e1bdb386dc9568e21e1bec85fa9384b1fa5e",
+        "vitest.config.ts": "16c68a6f407e09446874d4d552a7d953a9e174b9"
+      },
+      "packages": "69e54a4a27379f20c6fca6418889e408dfc04bb5",
+      "content": "b63de9b06d75bc87d5c6964ccbccbe28339e216d",
+      "singlefile": "19aea44fd89a9a1c02385b07df802758193c4a8d",
+      "webConfig": {
+        "index.html": "7b3baffe7a9627fb1306b9d4cc3b36715e4b061e",
+        "package.json": "d8daa8ee7c97f9e3d3ff27389105b0dc4be76912",
+        "public": "28428a62127fb575cd697e5a2f9a948789b67ab8",
+        "scripts": "4eb69b5f05c8b4bbe4153c73dd0a1e0c4e764e92",
+        "tsconfig.json": "3253e2c3129dc53bbeb28e49cc838eee937e12cb",
+        "typography": "5fa04cf886cf5253af867ba04e22730fd628a7f2",
+        "vite.config.ts": "3c3ab83a94654fc67c346c4bc98f13e2d11beae7"
+      },
+      "selectedModelDirectory": {
+        "astro-orbital-mechanics": "7bdf1b9f9dc4ff27f7031782dc76a62f09ae4e3b",
+        "builder-custom-ode-lab": "255b235b28de0a9593fb6c359efd2c63305f7f70",
+        "circuit-dc-capacitor-mna": "5bc066f0a949c3a767ffa78aaee31eb66a1bcc48",
+        "comp-chaos-normal-coriolis": "58d92b3e259d5ea0b79548ccec26e4a878ebdc7e",
+        "comp-relativity-quantum-tunneling": "9002a05989997b5a27b2b47253445f47c1519bf7",
+        "comp-rigid-rolling-slip": "4e040495866331b3ed019c9c4d7df10983924806",
+        "em-3d-magnetic-fields": "213f67d04b92c8250c8ab888970d37a94f415d66",
+        "em-ac-field-oscilloscope": "a67e05caaf1b3e91bcfd43dab033aaa195dde1b8",
+        "em-ac-generator-rms": "b0c92d5f92a4d83ed0b3b4e462a461d4d42134b1",
+        "em-capacitor-millikan": "b93be4557d81d96812ffb31fcc7e4767aed0cdc8",
+        "em-eddy-vortex-field": "6d2c3f69df0f5f60d261ad6060dab3940bd2a3b1",
+        "em-electrostatic-field": "2b7462c4a21a828ff627f0065a9e2904eb1bdbce",
+        "em-induction-double-rod": "c67abb71abd0ee36b00f0e6b03d558a192fe1ee2",
+        "em-lc-rlc-oscillation": "49c2ca864952425e33e03b057249fece5a2c41a6",
+        "em-transformer-grid": "d14ef07c187f334ba5e8eed6f29c80e8636c1048",
+        "em-wireframe-rotation": "629d76de6744a1c2f1ba11a5dcd98fc3bca36520",
+        "exp-electrical-error-lab": "c70c30df70b10b115b75c7c9314e9c26037ba64e",
+        "exp-mechanics-error-lab": "4ffd7dd213816dc476852a6d650622746f820ed9",
+        "mech-block-conveyor": "f1f8daf3b7619ca02b296bb1a04b8b971ab237cb",
+        "mech-collision-recoil": "362c31813a979708c483a485a84902da24db616c",
+        "mech-conical-turntable": "526be5b51bb75b1c6dc4fb22874adab0a4a9962a",
+        "mech-constrained-velocity": "7a60303b6958d68eb5341768e1e3dea061d87c8b",
+        "mech-dynamic-equilibrium": "43306bb531c968030317705bcd2e773c4ec2024d",
+        "mech-kinematics-chase": "7a2f9a1d072827cc2f59615105321588e6df59d5",
+        "mech-projectile-coupling": "3019ecc095fd2556f0fa363123d545ab7fed6e1a",
+        "mech-shm-resonance": "eecb8ba6f0c2aa321c80b21c784c95b8d3b63269",
+        "mech-spring-separation": "e44d8786960139050c48531c9ba9f0054ae00816",
+        "mech-vertical-circular": "e1cb88ffe9bf26a0dce5143873563528c0f3b136",
+        "modern-nuclear-recoil-decay": "25cf1f7975be14ad70836620651afd454dea8fda",
+        "modern-photoelectric-compton": "15fe0cce3b20daed670609a2d1c79bcadb32fccb",
+        "modern-rutherford-bohr": "46b26fdb0a3e34ca88966298c8241f45c342d530",
+        "optics-ray-studio": "fd38d710ab6af4e4d551c26a9a3662352f5abf02",
+        "optics-wave-interference": "5270d68da137a6b5b0aa23d1fb77b897fd34ed51",
+        "stse-em-devices-suite": "3d9008040694fd2d569ffb390dddb98b44961be1",
+        "stse-gravity-assist-rendezvous": "a9fd83f62a6818fa503b2e7b938193ac85d1f08d",
+        "stse-tokamak-magnetic-mirror": "c513312c5a1b18365d6daec5e6d6a146b1b6ba2d",
+        "thermo-cycles-kinetic-md": "2a71cb345e808ec440de652319a8c5b41c646efd",
+        "thermo-piston-gas-laws": "d908508536bb21525066d21200e6f07224bed76c",
+        "wave-2d-ripple-fdtd": "7712944cda0e0de361b1afa497c5b8f99efacfad",
+        "wave-vibration-coupling": "891f9a4e3a32aa4f612d7414c96f24756eeb3a17"
+      }
+    },
+    "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0": {
+      "rootConfig": {
+        "package.json": "5a081f64af07ef1e07b9082db3aae743daece39e",
+        "pnpm-lock.yaml": "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+        "pnpm-workspace.yaml": "95979bd6743ecdc5de2dfc7b442eeb1dcf456741",
+        "tsconfig.base.json": "9fc8e1bdb386dc9568e21e1bec85fa9384b1fa5e",
+        "vitest.config.ts": "16c68a6f407e09446874d4d552a7d953a9e174b9"
+      },
+      "packages": "69e54a4a27379f20c6fca6418889e408dfc04bb5",
+      "content": "b63de9b06d75bc87d5c6964ccbccbe28339e216d",
+      "singlefile": "19aea44fd89a9a1c02385b07df802758193c4a8d",
+      "webConfig": {
+        "index.html": "7b3baffe7a9627fb1306b9d4cc3b36715e4b061e",
+        "package.json": "d8daa8ee7c97f9e3d3ff27389105b0dc4be76912",
+        "public": "28428a62127fb575cd697e5a2f9a948789b67ab8",
+        "scripts": "4eb69b5f05c8b4bbe4153c73dd0a1e0c4e764e92",
+        "tsconfig.json": "3253e2c3129dc53bbeb28e49cc838eee937e12cb",
+        "typography": "5fa04cf886cf5253af867ba04e22730fd628a7f2",
+        "vite.config.ts": "3c3ab83a94654fc67c346c4bc98f13e2d11beae7"
+      },
+      "selectedModelDirectory": {
+        "astro-orbital-mechanics": "7bdf1b9f9dc4ff27f7031782dc76a62f09ae4e3b",
+        "builder-custom-ode-lab": "255b235b28de0a9593fb6c359efd2c63305f7f70",
+        "circuit-dc-capacitor-mna": "8214befcd90db01464a4f3f21501065a596f5c0e",
+        "comp-chaos-normal-coriolis": "58d92b3e259d5ea0b79548ccec26e4a878ebdc7e",
+        "comp-relativity-quantum-tunneling": "9002a05989997b5a27b2b47253445f47c1519bf7",
+        "comp-rigid-rolling-slip": "4e040495866331b3ed019c9c4d7df10983924806",
+        "em-3d-magnetic-fields": "213f67d04b92c8250c8ab888970d37a94f415d66",
+        "em-ac-field-oscilloscope": "a67e05caaf1b3e91bcfd43dab033aaa195dde1b8",
+        "em-ac-generator-rms": "b0c92d5f92a4d83ed0b3b4e462a461d4d42134b1",
+        "em-capacitor-millikan": "b93be4557d81d96812ffb31fcc7e4767aed0cdc8",
+        "em-eddy-vortex-field": "6d2c3f69df0f5f60d261ad6060dab3940bd2a3b1",
+        "em-electrostatic-field": "2b7462c4a21a828ff627f0065a9e2904eb1bdbce",
+        "em-induction-double-rod": "c67abb71abd0ee36b00f0e6b03d558a192fe1ee2",
+        "em-lc-rlc-oscillation": "49c2ca864952425e33e03b057249fece5a2c41a6",
+        "em-transformer-grid": "d14ef07c187f334ba5e8eed6f29c80e8636c1048",
+        "em-wireframe-rotation": "629d76de6744a1c2f1ba11a5dcd98fc3bca36520",
+        "exp-electrical-error-lab": "c70c30df70b10b115b75c7c9314e9c26037ba64e",
+        "exp-mechanics-error-lab": "4ffd7dd213816dc476852a6d650622746f820ed9",
+        "mech-block-conveyor": "f1f8daf3b7619ca02b296bb1a04b8b971ab237cb",
+        "mech-collision-recoil": "362c31813a979708c483a485a84902da24db616c",
+        "mech-conical-turntable": "526be5b51bb75b1c6dc4fb22874adab0a4a9962a",
+        "mech-constrained-velocity": "7a60303b6958d68eb5341768e1e3dea061d87c8b",
+        "mech-dynamic-equilibrium": "43306bb531c968030317705bcd2e773c4ec2024d",
+        "mech-kinematics-chase": "7a2f9a1d072827cc2f59615105321588e6df59d5",
+        "mech-projectile-coupling": "3019ecc095fd2556f0fa363123d545ab7fed6e1a",
+        "mech-shm-resonance": "eecb8ba6f0c2aa321c80b21c784c95b8d3b63269",
+        "mech-spring-separation": "e44d8786960139050c48531c9ba9f0054ae00816",
+        "mech-vertical-circular": "e1cb88ffe9bf26a0dce5143873563528c0f3b136",
+        "modern-nuclear-recoil-decay": "25cf1f7975be14ad70836620651afd454dea8fda",
+        "modern-photoelectric-compton": "15fe0cce3b20daed670609a2d1c79bcadb32fccb",
+        "modern-rutherford-bohr": "46b26fdb0a3e34ca88966298c8241f45c342d530",
+        "optics-ray-studio": "fd38d710ab6af4e4d551c26a9a3662352f5abf02",
+        "optics-wave-interference": "5270d68da137a6b5b0aa23d1fb77b897fd34ed51",
+        "stse-em-devices-suite": "3d9008040694fd2d569ffb390dddb98b44961be1",
+        "stse-gravity-assist-rendezvous": "a9fd83f62a6818fa503b2e7b938193ac85d1f08d",
+        "stse-tokamak-magnetic-mirror": "c513312c5a1b18365d6daec5e6d6a146b1b6ba2d",
+        "thermo-cycles-kinetic-md": "2a71cb345e808ec440de652319a8c5b41c646efd",
+        "thermo-piston-gas-laws": "d908508536bb21525066d21200e6f07224bed76c",
+        "wave-2d-ripple-fdtd": "7712944cda0e0de361b1afa497c5b8f99efacfad",
+        "wave-vibration-coupling": "891f9a4e3a32aa4f612d7414c96f24756eeb3a17"
+      }
+    }
+  },
+  "bitExactB4": [
+    {
+      "b4-size-fixtures-r678/elastic-equal-mass.html": [
+        2499920,
+        "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+      ],
+      "b4-size-fixtures-r678/inelastic-collision.html": [
+        2499921,
+        "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+      ]
+    },
+    {
+      "b4-size-fixtures-r678/elastic-equal-mass.html": [
+        2499920,
+        "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+      ],
+      "b4-size-fixtures-r678/inelastic-collision.html": [
+        2499921,
+        "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+      ]
+    }
+  ],
+  "boundaries": {
+    "wholeStableRows": 0,
+    "fullUniversalDeploymentEquivalence": false,
+    "allRuntimeAssetsNormalized": false,
+    "isolatedContent": "never selected; deployment receipts are from sparse authorized public builds",
+    "sameSourceGuard": "Between the two runtime SHAs, the only runtime file modified is simulations/circuit-dc-capacitor-mna/dividerView.ts. B2 is the positive control: that native plugin content must differ after rebasing; it does on both paths. Tests, mandatory viewport inputs, SW cache contents, other dynamic capabilities and real devices are separate."
+  }
+}
