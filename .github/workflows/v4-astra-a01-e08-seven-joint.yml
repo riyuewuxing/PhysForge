@@ -1,4 +1,4 @@
-name: A01 seven classroom transformer stocks: actual power, real editors, native graph and zoom
+name: 'A01 seven classroom transformer stocks: actual power, real editors, native graph and zoom'
 on:
   push:
     branches: ['cloud/v4-astra-final-seal-a01-20261210']
