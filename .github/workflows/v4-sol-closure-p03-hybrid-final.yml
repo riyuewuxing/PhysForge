@@ -1,11 +1,11 @@
-name: P03 exact cold E10 hybrid and twin-origin full release flows
+name: P03 exact E04/E10 cold hybrid and twin-origin full release flows
 on:
   push:
     branches: ['cloud/v4-sol-closure-p03-20261210']
     paths: ['.github/workflows/v4-sol-closure-p03-hybrid-final.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_UI_PRODUCT: 'b167fe4e8304983533effa614da36974b795e4be'
+  PF_UI_PRODUCT: '8361aed95767a994fab2b07c71b775249c97bbe8'
 jobs:
   assemble:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -166,6 +166,8 @@ jobs:
             origin: pages
           - lane: pages-cold-e10
             origin: pages
+          - lane: pages-e04-layout
+            origin: pages
     env:
       WHICH: ${{ matrix.lane }}
       WHICH_ORIGIN: ${{ matrix.origin }}
@@ -288,6 +290,9 @@ jobs:
               node apps/singlefile-exporter/export.mjs --model thermo-cycles-kinetic-md --preset carnot-ideal-cycle --out artifacts/p03-compact/carnot-ideal-cycle.html
               timeout 360 node scripts/audit-v4-p03-compact.mjs
               ;;
+            pages-e04-layout)
+              timeout 330 node scripts/audit-v4-p03-final-e04-layout.mjs
+              ;;
             pages-cold-e10)
               timeout 330 node scripts/audit-v4-p03-e10-damage-camera.mjs
               ;;
@@ -328,6 +333,7 @@ jobs:
             artifacts/byok-audit
             artifacts/p03-safe-export
             artifacts/p03-e10-damage-camera
+            artifacts/p03-final-e04-layout
             artifacts/p03-resolutions-*
             artifacts/p03-passive-four-*
             artifacts/ui-reference-matrix-*
