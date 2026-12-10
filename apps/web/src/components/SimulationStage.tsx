@@ -1151,7 +1151,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }else{
           const panel=cur.rightSidebarOpen?document.querySelector<HTMLElement>('[data-testid="right-control-panel"]')?.getBoundingClientRect():undefined;
           const box=canvas.getBoundingClientRect();
-          const usable=cur.rightSidebarOpen?Math.max(1,Math.min(v.width,panel&&panel.width>0?panel.left-box.left-16:v.width-300)):v.width;
+          // A real bottom-docked circuit inspector is a sibling, not a narrow right rail.
+          const outside=p.meta.id==='builder-circuit-mna'&&panel&&Math.min(panel.bottom,box.bottom)-Math.max(panel.top,box.top)<=1;
+          const usable=cur.rightSidebarOpen&&!outside?Math.max(1,Math.min(v.width,panel&&panel.width>0?panel.left-box.left-16:v.width-300)):v.width;
           workbenchLaneRef.current=usable;
           const scope=p.meta.id==='builder-circuit-mna'&&!cur.oscilloscopeCollapsed?document.querySelector<HTMLElement>('[data-testid="floating-scope-dock"]')?.getBoundingClientRect():undefined;
           const safeBottom=scope&&scope.height>0&&scope.left<box.left+usable?scope.top-box.top-10:undefined;

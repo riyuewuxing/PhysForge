@@ -1912,3 +1912,13 @@ input[type="range"].pf-slider::-moz-range-thumb {
     max-width: 100%; flex-wrap: wrap; justify-content: center;
   }
 }
+
+/* B2 portrait: reserve a real lower inspector area. At 390×640 a floating
+   272px editor previously squeezed the 342px circuit canvas into a 39px strip. */
+@media (max-width:600px) and (orientation:portrait) {
+  #root [data-model-id="builder-circuit-mna"] > main:has(> [data-testid="right-control-panel"]) { --pf-b2-dock:clamp(132px,29dvh,196px); }
+  #root [data-model-id="builder-circuit-mna"] > main:has(> [data-testid="right-control-panel"]) > section { margin-bottom:calc(var(--pf-b2-dock) + 8px); }
+  #root [data-model-id="builder-circuit-mna"] > main > [data-testid="right-control-panel"] {
+    inset:auto 6px 4px 52px; width:auto; min-width:0; max-width:none; height:var(--pf-b2-dock); max-height:var(--pf-b2-dock);
+  }
+}
