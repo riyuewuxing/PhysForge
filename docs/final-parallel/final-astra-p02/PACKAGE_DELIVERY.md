@@ -1,5 +1,7 @@
 # P02｜22 个模型的模型内交付
 
+**2026-12-10 较新恢复入口**：[Sol 续作交接](SOL_CONTINUATION.md)。下文保留原整包交付口径；Sol 回执验证 P03 的更新候选，未扩大准入。
+
 **联合产品**：`2b4b4e84a3acd0f634a346044ad21d8d49c5c997`。22 个模型、106 个原厂预设逐项列在 [PACKAGE_ROWS.json](./PACKAGE_ROWS.json)；[SOURCE_REUSE_CLOSURE.json](./SOURCE_REUSE_CLOSURE.json) 给出范围以及 94 份模型运行时 TS 的 Git blob。与原 Direct 源比较，仅 8 个插件有变化，没有模型引擎 / 预设模块变化。共享宿主属于 P03；不能仅凭插件相同推断新版界面全部相同。
 
 **本包原专项签收候选由 16/22 到 17/22，新增 T02 一套**；原双端相同预设仍为 93/106（历史交集，不是本轮重新测了 93 个），6 条原 HOLD 与 7 条原未跑未转绿。完整逐模型处理见 [PACKAGE_DELIVERY.json](./PACKAGE_DELIVERY.json)。这是候选包，不改正式 V4 A–G/L3、发版或硬件台账。
