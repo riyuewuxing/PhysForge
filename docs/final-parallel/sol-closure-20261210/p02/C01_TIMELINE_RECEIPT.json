@@ -1,0 +1,218 @@
+{
+  "docsScope": "C01 positive rows only, six individually verified; older Web guard failure retained and not accepted",
+  "cases": [
+    {
+      "host": "file",
+      "preset": "solid-sphere-slip-to-roll",
+      "trueFrames": 116,
+      "time": 2.24583333333334,
+      "maxGap": 0.03333333333333341,
+      "maxOracleError": 4.973799150320701e-13,
+      "formulaCurrent": true,
+      "event": {
+        "observedAt": 0.816666666666665,
+        "analyticTime": 0.8163265306122448,
+        "recordedTime": 0.8163265307744327,
+        "eventSpeed": 5.0000000000000595
+      },
+      "trace": {
+        "file": "solid-sphere-slip-to-roll-file-trace.json",
+        "sha256": "89fe5e5fe3fb9d80d25c1e312df54657ee8df62e4ffd06eec42dd00a67a80893"
+      },
+      "shots": [
+        {
+          "file": "solid-sphere-slip-to-roll-file-initial.png",
+          "bytes": 125353,
+          "sha256": "d8941f4e549ba1af1327e137c4e82f572f7480e528261872444f7b08b4cd2423"
+        },
+        {
+          "file": "solid-sphere-slip-to-roll-file-paused-physics.png",
+          "bytes": 129225,
+          "sha256": "454a038af2f07ba338e78b74fcebbdd2b24c08c0df37540652c71f6122b2530b"
+        }
+      ]
+    },
+    {
+      "host": "file",
+      "preset": "bowling-backspin-return",
+      "trueFrames": 104,
+      "time": 2.2500000000000067,
+      "maxGap": 0.03333333333333499,
+      "maxOracleError": 9.094947017729282e-13,
+      "formulaCurrent": true,
+      "event": {
+        "observedAt": 1.799999999999995,
+        "analyticTime": 1.7881438289601554,
+        "recordedTime": 1.788143829504644,
+        "eventSpeed": -1.257142857142875
+      },
+      "trace": {
+        "file": "bowling-backspin-return-file-trace.json",
+        "sha256": "2f3090f98ebe7934fa0707f5ab00caa499bc8fb0e2eb416f724959320fb85834"
+      },
+      "shots": [
+        {
+          "file": "bowling-backspin-return-file-initial.png",
+          "bytes": 126577,
+          "sha256": "4bffdd0c77814e9dfab13963f523940832ce31e1adaab1cedcfe54af76b279cf"
+        },
+        {
+          "file": "bowling-backspin-return-file-paused-physics.png",
+          "bytes": 129304,
+          "sha256": "ab0836fc6d8368b9e9c10122275338fe9a03806dca5589270f402a74477322ce"
+        }
+      ]
+    },
+    {
+      "host": "file",
+      "preset": "four-rigid-bodies-incline-race",
+      "trueFrames": 133,
+      "time": 2.24583333333334,
+      "maxGap": 0.03333333333333344,
+      "maxOracleError": 0,
+      "formulaCurrent": true,
+      "event": null,
+      "trace": {
+        "file": "four-rigid-bodies-incline-race-file-trace.json",
+        "sha256": "e113a3a941fd0c572ffdbbdec2c5da813688059bb45b0405a78ab2c4cbb513a4"
+      },
+      "shots": [
+        {
+          "file": "four-rigid-bodies-incline-race-file-initial.png",
+          "bytes": 126031,
+          "sha256": "f7a011ace067ea70b9167abd7539cc4628fb10a353f87232cfa917e5885c1d69"
+        },
+        {
+          "file": "four-rigid-bodies-incline-race-file-paused-physics.png",
+          "bytes": 134151,
+          "sha256": "e33a9ebc6873d32da50716de79a9d17ba8a4f4b4eab52e73181cdc9996367948"
+        }
+      ]
+    },
+    {
+      "host": "web",
+      "preset": "solid-sphere-slip-to-roll",
+      "trueFrames": 135,
+      "time": 2.24583333333334,
+      "maxGap": 0.029166666666666664,
+      "maxOracleError": 4.973799150320701e-13,
+      "formulaCurrent": true,
+      "event": {
+        "observedAt": 0.8291666666666649,
+        "analyticTime": 0.8163265306122448,
+        "recordedTime": 0.8163265307744327,
+        "eventSpeed": 5.0000000000000595
+      },
+      "trace": {
+        "file": "solid-sphere-slip-to-roll-web-trace.json",
+        "sha256": "1d98b98574c30aa3d3f9f529cd995c01ab40aca245baa12a3a865abfeaa83eb2"
+      },
+      "shots": [
+        {
+          "file": "solid-sphere-slip-to-roll-web-initial.png",
+          "bytes": 345261,
+          "sha256": "797bc82216a802954b5bf1efbded27fdf040b3ee568efda982ce2d2b120f9825"
+        },
+        {
+          "file": "solid-sphere-slip-to-roll-web-paused-physics.png",
+          "bytes": 303690,
+          "sha256": "7c77480b5207a451cedf76352c577504a6f0f40647b3ab93db3083297d32a1f3"
+        }
+      ]
+    },
+    {
+      "host": "web",
+      "preset": "bowling-backspin-return",
+      "trueFrames": 136,
+      "time": 2.24583333333334,
+      "maxGap": 0.020833333333333398,
+      "maxOracleError": 9.237055564881302e-13,
+      "formulaCurrent": true,
+      "event": {
+        "observedAt": 1.7958333333333283,
+        "analyticTime": 1.7881438289601554,
+        "recordedTime": 1.788143829504644,
+        "eventSpeed": -1.257142857142875
+      },
+      "trace": {
+        "file": "bowling-backspin-return-web-trace.json",
+        "sha256": "519b482eef981de851bf4125547f378a501cdb12f536beafdd7a92b913cd3cba"
+      },
+      "shots": [
+        {
+          "file": "bowling-backspin-return-web-initial.png",
+          "bytes": 346520,
+          "sha256": "e80c65401df706633c901a4fc4fbc2f689ba18bb976b9456cf3a8dc13feac946"
+        },
+        {
+          "file": "bowling-backspin-return-web-paused-physics.png",
+          "bytes": 304696,
+          "sha256": "1673b6d713e6a99e056ca1e77e2c2145cd1bc86997548f5c9d5b689842af1b7c"
+        }
+      ]
+    },
+    {
+      "host": "web",
+      "preset": "four-rigid-bodies-incline-race",
+      "trueFrames": 135,
+      "time": 2.2291666666666723,
+      "maxGap": 0.02083333333333437,
+      "maxOracleError": 0,
+      "formulaCurrent": true,
+      "event": null,
+      "trace": {
+        "file": "four-rigid-bodies-incline-race-web-trace.json",
+        "sha256": "f9e182a372c78eca06ecb621c1f16c9d2b2d03940f9d3cb07fa34dfe820f7ad5"
+      },
+      "shots": [
+        {
+          "file": "four-rigid-bodies-incline-race-web-initial.png",
+          "bytes": 347646,
+          "sha256": "0b2b29760465f7e16fb4d8c8a6f3137d4338b9b292980d5136552a6ad0f52987"
+        },
+        {
+          "file": "four-rigid-bodies-incline-race-web-paused-physics.png",
+          "bytes": 312101,
+          "sha256": "fb3aacc36989d648908c3fd1fba85ac9b8968091dbd34d9d0df394c9b116474c"
+        }
+      ]
+    }
+  ],
+  "file": {
+    "rawReport": "f4fe95aa7fc4d3e4485bde5775eccdf340dfd0b02bcf28923d0f4acf4896f418",
+    "source": "5e348656a4d4ff60028f6966ed9328ff9b6492e1",
+    "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+    "html": [
+      {
+        "file": "solid-sphere-slip-to-roll.html",
+        "sha256": "ce143403df4229fa3da3b5371032bc9e41159915ef1c975f4fde73b3a185dfdc",
+        "bytes": 2182128
+      },
+      {
+        "file": "bowling-backspin-return.html",
+        "sha256": "3e112ff2431969fb33cf03666f027d530e6812194e3d4645eeaa0de0497f6318",
+        "bytes": 2182126
+      },
+      {
+        "file": "four-rigid-bodies-incline-race.html",
+        "sha256": "8678bd79e6d94d0bd9807a2e3a5b8851ad519a21a75ce37cab24742d3a1d17ff",
+        "bytes": 2182133
+      }
+    ]
+  },
+  "web": {
+    "rawReport": "8fee4bc9f06e8df5a447bb75c452110800965531155a84fa3b099fd73134f7cc",
+    "source": "fbed4ae05d6b4a61c7776bb0a7bab058fc423a99",
+    "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+    "html": []
+  },
+  "actualFrameCount": 759,
+  "nativePngCount": 12,
+  "htmlCount": 3,
+  "maxObservedGap": 0.03333333333333499,
+  "maxOracleError": 9.237055564881302e-13,
+  "run": 48535999511,
+  "job": 149115412695,
+  "artifact": 16399529865,
+  "artifactDigest": "sha256:cd9c473b2a38a68fa251cc3b3018f8a972690154be786700438876f1b4468dd4"
+}
