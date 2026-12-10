@@ -2092,7 +2092,7 @@
         "scopedRuns": "48195757387;48196805328",
         "scope": "Scoped static classroom normalized binary only; exact local mass ratio and static reference AU input, independent painted points and invariant shape, Web actual length and disconnected counterpart. No time advance or operational trajectory."
       },
-      "scopeStatus": "TARGETED_CURRENT_PRODUCT_VERIFICATION_RUNNING",
+      "scopeStatus": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST",
       "formalAdmissionChanged": false,
       "historicalAdjudication": {
         "package": "T04",
@@ -2108,12 +2108,12 @@
       "currentVisual": {
         "p03ReferenceFourStates": false,
         "recheckedOn16a3": "M10",
-        "receipt": "HOST_AND_GEOMETRY_EVIDENCE.json"
+        "receipt": "HOST_AND_GEOMETRY_EVIDENCE.json",
+        "repairProof": "P03_INTAKE.json"
       },
-      "validLocalEvidence": "ENGINE_AND_PRESET_UNCHANGED; TARGETED_CANDIDATE_VERIFICATION_RUNNING",
+      "validLocalEvidence": "ENGINE_AND_PRESET_UNCHANGED; ACTUAL_DUAL_HOST_MODEL_REPAIR_VERIFIED_48533779159",
       "openFinalDomains": [
-        "P03 final shared Web/standalone product and formal A–G/L3 adjudication",
-        "P02 affected runtime before/after; aggregate and independently read back the exact artifacts."
+        "P03 final shared Web/standalone product and formal A–G/L3 adjudication"
       ]
     },
     {
@@ -2793,7 +2793,7 @@
         "scopedRuns": "48037274320",
         "scope": "True both-host native hot-source G mapping recovered valid 500/450 K cycle; actual preset reset restored invalid-domain state; independent segment Q/W/dU"
       },
-      "scopeStatus": "TARGETED_CURRENT_PRODUCT_VERIFICATION_RUNNING",
+      "scopeStatus": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST",
       "formalAdmissionChanged": false,
       "historicalAdjudication": {
         "package": "T06",
@@ -2809,12 +2809,12 @@
       "currentVisual": {
         "p03ReferenceFourStates": true,
         "recheckedOn16a3": null,
-        "receipt": null
+        "receipt": null,
+        "repairProof": "P03_INTAKE.json"
       },
-      "validLocalEvidence": "ENGINE_AND_PRESET_UNCHANGED; TARGETED_CANDIDATE_VERIFICATION_RUNNING",
+      "validLocalEvidence": "ENGINE_AND_PRESET_UNCHANGED; ACTUAL_DUAL_HOST_MODEL_REPAIR_VERIFIED_48533779159",
       "openFinalDomains": [
-        "P03 final shared Web/standalone product and formal A–G/L3 adjudication",
-        "P02 affected runtime before/after; aggregate and independently read back the exact artifacts."
+        "P03 final shared Web/standalone product and formal A–G/L3 adjudication"
       ]
     },
     {
@@ -3015,7 +3015,7 @@
         "scopedRuns": "48025399524",
         "scope": "Synthetic sample control; 2 s count 604 vs mean 608 independently verified; web+file reset"
       },
-      "scopeStatus": "TARGETED_CURRENT_PRODUCT_VERIFICATION_RUNNING",
+      "scopeStatus": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST",
       "formalAdmissionChanged": false,
       "historicalAdjudication": {
         "package": "T07",
@@ -3031,12 +3031,12 @@
       "currentVisual": {
         "p03ReferenceFourStates": false,
         "recheckedOn16a3": "N03",
-        "receipt": "HOST_AND_GEOMETRY_EVIDENCE.json"
+        "receipt": "HOST_AND_GEOMETRY_EVIDENCE.json",
+        "repairProof": "P03_INTAKE.json"
       },
-      "validLocalEvidence": "ENGINE_AND_PRESET_UNCHANGED; TARGETED_CANDIDATE_VERIFICATION_RUNNING",
+      "validLocalEvidence": "ENGINE_AND_PRESET_UNCHANGED; ACTUAL_DUAL_HOST_MODEL_REPAIR_VERIFIED_48533779159",
       "openFinalDomains": [
-        "P03 final shared Web/standalone product and formal A–G/L3 adjudication",
-        "P02 affected runtime before/after; aggregate and independently read back the exact artifacts."
+        "P03 final shared Web/standalone product and formal A–G/L3 adjudication"
       ]
     },
     {
@@ -3604,7 +3604,15 @@
     "priorFormalTotal": 70,
     "priorIndependentAllowed": 27,
     "p03ReferenceVisualRows": 81,
-    "exactNewScopeKeyRows": 18
+    "exactNewScopeKeyRows": 18,
+    "newCandidateAffectedKeys": 3,
+    "currentEntryVisualSourcesUnion": 90
   },
-  "scope": "106 original keys from fixed ownership. Existing official scope and counts untouched; open final host gates retained."
+  "scope": "106 original keys from fixed ownership. Existing official scope and counts untouched; open final host gates retained.",
+  "P03": {
+    "intake": "e9a14548fc58a77aa09a06a4539c40eb1210ba97",
+    "productStillOpen": true,
+    "proof": "../p03/P02_INTAKE_01.md",
+    "formalChange": false
+  }
 }

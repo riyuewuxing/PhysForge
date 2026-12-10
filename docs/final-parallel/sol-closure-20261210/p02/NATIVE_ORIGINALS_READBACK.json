@@ -1,0 +1,375 @@
+{
+  "schema": "physforge.p02.raw-native-proof-readback.v1",
+  "jobRun": 48534324591,
+  "driver": "6325a0a1192ad719def5e9b008d424a5022de582",
+  "purpose": "Independently recomputed all original PNG and HTML hashes, decoded each PNG, checked per-row candidate/defect dispositions. No software rerun.",
+  "groups": [
+    {
+      "case": "C01",
+      "exactProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
+      "source": "7863a45b5e8eed4b275ab46af65f56ab09158e21",
+      "reports": [
+        {
+          "kind": "C01",
+          "rows": 12,
+          "report": "458eee46c29d9824aef45f4d61eca5c4321e308f4ad644088425a0264f3a8369",
+          "images": 36,
+          "temporal": 12
+        }
+      ],
+      "png": {
+        "solid-sphere-slip-to-roll-web-390-844-chalkboard-initial.png": "9f1a93a828df4f54cbc7ec7684eab4eae963241818b32747e429516e21cc03be",
+        "solid-sphere-slip-to-roll-web-390-844-chalkboard-late.png": "b6e8dd00582dd562ba3df867007cf6e9f1081b56b154bc155fef1ff3d767abdc",
+        "solid-sphere-slip-to-roll-web-390-844-chalkboard-reset.png": "d7dbecd5f485fec9133ce9622771291d5c9c017ce9e1c3e356d3d53a462cf6ac",
+        "solid-sphere-slip-to-roll-file-390-844-chalkboard-initial.png": "121f537547e6aa99f322d5e6612dc479694a21d3a13802e821075124ad41af27",
+        "solid-sphere-slip-to-roll-file-390-844-chalkboard-late.png": "bec8d8326978d09ce5cf14f8fbd51cf9f286c3fe9522f96f163f153fc25e6b61",
+        "solid-sphere-slip-to-roll-file-390-844-chalkboard-reset.png": "121f537547e6aa99f322d5e6612dc479694a21d3a13802e821075124ad41af27",
+        "solid-sphere-slip-to-roll-web-1920-1080-projector-initial.png": "92eaa5b70d44709cc90c135f543671e3307aa1787cc548fda705841ea4335c31",
+        "solid-sphere-slip-to-roll-web-1920-1080-projector-late.png": "75eed1fae1a89e3434cc9b6c02aa3656e5a05717d79468abb75744e2ae177a95",
+        "solid-sphere-slip-to-roll-web-1920-1080-projector-reset.png": "e161c5df5935b82ab443b8eb74271b91c6bf53220b0ec6de5211b772f7076316",
+        "solid-sphere-slip-to-roll-file-1920-1080-projector-initial.png": "996f78b651a1af6cd2235482e8c349a97c3ef2b6e21b16bf92b98a10f3a64a18",
+        "solid-sphere-slip-to-roll-file-1920-1080-projector-late.png": "acee39b6386f9225219f9b2afe38cfbd97197fba9f43e0b17def319f3a0bcf86",
+        "solid-sphere-slip-to-roll-file-1920-1080-projector-reset.png": "996f78b651a1af6cd2235482e8c349a97c3ef2b6e21b16bf92b98a10f3a64a18",
+        "bowling-backspin-return-web-390-844-chalkboard-initial.png": "96037cddc130ca339b9baa63fcde2eee4a69df6fe66931a5a7b29680e20fd308",
+        "bowling-backspin-return-web-390-844-chalkboard-late.png": "a29c3e3235bcbb2a5979cd155c791a85021d64249c2131b21b38cde790f5729e",
+        "bowling-backspin-return-web-390-844-chalkboard-reset.png": "d4b8d3539d050d64e8d2345dc04ee0a31fa37b6ff373c76d35dd2a1a80ea611e",
+        "bowling-backspin-return-file-390-844-chalkboard-initial.png": "f8ddadfdb5a8374c5d63e256902181763b9f6fc2793083f8b2960a7a43833ec3",
+        "bowling-backspin-return-file-390-844-chalkboard-late.png": "ece54b4c863253037e663c322c345d5aeb1ff1981c3ce97e52f0eb0126f26d64",
+        "bowling-backspin-return-file-390-844-chalkboard-reset.png": "f8ddadfdb5a8374c5d63e256902181763b9f6fc2793083f8b2960a7a43833ec3",
+        "bowling-backspin-return-web-1920-1080-projector-initial.png": "84304f2b3ac8cd5a4c4bd06dc838ad0af5d520dd237787cd8b09f5a340330c20",
+        "bowling-backspin-return-web-1920-1080-projector-late.png": "fd29a9f1fc4dce14e6445cd7709e1d3d13ea406fd6568d59ab2ce35bbe3ff1ed",
+        "bowling-backspin-return-web-1920-1080-projector-reset.png": "3d6b9549a8c7e8d4f601142089de49f45bafeed7c1b5c44232a07183ea999585",
+        "bowling-backspin-return-file-1920-1080-projector-initial.png": "ff9e519df47a810e25b62bc485dc3e7c62e351731b60fb5c29f0514902b74267",
+        "bowling-backspin-return-file-1920-1080-projector-late.png": "fe0bb6d75a8759d078feb345856ae60b2cddd14868355b859d9e009b73469966",
+        "bowling-backspin-return-file-1920-1080-projector-reset.png": "ff9e519df47a810e25b62bc485dc3e7c62e351731b60fb5c29f0514902b74267",
+        "four-rigid-bodies-incline-race-web-390-844-chalkboard-initial.png": "f6b3c0dba3cef39058b086a143e2a387e90b4f5f6d26062e28af0e9954208143",
+        "four-rigid-bodies-incline-race-web-390-844-chalkboard-late.png": "ce39d3ed663536adc0ac361eb1f23efeb10766c6f489ca17c9412384b7d0d941",
+        "four-rigid-bodies-incline-race-web-390-844-chalkboard-reset.png": "f042bae64377cbb036298761634fce9bf63429df436936dafa9b74df6e67a88e",
+        "four-rigid-bodies-incline-race-file-390-844-chalkboard-initial.png": "cf503e2dc940ba6c4a2a5542300b2d59d68b34c5e495286b48005369d16d2abb",
+        "four-rigid-bodies-incline-race-file-390-844-chalkboard-late.png": "056f5bf48bf6513f8f4cf7221415032701becc4f46042627d7b3c90b6a3c55d7",
+        "four-rigid-bodies-incline-race-file-390-844-chalkboard-reset.png": "cf503e2dc940ba6c4a2a5542300b2d59d68b34c5e495286b48005369d16d2abb",
+        "four-rigid-bodies-incline-race-web-1920-1080-projector-initial.png": "698cfd10050421d4ad43ad1d4a736e87d3ae3d6d60cc70d7a85500c6b75fca1e",
+        "four-rigid-bodies-incline-race-web-1920-1080-projector-late.png": "d204dd49d952144e92a31b810f2120ddc925bdbe3765fdee28622445bbfd0f2e",
+        "four-rigid-bodies-incline-race-web-1920-1080-projector-reset.png": "016dab838763b03a08c28b10b35305d260f550fa66dc5c3b8c23dcaf544f04ca",
+        "four-rigid-bodies-incline-race-file-1920-1080-projector-initial.png": "7ff62c7357a8d12cfebb3b9c90c2adfaa6b84e6839c1077ecc18542e55ae8353",
+        "four-rigid-bodies-incline-race-file-1920-1080-projector-late.png": "72f78351643a81ad8df68b792246e7a2a45d9543c6e5b8559b4e3be58be8a66f",
+        "four-rigid-bodies-incline-race-file-1920-1080-projector-reset.png": "7ff62c7357a8d12cfebb3b9c90c2adfaa6b84e6839c1077ecc18542e55ae8353"
+      },
+      "html": {
+        "solid-sphere-slip-to-roll.html": {
+          "bytes": 2182128,
+          "sha256": "ce143403df4229fa3da3b5371032bc9e41159915ef1c975f4fde73b3a185dfdc"
+        },
+        "bowling-backspin-return.html": {
+          "bytes": 2182126,
+          "sha256": "3e112ff2431969fb33cf03666f027d530e6812194e3d4645eeaa0de0497f6318"
+        },
+        "four-rigid-bodies-incline-race.html": {
+          "bytes": 2182133,
+          "sha256": "8678bd79e6d94d0bd9807a2e3a5b8851ad519a21a75ce37cab24742d3a1d17ff"
+        }
+      },
+      "job": 149109555437
+    },
+    {
+      "case": "C02",
+      "exactProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
+      "source": "7863a45b5e8eed4b275ab46af65f56ab09158e21",
+      "reports": [
+        {
+          "kind": "C02",
+          "rows": 12,
+          "report": "2cc3977597e0ed39e676837a946d059d4c638cbb776f27969f19c7def5d62904",
+          "images": 36,
+          "temporal": 12
+        }
+      ],
+      "png": {
+        "chaos-double-pendulum-web-390-844-chalkboard-initial.png": "1d42f38f71c609dd70eeb3ee18a7614e996936201862b4e2a58deb1fa728c9ad",
+        "chaos-double-pendulum-web-390-844-chalkboard-late.png": "03177f99d2ffe7758954fddc99ac49b7d3d4874b7bd55d2b1ccd9df9f401ec43",
+        "chaos-double-pendulum-web-390-844-chalkboard-reset.png": "86b7e911345d9c3454b6fd686e6e12e4a98fc5fa3eb7f4f96cfe7070979a5cc1",
+        "chaos-double-pendulum-file-390-844-chalkboard-initial.png": "1ed47268cf19bddc54e75c0a0247330d58c429bb5103ec01f5af002cb602eff4",
+        "chaos-double-pendulum-file-390-844-chalkboard-late.png": "4d492342050525d3e2d60b391587969a84808cbc526adcf635b835c085857b53",
+        "chaos-double-pendulum-file-390-844-chalkboard-reset.png": "1ed47268cf19bddc54e75c0a0247330d58c429bb5103ec01f5af002cb602eff4",
+        "chaos-double-pendulum-web-1920-1080-projector-initial.png": "c89d3aa634908edbd49755a78376619f553d0dd133c45af19e566697cc6993de",
+        "chaos-double-pendulum-web-1920-1080-projector-late.png": "1544860fb52e6ac9c49847500f339dbb6449dce1e135230dc619d101f16de546",
+        "chaos-double-pendulum-web-1920-1080-projector-reset.png": "03945f144ad9af96ae247a026c3f7fa482c2f03e7be0eeb5eb7d9be6b1af5b05",
+        "chaos-double-pendulum-file-1920-1080-projector-initial.png": "3b509dd3d08b52450a334225af41e4ea0418f0b5d97e2d586dd6ec90e844000c",
+        "chaos-double-pendulum-file-1920-1080-projector-late.png": "fe8631c0cd2d630bd0758474daf2fa38204488be42247471e07a258a469a41f0",
+        "chaos-double-pendulum-file-1920-1080-projector-reset.png": "3b509dd3d08b52450a334225af41e4ea0418f0b5d97e2d586dd6ec90e844000c",
+        "coupled-normal-modes-beat-web-390-844-chalkboard-initial.png": "82d9b92e9c451926b0c0ad9b899e5589dc3d471e5ae75b4e2196eb0fb86315a3",
+        "coupled-normal-modes-beat-web-390-844-chalkboard-late.png": "14b77008ca8928bc3aba3c2c2b25c076b08c9b066b4128b70c9724214fa0690f",
+        "coupled-normal-modes-beat-web-390-844-chalkboard-reset.png": "8ccefcaf0e69ce1e8dde1e072b468d069f3e89e5dc0775a6be1ad045678d93aa",
+        "coupled-normal-modes-beat-file-390-844-chalkboard-initial.png": "c23f400e04a8571bd6a525e11fe8ab81d7434f31182187ca540ab11ed21d0c91",
+        "coupled-normal-modes-beat-file-390-844-chalkboard-late.png": "43641a5d20935f08175d00af19822c658efaa208e060a7977d45d591845ff4b2",
+        "coupled-normal-modes-beat-file-390-844-chalkboard-reset.png": "c23f400e04a8571bd6a525e11fe8ab81d7434f31182187ca540ab11ed21d0c91",
+        "coupled-normal-modes-beat-web-1920-1080-projector-initial.png": "cca283e97f9d34589d4d05f0532a504a595a643c4ce14975cd78b86ca3409c33",
+        "coupled-normal-modes-beat-web-1920-1080-projector-late.png": "abbadef9fb5d9c398c7a1db99098bb16d1ca630afbee1ba823c52a392da3e701",
+        "coupled-normal-modes-beat-web-1920-1080-projector-reset.png": "87f204415c33d1efd2477406e829140203c9d5f294ecfaef666cdad2b824f736",
+        "coupled-normal-modes-beat-file-1920-1080-projector-initial.png": "2f5aafe2f2b2edcc0add30f8fbb13e493921577846af7906d8ef7a187442250c",
+        "coupled-normal-modes-beat-file-1920-1080-projector-late.png": "47b05bdb1e2c73df4e9b2d312bffb441f4b52e3695333b8e7259ce764aba8297",
+        "coupled-normal-modes-beat-file-1920-1080-projector-reset.png": "2f5aafe2f2b2edcc0add30f8fbb13e493921577846af7906d8ef7a187442250c",
+        "coriolis-rotating-disk-web-390-844-chalkboard-initial.png": "b9f5f97e6cf960247de5fba0460e393119175fb5d7ac182fbdb8fa7c1e5e236c",
+        "coriolis-rotating-disk-web-390-844-chalkboard-late.png": "95e3e5cf2342ea6bc0136bbdbe579860ac64248c38b599b5a768edb1a52b7adc",
+        "coriolis-rotating-disk-web-390-844-chalkboard-reset.png": "03188285102094a495ecd8a17c948e298af9350467d79b5952929695913914c8",
+        "coriolis-rotating-disk-file-390-844-chalkboard-initial.png": "96c6cd1a0bb315564afd5afe2eca8d60d72bd85a6eb2fe52fb8ed952073a3cdc",
+        "coriolis-rotating-disk-file-390-844-chalkboard-late.png": "fc76f8b26f6520fa59e9e19c762ccfb3360153a30a95cb6f41574312b0afc5d1",
+        "coriolis-rotating-disk-file-390-844-chalkboard-reset.png": "96c6cd1a0bb315564afd5afe2eca8d60d72bd85a6eb2fe52fb8ed952073a3cdc",
+        "coriolis-rotating-disk-web-1920-1080-projector-initial.png": "63f575c2e22b8a413518d21f11ddf7654365bdff417e069a0bdabb650de7fa64",
+        "coriolis-rotating-disk-web-1920-1080-projector-late.png": "e3dc1d73c49372c37e172aa865e99f23f93ec10ad788c8dc60a3344a04361d22",
+        "coriolis-rotating-disk-web-1920-1080-projector-reset.png": "2b87615ec76546436247cbdee0537520e65512b56d766a0a070f71919f17a132",
+        "coriolis-rotating-disk-file-1920-1080-projector-initial.png": "9d18509c049703832301f3b88676907c49b6b6fa68fc443d055bb5fd6a69d259",
+        "coriolis-rotating-disk-file-1920-1080-projector-late.png": "86dff06292376407e3dd6e2c35045733906d7698331df22441c7d2a0a8980b03",
+        "coriolis-rotating-disk-file-1920-1080-projector-reset.png": "479f2081c8a779b54b6f56f8af53986b238e0838719f9b58aa3d5489811ee85f"
+      },
+      "html": {
+        "chaos-double-pendulum.html": {
+          "bytes": 2189564,
+          "sha256": "f7c7defbab29235b3326e6edfaf9e8ec09e67d0427a51d6a4ba8beec70448034"
+        },
+        "coupled-normal-modes-beat.html": {
+          "bytes": 2189568,
+          "sha256": "ef7e92fea128f31f9e59f9310eb8c28f5d524a538e9781eeff90f0fcbde359dd"
+        },
+        "coriolis-rotating-disk.html": {
+          "bytes": 2189565,
+          "sha256": "654cedc7aaa5c025fdba5d01f3993afa5a7f2c56afab0d1e26d7d666deae740a"
+        }
+      },
+      "job": 149109555101
+    },
+    {
+      "case": "B5",
+      "exactProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
+      "source": "7863a45b5e8eed4b275ab46af65f56ab09158e21",
+      "reports": [
+        {
+          "kind": "B5",
+          "rows": 16,
+          "report": "6d7fe26688b63c136c452fe8ab64adb9e53f264aed5c5ee7d978abc2dbedbbb2",
+          "images": 40,
+          "temporal": 12
+        }
+      ],
+      "png": {
+        "harmonic-undamped-web-390-844-chalkboard-initial.png": "410917c78a7293f5a4dcd6eee4fabbcb25033ace46a39dab07faac21a14d296a",
+        "harmonic-undamped-web-390-844-chalkboard-late.png": "afa47dd13f5df0be12f0ab0811a0517d7b60936d35cea184a0f72f111712148b",
+        "harmonic-undamped-web-390-844-chalkboard-reset.png": "1df561a46c57802b1c6d4d8832a8ca9c423da69510c74ed8dd92637f86309943",
+        "harmonic-undamped-file-390-844-chalkboard-initial.png": "08ce839151c9e88097026cb3741ef5c8c529e021fe271e5533e975ea0fa0d630",
+        "harmonic-undamped-file-390-844-chalkboard-late.png": "681cc90b9fb4603ef8fa1a0ea32704993f9aafc3ab22a56eac2f03fe154920aa",
+        "harmonic-undamped-file-390-844-chalkboard-reset.png": "08ce839151c9e88097026cb3741ef5c8c529e021fe271e5533e975ea0fa0d630",
+        "harmonic-undamped-web-1920-1080-projector-initial.png": "21ce6a3dde0f57d1cb79df11775faba37b166b5f29456dbb990987f8db21b0ae",
+        "harmonic-undamped-web-1920-1080-projector-late.png": "59b23c746c8414285d3ec48b9b265361d939af0cfa6a1cd9c62a6eebf909dbab",
+        "harmonic-undamped-web-1920-1080-projector-reset.png": "e4df5541b4599dabc3ccf1df575262da4678be2eaa1d33b0b2daba3c928b26b6",
+        "harmonic-undamped-file-1920-1080-projector-initial.png": "2c73ad222377f17460e3cbc11f965dfd2da71436768c644b8d7b465abca7134d",
+        "harmonic-undamped-file-1920-1080-projector-late.png": "3a242a073a925da084be6c0fd451965bcbe9c09038fb1f1b51fe7c4add87ae12",
+        "harmonic-undamped-file-1920-1080-projector-reset.png": "2c73ad222377f17460e3cbc11f965dfd2da71436768c644b8d7b465abca7134d",
+        "nonlinear-duffing-expr-web-390-844-chalkboard-initial.png": "c041c7f828e679b843c2c4ec3bf2fefc77447c76bf9a8f76a110ce507a36a501",
+        "nonlinear-duffing-expr-web-390-844-chalkboard-late.png": "a1cd9c946074e67f5e425b8e7540412fabacf8f00114a4fd34e7ea81482862ae",
+        "nonlinear-duffing-expr-web-390-844-chalkboard-reset.png": "f37cbd76292c75005211017bc6357e1ee3fdee1b1a39ec5859c1a83945166e4d",
+        "nonlinear-duffing-expr-file-390-844-chalkboard-initial.png": "1e8696dfdfea099e1c8fcc6e6bce97d20e3650b70484682f0947191b1e313933",
+        "nonlinear-duffing-expr-file-390-844-chalkboard-late.png": "909f6a14ca5f107333bce377eebf18000b5245372ecbe0cf0b16da26eeed7f7d",
+        "nonlinear-duffing-expr-file-390-844-chalkboard-reset.png": "1e8696dfdfea099e1c8fcc6e6bce97d20e3650b70484682f0947191b1e313933",
+        "nonlinear-duffing-expr-web-1920-1080-projector-initial.png": "09028cd41e4eb3f4c568db6ffb4b5ae45369e28e082190cea5650c3afc549338",
+        "nonlinear-duffing-expr-web-1920-1080-projector-late.png": "21028de166770ec09928b895d9f6d79f4b952ff7ffbcbcbcad89ff8f13dc4ea3",
+        "nonlinear-duffing-expr-web-1920-1080-projector-reset.png": "4c13e867e52a89c8d63178a695601f323107e6c27312fc399027abbab6549909",
+        "nonlinear-duffing-expr-file-1920-1080-projector-initial.png": "31c244d9d3caaaa83298854d396f97786edf456fc778a6c0269af0e326abff73",
+        "nonlinear-duffing-expr-file-1920-1080-projector-late.png": "713b199b3501002c5128aacc025881511ef89c0da133345e947d7e931f3f1554",
+        "nonlinear-duffing-expr-file-1920-1080-projector-reset.png": "1cd8ae8abdea504b41ab6ca82eb0415bfbf631321f599ac11ba370260cb1867e",
+        "lagrangian-driven-pendulum-web-390-844-chalkboard-initial.png": "cf06867cf94c95848fc2d3727e12c693d4c7ef1c0a849ca986922bf785d43f13",
+        "lagrangian-driven-pendulum-web-390-844-chalkboard-late.png": "3ec22895adf0835fa3bac3991d151bb7d404fd896bbb77df762ffec1927a71b9",
+        "lagrangian-driven-pendulum-web-390-844-chalkboard-reset.png": "7d90b88e15d6e5387a1a4d4b75a602235da5c774f09e5c4703443fca45e06a76",
+        "lagrangian-driven-pendulum-file-390-844-chalkboard-initial.png": "facb15e0e3afd1e97cb0de75a41b94a4b5bb24a37f6603af63a36b17b8efaa6a",
+        "lagrangian-driven-pendulum-file-390-844-chalkboard-late.png": "25aebeb254bad2663ba36d1a91ca756ba038ecdb6b5dc1570ebe79e0a8e11282",
+        "lagrangian-driven-pendulum-file-390-844-chalkboard-reset.png": "facb15e0e3afd1e97cb0de75a41b94a4b5bb24a37f6603af63a36b17b8efaa6a",
+        "lagrangian-driven-pendulum-web-1920-1080-projector-initial.png": "59cac7757c48057694b65ef4f9d28a4c1feb3b1a265d5a925ef118a765b97122",
+        "lagrangian-driven-pendulum-web-1920-1080-projector-late.png": "67230eb46bdcc3b781944a4e3721ea08ecbeb01b542d8fc5a54b36f18e07049a",
+        "lagrangian-driven-pendulum-web-1920-1080-projector-reset.png": "1916ce3bb74773614c7f568359078ad68df5345a3f612a044207fe6175375503",
+        "lagrangian-driven-pendulum-file-1920-1080-projector-initial.png": "18cbdb677dfb1bb31f875dbd86708b6a471a6f65a8c4db7483c95b2a3a619b4a",
+        "lagrangian-driven-pendulum-file-1920-1080-projector-late.png": "4de1f8ed5d473730b39310e0b65ee08cda8c24b41416dfc008a6eabca4784a13",
+        "lagrangian-driven-pendulum-file-1920-1080-projector-reset.png": "ef5f56602fde83c9832eeda1b25dd80b88b6d63964532bbb37962b23bb3b422f",
+        "kepler-elliptical-orbit-web-390-844-chalkboard-initial.png": "a4f9625df208851dccf63ad2fc86f3ff64ce3ac1da471491a44a2257008f9fe2",
+        "kepler-elliptical-orbit-file-390-844-chalkboard-initial.png": "ddd874a358ac2f4b24ca254ea7ab87a67535492cc624cd1507bbeb6c6927867e",
+        "kepler-elliptical-orbit-web-1920-1080-projector-initial.png": "e1f6cb8bfdba1f26367226bd74c7f44a2be8a4e259e9fb3b265a9a1f64c0526b",
+        "kepler-elliptical-orbit-file-1920-1080-projector-initial.png": "c1ecfa92506f5f01a2aa3e072ad308860caccc482a0906596658c657843c34e2"
+      },
+      "html": {
+        "harmonic-undamped.html": {
+          "bytes": 2185859,
+          "sha256": "b260ab487101af1c958b206d382f92b8cb6cb3347bb5f881a60131d0882db62e"
+        },
+        "nonlinear-duffing-expr.html": {
+          "bytes": 2185864,
+          "sha256": "f80ec869661171b5e0740d03787223ab158f93ddaa2c6bed511646e163630f3c"
+        },
+        "lagrangian-driven-pendulum.html": {
+          "bytes": 2185868,
+          "sha256": "8b44d6814d2f83dec085740c977f91cb733f9f095da30726d2b280d48be68836"
+        },
+        "kepler-elliptical-orbit.html": {
+          "bytes": 2185865,
+          "sha256": "f929ffccb595b992d6b513e5a050d7af3921f10225e5862ff21a6a6cc9694a7c"
+        }
+      },
+      "job": 149109557857
+    },
+    {
+      "case": "M04",
+      "exactProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
+      "source": "7863a45b5e8eed4b275ab46af65f56ab09158e21",
+      "reports": [
+        {
+          "kind": "M04",
+          "rows": 8,
+          "report": "7560c560d12f6e1a30c8da2857eb5f5b5865b4b4bff4026b89396e71c3495982",
+          "images": 8,
+          "temporal": 0
+        }
+      ],
+      "png": {
+        "flat-throw-onto-37deg-web-390-844-chalkboard-initial.png": "38d5c4055a484e87f7140eb1413acdd83a1eaaff10218ae637875658c3d9ea10",
+        "flat-throw-onto-37deg-file-390-844-chalkboard-initial.png": "50df9d091e535cdc4d2ccf7edfb589e33b9ed9d145bc2c36731692f28ad3b3df",
+        "flat-throw-onto-37deg-web-1920-1080-projector-initial.png": "81fe460fd4ebc9fa0660e6e4b6456e7106ee0ee47708386e548901b648d9a717",
+        "flat-throw-onto-37deg-file-1920-1080-projector-initial.png": "08bea66c1cf9a3206d61279540226f4d5b18d7de3b026b4c8a2548ffedecd79f",
+        "semicircle-trough-hit-web-390-844-chalkboard-initial.png": "02f87da4475734621d69c017a3f10c32c33efb4f69cbc38b040aec5f62470b81",
+        "semicircle-trough-hit-file-390-844-chalkboard-initial.png": "3ae2cd7df427c82c5c4189eec837624c14db02103551924c2f269303a97725f6",
+        "semicircle-trough-hit-web-1920-1080-projector-initial.png": "5eef7950e207d620f2318df6941d2f843bdee6918d4a5059f563eb6ba7c6e501",
+        "semicircle-trough-hit-file-1920-1080-projector-initial.png": "a8f0fe71356c3309f2c27ffc9a7840ef5126f1ec860d80e2acbf4f59a1d28618"
+      },
+      "html": {
+        "flat-throw-onto-37deg.html": {
+          "bytes": 2181334,
+          "sha256": "b5b26a738773646765ca14f3c4a4ff5e389644694819c2fbc28677564b64c9d6"
+        },
+        "semicircle-trough-hit.html": {
+          "bytes": 2181334,
+          "sha256": "28ebdcb6f884a6342b82ed084c69ef256366a6c458b0cfb9e987f432d8ea561b"
+        }
+      },
+      "job": 149109555713
+    },
+    {
+      "case": "T02-A",
+      "exactProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
+      "source": "11c73f8c16edd65f471e51d4fa5c8e2dab3eb182",
+      "reports": [
+        {
+          "kind": "T02",
+          "rows": 2,
+          "report": "a760c556bfff83cfcfb610944a9d2c37709cdcdb726076e7e8ebaf292008d98c",
+          "images": 4,
+          "temporal": 0
+        }
+      ],
+      "png": {
+        "p02-closure-t02/web-1024-768-before-400.png": "434dbd17f3c68602afc1429e0a00a6a208c5e573ca5b28b3d6d7b18fb8ae7b5e",
+        "p02-closure-t02/web-1024-768-old-erroneous-auto-jump-500.png": "fa135df9a3b996417948103a0520f4ef300742ad0f12664594c138cf5a02d4b0",
+        "p02-closure-t02/file-1024-768-before-400.png": "04aa6ee9a2eb8134bf2aa9c809fd792d17aaa07911d1131a9b25f7ba06a41eed",
+        "p02-closure-t02/file-1024-768-old-erroneous-auto-jump-500.png": "602c149a1c340349a95e045dd8d1f68cfe1b61f74f8f4644edb6538cec95d4ae"
+      },
+      "html": {
+        "p02-closure-t02/carnot-crossed-reservoirs.html": {
+          "bytes": 2184573,
+          "sha256": "4ff9c6a93cb17e3dfe840298320630d9746683d40f8e7071426e3321f0495a99"
+        }
+      },
+      "job": 149109554834
+    },
+    {
+      "case": "FINAL",
+      "exactProduct": "f45942898d34e1ac52f5a9d5656331aa723d7f06",
+      "source": "ffa6ab978fbffeb22a3761cf688885061efa26bf",
+      "reports": [
+        {
+          "kind": "M10",
+          "rows": 8,
+          "report": "b723c24761404c0f6d23a740284bd71b615ebaee9f846434717417595483ffa0",
+          "images": 10,
+          "temporal": 0
+        },
+        {
+          "kind": "N03",
+          "rows": 8,
+          "report": "06e4a66fd675e975c7de60e3424f44e1b4c27d5927cf7266f2f30e51f047f74e",
+          "images": 12,
+          "temporal": 2
+        },
+        {
+          "kind": "T02",
+          "rows": 4,
+          "report": "cd5bc5061de7e7d618d681c2c0b0d7278e32838308edbe3c1bf9747b8e114614",
+          "images": 16,
+          "temporal": 0
+        }
+      ],
+      "png": {
+        "p02-closure-caption-candidate-M10/M10-web-390-640-chalkboard-workbench.png": "e2a6714cedac266dd3dc9506aa564967bb6e06c61e4ded51a12db191027ff452",
+        "p02-closure-caption-candidate-M10/M10-file-390-640-chalkboard-workbench.png": "9a7906a071a5169980e754976fa37eac3ef29922c5a9196172f804d30482b010",
+        "p02-closure-caption-candidate-M10/M10-web-390-844-projector-workbench.png": "1469e39757673971b90414ce5bc4e659225377b9da68474ab404af8bac323a05",
+        "p02-closure-caption-candidate-M10/M10-file-390-844-projector-workbench.png": "e01f5a8b756e299ab9fe3b2444824ace3cb6cdde218e8fcd77319759215254e2",
+        "p02-closure-caption-candidate-M10/M10-web-1024-768-chalkboard-workbench.png": "e24bd8e2eb6269a1021b1c4cf7354056b44d4eb6ed637002daf9e5c52cebf434",
+        "p02-closure-caption-candidate-M10/M10-web-1024-768-chalkboard-fullscreen.png": "e3c2d1c961315a1a5797998616ac1d0c81b109cd067bfca5a1d90dbdac8b8540",
+        "p02-closure-caption-candidate-M10/M10-file-1024-768-chalkboard-workbench.png": "ce7f50148603c117439529d00dd0c26580286e4ba3576cf5d7e1a7d48a885b5f",
+        "p02-closure-caption-candidate-M10/M10-web-1920-1080-projector-workbench.png": "cab087251bee1b7110068b0ef367c624c4efe99adea7d05198945096bc0c6b98",
+        "p02-closure-caption-candidate-M10/M10-web-1920-1080-projector-fullscreen.png": "ac5816a9b5be83daad0ff717fa7e9d193f50b6c55d3ea926386ae89cae117554",
+        "p02-closure-caption-candidate-M10/M10-file-1920-1080-projector-workbench.png": "c39559ff45ff68dc20bb2c9664d100425e3a7e8021fecc014362b5d3a374c8f6",
+        "p02-closure-caption-candidate-N03/N03-web-390-640-chalkboard-workbench.png": "534259bebc1a922628811afedd54f3afcaaa0560eac5447b5dea510e3f944244",
+        "p02-closure-caption-candidate-N03/N03-web-390-640-chalkboard-synthetic-paused-actual.png": "b39f0c7b366e73749668969ad80500d53fbe8a6916521527eaf1f6428eedb168",
+        "p02-closure-caption-candidate-N03/N03-file-390-640-chalkboard-workbench.png": "9cf361c3cdfc38cec754c19f6fc7188270b95cae61fa7a283b7fd2bdc04628e0",
+        "p02-closure-caption-candidate-N03/N03-file-390-640-chalkboard-synthetic-paused-actual.png": "8290df4035e07aa68ff23d72e1e590b52e5683ed21b1b3bf057602bcfe046abc",
+        "p02-closure-caption-candidate-N03/N03-web-390-844-projector-workbench.png": "3a7267f02ddcedbfda4433b9f8053792e9a1ebbb7e23ab10aefd4aa06e403bab",
+        "p02-closure-caption-candidate-N03/N03-file-390-844-projector-workbench.png": "f511a8045be91514c889365f20f74f70d00732913dc116fc1ff17e6292a0f8d1",
+        "p02-closure-caption-candidate-N03/N03-web-1024-768-chalkboard-workbench.png": "07f91100cdf5d8a7c420e836dd161f0727491fa25053f3c55f08624cdcd35d2e",
+        "p02-closure-caption-candidate-N03/N03-web-1024-768-chalkboard-fullscreen.png": "a3a38415cfd8994daac31a8959813adcb80011abd0e4c7cfcbe9c65fa13cb3c3",
+        "p02-closure-caption-candidate-N03/N03-file-1024-768-chalkboard-workbench.png": "82309e2071b13ca1408c6b18c03ad068c7a21dbddfd00bdfe6ff9e222cb938b2",
+        "p02-closure-caption-candidate-N03/N03-web-1920-1080-projector-workbench.png": "cab694c0f98c3600a56e51902d2e9c88ba4af6928416fab8b26b83c5408ab087",
+        "p02-closure-caption-candidate-N03/N03-web-1920-1080-projector-fullscreen.png": "bfe9e773275fe10f279dba12e706b34a66b9c3197253460f832e032601d37435",
+        "p02-closure-caption-candidate-N03/N03-file-1920-1080-projector-workbench.png": "c7e6724f25e903969ccc5b4d80e12ca1b4c846b98394d3bc71e6a77971f89a65",
+        "p02-closure-t02/web-1024-768-before-400.png": "434dbd17f3c68602afc1429e0a00a6a208c5e573ca5b28b3d6d7b18fb8ae7b5e",
+        "p02-closure-t02/web-1024-768-same-x-400.png": "a662c93def9f79c785ff92e8d63e670986bb811798b6421451ec3c65c8dfa8f5",
+        "p02-closure-t02/web-1024-768-equal-450-no-cycle.png": "fc0061710911b338f803220ff444e5dca22fc3fa497bb07245539edcca8af9e6",
+        "p02-closure-t02/web-1024-768-explicit-500-closed-cycle.png": "fa135df9a3b996417948103a0520f4ef300742ad0f12664594c138cf5a02d4b0",
+        "p02-closure-t02/file-1024-768-before-400.png": "04aa6ee9a2eb8134bf2aa9c809fd792d17aaa07911d1131a9b25f7ba06a41eed",
+        "p02-closure-t02/file-1024-768-same-x-400.png": "04aa6ee9a2eb8134bf2aa9c809fd792d17aaa07911d1131a9b25f7ba06a41eed",
+        "p02-closure-t02/file-1024-768-equal-450-no-cycle.png": "72663834b62cfbbcb64de2b1ba942f1b91f32d66eb6fdb3daa88a5b2bb1474e8",
+        "p02-closure-t02/file-1024-768-explicit-500-closed-cycle.png": "602c149a1c340349a95e045dd8d1f68cfe1b61f74f8f4644edb6538cec95d4ae",
+        "p02-closure-t02/web-390-844-before-400.png": "ae9dc6ec236b6dbc2edb124a7d17eea69a1ec2e79ec8bbc8e239af0457adf838",
+        "p02-closure-t02/web-390-844-same-x-400.png": "a32be2c2ea12c561c5c8bc7182793cef8ff279f86fb198470e1923262087d6fc",
+        "p02-closure-t02/web-390-844-equal-450-no-cycle.png": "bae33ccd584cc57bccad3385939dab0593acb1e25f7ed1771496b632dce2556a",
+        "p02-closure-t02/web-390-844-explicit-500-closed-cycle.png": "1235662c3ed52a78a52b6baa44183f8e3d56a493f4c38b93e7ffbca54cc05155",
+        "p02-closure-t02/file-390-844-before-400.png": "b56f5b7e36dd273f8d78c7c6500b5547e0f3707e60884e22987cfcf22f1b336b",
+        "p02-closure-t02/file-390-844-same-x-400.png": "b56f5b7e36dd273f8d78c7c6500b5547e0f3707e60884e22987cfcf22f1b336b",
+        "p02-closure-t02/file-390-844-equal-450-no-cycle.png": "813c756b72bc7a657bacc070bd635faaa49ba12f42cc85dc1bee90478ac0b329",
+        "p02-closure-t02/file-390-844-explicit-500-closed-cycle.png": "c143a3c24e61400c7d898bd4514f01bc3ebb33fa5f3eadd4a9169b12463938f7"
+      },
+      "html": {
+        "p02-closure-caption-candidate-M10/binary-lagrange-roche.html": {
+          "bytes": 2201185,
+          "sha256": "8f66903a2b51ffac7b8371abdd65f1753b1ae5d3a59f3db40890e61c7c586955"
+        },
+        "p02-closure-caption-candidate-N03/half-life-mc-ensemble.html": {
+          "bytes": 2186686,
+          "sha256": "b57567f6b90671accb49c1703689ddfe1de33f2aaaa61b972893e41a2c58a6ce"
+        },
+        "p02-closure-t02/carnot-crossed-reservoirs.html": {
+          "bytes": 2184595,
+          "sha256": "801121bb64f2b4337a135295af4c85e1c3f4906d7e3a4c8fb1b140d2d3df1db2"
+        },
+        "b4-size-fixtures-r678/elastic-equal-mass.html": {
+          "bytes": 2499900,
+          "sha256": "f3901e62abbaabda4820b16fa9c1b7970cb266688c8dbceef7264cdd6ac8a057"
+        },
+        "b4-size-fixtures-r678/inelastic-collision.html": {
+          "bytes": 2499901,
+          "sha256": "8562be5b544875dbd2cc6672c0519f54376aa5cd265427686e5fa48ebe7d48ca"
+        }
+      },
+      "job": 149109555573
+    }
+  ],
+  "counts": {
+    "png": 162,
+    "html": 18
+  },
+  "independentInspection": "P02 inspected assembled thumbnails of each classroom fixture, corrected before/after T02, and awake state in N03. Exact originals/digests remain available for every basis. Does not award global UI or frozen A–G."
+}
