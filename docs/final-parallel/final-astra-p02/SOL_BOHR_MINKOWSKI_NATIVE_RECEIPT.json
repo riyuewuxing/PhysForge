@@ -1,0 +1,957 @@
+{
+  "schema": "physforge.p02.sol.static-native-receipt.v1",
+  "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+  "exactServedManifest": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+  "entry": "/PhysForge/assets/index-BaValxWI.js",
+  "status": "PASS_4_COMBINED_ROWS_WITH_ONE_PRECONDITION_RETRY",
+  "scope": "Two named stationary classroom stock round-trips only. No other Bohr/Minkowski modes; no playback, other educational actions or new regulated operation.",
+  "attempts": [
+    {
+      "run": 48497172945,
+      "job": 148982214240,
+      "workflowBlob": "1b9bc6ac230d4164cec20beb8c1c3df81bfa3db2",
+      "archive": {
+        "id": 16376509274,
+        "name": "p02-sol-exact-static-native",
+        "size_in_bytes": 5467830,
+        "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16376509274",
+        "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16376509274/zip",
+        "expired": false,
+        "created_at": "2026-12-10T07:38:10Z",
+        "expires_at": "2027-01-09T07:38:08Z",
+        "updated_at": "2026-12-10T07:38:10Z",
+        "digest": "sha256:4ebb0507ae5843c47c67abdc1b124aad5ace060b51fffb99d961f1f753059884",
+        "workflow_run": {
+          "id": 48497172945,
+          "repository_id": 1467289841,
+          "head_repository_id": 1467289841,
+          "head_branch": "cloud/v4-final-astra-p02-20261209",
+          "head_sha": "dd80f4a8da2a7ab4abc6d9879de659b424fb5367"
+        }
+      },
+      "archiveIndependentReadback": {
+        "zip": "4ebb0507ae5843c47c67abdc1b124aad5ace060b51fffb99d961f1f753059884",
+        "crc": "PASS",
+        "shaReport": "92e3dc382594c498e97bc8f29e67c545c43d9ad65df67a0111e319b1db8d2589",
+        "originalPngs": 13,
+        "scopedHtmls": 2,
+        "contacts": {
+          "contact-bohr-photon-vs-electron-excitation.jpg": {
+            "bytes": 124593,
+            "sha256": "35fa7583b1ffedfc4aeab4cc1d3c256a3b936ed1838e1ba6defed85054095236"
+          },
+          "contact-minkowski-lorentz-twins.jpg": {
+            "bytes": 45691,
+            "sha256": "ac52fd75ff0deb172a049ac1f4f1e8209cb09f15f96a7dad8219f23a3ceff297"
+          }
+        }
+      },
+      "actual": {
+        "schema": "physforge.p02.sol.static-native.v1",
+        "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+        "probe": "dd80f4a8da2a7ab4abc6d9879de659b424fb5367",
+        "run": "48497172945",
+        "entry": "/PhysForge/assets/index-BaValxWI.js",
+        "distManifest": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+        "scope": "N02 single named Bohr comparison and C03 single stationary Minkowski event; native edits only; no playback, alternate modes, hardware, or new stock admission.",
+        "rows": [
+          {
+            "id": "N02",
+            "stock": "bohr-photon-vs-electron-excitation",
+            "host": "web",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "status": "PASS",
+            "images": [
+              {
+                "file": "N02-web-initial.png",
+                "bytes": 468182,
+                "sha256": "991030ff827658d351d91154752a455d35afbe6451bafbdb9382bfc646d50839"
+              },
+              {
+                "file": "N02-web-editor.png",
+                "bytes": 471967,
+                "sha256": "8980349795469b31ec190384d4f207a7aa9e74773c0ac10953390fb662f27b61"
+              },
+              {
+                "file": "N02-web-edited.png",
+                "bytes": 471741,
+                "sha256": "ab2c7a840d299de0e532a2a1ef0a2c3f7cbf7d743824f2095446cf9526dada9a"
+              },
+              {
+                "file": "N02-web-restored.png",
+                "bytes": 468802,
+                "sha256": "c12d4ab9c81deb66efb40c2e3ac027332cabe5cb30dcf3a67b4d3a91adcefe93"
+              }
+            ],
+            "editors": [
+              {
+                "phase": "edited",
+                "layout": {
+                  "field": {
+                    "rect": [
+                      816.078125,
+                      668.21875,
+                      157.984375,
+                      22
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  },
+                  "apply": {
+                    "rect": [
+                      978.0625,
+                      668.21875,
+                      38.015625,
+                      22
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  }
+                }
+              },
+              {
+                "phase": "restored",
+                "layout": {
+                  "field": {
+                    "rect": [
+                      816.078125,
+                      668.21875,
+                      157.984375,
+                      22
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  },
+                  "apply": {
+                    "rect": [
+                      978.0625,
+                      668.21875,
+                      38.015625,
+                      22
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  }
+                }
+              }
+            ],
+            "errors": [],
+            "external": [],
+            "initial": {
+              "kind": "electron",
+              "eV": 12.5,
+              "n": 3,
+              "accepted": 1,
+              "visibleEmissionCount": 3,
+              "HAlphaNm": 656.3869328816485,
+              "absorbed": 12.088888888888889,
+              "electronResidual": 0.4111111111111114
+            },
+            "edited": {
+              "kind": "photon",
+              "eV": 12.5,
+              "n": 1,
+              "accepted": 0,
+              "visibleEmissionCount": 3,
+              "HAlphaNm": 656.3869328816485,
+              "photonTransmitted": 12.5
+            },
+            "restored": {
+              "kind": "electron",
+              "eV": 12.5,
+              "n": 3,
+              "accepted": 1,
+              "visibleEmissionCount": 3,
+              "HAlphaNm": 656.3869328816485,
+              "absorbed": 12.088888888888889,
+              "electronResidual": 0.4111111111111114
+            },
+            "native": [
+              {
+                "type": "click",
+                "id": "direct-scalar-n02-bohr-probe-kind",
+                "k": null
+              },
+              {
+                "type": "keydown",
+                "id": "direct-scalar-value-probeKind",
+                "k": "Home"
+              },
+              {
+                "type": "input",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "change",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "submit",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-n02-bohr-probe-kind",
+                "k": null
+              },
+              {
+                "type": "keydown",
+                "id": "direct-scalar-value-probeKind",
+                "k": "End"
+              },
+              {
+                "type": "input",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "change",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "submit",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              }
+            ]
+          },
+          {
+            "id": "N02",
+            "stock": "bohr-photon-vs-electron-excitation",
+            "host": "file",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "status": "PASS",
+            "images": [
+              {
+                "file": "N02-file-initial.png",
+                "bytes": 161729,
+                "sha256": "0e39295f82063624392c5c5ef339e46cdd62fdd0c2fcff16f28f9b9a92f5a76d"
+              },
+              {
+                "file": "N02-file-editor.png",
+                "bytes": 168677,
+                "sha256": "9a2dd5c6b006cb275650678815bacd71cc7ec3acfb117ab0c8fc45f0bce1a6d9"
+              },
+              {
+                "file": "N02-file-edited.png",
+                "bytes": 156069,
+                "sha256": "dee82f0879c6830b4e214b71ab857a3ea5f1063fb9dacc555c0ec4e6f3384c74"
+              },
+              {
+                "file": "N02-file-restored.png",
+                "bytes": 157880,
+                "sha256": "719aa066503c3655d66f09be33ec860d740cf29628722549410d8a70204d5721"
+              }
+            ],
+            "editors": [
+              {
+                "phase": "edited",
+                "layout": {
+                  "field": {
+                    "rect": [
+                      756.890625,
+                      742.140625,
+                      157.984375,
+                      22
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  },
+                  "apply": {
+                    "rect": [
+                      918.875,
+                      742.140625,
+                      38.015625,
+                      22
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  }
+                }
+              },
+              {
+                "phase": "restored",
+                "layout": {
+                  "field": {
+                    "rect": [
+                      756.890625,
+                      742.140625,
+                      157.984375,
+                      22
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  },
+                  "apply": {
+                    "rect": [
+                      918.875,
+                      742.140625,
+                      38.015625,
+                      22
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  }
+                }
+              }
+            ],
+            "errors": [],
+            "external": [],
+            "html": {
+              "bytes": 2190866,
+              "sha256": "7e9b1e18787f37f4f983ac1b078f4c5a7adbee9aad4d00f8c35e41e100330c25"
+            },
+            "initial": {
+              "kind": "electron",
+              "eV": 12.5,
+              "n": 3,
+              "accepted": 1,
+              "visibleEmissionCount": 3,
+              "HAlphaNm": 656.3869328816485,
+              "absorbed": 12.088888888888889,
+              "electronResidual": 0.4111111111111114
+            },
+            "edited": {
+              "kind": "photon",
+              "eV": 12.5,
+              "n": 1,
+              "accepted": 0,
+              "visibleEmissionCount": 3,
+              "HAlphaNm": 656.3869328816485,
+              "photonTransmitted": 12.5
+            },
+            "restored": {
+              "kind": "electron",
+              "eV": 12.5,
+              "n": 3,
+              "accepted": 1,
+              "visibleEmissionCount": 3,
+              "HAlphaNm": 656.3869328816485,
+              "absorbed": 12.088888888888889,
+              "electronResidual": 0.4111111111111114
+            },
+            "native": [
+              {
+                "type": "click",
+                "id": "direct-scalar-n02-bohr-probe-kind",
+                "k": null
+              },
+              {
+                "type": "keydown",
+                "id": "direct-scalar-value-probeKind",
+                "k": "Home"
+              },
+              {
+                "type": "input",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "change",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "submit",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-n02-bohr-probe-kind",
+                "k": null
+              },
+              {
+                "type": "keydown",
+                "id": "direct-scalar-value-probeKind",
+                "k": "End"
+              },
+              {
+                "type": "input",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "change",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              },
+              {
+                "type": "submit",
+                "id": "direct-scalar-value-probeKind",
+                "k": null
+              }
+            ]
+          },
+          {
+            "id": "C03",
+            "stock": "minkowski-lorentz-twins",
+            "host": "web",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "status": "HOLD",
+            "images": [
+              {
+                "file": "C03-web-failure.png",
+                "bytes": 135183,
+                "sha256": "357d772d7750ecb8ea593fb86fb390b11ab8e99fb7606300d4356712695615d1"
+              }
+            ],
+            "editors": [],
+            "errors": [],
+            "external": [],
+            "error": "locator.inputValue: Timeout 11000ms exceeded.\nCall log:\n  - waiting for getByTestId('preset-select')\n\n    at run (/home/runner/work/PhysForge/PhysForge/docs/final-parallel/final-astra-p02/sol-static-native.mjs:105:57)\n    at async file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/final-astra-p02/sol-static-native.mjs:122:63"
+          },
+          {
+            "id": "C03",
+            "stock": "minkowski-lorentz-twins",
+            "host": "file",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "status": "PASS",
+            "images": [
+              {
+                "file": "C03-file-initial.png",
+                "bytes": 78503,
+                "sha256": "65105d28f9ec0ee7215aa0ad833f95aa762b741ae6aff0a9418f92e419ac29c7"
+              },
+              {
+                "file": "C03-file-editor.png",
+                "bytes": 80274,
+                "sha256": "a5ff737699b3dc5c534b3856273582ff4e1fa8960965c91fa53ced5136ec33dc"
+              },
+              {
+                "file": "C03-file-edited.png",
+                "bytes": 79321,
+                "sha256": "295f0a3ddb83c74ccf642fdbd734fbb7cc7e1aab24df85198eed613210a8f4ce"
+              },
+              {
+                "file": "C03-file-restored.png",
+                "bytes": 78503,
+                "sha256": "65105d28f9ec0ee7215aa0ad833f95aa762b741ae6aff0a9418f92e419ac29c7"
+              }
+            ],
+            "editors": [
+              {
+                "phase": "edited",
+                "layout": {
+                  "field": {
+                    "rect": [
+                      40,
+                      665.40625,
+                      55.984375,
+                      24
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  },
+                  "apply": {
+                    "rect": [
+                      99.984375,
+                      665.40625,
+                      38.015625,
+                      24
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  }
+                }
+              },
+              {
+                "phase": "restored",
+                "layout": {
+                  "field": {
+                    "rect": [
+                      40,
+                      665.40625,
+                      55.984375,
+                      24
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  },
+                  "apply": {
+                    "rect": [
+                      99.984375,
+                      665.40625,
+                      38.015625,
+                      24
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  }
+                }
+              }
+            ],
+            "errors": [],
+            "external": [],
+            "html": {
+              "bytes": 2182783,
+              "sha256": "e33cab6e606af9d54285411bbcc89007e057710bb0f635ea1f20397fc28621f3"
+            },
+            "initial": {
+              "beta": 0.6,
+              "gamma": 1.25,
+              "x": 3,
+              "ct": 5,
+              "xPrime": 0,
+              "ctPrime": 4,
+              "s2": 16,
+              "s2Prime": 16
+            },
+            "edited": {
+              "beta": 0.2,
+              "gamma": 1.0206207261596576,
+              "x": 3,
+              "ct": 5,
+              "xPrime": 2.041241452319315,
+              "ctPrime": 4.4907311951024935,
+              "s2": 16,
+              "s2Prime": 16.000000000000004
+            },
+            "restored": {
+              "beta": 0.6,
+              "gamma": 1.25,
+              "x": 3,
+              "ct": 5,
+              "xPrime": 0,
+              "ctPrime": 4,
+              "s2": 16,
+              "s2Prime": 16
+            },
+            "native": [
+              {
+                "type": "click",
+                "id": "direct-scalar-minkowski-boost-speed",
+                "k": null
+              },
+              {
+                "type": "input",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "change",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "submit",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-minkowski-boost-speed",
+                "k": null
+              },
+              {
+                "type": "input",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "change",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "submit",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              }
+            ]
+          }
+        ],
+        "status": "HOLD",
+        "browser": "158.0.8127.88"
+      },
+      "outcome": "3 PASS; C03 Web could not read initially collapsed inspector, blocked before actions or theory. Preserve original red."
+    },
+    {
+      "run": 48497468052,
+      "job": 148983209031,
+      "workflowBlob": "a0b9f88f5e1e36bc6c553f6ec7d2c517406e78c1",
+      "archive": {
+        "id": 16378380416,
+        "name": "p02-sol-exact-static-c03-web-residual",
+        "size_in_bytes": 604441,
+        "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16378380416",
+        "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16378380416/zip",
+        "expired": false,
+        "created_at": "2026-12-10T07:40:03Z",
+        "expires_at": "2027-01-09T07:40:02Z",
+        "updated_at": "2026-12-10T07:40:03Z",
+        "digest": "sha256:95d32cbfd2f237dff22cea21cb982da333d864842479baca5afe7509c6f4bc4a",
+        "workflow_run": {
+          "id": 48497468052,
+          "repository_id": 1467289841,
+          "head_repository_id": 1467289841,
+          "head_branch": "cloud/v4-final-astra-p02-20261209",
+          "head_sha": "7ab2a34b348d9903ace63f3510c3c53c6cec7ff5"
+        }
+      },
+      "archiveIndependentReadback": {
+        "zip": "95d32cbfd2f237dff22cea21cb982da333d864842479baca5afe7509c6f4bc4a",
+        "crc": "PASS",
+        "shaReport": "691cfeb006b1e21e779ef38dc416155aea8a429bf883d70cede2d3fe1183b79c",
+        "originalPngs": 4,
+        "scopedHtmls": 0,
+        "contacts": {
+          "contact-minkowski-lorentz-twins.jpg": {
+            "bytes": 31273,
+            "sha256": "b8d65b82211a560c6303b648f2003c18d24b1829ec2dcfcda2f4271520a107d6"
+          }
+        }
+      },
+      "actual": {
+        "schema": "physforge.p02.sol.static-native.v1",
+        "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+        "probe": "7ab2a34b348d9903ace63f3510c3c53c6cec7ff5",
+        "run": "48497468052",
+        "entry": "/PhysForge/assets/index-BaValxWI.js",
+        "distManifest": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+        "scope": "Only residual compact Web static C03 native β round-trip; no playback, alternate modes, hardware, or new stock admission.",
+        "rows": [
+          {
+            "id": "C03",
+            "stock": "minkowski-lorentz-twins",
+            "host": "web",
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "status": "PASS",
+            "images": [
+              {
+                "file": "C03-web-initial.png",
+                "bytes": 135199,
+                "sha256": "a7423ad600e6eab4342f0601e586ecf72edcc9e965edb9e43a2e9e4a375327c3"
+              },
+              {
+                "file": "C03-web-editor.png",
+                "bytes": 136204,
+                "sha256": "31148484ca8a40683b7ef3b0ec9e69f4d81ba6b73a46c72d9bf645148e1fb4ad"
+              },
+              {
+                "file": "C03-web-edited.png",
+                "bytes": 135410,
+                "sha256": "f4c77d3782738e9a3fe9e60eaec84205631dbb59650ff40b8b7097c0b742da89"
+              },
+              {
+                "file": "C03-web-restored.png",
+                "bytes": 135199,
+                "sha256": "a7423ad600e6eab4342f0601e586ecf72edcc9e965edb9e43a2e9e4a375327c3"
+              }
+            ],
+            "editors": [
+              {
+                "phase": "edited",
+                "layout": {
+                  "field": {
+                    "rect": [
+                      78,
+                      559.921875,
+                      55.984375,
+                      24
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  },
+                  "apply": {
+                    "rect": [
+                      137.984375,
+                      559.921875,
+                      38.015625,
+                      24
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  }
+                }
+              },
+              {
+                "phase": "restored",
+                "layout": {
+                  "field": {
+                    "rect": [
+                      78,
+                      559.921875,
+                      55.984375,
+                      24
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  },
+                  "apply": {
+                    "rect": [
+                      137.984375,
+                      559.921875,
+                      38.015625,
+                      24
+                    ],
+                    "hit": true,
+                    "viewport": true
+                  }
+                }
+              }
+            ],
+            "errors": [],
+            "external": [],
+            "presetPrecondition": {
+              "exact": "minkowski-lorentz-twins",
+              "compactPanelDefaultMounted": false,
+              "restoredOriginalPanelState": true
+            },
+            "initial": {
+              "beta": 0.6,
+              "gamma": 1.25,
+              "x": 3,
+              "ct": 5,
+              "xPrime": 0,
+              "ctPrime": 4,
+              "s2": 16,
+              "s2Prime": 16
+            },
+            "edited": {
+              "beta": 0.2,
+              "gamma": 1.0206207261596576,
+              "x": 3,
+              "ct": 5,
+              "xPrime": 2.041241452319315,
+              "ctPrime": 4.4907311951024935,
+              "s2": 16,
+              "s2Prime": 16.000000000000004
+            },
+            "restored": {
+              "beta": 0.6,
+              "gamma": 1.25,
+              "x": 3,
+              "ct": 5,
+              "xPrime": 0,
+              "ctPrime": 4,
+              "s2": 16,
+              "s2Prime": 16
+            },
+            "native": [
+              {
+                "type": "click",
+                "id": "direct-scalar-minkowski-boost-speed",
+                "k": null
+              },
+              {
+                "type": "input",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "change",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "submit",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-minkowski-boost-speed",
+                "k": null
+              },
+              {
+                "type": "input",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "change",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "click",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              },
+              {
+                "type": "submit",
+                "id": "direct-scalar-value-lorentzBeta",
+                "k": null
+              }
+            ]
+          }
+        ],
+        "status": "PASS_RESIDUAL_WEB_STATIC_C03_ROUNDTRIP",
+        "browser": "158.0.8127.88"
+      },
+      "outcome": "Retry only compact Web C03; genuine tools toggle, assert named stock, restore original panel collapsed; same runtime/source/dist. No repeat of three passes."
+    }
+  ],
+  "acceptedRows": [
+    {
+      "id": "N02",
+      "host": "web",
+      "stock": "bohr-photon-vs-electron-excitation",
+      "status": "PASS",
+      "images": 4
+    },
+    {
+      "id": "N02",
+      "host": "file",
+      "stock": "bohr-photon-vs-electron-excitation",
+      "status": "PASS",
+      "images": 4
+    },
+    {
+      "id": "C03",
+      "host": "file",
+      "stock": "minkowski-lorentz-twins",
+      "status": "PASS",
+      "images": 4
+    },
+    {
+      "id": "C03",
+      "host": "web",
+      "stock": "minkowski-lorentz-twins",
+      "status": "PASS",
+      "images": 4
+    }
+  ],
+  "accept": {
+    "N02": {
+      "stock": "bohr-photon-vs-electron-excitation",
+      "actualHostRows": 2,
+      "matchingNumericalInitialEditedRestored": true,
+      "first": {
+        "kind": "electron",
+        "eV": 12.5,
+        "n": 3,
+        "accepted": 1,
+        "visibleEmissionCount": 3,
+        "HAlphaNm": 656.3869328816485,
+        "absorbed": 12.088888888888889,
+        "electronResidual": 0.4111111111111114
+      },
+      "changed": {
+        "kind": "photon",
+        "eV": 12.5,
+        "n": 1,
+        "accepted": 0,
+        "visibleEmissionCount": 3,
+        "HAlphaNm": 656.3869328816485,
+        "photonTransmitted": 12.5
+      },
+      "restored": {
+        "kind": "electron",
+        "eV": 12.5,
+        "n": 3,
+        "accepted": 1,
+        "visibleEmissionCount": 3,
+        "HAlphaNm": 656.3869328816485,
+        "absorbed": 12.088888888888889,
+        "electronResidual": 0.4111111111111114
+      },
+      "actualNativeSubmitCount": 4,
+      "zeroTimeOnly": true,
+      "webVisualRestoredHashEqual": false,
+      "fileVisualRestoredHashEqual": false
+    },
+    "C03": {
+      "stock": "minkowski-lorentz-twins",
+      "actualHostRows": 2,
+      "matchingNumericalInitialEditedRestored": true,
+      "first": {
+        "beta": 0.6,
+        "gamma": 1.25,
+        "x": 3,
+        "ct": 5,
+        "xPrime": 0,
+        "ctPrime": 4,
+        "s2": 16,
+        "s2Prime": 16
+      },
+      "changed": {
+        "beta": 0.2,
+        "gamma": 1.0206207261596576,
+        "x": 3,
+        "ct": 5,
+        "xPrime": 2.041241452319315,
+        "ctPrime": 4.4907311951024935,
+        "s2": 16,
+        "s2Prime": 16.000000000000004
+      },
+      "restored": {
+        "beta": 0.6,
+        "gamma": 1.25,
+        "x": 3,
+        "ct": 5,
+        "xPrime": 0,
+        "ctPrime": 4,
+        "s2": 16,
+        "s2Prime": 16
+      },
+      "actualNativeSubmitCount": 4,
+      "zeroTimeOnly": true,
+      "webVisualRestoredHashEqual": true,
+      "fileVisualRestoredHashEqual": true
+    }
+  },
+  "visual": "Reviewed real initial/editor/changed/restored contact sheets in both hosts for each authorized fixture. 16 passing originals and one preserved precondition failure image independently hashed. Actual hardware, cross-resolution compliance, formal V4 and source other modes remain separate.",
+  "accounts": {
+    "newHistoricalStockPairs": 0,
+    "wholeDirectCandidates": 17,
+    "historicalPaired": 93,
+    "formalPromotions": 0,
+    "liveDevices": "NOT_RUN"
+  }
+}
