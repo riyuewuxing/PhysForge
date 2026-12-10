@@ -21,10 +21,14 @@ export function AiVaultPanel({ busy, onActivate, onLock, onBusy, lockRevision }:
   const [working, setWorking] = useState(false);
   const alive = useRef(true);
   const request = useRef<AbortController | null>(null);
+  // A slow read from this page must not replace newer ciphertext from another tab.
+  const operation = useRef(0);
   const callbacks = useRef({ onLock, onBusy });
   callbacks.current = { onLock, onBusy };
   useEffect(() => subscribeAiVaultCache(() => {
+    operation.current++;
     request.current?.abort();
+    request.current = null;
     callbacks.current.onLock();
     callbacks.current.onBusy(false);
     setWorking(false);
@@ -35,14 +39,19 @@ export function AiVaultPanel({ busy, onActivate, onLock, onBusy, lockRevision }:
   }), []);
   useEffect(() => {
     alive.current = true;
-    return () => { alive.current = false; request.current?.abort(); };
+    return () => { alive.current = false; operation.current++; request.current?.abort(); request.current = null; };
   }, []);
   useEffect(() => {
     setProfiles(getUnlockedAiProfiles());
     setPassword('');
   }, [lockRevision]);
-  const start = () => { setWorking(true); onBusy(true); setMessage(''); };
-  const finish = () => { if (alive.current) { setWorking(false); onBusy(false); } };
+  const start = () => {
+    const id = ++operation.current;
+    setWorking(true); onBusy(true); setMessage('');
+    return id;
+  };
+  const current = (id: number) => alive.current && operation.current === id;
+  const finish = (id: number) => { if (current(id)) { setWorking(false); onBusy(false); } };
   const blocked = busy || working;
   const importRaw = (text: string) => {
     const retained = rememberEncryptedAiVault(text);
@@ -54,15 +63,15 @@ export function AiVaultPanel({ busy, onActivate, onLock, onBusy, lockRevision }:
   };
   const importFile = async (file: File | undefined) => {
     if (!file || file.size > VAULT_MAX_BYTES) { setMessage('请选择不超过 128 KiB 的加密文件。'); return; }
-    start();
+    const id = start();
     try {
       const text = await file.text();
-      if (alive.current) importRaw(text);
-    } catch { if (alive.current) setMessage('导入失败：不是受支持的加密保险库。'); }
-    finally { finish(); }
+      if (current(id)) importRaw(text);
+    } catch { if (current(id)) setMessage('导入失败：不是受支持的加密保险库。'); }
+    finally { finish(id); }
   };
   const loadCloud = async () => {
-    start();
+    const id = start();
     const controller = new AbortController();
     request.current = controller;
     const timeout = setTimeout(() => controller.abort(), 10000);
@@ -84,23 +93,27 @@ export function AiVaultPanel({ busy, onActivate, onLock, onBusy, lockRevision }:
         }
         text += decoder.decode();
       } finally { await reader.cancel().catch(() => {}); }
-      if (alive.current) importRaw(text);
-    } catch { if (alive.current) setMessage('本站尚无可读取的云端密文，或网络不可用；可直接导入本地密文。'); }
-    finally { clearTimeout(timeout); request.current = null; finish(); }
+      if (current(id)) importRaw(text);
+    } catch { if (current(id)) setMessage('本站尚无可读取的云端密文，或网络不可用；可直接导入本地密文。'); }
+    finally {
+      clearTimeout(timeout);
+      if (request.current === controller) request.current = null;
+      finish(id);
+    }
   };
   const unlock = async () => {
     if (!raw || !password) return;
-    start();
+    const id = start();
     try {
       const revision = getAiVaultRevision();
       const value = await decryptAiVault(raw, password);
-      if (!alive.current || revision !== getAiVaultRevision() || !value[0]) return;
+      if (!current(id) || revision !== getAiVaultRevision() || !value[0]) return;
       setUnlockedAiProfiles(value);
       setProfiles(value);
       onActivate(value[0]);
       setMessage('已在当前页面解锁。不会自动发起付费请求。');
-    } catch { if (alive.current) setMessage('解锁失败：密码错误、文件损坏或格式不受支持。'); }
-    finally { if (alive.current) setPassword(''); finish(); }
+    } catch { if (current(id)) setMessage('解锁失败：密码错误、文件损坏或格式不受支持。'); }
+    finally { if (current(id)) setPassword(''); finish(id); }
   };
   const lock = () => {
     lockAiVault(); onLock(); setProfiles([]); setPassword(''); setMessage('已锁定，解密配置已从页面状态移除。');
