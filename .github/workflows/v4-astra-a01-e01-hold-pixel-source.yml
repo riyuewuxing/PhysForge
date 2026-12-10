@@ -1,0 +1,54 @@
+name: 'A01 compare actual halted source RGBA to both native and alpha-aware decoded frames on both production bases'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-e01-hold-pixel-source.yml']
+permissions: {contents: read, actions: read}
+env: {PF_PRODUCT: 2ee4e1392258a136663a22a00235ef93f6900ad6, A01: docs/final-parallel/astra-final-seal-20261210/a01}
+jobs:
+  decode:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 16
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/e01_hold_video_diagnostic.py
+      - name: Verify positive allowlist before installing any tool; no simulation, registry, app or mixed test material exists
+        run: |
+          set -euxo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/$A01/e01_hold_video_diagnostic.py"
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null;then
+            sudo apt-get -q update
+            sudo apt-get -qy --no-install-recommends install ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a01-2ee4-e01-teacher-*-2
+          repository: riyuewuxing/PhysForge
+          run-id: 48614821697
+          github-token: ${{ github.token }}
+          path: inputs
+      - name: Validate the actual upstream outputs and decode the original files instead of recording them again
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          for h in root pages;do python3 "$A01/e01_hold_video_diagnostic.py" "inputs/a01-2ee4-e01-teacher-$h-2/exports-$h-2" "evidence/$h";done
+          ffmpeg -version > evidence/ffmpeg-version.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-hold-decoded-alpha-fidelity, path: evidence/, if-no-files-found: error, retention-days: 30}
