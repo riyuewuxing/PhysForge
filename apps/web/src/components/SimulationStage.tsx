@@ -3341,7 +3341,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                return {left:project(base.lane.left),right:project(base.lane.right)};
              }
              return native;})():p.meta.id==='builder-circuit-mna'&&pm.topology==='divider-lamp'&&workbenchAutomatic&&
-              !latestRef.current.presentationMode&&latestRef.current.oscilloscopeCollapsed&&workbenchLaneRef.current!==null
+              !latestRef.current.presentationMode&&vp.width>=600&&latestRef.current.oscilloscopeCollapsed&&workbenchLaneRef.current!==null
                 ? {left:0,right:workbenchLaneRef.current}:undefined;
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, canvasControlHandles: !masked, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...((measuredAdvancedCaption||measuredPaperCaption) ? { reportHostCaptionObstacle:(box:LabelObstacle)=>measuredPaintedInk.push(box) } : {}),
