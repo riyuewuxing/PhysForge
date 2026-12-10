@@ -1,0 +1,225 @@
+{
+  "scope": "One approved classroom representative per model (42), real cold paint and exact reload in a physically disconnected browser context; no unsafe mode, gestures, later-event, forced play, actual hardware or full strict claim. Reference scopes P03 UI 191-key and explicit ten safe passive cases.",
+  "cases": [
+    {
+      "id": "M10",
+      "model": "astro-orbital-mechanics",
+      "preset": "binary-lagrange-roche",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "divider-lamp-measurement",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "id": "B1",
+      "model": "builder-composite-em-field",
+      "preset": "misconception-lorentz-work",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "harmonic-undamped",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "elastic-equal-mass",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "tir-water-air",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "chaos-double-pendulum",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "id": "C03",
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "minkowski-lorentz-twins",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "solid-sphere-slip-to-roll",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-solenoid-3d",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "square-wave-four-phases",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sine-ac-neutral-plane",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "open-switch-distance-invariant",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-solid-vs-slotted-pendulum",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "dipole-opposite-charges",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-momentum-conservation",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-free-energy-exchange",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "primary-resistor-parallel-users",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "dual-opposite-field-2x-emf",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "emf-voltmeter-across-source",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-under-compensated-f-intercept",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-horizontal-startup",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-equal-mass-elastic",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-friction-flip",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "boat-dock-winch",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "dead-knot-triangle",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "brake-safe-margin",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "id": "M04",
+      "model": "mech-projectile-coupling",
+      "preset": "flat-throw-onto-37deg",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "small-angle-pendulum-reference",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "horizontal-natural-length-sep",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "smooth-dome-derail",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "id": "N03",
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "half-life-mc-ensemble",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "id": "N01",
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-sodium-violet",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "id": "N02",
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-balmer-ensemble-vs-single",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-flat-fringes",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "id": "S02",
+      "model": "stse-em-devices-suite",
+      "preset": "hall-electron-vs-hole",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "id": "S04",
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "rendezvous-prograde-paradox",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "id": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "scope": "authorized representative classroom initial geometry and reload only"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "kinetic-md-300-maxwell",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-pin-detach",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-interference",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "transverse-slope-rule",
+      "scope": "ordinary approved classroom representative initial paint and reload, not full control coverage"
+    }
+  ]
+}
