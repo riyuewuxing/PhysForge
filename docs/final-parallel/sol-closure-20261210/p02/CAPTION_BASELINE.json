@@ -1,0 +1,210 @@
+{
+  "schema": "physforge.p02.caption-baseline.v1",
+  "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+  "driverCommit": "fc205aeab1991f4de95264fd8de60ce3b40fb1fe",
+  "publicRun": 48532072503,
+  "scope": "native rendered glyph boundaries measured against 1600 synthetic cells/axes or fixed contour line segments; value is rectangle clearance in CSS pixels, negative is overlap",
+  "results": [
+    {
+      "id": "M10",
+      "job": 149101748300,
+      "rows": [
+        {
+          "host": "web",
+          "w": 390,
+          "h": 640,
+          "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+          "caption": {
+            "width": 342,
+            "height": 552,
+            "labels": [
+              {
+                "s": "共转系 · 实线为各历史点按自身时刻转换",
+                "box": [
+                  18,
+                  81,
+                  276.27093505859375,
+                  97
+                ],
+                "font": "14px sans-serif"
+              }
+            ],
+            "overlap": false,
+            "nonzero": 750,
+            "clearance": 47.838803734209705
+          }
+        },
+        {
+          "host": "file",
+          "w": 390,
+          "h": 640,
+          "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+          "caption": {
+            "width": 370,
+            "height": 220,
+            "labels": [
+              {
+                "s": "共转系 · 实线为各历史点按自身时刻转换",
+                "box": [
+                  18,
+                  81,
+                  276.27093505859375,
+                  97
+                ],
+                "font": "14px sans-serif"
+              }
+            ],
+            "overlap": true,
+            "nonzero": 750,
+            "clearance": -9.31484794275491
+          }
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "job": 149101748015,
+      "rows": [
+        {
+          "host": "web",
+          "w": 390,
+          "h": 640,
+          "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+          "caption": {
+            "width": 342,
+            "height": 552,
+            "labels": [
+              {
+                "s": "N/N₀",
+                "box": [
+                  96.25707791758863,
+                  116.80973451327442,
+                  122.25317166758863,
+                  127.8097345132744
+                ],
+                "font": "12px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "绿：未衰变 · 灰：已衰变",
+                "box": [
+                  99.80143737792969,
+                  32.147123893805585,
+                  242.19854736328125,
+                  46.147123893805585
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "样本 / 理论（虚线）",
+                "box": [
+                  128.66218661418,
+                  82.67588495575232,
+                  236.3068246757034,
+                  96.67588495575232
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+                "box": [
+                  40.45703125,
+                  10.390625,
+                  302.10595703125,
+                  25.390625
+                ],
+                "font": "bold 15px ui-sans-serif, system-ui"
+              }
+            ],
+            "overlap": true,
+            "nonzero": 1600,
+            "clearance": -18.816381163084714,
+            "shapes": {
+              "grid": [
+                102.26659292035414,
+                56.756637168141836,
+                239.30136852085948,
+                101.49226611883704
+              ],
+              "axes": [
+                108.66039823008863,
+                134.76106194690271,
+                233.33960176991138,
+                249.84955752212366
+              ]
+            }
+          }
+        },
+        {
+          "host": "file",
+          "w": 390,
+          "h": 640,
+          "status": "PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL",
+          "caption": {
+            "width": 370,
+            "height": 220,
+            "labels": [
+              {
+                "s": "N/N₀",
+                "box": [
+                  172.0032586348684,
+                  46.40526315789476,
+                  197.9993523848684,
+                  57.40526315789476
+                ],
+                "font": "12px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "绿：未衰变 · 灰：已衰变",
+                "box": [
+                  41.997490009508624,
+                  15.659210526315817,
+                  184.39459999486022,
+                  29.659210526315817
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "样本 / 理论（虚线）",
+                "box": [
+                  185.42635755037003,
+                  64.65921052631582,
+                  293.07099561189347,
+                  78.65921052631582
+                ],
+                "font": "13px ui-sans-serif, system-ui"
+              },
+              {
+                "s": "N(t) = 1600/1600 · t/T₁/₂ = 0.00",
+                "box": [
+                  52.083347039473665,
+                  94.43799342105265,
+                  313.73227282072367,
+                  109.43799342105265
+                ],
+                "font": "bold 15px ui-sans-serif, system-ui"
+              }
+            ],
+            "overlap": true,
+            "nonzero": 1600,
+            "clearance": -45.72483552631579,
+            "shapes": {
+              "grid": [
+                68.68947368421054,
+                63.71315789473686,
+                163.11463157894735,
+                158.13831578947367
+              ],
+              "axes": [
+                184.4065789473684,
+                63.71315789473687,
+                300.1236842105263,
+                170.52894736842103
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "formalAdmissionChanged": false
+}
