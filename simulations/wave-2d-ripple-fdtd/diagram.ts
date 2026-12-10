@@ -278,6 +278,40 @@ function drawSingleSlitCanvasLabels(
   ctx.restore();
 }
 
+type CaptionMetrics={y:number;ascent:number;descent:number};
+/** Equality warning and title must both remain above the painted tank. */
+export function fitTouchingWarningRows(height:number,tankTop:number,title:CaptionMetrics,warning:CaptionMetrics){
+  const margin=8,gap=5;
+  const warningTopMin=margin+title.ascent+title.descent+gap;
+  const minWarningY=warningTopMin+warning.ascent;
+  const maxWarningY=Math.min(tankTop-gap,height-margin)-warning.descent;
+  if(!Number.isFinite(minWarningY)||!Number.isFinite(maxWarningY)||minWarningY>maxWarningY)return null;
+  const warningY=Math.max(minWarningY,Math.min(maxWarningY,warning.y));
+  const titleY=Math.max(margin+title.ascent,Math.min(warningY-warning.ascent-gap-title.descent,title.y));
+  return {titleY,warningY};
+}
+function drawTouchingWarning(ctx:CanvasRenderingContext2D,labels:CanvasLabel[],v:Viewport,tankTop:number):boolean{
+  if(labels.length!==2)return false;
+  ctx.save();
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const measured=labels.map(label=>{
+    ctx.font=label.font??'600 13px system-ui, sans-serif';
+    const m=ctx.measureText(label.text);
+    const finiteEdge=(x:number,fallback:number)=>Number.isFinite(x)?Math.max(0,x)+1:fallback+1;
+    const left=finiteEdge(m.actualBoundingBoxLeft,m.width/2);
+    const right=finiteEdge(m.actualBoundingBoxRight,m.width/2);
+    return {label,left,right,y:label.y,ascent:finiteEdge(m.actualBoundingBoxAscent,8),descent:finiteEdge(m.actualBoundingBoxDescent,5)};
+  });
+  const [title,warning]=measured;
+  const rows=fitTouchingWarningRows(v.height,tankTop,title!,warning!);
+  if(!rows||measured.some(x=>x.left+x.right+16>v.width)){ctx.restore();return false;}
+  for(const [i,m] of measured.entries()){
+    ctx.font=m.label.font??'600 13px system-ui, sans-serif';ctx.fillStyle=m.label.color;
+    ctx.fillText(m.label.text,Math.max(8+m.left,Math.min(v.width-8-m.right,m.label.x)),i===0?rows.titleY:rows.warningY);
+  }
+  ctx.restore();return true;
+}
+
 /** Single-slit classroom text scales in true CSS coordinates, never DPR. */
 export function singleSlitWideInkGrowth(v:Pick<Viewport,'width'|'height'>,mode:string):number{
   if(mode!=='single-slit'||!Number.isFinite(v.width)||!Number.isFinite(v.height)||v.width<1600||v.height<820)return 0;
@@ -374,7 +408,13 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
   }
   ctx.globalAlpha=1;
   if(measuredLabels)drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'),stockDouble);
-  else resolveAndDrawLabels(ctx,labels,v.width,v.height);
+  else {
+    const width=s.geometry.requestedWidth;
+    const touching=invalidOverlap&&width===s.geometry.requestedSeparation&&Number.isSafeInteger(width)&&width>=14&&width<=20;
+    // On extreme manually cropped views fall back to the standard readable
+    // overlay rather than dropping the "not solved" warning.
+    if(!touching||!drawTouchingWarning(ctx,labels,v,m.toY(tank.maxY)))resolveAndDrawLabels(ctx,labels,v.width,v.height);
+  }
   if(tickFont&&axisTicks.length){
     ctx.font=tickFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=colors.muted;
     const x=(tickLeft+tickRight)/2;

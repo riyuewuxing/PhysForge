@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {resolvePluginParams} from '@physforge/sim-sdk';
 import {createInitialState} from './engine.js';
-import {rippleScene} from './diagram.js';
+import {fitTouchingWarningRows,rippleScene} from './diagram.js';
 import {wave2dRippleFdtdPlugin} from './plugin.js';
 
 const input=(d:number)=>resolvePluginParams(wave2dRippleFdtdPlugin.paramSchema,{
@@ -13,6 +13,15 @@ const status=(d:number)=>{
   return {s,texts,formula:wave2dRippleFdtdPlugin.formatFormulas?.(s,p)?.find(f=>f.id==='invalid')};
 };
 describe('W02 exact distinct-aperture boundary display',()=>{
+  it('retains full title and diagnostic ink before the physical tank in short views',()=>{
+    const title={y:51,ascent:8,descent:7},warning={y:80,ascent:7,descent:8};
+    const rows=fitTouchingWarningRows(220,62,title,warning);
+    expect(rows).not.toBeNull();
+    expect(rows!.titleY-title.ascent).toBeGreaterThanOrEqual(8);
+    expect(rows!.titleY+title.descent+5).toBeLessThanOrEqual(rows!.warningY-warning.ascent);
+    expect(rows!.warningY+warning.descent+5).toBeLessThanOrEqual(62);
+    expect(fitTouchingWarningRows(220,25,title,warning)).toBeNull();
+  });
   it('reports actual equality and adjacency without manufacturing valid apertures or an overlap',()=>{
     const {s,texts,formula}=status(20);
     expect(s.geometry.valid).toBe(false);
