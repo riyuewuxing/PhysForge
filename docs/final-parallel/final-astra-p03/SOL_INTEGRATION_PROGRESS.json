@@ -2,7 +2,7 @@
   "schema": "physforge.p03.sol.working-receipt.v1",
   "lastReleaseCandidate": "2839844348a6b5e745e83c137b0e33b10409314d",
   "nextProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
-  "status": "JOINT_FINAL_SOURCE_FIXED; EXACT_JOINT_VALIDATION_PENDING",
+  "status": "COMPLETE_SCOPED_RELEASE_CANDIDATE_NOT_FORMAL_V4",
   "measurement0": {
     "run": 48496836079,
     "ref": "52e41c2a6e5d271efacc00bcd1309816243f05a6",
@@ -920,5 +920,567 @@
     },
     "unchangedEngineBlob": "249281de6a20c9126877c1688bfbcd80c23ab7bb",
     "excluded": "No experimental raster A/B source, no P01 workflow or other model compiled targets were taken. Diagnostic correction is not a new stock or full model acceptance."
+  },
+  "qualification": {
+    "directWhole": {
+      "candidateModels": 32,
+      "models": 42,
+      "newInThisSol": 0
+    },
+    "directBothHostHistory": {
+      "pairs": 225,
+      "cap": 256,
+      "newInThisSol": 0
+    },
+    "historicalFormal": {
+      "accepted": 176,
+      "rows": 258,
+      "new": 0
+    },
+    "precedentWidthMatrix": {
+      "mapped": 296,
+      "total": 344,
+      "ordinaryBothSurfaces": 256,
+      "limitedClassroomInitialOnly": 40,
+      "remainingLimitedSurface": 40,
+      "isolatedNotRun": 8
+    },
+    "visualGold": {
+      "compared": 4,
+      "literalSigned": 0,
+      "approximateB3RayAngles": {
+        "reference": [
+          {
+            "stroke": "warm",
+            "columnSamples": 97,
+            "degreesToNormal": 57.77
+          },
+          {
+            "stroke": "cyan",
+            "columnSamples": 45,
+            "degreesToNormal": 39.64
+          }
+        ],
+        "candidate": [
+          {
+            "stroke": "warm",
+            "columnSamples": 38,
+            "degreesToNormal": 34.82
+          },
+          {
+            "stroke": "cyan",
+            "columnSamples": 68,
+            "degreesToNormal": 59.53
+          }
+        ]
+      }
+    },
+    "generalPercentage": null
+  },
+  "finalJoint": {
+    "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+    "harness": "9e089e77fa97281ea237600ae8ed3b269cff6114",
+    "run": 48499142300,
+    "status": "5/5 public standard jobs completed successfully, explicitly scoped",
+    "artifacts": [
+      {
+        "id": 16380845753,
+        "digest": "sha256:f4e278fdace56e80574ccf8acdeeff298f3e6d2eb86375aacb5aad607714bfad",
+        "name": "p03-final-joint-root-pwa",
+        "bytes": 1052941
+      },
+      {
+        "id": 16380790937,
+        "digest": "sha256:0a2b6c14e11697f597752ebedc179a124b182441d6a77abbec21696d951dd1d7",
+        "name": "p03-final-joint-provenance",
+        "bytes": 4313537
+      },
+      {
+        "id": 16380531528,
+        "digest": "sha256:93cae57f460f99bf154a595fed3a063b0b438721129cea259b831ed772e6c9c6",
+        "name": "p03-final-joint-pages-gold",
+        "bytes": 5720519
+      },
+      {
+        "id": 16380485929,
+        "digest": "sha256:5d965da8eb4b87631c80852000ef7ca4fca7cf2c293c794238e21d23ca7e0779",
+        "name": "p03-final-joint-pages-pwa",
+        "bytes": 1054005
+      },
+      {
+        "id": 16380355745,
+        "digest": "sha256:7c9496dfeac1f1f03d29de693dc3a65d1f003bec38247ca851556bc8de964842",
+        "name": "p03-final-joint-pages-dist",
+        "bytes": 20854265
+      },
+      {
+        "id": 16380221157,
+        "digest": "sha256:b3b3b0d1a0642546c7b97dfa78de51d03f9bb8f2ee22c164e4377876190db1f0",
+        "name": "p03-final-joint-root-dist",
+        "bytes": 20853883
+      },
+      {
+        "id": 16378992297,
+        "digest": "sha256:dc82a252d27397aef8acd8ff23f0f625eb350d201b8360ba76ea8e0f8582a140",
+        "name": "p03-final-joint-pages-w02",
+        "bytes": 1660473
+      }
+    ],
+    "build": {
+      "root": {
+        "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+        "driver": "9e089e77fa97281ea237600ae8ed3b269cff6114",
+        "base": "/",
+        "entry": "/assets/index-COksVEbS.js",
+        "gzip": 349325,
+        "count": 648,
+        "manifestSha256": "226e33871adf9d70bdb363a6790ad898af9f8000d3823ebca4b340669e0127b8"
+      },
+      "pages": {
+        "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+        "driver": "9e089e77fa97281ea237600ae8ed3b269cff6114",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-DWV17n8T.js",
+        "gzip": 349341,
+        "count": 648,
+        "manifestSha256": "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6"
+      },
+      "b4": [
+        {
+          "model": "builder-mechanics-lab",
+          "preset": "elastic-equal-mass",
+          "exportExitCode": 0,
+          "exportSignal": null,
+          "exportError": null,
+          "exists": true,
+          "bytes": 2499900,
+          "byteLimit": 2500000,
+          "withinLimit": true,
+          "sha256": "f3901e62abbaabda4820b16fa9c1b7970cb266688c8dbceef7264cdd6ac8a057"
+        },
+        {
+          "model": "builder-mechanics-lab",
+          "preset": "inelastic-collision",
+          "exportExitCode": 0,
+          "exportSignal": null,
+          "exportError": null,
+          "exists": true,
+          "bytes": 2499901,
+          "byteLimit": 2500000,
+          "withinLimit": true,
+          "sha256": "8562be5b544875dbd2cc6672c0519f54376aa5cd265427686e5fa48ebe7d48ca"
+        }
+      ],
+      "b4Report": "ce158c70455a3564695612ce61669265f72d96754abbfb13040d6e6b199d35e8",
+      "w02Html": {
+        "bytes": 2196265,
+        "sha256": "6d46b53803e628a550a0f773e01bb1b0ed7f19e5ed7959934c5e0877bcac0881"
+      },
+      "discovery": {
+        "sha256": "c4993b7da94ab6884b5e5b188af14cf8791bc8145622b71e126b6bc459ba0b64",
+        "passed": 13,
+        "files": [
+          [
+            "apertureEquality.test.ts",
+            3,
+            "passed"
+          ],
+          [
+            "e10FrameDamage.test.ts",
+            4,
+            "passed"
+          ],
+          [
+            "e10SceneFocus.test.ts",
+            6,
+            "passed"
+          ]
+        ]
+      }
+    },
+    "runtimeReadback": [
+      {
+        "name": "p03-final-joint-root-pwa",
+        "id": 16380845753,
+        "digest": "sha256:f4e278fdace56e80574ccf8acdeeff298f3e6d2eb86375aacb5aad607714bfad",
+        "bytes": 1052941,
+        "data": {
+          "report": "800af21a3ed49ea9367359443c258690119b9b96c3c557b1ae55bb5e8531326e",
+          "path": "pwa-vault/report.json",
+          "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+          "base": "/",
+          "checks": 9,
+          "labels": [
+            "real service worker controls route and precache",
+            "real UI saves one IndexedDB record",
+            "offline reload still controlled",
+            "IndexedDB exact persisted record after offline reload",
+            "actual offline UI ZIP download",
+            "offline lazy model switch and new real record",
+            "fresh context actual ZIP import restores exact user record",
+            "import persisted after fresh reload",
+            "zero page/console/external/HTTP errors"
+          ],
+          "files": [
+            {
+              "name": "synthetic-vault-backup.zip",
+              "sha256": "cfc36a323799b5f5243c77705ea38d331ee03a4962a5a1428c9d95bcb3184f71"
+            },
+            {
+              "name": "offline-vault.png",
+              "sha256": "31632444e616f7c0ee6a3bc18d134d3e6a9a26c20ba6dfea625d525c79d54ca9"
+            },
+            {
+              "name": "offline-model.png",
+              "sha256": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08"
+            },
+            {
+              "name": "restored-vault.png",
+              "sha256": "c03729ae257efa8770858a2966d710b3b32b2f216ca58fc1fbbe9abf2d515682"
+            }
+          ]
+        }
+      },
+      {
+        "name": "p03-final-joint-pages-pwa",
+        "id": 16380485929,
+        "digest": "sha256:5d965da8eb4b87631c80852000ef7ca4fca7cf2c293c794238e21d23ca7e0779",
+        "bytes": 1054005,
+        "data": {
+          "report": "c6427f1730540779f938bdbc93f9d728bd3c75da543731b5c422eaa666167496",
+          "path": "pwa-vault/report.json",
+          "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+          "base": "/PhysForge/",
+          "checks": 9,
+          "labels": [
+            "real service worker controls route and precache",
+            "real UI saves one IndexedDB record",
+            "offline reload still controlled",
+            "IndexedDB exact persisted record after offline reload",
+            "actual offline UI ZIP download",
+            "offline lazy model switch and new real record",
+            "fresh context actual ZIP import restores exact user record",
+            "import persisted after fresh reload",
+            "zero page/console/external/HTTP errors"
+          ],
+          "files": [
+            {
+              "name": "synthetic-vault-backup.zip",
+              "sha256": "6ae37b9cd6417ec258c0468522df696c988fc0e0e1473781aa93658e05d99f5f"
+            },
+            {
+              "name": "offline-vault.png",
+              "sha256": "a270171be04e490ac7bc0a876dea4c66d63b0c8299be48fe2de9e137862afe92"
+            },
+            {
+              "name": "offline-model.png",
+              "sha256": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08"
+            },
+            {
+              "name": "restored-vault.png",
+              "sha256": "d5a2a0739b2a61e15046db2bc470565abb1612e8fa7cf0bb3f0b5ffbd617ab89"
+            }
+          ]
+        }
+      },
+      {
+        "name": "p03-final-joint-pages-w02",
+        "id": 16378992297,
+        "digest": "sha256:dc82a252d27397aef8acd8ff23f0f625eb350d201b8360ba76ea8e0f8582a140",
+        "bytes": 1660473,
+        "data": {
+          "report": "370a88954ce81b0ea6ce02795bc776ba42122564a19773c45520580d961de464",
+          "path": "p01-wave-equality/report.json",
+          "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+          "rows": [
+            {
+              "host": "web",
+              "width": 1024,
+              "height": 571,
+              "status": "ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS",
+              "inspectorOpenClearance": {
+                "betweenCssPx": 10.700431034482762,
+                "aboveTankCssPx": 12.940193965517238,
+                "topOfActualTank": 95.84859913793102
+              },
+              "inspectorClosedClearance": {
+                "betweenCssPx": 10.700431034482762,
+                "aboveTankCssPx": 12.940193965517238,
+                "topOfActualTank": 95.84859913793102
+              },
+              "restored": {
+                "d": 22,
+                "width": 20,
+                "closedRows": 2,
+                "fieldTime": 0,
+                "sourceChipVisible": true
+              },
+              "png": {
+                "file": "1024-web-equal.png",
+                "sha256": "52f24e0f2590787d3fad7fa40edda685eb76168bdfdf02befd544ce0fb65eb12",
+                "size": 191087
+              },
+              "formulaPng": {
+                "file": "1024-web-formula.png",
+                "sha256": "e08e525e91ae71b699d01ccc09a1821ad0bad1e26f75c08b5c4f06fe01f41355",
+                "size": 15217
+              }
+            },
+            {
+              "host": "file",
+              "width": 1024,
+              "height": 571,
+              "status": "ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS",
+              "inspectorOpenClearance": {
+                "betweenCssPx": 7,
+                "aboveTankCssPx": 6,
+                "topOfActualTank": 65.66502463054186
+              },
+              "inspectorClosedClearance": {
+                "betweenCssPx": 7,
+                "aboveTankCssPx": 6,
+                "topOfActualTank": 65.66502463054186
+              },
+              "restored": {
+                "d": 22,
+                "width": 20,
+                "closedRows": 2,
+                "fieldTime": 0,
+                "sourceChipVisible": true
+              },
+              "png": {
+                "file": "1024-file-equal.png",
+                "sha256": "242f1478994e6b6bbb6eb19abe3ee0568f7e04073121d34a19affd5698f3990a",
+                "size": 51015
+              },
+              "formulaPng": {
+                "file": "1024-file-formula.png",
+                "sha256": "2c095955806c90afdd7ef2b1dec819013349d51549b8ffc2f376cfc179cc1cc3",
+                "size": 11558
+              }
+            },
+            {
+              "host": "web",
+              "width": 390,
+              "height": 640,
+              "status": "ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS",
+              "inspectorOpenClearance": {
+                "betweenCssPx": 7,
+                "aboveTankCssPx": 7.226339285714289,
+                "topOfActualTank": 199.9607142857143
+              },
+              "inspectorClosedClearance": {
+                "betweenCssPx": 7,
+                "aboveTankCssPx": 6.942426801801801,
+                "topOfActualTank": 110.0322822822823
+              },
+              "restored": {
+                "d": 22,
+                "width": 20,
+                "closedRows": 2,
+                "fieldTime": 0,
+                "sourceChipVisible": true
+              },
+              "png": {
+                "file": "390-web-equal.png",
+                "sha256": "1675c64998180b8714a1570df8158acef0ac4e3e8659d87b1c6591b2ea4cc607",
+                "size": 105987
+              },
+              "formulaPng": {
+                "file": "390-web-formula.png",
+                "sha256": "da5d4f7ab3650e9d45957bb943d81f8510cfa1e7169dccacf8b2c39eb7197ea5",
+                "size": 11559
+              }
+            },
+            {
+              "host": "file",
+              "width": 390,
+              "height": 640,
+              "status": "ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS",
+              "inspectorOpenClearance": {
+                "betweenCssPx": 7,
+                "aboveTankCssPx": 6,
+                "topOfActualTank": 65.66502463054186
+              },
+              "inspectorClosedClearance": {
+                "betweenCssPx": 7,
+                "aboveTankCssPx": 6,
+                "topOfActualTank": 65.66502463054186
+              },
+              "restored": {
+                "d": 22,
+                "width": 20,
+                "closedRows": 2,
+                "fieldTime": 0,
+                "sourceChipVisible": true
+              },
+              "png": {
+                "file": "390-file-equal.png",
+                "sha256": "082b60387d08369e2b1d4b57cc8f5675ad1b719bf72a4b30e2c0033bf3763a67",
+                "size": 49463
+              },
+              "formulaPng": {
+                "file": "390-file-formula.png",
+                "sha256": "194851372e416e7fccef40629d118158e7f34192d5c5e99abe76b899c3d005a7",
+                "size": 11551
+              }
+            }
+          ],
+          "html": {
+            "bytes": 2196265,
+            "sha256": "6d46b53803e628a550a0f773e01bb1b0ed7f19e5ed7959934c5e0877bcac0881"
+          }
+        }
+      }
+    ],
+    "externalReaderProof": {
+      "p03-final-joint-pages-gold": {
+        "method": "460x257 normalized crops, bright warm/cyan center stroke; median slope across points ten or more pixels apart; approximate raster angle, not design-font claim",
+        "angles": {
+          "reference": [
+            {
+              "stroke": "warm",
+              "columnSamples": 97,
+              "degreesToNormal": 57.77
+            },
+            {
+              "stroke": "cyan",
+              "columnSamples": 45,
+              "degreesToNormal": 39.64
+            }
+          ],
+          "candidate": [
+            {
+              "stroke": "warm",
+              "columnSamples": 38,
+              "degreesToNormal": 34.82
+            },
+            {
+              "stroke": "cyan",
+              "columnSamples": 68,
+              "degreesToNormal": 59.53
+            }
+          ]
+        },
+        "images": 11,
+        "reportHash": "a0655cb12f20c7a8293870002745c5d7ff2e81dcee305094e95794c81a07a9f2"
+      },
+      "p03-final-joint-pages-dist": {
+        "count": 648,
+        "manifest": "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6",
+        "zip": "7c9496dfeac1f1f03d29de693dc3a65d1f003bec38247ca851556bc8de964842"
+      },
+      "p03-final-joint-root-dist": {
+        "count": 648,
+        "manifest": "226e33871adf9d70bdb363a6790ad898af9f8000d3823ebca4b340669e0127b8",
+        "zip": "b3b3b0d1a0642546c7b97dfa78de51d03f9bb8f2ee22c164e4377876190db1f0"
+      }
+    },
+    "sourceChanges": [
+      {
+        "filename": "apps/web/src/stage/ThreeStage.tsx",
+        "status": "modified",
+        "additions": 57,
+        "deletions": 3,
+        "changes": 60,
+        "previous_filename": null
+      },
+      {
+        "filename": "apps/web/src/stage/e10FrameDamage.test.ts",
+        "status": "added",
+        "additions": 51,
+        "deletions": 0,
+        "changes": 51,
+        "previous_filename": null
+      },
+      {
+        "filename": "apps/web/src/stage/e10FrameDamage.ts",
+        "status": "added",
+        "additions": 55,
+        "deletions": 0,
+        "changes": 55,
+        "previous_filename": null
+      },
+      {
+        "filename": "simulations/wave-2d-ripple-fdtd/PHYSICS_SPEC.md",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 0,
+        "changes": 5,
+        "previous_filename": null
+      },
+      {
+        "filename": "simulations/wave-2d-ripple-fdtd/apertureEquality.test.ts",
+        "status": "added",
+        "additions": 52,
+        "deletions": 0,
+        "changes": 52,
+        "previous_filename": null
+      },
+      {
+        "filename": "simulations/wave-2d-ripple-fdtd/diagram.ts",
+        "status": "modified",
+        "additions": 43,
+        "deletions": 2,
+        "changes": 45,
+        "previous_filename": null
+      },
+      {
+        "filename": "simulations/wave-2d-ripple-fdtd/plugin.ts",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 2,
+        "changes": 12,
+        "previous_filename": null
+      }
+    ],
+    "goldContacts": [
+      {
+        "file": "sol-joint-gold-0.jpg",
+        "model": "em-induction-double-rod",
+        "preset": "single-rod-battery-drive",
+        "tag": "workbench-after-play",
+        "byteCount": 34107,
+        "sha256": "4fe38f0d2ef54943938e90f4930821b76b54611793bb4dd93b1d880514ca3461",
+        "reference": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+        "originalBrowser": "624455bc2e7d3ba93d56b2836d92db58ecea6d10bb2823efc0e0df420ffa2c90",
+        "gitBlob": "4269ae89bb11960800f4b6f62a75fcb2eba096f9"
+      },
+      {
+        "file": "sol-joint-gold-1.jpg",
+        "model": "builder-optics-ray",
+        "preset": "tir-water-air",
+        "tag": "workbench-initial",
+        "byteCount": 31786,
+        "sha256": "be4d328886e4b19c477d24ba7398895a79905e3aa868b64c70e68b3d128786df",
+        "reference": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+        "originalBrowser": "a2424390c60ef7a6b774a89a70cea6dd17f7f3c4c7b022bce936852f940fa1f4",
+        "gitBlob": "b76824a3bba65bcb26587c0a3a576f6e615eec89"
+      },
+      {
+        "file": "sol-joint-gold-2.jpg",
+        "model": "builder-circuit-mna",
+        "preset": "divider-lamp-measurement",
+        "tag": "workbench-after-play",
+        "byteCount": 36984,
+        "sha256": "434b6e5626ff17e6163dc9bf4aabd7d52586bb752c7059e72cdb011b53269b6d",
+        "reference": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+        "originalBrowser": "c2b4ac5b0ec3cedda0d6b621bc1dc47c48d87910932e697aefcf89b3de16410b",
+        "gitBlob": "fed0d9930ecaa4794178f10b4cfb9b5a88cf8070"
+      },
+      {
+        "file": "sol-joint-gold-3.jpg",
+        "model": "em-3d-magnetic-fields",
+        "preset": "finite-solenoid-3d",
+        "tag": "fullscreen",
+        "byteCount": 49573,
+        "sha256": "619c7274e485f025ace93d72db8b1832c62143a6ce435666ff65c35c25b381f5",
+        "reference": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387",
+        "originalBrowser": "21a54575397e9960df635380912ed621d43d876a7687a801326628ba45f0cdd6",
+        "gitBlob": "aa82962fa18b6422de46b12b9bf07880c05aa752"
+      }
+    ],
+    "authority": "Only existing public riyuewuxing/PhysForge Actions on ubuntu-latest; verified non-cone sparse + temporary catalog/registry isolation before CI installs; no private Actions/main/Tags/deploy/local PC/real credential. Receipt-only commit after exact product is not a source change.",
+    "unchangedReuse": "E10 wide/native/cadence rows ran at exact earlier 3ae9717 with same E10 and shared runtime source, W02 is the only additional runtime model. P02 and E04 native two-window 20261210 reports were measured at 2839844; retained as exact baseline, not misreported as separately rerun on 16a3bbb."
   }
 }

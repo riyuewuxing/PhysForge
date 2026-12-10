@@ -1,5 +1,7 @@
 # PhysForge V4 联合候选交付
 
+> 续作后的固定候选请读 [SOL_RELEASE_CANDIDATE.md](SOL_RELEASE_CANDIDATE.md)。本页保留为先前产品的历史验收，勿混用源码。
+
 **候选源码 [`2839844348a6`](https://github.com/riyuewuxing/PhysForge/commit/2839844348a6b5e745e83c137b0e33b10409314d) 已固定。未合并 main、未部署、未打发布标签。** 这是集成候选，不是全 V4 正式通过。
 
 ## 变更与覆盖
