@@ -374,6 +374,8 @@ const ClassroomApp: React.FC = () => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target instanceof HTMLElement ? e.target : null;
       if (e.defaultPrevented || e.isComposing || target?.closest('input, select, textarea, [contenteditable="true"]')) return;
+      // A native disclosure needs Space for its own activation, including in presentation.
+      if (e.key === ' ' && target?.closest('button, summary, [role="button"]')) return;
       if (store.annotationOpen || commandPaletteOpen || teachingPackOpen || analysisLabOpen || exportStudioOpen || aiCopilotOpen) return;
       if (!e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && e.key === 'F5') {
         e.preventDefault();
@@ -388,8 +390,7 @@ const ClassroomApp: React.FC = () => {
       if (store.appMode !== 'studio' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const command = resolvePresentationHotkey(store.appMode, e.key);
         if (command) {
-          // Keep native Space activation on focused buttons; held keys must not toggle or skip repeatedly.
-          if (e.key === ' ' && target?.closest('button, [role="button"]')) return;
+          // Held keys must not toggle or skip repeatedly.
           e.preventDefault();
           if (e.repeat) return;
           if (useClassroomStore.getState().isLessonTransitioning && command !== 'exit') return;
@@ -427,7 +428,6 @@ const ClassroomApp: React.FC = () => {
       }
 
       if (e.key === ' ') {
-        if(target?.closest('button, [role="button"]'))return;
         e.preventDefault();
         if (!projectileLocked()) store.togglePlaying();
       } else if (e.key === 'r' || e.key === 'R') {
