@@ -1,0 +1,238 @@
+name: A01 four previously unsigned X02 classroom stock physics and native manipulation
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-x02-latest-origin.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  P01_VERIFIED_BUILD_SHA: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  P01_X02_PRODUCT: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  PHYSFORGE_BUILD_SHA: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  physics:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Bind 648 current Pages runtime files before running a real classroom host
+        uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-ink-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48600018928
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-ink-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48600018928
+          github-token: ${{ github.token }}
+          path: native-manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Bind process, build, origins and fonts with SHA manifests
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web artifacts/premerge
+          mv native-bases/pages-dist apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>artifacts/premerge/pages.SHA256SUMS
+          cmp artifacts/premerge/pages.SHA256SUMS native-manifest/p03-closure-build/pages.SHA256SUMS
+          test "$(wc -l <artifacts/premerge/pages.SHA256SUMS)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          echo "$GITHUB_SHA $PF_PRODUCT" > artifacts/premerge/exact-source-product.txt
+          google-chrome --version
+      - name: Check all actual X02 unit cases and independently verified real native hosts, fit laws and discrete instruments
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/p01-x02
+          pnpm exec vitest run simulations/exp-electrical-error-lab --reporter=json --outputFile=artifacts/p01-x02/unit.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+          const base='simulations/exp-electrical-error-lab/',r=JSON.parse(fs.readFileSync('artifacts/p01-x02/unit.json','utf8')),files=fs.readdirSync(base).filter(p=>p.endsWith('.test.ts')).sort();assert.deepEqual(r.testResults.map(t=>path.basename(t.name)).sort(),files);assert.ok(files.length>=7&&r.numFailedTests===0&&r.testResults.every(t=>t.assertionResults.length&&t.assertionResults.every(a=>a.status==='passed')));console.log(files,r.numPassedTests)
+          JS
+          timeout 950 node "$A01/x02_joint_current.mjs"
+          python3 - <<'PY'
+          import json,pathlib,hashlib,os
+          d=pathlib.Path('artifacts/p01-x02');r=json.loads((d/'report.json').read_text());assert r['source']==r['product']==os.environ['PF_PRODUCT'] and r['validationSource']==os.environ['GITHUB_SHA'];assert r['status']=='PASS_MODEL_LOCAL' and len(r['exports'])==4 and len(set((x['preset'],x['host']) for x in r['rows']))==8 and all(x['status']=='PASS_MODEL_LOCAL' and x['screenshots'] for x in r['rows'])
+          for a in r['exports']+sum([x['screenshots'] for x in r['rows']],[]):b=(d/a['file']).read_bytes();assert len(b)==a['bytes'] and hashlib.sha256(b).hexdigest()==a['sha256']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-x02-latest-real-joint
+          path: |
+            artifacts/p01-x02/
+            artifacts/premerge/
+          retention-days: 30
+          if-no-files-found: error
+  native:
+    needs: physics
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && needs.physics.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      matrix: {lane: [final-gate, remaining-scalars, precision-touch, native-touch]}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /scripts/audit-dot-direct-x02-final-gate.mjs
+            /scripts/audit-dot-direct-x02-remaining-scalars.mjs
+            /docs/final-parallel/astra-final-seal-20261210/a01/x02_true_offline_touch.mjs
+            /scripts/audit-dot-direct-x02-precision-touch.mjs
+            /scripts/audit-dot-direct-x02-native-touch.mjs
+      - name: Verify source and positive sparse list; no simulation source checked out in direct-browser job
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git sparse-checkout list|wc -l)" = 10
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - run: pnpm install --ignore-scripts --frozen-lockfile
+      - name: Bind 648 current Pages runtime files before running a real classroom host
+        uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-ink-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48600018928
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-ink-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48600018928
+          github-token: ${{ github.token }}
+          path: native-manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Bind process, build, origins and fonts with SHA manifests
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web artifacts/premerge
+          mv native-bases/pages-dist apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>artifacts/premerge/pages.SHA256SUMS
+          cmp artifacts/premerge/pages.SHA256SUMS native-manifest/p03-closure-build/pages.SHA256SUMS
+          test "$(wc -l <artifacts/premerge/pages.SHA256SUMS)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          echo "$GITHUB_SHA $PF_PRODUCT" > artifacts/premerge/exact-source-product.txt
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-x02-latest-real-joint
+          path: joint
+      - name: Require tested four original HTML bytes and exercise the real direct-edit apparatus
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          DIR="$(realpath "$(dirname "$(find joint -name report.json -print -quit)")")"
+          export PF_X02_FINAL_GATE_HTML="$DIR/emf-voltmeter-across-source.html" PF_X02_REMAINING_SCALARS_HTML="$DIR/bulb-divider-vs-limit.html" PF_X02_PRECISION_HTML="$DIR/caliper-micrometer-drill.html" PF_X02_NATIVE_TOUCH_HTML="$DIR/bulb-divider-vs-limit.html"
+          export JOINT="$DIR"
+          python3 - <<'PY'
+          import json,os,hashlib,pathlib
+          d=pathlib.Path(os.environ['JOINT']);r=json.loads((d/'report.json').read_text());assert len(r['exports'])==4 and r['product']==os.environ['PF_PRODUCT'];assert all(hashlib.sha256((d/e['file']).read_bytes()).hexdigest()==e['sha256'] for e in r['exports'])
+          PY
+          if [ "$LANE" = native-touch ]; then timeout 1300 node "$A01/x02_true_offline_touch.mjs" both; else timeout 1300 node "scripts/audit-dot-direct-x02-$LANE.mjs" both; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-x02-latest-native-${{ matrix.lane }}
+          path: |
+            artifacts/direct-x02-*
+            artifacts/dot-direct-x02-*
+            artifacts/premerge
+          retention-days: 30
+          if-no-files-found: error
