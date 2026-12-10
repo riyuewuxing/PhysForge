@@ -1,0 +1,141 @@
+name: 'A01 exact 178 permitted classroom entries, native dual-host cold, chosen/reset'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-178-native-cold.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 0899818fff8b32821c8826a2677c5094244826db
+jobs:
+  native:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 56
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {shard: [0,1,2,3,4,5]}
+    env:
+      PF_SHARD: ${{ matrix.shard }}
+      PF_ENTRY: /PhysForge/assets/index-BwTnM6Xw.js
+      PF_OFF: b167fe4e8304983533effa614da36974b795e4be
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 28
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$PF_OFF"
+          for p in apps/singlefile-exporter packages simulations content pnpm-lock.yaml package.json;do
+            test "$(git rev-parse "$PF_OFF:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"
+          done
+          mkdir -p evidence offline display/PhysForge
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-e10-bounds-candidate
+          repository: riyuewuxing/PhysForge
+          run-id: 48589360872
+          github-token: ${{ github.token }}
+          path: display/PhysForge
+      - name: Hash all original candidate Pages distribution bytes
+        run: |
+          set -euo pipefail
+          (cd display/PhysForge; find . -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/pages.SHA256SUMS
+          test "$(wc -l < evidence/pages.SHA256SUMS)" = 648
+          echo 'fcff5e172d5fe7fe66792765540d149f387de317b214479db1254ba8f1262189  evidence/pages.SHA256SUMS' | sha256sum -c -
+      - name: Exact authorized representative HTML extraction from original sha-bound archive; no other entries inspected
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,pathlib,hashlib,subprocess,zipfile
+          models=[m for m in json.loads((pathlib.Path(os.environ['A01'])/'native_cold_allowlist.json').read_text())['models'] if m['shard']==int(os.environ['PF_SHARD'])]
+          assert models and len({m['archive'] for m in models})==1 and len({m['digest'] for m in models})==1
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'authorized-shard.zip'
+          with p.open('wb') as f: subprocess.run(['gh','api','repos/riyuewuxing/PhysForge/actions/artifacts/'+str(models[0]['archive'])+'/zip'],stdout=f,check=True)
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==models[0]['digest'].split(':')[1]
+          with zipfile.ZipFile(p) as z:
+           for m in models:
+            n=m['file'];assert n==m['model']+'--'+m['original']+'.html' and pathlib.Path(n).name==n
+            b=z.read('p03-standalone-'+os.environ['PF_SHARD']+'/'+n)
+            assert len(b)==m['bytes'] and hashlib.sha256(b).hexdigest()==m['sha']
+            (pathlib.Path('offline')/n).write_bytes(b)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Run real Web and file:// entries/selection/reset for all assigned stable keys; never play or mutate models here
+        run: |
+          set -euo pipefail
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory display >evidence/local-http.log 2>&1 &
+          srv=$!; trap 'kill "$srv" 2>/dev/null || true' EXIT
+          for i in {1..25};do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null;then break;fi;sleep .2; done
+          node "$A01/native_cold_178.mjs"
+      - name: Check actual saved stage pixel distributions, stable-key references and PNG digests
+        if: ${{ always() && hashFiles('evidence/stock-*/report.json') != '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pf-a01-pixels"
+          "$RUNNER_TEMP/pf-a01-pixels/bin/pip" --disable-pip-version-check install Pillow==11.3.0
+          "$RUNNER_TEMP/pf-a01-pixels/bin/python" - <<'PY'
+          from PIL import Image
+          import pathlib,json,os,hashlib,collections
+          d=pathlib.Path('evidence/stock-'+os.environ['PF_SHARD']);rep=json.loads((d/'report.json').read_text());out=[];bad=[]
+          for group in rep['models']:
+           for r in group['rows']:
+            b=r['shots'].get('authored')
+            if not b: continue
+            p=d/(b['base']+'-stage.png'); f=d/(b['base']+'.png')
+            assert hashlib.sha256(p.read_bytes()).hexdigest()==b['stageSHA256'] and hashlib.sha256(f.read_bytes()).hexdigest()==b['fullSHA256']
+            with Image.open(p) as im:
+             im=im.convert('RGB');w,h=im.size;im.thumbnail((256,192));counts=collections.Counter(im.getdata());n=sum(counts.values());secondary=1-max(counts.values())/n
+            row=dict(id=r['id'],host=r['host'],w=w,h=h,colors=len(counts),nonDominantFraction=secondary,stage=b['stageSHA256'])
+            out.append(row)
+            if len(counts)<8 or secondary<.0005:bad.append(row)
+          (d/'pixel-content.json').write_text(json.dumps({'examined':len(out),'rows':out,'degenerate':bad},indent=2)+'\n')
+          assert len(out)>0 and not bad,bad
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-178-native-cold-${{ matrix.shard }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
