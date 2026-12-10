@@ -109,7 +109,7 @@ jobs:
               base,entry,gzip,sourceBytes:bytes.length,count:manifest.toString().trim().split('\n').length,
               manifestSha256:createHash('sha256').update(manifest).digest('hex')},null,2)+'\n');
             assert.ok(gzip<350000,gzip+' exceeds strict main JS gzip limit');
-            JS
+          JS
           done
           node scripts/audit-v4-p03-b4-cap.mjs | tee "$t/b4-hard-cap.log"
       - uses: actions/upload-artifact@v4
