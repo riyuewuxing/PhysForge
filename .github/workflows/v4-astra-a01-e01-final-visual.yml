@@ -1,0 +1,143 @@
+name: 'A01 E01 actual compact and canonical middle-scale matrix, classroom themes/standalone and studio/fullscreen'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-e01-final-visual.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: f244885358ee08ba98dd5b9b3350cf74ee808bb6
+jobs:
+  visible:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        width: [1024,1280,1920,2560,3840]
+        theme: [chalkboard,projector]
+        host: [web,file]
+        exclude:
+          - {width: 3840, theme: chalkboard}
+    env:
+      PF_WIDTH: ${{ matrix.width }}
+      PF_THEME: ${{ matrix.theme }}
+      PF_HOST: ${{ matrix.host }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml apps packages simulations content scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-final-f244-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48608962188
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-final-f244-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48608962188
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - uses: actions/download-artifact@v4
+        if: matrix.host == 'file'
+        with:
+          name: a01-final-f244-e01-osc-field-file
+          repository: riyuewuxing/PhysForge
+          run-id: 48610099129
+          github-token: ${{ github.token }}
+          path: inputs
+      - name: Bind deployed bytes, font, exact reference parameters and browser input
+        run: |
+          set -euo pipefail
+          mkdir -p display; mv native-bases/pages-dist display/PhysForge
+          (cd display/PhysForge; find . -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/pages.SHA256SUMS
+          cmp evidence/pages.SHA256SUMS "$(find proof -name pages.SHA256SUMS -print -quit)"
+          test "$(wc -l <evidence/pages.SHA256SUMS)" = 648
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          meta="$(find proof -name pages.json -print -quit)"
+          export PF_ENTRY="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).entry' "$meta")"
+          test -n "$PF_ENTRY" && test "$PF_ENTRY" != undefined
+          mkdir -p apps/web;mv display/PhysForge apps/web/dist
+          if [ "$PF_HOST" = file ];then
+            python3 - <<'PY'
+          import json,hashlib,pathlib
+          t=pathlib.Path('inputs/a01-e01-field-file');r=json.loads((t/'report.json').read_text());assert r['build']['source']=='f244885358ee08ba98dd5b9b3350cf74ee808bb6';assert len(r['exports'])==9 and all(hashlib.sha256((t/(x['id']+'.html')).read_bytes()).hexdigest()==x['sha256'] for x in r['exports'])
+          PY
+          fi
+          p=web;if [ "$PF_HOST" = file ];then p=offline;fi
+          timeout 550 node "$A01/e01_final_visual.mjs" "$p"
+      - name: Create readable indexed classroom contact sheets from stored unretouched screenshots, originals retained
+        if: ${{ always() && hashFiles('evidence/e01-*/report.json') != '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/thumbs"
+          "$RUNNER_TEMP/thumbs/bin/pip" --disable-pip-version-check install Pillow==11.3.0
+          "$RUNNER_TEMP/thumbs/bin/python" - <<'PY'
+          from PIL import Image, ImageDraw
+          import json,pathlib,hashlib
+          d=next(pathlib.Path('evidence').glob('e01-*'));r=json.loads((d/'report.json').read_text())
+          for im in r['images']:assert hashlib.sha256((d/im['filename']).read_bytes()).hexdigest()==im['sha256']
+          for mode in ['presentation','restored']:
+           ps=sorted(d.glob('*-'+mode+'.png'))
+           board=Image.new('RGB',(1500,920),'#f3f5f4');dr=ImageDraw.Draw(board)
+           for i,p in enumerate(ps):
+            x=i%3*500;y=i//3*305;im=Image.open(p).convert('RGB');im.thumbnail((492,274));board.paste(im,(x+4,y+5));dr.text((x+5,y+281),p.stem,fill='#101820')
+           board.save(d/('overview-'+mode+'.jpg'),quality=88)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-e01-final-${{ matrix.host }}-${{ matrix.width }}-${{ matrix.theme }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
