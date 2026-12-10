@@ -1,0 +1,557 @@
+{
+  "priorProduct": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+  "scope": "Only automatically framed desktop landscape presentation body view of classroom finite-solenoid, never manual teacher orbit, domain sampling, other models or the physics integration.",
+  "run": 48608193505,
+  "runner": "e1b6e924d80ab77dcd8de1b54d952c0c6ec4b031",
+  "targets": {
+    "source": "apps/web/src/stage/ThreeStage.tsx",
+    "baseBlob": "07e6cd5aeb09dba768baac92816f7c15f73f2242",
+    "changes": "Exactly the three tested replacements in e10_presentation_trial.py framed. No mesh, field curve, linewidth, engine, physics time, particle or teacher state changed."
+  },
+  "approvals": {
+    "formalSigned": 176,
+    "formalTotal": 258,
+    "gold": 0
+  },
+  "limitations": [
+    "E10 body deliberately crops some outer field; full-domain mode remains available with measured fitOverlaps=0.",
+    "Copper footprint is not a whole-image similarity score. Material glints, symbols, real magnetic field topology, staged labeling and full overlay are not formally signed.",
+    "Exact release source and package caps still require fresh build, tests and native runner."
+  ],
+  "trials": [
+    {
+      "name": "a01-e10-trial-framed",
+      "archiveDigest": "sha256:ca9526c9ec5daccdd2402f4664d3df5a1c83e99e1f24138b2f41a301aeb93381",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48608193505/artifacts/16435726576",
+      "copper": {
+        "ref": {
+          "x": [
+            338,
+            549,
+            702
+          ],
+          "y": [
+            169,
+            265,
+            418
+          ],
+          "pixels": 23466,
+          "sha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387"
+        },
+        "body": {
+          "x": [
+            339,
+            516,
+            704
+          ],
+          "y": [
+            166,
+            291,
+            419
+          ],
+          "pixels": 41146,
+          "sha256": "b89fa7fb769a2005b4f7da4b469ec531d23ebc7536e69eebe9e4d0698eea0d00"
+        },
+        "scope": "fixed copper-tone ROI and 1/50/99 quantiles: this is not a whole-picture metric or a physical model",
+        "absEdgeDifference": 7
+      },
+      "body": {
+        "viewport": {
+          "width": 1024,
+          "height": 571
+        },
+        "bounds": {
+          "left": 25.928676541043103,
+          "right": 989.8617051161407,
+          "top": -93.36124085760468,
+          "bottom": 660.8148138248414,
+          "visible": true
+        },
+        "body": {
+          "left": 339.36530082189813,
+          "right": 704.8584994075942,
+          "top": 165.5804127669174,
+          "bottom": 429.7825316123047,
+          "visible": true
+        },
+        "safe": {
+          "left": 215,
+          "right": 824,
+          "top": 117.75,
+          "bottom": 477
+        },
+        "mode": "body",
+        "samples": 4915,
+        "bodySamples": 960,
+        "fitSamples": 960,
+        "overlays": [
+          {
+            "left": 836,
+            "right": 1008,
+            "top": 16,
+            "bottom": 212
+          },
+          {
+            "left": 384,
+            "right": 640,
+            "top": 497,
+            "bottom": 558
+          },
+          {
+            "left": 12,
+            "right": 820,
+            "top": 68,
+            "bottom": 117.75
+          }
+        ],
+        "overlaps": 2,
+        "fitOverlaps": 0
+      },
+      "domain": {
+        "viewport": {
+          "width": 1024,
+          "height": 571
+        },
+        "bounds": {
+          "left": 346.3620317269758,
+          "right": 685.6945018163112,
+          "top": 172.55537002407883,
+          "bottom": 448.4251941257887,
+          "visible": true
+        },
+        "body": {
+          "left": 442.9885302088926,
+          "right": 592.5784265648407,
+          "top": 254.77512501693022,
+          "bottom": 360.4386803445774,
+          "visible": true
+        },
+        "safe": {
+          "left": 30,
+          "right": 1000,
+          "top": 129.75,
+          "bottom": 485
+        },
+        "mode": "domain",
+        "samples": 4915,
+        "bodySamples": 960,
+        "fitSamples": 4915,
+        "overlays": [
+          {
+            "left": 836,
+            "right": 1008,
+            "top": 16,
+            "bottom": 212
+          },
+          {
+            "left": 384,
+            "right": 640,
+            "top": 497,
+            "bottom": 558
+          },
+          {
+            "left": 12,
+            "right": 820,
+            "top": 68,
+            "bottom": 117.75
+          }
+        ],
+        "overlaps": 0,
+        "fitOverlaps": 0
+      },
+      "physics": {
+        "t": 0,
+        "geometryType": "finite-solenoid",
+        "uniformBz": 2,
+        "qOverM": 1.5,
+        "currentI": 2,
+        "vPerp": 0.8,
+        "vParallel": 0.9,
+        "radiusR": 0.7,
+        "position": {
+          "x": 0.24499999999999997,
+          "y": 0.175,
+          "z": -0.45499999999999996
+        },
+        "velocity": {
+          "x": 0.8,
+          "y": 0,
+          "z": 0.9
+        },
+        "B": {
+          "x": -5.348462320164419e-7,
+          "y": -3.820330228688872e-7,
+          "z": 0.000010112763938816028
+        },
+        "a": {
+          "x": 0.5157445808729977,
+          "y": -12.85735913980143,
+          "z": -0.45843962744266464
+        },
+        "fieldDefined": true,
+        "domainHalted": false,
+        "trailCount": 1
+      },
+      "source": "e1b6e924d80ab77dcd8de1b54d952c0c6ec4b031 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0 framed",
+      "runnerSha": "ae426783aa09e06a0933bd8f8aaf9a79c5f54c540675cde67439daec0b2201e1",
+      "entry": "/PhysForge/assets/index-Q7-nt1zW.js",
+      "zip": 13
+    },
+    {
+      "name": "a01-e10-trial-left",
+      "archiveDigest": "sha256:d74f00b4c282739fdf98c5f6ec2cd3c6d756629173ba0a4f0564220bf6474302",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48608193505/artifacts/16435641727",
+      "copper": {
+        "ref": {
+          "x": [
+            338,
+            549,
+            702
+          ],
+          "y": [
+            169,
+            265,
+            418
+          ],
+          "pixels": 23466,
+          "sha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387"
+        },
+        "body": {
+          "x": [
+            302,
+            508,
+            737
+          ],
+          "y": [
+            149,
+            298,
+            454
+          ],
+          "pixels": 59824,
+          "sha256": "43dde7b2feef9306a89f9952ec83d407348cefdaafce4bcfb7180a84ee735bd2"
+        },
+        "scope": "fixed copper-tone ROI and 1/50/99 quantiles: this is not a whole-picture metric or a physical model",
+        "absEdgeDifference": 127
+      },
+      "body": {
+        "viewport": {
+          "width": 1024,
+          "height": 571
+        },
+        "bounds": {
+          "left": -122.17002810638803,
+          "right": 1107.154447902829,
+          "top": -184.40154518476035,
+          "bottom": 754.2461548600254,
+          "visible": true
+        },
+        "body": {
+          "left": 301.47203594646726,
+          "right": 738.8340662326774,
+          "top": 146.4363739346279,
+          "bottom": 470.45612367004367,
+          "visible": true
+        },
+        "safe": {
+          "left": 215,
+          "right": 824,
+          "top": 117.75,
+          "bottom": 497
+        },
+        "mode": "body",
+        "samples": 4915,
+        "bodySamples": 960,
+        "fitSamples": 960,
+        "overlays": [
+          {
+            "left": 836,
+            "right": 1008,
+            "top": 16,
+            "bottom": 212
+          },
+          {
+            "left": 384,
+            "right": 640,
+            "top": 497,
+            "bottom": 558
+          },
+          {
+            "left": 12,
+            "right": 820,
+            "top": 68,
+            "bottom": 117.75
+          }
+        ],
+        "overlaps": 3,
+        "fitOverlaps": 0
+      },
+      "domain": {
+        "viewport": {
+          "width": 1024,
+          "height": 571
+        },
+        "bounds": {
+          "left": 346.3620317269758,
+          "right": 685.6945018163111,
+          "top": 172.55537002407885,
+          "bottom": 448.4251941257887,
+          "visible": true
+        },
+        "body": {
+          "left": 442.9885302088926,
+          "right": 592.5784265648407,
+          "top": 254.77512501693022,
+          "bottom": 360.4386803445774,
+          "visible": true
+        },
+        "safe": {
+          "left": 30,
+          "right": 1000,
+          "top": 129.75,
+          "bottom": 485
+        },
+        "mode": "domain",
+        "samples": 4915,
+        "bodySamples": 960,
+        "fitSamples": 4915,
+        "overlays": [
+          {
+            "left": 836,
+            "right": 1008,
+            "top": 16,
+            "bottom": 212
+          },
+          {
+            "left": 384,
+            "right": 640,
+            "top": 497,
+            "bottom": 558
+          },
+          {
+            "left": 12,
+            "right": 820,
+            "top": 68,
+            "bottom": 117.75
+          }
+        ],
+        "overlaps": 0,
+        "fitOverlaps": 0
+      },
+      "physics": {
+        "t": 0,
+        "geometryType": "finite-solenoid",
+        "uniformBz": 2,
+        "qOverM": 1.5,
+        "currentI": 2,
+        "vPerp": 0.8,
+        "vParallel": 0.9,
+        "radiusR": 0.7,
+        "position": {
+          "x": 0.24499999999999997,
+          "y": 0.175,
+          "z": -0.45499999999999996
+        },
+        "velocity": {
+          "x": 0.8,
+          "y": 0,
+          "z": 0.9
+        },
+        "B": {
+          "x": -5.348462320164419e-7,
+          "y": -3.820330228688872e-7,
+          "z": 0.000010112763938816028
+        },
+        "a": {
+          "x": 0.5157445808729977,
+          "y": -12.85735913980143,
+          "z": -0.45843962744266464
+        },
+        "fieldDefined": true,
+        "domainHalted": false,
+        "trailCount": 1
+      },
+      "source": "e1b6e924d80ab77dcd8de1b54d952c0c6ec4b031 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0 left",
+      "runnerSha": "9a081d5c8c5539902667330419dfa28240c77d4435a4a04f67084b9e28938d69",
+      "entry": "/PhysForge/assets/index-CHAfuvwB.js",
+      "zip": 13
+    },
+    {
+      "name": "a01-e10-trial-control",
+      "archiveDigest": "sha256:f3966110e002e174e30acf86e5282b0005caed7615415db3cb455ee8475d02ee",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48608193505/artifacts/16433268606",
+      "copper": {
+        "ref": {
+          "x": [
+            338,
+            549,
+            702
+          ],
+          "y": [
+            169,
+            265,
+            418
+          ],
+          "pixels": 23466,
+          "sha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387"
+        },
+        "body": {
+          "x": [
+            303,
+            535,
+            738
+          ],
+          "y": [
+            149,
+            292,
+            461
+          ],
+          "pixels": 62493,
+          "sha256": "8f8b828430246b97992a22d8cc638bd42b6a7d16633b1249c89b2566a495a435"
+        },
+        "scope": "fixed copper-tone ROI and 1/50/99 quantiles: this is not a whole-picture metric or a physical model",
+        "absEdgeDifference": 134
+      },
+      "body": {
+        "viewport": {
+          "width": 1024,
+          "height": 571
+        },
+        "bounds": {
+          "left": -49.186924231330295,
+          "right": 1165.328552039346,
+          "top": -189.17950761490957,
+          "bottom": 760.2968002514169,
+          "visible": true
+        },
+        "body": {
+          "left": 301.5366071262871,
+          "right": 737.3941155116753,
+          "top": 146.36826993690542,
+          "bottom": 470.5192899021867,
+          "visible": true
+        },
+        "safe": {
+          "left": 215,
+          "right": 824,
+          "top": 117.75,
+          "bottom": 497
+        },
+        "mode": "body",
+        "samples": 4915,
+        "bodySamples": 960,
+        "fitSamples": 960,
+        "overlays": [
+          {
+            "left": 836,
+            "right": 1008,
+            "top": 16,
+            "bottom": 212
+          },
+          {
+            "left": 384,
+            "right": 640,
+            "top": 497,
+            "bottom": 558
+          },
+          {
+            "left": 12,
+            "right": 820,
+            "top": 68,
+            "bottom": 117.75
+          }
+        ],
+        "overlaps": 3,
+        "fitOverlaps": 0
+      },
+      "domain": {
+        "viewport": {
+          "width": 1024,
+          "height": 571
+        },
+        "bounds": {
+          "left": 345.728411982649,
+          "right": 684.3903676437066,
+          "top": 172.28738357061943,
+          "bottom": 448.28823651578983,
+          "visible": true
+        },
+        "body": {
+          "left": 438.81998627245923,
+          "right": 588.5718012420333,
+          "top": 254.0484108538839,
+          "bottom": 359.76927132525526,
+          "visible": true
+        },
+        "safe": {
+          "left": 30,
+          "right": 1000,
+          "top": 129.75,
+          "bottom": 485
+        },
+        "mode": "domain",
+        "samples": 4915,
+        "bodySamples": 960,
+        "fitSamples": 4915,
+        "overlays": [
+          {
+            "left": 836,
+            "right": 1008,
+            "top": 16,
+            "bottom": 212
+          },
+          {
+            "left": 384,
+            "right": 640,
+            "top": 497,
+            "bottom": 558
+          },
+          {
+            "left": 12,
+            "right": 820,
+            "top": 68,
+            "bottom": 117.75
+          }
+        ],
+        "overlaps": 0,
+        "fitOverlaps": 0
+      },
+      "physics": {
+        "t": 0,
+        "geometryType": "finite-solenoid",
+        "uniformBz": 2,
+        "qOverM": 1.5,
+        "currentI": 2,
+        "vPerp": 0.8,
+        "vParallel": 0.9,
+        "radiusR": 0.7,
+        "position": {
+          "x": 0.24499999999999997,
+          "y": 0.175,
+          "z": -0.45499999999999996
+        },
+        "velocity": {
+          "x": 0.8,
+          "y": 0,
+          "z": 0.9
+        },
+        "B": {
+          "x": -5.348462320164419e-7,
+          "y": -3.820330228688872e-7,
+          "z": 0.000010112763938816028
+        },
+        "a": {
+          "x": 0.5157445808729977,
+          "y": -12.85735913980143,
+          "z": -0.45843962744266464
+        },
+        "fieldDefined": true,
+        "domainHalted": false,
+        "trailCount": 1
+      },
+      "source": "e1b6e924d80ab77dcd8de1b54d952c0c6ec4b031 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0 control",
+      "runnerSha": "80505444e6d6269cc68df641b187c5c3bdb2617fddd80abd8bc1c2f32bc6a930",
+      "entry": "/PhysForge/assets/index-DQX96l28.js",
+      "zip": 13
+    }
+  ]
+}
