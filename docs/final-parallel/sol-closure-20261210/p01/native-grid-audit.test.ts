@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {loadSimulationById} from '../../../../simulations/catalog.js';
-import {resolvePluginParams,type LiveFormulaSpec} from '@physforge/sim-sdk';
+import {resolvePluginParams,type LiveFormulaSpec} from '../../../../packages/sim-sdk/src/index.js';
 
 const scope={
   "wave-vibration-coupling": [
@@ -166,7 +166,7 @@ const exact = (x:number,g:{min:number;max:number;step:number}) => {
  return x>=g.min && x<=g.max && Math.abs(pos-Math.round(pos))<=1e-8;
 };
 describe('P01 actual native input metadata, not physical or browser acceptance',()=>{
- it('probes only the exact explicit 15 standard classroom model keys',async()=>{
+ it('probes only the exact explicit 16 standard classroom model keys',async()=>{
   const results=[];
   let authored=0;
   for(const [model,keys] of Object.entries(scope)){

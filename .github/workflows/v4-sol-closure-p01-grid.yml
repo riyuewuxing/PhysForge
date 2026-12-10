@@ -4,7 +4,7 @@ on:
     branches: ['cloud/v4-sol-closure-p01-20261210']
     paths: ['.github/workflows/v4-sol-closure-p01-grid.yml']
 permissions: {contents: read}
-env: {P01_GRID_PRODUCT: '7b313187bc8e9a9716d8d03150c1a08f98f0b04a'}
+env: {P01_GRID_PRODUCT: '2356893907caa58cecc14c07ed4fdc29fbe6040b'}
 jobs:
   classroom-grid:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -69,6 +69,7 @@ jobs:
           for p in apps packages simulations content pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$P01_GRID_PRODUCT:$p")"; done
           pnpm install --frozen-lockfile
           mkdir -p artifacts/p01-grid
+          pnpm exec vitest run simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts simulations/em-capacitor-millikan/manual-owner-clip.test.ts --reporter=json --outputFile=artifacts/p01-grid/e02-discovery.json --reporter=default | tee artifacts/p01-grid/e02-unit.log
           pnpm exec vitest run --config docs/final-parallel/sol-closure-20261210/p01/native-grid-audit.config.ts --reporter=json --outputFile=artifacts/p01-grid/discovery.json --reporter=default | tee artifacts/p01-grid/unit.log
           node --input-type=module <<'JS'
           import fs from 'node:fs';
