@@ -1,0 +1,135 @@
+name: V4 P03 two-tab Vault lifecycle comparison
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p03-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p03-vault.yml']
+permissions:
+  contents: read
+jobs:
+  vault:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline-root, candidate-root, candidate-pages]
+    env:
+      PF_VAULT_VARIANT: '${{ matrix.variant }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p03-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the exact product or reproduce the one-file baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=be731bb58625f0b2637674c3363c3e74a853c487
+          baseline=16a3bbb1e474e58b43083af2e784880eebf88597
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$target:$p")";done
+          mkdir -p artifacts/p03-vault-build
+          export VITE_BASE_PATH=/
+          if [ "$PF_VAULT_VARIANT" = baseline-root ];then
+            # Use the exact unchanged baseline for all product files; only this component differs.
+            for p in packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$baseline:$p")";done
+            test "$(git diff --name-only "$baseline" HEAD -- apps)" = apps/web/src/components/AiVaultPanel.tsx
+            p=apps/web/src/components/AiVaultPanel.tsx
+            git show "$baseline:$p" > "$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$baseline:$p")"
+            target=$baseline
+          else
+            if [ "$PF_VAULT_VARIANT" = candidate-pages ];then export VITE_BASE_PATH=/PhysForge/;fi
+          fi
+          printf 'PF_TARGET_PRODUCT=%s\nVITE_BASE_PATH=%s\n' "$target" "$VITE_BASE_PATH" >> "$GITHUB_ENV"
+          git diff --check
+          git diff --name-only > artifacts/p03-vault-build/fixture-paths.txt
+          printf '%s\n' "$GITHUB_SHA" "$target" "$VITE_BASE_PATH" > artifacts/p03-vault-build/source.txt
+          pnpm --filter @physforge/web typecheck 2>&1 | tee artifacts/p03-vault-build/typecheck.log
+          pnpm --filter @physforge/web build 2>&1 | tee artifacts/p03-vault-build/build.log
+          find apps/web/dist -type f -print0 | sort -z | xargs -0 sha256sum > artifacts/p03-vault-build/dist.sha256
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          const base=process.env.VITE_BASE_PATH,dir='apps/web/dist/';
+          const entry=fs.readFileSync(dir+'index.html','utf8').match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];
+          assert.ok(entry?.startsWith(base+'assets/index-'),entry);
+          const gzip=gzipSync(fs.readFileSync(dir+entry.slice(base.length))).length;
+          fs.writeFileSync('artifacts/p03-vault-build/main.json',JSON.stringify({base,entry,gzip},null,2)+'\n');
+          assert.ok(gzip<350000,'strict main-JS cost '+gzip);
+          JS
+      - name: Native file input, simultaneous tabs and ciphertext-only recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm exec playwright install --with-deps chromium
+          pnpm --filter @physforge/web exec vite preview --base "$VITE_BASE_PATH" --host 127.0.0.1 --port 4173 > artifacts/p03-vault-build/preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..50};do if curl -fsS "http://127.0.0.1:4173$VITE_BASE_PATH" >/dev/null;then break;fi;sleep 1;done
+          curl -fsS "http://127.0.0.1:4173$VITE_BASE_PATH" >/dev/null
+          node scripts/audit-v4-sol-closure-vault-async.mjs
+          if [ "$PF_VAULT_VARIANT" = candidate-pages ];then
+            node scripts/audit-v4-p03-vault-fixture.mjs
+            node scripts/audit-v4-p03-byok-fixture.mjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-closure-vault-${{ matrix.variant }}
+          path: |
+            artifacts/premerge
+            artifacts/p03-vault-build
+            artifacts/p03-vault-async
+            artifacts/byok-audit
+          if-no-files-found: error
+          retention-days: 21
