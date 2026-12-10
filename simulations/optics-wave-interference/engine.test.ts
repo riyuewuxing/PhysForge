@@ -18,15 +18,18 @@ function getPreset(idx: number): WaveOpticsParams {
   return resolvePluginParams(opticsWaveInterferencePlugin.paramSchema, waveOpticsPresets[idx]!.params);
 }
 
-describe('O01 mode-specific wavelength control increments',()=>{
-  it('uses integral 1 nm edits only in grating mode and retains every authored preset wavelength',()=>{
+describe('O01 exact wavelength controls in each optical mode',()=>{
+  it('uses integral 1 nm edits without rounding any authored wedge, Newton or grating wavelength',()=>{
     const exactGratingWavelengths=new Map<string,number>([
       ['grating-missing-order-3',633],
       ['grating-rational-missing',500],
       ['grating-single-slit',589],
       ['grating-overlap-invalid',589]
     ]);
-    const gratingPresetIds:string[]=[];
+    const nonGratingStocks=new Map<string,number>([
+      ['air-wedge-flat-fringes',589],['air-wedge-concave-defect',532],['newtons-rings-standard',589]
+    ]);
+    const gratingPresetIds:string[]=[],checkedNonGrating:string[]=[];
     for(const preset of waveOpticsPresets){
       const params=resolvePluginParams(opticsWaveInterferencePlugin.paramSchema,preset.params);
       expect(Number.isInteger(params.wavelengthNm)).toBe(true);
@@ -35,7 +38,7 @@ describe('O01 mode-specific wavelength control increments',()=>{
       expect(wavelengthField).toMatchObject({
         kind:'number',
         unit:'nm',
-        step:params.mode==='single-slit-grating'?1:5
+        step:1,min:400,max:700
       });
       if(params.mode==='single-slit-grating'){
         gratingPresetIds.push(preset.id);
@@ -43,15 +46,21 @@ describe('O01 mode-specific wavelength control increments',()=>{
         expect(params.wavelengthNm).toBe(exactGratingWavelengths.get(preset.id));
         expect(opticsWaveInterferencePlugin.getDirectScalarGroups?.(params)
           .find(group=>group.id==='o01-grating-inputs')?.keys).toContain('wavelengthNm');
+      }else if(nonGratingStocks.has(preset.id)){
+        checkedNonGrating.push(preset.id);
+        expect(params.wavelengthNm).toBe(nonGratingStocks.get(preset.id));
+        const owner=params.mode==='thin-film-wedge'?'o01-wedge-inputs':'o01-newton-inputs';
+        expect(opticsWaveInterferencePlugin.getDirectScalarGroups?.(params)
+          .find(group=>group.id===owner)?.keys).toContain('wavelengthNm');
       }
     }
     expect([...gratingPresetIds].sort()).toEqual([...exactGratingWavelengths.keys()].sort());
 
-    // The shared/base schema stays at 5 nm for wedge/Newton; only the grating
-    // renderer-facing field spec is overridden. Parameter resolution clamps but
-    // does not quantize the requested physical wavelength.
+    expect(checkedNonGrating.sort()).toEqual([...nonGratingStocks.keys()].sort());
+    // Scalar and formula overlays share the same 1 nm schema; raw 589 and 532 nm
+    // are exactly reflected in the model and do not snap to 590/530 nm.
     expect(opticsWaveInterferencePlugin.paramSchema.find(field=>field.key==='wavelengthNm'))
-      .toMatchObject({kind:'number',unit:'nm',step:5});
+      .toMatchObject({kind:'number',unit:'nm',step:1});
     const grating=getPreset(waveOpticsPresets.findIndex(preset=>preset.id==='grating-missing-order-3'));
     expect(resolvePluginParams(opticsWaveInterferencePlugin.paramSchema,{...grating,wavelengthNm:632}).wavelengthNm).toBe(632);
   });

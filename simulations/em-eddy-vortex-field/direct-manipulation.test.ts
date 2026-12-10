@@ -23,7 +23,8 @@ describe('E06 direct classroom apparatus controls', () => {
 
     expect(particle.position).toEqual({ x: 0.9, y: 0 });
     expect(particle.requiredLayer).toBe('particle');
-    expect(particle.onDrag({ x: 1.26, y: 0 }).particleInitRadius).toBe(1.3);
+    expect(particle.onDrag({ x: 1.26, y: 0 }).particleInitRadius).toBe(1.25);
+    expect(particle.onDrag({ x: 1.29, y: 0 }).particleInitRadius).toBe(1.30);
     expect(particle.onDrag({ x: 0, y: 0 }).particleInitRadius).toBe(0.3);
     expect(particle.onDrag({ x: 0, y: Number.POSITIVE_INFINITY })).toEqual({});
 
