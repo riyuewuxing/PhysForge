@@ -1,0 +1,365 @@
+{
+  "schema": "physforge.a01.b442.twenty-one.v1",
+  "product": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+  "asOf": "2026-12-10T19:24Z",
+  "history": "21 original unsigned stable keys; inherited 176 formal admissions, none added. Ledger at creation has nine other whole keys. These fresh receipts alone are not technical/full admissions.",
+  "namedStandalone": {
+    "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623620428/artifacts/16443007405",
+    "manifestSha256": "45391099cee2e471c52e580d9e2394f0cbc9021d7ae7450d44d30884470dcc0e",
+    "rows": [
+      {
+        "model": "builder-custom-ode-lab",
+        "key": "harmonic-undamped",
+        "file": "builder-custom-ode-lab--harmonic-undamped.html",
+        "bytes": 2185879,
+        "sha256": "f1d3fa5959802e3a52685d61b467fc9569306bdf6589917503061cefef078917"
+      },
+      {
+        "model": "builder-custom-ode-lab",
+        "key": "nonlinear-duffing-expr",
+        "file": "builder-custom-ode-lab--nonlinear-duffing-expr.html",
+        "bytes": 2185884,
+        "sha256": "9e2f5aff33c0bc4c240885d0f51f05cd138c95057c71ad25b375385f88af1e91"
+      },
+      {
+        "model": "builder-custom-ode-lab",
+        "key": "kepler-elliptical-orbit",
+        "file": "builder-custom-ode-lab--kepler-elliptical-orbit.html",
+        "bytes": 2185885,
+        "sha256": "953a2a96c06b90089fccbc8151354861a4d3906fe19c6f85e2edc0e035b7494e"
+      },
+      {
+        "model": "builder-custom-ode-lab",
+        "key": "lagrangian-driven-pendulum",
+        "file": "builder-custom-ode-lab--lagrangian-driven-pendulum.html",
+        "bytes": 2185888,
+        "sha256": "e50554523d51485f003630eaaa91236acdf9d8523dc81c8781af863f44fff740"
+      },
+      {
+        "model": "comp-chaos-normal-coriolis",
+        "key": "chaos-double-pendulum",
+        "file": "comp-chaos-normal-coriolis--chaos-double-pendulum.html",
+        "bytes": 2189584,
+        "sha256": "447ffec2ed0a57c79b5a63442f9ed225a45606d718046bd4e8caa49fff6d9e28"
+      },
+      {
+        "model": "comp-chaos-normal-coriolis",
+        "key": "coupled-normal-modes-beat",
+        "file": "comp-chaos-normal-coriolis--coupled-normal-modes-beat.html",
+        "bytes": 2189588,
+        "sha256": "d6303e251c77ad21136ff1ce4425c1f4100f2f4aa0cf8ad936d34294dee79a71"
+      },
+      {
+        "model": "comp-chaos-normal-coriolis",
+        "key": "coriolis-rotating-disk",
+        "file": "comp-chaos-normal-coriolis--coriolis-rotating-disk.html",
+        "bytes": 2189585,
+        "sha256": "dedc5a95bf66cca2a400d2fdacebc524046b20bd637739d59886186378c1119a"
+      },
+      {
+        "model": "comp-rigid-rolling-slip",
+        "key": "solid-sphere-slip-to-roll",
+        "file": "comp-rigid-rolling-slip--solid-sphere-slip-to-roll.html",
+        "bytes": 2182148,
+        "sha256": "47c4694c1de4f39ff868ce78c0c2f83aac6d96b21a26285071ee58056057287f"
+      },
+      {
+        "model": "comp-rigid-rolling-slip",
+        "key": "bowling-backspin-return",
+        "file": "comp-rigid-rolling-slip--bowling-backspin-return.html",
+        "bytes": 2182146,
+        "sha256": "d9eaf76491e5a3da29e573e0c218037c118622cf0ed3dfec5e3a2c3d457e6187"
+      },
+      {
+        "model": "comp-rigid-rolling-slip",
+        "key": "four-rigid-bodies-incline-race",
+        "file": "comp-rigid-rolling-slip--four-rigid-bodies-incline-race.html",
+        "bytes": 2182153,
+        "sha256": "281e788c70dd8017d3ecf3e78eb99044c0c815534706ce13b5331d1fb956dd23"
+      },
+      {
+        "model": "exp-electrical-error-lab",
+        "key": "emf-voltmeter-across-source",
+        "file": "exp-electrical-error-lab--emf-voltmeter-across-source.html",
+        "bytes": 2192609,
+        "sha256": "e6506bb04ec4577e5510f93387c260174e8e34bdf123d77c0181228b329f225d"
+      },
+      {
+        "model": "exp-electrical-error-lab",
+        "key": "half-bias-rg-bias",
+        "file": "exp-electrical-error-lab--half-bias-rg-bias.html",
+        "bytes": 2192599,
+        "sha256": "e09f0d8d8245182f34624d6ec345c4d282555c4655762a3b17a9641dceb06c42"
+      },
+      {
+        "model": "exp-electrical-error-lab",
+        "key": "bulb-divider-vs-limit",
+        "file": "exp-electrical-error-lab--bulb-divider-vs-limit.html",
+        "bytes": 2192603,
+        "sha256": "8e2a6a75c7e768be25a1fc3de08131c2e22d6cbe99d39545101000ea00ba309f"
+      },
+      {
+        "model": "exp-electrical-error-lab",
+        "key": "caliper-micrometer-drill",
+        "file": "exp-electrical-error-lab--caliper-micrometer-drill.html",
+        "bytes": 2192606,
+        "sha256": "b07f918c75e591d6e57ffb37199619586b687c95982eebe1166a7bdb75e848a1"
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "kinetic-md-300-maxwell",
+        "file": "thermo-cycles-kinetic-md--kinetic-md-300-maxwell.html",
+        "bytes": 2184612,
+        "sha256": "989e10ae7b9904b1d7dec4e72f60b9481a871be6198d00a6ef0848ac11beb450"
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "carnot-ideal-cycle",
+        "file": "thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+        "bytes": 2184608,
+        "sha256": "578fe880de8c26e170555331512eabe3ca416f6afce45f417af4846d78da651b"
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "rect-pv-thermo-cycle",
+        "file": "thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+        "bytes": 2184610,
+        "sha256": "ac453c750583249f297176743d5ce57271e0153757a81cd10d89b4297f0b2184"
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "md-400-pollen",
+        "file": "thermo-cycles-kinetic-md--md-400-pollen.html",
+        "bytes": 2184603,
+        "sha256": "1fae3b2bcf7fcb6a81f472c70216d7c86f48abf7491c5296bdfeaa9634838452"
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "md-fast-sample",
+        "file": "thermo-cycles-kinetic-md--md-fast-sample.html",
+        "bytes": 2184604,
+        "sha256": "a41ce48edc82041ac56a55d1632dabc7cc0d2e9047a3d448aa35696dc4796840"
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "carnot-crossed-reservoirs",
+        "file": "thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+        "bytes": 2184615,
+        "sha256": "197db80b68ad2b56bc43c49098452073a0bcf2f9322120accd65c1ad7a4c0fe4"
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "rect-pv-wide",
+        "file": "thermo-cycles-kinetic-md--rect-pv-wide.html",
+        "bytes": 2184602,
+        "sha256": "cd4f6e1bd236ff4ac80be8759c4dc764c54c6281c8b6d5b149ed8f6865d2f524"
+      }
+    ]
+  },
+  "visuals": {
+    "index": "https://github.com/riyuewuxing/PhysForge/actions/runs/48626161593/artifacts/16443014111",
+    "zip_sha256": "sha256:51b7f90425f3f795fab84609753523ddceababb9df05b10d5c4ac69522986d28",
+    "index_sha256": "1c353a6af37121fc346ca85ad302b3a62b313b089b1fe01eb2ee77293a280574",
+    "source": "f54a2ed5239c520e9574f30cec316f61f5106f6a",
+    "total": 840,
+    "missing": 0,
+    "counts": {
+      "48624763395": 696,
+      "48623620428": 140,
+      "48625810770": 4
+    },
+    "views": "Both real app-configured studio/presentation views; no claim about OS fullscreen. Five widths × 2 themes × Web/disconnected individual pupil HTML × 2 modes × 21. Review sheets are not pixel-perfect or formal signature."
+  },
+  "exports": "21 x 2 release bases x six independently hashed actual downloads: model-sized SVG + 6x raster print, TikZ, scene JSON, strobe PNG, genuine native WebM. The first ten exercise actual moving scenes; the other eleven are explicitly initial/held exports (not substituted for animation).",
+  "artifacts": {
+    "t10xp": {
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48622636120",
+      "artifacts": [
+        {
+          "name": "a01-b442-ten-teacher-pages-c01",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48622636120/artifacts/16444555549",
+          "zip_sha256": "sha256:a918946c41d841193eb9c9cd9b932e3bb8ef4f1ecd7ecf8356337d6538d04ffa",
+          "driver": "8889fd784b324026ced6a2d19d019050c368839a",
+          "reports_sha256": {
+            "exports-pages-c01/report.json": "dae70dbfc8d12ddb5e14c5188d4dce603df5b0502c923517449ff27b49162fa9"
+          }
+        },
+        {
+          "name": "a01-b442-ten-teacher-root-b5",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48622636120/artifacts/16443950877",
+          "zip_sha256": "sha256:e3fd9fa74cb881ea9b8241175af27e4b49f7d5505b73df96d9ff75451c33a72e",
+          "driver": "8889fd784b324026ced6a2d19d019050c368839a",
+          "reports_sha256": {
+            "exports-root-b5/report.json": "af1db7661557ed37ad046a98d58d91fd9ee5f5330c80b15b6ec4b3b5d35f36a1"
+          }
+        },
+        {
+          "name": "a01-b442-ten-teacher-root-c02",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48622636120/artifacts/16443915869",
+          "zip_sha256": "sha256:983db54fe2c3dfab617990cf17fd873e9245d0232bdd91469f04704b350f1a58",
+          "driver": "8889fd784b324026ced6a2d19d019050c368839a",
+          "reports_sha256": {
+            "exports-root-c02/report.json": "3cb197d8cb3b1738735ca899eb77713559aae29263007c4de72061a50bf2f362"
+          }
+        },
+        {
+          "name": "a01-b442-ten-teacher-root-c01",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48622636120/artifacts/16443785803",
+          "zip_sha256": "sha256:50038be893fb953e9504f0c9e123f1db8df7ae10bcf785b9a46a5a2eaeefc285",
+          "driver": "8889fd784b324026ced6a2d19d019050c368839a",
+          "reports_sha256": {
+            "exports-root-c01/report.json": "00cb03777ce261ebaa6343aad9c24d2f48ce9c28dc1aaea225998429cfac4e27"
+          }
+        },
+        {
+          "name": "a01-b442-ten-teacher-pages-b5",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48622636120/artifacts/16443091425",
+          "zip_sha256": "sha256:777ff4abd7fd2a8351c6b87a99c1e3a207806f9c0ead426c92564445d4bd568a",
+          "driver": "8889fd784b324026ced6a2d19d019050c368839a",
+          "reports_sha256": {
+            "exports-pages-b5/report.json": "c2096f7b96e2e4791c3db9d81d6b9901ba643595c49d738b124e4f646337c076"
+          }
+        },
+        {
+          "name": "a01-b442-ten-teacher-pages-c02",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48622636120/artifacts/16442612196",
+          "zip_sha256": "sha256:0c4a6b936a85ce4bddc870560fc26ee32f8bab8d18bb959c09355347f580492d",
+          "driver": "8889fd784b324026ced6a2d19d019050c368839a",
+          "reports_sha256": {
+            "exports-pages-c02/report.json": "86fb7047cbef829cd328979c504f4a28622f17d5e082298ba378c44866b2ce59"
+          }
+        }
+      ]
+    },
+    "held11": {
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371",
+      "artifacts": [
+        {
+          "name": "a01-b442-eleven-held-pages-t02b",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16445122123",
+          "zip_sha256": "sha256:561f3862b803f43a3e554dcb1162377933e40a81b371337c728c8044fff52c33",
+          "driver": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "reports_sha256": {
+            "exports-pages-t02b/report.json": "f53cbda62cbab4e4f3a5f2cd565ac10e69a6434f4560aae4de93f1384676e71c"
+          }
+        },
+        {
+          "name": "a01-b442-eleven-held-pages-t02a",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16444516303",
+          "zip_sha256": "sha256:e902474ca3293ffd43363967a8288290a08296fc42818a396fdae9e7d03b0c44",
+          "driver": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "reports_sha256": {
+            "exports-pages-t02a/report.json": "58601e049f6f752dfa03df057978a647c43e5d0a3950a6f0e5ff52f3599d5bfc"
+          }
+        },
+        {
+          "name": "a01-b442-eleven-held-root-t02a",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16444221576",
+          "zip_sha256": "sha256:257e109dea3d927a787364950602f3187a69813c613e2b86fb684aab01bb8913",
+          "driver": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "reports_sha256": {
+            "exports-root-t02a/report.json": "2577fa108f905ff1bde00d0766316dde03d6455fbc5f4266c214456f5562fd6a"
+          }
+        },
+        {
+          "name": "a01-b442-eleven-held-root-t02b",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16444132113",
+          "zip_sha256": "sha256:c53b627efc3203c130bd448d1ca12cd2e435792a46aa8e14b664e7488434f847",
+          "driver": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "reports_sha256": {
+            "exports-root-t02b/report.json": "61178cbc7ae8345610c0fdbbc8242a128bab1ff517f1ed094f8eef0dff8a658b"
+          }
+        },
+        {
+          "name": "a01-b442-eleven-held-pages-x02a",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16443112442",
+          "zip_sha256": "sha256:b9786cd81acc636efad9fccb52c6b04d7773d123a07a02486d57a0d5f7ef940c",
+          "driver": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "reports_sha256": {
+            "exports-pages-x02a/report.json": "afbce767108f685d4a7c25d9f97343097c216035687071b4119df922ad95158e"
+          }
+        },
+        {
+          "name": "a01-b442-eleven-held-root-x02a",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48623854371/artifacts/16442577900",
+          "zip_sha256": "sha256:c3a9a63617d1d06a6047eca5b5ae7fb6daf90e5ec5a6415e0b44010cc6408b0b",
+          "driver": "e40f511fbb9bd1de5d53178d97fc5fe82ff48766",
+          "reports_sha256": {
+            "exports-root-x02a/report.json": "da24980526e9a7e602cde2ebbb1c4176e05017b639387d344e3d2d2dc2599b0e"
+          }
+        }
+      ]
+    },
+    "t7B44": {
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120",
+      "artifacts": [
+        {
+          "name": "a01-b442-seven-thermal-native-web",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16444302961",
+          "zip_sha256": "sha256:7f1fb1a67889236619e9f374906ef20e89d6e9b93b53dd7cae32748eadce96f0",
+          "driver": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "reports_sha256": {},
+          "thermal_report_sha256": "3eb4505892c6ade5812b69246374691a1b1e1cd461c9e73ce39a3d1d1a641b33"
+        },
+        {
+          "name": "a01-b442-seven-thermal-native-file",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48625565120/artifacts/16442973662",
+          "zip_sha256": "sha256:223779588f5cbe83b066cfc5cd929709c9abe6dddc0f32c1657072f53876db6e",
+          "driver": "e185eedd4ff676f7943efce4ede9fa37466957c3",
+          "reports_sha256": {},
+          "thermal_report_sha256": "f5b60d3b4df8e5d8f9ed0bdf266bbec5aeaebfc5dbb5feb82d995e66a1c8833e"
+        }
+      ]
+    },
+    "xFinal": {
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48626489631",
+      "artifacts": [
+        {
+          "name": "a01-b442-x02-native-touch",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48626489631/artifacts/16444043648",
+          "zip_sha256": "sha256:ad57db6f3660dcab14c018b85c723b46388c908f81fc577ab2e75b1635943df2",
+          "driver": "23265d3e38e1daa3b1f19c9436cb18adbdb7edd6",
+          "reports_sha256": {
+            "direct-x02-native-touch/report.json": "63733c7a7ad0e2cad03e407940083ab5d6d3fe32d5118acfb09da482b5ad7c88"
+          }
+        },
+        {
+          "name": "a01-b442-x02-real-joint",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48626489631/artifacts/16443798849",
+          "zip_sha256": "sha256:48f1ef0d9eed2ffe621c77c4f3a0c76952a9f46b460c5940c22d52d22487f5bd",
+          "driver": "23265d3e38e1daa3b1f19c9436cb18adbdb7edd6",
+          "reports_sha256": {
+            "p01-x02/report.json": "57b5ba1203ea7cbeb97fcac7d4480de2486f84c6d1eeaf7bc7deb2be4cc6a934"
+          }
+        }
+      ]
+    },
+    "causal21": {
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48626553642",
+      "artifacts": [
+        {
+          "name": "a01-b442-21-causal-closure-root-0",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48626553642/artifacts/16446305219",
+          "zip_sha256": "sha256:261c0a9a48c57f59e5f2a63afb7c9169b2440f0d97987012ca1a87bb859fa98d",
+          "driver": "b9acf395e85b50cb1c1b343cfaa6ee1c83f7272c",
+          "reports_sha256": {
+            "equivalence.json": "b23c1810fe7f378bd58eabdea09a6c0c24c88bc2cf46ee212d6704bdc7f06f6f",
+            "origins.json": "6a6a55e2600920dc593d6085a190e2ddfd23a58a112ef76b71718b9633a323f4"
+          }
+        },
+        {
+          "name": "a01-b442-21-causal-closure-pages-0",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48626553642/artifacts/16445680810",
+          "zip_sha256": "sha256:c06b91c3794ae955a9b012510a7b5c3e4881bdb846e12bee798b94203e17d129",
+          "driver": "b9acf395e85b50cb1c1b343cfaa6ee1c83f7272c",
+          "reports_sha256": {
+            "equivalence.json": "ee1cd941422da4596c654312e294f86006082dc1796671c2f0f8a87939b93537",
+            "origins.json": "15ef6589997da6b2b786d80015b17bf3f8550418288e82f90a52d9c5217d0c25"
+          }
+        }
+      ]
+    }
+  },
+  "causal": "New 2EE4 vs B442 actual network path per-key on both bases: 21/21 each, zero unmatched actual requested bytes beyond verified name rewriting; new merged file not assumed equivalent to non-exercised lazy imports.",
+  "checks": "The physical seven-run independently re-evaluated cycle heat/work/invalid crossed input; three real MD cohorts at nonzero physical time, tracer, wall impulse/pressure, held reset origins and 444 visibly changing model snapshots. X02 eight real named physics entries and four native two-mode touch positives plus masked controls. No expansion of isolation, no format-only green."
+}
