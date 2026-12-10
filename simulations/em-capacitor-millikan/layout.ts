@@ -65,41 +65,44 @@ export function placeManualCapacitorOwnerLanes(
   // existing clamp at the right edge rather than moving the science.
   const spanY=EDITOR_HEIGHT+GAP+CHIP_HEIGHT;
   const minX=Math.ceil(Math.max(17,clip.left+CLEARANCE)),maxX=Math.floor(clip.right-CLEARANCE-CHIP_WIDTH);
-  const minY=Math.ceil(clip.top+CLEARANCE),maxY=Math.floor(clip.bottom-CLEARANCE-spanY);
-  if(minX>maxX||minY>maxY)return;
+  const minY=Math.ceil(clip.top+CLEARANCE);
+  const maxEditorY=Math.floor(clip.bottom-CLEARANCE-EDITOR_HEIGHT),maxChipY=Math.floor(clip.bottom-CLEARANCE-CHIP_HEIGHT);
+  if(minX>maxX||minY>maxEditorY||minY>maxChipY)return;
   const xCentre=(apparatus.left+apparatus.right)/2;
   const upper=Math.min(...ink.map(r=>r.top))-CLEARANCE-spanY;
   const restrict=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
-  const xs=new Set([minX,maxX,Math.round(restrict(xCentre-STEP_X, minX,maxX)),Math.round(restrict(xCentre,minX,maxX))]);
-  const ys=new Set([minY,maxY,Math.floor(restrict(upper,minY,maxY))]);
+  const xs=new Set([minX,maxX,Math.round(restrict(xCentre-STEP_X,minX,maxX)),Math.round(restrict(xCentre,minX,maxX))]);
   for(const b of busy){
     for(const x of [Math.floor(b.left-CLEARANCE-CHIP_WIDTH),Math.floor(b.left-CLEARANCE-EDITOR_WIDTH),Math.ceil(b.right+CLEARANCE)])if(x>=minX&&x<=maxX)xs.add(x);
-    // Each boundary can touch the top or bottom of the editor or trigger.
-    // A two-width row can therefore straddle the real object without a
-    // slow pixel-by-pixel search or small-window magic coordinates.
-    for(const y of [Math.floor(b.top-CLEARANCE-EDITOR_HEIGHT),Math.floor(b.top-CLEARANCE-CHIP_HEIGHT),
-      Math.floor(b.top-CLEARANCE-spanY),Math.ceil(b.bottom+CLEARANCE),Math.ceil(b.bottom+CLEARANCE-EDITOR_HEIGHT-GAP),
-      Math.ceil(b.bottom+CLEARANCE-CHIP_HEIGHT-GAP)])if(y>=minY&&y<=maxY)ys.add(y);
   }
-  const within=(r:CapSafeRect)=>r.left>=clip.left+CLEARANCE&&r.right<=clip.right-CLEARANCE
+  const within=(r:CapSafeRect,guard=CLEARANCE)=>r.left>=clip.left+guard&&r.right<=clip.right-guard
     &&r.top>=clip.top+CLEARANCE&&r.bottom<=clip.bottom-CLEARANCE;
+  const crosses=(r:CapSafeRect,l:number,x:number)=>l<r.right+CLEARANCE&&x>r.left-CLEARANCE;
   const options:{lane:CapOwnerLane;editor:CapSafeRect;chip:CapSafeRect;score:number}[]=[];
-  for(const left of xs)for(const stack of ys)for(const above of [true,false]){
-    const et=above?stack:stack+CHIP_HEIGHT+GAP,ct=above?stack+EDITOR_HEIGHT+GAP:stack;
+  for(const left of xs){
     const clampEditor=(limit:number)=>Math.max(5,Math.min(limit-EDITOR_WIDTH-5,left));
-    // The available right edge is in [clip.right,v.width]. Certify
-    // every intervening position: no editor can clip if the interval
-    // crosses the evidence boundary between viewport and common panel.
+    // The host right boundary is at least clip.right; certify every
+    // possible native clamp up to v.width. Use the actual 5 px editor
+    // clamp; the trigger still has 6 px clip clearance.
     const eLeft=clampEditor(clip.right),eRight=clampEditor(v.width)+EDITOR_WIDTH;
-    const editor={left:eLeft,top:et,right:eRight,bottom:et+EDITOR_HEIGHT};
-    const chip={left,top:ct,right:left+CHIP_WIDTH,bottom:ct+CHIP_HEIGHT};
-    // The common host positions a right-edge editor 5 px inside its clip;
-    // reserve the extra margin for true science and for trigger hits.
-    const editorFits=editor.left>=clip.left+5&&editor.right<=clip.right-5
-      &&editor.top>=clip.top+CLEARANCE&&editor.bottom<=clip.bottom-CLEARANCE;
-    if(!editorFits||!within(chip)||!busy.every(r=>disjoint(editor,r)&&disjoint(chip,r)))continue;
-    const score=2*Math.abs(stack-upper)+Math.abs(left+CHIP_WIDTH/2-xCentre)+(above?0:16);
-    options.push({lane:{x:left-12,y:ct+CHIP_HEIGHT/2,top:et,bottom:et+EDITOR_HEIGHT,editorWidth:EDITOR_WIDTH},editor,chip,score});
+    const eYs=new Set([minY,maxEditorY,Math.floor(restrict(upper,minY,maxEditorY))]);
+    const cYs=new Set([minY,maxChipY]);
+    for(const b of busy){
+      if(crosses(b,eLeft,eRight))for(const y of [Math.floor(b.top-CLEARANCE-EDITOR_HEIGHT),Math.ceil(b.bottom+CLEARANCE)])if(y>=minY&&y<=maxEditorY)eYs.add(y);
+      if(crosses(b,left,left+CHIP_WIDTH))for(const y of [Math.floor(b.top-CLEARANCE-CHIP_HEIGHT),Math.ceil(b.bottom+CLEARANCE)])if(y>=minY&&y<=maxChipY)cYs.add(y);
+    }
+    for(const et of eYs)for(const ct of [et+EDITOR_HEIGHT+GAP,et+EDITOR_HEIGHT+GAP+CHIP_HEIGHT+GAP,et-CHIP_HEIGHT-GAP,et-2*(CHIP_HEIGHT+GAP)])if(ct>=minY&&ct<=maxChipY)cYs.add(ct);
+    for(const et of eYs){
+      const editor={left:eLeft,top:et,right:eRight,bottom:et+EDITOR_HEIGHT};
+      if(!within(editor,5)||!busy.every(r=>disjoint(editor,r)))continue;
+      for(const ct of cYs){
+        const chip={left,top:ct,right:left+CHIP_WIDTH,bottom:ct+CHIP_HEIGHT};
+        if(!within(chip)||!disjoint(chip,editor)||!busy.every(r=>disjoint(chip,r)))continue;
+        const score=2*Math.abs(et-upper)+Math.abs(left+CHIP_WIDTH/2-xCentre)
+          +.45*Math.min(Math.abs(ct-editor.bottom),Math.abs(chip.bottom-et));
+        options.push({lane:{x:left-12,y:ct+CHIP_HEIGHT/2,top:et,bottom:et+EDITOR_HEIGHT,editorWidth:EDITOR_WIDTH},editor,chip,score});
+      }
+    }
   }
   options.sort((a,b)=>a.score-b.score);
   let pair:{score:number;lanes:readonly [CapOwnerLane,CapOwnerLane]}|undefined;

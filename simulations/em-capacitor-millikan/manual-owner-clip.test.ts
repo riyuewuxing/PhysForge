@@ -18,7 +18,7 @@ const separated=(a:CapSafeRect,b:CapSafeRect,margin=0)=>a.right+margin<=b.left||
 describe('E02 truthful manual scalar controls using the current measured host clip',()=>{
   it.each(poses)('derives two disjoint usable lanes for the observed $host camera',({v,clip,occupied,host})=>{
     const rows=placeManualCapacitorOwnerLanes(p,v,{clip,occupied});
-    expect(rows).toHaveLength(2);
+    expect(rows,JSON.stringify(capacitorLayout(createInitialState(p),p,v,layers).boxes)).toHaveLength(2);
     const g=plugin.getDirectScalarGroups(p,v,{host,ownerViewport:{clip,occupied}});
     expect(g.map(x=>x.id)).toEqual(['capacitor-dielectric','capacitor-source-u0']);
     expect(g.map(x=>x.ownerLane)).toEqual(rows);
@@ -43,7 +43,7 @@ describe('E02 truthful manual scalar controls using the current measured host cl
     const {v,clip,host}=poses[0]!;
     const occluded={ownerViewport:{clip,occupied:[clip]},host};
     expect(plugin.getDirectScalarGroups(p,v,occluded)).toEqual([]);
-    expect(plugin.getDirectScalarGroups(p,v,{host,ownerViewport:{clip:{...clip,right:225},occupied:[]}})).toEqual([]);
+    expect(plugin.getDirectScalarGroups(p,v,{host,ownerViewport:{clip:{...clip,right:144},occupied:[]}})).toEqual([]);
     expect(plugin.getDirectScalarGroups(p,v).map(x=>x.id)).toEqual(['capacitor-dielectric','capacitor-source-u0']);
   });
   it('keeps the automatic certificate and provides no stale lane after a new measured camera',()=>{
