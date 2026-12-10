@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { getPixelsPerMeter, isSimulationPluginV3, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type ThreeSceneBridge, type Viewport } from '@physforge/sim-sdk';
 import { DynamicTubeTrail } from './dynamicTubeTrail.js';
+import { E10FrameDamage } from './e10FrameDamage.js';
 import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraDirection, separateScreenLabelBoxes } from './cameraMorphController.js';
 import { spatialViewFromOrbit, type StorySpatialCommand, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
 import { brushedCopperMaterial, magneticFluxMaterial, dielectricGlassMaterial, coilCopperMaterial, coilFluxCoreMaterial, coilFluxHaloMaterial, createParticleGlow, applyFluxEndpointFade, createMagneticBackdrop, e10ConductorRadius, e10CopperMaterial, e10FluxCoreMaterial, e10FluxHaloMaterial, e10GridLineGeometry } from './spatialMaterials.js';
@@ -397,7 +398,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let flatNotified = false;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: isMag3d });
     } catch {
       morphPropsRef.current.onWebGLFallback?.();
       return;
@@ -593,6 +594,16 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let dirty = true;
     let contextLost = false;
     let lastRenderTime = 0;
+    // Only E10's finite-solenoid scene has the audited static / moving mesh split.
+    const e10Damage=isMag3d&&renderer.getContext().getContextAttributes()?.preserveDrawingBuffer
+      ? new E10FrameDamage() : null;
+    const movingWorldBounds=new THREE.Box3(),movingObjectBounds=new THREE.Box3();
+    const movingCenter=new THREE.Vector3(),movingScale=new THREE.Vector3();
+    const e10RenderSize=new THREE.Vector2();
+    const expandMovingRadius=(p: {x:number;y:number;z:number},r:number)=>{
+      movingWorldBounds.expandByPoint(movingCenter.set(p.x-r,p.y-r,p.z-r));
+      movingWorldBounds.expandByPoint(movingCenter.set(p.x+r,p.y+r,p.z+r));
+    };
 
     const markDirty = () => {
       dirty = true;
@@ -600,10 +611,12 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     const onContextLost = (event: Event) => {
       event.preventDefault();
       contextLost = true;
+      e10Damage?.invalidate();
       morphPropsRef.current.onWebGLFallback?.();
     };
     const onContextRestored = () => {
       contextLost = false;
+      e10Damage?.invalidate();
       dirty = true;
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
@@ -876,7 +889,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
               .add(magneticField.clone().normalize().multiplyScalar(fieldLength + 0.22));
             fieldLabel.position.copy(fieldLabelAnchor);
           }
-          separateWorldLabels(renderer.domElement.clientWidth || width, renderer.domElement.clientHeight || height);
+          // Separate labels once, after the final camera is selected for this paint.
         } else {
           marker.scale.setScalar(.038);
           const fusion=state as TokamakMirrorState;
@@ -1051,6 +1064,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         }
         else { camera.aspect = nextW / nextH; camera.updateProjectionMatrix(); }
         renderer.setSize(nextW, nextH);
+        e10Damage?.invalidate();
         cssRenderer.setSize(nextW, nextH);
         dirty = true;
       },
@@ -1504,7 +1518,47 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if(lastE10Automatic!==automatic){lastE10Automatic=automatic;setE10Automatic(automatic);}
       }
       if (magneticAxisWidget) updateMagneticAxisWidget(magneticAxisWidget,renderCamera,isBoundedStage,isTokamak3d?(frameParams as TokamakMirrorParams).mode:undefined,isDeviceStage);
-      renderer.render(scene, renderCamera);
+      let damage=null;
+      if(e10Damage&&frameParams.geometryType==='finite-solenoid'&&latestState){
+        movingWorldBounds.makeEmpty();
+        if(marker.visible){
+          movingWorldBounds.union(movingObjectBounds.setFromObject(marker));
+          if(particleGlow?.sprite.visible){
+            // Sprite faces the camera. A rotation-independent radius bounds the complete quad.
+            const glow=particleGlow.sprite;
+            glow.getWorldScale(movingScale);
+            const radius=.5*Math.hypot(movingScale.x,movingScale.y);
+            const p=glow.getWorldPosition(movingCenter).clone();
+            expandMovingRadius(p,radius);
+          }
+        }
+        for(const arrow of [velocityArrow,magneticFieldArrow,lorentzForceArrow]){
+          if(arrow.visible)movingWorldBounds.union(movingObjectBounds.setFromObject(arrow));
+        }
+        const trail=(latestState as Magnetic3dState).trail;
+        if(trail.length>=2){
+          // The existing tube wrappers use the latest 301 unchanged samples.
+          // The drawn halo is the wider of the two trails (.029 scene units).
+          for(let i=Math.max(0,trail.length-301);i<trail.length;i++){
+            expandMovingRadius(magnetic3dDisplayPoint(trail[i]!),.029);
+          }
+        }
+        renderer.getSize(e10RenderSize);
+        if(!morph?.isAnimating&&e10RenderSize.x===rw&&e10RenderSize.y===rh){
+          damage=e10Damage.update(movingWorldBounds,renderCamera,lastConfigSig,rw,rh,renderer.getPixelRatio());
+        }else e10Damage.invalidate();
+        container.dataset.e10RenderArea=String(damage?damage.width*damage.height/(rw*rh):1);
+      }else if(e10Damage){
+        e10Damage.invalidate();
+        delete container.dataset.e10RenderArea;
+      }
+      if(damage){
+        // Clear and redraw the SAME complete scene and ordering inside the union.
+        // Keep the original viewport, antialiasing, samples, tone mapping and every layer.
+        renderer.setScissor(damage.x,rh-damage.y-damage.height,damage.width,damage.height);
+        renderer.setScissorTest(true);
+        try{renderer.render(scene,renderCamera);}finally{renderer.setScissorTest(false);}
+      }else renderer.render(scene,renderCamera);
       cssRenderer.render(scene, renderCamera);
       if (paintedCameraRef) {
         const view = morph && morph.getMorphT() === 0 && !morph.isAnimating && renderCamera === camera && latestState != null
