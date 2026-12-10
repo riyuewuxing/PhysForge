@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {halfLifeGridLayout,halfLifeGraphOffset,halfLifeRail,halfLifeViewBounds} from './portraitLayout.js';
+import {halfLifeGridLayout,halfLifeGraphOffset,halfLifeRail,halfLifeViewBounds,halfLifeCompactColumnFrame} from './portraitLayout.js';
 import {modernNuclearRecoilDecayPlugin as plugin} from './plugin.js';
 import {resolvePluginParams} from '@physforge/sim-sdk';
 import {nuclearRecoilPresets} from './presets.js';
@@ -11,6 +11,16 @@ describe('half-life portrait display only',()=>{
    expect((g.cols-1)*g.cell+g.x).toBeLessThan(halfLifeViewBounds(phone).maxX);
   }
   expect(halfLifeGridLayout(1600,desktop)).toEqual({cols:40,cell:.04,x:-1.8,y:.9});
+ });
+ it('reserves CSS header space only for narrow side-by-side hosts',()=>{
+  expect(halfLifeCompactColumnFrame(phone)).toBeUndefined();
+  expect(halfLifeCompactColumnFrame(desktop)).toBeUndefined();
+  const compact=halfLifeCompactColumnFrame({...phone,height:214})!;
+  expect(compact).toEqual({
+   height:134,centerY:135,
+   summary:{x:195,y:18},gridLegend:{x:97.5,y:45},graphLegend:{x:292.5,y:45}
+  });
+  expect(compact.centerY-compact.height/2-compact.graphLegend.y).toBeGreaterThan(20);
  });
  it('retains actual half-life slider inverse at both boundaries and stock value',()=>{
   const p=resolvePluginParams(plugin.paramSchema,nuclearRecoilPresets[2]!.params),s=plugin.engine.createInitialState(p);

@@ -9,7 +9,7 @@ import {
   type NuclearRecoilDecayState
 } from './engine.js';
 
-import {halfLifePortrait,halfLifeGraphOffset,halfLifeGridLayout,halfLifeViewBounds,HALF_LIFE_RAIL_Y,halfLifeRail} from './portraitLayout.js';
+import {halfLifePortrait,halfLifeGraphOffset,halfLifeGridLayout,halfLifeViewBounds,HALF_LIFE_RAIL_Y,halfLifeRail,halfLifeCompactColumnFrame} from './portraitLayout.js';
 
 const paramSchema: readonly ParamFieldSpec<NuclearRecoilDecayParams>[] = [
   {
@@ -97,16 +97,17 @@ function computeN03DefaultView(params: NuclearRecoilDecayParams, viewport: { wid
   // The viewport is the actual drawable canvas, not the outer window. Leave
   // a real perimeter for fixed-pixel labels instead of reserving a second inspector.
   const availW = 0.88 * w;
-  const availH = 0.82 * h;
+  const frame = params.mode === 'half-life-mc' ? halfLifeCompactColumnFrame(viewport) : undefined;
+  const availH = frame?.height ?? 0.82 * h;
   const bounds = params.mode === 'cloud-chamber-recoil'
     ? { minX: -2.02, maxX: 2.02, minY: -1.56, maxY: 1.66 }
     : params.mode === 'half-life-mc'
-      ? (halfLifePortrait(viewport)?halfLifeViewBounds(viewport):{ minX: -1.92, maxX: 2.24, minY: -1.40, maxY: 1.64 })
+      ? (halfLifePortrait(viewport)?halfLifeViewBounds(viewport):{ minX: -1.92, maxX: 2.24, minY: -1.40, maxY: frame ? 1.08 : 1.64 })
       : { minX: -1.92, maxX: 2.22, minY: -1.24, maxY: 1.22 };
   const ppm = Math.min(availW / (bounds.maxX - bounds.minX), availH / (bounds.maxY - bounds.minY));
   const scale = ppm / base;
   const cxScreen = 0.5 * w;
-  const cyScreen = 0.5 * h;
+  const cyScreen = frame?.centerY ?? 0.5 * h;
   const cxWorld = 0.5 * (bounds.minX + bounds.maxX);
   const cyWorld = 0.5 * (bounds.minY + bounds.maxY);
   return {
@@ -392,13 +393,30 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       for(const tick of plot.ticksX){const a=graph.toScreen(tick.x,-.9),b=graph.toScreen(tick.x,-.95),p=graph.toScreen(tick.x,-1.1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='center';ctx.fillText(tick.text,p.x,p.y);}
       for(const tick of plot.ticksY){const a=graph.toScreen(.1,tick.y),b=graph.toScreen(.15,tick.y),p=graph.toScreen(.06,tick.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='right';ctx.fillText(tick.text,p.x,p.y+4*mark);}
       const yl=graph.toScreen(.15,1.04),xl=graph.toScreen(2.1,-1.3);ctx.textAlign='center';ctx.fillText('N/N₀',yl.x,yl.y);ctx.textAlign='right';ctx.fillText('t / s',xl.x,xl.y);
-      const gridLegendAnchor=portrait?m.toScreen(0,1.77):m.toScreen(-1.05,1.16);
+      const compact = halfLifeCompactColumnFrame(viewport);
+      const gridLegendAnchor=compact?.gridLegend ?? (portrait?m.toScreen(0,1.77):m.toScreen(-1.05,1.16));
       // Keep the unscaled grid legend clear of the anchored ordinate label.
       const yAxisObstacle={x:yl.x,y:yl.y-tickPx*.35,width:ctx.measureText('N/N₀').width+8,height:tickPx+8};
+      const graphLegendText = '样本 / 理论（虚线）';
+      const graphLegendFont = `${smallPx}px ui-sans-serif, system-ui`;
+      let graphLegendAnchor = compact?.graphLegend ?? m.toScreen(1.15, 1.16);
+      if (portrait) {
+        // The chart heading occupies the gap below the last grid row. Keep it
+        // beside, not above, the ordinate; the generic collision resolver can
+        // otherwise move it up by a full line into the green grid.
+        const bottom = gy0 - (Math.ceil(n / cols) - 1 + .78) * cell;
+        const gridBottomY = m.toScreen(gx0, bottom).y;
+        ctx.font = graphLegendFont;
+        const halfWidth = (ctx.measureText(graphLegendText).width + 12) / 2;
+        graphLegendAnchor = {
+          x: Math.max(m.toScreen(.25, .62).x, yl.x + yAxisObstacle.width / 2 + halfWidth + 3),
+          y: (gridBottomY + graphTopLeft.y) / 2
+        };
+      }
       labels.push({id:'half-life-grid-legend',...gridLegendAnchor,text:'绿：未衰变 · 灰：已衰变',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
-      labels.push({id:'half-life-legend',...(portrait?m.toScreen(.25,.62):m.toScreen(1.15,1.16)),text:'样本 / 理论（虚线）',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
+      labels.push({id:'half-life-legend',...graphLegendAnchor,text:graphLegendText,font:graphLegendFont,color:muted,height:smallPx+6});
 
-      labels.push({ id: 'half-life-summary', ...(portrait?m.toScreen(0,2.07):m.toScreen(.12, 1.56)), text: `N(t) = ${state.remainingCount}/${n} · t/T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
+      labels.push({ id: 'half-life-summary', ...(compact?.summary ?? (portrait?m.toScreen(0,2.07):m.toScreen(.12, 1.56))), text: `N(t) = ${state.remainingCount}/${n} · t/T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
       resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, [...hostObstacles,yAxisObstacle]);
       ctx.restore();
       return;
