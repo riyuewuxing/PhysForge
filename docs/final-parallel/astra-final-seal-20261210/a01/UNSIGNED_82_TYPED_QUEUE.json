@@ -1,0 +1,1253 @@
+{
+  "frozenHistorical": {
+    "signed": 176,
+    "total": 258,
+    "unsigned": 82,
+    "notInAuthorizedCurrentScopeOrdinary": 24,
+    "additionalIsolatedAggregateOnly": 2,
+    "authorizedWholeOrPartiallyConditional": 56
+  },
+  "warning": "These 56 are lawful within their exact existing authorizations, not 56 fully interactive cases. Conditional/fixed-only stock is never given dynamic obligations beyond original boundary. No blanket formal approval.",
+  "entries": [
+    {
+      "id": "builder-composite-em-field/misconception-lorentz-work",
+      "owner": "P01",
+      "authorization": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+      "originalP03Status": "ALLOWED_PASSIVE__MOTION_BLOCKED",
+      "legacy220": false,
+      "previousReceipt": {
+        "web": "PASS_AUTHORED_FIXED_ENTRY_ONLY",
+        "file": "PASS_AUTHORED_FIXED_ENTRY_ONLY",
+        "webRun": "48331258904",
+        "fileRun": "48331258904",
+        "latestOwnerProbe": "INHERITED_STATIC_WITH_EXACT_BOUNDARY"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "builder-custom-ode-lab/harmonic-undamped",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Native browser/offline initial vector and local damping; independent played displacement, velocity and energy",
+        "runs": "48024212457,48025399435",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-c02-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Exact Web and disconnected file local drive amplitude to 0.6, actual rendered time and independent fine-step dynamics; initial state preserved and editor locked after t=0",
+        "runs": "48187346197",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-c02-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Native scalar 1.7→1.6 in the abstract authored central-force plot; actual rendered same-unit energy and angular-momentum invariants on both hosts",
+        "runs": "48188623514",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-c02-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Exact Web and disconnected file local drive amplitude to 0.6, actual rendered time and independent fine-step dynamics; initial state preserved and editor locked after t=0",
+        "runs": "48187346197",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-c02-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Native mass 1→1.5 kg on both hosts, invalid 4 rejected, actual t=.2 s angles match independent RK4; physical lengths and nonedited mass unchanged.",
+        "runs": "48174276759,48179313082",
+        "scientificReference": "docs/final-parallel/recovery-chat01/turn01-r02-strict-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Native local coupling and frequencies",
+        "runs": "48017138270",
+        "scientificReference": "docs/final-parallel/recovery-chat01/turn01-r02-strict-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Native classroom puck speed 0.9→1.3 m/s, invalid 2.1 rejected, measured radial/acceleration magnitudes match independent two-frame calculation on both hosts.",
+        "runs": "48181042267",
+        "scientificReference": "docs/final-parallel/recovery-chat01/turn01-r02-strict-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_STATIC_EVENT_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Native event geometry and beta; independent Lorentz coordinates and invariant interval; web+file",
+        "runs": "48024875442",
+        "scientificReference": "docs/final-parallel/recovery-chat01/turn01-r03-strict-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Local friction, physically observed transition and v=5 m/s; native standalone pan/pinch/wheel and camera reset preserve physics; R87 direct-scope evidence signed (not formal V4 admission)",
+        "runs": "48017662809,48023486878,48029053532,48029470897",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-r01-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Actual signed velocity/rotation/radius, scalar validity and live reversing contact lock; R87 direct-scope evidence signed (not formal V4 admission)",
+        "runs": "48022186689,48031804633,48034433502,48034794064",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-r01-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Actual track angle and signed rolling balance of four drawn bodies; dual-host actual inspector/clear labels, pan invariance and late-input lock passed at R76; R87 direct-scope evidence signed (not formal V4 admission)",
+        "runs": "48022186689,48031804633,48031804633,48034433502,48034794064",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-r01-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "em-3d-magnetic-fields/helmholtz-uniform-core-3d",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-3d-magnetic-fields/single-loop-biot-savart",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-3d-magnetic-fields/finite-solenoid-3d",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-3d-helical-pitch",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-negative-charge",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-negative-field",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-zero-field",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-parallel-only",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-3d-magnetic-fields/finite-wire-reverse",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_ONLY",
+        "file": "PASS_SELECTION_ONLY",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_EXACT_GRID_48530803979_PLUS_48533877487_NOT_GPU"
+      },
+      "actualSubgates": [
+        "ACDFG.web",
+        "ACDFG.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "join-remaining-camera-3D-visual-direct-and-final-host-gates"
+    },
+    {
+      "id": "em-electrostatic-field/equal-same-sign-charges",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "file": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_KEY_EDIT_AND_ORACLE_PASS_48535511703"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "F.native_numeric_original"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "em-electrostatic-field/uniform-three-point-trisection",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "file": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_KEY_EDIT_AND_ORACLE_PASS_48535511703"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "F.native_numeric_original",
+        "G.three_point_oracle"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "em-electrostatic-field/deflection-capacitor-tube",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "file": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "OLDER_KEY_EVIDENCE_RETAINED_SCOPED_DEPENDENCY_RECONCILE"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "em-electrostatic-field/uniform-reordered-potential",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "file": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_KEY_EDIT_AND_ORACLE_PASS_48535511703"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "F.native_numeric_original",
+        "G.three_point_oracle"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "em-electrostatic-field/uniform-equal-potential",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "file": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "BOTH_NATIVE_KEY_EDIT_AND_ORACLE_PASS_48535511703"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "F.native_numeric_original",
+        "G.three_point_oracle"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "em-electrostatic-field/deflection-plate-contact",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "file": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "OLDER_KEY_EVIDENCE_RETAINED_SCOPED_DEPENDENCY_RECONCILE"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "em-electrostatic-field/deflection-negative-charge",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "file": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "OLDER_KEY_EVIDENCE_RETAINED_SCOPED_DEPENDENCY_RECONCILE"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "em-electrostatic-field/deflection-neutral",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "file": "PASS_SELECTION_AND_NATIVE_OWNER",
+        "webRun": "48328436505",
+        "fileRun": "48328436505",
+        "latestOwnerProbe": "OLDER_KEY_EVIDENCE_RETAINED_SCOPED_DEPENDENCY_RECONCILE"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_BOUND_STEP_AND_MODEL_ORACLE",
+        "file": "PASS_BOUND_STEP_AND_MODEL_ORACLE",
+        "webRun": "48327112579",
+        "fileRun": "48327112579",
+        "latestOwnerProbe": "REUSE_ELIGIBLE_OWNER_RUNTIME_UNCHANGED"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.independent_web_and_file",
+        "D.real_held_readings",
+        "F.scalar_and_selector"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close."
+    },
+    {
+      "id": "exp-electrical-error-lab/half-bias-rg-bias",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_BOUND_STEP_AND_MODEL_ORACLE",
+        "file": "PASS_BOUND_STEP_AND_MODEL_ORACLE",
+        "webRun": "48327112579",
+        "fileRun": "48327112579",
+        "latestOwnerProbe": "REUSE_ELIGIBLE_OWNER_RUNTIME_UNCHANGED"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.independent_web_and_file",
+        "D.real_held_readings",
+        "F.scalar_and_selector"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close."
+    },
+    {
+      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_BOUND_STEP_AND_MODEL_ORACLE",
+        "file": "PASS_BOUND_STEP_AND_MODEL_ORACLE",
+        "webRun": "48327112579",
+        "fileRun": "48327112579",
+        "latestOwnerProbe": "REUSE_ELIGIBLE_OWNER_RUNTIME_UNCHANGED"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.independent_web_and_file",
+        "D.real_held_readings",
+        "F.scalar_and_selector"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close."
+    },
+    {
+      "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_BOUND_STEP_AND_MODEL_ORACLE",
+        "file": "PASS_BOUND_STEP_AND_MODEL_ORACLE",
+        "webRun": "48327112579",
+        "fileRun": "48327112579",
+        "latestOwnerProbe": "REUSE_ELIGIBLE_OWNER_RUNTIME_UNCHANGED"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.independent_web_and_file",
+        "D.real_held_readings",
+        "F.scalar_and_selector",
+        "F.precision_native_touch"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close."
+    },
+    {
+      "id": "mech-collision-recoil/oblique-equal-mass-elastic",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Real vector/rim initial values, momentum and contact event",
+        "runs": "48019719015",
+        "scientificReference": "docs/final-parallel/chat01/t02-m09-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "mech-collision-recoil/elastic-1d-heavy-hits-light",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Safe 1D sphere actual file restitution rail and exact authored R₁=.35 R₂=.25, observed event and independent contact/balance. Existing exact Web scope retained; no other mode.",
+        "runs": "48019719015;48201111110",
+        "scientificReference": "docs/final-parallel/chat01/t02-m09-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "mech-collision-recoil/boat-person-recoil",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Scoped safe human/boat actual native mass and early real steps; independent relative walk, weighted centre and horizontal momentum on both origins.",
+        "runs": "48198947365",
+        "scientificReference": "docs/final-parallel/chat01/t02-m09-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "mech-collision-recoil/oblique-miss",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Only classroom spheres with fixed authored geometry. Actual painted restitution rail changed 1→.5; true miss/tangent independent geometric/impulse/no energy-loss channels verified on both origins. No other mode.",
+        "runs": "48200439712",
+        "scientificReference": "docs/final-parallel/chat01/t02-m09-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "mech-collision-recoil/oblique-grazing",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Only classroom spheres with fixed authored geometry. Actual painted restitution rail changed 1→.5; true miss/tangent independent geometric/impulse/no energy-loss channels verified on both origins. No other mode.",
+        "runs": "48200439712",
+        "scientificReference": "docs/final-parallel/chat01/t02-m09-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "mech-collision-recoil/boat-zero-speed",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Scoped safe human/boat actual native mass and true device-browser single steps; stationary zero-speed stock and no invented duration on both origins.",
+        "runs": "48198947365",
+        "scientificReference": "docs/final-parallel/chat01/t02-m09-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "modern-nuclear-recoil-decay/half-life-mc-ensemble",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY",
+      "originalP03Status": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Synthetic sample control; 2 s count 604 vs mean 608 independently verified; web+file reset",
+        "runs": "48025399524",
+        "scientificReference": "docs/final-parallel/chat01/t02-n03-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE",
+        "file": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE",
+        "webRun": "48333039512",
+        "fileRun": "48333039512",
+        "latestOwnerProbe": "REUSE_ELIGIBLE_OWNER_RUNTIME_UNCHANGED"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE",
+        "file": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE",
+        "webRun": "48333039512",
+        "fileRun": "48333039512",
+        "latestOwnerProbe": "REUSE_ELIGIBLE_OWNER_RUNTIME_UNCHANGED"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE",
+        "file": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE",
+        "webRun": "48333039512",
+        "fileRun": "48333039512",
+        "latestOwnerProbe": "REUSE_ELIGIBLE_OWNER_RUNTIME_UNCHANGED"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE",
+        "file": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR_TRUSTED_NATIVE_SPACE",
+        "webRun": "48333039512",
+        "fileRun": "48333039512",
+        "latestOwnerProbe": "REUSE_ELIGIBLE_OWNER_RUNTIME_UNCHANGED"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Actual probe-energy input, local mode and positive emission spectrum",
+        "runs": "48024551338",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-n02-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "Actual web and independent checked file native/G/S before-state and educational oracles; hardware and full view matrix not claimed; second Bohr stock also passed exact 8 responsive/active native owner/cancel cases with unchanged physical state",
+        "runs": "48037274307,48038041342;48196805334",
+        "scientificReference": "docs/final-parallel/chat02/session02-turn01-n02-closure.json"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "stse-em-devices-suite/hall-electron-vs-hole",
+      "owner": "P01",
+      "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_AUTHORED_FIXED_ENTRY_ONLY",
+        "file": "PASS_AUTHORED_FIXED_ENTRY_ONLY",
+        "webRun": "48331258904",
+        "fileRun": "48331258904",
+        "latestOwnerProbe": "OFFLINE_NATIVE_T0_EDIT_PASS_48536136440_WEB_DIRECTIONAL_INHERITED"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "stse-em-devices-suite/flowmeter-open-circuit",
+      "owner": "P01",
+      "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+      "originalP03Status": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "PASS_AUTHORED_FIXED_ENTRY_ONLY",
+        "file": "PASS_AUTHORED_FIXED_ENTRY_ONLY",
+        "webRun": "48331258904",
+        "fileRun": "48331258904",
+        "latestOwnerProbe": "OFFLINE_NATIVE_T0_EDIT_PASS_48536602080_WEB_DIRECTIONAL_INHERITED"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "owner": "P01",
+      "authorization": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+      "originalP03Status": "ALLOWED_PASSIVE__MOTION_BLOCKED",
+      "legacy220": false,
+      "previousReceipt": {
+        "web": "PASS_AUTHORED_FIXED_ENTRY_ONLY",
+        "file": "PASS_STATIC_PRESENTATION_LAYER",
+        "webRun": "48332297667",
+        "fileRun": "48331258904",
+        "latestOwnerProbe": "INHERITED_STATIC_WITH_EXACT_BOUNDARY"
+      },
+      "actualSubgates": [
+        "A.fixed.web",
+        "A.fixed.file"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "resolve-only-originally-authorized-nonentry-requirements-or-specific-legal-blocker"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "R111 exact web/file native MD speed rail, real local particle/tracer controls as applicable; independent initial energy/speed and stock reset parity.",
+        "runs": "48042204011",
+        "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.numeric_current_equivalent",
+        "D.scoped_original"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "physical rail, thermal efficiency and energy balance; native web/file; actual dependent cold/hot parameter boundary, out-of-domain ratio rejected, checked first-law closure and native reset on both hosts.",
+        "runs": "48019482518,48020091359,48146617542,48147169312",
+        "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.numeric_current_equivalent",
+        "D.scoped_original"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "R111 exact web/file object-local rectangular cycle scalars, independent PV work, Q and ΔU; stock reset parity.",
+        "runs": "48042204011",
+        "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.numeric_current_equivalent",
+        "D.scoped_original"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-400-pollen",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "R111 exact web/file native MD speed rail, real local particle/tracer controls as applicable; independent initial energy/speed and stock reset parity.",
+        "runs": "48042204011",
+        "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.numeric_current_equivalent",
+        "D.scoped_original"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-fast-sample",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "R111 exact web/file native MD speed rail, real local particle/tracer controls as applicable; independent initial energy/speed and stock reset parity.",
+        "runs": "48042204011",
+        "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.numeric_current_equivalent",
+        "D.scoped_original"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "True both-host native hot-source G mapping recovered valid 500/450 K cycle; actual preset reset restored invalid-domain state; independent segment Q/W/dU",
+        "runs": "48037274320",
+        "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.numeric_current_equivalent",
+        "D.scoped_original"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "originalP03Status": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "legacy220": true,
+      "previousReceipt": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "priorScope": "R111 exact web/file object-local rectangular cycle scalars, independent PV work, Q and ΔU; stock reset parity.",
+        "runs": "48042204011",
+        "scientificReference": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
+      },
+      "actualSubgates": [
+        "A.web",
+        "A.file",
+        "C.numeric_current_equivalent",
+        "D.scoped_original"
+      ],
+      "newFormalApproval": false,
+      "wholeRow": "NEEDS_WORK",
+      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+    }
+  ],
+  "blockedOrdinaryIDs": [
+    "builder-composite-em-field/circle-magnetic-focusing",
+    "builder-composite-em-field/halfspace-rotating-circles",
+    "builder-composite-em-field/circle-scaling-circles",
+    "builder-composite-em-field/crossed-eb-cycloid",
+    "comp-relativity-quantum-tunneling/tdse-sub-barrier-tunneling",
+    "comp-relativity-quantum-tunneling/tdse-double-barrier-resonance",
+    "mech-collision-recoil/bullet-hits-block",
+    "mech-collision-recoil/bullet-exit",
+    "mech-collision-recoil/block-force-pair",
+    "modern-nuclear-recoil-decay/cloud-chamber-alpha-external",
+    "modern-nuclear-recoil-decay/cloud-chamber-beta-internal",
+    "modern-nuclear-recoil-decay/chain-fission-control-rod",
+    "modern-photoelectric-compton/compton-molybdenum-90deg",
+    "modern-photoelectric-compton/photoelectric-high-energy-stopped",
+    "modern-photoelectric-compton/compton-forward-zero",
+    "modern-photoelectric-compton/compton-backscatter",
+    "modern-photoelectric-compton/compton-short-xray",
+    "modern-rutherford-bohr/rutherford-gold-foil-scatter",
+    "stse-em-devices-suite/cyclotron-classic-vs-rel",
+    "stse-em-devices-suite/mhd-peak-power",
+    "stse-em-devices-suite/velocity-selector-spectrometer",
+    "stse-em-devices-suite/cyclotron-gap-classroom",
+    "stse-tokamak-magnetic-mirror/mirror-loss-cone-escape",
+    "stse-tokamak-magnetic-mirror/tokamak-helical-confinement"
+  ],
+  "isolated": {
+    "rows": 2,
+    "storeOnlyAggregate": true
+  }
+}

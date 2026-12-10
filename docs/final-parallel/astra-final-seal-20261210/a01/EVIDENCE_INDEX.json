@@ -616,5 +616,22 @@
     "selectedEachBase": 37,
     "materialNegativeControl": "B2 upper voltage/readout changed; native rebinding required; bytes not equal",
     "notWholeProject": true
-  }
+  },
+  "scienceReceipts": [
+    {
+      "name": "T02 independent math",
+      "file": "THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json",
+      "script": "recheck_thermo_origins.py",
+      "run": 48496552201,
+      "hash": "sha256:63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b"
+    },
+    {
+      "name": "E01 independent point-potential & trusted edit",
+      "file": "E01_FOUR_ORIGINAL_AUDIT.json",
+      "script": "recheck_three_potentials.py",
+      "runAggregate": "failure",
+      "run": 48535511703,
+      "hash": "sha256:12732683359d526c02bf963ce5c140b9e831d60b58f114925f3c70c7f0dc47b4"
+    }
+  ]
 }

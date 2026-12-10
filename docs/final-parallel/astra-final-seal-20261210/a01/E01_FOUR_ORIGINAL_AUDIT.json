@@ -1,0 +1,259 @@
+{
+  "type": "Reread trusted parameter-grid and gradient observations; overall public run failed unrelated Airy-ring login-free UI selectors, never whole-run success",
+  "run": 48535511703,
+  "id": 16399719428,
+  "zipDigest": "sha256:12732683359d526c02bf963ce5c140b9e831d60b58f114925f3c70c7f0dc47b4",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48535511703/artifacts/16399719428",
+  "current": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+  "currentPresetBlob": "1f142e2e78a46e6769d6f19e447fe8cd5901b0d7",
+  "currentEngineBlob": "d2d4a74c2aae2d62db132d4ce000d5378991703a",
+  "pointCoordinates": [
+    [
+      -1.4,
+      -0.9
+    ],
+    [
+      0.2,
+      1.1
+    ],
+    [
+      1.5,
+      -0.7
+    ]
+  ],
+  "scientificDomain": "Three noncollinear equipotential-point cases only; one separate reversible input",
+  "base": "bee46591b507d606c7f0d30b96daec1607df88f3",
+  "overlay": "ea2d1ca3bea12e3f0a7fe62ebf6e5dd270d15d00",
+  "source": "415e0756105cf12c38dfca5a38aa43c9d69f741d",
+  "reportSha256": "664175e532a29318cc0175a3537940968ac81ebbe7e4bad457228905c15459c8",
+  "runAggregate": "failure",
+  "nonE01ErrorCount": 3,
+  "rows": [
+    {
+      "host": "web",
+      "key": "equal-same-sign-charges",
+      "control": "v0y",
+      "values": [
+        -0.3,
+        -0.2,
+        -0.3
+      ],
+      "nativeTrustedEvents": 4,
+      "image": {
+        "file": "web-equal-same-sign-charges-v0y-original.png",
+        "bytes": 524193,
+        "sha256": "f69d6e92fa084e6bd8e799da99d28dbd4a5923f8ecde8e29835bc25883363820"
+      },
+      "scope": "Reversible initial velocity control only; no point-charge field or conservation proof in this row."
+    },
+    {
+      "host": "web",
+      "key": "uniform-three-point-trisection",
+      "control": "testChargeRatio",
+      "values": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "nativeTrustedEvents": 4,
+      "image": {
+        "file": "web-uniform-three-point-trisection-testChargeRatio-original.png",
+        "bytes": 492427,
+        "sha256": "d2ce1031a6470147aa3b9043d9e8a013327db78f9b0f1528bb5c114fad59a1d8"
+      },
+      "independent": {
+        "pointVoltages": [
+          0,
+          4,
+          12
+        ],
+        "renderedField": [
+          -4.233576642335767,
+          1.3868613138686132
+        ],
+        "deltaPhiPlusFieldDotDisplacement": [
+          -4.440892098500626e-16,
+          -1.5543122344752192e-15
+        ],
+        "probeChargeIndependent": true
+      }
+    },
+    {
+      "host": "web",
+      "key": "uniform-reordered-potential",
+      "control": "testChargeRatio",
+      "values": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "nativeTrustedEvents": 4,
+      "image": {
+        "file": "web-uniform-reordered-potential-testChargeRatio-original.png",
+        "bytes": 499446,
+        "sha256": "402a721b68e00ce41cbb7b512061436d47d073f7a1751e16688eb8a13eb795eb"
+      },
+      "independent": {
+        "pointVoltages": [
+          4,
+          12,
+          0
+        ],
+        "renderedField": [
+          1.7518248175182485,
+          -5.401459854014599
+        ],
+        "deltaPhiPlusFieldDotDisplacement": [
+          0,
+          4.440892098500626e-16
+        ],
+        "probeChargeIndependent": true
+      }
+    },
+    {
+      "host": "web",
+      "key": "uniform-equal-potential",
+      "control": "testChargeRatio",
+      "values": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "nativeTrustedEvents": 4,
+      "image": {
+        "file": "web-uniform-equal-potential-testChargeRatio-original.png",
+        "bytes": 447825,
+        "sha256": "de649c29cf04f414a31c86ab76b054046783d2759f3a895cdfa2d38551dc73ab"
+      },
+      "independent": {
+        "pointVoltages": [
+          4,
+          4,
+          4
+        ],
+        "renderedField": [
+          0,
+          0
+        ],
+        "deltaPhiPlusFieldDotDisplacement": [
+          0,
+          0
+        ],
+        "probeChargeIndependent": true
+      }
+    },
+    {
+      "host": "file",
+      "key": "equal-same-sign-charges",
+      "control": "v0y",
+      "values": [
+        -0.3,
+        -0.2,
+        -0.3
+      ],
+      "nativeTrustedEvents": 4,
+      "image": {
+        "file": "file-equal-same-sign-charges-v0y-original.png",
+        "bytes": 181290,
+        "sha256": "1da14534e0ae0d808f1baeb87da457a11bdf2544f3375507b9148693b383c60b"
+      },
+      "scope": "Reversible initial velocity control only; no point-charge field or conservation proof in this row."
+    },
+    {
+      "host": "file",
+      "key": "uniform-three-point-trisection",
+      "control": "testChargeRatio",
+      "values": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "nativeTrustedEvents": 4,
+      "image": {
+        "file": "file-uniform-three-point-trisection-testChargeRatio-original.png",
+        "bytes": 140881,
+        "sha256": "2d7d81120b73a11a8242a599f79be0519fd2b331e982557d96094a34f4ef5d33"
+      },
+      "independent": {
+        "pointVoltages": [
+          0,
+          4,
+          12
+        ],
+        "renderedField": [
+          -4.233576642335767,
+          1.3868613138686132
+        ],
+        "deltaPhiPlusFieldDotDisplacement": [
+          -4.440892098500626e-16,
+          -1.5543122344752192e-15
+        ],
+        "probeChargeIndependent": true
+      }
+    },
+    {
+      "host": "file",
+      "key": "uniform-reordered-potential",
+      "control": "testChargeRatio",
+      "values": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "nativeTrustedEvents": 4,
+      "image": {
+        "file": "file-uniform-reordered-potential-testChargeRatio-original.png",
+        "bytes": 155686,
+        "sha256": "194cfe185af35cddef0ca4b1e16440c241dd26bfdecdd80fa0fec763acf874d1"
+      },
+      "independent": {
+        "pointVoltages": [
+          4,
+          12,
+          0
+        ],
+        "renderedField": [
+          1.7518248175182485,
+          -5.401459854014599
+        ],
+        "deltaPhiPlusFieldDotDisplacement": [
+          0,
+          4.440892098500626e-16
+        ],
+        "probeChargeIndependent": true
+      }
+    },
+    {
+      "host": "file",
+      "key": "uniform-equal-potential",
+      "control": "testChargeRatio",
+      "values": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "nativeTrustedEvents": 4,
+      "image": {
+        "file": "file-uniform-equal-potential-testChargeRatio-original.png",
+        "bytes": 108573,
+        "sha256": "41fd7d7f8b9e03f14b39b246b7c00ab13a29b91def65d85ced4543a4381ba421"
+      },
+      "independent": {
+        "pointVoltages": [
+          4,
+          4,
+          4
+        ],
+        "renderedField": [
+          0,
+          0
+        ],
+        "deltaPhiPlusFieldDotDisplacement": [
+          0,
+          0
+        ],
+        "probeChargeIndependent": true
+      }
+    }
+  ]
+}
