@@ -1,11 +1,11 @@
-name: V4 P03 package limits after lazy owner viewport
+name: V4 P03 package limits with linked lazy owner viewport
 on:
   push:
     branches: ['cloud/v4-sol-closure-p03-20261210']
     paths: ['.github/workflows/v4-sol-closure-p03-size.yml']
 permissions: {contents: read}
 env:
-  PF_UI_PRODUCT: 'ea2d1ca3bea12e3f0a7fe62ebf6e5dd270d15d00'
+  PF_UI_PRODUCT: '237988bd4ba8d7ab719ae35fbef04a1ce7bfb4f5'
 jobs:
   engineering:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
