@@ -1,5 +1,9 @@
 # E10 | native draw profiling & accepted scoped change
 
+### Current f244, separate instrumented capture on retained quality
+
+[1280×720](https://github.com/riyuewuxing/PhysForge/actions/runs/48610683734/artifacts/16436620483) and [1920×1080](https://github.com/riyuewuxing/PhysForge/actions/runs/48610683734/artifacts/16436930356): 33 lines, 10 coils, actual drawing surface 1213×641/1821×962. Paused 60 callbacks / zero changing simulation frames; playing 150 callbacks, 149 newly submitted simulation states. Instrumented rates 11.36 / 8.69 Hz; p50/p95 83.4/100.1 ms and 116.7/133.4 ms. Independent compositor has 23 substantial successive scene-crop changes in each sample; do not extrapolate its sampling rate to the true hardware. GPU timer extension unavailable. Software renderer only; see source report/hash, raw profile/crop, draw/CPU/GC and phase-faithful counters in CURRENT_F244_RECEIPTS. Previously accepted uninstrumented controlled speed-up is not interchangeable with an instrumented final absolute number. No display-performance or 60 Hz sign-off.
+
 Production under test: 8361aed95767a994fab2b07c71b775249c97bbe8; candidate: 0899818fff8b32821c8826a2677c5094244826db. Only app web E10 damage/bounds and one new unit file differ in product trees between them. This is not a 60-Hz acceptance or a whole-model certification.
 
 ## Evidence and causal experiment

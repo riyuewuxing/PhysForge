@@ -1,5 +1,13 @@
 # A01 verified resumption checkpoint (not a final seal)
 
+## 18:14 UTC · f244 同源终局复验与两个确切产品缺陷（非封板）
+
+- [当前产品 f2448853](https://github.com/riyuewuxing/PhysForge/commit/f244885358ee08ba98dd5b9b3350cf74ee808bb6)，联合[14/14工序](https://github.com/riyuewuxing/PhysForge/actions/runs/48608962188)，授权选择 **208份非空测试、1215/1215**；两个基址648+648文件、入口gzip 349584/349614 B；B4两件2499920/2499921 B。许可范围内通过与原全仓S02三条TS2322、原43项 Vault 退出1分列，不能称全仓通过。
+- [最终宿主依赖复查](https://github.com/riyuewuxing/PhysForge/actions/runs/48610683734)：178种课堂键×两基址，对旧475及新f244分别冷开/选预设，共712次键、宿主、版本组合；逐键实际请求内容只因产物指纹变名，其实际请求集等价。不证明未触发的懒加载、操控/物理/视觉。本地GPU、实物、真实线上密钥均未使用。
+- [E01九键双端+两项振子](https://github.com/riyuewuxing/PhysForge/actions/runs/48610099129)：E01 Web 415、断网文件 380，包含三点等势边界、电荷符号、首次触板独立事件；B5简谐及C02双模两个独立解析控制共466个真实物理态。[X02](https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392)两种接线各双端实际指触0.50→0.70，两台宿主各一项隐层真触无修改；先在独立在线浏览器取200，再在未安装路由拦截前得到真正的 ERR_INTERNET_DISCONNECTED。
+- [E0118个可视组合](https://github.com/riyuewuxing/PhysForge/actions/runs/48612054937)324张未修原图，原件SHA与对应报告18/18抽取核对；与原4K黑板单列。亲自查看缩略联系页和多张全幅原图发现：1024×571公开课数值栏把K/W末行切半，工作台三点场的q/m控制挡住v₀标注。另[当前九键出图实测](https://github.com/riyuewuxing/PhysForge/actions/runs/48613148583)，16/18键×基址已各生成并校验6种文件；2/18是同一个首次触板课件在两基址已诚实停时之后产生空WebM，其他5种文件真实生成。不把失败记成静态豁免。均在跟踪修复。
+- 所有结果按档案、产品与报告SHA列在 [CURRENT_F244_RECEIPTS.json](./CURRENT_F244_RECEIPTS.json)。正式176/258、四旗舰0/4不变，225项整键尚未宣布A–G全过。产品迭代中，不合并/部署/签收。
+
 **PARTIAL_OR_BLOCKED — working state, not a claim of zero cloud work.** Frozen formal historical 176/258, 82 not signed (80+2 isolated); four image approvals 0/4. No main, release, launch, tag, merge, expansion of permission or use of a real credential/device.
 
 

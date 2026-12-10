@@ -56,3 +56,11 @@ Recomputed the four explicitly approved 405/650-nm classroom cases from [origina
 - [10个原未签课堂键](https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203)（滚动C01三个，耦合力学C02三个，B5数学四个），11/11标准公开作业成功；11个原始包共224张PNG（非唯一画面数），各独立下载验证CRC+SHA；C01真实滚滑转换/回滚/倾斜竞速、C02原位及转动读数、B5四模板各自数值/事件参考，四屏双端原位视图C02 24项、B5 32项。遗留“复用前项”不虚算为本次重做。
 - 同475：两基址PWA/Vault各9、双窗各8、真实PNG/WebM/SVG/TikZ等 [5包均成功](https://github.com/riyuewuxing/PhysForge/actions/runs/48604550264)。X02当前四个专属HTML和8个双端科学检查、6个精密触控、8个标量及E/r；真正失联的原位触控原件尚单列：[48606832224](https://github.com/riyuewuxing/PhysForge/actions/runs/48606832224)。已在原账按预设插入有来源/范围/指纹的增量子门禁；详见 CURRENT475_VERIFIED_RECEIPTS.json。
 - 正式176/258、四旗舰0/4、31个旧范围受限和2个单列隔离计数未动。225个允许或仅允许静态子域的整行仍待逐项综合，不把子门禁或只核哈希说成签收。最新联合套件 [48608962188](https://github.com/riyuewuxing/PhysForge/actions/runs/48608962188) 同一临时注册隔离与两基址，当前需实际取证；官方全库混合S02/43条、真GPU/iPad/投影/在线BYOK仍不得报绿。
+
+## 18:14 UTC · f244 同源终局复验与两个确切产品缺陷（非封板）
+
+- [当前产品 f2448853](https://github.com/riyuewuxing/PhysForge/commit/f244885358ee08ba98dd5b9b3350cf74ee808bb6)，联合[14/14工序](https://github.com/riyuewuxing/PhysForge/actions/runs/48608962188)，授权选择 **208份非空测试、1215/1215**；两个基址648+648文件、入口gzip 349584/349614 B；B4两件2499920/2499921 B。许可范围内通过与原全仓S02三条TS2322、原43项 Vault 退出1分列，不能称全仓通过。
+- [最终宿主依赖复查](https://github.com/riyuewuxing/PhysForge/actions/runs/48610683734)：178种课堂键×两基址，对旧475及新f244分别冷开/选预设，共712次键、宿主、版本组合；逐键实际请求内容只因产物指纹变名，其实际请求集等价。不证明未触发的懒加载、操控/物理/视觉。本地GPU、实物、真实线上密钥均未使用。
+- [E01九键双端+两项振子](https://github.com/riyuewuxing/PhysForge/actions/runs/48610099129)：E01 Web 415、断网文件 380，包含三点等势边界、电荷符号、首次触板独立事件；B5简谐及C02双模两个独立解析控制共466个真实物理态。[X02](https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392)两种接线各双端实际指触0.50→0.70，两台宿主各一项隐层真触无修改；先在独立在线浏览器取200，再在未安装路由拦截前得到真正的 ERR_INTERNET_DISCONNECTED。
+- [E0118个可视组合](https://github.com/riyuewuxing/PhysForge/actions/runs/48612054937)324张未修原图，原件SHA与对应报告18/18抽取核对；与原4K黑板单列。亲自查看缩略联系页和多张全幅原图发现：1024×571公开课数值栏把K/W末行切半，工作台三点场的q/m控制挡住v₀标注。另[当前九键出图实测](https://github.com/riyuewuxing/PhysForge/actions/runs/48613148583)，16/18键×基址已各生成并校验6种文件；2/18是同一个首次触板课件在两基址已诚实停时之后产生空WebM，其他5种文件真实生成。不把失败记成静态豁免。均在跟踪修复。
+- 所有结果按档案、产品与报告SHA列在 [CURRENT_F244_RECEIPTS.json](./CURRENT_F244_RECEIPTS.json)。正式176/258、四旗舰0/4不变，225项整键尚未宣布A–G全过。产品迭代中，不合并/部署/签收。

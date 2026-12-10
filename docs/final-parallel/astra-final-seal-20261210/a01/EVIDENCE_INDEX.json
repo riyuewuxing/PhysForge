@@ -1,6 +1,6 @@
 {
   "phase": "ONGOING_NEW_CANDIDATE_UNDER_FULL_IRREPLACEABLE_GATE",
-  "candidate": "0899818fff8b32821c8826a2677c5094244826db",
+  "candidate": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
   "frozenHistorical": "8361aed95767a994fab2b07c71b775249c97bbe8",
   "records": [
     {
@@ -873,7 +873,7 @@
     "report": "e90e545eb2372fbb86e14eba63e723d5ddae06fb006105466e190fa70a559ee9"
   },
   "latestCandidate": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
-  "currentProductReadiness": "BUILD_AND_SCOPED_STATIC_PROVEN__NATIVE_B2_NEW_CAPTION_PENDING",
+  "currentProductReadiness": "PARTIAL_OR_BLOCKED: real compact E01 readout and stationary E01 WebM failures remain. 176/258 original and 0/4 image signoffs unaffected.",
   "releaseRuntimeComparison": {
     "file": "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json",
     "reproduce": "compare_actual_bundles.py",
@@ -912,5 +912,96 @@
     }
   ],
   "recentNativeReceipts": "CURRENT475_VERIFIED_RECEIPTS.json",
-  "lastVisualProductExperiment": "E10_POSE_EXPERIMENT.json"
+  "lastVisualProductExperiment": "E10_POSE_EXPERIMENT.json",
+  "activeEvidenceSnapshot": "CURRENT_F244_RECEIPTS.json",
+  "nativeRunIndex": {
+    "48608962188": {
+      "name": "Current gated engineering + platform + B2 E10 and four flagship",
+      "source": "bb3ac1fbf2031a45eb24d047a517e73f0b93a253",
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48608962188",
+      "artifacts": [
+        16436275222,
+        16435827851,
+        16435668102,
+        16435528191,
+        16435273584,
+        16435273518,
+        16435108718,
+        16434973649,
+        16434804216,
+        16434658850,
+        16434483005,
+        16434108442,
+        16434074316,
+        16434049196,
+        16434009492
+      ]
+    },
+    "48610099129": {
+      "name": "Current nine E01 dual physics + controls + two oscillator temporal controls",
+      "source": "420aec04a037fd9501c5ef10670fceddba11c619",
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48610099129",
+      "artifacts": [
+        16436580476,
+        16436475711,
+        16436375910,
+        16435439220,
+        16435439161,
+        16434964911,
+        16434503451,
+        16434358447
+      ]
+    },
+    "48610683734": {
+      "name": "Current actual browser-request dependency comparison and instrumented E10",
+      "source": "5fd8f7a403503243e1aac4811a42c7954ae72b1f",
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48610683734",
+      "artifacts": [
+        16436930356,
+        16436930288,
+        16436620483,
+        16436466186,
+        16436171544,
+        16436056908,
+        16435724605,
+        16434987832,
+        16434952890,
+        16434144218
+      ]
+    },
+    "48612054937": {
+      "name": "Current 18 authentic classroom E01 visible matrices, directly examined with an actual remaining defect",
+      "source": "229b55c123aec177e6620bc9f394c5a587227cbb",
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48612054937",
+      "artifacts": [
+        16437575149,
+        16437475807,
+        16437440320,
+        16437166291,
+        16437151705,
+        16437037240,
+        16436936979,
+        16436877606,
+        16436817493,
+        16436352306,
+        16436217236,
+        16436078266,
+        16435589831,
+        16435344269,
+        16434669067,
+        16434404672,
+        16434299776,
+        16434234881
+      ]
+    },
+    "48611678392": {
+      "name": "Correct offline native negative control and four X02 products",
+      "source": "d3d7fc53ba84a0740d02b1487a526f4c31d92430",
+      "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392",
+      "artifacts": [
+        16436846955,
+        16436561806
+      ]
+    }
+  }
 }
