@@ -1,0 +1,128 @@
+[
+  {
+    "model": "builder-custom-ode-lab",
+    "key": "harmonic-undamped",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "odeRendered"
+  },
+  {
+    "model": "builder-custom-ode-lab",
+    "key": "nonlinear-duffing-expr",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "odeRendered"
+  },
+  {
+    "model": "builder-custom-ode-lab",
+    "key": "kepler-elliptical-orbit",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "odeRendered"
+  },
+  {
+    "model": "builder-custom-ode-lab",
+    "key": "lagrangian-driven-pendulum",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "odeRendered"
+  },
+  {
+    "model": "comp-chaos-normal-coriolis",
+    "key": "chaos-double-pendulum",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "advancedMechanicsRendered"
+  },
+  {
+    "model": "comp-chaos-normal-coriolis",
+    "key": "coupled-normal-modes-beat",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "advancedMechanicsRendered"
+  },
+  {
+    "model": "comp-chaos-normal-coriolis",
+    "key": "coriolis-rotating-disk",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "advancedMechanicsRendered"
+  },
+  {
+    "model": "comp-rigid-rolling-slip",
+    "key": "solid-sphere-slip-to-roll",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "rigidRollingRendered"
+  },
+  {
+    "model": "comp-rigid-rolling-slip",
+    "key": "bowling-backspin-return",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "rigidRollingRendered"
+  },
+  {
+    "model": "comp-rigid-rolling-slip",
+    "key": "four-rigid-bodies-incline-race",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": "rigidRollingRendered"
+  },
+  {
+    "model": "exp-electrical-error-lab",
+    "key": "emf-voltmeter-across-source",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "measurement": "electricalErrorRendered"
+  },
+  {
+    "model": "exp-electrical-error-lab",
+    "key": "half-bias-rg-bias",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "measurement": "electricalErrorRendered"
+  },
+  {
+    "model": "exp-electrical-error-lab",
+    "key": "bulb-divider-vs-limit",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "measurement": "electricalErrorRendered"
+  },
+  {
+    "model": "exp-electrical-error-lab",
+    "key": "caliper-micrometer-drill",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "measurement": "electricalErrorRendered"
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "kinetic-md-300-maxwell",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": null
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "carnot-ideal-cycle",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": null
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "rect-pv-thermo-cycle",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": null
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "md-400-pollen",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": null
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "md-fast-sample",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": null
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "carnot-crossed-reservoirs",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": null
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "rect-pv-wide",
+    "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+    "measurement": null
+  }
+]
