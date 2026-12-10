@@ -1,0 +1,107 @@
+name: 'A01 E10 nine safe stock physics on native web and cold file'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-e10-nine-native.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 0899818fff8b32821c8826a2677c5094244826db
+jobs:
+  native:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    strategy:
+      fail-fast: false
+      matrix: {host: [web, file]}
+    env:
+      PF_HOST: ${{ matrix.host }}
+      PF_ENTRY: /PhysForge/assets/index-BwTnM6Xw.js
+      PF_OFF: b167fe4e8304983533effa614da36974b795e4be
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 28
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$PF_OFF"
+          for p in apps/singlefile-exporter packages simulations content pnpm-lock.yaml package.json;do
+            test "$(git rev-parse "$PF_OFF:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"
+          done
+          mkdir -p evidence offline display/PhysForge
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        if: matrix.host == 'web'
+        with:
+          name: a01-e10-bounds-candidate
+          repository: riyuewuxing/PhysForge
+          run-id: 48589360872
+          github-token: ${{ github.token }}
+          path: display/PhysForge
+      - name: Hash all original candidate Pages distribution bytes
+        if: matrix.host == 'web'
+        run: |
+          set -euo pipefail
+          (cd display/PhysForge; find . -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/pages.SHA256SUMS
+          test "$(wc -l < evidence/pages.SHA256SUMS)" = 648
+          echo 'fcff5e172d5fe7fe66792765540d149f387de317b214479db1254ba8f1262189  evidence/pages.SHA256SUMS' | sha256sum -c -
+      - name: Extract exactly one prebuilt original HTML by exact member and SHA, not the other archive members
+        if: matrix.host == 'file'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/16401832634/zip >"$RUNNER_TEMP/e10-archive.zip"
+          echo "120d7079c16a9938e006e6e311436fe2eaa1642318a71a9d28c45c0283216606  $RUNNER_TEMP/e10-archive.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import os, zipfile, pathlib, hashlib
+          name='em-3d-magnetic-fields--finite-solenoid-3d.html'
+          with zipfile.ZipFile(os.environ['RUNNER_TEMP']+'/e10-archive.zip') as z: b=z.read('p03-standalone-3/'+name)
+          assert len(b)==2195219 and hashlib.sha256(b).hexdigest()=='2244a9109004465f14235a53624c9048284ff0df6bc7c78a7dc93ce27f3afb38'
+          pathlib.Path('offline',name).write_bytes(b)
+          PY
+      - name: Native authored controls, 12 fixed steps, actual play/pause, independent oracles and scalar input
+        run: |
+          set -euo pipefail
+          if [ "$PF_HOST" = web ];then
+            python3 -m http.server 4173 --bind 127.0.0.1 --directory display >evidence/local-http.log 2>&1 &
+            srv=$!; trap 'kill "$srv" 2>/dev/null || true' EXIT
+            for i in {1..25};do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null;then break;fi;sleep .2; done
+          fi
+          node "$A01/e10_nine_native.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-e10-nine-native-${{ matrix.host }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
