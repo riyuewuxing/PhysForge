@@ -1,0 +1,139 @@
+name: 'P03 scoped L3 complement: native two-window classroom and remaining safe platform contracts'
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p03-20261209']
+    paths: ['.github/workflows/v4-final-astra-p03-l3-complement.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: '2839844348a6b5e745e83c137b0e33b10409314d'
+jobs:
+  aligned:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        origin: [root,pages,units]
+    env:
+      WHICH: ${{ matrix.origin }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PF_UI_PRODUCT }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p03-20261209
+          test "$(git rev-parse HEAD)" = "$PF_UI_PRODUCT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Pin and verify approved source dependency closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          for p in scripts/audit-v4-p03-benign-presenter.mjs scripts/audit-v4-p03-l3-platform-complement.mjs; do
+            git show "$GITHUB_SHA:$p" > "$p"
+          done
+          node --check scripts/audit-v4-p03-benign-presenter.mjs
+          node --check scripts/audit-v4-p03-l3-platform-complement.mjs
+      - name: Run the independent allowed application and package complement
+        if: matrix.origin == 'units'
+        run: node scripts/audit-v4-p03-l3-platform-complement.mjs
+      - uses: actions/download-artifact@v4
+        if: matrix.origin == 'pages'
+        with:
+          name: p03-terminal-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48333077791
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        if: matrix.origin != 'units'
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify both historical manifest identities while testing actually new contracts
+        if: matrix.origin != 'units'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/p03-l3-build
+          if [ "$WHICH" = root ]; then
+            export PF_E2E_BASE_PATH=/ VITE_BASE_PATH=/
+            git cat-file -e "$PF_UI_PRODUCT^{commit}"
+            pnpm --filter @physforge/web build > artifacts/p03-l3-build/root.log 2>&1
+            expected=8a4ea1a7c8b8e428e039b15e237b77dcb619ff689e56aa5a26864f190c803a90
+          else
+            export PF_E2E_BASE_PATH=/PhysForge/ VITE_BASE_PATH=/PhysForge/
+            expected=2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b
+          fi
+          (cd apps/web/dist;find . -type f -print0 | sort -z | xargs -0 sha256sum)>artifacts/p03-l3-build/dist.SHA256SUMS
+          echo "$expected  artifacts/p03-l3-build/dist.SHA256SUMS" | sha256sum -c
+          test "$(wc -l < artifacts/p03-l3-build/dist.SHA256SUMS)" = 648
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          export PF_SHELL_EXPECTED_ENTRY="$(node -p 'require("fs").readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)[1]')"
+          timeout 150 node scripts/audit-v4-p03-benign-presenter.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-l3-complement-${{ matrix.origin }}
+          path: |
+            artifacts/p03-l3-build
+            artifacts/p03-l3-platform-complement
+            artifacts/p03-benign-presenter-*
+            artifacts/premerge
+          if-no-files-found: error
+          retention-days: 14
