@@ -1,19 +1,18 @@
-name: P02 five strict classroom fixtures (public sparse)
+name: P02 exact RC classroom time and static transport (public sparse)
 on:
   push:
     branches: ['cloud/v4-final-astra-p02-20261209']
     paths:
       - '.github/workflows/v4-final-astra-p02-native.yml'
-      - 'simulations/thermo-cycles-kinetic-md/native-grid.test.ts'
-      - 'simulations/thermo-piston-gas-laws/native-length.test.ts'
+      - 'docs/final-parallel/final-astra-p02/sol-temporal.mjs'
 permissions:
   contents: read
   actions: read
 jobs:
-  five-strict:
+  exact-temporal:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 28
     strategy:
       fail-fast: false
       matrix:
@@ -21,7 +20,7 @@ jobs:
     env:
       VITE_BASE_PATH: /PhysForge/
       PF_GRID_PHASE: ${{ matrix.phase }}
-      PF_JOINT: 6207afcd80128fd931c0e632028f26c111a1056b
+      PF_JOINT: 2839844348a6b5e745e83c137b0e33b10409314d
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,8 +36,13 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
+          p=docs/final-parallel/final-astra-p02/sol-temporal.mjs
+          cp "$p" "$RUNNER_TEMP/p02-sol-temporal.mjs"
           git -c advice.detachedHead=false switch --detach "$PF_JOINT"
+          mkdir -p "$(dirname "$p")"
+          cp "$RUNNER_TEMP/p02-sol-temporal.mjs" "$p"
           test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
           test "$(git rev-parse HEAD)" = "$PF_JOINT"
           echo "PF_PRODUCT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Fail closed before installation, tests or any build
@@ -48,12 +52,12 @@ jobs:
           # actions/checkout non-cone may retain an empty leading line; Git reads
           # effective patterns, not cosmetic file whitespace. Explicitly reapply the
           # exact same exclusion before any dependency install or product command.
-          mkdir -p artifacts/p02-five-strict
+          mkdir -p artifacts/p02-sol-temporal
           printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
           test ! -e simulations/stse-em-launch-regen-brake
-          git sparse-checkout list > artifacts/p02-five-strict/sparse-list.txt
-          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-five-strict/sparse-list.txt
+          git sparse-checkout list > artifacts/p02-sol-temporal/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-sol-temporal/sparse-list.txt
           test "$(git config --bool --get core.sparseCheckout)" = true
           test "$(git config --bool --get core.sparseCheckoutCone)" = false
           node --input-type=module <<'JS'
@@ -75,9 +79,9 @@ jobs:
           JS
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
           git diff --check
-          mkdir -p artifacts/p02-five-strict
-          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-five-strict/fixture-only.diff
-          git rev-parse HEAD > artifacts/p02-five-strict/product.txt
+          mkdir -p artifacts/p02-sol-temporal
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-sol-temporal/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-sol-temporal/product.txt
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -86,33 +90,86 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Apply exactly five reviewed test-only blobs; use unchanged strict TS configuration
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install verified CJK font and Chromium
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Reuse only the exact terminal Pages build
+        uses: actions/download-artifact@v4
+        with:
+          name: p03-terminal-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48333077791
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Verify every exact RC asset and produce only eight fixed HTML slices
         run: |
           set -euo pipefail
-          cd "$GITHUB_WORKSPACE"
-          cat > "$RUNNER_TEMP/p02-pinned-fixtures" <<'FILES'
-          76c452c7e35a458c1035f339d4f1b14d8a23c1d6 simulations/mech-kinematics-chase/directManipulation.test.ts
-          68b755ae52a5d40ab3d72c3260ac8fc1c5794658 simulations/mech-shm-resonance/directManipulation.test.ts
-          a4d4e138ce15383838bbee3a4b32979bce9897f9 simulations/modern-rutherford-bohr/bohr-owner-context.test.ts
-          5ef817509d95a2f7c9c2bb0e0f06a7fe8089c484 simulations/thermo-cycles-kinetic-md/native-grid.test.ts
-          21d01f079a450853cb015c783e3ae134306fd5f2 simulations/thermo-piston-gas-laws/native-length.test.ts
-          FILES
-          while read -r expected path; do
-            git show "ae8c5c97b4f93f54e50690f49efaf639d61fe3a2:$path" > "$path"
-            test "$(git hash-object "$path")" = "$expected"
-            echo "$expected $path"
-          done < "$RUNNER_TEMP/p02-pinned-fixtures" | tee artifacts/p02-five-strict/source-blobs.txt
-          echo '{"extends":"./tsconfig.json","include":["./mech-kinematics-chase/directManipulation.test.ts","./mech-shm-resonance/directManipulation.test.ts","./modern-rutherford-bohr/bohr-owner-context.test.ts","./thermo-cycles-kinetic-md/native-grid.test.ts","./thermo-piston-gas-laws/native-length.test.ts"]}' > simulations/.p02-strict.json
-          pnpm exec tsc -p simulations/.p02-strict.json --noEmit --pretty false 2>&1 | tee artifacts/p02-five-strict/tsc.log
-          printf 'STRICT_TS_EXIT_0_FIVE_FIXTURES\n' | tee -a artifacts/p02-five-strict/tsc.log
-          files=()
-          while read -r expected p; do files+=("$p"); done < "$RUNNER_TEMP/p02-pinned-fixtures"
-          pnpm exec vitest run "${files[@]}" --reporter=json --outputFile=artifacts/p02-five-strict/vitest.json
-          node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync("artifacts/p02-five-strict/vitest.json"));if(a.numFailedTests||a.numPendingTests||a.numPassedTests!==13)throw Error("expected 13 real checks, got "+a.numPassedTests);console.log("P02_FIVE_STRICT",a.numPassedTests,a.numFailedTests,a.numPendingTests)'
+          (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-sol-temporal/dist.SHA256SUMS
+          test "$(wc -l < artifacts/p02-sol-temporal/dist.SHA256SUMS)" -eq 648
+          echo '2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b  artifacts/p02-sol-temporal/dist.SHA256SUMS' | sha256sum -c
+          while read -r model stock; do
+            pnpm --filter @physforge/singlefile-exporter run export --model="$model" --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-sol-temporal/$stock.html"
+          done <<'ROWS'
+          thermo-cycles-kinetic-md kinetic-md-300-maxwell
+          thermo-cycles-kinetic-md md-400-pollen
+          thermo-cycles-kinetic-md md-fast-sample
+          thermo-cycles-kinetic-md carnot-ideal-cycle
+          thermo-cycles-kinetic-md carnot-crossed-reservoirs
+          thermo-cycles-kinetic-md rect-pv-thermo-cycle
+          thermo-cycles-kinetic-md rect-pv-wide
+          modern-nuclear-recoil-decay half-life-mc-ensemble
+          ROWS
+      - name: Verify exact native time progression or stationary negatives over both real origins
+        run: |
+          node --check docs/final-parallel/final-astra-p02/sol-temporal.mjs
+          node docs/final-parallel/final-astra-p02/sol-temporal.mjs
+      - name: Verify original evidence digests and prepare paired contact views
+        if: always()
+        run: |
+          set -euo pipefail
+          test -s artifacts/p02-sol-temporal/report.json
+          if ! /usr/bin/python3 -c 'from PIL import Image,ImageDraw' 2>/dev/null; then sudo apt-get -q install -y python3-pil; fi
+          /usr/bin/python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          from hashlib import sha256
+          import json,base64
+          d=Path('artifacts/p02-sol-temporal');r=json.loads((d/'report.json').read_text())
+          for stock in sorted(set(row['stock'] for row in r['rows'])):
+            group=[row for row in r['rows'] if row['stock']==stock]
+            shots=[[it for it in row['images'] if 'reset' not in it['file']] for row in group]
+            n=max(map(len,shots));w,h=440,290
+            if n==0:continue
+            cv=Image.new('RGB',(w*len(group),h*n),'white');draw=ImageDraw.Draw(cv)
+            for i,row in enumerate(group):
+              for j,it in enumerate(row['images']):
+                p=d/it['file'];b=p.read_bytes()
+                assert len(b)==it['bytes'] and sha256(b).hexdigest()==it['sha256']
+              if row.get('frameFile'):
+                it=row['frameFile'];b=(d/it['file']).read_bytes()
+                assert len(b)==it['bytes'] and sha256(b).hexdigest()==it['sha256']
+              for j,it in enumerate(shots[i]):
+                p=d/it['file'];im=Image.open(p).convert('RGB');im.thumbnail((w-4,h-15));cv.paste(im,(i*w,j*h))
+                draw.text((i*w+2,j*h+h-13),p.stem,fill='black')
+            p=d/('contact-'+stock+'.jpg');cv.save(p,quality=74)
+            if stock not in ('md-fast-sample','half-life-mc-ensemble','carnot-crossed-reservoirs'):continue
+            coded=base64.b64encode(p.read_bytes()).decode('ascii')
+            for j in range(0,len(coded),3600):print('P02_SOL_IMAGE '+stock+' '+str(j)+' '+coded[j:j+3600])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p02-five-strict-type-and-unit
-          path: artifacts/p02-five-strict/
+          name: p02-sol-exact-temporal
+          path: artifacts/p02-sol-temporal/
           if-no-files-found: error
           retention-days: 30
