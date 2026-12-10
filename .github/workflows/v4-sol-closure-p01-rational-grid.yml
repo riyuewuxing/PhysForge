@@ -1,0 +1,165 @@
+name: P01 native exact finite decimal controls on Web and disconnected HTML
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p01-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p01-rational-grid.yml']
+permissions: {contents: read, actions: read}
+env:
+  P01_PRODUCT: 'be70b67867c178acff00d5da3d07ab7ea210163d'
+  P03_SDK: 'ea2d1ca3bea12e3f0a7fe62ebf6e5dd270d15d00'
+jobs:
+  exact-rational:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 12
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact owner source and materialize only two shared SDK dependency blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          o=artifacts/p01-rational
+          mkdir -p "$o"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for path in apps packages simulations content pnpm-lock.yaml; do
+            test "$(git rev-parse "HEAD:$path")" = "$(git rev-parse "$P01_PRODUCT:$path")"
+          done
+          test ! -e simulations/stse-em-launch-regen-brake
+          git fetch --no-tags --depth=1 origin "$P03_SDK"
+          test "$(git rev-parse FETCH_HEAD)" = "$P03_SDK"
+          root=packages/sim-sdk/src
+          for f in index.ts measureOwnerViewport.ts; do git show "$P03_SDK:$root/$f" > "$root/$f"; done
+          test "$(git hash-object "$root/index.ts")" = 69c93de5b0a92d66a01a80424146c52d354b67e1
+          test "$(git hash-object "$root/measureOwnerViewport.ts")" = 46a6dc9d15cfa914fbeaff0e6ead4f443a43833a
+          test "$(git diff --name-only | paste -sd , -)" = "packages/sim-sdk/src/index.ts,simulations/catalog.ts,simulations/registry.ts"
+          test ! -e simulations/stse-em-launch-regen-brake
+          printf 'source=%s\nrunner=%s\nallowedSDKOverlay=%s\n' "$P01_PRODUCT" "$GITHUB_SHA" "$P03_SDK" > "$o/source.txt"
+          git hash-object "$root/index.ts" "$root/measureOwnerViewport.ts" > "$o/sdk-overlay.blobs"
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Discover and verify 122 named stock rows and all affected model tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          o=artifacts/p01-rational
+          export P01_GRID_OUT="$o"
+          export P01_GRID_PRODUCT="$P01_PRODUCT"
+          mapfile -t files < <(find simulations/{em-induction-double-rod,em-electrostatic-field,em-wireframe-rotation,em-eddy-vortex-field,optics-wave-interference} -maxdepth 1 -name '*.test.ts' | LC_ALL=C sort)
+          test "${#files[@]}" -gt 5
+          files+=('docs/final-parallel/sol-closure-20261210/p01/native-grid-audit.test.ts' 'docs/final-parallel/sol-closure-20261210/p01/rational-native-grid.test.ts')
+          printf '%s\n' "${files[@]}" > "$o/test-list.txt"
+          pnpm exec vitest run "${files[@]}" --reporter=json --outputFile="$o/vitest.json" --reporter=default | tee "$o/vitest.log"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const root='artifacts/p01-rational';
+          const desired=fs.readFileSync(root+'/test-list.txt','utf8').trim().split('\n');
+          const v=JSON.parse(fs.readFileSync(root+'/vitest.json','utf8'));
+          for(const key of desired){
+            const file=v.testResults.find(x=>x.name.endsWith('/'+key));
+            assert.ok(file?.assertionResults?.length>0,key);
+            assert.ok(file.assertionResults.every(x=>x.status==='passed'),key);
+          }
+          assert.equal(v.testResults.length,desired.length);
+          const g=JSON.parse(fs.readFileSync(root+'/stock-param-grids.json','utf8'));
+          assert.equal(g.rows.length,122);assert.equal(g.authored,669);
+          const flagged=g.rows.filter(r=>r.flags.length||r.offGridDefault.length);
+          assert.equal(flagged.length,3);
+          for(const q of flagged){
+            assert.equal(q.model,'em-lc-rlc-oscillation');
+            assert.equal(q.flags.length,1);
+            assert.equal(q.flags[0].key,'driveOmega');
+            assert.equal(q.flags[0].value,1/Math.sqrt(.25*.1));
+          }
+          JS
+      - name: Build one public Web fixture and five independent disconnected stock slices
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          o=artifacts/p01-rational
+          VITE_BASE_PATH=/ pnpm --filter @physforge/web build | tee "$o/web-build.log"
+          run_slice() { 
+            node apps/singlefile-exporter/export.mjs --model "$1" --preset "$2" --out "$o/$1.html" > "$o/$1.log" 2>&1
+            test "$(wc -c < "$o/$1.html")" -lt 2500000
+          }
+          run_slice em-induction-double-rod double-rod-momentum-conservation & a=$!
+          run_slice em-electrostatic-field equal-same-sign-charges & b=$!
+          wait "$a"; wait "$b"
+          run_slice em-wireframe-rotation rotating-rod-cutting & a=$!
+          run_slice em-eddy-vortex-field outer-region-1overr-decay & b=$!
+          wait "$a"; wait "$b"
+          run_slice optics-wave-interference air-wedge-flat-fringes
+          sha256sum "$o"/*.html > "$o/html.SHA256SUMS"
+          (cd apps/web/dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$o/root.SHA256SUMS"
+      - name: Exercise both native hosts and independent simplified physical oracles
+        run: node docs/final-parallel/sol-closure-20261210/p01/rational-native-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-rational-native-stock-closure
+          path: |
+            artifacts/premerge
+            artifacts/p01-rational
+          if-no-files-found: error
+          retention-days: 21
