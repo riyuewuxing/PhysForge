@@ -23,7 +23,35 @@ export function createCanvasWebmRecorder(
   const supported = candidates.find((m) => MediaRecorder.isTypeSupported(m));
   const mimeType = supported ?? 'video/webm';
 
-  const stream = canvas.captureStream(fps);
+  // A canvas already halted at a physical event may never be repainted.
+  // Copy only real displayed source pixels to an independent native-size
+  // recording surface while active; never repaint or step the simulation.
+  const win = canvas.ownerDocument?.defaultView;
+  const surface = win ? canvas.ownerDocument.createElement('canvas') : null;
+  if (surface) { surface.width = canvas.width; surface.height = canvas.height; }
+  const painter = surface?.getContext('2d') ?? null;
+  const capture = painter && surface ? surface : canvas;
+  let scheduled = 0;
+  let active = false;
+  const paint = (): void => {
+    if (!painter || !surface) return;
+    painter.globalCompositeOperation = 'copy';
+    painter.imageSmoothingEnabled = false;
+    // Never rescale or composite pixels twice. Keep recording coordinates if
+    // the source resizes during capture; recording size stays the initial one.
+    painter.drawImage(canvas, 0, 0);
+  };
+  const present = (): void => {
+    if (!active || !win || !painter) return;
+    paint();
+    scheduled = win.requestAnimationFrame(present);
+  };
+  const stopPaint = (): void => {
+    active = false;
+    if (win && scheduled) win.cancelAnimationFrame(scheduled);
+    scheduled = 0;
+  };
+  const stream = capture.captureStream(fps);
   const videoTrack = stream.getVideoTracks()[0];
   const requestFrame = (): void => {
     if (videoTrack && 'requestFrame' in videoTrack && typeof videoTrack.requestFrame === 'function') {
@@ -44,25 +72,30 @@ export function createCanvasWebmRecorder(
     start: () => {
       chunks.length = 0;
       recorder.start(100);
+      active = true;
+      present();
       requestFrame();
     },
     stop: () =>
       new Promise<Blob>((resolve, reject) => {
-        recorder.onerror = () => reject(new Error('MediaRecorder 录制失败。'));
-        recorder.onstop = () => {
-          for (const track of stream.getTracks()) {
-            track.stop();
-          }
-          resolve(new Blob(chunks, { type: mimeType }));
+        const cleanup = (): void => { stopPaint(); for (const track of stream.getTracks()) track.stop(); };
+        const finish = (): void => {
+          cleanup();
+          const result = new Blob(chunks, { type: mimeType });
+          if (!result.size) reject(new Error('未获得有效的视频帧，未导出文件。'));
+          else resolve(result);
         };
+        recorder.onerror = () => { cleanup(); reject(new Error('MediaRecorder 录制失败，未导出文件。')); };
+        recorder.onstop = finish;
         if (recorder.state !== 'inactive') {
           if (recorder.state === 'recording') {
+            paint();
             requestFrame();
             recorder.requestData();
           }
           recorder.stop();
         } else {
-          resolve(new Blob(chunks, { type: mimeType }));
+          finish();
         }
       })
   };

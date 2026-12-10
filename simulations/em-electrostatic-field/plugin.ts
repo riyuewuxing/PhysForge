@@ -557,7 +557,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const hostRects = (isEqualStockPair(params)||uniformCaptions) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
       const canvas=ctx.canvas,b=canvas.getBoundingClientRect();
       if(!b.width||!b.height)return [];
-      return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
+      return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'+(uniformCaptions?',button[data-testid^="direct-scalar-"][aria-expanded]':'')))
         .filter(el=>el.getClientRects().length&&canvas.ownerDocument.defaultView?.getComputedStyle(el).visibility!=='hidden').map(el=>{
           const r=el.getBoundingClientRect(),x=viewport.width/b.width,y=viewport.height/b.height;
           return {left:(r.left-b.left)*x-6,right:(r.right-b.left)*x+6,top:(r.top-b.top)*y-6,bottom:(r.bottom-b.top)*y+6};

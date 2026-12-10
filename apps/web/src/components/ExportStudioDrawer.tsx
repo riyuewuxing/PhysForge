@@ -146,9 +146,13 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
       recorderRef.current = null;
       setRecording(false);
       if (rec) {
-        const blob = await rec.stop();
-        downloadBlob(blob, `${plugin.meta.id}-recording.webm`);
-        setStatusText(`WebM 动画录制已完成（${(blob.size / 1024).toFixed(1)} KB）`);
+        try {
+          const blob = await rec.stop();
+          downloadBlob(blob, `${plugin.meta.id}-recording.webm`);
+          setStatusText(`WebM 动画录制已完成（${(blob.size / 1024).toFixed(1)} KB）`);
+        } catch (err) {
+          setStatusText(err instanceof Error ? err.message : '无法保存这次视频，未导出文件。');
+        }
       }
     }
   };
