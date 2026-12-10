@@ -1,0 +1,114 @@
+name: P01 permitted Hall/Flow local editor with exact offline stock originals
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p01-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p01-s02-sensors.yml']
+permissions: {contents: read, actions: read}
+env:
+  P01_SOURCE: '6207afcd80128fd931c0e632028f26c111a1056b'
+jobs:
+  permitted-sensors:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 12
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: p01-fixed-stock-lane-0
+          repository: riyuewuxing/PhysForge
+          run-id: 48331258904
+          github-token: ${{ github.token }}
+          path: artifacts/frozen-sensor-archive
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Independently confirm only the two already-approved exact file fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          o=artifacts/p01-s02-permitted
+          mkdir -p "$o"
+          for record in 'hall-electron-vs-hole f94981fcc68567cb340caf431ee1399f5882b4427e4bbdbc5ac7332a1b52223a' 'flowmeter-open-circuit dccb20e5c62a71093b6489ad45edcf804c0d88d6708c07802b9771b513df0006'; do
+            read -r name expected <<< "$record"
+            mapfile -t matches < <(find artifacts/frozen-sensor-archive -type f -name "$name.html")
+            test "${#matches[@]}" = 1
+            install -m 0644 "${matches[0]}" "$o/$name.html"
+            printf '%s  %s\n' "$expected" "$o/$name.html" | tee -a "$o/exact-originals.SHA256SUMS" | sha256sum -c -
+          done
+          printf 'product=%s\nrunner=%s\noldArchivedInputRun=48331258904\noldArchive=16298382205\n' "$P01_SOURCE" "$GITHUB_SHA" > "$o/source.txt"
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          pnpm exec vitest run simulations/stse-em-devices-suite/safeCompactSensorOwner.test.ts --reporter=json --outputFile="$o/safe-tests.json" --reporter=default | tee "$o/safe-tests.log"
+          node --input-type=module -e 'import assert from "node:assert/strict";import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));assert.equal(r.testResults.length,1);assert.equal(r.testResults[0].assertionResults.length,3);assert.ok(r.testResults[0].assertionResults.every(x=>x.status==="passed"));' "$o/safe-tests.json"
+      - name: Real local Hall thickness/polarity and flow diameter edit in two disconnected files
+        run: node docs/final-parallel/sol-closure-20261210/p01/s02-permitted-offline.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-permitted-offline-hall-and-flow
+          path: |
+            artifacts/premerge
+            artifacts/p01-s02-permitted
+          if-no-files-found: error
+          retention-days: 21
