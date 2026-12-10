@@ -1,4 +1,4 @@
-name: P02 exact RC stationary Bohr and Lorentz controls (public sparse)
+name: P02 exact RC compact residual Lorentz control (public sparse)
 on:
   push:
     branches: ['cloud/v4-final-astra-p02-20261209']
@@ -111,19 +111,13 @@ jobs:
           run-id: 48333077791
           github-token: ${{ github.token }}
           path: apps/web/dist/
-      - name: Verify every exact RC asset and produce only two fixed HTML slices
+      - name: Verify every exact RC web asset (no repeated file export)
         run: |
           set -euo pipefail
           (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-sol-static-native/dist.SHA256SUMS
           test "$(wc -l < artifacts/p02-sol-static-native/dist.SHA256SUMS)" -eq 648
           echo '2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b  artifacts/p02-sol-static-native/dist.SHA256SUMS' | sha256sum -c
-          while read -r model stock; do
-            pnpm --filter @physforge/singlefile-exporter run export --model="$model" --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-sol-static-native/$stock.html"
-          done <<'ROWS'
-          modern-rutherford-bohr bohr-photon-vs-electron-excitation
-          comp-relativity-quantum-tunneling minkowski-lorentz-twins
-          ROWS
-      - name: Verify two native, strictly stationary round-trips on both origins
+      - name: Verify only the missed compact Web Lorentz round-trip
         run: |
           node --check docs/final-parallel/final-astra-p02/sol-static-native.mjs
           node docs/final-parallel/final-astra-p02/sol-static-native.mjs
@@ -162,7 +156,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p02-sol-exact-static-native
+          name: p02-sol-exact-static-c03-web-residual
           path: artifacts/p02-sol-static-native/
           if-no-files-found: error
           retention-days: 30
