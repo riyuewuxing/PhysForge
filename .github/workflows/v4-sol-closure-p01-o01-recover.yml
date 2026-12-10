@@ -1,0 +1,108 @@
+name: P01 exact O01 offline select recovery (no rebuild)
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p01-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p01-o01-recover.yml']
+permissions: {contents: read, actions: read}
+env:
+  P01_PRODUCT: 'bee46591b507d606c7f0d30b96daec1607df88f3'
+  P03_SDK: 'ea2d1ca3bea12e3f0a7fe62ebf6e5dd270d15d00'
+jobs:
+  exact-o01-file:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 12
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: p01-rational-native-stock-closure
+          repository: riyuewuxing/PhysForge
+          run-id: 48535511703
+          github-token: ${{ github.token }}
+          path: artifacts/o01-previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact product fixture and real font
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          o=artifacts/p01-o01-recover
+          mkdir -p "$o"
+          mapfile -t html < <(find artifacts/o01-previous -type f -name optics-wave-interference.html)
+          test "${#html[@]}" = 1
+          install -m 0644 "${html[0]}" "$o/optics-wave-interference.html"
+          printf '%s  %s\n' 02f308c58768664afb517508cf2bdeab0fe2b0eb445e19fd20fdd98c12319f6c "$o/optics-wave-interference.html" | tee "$o/verified-original.SHA256SUMS" | sha256sum -c -
+          printf 'source=%s\nruntime_original=48535511703/16399719428\nfixture=%s\nrunner=%s\n' "$P01_PRODUCT" "$P03_SDK" "$GITHUB_SHA" > "$o/source.txt"
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Use actual O01 preset select; run only the three unrun offline cases
+        run: node docs/final-parallel/sol-closure-20261210/p01/o01-file-recover.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-o01-select-recovery
+          path: |
+            artifacts/premerge
+            artifacts/p01-o01-recover
+          if-no-files-found: error
+          retention-days: 21
