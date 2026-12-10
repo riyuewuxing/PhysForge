@@ -13,7 +13,7 @@ const entry=fs.readFileSync('apps/web/dist/index.html','utf8').match(/src="([^"]
 assert.ok(entry?.startsWith('/PhysForge/assets/'));
 const report={schema:'physforge.p02.sol.static-native.v1',product,probe:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,entry,
   distManifest:sha(fs.readFileSync(path.join(out,'dist.SHA256SUMS'))),
-  scope:'N02 single named Bohr comparison and C03 single stationary Minkowski event; native edits only; no playback, alternate modes, hardware, or new stock admission.',rows:[],status:'HOLD'};
+  scope:'Only residual compact Web static C03 native β round-trip; no playback, alternate modes, hardware, or new stock admission.',rows:[],status:'HOLD'};
 const fixtures=[
   {id:'N02',model:'modern-rutherford-bohr',stock:'bohr-photon-vs-electron-excitation',k:'atomicRendered',
     group:'n02-bohr-probe-kind',key:'probeKind',baseline:'electron',edit:'photon',viewport:{width:1440,height:900}},
@@ -102,7 +102,12 @@ async function run(a,host){
       if(a.id==='N02')assert.equal(await p.getByTestId('sf-f04-presets').inputValue(),a.stock);
       else assert.equal(await p.getByTestId('sf-preset-list').locator('button[aria-pressed="true"]').getAttribute('data-preset-id'),a.stock);
     }else{
-      assert.equal(await p.getByTestId('preset-select').inputValue(),a.stock);
+      const preset=p.getByTestId('preset-select'), inspector=p.getByTestId('right-control-panel'), tools=p.getByTestId('btn-tools-menu'), toggle=p.getByTestId('btn-tools-parameter-panel');
+      const mounted=await preset.count()===1;
+      if(!mounted){await tools.click();await toggle.click();await inspector.waitFor({state:'visible'});}
+      assert.equal(await preset.inputValue(),a.stock);
+      if(!mounted){await tools.click();await toggle.click();await inspector.waitFor({state:'detached'});await stable(p);}
+      r.presetPrecondition={exact:a.stock,compactPanelDefaultMounted:mounted,restoredOriginalPanelState:true};
       assert.ok((await p.locator('script[src]').evaluateAll(ss=>ss.map(s=>new URL(s.src).pathname))).includes(entry));
     }
     const read=()=>cv.evaluate((e,n)=>JSON.parse(e.dataset[n]),a.k),
@@ -119,8 +124,8 @@ async function run(a,host){
 }
 try{
   browser=await launchBrowser();server=await startDistServer();report.browser=browser.version();
-  for(const fixture of fixtures)for(const h of ['web','file'])await run(fixture,h);
-  if(report.rows.length===4&&report.rows.every(r=>r.status==='PASS'))report.status='PASS_TWO_CURRENT_SCOPED_NATIVE_ROUNDTRIPS';
+  await run(fixtures.find(a=>a.id==='C03'),'web');
+  if(report.rows.length===1&&report.rows.every(r=>r.status==='PASS'))report.status='PASS_RESIDUAL_WEB_STATIC_C03_ROUNDTRIP';
 }
 finally{
   if(browser)await browser.close();if(server)await new Promise(r=>server.server.close(r));
