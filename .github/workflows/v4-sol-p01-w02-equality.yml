@@ -8,6 +8,7 @@ env:
   P01_BASE: '2839844348a6b5e745e83c137b0e33b10409314d'
   P01_EQUAL: '39a23ecba1e3d2fb7cddb2a0eccb43f188adfb29'
   P01_CLEAR: '76c0295c2bfa42aba27a4045d19f6cc81ebf7838'
+  P01_STACK: '65aaba32a94f5c8269ce1d732a067d60e2d40d33'
   VITE_BASE_PATH: /PhysForge/
 jobs:
   verify:
@@ -69,7 +70,7 @@ jobs:
       - name: Apply only the isolated equality-visual delta, not independent renderer work
         run: |
           set -euo pipefail
-          git -c credential.helper= fetch --no-tags --depth=2 --filter=blob:none origin "$GITHUB_SHA" "$P01_EQUAL" "$P01_CLEAR"
+          git -c credential.helper= fetch --no-tags --depth=2 --filter=blob:none origin "$GITHUB_SHA" "$P01_EQUAL" "$P01_CLEAR" "$P01_STACK"
           prefix=simulations/wave-2d-ripple-fdtd
           files=("$prefix/PHYSICS_SPEC.md" "$prefix/diagram.ts" "$prefix/plugin.ts" "$prefix/apertureEquality.test.ts")
           git diff "$P01_EQUAL^" "$P01_EQUAL" -- "${files[@]}" > artifacts/premerge/equality.delta.patch
@@ -78,6 +79,9 @@ jobs:
           git diff "$P01_CLEAR^" "$P01_CLEAR" -- "${files[@]}" > artifacts/premerge/clearance.delta.patch
           git apply --check artifacts/premerge/clearance.delta.patch
           git apply artifacts/premerge/clearance.delta.patch
+          git diff "$P01_STACK^" "$P01_STACK" -- "${files[@]}" > artifacts/premerge/label-stack.delta.patch
+          git apply --check artifacts/premerge/label-stack.delta.patch
+          git apply artifacts/premerge/label-stack.delta.patch
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts,simulations/wave-2d-ripple-fdtd/PHYSICS_SPEC.md,simulations/wave-2d-ripple-fdtd/diagram.ts,simulations/wave-2d-ripple-fdtd/plugin.ts"
           git diff --check
@@ -85,7 +89,7 @@ jobs:
           git show "$GITHUB_SHA:$script" > "$script"
           test "$(git hash-object "$script")" = "$(git rev-parse "$GITHUB_SHA:$script")"
           sha256sum "${files[@]}" "$prefix/engine.ts" > artifacts/premerge/equality.SHA256SUMS
-          printf 'base %s\nequality %s\nclearance %s\nharness %s\n' "$P01_BASE" "$P01_EQUAL" "$P01_CLEAR" "$GITHUB_SHA" > artifacts/premerge/source.txt
+          printf 'base %s\nequality %s\nclearance %s\nstack %s\nharness %s\n' "$P01_BASE" "$P01_EQUAL" "$P01_CLEAR" "$P01_STACK" "$GITHUB_SHA" > artifacts/premerge/source.txt
           node --check "$script"
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v4
@@ -111,7 +115,7 @@ jobs:
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const x=JSON.parse(fs.readFileSync('artifacts/premerge/vitest.json','utf8'));
           const t=x.testResults.find(x=>x.name.endsWith('/apertureEquality.test.ts'));
-          assert.equal(t?.assertionResults.length,2);
+          assert.equal(t?.assertionResults.length,3);
           assert.ok(t.assertionResults.every(x=>x.status==='passed'));
           console.log('Verified '+x.numPassedTests+' assertions across '+x.numPassedTestSuites+' files');
           JS

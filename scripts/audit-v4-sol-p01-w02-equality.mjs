@@ -31,19 +31,28 @@ try{
     const id=off?'sf-canvas':'simulation-canvas',param=(off?'sf-param-':'param-slider-')+'slitSepCells';
     await page.addInitScript(({id,param})=>{
       const captionPaints=[],inputEvents=[],plays=[];
+      let titlePaint=null,tankTop=null;
+      const rect=CanvasRenderingContext2D.prototype.strokeRect;
+      CanvasRenderingContext2D.prototype.strokeRect=function(x,y,...rest){
+        if(this.canvas.getAttribute('data-testid')===id&&['#52677f','#64748b'].includes(String(this.strokeStyle))){
+          tankTop=this.getTransform().transformPoint(new DOMPoint(x,y)).y;
+        }
+        return Reflect.apply(rect,this,[x,y,...rest]);
+      };
       document.addEventListener('input',e=>{if(e.target?.getAttribute('data-testid')===param)inputEvents.push({trusted:e.isTrusted,value:Number(e.target.value)});},true);
       document.addEventListener('click',e=>{if(e.target?.closest('[data-testid=btn-play-pause],[data-testid=sf-play-pause]'))plays.push(e.isTrusted);},true);
       const native=CanvasRenderingContext2D.prototype.fillText;
       CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...rest){
-        if(this.canvas.getAttribute('data-testid')===id&&String(text).includes('未启动求解')){
+        if(this.canvas.getAttribute('data-testid')===id&&(String(text).includes('未启动求解')||String(text).startsWith('二维波动池 · 无效'))){
           const m=this.measureText(text),t=this.getTransform(),at=t.transformPoint(new DOMPoint(x,y));
-          captionPaints.push({text:String(text),minX:at.x-m.actualBoundingBoxLeft*t.a,maxX:at.x+m.actualBoundingBoxRight*t.a,
-            minY:at.y-m.actualBoundingBoxAscent*t.d,maxY:at.y+m.actualBoundingBoxDescent*t.d,canvasWidth:this.canvas.width,canvasHeight:this.canvas.height});
+          const ink={text:String(text),minX:at.x-m.actualBoundingBoxLeft*t.a,maxX:at.x+m.actualBoundingBoxRight*t.a,
+            minY:at.y-m.actualBoundingBoxAscent*t.d,maxY:at.y+m.actualBoundingBoxDescent*t.d,canvasWidth:this.canvas.width,canvasHeight:this.canvas.height};
+          if(String(text).includes('未启动求解'))captionPaints.push(ink);else titlePaint=ink;
           if(captionPaints.length>32)captionPaints.shift();
         }
         return Reflect.apply(native,this,[text,x,y,...rest]);
       };
-      window.__p01TouchTrace=()=>({captionPaints,inputEvents,plays});
+      window.__p01TouchTrace=()=>({captionPaints,inputEvents,plays,titlePaint,tankTop});
     },{id,param});
     try{
       if(off){
@@ -106,6 +115,16 @@ try{
       await chip.waitFor({state:'detached'});
       await page.waitForFunction(caption=>window.__p01TouchTrace().captionPaints.at(-1)?.text===caption,caption);
       row.trace=await page.evaluate(()=>window.__p01TouchTrace());
+      const measureStack=trace=>{
+        const warning=trace.captionPaints.at(-1),title=trace.titlePaint;
+        assert.ok(warning?.text===caption&&title,'actual filled captions exist');
+        assert.ok(Number.isFinite(trace.tankTop),'actual tank outline stroke observed');
+        const between=warning.minY-title.maxY,aboveTank=trace.tankTop-warning.maxY;
+        assert.ok(between>=4&&aboveTank>=4,'real label ink is clear of peers and tank: '+JSON.stringify({between,aboveTank}));
+        assert.ok(title.minY>=0&&title.minX>=0&&title.maxX<=title.canvasWidth);
+        return {betweenCssPx:between,aboveTankCssPx:aboveTank,topOfActualTank:trace.tankTop};
+      };
+      row.inspectorOpenClearance=measureStack(row.trace);
       const bounds=row.trace.captionPaints.at(-1);
       assert.ok(bounds.minX>=-1&&bounds.minY>=-1&&bounds.maxX<=bounds.canvasWidth+1&&bounds.maxY<=bounds.canvasHeight+1,
         'do not cut off the clarity fix: '+JSON.stringify(bounds));
@@ -128,6 +147,7 @@ try{
       await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true)))));
       await chip.waitFor({state:'detached'});
       assert.equal(await page.getByTestId(id).isVisible(),true);
+      row.inspectorClosedClearance=measureStack(await page.evaluate(()=>window.__p01TouchTrace()));
       row.png=await capture('equal');
       // Only the guard's positive control: the real group returns after the
       // restored separated aperture. No interpolation or solver run is used.
