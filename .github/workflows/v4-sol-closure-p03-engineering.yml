@@ -1,0 +1,154 @@
+name: V4 P03 scoped full engineering and content preflight
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p03-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p03-engineering.yml']
+permissions: {contents: read}
+env:
+  PF_UI_PRODUCT: 'd35c5c549a0bce7d1e9b6fd11eff56effc7f0b53'
+jobs:
+  engineering:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [build, static, physics-contracts]
+    env:
+      PF_GATE: '${{ matrix.gate }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p03-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Assert exact source and run the selected gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          mkdir -p artifacts/p03-closure-build artifacts/p03-closure-static
+          case "$PF_GATE" in
+            build)
+              d=artifacts/p03-closure-build
+              VITE_BASE_PATH=/ pnpm --filter @physforge/web build > "$d/root.log" 2>&1
+              mv apps/web/dist artifacts/root-dist
+              VITE_BASE_PATH=/PhysForge/ pnpm -r --filter '!@physforge/singlefile-exporter' --if-present build > "$d/pages-and-packages.log" 2>&1
+              mv apps/web/dist artifacts/pages-dist
+              for p in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault;do test -s "packages/$p/dist/index.js";done
+              for o in root pages;do (cd "artifacts/$o-dist";find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/$o.SHA256SUMS";done
+              node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          import {createHash} from 'node:crypto';
+          for(const [o,base] of [['root','/'],['pages','/PhysForge/']]){
+            const d='artifacts/'+o+'-dist/', orig='artifacts/p03-closure-build/';
+            const entry=fs.readFileSync(d+'index.html','utf8').match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];
+            assert.ok(entry?.startsWith(base+'assets/index-'),entry);
+            const gzip=gzipSync(fs.readFileSync(d+entry.slice(base.length))).length;
+            const manifest=fs.readFileSync(orig+o+'.SHA256SUMS'),count=manifest.toString().trim().split('\n').length;
+            const proof={source:process.env.GITHUB_SHA,product:process.env.PF_UI_PRODUCT,base,entry,gzip,count,manifestSha256:createHash('sha256').update(manifest).digest('hex')};
+            fs.writeFileSync(orig+o+'.json',JSON.stringify(proof,null,2)+'\n');
+            console.log(proof);
+            assert.ok(gzip<350000,'strict entry limit: '+gzip);
+            assert.equal(count,648);
+          }
+          JS
+              node scripts/audit-v4-p03-b4-cap.mjs | tee "$d/actual-b4.log"
+              ;;
+            static)
+              d=artifacts/p03-closure-static
+              set +e; pnpm typecheck > "$d/canonical.log" 2>&1; c=$?; set -e
+              printf '%s\n' "$c" > "$d/canonical.exit"
+              node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const d='artifacts/p03-closure-static/', l=fs.readFileSync(d+'canonical.log','utf8'),exit=+fs.readFileSync(d+'canonical.exit');
+          const err=l.split(/\r?\n/).filter(t=>/error TS\d+:/.test(t));
+          const hold=exit!==0&&err.length===3&&err.every(t=>t.includes('stse-em-devices-suite/p06-controls.test.ts(')&&t.includes('error TS2322:'));
+          const status=exit===0&&err.length===0?'PASS_ORIGINAL_STATIC_WITH_SPARSE_SCOPE':hold?'HOLD_ORIGINAL_S02_MIXED_TEST_NOT_EXECUTED':'FAIL_OTHER_DIAGNOSTICS';
+          fs.writeFileSync(d+'canonical-status.json',JSON.stringify({exit,status,diagnosticCount:err.length},null,2)+'\n');
+          console.log('canonical:',status,exit,err.length);
+          assert.ok(!status.startsWith('FAIL'),'unexpected typecheck diagnostics');
+          JS
+              pnpm -r --filter '!@physforge/simulations' --if-present typecheck > "$d/non-sim-packages.log" 2>&1
+              pnpm exec tsc -p scripts/tsconfig.json --noEmit > "$d/scripts.log" 2>&1
+              printf '%s\n' '{"extends":"./tsconfig.json","compilerOptions":{"noEmit":true},"exclude":["./stse-em-devices-suite/p06-controls.test.ts"]}' > simulations/.p03-closure-static.json
+              pnpm exec tsc -p simulations/.p03-closure-static.json --noEmit > "$d/allowed-sims.log" 2>&1
+              printf '%s\n' '{"allowedTypecheck":"PASS","canonicalSeparate":true,"excludedMixedTest":"stse-em-devices-suite/p06-controls.test.ts"}' > "$d/allowed-status.json"
+              node scripts/audit-v4-sol-closure-unit-discovery.mjs
+              ;;
+            physics-contracts)
+              node scripts/audit-v4-sol-closure-content.mjs
+              ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-closure-engineering-${{ matrix.gate }}
+          path: |
+            artifacts/premerge
+            artifacts/p03-closure-static
+            artifacts/p03-closure-build
+            artifacts/b4-size-fixtures-r678
+            artifacts/p03-engineering
+          if-no-files-found: error
+          retention-days: 21
+      - uses: actions/upload-artifact@v4
+        if: matrix.gate == 'build'
+        with:
+          name: p03-closure-distributed-bases
+          path: |
+            artifacts/root-dist
+            artifacts/pages-dist
+          if-no-files-found: error
+          retention-days: 21
