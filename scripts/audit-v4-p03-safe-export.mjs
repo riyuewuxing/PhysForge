@@ -1,5 +1,30 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {basePrefix,oppositeIndex,isAllowedRequest,startSubpathServer,launchBrowser} from './e2e-subpath-and-export.mjs';
 const out='artifacts/p03-safe-export';fs.mkdirSync(out,{recursive:true});const distDir=path.resolve('apps/web/dist');
+async function armHybrid(page) {
+  await page.evaluate(() => {
+    window.__PF_MORPH_RECEIPT={active:true,states:[],last:null,first:null};
+  });
+}
+async function nativeHybridReceipt(page,name) {
+  const probed=await page.evaluate(()=>{
+    const r=window.__PF_MORPH_RECEIPT;
+    r.active=false;return {states:r.states,first:r.first};
+  });
+  const interior=probed.states.filter(x=>x.progress>0&&x.progress<1&&x.width>0&&x.height>0);
+  const receipt={states:probed.states,interior:interior.length,actualFrame:null};
+  if(probed.first?.png){
+    const bytes=Buffer.from(probed.first.png,'base64');
+    assert.ok(bytes.length>4096);
+    const namePNG=name+'-first-interior.png';
+    fs.writeFileSync(out+'/'+namePNG,bytes);
+    receipt.actualFrame={file:namePNG,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),
+      progress:probed.first.progress,width:probed.first.width,height:probed.first.height};
+  }
+  fs.writeFileSync(out+'/'+name+'-hybrid.json',JSON.stringify(receipt,null,2)+'\n');
+  assert.ok(interior.length>0&&receipt.actualFrame,name+' did not draw a real intermediate WebGL frame '+JSON.stringify(receipt.states));
+  return receipt;
+}
+
 async function auditV3Morph(page, origin, screenshot) {
   const cases = [['E10','em-3d-magnetic-fields','finite-solenoid-3d'],['E04','em-induction-double-rod','single-rod-battery-drive']];
   const report = [];
@@ -17,22 +42,23 @@ async function auditV3Morph(page, origin, screenshot) {
     await spatial.waitFor({ state: 'visible', timeout: 20000 });
     await page.waitForFunction(() => Number(document.querySelector('[data-testid="three-stage-container"]')?.getAttribute('data-morph-t') ?? 'NaN') === 0, null, { timeout: 15000 });
     if (screenshot) await screenshot(code + '_3d');
-    // Capture a genuine intermediate frame, not just the button label.
+    // Record the actual draw before the real input, rather than waiting
+    // until after Playwright's click promise resolves on the busy runner.
+    await armHybrid(page);
     await toggle.click();
-    await page.waitForFunction(() => {
-      const v = Number(document.querySelector('[data-testid="three-stage-container"]')?.getAttribute('data-morph-t') ?? 'NaN');
-      return v > 0 && v < 1;
-    }, null, { timeout: 10000 });
     await spatial.waitFor({ state: 'detached', timeout: 15000 });
     await page.getByTestId('simulation-canvas').waitFor({ state: 'visible' });
+    const flatten=await nativeHybridReceipt(page,code+'_3d-to-flat');
     if (screenshot) await screenshot(code + '_flat');
+    await armHybrid(page);
     await toggle.click();
     await spatial.waitFor({ state: 'visible', timeout: 20000 });
     await page.waitForFunction(() => Number(document.querySelector('[data-testid="three-stage-container"]')?.getAttribute('data-morph-t') ?? 'NaN') === 0, null, { timeout: 15000 });
+    const raise=await nativeHybridReceipt(page,code+'_flat-to-3d');
     await toggle.click();
     await spatial.waitFor({ state: 'detached', timeout: 15000 });
     await page.getByTestId('simulation-canvas').waitFor({ state: 'visible' });
-    report.push({ model: id, intermediateMorph: true, flatCanvas: true, roundTrip: true });
+    report.push({ model: id, intermediateMorph: true, flatCanvas: true, roundTrip: true,flatten,raise });
   }
   return report;
 }
@@ -76,6 +102,36 @@ async function main() {
 
     await page.addInitScript(() => {
       window.__CAPTURED_BLOBS = [];
+      for(const api of [window.WebGL2RenderingContext, window.WebGLRenderingContext]){
+        if(!api)continue;
+        for(const key of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){
+          const original=api.prototype[key];
+          if(typeof original!=='function')continue;
+          api.prototype[key]=function(...args){
+            const result=Reflect.apply(original,this,args);
+            const receipt=window.__PF_MORPH_RECEIPT;
+            if(!receipt?.active)return result;
+            const canvas=this.canvas,stage=canvas.closest?.('[data-testid="three-stage-container"]');
+            const progress=Number(stage?.dataset.morphT);
+            if(!stage||!Number.isFinite(progress)||progress===receipt.last||
+              this.getParameter(this.FRAMEBUFFER_BINDING)!==null)return result;
+            receipt.last=progress;
+            const r={progress,width:this.drawingBufferWidth,height:this.drawingBufferHeight,at:performance.now()};
+            receipt.states.push(r);
+            if(progress>0&&progress<1&&!receipt.first){
+              receipt.first=r;
+              // The microtask executes after the complete real draw call stack,
+              // not on a half-painted mesh and not on a simulated CSS frame.
+              queueMicrotask(()=>{
+                if(canvas.isConnected&&canvas.width===r.width&&canvas.height===r.height){
+                  receipt.first={...r,png:canvas.toDataURL('image/png').split(',')[1]};
+                }
+              });
+            }
+            return result;
+          };
+        }
+      }
       const add=EventTarget.prototype.addEventListener,remove=EventTarget.prototype.removeEventListener;
       const rows=[];
       window.__PF_LIFECYCLE=rows;

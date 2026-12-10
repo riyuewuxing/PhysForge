@@ -1,11 +1,11 @@
-name: V4 P03 integrated authorized typecheck, unit and content replay
+name: V4 P03 exact final admissible static gates
 on:
   push:
     branches: ['cloud/v4-sol-closure-p03-20261210']
     paths: ['.github/workflows/v4-sol-closure-p03-engineering.yml']
 permissions: {contents: read}
 env:
-  PF_UI_PRODUCT: '8cd70e1d4efbdf82c617c7db8171bbf5104166e1'
+  PF_UI_PRODUCT: 'ead903d66afa0b943949b015ad1926ae67e99ed8'
 jobs:
   engineering:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
