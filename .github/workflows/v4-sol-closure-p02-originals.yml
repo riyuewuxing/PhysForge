@@ -1,0 +1,138 @@
+name: P02 independent readback of terminal classroom originals
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p02-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p02-originals.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  evidence:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: M04
+            run: 48531067072
+            artifact: p02-closure-geometry-M04
+          - key: B5
+            run: 48531067072
+            artifact: p02-closure-geometry-B5
+          - key: C01
+            run: 48531067072
+            artifact: p02-closure-geometry-C01
+          - key: C02
+            run: 48531067072
+            artifact: p02-closure-geometry-C02
+          - key: FINAL
+            run: 48533779159
+            artifact: p02-closure-local-repairs-proof
+          - key: T02-A
+            run: 48533477530
+            artifact: p02-closure-t02-before
+    env:
+      PF_CASE: ${{ matrix.key }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          repository: riyuewuxing/PhysForge
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: native/
+      - name: Read exact snapshots without building, executing or touching other model scope
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -c 'from PIL import Image,ImageDraw' || { sudo apt-get -q update && sudo apt-get -q install -y python3-pil; }
+          /usr/bin/python3 - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageOps
+          case=os.environ['PF_CASE']
+          root=Path('native')
+          out=Path('checked')
+          out.mkdir()
+          source={'FINAL':'ffa6ab978fbffeb22a3761cf688885061efa26bf','T02-A':'11c73f8c16edd65f471e51d4fa5c8e2dab3eb182'}.get(case,'7863a45b5e8eed4b275ab46af65f56ab09158e21')
+          expected='f45942898d34e1ac52f5a9d5656331aa723d7f06' if case=='FINAL' else '16a3bbb1e474e58b43083af2e784880eebf88597'
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          reports=[]
+          selected=[]
+          allPng={}
+          allHTML={}
+          def verifyImage(path,item):
+            assert path.stat().st_size==item['bytes'] and sha(path)==item['sha256'],path
+            assert path.suffix=='.png',path
+            with Image.open(path) as im: im.load()
+            allPng[str(path.relative_to(root))]=item['sha256']
+          def verifyHtml(path,item):
+            assert path.stat().st_size==item['bytes'] and sha(path)==item['sha256'],path
+            assert path.suffix=='.html',path
+            allHTML[str(path.relative_to(root))]={'bytes':item['bytes'],'sha256':item['sha256']}
+          for report in sorted(root.rglob('report.json')):
+            r=json.loads(report.read_text())
+            assert r['product']==expected,(report,r['product'])
+            assert r.get('source',r.get('driver'))==source,report
+            n=4 if case=='FINAL' and r.get('preset') else 8 if case=='FINAL' else 2 if case=='T02-A' else {'M04':8,'B5':16,'C01':12,'C02':12}[case]
+            assert len(r['rows'])==n,report
+            k=r['fixture']['id'] if 'fixture' in r else 'T02' if 'preset' in r else r['kind']
+            counts={'kind':k,'rows':n,'report':sha(report),'images':0,'temporal':0}
+            if 'html' in r: verifyHtml(report.parent/r['html']['file'],r['html'])
+            for row in r['rows']:
+              assert row['status']=='CONFIRMED_BASELINE_DEFECT' if case=='T02-A' else row['status'].startswith('PASS'),row
+              images=row.get('images',row.get('shots',[]))
+              counts['images']+=len(images)
+              counts['temporal']+=int('temporal' in row or 'actualSeconds' in row)
+              assert images
+              for item in images: verifyImage(report.parent/item['file'],item)
+              if case not in ('FINAL','T02-A') and row['host']=='file':
+                verifyHtml(report.parent/(row['preset']+'.html'),row['html'])
+              if case=='FINAL':
+                if 'caption' in row: 
+                  assert row['caption']['clearance']>=2
+                  if 'fullscreenCaption' in row: assert row['fullscreenCaption']['clearance']>=2
+                  if 'temporal' in row: assert row['temporal']['caption']['clearance']>=2
+                if row.get('width')==390 and row.get('height')==640:
+                  selected.append((k+' '+row['host']+' 390x640 (workbench)',report.parent/images[0]['file']))
+                  if 'temporal' in row: selected.append((k+' '+row['host']+' synthetic paused',report.parent/images[-1]['file']))
+                if k=='T02' and row.get('w')==390 and row['host']=='file':
+                  selected.extend((k+' final file '+x['file'].split('-',3)[-1],report.parent/x['file']) for x in images[1:])
+                if k=='M10' and row.get('width')==1024 and row['host']=='file':
+                  selected.append((k+' file 1024x768',report.parent/images[0]['file']))
+              elif case=='T02-A':
+                selected.extend((k+' old '+x['file'],report.parent/x['file']) for x in images)
+              elif row.get('width')==390:
+                selected.append((row['host']+' '+row['preset'],report.parent/images[min(1,len(images)-1)]['file']))
+            reports.append(counts)
+          if case=='FINAL':
+            assert {x['kind'] for x in reports}=={'M10','N03','T02'}
+            b=list(root.rglob('b4-size-receipt-r678.json'));assert len(b)==1
+            data=json.loads(b[0].read_text())
+            assert data['sourceCommit']==expected
+            for x in data['results']:
+              candidates=list(root.rglob(x['preset']+'.html'))
+              assert len(candidates)==1 and x['bytes']<=2500000
+              verifyHtml(candidates[0],x)
+          else: assert len(reports)==1
+          proof={'case':case,'exactProduct':expected,'source':source,'reports':reports,'png':allPng,'html':allHTML}
+          (out/'receipt.json').write_text(json.dumps(proof,indent=2,ensure_ascii=False)+'\n')
+          print('P02_VERIFY '+json.dumps(proof,separators=(',',':')))
+          cols=3 if len(selected)>6 else 2
+          tilew,tileh=305,235
+          grid=Image.new('RGB',(cols*tilew,((len(selected)+cols-1)//cols)*tileh),'#e5e7eb')
+          draw=ImageDraw.Draw(grid)
+          for i,(title,p) in enumerate(selected):
+            with Image.open(p) as im: tile=ImageOps.contain(im.convert('RGB'),(292,214))
+            x,y=(i%cols)*tilew,(i//cols)*tileh
+            grid.paste(tile,(x+(tilew-tile.width)//2,y))
+            draw.text((x+3,y+217),title,fill='#18203b')
+          p=out/'originals-contact.jpg';grid.save(p,format='JPEG',quality=55,optimize=True)
+          b=base64.b64encode(p.read_bytes()).decode()
+          for i in range(0,len(b),3000): print('P02_CONTACT '+str(i)+' '+b[i:i+3000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p02-proof-readback-${{ matrix.key }}
+          path: checked/
+          if-no-files-found: error
+          retention-days: 30
