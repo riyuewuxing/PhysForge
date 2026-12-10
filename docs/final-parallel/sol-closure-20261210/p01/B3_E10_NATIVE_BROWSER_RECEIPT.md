@@ -1,0 +1,7 @@
+# P01 · B3 光学和 E10 原生初值定向真实复验（不是整模正式签收）
+
+- 产品 `5ed55d6b4eef86056b6246c1d07efaaff4b80863`；执行/探针 `aaba0138f93106d31136ef91aa43a11cbfdf8b02`；旧联合基准 `16a3bbb1e474e58b43083af2e784880eebf88597` 的 648 个发布构件清单完全匹配。公开标准 runner [48533877487](https://github.com/riyuewuxing/PhysForge/actions/runs/48533877487)，[原件 16400022277](https://github.com/riyuewuxing/PhysForge/actions/runs/48533877487/artifacts/16400022277)。ZIP SHA-256 `83733eb1f52411ff6118610a7862086487397c4bfa21b46039ab1fced0e77759`；独立下载 CRC 与 16 原图 SHA 全符合。Chrome 158.0.8127.88，公开 Linux Standard runner，1440×900 CSS／DPR1，未动 S03。
+- 单测实际发现 6/6 文件、37/37 断言（B3 controls 5／directScalarGroups 3／engine 13／v2-builder 5／visualStyle 9，E10 native 2）。非零逐文件验证。B3 两个 canonical 红灯的实质检查均保留并通过。真实离线文件 2,200,238 bytes，SHA-256 `27db35a598eadfec5c2e90f516b038c286bd467117db1d7ee8e61c320f45e5e9`，file: 且网络禁用、未发出 HTTP 请求。
+- **B3 TIR 和薄透镜**：双方均用真实鼠标命中入射光线中部和实际物箭头，改动过程中相机不漂移；空交点不改角度；35° 时实画折射 59.357550964°，随后拖到55°，实画反/透功率1/0。物距拖至 u=f=0.65 m 后，模型输出无有限像、两出射光平行。12 幅原图分别包含闲置/悬停/实际结果，旁路控制未伪饰物理场景；不计为新四旗舰正式问签。
+- **E10 Web 负控、实际空间点选缺口**：旧 Helmholtz 同一模型原生 q/m 步进0.2，场景初始1.5但原生范围显示1.6，可信键盘往返仍1.6。新有限线圈原生 3D raycast 确认实际可见且未遮挡粒子，控件步进0.1，实际1.5→1.6→1.5，通过原生验证与 Apply。真实运行至 0.7125 s，位矢变化、速度模守恒、运行中和暂停后初值编辑隐藏、回到 t=0 保留1.5。记录含确切 CSS 位置、状态及可信事件；非物理触控/GPU。旧 [48530803979](https://github.com/riyuewuxing/PhysForge/actions/runs/48530803979) 中断网有限线圈正控、其余 17 个定向库存场景独立保留，未把旧 Web 隐藏侧栏探针称通过。
+- 与 P03 集成按模型文件边界 intake。E10 此定向试验带同源 bitwise 无差异的缓存实验，实际最终引擎已回到 `cff32519` 的原冻结原件；不将缓存时间或 Web 软件渲染冒充性能门禁。最终联合源码需要 P03 完成全域回归与 L3。无正式入库增量。

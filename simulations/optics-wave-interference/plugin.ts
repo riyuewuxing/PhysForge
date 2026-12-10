@@ -14,6 +14,8 @@ import {
   type WaveOpticsState
 } from './engine.js';
 
+const WAVELENGTH_STEP_NM = 1;
+
 const paramSchema: readonly ParamFieldSpec<WaveOpticsParams>[] = [
   {
     key: 'mode',
@@ -26,7 +28,7 @@ const paramSchema: readonly ParamFieldSpec<WaveOpticsParams>[] = [
       { value: 'single-slit-grating', label: '夫琅禾费单缝/光栅衍射与缺级' }
     ]
   },
-  { key: 'wavelengthNm', kind: 'number', label: '入射单色光波长 λ', unit: 'nm', min: 400, max: 700, step: 5, defaultValue: 589 },
+  { key: 'wavelengthNm', kind: 'number', label: '入射单色光波长 λ', unit: 'nm', min: 400, max: 700, step: WAVELENGTH_STEP_NM, defaultValue: 589 },
   { key: 'refractiveIndexN2', kind: 'number', label: '薄膜折射率 n₂', unit: '', min: 1.0, max: 1.8, step: 0.05, defaultValue: 1.0 },
   { key: 'wedgeAngleDeg', kind: 'number', label: '劈尖夹角 α', unit: '°', min: 0, max: 0.03, step: 0.002, defaultValue: 0.012 },
   {
@@ -61,7 +63,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "nm",
         "min": 400,
         "max": 700,
-        "step": 5,
+        "step": WAVELENGTH_STEP_NM,
         "precision": 1
       },
       {
@@ -104,7 +106,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "nm",
         "min": 400,
         "max": 700,
-        "step": 5,
+        "step": WAVELENGTH_STEP_NM,
         "precision": 0
       },
       {
@@ -156,7 +158,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "nm",
         "min": 400,
         "max": 700,
-        "step": 5,
+        "step": WAVELENGTH_STEP_NM,
         "precision": 0
       }
     ],
@@ -188,7 +190,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "nm",
         "min": 400,
         "max": 700,
-        "step": 5,
+        "step": WAVELENGTH_STEP_NM,
         "precision": 0
       }
     ],
@@ -224,14 +226,10 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
   paramSchema,
   presets: waveOpticsPresets,
   defaultView:{scale:0.85},
-  // Grating presets include exact 633 nm and 589 nm stock wavelengths. With min=400 nm,
-  // a 5 nm native-control step snaps these to 635/590 and marks number inputs step-invalid.
-  // Use 1 nm only for the grating controls: preserve the authored wavelength and physics,
-  // while leaving the shared/base 5 nm step for thin-film and Newton modes unchanged.
+  // Exact 532/589/633 nm stocks remain reachable through the same 1 nm grid in all modes.
   getParamFields:(p)=>paramSchema
     .filter(f=>['mode','wavelengthNm',...(p.mode==='thin-film-wedge'?['refractiveIndexN2','wedgeAngleDeg','defectMode','halfWaveLoss']:p.mode==='newtons-rings'?['refractiveIndexN2','lensRadiusR','halfWaveLoss']:['slitWidthMicron','slitCountN',...(p.slitCountN>1?['gratingPitchMicron']:[])])].includes(f.key))
-    .map(f=>f.kind==='number'&&f.key==='wavelengthNm'&&p.mode==='single-slit-grating'?{...f,step:1}:
-      f.kind==='number'&&f.key==='slitWidthMicron'&&p.slitWidthMicron<=12?{...f,max:12}:
+    .map(f=>f.kind==='number'&&f.key==='slitWidthMicron'&&p.slitWidthMicron<=12?{...f,max:12}:
       f.kind==='number'&&f.key==='gratingPitchMicron'&&p.gratingPitchMicron<=30?{...f,max:30}:f),
   engine: {
     createInitialState,

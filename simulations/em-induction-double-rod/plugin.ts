@@ -45,6 +45,8 @@ function snapDirectInput(raw:number,min:number,max:number,step:number):number|un
   return Number((min+Math.round((bounded-min)/step)*step).toFixed(decimals));
 }
 
+const EXTERNAL_RESISTOR_STEP_OHM = .1;
+
 const paramSchema: readonly ParamFieldSpec<InductionParams>[] = [
   {
     key: 'rodMode',
@@ -134,7 +136,7 @@ const paramSchema: readonly ParamFieldSpec<InductionParams>[] = [
     unit: 'Ω',
     min: 0,
     max: 6,
-    step: 0.2,
+    step: EXTERNAL_RESISTOR_STEP_OHM,
     defaultValue: 1.5
   },
   {
@@ -283,7 +285,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "Ω",
         "min": 0,
         "max": 6,
-        "step": 0.2,
+        "step": EXTERNAL_RESISTOR_STEP_OHM,
         "precision": 2
       },
       {
@@ -338,7 +340,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "Ω",
         "min": 0,
         "max": 6,
-        "step": 0.2,
+        "step": EXTERNAL_RESISTOR_STEP_OHM,
         "precision": 2
       }
     ],
