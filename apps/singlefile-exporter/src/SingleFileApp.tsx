@@ -597,12 +597,16 @@ export const SingleFileApp: React.FC = () => {
       const source=targetPlugin as SimulationPluginV2;
       const layerSet=new Set(layers);
       const editable=!!frame && frame.t === 0 && !latestRef.current.isPlaying && scrub === null && !masked;
-      const handles=editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : [];
-      directScalarSurface.current = { source, params:pm, viewport:vp, layers:layerSet, editable,
-        layoutContext:__PHYSFORGE_E02_OWNER_VIEWPORT__&&editable&&rollingManualView.current&&location.protocol==='file:'
-          ? source.getManualDirectScalarLayout?.(pm,vp,canvas,'file-origin',handles)
-          : explicitFileOwnerLayout(pm.mode,atomicSlice,astroScope),
-        handles};
+      if(__PHYSFORGE_E02_OWNER_VIEWPORT__&&editable&&rollingManualView.current&&location.protocol==='file:'){
+        const handles=drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : [];
+        directScalarSurface.current = {source,params:pm,viewport:vp,layers:layerSet,editable,
+          layoutContext:source.getManualDirectScalarLayout?.(pm,vp,canvas,'file-origin',handles),handles};
+      }else {
+        // Non-E02 slices keep their own stable adapter and exclude the live-owner path at build time.
+        directScalarSurface.current = { source, params:pm, viewport:vp, layers:layerSet, editable,
+          layoutContext:explicitFileOwnerLayout(pm.mode,atomicSlice,astroScope),
+          handles:editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : []};
+      }
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
     }
     ctx.save();
@@ -901,13 +905,6 @@ export const SingleFileApp: React.FC = () => {
   useLayoutEffect(()=>{
     if(capacitorSlice&&latestRef.current.scrubTime===null){drawCanvas();emitSummary(true);}
   },[params.probeFracP,params.groundMode]);
-  useEffect(()=>{
-    if(!__PHYSFORGE_E02_OWNER_VIEWPORT__)return;
-    const update=()=>{if(rollingManualView.current)drawCanvas();};
-    addEventListener('scroll',update,true);visualViewport?.addEventListener('resize',update);visualViewport?.addEventListener('scroll',update);
-    return()=>{removeEventListener('scroll',update,true);visualViewport?.removeEventListener('resize',update);visualViewport?.removeEventListener('scroll',update);};
-  },[]);
-
   useEffect(()=>()=>{if(simStateRef.current!==null)targetPlugin.engine.disposeState?.(simStateRef.current);},[]);
 
   useEffect(()=>{
@@ -997,6 +994,19 @@ export const SingleFileApp: React.FC = () => {
     updateSize();
     const ro = new ResizeObserver(updateSize);
     ro.observe(box);
+    if(__PHYSFORGE_E02_OWNER_VIEWPORT__){
+      const visible=window.visualViewport;
+      const update=()=>{if(rollingManualView.current)drawCanvas();};
+      addEventListener('scroll',update,true);
+      visible?.addEventListener('resize',update);
+      visible?.addEventListener('scroll',update);
+      return ()=>{
+        ro.disconnect();
+        removeEventListener('scroll',update,true);
+        visible?.removeEventListener('resize',update);
+        visible?.removeEventListener('scroll',update);
+      };
+    }
     return () => ro.disconnect();
   }, []);
 
