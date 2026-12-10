@@ -164,8 +164,9 @@ try{
   for(const host of ['web','file']){
     const row={host,images:[]};report.rows.push(row);
     const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,locale:'zh-CN',offline:host==='file',serviceWorkers:'block'});
+    const page=await ctx.newPage();
     try{
-      const page=await ctx.newPage();page.setDefaultTimeout(11000);await page.addInitScript(instrument);
+      page.setDefaultTimeout(11000);await page.addInitScript(instrument);
       page.on('pageerror',e=>report.errors.push(host+': '+e.message));
       await page.route('**/*',route=>{
         const u=route.request().url();
@@ -245,13 +246,13 @@ try{
         assert.ok(await owner.evaluate(el=>el===document.activeElement),'Apply restores native focus');
         return (await state(c)).readback;
       };
-      const epsilon=await apply(ids[0],'dielectricEr',3,'er-raise');
+      const epsilon=await apply(ids[0],'dielectricEr',3,'er-raise');row.epsilonRaised=epsilon;
       assert.equal(epsilon.t,0);assert.equal(epsilon.voltageV,200);
-      assert.ok(Math.abs(epsilon.chargeC/before.readback.chargeC-3/2.5)<1e-9,'closed-U dielectric charge must scale with epsilon_r');
+      assert.ok(Math.abs(epsilon.chargeNC/before.readback.chargeNC-3/2.5)<1e-9,'closed-U dielectric charge must scale with epsilon_r');
       await apply(ids[0],'dielectricEr',2.5,'er-restore');
-      const u=await apply(ids[1],'sourceVoltageU0',210,'u-raise');
+      const u=await apply(ids[1],'sourceVoltageU0',210,'u-raise');row.voltageRaised=u;
       assert.equal(u.t,0);assert.equal(u.voltageV,210);
-      assert.ok(Math.abs(u.chargeC/before.readback.chargeC-210/200)<1e-9,'closed-U charge must track native voltage');
+      assert.ok(Math.abs(u.chargeNC/before.readback.chargeNC-210/200)<1e-9,'closed-U charge must track native voltage');
       await apply(ids[1],'sourceVoltageU0',200,'u-restore');
       assert.deepEqual((await state(c)).readback,before.readback);
       row.clicks=await page.evaluate(()=>window.__e02Manual.clicks);
