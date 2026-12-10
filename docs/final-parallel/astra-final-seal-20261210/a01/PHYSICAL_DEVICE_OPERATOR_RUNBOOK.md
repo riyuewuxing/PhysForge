@@ -1,11 +1,11 @@
 # 真实设备与发布前检查：只供另行授权后的操作者
 
-**未在实体 GPU/iPad/投影机或真实模型服务执行。** 当前候选 `f244885358ee08ba98dd5b9b3350cf74ee808bb6` 仍在施工；不能因下述清单齐备而发版、给正式分或要求现在交密钥。正式冻结产品历史 `8361aed95767a994fab2b07c71b775249c97bbe8`，分支交接 `08be916e93c15698aed267ee03d0c4c001b419a1`；要测试更新产品必须换成它对应的两份清单，旧结果保留原 SHA，不重写日期。
+**未在实体 GPU/iPad/投影机或真实模型服务执行。** 当前候选 `b4428e50e06380cc50bf3ace21e7872363949fd4` 仍在施工；不能因下述清单齐备而发版、给正式分或要求现在交密钥。正式冻结产品历史 `8361aed95767a994fab2b07c71b775249c97bbe8`，分支交接 `08be916e93c15698aed267ee03d0c4c001b419a1`；要测试更新产品必须换成它对应的两份清单，旧结果保留原 SHA，不重写日期。
 
 ## 1. 取真实产品，不在私库或本地重建
 
-- 从公开 runner 下载[精确双路径静态产物](https://github.com/riyuewuxing/PhysForge/actions/runs/48608962188/artifacts/16434973649)及[同次构建证明](https://github.com/riyuewuxing/PhysForge/actions/runs/48608962188/artifacts/16434074316)。root 和 Pages 各 648 文件；`root.SHA256SUMS` 本身 SHA `e3c856932b33f6977c6b018a3976fc762a369f5d9001bde3f0a3bd9f50455497`，`pages.SHA256SUMS` SHA `c3debd4c57cdd23f97ff8746c5747db7a6ce81794423e990b560f620194aeee9`。先核清单文件本身，再逐文件校验；失败即停止。iPad/Safari 从受控 HTTPS 来源打开同一产物，此处没有部署，也不修改用户现有系统、权限或浏览器。真实单文件只双击自己的已核文件，不更改 file:// 安全设置来取得通过。
-- 截止此候选真正测得入口 gzip 根 349584B、Pages 349614B，预算各 <350000B；B4 两个实产见 CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json，均须 <2500000B 且记录原 SHA。发布前记录最终产品 SHA、静态部署的 base、入口文件和完整清单；未获准部署时只列步骤不执行。
+- 从公开 runner 下载[精确双路径静态产物](https://github.com/riyuewuxing/PhysForge/actions/runs/48619664375/artifacts/16440835281)及[同次构建证明](https://github.com/riyuewuxing/PhysForge/actions/runs/48619664375/artifacts/16441115018)。root 和 Pages 各 648 文件；`root.SHA256SUMS` 本身 SHA `28e6ddbd54548776dfa589dd86802b5f958bee5b63134033a5e672480d4e9942`，`pages.SHA256SUMS` SHA `a55105ae3b8177d092c29e8183875e8a9b0d12cd2d06d4cb39624d694dc79a48`。先核清单文件本身，再逐文件校验；失败即停止。iPad/Safari 从受控 HTTPS 来源打开同一产物，此处没有部署，也不修改用户现有系统、权限或浏览器。真实单文件只双击自己的已核文件，不更改 file:// 安全设置来取得通过。
+- 截止此候选真正测得入口 gzip 根 349598B、Pages 349599B，预算各 <350000B；B4 两个实产见 CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json，均须 <2500000B 且记录原 SHA。发布前记录最终产品 SHA、静态部署的 base、入口文件和完整清单；未获准部署时只列步骤不执行。
 
 ## 2. E10 显示与性能（真实 GPU，不将 software/unknown 当硬件）
 

@@ -1,5 +1,15 @@
 # A01 verified resumption checkpoint (not a final seal)
 
+## 18:56 UTC · 首批九个整键技术结案；非正式封板
+
+- 当前真实产品 [b4428e50](https://github.com/riyuewuxing/PhysForge/commit/b4428e50e06380cc50bf3ace21e7872363949fd4)。E01 9/9 稳定键的 A–G 证据逐行接通：双端独立物理、真实时序/原生操作，教师两基址六种实物导出，完整记录在 [E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json](./E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json)。其中 **8 个原未签、1 个原已签**；技术状态 VERIFIED_EQUIVALENT 是因为 B/E 复用有依赖等价证据的已阅图，其他当前实跑并非只复用。没有改正式数。42/256 中 9 行技术证据闭合、216 行 NEEDS_WORK、31 普通范围保护；隔离两键另记。旧220等待中尚未整行结案211；正式176/258、旗舰0/4不变。这不是项目完成率。
+- [B442 最终联合验证](https://github.com/riyuewuxing/PhysForge/actions/runs/48619664375) 的实际结果为 **23/23 个工序**、208个非空测试文件、1218项断言，实际发现208/208；主入口 349598/349599 B，根/Pages各648文件，B4两件2499920/2499921 B。原 canonical S02三条真实TS2322和整库43项Vault红灯保持，不把隔离选择冒充整库。上一轮第一次运行见 [48619019683](https://github.com/riyuewuxing/PhysForge/actions/runs/48619019683)，旧计数器只接收1217而真实套件新增一个测试；保留失败历史，改为更严1218且录屏测试必须4/4后才在精确同产品取得当前结果。
+- 首次触板的录像从空文件、默认码率下真实闪烁，修到两条真实发行路径均通过。物理时钟始终保持0.45355339059330274 s，未跑动模型伪造视频。独立解码根 67 帧/Pages 27 帧，正确声明色域下与源画面最大RGB均差 1.091/1.070（0–255），与默认错误色域差异另列。[12次同源受控对照](https://github.com/riyuewuxing/PhysForge/actions/runs/48617985228)、[浏览器实播及独立磁盘解码](https://github.com/riyuewuxing/PhysForge/actions/runs/48619664375)。
+- [当前E01九键及两振子](https://github.com/riyuewuxing/PhysForge/actions/runs/48621000787)：九件各自真实断网HTML与前一已阅视觉候选逐字节相同；[逐键动态取证](https://github.com/riyuewuxing/PhysForge/actions/runs/48621376288)确认根和Pages各9个真实加载依赖：同字节或仅变经实证的构建文件名，CSS及5种字体准确同源；导出代码本身变了，所以专门重跑18次，未以此复用视频。324张原始视觉图逐组实际看图或与以前已看原图逐字节相同（19组直接、17组已阅同字节），另将36张UHD黑板图实际做成四个九图核查；1024文件原尺寸三点场的 E、v₀ 与 q/m 已确认不重叠。9组真实6×印刷图也直接查过；不是把哈希核对当审美签收。
+- [针对原P03冻结8361与当前B442的178键](https://github.com/riyuewuxing/PhysForge/actions/runs/48620837370) 双基址都见到准确课堂键和画布，不是全绿：每一键实际请求的共享JS/CSS均有真变化，不能直接复用冻结宿主的所有旧证据；对每键保留变化清单，在E01以逐项补验解决，其余继续。[4个可见光与2个被动玻尔](https://github.com/riyuewuxing/PhysForge/actions/runs/48617706663)各自只记实测子门禁。实体GPU/iPad/投影、真实在线 BYOK、正式签收仍未执行。下一行动：按当前全部未签项目清单，处理10个已获当前本地物理/原生证据的普通机械和常微分方程课堂键、热学七键、X02 四键等的共享宿主/图像/导出；推进其余旧等待，不盲目重跑物理引擎。
+
+---
+
 ## 18:14 UTC · f244 同源终局复验与两个确切产品缺陷（非封板）
 
 - [当前产品 f2448853](https://github.com/riyuewuxing/PhysForge/commit/f244885358ee08ba98dd5b9b3350cf74ee808bb6)，联合[14/14工序](https://github.com/riyuewuxing/PhysForge/actions/runs/48608962188)，授权选择 **208份非空测试、1215/1215**；两个基址648+648文件、入口gzip 349584/349614 B；B4两件2499920/2499921 B。许可范围内通过与原全仓S02三条TS2322、原43项 Vault 退出1分列，不能称全仓通过。

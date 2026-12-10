@@ -872,8 +872,8 @@
     "pair": "c92dbbe3feac649b845329125555d307e17ba3ee5ce6ea38562b4f1c6bb6d933",
     "report": "e90e545eb2372fbb86e14eba63e723d5ddae06fb006105466e190fa70a559ee9"
   },
-  "latestCandidate": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
-  "currentProductReadiness": "PARTIAL_OR_BLOCKED: real compact E01 readout and stationary E01 WebM failures remain. 176/258 original and 0/4 image signoffs unaffected.",
+  "latestCandidate": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+  "currentProductReadiness": "PARTIAL_OR_BLOCKED while remaining 216 authorisable rows have unfinished A–G evidence; freeze for verification, no main/release/admission action.",
   "releaseRuntimeComparison": {
     "file": "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json",
     "reproduce": "compare_actual_bundles.py",
@@ -913,7 +913,7 @@
   ],
   "recentNativeReceipts": "CURRENT475_VERIFIED_RECEIPTS.json",
   "lastVisualProductExperiment": "E10_POSE_EXPERIMENT.json",
-  "activeEvidenceSnapshot": "CURRENT_F244_RECEIPTS.json",
+  "activeEvidenceSnapshot": "CURRENT_B442_RECEIPTS.json",
   "nativeRunIndex": {
     "48608962188": {
       "name": "Current gated engineering + platform + B2 E10 and four flagship",
@@ -1003,5 +1003,7 @@
         16436561806
       ]
     }
-  }
+  },
+  "e01ExactClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json",
+  "frozenOwnerEdges": "P03_FROZEN_TO_B442_NATIVE_EDGES.json"
 }

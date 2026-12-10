@@ -52,6 +52,16 @@ for r in rows:
     if status in blocked:
         need(bool(r.get('statusBasis')) and bool(r.get('next')) and (r['statusBasis'] in ledger['terms'] or r.get('blockerEvidence')),id+': no blocker, evidence or remedy')
     if status=='NOT_APPLICABLE': need(bool(r.get('specification')),id+': no specification')
+    if r.get('statusBasis')=='all-authorized-e01-evidence':
+        need(r['model']=='em-electrostatic-field' and status=='VERIFIED_EQUIVALENT',id+': unexpected scope')
+        need(set(r['gateEvidence'])==set('ABCDEFG') and r.get('historicalAuxiliaryEvidence') is not None,id+': historical/release provenance')
+        dep=r.get('dependencyClosure',{})
+        need(dep.get('product')==ledger['product'] and len(dep.get('offlineExact',''))==64 and len(dep.get('rootAndPages',[]))==2,id+': no two-base+offline proof')
+        for ed in dep.get('rootAndPages',[]):
+            need(ed.get('requests',0)>0 and ed.get('nontrivialChanges')==0 and len(ed.get('hash',''))==64,id+': compiled layout dependency is not equivalent')
+need(sum(r['technicalStatus'] in good for r in rows)==ledger['summary']['wholeRowsVerified'],'summary good keys != actual')
+need(sum(r['technicalStatus']=='NEEDS_WORK' for r in rows)==ledger['summary']['currentWholeRowsOpen'],'summary open keys != actual')
+
 print(json.dumps({'product':ledger['product'],'rows':len(rows),'technicalCounts':dict(Counter(r['technicalStatus'] for r in rows)), 'openIDs':[r['id'] for r in rows if r['technicalStatus']=='NEEDS_WORK'], 'unadjudicatedOldIDs':[r['id'] for r in rows if r['in220'] and r['technicalStatus']=='NEEDS_WORK'],'errors':check},ensure_ascii=False,indent=2))
 if check: sys.exit(1)
 if args.require_terminal and (any(r['technicalStatus']=='NEEDS_WORK' for r in rows) or ledger['phase']!='SECOND_AUDIT_COMPLETE'): sys.exit(2)
