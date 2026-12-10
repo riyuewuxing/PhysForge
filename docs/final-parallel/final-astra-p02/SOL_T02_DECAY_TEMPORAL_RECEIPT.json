@@ -1050,5 +1050,95 @@
     "newStockPairedPromotions": 0,
     "formalPromotions": 0
   },
-  "cutoff": "Protected S03 absent from sparse checkout and temporary catalog+registry before install/export; model-specific N03 synthetic stock only. M10/S04 static-only, N02 Bohr-only, C03 static-only; no changes in this run. Hardware/BYOK/release not run."
+  "cutoff": "Protected S03 absent from sparse checkout and temporary catalog+registry before install/export; model-specific N03 synthetic stock only. M10/S04 static-only, N02 Bohr-only, C03 static-only; no changes in this run. Hardware/BYOK/release not run.",
+  "archiveIndependentReadback": {
+    "zip": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
+    "crc": "PASS",
+    "reportSha": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
+    "images": 32,
+    "html": 8,
+    "frames": 8,
+    "cross": [
+      {
+        "stock": "kinetic-md-300-maxwell",
+        "common": 26,
+        "timeMax": 1.3458333333,
+        "maxDifference": {
+          "e": 0,
+          "gasE": 0,
+          "impulse": 0,
+          "collisions": 0,
+          "trails": 0
+        }
+      },
+      {
+        "stock": "md-400-pollen",
+        "common": 7,
+        "timeMax": 1.3958333333,
+        "maxDifference": {
+          "e": 0,
+          "gasE": 0,
+          "impulse": 0,
+          "collisions": 0,
+          "trails": 0
+        }
+      },
+      {
+        "stock": "md-fast-sample",
+        "common": 5,
+        "timeMax": 0.6,
+        "maxDifference": {
+          "e": 0,
+          "gasE": 0,
+          "impulse": 0,
+          "collisions": 0,
+          "trails": 0
+        }
+      },
+      {
+        "stock": "half-life-mc-ensemble",
+        "common": 39,
+        "timeMax": 4.1958333333,
+        "maxDifference": {
+          "n": 0,
+          "expect": 0,
+          "fraction": 0
+        }
+      }
+    ],
+    "contacts": {
+      "contact-carnot-crossed-reservoirs.jpg": {
+        "bytes": 26818,
+        "sha256": "e89501bd8336c3fd36cade3e4048d291f65b498b14eefdaaa9ef4b7e77b76057"
+      },
+      "contact-carnot-ideal-cycle.jpg": {
+        "bytes": 35125,
+        "sha256": "2948f9a447b00ed1d68221afe6b00dbaaa4d521505939b8c9549d1363c62fe22"
+      },
+      "contact-half-life-mc-ensemble.jpg": {
+        "bytes": 65047,
+        "sha256": "fdfad8792e0cd5e8c50fdadcce99c3b3b31be7a57f5d14b8b42fcd2f80af5ff7"
+      },
+      "contact-kinetic-md-300-maxwell.jpg": {
+        "bytes": 85932,
+        "sha256": "aef05034cf549a9266fdf839a3a5cfb09b801e21522d279997ce77282388fa28"
+      },
+      "contact-md-400-pollen.jpg": {
+        "bytes": 85728,
+        "sha256": "296237cd1360e313afbcbc13c1aec7651464561ff79fc19533b2bfc73e1f4674"
+      },
+      "contact-md-fast-sample.jpg": {
+        "bytes": 82025,
+        "sha256": "0a91107cdef5f7ffb482744356265993239447d3c4028960176e7322ebf85c20"
+      },
+      "contact-rect-pv-thermo-cycle.jpg": {
+        "bytes": 35144,
+        "sha256": "c7c03492552427085f4e8077aff7ebab07f5a4d6b94e496192dc123ebd4179da"
+      },
+      "contact-rect-pv-wide.jpg": {
+        "bytes": 35217,
+        "sha256": "35506f0c5cf75d3ecf96f54fc81efbea381e86a328a6ab32bf1f7dffb6016804"
+      }
+    }
+  }
 }
