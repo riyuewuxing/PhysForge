@@ -1,14 +1,14 @@
-import { worldToScreen, type ControlHandle, type DirectScalarLayoutContext, type DirectScalarPixelRect, type ParamRecord, type Viewport } from '@physforge/sim-sdk';
+import { worldToScreen, type ControlHandle, type DirectScalarLayoutContext, type DirectScalarPixelRect, type ParamRecord, type Viewport } from './index.js';
 
 const clipping = /^(auto|scroll|hidden|clip|overlay)$/;
 
-export function isCompactE02ManualOwner(params: ParamRecord, viewport: Viewport): boolean {
+function isCompactE02ManualOwner(params: ParamRecord, viewport: Viewport): boolean {
   const {width,height}=viewport;
   return params.switchMode==='closed-const-u'&&!params.oilDropEnabled&&width>=320&&width<=420&&height>=410&&height>=.90*width;
 }
 
 /** Measured in the current canvas coordinates; no model physics or fixed host offsets. */
-export function measureDirectOwnerViewport(
+function measureDirectOwnerViewport(
   canvas: HTMLCanvasElement, viewport: Viewport, host: DirectScalarLayoutContext['host'],
   chrome: readonly string[], handles: readonly ControlHandle[], rightLimit = viewport.width
 ): DirectScalarLayoutContext {
@@ -48,4 +48,13 @@ export function measureDirectOwnerViewport(
       right:Math.max(...points.map(p=>p.x))+pad,bottom:Math.max(...points.map(p=>p.y))+pad});
   }
   return {host,ownerViewport:{clip,occupied}};
+}
+
+const webChrome=['right-control-panel','floating-scope-dock','stage-tool-dock','fullscreen-title','fullscreen-formula','fullscreen-controls','left-catalog-sidebar','tools-menu'];
+const fileChrome=['sf-uplot','sf-parameter-panel'];
+/** Only the E02 presentation adapter imports this module. No data reads or solver side effects. */
+export function measureCompactE02OwnerLayout(params:ParamRecord, viewport:Viewport, canvas:HTMLCanvasElement,
+  host:DirectScalarLayoutContext['host'], handles:readonly ControlHandle[],right?:number):DirectScalarLayoutContext|undefined {
+  return isCompactE02ManualOwner(params,viewport)
+    ? measureDirectOwnerViewport(canvas,viewport,host,host==='web'?webChrome:fileChrome,handles,right) : undefined;
 }

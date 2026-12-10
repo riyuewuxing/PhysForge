@@ -422,6 +422,9 @@ export interface SimulationPluginV2<TParams extends ParamRecord = ParamRecord, T
   defaultView?: PluginDefaultViewSpec<TParams>;
   renderMode?: 'canvas2d' | 'three3d' | 'hybrid';
   getDirectScalarGroups?: (params: TParams, viewport?: Viewport, layoutContext?: DirectScalarLayoutContext) => readonly DirectScalarGroup[];
+  /** Optional view-only adapter loaded with the opt-in plugin, not the startup application. */
+  getManualDirectScalarLayout?: (params:TParams, viewport:Viewport, canvas:HTMLCanvasElement,
+    host:DirectScalarLayoutContext['host'], handles:readonly ControlHandle[], right?:number) => DirectScalarLayoutContext|undefined;
   getControlHandles?: (state: TState, params: TParams, viewport?: Viewport) => ControlHandle[];
   getForceVectors?: (state: TState, params: TParams, activeLayers?: ReadonlySet<string>) => ForceVectorItem[];
   referenceFrames?: readonly ReferenceFrameSpec<TParams, TState>[];

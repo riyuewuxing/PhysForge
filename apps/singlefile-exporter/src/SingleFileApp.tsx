@@ -1,4 +1,3 @@
-import { isCompactE02ManualOwner, measureDirectOwnerViewport } from '../../web/src/stage/directOwnerViewport.js';
 import { isDirectObservationPatch } from '../../web/src/stage/directObservation.js';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
 import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
@@ -600,8 +599,8 @@ export const SingleFileApp: React.FC = () => {
       const editable=!!frame && frame.t === 0 && !latestRef.current.isPlaying && scrub === null && !masked;
       const handles=editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : [];
       directScalarSurface.current = { source, params:pm, viewport:vp, layers:layerSet, editable,
-        layoutContext:__PHYSFORGE_E02_OWNER_VIEWPORT__&&editable&&rollingManualView.current&&location.protocol==='file:'&&isCompactE02ManualOwner(pm,vp)
-          ? measureDirectOwnerViewport(canvas,vp,'file-origin',['sf-uplot','sf-parameter-panel'],handles)
+        layoutContext:__PHYSFORGE_E02_OWNER_VIEWPORT__&&editable&&rollingManualView.current&&location.protocol==='file:'
+          ? source.getManualDirectScalarLayout?.(pm,vp,canvas,'file-origin',handles)
           : explicitFileOwnerLayout(pm.mode,atomicSlice,astroScope),
         handles};
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);

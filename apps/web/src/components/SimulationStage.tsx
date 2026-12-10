@@ -1,4 +1,3 @@
-import { isCompactE02ManualOwner, measureDirectOwnerViewport } from '../stage/directOwnerViewport.js';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';
 import { isStockS02Story } from '../presentation/storyCamera.js';
 import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-3d-magnetic-fields/engine.js';
@@ -3051,9 +3050,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const editable=frame !== null && frame.t === 0 && !cur.isPlaying && scrub === null && !masked && !requestedStoryDeckRef.current;
       const panel=editable?readMeasuredObstacles().find(o=>o.role==='panel'&&o.rect.left>vp.width*.45&&o.rect.right>vp.width*.7):undefined;
       const handles=editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layers) : [];
-      const layoutContext=editable&&p.meta.id==='em-capacitor-millikan'&&userTransformedViewRef.current&&isCompactE02ManualOwner(pm,vp)
-        ? measureDirectOwnerViewport(canvas,vp,'web',
-          ['right-control-panel','floating-scope-dock','stage-tool-dock','fullscreen-title','fullscreen-formula','fullscreen-controls','left-catalog-sidebar','tools-menu'],handles,panel?.rect.left)
+      const layoutContext=editable&&p.meta.id==='em-capacitor-millikan'&&userTransformedViewRef.current
+        ? source.getManualDirectScalarLayout?.(pm,vp,canvas,'web',handles,panel?.rect.left)
         : undefined;
       directScalarSurface.current = {source, params:pm, viewport:vp, layers, editable, right:panel?.rect.left, handles, layoutContext};
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
