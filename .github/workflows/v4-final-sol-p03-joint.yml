@@ -1,0 +1,281 @@
+name: P03 fixed joint release candidate scoped build, native W02, PWA and original gold
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p03-20261209']
+    paths: ['.github/workflows/v4-final-sol-p03-joint.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: '16a3bbb1e474e58b43083af2e784880eebf88597'
+jobs:
+  assemble:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p03-20261209
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Verify the reviewed tree, discover three tests, assemble both Web bases and exact B4/W02 slices
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          verify(){
+            test "$(git rev-parse "HEAD:$1")" = "$2"
+          }
+          verify simulations/wave-2d-ripple-fdtd/diagram.ts f51e8f17d381150f1f0ecdb0e235ceca730451ce
+          verify simulations/wave-2d-ripple-fdtd/plugin.ts 80c3975c5f4b16fdad10b1218eb136fdad5c65c4
+          verify simulations/wave-2d-ripple-fdtd/PHYSICS_SPEC.md 1378522e343c9d782ed73d7731f7c191af05f84a
+          verify simulations/wave-2d-ripple-fdtd/apertureEquality.test.ts 793cf56e1e58d42e6347a6f3a6b4ac2721c558ba
+          verify simulations/wave-2d-ripple-fdtd/engine.ts 249281de6a20c9126877c1688bfbcd80c23ab7bb
+          verify scripts/audit-v4-sol-p01-w02-equality.mjs 43166a70e600089d55573a28513ab0a10b7520c8
+          mkdir -p artifacts/p03-final-provenance artifacts/p01-wave-equality
+          t=artifacts/p03-final-provenance
+          pnpm --filter @physforge/web typecheck > "$t/web-typecheck.log" 2>&1
+          pnpm exec vitest run apps/web/src/stage/e10FrameDamage.test.ts apps/web/src/stage/e10SceneFocus.test.ts simulations/wave-2d-ripple-fdtd/apertureEquality.test.ts --reporter=json --outputFile="$t/vitest.json"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('artifacts/p03-final-provenance/vitest.json'));
+          assert.equal(r.testResults.length,3);
+          for(const [name,n] of [['e10FrameDamage.test.ts',4],['e10SceneFocus.test.ts',6],['apertureEquality.test.ts',3]]){
+            const t=r.testResults.find(x=>x.name.endsWith('/'+name));
+            assert.ok(t,'undiscovered '+name);
+            assert.equal(t.assertionResults.length,n);
+            assert.ok(t.assertionResults.every(x=>x.status==='passed'));
+          }
+          assert.equal(r.numPassedTests,13);
+          JS
+          VITE_BASE_PATH=/ pnpm --filter @physforge/web build > "$t/root-build.log" 2>&1
+          mv apps/web/dist artifacts/root-dist
+          VITE_BASE_PATH=/PhysForge/ pnpm -r --filter '!@physforge/singlefile-exporter' --if-present build > "$t/pages-and-packages-build.log" 2>&1
+          mv apps/web/dist artifacts/pages-dist
+          for dir in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault;do test -s "packages/$dir/dist/index.js";done
+          for o in root pages;do (cd "artifacts/$o-dist";find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$t/$o.SHA256SUMS";done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          import {createHash} from 'node:crypto';
+          const orig='artifacts/p03-final-provenance';
+          for(const [o,base] of [['root','/'],['pages','/PhysForge/']]){
+            const d='artifacts/'+o+'-dist/';
+            const index=fs.readFileSync(d+'index.html','utf8');
+            const entry=index.match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];
+            assert.ok(entry?.startsWith(base+'assets/index-'),entry);
+            const gzip=gzipSync(fs.readFileSync(d+entry.slice(base.length))).length;
+            const manifest=fs.readFileSync(orig+'/'+o+'.SHA256SUMS');
+            const count=manifest.toString().trim().split('\n').length;
+            assert.ok(gzip<350000,gzip+' exceeds strict main JS gzip limit');
+            assert.equal(count,648);
+            fs.writeFileSync(orig+'/'+o+'.json',JSON.stringify({product:process.env.PF_UI_PRODUCT,driver:process.env.GITHUB_SHA,base,entry,gzip,count,manifestSha256:createHash('sha256').update(manifest).digest('hex')},null,2)+'\n');
+          }
+          JS
+          node scripts/audit-v4-p03-b4-cap.mjs | tee "$t/b4-hard-cap.log"
+          node apps/singlefile-exporter/export.mjs --model wave-2d-ripple-fdtd --preset fdtd-overlap-invalid --out artifacts/p01-wave-equality/fdtd-overlap-invalid.html
+          wc -c artifacts/p01-wave-equality/fdtd-overlap-invalid.html
+          sha256sum artifacts/p01-wave-equality/fdtd-overlap-invalid.html > "$t/w02-file.SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-final-joint-provenance
+          path: |
+            artifacts/premerge
+            artifacts/p03-final-provenance
+            artifacts/b4-size-fixtures-r678
+            artifacts/p01-wave-equality
+          if-no-files-found: error
+          retention-days: 21
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p03-final-joint-root-dist
+          path: artifacts/root-dist/
+          if-no-files-found: error
+          retention-days: 21
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p03-final-joint-pages-dist
+          path: artifacts/pages-dist/
+          if-no-files-found: error
+          retention-days: 21
+  actual:
+    needs: assemble
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: root-pwa
+            origin: root
+          - lane: pages-pwa
+            origin: pages
+          - lane: pages-w02
+            origin: pages
+          - lane: pages-gold
+            origin: pages
+    env:
+      WHICH: ${{ matrix.lane }}
+      WHICH_ORIGIN: ${{ matrix.origin }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p03-20261209
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-final-joint-${{ matrix.origin }}-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-final-joint-provenance
+          path: artifacts/assembled
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Bound the exact dist, open real browser with safe classroom input, preserve original raw files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          (cd apps/web/dist;find . -type f -print0 | sort -z | xargs -0 sha256sum)>artifacts/premerge/distributed.SHA256SUMS
+          cmp artifacts/premerge/distributed.SHA256SUMS "$(find artifacts/assembled -name "$WHICH_ORIGIN.SHA256SUMS" -print -quit)"
+          test "$(wc -l < artifacts/premerge/distributed.SHA256SUMS)" = 648
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          meta="$(find artifacts/assembled -name "$WHICH_ORIGIN.json" -print -quit)"
+          export VITE_BASE_PATH="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).base' "$meta")"
+          export PF_SHELL_EXPECTED_ENTRY="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).entry' "$meta")"
+          case "$WHICH" in
+            root-pwa|pages-pwa)
+              timeout 185 node scripts/audit-v4-p03-safe-pwa.mjs
+              ;;
+            pages-w02)
+              mkdir -p artifacts/p01-wave-equality
+              cp "$(find artifacts/assembled -name fdtd-overlap-invalid.html -print -quit)" artifacts/p01-wave-equality/fdtd-overlap-invalid.html
+              sha256sum -c "$(find artifacts/assembled -name w02-file.SHA256SUMS -print -quit)"
+              export P01_BASE="$PF_UI_PRODUCT" P01_ENTRY="$PF_SHELL_EXPECTED_ENTRY"
+              timeout 330 node scripts/audit-v4-sol-p01-w02-equality.mjs
+              ;;
+            pages-gold)
+              timeout 330 node docs/final-parallel/ui-reference-chat/session-t01-gold.mjs
+              ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-final-joint-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/pwa-vault
+            artifacts/p01-wave-equality
+            artifacts/ui-reference-t01-gold
+          if-no-files-found: error
+          retention-days: 21

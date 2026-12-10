@@ -1,8 +1,8 @@
 {
   "schema": "physforge.p03.sol.working-receipt.v1",
   "lastReleaseCandidate": "2839844348a6b5e745e83c137b0e33b10409314d",
-  "nextProduct": "3ae9717035661c0cf8c98b252b940b951d8abac8",
-  "status": "E10_ACCELERATION_SOFTWARE_MEASURED; WAITING_NEW_PRODUCT_GOLD_AND_NATIVE_CAMERA",
+  "nextProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
+  "status": "JOINT_FINAL_SOURCE_FIXED; EXACT_JOINT_VALIDATION_PENDING",
   "measurement0": {
     "run": 48496836079,
     "ref": "52e41c2a6e5d271efacc00bcd1309816243f05a6",
@@ -222,6 +222,428 @@
         "f3901e62abbaabda4820b16fa9c1b7970cb266688c8dbceef7264cdd6ac8a057",
         "8562be5b544875dbd2cc6672c0519f54376aa5cd265427686e5fa48ebe7d48ca"
       ]
+    },
+    "visual": {
+      "run": 48498232480,
+      "driver": "93a708950569f29e083842e4ac8661ff6ce78d14",
+      "product": "3ae9717035661c0cf8c98b252b940b951d8abac8",
+      "archives": [
+        {
+          "id": 16378042842,
+          "digest": "sha256:196fba2de95869f2259fe7f85048db483d49c1f94910034ee23085b06c5bf0f3",
+          "name": "p03-e10-damage-visual-transport",
+          "bytes": 29578663
+        },
+        {
+          "id": 16377627450,
+          "digest": "sha256:780ce19e04a1361924181d918866c6add008f02eabc91cd95e0f690cbb8cc62f",
+          "name": "p03-e10-damage-visual-camera",
+          "bytes": 7742791
+        },
+        {
+          "id": 16377492928,
+          "digest": "sha256:7a349417955ea8894ec5ea326c811be24763de63769a1663780861a4e17225df",
+          "name": "p03-e10-damage-visual-gold",
+          "bytes": 5730294
+        }
+      ],
+      "transport": {
+        "path": "ui-s04-t01-e10-transport/report.json",
+        "sha": "3c39ddfb2e128aebf261114037946bad23c8d0294e046863008e260cc7c6c806",
+        "product": "3ae9717035661c0cf8c98b252b940b951d8abac8",
+        "screenshots": 24,
+        "rows": [
+          [
+            1024,
+            571,
+            "chalkboard",
+            "PASS",
+            0
+          ],
+          [
+            1024,
+            571,
+            "projector",
+            "PASS",
+            0
+          ],
+          [
+            1729,
+            863,
+            "chalkboard",
+            "PASS",
+            0
+          ],
+          [
+            1729,
+            863,
+            "projector",
+            "PASS",
+            0
+          ],
+          [
+            1733,
+            864,
+            "chalkboard",
+            "PASS",
+            0
+          ],
+          [
+            1733,
+            864,
+            "projector",
+            "PASS",
+            0
+          ],
+          [
+            1920,
+            1080,
+            "chalkboard",
+            "PASS",
+            0
+          ],
+          [
+            1920,
+            1080,
+            "projector",
+            "PASS",
+            0
+          ],
+          [
+            2560,
+            1440,
+            "chalkboard",
+            "PASS",
+            0
+          ],
+          [
+            2560,
+            1440,
+            "projector",
+            "PASS",
+            0
+          ],
+          [
+            3840,
+            2160,
+            "chalkboard",
+            "PASS",
+            0
+          ],
+          [
+            3840,
+            2160,
+            "projector",
+            "PASS",
+            0
+          ]
+        ]
+      },
+      "scoped": [
+        {
+          "path": "p03-e10-damage-camera/report.json",
+          "report": "8e58662777845a1accd991b99e9af4d6b77161cc9609270ddf09a7f63be3a32d",
+          "product": "3ae9717035661c0cf8c98b252b940b951d8abac8",
+          "browser": "158.0.8127.88",
+          "status": "PASS_SCOPED_CAMERA_AND_RESIZE",
+          "errors": [],
+          "failure": null,
+          "states": [
+            [
+              "compact-body",
+              1280,
+              720,
+              true,
+              "body",
+              33,
+              10,
+              0,
+              "compact-body.png",
+              "d347062ed40d4902c4bd97f502fd0b6d9c7ac36b8d8969d325fd3b261b79dc5c"
+            ],
+            [
+              "manual-orbit",
+              1280,
+              720,
+              false,
+              "body",
+              33,
+              10,
+              0,
+              "manual-orbit.png",
+              "5aeb9d530894a3962659426a08a2153ab8873115bfc097741319aecc0a282d8f"
+            ],
+            [
+              "domain",
+              1280,
+              720,
+              true,
+              "domain",
+              33,
+              10,
+              0,
+              "domain.png",
+              "6142430ac699d11aca9a87218b72204430cea7cbcd04852b9dcae64ed94a574e"
+            ],
+            [
+              "uhd-restored-body",
+              3840,
+              2160,
+              true,
+              "body",
+              33,
+              10,
+              0,
+              "uhd-restored-body.png",
+              "edf07b81762bfeb00211b8f95e5d2124570b80308ba08c1c319abe4239c383a0"
+            ],
+            [
+              "uhd-after-2d-roundtrip",
+              3840,
+              2160,
+              false,
+              "body",
+              33,
+              10,
+              0,
+              "uhd-after-2d-roundtrip.png",
+              "a007060e677e4ea0e0a7db46a5e4b6b13d3e69fbf43e574a25bda331f104fff4"
+            ]
+          ]
+        },
+        {
+          "path": "ui-reference-t01-gold/report.json",
+          "report": "628a936e8629c1f354806968300a53f6b616188f2935beeb1d9596d942e922c2",
+          "product": "3ae9717035661c0cf8c98b252b940b951d8abac8",
+          "browser": "158.0.8127.88",
+          "status": null,
+          "errors": null,
+          "failure": null,
+          "rows": [
+            {
+              "model": "em-induction-double-rod",
+              "status": "CAPTURED_NOT_SIGNED",
+              "issues": null,
+              "n": 2,
+              "geom": [
+                [
+                  "workbench-initial",
+                  {
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      478.140625
+                    ],
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      110.953125
+                    ],
+                    "floating-scope-dock": [
+                      279,
+                      426.09375,
+                      369,
+                      131.921875
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "model": "builder-optics-ray",
+              "status": "CAPTURED_NOT_SIGNED",
+              "issues": null,
+              "n": 2,
+              "geom": [
+                [
+                  "workbench-initial",
+                  {
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      187.921875
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "model": "builder-circuit-mna",
+              "status": "CAPTURED_NOT_SIGNED",
+              "issues": null,
+              "n": 2,
+              "geom": [
+                [
+                  "workbench-initial",
+                  {
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      188.921875
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ]
+                  }
+                ]
+              ]
+            },
+            {
+              "model": "em-3d-magnetic-fields",
+              "status": "CAPTURED_NOT_SIGNED",
+              "issues": null,
+              "n": 5,
+              "geom": [
+                [
+                  "workbench-initial",
+                  {
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "formula-card": [
+                      815.015625,
+                      356.546875,
+                      186,
+                      231.625
+                    ],
+                    "floating-scope-dock": [
+                      279,
+                      426.09375,
+                      369,
+                      131.921875
+                    ],
+                    "three-stage-container": [
+                      53,
+                      62.984375,
+                      970,
+                      507.015625
+                    ]
+                  }
+                ],
+                [
+                  "fullscreen",
+                  {
+                    "topbar": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "fullscreen-title": [
+                      67.984375,
+                      19.984375,
+                      187.46875,
+                      39.5
+                    ],
+                    "fullscreen-formula": [
+                      835.984375,
+                      15.984375,
+                      172.03125,
+                      195.984375
+                    ],
+                    "fullscreen-controls": [
+                      384.0078125,
+                      497.03125,
+                      255.984375,
+                      60.984375
+                    ],
+                    "three-stage-container": [
+                      0,
+                      0,
+                      1024,
+                      571
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "humanGold": "All 4 actual against original directly reviewed at display scale. Same shell fit and preserved physics; not signed 1:1. Prior literal mismatch remains.",
+      "closure": "E10 test route stayed within finite-solenoid-3d. W02 intake did not change any E10/Stage/CSS/model paths."
     }
   },
   "baselineL3Supplement": {
@@ -472,5 +894,31 @@
     "S03 isolated; never read, checkout, build or test.",
     "Four reference images need true physics, no source of visual values. Prior 4 compared, none literally signed.",
     "No main/merge/tag/deploy/formal admission authorized."
-  ]
+  ],
+  "p01": {
+    "source": "65aaba32a94f5c8269ce1d732a067d60e2d40d33",
+    "driver": "29e979964e3d4a2c7a947a980e634c9a26565c14",
+    "baseline": "2839844348a6b5e745e83c137b0e33b10409314d",
+    "orderedSourcePicks": [
+      "39a23ecba1e3d2fb7cddb2a0eccb43f188adfb29",
+      "76c0295c2bfa42aba27a4045d19f6cc81ebf7838",
+      "65aaba32a94f5c8269ce1d732a067d60e2d40d33"
+    ],
+    "proof": {
+      "run": 48498862910,
+      "job": 148987869262,
+      "artifact": 16379106815,
+      "zipSha256": "7093f6d89018f4f5da840918d6c7a945c96965172709e5731e7fc708fd2552f0",
+      "nativeRows": 4,
+      "scope": "a=d invalid-only W02 stationary browser + disconnected file; 1024×571, 390×640; native keyboard validates d=22 recovery"
+    },
+    "acceptedPaths": {
+      "diagram.ts": "f51e8f17d381150f1f0ecdb0e235ceca730451ce",
+      "plugin.ts": "80c3975c5f4b16fdad10b1218eb136fdad5c65c4",
+      "PHYSICS_SPEC.md": "1378522e343c9d782ed73d7731f7c191af05f84a",
+      "apertureEquality.test.ts": "793cf56e1e58d42e6347a6f3a6b4ac2721c558ba"
+    },
+    "unchangedEngineBlob": "249281de6a20c9126877c1688bfbcd80c23ab7bb",
+    "excluded": "No experimental raster A/B source, no P01 workflow or other model compiled targets were taken. Diagnostic correction is not a new stock or full model acceptance."
+  }
 }
