@@ -202,6 +202,171 @@
       "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592025985/artifacts/16424594612",
       "run": 48592025985,
       "reportSHA256": "f825a74b515e94ccce5eadb4fc254c33bbfae4fa6407ea315f85bb9e2cf882a2"
+    },
+    {
+      "name": "a01-38-fixed-4",
+      "id": 16429217272,
+      "digest": "sha256:774a5072ca568ae30d42dca65e26c0f8e10b94e748b1b5f096bbd213dd8dc0df",
+      "size": 9831837,
+      "run": 48596384736,
+      "product": "c23f48771ce6756e5aa903afd9048ef4263c1468",
+      "source": "89ab2ab713309dc1600186dd3a7d68f634618161",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596384736/artifacts/16429217272",
+      "reportSHA256": "8c7bebb199fbc531edafde952715072403c9c360b6df6c56ac4a200ac24bcece",
+      "exportsSHA256": "5c917711ab2f995875e04207404f633bb0d817d17be380f88bb6fad835e28acc",
+      "scope": "Dedicated exact HTML + native Web at authored t0; zero input or later event. Legal child scope only."
+    },
+    {
+      "name": "a01-38-fixed-2",
+      "id": 16428652728,
+      "digest": "sha256:5f42984075e73037b99d6534579d332f38d5334bdcc070606dc9fb4475994f4d",
+      "size": 11765970,
+      "run": 48596384736,
+      "product": "c23f48771ce6756e5aa903afd9048ef4263c1468",
+      "source": "89ab2ab713309dc1600186dd3a7d68f634618161",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596384736/artifacts/16428652728",
+      "reportSHA256": "15f2be1ca44ed20ad77959f29e7dd3262b442342332af14de3cabb5c5b93abb7",
+      "exportsSHA256": "316faca3b5d23caca5e3eeb29b280ffdfd93769bdabc83945aefb01ba3a5985e",
+      "scope": "Dedicated exact HTML + native Web at authored t0; zero input or later event. Legal child scope only."
+    },
+    {
+      "name": "a01-38-fixed-5",
+      "id": 16428229110,
+      "digest": "sha256:8dd9c70e1b39b1fc08a93cd6288398cfdac53b5a3334a0fe3eaab568e8923d0f",
+      "size": 10196924,
+      "run": 48596384736,
+      "product": "c23f48771ce6756e5aa903afd9048ef4263c1468",
+      "source": "89ab2ab713309dc1600186dd3a7d68f634618161",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596384736/artifacts/16428229110",
+      "reportSHA256": "00db11dc3460ae7d5e14a6262b26c8cadbd8dce81656bac762a04ae1a186e423",
+      "exportsSHA256": "9d66f2340db2492f94e08fbec5b4989dcd72c19e204d26967aeab13bf2879568",
+      "scope": "Dedicated exact HTML + native Web at authored t0; zero input or later event. Legal child scope only."
+    },
+    {
+      "name": "a01-38-fixed-1",
+      "id": 16427778202,
+      "digest": "sha256:71c3f7763cf2af0516f5dda089335df65ca63aeddf46738dc4785464420dcd64",
+      "size": 14249846,
+      "run": 48596384736,
+      "product": "c23f48771ce6756e5aa903afd9048ef4263c1468",
+      "source": "89ab2ab713309dc1600186dd3a7d68f634618161",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596384736/artifacts/16427778202",
+      "reportSHA256": "7e7d7eb1cda65c7549db0c38831da352d6d841d831da7a94ce3c5054bf455ea3",
+      "exportsSHA256": "1b40322470299157fac3822ee99a37c2ee15732ba505913404b0d0c070f50c2d",
+      "scope": "Dedicated exact HTML + native Web at authored t0; zero input or later event. Legal child scope only."
+    },
+    {
+      "name": "a01-38-fixed-3",
+      "id": 16427714479,
+      "digest": "sha256:6249c470de1fc159c36e347a78a510db24b5367cb36eb282a684af866d2ab705",
+      "size": 12214540,
+      "run": 48596384736,
+      "product": "c23f48771ce6756e5aa903afd9048ef4263c1468",
+      "source": "89ab2ab713309dc1600186dd3a7d68f634618161",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596384736/artifacts/16427714479",
+      "reportSHA256": "525531fa9aee54c2eca1f298007f2115bbfb7ffe4c9578e63cd93f9dfde3546e",
+      "exportsSHA256": "09c8ef1a6e42f882dcfea2a60d3474609929f47ec48904bb1d1871a85cbcc3c2",
+      "scope": "Dedicated exact HTML + native Web at authored t0; zero input or later event. Legal child scope only."
+    },
+    {
+      "name": "a01-38-fixed-0",
+      "id": 16427653121,
+      "digest": "sha256:ec2f3b6367d530a8d12a06ad7782ea5e5ebb1975f216d373fc5a5fe5e0f7fbbb",
+      "size": 17870072,
+      "run": 48596384736,
+      "product": "c23f48771ce6756e5aa903afd9048ef4263c1468",
+      "source": "89ab2ab713309dc1600186dd3a7d68f634618161",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596384736/artifacts/16427653121",
+      "reportSHA256": "5b20e2735007b22d8085ab263d5b123781a421d8076caf0b96922727d10c91a3",
+      "exportsSHA256": "85920c077dd57e81a876188ac46fda57621814d73ff66a1314f15f52bac58628",
+      "scope": "Dedicated exact HTML + native Web at authored t0; zero input or later event. Legal child scope only."
+    },
+    {
+      "name": "a01-b2-mobile-native-file",
+      "id": 16429902952,
+      "digest": "sha256:a585c9684b69d3aa3231778ee25163439bd9de404a27388126235a4c5b617556",
+      "size": 233301,
+      "run": 48596878952,
+      "product": "a900b03b6e701c6ee7d6e7b7eddb14ae972ce224",
+      "source": "0f3a15dfd0924748ae4e4f219c6275f4f73a73e0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596878952/artifacts/16429902952",
+      "scope": "B2 actual chart geometry & physical viewport, not complete picture approval; manual review found 390 toolbar overlap, follow-up candidate undergoing verification.",
+      "summary": {
+        "report": "96e11a53b6209d59dd68885d7c34132a09b0b2e5ce52f4f1db7218b75c75411a",
+        "nativeOriginals": 2
+      }
+    },
+    {
+      "name": "a01-b2-mobile-static",
+      "id": 16429807989,
+      "digest": "sha256:2a0227e1b641390be7d88465f1b533e532b8cb60fb0e9c515744a401a195466c",
+      "size": 88939,
+      "run": 48596878952,
+      "product": "a900b03b6e701c6ee7d6e7b7eddb14ae972ce224",
+      "source": "0f3a15dfd0924748ae4e4f219c6275f4f73a73e0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596878952/artifacts/16429807989",
+      "scope": "208 discovered authorized files, 1215/1215; NOT canonical S02.",
+      "summary": {
+        "report": "a023e9c12d323c93ac9df36c07782fdc7035f49425c2822be5a19ddad4841f07",
+        "nativeOriginals": null
+      }
+    },
+    {
+      "name": "a01-b2-mobile-native-root",
+      "id": 16429718368,
+      "digest": "sha256:4dd68964d9f5d7b980efdfd50e3e22133243ea208d344ffa82742d66df98ec8a",
+      "size": 5599698,
+      "run": 48596878952,
+      "product": "a900b03b6e701c6ee7d6e7b7eddb14ae972ce224",
+      "source": "0f3a15dfd0924748ae4e4f219c6275f4f73a73e0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596878952/artifacts/16429718368",
+      "scope": "B2 actual chart geometry & physical viewport, not complete picture approval; manual review found 390 toolbar overlap, follow-up candidate undergoing verification.",
+      "summary": {
+        "report": "9a0bfcf3673c8fe8b6e2485440dd142a659bc1fe8853376ea576d2b5400ba0d4",
+        "nativeOriginals": 14
+      }
+    },
+    {
+      "name": "a01-b2-mobile-native-pages",
+      "id": 16429413705,
+      "digest": "sha256:448811fb568b99bf6bb9dcb5c7ccea5fed0439e083efe7bf7c49a8badd57735a",
+      "size": 5599734,
+      "run": 48596878952,
+      "product": "a900b03b6e701c6ee7d6e7b7eddb14ae972ce224",
+      "source": "0f3a15dfd0924748ae4e4f219c6275f4f73a73e0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596878952/artifacts/16429413705",
+      "scope": "B2 actual chart geometry & physical viewport, not complete picture approval; manual review found 390 toolbar overlap, follow-up candidate undergoing verification.",
+      "summary": {
+        "report": "0309fc84bac8afccf415fea54cab15b209747129ffd802d59265e536bc9983c8",
+        "nativeOriginals": 14
+      }
+    },
+    {
+      "name": "a01-b2-mobile-bases",
+      "id": 16428907844,
+      "digest": "sha256:806985e97fef58f3316fa721f2b1f3f7a1528a7acec9791ef0246113cfa576d8",
+      "size": 41753258,
+      "run": 48596878952,
+      "product": "a900b03b6e701c6ee7d6e7b7eddb14ae972ce224",
+      "source": "0f3a15dfd0924748ae4e4f219c6275f4f73a73e0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596878952/artifacts/16428907844",
+      "scope": "root/Pages manifest and build or negative/positive budget receipts",
+      "summary": null
+    },
+    {
+      "name": "a01-b2-mobile-build",
+      "id": 16426964670,
+      "digest": "sha256:2a6665d10023010be3deb7346143d49fc7b9f07bc8bcb684f618d01af8cccfb8",
+      "size": 4314548,
+      "run": 48596878952,
+      "product": "a900b03b6e701c6ee7d6e7b7eddb14ae972ce224",
+      "source": "0f3a15dfd0924748ae4e4f219c6275f4f73a73e0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48596878952/artifacts/16426964670",
+      "scope": "root/Pages manifest and build or negative/positive budget receipts",
+      "summary": {
+        "report": null,
+        "nativeOriginals": null
+      }
     }
   ],
   "fixed35": {
