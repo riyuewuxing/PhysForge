@@ -23,7 +23,7 @@ class FakeMediaRecorder {
     this.onstop?.(new Event('stop'));
   });
 
-  constructor(_stream: MediaStream, _options?: MediaRecorderOptions) {
+  constructor(_stream: MediaStream, readonly options?: MediaRecorderOptions) {
     FakeMediaRecorder.instances.push(this);
   }
 }
@@ -75,6 +75,17 @@ describe('canvas WebM recorder', () => {
     expect(drawImage).toHaveBeenCalledTimes(3);expect(painter.globalCompositeOperation).toBe('copy');
     expect(painter.imageSmoothingEnabled).toBe(false);expect(win.cancelAnimationFrame).toHaveBeenCalledOnce();expect(stop).toHaveBeenCalledOnce();expect(res.size).toBeGreaterThan(0);
     cb[1]!(2000);expect(drawImage).toHaveBeenCalledTimes(3);
+  });
+
+  it('preserves the browser-selected codec and bounds the rate at native pixel count and frame rate', () => {
+    vi.stubGlobal('MediaRecorder', FakeMediaRecorder);
+    const track = { stop: vi.fn(), requestFrame: vi.fn() };
+    const stream = { getVideoTracks: () => [track], getTracks: () => [track] } as unknown as MediaStream;
+    for (const [width, height, fps, expected] of [[1366, 812, 60, 10648243], [390, 640, 30, 6000000], [3840, 2160, 60, 24000000]] as const) {
+      const canvas = { width, height, captureStream: () => stream } as unknown as HTMLCanvasElement;
+      createCanvasWebmRecorder(canvas, fps);
+      expect(FakeMediaRecorder.instances.at(-1)?.options).toEqual({ mimeType: 'video/webm', videoBitsPerSecond: expected });
+    }
   });
 
   it('refuses an empty encoding and releases the actual track', async () => {

@@ -1,0 +1,202 @@
+{
+  "productBefore": "ca6370551c4171672be8956e91d7a2a6b929ff28",
+  "original": {
+    "run": 48617117765,
+    "case": "deflection-plate-contact, root",
+    "observed": "Native playback temporal difference 2.15/255 exceeded unchanged 2.00. Pages passed."
+  },
+  "experiment": 48617985228,
+  "reference": "Same native 1366x812 source pixels in all 12 independent held recordings; sourceMatchesCanvas=0 is mean absolute difference from original, not a failed boolean.",
+  "criteria": "Keep native frames/resolution/physical state; preserve available browser-selected codec; no tuning acceptance limit. Actual browser playback and independently decoded files remain required on patched candidate.",
+  "arms": [
+    {
+      "arm": "auto",
+      "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48617985228/artifacts/16437124476",
+      "zip": "sha256:1496b7e0f645435c9d6f99e1fe1a9474fb6479fdf36de5d26fc47fa7ccf1a05d",
+      "reportSha256": "63490d34d3aecaeb8013447c10b0355c738b8d8c05fbf290a62a0a79705f1c8c",
+      "trials": [
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp8",
+            "bitrate": 2500000
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.7783358134920637,
+          "maxFlicker": 2.1340525793650795
+        },
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp8",
+            "bitrate": 2500000
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.7783358134920637,
+          "maxFlicker": 2.1666046626984126
+        },
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp8",
+            "bitrate": 2500000
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.7783358134920637,
+          "maxFlicker": 2.169704861111111
+        }
+      ]
+    },
+    {
+      "arm": "auto-quality",
+      "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48617985228/artifacts/16439199577",
+      "zip": "sha256:f85def1f7c81b8b44cbe041464a573fdb7e72e60f45e50eabc59211f5d259eac",
+      "reportSha256": "ce207bcc9255600a673cb47f56e42e22f5c1d75a2b07baef408018dfab87da0d",
+      "trials": [
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp8",
+            "bitrate": 10648243
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.1850198412698414,
+          "maxFlicker": 1.1417410714285714
+        },
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp8",
+            "bitrate": 10648243
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.19140625,
+          "maxFlicker": 1.1932043650793651
+        },
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp8",
+            "bitrate": 10648243
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.2056671626984126,
+          "maxFlicker": 1.1873139880952381
+        }
+      ]
+    },
+    {
+      "arm": "vp9",
+      "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48617985228/artifacts/16439402265",
+      "zip": "sha256:96ca09040feaf8c08d5ff75bd90a01479e4d25177ec371ab9a8d33895af9a5b6",
+      "reportSha256": "8302620318b23570b5356cbb1df532038dc836d3643dafd98c436c6a6e8e2fde",
+      "trials": [
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp9",
+            "bitrate": 2500000
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.8293030753968256,
+          "maxFlicker": 2.111421130952381
+        },
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp9",
+            "bitrate": 2500000
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.3542286706349205,
+          "maxFlicker": 1.795014880952381
+        },
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp9",
+            "bitrate": 2500000
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 2.834263392857143,
+          "maxFlicker": 2.1551339285714284
+        }
+      ]
+    },
+    {
+      "arm": "vp9-quality",
+      "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48617985228/artifacts/16438849314",
+      "zip": "sha256:0a7f5fdb47237c9a74569a6b628148b83365ff53c1b04fecea7a4d778227e387",
+      "reportSha256": "4e42d7e134f1051a6d1bc8d42d094c2f1e2743a8bd42c68dd335a5572bb324a2",
+      "trials": [
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp9",
+            "bitrate": 10648243
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 1.9572792658730158,
+          "maxFlicker": 0.36049107142857145
+        },
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp9",
+            "bitrate": 10648243
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 1.9583333333333333,
+          "maxFlicker": 0.3541666666666667
+        },
+        {
+          "dimensions": [
+            1366,
+            812
+          ],
+          "recorderActual": {
+            "mime": "video/webm;codecs=vp9",
+            "bitrate": 10648243
+          },
+          "sourceMatchesCanvas": 0,
+          "maxSource": 1.9565972222222223,
+          "maxFlicker": 0.3566468253968254
+        }
+      ]
+    }
+  ],
+  "decision": "Generic MIME at a native-pixel and frame-rate scaled bounded bitrate; changing codec alone did not reliably correct instability. 2.134–2.170 default vs 1.142–1.193 generic quality; explicitly encoding as VP9 is not required."
+}

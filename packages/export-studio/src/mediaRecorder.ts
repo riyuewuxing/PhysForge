@@ -58,7 +58,15 @@ export function createCanvasWebmRecorder(
       videoTrack.requestFrame();
     }
   };
-  const recorder = supported ? new MediaRecorder(stream, { mimeType: supported }) : new MediaRecorder(stream);
+  // Desktop Chromium's 2.5 Mbps default measurably flickers on held high-detail
+  // chalkboard frames. Keep the browser's chosen codec and native resolution.
+  // Bound the rate to avoid unlimited growth on UHD captures.
+  const nativeRate = canvas.width * canvas.height * fps * 0.16;
+  const options: MediaRecorderOptions = supported ? { mimeType: supported } : {};
+  if (Number.isFinite(nativeRate) && nativeRate > 0) {
+    options.videoBitsPerSecond = Math.min(24_000_000, Math.max(6_000_000, Math.round(nativeRate)));
+  }
+  const recorder = new MediaRecorder(stream, options);
   const chunks: BlobPart[] = [];
 
   recorder.ondataavailable = (ev) => {
