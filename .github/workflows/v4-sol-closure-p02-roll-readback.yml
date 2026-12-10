@@ -1,4 +1,4 @@
-name: P02 independently verify C01 source, all native traces and original images
+name: P02 C01 inspect the exact paired native fullscreen and disconnected originals without rerender
 on:
   push:
     branches: ['cloud/v4-sol-closure-p02-20261210']
@@ -29,11 +29,12 @@ jobs:
           set -euo pipefail
           /usr/bin/python3 -c 'from PIL import Image' || { sudo apt-get -q update && sudo apt-get -q install -y python3-pil; }
           /usr/bin/python3 - <<'PY'
-          import hashlib,json
+          import hashlib,json,base64
           from pathlib import Path
-          from PIL import Image
+          from PIL import Image,ImageOps,ImageDraw
           f=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
           o={'docsScope':'C01 positive rows only, six individually verified; older Web guard failure retained and not accepted','cases':[]}
+          visible=[]
           sources={'file':'5e348656a4d4ff60028f6966ed9328ff9b6492e1','web':'fbed4ae05d6b4a61c7776bb0a7bab058fc423a99'}
           for host in ('file','web'):
            d=Path('native-'+host)
@@ -58,6 +59,7 @@ jobs:
              b=d/img['file']
              assert f(b)==img['sha256'] and b.stat().st_size==img['bytes']
              with Image.open(b) as im: im.load()
+            visible.append((host+' '+q['preset'],d/q['shots'][-1]['file']))
             o['cases'].append({k:q[k] for k in ('host','preset','trueFrames','time','maxGap','maxOracleError','formulaCurrent','event','trace','shots')})
            o[host]={'rawReport':f(d/'report.json'),'source':r['source'],'product':r['product'],'html':hs}
           o['actualFrameCount']=sum(c['trueFrames'] for c in o['cases'])
@@ -66,11 +68,24 @@ jobs:
           o['maxObservedGap']=max(c['maxGap'] for c in o['cases'])
           o['maxOracleError']=max(c['maxOracleError'] for c in o['cases'])
           Path('roll-receipt.json').write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n')
-          print('P02_C01_READBACK '+json.dumps(o,separators=(',',':')))
+          assert len(visible)==6
+          contact=Image.new('RGB',(980,3*310),'#e5e7eb')
+          draw=ImageDraw.Draw(contact)
+          for i, ((left,p1),(right,p2)) in enumerate(zip(visible[:3],visible[3:])):
+           for j,(label,picture) in enumerate(((left,p1),(right,p2))):
+            with Image.open(picture) as im: tile=ImageOps.contain(im.convert('RGB'),(470,278))
+            x,y=j*490,i*310
+            contact.paste(tile,(x+(490-tile.width)//2,y))
+            draw.text((x+10,y+285),label,fill='#18203b')
+          p=Path('roll-contact.jpg');contact.save(p,'JPEG',quality=57,optimize=True)
+          data=base64.b64encode(p.read_bytes()).decode()
+          for i in range(0,len(data),3000): print('P02_C01_CONTACT '+str(i)+' '+data[i:i+3000])
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: p02-c01-terminal-independent-readback
-          path: roll-receipt.json
+          path: |
+            roll-receipt.json
+            roll-contact.jpg
           if-no-files-found: error
           retention-days: 30
