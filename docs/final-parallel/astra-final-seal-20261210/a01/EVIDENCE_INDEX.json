@@ -1,0 +1,131 @@
+{
+  "phase": "ACTIVE_NOT_FINAL",
+  "candidate": "0899818fff8b32821c8826a2677c5094244826db",
+  "frozenHistorical": "8361aed95767a994fab2b07c71b775249c97bbe8",
+  "records": [
+    {
+      "n": "ledger-origins",
+      "run": 48587296614,
+      "artifact": 16424980863,
+      "digest": "sha256:8ae61c0140982ba0c38488ef22283edad3bcd20a3bdbb3c9adde5415a713badc",
+      "scope": "256 rows,102 historical run identities/117 artifact identities; metadata only",
+      "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "source": "8033b3973e046a06072a2ab293d2e4bd30ec22fd",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48587296614/artifacts/16424980863"
+    },
+    {
+      "n": "gold-native",
+      "run": 48587296614,
+      "artifact": 16425165712,
+      "digest": "sha256:b2dedecd47de89e9c97381151e1704c46e2994be4b2e3b75815df03c324994e8",
+      "scope": "E04/B2 t=1.42; E10 no labelled reference time; B3 sweep at 67.2 invalid for 35° comparison",
+      "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "source": "8033b3973e046a06072a2ab293d2e4bd30ec22fd",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48587296614/artifacts/16425165712"
+    },
+    {
+      "n": "B3-fixed35",
+      "run": 48590396750,
+      "artifact": 16424294785,
+      "digest": "sha256:32b2ba10d2cda0fb26c8f1370be74573f4dddebe40d0f6f1e9a2ef779ec5339d",
+      "scope": "native sweep unchecked; 35°, t=1.42 s, non-zero 91.4% transmitted; physically matched pair, not visual approval",
+      "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "source": "ad90617581b82eb1a0e063108875285aeaee0351",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48590396750/artifacts/16424294785"
+    },
+    {
+      "n": "E10-source-profile-720",
+      "run": 48587835333,
+      "artifact": 16425905832,
+      "digest": "sha256:e0c496789f314c0a0d49635a9189d4f9b32d4b6dc6efb4415eb5e81705b16683",
+      "scope": "149 changing draw samples plus paused zero-draw control; 1280×720; camera/pixel/GL dimensions held",
+      "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "source": "35e133c165b6e6635c09a14a0292ee9a5d25366c",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48587835333/artifacts/16425905832"
+    },
+    {
+      "n": "E10-source-profile-1080",
+      "run": 48587835333,
+      "artifact": 16424751736,
+      "digest": "sha256:52d816a1572873c5e3373cb05472cf9cf08cc0cdee25723553b931182460f20d",
+      "scope": "149 changing draw samples plus paused zero-draw control; 1920×1080; not real GPU",
+      "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "source": "35e133c165b6e6635c09a14a0292ee9a5d25366c",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48587835333/artifacts/16424751736"
+    },
+    {
+      "n": "E10-ab-build",
+      "run": 48589360872,
+      "artifact": 16426011737,
+      "digest": "sha256:ef246c3a65415a1fa29321705e96814db7ad55e5b21784d6b2b88b0490437640",
+      "scope": "13/13 three named discovered files; baseline 648/349563 B gzip, candidate 648/349559 B; /PhysForge/ only",
+      "product": "0899818fff8b32821c8826a2677c5094244826db",
+      "source": "58f248a2451751e6fa826620cf70d383d19bd576",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48589360872/artifacts/16426011737"
+    },
+    {
+      "n": "E10-ab-720",
+      "run": 48589360872,
+      "artifact": 16426329354,
+      "digest": "sha256:b43ae36149766696fd34893b91425d6a94621ea0b3c745ce6d0b693fc93bf472",
+      "scope": "9/9 original RGBA/native states bit-equivalent; ABBA vs 180 distinct physical draws per arm ×4",
+      "product": "0899818fff8b32821c8826a2677c5094244826db",
+      "source": "58f248a2451751e6fa826620cf70d383d19bd576",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48589360872/artifacts/16426329354"
+    },
+    {
+      "n": "E10-ab-1080",
+      "run": 48589360872,
+      "artifact": 16424223880,
+      "digest": "sha256:8f917e09c09953d2e486bc545f0f2ad6122d9a417d2c1fe45e1507b1118966e5",
+      "scope": "9/9 original RGBA/native states bit-equivalent; BAAB vs 180 distinct physical draws per arm ×4",
+      "product": "0899818fff8b32821c8826a2677c5094244826db",
+      "source": "58f248a2451751e6fa826620cf70d383d19bd576",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48589360872/artifacts/16424223880"
+    },
+    {
+      "n": "E10-candidate-Pages",
+      "run": 48589360872,
+      "artifact": 16424143783,
+      "digest": "sha256:9c2251b41e6fd0aa26dbe89971f1166caa48e8f44f29f0c936e2b3755cbbd403",
+      "scope": "candidate Pages verified by 648-file manifest fcff5e172d5fe7fe66792765540d149f387de317b214479db1254ba8f1262189",
+      "product": "0899818fff8b32821c8826a2677c5094244826db",
+      "source": "58f248a2451751e6fa826620cf70d383d19bd576",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48589360872/artifacts/16424143783"
+    },
+    {
+      "n": "original-canonical-status",
+      "run": 48539119545,
+      "artifact": 16403257740,
+      "digest": "sha256:ca093ca61aeabb557f4dbc57ef93173b7822b6b949cc39f1d5d5121ed12ed3cf",
+      "scope": "read pre-existing diagnostic JSON/log only; mixed source contents were not accessed; not current product full typecheck",
+      "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "source": "08be916e93c15698aed267ee03d0c4c001b419a1",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119545/artifacts/16403257740"
+    }
+  ],
+  "fixed35": {
+    "id": "B3",
+    "act": [
+      {
+        "key": "animateSweep",
+        "start": true,
+        "actual": false,
+        "why": "Reference is fixed at 35 deg with transmitted ray at t=1.42; auto sweep is a different physical state."
+      }
+    ],
+    "phys": {
+      "inputDeg": 35,
+      "refractedDeg": 59.357550964153546,
+      "R": 0.086,
+      "T": 0.914,
+      "fresnelR": 0.08613799146881218,
+      "originalContradiction": "reference shaft geometry vs angle labels is a separate decision"
+    },
+    "clock": 1.42,
+    "png": "0020fbeebdaef3a8b9d1dbc42b58d1a4b51189ff48a13bfb1275ce075ba5eda5",
+    "ref": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+    "pair": "c92dbbe3feac649b845329125555d307e17ba3ee5ce6ea38562b4f1c6bb6d933",
+    "report": "e90e545eb2372fbb86e14eba63e723d5ddae06fb006105466e190fa70a559ee9"
+  }
+}

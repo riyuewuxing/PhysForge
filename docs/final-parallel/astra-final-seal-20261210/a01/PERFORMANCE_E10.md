@@ -1,0 +1,18 @@
+# E10 | native draw profiling & accepted scoped change
+
+Production under test: 8361aed95767a994fab2b07c71b775249c97bbe8; candidate: 0899818fff8b32821c8826a2677c5094244826db. Only app web E10 damage/bounds and one new unit file differ in product trees between them. This is not a 60-Hz acceptance or a whole-model certification.
+
+## Evidence and causal experiment
+
+Frozen baseline profiles [720p](https://github.com/riyuewuxing/PhysForge/actions/runs/48587835333/artifacts/16425905832) and [1080p](https://github.com/riyuewuxing/PhysForge/actions/runs/48587835333/artifacts/16424751736) measured 149 actual changing states, explicit paused controls (about 60 callbacks/s but zero draws and zero advancing states), real compositor time series, GL calls/triangles/buffer bytes, CDP V8 profile and heap. 720p: 10.63 delivered Hz, p50/p95 83.4/116.7 ms, 21,959 GL draws, 15.10M triangles, 12,916,512 uploaded bytes in 596 transfers; 1.009 s script in 14.016 s. 1080p: 4.57 Hz, 216.7/266.7 ms, 21,907 draws, 15.09M triangles and the same bytes, about 1.45 s script in 32.60 s. Paused and playing are not interchangeable. No GPU timer extension, so raster/overdraw hypothesis is supported by runtime resolution scaling, not direct GPU milliseconds. Compositor series, 25 captures each: 24 distinct crop hashes, 23 changed appreciably excluding clocks/HUD.
+
+Previous CPU cache and static crop had no established net gain and were reverted. Current experiment projects separately bounded dynamic component/trail world boxes into screen space, then unions their pixel rectangles with previous-frame coverage. The old single world bounding box included empty oblique corners. No reduction in sampling, quality, resolution, radius, fieldlines, coils or physics; same single draw order and conservative full fallback. Dedicated `pnpm --filter @physforge/web typecheck\` and [three discovered files/13 passing assertions](https://github.com/riyuewuxing/PhysForge/actions/runs/48589360872/artifacts/16426011737); discrete-state image hashes plus cadence are independent of unit proof.
+
+## Matched same-host tests, Chrome 158 SwiftShader
+
+| CSS size | Before → after true frames/s (two samples each) | p50 | p95 | average refreshed area |
+|---|---|---|---|---|
+| [1280×720](https://github.com/riyuewuxing/PhysForge/actions/runs/48589360872/artifacts/16426329354) | 11.869, 11.934 → 15.585, 15.767 | 83.3→66.6–66.7 ms | 100.1→66.8 ms | 35.66–35.69%→20.45% |
+| [1920×1080](https://github.com/riyuewuxing/PhysForge/actions/runs/48589360872/artifacts/16424223880) | 7.485, 7.521 → 11.490, 11.613 | 133.3→83.3–83.4 ms | 183.4→100.0–100.1 ms | 42.34–42.37%→21.03% |
+
+Raw order was counterbalanced on each size, 180 genuinely advancing submitted frames per arm, four arms per size (1440 together). Each dimension compares original native pixel buffers at steps 0,1,4,12,24,36,65,80,92: **18/18 exact byte equality**. 33 field lines and ten conductors on each sample. Neither size meets 60 on software. Standalone impact requires separate dependency proof, final joint L3 and real-device evidence. Residual hardware not simulated: same stock/assets, DPR=1 and true hardware GPU renderer recorded; run paired cold/warm on a physical device without privacy-unmasking/credentials, store actual delivered changing-frame Hz, p50/p95/p99, immutable scene and screenshots, alongside raw timeline and renderer. Do not conflate headless software and hardware or authorise merge/deploy.
