@@ -1,0 +1,102 @@
+name: 'A01 measured compact classroom readouts and direct handles, same-source no-product experimental styles'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-e01-readout-ink.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: f244885358ee08ba98dd5b9b3350cf74ee808bb6
+jobs:
+  exports:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        width: [1024,1280]
+    env:
+      PF_BASE: pages
+      PF_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml apps packages simulations content scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-final-f244-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48608962188
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-final-f244-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48608962188
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Verify delivered release bytes before launching unmodified teaching plugin
+        run: |
+          set -euo pipefail
+          (cd "native-bases/$PF_BASE-dist"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "evidence/$PF_BASE.SHA256SUMS"
+          cmp "evidence/$PF_BASE.SHA256SUMS" "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/$PF_BASE.SHA256SUMS)" = 648
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          mkdir -p apps/web;mv "native-bases/$PF_BASE-dist" apps/web/dist
+          timeout 600 node "$A01/e01_readout_ink.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-e01-readout-ink-${{ matrix.width }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
