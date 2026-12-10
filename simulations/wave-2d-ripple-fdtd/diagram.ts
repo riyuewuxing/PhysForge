@@ -140,11 +140,41 @@ export function fitRippleViewport(v:Viewport,safe:Safe):Viewport|null{
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-v.width*.45-ppm*(b.minX+b.maxX)/2,offsetY:(safe.top+safe.bottom)/2-v.height*.5+ppm*(b.minY+b.maxY)/2};
 }
 export function rippleBoundsFit(v:Viewport,safe:Safe){const b=rippleDiagramBounds(),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);return a.x>=safe.left-1&&a.y>=safe.top-1&&z.x<=safe.right+1&&z.y<=safe.bottom+1;}
-type Raster={canvas:HTMLCanvasElement;image:ImageData;last?:Float32Array;speed?:Float32Array;key?:string;};
-const rasterCache=new WeakMap<object,Raster>();
+type Raster={
+  canvas:HTMLCanvasElement;context:CanvasRenderingContext2D;image:ImageData;pixels:Uint32Array;
+  last?:Float32Array;speed?:Float32Array;palette?:RipplePalette;
+};
+type RipplePalette={scale:number;paper:boolean;words:Uint32Array;legend:readonly string[]};
+const rasterCache=new WeakMap<CanvasRenderingContext2D,Raster>();
+const paletteCache=new WeakMap<CanvasRenderingContext2D,RipplePalette>();
 export function rippleColor(u:number,scale:number,paper:boolean):[number,number,number]{
   const q=Math.max(-1,Math.min(1,u/scale)),a=Math.abs(q),base=paper?[242,246,250]:[10,27,43],end=q>=0?(paper?[0,100,146]:[76,220,247]):(paper?[171,29,87]:[247,95,155]);
   return [Math.round(base[0]!+(end[0]!-base[0]!)*a),Math.round(base[1]!+(end[1]!-base[1]!)*a),Math.round(base[2]!+(end[2]!-base[2]!)*a)];
+}
+// Build a native-endian view over RGBA bytes, not assumed little-endian bit shifts.
+export function createRipplePixelPalette(scale:number,paper:boolean):Uint32Array{
+  const bytes=new Uint8ClampedArray(258*4);
+  for(let i=0;i<257;i++){
+    const rgb=rippleColor((i-128)*scale/128,scale,paper);
+    bytes.set([rgb[0],rgb[1],rgb[2],255],4*i);
+  }
+  bytes.set(paper?[71,85,105,255]:[119,135,151,255],4*257);
+  return new Uint32Array(bytes.buffer);
+}
+export function paintRipplePixels(out:Uint32Array,field:Float32Array,speed:Float32Array,scale:number,palette:Uint32Array){
+  const blocked=palette[257]!;
+  for(let k=0;k<field.length;k++){
+    // Preserve the original operation order and clamping at every colour-bin tie.
+    out[k]=speed[k]===0?blocked:palette[Math.max(0,Math.min(256,Math.round(128*field[k]!/scale)+128))]!;
+  }
+}
+function ripplePalette(ctx:CanvasRenderingContext2D,scale:number,paper:boolean):RipplePalette{
+  const last=paletteCache.get(ctx);
+  if(last?.scale===scale&&last.paper===paper)return last;
+  const next={scale,paper,words:createRipplePixelPalette(scale,paper),
+    legend:Array.from({length:48},(_,i)=>'rgb('+rippleColor((i/47*2-1)*scale,scale,paper).join(',')+')')};
+  paletteCache.set(ctx,next);
+  return next;
 }
 type LegendRect={left:number;right:number;top:number;bottom:number};
 type LegendTextMetrics=Pick<TextMetrics,'width'>&Partial<Pick<TextMetrics,'actualBoundingBoxLeft'|'actualBoundingBoxRight'|'actualBoundingBoxAscent'|'actualBoundingBoxDescent'>>;
@@ -289,13 +319,20 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
   if(layers.has('waveField')&&s.geometry.valid&&s.allFinite){
     const a=m.toScreen(tank.minX,tank.maxY),w=m.len(tank.maxX-tank.minX),h=m.len(tank.maxY-tank.minY);
     if(typeof document!=='undefined'&&typeof ctx.drawImage==='function'){
-      let r=rasterCache.get(ctx);if(!r){const canvas=document.createElement('canvas');canvas.width=GRID_NX;canvas.height=GRID_NY;const rc=canvas.getContext('2d')!;r={canvas,image:rc.createImageData(GRID_NX,GRID_NY)};rasterCache.set(ctx,r);}
-      const key=paper+':'+scale;
-      if(r.last!==s.fieldSnapshot||r.speed!==s.speedSnapshot||r.key!==key){
-        const palette=Array.from({length:257},(_,i)=>rippleColor((i-128)*scale/128,scale,paper));
-        const b=r.image.data;
-        for(let k=0;k<s.fieldSnapshot.length;k++){const rgb=s.speedSnapshot[k]===0?(paper?[71,85,105]:[119,135,151]):palette[Math.max(0,Math.min(256,Math.round(128*s.fieldSnapshot[k]!/scale)+128))]!;b[4*k]=rgb[0]!;b[4*k+1]=rgb[1]!;b[4*k+2]=rgb[2]!;b[4*k+3]=255;}
-        r.canvas.getContext('2d')!.putImageData(r.image,0,0);r.last=s.fieldSnapshot;r.speed=s.speedSnapshot;r.key=key;
+      let r=rasterCache.get(ctx);
+      if(!r){
+        const canvas=document.createElement('canvas');
+        canvas.width=GRID_NX;canvas.height=GRID_NY;
+        const context=canvas.getContext('2d')!;
+        const image=context.createImageData(GRID_NX,GRID_NY);
+        r={canvas,context,image,pixels:new Uint32Array(image.data.buffer,image.data.byteOffset,image.data.byteLength/4)};
+        rasterCache.set(ctx,r);
+      }
+      const palette=ripplePalette(ctx,scale,paper);
+      if(r.last!==s.fieldSnapshot||r.speed!==s.speedSnapshot||r.palette!==palette){
+        paintRipplePixels(r.pixels,s.fieldSnapshot,s.speedSnapshot,scale,palette.words);
+        r.context.putImageData(r.image,0,0);
+        r.last=s.fieldSnapshot;r.speed=s.speedSnapshot;r.palette=palette;
       }
       ctx.imageSmoothingEnabled=true;ctx.drawImage(r.canvas,a.x,a.y,w,h);
     }else{
@@ -357,10 +394,10 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
   }
   let singleSlitBand:LegendRect|undefined;
   if(layers.has('waveField')&&s.geometry.valid){
-    const y=tank.minY-.39,x=tank.maxX-2.55;
-    for(let i=0;i<48;i++){
-      const rgb=rippleColor((i/47*2-1)*scale,scale,paper),a=m.toScreen(x+i*.042,y+.08);
-      ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fillRect(a.x,a.y,m.len(.043),m.len(.16));
+    const y=tank.minY-.39,x=tank.maxX-2.55,legend=ripplePalette(ctx,scale,paper).legend;
+    for(let i=0;i<legend.length;i++){
+      const a=m.toScreen(x+i*.042,y+.08);
+      ctx.fillStyle=legend[i]!;ctx.fillRect(a.x,a.y,m.len(.043),m.len(.16));
     }
     if(measuredLabels){
       const first=m.toScreen(x,y+.08),last=m.toScreen(x+47*.042,y+.08);
