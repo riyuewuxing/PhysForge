@@ -1,0 +1,276 @@
+name: P02 P02 actual M10/N03 view and T02 Carnot control closure
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p02-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p02-repair.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  classroom-visual:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    env:
+      PF_PRODUCT_SHA: 'f45942898d34e1ac52f5a9d5656331aa723d7f06'
+      PF_CAPTION_PHASE: candidate
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Assert scope and retain only the allowlisted probe script
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p02-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          p=docs/final-parallel/sol-closure-20261210/p02/caption-terminal.mjs
+          cp "$p" "$RUNNER_TEMP/p02-closure-driver.mjs"
+          cp "docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs" "$RUNNER_TEMP/t02-crossed-terminal.mjs"
+          git -c advice.detachedHead=false switch --detach "$PF_PRODUCT_SHA"
+          test "$(git rev-parse HEAD)" = "$PF_PRODUCT_SHA"
+          mkdir -p "$(dirname "$p")"
+          cp "$RUNNER_TEMP/p02-closure-driver.mjs" "$p"
+          test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
+          cp "$RUNNER_TEMP/t02-crossed-terminal.mjs" "docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs"
+          test "$(git hash-object "docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs")" = "$(git rev-parse "$GITHUB_SHA:docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs")"
+      - name: Fail closed before installation, tests or any build
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          # actions/checkout non-cone may retain an empty leading line; Git reads
+          # effective patterns, not cosmetic file whitespace. Explicitly reapply the
+          # exact same exclusion before any dependency install or product command.
+          mkdir -p artifacts/p02-closure-captions
+          printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git sparse-checkout list > artifacts/p02-closure-captions/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-closure-captions/sparse-list.txt
+          test "$(git config --bool --get core.sparseCheckout)" = true
+          test "$(git config --bool --get core.sparseCheckoutCone)" = false
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/p02-closure-captions
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-closure-captions/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-closure-captions/product.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install verified CJK font and Chromium
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+
+      - name: Attest exact local fixtures then compile exact Web Pages
+        run: |
+          set -euo pipefail
+          p=artifacts/premerge
+          mkdir -p "$p"
+          pnpm exec vitest run \
+            simulations/modern-nuclear-recoil-decay/portraitLayout.test.ts \
+            simulations/mech-spring-separation/classroomHandle.test.ts \
+            simulations/mech-spring-separation/direct-manipulation.test.ts \
+            simulations/mech-spring-separation/native-return.test.ts \
+            simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts \
+            --reporter=json --outputFile="$p/project-tests.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const o=JSON.parse(fs.readFileSync('artifacts/premerge/project-tests.json'));
+          const wanted={'modern-nuclear-recoil-decay/portraitLayout.test.ts':3,'mech-spring-separation/classroomHandle.test.ts':4,'mech-spring-separation/direct-manipulation.test.ts':2,'mech-spring-separation/native-return.test.ts':3,'thermo-cycles-kinetic-md/classroomLabels.test.ts':8};
+          assert.equal(o.testResults.length,Object.keys(wanted).length);
+          for(const [file,n] of Object.entries(wanted)){
+            const part=o.testResults.find(t=>t.name.endsWith('/simulations/'+file));
+            assert.ok(part,file);assert.equal(part.assertionResults.length,n,file);
+            assert.ok(part.assertionResults.every(r=>r.status==='passed'),file);
+          }
+          assert.equal(o.numPassedTests,20);
+          console.log('20 exact model-local tests passed across five files');
+          JS
+          pnpm --filter @physforge/web typecheck > "$p/web-typecheck.log" 2>&1
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build > "$p/web-build.log" 2>&1
+          (cd apps/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$p/current.sha256"
+          sha256sum "$p/current.sha256"
+      - name: Distinct native Web and disconnected HTML checks, with B4 hard cap retained
+        run: |
+          set -uo pipefail
+          t=artifacts/p02-closure-captions
+          cp "$t/fixture-only.diff" artifacts/premerge/fixture-only.diff
+          node --check docs/final-parallel/sol-closure-20261210/p02/caption-terminal.mjs || exit 1
+          status=0
+          for x in M10 N03;do
+            mkdir -p "$t"
+            cp artifacts/premerge/current.sha256 "$t/dist.sha256"
+            git rev-parse HEAD > "$t/product.txt"
+            PF_TARGET="$x" node docs/final-parallel/sol-closure-20261210/p02/caption-terminal.mjs || status=1
+            mv "$t" "artifacts/p02-closure-caption-candidate-$x"
+          done
+          node --check docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs || exit 1
+          node docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs || status=1
+          node scripts/audit-v4-p03-b4-cap.mjs || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p02-closure-local-repairs-proof
+          path: |
+            artifacts/p02-closure-caption-candidate-*
+            artifacts/p02-closure-captions
+            artifacts/p02-closure-t02
+            artifacts/premerge
+            artifacts/b4-size-fixtures-r678
+          if-no-files-found: error
+          retention-days: 30
+  t02-negative-control:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    env:
+      PF_PRODUCT_SHA: '16a3bbb1e474e58b43083af2e784880eebf88597'
+      PF_CAPTION_PHASE: baseline
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Pin prior runtime and retain exact T02 native pointer probe
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p02-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          p=docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs
+          cp "$p" "$RUNNER_TEMP/p02-closure-driver.mjs"
+          git -c advice.detachedHead=false switch --detach "$PF_PRODUCT_SHA"
+          test "$(git rev-parse HEAD)" = "$PF_PRODUCT_SHA"
+          mkdir -p "$(dirname "$p")"
+          cp "$RUNNER_TEMP/p02-closure-driver.mjs" "$p"
+          test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
+      - name: Fail closed before installation, tests or any build
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          # actions/checkout non-cone may retain an empty leading line; Git reads
+          # effective patterns, not cosmetic file whitespace. Explicitly reapply the
+          # exact same exclusion before any dependency install or product command.
+          mkdir -p artifacts/p02-closure-captions
+          printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git sparse-checkout list > artifacts/p02-closure-captions/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-closure-captions/sparse-list.txt
+          test "$(git config --bool --get core.sparseCheckout)" = true
+          test "$(git config --bool --get core.sparseCheckoutCone)" = false
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/p02-closure-captions
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-closure-captions/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-closure-captions/product.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install verified CJK font and Chromium
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Reuse read-only exact final Pages build
+        uses: actions/download-artifact@v4
+        with:
+          name: p03-final-joint-pages-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48499142300
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Reproduce prior crossed-temperature auto-jump on exact Web and disconnected file
+        run: |
+          set -euo pipefail
+          t=artifacts/p02-closure-captions
+          (cd apps/web/dist;find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$t/dist.sha256"
+          test "$(wc -l < "$t/dist.sha256")" -eq 648
+          echo "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6  $t/dist.sha256" | sha256sum -c
+          node --check docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs
+          node docs/final-parallel/sol-closure-20261210/p02/t02-crossed-terminal.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p02-closure-t02-before
+          path: |
+            artifacts/p02-closure-t02
+            artifacts/p02-closure-captions
+          if-no-files-found: error
+          retention-days: 30

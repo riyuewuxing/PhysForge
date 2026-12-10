@@ -25,7 +25,7 @@ const w=execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--
 assert.ok(fs.statSync(html).size<=2500000); const htmlHash=sha(fs.readFileSync(html));
 const report={product,driver:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,fixture,
   html:{file:path.basename(html),bytes:fs.statSync(html).size,sha256:htmlHash},
-  dist:sha(fs.readFileSync(path.join(out,'dist.sha256'))),scope:'safe fixed paused classrooms; no parameter edits, trajectory, playback, or other stock',rows:[]};
+  dist:sha(fs.readFileSync(path.join(out,'dist.sha256'))),scope:'fixed classroom captions; only the allowlisted synthetic N03 sample receives a scoped play/pause/reset check',rows:[]};
 const smallProfiles=process.env.PF_CAPTION_PHASE==='baseline'?[[390,640,'chalkboard']]:[[390,640,'chalkboard'],[390,844,'projector'],[1024,768,'chalkboard'],[1920,1080,'projector']];
 const entry=fs.readFileSync('apps/web/dist/index.html','utf8').match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];
 if(process.env.PF_CAPTION_PHASE==='baseline')assert.equal(entry,'/PhysForge/assets/index-DWV17n8T.js');
@@ -203,11 +203,13 @@ async function run(host,width,height,theme){
   row.caption=await measureCaptions(cv);
    await shot(p,row,'workbench');
    assert.ok(row.caption.nonzero>0&&row.caption.clearance!==null,'authorized ink not found');
-   if(process.env.PF_CAPTION_PHASE==='candidate'&&width===390&&height===640)assert.ok(row.caption.clearance>=2,JSON.stringify(row.caption));
+   if(process.env.PF_CAPTION_PHASE==='candidate')assert.ok(row.caption.clearance>=2,JSON.stringify(row.caption));
   if(!file&&width>=1024){
     await p.getByTestId('btn-fullscreen-speech').click();
     await p.getByTestId('btn-exit-fullscreen-speech').waitFor({state:'visible'});await quiet(p);
     row.fullscreen=await geometry(p,false);row.fullscreenPaint=await paint(cv);
+    row.fullscreenCaption=await measureCaptions(cv);
+    assert.ok(row.fullscreenCaption.nonzero>0&&row.fullscreenCaption.clearance>=2, JSON.stringify(row.fullscreenCaption));
     assert.equal(row.fullscreen.parseErrors,0);
     assert.ok(row.fullscreen.entities['simulation-canvas']?.fit&&row.fullscreen.entities['btn-exit-fullscreen-speech']?.hit);
     assert.ok(row.fullscreenPaint?.colors>=9);
@@ -215,8 +217,30 @@ async function run(host,width,height,theme){
     await shot(p,row,'fullscreen');await p.getByTestId('btn-exit-fullscreen-speech').click();await quiet(p);
   }
   assert.deepEqual(await state(cv,p,file),row.state);
+  if(id==='N03'&&width===390&&height===640&&process.env.PF_CAPTION_PHASE==='candidate'){
+    const play=p.getByTestId(file?'sf-play-pause':'btn-play-pause');
+    const cId=file?'sf-canvas':'simulation-canvas';
+    await play.click();
+    await p.waitForFunction(id=>JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.nuclearRendered??'null')?.t>=2,cId);
+    await play.click();await quiet(p);
+    const z=await cv.evaluate(c=>JSON.parse(c.dataset.nuclearRendered??'null'));
+    assert.equal(z.mode,'half-life-mc');assert.ok(z.t>=2&&z.t<2.60);
+    near(z.expectedRemainingCount,1600*2**(-z.t/z.halfLifeS),1e-8);
+    assert.ok(z.remainingCount<900&&z.remainingCount>580);
+    const observed=await measureCaptions(cv);
+    assert.ok(observed.clearance>=2,JSON.stringify(observed));assert.equal(observed.nonzero,1600);
+    assert.ok(observed.labels.some(a=>a.s.includes(z.remainingCount+'/1600')));
+    const pause=await cv.evaluate(c=>JSON.parse(c.dataset.nuclearRendered??'null'));
+    assert.deepEqual(pause,z);
+    row.temporal={t:z.t,sample:z.remainingCount,theory:z.expectedRemainingCount,caption:observed};
+    await shot(p,row,'synthetic-paused-actual');
+    const reset=file?p.getByRole('button',{name:'复位',exact:true}):p.getByTestId('btn-reset');
+    await reset.click();await quiet(p);assert.deepEqual(await state(cv,p,file),row.state);
+  }
   row.trustedUi=await p.evaluate(()=>window.__pfClosureTrusted);
-  assert.deepEqual(row.trustedUi.filter(e=>/play|step|preset|scalar/.test(e.id??'')),[]);
+  assert.deepEqual(row.trustedUi.filter(e=>/step|preset|scalar/.test(e.id??'')),[]);
+  if(row.temporal)assert.equal(row.trustedUi.filter(e=>/play/.test(e.id??'')).length,2);
+  else assert.deepEqual(row.trustedUi.filter(e=>/play/.test(e.id??'')),[]);
   assert.deepEqual(row.errors,[]);assert.deepEqual(row.externals,[]);
   row.status='PASS_SCOPED_STATIC_VISUAL_NATIVE_SHELL';
  }catch(e){row.issue=String(e.stack??e);if(p)await shot(p,row,'failure').catch(()=>{});}
@@ -225,6 +249,6 @@ async function run(host,width,height,theme){
 try{
  for(const [width,height,theme] of smallProfiles)for(const host of ['web','file'])await run(host,width,height,theme);
  assert.equal(report.rows.length,smallProfiles.length*2);
- for(const r of report.rows)console.log('P02 CAPTION',JSON.stringify({host:r.host,w:r.width,h:r.height,status:r.status,issue:r.issue,caption:r.caption}));
+ for(const r of report.rows)console.log('P02 CAPTION',JSON.stringify({host:r.host,w:r.width,h:r.height,status:r.status,issue:r.issue,caption:r.caption,fullscreen:r.fullscreenCaption,temporal:r.temporal}));
  assert.ok(report.rows.every(r=>r.status.startsWith('PASS')),'one or more visual/shell rows are still open');
 }finally{await browser.close();await new Promise(r=>server.close(r));}
