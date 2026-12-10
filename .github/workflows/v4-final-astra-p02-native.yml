@@ -1,15 +1,15 @@
-name: P02 exact RC classroom time and static transport (public sparse)
+name: P02 exact RC stationary Bohr and Lorentz controls (public sparse)
 on:
   push:
     branches: ['cloud/v4-final-astra-p02-20261209']
     paths:
       - '.github/workflows/v4-final-astra-p02-native.yml'
-      - 'docs/final-parallel/final-astra-p02/sol-temporal.mjs'
+      - 'docs/final-parallel/final-astra-p02/sol-static-native.mjs'
 permissions:
   contents: read
   actions: read
 jobs:
-  exact-temporal:
+  exact-static:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 28
@@ -36,11 +36,11 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
-          p=docs/final-parallel/final-astra-p02/sol-temporal.mjs
-          cp "$p" "$RUNNER_TEMP/p02-sol-temporal.mjs"
+          p=docs/final-parallel/final-astra-p02/sol-static-native.mjs
+          cp "$p" "$RUNNER_TEMP/p02-sol-static-native.mjs"
           git -c advice.detachedHead=false switch --detach "$PF_JOINT"
           mkdir -p "$(dirname "$p")"
-          cp "$RUNNER_TEMP/p02-sol-temporal.mjs" "$p"
+          cp "$RUNNER_TEMP/p02-sol-static-native.mjs" "$p"
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
           test "$(git rev-parse HEAD)" = "$PF_JOINT"
@@ -52,12 +52,12 @@ jobs:
           # actions/checkout non-cone may retain an empty leading line; Git reads
           # effective patterns, not cosmetic file whitespace. Explicitly reapply the
           # exact same exclusion before any dependency install or product command.
-          mkdir -p artifacts/p02-sol-temporal
+          mkdir -p artifacts/p02-sol-static-native
           printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
           test ! -e simulations/stse-em-launch-regen-brake
-          git sparse-checkout list > artifacts/p02-sol-temporal/sparse-list.txt
-          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-sol-temporal/sparse-list.txt
+          git sparse-checkout list > artifacts/p02-sol-static-native/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-sol-static-native/sparse-list.txt
           test "$(git config --bool --get core.sparseCheckout)" = true
           test "$(git config --bool --get core.sparseCheckoutCone)" = false
           node --input-type=module <<'JS'
@@ -79,9 +79,9 @@ jobs:
           JS
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
           git diff --check
-          mkdir -p artifacts/p02-sol-temporal
-          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-sol-temporal/fixture-only.diff
-          git rev-parse HEAD > artifacts/p02-sol-temporal/product.txt
+          mkdir -p artifacts/p02-sol-static-native
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-sol-static-native/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-sol-static-native/product.txt
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -111,40 +111,34 @@ jobs:
           run-id: 48333077791
           github-token: ${{ github.token }}
           path: apps/web/dist/
-      - name: Verify every exact RC asset and produce only eight fixed HTML slices
+      - name: Verify every exact RC asset and produce only two fixed HTML slices
         run: |
           set -euo pipefail
-          (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-sol-temporal/dist.SHA256SUMS
-          test "$(wc -l < artifacts/p02-sol-temporal/dist.SHA256SUMS)" -eq 648
-          echo '2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b  artifacts/p02-sol-temporal/dist.SHA256SUMS' | sha256sum -c
+          (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-sol-static-native/dist.SHA256SUMS
+          test "$(wc -l < artifacts/p02-sol-static-native/dist.SHA256SUMS)" -eq 648
+          echo '2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b  artifacts/p02-sol-static-native/dist.SHA256SUMS' | sha256sum -c
           while read -r model stock; do
-            pnpm --filter @physforge/singlefile-exporter run export --model="$model" --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-sol-temporal/$stock.html"
+            pnpm --filter @physforge/singlefile-exporter run export --model="$model" --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-sol-static-native/$stock.html"
           done <<'ROWS'
-          thermo-cycles-kinetic-md kinetic-md-300-maxwell
-          thermo-cycles-kinetic-md md-400-pollen
-          thermo-cycles-kinetic-md md-fast-sample
-          thermo-cycles-kinetic-md carnot-ideal-cycle
-          thermo-cycles-kinetic-md carnot-crossed-reservoirs
-          thermo-cycles-kinetic-md rect-pv-thermo-cycle
-          thermo-cycles-kinetic-md rect-pv-wide
-          modern-nuclear-recoil-decay half-life-mc-ensemble
+          modern-rutherford-bohr bohr-photon-vs-electron-excitation
+          comp-relativity-quantum-tunneling minkowski-lorentz-twins
           ROWS
-      - name: Verify exact native time progression or stationary negatives over both real origins
+      - name: Verify two native, strictly stationary round-trips on both origins
         run: |
-          node --check docs/final-parallel/final-astra-p02/sol-temporal.mjs
-          node docs/final-parallel/final-astra-p02/sol-temporal.mjs
+          node --check docs/final-parallel/final-astra-p02/sol-static-native.mjs
+          node docs/final-parallel/final-astra-p02/sol-static-native.mjs
       - name: Verify original evidence digests and prepare paired contact views
         if: always()
         run: |
           set -euo pipefail
-          test -s artifacts/p02-sol-temporal/report.json
+          test -s artifacts/p02-sol-static-native/report.json
           if ! /usr/bin/python3 -c 'from PIL import Image,ImageDraw' 2>/dev/null; then sudo apt-get -q install -y python3-pil; fi
           /usr/bin/python3 - <<'PY'
           from pathlib import Path
           from PIL import Image,ImageDraw
           from hashlib import sha256
           import json,base64
-          d=Path('artifacts/p02-sol-temporal');r=json.loads((d/'report.json').read_text())
+          d=Path('artifacts/p02-sol-static-native');r=json.loads((d/'report.json').read_text())
           for stock in sorted(set(row['stock'] for row in r['rows'])):
             group=[row for row in r['rows'] if row['stock']==stock]
             shots=[[it for it in row['images'] if 'reset' not in it['file']] for row in group]
@@ -162,14 +156,13 @@ jobs:
                 p=d/it['file'];im=Image.open(p).convert('RGB');im.thumbnail((w-4,h-15));cv.paste(im,(i*w,j*h))
                 draw.text((i*w+2,j*h+h-13),p.stem,fill='black')
             p=d/('contact-'+stock+'.jpg');cv.save(p,quality=74)
-            if stock not in ('md-fast-sample','half-life-mc-ensemble','carnot-crossed-reservoirs'):continue
             coded=base64.b64encode(p.read_bytes()).decode('ascii')
-            for j in range(0,len(coded),3600):print('P02_SOL_IMAGE '+stock+' '+str(j)+' '+coded[j:j+3600])
+            for j in range(0,len(coded),3600):print('P02_SOL_STATIC_IMAGE '+stock+' '+str(j)+' '+coded[j:j+3600])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p02-sol-exact-temporal
-          path: artifacts/p02-sol-temporal/
+          name: p02-sol-exact-static-native
+          path: artifacts/p02-sol-static-native/
           if-no-files-found: error
           retention-days: 30
