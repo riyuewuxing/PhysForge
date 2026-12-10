@@ -164,4 +164,43 @@ describe('3D perspective to orthographic morph', () => {
     expect(c.getMorphT()).toBe(1);
     expect(c.isAnimating).toBe(false);
   });
+
+  it('starts the cold raised camera on the first RAF after rendering its flat seed, with the full visual duration', () => {
+    const c=new CameraMorphController(spec('xy'),1440,900);
+    c.startMorphTo(1,0,0);
+    c.startMorphTo(0,100);
+    c.update(100);
+    expect(c.getMorphT()).toBe(1);
+    // GPU preparation consumed 1.9 s while painting once. This does not
+    // substitute a physics time, skip a camera frame, or shrink nominal 750 ms.
+    c.anchorManualToPaint(100,2000);
+    c.update(2000);
+    expect(c.getMorphT()).toBe(1);
+    expect(c.isAnimating).toBe(true);
+    c.update(2375);
+    expect(c.getMorphT()).toBeCloseTo(.5,12);
+    c.anchorManualToPaint(100,5000);
+    c.update(2749);
+    expect(c.getMorphT()).toBeGreaterThan(0);
+    c.update(2750);
+    expect(c.getMorphT()).toBe(0);
+    expect(c.isAnimating).toBe(false);
+  });
+
+  it('does not re-time an authored keyframe or a manual tween that already painted progress', () => {
+    const c=new CameraMorphController(spec('xy'),1440,900);
+    c.startKeyframe({azimuthRad:.7,polarRad:1.1,target:[0,0,0],visibleHeight:8,morphT:1},100,750);
+    c.anchorManualToPaint(100,2000);
+    c.update(475);
+    expect(c.getMorphT()).toBeCloseTo(.5,12);
+    c.update(850);
+    expect(c.getMorphT()).toBe(1);
+    c.startMorphTo(0,900);
+    c.update(1000);
+    const progress=c.getMorphT();
+    c.anchorManualToPaint(900,4000);
+    c.update(1275);
+    expect(c.getMorphT()).toBeCloseTo(.5,12);
+    expect(c.getMorphT()).toBeLessThan(progress);
+  });
 });

@@ -167,6 +167,14 @@ export class CameraMorphController {
     }
     this.tween = { from: this.morphT, to, start: nowMs, duration: durationMs };
   }
+  /** A cold renderer can spend longer compiling its flat seed frame than
+   * the whole visual tween. Anchor only that unadvanced manual transition to
+   * the first RAF after its actual seed paint. Physics time, tween duration
+   * and authored keyframes stay untouched. A stale paint cannot rebase one. */
+  anchorManualToPaint(requestedMs: number, paintedMs: number): void {
+    if (!this.framingTween && this.tween?.start === requestedMs && Number.isFinite(paintedMs) && paintedMs >= requestedMs &&
+        this.morphT === this.tween.from) this.tween.start = paintedMs;
+  }
   /** Authored pan, orbit, scale and morph use a single clock; rapid navigation starts from the current pose. */
   startKeyframe(view: StoryView3D, nowMs: number, durationMs = 750): void {
     if (![view.azimuthRad, view.polarRad, ...view.target, view.visibleHeight, view.morphT, nowMs, durationMs].every(Number.isFinite)
