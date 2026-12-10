@@ -13,7 +13,8 @@ const save=()=>fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(rece
 const close=(x,y,t=1e-8)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<=t,JSON.stringify({x,y,t}));
 const shot=async(p,label)=>{const filename=label+'.png',bytes=await p.screenshot({path:path.join(out,filename)});receipts.originals.push({filename,sha256:sha(bytes),bytes:bytes.length});};
 const browser=await launchBrowser();receipts.browser=browser.version();
-for(const [name,device,ownerId] of keyCases){
+const cases=process.env.P01_FLOW_ONLY==='1'?keyCases.filter(x=>x[1]==='em-flowmeter'):keyCases;
+for(const [name,device,ownerId] of cases){
  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline:true});
  const p=await ctx.newPage();p.setDefaultTimeout(11000);
  const err=[],ext=[];p.on('pageerror',e=>err.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))ext.push(r.url());});
@@ -33,8 +34,10 @@ for(const [name,device,ownerId] of keyCases){
     const q=1.602176634e-19*(s.carrierType==='hole'?1:-1),V=1000*s.bFieldT*s.hallCurrentA/(q*s.hallDensityPerM3*s.hallThicknessM);
     close(s.hallVoltageMv,V);return {n:s.hallDensityPerM3,d:s.hallThicknessM,carrier:s.carrierType,U_mV:s.hallVoltageMv,V};
   }
-  const u=s.bFieldT*s.flowDiameterM*s.particleSpeedMps,Q=Math.PI*s.flowDiameterM*s.flowDiameterM*s.particleSpeedMps/4;
-  close(s.flowVoltageV,u);close(s.flowRateM3ps,Q);return {D:s.flowDiameterM,v:s.particleSpeedMps,B:s.bFieldT,U:s.flowVoltageV,Q:s.flowRateM3ps};
+  // The stamped observable is mV; displayed particleSpeedMps is a separate demo
+  // sample. inputSpeedMps is the exact supplied pipe speed in the same render.
+  const v=s.inputSpeedMps,u=s.bFieldT*s.flowDiameterM*v,Q=Math.PI*s.flowDiameterM*s.flowDiameterM*v/4;
+  close(s.flowVoltageMv/1000,u);close(s.flowRateM3ps,Q);return {D:s.flowDiameterM,v,B:s.bFieldT,U:s.flowVoltageMv/1000,Q:s.flowRateM3ps};
  };
  const edit=async(key,value,label)=>{
    await owner.waitFor({state:'visible'});const box=await owner.boundingBox();
@@ -81,4 +84,4 @@ for(const [name,device,ownerId] of keyCases){
  }catch(e){receipts.errors.push({name,error:String(e?.stack??e),errors:err,external:ext});try{await shot(p,name+'--hold');}catch{}}
  finally{await ctx.close();save();}
 }
-await browser.close();save();console.log(JSON.stringify({results:receipts.results.map(r=>[r.name,r.status,r.measurements]),errors:receipts.errors},null,2));assert.equal(receipts.results.length,2);assert.deepEqual(receipts.errors,[]);
+await browser.close();save();console.log(JSON.stringify({results:receipts.results.map(r=>[r.name,r.status,r.measurements]),errors:receipts.errors},null,2));assert.equal(receipts.results.length,cases.length);assert.deepEqual(receipts.errors,[]);

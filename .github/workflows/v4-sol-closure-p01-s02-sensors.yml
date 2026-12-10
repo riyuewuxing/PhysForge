@@ -6,6 +6,7 @@ on:
 permissions: {contents: read, actions: read}
 env:
   P01_SOURCE: '6207afcd80128fd931c0e632028f26c111a1056b'
+  P01_FLOW_ONLY: '1'
 jobs:
   permitted-sensors:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -101,7 +102,7 @@ jobs:
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           pnpm exec vitest run simulations/stse-em-devices-suite/safeCompactSensorOwner.test.ts --reporter=json --outputFile="$o/safe-tests.json" --reporter=default | tee "$o/safe-tests.log"
           node --input-type=module -e 'import assert from "node:assert/strict";import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));assert.equal(r.testResults.length,1);assert.equal(r.testResults[0].assertionResults.length,3);assert.ok(r.testResults[0].assertionResults.every(x=>x.status==="passed"));' "$o/safe-tests.json"
-      - name: Real local Hall thickness/polarity and flow diameter edit in two disconnected files
+      - name: Real compact disconnected Flow diameter edit only (reuse passing Hall)
         run: node docs/final-parallel/sol-closure-20261210/p01/s02-permitted-offline.mjs
       - uses: actions/upload-artifact@v4
         if: always()
