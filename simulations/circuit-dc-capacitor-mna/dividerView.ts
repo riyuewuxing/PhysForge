@@ -32,6 +32,17 @@ export function dividerDefaultCamera(width:number,height:number,reserveInspector
   return {scale,offsetRatioX:(usable/2+bias-(reserveInspector?.10:.075)*base*scale)/Math.max(1,width)-.45,offsetRatioY:-.035};
 }
 
+/** Move only the real I–U graph, never the diagram or hit targets. Lack of
+ * space, manual transforms, an open scope or a different host keeps the
+ * traditional inside lane. The native horizontal lane has already excluded
+ * the inspector. Bounds are CSS pixels, independent of DPR. */
+export function dividerIvAnchor(original:Point,w:number,h:number,returnWire:Point,height:number,lane?:{left:number;right:number}):Point {
+  if(!lane||w<75||h<50)return original;
+  const y=returnWire.y+Math.max(9,.10*h);
+  const x=Math.min(lane.right-6,returnWire.x+.80*w)-w;
+  return x>=lane.left+6&&x>=returnWire.x-w*.65&&y+h<=height-12?pt(x,y):original;
+}
+
 export function dividerPotentialColor(v:number,emf:number,paper=false):string {
   // A neutral highlight between cyan and amber avoids a misleading green band.
   const stops=paper?[[7,89,133],[71,85,105],[146,64,14],[185,28,28]]:[[103,232,249],[211,219,217],[255,199,111],[255,125,119]];
@@ -183,8 +194,12 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
     label(pt(.88,Y_LAMP+.26),lamp.toFixed(2)+' V',tap,Math.max(9,f*.86));
     label(pt(-.90,Y_BOTTOM-.14),'0.00 V',low);
   }
-  // Actual I(U) law and operating point, in a dedicated lane inside the loop.
-  const c1=s(pt(.70,-.02)),c2=s(pt(2.12,-.96)),w=c2.x-c1.x,h=c2.y-c1.y;
+  // The web reference workbench has a documented, measured outside area.
+  // With a floating inspector, never guess its position from nominal CSS.
+  const original=s(pt(.70,-.02)),far=s(pt(2.12,-.96));
+  const w=far.x-original.x,h=far.y-original.y;
+  const c1=dividerIvAnchor(original,w,h,s(pt(X_NEG,Y_BOTTOM)),viewport.height,viewport.referenceChartLane);
+  const c2=pt(c1.x+w,c1.y+h);
   const card=ctx.createLinearGradient(c1.x,c1.y,c2.x,c2.y);card.addColorStop(0,paper?'#fff':'#4b525c');card.addColorStop(.38,paper?'#f8fafc':'#333a44');card.addColorStop(1,paper?'#eef2f6':'#222831');
   ctx.fillStyle=card;ctx.strokeStyle=paper?'#94a3b8':'#5c6570';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(c1.x,c1.y,w,h,Math.max(3,len(.06)));ctx.fill();ctx.stroke();
   const plotLeft=c1.x+w*.26,plotRight=c1.x+w*.91,plotTop=c1.y+h*.35,plotBottom=c1.y+h*.78;
