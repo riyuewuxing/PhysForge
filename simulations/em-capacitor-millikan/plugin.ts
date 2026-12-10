@@ -1,4 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
+import { measureCompactE02OwnerLayout } from '../../packages/sim-sdk/src/measureOwnerViewport.js';
 import { type Viewport, createWorldMapper, defineSimulationPlugin, type ControlHandle, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, fittedCapacitorOwnerLanes, placeManualCapacitorOwnerLanes, type CapOwnerViewport, isClosedVoltageStudy, isOpenDistanceStudy, type CapOwnerLane } from './layout.js';
 import { capacitorMillikanPresets } from './presets.js';
@@ -362,6 +363,7 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
   }
 }), {
   liveFormulas,capacitorLayout,capacitorContentBounds,fitCapacitorViewport,capacitorBoundsFit,displayLengthPerM:DISPLAY_LENGTH_PER_M,
+  getManualDirectScalarLayout:measureCompactE02OwnerLayout,
   getDirectScalarGroups:(p:CapacitorMillikanParams,viewport?:Viewport,layoutContext?:{readonly host:'web'|'file-origin';readonly ownerViewport?:CapOwnerViewport}):readonly {
     readonly id:string;readonly label:string;readonly keys:readonly string[];
     readonly position:{readonly x:number;readonly y:number};readonly requiredLayer:string;
