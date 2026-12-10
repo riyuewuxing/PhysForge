@@ -1,0 +1,166 @@
+name: P02 exact joined-source compact native regressions (reuse P03 build)
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p02-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p02-joined.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  classroom-visual:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    env:
+      PF_PRODUCT_SHA: '8cd70e1d4efbdf82c617c7db8171bbf5104166e1'
+      PF_CAPTION_PHASE: candidate
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Assert scope and retain only the allowlisted probe script
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p02-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          mkdir -p "$RUNNER_TEMP/p02-joint-drivers"
+          for script in joint-caption.mjs joint-static.mjs joint-crossed.mjs;do cp "docs/final-parallel/sol-closure-20261210/p02/$script" "$RUNNER_TEMP/p02-joint-drivers/";done
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$PF_PRODUCT_SHA"
+          git -c advice.detachedHead=false switch --detach "$PF_PRODUCT_SHA"
+          test "$(git rev-parse HEAD)" = "$PF_PRODUCT_SHA"
+          mkdir -p "docs/final-parallel/sol-closure-20261210/p02/"
+          for script in joint-caption.mjs joint-static.mjs joint-crossed.mjs;do
+            src="docs/final-parallel/sol-closure-20261210/p02/$script"
+            cp "$RUNNER_TEMP/p02-joint-drivers/$script" "$src"
+            test "$(git hash-object "$src")" = "$(git rev-parse "$GITHUB_SHA:$src")"
+          done
+      - name: Fail closed before installation, tests or any build
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          # actions/checkout non-cone may retain an empty leading line; Git reads
+          # effective patterns, not cosmetic file whitespace. Explicitly reapply the
+          # exact same exclusion before any dependency install or product command.
+          mkdir -p artifacts/p02-joint-captions
+          printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git sparse-checkout list > artifacts/p02-joint-captions/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-joint-captions/sparse-list.txt
+          test "$(git config --bool --get core.sparseCheckout)" = true
+          test "$(git config --bool --get core.sparseCheckoutCone)" = false
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/p02-joint-captions
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-joint-captions/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-joint-captions/product.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install verified CJK font and Chromium
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+
+      - name: Reuse exact P03 joined-source Pages output
+        uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-l3-pages-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48536180464
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Read exact P03 joined-source manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-l3-provenance
+          repository: riyuewuxing/PhysForge
+          run-id: 48536180464
+          github-token: ${{ github.token }}
+          path: artifacts/p02-joined-assemble
+      - name: Verify all reused files, then run only P02 remaining representative rows
+        run: |
+          set -uo pipefail
+          t=artifacts/p02-joint-captions
+          mkdir -p "$t" artifacts/p02-joint-static artifacts/premerge
+          cp "$t/fixture-only.diff" artifacts/premerge/
+          origin=artifacts/p02-joined-assemble
+          for f in pages.json pages.SHA256SUMS;do test "$(find "$origin" -name "$f" | wc -l)" -eq 1 || exit 1;done
+          pages="$(find "$origin" -name pages.SHA256SUMS -print)"
+          meta="$(find "$origin" -name pages.json -print)"
+          (cd apps/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/premerge/current.SHA256SUMS
+          cmp artifacts/premerge/current.SHA256SUMS "$pages" || exit 1
+          test "$(wc -l < "$pages")" -eq 648 || exit 1
+          node --input-type=module - "$meta" "$pages" <<'JS' || exit 1
+          import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
+          const [meta,manifest]=process.argv.slice(2);
+          const info=JSON.parse(fs.readFileSync(meta,'utf8'));
+          assert.equal(info.product,process.env.PF_PRODUCT_SHA);
+          assert.equal(info.driver,'1dd7521d86c630428a250cb8ead918dff47c27cb');
+          assert.equal(info.base,'/PhysForge/');
+          assert.equal(info.count,648);
+          assert.equal(info.manifestSha256,createHash('sha256').update(fs.readFileSync(manifest)).digest('hex'));
+          const index=fs.readFileSync('apps/web/dist/index.html','utf8');
+          assert.ok(index.includes('src="'+info.entry+'"'));
+          console.log('P02_P03_JOINED_BUILD '+JSON.stringify(info));
+          JS
+          status=0
+          for x in M10 N03;do
+            mkdir -p "$t"
+            cp "$pages" "$t/dist.sha256"
+            PF_TARGET="$x" node docs/final-parallel/sol-closure-20261210/p02/joint-caption.mjs || status=1
+            mv "$t" "artifacts/p02-joint-captions-$x"
+          done
+          cp "$pages" artifacts/p02-joint-static/dist.SHA256SUMS
+          node docs/final-parallel/sol-closure-20261210/p02/joint-static.mjs || status=1
+          node docs/final-parallel/sol-closure-20261210/p02/joint-crossed.mjs || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p02-joint-compact-native-proof
+          path: |
+            artifacts/p02-joint-captions*
+            artifacts/p02-joint-static
+            artifacts/p02-closure-t02
+            artifacts/premerge
+          if-no-files-found: error
+          retention-days: 30
