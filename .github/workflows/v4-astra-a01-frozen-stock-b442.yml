@@ -1,0 +1,89 @@
+name: 'A01 reconcile original P03 frozen owner/host and final B442 classroom runtime dependencies'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-frozen-stock-b442.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: b4428e50e06380cc50bf3ace21e7872363949fd4
+jobs:
+  runtime:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix: {base: [root, pages], shard: [0,1,2,3]}
+    env:
+      PF_BASE: ${{ matrix.base }}
+      PF_SHARD: ${{ matrix.shard }}
+      PF_OLD: 8361aed95767a994fab2b07c71b775249c97bbe8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 80
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          mkdir -p evidence offline display/PhysForge
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - name: Bind both complete public isolated ZIPs exactly; only enter the 28 positively authorised classroom simulations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          old_id=0; old_hash=''; if [ "$PF_BASE" = root ];then old_id=16401862794;old_hash=93fdebca375ed16af43ab8b078d71a4c19855e8476e86de3e906e00246fb3439;else old_id=16401298527;old_hash=64b49097aed08653e381950b9407ce6156b59b58ba4a72c9b2cebcbc53fc1cb1;fi
+          gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$old_id/zip" > "$RUNNER_TEMP/old.zip"
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/16440835281/zip > "$RUNNER_TEMP/new.zip"
+          echo "$old_hash  $RUNNER_TEMP/old.zip" | sha256sum -c -
+          echo "164a95e205158ce0fb91f728f8cd9ce6ac99fa68efef80e2190f6429b72cfccc  $RUNNER_TEMP/new.zip" | sha256sum -c -
+          for v in old new;do
+            d="$RUNNER_TEMP/site-$v";mkdir -p "$d"
+            if [ "$v" = old ];then mkdir -p "$d/$PF_BASE-dist";unzip -q "$RUNNER_TEMP/old.zip" -d "$d/$PF_BASE-dist";else unzip -q "$RUNNER_TEMP/new.zip" "$PF_BASE-dist/*" -d "$d";fi
+            if [ "$PF_BASE" = pages ];then mv "$d/pages-dist" "$d/PhysForge";else d="$d/root-dist";fi
+            port=4173;if [ "$v" = new ];then port=4174;fi
+            python3 -m http.server "$port" --bind 127.0.0.1 --directory "$d" > "evidence/$v-http.log" 2>&1 &
+          done
+          trap 'jobs -pr | xargs -r kill 2>/dev/null || true' EXIT
+          node "$A01/observe_ordinary_resources.mjs"
+          python3 "$A01/compare_frozen_owner_to_b442.py" "$RUNNER_TEMP/old.zip" "$RUNNER_TEMP/new.zip" network/origins.json > network/equivalence.json
+          python3 - <<'PY'
+          import json,os
+          z=json.load(open('network/equivalence.json'));r=z[os.environ['PF_BASE']+'-dist/']['observed'];assert r and all(x['observed_old']>0 and x['observed_new']>0 for x in r)
+          print('Audited, NOT a whole-gate pass:',len(r),'rows; fully normalized observed dependencies:',sum(x['entry_html_equivalent'] and not x['mismatches'] for x in r));print('Genuine changes that require targeted retest:',sorted({v[0] for x in r for v in x['mismatches'] if v[0]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-8361-b442-owner-deps-${{ matrix.base }}-${{ matrix.shard }}
+          path: network/
+          retention-days: 30
+          if-no-files-found: error
