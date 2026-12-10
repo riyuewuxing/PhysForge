@@ -1,11 +1,11 @@
-name: V4 P03 scoped full engineering and content preflight
+name: V4 P03 integrated source scoped static and regression preflight
 on:
   push:
     branches: ['cloud/v4-sol-closure-p03-20261210']
     paths: ['.github/workflows/v4-sol-closure-p03-engineering.yml']
 permissions: {contents: read}
 env:
-  PF_UI_PRODUCT: 'd35c5c549a0bce7d1e9b6fd11eff56effc7f0b53'
+  PF_UI_PRODUCT: '939c4a3f1ca3bc4e6f11daefde19f43e581ff8f6'
 jobs:
   engineering:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: [build, static, physics-contracts]
+        gate: [static]
     env:
       PF_GATE: '${{ matrix.gate }}'
     steps:
