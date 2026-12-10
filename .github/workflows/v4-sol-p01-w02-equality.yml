@@ -7,6 +7,7 @@ permissions: {contents: read, actions: read}
 env:
   P01_BASE: '2839844348a6b5e745e83c137b0e33b10409314d'
   P01_EQUAL: '39a23ecba1e3d2fb7cddb2a0eccb43f188adfb29'
+  P01_CLEAR: '76c0295c2bfa42aba27a4045d19f6cc81ebf7838'
   VITE_BASE_PATH: /PhysForge/
 jobs:
   verify:
@@ -68,12 +69,15 @@ jobs:
       - name: Apply only the isolated equality-visual delta, not independent renderer work
         run: |
           set -euo pipefail
-          git -c credential.helper= fetch --no-tags --depth=2 --filter=blob:none origin "$GITHUB_SHA" "$P01_EQUAL"
+          git -c credential.helper= fetch --no-tags --depth=2 --filter=blob:none origin "$GITHUB_SHA" "$P01_EQUAL" "$P01_CLEAR"
           prefix=simulations/wave-2d-ripple-fdtd
           files=("$prefix/PHYSICS_SPEC.md" "$prefix/diagram.ts" "$prefix/plugin.ts" "$prefix/apertureEquality.test.ts")
           git diff "$P01_EQUAL^" "$P01_EQUAL" -- "${files[@]}" > artifacts/premerge/equality.delta.patch
           git apply --check artifacts/premerge/equality.delta.patch
           git apply artifacts/premerge/equality.delta.patch
+          git diff "$P01_CLEAR^" "$P01_CLEAR" -- "${files[@]}" > artifacts/premerge/clearance.delta.patch
+          git apply --check artifacts/premerge/clearance.delta.patch
+          git apply artifacts/premerge/clearance.delta.patch
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts,simulations/wave-2d-ripple-fdtd/PHYSICS_SPEC.md,simulations/wave-2d-ripple-fdtd/diagram.ts,simulations/wave-2d-ripple-fdtd/plugin.ts"
           git diff --check
@@ -81,7 +85,7 @@ jobs:
           git show "$GITHUB_SHA:$script" > "$script"
           test "$(git hash-object "$script")" = "$(git rev-parse "$GITHUB_SHA:$script")"
           sha256sum "${files[@]}" "$prefix/engine.ts" > artifacts/premerge/equality.SHA256SUMS
-          printf 'base %s\npatch %s\nharness %s\n' "$P01_BASE" "$P01_EQUAL" "$GITHUB_SHA" > artifacts/premerge/source.txt
+          printf 'base %s\nequality %s\nclearance %s\nharness %s\n' "$P01_BASE" "$P01_EQUAL" "$P01_CLEAR" "$GITHUB_SHA" > artifacts/premerge/source.txt
           node --check "$script"
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v4

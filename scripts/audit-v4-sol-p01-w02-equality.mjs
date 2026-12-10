@@ -66,9 +66,31 @@ try{
         const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.rippleRendered||'null');
         return s?.slitSepCells===val&&s?.slitWidthCells===20&&s?.outerTime===0&&s?.fieldTime===0;
       },{id,val});
+      const openWeb=async()=>{
+        if(!(await page.getByTestId('right-control-panel').isVisible())){
+          await page.getByTestId('btn-tools-menu').click();
+          await page.getByTestId('btn-tools-parameter-panel').click();
+        }
+      };
+      const openFile=async()=>{
+        const toggler=page.getByTestId('sf-toggle-parameters');
+        if(await toggler.getAttribute('aria-expanded')!=='true')await toggler.click();
+      };
+      const details=async()=>{
+        const d=page.locator('details').filter({hasText:'更多参数与图层'}).first();
+        if(await d.count()&&!(await d.evaluate(el=>el.open)))await d.locator('summary').click();
+      };
+      const close=async()=>{
+        if(off){
+          const toggler=page.getByTestId('sf-toggle-parameters');
+          if(await toggler.getAttribute('aria-expanded')==='true')await toggler.click();
+        }else if(await page.getByTestId('right-control-panel').isVisible()){
+          await page.getByTestId('btn-close-parameter-panel').click();
+        }
+      };
       await domain(14);
-      const d=page.locator('details').filter({hasText:'更多参数与图层'}).first();
-      if(await d.count()&&!(await d.evaluate(el=>el.open)))await d.locator('summary').click();
+      await (off?openFile:openWeb)();
+      await details();
       const target=page.getByTestId(param);
       assert.equal(await target.inputValue(),'14');
       for(const val of [16,18,20]){
@@ -80,6 +102,8 @@ try{
       assert.equal(row.touch.stepsRun,0);
       assert.equal(row.touch.screenAverageSamples,0);
       assert.equal(row.touch.centerScreenDisplacement,undefined);
+      const chip=page.getByTestId('direct-scalar-wave-source');
+      await chip.waitFor({state:'detached'});
       await page.waitForFunction(caption=>window.__p01TouchTrace().captionPaints.at(-1)?.text===caption,caption);
       row.trace=await page.evaluate(()=>window.__p01TouchTrace());
       const bounds=row.trace.captionPaints.at(-1);
@@ -87,11 +111,38 @@ try{
         'do not cut off the clarity fix: '+JSON.stringify(bounds));
       assert.deepEqual(row.trace.inputEvents.map(x=>[x.value,x.trusted]),[[16,true],[18,true],[20,true]]);
       assert.deepEqual(row.trace.plays,[]);
+      if(!off){
+        const values=page.getByTestId('btn-toggle-formula-values');
+        if(await values.getAttribute('aria-pressed')!=='true')await values.click();
+      }
       await page.waitForFunction(latex=>[...document.querySelectorAll('annotation')].some(a=>a.textContent.includes(latex)),latex);
-      row.formula='KA_TEX_ACTUAL_VALID_A_LT_D_WITH_EQUALITY_DIAGNOSTIC';
-      const f=width+'-'+host+'-equal.png';
-      const image=await page.screenshot({path:path.join(out,f),animations:'disabled'});
-      row.png={file:f,sha256:hash(image),size:image.length};
+      row.formula='KATEX_VISIBLE_SUBSTITUTION_AND_VALID_A_LT_D_DOMAIN';
+      const capture=async(name,target=page)=>{
+        const file=width+'-'+host+'-'+name+'.png';
+        const im=await target.screenshot({path:path.join(out,file),animations:'disabled'});
+        return {file,sha256:hash(im),size:im.length};
+      };
+      row.formulaPng=await capture('formula',off?page.locator('[data-formula-id=invalid]'):page.getByTestId('formula-card'));
+      await close();
+      await page.getByTestId(id).scrollIntoViewIfNeeded();
+      await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true)))));
+      await chip.waitFor({state:'detached'});
+      assert.equal(await page.getByTestId(id).isVisible(),true);
+      row.png=await capture('equal');
+      // Only the guard's positive control: the real group returns after the
+      // restored separated aperture. No interpolation or solver run is used.
+      await (off?openFile:openWeb)();
+      await details();
+      await target.press('ArrowRight');await domain(22);
+      const restored=await page.getByTestId(id).evaluate(el=>JSON.parse(el.dataset.rippleRendered));
+      assert.equal(restored.geometryValid,1);
+      assert.equal(restored.stepsRun,0);
+      assert.equal(restored.geometry.apertures[1].firstJ-restored.geometry.apertures[0].lastJ-1,2);
+      await close();
+      await chip.waitFor({state:'visible'});
+      row.restored={d:22,width:20,closedRows:2,fieldTime:restored.fieldTime,sourceChipVisible:true};
+      assert.deepEqual((await page.evaluate(()=>window.__p01TouchTrace())).inputEvents.map(x=>[x.value,x.trusted]),
+        [[16,true],[18,true],[20,true],[22,true]]);
       assert.deepEqual(row.requests,[]);assert.deepEqual(row.errors,[]);
       row.status='ACTUAL_T0_TOUCHING_APERTURES_PRESENTATION_PASS';
     }catch(e){
