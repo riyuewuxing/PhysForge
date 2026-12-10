@@ -1,0 +1,27 @@
+{
+  "supersedesNoRuntimePaths": true,
+  "addedT02TestOnly": {
+    "commit": "d5792ac8162a1e7451acbde65e59f7c04108ee60",
+    "blob": "78c5f4f00b7f05d5390b5aa2641f40eac1a6f7f8",
+    "path": "simulations/thermo-cycles-kinetic-md/directManipulation.test.ts",
+    "cause": "The exact integrated preflight run 48535166141 found the old invalid-rail endpoint assertion expecting auto-promotion. The new native baseline/candidate prove this was the real issue, not a physics engine regression. The test changes preserve valid-rail min, NaN, infinity, efficiency and t=0 checks and add exact invalid/equality and first valid cases."
+  },
+  "rollingTerminal": {
+    "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+    "gitEquivalence": "C01 runtime sources and parameters unchanged in P02 and first P03 intake. Later P03 final integration remains pending.",
+    "file": {
+      "run": 48535017322,
+      "job": 149111958641,
+      "archive": 16400827143,
+      "archiveDigest": "sha256:845e347d887cb0fbaa2a2fc20667256d36c8b905886f3d86bc06f65d5bfebcb6",
+      "fullOriginalMixedJobNote": "Only the 3 independently passing file-origin rows accepted; old Web preflight set kept as negative."
+    },
+    "web": {
+      "run": 48535754707,
+      "job": 149114551099,
+      "archive": 16399379671,
+      "archiveDigest": "sha256:3c5fd19a2c37bffab2b134724b90fd740180b0e79be1037b2cf73628996e15d2",
+      "fullOriginalMixedJobNote": "3/3 Web native physics, formula readouts, view refit, pause and reset. Same physics before and after refit."
+    }
+  }
+}

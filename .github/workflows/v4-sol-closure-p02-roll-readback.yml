@@ -1,0 +1,76 @@
+name: P02 independently verify C01 source, all native traces and original images
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p02-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p02-roll-readback.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  readback:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: p02-roll-terminal-originals
+          repository: riyuewuxing/PhysForge
+          run-id: 48535017322
+          github-token: ${{ github.token }}
+          path: native-file/
+      - uses: actions/download-artifact@v4
+        with:
+          name: p02-roll-web-fullscreen-originals
+          repository: riyuewuxing/PhysForge
+          run-id: 48535754707
+          github-token: ${{ github.token }}
+          path: native-web/
+      - name: Decode and hash native originals without executing any product
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -c 'from PIL import Image' || { sudo apt-get -q update && sudo apt-get -q install -y python3-pil; }
+          /usr/bin/python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          from PIL import Image
+          f=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          o={'docsScope':'C01 positive rows only, six individually verified; older Web guard failure retained and not accepted','cases':[]}
+          sources={'file':'5e348656a4d4ff60028f6966ed9328ff9b6492e1','web':'fbed4ae05d6b4a61c7776bb0a7bab058fc423a99'}
+          for host in ('file','web'):
+           d=Path('native-'+host)
+           r=json.loads((d/'report.json').read_text())
+           assert r['product']=='16a3bbb1e474e58b43083af2e784880eebf88597' and r['source']==sources[host]
+           hs=[]
+           for item in r['html']:
+            b=d/item['file'];assert f(b)==item['sha256'] and b.stat().st_size==item['bytes']
+            hs.append({'file':item['file'],'sha256':f(b),'bytes':item['bytes']})
+           rows=[q for q in r['rows'] if q['host']==host]
+           assert len(rows)==3 and all(q['status']=='PASS_SCOPED_CONTINUOUS_CLASSROOM' for q in rows)
+           for q in rows:
+            s=d/q['trace']['file'];assert f(s)==q['trace']['sha256']
+            vals=json.loads(s.read_text())
+            assert q['trueFrames']==len(vals) and vals[0]['state']['t']==0 and vals[-1]['state']['t']==q['time']
+            times=[e['state']['t'] for e in vals]
+            assert all(a<b for a,b in zip(times,times[1:]))
+            assert abs(max(b-a for a,b in zip(times,times[1:]))-q['maxGap'])<1e-10
+            assert q['formulaCurrent']
+            if host=='web': assert q['refit']['original']!=q['refit']['fullscreen'] and q['renderedTeX']
+            for img in q['shots']:
+             b=d/img['file']
+             assert f(b)==img['sha256'] and b.stat().st_size==img['bytes']
+             with Image.open(b) as im: im.load()
+            o['cases'].append({k:q[k] for k in ('host','preset','trueFrames','time','maxGap','maxOracleError','formulaCurrent','event','trace','shots')})
+           o[host]={'rawReport':f(d/'report.json'),'source':r['source'],'product':r['product'],'html':hs}
+          o['actualFrameCount']=sum(c['trueFrames'] for c in o['cases'])
+          o['nativePngCount']=sum(len(c['shots']) for c in o['cases'])
+          o['htmlCount']=sum(len(o[host]['html']) for host in ('file','web'))
+          o['maxObservedGap']=max(c['maxGap'] for c in o['cases'])
+          o['maxOracleError']=max(c['maxOracleError'] for c in o['cases'])
+          Path('roll-receipt.json').write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n')
+          print('P02_C01_READBACK '+json.dumps(o,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p02-c01-terminal-independent-readback
+          path: roll-receipt.json
+          if-no-files-found: error
+          retention-days: 30
