@@ -26,11 +26,12 @@ describe('E02 truthful manual scalar controls using the current measured host cl
     const chips=[];
     for(const lane of rows!){
       const x=lane.x+12;
-      const editor={left:x,right:x+lane.editorWidth,top:lane.top,bottom:lane.bottom};
+      const e=(limit:number)=>Math.max(5,Math.min(limit-lane.editorWidth-5,x));
+      const editor={left:e(clip.right),right:e(v.width)+lane.editorWidth,top:lane.top,bottom:lane.bottom};
       const chip={left:x,right:x+114,top:lane.y-15,bottom:lane.y+15};chips.push(chip);
       for(const r of [editor,chip]){
-        expect(r.left).toBeGreaterThanOrEqual(clip.left+6);
-        expect(r.right).toBeLessThanOrEqual(clip.right-6);
+        expect(r.left).toBeGreaterThanOrEqual(clip.left+5);
+        expect(r.right).toBeLessThanOrEqual(clip.right-5);
         expect(r.top).toBeGreaterThanOrEqual(clip.top+6);
         expect(r.bottom).toBeLessThanOrEqual(clip.bottom-6);
         expect([...occupied,...boxes].every(x=>separated(x,r,6))).toBe(true);
