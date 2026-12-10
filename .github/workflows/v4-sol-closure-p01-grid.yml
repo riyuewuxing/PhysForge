@@ -4,7 +4,7 @@ on:
     branches: ['cloud/v4-sol-closure-p01-20261210']
     paths: ['.github/workflows/v4-sol-closure-p01-grid.yml']
 permissions: {contents: read}
-env: {P01_GRID_PRODUCT: '2356893907caa58cecc14c07ed4fdc29fbe6040b'}
+env: {P01_GRID_PRODUCT: '89d25a6b2f0d06294fc63495000a007f3de588da'}
 jobs:
   classroom-grid:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -69,7 +69,6 @@ jobs:
           for p in apps packages simulations content pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$P01_GRID_PRODUCT:$p")"; done
           pnpm install --frozen-lockfile
           mkdir -p artifacts/p01-grid
-          pnpm exec vitest run simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts simulations/em-capacitor-millikan/manual-owner-clip.test.ts --reporter=json --outputFile=artifacts/p01-grid/e02-discovery.json --reporter=default | tee artifacts/p01-grid/e02-unit.log
           pnpm exec vitest run --config docs/final-parallel/sol-closure-20261210/p01/native-grid-audit.config.ts --reporter=json --outputFile=artifacts/p01-grid/discovery.json --reporter=default | tee artifacts/p01-grid/unit.log
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -77,6 +76,21 @@ jobs:
           const a=JSON.parse(fs.readFileSync('artifacts/p01-grid/discovery.json'));
           assert.equal(a.testResults.length,1); assert.equal(a.testResults[0].assertionResults.length,1);
           assert.equal(a.testResults[0].assertionResults[0].status,'passed');
+          JS
+      - name: Verify both E02 lane fixtures after native grid diagnostic
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          mkdir -p artifacts/p01-grid
+          pnpm exec vitest run simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts simulations/em-capacitor-millikan/manual-owner-clip.test.ts --reporter=json --outputFile=artifacts/p01-grid/e02-discovery.json --reporter=default | tee artifacts/p01-grid/e02-unit.log
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync('artifacts/p01-grid/e02-discovery.json'));
+          assert.equal(a.testResults.length,2);assert.equal(a.numPassedTests,7);
+          assert.ok(a.testResults.every(t=>t.assertionResults.length&&t.assertionResults.every(x=>x.status==='passed')));
           JS
       - uses: actions/upload-artifact@v4
         if: always()
