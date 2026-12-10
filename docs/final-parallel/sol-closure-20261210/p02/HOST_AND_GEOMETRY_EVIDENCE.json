@@ -1,0 +1,1113 @@
+{
+  "schema": "physforge.p02.local.stock-surfaces.20261210.v1",
+  "referenceRuntime": "16a3bbb1e474e58b43083af2e784880eebf88597",
+  "scope": "Current exact 16a3 runtime, bounded/no dynamics for M10 and S04, N02 Bohr only, N03 synthetic population, C03 static event only. M04 stationary classroom entry; abstract B5 Kepler mathematical stock stationary.",
+  "passive": {
+    "driver": "993258c96600e721529362b65a9550539e0c0c93",
+    "models": 5,
+    "authorizedKeys": 6,
+    "webAndFileRows": 48,
+    "nativePng": 60,
+    "receipts": [
+      {
+        "id": "M10",
+        "key": [
+          "astro-orbital-mechanics",
+          "binary-lagrange-roche"
+        ],
+        "run": 48530334708,
+        "artifact": 16397868689,
+        "archiveDigest": "sha256:2c38137a117271b6dadeffdfa575bcbc5e49ff949880f31488d09dd7e621628d",
+        "readbackRun": 48531067072,
+        "readbackJob": 149098297332,
+        "report": {
+          "report": "c4906f085c2980ce94cd729c5adec8667316e02f4935e1906cdbc913ab056b8f",
+          "images": 10,
+          "html": "30c8d74b5e6fb33e601ea75d5f415a2476ddddedfeb962c50f12bba33845465c",
+          "dist": "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6"
+        },
+        "rows": [
+          [
+            "web",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "file",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "file",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "web",
+            1024,
+            768,
+            "chalkboard",
+            2
+          ],
+          [
+            "file",
+            1024,
+            768,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            1920,
+            1080,
+            "projector",
+            2
+          ],
+          [
+            "file",
+            1920,
+            1080,
+            "projector",
+            1
+          ]
+        ],
+        "nativeOriginalSha256": [
+          [
+            "M10-web-390-640-chalkboard-workbench.png",
+            "e2a6714cedac266dd3dc9506aa564967bb6e06c61e4ded51a12db191027ff452"
+          ],
+          [
+            "M10-file-390-640-chalkboard-workbench.png",
+            "5aff6e4568bcd6fab9fd0a5c576f603dd51219fd313410488e644c65828730e2"
+          ],
+          [
+            "M10-web-390-844-projector-workbench.png",
+            "1469e39757673971b90414ce5bc4e659225377b9da68474ab404af8bac323a05"
+          ],
+          [
+            "M10-file-390-844-projector-workbench.png",
+            "061b426b3d796c5092e4d14fa8f2a56f40477dc41720cc4339e6bbe7b3e938ac"
+          ],
+          [
+            "M10-web-1024-768-chalkboard-workbench.png",
+            "e7dd4d4de5764f5dd56bff92b3a4b3a276da974c81da4b94ffe84c42539528c3"
+          ],
+          [
+            "M10-web-1024-768-chalkboard-fullscreen.png",
+            "e3c2d1c961315a1a5797998616ac1d0c81b109cd067bfca5a1d90dbdac8b8540"
+          ],
+          [
+            "M10-file-1024-768-chalkboard-workbench.png",
+            "80d58872bc54176b262dffefd3a2a1ea4d1c9d0977fd331f19423aa78493eb8c"
+          ],
+          [
+            "M10-web-1920-1080-projector-workbench.png",
+            "cab087251bee1b7110068b0ef367c624c4efe99adea7d05198945096bc0c6b98"
+          ],
+          [
+            "M10-web-1920-1080-projector-fullscreen.png",
+            "ac5816a9b5be83daad0ff717fa7e9d193f50b6c55d3ea926386ae89cae117554"
+          ],
+          [
+            "M10-file-1920-1080-projector-workbench.png",
+            "c39559ff45ff68dc20bb2c9664d100425e3a7e8021fecc014362b5d3a374c8f6"
+          ]
+        ]
+      },
+      {
+        "id": "S04",
+        "key": [
+          "stse-gravity-assist-rendezvous",
+          "rendezvous-prograde-paradox"
+        ],
+        "run": 48530334708,
+        "artifact": 16398605349,
+        "archiveDigest": "sha256:3035213b231909901230131617efae01ac08398b570fee2f0a9180950f61a9df",
+        "readbackRun": 48531067072,
+        "readbackJob": 149098297342,
+        "report": {
+          "report": "49fa4fca6726a43c556d20d30fb6894463933b69f2aa78dd578b546fe7c250a6",
+          "images": 10,
+          "html": "cf52bfb9deb9388d5d526782744ad6c6f0022edeaa3fed38cb15ce7c29bbc88f",
+          "dist": "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6"
+        },
+        "rows": [
+          [
+            "web",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "file",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "file",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "web",
+            1024,
+            768,
+            "chalkboard",
+            2
+          ],
+          [
+            "file",
+            1024,
+            768,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            1920,
+            1080,
+            "projector",
+            2
+          ],
+          [
+            "file",
+            1920,
+            1080,
+            "projector",
+            1
+          ]
+        ],
+        "nativeOriginalSha256": [
+          [
+            "S04-web-390-640-chalkboard-workbench.png",
+            "3d43e94d48dc6078cb8b227465301f5e6a3c414bfbcf587de8d363d77c7126e8"
+          ],
+          [
+            "S04-file-390-640-chalkboard-workbench.png",
+            "154eeec544fcf33985a56a7cd787f643c6466d47aefd3d706b86da4ed0f1bb13"
+          ],
+          [
+            "S04-web-390-844-projector-workbench.png",
+            "9afa0e51344a6167f5cdba88688adc1b67d28b888b575ebd18c6ebddac362dd2"
+          ],
+          [
+            "S04-file-390-844-projector-workbench.png",
+            "bf6758e2521ee756a9463b852ffeedf4997529686c6ef4541d55d2f50e142a78"
+          ],
+          [
+            "S04-web-1024-768-chalkboard-workbench.png",
+            "37be17aece1eeacc30057ef3cbf0470649616528cd8a5b9f3202ad78886263bd"
+          ],
+          [
+            "S04-web-1024-768-chalkboard-fullscreen.png",
+            "cba07b3cb3e755136ed7d8f250032f990e3c9336d56f0671e31ad115cc7391ec"
+          ],
+          [
+            "S04-file-1024-768-chalkboard-workbench.png",
+            "0af305482517a2b2b105620d05ced867b29111eef69b2b229a06cb6e389ce7bf"
+          ],
+          [
+            "S04-web-1920-1080-projector-workbench.png",
+            "b2579d08c4d7b1b652f03dedf72b21f09e83274d951833b4644f76737d832012"
+          ],
+          [
+            "S04-web-1920-1080-projector-fullscreen.png",
+            "6c1828c019b32974f880ecc08b5793226ed024884356dbf5eeffb426dbc007ec"
+          ],
+          [
+            "S04-file-1920-1080-projector-workbench.png",
+            "6b77b6bd926d049d45ea87928998a1a54a940d42877d020459e42a9a3a96d56e"
+          ]
+        ]
+      },
+      {
+        "id": "N02A",
+        "key": [
+          "modern-rutherford-bohr",
+          "bohr-balmer-ensemble-vs-single"
+        ],
+        "run": 48530334708,
+        "artifact": 16397438708,
+        "archiveDigest": "sha256:e77268f29ecc84c1210cc0eafdc453dc49cca265eaf17d3480e54331f3c00dc8",
+        "readbackRun": 48531067072,
+        "readbackJob": 149098297662,
+        "report": {
+          "report": "658084468a7ddfe0f2c968b7c728173cc3d81fabf03db479b228d88d9f1e7f67",
+          "images": 10,
+          "html": "31e2194016d4d05ba0dcf059f79796c76a19c23eb16a923a80c365d39ffe31d0",
+          "dist": "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6"
+        },
+        "rows": [
+          [
+            "web",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "file",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "file",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "web",
+            1024,
+            768,
+            "chalkboard",
+            2
+          ],
+          [
+            "file",
+            1024,
+            768,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            1920,
+            1080,
+            "projector",
+            2
+          ],
+          [
+            "file",
+            1920,
+            1080,
+            "projector",
+            1
+          ]
+        ],
+        "nativeOriginalSha256": [
+          [
+            "N02A-web-390-640-chalkboard-workbench.png",
+            "a3eb229d4cadab8830db2e48d686acd8798b74dd3b692eb0861af6e7ff3093de"
+          ],
+          [
+            "N02A-file-390-640-chalkboard-workbench.png",
+            "45a9aab2772b9ef17c3bb65a3b7e331e91871ea44aa437a8e7a841a3dd784241"
+          ],
+          [
+            "N02A-web-390-844-projector-workbench.png",
+            "bc96610389d2a2077ea91ec138f6a9e18cb39defece96650094837f6ba42736e"
+          ],
+          [
+            "N02A-file-390-844-projector-workbench.png",
+            "0f6b439f6be86f66c594890611910e43758096efc11be617ad904bc7f31c0c82"
+          ],
+          [
+            "N02A-web-1024-768-chalkboard-workbench.png",
+            "8cd598e76e8b5af32d86139d355e04b78e3469fab42ac877c22dae0b14f6028c"
+          ],
+          [
+            "N02A-web-1024-768-chalkboard-fullscreen.png",
+            "10e2ec9071ba3d5fe602d0b482e006dc14ea83ada35af2120052714003a8a445"
+          ],
+          [
+            "N02A-file-1024-768-chalkboard-workbench.png",
+            "09ddaffbd7408fd579554812a210538d4d3ccc29192aad240f801138505020b8"
+          ],
+          [
+            "N02A-web-1920-1080-projector-workbench.png",
+            "776157c1c5d9418d0e656d2428e36743d8eca77cacd7e90dd729444434e87109"
+          ],
+          [
+            "N02A-web-1920-1080-projector-fullscreen.png",
+            "218cbf2732df2935ab6e32572e0e745c49a1658b3ba05dd13a7859217cfe299b"
+          ],
+          [
+            "N02A-file-1920-1080-projector-workbench.png",
+            "2014042061553507fff27bd17a126b68a36c9496dbed16e9a37635f47030e0c7"
+          ]
+        ]
+      },
+      {
+        "id": "N02B",
+        "key": [
+          "modern-rutherford-bohr",
+          "bohr-photon-vs-electron-excitation"
+        ],
+        "run": 48530334708,
+        "artifact": 16397568643,
+        "archiveDigest": "sha256:e4e64d17e1b915452cafe7a1b0ee2ff4347cb46973642e6938f3c2bb0e642bd5",
+        "readbackRun": 48531067072,
+        "readbackJob": 149098297435,
+        "report": {
+          "report": "3e9bfed38b2f28492a252fac39368d850c8c8542bc04bd3f238bda36aa09f29e",
+          "images": 10,
+          "html": "7e9b1e18787f37f4f983ac1b078f4c5a7adbee9aad4d00f8c35e41e100330c25",
+          "dist": "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6"
+        },
+        "rows": [
+          [
+            "web",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "file",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "file",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "web",
+            1024,
+            768,
+            "chalkboard",
+            2
+          ],
+          [
+            "file",
+            1024,
+            768,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            1920,
+            1080,
+            "projector",
+            2
+          ],
+          [
+            "file",
+            1920,
+            1080,
+            "projector",
+            1
+          ]
+        ],
+        "nativeOriginalSha256": [
+          [
+            "N02B-web-390-640-chalkboard-workbench.png",
+            "1678494dfbd5a9cf7fe0b331524354a0caffdef86e26d6e38e9a3d82942c26d4"
+          ],
+          [
+            "N02B-file-390-640-chalkboard-workbench.png",
+            "afc6a741fa844c814622f71747bc34f88aaa7862d655bd2ca4dffbfb28787fdb"
+          ],
+          [
+            "N02B-web-390-844-projector-workbench.png",
+            "c4fc872dce8ea9f7fa81e48449b13e494316cb159f1e1c2bc3b1e3a309c2e6af"
+          ],
+          [
+            "N02B-file-390-844-projector-workbench.png",
+            "b2f1f2f4c262ba874e6905acbd6925ef9b6da96fb0c89c6d822c5b461fe711df"
+          ],
+          [
+            "N02B-web-1024-768-chalkboard-workbench.png",
+            "b7a5406cd85f1f2ca65156e42e1e2a4df2f246ebfc07e30db7a2fadfa42b6b45"
+          ],
+          [
+            "N02B-web-1024-768-chalkboard-fullscreen.png",
+            "0b9e9e1cace1569c0cdeb9bbfb564dcb1e0d2ed931cdf5f2a5d478269de04c57"
+          ],
+          [
+            "N02B-file-1024-768-chalkboard-workbench.png",
+            "297b7c83f75355e12ae1b2394ee082aa26e94fbd10006cdc23cd89b52220b19f"
+          ],
+          [
+            "N02B-web-1920-1080-projector-workbench.png",
+            "f14f1a93cc7623a45ddcd2e4400665ea3f758a000cc3dd3b425b055fe3322876"
+          ],
+          [
+            "N02B-web-1920-1080-projector-fullscreen.png",
+            "c8904703faeda36e6af255bc9d721f162e708039bfedd6e9ea5d2f828a1fbb0c"
+          ],
+          [
+            "N02B-file-1920-1080-projector-workbench.png",
+            "951432beaf8548504802d866ad594e564ee0a48995378abe417255c13ff3ec85"
+          ]
+        ]
+      },
+      {
+        "id": "N03",
+        "key": [
+          "modern-nuclear-recoil-decay",
+          "half-life-mc-ensemble"
+        ],
+        "run": 48530334708,
+        "artifact": 16397813711,
+        "archiveDigest": "sha256:c21acdacf94f284766b787a18015403535233b548d23b3561cc672bd3f19a3bc",
+        "readbackRun": 48531067072,
+        "readbackJob": 149098297378,
+        "report": {
+          "report": "00908a7e9bcb1a6924cb75aa6726f744eb7138dd3890d95f3828daba4f284b8c",
+          "images": 10,
+          "html": "1b8265f08e9e742c9ed7975d2a62b8324c9c90d28467a573464152ff88c1b1d8",
+          "dist": "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6"
+        },
+        "rows": [
+          [
+            "web",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "file",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "file",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "web",
+            1024,
+            768,
+            "chalkboard",
+            2
+          ],
+          [
+            "file",
+            1024,
+            768,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            1920,
+            1080,
+            "projector",
+            2
+          ],
+          [
+            "file",
+            1920,
+            1080,
+            "projector",
+            1
+          ]
+        ],
+        "nativeOriginalSha256": [
+          [
+            "N03-web-390-640-chalkboard-workbench.png",
+            "b954d24f05d9ac3c8f9e9ace7a3082bba19cd7ad63c903cf72d8ee29adc0b8b8"
+          ],
+          [
+            "N03-file-390-640-chalkboard-workbench.png",
+            "5a7985dedbe74913d1aabf4842389d71ae039b5481c2978333583f4b567ecb84"
+          ],
+          [
+            "N03-web-390-844-projector-workbench.png",
+            "5b78c2d35a54c569120051d86b3687dceea605c34d6c87a737de39841d5cdfa7"
+          ],
+          [
+            "N03-file-390-844-projector-workbench.png",
+            "bc2d1719a1cf474153fb8237f9a13e81a2b9a30b55515d6e367786d243be329c"
+          ],
+          [
+            "N03-web-1024-768-chalkboard-workbench.png",
+            "07f91100cdf5d8a7c420e836dd161f0727491fa25053f3c55f08624cdcd35d2e"
+          ],
+          [
+            "N03-web-1024-768-chalkboard-fullscreen.png",
+            "a3a38415cfd8994daac31a8959813adcb80011abd0e4c7cfcbe9c65fa13cb3c3"
+          ],
+          [
+            "N03-file-1024-768-chalkboard-workbench.png",
+            "82309e2071b13ca1408c6b18c03ad068c7a21dbddfd00bdfe6ff9e222cb938b2"
+          ],
+          [
+            "N03-web-1920-1080-projector-workbench.png",
+            "cab694c0f98c3600a56e51902d2e9c88ba4af6928416fab8b26b83c5408ab087"
+          ],
+          [
+            "N03-web-1920-1080-projector-fullscreen.png",
+            "bfe9e773275fe10f279dba12e706b34a66b9c3197253460f832e032601d37435"
+          ],
+          [
+            "N03-file-1920-1080-projector-workbench.png",
+            "c7e6724f25e903969ccc5b4d80e12ca1b4c846b98394d3bc71e6a77971f89a65"
+          ]
+        ]
+      },
+      {
+        "id": "C03",
+        "key": [
+          "comp-relativity-quantum-tunneling",
+          "minkowski-lorentz-twins"
+        ],
+        "run": 48530334708,
+        "artifact": 16396509342,
+        "archiveDigest": "sha256:0566448b3f95789c2c6564d9e5f4168f3489a2dcc538e98fe729978a25c7bcb8",
+        "readbackRun": 48531067072,
+        "readbackJob": 149098297497,
+        "report": {
+          "report": "27bf1658658fbac751f28f146e29f464f070ed8b83d80ec7d9be31c591a19516",
+          "images": 10,
+          "html": "e33cab6e606af9d54285411bbcc89007e057710bb0f635ea1f20397fc28621f3",
+          "dist": "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6"
+        },
+        "rows": [
+          [
+            "web",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "file",
+            390,
+            640,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "file",
+            390,
+            844,
+            "projector",
+            1
+          ],
+          [
+            "web",
+            1024,
+            768,
+            "chalkboard",
+            2
+          ],
+          [
+            "file",
+            1024,
+            768,
+            "chalkboard",
+            1
+          ],
+          [
+            "web",
+            1920,
+            1080,
+            "projector",
+            2
+          ],
+          [
+            "file",
+            1920,
+            1080,
+            "projector",
+            1
+          ]
+        ],
+        "nativeOriginalSha256": [
+          [
+            "C03-web-390-640-chalkboard-workbench.png",
+            "aed052379ca852359a1fe8c23bb5e65bf2ebe136a54768a2ef52e93683682206"
+          ],
+          [
+            "C03-file-390-640-chalkboard-workbench.png",
+            "97d08dc741912f46c00785a62e2876a877f801ca8263ab6558357b33d4477330"
+          ],
+          [
+            "C03-web-390-844-projector-workbench.png",
+            "16f0955590161a660dfa3156f497c910ab06a40662a8097522080c641a2125c9"
+          ],
+          [
+            "C03-file-390-844-projector-workbench.png",
+            "221a36fec3a0ca07b6213b36b68c3b1a2256440d9b4fccfd96d3465d08232de2"
+          ],
+          [
+            "C03-web-1024-768-chalkboard-workbench.png",
+            "1ee356ea3173f95056c8f0c2cbac2599baae9a586ca1d4524e981c477be5f6f3"
+          ],
+          [
+            "C03-web-1024-768-chalkboard-fullscreen.png",
+            "e990c3cd012085f59c689ece1d4073efcf405db10220453b5e7d4655080d9d13"
+          ],
+          [
+            "C03-file-1024-768-chalkboard-workbench.png",
+            "02770126aecbac953dd9d55f4b9581d1b36c3641b7f2c71c239e905338f34ca8"
+          ],
+          [
+            "C03-web-1920-1080-projector-workbench.png",
+            "a36ca6e14af0d761d2bd9887b4b77f4ce82193fc1df8e635e3c71fd8a0dfa10d"
+          ],
+          [
+            "C03-web-1920-1080-projector-fullscreen.png",
+            "966d543ab00ebba2164ff0f7b27e34518cd07473eded69d0833e1d2825f37eb6"
+          ],
+          [
+            "C03-file-1920-1080-projector-workbench.png",
+            "ed279b2a663d75a7252af15efa50a68313358d2b53c711d2263898fa556e5807"
+          ]
+        ]
+      }
+    ],
+    "visualTriage": {
+      "M10": "Measured caption/contours overlap in compact file; physics unaffected.",
+      "N03": "Quantified Web/file headings over grid/axes.",
+      "S04": "Static lesson objects visible on both hosts; no motion.",
+      "C03": "Both static diagrams visible; pointer edit documented separately.",
+      "N02A": "Spectrum and probe content present; shared owner panel is P03.",
+      "N02B": "Visible energy transition classroom labels; not an independent mode signoff."
+    }
+  },
+  "geometry": {
+    "run": 48531067072,
+    "driver": "7863a45b5e8eed4b275ab46af65f56ab09158e21",
+    "models": 4,
+    "authorizedKeys": 12,
+    "webAndFileRows": 48,
+    "scope": "independent classroom geometry/late A/B data; authorized live C01/C02 and three B5, M04 and abstract Kepler static only",
+    "receipts": [
+      {
+        "id": "M04",
+        "artifact": 16399651066,
+        "digest": "sha256:97d3c62b990ea57dddd5b5c5f23ea20aa3b06b87e7c3989a3b91c68ed5ba9667",
+        "job": 149098296877,
+        "rows": [
+          [
+            "flat-throw-onto-37deg",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "flat-throw-onto-37deg",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "flat-throw-onto-37deg",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "flat-throw-onto-37deg",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "semicircle-trough-hit",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "semicircle-trough-hit",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "semicircle-trough-hit",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "semicircle-trough-hit",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ]
+        ]
+      },
+      {
+        "id": "B5",
+        "artifact": 16398795819,
+        "digest": "sha256:eb3e7ec83f3f0043ee802ac2f7537f0c835e89047e58928727f54f4dbddc1159",
+        "job": 149098297211,
+        "rows": [
+          [
+            "harmonic-undamped",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "harmonic-undamped",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "harmonic-undamped",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "harmonic-undamped",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "nonlinear-duffing-expr",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "nonlinear-duffing-expr",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "nonlinear-duffing-expr",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "nonlinear-duffing-expr",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "lagrangian-driven-pendulum",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "lagrangian-driven-pendulum",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "lagrangian-driven-pendulum",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "lagrangian-driven-pendulum",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "kepler-elliptical-orbit",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "kepler-elliptical-orbit",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "kepler-elliptical-orbit",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "kepler-elliptical-orbit",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ]
+        ]
+      },
+      {
+        "id": "C01",
+        "artifact": 16398369230,
+        "digest": "sha256:e0f284e4c3de4aaa35b580212abacb3fbdce249d81a8b87c0c8128f1cabe5e7e",
+        "job": 149098297450,
+        "rows": [
+          [
+            "solid-sphere-slip-to-roll",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "solid-sphere-slip-to-roll",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "solid-sphere-slip-to-roll",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "solid-sphere-slip-to-roll",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "bowling-backspin-return",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "bowling-backspin-return",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "bowling-backspin-return",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "bowling-backspin-return",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "four-rigid-bodies-incline-race",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "four-rigid-bodies-incline-race",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "four-rigid-bodies-incline-race",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "four-rigid-bodies-incline-race",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ]
+        ]
+      },
+      {
+        "id": "C02",
+        "artifact": 16398114421,
+        "digest": "sha256:7ae42d9da9bcc617a0d99acdb455832d154116a8e0c1568622e1a606d8a7939d",
+        "job": 149098297740,
+        "rows": [
+          [
+            "chaos-double-pendulum",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "chaos-double-pendulum",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "chaos-double-pendulum",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "chaos-double-pendulum",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "coupled-normal-modes-beat",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "coupled-normal-modes-beat",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "coupled-normal-modes-beat",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "coupled-normal-modes-beat",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "coriolis-rotating-disk",
+            "web",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "coriolis-rotating-disk",
+            "file",
+            "390",
+            "844",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "coriolis-rotating-disk",
+            "web",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ],
+          [
+            "coriolis-rotating-disk",
+            "file",
+            "1920",
+            "1080",
+            "PASS_SCOPED_EXACT_CURRENT_ROWS"
+          ]
+        ]
+      }
+    ]
+  },
+  "formalAdmissionChanged": false,
+  "negativeControls": [
+    48532072503,
+    48533477530
+  ]
+}

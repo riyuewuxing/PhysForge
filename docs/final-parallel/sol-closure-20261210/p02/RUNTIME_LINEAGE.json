@@ -1,0 +1,676 @@
+{
+  "schema": "physforge.p02.allowed-local-runtime.lineage.v1",
+  "products": {
+    "previousPackage": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "current": "f45942898d34e1ac52f5a9d5656331aa723d7f06"
+  },
+  "modelCount": 22,
+  "oldPublishedRuntimeTs": 94,
+  "scope": "Source metadata restricted to the 22 owned roots, using B4 canonical catalog alias. Same model-file hashes are not proof of unchanged common host layout.",
+  "files": {
+    "simulations/builder-custom-ode-lab/engine.ts": {
+      "old": "464b77c03ce2caad4f158d69e04e0c38ca1081f9",
+      "current": "464b77c03ce2caad4f158d69e04e0c38ca1081f9",
+      "same": true
+    },
+    "simulations/builder-custom-ode-lab/plugin.ts": {
+      "old": "51de841e09bdf57bc37f531abf34797fd4b961bb",
+      "current": "51de841e09bdf57bc37f531abf34797fd4b961bb",
+      "same": true
+    },
+    "simulations/builder-custom-ode-lab/presets.ts": {
+      "old": "a1d6e2c9168bb6e34e3763199107e3818f813e10",
+      "current": "a1d6e2c9168bb6e34e3763199107e3818f813e10",
+      "same": true
+    },
+    "simulations/builder-custom-ode-lab/safeAstCompiler.ts": {
+      "old": "f38e41643e81581a998e231d65538bd2a6012b26",
+      "current": "f38e41643e81581a998e231d65538bd2a6012b26",
+      "same": true
+    },
+    "simulations/mech-block-conveyor/diagram.ts": {
+      "old": "333c86bbfbaab0a30e80f93c16afb53078782ff1",
+      "current": "333c86bbfbaab0a30e80f93c16afb53078782ff1",
+      "same": true
+    },
+    "simulations/mech-block-conveyor/engine.ts": {
+      "old": "1c39b0a3897e15e08ceb7a517f5a53ec270256a8",
+      "current": "1c39b0a3897e15e08ceb7a517f5a53ec270256a8",
+      "same": true
+    },
+    "simulations/mech-block-conveyor/plugin.ts": {
+      "old": "2b5e6951dc266a2fca0daaa195d3bc70c76d04b9",
+      "current": "2b5e6951dc266a2fca0daaa195d3bc70c76d04b9",
+      "same": true
+    },
+    "simulations/mech-kinematics-chase/engine.ts": {
+      "old": "66f647b848691f4f4f8053e0b85b45161812e5c3",
+      "current": "66f647b848691f4f4f8053e0b85b45161812e5c3",
+      "same": true
+    },
+    "simulations/mech-kinematics-chase/plugin.ts": {
+      "old": "5bb20820e900b386bd106073c977c98573de5b20",
+      "current": "5bb20820e900b386bd106073c977c98573de5b20",
+      "same": true
+    },
+    "simulations/mech-kinematics-chase/presets.ts": {
+      "old": "696f34a83d1687bfe7ae7b96419a3658ef7d6f47",
+      "current": "696f34a83d1687bfe7ae7b96419a3658ef7d6f47",
+      "same": true
+    },
+    "simulations/mech-free-sandbox/classroomView.ts": {
+      "old": "8c8202e598d1e02ca8ec83b96250092fea09ef8e",
+      "current": "8c8202e598d1e02ca8ec83b96250092fea09ef8e",
+      "same": true
+    },
+    "simulations/mech-free-sandbox/cradleLabelLayout.ts": {
+      "old": "b2efc1318e033f1a7091004eff90c3f068d488f8",
+      "current": "b2efc1318e033f1a7091004eff90c3f068d488f8",
+      "same": true
+    },
+    "simulations/mech-free-sandbox/engine.ts": {
+      "old": "3cc2ea8708f7de962913bb5e4b024c220b8d212e",
+      "current": "3cc2ea8708f7de962913bb5e4b024c220b8d212e",
+      "same": true
+    },
+    "simulations/mech-free-sandbox/inclineReadout.ts": {
+      "old": "8f9ef37879c3692bc6b0cea171e465a1d6f69d2c",
+      "current": "8f9ef37879c3692bc6b0cea171e465a1d6f69d2c",
+      "same": true
+    },
+    "simulations/mech-free-sandbox/plugin.ts": {
+      "old": "355d83ed36109a5b80a6f1a828a315c24196720d",
+      "current": "355d83ed36109a5b80a6f1a828a315c24196720d",
+      "same": true
+    },
+    "simulations/mech-free-sandbox/rapierLoader.ts": {
+      "old": "01f53e89600e04d613be39bdb02c4d2ca27cb7b3",
+      "current": "01f53e89600e04d613be39bdb02c4d2ca27cb7b3",
+      "same": true
+    },
+    "simulations/mech-projectile-coupling/diagram.ts": {
+      "old": "f10e7ad4b6f8c8ef0cdfde4ac310952c456924fe",
+      "current": "f10e7ad4b6f8c8ef0cdfde4ac310952c456924fe",
+      "same": true
+    },
+    "simulations/mech-projectile-coupling/engine.ts": {
+      "old": "33bcf9d5639485e1c8c49704be8d2e885bca49b2",
+      "current": "33bcf9d5639485e1c8c49704be8d2e885bca49b2",
+      "same": true
+    },
+    "simulations/mech-projectile-coupling/plugin.ts": {
+      "old": "6dccc2ebc486a9b44f63ebd0af859083800d07e5",
+      "current": "6dccc2ebc486a9b44f63ebd0af859083800d07e5",
+      "same": true
+    },
+    "simulations/mech-projectile-coupling/presets.ts": {
+      "old": "292dd346bf125b629bd569cd8db73e48c4eb5638",
+      "current": "292dd346bf125b629bd569cd8db73e48c4eb5638",
+      "same": true
+    },
+    "simulations/mech-constrained-velocity/engine.ts": {
+      "old": "20e8eef859f115240463e6d6be6fe4d42e39ce60",
+      "current": "20e8eef859f115240463e6d6be6fe4d42e39ce60",
+      "same": true
+    },
+    "simulations/mech-constrained-velocity/plugin.ts": {
+      "old": "4ab9ab43442be81e56abbcad7517db7e61565283",
+      "current": "4ab9ab43442be81e56abbcad7517db7e61565283",
+      "same": true
+    },
+    "simulations/mech-constrained-velocity/presets.ts": {
+      "old": "fbedec9fef150cffd3a2c106604d3d8099ea6dad",
+      "current": "fbedec9fef150cffd3a2c106604d3d8099ea6dad",
+      "same": true
+    },
+    "simulations/mech-vertical-circular/diagram.ts": {
+      "old": "cf5bbc79350a216ca35e1958f6d9158137efafdc",
+      "current": "cf5bbc79350a216ca35e1958f6d9158137efafdc",
+      "same": true
+    },
+    "simulations/mech-vertical-circular/engine.ts": {
+      "old": "7867cd943d918e2ac73e66d44a8ab4ebdda74446",
+      "current": "7867cd943d918e2ac73e66d44a8ab4ebdda74446",
+      "same": true
+    },
+    "simulations/mech-vertical-circular/flightContext.ts": {
+      "old": "c037e4d0900a7cea09cc8592ee580f922f505699",
+      "current": "c037e4d0900a7cea09cc8592ee580f922f505699",
+      "same": true
+    },
+    "simulations/mech-vertical-circular/plugin.ts": {
+      "old": "c2a70b8515779aa4fbb4ba5a8a07c72ad8f54f6b",
+      "current": "c2a70b8515779aa4fbb4ba5a8a07c72ad8f54f6b",
+      "same": true
+    },
+    "simulations/mech-vertical-circular/presets.ts": {
+      "old": "cdf318b92fea51a01bf1d5ff166b14f9c1fe1399",
+      "current": "cdf318b92fea51a01bf1d5ff166b14f9c1fe1399",
+      "same": true
+    },
+    "simulations/mech-vertical-circular/releaseInset.ts": {
+      "old": "18021e6968338eae05d94836c1b82ec21bf1b3c7",
+      "current": "18021e6968338eae05d94836c1b82ec21bf1b3c7",
+      "same": true
+    },
+    "simulations/mech-vertical-circular/storyDecks.ts": {
+      "old": "276654a1b70ae042e6fcb748882d3e637b9143ae",
+      "current": "276654a1b70ae042e6fcb748882d3e637b9143ae",
+      "same": true
+    },
+    "simulations/mech-vertical-circular/velocityGlyph.ts": {
+      "old": "bbdb6fd899d1887e3779ad27f6c9437cc1a3b948",
+      "current": "bbdb6fd899d1887e3779ad27f6c9437cc1a3b948",
+      "same": true
+    },
+    "simulations/mech-dynamic-equilibrium/activePulleyTriangleLayout.ts": {
+      "old": "e95388a1dd69e63bca935aa371bb0b2f5d6dc1d1",
+      "current": "e95388a1dd69e63bca935aa371bb0b2f5d6dc1d1",
+      "same": true
+    },
+    "simulations/mech-dynamic-equilibrium/analysis.ts": {
+      "old": "40d22f291ad09a6cee421737689c2fc2eeb83452",
+      "current": "40d22f291ad09a6cee421737689c2fc2eeb83452",
+      "same": true
+    },
+    "simulations/mech-dynamic-equilibrium/engine.ts": {
+      "old": "1920d32059de8bbe4dbce4937f3d4d0d81aed3a2",
+      "current": "1920d32059de8bbe4dbce4937f3d4d0d81aed3a2",
+      "same": true
+    },
+    "simulations/mech-dynamic-equilibrium/plugin.ts": {
+      "old": "87f1a31ff8b45b9187bf3bf74c08fbce2ae53f9e",
+      "current": "87f1a31ff8b45b9187bf3bf74c08fbce2ae53f9e",
+      "same": true
+    },
+    "simulations/mech-dynamic-equilibrium/presets.ts": {
+      "old": "05a9a0d399732fc47b7b915aee114b8ca2be4c40",
+      "current": "05a9a0d399732fc47b7b915aee114b8ca2be4c40",
+      "same": true
+    },
+    "simulations/mech-collision-recoil/diagram.ts": {
+      "old": "90cd32447f7fe2e227458fe97825c6885917bae2",
+      "current": "90cd32447f7fe2e227458fe97825c6885917bae2",
+      "same": true
+    },
+    "simulations/mech-collision-recoil/engine.ts": {
+      "old": "2c74bd051f15b961190ed2f2924fb79430949a6a",
+      "current": "2c74bd051f15b961190ed2f2924fb79430949a6a",
+      "same": true
+    },
+    "simulations/mech-collision-recoil/plugin.ts": {
+      "old": "0e8285c548ae946ea562e42af3f5eed48ae12dd7",
+      "current": "0e8285c548ae946ea562e42af3f5eed48ae12dd7",
+      "same": true
+    },
+    "simulations/mech-collision-recoil/presets.ts": {
+      "old": "a2af32dacc7144d103a4cbae9dc50c919b39e1ab",
+      "current": "a2af32dacc7144d103a4cbae9dc50c919b39e1ab",
+      "same": true
+    },
+    "simulations/astro-orbital-mechanics/engine.ts": {
+      "old": "1f97772b7ec172775f8606f0318a27069abfd284",
+      "current": "1f97772b7ec172775f8606f0318a27069abfd284",
+      "same": true
+    },
+    "simulations/astro-orbital-mechanics/orbitGuide.ts": {
+      "old": "804058d388b158f2d3e7925fe2db8f0e19c555e4",
+      "current": "804058d388b158f2d3e7925fe2db8f0e19c555e4",
+      "same": true
+    },
+    "simulations/astro-orbital-mechanics/plugin.ts": {
+      "old": "1a43a1385627f0cd04f4bfee53057b0c50c16501",
+      "current": "6c94528f6c0c44edf415634f0a71bed480597521",
+      "same": false
+    },
+    "simulations/astro-orbital-mechanics/presets.ts": {
+      "old": "ce0270ea03c9c58549261fdb96695ab4a23cb7d5",
+      "current": "ce0270ea03c9c58549261fdb96695ab4a23cb7d5",
+      "same": true
+    },
+    "simulations/astro-orbital-mechanics/storyDecks.ts": {
+      "old": "1f6946b2420c6f05b3a3e9049f1d4e22e12c6c18",
+      "current": "1f6946b2420c6f05b3a3e9049f1d4e22e12c6c18",
+      "same": true
+    },
+    "simulations/mech-spring-separation/classroomCompression.ts": {
+      "old": "46d33b6f781990c8d23dbfd14c3d2b3f179924c2",
+      "current": "46d33b6f781990c8d23dbfd14c3d2b3f179924c2",
+      "same": true
+    },
+    "simulations/mech-spring-separation/diagram.ts": {
+      "old": "ce32a3fcd70cf1c3603e84e13fe31d4156969889",
+      "current": "ce32a3fcd70cf1c3603e84e13fe31d4156969889",
+      "same": true
+    },
+    "simulations/mech-spring-separation/engine.ts": {
+      "old": "fde1fa39b9b0813e693f34c1a458f575975b87ae",
+      "current": "fde1fa39b9b0813e693f34c1a458f575975b87ae",
+      "same": true
+    },
+    "simulations/mech-spring-separation/plugin.ts": {
+      "old": "676d70d8c80c2c97c411e3e5c4ccb2fb9fbf1fd0",
+      "current": "676d70d8c80c2c97c411e3e5c4ccb2fb9fbf1fd0",
+      "same": true
+    },
+    "simulations/mech-spring-separation/presets.ts": {
+      "old": "f2f14ccf9fcbf4974bf932be92dbef5db16cfdfd",
+      "current": "f2f14ccf9fcbf4974bf932be92dbef5db16cfdfd",
+      "same": true
+    },
+    "simulations/mech-conical-turntable/diagram.ts": {
+      "old": "16f4f85fc5f2b0512869bec4e14b3bdec81d7db7",
+      "current": "16f4f85fc5f2b0512869bec4e14b3bdec81d7db7",
+      "same": true
+    },
+    "simulations/mech-conical-turntable/engine.ts": {
+      "old": "ad3ee9ea7f677aa238abfbea9b375034755ae83f",
+      "current": "ad3ee9ea7f677aa238abfbea9b375034755ae83f",
+      "same": true
+    },
+    "simulations/mech-conical-turntable/plugin.ts": {
+      "old": "8c7eebec4f109470b0977f050831f1657a9ed6e0",
+      "current": "8c7eebec4f109470b0977f050831f1657a9ed6e0",
+      "same": true
+    },
+    "simulations/mech-conical-turntable/presets.ts": {
+      "old": "b36fb867aca047ac2641040b9cf430d0a16a912d",
+      "current": "b36fb867aca047ac2641040b9cf430d0a16a912d",
+      "same": true
+    },
+    "simulations/mech-conical-turntable/scopeStyle.ts": {
+      "old": "9ffc83278369f700dda94cb4120c581ad269f523",
+      "current": "9ffc83278369f700dda94cb4120c581ad269f523",
+      "same": true
+    },
+    "simulations/modern-rutherford-bohr/engine.ts": {
+      "old": "aa2c016ab74e964281b4caf1081c1df26076fe26",
+      "current": "aa2c016ab74e964281b4caf1081c1df26076fe26",
+      "same": true
+    },
+    "simulations/modern-rutherford-bohr/plugin.ts": {
+      "old": "4c871a90186cc5cae6facdd17a817022a43e8723",
+      "current": "4c871a90186cc5cae6facdd17a817022a43e8723",
+      "same": true
+    },
+    "simulations/modern-rutherford-bohr/presets.ts": {
+      "old": "04170d8ab5952e7c70d4f5a4ca67b8c21fea7025",
+      "current": "04170d8ab5952e7c70d4f5a4ca67b8c21fea7025",
+      "same": true
+    },
+    "simulations/modern-rutherford-bohr/sceneGeometry.ts": {
+      "old": "c8ce65915553539ea1f5c938cb3b5ddb8274bef5",
+      "current": "c8ce65915553539ea1f5c938cb3b5ddb8274bef5",
+      "same": true
+    },
+    "simulations/thermo-piston-gas-laws/engine.ts": {
+      "old": "d58f6c4fa4d2bad579d7a0ceec5f25a1b0ed6a2d",
+      "current": "d58f6c4fa4d2bad579d7a0ceec5f25a1b0ed6a2d",
+      "same": true
+    },
+    "simulations/thermo-piston-gas-laws/plugin.ts": {
+      "old": "9c032847f33f42116f34c2514f4f7dc0c1b57239",
+      "current": "9c032847f33f42116f34c2514f4f7dc0c1b57239",
+      "same": true
+    },
+    "simulations/thermo-piston-gas-laws/presets.ts": {
+      "old": "5ddd84c456f80da4a90e70c70d600f4d4a813756",
+      "current": "5ddd84c456f80da4a90e70c70d600f4d4a813756",
+      "same": true
+    },
+    "simulations/thermo-piston-gas-laws/sceneGeometry.ts": {
+      "old": "69946eaea3413192550f77d7e55a1d47db477173",
+      "current": "69946eaea3413192550f77d7e55a1d47db477173",
+      "same": true
+    },
+    "simulations/mech-shm-resonance/bobStudioFit.ts": {
+      "old": "f22b747612108d5cd10f99d1eeea7f20766768b0",
+      "current": "f22b747612108d5cd10f99d1eeea7f20766768b0",
+      "same": true
+    },
+    "simulations/mech-shm-resonance/diagramGeometry.ts": {
+      "old": "7c402d6e919e1c9ad149f66453329c6dd6ea2841",
+      "current": "7c402d6e919e1c9ad149f66453329c6dd6ea2841",
+      "same": true
+    },
+    "simulations/mech-shm-resonance/engine.ts": {
+      "old": "716bf8e8ee0c98ee42a2ca418c539185c7780699",
+      "current": "716bf8e8ee0c98ee42a2ca418c539185c7780699",
+      "same": true
+    },
+    "simulations/mech-shm-resonance/plugin.ts": {
+      "old": "506e79f5876e5c8c08a0be8b6ef54b5ce811ca2c",
+      "current": "506e79f5876e5c8c08a0be8b6ef54b5ce811ca2c",
+      "same": true
+    },
+    "simulations/mech-shm-resonance/presets.ts": {
+      "old": "a8cd62d11ea7a31cc1c644fda5d01702c74907c4",
+      "current": "a8cd62d11ea7a31cc1c644fda5d01702c74907c4",
+      "same": true
+    },
+    "simulations/thermo-cycles-kinetic-md/engine.ts": {
+      "old": "68edea7db30692a3ba3a703141043ddb2ce42839",
+      "current": "68edea7db30692a3ba3a703141043ddb2ce42839",
+      "same": true
+    },
+    "simulations/thermo-cycles-kinetic-md/plugin.ts": {
+      "old": "70d58d45b3b3d927daddadb0bd9ce319e9fdf28f",
+      "current": "ffcbe9c2f78d3fc619401ed6db8a38d6cf3a4533",
+      "same": false
+    },
+    "simulations/thermo-cycles-kinetic-md/presets.ts": {
+      "old": "26f5992a91e2abe583b332399dad478ff8905d57",
+      "current": "26f5992a91e2abe583b332399dad478ff8905d57",
+      "same": true
+    },
+    "simulations/thermo-cycles-kinetic-md/sceneBounds.ts": {
+      "old": "39103f048be08e29af9c6ddfa98de1d1cd477b57",
+      "current": "39103f048be08e29af9c6ddfa98de1d1cd477b57",
+      "same": true
+    },
+    "simulations/thermo-cycles-kinetic-md/sceneGeometry.ts": {
+      "old": "8a1467deab1570ea9da1d42c1ddea3d2cac53d2c",
+      "current": "8a1467deab1570ea9da1d42c1ddea3d2cac53d2c",
+      "same": true
+    },
+    "simulations/modern-nuclear-recoil-decay/engine.ts": {
+      "old": "08917a60bf1ace721d61de427491256589dddf68",
+      "current": "08917a60bf1ace721d61de427491256589dddf68",
+      "same": true
+    },
+    "simulations/modern-nuclear-recoil-decay/plugin.ts": {
+      "old": "9fa80c6c358dc9304baab94c10ac04a93013cace",
+      "current": "2af620eba8cbe43fa0c01f2b03e7aab6701d9369",
+      "same": false
+    },
+    "simulations/modern-nuclear-recoil-decay/portraitLayout.ts": {
+      "old": "30bb28604a2a448abe95bc64d5da77627d6c4fef",
+      "current": "4d3bf0e9d5e908c61e2d5b8362fcaa18a0c08dea",
+      "same": false
+    },
+    "simulations/modern-nuclear-recoil-decay/presets.ts": {
+      "old": "b09e78dbbe7af2805f768fe29de3cfd15732423f",
+      "current": "b09e78dbbe7af2805f768fe29de3cfd15732423f",
+      "same": true
+    },
+    "simulations/comp-rigid-rolling-slip/engine.ts": {
+      "old": "16dd55a58bae19a5634fa42ad0827fe69f60b7e7",
+      "current": "16dd55a58bae19a5634fa42ad0827fe69f60b7e7",
+      "same": true
+    },
+    "simulations/comp-rigid-rolling-slip/geometry.ts": {
+      "old": "9300de15d7a7c1074b3a35c1ee1ccc0d105ba043",
+      "current": "9300de15d7a7c1074b3a35c1ee1ccc0d105ba043",
+      "same": true
+    },
+    "simulations/comp-rigid-rolling-slip/plugin.ts": {
+      "old": "92abdd99e7c8c62eb538d04d302d1b489350f490",
+      "current": "92abdd99e7c8c62eb538d04d302d1b489350f490",
+      "same": true
+    },
+    "simulations/comp-rigid-rolling-slip/presets.ts": {
+      "old": "3ac969433a8c4d49274f4566e975a572f3933856",
+      "current": "3ac969433a8c4d49274f4566e975a572f3933856",
+      "same": true
+    },
+    "simulations/stse-gravity-assist-rendezvous/engine.ts": {
+      "old": "7f09a4da97745332fdf378c963b463fd3fde4b67",
+      "current": "7f09a4da97745332fdf378c963b463fd3fde4b67",
+      "same": true
+    },
+    "simulations/stse-gravity-assist-rendezvous/plugin.ts": {
+      "old": "79933bf0e85f7e97188a721c45f1354038075bd0",
+      "current": "79933bf0e85f7e97188a721c45f1354038075bd0",
+      "same": true
+    },
+    "simulations/stse-gravity-assist-rendezvous/presets.ts": {
+      "old": "cf7683f1305bf28aa2ca5aacc5f9bb313aed8f76",
+      "current": "cf7683f1305bf28aa2ca5aacc5f9bb313aed8f76",
+      "same": true
+    },
+    "simulations/exp-mechanics-error-lab/compactGraphTicks.ts": {
+      "old": "525c04aed324425a2b5f1a026eda2a9588815219",
+      "current": "525c04aed324425a2b5f1a026eda2a9588815219",
+      "same": true
+    },
+    "simulations/exp-mechanics-error-lab/engine.ts": {
+      "old": "f1f68495c8ee7d6681911b495935361d41725098",
+      "current": "f1f68495c8ee7d6681911b495935361d41725098",
+      "same": true
+    },
+    "simulations/exp-mechanics-error-lab/geometry.ts": {
+      "old": "6ae89078610c80f0c6c3dc0c6717d3346f03e989",
+      "current": "6ae89078610c80f0c6c3dc0c6717d3346f03e989",
+      "same": true
+    },
+    "simulations/exp-mechanics-error-lab/heavyHangerLesson.ts": {
+      "old": "bc01a958990c134214bd88272c695e9e078b2582",
+      "current": "bc01a958990c134214bd88272c695e9e078b2582",
+      "same": true
+    },
+    "simulations/exp-mechanics-error-lab/idealCompensatedLesson.ts": {
+      "old": "0b390640bee11fc014e935c85c8cd544febb6126",
+      "current": "0b390640bee11fc014e935c85c8cd544febb6126",
+      "same": true
+    },
+    "simulations/exp-mechanics-error-lab/overCompensatedLesson.ts": {
+      "old": "7be3c17b9234875a2a176c3a1f6661eed7986baa",
+      "current": "7be3c17b9234875a2a176c3a1f6661eed7986baa",
+      "same": true
+    },
+    "simulations/exp-mechanics-error-lab/plugin.ts": {
+      "old": "6b70734d25b5681345a2073f7dc23893a1ec9aad",
+      "current": "6b70734d25b5681345a2073f7dc23893a1ec9aad",
+      "same": true
+    },
+    "simulations/exp-mechanics-error-lab/presets.ts": {
+      "old": "24f0766836160077886ee757713c97a3c09e9261",
+      "current": "24f0766836160077886ee757713c97a3c09e9261",
+      "same": true
+    },
+    "simulations/comp-chaos-normal-coriolis/engine.ts": {
+      "old": "38ad992b73c310b19296a37abc0a0967a520d9ee",
+      "current": "38ad992b73c310b19296a37abc0a0967a520d9ee",
+      "same": true
+    },
+    "simulations/comp-chaos-normal-coriolis/geometry.ts": {
+      "old": "500b86fca7566cfce0a0f42f2afe471e0e3bfd62",
+      "current": "500b86fca7566cfce0a0f42f2afe471e0e3bfd62",
+      "same": true
+    },
+    "simulations/comp-chaos-normal-coriolis/plugin.ts": {
+      "old": "28f52949fa7ad2e4f1fdbf4607319353a358e662",
+      "current": "28f52949fa7ad2e4f1fdbf4607319353a358e662",
+      "same": true
+    },
+    "simulations/comp-chaos-normal-coriolis/presets.ts": {
+      "old": "092f44226fcf3f196a58602066b95b352492a174",
+      "current": "092f44226fcf3f196a58602066b95b352492a174",
+      "same": true
+    },
+    "simulations/comp-relativity-quantum-tunneling/engine.ts": {
+      "old": "bab0d4ed57de92d690c59b7554b605b910518e0d",
+      "current": "bab0d4ed57de92d690c59b7554b605b910518e0d",
+      "same": true
+    },
+    "simulations/comp-relativity-quantum-tunneling/geometry.ts": {
+      "old": "f03629853373fce11ee15f174727d898da864c24",
+      "current": "f03629853373fce11ee15f174727d898da864c24",
+      "same": true
+    },
+    "simulations/comp-relativity-quantum-tunneling/plugin.ts": {
+      "old": "c3da6c32e419719a966bd72b4c6e340f23b6c781",
+      "current": "c3da6c32e419719a966bd72b4c6e340f23b6c781",
+      "same": true
+    },
+    "simulations/comp-relativity-quantum-tunneling/presets.ts": {
+      "old": "4a79915b641ebfda776f15d72b053c598978e247",
+      "current": "4a79915b641ebfda776f15d72b053c598978e247",
+      "same": true
+    }
+  },
+  "roots": [
+    {
+      "model": "astro-orbital-mechanics",
+      "path": "astro-orbital-mechanics",
+      "previous": "b5e46c4063251aa3329003be5e3416d145a565f6",
+      "current": "7bdf1b9f9dc4ff27f7031782dc76a62f09ae4e3b",
+      "runtimeTs": 5
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "path": "builder-custom-ode-lab",
+      "previous": "255b235b28de0a9593fb6c359efd2c63305f7f70",
+      "current": "255b235b28de0a9593fb6c359efd2c63305f7f70",
+      "runtimeTs": 4
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "path": "mech-free-sandbox",
+      "previous": "b29dab5fa9031116ca0b5d992589cc9c0e7e14ef",
+      "current": "b29dab5fa9031116ca0b5d992589cc9c0e7e14ef",
+      "runtimeTs": 6
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "path": "comp-chaos-normal-coriolis",
+      "previous": "58d92b3e259d5ea0b79548ccec26e4a878ebdc7e",
+      "current": "58d92b3e259d5ea0b79548ccec26e4a878ebdc7e",
+      "runtimeTs": 4
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "path": "comp-relativity-quantum-tunneling",
+      "previous": "9002a05989997b5a27b2b47253445f47c1519bf7",
+      "current": "9002a05989997b5a27b2b47253445f47c1519bf7",
+      "runtimeTs": 4
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "path": "comp-rigid-rolling-slip",
+      "previous": "4e040495866331b3ed019c9c4d7df10983924806",
+      "current": "4e040495866331b3ed019c9c4d7df10983924806",
+      "runtimeTs": 4
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "path": "exp-mechanics-error-lab",
+      "previous": "4ffd7dd213816dc476852a6d650622746f820ed9",
+      "current": "4ffd7dd213816dc476852a6d650622746f820ed9",
+      "runtimeTs": 8
+    },
+    {
+      "model": "mech-block-conveyor",
+      "path": "mech-block-conveyor",
+      "previous": "f1f8daf3b7619ca02b296bb1a04b8b971ab237cb",
+      "current": "f1f8daf3b7619ca02b296bb1a04b8b971ab237cb",
+      "runtimeTs": 3
+    },
+    {
+      "model": "mech-collision-recoil",
+      "path": "mech-collision-recoil",
+      "previous": "362c31813a979708c483a485a84902da24db616c",
+      "current": "362c31813a979708c483a485a84902da24db616c",
+      "runtimeTs": 4
+    },
+    {
+      "model": "mech-conical-turntable",
+      "path": "mech-conical-turntable",
+      "previous": "526be5b51bb75b1c6dc4fb22874adab0a4a9962a",
+      "current": "526be5b51bb75b1c6dc4fb22874adab0a4a9962a",
+      "runtimeTs": 5
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "path": "mech-constrained-velocity",
+      "previous": "7a60303b6958d68eb5341768e1e3dea061d87c8b",
+      "current": "7a60303b6958d68eb5341768e1e3dea061d87c8b",
+      "runtimeTs": 3
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "path": "mech-dynamic-equilibrium",
+      "previous": "43306bb531c968030317705bcd2e773c4ec2024d",
+      "current": "43306bb531c968030317705bcd2e773c4ec2024d",
+      "runtimeTs": 5
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "path": "mech-kinematics-chase",
+      "previous": "61872092c09e8a19eea53191e5540dd38853a279",
+      "current": "7a2f9a1d072827cc2f59615105321588e6df59d5",
+      "runtimeTs": 3
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "path": "mech-projectile-coupling",
+      "previous": "3019ecc095fd2556f0fa363123d545ab7fed6e1a",
+      "current": "3019ecc095fd2556f0fa363123d545ab7fed6e1a",
+      "runtimeTs": 4
+    },
+    {
+      "model": "mech-shm-resonance",
+      "path": "mech-shm-resonance",
+      "previous": "7e8a74f77aa667d3f92c1b512086947c1a1fe50c",
+      "current": "eecb8ba6f0c2aa321c80b21c784c95b8d3b63269",
+      "runtimeTs": 5
+    },
+    {
+      "model": "mech-spring-separation",
+      "path": "mech-spring-separation",
+      "previous": "bbbb3f94ea25e2db1c797224906be6c026d7868c",
+      "current": "e44d8786960139050c48531c9ba9f0054ae00816",
+      "runtimeTs": 5
+    },
+    {
+      "model": "mech-vertical-circular",
+      "path": "mech-vertical-circular",
+      "previous": "e1cb88ffe9bf26a0dce5143873563528c0f3b136",
+      "current": "e1cb88ffe9bf26a0dce5143873563528c0f3b136",
+      "runtimeTs": 8
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "path": "modern-nuclear-recoil-decay",
+      "previous": "096c379fdacc6ec239ef2e79d173a5f2e0b303a7",
+      "current": "25cf1f7975be14ad70836620651afd454dea8fda",
+      "runtimeTs": 4
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "path": "modern-rutherford-bohr",
+      "previous": "2300b48c1d97f6c8217b7bffb75209fbf4b8ade7",
+      "current": "46b26fdb0a3e34ca88966298c8241f45c342d530",
+      "runtimeTs": 4
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "path": "stse-gravity-assist-rendezvous",
+      "previous": "a9fd83f62a6818fa503b2e7b938193ac85d1f08d",
+      "current": "a9fd83f62a6818fa503b2e7b938193ac85d1f08d",
+      "runtimeTs": 3
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "path": "thermo-cycles-kinetic-md",
+      "previous": "18c9f8c38a028d4294e44c4a4fa588c14efed045",
+      "current": "73dc34812c6b55c58d2c467aecf540a501e29cd9",
+      "runtimeTs": 5
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "path": "thermo-piston-gas-laws",
+      "previous": "9d9f84f1320ea901df0e07a4de609682a3b404d3",
+      "current": "d908508536bb21525066d21200e6f07224bed76c",
+      "runtimeTs": 4
+    }
+  ],
+  "changed": [
+    "simulations/astro-orbital-mechanics/plugin.ts",
+    "simulations/modern-nuclear-recoil-decay/plugin.ts",
+    "simulations/modern-nuclear-recoil-decay/portraitLayout.ts",
+    "simulations/thermo-cycles-kinetic-md/plugin.ts"
+  ],
+  "checkedFiles": 100,
+  "sameCount": 96
+}
