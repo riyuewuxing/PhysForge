@@ -1,0 +1,1603 @@
+{
+  "schema": "physforge.p02.sol-closure.stock-ledger.v1",
+  "exactCommonBase": "da50f59dc62ca6ff12cbe17e94817b3349cdc7d8",
+  "runtimeProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
+  "mission": "ad13423c20ce18ea26355630297c97ffd2312ba5",
+  "originalInventoryBlob": "8cf6106b3b33edc3c2ff6920d4d3d972854dcb33",
+  "rowCount": 106,
+  "modelCount": 22,
+  "allowed": 90,
+  "excluded": 16,
+  "rows": [
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-horizontal-startup",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48050148103",
+        "scope": "Trusted native mouse, four actual stock/edited lock phases; independent friction, momentum or energy balance, exact web and disconnected file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-inclined-downward-break",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48013466210,48022645930",
+        "scope": "Browser-native touch, acceleration and slip force; native web/file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-misconception-positive-friction",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48050148103",
+        "scope": "Trusted native mouse, four actual stock/edited lock phases; independent friction, momentum or energy balance, exact web and disconnected file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "plank-smooth-ground-momentum",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48050148103",
+        "scope": "Trusted native mouse, four actual stock/edited lock phases; independent friction, momentum or energy balance, exact web and disconnected file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "elastic-equal-mass",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48050369563,48051675116",
+        "scope": "Web already passed; corrected disconnected standalone native initial mass-ratio edit with actual viewport and independent pre/post physics; real point at four dual-host stage sizes"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "inelastic-collision",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48050369563,48051675116",
+        "scope": "Web already passed; corrected disconnected standalone native initial mass-ratio edit with actual viewport and independent pre/post physics; real point at four dual-host stage sizes"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "incline-slide-impact",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48183700825,48184957042",
+        "scope": "Native exact incline angle/gravity/friction group and independent t=0 physical reads on Web and strict size-checked disconnected file."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "newtons-cradle-chain",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48186402242",
+        "scope": "Actual local restitution 1 to .25 before initial time, elastic/dissipative rendered energy and final-ball velocities, conserved horizontal momentum, exact Web and disconnected raw HTML under size cap"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "atwood-udwadia-analytical",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48016223612",
+        "scope": "2.5 kg gives 14 N in actual prepared file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "ideal-spring-oscillator",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48048607896",
+        "scope": "Actual web and disconnected file local k=20 to 25 N/m; trusted edit and full rendered analytic period; 16 hash-verified PNG records"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "harmonic-undamped",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48024212457,48025399435",
+        "scope": "Native browser/offline initial vector and local damping; independent played displacement, velocity and energy"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "nonlinear-duffing-expr",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48187346197",
+        "scope": "Exact Web and disconnected file local drive amplitude to 0.6, actual rendered time and independent fine-step dynamics; initial state preserved and editor locked after t=0"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "kepler-elliptical-orbit",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48188623514",
+        "scope": "Native scalar 1.7→1.6 in the abstract authored central-force plot; actual rendered same-unit energy and angular-momentum invariants on both hosts"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "lagrangian-driven-pendulum",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48187346197",
+        "scope": "Exact Web and disconnected file local drive amplitude to 0.6, actual rendered time and independent fine-step dynamics; initial state preserved and editor locked after t=0"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "brake-safe-margin",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48175640090",
+        "scope": "Trusted actual B initial distance drag 42→40 m; equal speed at 3.9 s, min gap 9.9 m, A stops at 58 m while B continues at 6 m/s, no meet. Web/disconnected exact stock."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "catchup-acceleration",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48018838265,48019482518,48020091359",
+        "scope": "initial conditions and independent played trajectory; native web/file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "both-braking-lock",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48168021457",
+        "scope": "Actual native B-car initial gap 35→38 m, pause and independent two-stop/no-meet oracle, exact Web/disconnected authored stock."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "dead-knot-triangle",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48013466210,48022645930",
+        "scope": "Actual angle and force balance; native web/file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "active-pulley-symmetry",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48168021694",
+        "scope": "Actual native rope pull angle 45→60 degrees at t=0, independent symmetric tension/force balance, exact Web and disconnected file."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "similar-triangle-support",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48191968604,48192690654",
+        "scope": "Trusted 30→50° on immutable Web and exact disconnected file with same physics and visible inspector; independent N≈30.492 N and F≈23.358 N."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "hemisphere-suspended-rope",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48190180584",
+        "scope": "True native 35→45° geometry preserves 12.25 N normal; signed rope tension and length verified on both exact hosts."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "hinged-rod-compression-tension",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48190180584",
+        "scope": "True native 60→100° force direction; +9.8→−4.44296 N axial sign change and static vector closure on both hosts."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "fixed-rod-support-moment",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48143591183,48144473505",
+        "scope": "Native rope angle 60 to 80 degrees on Web and disconnected HTML; independent reactions, moment and t=0, authored numerical formula visible (Web presentation, file embedded)."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "boat-dock-winch",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48013466210,48022645930",
+        "scope": "Drive and velocity projection; native web/file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "ladder-sliding-wall",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48165587363",
+        "scope": "Exact authored stock Web and native setup-equivalent disconnected HTML; true ladder endpoint drag 3.0→3.4 m, independent rigid constraint and projected velocities; actual nonzero guard, reset retains edit."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "wedge-vertical-rod",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48189771075",
+        "scope": "Trusted native initial angles and actual evolving geometry/signed velocity/two projection oracles on Web and exact disconnected file."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "dual-rope-asymmetric",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48189771075,48190356251",
+        "scope": "Trusted native initial angles and actual evolving geometry/signed velocity/two projection oracles on Web and exact disconnected file. Real right/left speed ratio .6→.8, two exact independent t=0 signed projections and shared camera gate."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "flat-throw-onto-37deg",
+      "currentDisposition": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48197852161;48206833386;48207524827",
+        "scope": "Explicitly allowed benign classroom stock: true local mass 1→1.5 and energy 18→27J, same authored geometry/t=0 in both hosts; no launch edits or motion."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "semicircle-trough-hit",
+      "currentDisposition": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48023691291;48206833386;48207192400",
+        "scope": "Real native classroom right rim and independent fixed geometry"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "oblique-safety-envelope",
+      "currentDisposition": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+      "workAllowed": false,
+      "previous": {
+        "web": "HOLD",
+        "file": "HOLD",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "",
+        "scope": "Excluded from this scoped replay; no further direct implementation here"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "oblique-escape-rim",
+      "currentDisposition": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+      "workAllowed": false,
+      "previous": {
+        "web": "HOLD",
+        "file": "HOLD",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "",
+        "scope": "Excluded from this scoped replay; no further direct implementation here"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "smooth-dome-derail",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48018541624",
+        "scope": "Actual mass handle and normal reaction"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-subcritical",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48194563189;48192690654",
+        "scope": "Ideal classroom inbound only; real native mass edit preserves authored position/speed, positive contact across actual samples; exact Web R520 and disconnected file R510; no detachment or free flight"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "light-rod-full-loop",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48187082552",
+        "scope": "Both real hosts: native radius 1.4→1.2 m and 40 trusted steps to constrained negative radial reaction with independent energy; archived report before final stdout wrapper ReferenceError"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-critical",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48191670557",
+        "scope": "Actual mass 1→1.5 kg with authored critical motion unchanged; true bounded contact event, no release, independent signed normal force and conservation on both hosts."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "outer-launch-release",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48169898206",
+        "scope": "Actual native classroom dome radius 1.6→1.8m, exact one-sided contact loss and constant-gravity single step, true reset on Web and disconnected file."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-side-turn",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48191670557",
+        "scope": "Actual mass 1→1.5 kg with authored critical motion unchanged; true bounded contact event, no release, independent signed normal force and conservation on both hosts."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-friction-flip",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48193610238",
+        "scope": "Trusted ω 1.7→1.5; actual signed A radial friction flips −1.056→+0.48 N with no loss of co-rotation, independent tension interval, Web/file."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-breakout",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48195863956",
+        "scope": "Native rate physical edit then actual three early disk-contact frames; static infeasibility and friction signs checked, rigid length and work/heat account agree; no terminal or flight."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "conical-pendulum-steady",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48022858306",
+        "scope": "Real cone length change, independent tension/angle, live time guard"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-a-dominant",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48174822741,48173310313",
+        "scope": "Native radius-B 1.5→2.2 m, signed static friction reversal −0.8316→+0.20384 N, 3.0504 N tension, real step/lock/reset on Web and disconnected file. One authored stock only."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-balanced",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48194797106",
+        "scope": "Actual local angular rate 4→4.2 rad/s; equal m·r leaves no finite static threshold, verified force interval and separate signed friction on both browser origins."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "conical-pendulum-rest",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48192690654",
+        "scope": "Native physical length 1.5→1.9 m; at fixed ω=1 true vertical rest, tension mg, threshold updated and no period claim."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "horizontal-natural-length-sep",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48171564836",
+        "scope": "Exact true native compression drag sequence and observed contact-to-free motion, independent energy and spring separation analytic witnesses both hosts."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "incline-spring-sep",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48018541624",
+        "scope": "Actual compression and common acceleration"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "external-pull-early-sep",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48193610238",
+        "scope": "Actual coil-local k 30→35 N/m on both exact native hosts; t=0 signed feasibility, unilateral force and independent elastic energy; no physical release rehearsed."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-recontact",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48193610238",
+        "scope": "Actual coil-local k 30→35 N/m on both exact native hosts; t=0 signed feasibility, unilateral force and independent elastic energy; no physical release rehearsed."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-zero-tangent",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48192690654",
+        "scope": "Native block face 0.98→0.80 m compression; contact force 16 N and initial E−2.16 J on exact two hosts. Independent edited contact lower bound N≥3.6 N, no motion or release run."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-initial-release",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48193610238",
+        "scope": "Actual coil-local k 30→35 N/m on both exact native hosts; t=0 signed feasibility, unilateral force and independent elastic energy; no physical release rehearsed."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-equal-mass-elastic",
+      "currentDisposition": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_SPHERE_BRACKETS_NOT_SIGNED",
+        "scopedRuns": "48019719015",
+        "scope": "Real vector/rim initial values, momentum and contact event"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "elastic-1d-heavy-hits-light",
+      "currentDisposition": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_SPHERE_BRACKETS_NOT_SIGNED",
+        "scopedRuns": "48019719015;48201111110",
+        "scope": "Safe 1D sphere actual file restitution rail and exact authored R₁=.35 R₂=.25, observed event and independent contact/balance. Existing exact Web scope retained; no other mode."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "bullet-hits-block",
+      "currentDisposition": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+      "workAllowed": false,
+      "previous": {
+        "web": "HOLD",
+        "file": "HOLD",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "",
+        "scope": "Excluded from this scoped replay; no further direct implementation here"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "boat-person-recoil",
+      "currentDisposition": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48198947365",
+        "scope": "Scoped safe human/boat actual native mass and early real steps; independent relative walk, weighted centre and horizontal momentum on both origins."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-miss",
+      "currentDisposition": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_SPHERE_BRACKETS_NOT_SIGNED",
+        "scopedRuns": "48200439712",
+        "scope": "Only classroom spheres with fixed authored geometry. Actual painted restitution rail changed 1→.5; true miss/tangent independent geometric/impulse/no energy-loss channels verified on both origins. No other mode."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-grazing",
+      "currentDisposition": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_SPHERE_BRACKETS_NOT_SIGNED",
+        "scopedRuns": "48200439712",
+        "scope": "Only classroom spheres with fixed authored geometry. Actual painted restitution rail changed 1→.5; true miss/tangent independent geometric/impulse/no energy-loss channels verified on both origins. No other mode."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "bullet-exit",
+      "currentDisposition": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+      "workAllowed": false,
+      "previous": {
+        "web": "HOLD",
+        "file": "HOLD",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "",
+        "scope": "Excluded from this scoped replay; no further direct implementation here"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "block-force-pair",
+      "currentDisposition": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+      "workAllowed": false,
+      "previous": {
+        "web": "HOLD",
+        "file": "HOLD",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "",
+        "scope": "Excluded from this scoped replay; no further direct implementation here"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "boat-zero-speed",
+      "currentDisposition": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48198947365",
+        "scope": "Scoped safe human/boat actual native mass and true device-browser single steps; stationary zero-speed stock and no invented duration on both origins."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "kepler-ellipse-second-law",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48022372778",
+        "scope": "Real initial velocity ratio plus live measured classroom Kepler output and running guard"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "hohmann-geo-transfer",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "NOT_RUN",
+        "file": "NOT_RUN",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "",
+        "scope": ""
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "solar-escape-velocity",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48028163001",
+        "scope": "Classroom normalized threshold orbit and bound state; native vector control and active-play lockout in real web/file"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "binary-lagrange-roche",
+      "currentDisposition": "AUTHORIZED_PAUSED_CLASSROOM_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48195757387;48196805328",
+        "scope": "Scoped static classroom normalized binary only; exact local mass ratio and static reference AU input, independent painted points and invariant shape, Web actual length and disconnected counterpart. No time advance or operational trajectory."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "small-angle-pendulum-reference",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48019482518,48020091359,48071882621,48075918983",
+        "scope": "true point/bob, running energy; native web/file Whole direct-specialty closure uses exact native mode/schema in both hosts and independent camera-only reset, as recorded in R228 evidence matrix; no formal A–G promotion."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "large-angle-nonisochronous",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48030866641,48035950820,48071882621,48075918983",
+        "scope": "Exact M11 web camera stable while native drag, local readbacks/independent physical play+reset; earlier file proof preserved Whole direct-specialty closure uses exact native mode/schema in both hosts and independent camera-only reset, as recorded in R228 evidence matrix; no formal A–G promotion."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "damped-phase-spiral",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48030866641,48035950820,48071882621,48075918983",
+        "scope": "Exact M11 web camera stable while native drag, local readbacks/independent physical play+reset; earlier file proof preserved Whole direct-specialty closure uses exact native mode/schema in both hosts and independent camera-only reset, as recorded in R228 evidence matrix; no formal A–G promotion."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "forced-resonance-peak",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48030866641,48035950820,48050715141,48071882621,48075918983",
+        "scope": "Exact M11 web camera stable while native drag, local readbacks/independent physical play+reset; earlier file proof preserved; Also R141 native captured Chromium touch inverse and physics on web and file; other camera-drift rows not signed Whole direct-specialty closure uses exact native mode/schema in both hosts and independent camera-only reset, as recorded in R228 evidence matrix; no formal A–G promotion."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "zero-angle-equilibrium",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48030866641,48035950820,48071882621,48075918983",
+        "scope": "Exact M11 web camera stable while native drag, local readbacks/independent physical play+reset; earlier file proof preserved Whole direct-specialty closure uses exact native mode/schema in both hosts and independent camera-only reset, as recorded in R228 evidence matrix; no formal A–G promotion."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "undamped-resonance",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48030866641,48071882621,48075918983",
+        "scope": "True dual-host stock direct controls/playback/reset, analytic resonance branch Whole direct-specialty closure uses exact native mode/schema in both hosts and independent camera-only reset, as recorded in R228 evidence matrix; no formal A–G promotion."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-pin-detach",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48018838265,48019482518,48022186760,48145632592",
+        "scope": "physical inlet pin and ideal-gas pressure; native web/file; real initialTempK native edit, lock during nonzero paused state and reset/re-edit on both hosts."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-tube-inverted-spill",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48071683052",
+        "scope": "Exact dual-host native model-local temperature 300→320 K and actual tilt −60°→−55°; independent pressure/interface/volume/conservation, visible simulated spill closes without normalization."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "vacuum-pump-boyle-strokes",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48038619862",
+        "scope": "Both measured typed local input, static textbook gas process, real stock readout/reset and independent pV=nRT/recurrence"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-cooling-hit-pin",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48037274564,48038619862",
+        "scope": "Actual measured web pin drag/cooling event/analytic pressure and reset; prior exact file proof reused"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-spill-conserved",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48066058924",
+        "scope": "Both actual virtual tube physical scalar/angle and invariants, or actual zero→one model pump count; exact PNG and offline hashes"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-horizontal-reference",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48066058924",
+        "scope": "Both actual virtual tube physical scalar/angle and invariants, or actual zero→one model pump count; exact PNG and offline hashes"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "pump-injection-stages",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48038619862",
+        "scope": "Both measured typed local input, static textbook gas process, real stock readout/reset and independent pV=nRT/recurrence"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "pump-zero-stroke",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48066058924",
+        "scope": "Both actual virtual tube physical scalar/angle and invariants, or actual zero→one model pump count; exact PNG and offline hashes"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "kinetic-md-300-maxwell",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48042204011",
+        "scope": "R111 exact web/file native MD speed rail, real local particle/tracer controls as applicable; independent initial energy/speed and stock reset parity."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "carnot-ideal-cycle",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48019482518,48020091359,48146617542,48147169312",
+        "scope": "physical rail, thermal efficiency and energy balance; native web/file; actual dependent cold/hot parameter boundary, out-of-domain ratio rejected, checked first-law closure and native reset on both hosts."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "rect-pv-thermo-cycle",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48042204011",
+        "scope": "R111 exact web/file object-local rectangular cycle scalars, independent PV work, Q and ΔU; stock reset parity."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-400-pollen",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48042204011",
+        "scope": "R111 exact web/file native MD speed rail, real local particle/tracer controls as applicable; independent initial energy/speed and stock reset parity."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-fast-sample",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48042204011",
+        "scope": "R111 exact web/file native MD speed rail, real local particle/tracer controls as applicable; independent initial energy/speed and stock reset parity."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "carnot-crossed-reservoirs",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48037274320",
+        "scope": "True both-host native hot-source G mapping recovered valid 500/450 K cycle; actual preset reset restored invalid-domain state; independent segment Q/W/dU"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "rect-pv-wide",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48042204011",
+        "scope": "R111 exact web/file object-local rectangular cycle scalars, independent PV work, Q and ΔU; stock reset parity."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "rutherford-gold-foil-scatter",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48037274307,48038041342",
+        "scope": "Actual web and independent checked file native/G/S before-state and educational oracles; hardware and full view matrix not claimed"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-balmer-ensemble-vs-single",
+      "currentDisposition": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48024551338",
+        "scope": "Actual probe-energy input, local mode and positive emission spectrum"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-photon-vs-electron-excitation",
+      "currentDisposition": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48037274307,48038041342;48196805334",
+        "scope": "Actual web and independent checked file native/G/S before-state and educational oracles; hardware and full view matrix not claimed; second Bohr stock also passed exact 8 responsive/active native owner/cancel cases with unchanged physical state"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "cloud-chamber-alpha-external",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "NOT_RUN",
+        "file": "NOT_RUN",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "",
+        "scope": ""
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "cloud-chamber-beta-internal",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "NOT_RUN",
+        "file": "NOT_RUN",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "",
+        "scope": ""
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "half-life-mc-ensemble",
+      "currentDisposition": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "48025399524",
+        "scope": "Synthetic sample control; 2 s count 604 vs mean 608 independently verified; web+file reset"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "chain-fission-control-rod",
+      "currentDisposition": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+      "workAllowed": false,
+      "previous": {
+        "web": "HOLD",
+        "file": "HOLD",
+        "formalVisual": "CONTACT_SHEET_SCREENED_NOT_SIGNED",
+        "scopedRuns": "",
+        "scope": "Excluded from this scoped replay; no further direct implementation here"
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "slingshot-trailing-speedup",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "NOT_RUN",
+        "file": "NOT_RUN",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "",
+        "scope": ""
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "slingshot-leading-braking",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "NOT_RUN",
+        "file": "NOT_RUN",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "",
+        "scope": ""
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "rendezvous-prograde-paradox",
+      "currentDisposition": "AUTHORIZED_PAUSED_CLASSROOM_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48024875442",
+        "scope": "Idealized circular-orbit classroom phase control and later phase readout; web+file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-under-compensated-f-intercept",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48018838265,48019482518,48153372402,48154305085,48165683329,48166181648,48168699937,48166790501,48168021471,48168860781,48169378513",
+        "scope": "Actual ruler origin, fixed physical tape points, independent acceleration; actual native ruler cancellation/POE protection both, camera/presentation and finite recorded replay verified."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-over-compensated-a-intercept",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48061736628",
+        "scope": "Exact named hosted Web and disconnected HTML direct interaction with independent school-lab oracle; actual raw numerics and original screenshot/HTML hashes verified"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-heavy-hanger-bend",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48061736628",
+        "scope": "Exact named hosted Web and disconnected HTML direct interaction with independent school-lab oracle; actual raw numerics and original screenshot/HTML hashes verified"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-ideal-compensated-origin",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+        "scopedRuns": "48061736628",
+        "scope": "Exact named hosted Web and disconnected HTML direct interaction with independent school-lab oracle; actual raw numerics and original screenshot/HTML hashes verified"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "solid-sphere-slip-to-roll",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_ROLLING_EVENT_SAMPLES_NOT_SIGNED",
+        "scopedRuns": "48017662809,48023486878,48029053532,48029470897",
+        "scope": "Local friction, physically observed transition and v=5 m/s; native standalone pan/pinch/wheel and camera reset preserve physics; R87 direct-scope evidence signed (not formal V4 admission)"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "bowling-backspin-return",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_ROLLING_EVENT_SAMPLES_NOT_SIGNED",
+        "scopedRuns": "48022186689,48031804633,48034433502,48034794064",
+        "scope": "Actual signed velocity/rotation/radius, scalar validity and live reversing contact lock; R87 direct-scope evidence signed (not formal V4 admission)"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "four-rigid-bodies-incline-race",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_ROLLING_EVENT_SAMPLES_NOT_SIGNED",
+        "scopedRuns": "48022186689,48031804633,48031804633,48034433502,48034794064",
+        "scope": "Actual track angle and signed rolling balance of four drawn bodies; dual-host actual inspector/clear labels, pan invariance and late-input lock passed at R76; R87 direct-scope evidence signed (not formal V4 admission)"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "chaos-double-pendulum",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_LONG_EVENT_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48174276759,48179313082",
+        "scope": "Native mass 1→1.5 kg on both hosts, invalid 4 rejected, actual t=.2 s angles match independent RK4; physical lengths and nonedited mass unchanged."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "coupled-normal-modes-beat",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_LONG_EVENT_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48017138270",
+        "scope": "Native local coupling and frequencies"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "coriolis-rotating-disk",
+      "currentDisposition": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_LONG_EVENT_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48181042267",
+        "scope": "Native classroom puck speed 0.9→1.3 m/s, invalid 2.1 rejected, measured radial/acceleration magnitudes match independent two-frame calculation on both hosts."
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "tdse-sub-barrier-tunneling",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "NOT_RUN",
+        "file": "NOT_RUN",
+        "formalVisual": "FOCUSED_PHYSICS_FRAMES_NOT_SIGNED",
+        "scopedRuns": "",
+        "scope": ""
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "tdse-double-barrier-resonance",
+      "currentDisposition": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+      "workAllowed": false,
+      "previous": {
+        "web": "NOT_RUN",
+        "file": "NOT_RUN",
+        "formalVisual": "FOCUSED_PHYSICS_FRAMES_NOT_SIGNED",
+        "scopedRuns": "",
+        "scope": ""
+      },
+      "scopeStatus": "NOT_RUN_CURRENT_SCOPE",
+      "formalAdmissionChanged": false
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "minkowski-lorentz-twins",
+      "currentDisposition": "AUTHORIZED_STATIC_EVENT_ONLY",
+      "workAllowed": true,
+      "previous": {
+        "web": "SCOPED_PASS",
+        "file": "SCOPED_PASS",
+        "formalVisual": "FOCUSED_PHYSICS_FRAMES_NOT_SIGNED",
+        "scopedRuns": "48024875442",
+        "scope": "Native event geometry and beta; independent Lorentz coordinates and invariant interval; web+file"
+      },
+      "scopeStatus": "CURRENT_SHA_EVIDENCE_RECONCILIATION_IN_PROGRESS",
+      "formalAdmissionChanged": false
+    }
+  ]
+}
