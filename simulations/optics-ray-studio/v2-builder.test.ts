@@ -56,7 +56,7 @@ describe('B3 builder-optics-ray V2 verification', () => {
     expect(ir?.primitives.some((p) => p.kind === 'arcAngle')).toBe(true);
   });
 
-  it('anchors the draggable incident-angle control on the illuminated interface ring', () => {
+  it('uses the actual source and incoming segment without capturing the interface vertex', () => {
     const params = resolvePluginParams<OpticsParams>(opticsRayStudioPlugin.paramSchema, {
       sceneMode: 'tir-interface',
       n1: 1.5,
@@ -65,12 +65,25 @@ describe('B3 builder-optics-ray V2 verification', () => {
       animateSweep: false
     });
     const state = createInitialState(params);
-    const handle = opticsRayStudioPlugin.getControlHandles?.(state, params)[0];
-
-    expect(handle?.position).toEqual({ x: 0, y: 0 });
-    expect(handle?.showWhenIdle).toBe(false);
-    expect(handle?.onDrag({ x: -Math.sin((35 * Math.PI) / 180), y: Math.cos((35 * Math.PI) / 180) }).incidentAngleDeg)
-      .toBe(35);
+    const handle = opticsRayStudioPlugin.getControlHandles!(state, params)[0]!;
+    const incident = state.rays[0]!;
+    expect(handle.id).toBe('incident-angle');
+    expect(handle.requiredLayer).toBe('rays');
+    expect(handle.position).toEqual(incident.from);
+    expect(handle.position.x).toBeCloseTo(-2.2 * Math.sin(35 * Math.PI / 180), 12);
+    expect(handle.position.y).toBeCloseTo(2.2 * Math.cos(35 * Math.PI / 180), 12);
+    expect(incident.to).toEqual({ x: 0, y: 0 });
+    const segment = handle.hitSegment!;
+    expect(segment.from).toEqual(incident.from);
+    expect(segment.to.x).toBeCloseTo(incident.from.x * 0.16, 12);
+    expect(segment.to.y).toBeCloseTo(incident.from.y * 0.16, 12);
+    expect(handle.showWhenIdle).toBe(false);
+    expect(handle.onDrag(incident.to)).toEqual({ incidentAngleDeg: 35, animateSweep: false });
+    const edit = handle.onDrag({ x: -Math.sin(55 * Math.PI / 180), y: Math.cos(55 * Math.PI / 180) });
+    expect(edit).toEqual({ incidentAngleDeg: 55, animateSweep: false });
+    const edited = createInitialState({ ...params, ...edit });
+    expect(edited.isTotalInternalReflection).toBe(true);
+    expect(edited.rays).toHaveLength(2);
   });
 });
 
@@ -87,7 +100,12 @@ describe('H9 shared optical scene',()=>{
         const handle=opticsRayStudioPlugin.getControlHandles!(state,p)[0]!;
         expect(handle.position).toEqual({x:-(p.objectDistanceM??1.2),y:.55});
         expect(handle.showWhenIdle).toBe(false);
-        expect(handle.onDrag({x:-.65,y:.55}).objectDistanceM).toBe(.65);
+        expect(handle.hitSegment).toEqual({from:{x:-(p.objectDistanceM??1.2),y:.55},to:{x:-(p.objectDistanceM??1.2),y:.10}});
+        const edit=handle.onDrag({x:-.65,y:.30});
+        expect(edit.objectDistanceM).toBe(.65);
+        const focal=createInitialState({...p,focalLengthM:.65,...edit});
+        expect(focal.imageAtInfinity).toBe(true);
+        expect(focal.imageDistanceM).toBeUndefined();
       }else{
         const handle=opticsRayStudioPlugin.getControlHandles!(state,p)[0]!;
         expect(handle.position).toEqual(state.rays[0]!.from);

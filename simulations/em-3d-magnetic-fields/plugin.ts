@@ -32,6 +32,8 @@ export function magnetic3dDefaultVisibleHeight(params: Magnetic3dParams, aspect:
   }
 }
 
+const INITIAL_PARTICLE_STEP = 0.1;
+
 const paramSchema: readonly ParamFieldSpec<Magnetic3dParams>[] = [
   {
     key: 'geometryType',
@@ -50,9 +52,9 @@ const paramSchema: readonly ParamFieldSpec<Magnetic3dParams>[] = [
   { key: 'currentI', kind: 'number', label: '线圈/导线电流 I', unit: 'A', min: -5, max: 5, step: 0.5, defaultValue: 2.0 },
   { key: 'radiusR', kind: 'number', label: '线圈半径 R', unit: 'm', min: 0.4, max: 1.6, step: 0.1, defaultValue: 1.0 },
   { key: 'solenoidTurns', kind: 'number', label: '螺线管匝数 N', unit: '匝', min: 4, max: 16, step: 2, defaultValue: 10 },
-  { key: 'qOverM', kind: 'number', label: '有向荷质比参数', unit: '', min: -4, max: 4, step: 0.2, defaultValue: 1.5 },
-  { key: 'vPerp', kind: 'number', label: '垂直初速度 v⊥', unit: 'm/s', min: 0, max: 3, step: 0.1, defaultValue: 1.2 },
-  { key: 'vParallel', kind: 'number', label: '轴向初速度 v∥', unit: 'm/s', min: -2, max: 2, step: 0.1, defaultValue: 0.7 },
+  { key: 'qOverM', kind: 'number', label: '有向荷质比参数', unit: '', min: -4, max: 4, step: INITIAL_PARTICLE_STEP, defaultValue: 1.5 },
+  { key: 'vPerp', kind: 'number', label: '垂直初速度 v⊥', unit: 'm/s', min: 0, max: 3, step: INITIAL_PARTICLE_STEP, defaultValue: 1.2 },
+  { key: 'vParallel', kind: 'number', label: '轴向初速度 v∥', unit: 'm/s', min: -2, max: 2, step: INITIAL_PARTICLE_STEP, defaultValue: 0.7 },
   { key: 'uniformBz', kind: 'number', label: '匀强模式磁感应强度 Bz', unit: 'T', min: -4, max: 4, step: 0.5, defaultValue: 2.0 }
 ];
 
@@ -91,11 +93,11 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
       {
         "tokenKey": "qOverM",
         "paramKey": "qOverM",
-        "label": "有向荷质比参数",
-        "unit": "",
+        "label": "有向荷质比 q/m",
+        "unit": "C/kg",
         "min": -4,
         "max": 4,
-        "step": 0.2,
+        "step": INITIAL_PARTICLE_STEP,
         "precision": 1
       },
       {
@@ -115,7 +117,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 0,
         "max": 3,
-        "step": 0.2,
+        "step": INITIAL_PARTICLE_STEP,
         "precision": 1
       }
     ],
@@ -137,7 +139,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": -2,
         "max": 2,
-        "step": 0.2,
+        "step": INITIAL_PARTICLE_STEP,
         "precision": 1
       }
     ],
