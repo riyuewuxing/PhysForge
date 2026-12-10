@@ -1,0 +1,203 @@
+name: P03 final exact Web roots, presenter and retained E04 visual originals
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p03-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p03-native-final-reuse.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: '8361aed95767a994fab2b07c71b775249c97bbe8'
+jobs:
+  actual:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - lane: root-system
+            origin: root
+          - lane: pages-system
+            origin: pages
+          - lane: pages-e04-layout
+            origin: pages
+    env:
+      WHICH: ${{ matrix.lane }}
+      WHICH_ORIGIN: ${{ matrix.origin }}
+      PF_UI_SIZE: ${{ matrix.size }}
+      PF_UI_MATRIX_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p03-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-hybrid-${{ matrix.origin }}-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48539119457
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-closure-hybrid-provenance
+          repository: riyuewuxing/PhysForge
+          run-id: 48539119457
+          github-token: ${{ github.token }}
+          path: artifacts/assembled
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Bound the exact dist, open real browser with safe classroom input, preserve original raw files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          (cd apps/web/dist;find . -type f -print0 | sort -z | xargs -0 sha256sum)>artifacts/premerge/distributed.SHA256SUMS
+          cmp artifacts/premerge/distributed.SHA256SUMS "$(find artifacts/assembled -name "$WHICH_ORIGIN.SHA256SUMS" -print -quit)"
+          test "$(wc -l < artifacts/premerge/distributed.SHA256SUMS)" = 648
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          meta="$(find artifacts/assembled -name "$WHICH_ORIGIN.json" -print -quit)"
+          export VITE_BASE_PATH="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).base' "$meta")"
+          export PF_E2E_BASE_PATH="$VITE_BASE_PATH"
+          export PF_SHELL_EXPECTED_ENTRY="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).entry' "$meta")"
+          case "$WHICH" in
+
+            root-system|pages-system)
+              timeout 185 node scripts/audit-v4-p03-safe-pwa.mjs
+              timeout 185 node scripts/audit-v4-p03-benign-presenter.mjs
+              ;;
+            root-export|pages-export)
+              timeout 320 node scripts/audit-v4-p03-safe-export.mjs
+              ;;
+            pages-vault-byok)
+              pnpm --filter @physforge/web exec vite preview --host 127.0.0.1 --port 4173 --strictPort > artifacts/premerge/vite-preview.log 2>&1 &
+              PREVIEW=$!
+              trap 'kill "$PREVIEW" 2>/dev/null || true' EXIT
+              for i in {1..50};do curl --silent --fail http://127.0.0.1:4173/PhysForge/ >/dev/null && break;sleep .2;done
+              curl --silent --fail http://127.0.0.1:4173/PhysForge/ >/dev/null
+              timeout 185 node scripts/audit-v4-p03-vault-fixture.mjs
+              timeout 185 node scripts/audit-v4-p03-byok-fixture.mjs
+              ;;
+            pages-e02)
+              mkdir -p artifacts/e02-manual-fixture
+              node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset closed-switch-const-u --out artifacts/e02-manual-fixture/e02.html
+              export E02_BASE="$PF_UI_PRODUCT"
+              timeout 280 node scripts/audit-v4-sol-p03-e02-manual-native.mjs
+              ;;
+            pages-compact)
+              mkdir -p artifacts/p03-compact
+              for p in bohr-balmer-ensemble-vs-single bohr-photon-vs-electron-excitation;do
+                node apps/singlefile-exporter/export.mjs --model modern-rutherford-bohr --preset "$p" --out "artifacts/p03-compact/$p.html"
+              done
+              node apps/singlefile-exporter/export.mjs --model thermo-cycles-kinetic-md --preset carnot-ideal-cycle --out artifacts/p03-compact/carnot-ideal-cycle.html
+              timeout 360 node scripts/audit-v4-p03-compact.mjs
+              ;;
+            pages-e04-layout)
+              timeout 330 node scripts/audit-v4-p03-final-e04-layout.mjs
+              ;;
+            pages-cold-e10)
+              timeout 330 node scripts/audit-v4-p03-e10-damage-camera.mjs
+              ;;
+            pages-model-delta*)
+              timeout 880 node scripts/audit-v4-sol-p03-six-model-visual-delta.mjs
+              ;;
+            pages-matrix-*)
+              timeout 1150 node scripts/audit-v4-p03-layout-matrix.mjs
+              ;;
+            pages-size-*)
+              timeout 840 node scripts/audit-v4-p03-four-resolutions.mjs
+              ;;
+            pages-passive-*)
+              timeout 420 node scripts/audit-v4-p03-passive-four-sizes.mjs
+              ;;
+            pages-w02)
+              mkdir -p artifacts/p01-wave-equality
+              cp "$(find artifacts/assembled -name fdtd-overlap-invalid.html -print -quit)" artifacts/p01-wave-equality/fdtd-overlap-invalid.html
+              sha256sum -c "$(find artifacts/assembled -name w02-file.SHA256SUMS -print -quit)"
+              export P01_BASE="$PF_UI_PRODUCT" P01_ENTRY="$PF_SHELL_EXPECTED_ENTRY"
+              timeout 330 node scripts/audit-v4-sol-p01-w02-equality.mjs
+              ;;
+            pages-gold)
+              timeout 330 node docs/final-parallel/ui-reference-chat/session-t01-gold.mjs
+              ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-closure-latest-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/pwa-vault
+            artifacts/p01-wave-equality
+            artifacts/ui-reference-t01-gold
+            artifacts/p03-benign-presenter-*
+            artifacts/byok-audit
+            artifacts/p03-safe-export
+            artifacts/p03-e10-damage-camera
+            artifacts/p03-e04-final-layout
+            artifacts/p03-resolutions-*
+            artifacts/p03-passive-four-*
+            artifacts/ui-reference-matrix-*
+            artifacts/e02-manual-*
+            artifacts/p03-compact
+          if-no-files-found: error
+          retention-days: 21
