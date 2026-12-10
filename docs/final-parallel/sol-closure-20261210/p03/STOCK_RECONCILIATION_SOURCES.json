@@ -1,0 +1,17 @@
+{
+  "inventory": "554cf9001439a57729588852573ffbde50792af2",
+  "p01": "0dbf3509ba22ed5734db618444f32472789159f0",
+  "p02": "ab4166ad7b96f89082830737f9ccbd1c4a701010",
+  "stockRows": 256,
+  "originalCatalogRows": 258,
+  "models": 42,
+  "ownership": {
+    "P01": 150,
+    "P02": 106
+  },
+  "overlap": 0,
+  "omissions": 0,
+  "isolatedOriginalS03Rows": 2,
+  "formalHistorical": 176,
+  "formalClaimed": 0
+}
