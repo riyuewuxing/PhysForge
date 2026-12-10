@@ -1,0 +1,309 @@
+name: A01 E10 coherent projection: identical pixels, independent math and counterbalanced paint
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-e10-coherent-ab.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: '0899818fff8b32821c8826a2677c5094244826db'
+  PF_REFERENCE: '8361aed95767a994fab2b07c71b775249c97bbe8'
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  build:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PF_UI_PRODUCT }}
+          persist-credentials: false
+          fetch-depth: 18
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$PF_UI_PRODUCT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Exact runtime source, both equal-goal Web builds and discovered dedicated tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          for p in packages simulations content pnpm-lock.yaml;do test "$(git rev-parse "$PF_UI_PRODUCT:$p")" = "$(git rev-parse "$PF_REFERENCE:$p")";done
+          test "$(git diff --name-only "$PF_REFERENCE" "$PF_UI_PRODUCT" -- apps | paste -sd , -)" = 'apps/web/src/stage/ThreeStage.tsx,apps/web/src/stage/e10ComponentDamage.test.ts,apps/web/src/stage/e10FrameDamage.ts'
+          mkdir -p artifacts/p03-crop-build
+          t=artifacts/p03-crop-build
+          pnpm --filter @physforge/web typecheck > "$t/web-typecheck.log" 2>&1
+          pnpm exec vitest run apps/web/src/stage/e10FrameDamage.test.ts apps/web/src/stage/e10SceneFocus.test.ts apps/web/src/stage/e10ComponentDamage.test.ts --reporter=json --outputFile="$t/vitest.json"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('artifacts/p03-crop-build/vitest.json'));
+          assert.equal(r.testResults.length,3);
+          for(const [name,n] of [['e10FrameDamage.test.ts',4],['e10SceneFocus.test.ts',6],['e10ComponentDamage.test.ts',3]]){
+            const t=r.testResults.find(x=>x.name.endsWith('/'+name));
+            assert.ok(t,'undiscovered '+name);
+            assert.equal(t.assertionResults.length,n);
+            assert.ok(t.assertionResults.every(x=>x.status==='passed'));
+          }
+          assert.equal(r.numPassedTests,13);
+          JS
+          for phase in candidate baseline;do
+            product="$PF_UI_PRODUCT"
+            if [ "$phase" = baseline ];then
+              product="$PF_REFERENCE"
+              for p in apps/web/src/stage/ThreeStage.tsx apps/web/src/stage/e10FrameDamage.ts; do
+                git show "$PF_REFERENCE:$p" > "$p"
+                test "$(git hash-object "$p")" = "$(git rev-parse "$PF_REFERENCE:$p")"
+              done
+              rm apps/web/src/stage/e10ComponentDamage.test.ts
+            fi
+            pnpm --filter @physforge/web build > "$t/build-$phase.log" 2>&1
+            (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$t/$phase.SHA256SUMS"
+            (mv apps/web/dist "artifacts/dist-$phase")
+            node --input-type=module - "$product" "$phase" <<'JS'
+            import assert from 'node:assert/strict';
+            import fs from 'node:fs';
+            import {gzipSync} from 'node:zlib';
+            import {createHash} from 'node:crypto';
+            const [product,phase]=process.argv.slice(2),d='artifacts/dist-'+phase+'/';
+            const entry=fs.readFileSync(d+'index.html','utf8').match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1],base='/PhysForge/';
+            assert.ok(entry?.startsWith(base+'assets/index-'),entry);
+            const gzip=gzipSync(fs.readFileSync(d+entry.slice(base.length))).length;
+            const dir='artifacts/p03-crop-build/';
+            const manifest=fs.readFileSync(dir+phase+'.SHA256SUMS');
+            const count=manifest.toString().trim().split('\n').length;
+            fs.writeFileSync(dir+phase+'.json',JSON.stringify({product,source:process.env.GITHUB_SHA,phase,entry,gzip,count,
+              manifestSha256:createHash('sha256').update(manifest).digest('hex')},null,2)+'\n');
+            assert.equal(count,648);
+            assert.ok(gzip<350000,gzip+' exceeds strict main JS gzip limit');
+          JS
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-e10-bounds-build-proof
+          path: |
+            artifacts/p03-crop-build
+            artifacts/premerge
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a01-e10-bounds-baseline
+          path: artifacts/dist-baseline/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a01-e10-bounds-candidate
+          path: artifacts/dist-candidate/
+          if-no-files-found: error
+          retention-days: 14
+  paired:
+    needs: build
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1280,1920]
+    env:
+      PF_SIZE: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 18
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify reference fonts and native browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-e10-bounds-baseline
+          path: artifacts/dist-baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-e10-bounds-candidate
+          path: artifacts/dist-candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-e10-bounds-build-proof
+          path: artifacts/proof
+      - name: Check exact manifests and prove nine retained states, including trail-capacity turnover against true full redraw
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in baseline candidate;do
+            (cd "artifacts/dist-$p"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "artifacts/premerge/$p.SHA256SUMS"
+            cmp "artifacts/premerge/$p.SHA256SUMS" "$(find artifacts/proof -name "$p.SHA256SUMS" -print -quit)"
+          done
+          export PF_CANDIDATE="$PF_UI_PRODUCT"
+          pick_arm(){
+            export PF_MM_PHASE="$1"
+            meta="$(find artifacts/proof -name "$PF_MM_PHASE.json" -print -quit)"
+            export PF_SHELL_EXPECTED_ENTRY="$(node -p 'JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).entry' "$meta")"
+            export PF_UI_PRODUCT="$PF_CANDIDATE"
+            if [ "$PF_MM_PHASE" = baseline ];then PF_UI_PRODUCT="$PF_REFERENCE";fi
+            test "$PF_UI_PRODUCT" = "$(node -p 'JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).product' "$meta")"
+            test ! -e apps/web/dist; ln -s "$PWD/artifacts/dist-$PF_MM_PHASE" apps/web/dist
+          }
+          for arm in baseline candidate;do
+            pick_arm "$arm"
+            timeout 200 node docs/final-parallel/astra-final-seal-20261210/a01/ab_parity.mjs
+            unlink apps/web/dist
+          done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const proof=(p)=>JSON.parse(fs.readFileSync('artifacts/p03-e10-crop-pixel-parity-'+p+'-'+process.env.PF_SIZE+'/report.json'));
+          const baseline=proof('baseline'),candidate=proof('candidate'),rows=[];
+          assert.ok(baseline.status==='MEASURED'&&candidate.status==='MEASURED');
+          const a=baseline.runs[0].shots,b=candidate.runs[0].shots;
+          assert.equal(a.length,9);assert.equal(b.length,9);
+          for(const [i,x] of a.entries()){
+            const y=b[i];
+            assert.equal(x.n,y.n);
+            assert.deepEqual([x.state,x.bounds,x.occlusion,x.lineCount,x.conductorCount,x.meridianCount,x.contextCount],
+              [y.state,y.bounds,y.occlusion,y.lineCount,y.conductorCount,y.meridianCount,y.contextCount]);
+            rows.push({n:x.n,t:x.state.t,baseline:x.color.sha256,candidate:y.color.sha256,byteMatch:x.color.sha256===y.color.sha256});
+          }
+          fs.writeFileSync('artifacts/premerge/parity.json',JSON.stringify({baseline:baseline.product,candidate:candidate.product,rows},null,2)+'\n');
+          assert.ok(rows.every(x=>x.byteMatch),'nonidentical pixels '+JSON.stringify(rows.filter(x=>!x.byteMatch)));
+          JS
+      - name: Measure true state and draw cadence in matched ABBA or BAAB time windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PF_CANDIDATE="$PF_UI_PRODUCT"
+          order='baseline:1 candidate:1 candidate:2 baseline:2'
+          if [ "$PF_SIZE" = 1920 ];then order='candidate:1 baseline:1 baseline:2 candidate:2';fi
+          for arm in $order;do
+            export PF_MM_PHASE="${arm%:*}" PF_MM_ARM="${arm#*:}"
+            meta="$(find artifacts/proof -name "$PF_MM_PHASE.json" -print -quit)"
+            export PF_SHELL_EXPECTED_ENTRY="$(node -p 'JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).entry' "$meta")"
+            export PF_UI_PRODUCT="$PF_CANDIDATE"
+            if [ "$PF_MM_PHASE" = baseline ];then PF_UI_PRODUCT="$PF_REFERENCE";fi
+            test "$PF_UI_PRODUCT" = "$(node -p 'JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).product' "$meta")"
+            test ! -e apps/web/dist; ln -s "$PWD/artifacts/dist-$PF_MM_PHASE" apps/web/dist
+            timeout 200 node docs/final-parallel/astra-final-seal-20261210/a01/ab_cadence.mjs
+            unlink apps/web/dist
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-e10-bounds-paired-${{ matrix.width }}
+          path: |
+            artifacts/premerge
+            artifacts/p03-cadence-*
+            artifacts/p03-e10-crop-pixel-parity-*
+          if-no-files-found: error
+          retention-days: 14
