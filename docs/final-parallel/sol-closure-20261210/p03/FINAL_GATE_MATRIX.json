@@ -1,0 +1,267 @@
+{
+  "schema": "physforge.v4.final.authorized-gate-ledger.v1",
+  "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+  "disposition": "AUTHORIZED_EXECUTABLE_WORK_AND_RELEASE_PREP_COMPLETE__FORMAL_V4_NOT_SEALED",
+  "countIntegrity": {
+    "modelInventory": 43,
+    "formalInventory": 258,
+    "isolatedModelCount": 1,
+    "isolatedPresetCount": 2,
+    "reconciledUserFacingModels": 42,
+    "reconciledUserFacingKeys": 256,
+    "historicalFormal": 176,
+    "newFormalPromotions": 0,
+    "formalGold": 0,
+    "directionEvidenceHistoricalPair": 225,
+    "directHistoricalWholeCandidates": 32,
+    "userHardwareAssessed": false
+  },
+  "gates": [
+    {
+      "gate": "A",
+      "authority": "全预设原始责任及适用 Web/HTML 入口",
+      "status": "SCOPED_EVIDENCE_WITH_EXPLICIT_HOLDS",
+      "result": "42 模型/256 稳定键无交叉无遗漏；P01 150、P02 106；分列当前入口、局部复验、历史与受限。代表单页离线初绘/重载 42/42；不是 256 全交互签收。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json",
+        "https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48538994766"
+      ],
+      "boundary": "P01 15、P02 16 保持既有范围；预设特殊只准初态/静态的明确记录；S03 两键仅计数。"
+    },
+    {
+      "gate": "B",
+      "authority": "四尺度及课堂视口/投影样式",
+      "status": "SCOPED_LAYOUT_PASS_WITH_BOUNDARY",
+      "result": "原 43×8 标准尺寸筛 296/344 实测保留，256 允许表面与 40 许可的静置；六模型受影响 41 键两尺寸双主题/表面 328 张；冻结 E04 24 张、E10 4K 实图另跑。",
+      "source": "8cd70e1d4efbdf82c617c7db8171bbf5104166e1 / ead903d66afa0b943949b015ad1926ae67e99ed8 / 8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48536180464",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48537591035",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16402944343",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16402512696"
+      ],
+      "boundary": "40 个受限演示表面和 8 个 S03 尺寸格未运行；4K CSS 并非实体 GPU/显示器。"
+    },
+    {
+      "gate": "C",
+      "authority": "物理事件与实时读数一致",
+      "status": "SCOPED_REVIEW_PASS",
+      "result": "既有引擎/预设物理不变；独立 T02、N03 合成半衰期、C01 动/静摩擦与旋向、E01 物理残差、E02 电荷、电流/场，E09 精确自然频率和 W02 传播原件。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json",
+        "https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48536819305",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48534898408",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48537654289"
+      ],
+      "boundary": "每项仅对应实际验收场景；不开放限制状态、不用时间推测全部物理。"
+    },
+    {
+      "gate": "D",
+      "authority": "连续动画/混合相机/图表及复位",
+      "status": "SCOPED_NATIVE_ANIMATION_PASS",
+      "result": "W02 双端 581/195 个真实不同画布状态、5 个公共内部步数组相同；C01 759 个实际绘制时点；E04/E10 两路径两个方向均有真正中间 WebGL 帧、PNG 原件及最终复位。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48537654289/artifacts/16403210800",
+        "https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16403268315",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16402282845"
+      ],
+      "boundary": "非 60 Hz 结论，受限运动没有覆盖。"
+    },
+    {
+      "gate": "E",
+      "authority": "主体比例、组合布局、图例与四金图",
+      "status": "VISUAL_ORIGINALS_RETAINED__FORMAL_GOLD_HOLD",
+      "result": "1060+328 实际图片经原件哈希核验/去重后 1224 证据格、153 可读联系页、另确切 24 E04、4 个旗舰实图人工对照检查。四旗舰 0/4 逐像素正式。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48538736087/artifacts/16403247184",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401802985",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16402944343"
+      ],
+      "boundary": "非 1224 全部人眼严格签字；每格机器校验与原图可审计，像素取舍留有权限者确认。"
+    },
+    {
+      "gate": "F",
+      "authority": "真实双端本地交互和公共功能",
+      "status": "AUTHORIZED_NATIVE_FLOW_PASS",
+      "result": "双端 E01 半径触控和 E02 手动 εr/U₀、T02/N02 真实窄屏改参；两发布根 PWA 各 9/9、教师双窗各 8/8、PNG/WebM/SVG/TikZ/白板 PNG 实产，Vault 文件读竞争复验。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48536819305/artifacts/16401975612",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48534102029/artifacts/16401165497",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48536830550/artifacts/16401204342",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16403174044",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16401244878",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457"
+      ],
+      "boundary": "触控为可信 Chrome 仿真，不签实物；浏览器核心用实际源码而非模拟组件。"
+    },
+    {
+      "gate": "G",
+      "authority": "独立物理原则、禁止降门禁",
+      "status": "SCOPED_VERIFIED_NO_ENGINE_OR_PRESET_CHANGE",
+      "result": "保留每个物理引擎、正式库存、额外条件、真实事件；修正初始控件网格、物理位置触控和可视性。选取断言覆盖率明确；负样本原件保留，未降低阈值。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119545/artifacts/16403257740",
+        "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json",
+        "https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md"
+      ],
+      "boundary": "独立运行与正式批准分开，不扩大任何范围。"
+    },
+    {
+      "gate": "T02-R",
+      "authority": "R19 及真实工作台多视口",
+      "status": "VALIDATED_SCOPE",
+      "result": "历史用户认可栏宽保持，经过 1224 格和新增 E04、E10 多视口复验；实际组件在原样比例基础上适配。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48538736087",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457"
+      ],
+      "boundary": "纸面图的规则信息、模型框和产品主体不能伪造对齐；实体显示未测。"
+    },
+    {
+      "gate": "T03",
+      "authority": "公共 UI、镜头、动力阶段和 P0",
+      "status": "AUTHORIZED_PATCHES_CLOSED",
+      "result": "确认修复原生 Space、E01/E02、E04/E10 冷态三维连续性；M10/N03 窄屏局部说明清障及 S04 保留受限静态证据。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48531497762",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48536819305",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48534102029",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457"
+      ],
+      "boundary": "复杂受限轨迹不是本授权内可执行项。"
+    },
+    {
+      "gate": "T04–T07",
+      "authority": "模型族、原台账每个剩余项目",
+      "status": "OWNER_HANDOFF_BINDINGS_CLOSED",
+      "result": "P01/P02 所有已确认可执行的模型内修复纳入；23+9 精确属主文件，冻结 ledger 历史和各自约束。旧 Codex 既有成果承继，未重复派工。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json",
+        "https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md",
+        "https://github.com/riyuewuxing/PhysForge/blob/cloud/v4-sol-closure-p03-20261210/docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv"
+      ],
+      "boundary": "外部仍在执行状态 UNKNOWN，无证据不得声称运行；实际旧两分支 HEAD 未新增。"
+    },
+    {
+      "gate": "T08",
+      "authority": "固定 SHA 及发布准备",
+      "status": "CANDIDATE_READY__FORMAL_RELEASE_HOLD",
+      "result": "云端候选备齐，公开产物、真实回执与可恢复 SHA；从此分支验收，不合主线、不部署、不打标签、不正式发布。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119545"
+      ],
+      "boundary": "正式签收、设备、密钥、canonical/隔离与发布授权未清；main PR 会触发未隔离自动流程，未开。"
+    },
+    {
+      "gate": "L3.unit",
+      "authority": "类型、单测、发现性",
+      "status": "AUTHORIZED_PASS__CANONICAL_HOLD",
+      "result": "206/206 文件，1209/1209 实际断言；允许静态检查通过；全仓原 canonical 三条 S02 混合夹具 TS2322 红（退出 1）。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119545/artifacts/16403257740"
+      ],
+      "boundary": "混合用例不修改/执行；允许范围内 Hall/Flow 单独实际验证。"
+    },
+    {
+      "gate": "L3.pack",
+      "authority": "verify:packs / scenes / vault",
+      "status": "AUTHORIZED_CONTENT_PASS",
+      "result": "场景 7/10；教研包 5/6、16 问；隔离 42 模型与 7 个真 ZIP；原 43 验证按设计拒绝出界输入，不转绿色。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119545/artifacts/16401638041"
+      ],
+      "boundary": "获准内容之外没有执行；无授权继续访问限制项。"
+    },
+    {
+      "gate": "L3.web",
+      "authority": "实际双部署基址构建及包体",
+      "status": "PASS_SCOPED_BUILD",
+      "result": "根和 Pages 各 648 文件实际全清单 SHA；主入口 gzip 349550 / 349563 B <350000；7 个共享包构建；B4 两件 2499920 / 2499921 B <2500000。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401518201",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401862794",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401298527"
+      ],
+      "boundary": "不是上线；只提供完全绑定构建产物。"
+    },
+    {
+      "gate": "L3.file",
+      "authority": "真断网 HTML 冷开与重载",
+      "status": "PASS_SCOPED_42_REPRESENTATIVES",
+      "result": "42/42 许可代表文件，84 张初绘/重载 PNG，零外部请求，严格字节上限。evidence 源最终前一版仅 Web ThreeStage 变了，不入单文件构建；renderChunk 禁泄露 Three.js。",
+      "source": "b167fe4e8304983533effa614da36974b795e4be",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48538994766"
+      ],
+      "boundary": "未将 42 个代表实例冒充全部预设动态签字。"
+    },
+    {
+      "gate": "L3.platform",
+      "authority": "精确最终 PWA/Vault/双窗/BYOK 隔离",
+      "status": "PUBLIC_LOCAL_AND_MOCK_PASS",
+      "result": "固定候选两路径 PWA（各9）和教师副屏（各8）真验证，Vault 保存/导入导出/恢复、两标签读取竞争；BYOK 只允许虚构截断/401 与离线错误。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16401244878",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16403174044",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48530655739",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48536180464/artifacts/16400799444"
+      ],
+      "boundary": "真实在线 BYOK/CORS、凭证未授权且未测，不请在消息发送密钥。"
+    },
+    {
+      "gate": "L3.gold",
+      "authority": "四旗舰逐像素审批",
+      "status": "APPROVAL_HOLD_0_OF_4",
+      "result": "对照完整保留科学差异；B3 原画线夹角和标签冲突，真实 34.82°/59.53° 不为复刻假改。四组同视口实查 4/4，正式 0/4。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401802985"
+      ],
+      "boundary": "需要具备权限者确认可接受几何与场景差别。"
+    },
+    {
+      "gate": "L3.performance",
+      "authority": "软件与实际显示性能",
+      "status": "SWIFTSHADER_BELOW_60__REAL_DEVICE_NOT_RUN",
+      "result": "无损静态裁剪试验 12/12 PNG 字节相同，但 720/1080 p95 无改善，没并入。保留原有有效精确损伤区机制，实测软件不达60。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48534464087",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16402512696"
+      ],
+      "boundary": "在实际支持的 GPU 上确认真出帧和 p95、物理时钟；不由 RAF 或软件模拟替代。"
+    },
+    {
+      "gate": "L3.hardware_release",
+      "authority": "真实 iPad/GPU/投影/在线 BYOK 与发布",
+      "status": "NOT_RUN_OR_NOT_AUTHORIZED",
+      "result": "无实体、真实密钥、生产发布测试；43/258 旧台账保留，S03 准入未变；其他历史正式 176/258。",
+      "source": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "evidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753"
+      ],
+      "boundary": "用户拥有授权决策；物理测试和部署均未执行。"
+    }
+  ]
+}

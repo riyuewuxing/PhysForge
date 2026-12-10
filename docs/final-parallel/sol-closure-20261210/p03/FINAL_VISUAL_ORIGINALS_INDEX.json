@@ -1,0 +1,1023 @@
+{
+  "broadRun": 48536180464,
+  "broadSource": "8cd70e1d4efbdf82c617c7db8171bbf5104166e1",
+  "images": 1060,
+  "deltaRun": 48537591035,
+  "deltaSource": "ead903d66afa0b943949b015ad1926ae67e99ed8",
+  "deltaImages": 328,
+  "coexistUnique": 1224,
+  "contacts": {
+    "run": 48538736087,
+    "id": 16403247184,
+    "zipSHA": "sha256:306d3a8e7bac35e71e018f576e0ac0fa1f21d1579bd000dc308aa6229b9b5386",
+    "catalogSHA": "42abab8ed92c4072eea9b7fd989b013e2512599b74e4aa85deaf4a0d9d36fd42",
+    "sheets": 153,
+    "superseded": 164
+  },
+  "broadOriginals": [
+    {
+      "count": 32,
+      "dims": {
+        "(2560, 1440)": 32
+      },
+      "id": 16403090035,
+      "name": "p03-closure-l3-pages-size-2-1",
+      "reportSHA": "ec9d30b18f5f5273853b0c2610ea819ae26bfef91747395b1920fc92941cf7cc",
+      "sha256": "e33ef4a5393322a38fc5c6e3b234e9378adc520391d1ef0a315f9dfeb64c8cd5"
+    },
+    {
+      "count": 32,
+      "dims": {
+        "(2560, 1440)": 32
+      },
+      "id": 16402990097,
+      "name": "p03-closure-l3-pages-size-2-0",
+      "reportSHA": "268e63ccf4eeed10eafa9ddc32ad0e253e98b0af369c7be9158b36c6c650f9e3",
+      "sha256": "fc4f904269fd263e1e2de3eb181347108637d8eba20e7bc7b0027ebc393c54f5"
+    },
+    {
+      "count": 32,
+      "dims": {
+        "(1920, 1080)": 32
+      },
+      "id": 16402975010,
+      "name": "p03-closure-l3-pages-size-1-1",
+      "reportSHA": "09ff4d419ed10d0b1ed23fed0b07bccb15dbba218889f7fb0be678416741a8e2",
+      "sha256": "4dd97f5c2cf77940a1afa34074ceeeca719da2e65d7f43dfd0e06edbdea1f6aa"
+    },
+    {
+      "count": 32,
+      "dims": {
+        "(1280, 720)": 32
+      },
+      "id": 16402895128,
+      "name": "p03-closure-l3-pages-size-0-0",
+      "reportSHA": "8b5c2ec12a127dc02ce882c14744437a5d2338ae8accff19ef0540d4016947fe",
+      "sha256": "6e36ec8efbbdcd3a8c65192112a222affeb3a8a287b508ce562091a082528c96"
+    },
+    {
+      "count": 92,
+      "dims": {
+        "(1024, 571)": 92
+      },
+      "id": 16402855086,
+      "name": "p03-closure-l3-pages-matrix-7",
+      "reportSHA": "a72b7c593b9d46c3b094f9a3407ffdb833b3e54d37c3ce10b9d341c4488027de",
+      "sha256": "9d88409c78e7b64b4eb9c9973017a7e4145fd5c10130090e4aa7475fb28408c1"
+    },
+    {
+      "count": 96,
+      "dims": {
+        "(1024, 571)": 96
+      },
+      "id": 16402815043,
+      "name": "p03-closure-l3-pages-matrix-3",
+      "reportSHA": "8e34595c1a4dc1cb978d42c0b6c763511b4d3b0d13d9c8f4c91f68658964c274",
+      "sha256": "6c72c93afb77a2c4284368122cd439c5b040ab63c47465e1c91286d996296ed2"
+    },
+    {
+      "count": 10,
+      "dims": {
+        "(3840, 2160)": 10
+      },
+      "id": 16402760553,
+      "name": "p03-closure-l3-pages-passive-3",
+      "reportSHA": "8c4ab6ac5365fbee70bd4e3151f9261248d13707f920d02a65991ca3bb2949c2",
+      "sha256": "af3db71379ff7c0d1f887dbf0cdaea2de0c2e274d3d0ffe8ef796d1530bf1bfe"
+    },
+    {
+      "count": 96,
+      "dims": {
+        "(1024, 571)": 96
+      },
+      "id": 16402400018,
+      "name": "p03-closure-l3-pages-matrix-5",
+      "reportSHA": "5ba40712c3f03c49dfb86283ae9c57dbb8073166f22a8ef879e24c723c24dc21",
+      "sha256": "f3781c51583014bbcfe26fba29bc798a211cd4ca48d7fc83f71e4a85fed1582a"
+    },
+    {
+      "count": 96,
+      "dims": {
+        "(1024, 571)": 96
+      },
+      "id": 16402050257,
+      "name": "p03-closure-l3-pages-matrix-0",
+      "reportSHA": "11a7c06199f1a348c96fb9b04b4e3dcd02cbc73acdf074e94da9d5642dc0106e",
+      "sha256": "55f5a88cbc5b297e36dfd8ffbef7dd91dc0b11e0e167f66fcf25ca41a1b18751"
+    },
+    {
+      "count": 10,
+      "dims": {
+        "(1280, 720)": 10
+      },
+      "id": 16401985417,
+      "name": "p03-closure-l3-pages-passive-0",
+      "reportSHA": "f9d4c105fef21c79fb9a870aa4902a1577cd4fb3029c7fac960e8f5af4a793bd",
+      "sha256": "6a2a387c3122591ec89785437a861508b293764ca5f79ccb0bb5fd580ec7088a"
+    },
+    {
+      "count": 10,
+      "dims": {
+        "(2560, 1440)": 10
+      },
+      "id": 16401835702,
+      "name": "p03-closure-l3-pages-passive-2",
+      "reportSHA": "51b0ad9e5178768fb5802dd75f84509c46195636e635d0cf2374b32b53d8db26",
+      "sha256": "d61290da1c4398fdd76c80204d76e15c0f5cc469b7c82d66522ae57849fe199b"
+    },
+    {
+      "count": 96,
+      "dims": {
+        "(1024, 571)": 96
+      },
+      "id": 16401785737,
+      "name": "p03-closure-l3-pages-matrix-6",
+      "reportSHA": "26722c75b19c30afc8b5ff423ad26b24d77b2c116774f9143625e7b58d107347",
+      "sha256": "a398a795a2d0a7f19a2e4d061688ea5902af23b9a1feb52135d633471e474543"
+    },
+    {
+      "count": 32,
+      "dims": {
+        "(1280, 720)": 32
+      },
+      "id": 16401785709,
+      "name": "p03-closure-l3-pages-size-0-1",
+      "reportSHA": "a6861c4141f86339a6d50729c3423e53582b1efef1a72bdee66ac726d0585a46",
+      "sha256": "49a62d3430cfed327da31987dfabb755e856945055c5acb4e9c7c9579b1bdb6e"
+    },
+    {
+      "count": 10,
+      "dims": {
+        "(1920, 1080)": 10
+      },
+      "id": 16401740905,
+      "name": "p03-closure-l3-pages-passive-1",
+      "reportSHA": "3858d54cce260e6cdb9f1ae1fa7601e1fa204504bee24e28662e552fa6399fa4",
+      "sha256": "f9e64f317f7fa2b98ea014f0d7cc1fa3e5c07c725b47b6634cb48a64b4f41547"
+    },
+    {
+      "count": 96,
+      "dims": {
+        "(1024, 571)": 96
+      },
+      "id": 16401725686,
+      "name": "p03-closure-l3-pages-matrix-1",
+      "reportSHA": "7af49cccc7cb1ca5e2a527854af617fa6c79f0d70d5f0d87191e746bf8af35c6",
+      "sha256": "38017b6311b8bb19c83571b594bf519049c3f2a1e00def0df93e4f2601c7c573"
+    },
+    {
+      "count": 32,
+      "dims": {
+        "(1920, 1080)": 32
+      },
+      "id": 16401506170,
+      "name": "p03-closure-l3-pages-size-1-0",
+      "reportSHA": "99da1c53c7c542f0cc33a34b5c938777719da6db62600e63645a63c8a47a2a4b",
+      "sha256": "a6a576b248efe2418182da9d711551560c04b6ba9e318bbda477d94aaeb8b954"
+    },
+    {
+      "count": 32,
+      "dims": {
+        "(3840, 2160)": 32
+      },
+      "id": 16401416379,
+      "name": "p03-closure-l3-pages-size-3-1",
+      "reportSHA": "11e6d996ee9bee7fea90817fda015df1cb2bb4be196320cb0b068c8ba5adafe7",
+      "sha256": "2b341c910614d3ab8326619705dc74efd19b2adff0a3a78eeeef49b7ae986382"
+    },
+    {
+      "count": 32,
+      "dims": {
+        "(3840, 2160)": 32
+      },
+      "id": 16401184767,
+      "name": "p03-closure-l3-pages-size-3-0",
+      "reportSHA": "7660a9374613866fed16416402934d3defb1e7f45e15bd730b5730ba4c6d71ba",
+      "sha256": "51697db3aa8df239a4afa28ec29090a15bbb246d73e106c2c586982d976e79d9"
+    },
+    {
+      "count": 96,
+      "dims": {
+        "(1024, 571)": 96
+      },
+      "id": 16401004558,
+      "name": "p03-closure-l3-pages-matrix-2",
+      "reportSHA": "483a112b7d43511337c923f509abbb382fea89d1174ec8b785389386f78c3d4b",
+      "sha256": "a69cb567d71b5df71426d2a89ea16cc22735718a958950afa5a3e6496c62bbf0"
+    },
+    {
+      "count": 96,
+      "dims": {
+        "(1024, 571)": 96
+      },
+      "id": 16400859847,
+      "name": "p03-closure-l3-pages-matrix-4",
+      "reportSHA": "4650bed758977c77e33cc947e72580fbc116d71feb1309d936d2a81bd96df75a",
+      "sha256": "91ad2d2f36aa5a2c0d52216f0117c70e85d816538141f15f189f54f5486f5b84"
+    }
+  ],
+  "exactFinalE04": [
+    16402944343,
+    "p03-closure-latest-pages-e04-layout",
+    "sha256:f0f5741ae633f587b2c9814b1b44d4311f094ca40dd272642296d2c051ef244f",
+    [
+      {
+        "dir": "p03-e04-final-layout",
+        "hash": "4a691fc1c4e2728561d8eeec7c757eb093604758954e8567d9e0113df75b53e7",
+        "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+        "base": null,
+        "status": "PASS_SCREEN",
+        "checks": 0,
+        "pngCount": 24
+      }
+    ]
+  ],
+  "exactFinalE10": {
+    "id": 16402512696,
+    "name": "p03-closure-hybrid-pages-cold-e10",
+    "report": {
+      "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+      "reportSHA": "4adaa5402b46380a5d4511e146a8943dced7cd63cd110f62496cfc6951e2f296",
+      "stateCount": 5,
+      "status": "PASS_SCOPED_CAMERA_AND_RESIZE"
+    },
+    "zipSha": "75dfa39d9002b6db87b3319285098d8a172ec49ff50d53a728e67d491074db12"
+  },
+  "exactFinalGold": {
+    "gold": {
+      "reportSHA": "b82c3b6dd6d7b3ae82c9e81796b9573faa1cc9873fac168ba85dacd309bc8707",
+      "rows": [
+        {
+          "errors": [],
+          "external": [],
+          "files": [
+            {
+              "geometry": {
+                "boxes": {
+                  "floating-scope-dock": [
+                    279,
+                    426.09375,
+                    369,
+                    131.921875
+                  ],
+                  "formula-card": [
+                    815.015625,
+                    301.015625,
+                    186,
+                    110.953125
+                  ],
+                  "left-catalog-rail": [
+                    0,
+                    0,
+                    52,
+                    571
+                  ],
+                  "right-control-panel": [
+                    808.015625,
+                    70.96875,
+                    200,
+                    478.140625
+                  ],
+                  "simulation-canvas": [
+                    53,
+                    62.984375,
+                    972,
+                    509
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    1024,
+                    61.984375
+                  ]
+                },
+                "clock": "电磁感应·单杆切割t = 0.00 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "studio",
+                "model": "em-induction-double-rod"
+              },
+              "name": "01_workbench_em-workbench-initial.png",
+              "sha256": "3871f89602e0bde8cb782f1b109fbe571287ad5b7122729ec5e22748f5b72807",
+              "tag": "workbench-initial"
+            },
+            {
+              "geometry": {
+                "boxes": {
+                  "floating-scope-dock": [
+                    279,
+                    426.09375,
+                    369,
+                    131.921875
+                  ],
+                  "formula-card": [
+                    815.015625,
+                    301.015625,
+                    186,
+                    110.953125
+                  ],
+                  "left-catalog-rail": [
+                    0,
+                    0,
+                    52,
+                    571
+                  ],
+                  "right-control-panel": [
+                    808.015625,
+                    70.96875,
+                    200,
+                    478.140625
+                  ],
+                  "simulation-canvas": [
+                    53,
+                    62.984375,
+                    972,
+                    509
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    1024,
+                    61.984375
+                  ]
+                },
+                "clock": "电磁感应·单杆切割t = 1.55 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "studio",
+                "model": "em-induction-double-rod"
+              },
+              "name": "01_workbench_em-workbench-after-play.png",
+              "sha256": "12fbe7144d9e1183d20e5d9d0b8571dddef0a9d59258adaf784455bbd60bf47f",
+              "tag": "workbench-after-play"
+            }
+          ],
+          "gold": "01_workbench_em.png",
+          "mode": "workbench",
+          "model": "em-induction-double-rod",
+          "preset": "single-rod-battery-drive",
+          "referenceSha256": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+          "status": "CAPTURED_NOT_SIGNED"
+        },
+        {
+          "errors": [],
+          "external": [],
+          "files": [
+            {
+              "geometry": {
+                "boxes": {
+                  "formula-card": [
+                    815.015625,
+                    301.015625,
+                    186,
+                    187.921875
+                  ],
+                  "left-catalog-rail": [
+                    0,
+                    0,
+                    52,
+                    571
+                  ],
+                  "right-control-panel": [
+                    808.015625,
+                    70.96875,
+                    200,
+                    487.015625
+                  ],
+                  "simulation-canvas": [
+                    53,
+                    62.984375,
+                    972,
+                    509
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    1024,
+                    61.984375
+                  ]
+                },
+                "clock": "几何光学·全反射与折射t = 0.00 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "studio",
+                "model": "builder-optics-ray"
+              },
+              "name": "02_optics_clean-workbench-initial.png",
+              "sha256": "1522164c400cfc933f537ec2d17b0757ba548e608f864051f6d6f6f40d12ef34",
+              "tag": "workbench-initial"
+            },
+            {
+              "geometry": {
+                "boxes": {
+                  "formula-card": [
+                    815.015625,
+                    301.015625,
+                    186,
+                    149.9375
+                  ],
+                  "left-catalog-rail": [
+                    0,
+                    0,
+                    52,
+                    571
+                  ],
+                  "right-control-panel": [
+                    808.015625,
+                    70.96875,
+                    200,
+                    487.015625
+                  ],
+                  "simulation-canvas": [
+                    53,
+                    62.984375,
+                    972,
+                    509
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    1024,
+                    61.984375
+                  ]
+                },
+                "clock": "几何光学·全反射与折射t = 1.53 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "studio",
+                "model": "builder-optics-ray"
+              },
+              "name": "02_optics_clean-workbench-after-play.png",
+              "sha256": "346f1ca9ea595f6445a647b74b79ee3a3af3016af5f90172e617f92f00796685",
+              "tag": "workbench-after-play"
+            }
+          ],
+          "gold": "02_optics_clean.png",
+          "mode": "workbench",
+          "model": "builder-optics-ray",
+          "preset": "tir-water-air",
+          "referenceSha256": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+          "status": "CAPTURED_NOT_SIGNED"
+        },
+        {
+          "errors": [],
+          "external": [],
+          "files": [
+            {
+              "geometry": {
+                "boxes": {
+                  "formula-card": [
+                    815.015625,
+                    301.015625,
+                    186,
+                    188.921875
+                  ],
+                  "left-catalog-rail": [
+                    0,
+                    0,
+                    52,
+                    571
+                  ],
+                  "right-control-panel": [
+                    808.015625,
+                    70.96875,
+                    200,
+                    487.015625
+                  ],
+                  "simulation-canvas": [
+                    53,
+                    62.984375,
+                    972,
+                    509
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    1024,
+                    61.984375
+                  ]
+                },
+                "clock": "自由拓扑电路·非线性 MNAt = 0.00 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "studio",
+                "model": "builder-circuit-mna"
+              },
+              "name": "03_circuit_mna-workbench-initial.png",
+              "sha256": "da0bb4f01d8e554a07a768da5015f530648dbd110478b553d97f94d7c64c4937",
+              "tag": "workbench-initial"
+            },
+            {
+              "geometry": {
+                "boxes": {
+                  "formula-card": [
+                    815.015625,
+                    301.015625,
+                    186,
+                    188.921875
+                  ],
+                  "left-catalog-rail": [
+                    0,
+                    0,
+                    52,
+                    571
+                  ],
+                  "right-control-panel": [
+                    808.015625,
+                    70.96875,
+                    200,
+                    487.015625
+                  ],
+                  "simulation-canvas": [
+                    53,
+                    62.984375,
+                    972,
+                    509
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    1024,
+                    61.984375
+                  ]
+                },
+                "clock": "自由拓扑电路·非线性 MNAt = 1.53 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "studio",
+                "model": "builder-circuit-mna"
+              },
+              "name": "03_circuit_mna-workbench-after-play.png",
+              "sha256": "c2b4ac5b0ec3cedda0d6b621bc1dc47c48d87910932e697aefcf89b3de16410b",
+              "tag": "workbench-after-play"
+            }
+          ],
+          "gold": "03_circuit_mna.png",
+          "mode": "workbench",
+          "model": "builder-circuit-mna",
+          "preset": "divider-lamp-measurement",
+          "referenceSha256": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+          "status": "CAPTURED_NOT_SIGNED"
+        },
+        {
+          "details": {
+            "inside": true,
+            "parseErrors": 0,
+            "tex": [
+              "\\begin{aligned}|B|&=7.071\\,\\mu\\text{T}\\\\v&=1.204\\text{ m/s}\\\\K/m&=0.725\\text{ J/kg}\\\\\\mathbf v\\cdot\\mathbf a&=-0.000000\\text{ W/kg}\\end{aligned}"
+            ]
+          },
+          "errors": [],
+          "external": [],
+          "files": [
+            {
+              "geometry": {
+                "boxes": {
+                  "floating-scope-dock": [
+                    279,
+                    426.09375,
+                    369,
+                    131.921875
+                  ],
+                  "formula-card": [
+                    815.015625,
+                    356.546875,
+                    186,
+                    231.625
+                  ],
+                  "left-catalog-rail": [
+                    0,
+                    0,
+                    52,
+                    571
+                  ],
+                  "right-control-panel": [
+                    808.015625,
+                    70.96875,
+                    200,
+                    487.015625
+                  ],
+                  "three-stage-container": [
+                    53,
+                    62.984375,
+                    970,
+                    507.015625
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    1024,
+                    61.984375
+                  ]
+                },
+                "clock": "3D空间电磁场·螺旋轨迹t = 0.00 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "studio",
+                "model": "em-3d-magnetic-fields"
+              },
+              "name": "04_fullscreen_3d-workbench-initial.png",
+              "sha256": "ad74a0236f3f65f9c6b0d76575f690757800ff74262628f5e4bbafb8940dc9b6",
+              "tag": "workbench-initial"
+            },
+            {
+              "geometry": {
+                "boxes": {
+                  "floating-scope-dock": [
+                    279,
+                    426.09375,
+                    369,
+                    131.921875
+                  ],
+                  "formula-card": [
+                    815.015625,
+                    356.546875,
+                    186,
+                    231.625
+                  ],
+                  "left-catalog-rail": [
+                    0,
+                    0,
+                    52,
+                    571
+                  ],
+                  "right-control-panel": [
+                    808.015625,
+                    70.96875,
+                    200,
+                    487.015625
+                  ],
+                  "three-stage-container": [
+                    53,
+                    62.984375,
+                    970,
+                    507.015625
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    1024,
+                    61.984375
+                  ]
+                },
+                "clock": "3D空间电磁场·螺旋轨迹t = 1.56 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "studio",
+                "model": "em-3d-magnetic-fields"
+              },
+              "name": "04_fullscreen_3d-workbench-after-play.png",
+              "sha256": "174fdc731f62d34a2701a413c6c7aa661a64a99f467e5c3cd62e9bbe396e3ea6",
+              "tag": "workbench-after-play"
+            },
+            {
+              "geometry": {
+                "boxes": {
+                  "fullscreen-controls": [
+                    384.0078125,
+                    497.03125,
+                    255.984375,
+                    60.984375
+                  ],
+                  "fullscreen-formula": [
+                    835.984375,
+                    15.984375,
+                    172.03125,
+                    195.984375
+                  ],
+                  "fullscreen-title": [
+                    67.984375,
+                    19.984375,
+                    187.46875,
+                    39.5
+                  ],
+                  "three-stage-container": [
+                    0,
+                    0,
+                    1024,
+                    571
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "clock": "3D空间电磁场·螺旋轨迹t = 1.56 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "stage",
+                "model": "em-3d-magnetic-fields"
+              },
+              "name": "04_fullscreen_3d-fullscreen.png",
+              "sha256": "05b2031ff1619e1a0a7dba67b2c92cc9a4c3454cab08d54ed6642b286c6e66f3",
+              "tag": "fullscreen"
+            },
+            {
+              "geometry": {
+                "boxes": {
+                  "fullscreen-controls": [
+                    384.0078125,
+                    497.03125,
+                    255.984375,
+                    60.984375
+                  ],
+                  "fullscreen-formula": [
+                    835.984375,
+                    15.984375,
+                    172.03125,
+                    195.984375
+                  ],
+                  "fullscreen-title": [
+                    67.984375,
+                    19.984375,
+                    187.46875,
+                    39.5
+                  ],
+                  "three-stage-container": [
+                    0,
+                    0,
+                    1024,
+                    571
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "clock": "3D空间电磁场·螺旋轨迹t = 1.56 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "stage",
+                "model": "em-3d-magnetic-fields"
+              },
+              "name": "04_fullscreen_3d-fullscreen-tools.png",
+              "sha256": "c144245b8cca78960081aba9130c88a88bae664b0a839e03a6b277aac55d5c31",
+              "tag": "fullscreen-tools"
+            },
+            {
+              "geometry": {
+                "boxes": {
+                  "fullscreen-controls": [
+                    384.0078125,
+                    497.03125,
+                    255.984375,
+                    60.984375
+                  ],
+                  "fullscreen-formula": [
+                    835.984375,
+                    15.984375,
+                    172.03125,
+                    499.875
+                  ],
+                  "fullscreen-title": [
+                    67.984375,
+                    19.984375,
+                    187.46875,
+                    39.5
+                  ],
+                  "three-stage-container": [
+                    0,
+                    0,
+                    1024,
+                    571
+                  ],
+                  "topbar": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "clock": "3D空间电磁场·螺旋轨迹t = 1.56 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                "mode": "stage",
+                "model": "em-3d-magnetic-fields"
+              },
+              "name": "04_fullscreen_3d-fullscreen-details.png",
+              "sha256": "dd4fb9d99c581a7e6c297ce477ae880857afa65a9c5559119700dcf316a7eede",
+              "tag": "fullscreen-details"
+            }
+          ],
+          "gold": "04_fullscreen_3d.png",
+          "hero": {
+            "bar": {
+              "bottom": 558.015625,
+              "height": 60.984375,
+              "left": 384.0078125,
+              "right": 639.9921875,
+              "top": 497.03125,
+              "width": 255.984375,
+              "x": 384.0078125,
+              "y": 497.03125
+            },
+            "bounds": {
+              "body": {
+                "bottom": 470.81991294510175,
+                "left": 299.7367117434948,
+                "right": 739.1281950293398,
+                "top": 143.6155255919058,
+                "visible": true
+              },
+              "bodySamples": 960,
+              "bounds": {
+                "bottom": 763.3659228680477,
+                "left": -55.01803619189718,
+                "right": 1173.3264118129246,
+                "top": -196.18247533949526,
+                "visible": true
+              },
+              "fitOverlaps": 0,
+              "fitSamples": 960,
+              "mode": "body",
+              "overlaps": 3,
+              "overlays": [
+                {
+                  "bottom": 212,
+                  "left": 836,
+                  "right": 1008,
+                  "top": 16
+                },
+                {
+                  "bottom": 558,
+                  "left": 384,
+                  "right": 640,
+                  "top": 497
+                },
+                {
+                  "bottom": 117.75,
+                  "left": 12,
+                  "right": 820,
+                  "top": 68
+                }
+              ],
+              "safe": {
+                "bottom": 497,
+                "left": 215,
+                "right": 824,
+                "top": 117.75
+              },
+              "samples": 4915,
+              "viewport": {
+                "height": 571,
+                "width": 1024
+              }
+            },
+            "card": {
+              "bottom": 211.96875,
+              "height": 195.984375,
+              "left": 835.984375,
+              "right": 1008.015625,
+              "top": 15.984375,
+              "width": 172.03125,
+              "x": 835.984375,
+              "y": 15.984375
+            },
+            "controls": [
+              {
+                "height": 39.984375,
+                "id": "btn-play-pause",
+                "name": "运行",
+                "visible": true,
+                "width": 39.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-reset",
+                "name": "复位",
+                "visible": true,
+                "width": 39.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-view-3d-fullscreen",
+                "name": "2D 剖面",
+                "visible": true,
+                "width": 56.609375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-stage-fbd",
+                "name": "受力",
+                "visible": false,
+                "width": 125.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-toggle-story",
+                "name": "分镜讲课",
+                "visible": false,
+                "width": 125.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-stage-blackout",
+                "name": "黑屏",
+                "visible": false,
+                "width": 125.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-presenter",
+                "name": "副屏",
+                "visible": false,
+                "width": 125.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-exit-fullscreen-speech",
+                "name": "退出全屏",
+                "visible": true,
+                "width": 39.984375
+              }
+            ],
+            "layout": "overlay",
+            "legend": {
+              "bottom": 117.6875,
+              "height": 49.6875,
+              "left": 12,
+              "right": 819.953125,
+              "top": 68,
+              "width": 807.953125,
+              "x": 12,
+              "y": 68
+            },
+            "stage": {
+              "bottom": 571,
+              "height": 571,
+              "left": 0,
+              "right": 1024,
+              "top": 0,
+              "width": 1024,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "menu": [
+            {
+              "height": 39.984375,
+              "id": "btn-stage-fbd",
+              "name": "受力",
+              "width": 125.984375
+            },
+            {
+              "height": 39.984375,
+              "id": "btn-toggle-story",
+              "name": "分镜讲课",
+              "width": 125.984375
+            },
+            {
+              "height": 39.984375,
+              "id": "btn-stage-blackout",
+              "name": "黑屏",
+              "width": 125.984375
+            },
+            {
+              "height": 39.984375,
+              "id": "btn-presenter",
+              "name": "副屏",
+              "width": 125.984375
+            }
+          ],
+          "mode": "fullscreen",
+          "model": "em-3d-magnetic-fields",
+          "preset": "finite-solenoid-3d",
+          "referenceSha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387",
+          "status": "CAPTURED_NOT_SIGNED"
+        }
+      ],
+      "source": "b04c5dc8448151af0ebe88c7b1f7869a5320330c",
+      "viewport": [
+        1024,
+        571
+      ]
+    },
+    "id": 16401802985,
+    "name": "p03-closure-hybrid-pages-gold",
+    "zipSha": "d9992fd2ef520daa710cdfc6a8fcf6502058b8e8ffe573273c9a7d4ff1392904"
+  },
+  "inspectedExamples": [
+    [
+      "em-induction-double-rod",
+      "sheet-049.jpg",
+      1
+    ],
+    [
+      "em-lc-rlc-oscillation",
+      "sheet-056.jpg",
+      3
+    ],
+    [
+      "astro-orbital-mechanics",
+      "sheet-001.jpg",
+      4
+    ],
+    [
+      "modern-nuclear-recoil-decay",
+      "sheet-118.jpg",
+      4
+    ],
+    [
+      "em-electrostatic-field",
+      "sheet-043.jpg",
+      3
+    ],
+    [
+      "optics-wave-interference",
+      "sheet-120.jpg",
+      1
+    ],
+    [
+      "em-3d-magnetic-fields",
+      "sheet-025.jpg",
+      7
+    ],
+    [
+      "builder-circuit-mna",
+      "sheet-004.jpg",
+      3
+    ]
+  ]
+}

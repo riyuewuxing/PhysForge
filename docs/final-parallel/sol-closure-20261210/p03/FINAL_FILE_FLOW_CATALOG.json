@@ -1,0 +1,1614 @@
+{
+  "sourceEvidenceProduct": "b167fe4e8304983533effa614da36974b795e4be",
+  "finalProduct": "8361aed95767a994fab2b07c71b775249c97bbe8",
+  "run": 48538994766,
+  "dependencyReason": "Only Web ThreeStage cold E04 branching changed. Standalone uses SingleFileApp and rejects Three.js chunks at renderChunk. No standalone/SDK/model runtime blob changes between these products.",
+  "count": 42,
+  "actualColdAndReloadPNGs": 84,
+  "min": 2171959,
+  "max": 2499920,
+  "rows": [
+    {
+      "model": "astro-orbital-mechanics",
+      "output": {
+        "bytes": 2201205,
+        "file": "astro-orbital-mechanics--binary-lagrange-roche.html",
+        "sha256": "5f78e83c08902dd5ab42433eabae615b9aaba096e569779a719ae198486a8ae2"
+      },
+      "paint": [
+        {
+          "colors": 534,
+          "h": 399,
+          "image": "astro-orbital-mechanics--binary-lagrange-roche-cold.png",
+          "paintMarkers": [],
+          "sha256": "ce7f50148603c117439529d00dd0c26580286e4ba3576cf5d7e1a7d48a885b5f",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 534,
+          "h": 399,
+          "image": "astro-orbital-mechanics--binary-lagrange-roche-reload.png",
+          "paintMarkers": [],
+          "sha256": "ce7f50148603c117439529d00dd0c26580286e4ba3576cf5d7e1a7d48a885b5f",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "binary-lagrange-roche",
+      "artifact": 16403172778,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "78e7d0cabc930d406fa37a86f4b42c813addfcc7517777d4d8750924ef4a3398"
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "output": {
+        "bytes": 2189584,
+        "file": "comp-chaos-normal-coriolis--chaos-double-pendulum.html",
+        "sha256": "447ffec2ed0a57c79b5a63442f9ed225a45606d718046bd4e8caa49fff6d9e28"
+      },
+      "paint": [
+        {
+          "colors": 271,
+          "h": 399,
+          "image": "comp-chaos-normal-coriolis--chaos-double-pendulum-cold.png",
+          "paintMarkers": [
+            "advancedMechanicsRendered"
+          ],
+          "sha256": "5258c9ee45aa5bfaa65f77c668204e8da99c68ea6f578ea89d2e4941b1af0fa3",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 271,
+          "h": 399,
+          "image": "comp-chaos-normal-coriolis--chaos-double-pendulum-reload.png",
+          "paintMarkers": [
+            "advancedMechanicsRendered"
+          ],
+          "sha256": "5258c9ee45aa5bfaa65f77c668204e8da99c68ea6f578ea89d2e4941b1af0fa3",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "chaos-double-pendulum",
+      "artifact": 16403172778,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "78e7d0cabc930d406fa37a86f4b42c813addfcc7517777d4d8750924ef4a3398"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "output": {
+        "bytes": 2195533,
+        "file": "em-capacitor-millikan--open-switch-distance-invariant.html",
+        "sha256": "e36b3b027315566f7061b251c7f5c3983833eee0b6ad719d313ae035ca284ee4"
+      },
+      "paint": [
+        {
+          "colors": 894,
+          "h": 399,
+          "image": "em-capacitor-millikan--open-switch-distance-invariant-cold.png",
+          "paintMarkers": [
+            "capacitorRendered"
+          ],
+          "sha256": "87b02590fe37455818c38e7c623634f74043ed7d31c6117bdbfd7aae11e00e66",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 894,
+          "h": 399,
+          "image": "em-capacitor-millikan--open-switch-distance-invariant-reload.png",
+          "paintMarkers": [
+            "capacitorRendered"
+          ],
+          "sha256": "87b02590fe37455818c38e7c623634f74043ed7d31c6117bdbfd7aae11e00e66",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "open-switch-distance-invariant",
+      "artifact": 16403172778,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "78e7d0cabc930d406fa37a86f4b42c813addfcc7517777d4d8750924ef4a3398"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "output": {
+        "bytes": 2192105,
+        "file": "em-wireframe-rotation--dual-opposite-field-2x-emf.html",
+        "sha256": "33392993451b77a0f3495426adc3e196c249193e16141d0122e864c1899b697c"
+      },
+      "paint": [
+        {
+          "colors": 545,
+          "h": 399,
+          "image": "em-wireframe-rotation--dual-opposite-field-2x-emf-cold.png",
+          "paintMarkers": [
+            "wireRendered"
+          ],
+          "sha256": "dee793c3ced2579c3b82a4e3a552b7298286d257c4ec98bbd002a39c8912d373",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 545,
+          "h": 399,
+          "image": "em-wireframe-rotation--dual-opposite-field-2x-emf-reload.png",
+          "paintMarkers": [
+            "wireRendered"
+          ],
+          "sha256": "dee793c3ced2579c3b82a4e3a552b7298286d257c4ec98bbd002a39c8912d373",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "dual-opposite-field-2x-emf",
+      "artifact": 16403172778,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "78e7d0cabc930d406fa37a86f4b42c813addfcc7517777d4d8750924ef4a3398"
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "output": {
+        "bytes": 2190242,
+        "file": "mech-constrained-velocity--boat-dock-winch.html",
+        "sha256": "2a49ff3012962a81eb6ac8f04c3d3abb0bc246e277bf7eb130bb6f6af2be1f43"
+      },
+      "paint": [
+        {
+          "colors": 672,
+          "h": 399,
+          "image": "mech-constrained-velocity--boat-dock-winch-cold.png",
+          "paintMarkers": [
+            "constrainedRendered"
+          ],
+          "sha256": "d204b05a5f253fed716119891605f570539b70586c3bbf4c95d0b6cb10a1d3bc",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 672,
+          "h": 399,
+          "image": "mech-constrained-velocity--boat-dock-winch-reload.png",
+          "paintMarkers": [
+            "constrainedRendered"
+          ],
+          "sha256": "d204b05a5f253fed716119891605f570539b70586c3bbf4c95d0b6cb10a1d3bc",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "boat-dock-winch",
+      "artifact": 16403172778,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "78e7d0cabc930d406fa37a86f4b42c813addfcc7517777d4d8750924ef4a3398"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "output": {
+        "bytes": 2191442,
+        "file": "mech-vertical-circular--smooth-dome-derail.html",
+        "sha256": "1e9ec6810fd20f88d2180ba1fea9185b1ffc80b4ac5afc46b371b422d88d118d"
+      },
+      "paint": [
+        {
+          "colors": 341,
+          "h": 399,
+          "image": "mech-vertical-circular--smooth-dome-derail-cold.png",
+          "paintMarkers": [
+            "verticalRendered"
+          ],
+          "sha256": "02ecbd910b2da2d65196a591dffebb6a3de48907c152e05622b2627849b80001",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 341,
+          "h": 399,
+          "image": "mech-vertical-circular--smooth-dome-derail-reload.png",
+          "paintMarkers": [
+            "verticalRendered"
+          ],
+          "sha256": "02ecbd910b2da2d65196a591dffebb6a3de48907c152e05622b2627849b80001",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "smooth-dome-derail",
+      "artifact": 16403172778,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "78e7d0cabc930d406fa37a86f4b42c813addfcc7517777d4d8750924ef4a3398"
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "output": {
+        "bytes": 2180380,
+        "file": "stse-gravity-assist-rendezvous--rendezvous-prograde-paradox.html",
+        "sha256": "c8e65fee440f86e542c3299364c07b53b94dbacdbec4e6fd0a6cecf99971d4a9"
+      },
+      "paint": [
+        {
+          "colors": 282,
+          "h": 399,
+          "image": "stse-gravity-assist-rendezvous--rendezvous-prograde-paradox-cold.png",
+          "paintMarkers": [
+            "orbitCompareRendered"
+          ],
+          "sha256": "0af305482517a2b2b105620d05ced867b29111eef69b2b229a06cb6e389ce7bf",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 282,
+          "h": 399,
+          "image": "stse-gravity-assist-rendezvous--rendezvous-prograde-paradox-reload.png",
+          "paintMarkers": [
+            "orbitCompareRendered"
+          ],
+          "sha256": "0af305482517a2b2b105620d05ced867b29111eef69b2b229a06cb6e389ce7bf",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "rendezvous-prograde-paradox",
+      "artifact": 16403172778,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "78e7d0cabc930d406fa37a86f4b42c813addfcc7517777d4d8750924ef4a3398"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "output": {
+        "bytes": 2499920,
+        "file": "builder-mechanics-lab--elastic-equal-mass.html",
+        "sha256": "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+      },
+      "paint": [
+        {
+          "colors": 242,
+          "h": 396,
+          "image": "builder-mechanics-lab--elastic-equal-mass-cold.png",
+          "paintMarkers": [
+            "b4Rendered"
+          ],
+          "sha256": "c4e059956197a96e24ecf1f2bf78af2e29ac2425761674de5c1f3e68b6dcd059",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 242,
+          "h": 396,
+          "image": "builder-mechanics-lab--elastic-equal-mass-reload.png",
+          "paintMarkers": [
+            "b4Rendered"
+          ],
+          "sha256": "c4e059956197a96e24ecf1f2bf78af2e29ac2425761674de5c1f3e68b6dcd059",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "elastic-equal-mass",
+      "artifact": 16403067734,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "609c74559e27b561cda4e0b6e0a1c3c7a0cbe83d45631e06a3a5d1806a0ab070"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "output": {
+        "bytes": 2188798,
+        "file": "em-ac-field-oscilloscope--square-wave-four-phases.html",
+        "sha256": "6689582217e850fada9bf27eee6da1ed3306365085fea6d8f875b36b9807c917"
+      },
+      "paint": [
+        {
+          "colors": 318,
+          "h": 399,
+          "image": "em-ac-field-oscilloscope--square-wave-four-phases-cold.png",
+          "paintMarkers": [
+            "acRendered"
+          ],
+          "sha256": "d4ae74ae930fd370b26bb347f25d47b0dda514c5a7d413acb7ae51dd1d9ebe18",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 318,
+          "h": 399,
+          "image": "em-ac-field-oscilloscope--square-wave-four-phases-reload.png",
+          "paintMarkers": [
+            "acRendered"
+          ],
+          "sha256": "d4ae74ae930fd370b26bb347f25d47b0dda514c5a7d413acb7ae51dd1d9ebe18",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "square-wave-four-phases",
+      "artifact": 16403067734,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "609c74559e27b561cda4e0b6e0a1c3c7a0cbe83d45631e06a3a5d1806a0ab070"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "output": {
+        "bytes": 2191739,
+        "file": "em-lc-rlc-oscillation--lc-free-energy-exchange.html",
+        "sha256": "8d7c3a6da327bacbfb6d515236150f6e20f89b5ac6d65939950ae37eb6dd6161"
+      },
+      "paint": [
+        {
+          "colors": 766,
+          "h": 399,
+          "image": "em-lc-rlc-oscillation--lc-free-energy-exchange-cold.png",
+          "paintMarkers": [
+            "lcRendered"
+          ],
+          "sha256": "49c7738269fbe5bb9c52c25e82cce8b8bb4672611e91e7a950688e90171cfcbd",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 766,
+          "h": 399,
+          "image": "em-lc-rlc-oscillation--lc-free-energy-exchange-reload.png",
+          "paintMarkers": [
+            "lcRendered"
+          ],
+          "sha256": "49c7738269fbe5bb9c52c25e82cce8b8bb4672611e91e7a950688e90171cfcbd",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "lc-free-energy-exchange",
+      "artifact": 16403067734,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "609c74559e27b561cda4e0b6e0a1c3c7a0cbe83d45631e06a3a5d1806a0ab070"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "output": {
+        "bytes": 2194894,
+        "file": "mech-collision-recoil--oblique-equal-mass-elastic.html",
+        "sha256": "6a081151db85bf22522344b42ac3abc0dec26823547dce656c898152bcb9cf33"
+      },
+      "paint": [
+        {
+          "colors": 596,
+          "h": 399,
+          "image": "mech-collision-recoil--oblique-equal-mass-elastic-cold.png",
+          "paintMarkers": [
+            "collisionRendered"
+          ],
+          "sha256": "11798501478b18985a24cb1e95bfbf2787b5226ed3e7ec384f5640522b58d4f5",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 596,
+          "h": 399,
+          "image": "mech-collision-recoil--oblique-equal-mass-elastic-reload.png",
+          "paintMarkers": [
+            "collisionRendered"
+          ],
+          "sha256": "11798501478b18985a24cb1e95bfbf2787b5226ed3e7ec384f5640522b58d4f5",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "oblique-equal-mass-elastic",
+      "artifact": 16403067734,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "609c74559e27b561cda4e0b6e0a1c3c7a0cbe83d45631e06a3a5d1806a0ab070"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "output": {
+        "bytes": 2187259,
+        "file": "mech-shm-resonance--small-angle-pendulum-reference.html",
+        "sha256": "c620f76fc50572f7873e450d735a73ebb27016c5e5be5c5d21f27af203c8f6e6"
+      },
+      "paint": [
+        {
+          "colors": 186,
+          "h": 399,
+          "image": "mech-shm-resonance--small-angle-pendulum-reference-cold.png",
+          "paintMarkers": [
+            "shmRendered"
+          ],
+          "sha256": "f6d9cc0090441ce356616714ac15b74dd4c6fc21dcee4cde97a6c131e3a600fe",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 186,
+          "h": 399,
+          "image": "mech-shm-resonance--small-angle-pendulum-reference-reload.png",
+          "paintMarkers": [
+            "shmRendered"
+          ],
+          "sha256": "f6d9cc0090441ce356616714ac15b74dd4c6fc21dcee4cde97a6c131e3a600fe",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "small-angle-pendulum-reference",
+      "artifact": 16403067734,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "609c74559e27b561cda4e0b6e0a1c3c7a0cbe83d45631e06a3a5d1806a0ab070"
+    },
+    {
+      "model": "optics-wave-interference",
+      "output": {
+        "bytes": 2196915,
+        "file": "optics-wave-interference--air-wedge-flat-fringes.html",
+        "sha256": "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd"
+      },
+      "paint": [
+        {
+          "colors": 654,
+          "h": 635,
+          "image": "optics-wave-interference--air-wedge-flat-fringes-cold.png",
+          "paintMarkers": [
+            "waveOpticsRendered"
+          ],
+          "sha256": "9ae50b4ed6b311ed89fd615572e186cf09e23e9a754c443cc0027e4c7a19de5c",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 654,
+          "h": 635,
+          "image": "optics-wave-interference--air-wedge-flat-fringes-reload.png",
+          "paintMarkers": [
+            "waveOpticsRendered"
+          ],
+          "sha256": "9ae50b4ed6b311ed89fd615572e186cf09e23e9a754c443cc0027e4c7a19de5c",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "air-wedge-flat-fringes",
+      "artifact": 16403067734,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "609c74559e27b561cda4e0b6e0a1c3c7a0cbe83d45631e06a3a5d1806a0ab070"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "output": {
+        "bytes": 2196294,
+        "file": "wave-2d-ripple-fdtd--fdtd-double-slit-interference.html",
+        "sha256": "1b47aaf3df8b5f5a6265f22e69a816a4ba15424c2fe7c93b0af9335153e88605"
+      },
+      "paint": [
+        {
+          "colors": 383,
+          "h": 399,
+          "image": "wave-2d-ripple-fdtd--fdtd-double-slit-interference-cold.png",
+          "paintMarkers": [
+            "rippleRendered"
+          ],
+          "sha256": "ced51173afc840767b8c0ba97b7b6904dfc46aabfd8a5461a9f738ddbf5ed576",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 383,
+          "h": 399,
+          "image": "wave-2d-ripple-fdtd--fdtd-double-slit-interference-reload.png",
+          "paintMarkers": [
+            "rippleRendered"
+          ],
+          "sha256": "ced51173afc840767b8c0ba97b7b6904dfc46aabfd8a5461a9f738ddbf5ed576",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "fdtd-double-slit-interference",
+      "artifact": 16403067734,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "609c74559e27b561cda4e0b6e0a1c3c7a0cbe83d45631e06a3a5d1806a0ab070"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "output": {
+        "bytes": 2207742,
+        "file": "builder-circuit-mna--divider-lamp-measurement.html",
+        "sha256": "879f3a27dc419ccf9bf5fdae5d7bfa4b95d03e363170b812414a95fdc8b93c2a"
+      },
+      "paint": [
+        {
+          "colors": 3301,
+          "h": 635,
+          "image": "builder-circuit-mna--divider-lamp-measurement-cold.png",
+          "paintMarkers": [
+            "b2Rendered"
+          ],
+          "sha256": "789dbc350ee04ef46f008d3f2671066bb6dd491c8ad4a4fcb5ce2571e3e58eb3",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 3301,
+          "h": 635,
+          "image": "builder-circuit-mna--divider-lamp-measurement-reload.png",
+          "paintMarkers": [
+            "b2Rendered"
+          ],
+          "sha256": "789dbc350ee04ef46f008d3f2671066bb6dd491c8ad4a4fcb5ce2571e3e58eb3",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "divider-lamp-measurement",
+      "artifact": 16402676950,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "6a83b095952962b001491d7c72159277681ed87ce14b8706edd57e0361943963"
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "output": {
+        "bytes": 2182803,
+        "file": "comp-relativity-quantum-tunneling--minkowski-lorentz-twins.html",
+        "sha256": "c2e3b401578534f70e248c855a94c250d9090d286abef903ee9e4a74ba6358b6"
+      },
+      "paint": [
+        {
+          "colors": 589,
+          "h": 635,
+          "image": "comp-relativity-quantum-tunneling--minkowski-lorentz-twins-cold.png",
+          "paintMarkers": [
+            "relativityQuantumRendered"
+          ],
+          "sha256": "02770126aecbac953dd9d55f4b9581d1b36c3641b7f2c71c239e905338f34ca8",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 589,
+          "h": 635,
+          "image": "comp-relativity-quantum-tunneling--minkowski-lorentz-twins-reload.png",
+          "paintMarkers": [
+            "relativityQuantumRendered"
+          ],
+          "sha256": "02770126aecbac953dd9d55f4b9581d1b36c3641b7f2c71c239e905338f34ca8",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "minkowski-lorentz-twins",
+      "artifact": 16402676950,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "6a83b095952962b001491d7c72159277681ed87ce14b8706edd57e0361943963"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "output": {
+        "bytes": 2193980,
+        "file": "em-eddy-vortex-field--eddy-solid-vs-slotted-pendulum.html",
+        "sha256": "5a56605c14dd54ce96d46105094d8e4036f5f25566b844df4b3359fcfd9fb8ca"
+      },
+      "paint": [
+        {
+          "colors": 483,
+          "h": 399,
+          "image": "em-eddy-vortex-field--eddy-solid-vs-slotted-pendulum-cold.png",
+          "paintMarkers": [
+            "eddyRendered"
+          ],
+          "sha256": "a9bc26acc21a9384da3fd2d72497022f06c8097fcdac1316fa5e1efc30678cb9",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 483,
+          "h": 399,
+          "image": "em-eddy-vortex-field--eddy-solid-vs-slotted-pendulum-reload.png",
+          "paintMarkers": [
+            "eddyRendered"
+          ],
+          "sha256": "a9bc26acc21a9384da3fd2d72497022f06c8097fcdac1316fa5e1efc30678cb9",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "eddy-solid-vs-slotted-pendulum",
+      "artifact": 16402676950,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "6a83b095952962b001491d7c72159277681ed87ce14b8706edd57e0361943963"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "output": {
+        "bytes": 2192609,
+        "file": "exp-electrical-error-lab--emf-voltmeter-across-source.html",
+        "sha256": "e6506bb04ec4577e5510f93387c260174e8e34bdf123d77c0181228b329f225d"
+      },
+      "paint": [
+        {
+          "colors": 284,
+          "h": 399,
+          "image": "exp-electrical-error-lab--emf-voltmeter-across-source-cold.png",
+          "paintMarkers": [
+            "electricalErrorRendered"
+          ],
+          "sha256": "f393427b73a8b3bac81e41a60519509e2e072506153cd7815f48ac072ff3f41d",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 284,
+          "h": 399,
+          "image": "exp-electrical-error-lab--emf-voltmeter-across-source-reload.png",
+          "paintMarkers": [
+            "electricalErrorRendered"
+          ],
+          "sha256": "f393427b73a8b3bac81e41a60519509e2e072506153cd7815f48ac072ff3f41d",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "emf-voltmeter-across-source",
+      "artifact": 16402676950,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "6a83b095952962b001491d7c72159277681ed87ce14b8706edd57e0361943963"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "output": {
+        "bytes": 2189764,
+        "file": "mech-dynamic-equilibrium--dead-knot-triangle.html",
+        "sha256": "c4783956b0d2ba50544e3c9887b73beaa9302eef0a48e8aec8b24191f15919e4"
+      },
+      "paint": [
+        {
+          "colors": 295,
+          "h": 399,
+          "image": "mech-dynamic-equilibrium--dead-knot-triangle-cold.png",
+          "paintMarkers": [
+            "equilibriumRendered"
+          ],
+          "sha256": "6e0bcefda62244e87ee3882d49216049f593f49bb3398fa1b82bc2b46b3de1bf",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 295,
+          "h": 399,
+          "image": "mech-dynamic-equilibrium--dead-knot-triangle-reload.png",
+          "paintMarkers": [
+            "equilibriumRendered"
+          ],
+          "sha256": "6e0bcefda62244e87ee3882d49216049f593f49bb3398fa1b82bc2b46b3de1bf",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "dead-knot-triangle",
+      "artifact": 16402676950,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "6a83b095952962b001491d7c72159277681ed87ce14b8706edd57e0361943963"
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "output": {
+        "bytes": 2186706,
+        "file": "modern-nuclear-recoil-decay--half-life-mc-ensemble.html",
+        "sha256": "02478e24b258b88681883c578c1ff10e463a8ee4cd3e1781468a42bea851df1a"
+      },
+      "paint": [
+        {
+          "colors": 405,
+          "h": 399,
+          "image": "modern-nuclear-recoil-decay--half-life-mc-ensemble-cold.png",
+          "paintMarkers": [
+            "nuclearRendered"
+          ],
+          "sha256": "82309e2071b13ca1408c6b18c03ad068c7a21dbddfd00bdfe6ff9e222cb938b2",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 405,
+          "h": 399,
+          "image": "modern-nuclear-recoil-decay--half-life-mc-ensemble-reload.png",
+          "paintMarkers": [
+            "nuclearRendered"
+          ],
+          "sha256": "82309e2071b13ca1408c6b18c03ad068c7a21dbddfd00bdfe6ff9e222cb938b2",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "half-life-mc-ensemble",
+      "artifact": 16402676950,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "6a83b095952962b001491d7c72159277681ed87ce14b8706edd57e0361943963"
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "output": {
+        "bytes": 2186494,
+        "file": "stse-tokamak-magnetic-mirror--mirror-trapped-bounce.html",
+        "sha256": "1f6a2248ccdd43c377c745f60f29c46dac917b804d3432ae972f2905bec5a5de"
+      },
+      "paint": [
+        {
+          "colors": 728,
+          "h": 399,
+          "image": "stse-tokamak-magnetic-mirror--mirror-trapped-bounce-cold.png",
+          "paintMarkers": [
+            "s01Rendered"
+          ],
+          "sha256": "1323bfcc44951e1b918b09c9cd09b91a604ef09bf90c6a9ae80bb559ebf236b2",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 728,
+          "h": 399,
+          "image": "stse-tokamak-magnetic-mirror--mirror-trapped-bounce-reload.png",
+          "paintMarkers": [
+            "s01Rendered"
+          ],
+          "sha256": "1323bfcc44951e1b918b09c9cd09b91a604ef09bf90c6a9ae80bb559ebf236b2",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "mirror-trapped-bounce",
+      "artifact": 16402676950,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "6a83b095952962b001491d7c72159277681ed87ce14b8706edd57e0361943963"
+    },
+    {
+      "model": "builder-optics-ray",
+      "output": {
+        "bytes": 2200258,
+        "file": "builder-optics-ray--tir-water-air.html",
+        "sha256": "ef18d4a856cdbf7a1989af2c20f3c75fa0791d603a767d4353c388ad4bb6ac73"
+      },
+      "paint": [
+        {
+          "colors": 3284,
+          "h": 635,
+          "image": "builder-optics-ray--tir-water-air-cold.png",
+          "paintMarkers": [
+            "b3Rendered"
+          ],
+          "sha256": "1c5a0b9d5b42f3fbe048427992491fcddff113cfca7d7e044a2c159f27764ec6",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 3284,
+          "h": 635,
+          "image": "builder-optics-ray--tir-water-air-reload.png",
+          "paintMarkers": [
+            "b3Rendered"
+          ],
+          "sha256": "1c5a0b9d5b42f3fbe048427992491fcddff113cfca7d7e044a2c159f27764ec6",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "tir-water-air",
+      "artifact": 16401952396,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "c557b0dc47795a174b1dce16d442ea960996109f22c3934f6ccc82d601296e78"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "output": {
+        "bytes": 2180549,
+        "file": "em-ac-generator-rms--sine-ac-neutral-plane.html",
+        "sha256": "bb71396f954bbf603ccf6b3bf608f2ba06eec89d457d922a0ae8c376ebe7f10a"
+      },
+      "paint": [
+        {
+          "colors": 800,
+          "h": 399,
+          "image": "em-ac-generator-rms--sine-ac-neutral-plane-cold.png",
+          "paintMarkers": [
+            "generatorRendered"
+          ],
+          "sha256": "1364ea4a200d0ba07682c4dbf3548ff56385e9d315972bbd77a6139d87d4eb06",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 800,
+          "h": 399,
+          "image": "em-ac-generator-rms--sine-ac-neutral-plane-reload.png",
+          "paintMarkers": [
+            "generatorRendered"
+          ],
+          "sha256": "1364ea4a200d0ba07682c4dbf3548ff56385e9d315972bbd77a6139d87d4eb06",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "sine-ac-neutral-plane",
+      "artifact": 16401952396,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "c557b0dc47795a174b1dce16d442ea960996109f22c3934f6ccc82d601296e78"
+    },
+    {
+      "model": "em-transformer-grid",
+      "output": {
+        "bytes": 2186469,
+        "file": "em-transformer-grid--primary-resistor-parallel-users.html",
+        "sha256": "b718999c76f45a50e3da6391f838cb49abe0ee3768676c88120710bb0a41575c"
+      },
+      "paint": [
+        {
+          "colors": 619,
+          "h": 635,
+          "image": "em-transformer-grid--primary-resistor-parallel-users-cold.png",
+          "paintMarkers": [
+            "transformerRendered"
+          ],
+          "sha256": "00421d6633aaecf05c7cea92b24775a3df036966479386076a1842078de19f18",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 619,
+          "h": 635,
+          "image": "em-transformer-grid--primary-resistor-parallel-users-reload.png",
+          "paintMarkers": [
+            "transformerRendered"
+          ],
+          "sha256": "00421d6633aaecf05c7cea92b24775a3df036966479386076a1842078de19f18",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "primary-resistor-parallel-users",
+      "artifact": 16401952396,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "c557b0dc47795a174b1dce16d442ea960996109f22c3934f6ccc82d601296e78"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "output": {
+        "bytes": 2197648,
+        "file": "mech-conical-turntable--turntable-friction-flip.html",
+        "sha256": "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288"
+      },
+      "paint": [
+        {
+          "colors": 990,
+          "h": 399,
+          "image": "mech-conical-turntable--turntable-friction-flip-cold.png",
+          "paintMarkers": [
+            "turntableRendered"
+          ],
+          "sha256": "9bc8d04f30107d998cbf235e1075131f248c67a266091e3b7411e945182ac86b",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 990,
+          "h": 399,
+          "image": "mech-conical-turntable--turntable-friction-flip-reload.png",
+          "paintMarkers": [
+            "turntableRendered"
+          ],
+          "sha256": "9bc8d04f30107d998cbf235e1075131f248c67a266091e3b7411e945182ac86b",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "turntable-friction-flip",
+      "artifact": 16401952396,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "c557b0dc47795a174b1dce16d442ea960996109f22c3934f6ccc82d601296e78"
+    },
+    {
+      "model": "mech-spring-separation",
+      "output": {
+        "bytes": 2190347,
+        "file": "mech-spring-separation--horizontal-natural-length-sep.html",
+        "sha256": "87c65f8dcfaceec32342eb8a5e4f86430785feb8055f72f6bf5f523948651a2e"
+      },
+      "paint": [
+        {
+          "colors": 447,
+          "h": 399,
+          "image": "mech-spring-separation--horizontal-natural-length-sep-cold.png",
+          "paintMarkers": [
+            "springRendered"
+          ],
+          "sha256": "c38d9a8f0ca3805862f32a4b398b7878f275ac584e85f8948ae9ce9f8cb7b885",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 447,
+          "h": 399,
+          "image": "mech-spring-separation--horizontal-natural-length-sep-reload.png",
+          "paintMarkers": [
+            "springRendered"
+          ],
+          "sha256": "c38d9a8f0ca3805862f32a4b398b7878f275ac584e85f8948ae9ce9f8cb7b885",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "horizontal-natural-length-sep",
+      "artifact": 16401952396,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "c557b0dc47795a174b1dce16d442ea960996109f22c3934f6ccc82d601296e78"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "output": {
+        "bytes": 2217647,
+        "file": "stse-em-devices-suite--hall-electron-vs-hole.html",
+        "sha256": "95856b3deaf527281bfc6e6176996ae78b70880e678bd5366d6add2132f18cd7"
+      },
+      "paint": [
+        {
+          "colors": 323,
+          "h": 399,
+          "image": "stse-em-devices-suite--hall-electron-vs-hole-cold.png",
+          "paintMarkers": [
+            "deviceRendered"
+          ],
+          "sha256": "ab5687b1652defa583867f49656f386f4661d043767d067e1076382775ce8f9f",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 323,
+          "h": 399,
+          "image": "stse-em-devices-suite--hall-electron-vs-hole-reload.png",
+          "paintMarkers": [
+            "deviceRendered"
+          ],
+          "sha256": "ab5687b1652defa583867f49656f386f4661d043767d067e1076382775ce8f9f",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "hall-electron-vs-hole",
+      "artifact": 16401952396,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "c557b0dc47795a174b1dce16d442ea960996109f22c3934f6ccc82d601296e78"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "output": {
+        "bytes": 2203115,
+        "file": "wave-vibration-coupling--transverse-slope-rule.html",
+        "sha256": "c0b6a796171cff2c91fa42701ff5f60695f1d13c4d483cefee41d91c56984bad"
+      },
+      "paint": [
+        {
+          "colors": 770,
+          "h": 399,
+          "image": "wave-vibration-coupling--transverse-slope-rule-cold.png",
+          "paintMarkers": [
+            "waveRendered"
+          ],
+          "sha256": "77464c6da556a952ae25ff2d874356a0ce71c5eb582976a7c09042c7188693a6",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 770,
+          "h": 399,
+          "image": "wave-vibration-coupling--transverse-slope-rule-reload.png",
+          "paintMarkers": [
+            "waveRendered"
+          ],
+          "sha256": "77464c6da556a952ae25ff2d874356a0ce71c5eb582976a7c09042c7188693a6",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "transverse-slope-rule",
+      "artifact": 16401952396,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "c557b0dc47795a174b1dce16d442ea960996109f22c3934f6ccc82d601296e78"
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "output": {
+        "bytes": 2185879,
+        "file": "builder-custom-ode-lab--harmonic-undamped.html",
+        "sha256": "f1d3fa5959802e3a52685d61b467fc9569306bdf6589917503061cefef078917"
+      },
+      "paint": [
+        {
+          "colors": 143,
+          "h": 399,
+          "image": "builder-custom-ode-lab--harmonic-undamped-cold.png",
+          "paintMarkers": [
+            "odeRendered"
+          ],
+          "sha256": "a904864f9e7e58802f4c674cf679dbb77b6ceaacd4f31c9544d8b39a8ee6253b",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 143,
+          "h": 399,
+          "image": "builder-custom-ode-lab--harmonic-undamped-reload.png",
+          "paintMarkers": [
+            "odeRendered"
+          ],
+          "sha256": "a904864f9e7e58802f4c674cf679dbb77b6ceaacd4f31c9544d8b39a8ee6253b",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "harmonic-undamped",
+      "artifact": 16401832634,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "ba13f937e509d1d1d34db43b5e3241bf44b3231babe0da8072d30f9cd02a6e86"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "output": {
+        "bytes": 2195219,
+        "file": "em-3d-magnetic-fields--finite-solenoid-3d.html",
+        "sha256": "2244a9109004465f14235a53624c9048284ff0df6bc7c78a7dc93ce27f3afb38"
+      },
+      "paint": [
+        {
+          "colors": 1658,
+          "h": 399,
+          "image": "em-3d-magnetic-fields--finite-solenoid-3d-cold.png",
+          "paintMarkers": [
+            "magneticRendered"
+          ],
+          "sha256": "13d5733444dcf2b3352c4d45a388e3eee1a34110d1139787e8962843d903da7c",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 1658,
+          "h": 399,
+          "image": "em-3d-magnetic-fields--finite-solenoid-3d-reload.png",
+          "paintMarkers": [
+            "magneticRendered"
+          ],
+          "sha256": "13d5733444dcf2b3352c4d45a388e3eee1a34110d1139787e8962843d903da7c",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "finite-solenoid-3d",
+      "artifact": 16401832634,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "ba13f937e509d1d1d34db43b5e3241bf44b3231babe0da8072d30f9cd02a6e86"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "output": {
+        "bytes": 2202746,
+        "file": "em-induction-double-rod--double-rod-momentum-conservation.html",
+        "sha256": "277501a6c9388b25e2c352db13e8207b7851d9e793c21f529c233b30ad79b2c1"
+      },
+      "paint": [
+        {
+          "colors": 2257,
+          "h": 399,
+          "image": "em-induction-double-rod--double-rod-momentum-conservation-cold.png",
+          "paintMarkers": [
+            "inductionRendered"
+          ],
+          "sha256": "ba0016d3991f10b3507ba912c2835addc3da52f13515db86a2ff2235ff44b799",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 2257,
+          "h": 399,
+          "image": "em-induction-double-rod--double-rod-momentum-conservation-reload.png",
+          "paintMarkers": [
+            "inductionRendered"
+          ],
+          "sha256": "ba0016d3991f10b3507ba912c2835addc3da52f13515db86a2ff2235ff44b799",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "double-rod-momentum-conservation",
+      "artifact": 16401832634,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "ba13f937e509d1d1d34db43b5e3241bf44b3231babe0da8072d30f9cd02a6e86"
+    },
+    {
+      "model": "mech-block-conveyor",
+      "output": {
+        "bytes": 2185303,
+        "file": "mech-block-conveyor--conveyor-horizontal-startup.html",
+        "sha256": "e69639f4900533565be4e5e8343a8ab7f728fc2a6b91032b5d6e75ee32fa2f28"
+      },
+      "paint": [
+        {
+          "colors": 270,
+          "h": 399,
+          "image": "mech-block-conveyor--conveyor-horizontal-startup-cold.png",
+          "paintMarkers": [
+            "contactRendered"
+          ],
+          "sha256": "e5bf5bd9e6abe347dd4220ff0bffe92c47b7e6b1bbbc177a40e755f65c4ca266",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 270,
+          "h": 399,
+          "image": "mech-block-conveyor--conveyor-horizontal-startup-reload.png",
+          "paintMarkers": [
+            "contactRendered"
+          ],
+          "sha256": "e5bf5bd9e6abe347dd4220ff0bffe92c47b7e6b1bbbc177a40e755f65c4ca266",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "conveyor-horizontal-startup",
+      "artifact": 16401832634,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "ba13f937e509d1d1d34db43b5e3241bf44b3231babe0da8072d30f9cd02a6e86"
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "output": {
+        "bytes": 2181354,
+        "file": "mech-projectile-coupling--flat-throw-onto-37deg.html",
+        "sha256": "9bca5e9217237c95a360c8976b0881ead0ea9e3ea730d7017cd6d8708544c448"
+      },
+      "paint": [
+        {
+          "colors": 135,
+          "h": 399,
+          "image": "mech-projectile-coupling--flat-throw-onto-37deg-cold.png",
+          "paintMarkers": [
+            "projectileRendered"
+          ],
+          "sha256": "f92664cc0acf895785aa7152f1afc2794f720fd99ecab67d16ea3512b2314616",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 135,
+          "h": 399,
+          "image": "mech-projectile-coupling--flat-throw-onto-37deg-reload.png",
+          "paintMarkers": [
+            "projectileRendered"
+          ],
+          "sha256": "f92664cc0acf895785aa7152f1afc2794f720fd99ecab67d16ea3512b2314616",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "flat-throw-onto-37deg",
+      "artifact": 16401832634,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "ba13f937e509d1d1d34db43b5e3241bf44b3231babe0da8072d30f9cd02a6e86"
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "output": {
+        "bytes": 2190882,
+        "file": "modern-rutherford-bohr--bohr-balmer-ensemble-vs-single.html",
+        "sha256": "8f20f724733c0566df01540e678918efa04db8a529c57e186995addc7dc4ed40"
+      },
+      "paint": [
+        {
+          "colors": 410,
+          "h": 635,
+          "image": "modern-rutherford-bohr--bohr-balmer-ensemble-vs-single-cold.png",
+          "paintMarkers": [
+            "atomicRendered"
+          ],
+          "sha256": "09ddaffbd7408fd579554812a210538d4d3ccc29192aad240f801138505020b8",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 410,
+          "h": 635,
+          "image": "modern-rutherford-bohr--bohr-balmer-ensemble-vs-single-reload.png",
+          "paintMarkers": [
+            "atomicRendered"
+          ],
+          "sha256": "09ddaffbd7408fd579554812a210538d4d3ccc29192aad240f801138505020b8",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "bohr-balmer-ensemble-vs-single",
+      "artifact": 16401832634,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "ba13f937e509d1d1d34db43b5e3241bf44b3231babe0da8072d30f9cd02a6e86"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "output": {
+        "bytes": 2185965,
+        "file": "thermo-piston-gas-laws--cylinder-pin-detach.html",
+        "sha256": "3971afe826cf4844157285e971f40df8b4c81829c672028dfc7df578902a4fb7"
+      },
+      "paint": [
+        {
+          "colors": 262,
+          "h": 399,
+          "image": "thermo-piston-gas-laws--cylinder-pin-detach-cold.png",
+          "paintMarkers": [
+            "thermoRendered"
+          ],
+          "sha256": "27705f2a0a3a2a3e2405fb6460823da6d7ac17e4fa8b9148f84f6115a256a4b9",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 262,
+          "h": 399,
+          "image": "thermo-piston-gas-laws--cylinder-pin-detach-reload.png",
+          "paintMarkers": [
+            "thermoRendered"
+          ],
+          "sha256": "27705f2a0a3a2a3e2405fb6460823da6d7ac17e4fa8b9148f84f6115a256a4b9",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "cylinder-pin-detach",
+      "artifact": 16401832634,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "ba13f937e509d1d1d34db43b5e3241bf44b3231babe0da8072d30f9cd02a6e86"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "output": {
+        "bytes": 2196218,
+        "file": "builder-composite-em-field--misconception-lorentz-work.html",
+        "sha256": "3815d5533f91d2386ccb13a23a2e775222eccdda9ae48dd2d242fbf3a044a8cf"
+      },
+      "paint": [
+        {
+          "colors": 623,
+          "h": 399,
+          "image": "builder-composite-em-field--misconception-lorentz-work-cold.png",
+          "paintMarkers": [
+            "b1FieldHud",
+            "b1RenderedParticles"
+          ],
+          "sha256": "a1d241cd4427dc0e269fc6e44fdd419c87673daf034030341846edb077aef11c",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 623,
+          "h": 399,
+          "image": "builder-composite-em-field--misconception-lorentz-work-reload.png",
+          "paintMarkers": [
+            "b1FieldHud",
+            "b1RenderedParticles"
+          ],
+          "sha256": "a1d241cd4427dc0e269fc6e44fdd419c87673daf034030341846edb077aef11c",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "misconception-lorentz-work",
+      "artifact": 16401797748,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "dfa56a6ac1c2c4d87064de0749c060224bb981051af23580c971694522010330"
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "output": {
+        "bytes": 2182148,
+        "file": "comp-rigid-rolling-slip--solid-sphere-slip-to-roll.html",
+        "sha256": "47c4694c1de4f39ff868ce78c0c2f83aac6d96b21a26285071ee58056057287f"
+      },
+      "paint": [
+        {
+          "colors": 433,
+          "h": 399,
+          "image": "comp-rigid-rolling-slip--solid-sphere-slip-to-roll-cold.png",
+          "paintMarkers": [
+            "rigidRollingRendered"
+          ],
+          "sha256": "0a2d0feefbddf9f28a20cbf2209c3e77de386477371bf659b20ebe95af247df0",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 433,
+          "h": 399,
+          "image": "comp-rigid-rolling-slip--solid-sphere-slip-to-roll-reload.png",
+          "paintMarkers": [
+            "rigidRollingRendered"
+          ],
+          "sha256": "0a2d0feefbddf9f28a20cbf2209c3e77de386477371bf659b20ebe95af247df0",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "solid-sphere-slip-to-roll",
+      "artifact": 16401797748,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "dfa56a6ac1c2c4d87064de0749c060224bb981051af23580c971694522010330"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "output": {
+        "bytes": 2206248,
+        "file": "em-electrostatic-field--dipole-opposite-charges.html",
+        "sha256": "7b196ff688c0840ba55a0254db0d77ade9f078e3851d5afdac95173b68c92bc5"
+      },
+      "paint": [
+        {
+          "colors": 748,
+          "h": 399,
+          "image": "em-electrostatic-field--dipole-opposite-charges-cold.png",
+          "paintMarkers": [
+            "electroRendered"
+          ],
+          "sha256": "c67668a09142d536063319b81ac56a50950624eaf81d4dffabd39afc0b4b2b4b",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 748,
+          "h": 399,
+          "image": "em-electrostatic-field--dipole-opposite-charges-reload.png",
+          "paintMarkers": [
+            "electroRendered"
+          ],
+          "sha256": "c67668a09142d536063319b81ac56a50950624eaf81d4dffabd39afc0b4b2b4b",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "dipole-opposite-charges",
+      "artifact": 16401797748,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "dfa56a6ac1c2c4d87064de0749c060224bb981051af23580c971694522010330"
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "output": {
+        "bytes": 2191787,
+        "file": "exp-mechanics-error-lab--af-under-compensated-f-intercept.html",
+        "sha256": "e8d45c57437e04c35e1d9d2e964324a92253c1334f66a8f871c0c43180f935c7"
+      },
+      "paint": [
+        {
+          "colors": 438,
+          "h": 399,
+          "image": "exp-mechanics-error-lab--af-under-compensated-f-intercept-cold.png",
+          "paintMarkers": [
+            "mechanicsErrorRendered"
+          ],
+          "sha256": "10b383e38c900ddf1871034518c397b24f447e85b06f72bda323790eef77e161",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 438,
+          "h": 399,
+          "image": "exp-mechanics-error-lab--af-under-compensated-f-intercept-reload.png",
+          "paintMarkers": [
+            "mechanicsErrorRendered"
+          ],
+          "sha256": "10b383e38c900ddf1871034518c397b24f447e85b06f72bda323790eef77e161",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "af-under-compensated-f-intercept",
+      "artifact": 16401797748,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "dfa56a6ac1c2c4d87064de0749c060224bb981051af23580c971694522010330"
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "output": {
+        "bytes": 2171959,
+        "file": "mech-kinematics-chase--brake-safe-margin.html",
+        "sha256": "b700714ce462e314adc06533a4ae2a5bcd891741fce820fc68370422aea3e373"
+      },
+      "paint": [
+        {
+          "colors": 182,
+          "h": 399,
+          "image": "mech-kinematics-chase--brake-safe-margin-cold.png",
+          "paintMarkers": [
+            "chaseRendered"
+          ],
+          "sha256": "a6d8c2bc59f3ac5ee933a4061eb573646417d54086060bc7dd2e1e8f4051bf1f",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 182,
+          "h": 399,
+          "image": "mech-kinematics-chase--brake-safe-margin-reload.png",
+          "paintMarkers": [
+            "chaseRendered"
+          ],
+          "sha256": "a6d8c2bc59f3ac5ee933a4061eb573646417d54086060bc7dd2e1e8f4051bf1f",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "brake-safe-margin",
+      "artifact": 16401797748,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "dfa56a6ac1c2c4d87064de0749c060224bb981051af23580c971694522010330"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "output": {
+        "bytes": 2186963,
+        "file": "modern-photoelectric-compton--photoelectric-sodium-violet.html",
+        "sha256": "0188a553748b971a2721910ecae5e744d31d532d8a4252d902ec1215e8a8c12f"
+      },
+      "paint": [
+        {
+          "colors": 591,
+          "h": 635,
+          "image": "modern-photoelectric-compton--photoelectric-sodium-violet-cold.png",
+          "paintMarkers": [
+            "quantumRendered"
+          ],
+          "sha256": "6407fb5b8e49cca4fe2ce518f06e349fb010fb80ab36e906c29ff896fd53f281",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 591,
+          "h": 635,
+          "image": "modern-photoelectric-compton--photoelectric-sodium-violet-reload.png",
+          "paintMarkers": [
+            "quantumRendered"
+          ],
+          "sha256": "6407fb5b8e49cca4fe2ce518f06e349fb010fb80ab36e906c29ff896fd53f281",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "photoelectric-sodium-violet",
+      "artifact": 16401797748,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "dfa56a6ac1c2c4d87064de0749c060224bb981051af23580c971694522010330"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "output": {
+        "bytes": 2184612,
+        "file": "thermo-cycles-kinetic-md--kinetic-md-300-maxwell.html",
+        "sha256": "989e10ae7b9904b1d7dec4e72f60b9481a871be6198d00a6ef0848ac11beb450"
+      },
+      "paint": [
+        {
+          "colors": 541,
+          "h": 399,
+          "image": "thermo-cycles-kinetic-md--kinetic-md-300-maxwell-cold.png",
+          "paintMarkers": [
+            "thermalRendered"
+          ],
+          "sha256": "ca712d0d1f199acd930da926d0e0c89ba4c445cc5e48b61e4ff427bf4ae42c67",
+          "tag": "cold",
+          "w": 684
+        },
+        {
+          "colors": 541,
+          "h": 399,
+          "image": "thermo-cycles-kinetic-md--kinetic-md-300-maxwell-reload.png",
+          "paintMarkers": [
+            "thermalRendered"
+          ],
+          "sha256": "ca712d0d1f199acd930da926d0e0c89ba4c445cc5e48b61e4ff427bf4ae42c67",
+          "tag": "reload",
+          "w": 684
+        }
+      ],
+      "preset": "kinetic-md-300-maxwell",
+      "artifact": 16401797748,
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "harness": "725e7016b131c0f372c66d3cf2c387daf58e348c",
+      "originalReport": "dfa56a6ac1c2c4d87064de0749c060224bb981051af23580c971694522010330"
+    }
+  ],
+  "artifacts": [
+    {
+      "digest": "sha256:95366d57e5298ec2dd2a3d29d4fc63d49267baea05cbbd64f2af6a76a3495166",
+      "id": 16403172778,
+      "name": "p03-final-offline-representative-0",
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "reportSHA": "78e7d0cabc930d406fa37a86f4b42c813addfcc7517777d4d8750924ef4a3398",
+      "source": "725e7016b131c0f372c66d3cf2c387daf58e348c"
+    },
+    {
+      "digest": "sha256:a373ca334bb54ccc7c765b6f8921e2abbb00cb100f198d26f161339e4e844ce5",
+      "id": 16403067734,
+      "name": "p03-final-offline-representative-4",
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "reportSHA": "609c74559e27b561cda4e0b6e0a1c3c7a0cbe83d45631e06a3a5d1806a0ab070",
+      "source": "725e7016b131c0f372c66d3cf2c387daf58e348c"
+    },
+    {
+      "digest": "sha256:b6e8aee793783d57e907879aa8ceea728cecfe7feb259ca296bf18bbb503855b",
+      "id": 16402676950,
+      "name": "p03-final-offline-representative-1",
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "reportSHA": "6a83b095952962b001491d7c72159277681ed87ce14b8706edd57e0361943963",
+      "source": "725e7016b131c0f372c66d3cf2c387daf58e348c"
+    },
+    {
+      "digest": "sha256:f5c2865ecf02241cc3deaacf303b6a8994362edd24ce33dd20c5fb5b6182fee3",
+      "id": 16401952396,
+      "name": "p03-final-offline-representative-5",
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "reportSHA": "c557b0dc47795a174b1dce16d442ea960996109f22c3934f6ccc82d601296e78",
+      "source": "725e7016b131c0f372c66d3cf2c387daf58e348c"
+    },
+    {
+      "digest": "sha256:120d7079c16a9938e006e6e311436fe2eaa1642318a71a9d28c45c0283216606",
+      "id": 16401832634,
+      "name": "p03-final-offline-representative-3",
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "reportSHA": "ba13f937e509d1d1d34db43b5e3241bf44b3231babe0da8072d30f9cd02a6e86",
+      "source": "725e7016b131c0f372c66d3cf2c387daf58e348c"
+    },
+    {
+      "digest": "sha256:bac51c696b7eea2d5d468c9a120cadfc372bc0e7e7bc6aaa014bf0bbc3add9c8",
+      "id": 16401797748,
+      "name": "p03-final-offline-representative-2",
+      "product": "b167fe4e8304983533effa614da36974b795e4be",
+      "reportSHA": "dfa56a6ac1c2c4d87064de0749c060224bb981051af23580c971694522010330",
+      "source": "725e7016b131c0f372c66d3cf2c387daf58e348c"
+    }
+  ]
+}

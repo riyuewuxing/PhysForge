@@ -1,0 +1,1282 @@
+{
+  "exactFinalNative": [
+    {
+      "id": 16403268315,
+      "name": "p03-closure-hybrid-root-export",
+      "proof": {
+        "base": "/",
+        "morph": [
+          {
+            "model": "em-3d-magnetic-fields",
+            "phases": {
+              "flatten": {
+                "interior": 1,
+                "png": {
+                  "bytes": 721459,
+                  "file": "E10_3d-to-flat-first-interior.png",
+                  "height": 898,
+                  "progress": 0.8520295585280007,
+                  "sha256": "a89c39aab9e89789a22ebd659c54dc3b13fdadd3b1429267803e28aa51cbc181",
+                  "width": 1162
+                },
+                "states": 3
+              },
+              "raise": {
+                "interior": 1,
+                "png": {
+                  "bytes": 975555,
+                  "file": "E10_flat-to-3d-first-interior.png",
+                  "height": 900,
+                  "progress": 0.256,
+                  "sha256": "8b0176ed209d172ddfca911ae9b7746a017fea05bccd8f544ba3089f80a6dda0",
+                  "width": 1440
+                },
+                "states": 3
+              }
+            }
+          },
+          {
+            "model": "em-induction-double-rod",
+            "phases": {
+              "flatten": {
+                "interior": 5,
+                "png": {
+                  "bytes": 167123,
+                  "file": "E04_3d-to-flat-first-interior.png",
+                  "height": 898,
+                  "progress": 0.005480386721185221,
+                  "sha256": "edc0a874ed01adfb287d6e2b77d8e40665ee82fa09d5f78930be5da8ecbeb62d",
+                  "width": 1438
+                },
+                "states": 7
+              },
+              "raise": {
+                "interior": 5,
+                "png": {
+                  "bytes": 28642,
+                  "file": "E04_flat-to-3d-first-interior.png",
+                  "height": 898,
+                  "progress": 0.9416066224640007,
+                  "sha256": "b7c1cd0774ff0104de5df718981d50b9bff2327c798152db65d8a5c08c025b7b",
+                  "width": 1438
+                },
+                "states": 7
+              }
+            }
+          }
+        ],
+        "objects": [
+          {
+            "bytes": 131986,
+            "key": "strobe",
+            "name": "strobe-em-induction-double-rod-strobe.png",
+            "sha256": "c10322f030a23c79425bf05c75082ce637da80f76681bd5e2d8ff52692cf259c"
+          },
+          {
+            "bytes": 21254,
+            "key": "recording",
+            "name": "recording-em-induction-double-rod-recording.webm",
+            "sha256": "2f8dd3c2ca0e9f7a25a6d758d004fec1d5cbee5ae2298e918b44868717b4b149"
+          },
+          {
+            "bytes": 7730,
+            "key": "diagram",
+            "name": "diagram-em-induction-double-rod-diagram.svg",
+            "sha256": "b9015adb1392a6b699c3ff71ed732c93e6fb1b4debae983dbb15732872afb201"
+          },
+          {
+            "bytes": 1888,
+            "key": "typeset",
+            "name": "typeset-em-induction-double-rod.tex",
+            "sha256": "d1896ceefc942b9381b4c695e993cda9982303be8c076f1ae3c3ced8ea7e0144"
+          },
+          {
+            "bytes": 682644,
+            "key": "annotation",
+            "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+            "sha256": "f774b5e566757cd30d3c1977dcd16e11ecc633a7fca19786ffb5bca6ff1e685c"
+          }
+        ],
+        "perf": {
+          "environment": "headless public runner, not physical GPU/iPad/projector",
+          "maxDtMs": 16.800000000000182,
+          "medianDtMs": 16.699999999999818,
+          "p95DtMs": 16.700000000000273,
+          "samples": 120,
+          "spanMs": 1983.3000000000002
+        },
+        "reportSHA": "f41e7f7294a21775ec4cabce579e7118658007639db75da37d56adff13e7692c"
+      },
+      "zipSha": "db89a13897f5aedc544be3a09d0ed6b63c58613dfb8213294342107b90f4004d"
+    },
+    {
+      "id": 16402597437,
+      "name": "p03-closure-hybrid-pages-e04-layout",
+      "zipSha": "2c313385a197f2aa6f6f78f3f28c60e56c4e2bf7e4f473ff8f3af120092afb55"
+    },
+    {
+      "id": 16402512696,
+      "name": "p03-closure-hybrid-pages-cold-e10",
+      "report": {
+        "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+        "reportSHA": "4adaa5402b46380a5d4511e146a8943dced7cd63cd110f62496cfc6951e2f296",
+        "stateCount": 5,
+        "status": "PASS_SCOPED_CAMERA_AND_RESIZE"
+      },
+      "zipSha": "75dfa39d9002b6db87b3319285098d8a172ec49ff50d53a728e67d491074db12"
+    },
+    {
+      "id": 16402282845,
+      "name": "p03-closure-hybrid-pages-export",
+      "proof": {
+        "base": "/PhysForge/",
+        "morph": [
+          {
+            "model": "em-3d-magnetic-fields",
+            "phases": {
+              "flatten": {
+                "interior": 4,
+                "png": {
+                  "bytes": 968262,
+                  "file": "E10_3d-to-flat-first-interior.png",
+                  "height": 898,
+                  "progress": 0.07585185185185185,
+                  "sha256": "d46d506435cb531039f50d3ea07996257b1d18227ec1a3a1591d448137ce5eca",
+                  "width": 1162
+                },
+                "states": 6
+              },
+              "raise": {
+                "interior": 3,
+                "png": {
+                  "bytes": 706842,
+                  "file": "E10_flat-to-3d-first-interior.png",
+                  "height": 900,
+                  "progress": 0.9035165253878521,
+                  "sha256": "9c3d9ae75a3a809b74e1dc5da1eb96ca2ff8948155cbc6d40db3920d57ff7df9",
+                  "width": 1440
+                },
+                "states": 5
+              }
+            }
+          },
+          {
+            "model": "em-induction-double-rod",
+            "phases": {
+              "flatten": {
+                "interior": 12,
+                "png": {
+                  "bytes": 169486,
+                  "file": "E04_3d-to-flat-first-interior.png",
+                  "height": 898,
+                  "progress": 0.00035011353599997703,
+                  "sha256": "5a7651abf99656e132438d9596e47906da374cd73c33e6bf7463c9c7ea1a57a9",
+                  "width": 1438
+                },
+                "states": 14
+              },
+              "raise": {
+                "interior": 10,
+                "png": {
+                  "bytes": 28642,
+                  "file": "E04_flat-to-3d-first-interior.png",
+                  "height": 898,
+                  "progress": 0.984969554526815,
+                  "sha256": "b7c1cd0774ff0104de5df718981d50b9bff2327c798152db65d8a5c08c025b7b",
+                  "width": 1438
+                },
+                "states": 12
+              }
+            }
+          }
+        ],
+        "objects": [
+          {
+            "bytes": 131358,
+            "key": "strobe",
+            "name": "strobe-em-induction-double-rod-strobe.png",
+            "sha256": "b905390110402647605b24f587e6b90df248bca0036f2d099852a2a899223fbb"
+          },
+          {
+            "bytes": 21156,
+            "key": "recording",
+            "name": "recording-em-induction-double-rod-recording.webm",
+            "sha256": "848a9067acca45f90a4a86ad7c6bf5aacad57538a8811a2c2132c5e858194858"
+          },
+          {
+            "bytes": 7730,
+            "key": "diagram",
+            "name": "diagram-em-induction-double-rod-diagram.svg",
+            "sha256": "b9015adb1392a6b699c3ff71ed732c93e6fb1b4debae983dbb15732872afb201"
+          },
+          {
+            "bytes": 1888,
+            "key": "typeset",
+            "name": "typeset-em-induction-double-rod.tex",
+            "sha256": "d1896ceefc942b9381b4c695e993cda9982303be8c076f1ae3c3ced8ea7e0144"
+          },
+          {
+            "bytes": 682705,
+            "key": "annotation",
+            "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+            "sha256": "63bdcc1a78051d87a87f96dfe7888036c797fa26c7f6272cf444998a1712d8a8"
+          }
+        ],
+        "perf": {
+          "environment": "headless public runner, not physical GPU/iPad/projector",
+          "maxDtMs": 16.800000000000182,
+          "medianDtMs": 16.699999999999818,
+          "p95DtMs": 16.700000000000273,
+          "samples": 120,
+          "spanMs": 1983.1999999999998
+        },
+        "reportSHA": "604cc4b6f2948e3bbcd492915f7f2698fa05ffd01ca4beb3b8952de6d02c95ea"
+      },
+      "zipSha": "fdf9dfb65ec3bdec7610f9cd374e84129987843138846b6aac0ac25c6b893689"
+    },
+    {
+      "id": 16401862794,
+      "manifestIndependentlyRecomputed": true,
+      "name": "p03-closure-hybrid-root-dist",
+      "zipSha": "93fdebca375ed16af43ab8b078d71a4c19855e8476e86de3e906e00246fb3439"
+    },
+    {
+      "gold": {
+        "reportSHA": "b82c3b6dd6d7b3ae82c9e81796b9573faa1cc9873fac168ba85dacd309bc8707",
+        "rows": [
+          {
+            "errors": [],
+            "external": [],
+            "files": [
+              {
+                "geometry": {
+                  "boxes": {
+                    "floating-scope-dock": [
+                      279,
+                      426.09375,
+                      369,
+                      131.921875
+                    ],
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      110.953125
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      478.140625
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ]
+                  },
+                  "clock": "电磁感应·单杆切割t = 0.00 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "studio",
+                  "model": "em-induction-double-rod"
+                },
+                "name": "01_workbench_em-workbench-initial.png",
+                "sha256": "3871f89602e0bde8cb782f1b109fbe571287ad5b7122729ec5e22748f5b72807",
+                "tag": "workbench-initial"
+              },
+              {
+                "geometry": {
+                  "boxes": {
+                    "floating-scope-dock": [
+                      279,
+                      426.09375,
+                      369,
+                      131.921875
+                    ],
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      110.953125
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      478.140625
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ]
+                  },
+                  "clock": "电磁感应·单杆切割t = 1.55 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "studio",
+                  "model": "em-induction-double-rod"
+                },
+                "name": "01_workbench_em-workbench-after-play.png",
+                "sha256": "12fbe7144d9e1183d20e5d9d0b8571dddef0a9d59258adaf784455bbd60bf47f",
+                "tag": "workbench-after-play"
+              }
+            ],
+            "gold": "01_workbench_em.png",
+            "mode": "workbench",
+            "model": "em-induction-double-rod",
+            "preset": "single-rod-battery-drive",
+            "referenceSha256": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+            "status": "CAPTURED_NOT_SIGNED"
+          },
+          {
+            "errors": [],
+            "external": [],
+            "files": [
+              {
+                "geometry": {
+                  "boxes": {
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      187.921875
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ]
+                  },
+                  "clock": "几何光学·全反射与折射t = 0.00 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "studio",
+                  "model": "builder-optics-ray"
+                },
+                "name": "02_optics_clean-workbench-initial.png",
+                "sha256": "1522164c400cfc933f537ec2d17b0757ba548e608f864051f6d6f6f40d12ef34",
+                "tag": "workbench-initial"
+              },
+              {
+                "geometry": {
+                  "boxes": {
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      149.9375
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ]
+                  },
+                  "clock": "几何光学·全反射与折射t = 1.53 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "studio",
+                  "model": "builder-optics-ray"
+                },
+                "name": "02_optics_clean-workbench-after-play.png",
+                "sha256": "346f1ca9ea595f6445a647b74b79ee3a3af3016af5f90172e617f92f00796685",
+                "tag": "workbench-after-play"
+              }
+            ],
+            "gold": "02_optics_clean.png",
+            "mode": "workbench",
+            "model": "builder-optics-ray",
+            "preset": "tir-water-air",
+            "referenceSha256": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+            "status": "CAPTURED_NOT_SIGNED"
+          },
+          {
+            "errors": [],
+            "external": [],
+            "files": [
+              {
+                "geometry": {
+                  "boxes": {
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      188.921875
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ]
+                  },
+                  "clock": "自由拓扑电路·非线性 MNAt = 0.00 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "studio",
+                  "model": "builder-circuit-mna"
+                },
+                "name": "03_circuit_mna-workbench-initial.png",
+                "sha256": "da0bb4f01d8e554a07a768da5015f530648dbd110478b553d97f94d7c64c4937",
+                "tag": "workbench-initial"
+              },
+              {
+                "geometry": {
+                  "boxes": {
+                    "formula-card": [
+                      815.015625,
+                      301.015625,
+                      186,
+                      188.921875
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "simulation-canvas": [
+                      53,
+                      62.984375,
+                      972,
+                      509
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ]
+                  },
+                  "clock": "自由拓扑电路·非线性 MNAt = 1.53 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "studio",
+                  "model": "builder-circuit-mna"
+                },
+                "name": "03_circuit_mna-workbench-after-play.png",
+                "sha256": "c2b4ac5b0ec3cedda0d6b621bc1dc47c48d87910932e697aefcf89b3de16410b",
+                "tag": "workbench-after-play"
+              }
+            ],
+            "gold": "03_circuit_mna.png",
+            "mode": "workbench",
+            "model": "builder-circuit-mna",
+            "preset": "divider-lamp-measurement",
+            "referenceSha256": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+            "status": "CAPTURED_NOT_SIGNED"
+          },
+          {
+            "details": {
+              "inside": true,
+              "parseErrors": 0,
+              "tex": [
+                "\\begin{aligned}|B|&=7.071\\,\\mu\\text{T}\\\\v&=1.204\\text{ m/s}\\\\K/m&=0.725\\text{ J/kg}\\\\\\mathbf v\\cdot\\mathbf a&=-0.000000\\text{ W/kg}\\end{aligned}"
+              ]
+            },
+            "errors": [],
+            "external": [],
+            "files": [
+              {
+                "geometry": {
+                  "boxes": {
+                    "floating-scope-dock": [
+                      279,
+                      426.09375,
+                      369,
+                      131.921875
+                    ],
+                    "formula-card": [
+                      815.015625,
+                      356.546875,
+                      186,
+                      231.625
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "three-stage-container": [
+                      53,
+                      62.984375,
+                      970,
+                      507.015625
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ]
+                  },
+                  "clock": "3D空间电磁场·螺旋轨迹t = 0.00 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "studio",
+                  "model": "em-3d-magnetic-fields"
+                },
+                "name": "04_fullscreen_3d-workbench-initial.png",
+                "sha256": "ad74a0236f3f65f9c6b0d76575f690757800ff74262628f5e4bbafb8940dc9b6",
+                "tag": "workbench-initial"
+              },
+              {
+                "geometry": {
+                  "boxes": {
+                    "floating-scope-dock": [
+                      279,
+                      426.09375,
+                      369,
+                      131.921875
+                    ],
+                    "formula-card": [
+                      815.015625,
+                      356.546875,
+                      186,
+                      231.625
+                    ],
+                    "left-catalog-rail": [
+                      0,
+                      0,
+                      52,
+                      571
+                    ],
+                    "right-control-panel": [
+                      808.015625,
+                      70.96875,
+                      200,
+                      487.015625
+                    ],
+                    "three-stage-container": [
+                      53,
+                      62.984375,
+                      970,
+                      507.015625
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      1024,
+                      61.984375
+                    ]
+                  },
+                  "clock": "3D空间电磁场·螺旋轨迹t = 1.56 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "studio",
+                  "model": "em-3d-magnetic-fields"
+                },
+                "name": "04_fullscreen_3d-workbench-after-play.png",
+                "sha256": "174fdc731f62d34a2701a413c6c7aa661a64a99f467e5c3cd62e9bbe396e3ea6",
+                "tag": "workbench-after-play"
+              },
+              {
+                "geometry": {
+                  "boxes": {
+                    "fullscreen-controls": [
+                      384.0078125,
+                      497.03125,
+                      255.984375,
+                      60.984375
+                    ],
+                    "fullscreen-formula": [
+                      835.984375,
+                      15.984375,
+                      172.03125,
+                      195.984375
+                    ],
+                    "fullscreen-title": [
+                      67.984375,
+                      19.984375,
+                      187.46875,
+                      39.5
+                    ],
+                    "three-stage-container": [
+                      0,
+                      0,
+                      1024,
+                      571
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "clock": "3D空间电磁场·螺旋轨迹t = 1.56 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "stage",
+                  "model": "em-3d-magnetic-fields"
+                },
+                "name": "04_fullscreen_3d-fullscreen.png",
+                "sha256": "05b2031ff1619e1a0a7dba67b2c92cc9a4c3454cab08d54ed6642b286c6e66f3",
+                "tag": "fullscreen"
+              },
+              {
+                "geometry": {
+                  "boxes": {
+                    "fullscreen-controls": [
+                      384.0078125,
+                      497.03125,
+                      255.984375,
+                      60.984375
+                    ],
+                    "fullscreen-formula": [
+                      835.984375,
+                      15.984375,
+                      172.03125,
+                      195.984375
+                    ],
+                    "fullscreen-title": [
+                      67.984375,
+                      19.984375,
+                      187.46875,
+                      39.5
+                    ],
+                    "three-stage-container": [
+                      0,
+                      0,
+                      1024,
+                      571
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "clock": "3D空间电磁场·螺旋轨迹t = 1.56 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "stage",
+                  "model": "em-3d-magnetic-fields"
+                },
+                "name": "04_fullscreen_3d-fullscreen-tools.png",
+                "sha256": "c144245b8cca78960081aba9130c88a88bae664b0a839e03a6b277aac55d5c31",
+                "tag": "fullscreen-tools"
+              },
+              {
+                "geometry": {
+                  "boxes": {
+                    "fullscreen-controls": [
+                      384.0078125,
+                      497.03125,
+                      255.984375,
+                      60.984375
+                    ],
+                    "fullscreen-formula": [
+                      835.984375,
+                      15.984375,
+                      172.03125,
+                      499.875
+                    ],
+                    "fullscreen-title": [
+                      67.984375,
+                      19.984375,
+                      187.46875,
+                      39.5
+                    ],
+                    "three-stage-container": [
+                      0,
+                      0,
+                      1024,
+                      571
+                    ],
+                    "topbar": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "clock": "3D空间电磁场·螺旋轨迹t = 1.56 s前移重置0.1x0.3x0.5x1.0x2.0x 工具  导出 全屏演说",
+                  "mode": "stage",
+                  "model": "em-3d-magnetic-fields"
+                },
+                "name": "04_fullscreen_3d-fullscreen-details.png",
+                "sha256": "dd4fb9d99c581a7e6c297ce477ae880857afa65a9c5559119700dcf316a7eede",
+                "tag": "fullscreen-details"
+              }
+            ],
+            "gold": "04_fullscreen_3d.png",
+            "hero": {
+              "bar": {
+                "bottom": 558.015625,
+                "height": 60.984375,
+                "left": 384.0078125,
+                "right": 639.9921875,
+                "top": 497.03125,
+                "width": 255.984375,
+                "x": 384.0078125,
+                "y": 497.03125
+              },
+              "bounds": {
+                "body": {
+                  "bottom": 470.81991294510175,
+                  "left": 299.7367117434948,
+                  "right": 739.1281950293398,
+                  "top": 143.6155255919058,
+                  "visible": true
+                },
+                "bodySamples": 960,
+                "bounds": {
+                  "bottom": 763.3659228680477,
+                  "left": -55.01803619189718,
+                  "right": 1173.3264118129246,
+                  "top": -196.18247533949526,
+                  "visible": true
+                },
+                "fitOverlaps": 0,
+                "fitSamples": 960,
+                "mode": "body",
+                "overlaps": 3,
+                "overlays": [
+                  {
+                    "bottom": 212,
+                    "left": 836,
+                    "right": 1008,
+                    "top": 16
+                  },
+                  {
+                    "bottom": 558,
+                    "left": 384,
+                    "right": 640,
+                    "top": 497
+                  },
+                  {
+                    "bottom": 117.75,
+                    "left": 12,
+                    "right": 820,
+                    "top": 68
+                  }
+                ],
+                "safe": {
+                  "bottom": 497,
+                  "left": 215,
+                  "right": 824,
+                  "top": 117.75
+                },
+                "samples": 4915,
+                "viewport": {
+                  "height": 571,
+                  "width": 1024
+                }
+              },
+              "card": {
+                "bottom": 211.96875,
+                "height": 195.984375,
+                "left": 835.984375,
+                "right": 1008.015625,
+                "top": 15.984375,
+                "width": 172.03125,
+                "x": 835.984375,
+                "y": 15.984375
+              },
+              "controls": [
+                {
+                  "height": 39.984375,
+                  "id": "btn-play-pause",
+                  "name": "运行",
+                  "visible": true,
+                  "width": 39.984375
+                },
+                {
+                  "height": 39.984375,
+                  "id": "btn-reset",
+                  "name": "复位",
+                  "visible": true,
+                  "width": 39.984375
+                },
+                {
+                  "height": 39.984375,
+                  "id": "btn-view-3d-fullscreen",
+                  "name": "2D 剖面",
+                  "visible": true,
+                  "width": 56.609375
+                },
+                {
+                  "height": 39.984375,
+                  "id": "btn-stage-fbd",
+                  "name": "受力",
+                  "visible": false,
+                  "width": 125.984375
+                },
+                {
+                  "height": 39.984375,
+                  "id": "btn-toggle-story",
+                  "name": "分镜讲课",
+                  "visible": false,
+                  "width": 125.984375
+                },
+                {
+                  "height": 39.984375,
+                  "id": "btn-stage-blackout",
+                  "name": "黑屏",
+                  "visible": false,
+                  "width": 125.984375
+                },
+                {
+                  "height": 39.984375,
+                  "id": "btn-presenter",
+                  "name": "副屏",
+                  "visible": false,
+                  "width": 125.984375
+                },
+                {
+                  "height": 39.984375,
+                  "id": "btn-exit-fullscreen-speech",
+                  "name": "退出全屏",
+                  "visible": true,
+                  "width": 39.984375
+                }
+              ],
+              "layout": "overlay",
+              "legend": {
+                "bottom": 117.6875,
+                "height": 49.6875,
+                "left": 12,
+                "right": 819.953125,
+                "top": 68,
+                "width": 807.953125,
+                "x": 12,
+                "y": 68
+              },
+              "stage": {
+                "bottom": 571,
+                "height": 571,
+                "left": 0,
+                "right": 1024,
+                "top": 0,
+                "width": 1024,
+                "x": 0,
+                "y": 0
+              }
+            },
+            "menu": [
+              {
+                "height": 39.984375,
+                "id": "btn-stage-fbd",
+                "name": "受力",
+                "width": 125.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-toggle-story",
+                "name": "分镜讲课",
+                "width": 125.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-stage-blackout",
+                "name": "黑屏",
+                "width": 125.984375
+              },
+              {
+                "height": 39.984375,
+                "id": "btn-presenter",
+                "name": "副屏",
+                "width": 125.984375
+              }
+            ],
+            "mode": "fullscreen",
+            "model": "em-3d-magnetic-fields",
+            "preset": "finite-solenoid-3d",
+            "referenceSha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387",
+            "status": "CAPTURED_NOT_SIGNED"
+          }
+        ],
+        "source": "b04c5dc8448151af0ebe88c7b1f7869a5320330c",
+        "viewport": [
+          1024,
+          571
+        ]
+      },
+      "id": 16401802985,
+      "name": "p03-closure-hybrid-pages-gold",
+      "zipSha": "d9992fd2ef520daa710cdfc6a8fcf6502058b8e8ffe573273c9a7d4ff1392904"
+    },
+    {
+      "b4": {
+        "reportSHA": "37e72dac8fafc361775a765c514380f6c4929f6e58c5575d723f01868e40a85a",
+        "results": [
+          {
+            "byteLimit": 2500000,
+            "bytes": 2499920,
+            "exists": true,
+            "exportError": null,
+            "exportExitCode": 0,
+            "exportSignal": null,
+            "model": "builder-mechanics-lab",
+            "preset": "elastic-equal-mass",
+            "sha256": "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1",
+            "withinLimit": true
+          },
+          {
+            "byteLimit": 2500000,
+            "bytes": 2499921,
+            "exists": true,
+            "exportError": null,
+            "exportExitCode": 0,
+            "exportSignal": null,
+            "model": "builder-mechanics-lab",
+            "preset": "inelastic-collision",
+            "sha256": "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9",
+            "withinLimit": true
+          }
+        ]
+      },
+      "id": 16401518201,
+      "name": "p03-closure-hybrid-provenance",
+      "pages": {
+        "base": "/PhysForge/",
+        "count": 648,
+        "driver": "b04c5dc8448151af0ebe88c7b1f7869a5320330c",
+        "entry": "/PhysForge/assets/index-Dc5uc5Lf.js",
+        "gzip": 349563,
+        "manifestSha256": "25474924212e6f71003096e93f42b709de5bbd47dbe51011e5ca2b0f42085df6",
+        "product": "8361aed95767a994fab2b07c71b775249c97bbe8"
+      },
+      "root": {
+        "base": "/",
+        "count": 648,
+        "driver": "b04c5dc8448151af0ebe88c7b1f7869a5320330c",
+        "entry": "/assets/index-BH5_NKTK.js",
+        "gzip": 349550,
+        "manifestSha256": "eb7c581da41a70aaeb184f6b3e9e644f48809f2ebd7a746bcc311327d19dc64a",
+        "product": "8361aed95767a994fab2b07c71b775249c97bbe8"
+      },
+      "zipSha": "29b7d94a287fea4833e4eeb4dc907b2991eeec4837c02710de629702317d8ce9"
+    },
+    {
+      "id": 16401298527,
+      "manifestIndependentlyRecomputed": true,
+      "name": "p03-closure-hybrid-pages-dist",
+      "zipSha": "64b49097aed08653e381950b9407ce6156b59b58ba4a72c9b2cebcbc53fc1cb1"
+    },
+    {
+      "id": 16403257740,
+      "name": "p03-closure-engineering-static",
+      "static": {
+        "assert": 1209,
+        "canonical": {
+          "diagnosticCount": 3,
+          "exit": 1,
+          "status": "HOLD_ORIGINAL_S02_MIXED_TEST_NOT_EXECUTED"
+        },
+        "canonicalSHA": "e5d3ccc6adb8a8889a2d3b369a4d6bfeb7d8769b034268bd9fa784d0474f9a26",
+        "files": 206,
+        "rawVitestSHA": "09917df344274aa6f34df1893f35f4469306f09b7cd181684d44f59d6ed06233",
+        "source": "b04c5dc8448151af0ebe88c7b1f7869a5320330c",
+        "unitManifestSHA": "80edc7e80407c1b8efe0719d7b479dca7b711b98efe58ce9915f27387f5f1cca"
+      },
+      "zipSha": "ca093ca61aeabb557f4dbc57ef93173b7822b6b949cc39f1d5d5121ed12ed3cf"
+    },
+    {
+      "content": {
+        "reportSHA": "4706fecc88e58a8d04dec18d01a2cc19f1d9cfda58d8c501a9962f9fa77e2e08",
+        "rows": [
+          {
+            "code": 0,
+            "name": "scene-gaokao-n01-photoelectric-stopping-voltage.json",
+            "ok": true,
+            "sha256": "3422f89e90e9c999f69bc7fa383a3e43a03af374a62309847e432b7d5fd778d5"
+          },
+          {
+            "code": 0,
+            "name": "scene-gaokao-b2-nonlinear-bulb.json",
+            "ok": true,
+            "sha256": "367c7aaba5306360f33eae932a9839669776e675ccd8c53a6ee2addc946a91a3"
+          },
+          {
+            "code": 0,
+            "name": "scene-gaokao-e04-rod-capacitor.json",
+            "ok": true,
+            "sha256": "49027ffc7b7b989b3ee919391b6024f5dbb7e0374a158f2245acb76ae0b6b191"
+          },
+          {
+            "code": 0,
+            "name": "scene-gaokao-m06-vertical-derail.json",
+            "ok": true,
+            "sha256": "6e85b325646b1e4f0926c9f25e2ac98e791420fc09385ed94b2b4f46ff87f98c"
+          },
+          {
+            "code": 0,
+            "name": "scene-gaokao-o01-newton-rings.json",
+            "ok": true,
+            "sha256": "695c5d1b2d896f0153b8f22c26598210a7f6de41cec952ffe0c6465cf970c401"
+          },
+          {
+            "code": 0,
+            "name": "scene-gaokao-x02-half-deflection.json",
+            "ok": true,
+            "sha256": "b8c51c2d38d52f7ff9f627002760e935dd3660b336284643ee9a8bb4d524fce5"
+          },
+          {
+            "code": 0,
+            "name": "scene-mech-block-conveyor.inclined.json",
+            "ok": true,
+            "sha256": "c3b44a21baecafc5040c6d18f7d1641bddb3cf883a57b89ec9357f83e890a8d5"
+          },
+          {
+            "code": 0,
+            "name": "teaching-packs",
+            "ok": true,
+            "sha256": "3894ac20bd695aaffa8f774b792a1f4af19d9b37d4bcdf09b89ee296bf21d0ba"
+          },
+          {
+            "code": 1,
+            "name": "vault-original-43-boundary",
+            "ok": true,
+            "sha256": "f7b32e04a1da95685deb216326b4606924959b10f8995e046c9a2f9d17d3ecf5"
+          },
+          {
+            "code": 0,
+            "name": "vault-isolated-42",
+            "ok": true,
+            "sha256": "dbe0e4087923d47a57598236231a1dccbc4d0942d19743c2b8927fede0665915"
+          }
+        ],
+        "scope": "7/10 explicitly safe scenes; unchanged physics thresholds on 5/6 packs and 16 questions; expected original vault-43 rejection is not a 43-unit pass; separate 42-unit catalog + real seven builtin ZIP, text metadata search; no restricted engine run.",
+        "source": "b04c5dc8448151af0ebe88c7b1f7869a5320330c"
+      },
+      "id": 16401638041,
+      "name": "p03-closure-engineering-physics-contracts",
+      "zipSha": "4f4440a35513ffaec34de5c66ca0df25c484c9f46e23cb11f37ccf3f29f87004"
+    }
+  ],
+  "exactFinalRootPages": [
+    [
+      16403174044,
+      "p03-closure-latest-pages-system",
+      "sha256:bdde6c96be3742fa20231b5e28938a5ba089230b338679ef0257bc2054e341f1",
+      [
+        {
+          "dir": "p03-benign-presenter-pages",
+          "hash": "a20ccff7011fe8c97e16edb9b6849ac93d153d7ed659b3ef8044c58881c112e8",
+          "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+          "base": "/PhysForge/",
+          "status": "PASS_SCOPED_REAL_DUAL_WINDOW",
+          "checks": 8
+        },
+        {
+          "dir": "pwa-vault",
+          "hash": "32b6b37cd3b544086cc5b5baf0b7fab90f6e6b411e30494ddbbee9538687da31",
+          "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+          "base": "/PhysForge/",
+          "status": null,
+          "checks": 9
+        }
+      ]
+    ],
+    [
+      16402944343,
+      "p03-closure-latest-pages-e04-layout",
+      "sha256:f0f5741ae633f587b2c9814b1b44d4311f094ca40dd272642296d2c051ef244f",
+      [
+        {
+          "dir": "p03-e04-final-layout",
+          "hash": "4a691fc1c4e2728561d8eeec7c757eb093604758954e8567d9e0113df75b53e7",
+          "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+          "base": null,
+          "status": "PASS_SCREEN",
+          "checks": 0,
+          "pngCount": 24
+        }
+      ]
+    ],
+    [
+      16401244878,
+      "p03-closure-latest-root-system",
+      "sha256:6ed518a6a49408dbacfcb1915bdf201c340cab54167496f66d8e3a736194261b",
+      [
+        {
+          "dir": "p03-benign-presenter-root",
+          "hash": "42f3728f92c125f6c39a46fc70b38c5929dad41328d826156542c31a5aa05901",
+          "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+          "base": "/",
+          "status": "PASS_SCOPED_REAL_DUAL_WINDOW",
+          "checks": 8
+        },
+        {
+          "dir": "pwa-vault",
+          "hash": "932237229018615410b65b219247ebc94a0435d0341655fbfe4720f682802cab",
+          "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+          "base": "/",
+          "status": null,
+          "checks": 9
+        }
+      ]
+    ]
+  ],
+  "ownerP01": "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json",
+  "ownerP02": "https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md",
+  "evidenceProduct": "8361aed95767a994fab2b07c71b775249c97bbe8",
+  "lastChange": "Cold E04/E10 mechanism targeted in ThreeStage/cameraMorphController, no other changed model runtime after scoped visual pass.",
+  "selectiveEquivalence": {
+    "ownerP02": "https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md",
+    "earlierPinnedFullScreen": "8cd70e1d4efbdf82c617c7db8171bbf5104166e1",
+    "affectedSixDelta": "ead903d66afa0b943949b015ad1926ae67e99ed8",
+    "diffToFinal": [
+      [
+        "apps/web/src/components/SimulationStage.tsx",
+        "modified",
+        "d9c41edce8115bf055033fe417e3362affeea7db"
+      ],
+      [
+        "apps/web/src/stage/ThreeStage.tsx",
+        "modified",
+        "ea570f660d078ca0fa9f9bdd1fe1fbf35ceba105"
+      ],
+      [
+        "apps/web/src/stage/cameraMorphController.ts",
+        "modified",
+        "c577dfc3315a2a4006f4c293321b832f1920fc5c"
+      ],
+      [
+        "simulations/em-eddy-vortex-field/PHYSICS_SPEC.md",
+        "modified",
+        "73efa5b7eeb59580fb8258a6ae766d04e70a0c12"
+      ],
+      [
+        "simulations/em-eddy-vortex-field/plugin.ts",
+        "modified",
+        "5eb5654b7f3be156a25e101710878fba78de336a"
+      ],
+      [
+        "simulations/em-electrostatic-field/PHYSICS_SPEC.md",
+        "modified",
+        "54d292de79951f0f2d2f4e2bbba1363b1344b8e9"
+      ],
+      [
+        "simulations/em-electrostatic-field/plugin.ts",
+        "modified",
+        "5f984615d963d11089f1dfa05e28fc0a71a919a8"
+      ],
+      [
+        "simulations/em-induction-double-rod/PHYSICS_SPEC.md",
+        "modified",
+        "302c138d207fedd3256f5c5e446331106621c44e"
+      ],
+      [
+        "simulations/em-induction-double-rod/plugin.ts",
+        "modified",
+        "e0e1448abfe6d26237a443853c78b0c8a8a5904d"
+      ],
+      [
+        "simulations/em-lc-rlc-oscillation/PHYSICS_SPEC.md",
+        "modified",
+        "d5c47c0f893421fe11894fed995922feab74262d"
+      ],
+      [
+        "simulations/em-lc-rlc-oscillation/plugin.ts",
+        "modified",
+        "be148278227328f2383fd65eb285872990cc11a7"
+      ],
+      [
+        "simulations/em-wireframe-rotation/PHYSICS_SPEC.md",
+        "modified",
+        "ddc72bf73339f87a32ce5b18985f2c1bfa358f55"
+      ],
+      [
+        "simulations/em-wireframe-rotation/plugin.ts",
+        "modified",
+        "617037b6d42d88d54edfba5c217604840c7eb4e1"
+      ],
+      [
+        "simulations/optics-wave-interference/PHYSICS_SPEC.md",
+        "modified",
+        "46b4f6e0794961f783f634b2bee245a580f96800"
+      ],
+      [
+        "simulations/optics-wave-interference/plugin.ts",
+        "modified",
+        "624ba69010b3322ef65e235263d575bdac0ab28f"
+      ]
+    ],
+    "offlineFileClosure": "Only Web ThreeStage cold E04 branching changed. Standalone uses SingleFileApp and rejects Three.js chunks at renderChunk. No standalone/SDK/model runtime blob changes between these products.",
+    "codexInputs": {
+      "W02": "4c37e0edd0470ed69944dfd48c9f164c313a804c; exact evidence JSON retained, live work replaced by newer paired W02. Provider execution UNKNOWN.",
+      "X01X02": "a656c24520f4c676c8f3c197d6edb56c35cedb0d; latest X02 keeps rInternalOhm 1.5 Ω and 0.1 Ω step and improves ammeter grid to 0.05 Ω; original narrower branch is not restored. Provider execution UNKNOWN."
+    }
+  }
+}
