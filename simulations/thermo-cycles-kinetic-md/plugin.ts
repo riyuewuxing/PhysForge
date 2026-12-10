@@ -167,9 +167,11 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
             ?400+(wp.x-CARNOT_T_RAIL.x0)/(CARNOT_T_RAIL.x1-CARNOT_T_RAIL.x0)*500
             :(wp.x-INVALID_T_AXIS.x0)/INVALID_T_AXIS.width*INVALID_T_AXIS.maxK;
           const snapped=Math.round(requested/50)*50;
-          // Preserve T_H > T_C for a valid cycle, and let the crossed-reservoir
-          // preset recover only when the user reaches a schema-valid hot source.
-          return {tHotK:Math.max(minimumHot,Math.min(900,snapped))};
+          // On the invalid axis, reflect the requested temperature—even at
+          // T_H = T_C. Merely crossing or grabbing the old marker must not
+          // silently repair the demonstration. The valid rail remains valid.
+          const lower = s.cycle.valid ? minimumHot : 400;
+          return {tHotK:Math.max(lower,Math.min(900,snapped))};
         }
       }];
     }

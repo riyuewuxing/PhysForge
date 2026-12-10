@@ -23,6 +23,10 @@ describe('T02 thermal ledger anchored classroom rendering',()=>{
     expect(state.cycle.valid).toBe(false);
     expect(h.position).toEqual({x:invalidTemperatureX(invalid.tHotK),y:INVALID_T_AXIS.yHot});
     expect(h.onDrag(h.position)).toEqual({tHotK:400});
+    const equality={...invalid,...h.onDrag({x:invalidTemperatureX(450),y:INVALID_T_AXIS.yHot})};
+    expect(equality.tHotK).toBe(450);expect(createInitialState(equality).cycle.valid).toBe(false);
+    const crossed={...invalid,...h.onDrag({x:invalidTemperatureX(500),y:INVALID_T_AXIS.yHot})};
+    expect(crossed.tHotK).toBe(500);expect(createInitialState(crossed).cycle.valid).toBe(true);
     const next={...invalid,...h.onDrag({x:invalidTemperatureX(600),y:INVALID_T_AXIS.yHot})};
     expect(next.tHotK).toBe(600);expect(createInitialState(next).cycle.valid).toBe(true);
   });
