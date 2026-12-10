@@ -43,7 +43,9 @@ export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveF
   },
   paramSchema,
   getParamFields:p=>{const keys=['mode','wavelengthCells','waveSpeed','amplitude',...(p.mode==='double-slit'?['slitSepCells','slitWidthCells']:p.mode==='refraction-prism'?['refractiveIndexN']:['slitWidthCells'])];return keys.flatMap(k=>paramSchema.filter(f=>f.key===k)).map(f=>f.key==='slitWidthCells'?{...f,label:p.mode==='obstacle-diffraction'?'障碍物半宽（实际宽 2w+1 格）':'实际开口宽度'}:f);},
-  getDirectScalarGroups:p=>[
+  // A refused overlap/touch has no running source to edit on the drawing.
+  // Keep the precise inspector inputs, and leave the warning itself unobscured.
+  getDirectScalarGroups:p=>p.mode==='double-slit'&&p.slitWidthCells>=p.slitSepCells?[]:[
     {id:'wave-source',label:'波源参数',keys:['wavelengthCells','waveSpeed','amplitude'],
       position:{x:gridX(SOURCE_I)-.95,y:gridY(0)+.15},requiredLayer:'waveField'},
     ...(p.mode==='refraction-prism'?[{id:'refraction-medium',label:'介质参数',keys:['refractiveIndexN'],

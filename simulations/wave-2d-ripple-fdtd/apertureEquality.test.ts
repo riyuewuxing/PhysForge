@@ -19,6 +19,7 @@ describe('W02 exact distinct-aperture boundary display',()=>{
     expect(s.geometry.apertures).toEqual([]);
     expect(s.stepsRun).toBe(0);
     expect(s.screenAverageSamples).toBe(0);
+    expect(wave2dRippleFdtdPlugin.getDirectScalarGroups?.(input(20))).toEqual([]);
     expect(texts).toContain('缝宽 = 中心距 = 20 格 · 两缝相接，未启动求解');
     expect(formula?.latex).toBe('a<d');
     expect(formula?.substitutedLatex).toContain('两缝相接，请调整参数');
@@ -27,10 +28,12 @@ describe('W02 exact distinct-aperture boundary display',()=>{
   it('preserves the established inequality and valid restored gap',()=>{
     const overlap=status(18);
     expect(overlap.s.geometry.valid).toBe(false);
+    expect(wave2dRippleFdtdPlugin.getDirectScalarGroups?.(input(18))).toEqual([]);
     expect(overlap.texts).toContain('缝宽 20 格 > 中心距 18 格 · 未启动求解');
     expect(overlap.formula?.substitutedLatex).toContain('开口重叠');
     const restored=status(22);
     expect(restored.s.geometry.valid).toBe(true);
+    expect(wave2dRippleFdtdPlugin.getDirectScalarGroups?.(input(22))?.map(g=>g.id)).toEqual(['wave-source']);
     expect(restored.formula).toBeUndefined();
     const [a,b]=restored.s.geometry.apertures;
     expect([a?.widthCells,b?.widthCells]).toEqual([20,20]);
