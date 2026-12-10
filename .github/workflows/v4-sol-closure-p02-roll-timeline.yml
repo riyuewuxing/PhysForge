@@ -1,4 +1,4 @@
-name: P02 actual C01 whole transition, rollback and visible formula clock
+name: P02 actual C01 Web transitions and real fullscreen readouts (disconnected prior run reused)
 on:
   push:
     branches: ['cloud/v4-sol-closure-p02-20261210']
@@ -29,7 +29,7 @@ jobs:
           test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p02-20261210
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
-          p=docs/final-parallel/sol-closure-20261210/p02/rolling-timeline.mjs
+          p=docs/final-parallel/sol-closure-20261210/p02/rolling-web-readouts.mjs
           cp "$p" "$RUNNER_TEMP/p02-closure-driver.mjs"
           git -c advice.detachedHead=false switch --detach "$PF_PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PF_PRODUCT_SHA"
@@ -109,12 +109,12 @@ jobs:
           (cd apps/web/dist;find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$t/dist.sha256"
           test "$(wc -l < "$t/dist.sha256")" -eq 648
           echo "613de3f737123f4b9dbab4b00905d806105f1eccaef99d7c9e2e3a39397586c6  $t/dist.sha256" | sha256sum -c
-          node --check docs/final-parallel/sol-closure-20261210/p02/rolling-timeline.mjs
-          node docs/final-parallel/sol-closure-20261210/p02/rolling-timeline.mjs
+          node --check docs/final-parallel/sol-closure-20261210/p02/rolling-web-readouts.mjs
+          node docs/final-parallel/sol-closure-20261210/p02/rolling-web-readouts.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p02-roll-terminal-originals
+          name: p02-roll-web-fullscreen-originals
           path: artifacts/p02-roll-terminal/
           if-no-files-found: error
           retention-days: 30
