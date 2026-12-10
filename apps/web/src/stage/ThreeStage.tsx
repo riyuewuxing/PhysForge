@@ -597,12 +597,15 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     // Only E10's finite-solenoid scene has the audited static / moving mesh split.
     const e10Damage=isMag3d&&renderer.getContext().getContextAttributes()?.preserveDrawingBuffer
       ? new E10FrameDamage() : null;
-    const movingWorldBounds=new THREE.Box3(),movingObjectBounds=new THREE.Box3();
+    // Project spatially coherent bounds separately before taking ONE screen-space union.
+    // A world-space AABB between widely separated depths can cover untouched pixels.
+    // The lists/tube/quality, clear, depth, draw order and number of render passes stay unchanged.
+    const e10PartBounds=isMag3d?Array.from({length:5+Math.ceil(301/24)},()=>new THREE.Box3()):[];
     const movingCenter=new THREE.Vector3(),movingScale=new THREE.Vector3();
     const e10RenderSize=new THREE.Vector2();
-    const expandMovingRadius=(p: {x:number;y:number;z:number},r:number)=>{
-      movingWorldBounds.expandByPoint(movingCenter.set(p.x-r,p.y-r,p.z-r));
-      movingWorldBounds.expandByPoint(movingCenter.set(p.x+r,p.y+r,p.z+r));
+    const expandMovingRadius=(bounds:THREE.Box3,p:{x:number;y:number;z:number},r:number)=>{
+      bounds.expandByPoint(movingCenter.set(p.x-r,p.y-r,p.z-r));
+      bounds.expandByPoint(movingCenter.set(p.x+r,p.y+r,p.z+r));
     };
 
     const markDirty = () => {
@@ -1528,32 +1531,33 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       if (magneticAxisWidget) updateMagneticAxisWidget(magneticAxisWidget,renderCamera,isBoundedStage,isTokamak3d?(frameParams as TokamakMirrorParams).mode:undefined,isDeviceStage);
       let damage=null;
       if(e10Damage&&frameParams.geometryType==='finite-solenoid'&&latestState){
-        movingWorldBounds.makeEmpty();
+        for(const box of e10PartBounds)box.makeEmpty();
         if(marker.visible){
-          movingWorldBounds.union(movingObjectBounds.setFromObject(marker));
+          e10PartBounds[0]!.setFromObject(marker);
           if(particleGlow?.sprite.visible){
             // Sprite faces the camera. A rotation-independent radius bounds the complete quad.
             const glow=particleGlow.sprite;
             glow.getWorldScale(movingScale);
             const radius=.5*Math.hypot(movingScale.x,movingScale.y);
             const p=glow.getWorldPosition(movingCenter).clone();
-            expandMovingRadius(p,radius);
+            expandMovingRadius(e10PartBounds[1]!,p,radius);
           }
         }
-        for(const arrow of [velocityArrow,magneticFieldArrow,lorentzForceArrow]){
-          if(arrow.visible)movingWorldBounds.union(movingObjectBounds.setFromObject(arrow));
-        }
+        if(velocityArrow.visible)e10PartBounds[2]!.setFromObject(velocityArrow);
+        if(magneticFieldArrow.visible)e10PartBounds[3]!.setFromObject(magneticFieldArrow);
+        if(lorentzForceArrow.visible)e10PartBounds[4]!.setFromObject(lorentzForceArrow);
         const trail=(latestState as Magnetic3dState).trail;
         if(trail.length>=2){
           // The existing tube wrappers use the latest 301 unchanged samples.
           // The drawn halo is the wider of the two trails (.029 scene units).
-          for(let i=Math.max(0,trail.length-301);i<trail.length;i++){
-            expandMovingRadius(magnetic3dDisplayPoint(trail[i]!),.029);
+          const first=Math.max(0,trail.length-301);
+          for(let i=first;i<trail.length;i++){
+            expandMovingRadius(e10PartBounds[5+Math.floor((i-first)/24)]!,magnetic3dDisplayPoint(trail[i]!),.029);
           }
         }
         renderer.getSize(e10RenderSize);
         if(!morph?.isAnimating&&e10RenderSize.x===rw&&e10RenderSize.y===rh){
-          damage=e10Damage.update(movingWorldBounds,renderCamera,lastConfigSig,rw,rh,renderer.getPixelRatio());
+          damage=e10Damage.update(e10PartBounds,renderCamera,lastConfigSig,rw,rh,renderer.getPixelRatio());
         }else e10Damage.invalidate();
         container.dataset.e10RenderArea=String(damage?damage.width*damage.height/(rw*rh):1);
       }else if(e10Damage){
