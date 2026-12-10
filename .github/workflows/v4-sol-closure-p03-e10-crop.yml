@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ env.PF_UI_PRODUCT }}
           persist-credentials: false
           fetch-depth: 8
           sparse-checkout-cone-mode: false
@@ -27,7 +27,7 @@ jobs:
         run: |
           test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
           test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p03-20261210
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$PF_UI_PRODUCT"
           test ! -e simulations/stse-em-launch-regen-brake
           git config --local core.sparseCheckoutCone false
           node --input-type=module <<'JS'
@@ -120,7 +120,7 @@ jobs:
               manifestSha256:createHash('sha256').update(manifest).digest('hex')},null,2)+'\n');
             assert.equal(count,648);
             assert.ok(gzip<350000,gzip+' exceeds strict main JS gzip limit');
-            JS
+          JS
           done
       - uses: actions/upload-artifact@v4
         if: always()
