@@ -1,0 +1,580 @@
+{
+  "schema": "physforge.p01.fixed.final-evidence-ledger.v1",
+  "status": "MODEL_OWNER_COMPLETE_KNOWN_EXECUTABLE_DELTA_ATTESTED__WATCHING_FINAL_INTEGRATION",
+  "referenceProduct": "16a3bbb1e474e58b43083af2e784880eebf88597",
+  "ownerProbeHead": "8a9fec091ce567756a0b8aee9cbbaece2ccb87b5",
+  "jointIntake": {
+    "source": "ead903d66afa0b943949b015ad1926ae67e99ed8",
+    "files": [
+      {
+        "path": "simulations/em-3d-magnetic-fields/PHYSICS_SPEC.md",
+        "sha": "fb78644fdef08b16a8c05359bca0b55ec225f405",
+        "state": "modified",
+        "expected": "fb78644fdef08b16a8c05359bca0b55ec225f405",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-3d-magnetic-fields/native-initial-grid.test.ts",
+        "sha": "7dbba99706931cb1c3dc681d9001b9fe1c8b500a",
+        "state": "added",
+        "expected": "7dbba99706931cb1c3dc681d9001b9fe1c8b500a",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+        "sha": "fba22de3cff6c43e309a10522678695b4c6ef192",
+        "state": "modified",
+        "expected": "fba22de3cff6c43e309a10522678695b4c6ef192",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-capacitor-millikan/layout.ts",
+        "sha": "51435a9d4577124cac98014f17165fee0083f4be",
+        "state": "modified",
+        "expected": "51435a9d4577124cac98014f17165fee0083f4be",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-capacitor-millikan/manual-owner-clip.test.ts",
+        "sha": "a85e0aaf6110132ec1dc16536c46a757a8666154",
+        "state": "added",
+        "expected": "a85e0aaf6110132ec1dc16536c46a757a8666154",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-capacitor-millikan/plugin.ts",
+        "sha": "fddaaee45af6ab15c81a7a4c842c5591b742f4ce",
+        "state": "modified",
+        "expected": "fddaaee45af6ab15c81a7a4c842c5591b742f4ce",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-eddy-vortex-field/PHYSICS_SPEC.md",
+        "sha": "73efa5b7eeb59580fb8258a6ae766d04e70a0c12",
+        "state": "modified",
+        "expected": "73efa5b7eeb59580fb8258a6ae766d04e70a0c12",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-eddy-vortex-field/direct-manipulation.test.ts",
+        "sha": "a177a9d0e8fe7b668eb00ddbe0060711948809fb",
+        "state": "modified",
+        "expected": "a177a9d0e8fe7b668eb00ddbe0060711948809fb",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-eddy-vortex-field/plugin.ts",
+        "sha": "5eb5654b7f3be156a25e101710878fba78de336a",
+        "state": "modified",
+        "expected": "5eb5654b7f3be156a25e101710878fba78de336a",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-electrostatic-field/PHYSICS_SPEC.md",
+        "sha": "54d292de79951f0f2d2f4e2bbba1363b1344b8e9",
+        "state": "modified",
+        "expected": "54d292de79951f0f2d2f4e2bbba1363b1344b8e9",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-electrostatic-field/plugin.ts",
+        "sha": "5f984615d963d11089f1dfa05e28fc0a71a919a8",
+        "state": "modified",
+        "expected": "5f984615d963d11089f1dfa05e28fc0a71a919a8",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-induction-double-rod/PHYSICS_SPEC.md",
+        "sha": "302c138d207fedd3256f5c5e446331106621c44e",
+        "state": "modified",
+        "expected": "302c138d207fedd3256f5c5e446331106621c44e",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-induction-double-rod/plugin.ts",
+        "sha": "e0e1448abfe6d26237a443853c78b0c8a8a5904d",
+        "state": "modified",
+        "expected": "e0e1448abfe6d26237a443853c78b0c8a8a5904d",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-lc-rlc-oscillation/PHYSICS_SPEC.md",
+        "sha": "d5c47c0f893421fe11894fed995922feab74262d",
+        "state": "modified",
+        "expected": "d5c47c0f893421fe11894fed995922feab74262d",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-lc-rlc-oscillation/exact-natural-frequency-input.test.ts",
+        "sha": "c278a1b72e925462c47920f5ae48735e3f7e8da0",
+        "state": "added",
+        "expected": "c278a1b72e925462c47920f5ae48735e3f7e8da0",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-lc-rlc-oscillation/plugin.ts",
+        "sha": "be148278227328f2383fd65eb285872990cc11a7",
+        "state": "modified",
+        "expected": "be148278227328f2383fd65eb285872990cc11a7",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-wireframe-rotation/PHYSICS_SPEC.md",
+        "sha": "ddc72bf73339f87a32ce5b18985f2c1bfa358f55",
+        "state": "modified",
+        "expected": "ddc72bf73339f87a32ce5b18985f2c1bfa358f55",
+        "equal": true
+      },
+      {
+        "path": "simulations/em-wireframe-rotation/plugin.ts",
+        "sha": "617037b6d42d88d54edfba5c217604840c7eb4e1",
+        "state": "modified",
+        "expected": "617037b6d42d88d54edfba5c217604840c7eb4e1",
+        "equal": true
+      },
+      {
+        "path": "simulations/optics-ray-studio/controls.ts",
+        "sha": "40c7603916a542183c23e25867ff9f9186c6a36e",
+        "state": "modified",
+        "expected": "40c7603916a542183c23e25867ff9f9186c6a36e",
+        "equal": true
+      },
+      {
+        "path": "simulations/optics-ray-studio/v2-builder.test.ts",
+        "sha": "bb0dc1858ba1da62effd6d0ebebc02e57339126d",
+        "state": "modified",
+        "expected": "bb0dc1858ba1da62effd6d0ebebc02e57339126d",
+        "equal": true
+      },
+      {
+        "path": "simulations/optics-wave-interference/PHYSICS_SPEC.md",
+        "sha": "46b4f6e0794961f783f634b2bee245a580f96800",
+        "state": "modified",
+        "expected": "46b4f6e0794961f783f634b2bee245a580f96800",
+        "equal": true
+      },
+      {
+        "path": "simulations/optics-wave-interference/engine.test.ts",
+        "sha": "079d2cae435e8ab1c59bcf0612915b8269ff9c77",
+        "state": "modified",
+        "expected": "079d2cae435e8ab1c59bcf0612915b8269ff9c77",
+        "equal": true
+      },
+      {
+        "path": "simulations/optics-wave-interference/plugin.ts",
+        "sha": "624ba69010b3322ef65e235263d575bdac0ab28f",
+        "state": "modified",
+        "expected": "624ba69010b3322ef65e235263d575bdac0ab28f",
+        "equal": true
+      }
+    ],
+    "observed": 23
+  },
+  "stocks": {
+    "totalKeys": 150,
+    "modelCount": 20,
+    "classified": 150,
+    "legacyClassroomBoth": 135,
+    "legacyDirectPair": 132,
+    "legacyWholeDirectCandidate": 15,
+    "formalFrozen": 106,
+    "newFormal": 0,
+    "deferred": 15,
+    "staticOnlyCRT": 3,
+    "formalSource": "CURRENT_STOCKS.tsv",
+    "explicitStockTable": "CLOSURE_ROWS.tsv"
+  },
+  "finalGate": {
+    "pending": "P03 final unified exact branch: first complete general/global/hardware-independent verification, then explicit final release claim and exact gate state; P01 cannot certify it by a module result",
+    "requirements": [
+      "4 reference models under correct physics; no waiver for inappropriate gold pixels",
+      "final L3 inputs same product; all authorized browser native interactions and integrity checks",
+      "hardware/iPad/projector/real GPU and service BYOK only with genuinely authorized actual access",
+      "S02 mixed canonical unchanged with explicit limitations",
+      "S03 isolated, not entered or accessed"
+    ],
+    "noActions": [
+      "merge main",
+      "deploy",
+      "release",
+      "official admission"
+    ]
+  },
+  "receipts": {
+    "b3E10": {
+      "source": "5ed55d6b4eef86056b6246c1d07efaaff4b80863",
+      "run": 48533877487,
+      "artifact": 16400022277,
+      "sha256": "83733eb1f52411ff6118610a7862086487397c4bfa21b46039ab1fced0e77759",
+      "positives": 4,
+      "unitAssertions": 37,
+      "detail": "B3_E10_NATIVE_BROWSER_RECEIPT.md"
+    },
+    "e10PriorTrial": {
+      "run": 48530803979,
+      "artifact": 16399557018,
+      "actualUnitAssertions": 51,
+      "rowsWithGoodScopedEvidence": 17,
+      "reasonForNativeWebGapResolved": "finite solenoid control is model-local particle pick rather than independent sidebar",
+      "experimentalSolverRestored": "cff32519f5d6ae3b773fbe0ff33667a34b23db41",
+      "performanceVerdict": "NO_MEASURABLE_FPS_GAIN; do not integrate cache; actual hardware not measured"
+    },
+    "scientificSixModelGrid": {
+      "source": "bee46591b507d606c7f0d30b96daec1607df88f3",
+      "runnerSDKFormalDependency": "ea2d1ca3bea12e3f0a7fe62ebf6e5dd270d15d00",
+      "run": 48535511703,
+      "artifact": 16399719428,
+      "sha256": "12732683359d526c02bf963ce5c140b9e831d60b58f114925f3c70c7f0dc47b4",
+      "canonical": [
+        45,
+        279
+      ],
+      "scopedFixture": [
+        2,
+        16
+      ],
+      "numericalFields": [
+        16,
+        122,
+        669
+      ],
+      "offGridMethodBeforeAfter": [
+        16,
+        0
+      ],
+      "browserFiniteDecimals": [
+        26,
+        26
+      ],
+      "browserAnalyticRLC": [
+        6,
+        6
+      ],
+      "recoveryOffline": {
+        "run": 48536378722,
+        "artifact": 16401370746,
+        "rows": 3
+      },
+      "detail": "STOCK_GRID_NATIVE_RECEIPT.md"
+    },
+    "e01ScopeHandoff": {
+      "run": 48536819305,
+      "artifact": 16401975612,
+      "observed": "Same d=18 CSS touch originally panned Web but selected q in file; final both native select and preserve d=8,d=28 controls; independently run by P03 and contained within existing group."
+    },
+    "e02ScopeHandoff": {
+      "run": 48534898408,
+      "artifact": 16400612895,
+      "observed": "P03-native dual host compact manual viewport owner and valid scientific editing; B4 original 2,499,920/2,499,921 bytes"
+    },
+    "s02Hall": {
+      "run": 48536136440,
+      "artifact": 16401650266,
+      "sha256": "899bceabb22301d6a0e2fceee10a94df7ff58db624c3dd2e7d56f3698bef8a45",
+      "classification": "ONE_PASS_HALL; original FLOW harness red preserved",
+      "allowedOnly": true
+    },
+    "s02Flow": {
+      "run": 48536602080,
+      "artifact": 16401450847,
+      "sha256": "dcdc1f819c8900be83b0780579f2d5bdd5124ef94f0fd59ed028ae2dceacd2d6",
+      "classification": "PASS_DISCONNECTED_FILE_NATIVE_T0",
+      "originals": 3,
+      "allowedOnly": true
+    },
+    "w02RealContinuation": {
+      "run": "48537654289",
+      "artifact": 16403210800,
+      "sha256": "f63e16d807b4ad8e93105cf8b1142ca5b6cf44853a0edbf6e33ddce441fab9c3",
+      "product": "16a3bbb1e474e58b43083af2e784880eebf88597",
+      "observations": [
+        {
+          "tag": "web",
+          "status": "PASS_SCOPED",
+          "invalidUiDisabled": false,
+          "prospectiveAutoplayRejected": true,
+          "sourcePort": {
+            "sourceI": 22,
+            "screenI": 178
+          },
+          "firstMeaningful": {
+            "step": 1711,
+            "time": 7.129166666666666
+          },
+          "samples": 581,
+          "preReceiverPaints": 38,
+          "averagedPaints": 20,
+          "live": {
+            "t": 9.6625,
+            "step": 2319,
+            "avg": 78,
+            "peak": 0.5183466076850891,
+            "cutoff": 9.33921459131494,
+            "amplitude": 1.9939011335372925
+          },
+          "actions": [
+            {
+              "t": "input",
+              "id": "param-slider-slitSepCells",
+              "value": 16,
+              "trusted": true
+            },
+            {
+              "t": "input",
+              "id": "param-slider-slitSepCells",
+              "value": 18,
+              "trusted": true
+            },
+            {
+              "t": "input",
+              "id": "param-slider-slitSepCells",
+              "value": 20,
+              "trusted": true
+            },
+            {
+              "t": "click",
+              "id": "btn-play-pause",
+              "value": null,
+              "trusted": true
+            },
+            {
+              "t": "input",
+              "id": "param-slider-slitSepCells",
+              "value": 22,
+              "trusted": true
+            },
+            {
+              "t": "click",
+              "id": "btn-play-pause",
+              "value": null,
+              "trusted": true
+            },
+            {
+              "t": "click",
+              "id": "btn-play-pause",
+              "value": null,
+              "trusted": true
+            },
+            {
+              "t": "click",
+              "id": "btn-reset",
+              "value": null,
+              "trusted": true
+            }
+          ]
+        },
+        {
+          "tag": "file",
+          "status": "PASS_SCOPED",
+          "invalidUiDisabled": false,
+          "prospectiveAutoplayRejected": true,
+          "sourcePort": {
+            "sourceI": 22,
+            "screenI": 178
+          },
+          "firstMeaningful": {
+            "step": 1716,
+            "time": 7.1499999999999995
+          },
+          "samples": 195,
+          "preReceiverPaints": 12,
+          "averagedPaints": 8,
+          "live": {
+            "t": 9.695833333333333,
+            "step": 2327,
+            "avg": 86,
+            "peak": 0.4929206967353821,
+            "cutoff": 9.33921459131494,
+            "amplitude": 1.9894601106643677
+          },
+          "actions": [
+            {
+              "t": "input",
+              "id": "sf-param-slitSepCells",
+              "value": 16,
+              "trusted": true
+            },
+            {
+              "t": "input",
+              "id": "sf-param-slitSepCells",
+              "value": 18,
+              "trusted": true
+            },
+            {
+              "t": "input",
+              "id": "sf-param-slitSepCells",
+              "value": 20,
+              "trusted": true
+            },
+            {
+              "t": "click",
+              "id": "sf-play-pause",
+              "value": null,
+              "trusted": true
+            },
+            {
+              "t": "input",
+              "id": "sf-param-slitSepCells",
+              "value": 22,
+              "trusted": true
+            },
+            {
+              "t": "click",
+              "id": "sf-play-pause",
+              "value": null,
+              "trusted": true
+            },
+            {
+              "t": "click",
+              "id": "sf-play-pause",
+              "value": null,
+              "trusted": true
+            }
+          ]
+        }
+      ],
+      "exactCoincidentSteps": [
+        {
+          "step": 168,
+          "t": 0.7,
+          "avg": 0
+        },
+        {
+          "step": 192,
+          "t": 0.8,
+          "avg": 0
+        },
+        {
+          "step": 204,
+          "t": 0.85,
+          "avg": 0
+        },
+        {
+          "step": 228,
+          "t": 0.95,
+          "avg": 0
+        },
+        {
+          "step": 348,
+          "t": 1.45,
+          "avg": 0
+        }
+      ],
+      "rawFiles": [
+        {
+          "file": "web-touching-no-field.png",
+          "sha256": "b1947b9da62986a5f7007f5df88691d134e860db4465d1758926c6f12f83457e",
+          "bytes": 253876
+        },
+        {
+          "file": "web-restored-no-stale-field.png",
+          "sha256": "3c52b1a99f6039efde039b8a30ca274fbae81ec63a54e6e2df74eac833e4731f",
+          "bytes": 192226
+        },
+        {
+          "file": "web-paused-live-receiver.png",
+          "sha256": "7d52c62e4ce62165f8f1a04c046c24df466c9b16c20b3b477bcbf084f68cd07a",
+          "bytes": 277928
+        },
+        {
+          "file": "web-reset-clean-receiver.png",
+          "sha256": "ff35deb01563dde4340d04c02cd41dac2911803bcd2037bdcd0ce7bfa3753fae",
+          "bytes": 192742
+        },
+        {
+          "file": "web-native-browser.webm",
+          "sha256": "8f453ba5e603382b0ecfbb92dfaf57484cc4135aeb148dd06c6c062309592cf0",
+          "bytes": 1894164
+        },
+        {
+          "file": "file-touching-no-field.png",
+          "sha256": "074f52d0f29b8aa2c18c26b103680cd87562e2964aac2f084f5433c5ab69768e",
+          "bytes": 73036
+        },
+        {
+          "file": "file-restored-no-stale-field.png",
+          "sha256": "af55636fdcdb6f401a4b307552d1680cfa660e0f2eceaf6d894c6a45c22e075f",
+          "bytes": 63569
+        },
+        {
+          "file": "file-paused-live-receiver.png",
+          "sha256": "2518e5da29dc626166b6747a233e9ef19eefdd8d58b05058be325c792f6af8df",
+          "bytes": 107573
+        },
+        {
+          "file": "file-reset-clean-receiver.png",
+          "sha256": "af55636fdcdb6f401a4b307552d1680cfa660e0f2eceaf6d894c6a45c22e075f",
+          "bytes": 63569
+        },
+        {
+          "file": "file-native-browser.webm",
+          "sha256": "783ae78ad2550e92f30fb4ecf8d25a4ff65b3c4607cd135959a2efa05436de54",
+          "bytes": 1889706
+        }
+      ],
+      "rawVideoMetadata": [
+        [
+          "web-native-browser.webm",
+          {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_name": "vp9",
+                "width": 1024,
+                "height": 570
+              }
+            ],
+            "format": {
+              "duration": "13.920000"
+            }
+          }
+        ],
+        [
+          "file-native-browser.webm",
+          {
+            "programs": [],
+            "stream_groups": [],
+            "streams": [
+              {
+                "codec_name": "vp9",
+                "width": 1024,
+                "height": 570
+              }
+            ],
+            "format": {
+              "duration": "12.480000"
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "preexistingVisibleOnlyPreservation": {
+    "B1": [
+      "48013466210",
+      "48024551338",
+      "48331258904"
+    ],
+    "N01": [
+      "48197211319 red case only",
+      "48197653615 two visible violet rectifications",
+      "48271819726 verified visible readbacks",
+      "48333039512 four approved owner entry pairs"
+    ],
+    "E03": [
+      "48243947732 three t0-only CRT views",
+      "48331258904 declared fixed stage"
+    ],
+    "S01": [
+      "48331258904 approved static file",
+      "48332297667 approved static Web"
+    ],
+    "S02": [
+      "48207524827 compact owner original",
+      "48331258904 authorised Hall/Flow fixed entries",
+      "48536136440 actual Hall native editing",
+      "48536602080 actual Flow native editing"
+    ]
+  }
+}
