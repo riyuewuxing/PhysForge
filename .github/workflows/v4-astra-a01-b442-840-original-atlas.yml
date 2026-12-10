@@ -1,0 +1,41 @@
+name: 'Independent 840 positive original post-merge audit; no application checkout or new simulation runs'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-b442-840-original-atlas.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: b4428e50e06380cc50bf3ace21e7872363949fd4
+jobs:
+  atlas:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/unsigned_classroom_21.json
+            /docs/final-parallel/astra-final-seal-20261210/a01/reproduce_840_positive_originals.py
+            /docs/final-parallel/astra-final-seal-20261210/a01/assemble_840_scientific_originals.py
+      - name: Bind all published ZIPs and verified raw PNGs, inspect only the 21 positive classroom stocks
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          if ! /usr/bin/python3 -c 'from PIL import Image,ImageFont';then sudo apt-get -q update && sudo apt-get -qy --no-install-recommends install python3-pil;fi
+          /usr/bin/python3 "$A01/reproduce_840_positive_originals.py"
+          /usr/bin/python3 "$A01/assemble_840_scientific_originals.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-840-authorised-native-originals-and-review-sheets, path: evidence/, if-no-files-found: error, retention-days: 30}
