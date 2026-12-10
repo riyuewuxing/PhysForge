@@ -1,0 +1,123 @@
+name: PhysForge P03 measured E01 real touch radius and independent field parity
+on:
+  push:
+    branches: ['cloud/v4-sol-closure-p03-20261210']
+    paths: ['.github/workflows/v4-sol-closure-p03-e01-radius.yml', 'scripts/audit-v4-sol-p03-e01-radius.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  web:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_E01_CANDIDATE: '89ca5b183acd9ba0a766af464412388ef515925c'
+      PF_E01_BASELINE: '8cd70e1d4efbdf82c617c7db8171bbf5104166e1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-sol-closure-p03-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_E01_CANDIDATE:$p")";done
+          test "$(git diff --name-only "$PF_E01_BASELINE" "$PF_E01_CANDIDATE" -- apps packages simulations content pnpm-lock.yaml | paste -sd , -)" = apps/web/src/components/SimulationStage.tsx
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          test "$(git sparse-checkout list)" = "$(printf '%s\n' '/*' '!/simulations/stse-em-launch-regen-brake/')"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Manufacture the same two admitted classroom file fixtures and bind both build manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          t=artifacts/p03-e01-radius-file;mkdir -p "$t"
+          for p in dipole-opposite-charges equal-same-sign-charges;do
+            node apps/singlefile-exporter/export.mjs --model em-electrostatic-field --preset "$p" --out "$t/$p.html"
+          done
+          sha256sum "$t/"*.html > artifacts/premerge/file.SHA256SUMS
+          pnpm --filter @physforge/web typecheck
+          for mode in candidate baseline;do
+            product="$PF_E01_CANDIDATE"
+            if [ "$mode" = baseline ];then
+              product="$PF_E01_BASELINE"
+              p=apps/web/src/components/SimulationStage.tsx
+              git show "$product:$p" > "$p"
+              test "$(git hash-object "$p")" = "$(git rev-parse "$product:$p")"
+            fi
+            pnpm --filter @physforge/web build > "artifacts/premerge/$mode-build.log" 2>&1
+            (cd apps/web/dist;find . -type f -print0 | sort -z | xargs -0 sha256sum) > "artifacts/premerge/$mode.SHA256SUMS"
+            export PF_SHELL_EXPECTED_ENTRY="$(node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");console.log(m[1])')"
+            node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          const e=process.env.PF_SHELL_EXPECTED_ENTRY;
+          assert.ok(e.startsWith('/PhysForge/assets/'));
+          const gzip=gzipSync(fs.readFileSync('apps/web/dist/'+e.slice('/PhysForge/'.length))).length;
+          console.log(e,gzip);assert.ok(gzip<350000,'strict application gzip cap');
+          JS
+            export PF_E01_PHASE="$mode" PF_E01_PRODUCT="$product"
+            timeout 320 node scripts/audit-v4-sol-p03-e01-radius.mjs
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-e01-annulus-baseline-and-fixed
+          path: |
+            artifacts/premerge/
+            artifacts/p03-e01-radius-*/
+          if-no-files-found: error
+          retention-days: 21
