@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PhysForge A01 optional physical hardware receipt; fill only after a separately approved real test",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product",
+    "manifestSha256",
+    "deviceClass",
+    "os",
+    "browser",
+    "rendererClass",
+    "scene",
+    "displayHz",
+    "viewportCss",
+    "devicePixelRatio",
+    "webglBacking",
+    "fieldLines",
+    "coils",
+    "activeCsv",
+    "pausedCsv",
+    "approver",
+    "approval"
+  ],
+  "properties": {
+    "product": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "manifestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "deviceClass": {
+      "enum": [
+        "desktop-hardware-GPU",
+        "physical-iPad",
+        "projector-attached"
+      ]
+    },
+    "os": {
+      "type": "string"
+    },
+    "browser": {
+      "type": "string"
+    },
+    "rendererClass": {
+      "enum": [
+        "hardware",
+        "software",
+        "unknown"
+      ]
+    },
+    "scene": {
+      "const": "em-3d-magnetic-fields/finite-solenoid-3d"
+    },
+    "displayHz": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "viewportCss": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "devicePixelRatio": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "webglBacking": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "fieldLines": {
+      "const": 33
+    },
+    "coils": {
+      "const": 10
+    },
+    "activeCsv": {
+      "type": "string"
+    },
+    "pausedCsv": {
+      "type": "string"
+    },
+    "approver": {
+      "type": "string"
+    },
+    "approval": {
+      "enum": [
+        "not-requested",
+        "manual-review-pending",
+        "manual-owner-signed"
+      ]
+    }
+  }
+}
