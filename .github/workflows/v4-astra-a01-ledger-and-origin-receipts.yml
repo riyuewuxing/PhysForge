@@ -1,0 +1,106 @@
+name: 'A01 native original scientific audits, truthful ledger and separately red terminal gate'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-ledger-and-origin-receipts.yml']
+permissions: {contents: read, actions: read}
+env:
+  P03: 08be916e93c15698aed267ee03d0c4c001b419a1
+  P03_INTAKE_HASH: 9b0ffb43efca3f531a2467ed1f03296453d459f8
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  structural-and-science:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 26
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Confirm public lane and exact positive sparse source; no model or mixed fixture exists
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git sparse-checkout list|wc -l)" = 3
+          test ! -e simulations && test ! -e apps && test ! -e packages
+          test "$(git rev-parse HEAD:docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv)" = "$(git rev-parse "$P03:docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv")" || {
+            expected="$(git rev-parse HEAD:docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv)";test "$expected" = "$(printf '%s' "$P03_INTAKE_HASH")"
+          }
+          mkdir -p evidence
+      - name: Run the original fail-closed structural ledger and rebind legitimate retained artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 "$A01/check_ledger.py" >evidence/structural.json
+          test "$(jq -r '.errors|length' evidence/structural.json)" = 0
+          test "$(jq -r '.rows' evidence/structural.json)" = 256
+          for id in 16376914161 16399719428 16298832800;do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" >"evidence/$id.meta.json"
+            test "$(jq -r .expired "evidence/$id.meta.json")" = false
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" >"$RUNNER_TEMP/$id.zip"
+            echo "$(jq -r .digest "evidence/$id.meta.json"|cut -d: -f2)  $RUNNER_TEMP/$id.zip" | sha256sum -c -
+          done
+          python3 "$A01/recheck_thermo_origins.py" "$RUNNER_TEMP/16376914161.zip" >evidence/thermal.json
+          python3 "$A01/recheck_three_potentials.py" "$RUNNER_TEMP/16399719428.zip" >evidence/potential.json
+          python3 "$A01/recheck_visible_photon_receipt.py" "$RUNNER_TEMP/16298832800.zip" >evidence/visible.json
+          test "$(jq '.rows|length' evidence/thermal.json)" = 14
+          test "$(jq '.rows|length' evidence/potential.json)" = 8
+          test "$(jq '.rows|length' evidence/visible.json)" = 8
+          printf '%s\n' "$GITHUB_SHA" > evidence/harness-sha
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-ledger-and-independent-origins
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  terminal:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 26
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Confirm public lane and exact positive sparse source; no model or mixed fixture exists
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git sparse-checkout list|wc -l)" = 3
+          test ! -e simulations && test ! -e apps && test ! -e packages
+          test "$(git rev-parse HEAD:docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv)" = "$(git rev-parse "$P03:docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv")" || {
+            expected="$(git rev-parse HEAD:docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv)";test "$expected" = "$(printf '%s' "$P03_INTAKE_HASH")"
+          }
+          mkdir -p evidence
+      - name: Require terminal ledger; genuinely returns 2 while individual work is still open
+        run: |
+          set -euo pipefail
+          python3 "$A01/check_ledger.py" --require-terminal >evidence/terminal.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-terminal-authority-and-nonterminal-ids
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,127 @@
+name: A01 rebind native classroom platform gates on final root and Pages distributions
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-platform-final475.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+jobs:
+  actual:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lane: system, origin: root}
+          - {lane: system, origin: pages}
+          - {lane: export, origin: root}
+          - {lane: export, origin: pages}
+          - {lane: vault-synthetic, origin: pages}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /scripts/visual-audit.mjs
+            /scripts/e2e-subpath-and-export.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /scripts/audit-v4-p03-safe-pwa.mjs
+            /scripts/audit-v4-p03-benign-presenter.mjs
+            /scripts/audit-v4-p03-safe-export.mjs
+            /scripts/audit-v4-p03-vault-fixture.mjs
+            /scripts/audit-v4-p03-byok-fixture.mjs
+      - name: Verify the exact public branch, positive source set and runtime tree before dependency install
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 11
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p artifacts/premerge
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - run: pnpm install --ignore-scripts --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-ink-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48600018928
+          github-token: ${{ github.token }}
+          path: final-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-ink-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48600018928
+          github-token: ${{ github.token }}
+          path: final-manifests
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Check every runtime byte and use genuine browser fixtures without any live credential
+        env:
+          ORIGIN: ${{ matrix.origin }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web
+          mv "final-bases/$ORIGIN-dist" apps/web/dist
+          P=final-manifests/p03-closure-build
+          (cd apps/web/dist;find . -type f -print0 | sort -z | xargs -0 sha256sum)>artifacts/premerge/bound.SHA256SUMS
+          cmp artifacts/premerge/bound.SHA256SUMS "$P/$ORIGIN.SHA256SUMS"
+          test "$(wc -l < artifacts/premerge/bound.SHA256SUMS)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          export VITE_BASE_PATH="$(jq -er '.base' "$P/$ORIGIN.json")" PF_SHELL_EXPECTED_ENTRY="$(jq -er '.entry' "$P/$ORIGIN.json")"
+          export PF_E2E_BASE_PATH="$VITE_BASE_PATH"
+          google-chrome --version
+          printf '%s\n' "$GITHUB_SHA $PF_UI_PRODUCT $ORIGIN $LANE $VITE_BASE_PATH $PF_SHELL_EXPECTED_ENTRY" > artifacts/premerge/exact.txt
+          case "$LANE" in
+            system)
+              timeout 195 node scripts/audit-v4-p03-safe-pwa.mjs
+              timeout 195 node scripts/audit-v4-p03-benign-presenter.mjs ;;
+            export)
+              timeout 340 node scripts/audit-v4-p03-safe-export.mjs ;;
+            vault-synthetic)
+              test "$VITE_BASE_PATH" = /PhysForge/
+              mkdir -p local-http
+              ln -s "$PWD/apps/web/dist" local-http/PhysForge
+              python3 -m http.server 4173 --bind 127.0.0.1 --directory local-http > artifacts/premerge/local-http.log 2>&1 &
+              PID=$!; trap 'kill "$PID" 2>/dev/null || true' EXIT
+              for i in {1..25};do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null;then break;fi;sleep .2;done
+              timeout 195 node scripts/audit-v4-p03-vault-fixture.mjs
+              timeout 195 node scripts/audit-v4-p03-byok-fixture.mjs ;;
+            *) exit 2;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-final475-platform-${{ matrix.origin }}-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/pwa-vault
+            artifacts/p03-benign-presenter-*
+            artifacts/p03-safe-export
+            artifacts/byok-audit
+          if-no-files-found: error
+          retention-days: 30
