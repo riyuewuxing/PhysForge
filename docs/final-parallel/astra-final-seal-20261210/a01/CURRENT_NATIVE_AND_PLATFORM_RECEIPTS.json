@@ -1,0 +1,1387 @@
+{
+  "products": {
+    "native": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+    "currentBuild": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0"
+  },
+  "platform": [
+    [
+      16431470668,
+      {
+        "p03-safe-export/report.json": {
+          "fields": {
+            "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+            "source": "97a337c86e8cd76431271db92dc812483da91575",
+            "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+            "basePrefix": "/",
+            "objects": 5,
+            "morph": 2,
+            "perf": [
+              "samples",
+              "spanMs",
+              "medianDtMs",
+              "p95DtMs",
+              "maxDtMs",
+              "environment"
+            ],
+            "directRecorderCheck": [
+              "size",
+              "mimeType",
+              "isEbml",
+              "dataEvents",
+              "track",
+              "canvas"
+            ],
+            "pngCheck": [
+              "found",
+              "size",
+              "signature"
+            ],
+            "webmCheck": [
+              "found",
+              "size",
+              "type",
+              "isEbml"
+            ],
+            "lifecycleAfter": 1,
+            "externalRequests": 0
+          },
+          "checks": null,
+          "media": {
+            "directRecorderCheck": {
+              "size": 28222,
+              "mimeType": "video/webm",
+              "isEbml": true,
+              "dataEvents": 7,
+              "track": [
+                "kind",
+                "readyState",
+                "muted",
+                "supportsRequestFrame"
+              ],
+              "canvas": [
+                "width",
+                "height",
+                "pixels"
+              ]
+            },
+            "pngCheck": {
+              "found": true,
+              "size": 131938,
+              "signature": 4
+            },
+            "webmCheck": {
+              "found": true,
+              "size": 22109,
+              "type": "video/webm",
+              "isEbml": true
+            }
+          },
+          "members": {
+            "p03-safe-export/E04_3d-to-flat-first-interior.png": "5b4548ac41fcd1e5436b1c9dfd5eb4c6c902de674d5dc566b7683203a6434516",
+            "p03-safe-export/E04_3d.png": "ea7a649bc04db131b294a65e78ad2534fdd02ffcf7a2ae40fce459d84dbb3042",
+            "p03-safe-export/E04_3d-to-flat-hybrid.json": "207c2be3b399e6bb5d95ff7eb6bbff782cc346ab6e49d967355c8d2717ef3ea0",
+            "p03-safe-export/E04_flat-to-3d-first-interior.png": "b7c1cd0774ff0104de5df718981d50b9bff2327c798152db65d8a5c08c025b7b",
+            "p03-safe-export/E04_flat-to-3d-hybrid.json": "f53ef8e7de395ba79f2aad1ad6ed182ab1e5c8bebbf2e91be5e40eda22a8a8d5",
+            "p03-safe-export/E04_flat.png": "9c290ae50d800fd38df83abf6035bb537679fb999e4930c7dbc1788401e2a086",
+            "p03-safe-export/E10_3d-to-flat-first-interior.png": "ca9b6a27a4e836f56f344611250ce06c1d7d505a3fd876a957c35ab3f9b252e6",
+            "p03-safe-export/E10_3d-to-flat-hybrid.json": "766ee0c545076685cad311edb1a7e1da2aebff0be9e77623cfc87fa4ea955262",
+            "p03-safe-export/E10_3d.png": "a67e0d0e66b44e79dafe1cc313ad0ca1b598a0076057435fc58cd1ef6b00a32a",
+            "p03-safe-export/E10_flat-to-3d-first-interior.png": "0febb048a74c2abf9362ecf14c961d6a7a2142cdf55b6d4e885ba1337925569f",
+            "p03-safe-export/E10_flat-to-3d-hybrid.json": "30f58eb3b11d3361f719cff7b47ff53fd04e5bf16268b5f09ece6f293e945c0f",
+            "p03-safe-export/E10_flat.png": "8e091d35540e868275fd0df754b63c31daedbfe955f4cf570298636e6c88eb88",
+            "p03-safe-export/annotation-physforge-em-induction-double-rod-annotated.png": "aaa7093cf840936a476bcceaf307aff1bf0755b2b6fd53bde230d4f955d2365d",
+            "p03-safe-export/diagram-em-induction-double-rod-diagram.svg": "b9015adb1392a6b699c3ff71ed732c93e6fb1b4debae983dbb15732872afb201",
+            "p03-safe-export/recording-em-induction-double-rod-recording.webm": "f715d24688572f5e490e2f5cf70a521ce4635a0bf50bdba37607fbfcd8a5309c",
+            "p03-safe-export/report.json": "ec71484f04bb5184b03a8b5239b7a2396f3c238920b3e1fc1329163705a25e9d",
+            "p03-safe-export/strobe-em-induction-double-rod-strobe.png": "da7e528ad563d45fc0d9f52c090772a3e7aee71f8c46bfacf2a72bfc1af3b94a"
+          }
+        }
+      }
+    ],
+    [
+      16430990323,
+      {
+        "byok-audit/report.json": {
+          "fields": {
+            "sha": "97a337c86e8cd76431271db92dc812483da91575",
+            "headSha": null,
+            "checks": [
+              "deployment",
+              "cors",
+              "fixtureEndToEnd",
+              "realAuthenticatedProvider"
+            ],
+            "cors": 0
+          },
+          "checks": {
+            "deployment": "NOT_RUN",
+            "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+            "fixtureEndToEnd": "PASS",
+            "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+          },
+          "media": {},
+          "members": {
+            "byok-audit/03-candidate-config.png": "38654b4e69c550e385b0dd1f654320f9dbb8671f9484340c855eb6fb91a00a12",
+            "byok-audit/04-candidate-refined-scene.png": "a0b1eb328e05245d0fe4b925fd030bb90166f339d6e7fbef35935c399c3f6e50",
+            "byok-audit/05-applied-physics.png": "be183d7c0d0321541a8460a761b611bf8318f6e25802908f09d8dcdb7353b88d",
+            "byok-audit/06-safe-error.png": "12eaa6c4115f0c1282cb0351145893691517d74630163b41931cff32eac8b4c4",
+            "byok-audit/08-restored-preset.png": "ff178d985eeecf02016b8670dab6f0337c6960070392c1ef3ecb2b8a16f7592e",
+            "byok-audit/09-offline-encryption-tool.png": "3b706ff7ec263f295c51e3f4193154f0476326e162bf2b16462986ced56f3061",
+            "byok-audit/10-workbench-unlocked-vault.png": "2afb3a348c24065d504208b82ba63c37ba1c358b9617e75ed3ec69aa846d075b",
+            "byok-audit/11-vault-after-refresh-locked.png": "c09606db998ea4b9b323b03c7838b9b391652cb9cd188eb761763e7ebc4beb10",
+            "byok-audit/report.json": "58ba5bd02f445bed19061041c4594523699662651f9de0639dd46c56bb93c999",
+            "byok-audit/vault-report.json": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9"
+          }
+        },
+        "byok-audit/vault-report.json": {
+          "fields": {
+            "result": "PASS",
+            "checks": [
+              "offlineTool",
+              "importUnlockSwitch",
+              "refreshAndForget",
+              "cloudCiphertextFixture"
+            ]
+          },
+          "checks": {
+            "offlineTool": "PASS",
+            "importUnlockSwitch": "PASS",
+            "refreshAndForget": "PASS",
+            "cloudCiphertextFixture": "PASS"
+          },
+          "media": {},
+          "members": {
+            "byok-audit/03-candidate-config.png": "38654b4e69c550e385b0dd1f654320f9dbb8671f9484340c855eb6fb91a00a12",
+            "byok-audit/04-candidate-refined-scene.png": "a0b1eb328e05245d0fe4b925fd030bb90166f339d6e7fbef35935c399c3f6e50",
+            "byok-audit/05-applied-physics.png": "be183d7c0d0321541a8460a761b611bf8318f6e25802908f09d8dcdb7353b88d",
+            "byok-audit/06-safe-error.png": "12eaa6c4115f0c1282cb0351145893691517d74630163b41931cff32eac8b4c4",
+            "byok-audit/08-restored-preset.png": "ff178d985eeecf02016b8670dab6f0337c6960070392c1ef3ecb2b8a16f7592e",
+            "byok-audit/09-offline-encryption-tool.png": "3b706ff7ec263f295c51e3f4193154f0476326e162bf2b16462986ced56f3061",
+            "byok-audit/10-workbench-unlocked-vault.png": "2afb3a348c24065d504208b82ba63c37ba1c358b9617e75ed3ec69aa846d075b",
+            "byok-audit/11-vault-after-refresh-locked.png": "c09606db998ea4b9b323b03c7838b9b391652cb9cd188eb761763e7ebc4beb10",
+            "byok-audit/report.json": "58ba5bd02f445bed19061041c4594523699662651f9de0639dd46c56bb93c999",
+            "byok-audit/vault-report.json": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9"
+          }
+        }
+      }
+    ],
+    [
+      16430826348,
+      {
+        "p03-benign-presenter-pages/report.json": {
+          "fields": {
+            "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+            "source": "97a337c86e8cd76431271db92dc812483da91575",
+            "entry": "/PhysForge/assets/index-g19x9zvW.js",
+            "basePrefix": "/PhysForge/",
+            "model": "em-induction-double-rod",
+            "preset": "single-rod-battery-drive",
+            "scope": "Real two-window BroadcastChannel; E04 approved frictionless double-rod classroom deck only. Software browser, not a projector device or canonical mixed test.",
+            "checks": 8,
+            "shots": 4,
+            "errors": 0,
+            "external": 0,
+            "browser": "158.0.8127.88",
+            "status": "PASS_SCOPED_REAL_DUAL_WINDOW"
+          },
+          "checks": [
+            [
+              true,
+              "actual base and JS entry confirmed"
+            ],
+            [
+              true,
+              "real isolated presenter window contains no second simulation"
+            ],
+            [
+              true,
+              "approved actual E04 classroom notes from primary"
+            ],
+            [
+              true,
+              "actual playing time published by primary to second window"
+            ],
+            [
+              true,
+              "real blackout toggles on/off in primary, synchronizes disabling laser affordance"
+            ],
+            [
+              true,
+              "actual previous beat resets and pauses via approved authored deck"
+            ],
+            [
+              true,
+              "closed primary leaves stale snapshot without active presenter controls"
+            ],
+            [
+              true,
+              "zero page/HTTP/external errors"
+            ]
+          ],
+          "media": {},
+          "members": {
+            "p03-benign-presenter-pages/presenter-beat-1.png": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+            "p03-benign-presenter-pages/presenter-primary-closed.png": "ea2f450c8827fccc227c3eca48f090d187726daee039979b95a35847f05e9a42",
+            "p03-benign-presenter-pages/primary-beat-1.png": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+            "p03-benign-presenter-pages/primary-blackout.png": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+            "p03-benign-presenter-pages/report.json": "f2ff06eea6e9319ea27598432bddc496f7ebe972ba619a555ad73e428a10ae62",
+            "pwa-vault/offline-model.png": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08",
+            "pwa-vault/offline-vault.png": "4cb9b487ab87565fa4355463f3cabfc915a3d8eaff6718f3cd3a6ef3c728f520",
+            "pwa-vault/restored-vault.png": "028872955fdc34f1aefdc7391e4ac1f26ce4d74e316b1df0280d472b436aae14",
+            "pwa-vault/report.json": "5fb453d9af8a81ab1f245fef14ecf3b812f851d0ec727ba6b7bb5ad84f5f67b7",
+            "pwa-vault/synthetic-vault-backup.zip": "944fba03d45f156397f83d501c390c5db8ed236d7aefa8fe489498730dddcf84"
+          }
+        },
+        "pwa-vault/report.json": {
+          "fields": {
+            "source": "97a337c86e8cd76431271db92dc812483da91575",
+            "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+            "scope": "ISOLATED_SAFE_BROWSER_PWA_VAULT_NOT_FULL_L3",
+            "base": "/PhysForge/",
+            "checks": 9,
+            "files": 4,
+            "errors": 0,
+            "external": 0,
+            "failedResponses": 0,
+            "savedRecord": [
+              "id",
+              "kind",
+              "modelId",
+              "title",
+              "tags",
+              "updatedAt",
+              "source",
+              "payload"
+            ]
+          },
+          "checks": [
+            [
+              true,
+              "real service worker controls route and precache"
+            ],
+            [
+              true,
+              "real UI saves one IndexedDB record"
+            ],
+            [
+              true,
+              "offline reload still controlled"
+            ],
+            [
+              true,
+              "IndexedDB exact persisted record after offline reload"
+            ],
+            [
+              true,
+              "actual offline UI ZIP download"
+            ],
+            [
+              true,
+              "offline lazy model switch and new real record"
+            ],
+            [
+              true,
+              "fresh context actual ZIP import restores exact user record"
+            ],
+            [
+              true,
+              "import persisted after fresh reload"
+            ],
+            [
+              true,
+              "zero page/console/external/HTTP errors"
+            ]
+          ],
+          "media": {},
+          "members": {
+            "p03-benign-presenter-pages/presenter-beat-1.png": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+            "p03-benign-presenter-pages/presenter-primary-closed.png": "ea2f450c8827fccc227c3eca48f090d187726daee039979b95a35847f05e9a42",
+            "p03-benign-presenter-pages/primary-beat-1.png": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+            "p03-benign-presenter-pages/primary-blackout.png": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+            "p03-benign-presenter-pages/report.json": "f2ff06eea6e9319ea27598432bddc496f7ebe972ba619a555ad73e428a10ae62",
+            "pwa-vault/offline-model.png": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08",
+            "pwa-vault/offline-vault.png": "4cb9b487ab87565fa4355463f3cabfc915a3d8eaff6718f3cd3a6ef3c728f520",
+            "pwa-vault/restored-vault.png": "028872955fdc34f1aefdc7391e4ac1f26ce4d74e316b1df0280d472b436aae14",
+            "pwa-vault/report.json": "5fb453d9af8a81ab1f245fef14ecf3b812f851d0ec727ba6b7bb5ad84f5f67b7",
+            "pwa-vault/synthetic-vault-backup.zip": "944fba03d45f156397f83d501c390c5db8ed236d7aefa8fe489498730dddcf84"
+          }
+        }
+      }
+    ],
+    [
+      16430396365,
+      {
+        "p03-safe-export/report.json": {
+          "fields": {
+            "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+            "source": "97a337c86e8cd76431271db92dc812483da91575",
+            "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+            "basePrefix": "/PhysForge/",
+            "objects": 5,
+            "morph": 2,
+            "perf": [
+              "samples",
+              "spanMs",
+              "medianDtMs",
+              "p95DtMs",
+              "maxDtMs",
+              "environment"
+            ],
+            "directRecorderCheck": [
+              "size",
+              "mimeType",
+              "isEbml",
+              "dataEvents",
+              "track",
+              "canvas"
+            ],
+            "pngCheck": [
+              "found",
+              "size",
+              "signature"
+            ],
+            "webmCheck": [
+              "found",
+              "size",
+              "type",
+              "isEbml"
+            ],
+            "lifecycleAfter": 1,
+            "externalRequests": 0
+          },
+          "checks": null,
+          "media": {
+            "directRecorderCheck": {
+              "size": 96017,
+              "mimeType": "video/webm",
+              "isEbml": true,
+              "dataEvents": 6,
+              "track": [
+                "kind",
+                "readyState",
+                "muted",
+                "supportsRequestFrame"
+              ],
+              "canvas": [
+                "width",
+                "height",
+                "pixels"
+              ]
+            },
+            "pngCheck": {
+              "found": true,
+              "size": 131588,
+              "signature": 4
+            },
+            "webmCheck": {
+              "found": true,
+              "size": 17379,
+              "type": "video/webm",
+              "isEbml": true
+            }
+          },
+          "members": {
+            "p03-safe-export/E04_3d-to-flat-first-interior.png": "8cb0c8e186dab67fa87d543201147fcbd67530cf2e661581a1928a7f99e22cec",
+            "p03-safe-export/E04_3d.png": "ea7a649bc04db131b294a65e78ad2534fdd02ffcf7a2ae40fce459d84dbb3042",
+            "p03-safe-export/E04_3d-to-flat-hybrid.json": "3a1012e84117d4cc3ce0c89de43088960113368c2c60c64ca9b892f06633c4a2",
+            "p03-safe-export/E04_flat-to-3d-first-interior.png": "b7c1cd0774ff0104de5df718981d50b9bff2327c798152db65d8a5c08c025b7b",
+            "p03-safe-export/E04_flat-to-3d-hybrid.json": "b36b514ac91fa455e428fe6abb1ca50a81ec8cf062195c2271cefade97fbfaa0",
+            "p03-safe-export/E04_flat.png": "9c290ae50d800fd38df83abf6035bb537679fb999e4930c7dbc1788401e2a086",
+            "p03-safe-export/E10_3d-to-flat-first-interior.png": "f810c0a515272fc5f758d64b594b4a05a88012b36a09da164cbf30dca35b7e38",
+            "p03-safe-export/E10_3d-to-flat-hybrid.json": "2e0b9f3182226818884d087e4de9586c82ab51e1e3390f61c69c089facbaa872",
+            "p03-safe-export/E10_3d.png": "a67e0d0e66b44e79dafe1cc313ad0ca1b598a0076057435fc58cd1ef6b00a32a",
+            "p03-safe-export/E10_flat-to-3d-first-interior.png": "0febb048a74c2abf9362ecf14c961d6a7a2142cdf55b6d4e885ba1337925569f",
+            "p03-safe-export/E10_flat-to-3d-hybrid.json": "28d352094e8fcca68fb6c8003a9b7e8ff00aca86fd066ef6eada707128378e3c",
+            "p03-safe-export/E10_flat.png": "8e091d35540e868275fd0df754b63c31daedbfe955f4cf570298636e6c88eb88",
+            "p03-safe-export/annotation-physforge-em-induction-double-rod-annotated.png": "aaa500f4ab6a848defd1cb6424524c59ca67938bd6f125aa5d8a48ff6cb5d878",
+            "p03-safe-export/diagram-em-induction-double-rod-diagram.svg": "b9015adb1392a6b699c3ff71ed732c93e6fb1b4debae983dbb15732872afb201",
+            "p03-safe-export/recording-em-induction-double-rod-recording.webm": "c3dd7b5df18d997bfcd88267bd5b6a5e449ac114f442857ba1e8bc6e3c05f7f3",
+            "p03-safe-export/report.json": "27b9f61c592b5094633941bfa0937352ad85f64b8061e470ffe63d9e440ee98c",
+            "p03-safe-export/strobe-em-induction-double-rod-strobe.png": "ad49b7b171b6c4126a4aa2fa753e87264988c03345a427969fc602c7c0339bda"
+          }
+        }
+      }
+    ],
+    [
+      16430171712,
+      {
+        "p03-benign-presenter-root/report.json": {
+          "fields": {
+            "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+            "source": "97a337c86e8cd76431271db92dc812483da91575",
+            "entry": "/assets/index-MU3MNqrD.js",
+            "basePrefix": "/",
+            "model": "em-induction-double-rod",
+            "preset": "single-rod-battery-drive",
+            "scope": "Real two-window BroadcastChannel; E04 approved frictionless double-rod classroom deck only. Software browser, not a projector device or canonical mixed test.",
+            "checks": 8,
+            "shots": 4,
+            "errors": 0,
+            "external": 0,
+            "browser": "158.0.8127.88",
+            "status": "PASS_SCOPED_REAL_DUAL_WINDOW"
+          },
+          "checks": [
+            [
+              true,
+              "actual base and JS entry confirmed"
+            ],
+            [
+              true,
+              "real isolated presenter window contains no second simulation"
+            ],
+            [
+              true,
+              "approved actual E04 classroom notes from primary"
+            ],
+            [
+              true,
+              "actual playing time published by primary to second window"
+            ],
+            [
+              true,
+              "real blackout toggles on/off in primary, synchronizes disabling laser affordance"
+            ],
+            [
+              true,
+              "actual previous beat resets and pauses via approved authored deck"
+            ],
+            [
+              true,
+              "closed primary leaves stale snapshot without active presenter controls"
+            ],
+            [
+              true,
+              "zero page/HTTP/external errors"
+            ]
+          ],
+          "media": {},
+          "members": {
+            "p03-benign-presenter-root/presenter-beat-1.png": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+            "p03-benign-presenter-root/presenter-primary-closed.png": "ea2f450c8827fccc227c3eca48f090d187726daee039979b95a35847f05e9a42",
+            "p03-benign-presenter-root/primary-beat-1.png": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+            "p03-benign-presenter-root/primary-blackout.png": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+            "p03-benign-presenter-root/report.json": "6a44da6cfd28d85b629e8d9e523febb90013a50a3a7e9de91075926a6101aaad",
+            "pwa-vault/offline-model.png": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08",
+            "pwa-vault/offline-vault.png": "28811efd67ac9f85ca3852f8d52a12241bea9d965b2ebfc01f6670a4d8a37800",
+            "pwa-vault/report.json": "5e7513dd70a641bcc4403d6f3ec0bba7fcb6b9c93a5698dc6f8d3e65e86d5032",
+            "pwa-vault/restored-vault.png": "bf49289e3fdb6bde906d7d477c9d6faf4b9b085e27ed73a760edba2d430f3bc8",
+            "pwa-vault/synthetic-vault-backup.zip": "48f623897afa657f249fc46f6e75f8c1661c169ea926486148271daa3e90fdc2"
+          }
+        },
+        "pwa-vault/report.json": {
+          "fields": {
+            "source": "97a337c86e8cd76431271db92dc812483da91575",
+            "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+            "scope": "ISOLATED_SAFE_BROWSER_PWA_VAULT_NOT_FULL_L3",
+            "base": "/",
+            "checks": 9,
+            "files": 4,
+            "errors": 0,
+            "external": 0,
+            "failedResponses": 0,
+            "savedRecord": [
+              "id",
+              "kind",
+              "modelId",
+              "title",
+              "tags",
+              "updatedAt",
+              "source",
+              "payload"
+            ]
+          },
+          "checks": [
+            [
+              true,
+              "real service worker controls route and precache"
+            ],
+            [
+              true,
+              "real UI saves one IndexedDB record"
+            ],
+            [
+              true,
+              "offline reload still controlled"
+            ],
+            [
+              true,
+              "IndexedDB exact persisted record after offline reload"
+            ],
+            [
+              true,
+              "actual offline UI ZIP download"
+            ],
+            [
+              true,
+              "offline lazy model switch and new real record"
+            ],
+            [
+              true,
+              "fresh context actual ZIP import restores exact user record"
+            ],
+            [
+              true,
+              "import persisted after fresh reload"
+            ],
+            [
+              true,
+              "zero page/console/external/HTTP errors"
+            ]
+          ],
+          "media": {},
+          "members": {
+            "p03-benign-presenter-root/presenter-beat-1.png": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+            "p03-benign-presenter-root/presenter-primary-closed.png": "ea2f450c8827fccc227c3eca48f090d187726daee039979b95a35847f05e9a42",
+            "p03-benign-presenter-root/primary-beat-1.png": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+            "p03-benign-presenter-root/primary-blackout.png": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+            "p03-benign-presenter-root/report.json": "6a44da6cfd28d85b629e8d9e523febb90013a50a3a7e9de91075926a6101aaad",
+            "pwa-vault/offline-model.png": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08",
+            "pwa-vault/offline-vault.png": "28811efd67ac9f85ca3852f8d52a12241bea9d965b2ebfc01f6670a4d8a37800",
+            "pwa-vault/report.json": "5e7513dd70a641bcc4403d6f3ec0bba7fcb6b9c93a5698dc6f8d3e65e86d5032",
+            "pwa-vault/restored-vault.png": "bf49289e3fdb6bde906d7d477c9d6faf4b9b085e27ed73a760edba2d430f3bc8",
+            "pwa-vault/synthetic-vault-backup.zip": "48f623897afa657f249fc46f6e75f8c1661c169ea926486148271daa3e90fdc2"
+          }
+        }
+      }
+    ]
+  ],
+  "x02": [
+    [
+      16431205425,
+      {
+        "report": "p01-x02/report.json",
+        "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
+        "status": "PASS_MODEL_LOCAL",
+        "schema": null,
+        "keys": [
+          "source",
+          "validationSource",
+          "product",
+          "run",
+          "status",
+          "exports",
+          "rows",
+          "browser"
+        ],
+        "rows": 8,
+        "pass": 8,
+        "cases": [
+          {
+            "preset": "emf-voltmeter-across-source",
+            "host": "web",
+            "status": "PASS_MODEL_LOCAL"
+          },
+          {
+            "preset": "emf-voltmeter-across-source",
+            "host": "file",
+            "status": "PASS_MODEL_LOCAL"
+          },
+          {
+            "preset": "half-bias-rg-bias",
+            "host": "web",
+            "status": "PASS_MODEL_LOCAL"
+          },
+          {
+            "preset": "half-bias-rg-bias",
+            "host": "file",
+            "status": "PASS_MODEL_LOCAL"
+          },
+          {
+            "preset": "bulb-divider-vs-limit",
+            "host": "web",
+            "status": "PASS_MODEL_LOCAL"
+          },
+          {
+            "preset": "bulb-divider-vs-limit",
+            "host": "file",
+            "status": "PASS_MODEL_LOCAL"
+          },
+          {
+            "preset": "caliper-micrometer-drill",
+            "host": "web",
+            "status": "PASS_MODEL_LOCAL"
+          },
+          {
+            "preset": "caliper-micrometer-drill",
+            "host": "file",
+            "status": "PASS_MODEL_LOCAL"
+          }
+        ],
+        "examples": [
+          "preset",
+          "host",
+          "status",
+          "observations",
+          "nativeTransitions",
+          "screenshots",
+          "errors",
+          "legend",
+          "heldClock",
+          "paused"
+        ],
+        "pngs": 12,
+        "html": [
+          [
+            "p01-x02/bulb-divider-vs-limit.html",
+            2192603,
+            "8e2a6a75c7e768be25a1fc3de08131c2e22d6cbe99d39545101000ea00ba309f"
+          ],
+          [
+            "p01-x02/caliper-micrometer-drill.html",
+            2192606,
+            "b07f918c75e591d6e57ffb37199619586b687c95982eebe1166a7bdb75e848a1"
+          ],
+          [
+            "p01-x02/emf-voltmeter-across-source.html",
+            2192609,
+            "e6506bb04ec4577e5510f93387c260174e8e34bdf123d77c0181228b329f225d"
+          ],
+          [
+            "p01-x02/half-bias-rg-bias.html",
+            2192599,
+            "e09f0d8d8245182f34624d6ec345c4d282555c4655762a3b17a9641dceb06c42"
+          ]
+        ],
+        "unit": [
+          7,
+          56
+        ]
+      }
+    ],
+    [
+      16430971963,
+      {
+        "report": "direct-x02-remaining-scalars/report.json",
+        "reportHash": "5186ea3b1ca6f39eb5b2523cd0315f00dd2d28afd267520ce8c4bce78641cf9f",
+        "status": "PASS_SCOPED_X02_REMAINING_SCALARS",
+        "schema": "physforge.dot-direct.x02-remaining-scalars.v1",
+        "keys": [
+          "schema",
+          "mission",
+          "runMode",
+          "retryMode",
+          "scope",
+          "source",
+          "fixtures",
+          "hosts",
+          "rows",
+          "screenshots",
+          "errors",
+          "status",
+          "completedAt"
+        ],
+        "rows": 8,
+        "pass": 8,
+        "cases": [
+          {
+            "host": "web",
+            "preset": "emf-voltmeter-across-source",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "preset": "half-bias-rg-bias",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "preset": "bulb-divider-vs-limit",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "preset": "caliper-micrometer-drill",
+            "scope": "compact native vernier division enum",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "preset": "emf-voltmeter-across-source",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "preset": "half-bias-rg-bias",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "preset": "bulb-divider-vs-limit",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "preset": "caliper-micrometer-drill",
+            "scope": "compact native vernier division enum",
+            "status": "PASS_SCOPED"
+          }
+        ],
+        "examples": [
+          "host",
+          "viewport",
+          "preset",
+          "mode",
+          "setup",
+          "edits",
+          "status"
+        ],
+        "pngs": 20,
+        "html": []
+      }
+    ],
+    [
+      16430726496,
+      {
+        "report": "direct-x02-precision-touch/report.json",
+        "reportHash": "71581ee02ddc6fa086a9a41ef6c585b1f79233c9c6b3e5fdf2e225c6b7b07337",
+        "status": "PASS_SCOPED_X02_PRECISION_TOUCH",
+        "schema": "physforge.dot-direct.x02-precision-touch.v1",
+        "keys": [
+          "schema",
+          "mission",
+          "runMode",
+          "scope",
+          "source",
+          "fixtures",
+          "rows",
+          "screenshots",
+          "errors",
+          "externalRequests",
+          "status",
+          "completedAt",
+          "hosts"
+        ],
+        "rows": 6,
+        "pass": 6,
+        "cases": [
+          {
+            "host": "web",
+            "preset": "caliper-micrometer-drill",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "preset": "caliper-micrometer-drill",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "negativeControl": "trusted tap at the final actual micrometer-thimble handle point after hiding layer main",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "preset": "caliper-micrometer-drill",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "preset": "caliper-micrometer-drill",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "negativeControl": "trusted tap at the final actual micrometer-thimble handle point after hiding layer main",
+            "status": "PASS_SCOPED"
+          }
+        ],
+        "examples": [
+          "host",
+          "role",
+          "handleId",
+          "preset",
+          "viewport",
+          "before",
+          "path",
+          "touch",
+          "after",
+          "independentOracle",
+          "readoutChanged",
+          "cameraInvariant",
+          "status",
+          "screenshot"
+        ],
+        "pngs": 8,
+        "html": []
+      }
+    ],
+    [
+      16430321344,
+      {
+        "report": "dot-direct-x02-final-gate/report.json",
+        "reportHash": "12f71fc1d763f31ed4ae30d47d44c58ffbea8bc4004d2f2b75eb671fb5d54cf0",
+        "status": "PASS_SCOPED_ONLY_FOR_NEW_E_R_METER_SCALARS",
+        "schema": "physforge.dot-direct-x02-final-gate.v1",
+        "keys": [
+          "schema",
+          "source",
+          "branch",
+          "requested",
+          "offlineHtml",
+          "rows",
+          "images",
+          "errors",
+          "parity",
+          "result"
+        ],
+        "rows": 14,
+        "pass": 13,
+        "cases": [
+          {
+            "host": "web",
+            "scope": "main-layer hide/show suppresses and restores both meter-local editors",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "scope": "meter edit: voltmeter-across-source / rAmmeterOhm",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "scope": "meter edit: voltmeter-across-source / rVoltmeterOhm",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "scope": "meter edit: ammeter-in-series / rAmmeterOhm",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "scope": "meter edit: ammeter-in-series / rVoltmeterOhm",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "scope": "initial-state lock and reset recovery",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "scope": "main-layer hide/show suppresses and restores both meter-local editors",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "scope": "meter edit: voltmeter-across-source / rAmmeterOhm",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "scope": "meter edit: voltmeter-across-source / rVoltmeterOhm",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "scope": "meter edit: ammeter-in-series / rAmmeterOhm",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "scope": "meter edit: ammeter-in-series / rVoltmeterOhm",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "scope": "initial-state lock and reset recovery",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "scope": "both meter-local controls visible and anchored inside the same-candidate X02 canvas",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "scope": "large offline local-editor visibility spot (reused; not rerun)",
+            "status": "REUSED_PRIOR_SCOPED_PASS"
+          }
+        ],
+        "examples": [
+          "host",
+          "viewport",
+          "scope",
+          "hiddenLayer",
+          "restoredLayer",
+          "bothEditorsHiddenAndRestored",
+          "status"
+        ],
+        "pngs": 3,
+        "html": []
+      }
+    ],
+    [
+      16429972711,
+      {
+        "report": "direct-x02-native-touch/report.json",
+        "reportHash": "bc4ba233d0aa747d3d22d6a36b87ae8b18d18923b80b1e3181935e0ab0c5d335",
+        "status": "HOLD",
+        "schema": "physforge.dot-direct.x02-native-touch.v1",
+        "keys": [
+          "schema",
+          "mission",
+          "scope",
+          "source",
+          "files",
+          "rows",
+          "errors",
+          "screenshots",
+          "externalRequests",
+          "status",
+          "completedAt",
+          "hosts"
+        ],
+        "rows": 6,
+        "pass": 5,
+        "cases": [
+          {
+            "host": "web",
+            "wiring": "voltage-divider",
+            "preset": "bulb-divider-vs-limit",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "wiring": "current-limit",
+            "preset": "bulb-divider-vs-limit",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "web",
+            "negativeControl": "trusted touch tap on former bulb-slider handle after hiding layer main",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "wiring": "voltage-divider",
+            "preset": "bulb-divider-vs-limit",
+            "status": "PASS_SCOPED"
+          },
+          {
+            "host": "offline",
+            "wiring": "current-limit",
+            "status": "HOLD"
+          },
+          {
+            "host": "offline",
+            "negativeControl": "trusted touch tap on former bulb-slider handle after hiding layer main",
+            "status": "PASS_SCOPED"
+          }
+        ],
+        "examples": [
+          "host",
+          "wiring",
+          "preset",
+          "viewport",
+          "touchEnv",
+          "controlAccess",
+          "from",
+          "to",
+          "pointerLifecycle",
+          "before",
+          "after",
+          "independentOracle",
+          "cameraInvariant",
+          "status"
+        ],
+        "pngs": 9,
+        "html": []
+      }
+    ]
+  ],
+  "b2Chart": [
+    [
+      16429843985,
+      {
+        "rows": 8,
+        "shots": 14,
+        "all": true,
+        "narrow": [
+          {
+            "r": [
+              49,
+              89,
+              342,
+              358
+            ],
+            "inspect": [
+              52,
+              450.40625,
+              332,
+              185.59375
+            ],
+            "measuredObstacles": {
+              "toolbar": [
+                61,
+                375.40625,
+                359.421875,
+                58
+              ],
+              "potential": [
+                61,
+                340.40625,
+                164.046875,
+                29
+              ],
+              "scope-chip": [
+                160.9921875,
+                400.40625,
+                116.015625,
+                34
+              ],
+              "inspector": [
+                52,
+                450.40625,
+                332,
+                185.59375
+              ]
+            },
+            "chartScreen": [
+              258.25,
+              256.69399999999996,
+              86.904,
+              57.52799999999999
+            ],
+            "geometry": {
+              "rightReturn": 301.05,
+              "lowerReturn": 233.3616,
+              "clearance": -65.66760000000002,
+              "panelGap": -293.154,
+              "bottomGap": 132.77800000000002
+            }
+          }
+        ]
+      }
+    ],
+    [
+      16429819217,
+      {
+        "rows": 8,
+        "shots": 14,
+        "all": true,
+        "narrow": [
+          {
+            "r": [
+              49,
+              89,
+              342,
+              358
+            ],
+            "inspect": [
+              52,
+              450.40625,
+              332,
+              185.59375
+            ],
+            "measuredObstacles": {
+              "toolbar": [
+                61,
+                375.40625,
+                359.421875,
+                58
+              ],
+              "potential": [
+                61,
+                340.40625,
+                164.046875,
+                29
+              ],
+              "scope-chip": [
+                160.9921875,
+                400.40625,
+                116.015625,
+                34
+              ],
+              "inspector": [
+                52,
+                450.40625,
+                332,
+                185.59375
+              ]
+            },
+            "chartScreen": [
+              258.25,
+              256.69399999999996,
+              86.904,
+              57.52799999999999
+            ],
+            "geometry": {
+              "rightReturn": 301.05,
+              "lowerReturn": 233.3616,
+              "clearance": -65.66760000000002,
+              "panelGap": -293.154,
+              "bottomGap": 132.77800000000002
+            }
+          }
+        ]
+      }
+    ],
+    [
+      16429038430,
+      {
+        "rows": 2,
+        "shots": 2,
+        "all": true,
+        "narrow": [
+          {
+            "r": [
+              11,
+              236,
+              370,
+              395
+            ],
+            "inspect": null,
+            "measuredObstacles": null,
+            "chartScreen": null,
+            "geometry": null
+          }
+        ]
+      }
+    ]
+  ],
+  "b2Newest": {
+    "sha": "c3c9e15ff60cf781723d80d74c5b10522afb49b9e8ab2ccf4c6a58f6ab617412",
+    "len": 2208231,
+    "root": {
+      "source": "c73d398104ea1b534fbf7044312f9898251c3183",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "base": "/",
+      "entry": "/assets/index-DoO4yMPl.js",
+      "gzip": 349596,
+      "count": 648,
+      "manifestSha256": "07c575acad07896a88989869767338d548f0e111bd809f6cf8f10175f72963cf"
+    },
+    "pages": {
+      "source": "c73d398104ea1b534fbf7044312f9898251c3183",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-DQX96l28.js",
+      "gzip": 349597,
+      "count": 648,
+      "manifestSha256": "4529bf65cdac665db47ae19cfa084094da8fd4eb6612bd8a17b2e8c289676fd2"
+    },
+    "b4": [
+      [
+        "b4-size-fixtures-r678/elastic-equal-mass.html",
+        2499920
+      ],
+      [
+        "b4-size-fixtures-r678/inelastic-collision.html",
+        2499921
+      ]
+    ]
+  },
+  "receipts": [
+    {
+      "name": "a01-exact-platform-root-export",
+      "id": 16431470668,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:25a2e0f4ff3f1c8eb5866809d835aa4e14c96e4d27d1c388c159062079be6bab",
+      "bytes": 4838866,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-exact-platform-pages-vault-synthetic",
+      "id": 16430990323,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:3b254ec9be9d43e7940ffc6a544602fe58de482123c7695c42d50f3c5c7c1631",
+      "bytes": 2458817,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430990323",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-exact-platform-pages-system",
+      "id": 16430826348,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:9c05026264563663e8b55128ef982fd4576332d2ff7c22481e1c53f2aaa255b3",
+      "bytes": 1546654,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430826348",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-exact-platform-pages-export",
+      "id": 16430396365,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:8a9282060a386003085bd349eb49e16f19186fc518177cea96f60747518421f9",
+      "bytes": 4917163,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430396365",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-exact-platform-root-system",
+      "id": 16430171712,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:118d8526d5375a4d37501727c9c44219a847c28d3517340bfb7c8f1dc3a33afa",
+      "bytes": 1547396,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430171712",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-x02-real-joint",
+      "id": 16431205425,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
+      "bytes": 8053651,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-x02-native-remaining-scalars",
+      "id": 16430971963,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:58c7d19df4f09dc7c08a4cbe1c5ae20e46a673fb283509d67139f2a9c76483e2",
+      "bytes": 3700792,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-x02-native-precision-touch",
+      "id": 16430726496,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:61f6a12780d12f64884ae2776691da48c240ec8b01143cc5a26e2a3b53a058d5",
+      "bytes": 930118,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430726496",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-x02-native-final-gate",
+      "id": 16430321344,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:a81a322e1572e4d9cfbb7316ac6d9d70ec9545081d1a27259803723686512b10",
+      "bytes": 874457,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430321344",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-x02-native-native-touch",
+      "id": 16429972711,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:ed8d77d914d7c7e004d971f663e464473955754cce8d0726b7f5b399831c63ae",
+      "bytes": 952341,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16429972711",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-b2-clear-build",
+      "id": 16429904178,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:f541d85a9958222301d9790672dcc4a8995863a756b120c2923c97da6219edb8",
+      "bytes": 4314557,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429904178",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-native-root",
+      "id": 16429843985,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:176a84b2b0556debe7f8ba4fdcef248f4a4dacfab4be0f3569ecafdeeba88420",
+      "bytes": 5601106,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429843985",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-native-pages",
+      "id": 16429819217,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:728377a7404ff08f1089e8799cfe079faa9960002c710b4e974ed0b15e6e69d0",
+      "bytes": 5601218,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429819217",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-native-file",
+      "id": 16429038430,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:7d15c7e35759e9d1d2abbfb5eed79bbcb36ca64e97143c948a1b9ab3d4418023",
+      "bytes": 233302,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429038430",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-bases",
+      "id": 16428389994,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:254594f54389755682b6e976a8912bcfd1b45c1d9b6d92616877ea18371aa99f",
+      "bytes": 41753573,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16428389994",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-static",
+      "id": 16428043720,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:92cb1a394349e1e799549ca6873dd4ea8f6576986dd99620b37a0b384e8b522d",
+      "bytes": 88984,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16428043720",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-ink-static",
+      "id": 16430912502,
+      "run": 48600018928,
+      "source": "c73d398104ea1b534fbf7044312f9898251c3183",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:d1dfa9ef83dd307a54968d67b16155e4b01cbee3079da05d1e2c39559567c847",
+      "bytes": 88857,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16430912502",
+      "scope": "Real latest product build/static; its first browser stage refused an old embedded HTML hash before launch. Do not use it as native validation."
+    },
+    {
+      "name": "a01-b2-ink-build",
+      "id": 16429149834,
+      "run": 48600018928,
+      "source": "c73d398104ea1b534fbf7044312f9898251c3183",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:d80141ecefb1a14694ba4a355dd6e7ab445f5816f490d0fb8dd07002999fa1b7",
+      "bytes": 4314683,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429149834",
+      "scope": "Real latest product build/static; its first browser stage refused an old embedded HTML hash before launch. Do not use it as native validation."
+    },
+    {
+      "name": "a01-b2-ink-bases",
+      "id": 16429119910,
+      "run": 48600018928,
+      "source": "c73d398104ea1b534fbf7044312f9898251c3183",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:2a70e5271811443fe57b390bf8d86958d380cb871cc92ba077190aead9fbe041",
+      "bytes": 41754152,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429119910",
+      "scope": "Real latest product build/static; its first browser stage refused an old embedded HTML hash before launch. Do not use it as native validation."
+    }
+  ]
+}

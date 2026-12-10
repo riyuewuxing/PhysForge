@@ -12,7 +12,7 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json; https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md; https://github.com/riyuewuxing/PhysForge/actions/runs/48538994766",
         "boundary": "P01 15、P02 16 保持既有范围；预设特殊只准初态/静态的明确记录；S03 两键仅计数。"
       },
-      "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
+      "a01Status": "PAIRED_ENTRANCE_225_ALLOWED_ACROSS_EXACT_RECORDED_TUPLES__FULL_OTHER_GATES_OPEN",
       "applicableNewEvidence": [
         "ledger-origins"
       ],
@@ -42,8 +42,10 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json; https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md; https://github.com/riyuewuxing/PhysForge/actions/runs/48536819305; https://github.com/riyuewuxing/PhysForge/actions/runs/48534898408; https://github.com/riyuewuxing/PhysForge/actions/runs/48537654289",
         "boundary": "每项仅对应实际验收场景；不开放限制状态、不用时间推测全部物理。"
       },
-      "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
-      "applicableNewEvidence": [],
+      "a01Status": "X02_FOUR_JOINT_INDEPENDENT_AND_E10_NINE_SCOPED__OTHER_ROWS_OPEN",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425"
+      ],
       "officialApproval": false
     },
     {
@@ -56,8 +58,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48537654289/artifacts/16403210800; https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16403268315; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16402282845",
         "boundary": "非 60 Hz 结论，受限运动没有覆盖。"
       },
-      "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
-      "applicableNewEvidence": [],
+      "a01Status": "X02_HELD_READINGS_AND_PLATFORM_HYBRID_SCOPED__OTHER_ROWS_OPEN",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668"
+      ],
       "officialApproval": false
     },
     {
@@ -87,8 +92,12 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48536819305/artifacts/16401975612; https://github.com/riyuewuxing/PhysForge/actions/runs/48534102029/artifacts/16401165497; https://github.com/riyuewuxing/PhysForge/actions/runs/48536830550/artifacts/16401204342; https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16403174044; https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16401244878; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457",
         "boundary": "触控为可信 Chrome 仿真，不签实物；浏览器核心用实际源码而非模拟组件。"
       },
-      "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
-      "applicableNewEvidence": [],
+      "a01Status": "FOUR_X02_NATIVE_SCALARS_AND_PRECISE_DRAG__ONE_FRESH_OFFLINE_GATE_OPEN",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430726496",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16429972711"
+      ],
       "officialApproval": false
     },
     {
@@ -171,10 +180,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119545/artifacts/16403257740",
         "boundary": "混合用例不修改/执行；允许范围内 Hall/Flow 单独实际验证。"
       },
-      "a01Status": "SCOPED_NEW_13__CANONICAL_RED",
+      "a01Status": "AUTHORIZED_208_FILES_1215_ASSERTIONS__CANONICAL_S02_RED",
       "applicableNewEvidence": [
         "E10-ab-build",
-        "original-canonical-status"
+        "original-canonical-status",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16430912502"
       ],
       "officialApproval": false
     },
@@ -188,8 +198,10 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119545/artifacts/16401638041",
         "boundary": "获准内容之外没有执行；无授权继续访问限制项。"
       },
-      "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
-      "applicableNewEvidence": [],
+      "a01Status": "AUTHORIZED_SCENES_7_PACKS_5_16_Q__CANONICAL_43_RED",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48595360452/artifacts/16429401491"
+      ],
       "officialApproval": false
     },
     {
@@ -202,10 +214,12 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401518201; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401862794; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401298527",
         "boundary": "不是上线；只提供完全绑定构建产物。"
       },
-      "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
+      "a01Status": "TWO_PATHS_648_FILES_EACH_GZIP_CAPS_ACTUALLY_VERIFIED",
       "applicableNewEvidence": [
         "E10-ab-build",
-        "E10-candidate-Pages"
+        "E10-candidate-Pages",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429149834",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429119910"
       ],
       "officialApproval": false
     },
@@ -219,8 +233,13 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48538994766",
         "boundary": "未将 42 个代表实例冒充全部预设动态签字。"
       },
-      "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
-      "applicableNewEvidence": [],
+      "a01Status": "225_ALLOWED_DUAL_ENTRANCE_SUBGATES__PC_AND_EACH_ENTRY_SCENARIO_NOT_WHOLE_PROJECT",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48596384736",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48592025985",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425"
+      ],
       "officialApproval": false
     },
     {
@@ -233,8 +252,14 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16401244878; https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16403174044; https://github.com/riyuewuxing/PhysForge/actions/runs/48530655739; https://github.com/riyuewuxing/PhysForge/actions/runs/48536180464/artifacts/16400799444",
         "boundary": "真实在线 BYOK/CORS、凭证未授权且未测，不请在消息发送密钥。"
       },
-      "a01Status": "NEEDS_WORK__REUSE_UNDER_ADJUDICATION",
-      "applicableNewEvidence": [],
+      "a01Status": "EXACT_BROWSER_5DA12E_PLATFORM_VERIFIED__OTHER_FINAL_TUPLE_AND_REAL_SERVICE_SEPARATE",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430990323",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430826348",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430396365",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430171712"
+      ],
       "officialApproval": false
     },
     {
@@ -247,10 +272,12 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401802985",
         "boundary": "需要具备权限者确认可接受几何与场景差别。"
       },
-      "a01Status": "NEEDS_WORK_AND_APPROVAL",
+      "a01Status": "B2_OFFICE_MOBILE_CHART_PASS__SOURCE_RESISTOR_CAPTION_NEW_BUILD_AND_NATIVE_RECHECK_PENDING__FORMAL0_4",
       "applicableNewEvidence": [
         "gold-native",
-        "B3-fixed35"
+        "B3-fixed35",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429843985",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429149834"
       ],
       "officialApproval": false
     },
@@ -288,5 +315,6 @@
       "applicableNewEvidence": [],
       "officialApproval": false
     }
-  ]
+  ],
+  "latestCandidate": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0"
 }

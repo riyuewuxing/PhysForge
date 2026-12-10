@@ -367,6 +367,215 @@
         "report": null,
         "nativeOriginals": null
       }
+    },
+    {
+      "name": "a01-exact-platform-root-export",
+      "id": 16431470668,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:25a2e0f4ff3f1c8eb5866809d835aa4e14c96e4d27d1c388c159062079be6bab",
+      "bytes": 4838866,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-exact-platform-pages-vault-synthetic",
+      "id": 16430990323,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:3b254ec9be9d43e7940ffc6a544602fe58de482123c7695c42d50f3c5c7c1631",
+      "bytes": 2458817,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430990323",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-exact-platform-pages-system",
+      "id": 16430826348,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:9c05026264563663e8b55128ef982fd4576332d2ff7c22481e1c53f2aaa255b3",
+      "bytes": 1546654,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430826348",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-exact-platform-pages-export",
+      "id": 16430396365,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:8a9282060a386003085bd349eb49e16f19186fc518177cea96f60747518421f9",
+      "bytes": 4917163,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430396365",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-exact-platform-root-system",
+      "id": 16430171712,
+      "run": 48599174282,
+      "source": "97a337c86e8cd76431271db92dc812483da91575",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:118d8526d5375a4d37501727c9c44219a847c28d3517340bfb7c8f1dc3a33afa",
+      "bytes": 1547396,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430171712",
+      "scope": "Native same-origin platform fixture; no real secrets, equipment or deployment. See current joint digest."
+    },
+    {
+      "name": "a01-x02-real-joint",
+      "id": 16431205425,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
+      "bytes": 8053651,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-x02-native-remaining-scalars",
+      "id": 16430971963,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:58c7d19df4f09dc7c08a4cbe1c5ae20e46a673fb283509d67139f2a9c76483e2",
+      "bytes": 3700792,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-x02-native-precision-touch",
+      "id": 16430726496,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:61f6a12780d12f64884ae2776691da48c240ec8b01143cc5a26e2a3b53a058d5",
+      "bytes": 930118,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430726496",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-x02-native-final-gate",
+      "id": 16430321344,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:a81a322e1572e4d9cfbb7316ac6d9d70ec9545081d1a27259803723686512b10",
+      "bytes": 874457,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430321344",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-x02-native-native-touch",
+      "id": 16429972711,
+      "run": 48599464386,
+      "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:ed8d77d914d7c7e004d971f663e464473955754cce8d0726b7f5b399831c63ae",
+      "bytes": 952341,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16429972711",
+      "scope": "Four allowed X02 educational stocks or specified direct gate; 1 offline follow-up HOLD, one old reuse explicitly excluded from new counts."
+    },
+    {
+      "name": "a01-b2-clear-build",
+      "id": 16429904178,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:f541d85a9958222301d9790672dcc4a8995863a756b120c2923c97da6219edb8",
+      "bytes": 4314557,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429904178",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-native-root",
+      "id": 16429843985,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:176a84b2b0556debe7f8ba4fdcef248f4a4dacfab4be0f3569ecafdeeba88420",
+      "bytes": 5601106,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429843985",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-native-pages",
+      "id": 16429819217,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:728377a7404ff08f1089e8799cfe079faa9960002c710b4e974ed0b15e6e69d0",
+      "bytes": 5601218,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429819217",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-native-file",
+      "id": 16429038430,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:7d15c7e35759e9d1d2abbfb5eed79bbcb36ca64e97143c948a1b9ab3d4418023",
+      "bytes": 233302,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16429038430",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-bases",
+      "id": 16428389994,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:254594f54389755682b6e976a8912bcfd1b45c1d9b6d92616877ea18371aa99f",
+      "bytes": 41753573,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16428389994",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-clear-static",
+      "id": 16428043720,
+      "run": 48597826915,
+      "source": "3e524597f9aa1d5bf2dd8184b69bd9aa39641c5b",
+      "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+      "digest": "sha256:92cb1a394349e1e799549ca6873dd4ea8f6576986dd99620b37a0b384e8b522d",
+      "bytes": 88984,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48597826915/artifacts/16428043720",
+      "scope": "Final chart/toolbar, two themes/three origins, scoped build/static and genuine mobile originals at previous candidate."
+    },
+    {
+      "name": "a01-b2-ink-static",
+      "id": 16430912502,
+      "run": 48600018928,
+      "source": "c73d398104ea1b534fbf7044312f9898251c3183",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:d1dfa9ef83dd307a54968d67b16155e4b01cbee3079da05d1e2c39559567c847",
+      "bytes": 88857,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16430912502",
+      "scope": "Real latest product build/static; its first browser stage refused an old embedded HTML hash before launch. Do not use it as native validation."
+    },
+    {
+      "name": "a01-b2-ink-build",
+      "id": 16429149834,
+      "run": 48600018928,
+      "source": "c73d398104ea1b534fbf7044312f9898251c3183",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:d80141ecefb1a14694ba4a355dd6e7ab445f5816f490d0fb8dd07002999fa1b7",
+      "bytes": 4314683,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429149834",
+      "scope": "Real latest product build/static; its first browser stage refused an old embedded HTML hash before launch. Do not use it as native validation."
+    },
+    {
+      "name": "a01-b2-ink-bases",
+      "id": 16429119910,
+      "run": 48600018928,
+      "source": "c73d398104ea1b534fbf7044312f9898251c3183",
+      "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+      "digest": "sha256:2a70e5271811443fe57b390bf8d86958d380cb871cc92ba077190aead9fbe041",
+      "bytes": 41754152,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429119910",
+      "scope": "Real latest product build/static; its first browser stage refused an old embedded HTML hash before launch. Do not use it as native validation."
     }
   ],
   "fixed35": {
@@ -392,5 +601,7 @@
     "ref": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
     "pair": "c92dbbe3feac649b845329125555d307e17ba3ee5ce6ea38562b4f1c6bb6d933",
     "report": "e90e545eb2372fbb86e14eba63e723d5ddae06fb006105466e190fa70a559ee9"
-  }
+  },
+  "latestCandidate": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+  "currentProductReadiness": "BUILD_AND_SCOPED_STATIC_PROVEN__NATIVE_B2_NEW_CAPTION_PENDING"
 }
