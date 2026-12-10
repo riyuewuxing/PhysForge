@@ -438,6 +438,8 @@ async function openHost(host,origin){
       await cdp.send('Network.overrideNetworkState',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
       let failure='';try{await page.goto(url,{timeout:5000});}catch(e){failure=String(e?.message||e);}
       assert.match(failure,/ERR_INTERNET_DISCONNECTED/,'A01 off-hosts must reject reachable loopback inside the browser before any request route is installed or product is opened');
+      // A browser's native error document commits asynchronously after failed goto. Move to an explicit local document, then measure (no DOM override and never suppress the native negative).
+      await page.goto('about:blank',{waitUntil:'load'});await page.waitForFunction(()=>navigator.onLine===false,undefined,{timeout:5000});
       assert.equal(await page.evaluate(()=>navigator.onLine),false);
       networkReceipt={reachableFromFreshOnlineContext:true,offlineNativeError:'ERR_INTERNET_DISCONNECTED',onlineFlag:false};
     }finally{await new Promise(ok=>srv.close(ok));}

@@ -1,0 +1,120 @@
+name: 'A01 X02 touch verification: calibrated disconnected browser and fresh stock'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-x02-touch-calibrated.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  P01_VERIFIED_BUILD_SHA: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  P01_X02_PRODUCT: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  PHYSFORGE_BUILD_SHA: 475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  touch:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      matrix: {lane: [native-touch]}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /scripts/audit-dot-direct-x02-final-gate.mjs
+            /scripts/audit-dot-direct-x02-remaining-scalars.mjs
+            /docs/final-parallel/astra-final-seal-20261210/a01/x02_true_offline_touch.mjs
+            /scripts/audit-dot-direct-x02-precision-touch.mjs
+            /scripts/audit-dot-direct-x02-native-touch.mjs
+      - name: Verify source and positive sparse list; no simulation source checked out in direct-browser job
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git sparse-checkout list|wc -l)" = 10
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - run: pnpm install --ignore-scripts --frozen-lockfile
+      - name: Bind 648 current Pages runtime files before running a real classroom host
+        uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-ink-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48600018928
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-b2-ink-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48600018928
+          github-token: ${{ github.token }}
+          path: native-manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Bind process, build, origins and fonts with SHA manifests
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web artifacts/premerge
+          mv native-bases/pages-dist apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>artifacts/premerge/pages.SHA256SUMS
+          cmp artifacts/premerge/pages.SHA256SUMS native-manifest/p03-closure-build/pages.SHA256SUMS
+          test "$(wc -l <artifacts/premerge/pages.SHA256SUMS)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          echo "$GITHUB_SHA $PF_PRODUCT" > artifacts/premerge/exact-source-product.txt
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-x02-latest-real-joint
+          repository: riyuewuxing/PhysForge
+          run-id: 48605122010
+          github-token: ${{ github.token }}
+          path: joint
+      - name: Require tested four original HTML bytes and exercise the real direct-edit apparatus
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          DIR="$(realpath "$(dirname "$(find joint -name report.json -print -quit)")")"
+          export PF_X02_FINAL_GATE_HTML="$DIR/emf-voltmeter-across-source.html" PF_X02_REMAINING_SCALARS_HTML="$DIR/bulb-divider-vs-limit.html" PF_X02_PRECISION_HTML="$DIR/caliper-micrometer-drill.html" PF_X02_NATIVE_TOUCH_HTML="$DIR/bulb-divider-vs-limit.html"
+          export JOINT="$DIR"
+          python3 - <<'PY'
+          import json,os,hashlib,pathlib
+          d=pathlib.Path(os.environ['JOINT']);r=json.loads((d/'report.json').read_text());assert len(r['exports'])==4 and r['product']==os.environ['PF_PRODUCT'];assert all(hashlib.sha256((d/e['file']).read_bytes()).hexdigest()==e['sha256'] for e in r['exports'])
+          PY
+          if [ "$LANE" = native-touch ]; then timeout 1300 node "$A01/x02_true_offline_touch.mjs" both; else timeout 1300 node "scripts/audit-dot-direct-x02-$LANE.mjs" both; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-x02-truly-disconnected-touch
+          path: |
+            artifacts/direct-x02-*
+            artifacts/dot-direct-x02-*
+            artifacts/premerge
+          retention-days: 30
+          if-no-files-found: error

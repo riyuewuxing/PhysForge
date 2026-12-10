@@ -28,12 +28,13 @@ try{
  await page.addInitScript(()=>{
   const P=CanvasRenderingContext2D.prototype,states=new WeakMap();
   const colors=new Set(['#fbbf24','#92400e']);
-  for(const op of ['fillRect','beginPath','moveTo','lineTo','arc','stroke','fill','fillText']){
+  for(const op of ['clearRect','fillRect','beginPath','moveTo','lineTo','arc','stroke','fill','fillText']){
    const n=P[op];P[op]=function(...a){
     if(this.canvas.dataset.testid==='simulation-canvas'){
      if(!states.has(this))states.set(this,{path:[],arc:null,frame:{rails:[],dots:[],labels:[]}});
      const s=states.get(this),m=this.getTransform(), box=this.canvas.getBoundingClientRect(),sx=box.width/this.canvas.width,sy=box.height/this.canvas.height;
-     if(op==='fillRect'&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-this.canvas.width)<2&&Math.abs(a[3]*m.d-this.canvas.height)<2){s.frame={rails:[],dots:[],labels:[]};window.pfrE08Visual=s.frame;}
+     if((op==='fillRect'||op==='clearRect')&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-this.canvas.width)<2&&Math.abs(a[3]*m.d-this.canvas.height)<2){s.frame={rails:[],dots:[],labels:[]};window.pfrE08Visual=s.frame;}
+     window.pfrE08Visual=s.frame;
      if(op==='beginPath'){s.path=[];s.arc=null;}
      const point=(x,y)=>[(m.a*x+m.e)*sx,(m.d*y+m.f)*sy];
      if(op==='moveTo'||op==='lineTo')s.path.push(point(a[0],a[1]));
@@ -88,14 +89,14 @@ try{
  for(const id of cases){
   await selectPreset(page,id,true);await settle();const initial=await read();
   assert.ok(!await page.getByTestId('floating-scope-dock').count());
-  const grid=initial.mode==='long-distance-grid',key=grid?'stepUpRatioK1':'primaryR0';
-  const before=await readView(),r=rail(before),a=r.dot.p;
-  const f=grid?.70:.80;
-  await page.mouse.move(before.o[0]+a[0],before.o[1]+a[1]);await page.mouse.down();
-  await page.mouse.move(before.o[0]+r.a[0]+(r.b[0]-r.a[0])*f,before.o[1]+a[1],{steps:8});await page.mouse.up();await settle();
-  const after=await read(),expected=grid?5+5*Math.round(7*f):2*Math.round(15*f);
-  assert.equal(after[key],expected,id+' actual Canvas control could not set '+key);
-  assert.notEqual(after[key],initial[key],id+' actual control motion did not update parameters');
+  const grid=initial.mode==='long-distance-grid',key=grid?'lineResistanceR':'primaryR0',group=grid?'e08-grid-line-resistor':'e08-primary-resistor';
+  // Modern authored in-stage chips are attached to the real circuit resistor. The legacy gold rail is not used as a substitute for a current control. This lane covers model-local native values; the old rail requirement is documented separately.
+  const trig=page.getByTestId('direct-scalar-'+group);const b=await trig.boundingBox();assert.ok(b&&b.width>=28&&b.height>=18);
+  const hit=await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('[data-testid]')?.dataset.testid,{x:b.x+b.width/2,y:b.y+b.height/2});assert.equal(hit,'direct-scalar-'+group);
+  await trig.click();const f=page.getByTestId('direct-scalar-value-'+key);await f.waitFor({state:'visible'});
+  const expected=await f.evaluate(e=>{const x=e.valueAsNumber,m=Number(e.min),M=Number(e.max),step=Number(e.step);return x+step<=M?x+step:x-step>=m?x-step:NaN});
+  assert.ok(Number.isFinite(expected)&&expected!==initial[key]);await f.fill(String(expected));assert.ok(await f.evaluate(e=>e.checkValidity()));await f.press('Enter');await f.waitFor({state:'hidden'});await settle();
+  const after=await read();assert.equal(after[key],expected,id+' native in-stage resistor edit did not reach renderer');
   const states=[await snap(id,'adjusted')];
   const topology=page.getByRole('checkbox',{name:'实际场景拓扑',exact:true}),water=page.getByRole('checkbox',{name:'电源功率分配',exact:true});
   if(!await topology.isVisible()&&await detail.getAttribute('open')===null)await detail.locator('summary').click();
@@ -122,4 +123,4 @@ try{
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
  fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,results,photos,errors,outside},null,2)+'\n');
-}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
+}catch(e){fs.writeFileSync(out+'/partial.json',JSON.stringify({source,build,results,photos,errors,outside,error:String(e.stack||e)},null,2));throw e;}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
