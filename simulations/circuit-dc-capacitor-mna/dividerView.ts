@@ -123,8 +123,8 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
     for(let i=1;i<9;i++){const t=i/9,off=i%2?amp:-amp;points.push(pt(a.x+dx*t+nx*off,a.y+dy*t+ny*off));}
     points.push(b);trace(points,c1,c2,wireWidth*.78);
   }
-  function label(p:Point,text:string,color=ink,size=f) {
-    const q=s(p);ctx.save();ctx.font='600 '+size+'px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  function label(p:Point,text:string,color=ink,size=f,dyPx=0) {
+    const screen=s(p),q={x:screen.x,y:screen.y+dyPx};ctx.save();ctx.font='600 '+size+'px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.strokeStyle=paper?'rgba(255,255,255,.95)':'rgba(12,17,23,.88)';ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeText(text,q.x,q.y);
     ctx.fillStyle=color;ctx.fillText(text,q.x,q.y);ctx.restore();
   }
@@ -181,7 +181,8 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   flow(g.branchIn,state.branchCurrent2,tap);flow(g.lampReturn,state.branchCurrent2,low);flow(g.groundReturn,state.totalCurrent,low);
   // Fixed label lanes leave both branches and the wiper readable at endpoints.
   label(pt(X_SOURCE+.46,BATTERY_Y+.17),'E = '+params.emf.toFixed(1)+' V',high);
-  label(pt(-1.175,Y_TOP+.16),'r = '+params.internalR.toFixed(1)+' Ω',ink);
+  const resistorText='r = '+params.internalR.toFixed(1)+' Ω';
+  label(pt(-1.175,Y_TOP+.16),resistorText,ink);
   label(pt(-.96,.95),'R上 '+(DIVIDER_RESISTANCE-dividerLowerResistance(params.sliderR)).toFixed(1)+' Ω');
   label(pt(-.96,.73),'R下 '+dividerLowerResistance(params.sliderR).toFixed(1)+' Ω');
   label(pt(-.96,-.25),'I总 = '+state.totalCurrent.toFixed(2)+' A',mid);
@@ -189,7 +190,17 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   label(dividerWiperLabelAnchor(params.sliderR),'滑片 '+(dividerLowerResistance(params.sliderR)*5).toFixed(0)+'%',warm,Math.max(9,f*.84));
   label(pt(X_LAMP,Y_LAMP-.29),'P灯 = '+state.outputPower.toFixed(2)+' W',warm,Math.max(10,f*.88));
   if(layers.has('potential-labels')){
-    label(pt(X_SOURCE+.23,Y_TOP+.16),source.toFixed(2)+' V',high);
+    // Real label ink has a fixed minimum CSS size, even when the schematic is
+    // compact. Keep the authored common baseline unless the two text boxes
+    // would touch. Lift only the voltage annotation; circuit position, resistor
+    // label, native input anchors, colours, precision and mark sizes stay fixed.
+    const sourceText=source.toFixed(2)+' V',voltageAnchor=pt(X_SOURCE+.23,Y_TOP+.16);
+    ctx.save();ctx.font='600 '+f+'px system-ui, sans-serif';
+    const centers=len(Math.abs(-1.175-voltageAnchor.x));
+    const pairHalfWidth=(ctx.measureText(sourceText).width+ctx.measureText(resistorText).width)/2;
+    ctx.restore();
+    const lane=centers-pairHalfWidth<4 ? -(f+5) : 0;
+    label(voltageAnchor,sourceText,high,f,lane);
     label(pt(X_WIPER+.12,Y_TOP+.16),terminal.toFixed(2)+' V',mid);
     label(pt(.88,Y_LAMP+.26),lamp.toFixed(2)+' V',tap,Math.max(9,f*.86));
     label(pt(-.90,Y_BOTTOM-.14),'0.00 V',low);
