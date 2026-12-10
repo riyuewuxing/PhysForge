@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { thermoCyclesKineticMdPlugin } from './plugin.js';
 import { createInitialState, stepThermoCycleMd, type ThermoCycleMdParams } from './engine.js';
-import { CARNOT_T_RAIL, INVALID_T_AXIS, MD_SPEED_RAIL } from './sceneGeometry.js';
+import { CARNOT_T_RAIL, INVALID_T_AXIS, MD_SPEED_RAIL, invalidTemperatureX } from './sceneGeometry.js';
 
 const resolve = (overrides: Partial<ThermoCycleMdParams>) =>
   resolvePluginParams<ThermoCycleMdParams>(thermoCyclesKineticMdPlugin.paramSchema, overrides);
@@ -56,7 +56,7 @@ describe('T02 direct input handles', () => {
     expect(thermoCyclesKineticMdPlugin.getControlHandles!(running, params)).toEqual([]);
   });
 
-  it('never lets a valid Carnot handle drag into crossed reservoirs and can recover the crossed preset', () => {
+  it('protects the valid rail, preserves invalid requests on their own axis, and recovers at an explicit valid target', () => {
     const valid = resolve({ mode: 'cycle-carnot', tHotK: 600, tColdK: 450, compressionRatioV2OverV1: 2.5, molesN: 1 });
     const validState = createInitialState(valid);
     expect(validState.cycle.valid).toBe(true);
@@ -70,7 +70,14 @@ describe('T02 direct input handles', () => {
     const crossed = resolve({ mode: 'cycle-carnot', tHotK: 400, tColdK: 450, compressionRatioV2OverV1: 2.5, molesN: 1 });
     expect(createInitialState(crossed).cycle.valid).toBe(false);
     const crossedHandle = thermoCyclesKineticMdPlugin.getControlHandles!(createInitialState(crossed), crossed).find(h => h.id === 'carnot-t-hot')!;
-    const recover = crossedHandle.onDrag({ x: INVALID_T_AXIS.x0, y: INVALID_T_AXIS.yHot });
+    const belowSchema = crossedHandle.onDrag({ x: INVALID_T_AXIS.x0, y: INVALID_T_AXIS.yHot });
+    expect(belowSchema.tHotK).toBe(400);
+    expect(createInitialState({ ...crossed, tHotK: Number(belowSchema.tHotK) }).cycle.valid).toBe(false);
+    expect(crossedHandle.onDrag(crossedHandle.position).tHotK).toBe(400);
+    const equality = crossedHandle.onDrag({ x: invalidTemperatureX(450), y: INVALID_T_AXIS.yHot });
+    expect(equality.tHotK).toBe(450);
+    expect(createInitialState({ ...crossed, tHotK: Number(equality.tHotK) }).cycle.valid).toBe(false);
+    const recover = crossedHandle.onDrag({ x: invalidTemperatureX(500), y: INVALID_T_AXIS.yHot });
     expect(recover.tHotK).toBe(500);
     expect(crossedHandle.onDrag({ x: Number.POSITIVE_INFINITY, y: Number.NaN }).tHotK).toBe(400);
     const recovered = createInitialState({ ...crossed, tHotK: Number(recover.tHotK) });
