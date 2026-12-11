@@ -1,0 +1,96 @@
+name: '4693: distinguish a genuine pupil projection from a button/class flip on each of 59 allowed named files, 2 widths, 2 palettes, including working wave and generic controls'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-all-59-authored-pupil-projection-effect.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: 469323f1592d3e9f49d907652f3f57d7c73f6792
+  P01_VERIFIED_BUILD_SHA: 469323f1592d3e9f49d907652f3f57d7c73f6792
+  P01_X02_PRODUCT: 469323f1592d3e9f49d907652f3f57d7c73f6792
+  PHYSFORGE_BUILD_SHA: 469323f1592d3e9f49d907652f3f57d7c73f6792
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  two_native_physics_edits:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        family: [ordinary,previous,acoustic]
+        width: [1024,1729]
+        palette: [chalkboard,projector]
+    env:
+      PF_FAM: ${{ matrix.family }}
+      PF_WIDTH: ${{ matrix.width }}
+      PF_PALETTE: ${{ matrix.palette }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml apps packages simulations content scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}', path: fonts}
+      - name: Read only the named already compiled archive with its exact SHA; never navigate to a different preset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd fonts;sha256sum -c SHA256SUMS);install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          case "$PF_FAM" in
+            ordinary) id=16510432950;digest=50ee9343e197c195b51a6dd660200e4c9ab34c739696869b7ac5f60dd15cac32;export PF_MF=21-manifest.json ;;
+            previous) id=16510437619;digest=832fc7e312851d0096a2c685f948600253fa0444ec15cd7103ef91fb173fb240;export PF_MF=nineteen.json ;;
+            acoustic) id=16509897797;digest=8e7c865080206ebd206e22a65c38080b5ee2fe8fbbb3c5b0016e5dabc9d25150;export PF_MF=waves.json ;;
+            *) exit 1;;
+          esac
+          gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$id/zip" > "$RUNNER_TEMP/named.zip"
+          echo "$digest  $RUNNER_TEMP/named.zip" | sha256sum -c -
+          mkdir -p offline;unzip -q "$RUNNER_TEMP/named.zip" -d offline
+          timeout 650 node "$A01/scoped_pupil_projection_behavior_59.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-4693-pupil-projection-${{ matrix.family }}-${{ matrix.width }}-${{ matrix.palette }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
