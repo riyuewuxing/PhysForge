@@ -27,7 +27,7 @@ jobs:
     env:
       PF_BASE: pages
       PF_HOST: ${{ matrix.host }}
-      PF_SCOPE: full-21
+      PF_SCOPE: changed-three-rolling
       PF_WIDTH: ${{ matrix.width }}
       PF_THEME: ${{ matrix.theme }}
     steps:
@@ -105,6 +105,7 @@ jobs:
           fc-cache "$HOME/.local/share/fonts/a01"
           mkdir -p apps/web;mv "native-bases/$PF_BASE-dist" apps/web/dist
           if ! /usr/bin/python3 -c "from PIL import Image";then sudo apt-get -q update && sudo apt-get -qy --no-install-recommends install python3-pil;fi
+          # This new product only changes the three rolling stocks here. FB55's 21-key matrix and all 42 fixed per-shard assertions remain unmodified on their run.
           timeout 950 node "$A01/cf3a_three_rolling_visuals.mjs"
           test -s evidence/classroom-$PF_HOST-$PF_WIDTH-$PF_THEME/report.json
           /usr/bin/python3 "$A01/contact_21_stock_visuals.py" "evidence/classroom-$PF_HOST-$PF_WIDTH-$PF_THEME"
