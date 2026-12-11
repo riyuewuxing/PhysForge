@@ -1,0 +1,1327 @@
+{
+  "sourceProduct": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "parentProduct": "20b37f919166829e2908963c9e81713c5e3af83d",
+  "appBlobBefore": "53ff479264c610e1f94747cceb271b72fed7f9f6",
+  "appBlobAfter": "14181cfa22cdaf164e3eeeb64c53081701dcf6c4",
+  "risk": "A genuine unrelated default E04 classroom including its battery, conductor, current and controls was visibly painted while other requested lessons loaded. No reset/force/deployment/formal approval.",
+  "negativeOriginal": {
+    "run": 48764488587,
+    "archive": 16513005152,
+    "exit": 1,
+    "diagnosis": "first trial did not satisfy the actual void | Promise<void> return contract, and was never promoted"
+  },
+  "firstPaint": {
+    "run": 48765217017,
+    "artifact": 16512566642,
+    "archive": "sha256:424143bd6b4c2290460ba25dcf494c04dca92361b864e66e117b8a39119cbfe5",
+    "size": {
+      "baseline": {
+        "entry": "assets/index-BjFma68l.js",
+        "gzip": 349656,
+        "sha256": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b"
+      },
+      "trial": {
+        "entry": "assets/index-iUjhK71N.js",
+        "gzip": 349944,
+        "sha256": "00171402a608a861f9dcc71716a59bf84cb94e2cdf30e5f211093d9147072f98"
+      }
+    },
+    "sha": "57c2b9daa9b2f87d31e382ae49cbc002209937926b79bf13e2d940663bcfa844",
+    "meta": {
+      "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+      "runner": "e274f6eee9f191c48a2d08a495b1164410be3daf",
+      "headless": "158.0.8127.88",
+      "scope": "Actual local build served under /PhysForge/, no mocked application response. Normal network and separately labelled 80 ms / 2 Mbit/s cold test. Native canvas object plus genuinely presented browser filmstrip, not RAF counts."
+    },
+    "rows": [
+      {
+        "variant": "baseline",
+        "request": "wave-vibration-coupling",
+        "expected": "wave-vibration-coupling",
+        "preset": "transverse-slope-rule",
+        "delay": "normal",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 85.59999999999127
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 594.5
+          },
+          {
+            "phase": "wave-vibration-coupling",
+            "ms": 868.6999999999971
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 626.5999999999913,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "baseline-wave-vibration-coupling-normal-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          },
+          {
+            "id": "wave-vibration-coupling",
+            "ms": 886.6999999999971,
+            "colors": 319,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1215,
+              642
+            ],
+            "physicalOwner": "induction",
+            "file": "baseline-wave-vibration-coupling-normal-wave-vibration-coupling-actual-canvas.png",
+            "sha256": "1120a97ab5aeba21f1f68c05a666e1591d62c560ae5979e830bbe5162c2a4ee7"
+          }
+        ],
+        "wrongActual": [
+          "em-induction-double-rod"
+        ],
+        "final": {
+          "file": "baseline-wave-vibration-coupling-normal-actual-host.png",
+          "sha256": "a965c3acbdfc73f1c4b5d3b9a5f0c8b5f58a1b9f9778bb12a8fa496c68ad83b6"
+        },
+        "filmstripFrames": 9,
+        "filmstrip": [
+          {
+            "time": 1796985433.209521,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "baseline-wave-vibration-coupling-normal-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985433.309518,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "baseline-wave-vibration-coupling-normal-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "baseline",
+        "request": "wave-vibration-coupling",
+        "expected": "wave-vibration-coupling",
+        "preset": "transverse-slope-rule",
+        "delay": "emulated-80ms-2Mbit",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 1460.1000000000058
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 5501.200000000012
+          },
+          {
+            "phase": "wave-vibration-coupling",
+            "ms": 6112.100000000006
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 5510.800000000003,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "baseline-wave-vibration-coupling-emulated-80ms-2Mbit-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          },
+          {
+            "id": "wave-vibration-coupling",
+            "ms": 6125.5,
+            "colors": 319,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1215,
+              642
+            ],
+            "physicalOwner": "induction",
+            "file": "baseline-wave-vibration-coupling-emulated-80ms-2Mbit-wave-vibration-coupling-actual-canvas.png",
+            "sha256": "1120a97ab5aeba21f1f68c05a666e1591d62c560ae5979e830bbe5162c2a4ee7"
+          }
+        ],
+        "wrongActual": [
+          "em-induction-double-rod"
+        ],
+        "final": {
+          "file": "baseline-wave-vibration-coupling-emulated-80ms-2Mbit-actual-host.png",
+          "sha256": "fd6e9f71af7b8ff2d30eea76b2106f9f50195271148bb0c810b062e72a66dd05"
+        },
+        "filmstripFrames": 14,
+        "filmstrip": [
+          {
+            "time": 1796985434.561976,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "baseline-wave-vibration-coupling-emulated-80ms-2Mbit-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985436.059408,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "baseline-wave-vibration-coupling-emulated-80ms-2Mbit-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "baseline",
+        "request": "comp-chaos-normal-coriolis",
+        "expected": "comp-chaos-normal-coriolis",
+        "preset": "coupled-normal-modes-beat",
+        "delay": "normal",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 36
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 192.70000000001164
+          },
+          {
+            "phase": "comp-chaos-normal-coriolis",
+            "ms": 422.8000000000029
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 203.8000000000029,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "baseline-comp-chaos-normal-coriolis-normal-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          },
+          {
+            "id": "comp-chaos-normal-coriolis",
+            "ms": 436.20000000001164,
+            "colors": 162,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1215,
+              642
+            ],
+            "physicalOwner": "induction",
+            "file": "baseline-comp-chaos-normal-coriolis-normal-comp-chaos-normal-coriolis-actual-canvas.png",
+            "sha256": "dc0f2eacb3bbc3844998fbe695ae7796821cfa90bf1a17283317f69e9d7cb163"
+          }
+        ],
+        "wrongActual": [
+          "em-induction-double-rod"
+        ],
+        "final": {
+          "file": "baseline-comp-chaos-normal-coriolis-normal-actual-host.png",
+          "sha256": "18402be739ad0f8ae852c67db6a97c0fc87a67e49493fec8094a092a2e0a0dbe"
+        },
+        "filmstripFrames": 9,
+        "filmstrip": [
+          {
+            "time": 1796985441.009209,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "baseline-comp-chaos-normal-coriolis-normal-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985441.042541,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "baseline-comp-chaos-normal-coriolis-normal-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "baseline",
+        "request": "comp-chaos-normal-coriolis",
+        "expected": "comp-chaos-normal-coriolis",
+        "preset": "coupled-normal-modes-beat",
+        "delay": "emulated-80ms-2Mbit",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 1455.800000000003
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 5488.400000000009
+          },
+          {
+            "phase": "comp-chaos-normal-coriolis",
+            "ms": 6025.199999999997
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 5497,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "baseline-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          },
+          {
+            "id": "comp-chaos-normal-coriolis",
+            "ms": 6037.400000000009,
+            "colors": 162,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1215,
+              642
+            ],
+            "physicalOwner": "induction",
+            "file": "baseline-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-comp-chaos-normal-coriolis-actual-canvas.png",
+            "sha256": "dc0f2eacb3bbc3844998fbe695ae7796821cfa90bf1a17283317f69e9d7cb163"
+          }
+        ],
+        "wrongActual": [
+          "em-induction-double-rod"
+        ],
+        "final": {
+          "file": "baseline-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-actual-host.png",
+          "sha256": "c8f759216a8fcc0c2034d0714bcf9e6a61576635de4028e9089dda5499508669"
+        },
+        "filmstripFrames": 14,
+        "filmstrip": [
+          {
+            "time": 1796985441.773147,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "baseline-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985443.25912,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "baseline-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "baseline",
+        "request": "optics-ray-studio",
+        "expected": "builder-optics-ray",
+        "preset": "tir-water-air",
+        "delay": "normal",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 36.80000000000291
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 186.3000000000029
+          },
+          {
+            "phase": "builder-optics-ray",
+            "ms": 423.5
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 197.5,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "baseline-optics-ray-studio-normal-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          },
+          {
+            "id": "builder-optics-ray",
+            "ms": 439.90000000000873,
+            "colors": 1014,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1215,
+              642
+            ],
+            "physicalOwner": "induction",
+            "file": "baseline-optics-ray-studio-normal-builder-optics-ray-actual-canvas.png",
+            "sha256": "eee0ec4e405f5d545264e2fc6f5f7d5ef3ea5972bce19c5266eaed67f6154eb4"
+          }
+        ],
+        "wrongActual": [
+          "em-induction-double-rod"
+        ],
+        "final": {
+          "file": "baseline-optics-ray-studio-normal-actual-host.png",
+          "sha256": "834f8c609bc33b3babb219155524c8dda802f14f8cafc31edc8ff2540326a4b3"
+        },
+        "filmstripFrames": 10,
+        "filmstrip": [
+          {
+            "time": 1796985448.142257,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "baseline-optics-ray-studio-normal-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985448.175589,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "baseline-optics-ray-studio-normal-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "baseline",
+        "request": "optics-ray-studio",
+        "expected": "builder-optics-ray",
+        "preset": "tir-water-air",
+        "delay": "emulated-80ms-2Mbit",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 1457.6000000000058
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 5496.899999999994
+          },
+          {
+            "phase": "builder-optics-ray",
+            "ms": 6110.5
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 5505.5,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "baseline-optics-ray-studio-emulated-80ms-2Mbit-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          },
+          {
+            "id": "builder-optics-ray",
+            "ms": 6126.299999999988,
+            "colors": 1014,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1215,
+              642
+            ],
+            "physicalOwner": "induction",
+            "file": "baseline-optics-ray-studio-emulated-80ms-2Mbit-builder-optics-ray-actual-canvas.png",
+            "sha256": "eee0ec4e405f5d545264e2fc6f5f7d5ef3ea5972bce19c5266eaed67f6154eb4"
+          }
+        ],
+        "wrongActual": [
+          "em-induction-double-rod"
+        ],
+        "final": {
+          "file": "baseline-optics-ray-studio-emulated-80ms-2Mbit-actual-host.png",
+          "sha256": "11c01b1aa76cceefc7fd52e8a27f206455010cfc43b6e5bad74a5c4a6528394a"
+        },
+        "filmstripFrames": 14,
+        "filmstrip": [
+          {
+            "time": 1796985448.934881,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "baseline-optics-ray-studio-emulated-80ms-2Mbit-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985450.425499,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "baseline-optics-ray-studio-emulated-80ms-2Mbit-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "baseline",
+        "request": "em-induction-double-rod",
+        "expected": "em-induction-double-rod",
+        "preset": "single-rod-battery-drive",
+        "delay": "normal",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 42.80000000001746
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 177.60000000000582
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 190,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "baseline-em-induction-double-rod-normal-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "baseline-em-induction-double-rod-normal-actual-host.png",
+          "sha256": "a09c92acc5c847246c074f362bd2acaa5102354b6e7581fff72eead663999658"
+        },
+        "filmstripFrames": 9,
+        "filmstrip": [
+          {
+            "time": 1796985455.4253,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "baseline-em-induction-double-rod-normal-film-0.jpg",
+            "bytes": 5687
+          },
+          {
+            "time": 1796985455.59196,
+            "sha256": "c9546ce62dc7e3836729d294e769e82860917e18d8c341cd9357dfad0f6d433b",
+            "file": "baseline-em-induction-double-rod-normal-film-1.jpg",
+            "bytes": 50750
+          }
+        ]
+      },
+      {
+        "variant": "baseline",
+        "request": "em-induction-double-rod",
+        "expected": "em-induction-double-rod",
+        "preset": "single-rod-battery-drive",
+        "delay": "emulated-80ms-2Mbit",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 1452.3999999999942
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 5488.899999999994
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 5497.5,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "baseline-em-induction-double-rod-emulated-80ms-2Mbit-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "baseline-em-induction-double-rod-emulated-80ms-2Mbit-actual-host.png",
+          "sha256": "96e3be9d16e119512367bd33d69098158ceb0a4439d99594febd8a9f80e68856"
+        },
+        "filmstripFrames": 14,
+        "filmstrip": [
+          {
+            "time": 1796985456.075274,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "baseline-em-induction-double-rod-emulated-80ms-2Mbit-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985457.541881,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "baseline-em-induction-double-rod-emulated-80ms-2Mbit-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "trial",
+        "request": "wave-vibration-coupling",
+        "expected": "wave-vibration-coupling",
+        "preset": "transverse-slope-rule",
+        "delay": "normal",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 39.89999999999418
+          },
+          {
+            "phase": "requested-loading",
+            "ms": 157.10000000000582
+          },
+          {
+            "phase": "wave-vibration-coupling",
+            "ms": 224.10000000000582
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "wave-vibration-coupling",
+            "ms": 236.20000000001164,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "trial-wave-vibration-coupling-normal-wave-vibration-coupling-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "trial-wave-vibration-coupling-normal-actual-host.png",
+          "sha256": "f16546aa927e9b4cac653123551b0939d4a05f7657fd7b08eb911c077cf5a09a"
+        },
+        "filmstripFrames": 9,
+        "filmstrip": [
+          {
+            "time": 1796985462.224929,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "trial-wave-vibration-coupling-normal-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985462.275025,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "trial-wave-vibration-coupling-normal-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "trial",
+        "request": "wave-vibration-coupling",
+        "expected": "wave-vibration-coupling",
+        "preset": "transverse-slope-rule",
+        "delay": "emulated-80ms-2Mbit",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 1449.7999999999884
+          },
+          {
+            "phase": "requested-loading",
+            "ms": 5458.700000000012
+          },
+          {
+            "phase": "wave-vibration-coupling",
+            "ms": 5760.299999999988
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "wave-vibration-coupling",
+            "ms": 5767.399999999994,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "trial-wave-vibration-coupling-emulated-80ms-2Mbit-wave-vibration-coupling-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "trial-wave-vibration-coupling-emulated-80ms-2Mbit-actual-host.png",
+          "sha256": "a965c3acbdfc73f1c4b5d3b9a5f0c8b5f58a1b9f9778bb12a8fa496c68ad83b6"
+        },
+        "filmstripFrames": 14,
+        "filmstrip": [
+          {
+            "time": 1796985462.848391,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "trial-wave-vibration-coupling-emulated-80ms-2Mbit-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985464.324943,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "trial-wave-vibration-coupling-emulated-80ms-2Mbit-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "trial",
+        "request": "comp-chaos-normal-coriolis",
+        "expected": "comp-chaos-normal-coriolis",
+        "preset": "coupled-normal-modes-beat",
+        "delay": "normal",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 42.89999999999418
+          },
+          {
+            "phase": "requested-loading",
+            "ms": 140.60000000000582
+          },
+          {
+            "phase": "comp-chaos-normal-coriolis",
+            "ms": 202.30000000001746
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "comp-chaos-normal-coriolis",
+            "ms": 213.60000000000582,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "trial-comp-chaos-normal-coriolis-normal-comp-chaos-normal-coriolis-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "trial-comp-chaos-normal-coriolis-normal-actual-host.png",
+          "sha256": "7fba947adae5d01bf952c5f6cc0a754ad785dcd1ffdd1bd87ec8818b89df8ce9"
+        },
+        "filmstripFrames": 9,
+        "filmstrip": [
+          {
+            "time": 1796985469.274746,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "trial-comp-chaos-normal-coriolis-normal-film-0.jpg",
+            "bytes": 5687
+          },
+          {
+            "time": 1796985469.374742,
+            "sha256": "0bb0097031ba24213b87ef3ae3109170068d1fbc0db77a5c71a64712ace75187",
+            "file": "trial-comp-chaos-normal-coriolis-normal-film-1.jpg",
+            "bytes": 7445
+          }
+        ]
+      },
+      {
+        "variant": "trial",
+        "request": "comp-chaos-normal-coriolis",
+        "expected": "comp-chaos-normal-coriolis",
+        "preset": "coupled-normal-modes-beat",
+        "delay": "emulated-80ms-2Mbit",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 1461
+          },
+          {
+            "phase": "requested-loading",
+            "ms": 5461.6999999999825
+          },
+          {
+            "phase": "comp-chaos-normal-coriolis",
+            "ms": 5696.6999999999825
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "comp-chaos-normal-coriolis",
+            "ms": 5704.1999999999825,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "trial-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-comp-chaos-normal-coriolis-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "trial-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-actual-host.png",
+          "sha256": "18402be739ad0f8ae852c67db6a97c0fc87a67e49493fec8094a092a2e0a0dbe"
+        },
+        "filmstripFrames": 14,
+        "filmstrip": [
+          {
+            "time": 1796985469.891388,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "trial-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985471.357996,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "trial-comp-chaos-normal-coriolis-emulated-80ms-2Mbit-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "trial",
+        "request": "optics-ray-studio",
+        "expected": "builder-optics-ray",
+        "preset": "tir-water-air",
+        "delay": "normal",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 47
+          },
+          {
+            "phase": "requested-loading",
+            "ms": 162.39999999999418
+          },
+          {
+            "phase": "builder-optics-ray",
+            "ms": 221.59999999997672
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "builder-optics-ray",
+            "ms": 230.89999999999418,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "trial-optics-ray-studio-normal-builder-optics-ray-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "trial-optics-ray-studio-normal-actual-host.png",
+          "sha256": "095731a3b404834a07fdd03560794101f9b25e53c5356558648c47758f59dc72"
+        },
+        "filmstripFrames": 10,
+        "filmstrip": [
+          {
+            "time": 1796985476.191136,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "trial-optics-ray-studio-normal-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985476.241133,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "trial-optics-ray-studio-normal-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "trial",
+        "request": "optics-ray-studio",
+        "expected": "builder-optics-ray",
+        "preset": "tir-water-air",
+        "delay": "emulated-80ms-2Mbit",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 1458.8999999999942
+          },
+          {
+            "phase": "requested-loading",
+            "ms": 5460
+          },
+          {
+            "phase": "builder-optics-ray",
+            "ms": 5754.5
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "builder-optics-ray",
+            "ms": 5761.5,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "trial-optics-ray-studio-emulated-80ms-2Mbit-builder-optics-ray-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "trial-optics-ray-studio-emulated-80ms-2Mbit-actual-host.png",
+          "sha256": "834f8c609bc33b3babb219155524c8dda802f14f8cafc31edc8ff2540326a4b3"
+        },
+        "filmstripFrames": 14,
+        "filmstrip": [
+          {
+            "time": 1796985476.857776,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "trial-optics-ray-studio-emulated-80ms-2Mbit-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985478.324384,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "trial-optics-ray-studio-emulated-80ms-2Mbit-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "trial",
+        "request": "em-induction-double-rod",
+        "expected": "em-induction-double-rod",
+        "preset": "single-rod-battery-drive",
+        "delay": "normal",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 49.70000000001164
+          },
+          {
+            "phase": "requested-loading",
+            "ms": 161.70000000001164
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 228.30000000001746
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 237.5,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "trial-em-induction-double-rod-normal-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "trial-em-induction-double-rod-normal-actual-host.png",
+          "sha256": "a09c92acc5c847246c074f362bd2acaa5102354b6e7581fff72eead663999658"
+        },
+        "filmstripFrames": 12,
+        "filmstrip": [
+          {
+            "time": 1796985483.206056,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "trial-em-induction-double-rod-normal-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985483.274186,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "trial-em-induction-double-rod-normal-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      },
+      {
+        "variant": "trial",
+        "request": "em-induction-double-rod",
+        "expected": "em-induction-double-rod",
+        "preset": "single-rod-battery-drive",
+        "delay": "emulated-80ms-2Mbit",
+        "marks": [
+          {
+            "phase": "no-physics-stage",
+            "ms": 1458.1000000000058
+          },
+          {
+            "phase": "requested-loading",
+            "ms": 5451
+          },
+          {
+            "phase": "em-induction-double-rod",
+            "ms": 5498.799999999988
+          }
+        ],
+        "actualCanvas": [
+          {
+            "id": "em-induction-double-rod",
+            "ms": 5506.5,
+            "colors": 38,
+            "ink": 9216,
+            "box": [
+              66,
+              78.5,
+              1213,
+              640.5
+            ],
+            "physicalOwner": null,
+            "file": "trial-em-induction-double-rod-emulated-80ms-2Mbit-em-induction-double-rod-actual-canvas.png",
+            "sha256": "7936ae97ab807411144a7385e602777f40aee9d98891146bbe8aca6df340ff21"
+          }
+        ],
+        "wrongActual": [],
+        "final": {
+          "file": "trial-em-induction-double-rod-emulated-80ms-2Mbit-actual-host.png",
+          "sha256": "96e3be9d16e119512367bd33d69098158ceb0a4439d99594febd8a9f80e68856"
+        },
+        "filmstripFrames": 14,
+        "filmstrip": [
+          {
+            "time": 1796985483.907494,
+            "sha256": "b45f8552b3d1ccd1676df55e14dd00ba34ae53de6ef75ebb9fcae299e53a32d1",
+            "file": "trial-em-induction-double-rod-emulated-80ms-2Mbit-film-0.jpg",
+            "bytes": 5684
+          },
+          {
+            "time": 1796985485.374101,
+            "sha256": "12339c0ebdbc0fbbd619ba91af1610881709b61071cae832a1272e0c6f87609d",
+            "file": "trial-em-induction-double-rod-emulated-80ms-2Mbit-film-1.jpg",
+            "bytes": 5687
+          }
+        ]
+      }
+    ],
+    "visualReview": "Both normal-network wave filmstrips personally inspected: old frames 3–5 visibly show E04 battery rail and field followed by the intended pink/blue wave in frames 6–8. New frame 2 is a neutral loading message and frames 3–8 show the wave, not an empty or incorrect experiment. Settled all three normal named nondefaults 232–260 ms between wrong first sampled canvas and desired; 540–621 ms in labelled 80 ms / 2 Mbit/s network. Times represent this public run only."
+  },
+  "recovery": {
+    "run": 48766299523,
+    "both": [
+      {
+        "size": {
+          "entry": "assets/index-iUjhK71N.js",
+          "sha256": "00171402a608a861f9dcc71716a59bf84cb94e2cdf30e5f211093d9147072f98",
+          "gzip": 349944
+        },
+        "app": "14181cfa22cdaf164e3eeeb64c53081701dcf6c4",
+        "report": {
+          "productParent": "20b37f919166829e2908963c9e81713c5e3af83d",
+          "runner": "c55172db7f283a6ff345b46106e72de8bba509b1",
+          "root": "/PhysForge/",
+          "implementation": "Exact proposed App source built as real Vite artifact; real bad-link, negative network asset and recovery controls. Abort is only a labelled simulated network fault. PWA/offline needs the independent release gate.",
+          "rows": [
+            {
+              "test": "default",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "preset": "single-rod-battery-drive",
+              "stages": [
+                "em-induction-double-rod"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "wave-valid",
+              "errors": [],
+              "aborted": [],
+              "sources": [
+                {
+                  "url": "http://127.0.0.1:4372/PhysForge/assets/plugin-Bv9WEL_5.js",
+                  "sha256": "437aafa819f786c1858a6fab3d7cd6cdf5b3fee7abd25831a7a6fbd686ae966f"
+                }
+              ],
+              "preset": "transverse-slope-rule",
+              "stages": [
+                "wave-vibration-coupling"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "model-only",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "preset": "transverse-slope-rule",
+              "stages": [
+                "wave-vibration-coupling"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "missing-preset",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "preset": "",
+              "stages": [
+                "wave-vibration-coupling"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "legacy-canonical",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "preset": "tir-water-air",
+              "stages": [
+                "builder-optics-ray"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "missing-model",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "stages": [],
+              "errorPhoto": {
+                "file": "missing-model-error.png",
+                "sha256": "536364d6d5c822ca1cd86f873dcdc8d2b2f8ef0f854f995c34b732bc3ea06eb2",
+                "bytes": 4665
+              },
+              "recovered": "em-induction-double-rod",
+              "status": "PASS"
+            },
+            {
+              "test": "failed-positive-chunk",
+              "errors": [],
+              "aborted": [
+                "http://127.0.0.1:4372/PhysForge/assets/plugin-Bv9WEL_5.js"
+              ],
+              "sources": [],
+              "stages": [],
+              "errorPhoto": {
+                "file": "failed-positive-chunk-error.png",
+                "sha256": "536364d6d5c822ca1cd86f873dcdc8d2b2f8ef0f854f995c34b732bc3ea06eb2",
+                "bytes": 4665
+              },
+              "recovered": "em-induction-double-rod",
+              "status": "PASS"
+            },
+            {
+              "test": "presenter-precedence",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "stages": [],
+              "status": "PASS"
+            }
+          ]
+        },
+        "sha256": "0500ae191b6fa1246a745caea7051cd22f69cf4943e9941740a09de6e880c2e4",
+        "id": 16512607167,
+        "archive": "sha256:76b4f7a96a6a980e9f9d4575e35c536406702e207b93a4b0da4bda68c2fe462d"
+      },
+      {
+        "size": {
+          "entry": "assets/index-x3sVGyIv.js",
+          "sha256": "296db933908ae10b914d52df788d5723de2c79006f61d947e1b2fb9805a47b0c",
+          "gzip": 349922
+        },
+        "app": "14181cfa22cdaf164e3eeeb64c53081701dcf6c4",
+        "report": {
+          "productParent": "20b37f919166829e2908963c9e81713c5e3af83d",
+          "runner": "c55172db7f283a6ff345b46106e72de8bba509b1",
+          "root": "/",
+          "implementation": "Exact proposed App source built as real Vite artifact; real bad-link, negative network asset and recovery controls. Abort is only a labelled simulated network fault. PWA/offline needs the independent release gate.",
+          "rows": [
+            {
+              "test": "default",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "preset": "single-rod-battery-drive",
+              "stages": [
+                "em-induction-double-rod"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "wave-valid",
+              "errors": [],
+              "aborted": [],
+              "sources": [
+                {
+                  "url": "http://127.0.0.1:4372/assets/plugin-DNf3QSdh.js",
+                  "sha256": "9c29b0a67d6171be6be26eef87128644be2075df4267268fe2d7839c8391af56"
+                }
+              ],
+              "preset": "transverse-slope-rule",
+              "stages": [
+                "wave-vibration-coupling"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "model-only",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "preset": "transverse-slope-rule",
+              "stages": [
+                "wave-vibration-coupling"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "missing-preset",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "preset": "",
+              "stages": [
+                "wave-vibration-coupling"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "legacy-canonical",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "preset": "tir-water-air",
+              "stages": [
+                "builder-optics-ray"
+              ],
+              "status": "PASS"
+            },
+            {
+              "test": "missing-model",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "stages": [],
+              "errorPhoto": {
+                "file": "missing-model-error.png",
+                "sha256": "536364d6d5c822ca1cd86f873dcdc8d2b2f8ef0f854f995c34b732bc3ea06eb2",
+                "bytes": 4665
+              },
+              "recovered": "em-induction-double-rod",
+              "status": "PASS"
+            },
+            {
+              "test": "failed-positive-chunk",
+              "errors": [],
+              "aborted": [
+                "http://127.0.0.1:4372/assets/plugin-DNf3QSdh.js"
+              ],
+              "sources": [],
+              "stages": [],
+              "errorPhoto": {
+                "file": "failed-positive-chunk-error.png",
+                "sha256": "536364d6d5c822ca1cd86f873dcdc8d2b2f8ef0f854f995c34b732bc3ea06eb2",
+                "bytes": 4665
+              },
+              "recovered": "em-induction-double-rod",
+              "status": "PASS"
+            },
+            {
+              "test": "presenter-precedence",
+              "errors": [],
+              "aborted": [],
+              "sources": [],
+              "stages": [],
+              "status": "PASS"
+            }
+          ]
+        },
+        "sha256": "e31d202bb277f212b6665ea49c523f3a94710fff9e9d1539bb56ddd250cf389e",
+        "id": 16512138187,
+        "archive": "sha256:fdd98ac123f20ce30057f20e6c7b2d16ce8480f3d57605d8a1fedf1df5f687d1"
+      }
+    ],
+    "notes": "Every source matched both actual final entry SHA values on subsequent production build. Real absent module and deliberately aborted native wave chunk separately show recoverable alert, zero wrong experiment and functioning base-root return link; presenter precedence unaffected; missing preset preserves prior custom behavior."
+  },
+  "preflight": {
+    "run": 48766809873,
+    "artifact": 16513236709,
+    "repo": "riyuewuxing/PhysForge",
+    "branch": "cloud/v4-astra-final-seal-a01-20261210",
+    "source": "173763983a2157510235a5a9cb9c018d9acbdeeb",
+    "tree": "a8f1bfc5d322233603623bb655b72b0267db178b",
+    "productPath": "apps/web/src/App.tsx",
+    "files": 791,
+    "hits": [],
+    "indeterminate": [],
+    "hash": "adb4da0ae1cf95eccb8e08cd7cd4fcb10984eaefe10205b75ac9347b675c6ab2",
+    "counts": {
+      "PATH_EXCLUDED": 131,
+      "NO_PUSH": 23,
+      "BRANCH_EXCLUDED": 637
+    }
+  },
+  "admission": {
+    "previous": 176,
+    "denominator": 258,
+    "flagships": 0,
+    "flagshipDenominator": 4,
+    "new": 0
+  }
+}
