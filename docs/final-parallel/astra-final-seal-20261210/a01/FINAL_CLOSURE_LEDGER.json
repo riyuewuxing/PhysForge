@@ -1502,7 +1502,12 @@
         "status": "NEEDS_WORK",
         "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "fixedSubgate": {
+          "file": "SIX_FIXED_AUTHORED_20B3_NATIVE_ORIGINALS.json",
+          "only": "6 cold + 6 reload screenshots across 2 permitted hosts and 3 widths; no motions or controls",
+          "wholeKey": false
+        }
       }
     },
     {
@@ -1761,7 +1766,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -2011,7 +2020,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -2261,7 +2274,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -2511,7 +2528,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -4141,7 +4162,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -4393,7 +4418,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -4644,7 +4673,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -4754,7 +4787,12 @@
         "status": "NEEDS_WORK",
         "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "fixedSubgate": {
+          "file": "SIX_FIXED_AUTHORED_20B3_NATIVE_ORIGINALS.json",
+          "only": "6 cold + 6 reload screenshots across 2 permitted hosts and 3 widths; no motions or controls",
+          "wholeKey": false
+        }
       }
     },
     {
@@ -4998,7 +5036,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -5256,7 +5298,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -5522,7 +5568,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -6330,7 +6380,12 @@
         "status": "NEEDS_WORK",
         "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "fixedSubgate": {
+          "file": "SIX_FIXED_AUTHORED_20B3_NATIVE_ORIGINALS.json",
+          "only": "6 cold + 6 reload screenshots across 2 permitted hosts and 3 widths; no motions or controls",
+          "wholeKey": false
+        }
       }
     },
     {
@@ -6380,7 +6435,12 @@
         "status": "NEEDS_WORK",
         "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "fixedSubgate": {
+          "file": "SIX_FIXED_AUTHORED_20B3_NATIVE_ORIGINALS.json",
+          "only": "6 cold + 6 reload screenshots across 2 permitted hosts and 3 widths; no motions or controls",
+          "wholeKey": false
+        }
       }
     },
     {
@@ -6430,7 +6490,12 @@
         "status": "NEEDS_WORK",
         "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "fixedSubgate": {
+          "file": "SIX_FIXED_AUTHORED_20B3_NATIVE_ORIGINALS.json",
+          "only": "6 cold + 6 reload screenshots across 2 permitted hosts and 3 widths; no motions or controls",
+          "wholeKey": false
+        }
       }
     },
     {
@@ -8793,7 +8858,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -9105,7 +9174,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -9427,7 +9500,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -9730,7 +9807,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -10052,7 +10133,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -10374,7 +10459,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -10677,7 +10766,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -10980,7 +11073,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -11283,7 +11380,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -15162,7 +15263,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -15430,7 +15535,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -15715,7 +15824,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -15999,7 +16112,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -16991,7 +17108,11 @@
           }
         },
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -17063,7 +17184,11 @@
           }
         },
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -17165,7 +17290,11 @@
           }
         },
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -17237,7 +17366,11 @@
           }
         },
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -17309,7 +17442,11 @@
           }
         },
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -17441,7 +17578,11 @@
           }
         },
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -22203,7 +22344,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -22410,7 +22555,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -22647,7 +22796,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -22854,7 +23007,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -24749,7 +24906,12 @@
         "status": "NEEDS_WORK",
         "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "fixedSubgate": {
+          "file": "SIX_FIXED_AUTHORED_20B3_NATIVE_ORIGINALS.json",
+          "only": "6 cold + 6 reload screenshots across 2 permitted hosts and 3 widths; no motions or controls",
+          "wholeKey": false
+        }
       }
     },
     {
@@ -25065,7 +25227,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -25330,7 +25496,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -25595,7 +25765,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -25851,7 +26025,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -26107,7 +26285,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -26372,7 +26554,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -26637,7 +26823,11 @@
         "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
         "historicalWhole": "VERIFIED_EQUIVALENT",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        }
       }
     },
     {
@@ -27674,7 +27864,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-double-slit-interference",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -27791,7 +27991,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-single-slit-diffraction",
         "fixture": "native actual A/B with original time/readings, accessible inspector and both chart controls (48760056894), not all theme/size and A–G",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -27908,7 +28118,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28025,7 +28245,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-refraction-snell",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28142,7 +28372,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-double-slit-fast",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28259,7 +28499,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-overlap-invalid",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28376,7 +28626,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/transverse-slope-rule",
         "fixture": "native actual A/B with original time/readings, accessible inspector and both chart controls (48760056894), not all theme/size and A–G",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28493,7 +28753,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/causal-wavefront-startup",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28610,7 +28880,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/interference-in-phase",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28727,7 +29007,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/interference-anti-phase-misconception",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28844,7 +29134,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/doppler-moving-source",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -28961,7 +29261,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/standing-wave-nodes",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -29078,7 +29388,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/supersonic-mach-cone",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -29195,7 +29515,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/causal-wavefront-left",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -29312,7 +29642,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/standing-wave-node",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -29429,7 +29769,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/interference-causal-two-arrivals",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -29546,7 +29896,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/doppler-sonic-boundary",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -29663,7 +30023,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/doppler-offaxis",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     },
     {
@@ -29780,7 +30150,17 @@
         "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/doppler-two-branches",
         "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
         "product": "20b37f919166829e2908963c9e81713c5e3af83d",
-        "newFormalApproval": false
+        "newFormalApproval": false,
+        "runtimeRouteEvidence": {
+          "file": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+          "class": "measured both URLs; default E04 functions actually execute at cold boot of non-E04; not a whole-key PASS"
+        },
+        "changedPupilCurrentMatrix": {
+          "file": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+          "scenes": 20,
+          "originalPngSha256Each": true,
+          "wholeKey": false
+        }
       }
     }
   ],

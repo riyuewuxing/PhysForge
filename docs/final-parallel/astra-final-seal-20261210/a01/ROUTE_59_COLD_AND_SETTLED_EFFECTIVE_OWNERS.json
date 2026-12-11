@@ -1,0 +1,5453 @@
+{
+  "from": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+  "to": "20b37f919166829e2908963c9e81713c5e3af83d",
+  "scope": "Only positive named target runtime paths. Instrumented underlying old and new browser JavaScript function intervals with actual native teachers and post-settlement exposure. Boot is not equivalent merely because the requested later experiment did not execute the two changed E04 functions.",
+  "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48763360420",
+  "products": "Both 20b root/Pages complete builds are byte-identical to the corresponding 0839 build. CF3A is a distinct historical product. Hashes of proof files inside the original ZIP are included.",
+  "traces": [
+    {
+      "runner": "2bca8b08ea2a1d4c60d09e0e9fa456b779ccf4e6",
+      "base": "root-dist/",
+      "receipt": {
+        "origins.json": "79d842de75d392f021c00e7c67f6d8496c6ff73bf1659838e62c0f172c6af561",
+        "equivalence.json": "75da1746d7a63ad55fde9ed5972778d804db6e4b54fe5a21a719b819c9ebd218",
+        "exact-two-owners.json": "82e434d5e58bfe3fc77fbcba07ef254278f544a74d8187d09768af860d20e594"
+      },
+      "positive": [
+        [
+          "old",
+          [
+            199,
+            181
+          ]
+        ],
+        [
+          "new",
+          [
+            194,
+            176
+          ]
+        ]
+      ],
+      "slots": {
+        "total": 1848,
+        "rawDifferent": 92,
+        "astDifferent": 2
+      },
+      "files": [],
+      "rows": [
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-double-slit-interference",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-refraction-snell",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-double-slit-fast",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-overlap-invalid",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/transverse-slope-rule",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/causal-wavefront-startup",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/interference-in-phase",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/interference-anti-phase-misconception",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/doppler-moving-source",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/standing-wave-nodes",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/supersonic-mach-cone",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/causal-wavefront-left",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/standing-wave-node",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/interference-causal-two-arrivals",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/doppler-sonic-boundary",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/doppler-offaxis",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/doppler-two-branches",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        }
+      ],
+      "id": 16512085024,
+      "zip": "sha256:2e7702cadea81e3a39be0e119c21d75fbb4c0842ec0d95a0ff3633779ad927d0"
+    },
+    {
+      "runner": "2bca8b08ea2a1d4c60d09e0e9fa456b779ccf4e6",
+      "base": "root-dist/",
+      "receipt": {
+        "origins.json": "dc2521737b31c6b66810996e688e4ec9ab865a14fe76f5c9b78dfb2275271ab5",
+        "equivalence.json": "bac279758f69e13332764b5dbe9926d5f074dc38ab83fab9c4ef3ccf9e3fdb27",
+        "exact-two-owners.json": "82e434d5e58bfe3fc77fbcba07ef254278f544a74d8187d09768af860d20e594",
+        "named-files.json": "96d14f955aca63edb045a5aa214089f83111e9c3bdaa7d7540abf7ce81f925d8"
+      },
+      "positive": [
+        [
+          "old",
+          [
+            199,
+            181
+          ]
+        ],
+        [
+          "new",
+          [
+            194,
+            176
+          ]
+        ]
+      ],
+      "slots": {
+        "total": 1848,
+        "rawDifferent": 92,
+        "astDifferent": 2
+      },
+      "files": [
+        {
+          "id": "builder-custom-ode-lab/harmonic-undamped",
+          "old": "055bb5a41d315108ac7e94d6c57a342c844f50098865b57b2567a94f16c3cca9",
+          "new": "055bb5a41d315108ac7e94d6c57a342c844f50098865b57b2567a94f16c3cca9",
+          "sizes": [
+            2186587,
+            2186587
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "old": "8700d61135e3ae38375138289123a170ad3d934ac1704876dfa6f2d47aecd55f",
+          "new": "8700d61135e3ae38375138289123a170ad3d934ac1704876dfa6f2d47aecd55f",
+          "sizes": [
+            2186593,
+            2186593
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "old": "a8baad4d47fb51beeba3e774f1b9604386b27c776592e3c917fd644491c54533",
+          "new": "a8baad4d47fb51beeba3e774f1b9604386b27c776592e3c917fd644491c54533",
+          "sizes": [
+            2186596,
+            2186596
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "old": "a3c1710ffb5188f307823e6999516f2a23a5985bef5e26bbb662f92de64b5923",
+          "new": "a3c1710ffb5188f307823e6999516f2a23a5985bef5e26bbb662f92de64b5923",
+          "sizes": [
+            2186592,
+            2186592
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "old": "5531e479cf52ecc702a62ccd8f7695e9985b209ed7447759afdea90dadc76f2e",
+          "new": "5531e479cf52ecc702a62ccd8f7695e9985b209ed7447759afdea90dadc76f2e",
+          "sizes": [
+            2189878,
+            2189878
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "old": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb",
+          "new": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb",
+          "sizes": [
+            2189879,
+            2189879
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "old": "1ce6c78be595c558be92974ab97f72eecb9a4719bc76dfe13e41436ede80f522",
+          "new": "1ce6c78be595c558be92974ab97f72eecb9a4719bc76dfe13e41436ede80f522",
+          "sizes": [
+            2189882,
+            2189882
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "old": "9910aea0bad6d74f68db93be8a85c65895127b30c5d62adfdc31f0ddc5d925ed",
+          "new": "9910aea0bad6d74f68db93be8a85c65895127b30c5d62adfdc31f0ddc5d925ed",
+          "sizes": [
+            2183200,
+            2183200
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "old": "71e647205734569365efd46b27c03fa438c7c5fc4d135c38b10bd1ae9de00118",
+          "new": "71e647205734569365efd46b27c03fa438c7c5fc4d135c38b10bd1ae9de00118",
+          "sizes": [
+            2183207,
+            2183207
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "old": "b4a85cc8e6fbbfe47c7ad4e3c0d08f9f587caf34e3ff4b3008ca67f8c0f0f7e0",
+          "new": "b4a85cc8e6fbbfe47c7ad4e3c0d08f9f587caf34e3ff4b3008ca67f8c0f0f7e0",
+          "sizes": [
+            2183202,
+            2183202
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "old": "d11602c2e0dfa1b523250cbbffc83fc575e4ac28f9a5e497d57012ae1a90a6d5",
+          "new": "d11602c2e0dfa1b523250cbbffc83fc575e4ac28f9a5e497d57012ae1a90a6d5",
+          "sizes": [
+            2193446,
+            2193446
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "old": "1da529451aed7d5d6fa75d6bfbc94e35a413cc0bf5313d91246b667723bc06a5",
+          "new": "1da529451aed7d5d6fa75d6bfbc94e35a413cc0bf5313d91246b667723bc06a5",
+          "sizes": [
+            2193449,
+            2193449
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "old": "9d558c48a4c874190df380d8026dc42e6f65809ae2be550d250cd8e1bd1f47ef",
+          "new": "9d558c48a4c874190df380d8026dc42e6f65809ae2be550d250cd8e1bd1f47ef",
+          "sizes": [
+            2193452,
+            2193452
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "exp-electrical-error-lab/half-bias-rg-bias",
+          "old": "3a59e985f84de90023baeb628845e0c1dd1be6eca45b56425490b9da0c5b51ed",
+          "new": "3a59e985f84de90023baeb628845e0c1dd1be6eca45b56425490b9da0c5b51ed",
+          "sizes": [
+            2193442,
+            2193442
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+          "old": "95cae73bd273125674dd1de2559f1f9080194a1b13311e43f49a8da1427cb437",
+          "new": "95cae73bd273125674dd1de2559f1f9080194a1b13311e43f49a8da1427cb437",
+          "sizes": [
+            2184909,
+            2184909
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+          "old": "8ebcd8a0702e84e7b1a9619e322b12ed53dc5e54afe0b0b8238999c8930ef53d",
+          "new": "8ebcd8a0702e84e7b1a9619e322b12ed53dc5e54afe0b0b8238999c8930ef53d",
+          "sizes": [
+            2184902,
+            2184902
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "old": "7bc3bfe07327614f5e261596d3f9a1a9426f0a91f63fbce269e32faf4aab3449",
+          "new": "7bc3bfe07327614f5e261596d3f9a1a9426f0a91f63fbce269e32faf4aab3449",
+          "sizes": [
+            2184906,
+            2184906
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/md-400-pollen",
+          "old": "7c6b23fff4cfad2ab3c9449fcad315de20745fca2aa9f454e362f48fe88323b5",
+          "new": "7c6b23fff4cfad2ab3c9449fcad315de20745fca2aa9f454e362f48fe88323b5",
+          "sizes": [
+            2184897,
+            2184897
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/md-fast-sample",
+          "old": "4683000f16960ee57c587e61cc119d27aac7358fd8cb5a0a1ae28bdfbd23afb8",
+          "new": "4683000f16960ee57c587e61cc119d27aac7358fd8cb5a0a1ae28bdfbd23afb8",
+          "sizes": [
+            2184898,
+            2184898
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+          "old": "180b1494f42225db724cb84c4969df79a8e123ecf039103fd4e34ec6c3e3f4eb",
+          "new": "180b1494f42225db724cb84c4969df79a8e123ecf039103fd4e34ec6c3e3f4eb",
+          "sizes": [
+            2184904,
+            2184904
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+          "old": "8df631224841194ae426b723165febba5e3181bec93640d53cb8e74fe462714b",
+          "new": "8df631224841194ae426b723165febba5e3181bec93640d53cb8e74fe462714b",
+          "sizes": [
+            2184896,
+            2184896
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "builder-custom-ode-lab/harmonic-undamped",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/dipole-opposite-charges",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/equal-same-sign-charges",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/uniform-three-point-trisection",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/deflection-capacitor-tube",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/uniform-reordered-potential",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/uniform-equal-potential",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/deflection-plate-contact",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/deflection-negative-charge",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/deflection-neutral",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "exp-electrical-error-lab/half-bias-rg-bias",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/md-400-pollen",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/md-fast-sample",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        }
+      ],
+      "id": 16511890426,
+      "zip": "sha256:11ff514deffb8ca2880ec2e65e372936ef858da835d1fe707138669147f5fc80"
+    },
+    {
+      "runner": "2bca8b08ea2a1d4c60d09e0e9fa456b779ccf4e6",
+      "base": "root-dist/",
+      "receipt": {
+        "origins.json": "4ca36e316ba41b314b2e3e200e0001d2f8187c52a3ea1b4870a00ce6238d461a",
+        "equivalence.json": "dc614412270acdff860d6e1edb1038dcf2a03246eb07de560737303744bc6abe",
+        "exact-two-owners.json": "82e434d5e58bfe3fc77fbcba07ef254278f544a74d8187d09768af860d20e594",
+        "named-files.json": "94d60719e066087036a047fbf7c36c84d8f77491b810bfb969822c263f5a5f1f"
+      },
+      "positive": [
+        [
+          "old",
+          [
+            199,
+            181
+          ]
+        ],
+        [
+          "new",
+          [
+            194,
+            176
+          ]
+        ]
+      ],
+      "slots": {
+        "total": 1848,
+        "rawDifferent": 92,
+        "astDifferent": 2
+      },
+      "files": [
+        {
+          "id": "em-electrostatic-field/deflection-capacitor-tube",
+          "old": "4aab828ef8f52dd8bd51626aeb2f053e6347cfb9ebc5ef10b8783b402a779b04",
+          "new": "4aab828ef8f52dd8bd51626aeb2f053e6347cfb9ebc5ef10b8783b402a779b04",
+          "sizes": [
+            2206348,
+            2206348
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "em-electrostatic-field/deflection-negative-charge",
+          "old": "e9eb1af8396b94aced6f2a2e25674e654cc6e19030b7195d2bc6623fce2ade38",
+          "new": "e9eb1af8396b94aced6f2a2e25674e654cc6e19030b7195d2bc6623fce2ade38",
+          "sizes": [
+            2206349,
+            2206349
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "em-electrostatic-field/deflection-neutral",
+          "old": "9e889d423b0ee0e03f7535abb45ed083679a1b354bc9c4bceff14cc65dbee271",
+          "new": "9e889d423b0ee0e03f7535abb45ed083679a1b354bc9c4bceff14cc65dbee271",
+          "sizes": [
+            2206341,
+            2206341
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "em-electrostatic-field/deflection-plate-contact",
+          "old": "632bb86ceb90be328e32c3f22709343711f185abd907dc58219df4f07787faf8",
+          "new": "632bb86ceb90be328e32c3f22709343711f185abd907dc58219df4f07787faf8",
+          "sizes": [
+            2206347,
+            2206347
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "em-electrostatic-field/dipole-opposite-charges",
+          "old": "73f0f635ea88eda671f9ddb4c8a1ad7810ba1105f2e2912641392cef241277f1",
+          "new": "73f0f635ea88eda671f9ddb4c8a1ad7810ba1105f2e2912641392cef241277f1",
+          "sizes": [
+            2206346,
+            2206346
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "em-electrostatic-field/equal-same-sign-charges",
+          "old": "149e0ce2f1c59ca5c6d33b1e10fbc881bc5654db2dc3fa42852aa17b8f2ca616",
+          "new": "149e0ce2f1c59ca5c6d33b1e10fbc881bc5654db2dc3fa42852aa17b8f2ca616",
+          "sizes": [
+            2206346,
+            2206346
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "em-electrostatic-field/uniform-equal-potential",
+          "old": "20311a7ac5cf1376ede7c1c9ed4674e7dcff89a6697c9944f258fb627c4ca0f6",
+          "new": "20311a7ac5cf1376ede7c1c9ed4674e7dcff89a6697c9944f258fb627c4ca0f6",
+          "sizes": [
+            2206346,
+            2206346
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "em-electrostatic-field/uniform-reordered-potential",
+          "old": "8fcc997a80c33388d2b738bf73f4417dd599d7080ce6d9e4ac944e99a9875f74",
+          "new": "8fcc997a80c33388d2b738bf73f4417dd599d7080ce6d9e4ac944e99a9875f74",
+          "sizes": [
+            2206350,
+            2206350
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "em-electrostatic-field/uniform-three-point-trisection",
+          "old": "c684bf897b66be93c6a2153aff072d3f8700a4d60100921ec42eb1daa422962f",
+          "new": "c684bf897b66be93c6a2153aff072d3f8700a4d60100921ec42eb1daa422962f",
+          "sizes": [
+            2206353,
+            2206353
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "mech-collision-recoil/boat-person-recoil",
+          "old": "f15fc1440af8f53084eff84762e1eab0e5098f5f73746d55bba590093d2c7d58",
+          "new": "f15fc1440af8f53084eff84762e1eab0e5098f5f73746d55bba590093d2c7d58",
+          "sizes": [
+            2194886,
+            2194886
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "mech-collision-recoil/boat-zero-speed",
+          "old": "b020dd0695ff6ae849416e23846df6df1ac67ef90fd5ceeac8746b28d2790ce4",
+          "new": "b020dd0695ff6ae849416e23846df6df1ac67ef90fd5ceeac8746b28d2790ce4",
+          "sizes": [
+            2194883,
+            2194883
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "mech-collision-recoil/elastic-1d-heavy-hits-light",
+          "old": "767dce75a182d5e122685f583df11ad64f5724f6e0fdfc138e055675138e3848",
+          "new": "767dce75a182d5e122685f583df11ad64f5724f6e0fdfc138e055675138e3848",
+          "sizes": [
+            2194895,
+            2194895
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "mech-collision-recoil/oblique-equal-mass-elastic",
+          "old": "6a081151db85bf22522344b42ac3abc0dec26823547dce656c898152bcb9cf33",
+          "new": "6a081151db85bf22522344b42ac3abc0dec26823547dce656c898152bcb9cf33",
+          "sizes": [
+            2194894,
+            2194894
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "mech-collision-recoil/oblique-grazing",
+          "old": "48793746dc996dd628778820357242e6ca093aac4399fa53d7571ca7476df24a",
+          "new": "48793746dc996dd628778820357242e6ca093aac4399fa53d7571ca7476df24a",
+          "sizes": [
+            2194883,
+            2194883
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "mech-collision-recoil/oblique-miss",
+          "old": "9b4b9c06a03d0b525504c06ffb084d20882f88cdf77e1d66ea5cce198143e410",
+          "new": "9b4b9c06a03d0b525504c06ffb084d20882f88cdf77e1d66ea5cce198143e410",
+          "sizes": [
+            2194880,
+            2194880
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+          "old": "27d944b739e8106828c5512ac2b2cdcf24d339d09416a43041afbb2ba4a4ddbf",
+          "new": "27d944b739e8106828c5512ac2b2cdcf24d339d09416a43041afbb2ba4a4ddbf",
+          "sizes": [
+            2187337,
+            2187337
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+          "old": "761eea555b434106a0d035886826090f527d3cd684f6951560b1ba1377db4d0d",
+          "new": "761eea555b434106a0d035886826090f527d3cd684f6951560b1ba1377db4d0d",
+          "sizes": [
+            2187342,
+            2187342
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+          "old": "3f651c845d8c691423eb1ae54143879dd52dc6d83c497d2654a25d7281f5e7e4",
+          "new": "3f651c845d8c691423eb1ae54143879dd52dc6d83c497d2654a25d7281f5e7e4",
+          "sizes": [
+            2187335,
+            2187335
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+          "old": "f8d3c35920754aa1ee5556e598170eab50f3e824cd34cabb7904fe5a87301685",
+          "new": "f8d3c35920754aa1ee5556e598170eab50f3e824cd34cabb7904fe5a87301685",
+          "sizes": [
+            2187334,
+            2187334
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        }
+      ],
+      "rows": [
+        {
+          "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        }
+      ],
+      "id": 16511672609,
+      "zip": "sha256:030aa4f651644460c27edb8922848c81b7ce2bb006aabaeaa7f4bade5312c393"
+    },
+    {
+      "runner": "2bca8b08ea2a1d4c60d09e0e9fa456b779ccf4e6",
+      "base": "pages-dist/",
+      "receipt": {
+        "origins.json": "768eec223c80a1927f3355806c29fa80122353e9dd6c4b782f524617e562f11b",
+        "equivalence.json": "7b4b4c997d8f22540fc1f95cb27eaa3245f23715a995d11a12d392de75aeec79",
+        "exact-two-owners.json": "9248857b73ba7e30e0b8776db140d5de558618f9319f93a2f6d31c40f3fe91f2"
+      },
+      "positive": [
+        [
+          "old",
+          [
+            199,
+            181
+          ]
+        ],
+        [
+          "new",
+          [
+            194,
+            176
+          ]
+        ]
+      ],
+      "slots": {
+        "total": 1848,
+        "rawDifferent": 92,
+        "astDifferent": 2
+      },
+      "files": [],
+      "rows": [
+        {
+          "id": "mech-collision-recoil/oblique-equal-mass-elastic",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/elastic-1d-heavy-hits-light",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/boat-person-recoil",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                1,
+                1
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                1,
+                1
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/oblique-miss",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/oblique-grazing",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/boat-zero-speed",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        }
+      ],
+      "id": 16511547705,
+      "zip": "sha256:40b0ba462de26f5e1fd81ad3abaedd7214e64fa9e3cc2ddadbb90550db14e41d"
+    },
+    {
+      "runner": "2bca8b08ea2a1d4c60d09e0e9fa456b779ccf4e6",
+      "base": "root-dist/",
+      "receipt": {
+        "origins.json": "a93eafaa536b2481a43c94bda755b27040f353cf00964bb2262c4d759c868399",
+        "equivalence.json": "d63461f8334e563ce2aa550d097f82350d1570470eafd6c8b5034e7444e9a28e",
+        "exact-two-owners.json": "82e434d5e58bfe3fc77fbcba07ef254278f544a74d8187d09768af860d20e594"
+      },
+      "positive": [
+        [
+          "old",
+          [
+            199,
+            181
+          ]
+        ],
+        [
+          "new",
+          [
+            194,
+            176
+          ]
+        ]
+      ],
+      "slots": {
+        "total": 1848,
+        "rawDifferent": 92,
+        "astDifferent": 2
+      },
+      "files": [],
+      "rows": [
+        {
+          "id": "mech-collision-recoil/oblique-equal-mass-elastic",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/elastic-1d-heavy-hits-light",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/boat-person-recoil",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                1,
+                1
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                1,
+                1
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/oblique-miss",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/oblique-grazing",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "mech-collision-recoil/boat-zero-speed",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-BzL3LYkn.js",
+              "assets/index-D-EUNgSD.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                85,
+                73
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "432cbfc41a4ce13cb3961b715d209598d02df909b1229b76fcb7821918141be3",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                80,
+                68
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "f00d44c93385d60e8f5879d7dfde6d169ebe804234e04625158ed534671f41fd",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        }
+      ],
+      "id": 16511487866,
+      "zip": "sha256:e8f225d710b20fb6b2ffcb206a6d5b8cecfbb3a227b6f0a22f9ec564bedd2302"
+    },
+    {
+      "runner": "2bca8b08ea2a1d4c60d09e0e9fa456b779ccf4e6",
+      "base": "pages-dist/",
+      "receipt": {
+        "origins.json": "8c492f871962dabaf46985b4e6008df5624ea04a5adb89427054d4d38a1461f5",
+        "equivalence.json": "8172b4f6bc47eff043773603d164b34420b1977d169e41bb61800d44107aacd6",
+        "exact-two-owners.json": "9248857b73ba7e30e0b8776db140d5de558618f9319f93a2f6d31c40f3fe91f2"
+      },
+      "positive": [
+        [
+          "old",
+          [
+            199,
+            181
+          ]
+        ],
+        [
+          "new",
+          [
+            194,
+            176
+          ]
+        ]
+      ],
+      "slots": {
+        "total": 1848,
+        "rawDifferent": 92,
+        "astDifferent": 2
+      },
+      "files": [],
+      "rows": [
+        {
+          "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        }
+      ],
+      "id": 16511442884,
+      "zip": "sha256:b4072d90cb4d6080fc58c925cab3faaf9cc35ecbaba2615decf1eee611b7cffe"
+    },
+    {
+      "runner": "2bca8b08ea2a1d4c60d09e0e9fa456b779ccf4e6",
+      "base": "pages-dist/",
+      "receipt": {
+        "origins.json": "07decda33b298134859e090b02233358bcb9981dc9ddc6278eea833edfc67316",
+        "equivalence.json": "59ab78401345f7d74dc7fe6e575b62968dc10654a69df8b0ed015b100045b990",
+        "exact-two-owners.json": "9248857b73ba7e30e0b8776db140d5de558618f9319f93a2f6d31c40f3fe91f2"
+      },
+      "positive": [
+        [
+          "old",
+          [
+            199,
+            181
+          ]
+        ],
+        [
+          "new",
+          [
+            194,
+            176
+          ]
+        ]
+      ],
+      "slots": {
+        "total": 1848,
+        "rawDifferent": 92,
+        "astDifferent": 2
+      },
+      "files": [],
+      "rows": [
+        {
+          "id": "builder-custom-ode-lab/harmonic-undamped",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "current": 11,
+          "old": 11,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/dipole-opposite-charges",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/equal-same-sign-charges",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/uniform-three-point-trisection",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/deflection-capacitor-tube",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/uniform-reordered-potential",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/uniform-equal-potential",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/deflection-plate-contact",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/deflection-negative-charge",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "em-electrostatic-field/deflection-neutral",
+          "current": 16,
+          "old": 16,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "exp-electrical-error-lab/half-bias-rg-bias",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "current": 12,
+          "old": 12,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/md-400-pollen",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/md-fast-sample",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+          "current": 15,
+          "old": 15,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": true
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": true
+            }
+          }
+        }
+      ],
+      "id": 16511009713,
+      "zip": "sha256:0682854b5b4206814b997f8532bf14e59eb98fd3ca84f8eda85f9f434a31e831"
+    },
+    {
+      "runner": "2bca8b08ea2a1d4c60d09e0e9fa456b779ccf4e6",
+      "base": "pages-dist/",
+      "receipt": {
+        "origins.json": "df9647312723b5249d361851aed5df0e555518eab9c9567b9f24ee5c9313c3f5",
+        "equivalence.json": "9ff6bf57bc9a867b18f821b244f43e1123c180655361b69ac286105585bb8629",
+        "exact-two-owners.json": "9248857b73ba7e30e0b8776db140d5de558618f9319f93a2f6d31c40f3fe91f2"
+      },
+      "positive": [
+        [
+          "old",
+          [
+            199,
+            181
+          ]
+        ],
+        [
+          "new",
+          [
+            194,
+            176
+          ]
+        ]
+      ],
+      "slots": {
+        "total": 1848,
+        "rawDifferent": 92,
+        "astDifferent": 2
+      },
+      "files": [],
+      "rows": [
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-double-slit-interference",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-refraction-snell",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-double-slit-fast",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-2d-ripple-fdtd/fdtd-overlap-invalid",
+          "current": 8,
+          "old": 8,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/transverse-slope-rule",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/causal-wavefront-startup",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/interference-in-phase",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/interference-anti-phase-misconception",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/doppler-moving-source",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/standing-wave-nodes",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/supersonic-mach-cone",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/causal-wavefront-left",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/standing-wave-node",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/interference-causal-two-arrivals",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/doppler-sonic-boundary",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/doppler-offaxis",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        },
+        {
+          "id": "wave-vibration-coupling/doppler-two-branches",
+          "current": 6,
+          "old": 6,
+          "htmlEquivalent": true,
+          "mismatches": [
+            [
+              "assets/index-DS_Vwb7i.js",
+              "assets/index-BjFma68l.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "allOtherObjectsEqualAfterValidatedRebase": true,
+          "actual": {
+            "old": {
+              "boot": [
+                86,
+                74
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "1a3bb8992ba33341f5da6c0ed5b5a1f5028375095a3fb6c323457eaac6bca990",
+              "actualTeacherTabsAndPresentation": false
+            },
+            "new": {
+              "boot": [
+                81,
+                69
+              ],
+              "after": [
+                0,
+                0
+              ],
+              "entry": "db0d6cffcc917b0918b44259c38acb723af66194a3bdf634d4d3d72e289a803b",
+              "actualTeacherTabsAndPresentation": false
+            }
+          }
+        }
+      ],
+      "id": 16509894552,
+      "zip": "sha256:1400f750bbc60410591770a40a26562557c12d84ff156e49a4a2612fa64a6b84"
+    }
+  ]
+}

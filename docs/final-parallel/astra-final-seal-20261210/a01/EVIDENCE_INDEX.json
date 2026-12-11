@@ -1048,5 +1048,11 @@
     }
   },
   "activeCandidate": "20b37f919166829e2908963c9e81713c5e3af83d",
-  "lastFormalStatus": "176/258; four flagships 0/4"
+  "lastFormalStatus": "176/258; four flagships 0/4",
+  "current20b3NativeReceipts": {
+    "cdp": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
+    "wave": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
+    "fixed": "SIX_FIXED_AUTHORED_20B3_NATIVE_ORIGINALS.json",
+    "newFormal": 0
+  }
 }
