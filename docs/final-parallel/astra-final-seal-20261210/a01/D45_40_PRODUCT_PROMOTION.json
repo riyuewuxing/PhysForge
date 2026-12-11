@@ -1,0 +1,40 @@
+{
+  "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+  "base": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "art": 16518188335,
+  "repo": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-final-seal-a01-20261210",
+  "source": "de8edb715f9dd8b97e2b3798c295063e9b6b0924",
+  "productPaths": [
+    "apps/singlefile-exporter/export.mjs",
+    "apps/singlefile-exporter/licensed-pupil-projection.mjs",
+    "apps/singlefile-exporter/src/licensedPupilProjection.ts",
+    "apps/singlefile-exporter/src/licensedPupilProjection.css"
+  ],
+  "tree": "e1c45aa8bd30e180cf981f1f777a0ba92b5731a9",
+  "files": 816,
+  "hits": [],
+  "indeterminate": [],
+  "scope": "No workflow job or model body is read and no product filesystem checkout exists. Only event header semantics for the exact four named product paths as a jointly applied push (any matching path triggers). A new or changed workflow tree invalidates this decision.",
+  "extraKeys": [
+    "repo",
+    "branch",
+    "source",
+    "productPaths",
+    "tree",
+    "files",
+    "hits",
+    "indeterminate",
+    "headers",
+    "scope"
+  ],
+  "report": "trigger-filters.json",
+  "digest": "f2927d29421dcd4a450ed04aa14d434b2476670a69ec480c0ccc8bf0e0ba3953",
+  "productSources": {
+    "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+    "licensed-pupil-projection.mjs": "f37d1dff2bc54a59f4daaf066eb63fd33d385ce5d798d10ad0a878312703ef2c",
+    "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+    "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8"
+  },
+  "autoWorkflowsOnProduct": 0
+}

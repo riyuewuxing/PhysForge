@@ -1,0 +1,183 @@
+{
+  "base": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48777372746",
+  "source": "56a33b3f03b6884b7e461c3a5c944e97cb56d31c",
+  "rawAndTwentyFour": {
+    "manifest": "8439f241755e30bf9ecec90b5acc76049cfb5ae5f547b3cfc7fa3a98d5ca6d75",
+    "raw": {
+      "bytes": 2404467,
+      "sha256": "322b00649f412e75e047c79741b6b89e6323f6f81034d114a9e8ab872bae7435"
+    },
+    "gzipOptions": [
+      {
+        "level": 7,
+        "memLevel": 6,
+        "strategy": 0,
+        "bytes": 914468,
+        "sha256": "cfcc4b4fd39644a0d46d1351ee7fc4be875ac27cb5a2b3f3bcfad7d927510b85"
+      },
+      {
+        "level": 7,
+        "memLevel": 6,
+        "strategy": 1,
+        "bytes": 975987,
+        "sha256": "4a6e23043299edf3a8cea61a5a97679329c6677920b39d20eae2141eaeb3cde3"
+      },
+      {
+        "level": 7,
+        "memLevel": 7,
+        "strategy": 0,
+        "bytes": 912000,
+        "sha256": "5e3252d306bb3bf12868d21dc7625a33f59af7dd51d00896474dfe362d1b5c30"
+      },
+      {
+        "level": 7,
+        "memLevel": 7,
+        "strategy": 1,
+        "bytes": 972624,
+        "sha256": "31885b5347b6df655956d8ea7ecea20255f05549fa127de85c210d65ac3ae388"
+      },
+      {
+        "level": 7,
+        "memLevel": 8,
+        "strategy": 0,
+        "bytes": 911511,
+        "sha256": "d5b9575c42a155c0ead30bfece0b3d74ee55142d44dabbd5a748c209964591cf"
+      },
+      {
+        "level": 7,
+        "memLevel": 8,
+        "strategy": 1,
+        "bytes": 972579,
+        "sha256": "bda4b7ba36fbb81b738d2b36b5cbf9e7b4be309ee2851194c6a95739bcedf0b6"
+      },
+      {
+        "level": 7,
+        "memLevel": 9,
+        "strategy": 0,
+        "bytes": 911937,
+        "sha256": "9167445095c1566fda4e7a50d33a7e32c0e338fb3d64a5cd3f06f3cb6a6e79ee"
+      },
+      {
+        "level": 7,
+        "memLevel": 9,
+        "strategy": 1,
+        "bytes": 973436,
+        "sha256": "b5e4bdfa81378e3b74dafaf54cf6d8e5a8a2091d2adad3c55adb9b5d3765785d"
+      },
+      {
+        "level": 8,
+        "memLevel": 6,
+        "strategy": 0,
+        "bytes": 914263,
+        "sha256": "40e408265bd012e44da1be0ad8eb7cef1b8b946c87be139d127061a5b8b72286"
+      },
+      {
+        "level": 8,
+        "memLevel": 6,
+        "strategy": 1,
+        "bytes": 975777,
+        "sha256": "565b771b56427d3670efdb398b7d21341008393fbf0bba10c2e0b32a9ef7be93"
+      },
+      {
+        "level": 8,
+        "memLevel": 7,
+        "strategy": 0,
+        "bytes": 911802,
+        "sha256": "f982df70e8e54477b0047eb116a721e4e39ebc6fcb983c29531f96bb6623fe05"
+      },
+      {
+        "level": 8,
+        "memLevel": 7,
+        "strategy": 1,
+        "bytes": 972472,
+        "sha256": "a65043595a8e73cb2e6fd6c09808b14da186cb4e4cbb4f78533ee773f028cd23"
+      },
+      {
+        "level": 8,
+        "memLevel": 8,
+        "strategy": 0,
+        "bytes": 911282,
+        "sha256": "cd56cbdfa877331b01a25fe9d612ef58aadc71c772d38891c0344ed597a7de71"
+      },
+      {
+        "level": 8,
+        "memLevel": 8,
+        "strategy": 1,
+        "bytes": 972338,
+        "sha256": "2a4729e6658eb4ce3268ff6e83f852300fd2fbeb5c0b4f6c883d5136e0dca79d"
+      },
+      {
+        "level": 8,
+        "memLevel": 9,
+        "strategy": 0,
+        "bytes": 911733,
+        "sha256": "3e357565105163f209cc2f6c17fd779ca6ee9b2c84ddaf01fe49eb786ced00c0"
+      },
+      {
+        "level": 8,
+        "memLevel": 9,
+        "strategy": 1,
+        "bytes": 973167,
+        "sha256": "fbd50c6fef83f1a431900a6a890c228001acf03c713ce9525fd718665820891d"
+      },
+      {
+        "level": 9,
+        "memLevel": 6,
+        "strategy": 0,
+        "bytes": 914260,
+        "sha256": "8a35b5ee998128308bfd32648e1d7a86b0bf8997a15030a2dcef3710ac65e042"
+      },
+      {
+        "level": 9,
+        "memLevel": 6,
+        "strategy": 1,
+        "bytes": 975772,
+        "sha256": "09ff3e3274ab5506f967c3e4809dc7ef411ff48b2629d41d9ad2f133dc000612"
+      },
+      {
+        "level": 9,
+        "memLevel": 7,
+        "strategy": 0,
+        "bytes": 911800,
+        "sha256": "a43a785bccf9cc1b9e718a958f700a3937366ebf918ef7767e5a4cf6ea567072"
+      },
+      {
+        "level": 9,
+        "memLevel": 7,
+        "strategy": 1,
+        "bytes": 972468,
+        "sha256": "30bfd3fde012e82222fe980534b136e12e0fdb79c2f2e1b47b69f3e31e7b65bf"
+      },
+      {
+        "level": 9,
+        "memLevel": 8,
+        "strategy": 0,
+        "bytes": 911281,
+        "sha256": "d44596ef5228c6c51d6d0812b7fb789d8acb819e3eb27a87af7e6ccb23ca359a"
+      },
+      {
+        "level": 9,
+        "memLevel": 8,
+        "strategy": 1,
+        "bytes": 972335,
+        "sha256": "b9a0c33d7157a8bb2029b1d9d0aa7ebb4016e5b3144b2d74981abe40d5e1bc8e"
+      },
+      {
+        "level": 9,
+        "memLevel": 9,
+        "strategy": 0,
+        "bytes": 911731,
+        "sha256": "3c020d3758188f577ad49f099e057a410d16888f7f4989faf8a05f6135932504"
+      },
+      {
+        "level": 9,
+        "memLevel": 9,
+        "strategy": 1,
+        "bytes": 973165,
+        "sha256": "2cdf17031f106e0b7486efd75b1ad44ec3afc2210099d837e423d3c10ea208c9"
+      }
+    ]
+  },
+  "conclusions": "24 native zlib settings all returned exactly the same 2404467-byte Rapier binary after decompression. Existing level 9/memory 8/default strategy already smallest at 911281 bytes; do not change it. Proposed CSS codec initially rejected the actual candidate (three runner shards genuinely failed, no candidate file); native compiled CSS preserved the authorized selector before (not after) its sole Tailwind license header. An authenticated R4 positive-output archive showed the header at offset 2164 instead of zero. The new guard demands exactly one known original stylesheet within head, exactly one license header and real @layer, while retaining all serialized rules in existing byte order. Native and build SHA/byte checks remain mandatory."
+}

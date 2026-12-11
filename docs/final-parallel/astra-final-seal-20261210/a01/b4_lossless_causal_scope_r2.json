@@ -1,0 +1,34 @@
+{
+  "base": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+  "entryBlob": "359c06d3fefa106f696e01b46348d0d4715565a9",
+  "entryEdits": [],
+  "models": [
+    {
+      "model": "builder-mechanics-lab",
+      "initial": "elastic-equal-mass",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "elastic-equal-mass",
+        "inelastic-collision",
+        "incline-slide-impact",
+        "newtons-cradle-chain",
+        "atwood-udwadia-analytical",
+        "ideal-spring-oscillator"
+      ],
+      "all": [
+        "elastic-equal-mass",
+        "inelastic-collision",
+        "incline-slide-impact",
+        "newtons-cradle-chain",
+        "atwood-udwadia-analytical",
+        "ideal-spring-oscillator"
+      ]
+    }
+  ],
+  "sources": {
+    "pupil169_trial_extension.mjs": "licensed-pupil-projection.mjs",
+    "pupil40_trial_react.ts": "src/licensedPupilProjection.ts",
+    "pupil40_trial_native_r4.css": "src/licensedPupilProjection.css",
+    "b4_native_css_lossless_trial_r2.mjs": "b4-compression.mjs"
+  }
+}
