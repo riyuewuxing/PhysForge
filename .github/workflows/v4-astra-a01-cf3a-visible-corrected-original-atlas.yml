@@ -1,0 +1,38 @@
+name: 'CF3A: authenticate 64 corrected originals, 64 opened-cathode views, prior large camera bounds and eight native before/after pairs'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-cf3a-visible-corrected-original-atlas.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  archive:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/cf3a_visible_atlas_inputs.json
+            /docs/final-parallel/astra-final-seal-20261210/a01/visible_four_stocks.json
+            /docs/final-parallel/astra-final-seal-20261210/a01/cf3a_visible_corrected_atlas.py
+      - name: Verify isolation; fetch only the positively allowed, immutable source image packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210 && test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge && test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false;test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          mkdir -p "$RUNNER_TEMP/sources"
+          if ! /usr/bin/python3 -c 'from PIL import Image';then sudo apt-get -q update && sudo apt-get -qy --no-install-recommends install python3-pil;fi
+          for id in $(jq -r '.[].id' 'docs/final-parallel/astra-final-seal-20261210/a01/cf3a_visible_atlas_inputs.json');do
+            ids="$RUNNER_TEMP/sources/$id.zip";for a in 1 2 3;do if gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$id/zip" > "$ids";then break;fi;sleep $((a*4));done;test -s "$ids"
+          done
+          /usr/bin/python3 'docs/final-parallel/astra-final-seal-20261210/a01/cf3a_visible_corrected_atlas.py' "$RUNNER_TEMP/sources"
+      - uses: actions/upload-artifact@v4
+        with: {name: a01-cf3a-visible-reviewed-originals, path: evidence/visible-atlas/, if-no-files-found: error, retention-days: 30}

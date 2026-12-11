@@ -1,0 +1,57 @@
+[
+  {
+    "id": 16500895243,
+    "sha256": "2e93bdbe3b7f77df929466453d0b796348f4e57da478662de0bd976223ebb705",
+    "role": "current"
+  },
+  {
+    "id": 16500630432,
+    "sha256": "b303a0a0b4b99f9e2a35d04cc72f83bef2086e2b66bc4f3a5c2a83e5a4adec89",
+    "role": "current"
+  },
+  {
+    "id": 16500476209,
+    "sha256": "854442a16e673a7afe8a86fb473e8d97f4ce709347b5cc456052770e0d6392f1",
+    "role": "current"
+  },
+  {
+    "id": 16500460679,
+    "sha256": "fa99e869aac6b2cddcadacf44e9fbc79475b52e77f080e97609e95c8ea9a5441",
+    "role": "current"
+  },
+  {
+    "id": 16500356041,
+    "sha256": "0969270e510718c899d2f952446e562a501f1aa824bdac9621911d9f6bf2bbbc",
+    "role": "current"
+  },
+  {
+    "id": 16500315952,
+    "sha256": "7e0960c314b3129c5abfcc025c87bc404eb1f1a40eca984387f7f9ebba200aa5",
+    "role": "current"
+  },
+  {
+    "id": 16500176799,
+    "sha256": "8081da3b3319f1b6da3839f8d18798dc5936ac36683a6ed864ec68b7a6534010",
+    "role": "current"
+  },
+  {
+    "id": 16498929120,
+    "sha256": "ebdbb9434d0ca034057c47126dcf9e0ebd9007d881ac388bf6be69211b781481",
+    "role": "current"
+  },
+  {
+    "id": 16498463524,
+    "sha256": "6e9ac6ca525be19449ae197180292d17124866bb67f4d61550a6403dcd6f105d",
+    "role": "previous"
+  },
+  {
+    "id": 16499323188,
+    "sha256": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+    "role": "beforeInk"
+  },
+  {
+    "id": 16498543887,
+    "sha256": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+    "role": "beforeInk"
+  }
+]
