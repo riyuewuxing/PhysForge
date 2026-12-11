@@ -1,0 +1,74 @@
+name: '6542: immutable observed browser receipts, typed source mapping and actual pupil files; no replay of 118 successful stock visits'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-59-raw-browser-witnesses-adjudication.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 6542139db1e63f69b2f04ab92a13ba6e22e2f68e
+jobs:
+  runtime:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 36
+    strategy:
+      fail-fast: false
+      matrix: {base: [root,pages], pair: [ordinary,light,six,waves]}
+    env:
+      PF_BASE: ${{ matrix.base }}
+      PF_SHARD: 0
+      PF_PAIR: ${{ matrix.pair }}
+      PF_OLD: cf3a613aa2cf696c00306b7315b6c5a35aca7839
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 80
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          mkdir -p evidence offline display/PhysForge
+      - name: Fetch exact original eight public browser archives and compare only positive loaded source trees
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p network
+          read OID DIG < <(python3 -c 'import json,os; q=json.loads(open(os.environ["A01"]+"/goldpair_59_browser_archive_pins.json").read())[os.environ["PF_BASE"]+"-"+os.environ["PF_PAIR"]];print(q["id"],q["digest"])')
+          down() { gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$1/zip" > "$2"; }
+          down "$OID" "$RUNNER_TEMP/measurement.zip"
+          echo "$DIG  $RUNNER_TEMP/measurement.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/measurement.zip" origins.json > network/origins.json
+          python3 - <<'PY'
+          import json,os
+          x=json.load(open('network/origins.json'));assert x['run']=='d7649b7b24b9f68477529788cf5b1461eb10e35a' and x['productA']=='cf3a613aa2cf696c00306b7315b6c5a35aca7839' and x['productB']=='6542139db1e63f69b2f04ab92a13ba6e22e2f68e' and not x['errors'] and x['prefix']==('/' if os.environ['PF_BASE']=='root' else '/PhysForge/')
+          PY
+          if [ "$PF_BASE" = root ] && { [ "$PF_PAIR" = ordinary ] || [ "$PF_PAIR" = light ]; }; then unzip -p "$RUNNER_TEMP/measurement.zip" named-files.json >network/named-files.json;fi
+          down 16499352990 "$RUNNER_TEMP/old.zip";down 16505017682 "$RUNNER_TEMP/new.zip"
+          python3 "$A01/goldpair_runtime_equivalence_verified_archives.py" "$RUNNER_TEMP/old.zip" "$RUNNER_TEMP/new.zip" network/origins.json > network/equivalence.json
+          python3 - <<'PY'
+          import os,json
+          z=json.load(open('network/equivalence.json')); key=os.environ['PF_PAIR'];rs=z[os.environ['PF_BASE']+'-dist/']['observed'];expect={'light':4,'ordinary':30,'six':6,'waves':19}[key];assert len(rs)==expect and all(q['observed_old']>0 and q['observed_new']>0 for q in rs);print('Real load/normalization classification, NOT an approval:',len(rs),'rows;',sum(q['entry_html_equivalent'] and not q['mismatches'] for q in rs),'equivalent.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-6542-confirmed-59-${{ matrix.base }}-${{ matrix.pair }}, path: network/, if-no-files-found: error, retention-days: 30}

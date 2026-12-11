@@ -1,0 +1,37 @@
+name: 'CF3A: unpack 760 already captured native wave frames, verify exact physical states, prepare 76 explicitly non-approving visual panels'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-wave-760-manual-review-atlases.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  original_images:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Positive file-only inspection; no application, registration or model source in this job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          if ! /usr/bin/python3 -c 'from PIL import Image';then sudo apt-get -qy update;sudo apt-get -qy --no-install-recommends install python3-pil;fi
+          /usr/bin/python3 "$A01/cf3a_compose_verified_760.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-cf3a-760-real-wave-frames-for-visual-reading, path: review/, if-no-files-found: error, retention-days: 30}

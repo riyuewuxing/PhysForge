@@ -1,0 +1,34 @@
+{
+  "root-six": {
+    "id": 16506195216,
+    "digest": "a21555af0f6b5afd23d64d7f0192073be713090b507c53ae63ce78bf803127da"
+  },
+  "root-light": {
+    "id": 16506195204,
+    "digest": "e4d800b73f55ed842c9a86fee59ceefe20d4cd2c26e017424df665360cd7da19"
+  },
+  "pages-ordinary": {
+    "id": 16505510194,
+    "digest": "ffc01fe276ce786bf8368ca9ae0918b939658449389fe0e75fe3a7e00929a089"
+  },
+  "root-waves": {
+    "id": 16505350487,
+    "digest": "739114c7b3ecf5de72940147e16ca99daff1d5380dfef022ab9ce10f106cec7c"
+  },
+  "pages-light": {
+    "id": 16505167658,
+    "digest": "87bc1baa2a81d0b0ebed7ebcc3bd74bd494e2c6077c739092bb4b1757e0066c0"
+  },
+  "root-ordinary": {
+    "id": 16504943850,
+    "digest": "8c2f8979350d3379c8bf5e224f00e5258cf486aa897fe4a8beb00e7c6aa49004"
+  },
+  "pages-waves": {
+    "id": 16504597949,
+    "digest": "784477ed4072b9890db8a4c1b43e11db1412c1989148a0d02ef35b370a099127"
+  },
+  "pages-six": {
+    "id": 16504298676,
+    "digest": "77b45b650323cf312b59061d1d21ce0b961585a040e73cbf728ff94fea8462aa"
+  }
+}

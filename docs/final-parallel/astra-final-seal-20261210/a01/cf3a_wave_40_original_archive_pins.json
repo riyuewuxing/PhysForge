@@ -1,0 +1,322 @@
+{
+  "file-3840-projector": {
+    "positive": {
+      "id": 16505090751,
+      "digest": "4060573a89b84c1dd03f5fff984c3a5e24dbf4a034751002e36df4b6dd34048c",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16505090751"
+    },
+    "refusal": {
+      "id": 16505186796,
+      "digest": "41c28617d74b813ef1acaf36caa9fddb859c683d24bec26138e460d94528f500",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16505186796"
+    }
+  },
+  "file-3840-chalkboard": {
+    "positive": {
+      "id": 16505010981,
+      "digest": "2d9a3c0f6ecc6b9f7e36ffe37c805a4a244abf0a14a15b78ea436e88187ea400",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16505010981"
+    },
+    "refusal": {
+      "id": 16503838797,
+      "digest": "76fc921d4d439625c6e010fd39fd4b672c2a8f0b453508e83c60b2b640d47859",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16503838797"
+    }
+  },
+  "file-1280-chalkboard": {
+    "positive": {
+      "id": 16504151761,
+      "digest": "6471a303c1c5822095cc31a398abcb529b5f96beb00e4b0a579b8e8b90b5d598",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16504151761"
+    },
+    "refusal": {
+      "id": 16503378734,
+      "digest": "fa21f557e9ab0cb27c4719361c1ef1604dd38db9c26308f279db44938a24c839",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16503378734"
+    }
+  },
+  "web-1024-projector": {
+    "positive": {
+      "id": 16504115828,
+      "digest": "2abcd518825b688118202245da52168cf90d7cd64c0569c3f079311bef8a7fec",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16504115828"
+    },
+    "refusal": {
+      "id": 16505121028,
+      "digest": "ebe9f6e1964eee7854948eea512f360bf0d03aa333efc81b11f92f7634f1bddc",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16505121028"
+    }
+  },
+  "file-1024-chalkboard": {
+    "positive": {
+      "id": 16504001357,
+      "digest": "55c506525fcc144fd27510cfd283c7fa42f2be4daed1196342d1ec02b0570b14",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16504001357"
+    },
+    "refusal": {
+      "id": 16504227821,
+      "digest": "b7485734f5e310edbebc6942431b798b3b34d6f619ea4fdc96865d64ccab9fb0",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504227821"
+    }
+  },
+  "file-1280-projector": {
+    "positive": {
+      "id": 16503961676,
+      "digest": "7f86f2cc24857670d6e1997833724a839ac78aa8df35e2bf20f478587bccf4db",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503961676"
+    },
+    "refusal": {
+      "id": 16505031347,
+      "digest": "7a4a43eba2743b55f4764eed273323bea7cab73d9850029bd5b2899451411413",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16505031347"
+    }
+  },
+  "web-1024-chalkboard": {
+    "positive": {
+      "id": 16503806469,
+      "digest": "1bb5e500b03406075414264aa282627d359ad910487cfe88df938434d53ff3fa",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503806469"
+    },
+    "refusal": {
+      "id": 16504583192,
+      "digest": "6ba5188839e03cc91a8be4ed7b285997de16a9cd0b08875a9c4cbb7d724455e1",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504583192"
+    }
+  },
+  "file-1024-projector": {
+    "positive": {
+      "id": 16503796658,
+      "digest": "ed8e8b54040aa131dc87d78ccbe5836aa7341dd8ff82c54d7add53b76d1af75d",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503796658"
+    },
+    "refusal": {
+      "id": 16504947480,
+      "digest": "1287b15f0b557b55da04dc75fa5e8fa896527ad98767bb503590a7285302d528",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504947480"
+    }
+  },
+  "file-1920-projector": {
+    "positive": {
+      "id": 16503717814,
+      "digest": "4ce2308225da789f54452b9e2d3744906b11c79a5591dfac2cbf00a861fe51cf",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503717814"
+    },
+    "refusal": {
+      "id": 16503683226,
+      "digest": "9b4eb4d63940a1aafe43e86dfee3357d0a0d127bf41d39151a986c945977ec42",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16503683226"
+    }
+  },
+  "web-1920-projector": {
+    "positive": {
+      "id": 16503658545,
+      "digest": "b672cdad5dcd6199db7df74739f54ead4197e3e4aa9ce930d758a5e572e064db",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503658545"
+    },
+    "refusal": {
+      "id": 16504857312,
+      "digest": "cec703c4a6542ffa15dc55dab899507a5c6abb5f253032bf958aa6aa3423dee9",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504857312"
+    }
+  },
+  "file-2560-chalkboard": {
+    "positive": {
+      "id": 16503637920,
+      "digest": "9f69ae99e4217c484a73fbdca6c012eebe85bf290900daf7746a3ff2159c3b3f",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503637920"
+    },
+    "refusal": {
+      "id": 16504991380,
+      "digest": "73259ad4a62fc9c6e2267949b326bb22dfd16bbc624404bcf8bbf05dceeb6562",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504991380"
+    }
+  },
+  "file-2560-projector": {
+    "positive": {
+      "id": 16503467748,
+      "digest": "1774026c2c21efac31e4cfad3c0b86fbd7f9b46c872e51c0feca82699cc37cb6",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503467748"
+    },
+    "refusal": {
+      "id": 16503833819,
+      "digest": "caa73f27117b3cdabb85ee72c4b13a8d51f41bbc90c12e09e816bedc2c21ea27",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16503833819"
+    }
+  },
+  "web-1920-chalkboard": {
+    "positive": {
+      "id": 16503434332,
+      "digest": "358c42617a9202f4a78c0ef2b87e4766113d22d76ecb40698bbc5463f32aeee1",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503434332"
+    },
+    "refusal": {
+      "id": 16504638007,
+      "digest": "7fce961066e9d465a6e04dd663c7c6b72d685b659b91c399983b02597de2e6bb",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504638007"
+    }
+  },
+  "web-1280-projector": {
+    "positive": {
+      "id": 16503307058,
+      "digest": "2219a88a5e53b333696171e7b84f6b8e056446ebc517cd42ca79e1f685abf486",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503307058"
+    },
+    "refusal": {
+      "id": 16503623766,
+      "digest": "011aa5e45e64d37bb421438b5a4dc8c5ad26bd73755f6738cc136fbecf796b42",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16503623766"
+    }
+  },
+  "web-3840-chalkboard": {
+    "positive": {
+      "id": 16503019282,
+      "digest": "c8a6fec20cb97e890223728cab083c1449841153aa1c0af3515904f15b72e5d4",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16503019282"
+    },
+    "refusal": {
+      "id": 16504302322,
+      "digest": "c0a8eb83746e452904a032f7598824363bf4d35d37cef0fa8ecd0083334d8e9d",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504302322"
+    }
+  },
+  "file-1920-chalkboard": {
+    "positive": {
+      "id": 16502949965,
+      "digest": "e3991d1e136a0b50945365861804b495abf35037cdecff106843321af69b85cb",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16502949965"
+    },
+    "refusal": {
+      "id": 16504783280,
+      "digest": "43be0cac61b2077c2b32552248371b31389973e28e4f6530c1b16702a81ba222",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504783280"
+    }
+  },
+  "web-1280-chalkboard": {
+    "positive": {
+      "id": 16502914243,
+      "digest": "89412e2e0aa37c0b382af520ff53b345ded40535d0d74a4dfc73fb06f57541c0",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16502914243"
+    },
+    "refusal": {
+      "id": 16503817649,
+      "digest": "234e349fa6d148341f494fd05acd11608362edd970158c948d8bb6389959e1f1",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16503817649"
+    }
+  },
+  "web-2560-projector": {
+    "positive": {
+      "id": 16502878917,
+      "digest": "7cb3e4f3fea5d80c8b5d19a9dc8dbfc5013e354db2739da5c7a5017ab524b27b",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16502878917"
+    },
+    "refusal": {
+      "id": 16504678042,
+      "digest": "978d9d01148108e81093833aae6741290c1b16ee50f4723aff490a3d9f4ba5f1",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504678042"
+    }
+  },
+  "web-2560-chalkboard": {
+    "positive": {
+      "id": 16502843893,
+      "digest": "d36bd548d98a1cb3eac3b1126a8a9203ca9f2b996a13980abdf848130a401927",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16502843893"
+    },
+    "refusal": {
+      "id": 16504459115,
+      "digest": "c665e1c1a342f824fb8d7f0b0d663685afb13ceb6c67c7bf44dfbd19ca1ffcb8",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504459115"
+    }
+  },
+  "web-3840-projector": {
+    "positive": {
+      "id": 16502814392,
+      "digest": "be0830c96ceaef3230172f0401f7b28fd7a7c0649fa20faa71e1f77bca143107",
+      "run": 48751744715,
+      "source": "bb17b9737800bfad4c1704fb2635c404f473d6a5",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751744715/artifacts/16502814392"
+    },
+    "refusal": {
+      "id": 16504012723,
+      "digest": "13543e84ed31f750b5ed08ff872cff65f86eff5a0ab5fe1f1a4d00c978ae4071",
+      "run": 48753380747,
+      "source": "32a2b717b47919acb0ef2c4ec9d3647eda9cc2b7",
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48753380747/artifacts/16504012723"
+    }
+  }
+}
