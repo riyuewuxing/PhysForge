@@ -184,7 +184,7 @@ async function main() {
   }
 
   let builtHtml = fs.readFileSync(builtHtmlPath, 'utf8');
-  // Native 1024×571 pupil plots used to shrink to 220px; their real labels hit
+  // Native 1024×571 pupil plots were only 220px high; their real labels hit
   // each other despite smoke tests passing. The scope stays uncut and reachable
   // by scrolling this pane; no stored curve, physics sample or editor is hidden.
   // Model-scoped final HTML: B4 and all unaffected distributions stay byte exact.
