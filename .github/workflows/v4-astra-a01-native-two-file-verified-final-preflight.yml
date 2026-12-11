@@ -1,0 +1,34 @@
+name: 'A01 preflight: only event headers, public branch push exposure of exactly two native exporter paths'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-native-two-file-verified-final-preflight.yml']
+permissions: {contents: read}
+jobs:
+  headers:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+            /docs/final-parallel/astra-final-seal-20261210/a01/only_two_native_exporter_promotions_preflight.py
+      - name: Require artifact-only noncone and no product source paths
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "cloud/v4-astra-final-seal-a01-20261210"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 2
+          /usr/bin/python3 "docs/final-parallel/astra-final-seal-20261210/a01/only_two_native_exporter_promotions_preflight.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-d45-reviewed-two-source-path-final-before-verified-engineering, path: evidence/, retention-days: 30, if-no-files-found: error}

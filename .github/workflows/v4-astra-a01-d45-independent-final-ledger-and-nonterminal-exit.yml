@@ -1,0 +1,53 @@
+name: 'D45 independent authoritative stock and platform ledger, real original denominator and nonterminal exit'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-d45-independent-final-ledger-and-nonterminal-exit.yml']
+permissions: {contents: read}
+jobs:
+  metadata_only:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      A01: docs/final-parallel/astra-final-seal-20261210/a01
+      PRODUCT: d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+            /docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv
+      - name: Exact positive-only metadata scope; refuse absent or changing original stable identities and formal state
+        run: |
+          set -euxo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --type=bool --default=false --get core.sparseCheckoutCone)" = false
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          printf '%s\n' '/AGENTS.md' '/docs/final-parallel/astra-final-seal-20261210/a01/' '/docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv' > "$RUNNER_TEMP/expected-patterns"
+          cat -n "$(git rev-parse --git-path info/sparse-checkout)"
+          sed '/^$/d' "$(git rev-parse --git-path info/sparse-checkout)" > "$RUNNER_TEMP/actual-patterns"
+          cmp "$RUNNER_TEMP/expected-patterns" "$RUNNER_TEMP/actual-patterns"
+          git sparse-checkout list | sed '/^$/d' > "$RUNNER_TEMP/semantic-patterns"
+          cmp "$RUNNER_TEMP/expected-patterns" "$RUNNER_TEMP/semantic-patterns"
+          git sparse-checkout list | grep -Fx '/docs/final-parallel/astra-final-seal-20261210/a01/'
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PRODUCT:$p")";done
+          mkdir -p evidence
+          python "$A01/check_ledger.py" > evidence/historical-structural.json
+          set +e; python "$A01/check_ledger.py" --require-terminal >evidence/historical-terminal.json; h=$?;set -e; printf '%s\n' "$h" >evidence/historical-terminal-exit;test "$h" = 2
+          python "$A01/check_active_exact_d45.py" >evidence/active-structural.json
+          set +e;python "$A01/check_active_exact_d45.py" --require-terminal >evidence/active-terminal.json;a=$?;set -e;printf '%s\n' "$a" >evidence/active-terminal-exit;test "$a" = 2
+          sha256sum "$A01"/{FINAL_CLOSURE_LEDGER.{tsv,json},FINAL_GATE_MATRIX.{tsv,json},check_active_exact_d45.py,check_ledger.py,PUPIL_59_ACTUAL_PROJECTION_4693.json,E10_NINE_NATIVE_GEOMETRY_4693.json} >evidence/source.SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-d45-independent-structural-and-real-terminal-refusal, path: evidence/, retention-days: 30, if-no-files-found: error}
