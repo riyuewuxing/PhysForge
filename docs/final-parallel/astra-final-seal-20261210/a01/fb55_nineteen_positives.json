@@ -1,0 +1,97 @@
+[
+  {
+    "model": "em-electrostatic-field",
+    "key": "dipole-opposite-charges",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "equal-same-sign-charges",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-three-point-trisection",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-capacitor-tube",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-reordered-potential",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-equal-potential",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-plate-contact",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-negative-charge",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-neutral",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-equal-mass-elastic",
+    "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "elastic-1d-heavy-hits-light",
+    "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "boat-person-recoil",
+    "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-miss",
+    "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-grazing",
+    "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "boat-zero-speed",
+    "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-sodium-violet",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-red-below-cutoff",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-shutter-closed",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-same-frequency-bright",
+    "authorization": "MODEL_LOCAL_CLASSROOM"
+  }
+]
