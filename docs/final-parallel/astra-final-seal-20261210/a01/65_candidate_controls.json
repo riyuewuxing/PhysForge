@@ -1,0 +1,108 @@
+{
+  "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "candidateSource": "0dc460d28589c86ac9d98afc81a9553544c1b12cfddcc2d4b574cf2ba8b501d6",
+  "candidateCSS": "616f19460bf9db06e82b71585262cc8d8616ff5346dda01dd6cbcb215bb880c4",
+  "beforeAdapter": "0fd8d4b8c570615f3f2b05e35676f0b04ba93e23de68994be63ead83bddcf416",
+  "B4": [
+    [
+      "builder-mechanics-lab/elastic-equal-mass",
+      "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+      2481434
+    ],
+    [
+      "builder-mechanics-lab/atwood-udwadia-analytical",
+      "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+      2481441
+    ],
+    [
+      "builder-mechanics-lab/ideal-spring-oscillator",
+      "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+      2481439
+    ],
+    [
+      "builder-mechanics-lab/inelastic-collision",
+      "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+      2481435
+    ],
+    [
+      "builder-mechanics-lab/incline-slide-impact",
+      "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+      2481436
+    ],
+    [
+      "builder-mechanics-lab/newtons-cradle-chain",
+      "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+      2481436
+    ]
+  ],
+  "thermal": [
+    [
+      "thermo-cycles-kinetic-md/rect-pv-wide",
+      "a3886adaf9f97944fe36438c8ecb7c2111a334edac41b852714935da9a101474",
+      "d1c8fbeab987ec31f7e1c2e1aeec89313086b323ef2adfc3c45b4cb99c7af720"
+    ],
+    [
+      "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "06efae0ee10fa5ed547431bd882ff54449b8f71cff902ce2e5a11999f350ecfc",
+      "6e944094b893f18d8dd2496424d39950abef44e718f4010f9bb7e797b7bd1823"
+    ],
+    [
+      "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "0d5d5d0b10aa3ba3b98038c884e0cbf3bb672ee69b4cf74ad83f1fdaebe9b01a",
+      "dca3b56239c500e37a0bf82ef79e875fefb899050268a4ba4232aca8ab711e7a"
+    ],
+    [
+      "thermo-cycles-kinetic-md/md-400-pollen",
+      "f03722b0998148b7e1c5968db1e8ab510f5409f3366316103b05369c479509a2",
+      null
+    ],
+    [
+      "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+      "17daa3c4637558a7c05391a544dbf6eec6d69b666d7927296037a3f0c9c57ba0",
+      null
+    ],
+    [
+      "thermo-cycles-kinetic-md/md-fast-sample",
+      "bc2a26e58ecabb70c5f333a7604eecd3748158239d394287a63dcc44368f7414",
+      null
+    ],
+    [
+      "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "bc9a5714c485a07ebf1c78ee114aca8f460d56371972c9f3decee98140a53ecf",
+      "2c99844fb50067582ed84bb31ef7aa7d7f119505b76da21a6c27b190d8ffebdf"
+    ]
+  ],
+  "negatives": [
+    [
+      "mech-conical-turntable/conical-pendulum-steady",
+      "a62f91713c7d6c6dd248c121d10450ad62bca59c8c726e90a83090e2c6f15445",
+      2197648
+    ],
+    [
+      "em-capacitor-millikan/closed-switch-const-u",
+      "e7fea056d21c23b377805c479948ec7f47505aa6ac7d5be2b7fb3169d21e715b",
+      2195524
+    ],
+    [
+      "builder-circuit-mna/divider-lamp-measurement",
+      "4882539613bc9c6c8f062381e48b88b68a520e280037ebf3235297138e7f68ac",
+      2208386
+    ],
+    [
+      "em-transformer-grid/high-voltage-10x-vs-20x",
+      "dc143c8a2893d70b1d04e7e8065aebc9f841d6f622d4fa3d45fa8d0dfcc7a8c1",
+      2186461
+    ],
+    [
+      "mech-spring-separation/external-pull-early-sep",
+      "7be8af359a85df4673e2c6b0e95b3fd823aa7cf489e30f03f47600b84485d448",
+      2190341
+    ],
+    [
+      "mech-block-conveyor/plank-smooth-ground-momentum",
+      "343f4cd6df0b1d5b5943a09c952175b844e55f313f9945761748e38a6bbfb3ce",
+      2185304
+    ]
+  ],
+  "sharedSource": "0d041fefb752141d5cbd890daa62562239e14ac9"
+}
