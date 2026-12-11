@@ -113,12 +113,17 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
     if(v&&v.width>=900&&v.width<=1320&&v.height>=445&&v.height<=675){
       const outline=rollingViewBounds(p,v),left=outline.left;
       if(Number.isFinite(left)&&left>=150&&outline.right<=v.width-8&&outline.top>=-18&&outline.bottom<=v.height+18){
-        const width=Math.min(190,Math.floor(left-20)),cy=createWorldMapper(v).toY(b.center.y);
+        const race=p.scenario==='incline-race',m=createWorldMapper(v);
+        const width=Math.min(race?114:190,Math.floor(left-20)),cy=m.toY(b.center.y);
         const y=Math.max(30,Math.min(v.height-35,cy)),top=Math.max(6,Math.min(v.height-177,y+20));
         const ownerLane={x:Math.max(6,left-width-18),y,top,bottom:Math.min(v.height-6,top+170),editorWidth:width};
-        return p.scenario==='incline-race'
-          ?[{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main',ownerLane}]
-          :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main',ownerLane}];
+        // A left margin can serve the left sphere, not a selected body across
+        // the other track. Keep the normal on-body anchor whenever this chip's
+        // physical screen centre would exceed its established attachment range.
+        if(race){
+          if(Math.hypot(ownerLane.x+44-m.toX(b.center.x),y-cy)<=132)
+            return [{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main',ownerLane}];
+        }else return [{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main',ownerLane}];
       }
     }
     return p.scenario==='incline-race'

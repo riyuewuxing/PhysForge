@@ -1,4 +1,4 @@
-import { resolvePluginParams, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, resolvePluginParams, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { compRigidRollingSlipPlugin } from './plugin.js';
 import { rigidRollingPresets } from './presets.js';
@@ -72,4 +72,16 @@ it('C01 short classroom side margin preserves the identical world/edit contract 
   for(const scenario of ['flat-bowling-slip','incline-race'] as const){const p=params(0,{scenario});const a=plugin.getDirectScalarGroups!(p,v)[0]!,b=plugin.getDirectScalarGroups!(p)[0]!;const lane=(a as typeof a & {ownerLane?:{x:number;y:number;editorWidth:number}}).ownerLane;
     expect(lane).toBeDefined();expect([a.position,a.keys,a.id]).toEqual([b.position,b.keys,b.id]);expect(lane!.x+12+lane!.editorWidth).toBeLessThan(rollingViewBounds(p,v).left);
     expect(plugin.getDirectScalarGroups!(p,{...v,offsetX:-360})[0]).not.toHaveProperty('ownerLane');}
+});
+
+it('keeps the race trigger attached to the actual selected body rather than parking a remote editor across the tracks',()=>{
+ const v:Viewport={width:1100,height:580,dpr:1,scale:.75,offsetX:0,offsetY:0};
+ for(const shape of ['solid-sphere','solid-cylinder','hollow-sphere','thin-ring'] as const){
+   const p=params(0,{scenario:'incline-race',shape}),body=rollingScene(createInitialState(p),p).selected,base=plugin.getDirectScalarGroups!(p)[0]!;
+   const g=plugin.getDirectScalarGroups!(p,v)[0]!,m=createWorldMapper(v);
+   expect([g.id,g.position,g.keys]).toEqual([base.id,base.position,base.keys]);
+   const lane=(g as typeof g&{ownerLane?:{x:number;y:number;editorWidth:number}}).ownerLane;
+   if(lane){expect(Math.hypot(lane.x+44-m.toX(body.center.x),lane.y-m.toY(body.center.y))).toBeLessThan(150);expect(lane.x+12+lane.editorWidth).toBeLessThan(rollingViewBounds(p,v).left);}
+   if(shape==='thin-ring'||shape==='solid-cylinder')expect(lane).toBeUndefined();
+ }
 });

@@ -67,6 +67,16 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
   if(!Number.isFinite(p.wavelengthNm)||p.wavelengthNm<380||p.wavelengthNm>780)return groups;
   const compactVisiblePhotoGroups=p.mode==='photoelectric'?[groups[2]!,groups[0]!,groups[1]!]:visibleGroups;
   if(!v)return visibleGroups;
+  // In short landscape the physical wavelength is printed immediately above the
+  // tube. Keep its native editor close to the cathode but outside the real
+  // wavelength/shutter text; only the two visible classroom wavelengths qualify.
+  const visibleLesson=p.mode==='photoelectric'&&((p.cathodeMetal==='Na'&&p.wavelengthNm===405)||(p.cathodeMetal==='Zn'&&p.wavelengthNm===650));
+  if(visibleLesson&&v.width>=640&&v.width<=1000&&v.height>=410&&v.height<=535){
+    const m=createWorldMapper(v),cathode=groups[1]!,sx=m.toX(cathode.position.x);
+    if(Number.isFinite(m.ppm)&&m.ppm>0&&sx>=122){
+      return visibleGroups.map(g=>g.id==='n01-photo-cathode'?{...g,position:{x:g.position.x-106/m.ppm,y:g.position.y}}:g);
+    }
+  }
   // In the 390x640 Web presentation, the actual canvas is 390x350 after its
   // header and formula dock. Keep owner chips in the blank top band and their
   // scrollable editors in the blank bottom band; the model drawing fills the
