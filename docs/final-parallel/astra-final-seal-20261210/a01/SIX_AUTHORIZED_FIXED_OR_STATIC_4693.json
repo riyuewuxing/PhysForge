@@ -1,0 +1,2917 @@
+{
+  "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48774049065",
+  "scope": "Five original passive/fixed-authorized records and one sanctioned C03 static pedagogical calculation, not unrestricted dynamic tests. No runtime input on three CRT records, or on B1; S01 Web receives no action. Its genuine previously permitted file-only velocity-components layer at t=0 was removed then restored and raster hashes independently compared. Static Minkowski native β=.6/.4/.6, x=3 ct=5, interval=16 in both settings. Six distinct records ×3 sizes ×2 hosts.",
+  "archives": [
+    {
+      "artifact": 16518305144,
+      "zip": "sha256:9e6b7532990609572559ed1afad0338dfcde463547e1c3dc5c74cf48ee2430c2",
+      "report": "fixed-file-1729/report.json",
+      "reportSHA": "6eca168df06362bd52f9abdc88efeec19ec082e593fe32b3375c0bc783d05c87",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "exactPupilSource": "20b37f919166829e2908963c9e81713c5e3af83d",
+      "runner": "c9a3bb2eb82c08d28ce7727c6af38cc0f1c1242b",
+      "host": "file",
+      "viewport": [
+        1729,
+        863
+      ],
+      "scope": "Five fixed/passive initial frames and one exact static event. Three fixed CRT and B1 no controls or motion; S01 only file overlay previously approved in 48331258904, with stationary stage checked t=0; C03 only authored static Lorentz beta .6 to .4 and restore previously approved in 48024875442; no other input, camera, selection or motion.",
+      "rows": [
+        {
+          "id": "builder-composite-em-field/misconception-lorentz-work",
+          "scope": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+          "images": [
+            {
+              "file": "misconception-lorentz-work-cold.png",
+              "sha256": "d97744f0e2a99a65eadd210023b8850f5340ceaaf2cc9f186f5d6614309bf33c",
+              "bytes": 177448
+            },
+            {
+              "file": "misconception-lorentz-work-reload.png",
+              "sha256": "d97744f0e2a99a65eadd210023b8850f5340ceaaf2cc9f186f5d6614309bf33c",
+              "bytes": 177448
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2196218,
+            "sha256": "3815d5533f91d2386ccb13a23a2e775222eccdda9ae48dd2d242fbf3a044a8cf"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-plate-contact",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-plate-contact-cold.png",
+              "sha256": "84fb3079c15ba443e2b685923e027afff6b61819cb5a88c3cc258c29318523e9",
+              "bytes": 195452
+            },
+            {
+              "file": "crt-plate-contact-reload.png",
+              "sha256": "84fb3079c15ba443e2b685923e027afff6b61819cb5a88c3cc258c29318523e9",
+              "bytes": 195452
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188792,
+            "sha256": "7600cb1a659cb5004ee5f4dea8c1011e008452327d976a5d1d2c261d65aac5d7"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-screen-miss",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-screen-miss-cold.png",
+              "sha256": "c696b45809e2a94ca84134d5a2ec983f7706f0fec690645933ba20bb7737c9ad",
+              "bytes": 195455
+            },
+            {
+              "file": "crt-screen-miss-reload.png",
+              "sha256": "c696b45809e2a94ca84134d5a2ec983f7706f0fec690645933ba20bb7737c9ad",
+              "bytes": 195455
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188790,
+            "sha256": "945e0f9540f67b35ff1d80bfceb7560e04fd918af7d0992aab68e911bc83eb81"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-no-acceleration-cold.png",
+              "sha256": "eb3c835369cabe5a835a07b0cb02730c6a5714cf52efd3863d80dd83f5f5b25c",
+              "bytes": 193956
+            },
+            {
+              "file": "crt-no-acceleration-reload.png",
+              "sha256": "eb3c835369cabe5a835a07b0cb02730c6a5714cf52efd3863d80dd83f5f5b25c",
+              "bytes": 193956
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188794,
+            "sha256": "fa93eb384b351afe44b1bede5a0576044db3a82b2a4705e77a822e21ac930639"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+          "scope": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+          "images": [
+            {
+              "file": "mirror-trapped-bounce-cold.png",
+              "sha256": "428495010fe4bfd7943ff55401ab4e47132a45967d6ec15ac10ce35259c6adbb",
+              "bytes": 165486
+            },
+            {
+              "file": "mirror-trapped-bounce-reload.png",
+              "sha256": "428495010fe4bfd7943ff55401ab4e47132a45967d6ec15ac10ce35259c6adbb",
+              "bytes": 165486
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-before-canvas.png",
+              "sha256": "91917d0d472520470db206e41b650c31f44df43da60bf0cb78fe4973890e8ee8",
+              "bytes": 56950
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-hidden-canvas.png",
+              "sha256": "a2b77dba49e9a6de882e527efe5332a74fb0e8941a9c85634cd65b84becea943",
+              "bytes": 51431
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-restored-canvas.png",
+              "sha256": "91917d0d472520470db206e41b650c31f44df43da60bf0cb78fe4973890e8ee8",
+              "bytes": 56950
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2186494,
+            "sha256": "1f6a2248ccdd43c377c745f60f29c46dac917b804d3432ae972f2905bec5a5de"
+          },
+          "permittedStaticLayer": [
+            {
+              "label": "layer-before",
+              "checked": true,
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "91917d0d472520470db206e41b650c31f44df43da60bf0cb78fe4973890e8ee8"
+            },
+            {
+              "label": "layer-hidden",
+              "checked": false,
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "a2b77dba49e9a6de882e527efe5332a74fb0e8941a9c85634cd65b84becea943"
+            },
+            {
+              "label": "layer-restored",
+              "checked": true,
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  546
+                ],
+                "buffer": [
+                  1389,
+                  546
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "91917d0d472520470db206e41b650c31f44df43da60bf0cb78fe4973890e8ee8"
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+          "scope": "AUTHORIZED_STATIC_EVENT_ONLY",
+          "images": [
+            {
+              "file": "minkowski-lorentz-twins-cold.png",
+              "sha256": "ac53bac397e32b6cbabfe38ca167f966433293d8d0bb9f592e5917be493b0c81",
+              "bytes": 199002
+            },
+            {
+              "file": "minkowski-lorentz-twins-reload.png",
+              "sha256": "ac53bac397e32b6cbabfe38ca167f966433293d8d0bb9f592e5917be493b0c81",
+              "bytes": 199002
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-native-static-beta.png",
+              "sha256": "cbf7798898530d8fa9a676dae7af94877f237e36a5b435ad6d28f3d903f899c3",
+              "bytes": 201248
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-static-restoration.png",
+              "sha256": "edb2cc758d86cb3a01ec5b1ebd1c3fd6d00ed15ccf5a76b38d4a8acfd73b094b",
+              "bytes": 198999
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  782
+                ],
+                "buffer": [
+                  1389,
+                  782
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  782
+                ],
+                "buffer": [
+                  1389,
+                  782
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2182803,
+            "sha256": "c2e3b401578534f70e248c855a94c250d9090d286abef903ee9e4a74ba6358b6"
+          },
+          "authorizedStaticInputs": [
+            {
+              "beta": 0.4,
+              "expected": {
+                "g": 1.0910894511799618,
+                "xp": 1.0910894511799618,
+                "ctp": 4.146139914483855,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  782
+                ],
+                "buffer": [
+                  1389,
+                  782
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.4,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.0910894511799618,
+                "xPrime": 1.0910894511799618,
+                "ctPrime": 4.146139914483855,
+                "s2": 16,
+                "roundTrip": 3.552713678800501e-15
+              }
+            },
+            {
+              "beta": 0.6,
+              "expected": {
+                "g": 1.25,
+                "xp": 0,
+                "ctp": 4,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  11,
+                  72,
+                  1389,
+                  782
+                ],
+                "buffer": [
+                  1389,
+                  782
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        }
+      ]
+    },
+    {
+      "artifact": 16518165190,
+      "zip": "sha256:172b2e1dcdce7f7d17afd5c2b80eb17973cccd76964d78e2c085dcc6db10b9a3",
+      "report": "fixed-file-1024/report.json",
+      "reportSHA": "8a9e97870fbba97e3bf51ee510a5a007e9a84da31a39dd419067440e7e85d759",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "exactPupilSource": "20b37f919166829e2908963c9e81713c5e3af83d",
+      "runner": "c9a3bb2eb82c08d28ce7727c6af38cc0f1c1242b",
+      "host": "file",
+      "viewport": [
+        1024,
+        571
+      ],
+      "scope": "Five fixed/passive initial frames and one exact static event. Three fixed CRT and B1 no controls or motion; S01 only file overlay previously approved in 48331258904, with stationary stage checked t=0; C03 only authored static Lorentz beta .6 to .4 and restore previously approved in 48024875442; no other input, camera, selection or motion.",
+      "rows": [
+        {
+          "id": "builder-composite-em-field/misconception-lorentz-work",
+          "scope": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+          "images": [
+            {
+              "file": "misconception-lorentz-work-cold.png",
+              "sha256": "2dc76c54eec39d94b317e400d1f2a8d42375d973c3e979962e3c50df2e902304",
+              "bytes": 108962
+            },
+            {
+              "file": "misconception-lorentz-work-reload.png",
+              "sha256": "2dc76c54eec39d94b317e400d1f2a8d42375d973c3e979962e3c50df2e902304",
+              "bytes": 108962
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2196218,
+            "sha256": "3815d5533f91d2386ccb13a23a2e775222eccdda9ae48dd2d242fbf3a044a8cf"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-plate-contact",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-plate-contact-cold.png",
+              "sha256": "5b12a1902b662740ce8102f485adad7bb5369afb748c93f45633ed15be1b2610",
+              "bytes": 97044
+            },
+            {
+              "file": "crt-plate-contact-reload.png",
+              "sha256": "5b12a1902b662740ce8102f485adad7bb5369afb748c93f45633ed15be1b2610",
+              "bytes": 97044
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188792,
+            "sha256": "7600cb1a659cb5004ee5f4dea8c1011e008452327d976a5d1d2c261d65aac5d7"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-screen-miss",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-screen-miss-cold.png",
+              "sha256": "557f8dd79b729a86d530b241a9afae46e6497f7f938477f1ccc9166d844ba8e3",
+              "bytes": 96829
+            },
+            {
+              "file": "crt-screen-miss-reload.png",
+              "sha256": "557f8dd79b729a86d530b241a9afae46e6497f7f938477f1ccc9166d844ba8e3",
+              "bytes": 96829
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188790,
+            "sha256": "945e0f9540f67b35ff1d80bfceb7560e04fd918af7d0992aab68e911bc83eb81"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-no-acceleration-cold.png",
+              "sha256": "777e5d50ac14495efb2d557503f7590de4ce92ea7b70805c6533bd2474b7e139",
+              "bytes": 97180
+            },
+            {
+              "file": "crt-no-acceleration-reload.png",
+              "sha256": "777e5d50ac14495efb2d557503f7590de4ce92ea7b70805c6533bd2474b7e139",
+              "bytes": 97180
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188794,
+            "sha256": "fa93eb384b351afe44b1bede5a0576044db3a82b2a4705e77a822e21ac930639"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+          "scope": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+          "images": [
+            {
+              "file": "mirror-trapped-bounce-cold.png",
+              "sha256": "92e31bd9896868a4d3fa2adc925d26c7c573820a90c3fa96ac6b45ce99505630",
+              "bytes": 119280
+            },
+            {
+              "file": "mirror-trapped-bounce-reload.png",
+              "sha256": "92e31bd9896868a4d3fa2adc925d26c7c573820a90c3fa96ac6b45ce99505630",
+              "bytes": 119280
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-before-canvas.png",
+              "sha256": "1fb8c78e5269493402a5aa614eb0a76fbfc61fd06b8b88ebc97cd368cf5c52ab",
+              "bytes": 31927
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-hidden-canvas.png",
+              "sha256": "ef6ea49a4f829e6d5e2c4d6a070e7d8a23ed8fd5573c18a671c0aa8351873764",
+              "bytes": 29471
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-restored-canvas.png",
+              "sha256": "1fb8c78e5269493402a5aa614eb0a76fbfc61fd06b8b88ebc97cd368cf5c52ab",
+              "bytes": 31927
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2186494,
+            "sha256": "1f6a2248ccdd43c377c745f60f29c46dac917b804d3432ae972f2905bec5a5de"
+          },
+          "permittedStaticLayer": [
+            {
+              "label": "layer-before",
+              "checked": true,
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "1fb8c78e5269493402a5aa614eb0a76fbfc61fd06b8b88ebc97cd368cf5c52ab"
+            },
+            {
+              "label": "layer-hidden",
+              "checked": false,
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "ef6ea49a4f829e6d5e2c4d6a070e7d8a23ed8fd5573c18a671c0aa8351873764"
+            },
+            {
+              "label": "layer-restored",
+              "checked": true,
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  220
+                ],
+                "buffer": [
+                  684,
+                  220
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "1fb8c78e5269493402a5aa614eb0a76fbfc61fd06b8b88ebc97cd368cf5c52ab"
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+          "scope": "AUTHORIZED_STATIC_EVENT_ONLY",
+          "images": [
+            {
+              "file": "minkowski-lorentz-twins-cold.png",
+              "sha256": "49e067a8979c7a9e308500caa8534c0068657901e54d908f192f2bd8c1122fc8",
+              "bytes": 138122
+            },
+            {
+              "file": "minkowski-lorentz-twins-reload.png",
+              "sha256": "49e067a8979c7a9e308500caa8534c0068657901e54d908f192f2bd8c1122fc8",
+              "bytes": 138122
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-native-static-beta.png",
+              "sha256": "10a72317ef188137e8ff6955a05695975943019405ae15ecbbb779b0d2e5fd8c",
+              "bytes": 137445
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-static-restoration.png",
+              "sha256": "270e6600a357fa252f24fc71af25f05aead9d7b0ed44fe2f2d04e7ed5764db3b",
+              "bytes": 138138
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  438
+                ],
+                "buffer": [
+                  684,
+                  438
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  438
+                ],
+                "buffer": [
+                  684,
+                  438
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2182803,
+            "sha256": "c2e3b401578534f70e248c855a94c250d9090d286abef903ee9e4a74ba6358b6"
+          },
+          "authorizedStaticInputs": [
+            {
+              "beta": 0.4,
+              "expected": {
+                "g": 1.0910894511799618,
+                "xp": 1.0910894511799618,
+                "ctp": 4.146139914483855,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  438
+                ],
+                "buffer": [
+                  684,
+                  438
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.4,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.0910894511799618,
+                "xPrime": 1.0910894511799618,
+                "ctPrime": 4.146139914483855,
+                "s2": 16,
+                "roundTrip": 3.552713678800501e-15
+              }
+            },
+            {
+              "beta": 0.6,
+              "expected": {
+                "g": 1.25,
+                "xp": 0,
+                "ctp": 4,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  11,
+                  124,
+                  684,
+                  438
+                ],
+                "buffer": [
+                  684,
+                  438
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        }
+      ]
+    },
+    {
+      "artifact": 16517981408,
+      "zip": "sha256:28c12572e0c097f3cfcf6ce38cfde783d467a649fbf59e3e7341d808ac17dd70",
+      "report": "fixed-file-3840/report.json",
+      "reportSHA": "639bb563d34f977590eb2b524e798635609766cf6d5acf30464d09210a524463",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "exactPupilSource": "20b37f919166829e2908963c9e81713c5e3af83d",
+      "runner": "c9a3bb2eb82c08d28ce7727c6af38cc0f1c1242b",
+      "host": "file",
+      "viewport": [
+        3840,
+        2160
+      ],
+      "scope": "Five fixed/passive initial frames and one exact static event. Three fixed CRT and B1 no controls or motion; S01 only file overlay previously approved in 48331258904, with stationary stage checked t=0; C03 only authored static Lorentz beta .6 to .4 and restore previously approved in 48024875442; no other input, camera, selection or motion.",
+      "rows": [
+        {
+          "id": "builder-composite-em-field/misconception-lorentz-work",
+          "scope": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+          "images": [
+            {
+              "file": "misconception-lorentz-work-cold.png",
+              "sha256": "472d5e207e9941006fadc686c27c24ac17d7a9818e5f544a3c8cb4d3ddd15d40",
+              "bytes": 526201
+            },
+            {
+              "file": "misconception-lorentz-work-reload.png",
+              "sha256": "472d5e207e9941006fadc686c27c24ac17d7a9818e5f544a3c8cb4d3ddd15d40",
+              "bytes": 526201
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2196218,
+            "sha256": "3815d5533f91d2386ccb13a23a2e775222eccdda9ae48dd2d242fbf3a044a8cf"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-plate-contact",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-plate-contact-cold.png",
+              "sha256": "884c064efd382c5143b539c8fa3cac04051573b934b7b0ac50ab5c1e4b8f7071",
+              "bytes": 990149
+            },
+            {
+              "file": "crt-plate-contact-reload.png",
+              "sha256": "884c064efd382c5143b539c8fa3cac04051573b934b7b0ac50ab5c1e4b8f7071",
+              "bytes": 990149
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188792,
+            "sha256": "7600cb1a659cb5004ee5f4dea8c1011e008452327d976a5d1d2c261d65aac5d7"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-screen-miss",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-screen-miss-cold.png",
+              "sha256": "84591a663d490e29f1fd4ddd76eb9537de8e7bd119b0e6d855056b1ab6e8670c",
+              "bytes": 993162
+            },
+            {
+              "file": "crt-screen-miss-reload.png",
+              "sha256": "84591a663d490e29f1fd4ddd76eb9537de8e7bd119b0e6d855056b1ab6e8670c",
+              "bytes": 993162
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188790,
+            "sha256": "945e0f9540f67b35ff1d80bfceb7560e04fd918af7d0992aab68e911bc83eb81"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-no-acceleration-cold.png",
+              "sha256": "fe2c037719f6c4efb16887054e43f92885d2ce1f166f9aef9dbd592c600b2cfd",
+              "bytes": 986983
+            },
+            {
+              "file": "crt-no-acceleration-reload.png",
+              "sha256": "fe2c037719f6c4efb16887054e43f92885d2ce1f166f9aef9dbd592c600b2cfd",
+              "bytes": 986983
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2188794,
+            "sha256": "fa93eb384b351afe44b1bede5a0576044db3a82b2a4705e77a822e21ac930639"
+          },
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+          "scope": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+          "images": [
+            {
+              "file": "mirror-trapped-bounce-cold.png",
+              "sha256": "99cf8fd4ee8ffa2a20625da6dfeb3aead79f1ba0b88239d1a1374af517bd45d3",
+              "bytes": 290365
+            },
+            {
+              "file": "mirror-trapped-bounce-reload.png",
+              "sha256": "99cf8fd4ee8ffa2a20625da6dfeb3aead79f1ba0b88239d1a1374af517bd45d3",
+              "bytes": 290365
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-before-canvas.png",
+              "sha256": "ec94301c2a82fd085838abf70bc1dbf5e8e1e29506b6df538d7bcec678fa8a89",
+              "bytes": 166902
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-hidden-canvas.png",
+              "sha256": "154f93824642473a3feb6aef60716d3c733e71be5be3a49e4320e26fdbcacec0",
+              "bytes": 156208
+            },
+            {
+              "file": "mirror-trapped-bounce-layer-restored-canvas.png",
+              "sha256": "ec94301c2a82fd085838abf70bc1dbf5e8e1e29506b6df538d7bcec678fa8a89",
+              "bytes": 166902
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2186494,
+            "sha256": "1f6a2248ccdd43c377c745f60f29c46dac917b804d3432ae972f2905bec5a5de"
+          },
+          "permittedStaticLayer": [
+            {
+              "label": "layer-before",
+              "checked": true,
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "ec94301c2a82fd085838abf70bc1dbf5e8e1e29506b6df538d7bcec678fa8a89"
+            },
+            {
+              "label": "layer-hidden",
+              "checked": false,
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "154f93824642473a3feb6aef60716d3c733e71be5be3a49e4320e26fdbcacec0"
+            },
+            {
+              "label": "layer-restored",
+              "checked": true,
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  1843
+                ],
+                "buffer": [
+                  3500,
+                  1843
+                ],
+                "t": 0,
+                "source": "authored pupil static canvas"
+              },
+              "sha256": "ec94301c2a82fd085838abf70bc1dbf5e8e1e29506b6df538d7bcec678fa8a89"
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+          "scope": "AUTHORIZED_STATIC_EVENT_ONLY",
+          "images": [
+            {
+              "file": "minkowski-lorentz-twins-cold.png",
+              "sha256": "35ef4aa565063b0ba98cd88603f455936118c2af7e24cc03b84e041db2f21843",
+              "bytes": 395823
+            },
+            {
+              "file": "minkowski-lorentz-twins-reload.png",
+              "sha256": "35ef4aa565063b0ba98cd88603f455936118c2af7e24cc03b84e041db2f21843",
+              "bytes": 395823
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-native-static-beta.png",
+              "sha256": "a0a1b84d21c5d4a0bbe03d76a67b49518af1d9794d0e4d0f3b7996b94d210548",
+              "bytes": 386027
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-static-restoration.png",
+              "sha256": "2684e76be92bb7b9deaaf92b4cef0a4b8fd11f60421a267109a6bf2f09beb0d4",
+              "bytes": 395825
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  2079
+                ],
+                "buffer": [
+                  3500,
+                  2079
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  2079
+                ],
+                "buffer": [
+                  3500,
+                  2079
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "errors": [],
+          "html": {
+            "bytes": 2182803,
+            "sha256": "c2e3b401578534f70e248c855a94c250d9090d286abef903ee9e4a74ba6358b6"
+          },
+          "authorizedStaticInputs": [
+            {
+              "beta": 0.4,
+              "expected": {
+                "g": 1.0910894511799618,
+                "xp": 1.0910894511799618,
+                "ctp": 4.146139914483855,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  2079
+                ],
+                "buffer": [
+                  3500,
+                  2079
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.4,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.0910894511799618,
+                "xPrime": 1.0910894511799618,
+                "ctPrime": 4.146139914483855,
+                "s2": 16,
+                "roundTrip": 3.552713678800501e-15
+              }
+            },
+            {
+              "beta": 0.6,
+              "expected": {
+                "g": 1.25,
+                "xp": 0,
+                "ctp": 4,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  11,
+                  72,
+                  3500,
+                  2079
+                ],
+                "buffer": [
+                  3500,
+                  2079
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        }
+      ]
+    },
+    {
+      "artifact": 16517861663,
+      "zip": "sha256:8d385aae961f4372775b2470b36dce24dab0f34b6a99d9b2b8ff9d99d13cfc67",
+      "report": "fixed-web-1729/report.json",
+      "reportSHA": "f108a56e837bfedf1b1bfb2fb54c1cd5b1d5a2106b3df0c216d7705106f55879",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "exactPupilSource": "20b37f919166829e2908963c9e81713c5e3af83d",
+      "runner": "c9a3bb2eb82c08d28ce7727c6af38cc0f1c1242b",
+      "host": "web",
+      "viewport": [
+        1729,
+        863
+      ],
+      "scope": "Five fixed/passive initial frames and one exact static event. Three fixed CRT and B1 no controls or motion; S01 only file overlay previously approved in 48331258904, with stationary stage checked t=0; C03 only authored static Lorentz beta .6 to .4 and restore previously approved in 48024875442; no other input, camera, selection or motion.",
+      "rows": [
+        {
+          "id": "builder-composite-em-field/misconception-lorentz-work",
+          "scope": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+          "images": [
+            {
+              "file": "misconception-lorentz-work-cold.png",
+              "sha256": "c32b279727cfd0244546d51d72edf4afc1b31d0a266188fe5d24344124467909",
+              "bytes": 541911
+            },
+            {
+              "file": "misconception-lorentz-work-reload.png",
+              "sha256": "c32b279727cfd0244546d51d72edf4afc1b31d0a266188fe5d24344124467909",
+              "bytes": 541911
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "t": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "t": 0
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-plate-contact",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-plate-contact-cold.png",
+              "sha256": "ca9db219531f769adfc7c993bd990d1e774caa0134eb80cd89bfe93bdb8ac29f",
+              "bytes": 506405
+            },
+            {
+              "file": "crt-plate-contact-reload.png",
+              "sha256": "ca9db219531f769adfc7c993bd990d1e774caa0134eb80cd89bfe93bdb8ac29f",
+              "bytes": 506405
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-screen-miss",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-screen-miss-cold.png",
+              "sha256": "65c56c358801aab0fbcbf330ff6b7c045a33963b2ad0943f8b31b6d2d94dabcf",
+              "bytes": 505451
+            },
+            {
+              "file": "crt-screen-miss-reload.png",
+              "sha256": "65c56c358801aab0fbcbf330ff6b7c045a33963b2ad0943f8b31b6d2d94dabcf",
+              "bytes": 505451
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-no-acceleration-cold.png",
+              "sha256": "c6b4e4ab8eb0a64e7871a7515a89fcc735c8978ae1c29bb5d231d194f233f603",
+              "bytes": 505103
+            },
+            {
+              "file": "crt-no-acceleration-reload.png",
+              "sha256": "c6b4e4ab8eb0a64e7871a7515a89fcc735c8978ae1c29bb5d231d194f233f603",
+              "bytes": 505103
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+          "scope": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+          "images": [
+            {
+              "file": "mirror-trapped-bounce-cold.png",
+              "sha256": "6023e4a98ccde53a30835d9dfdd19bdb9dbd579dcb4b0b0049ab0026fc4b88ac",
+              "bytes": 420093
+            },
+            {
+              "file": "mirror-trapped-bounce-reload.png",
+              "sha256": "6023e4a98ccde53a30835d9dfdd19bdb9dbd579dcb4b0b0049ab0026fc4b88ac",
+              "bytes": 420093
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1639,
+                  767
+                ],
+                "buffer": [
+                  1639,
+                  767
+                ],
+                "t": 0,
+                "paused": "运行",
+                "source": "real Three canvas; only on-screen clock and paused control read"
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1639,
+                  767
+                ],
+                "buffer": [
+                  1639,
+                  767
+                ],
+                "t": 0,
+                "paused": "运行",
+                "source": "real Three canvas; only on-screen clock and paused control read"
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+          "scope": "AUTHORIZED_STATIC_EVENT_ONLY",
+          "images": [
+            {
+              "file": "minkowski-lorentz-twins-cold.png",
+              "sha256": "ed2b693fb71e720d9b0ab3021a1942bb0105fc7d57b2f8f7adb5721bf5df0e06",
+              "bytes": 496975
+            },
+            {
+              "file": "minkowski-lorentz-twins-reload.png",
+              "sha256": "ed2b693fb71e720d9b0ab3021a1942bb0105fc7d57b2f8f7adb5721bf5df0e06",
+              "bytes": 496975
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-native-static-beta.png",
+              "sha256": "67a946dd4a78c6970b552bc1c2b43cfed11d655513854d491bcba8371360b8e5",
+              "bytes": 496464
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-static-restoration.png",
+              "sha256": "5c796e43d014204b1d35527f2d747f38d5e8da666af0609e4ff01f604ccd1f03",
+              "bytes": 495780
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "errors": [],
+          "authorizedStaticInputs": [
+            {
+              "beta": 0.4,
+              "expected": {
+                "g": 1.0910894511799618,
+                "xp": 1.0910894511799618,
+                "ctp": 4.146139914483855,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.4,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.0910894511799618,
+                "xPrime": 1.0910894511799618,
+                "ctPrime": 4.146139914483855,
+                "s2": 16,
+                "roundTrip": 3.552713678800501e-15
+              }
+            },
+            {
+              "beta": 0.6,
+              "expected": {
+                "g": 1.25,
+                "xp": 0,
+                "ctp": 4,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  88.796875,
+                  94.703125,
+                  1641,
+                  769
+                ],
+                "buffer": [
+                  1641,
+                  769
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        }
+      ]
+    },
+    {
+      "artifact": 16517119130,
+      "zip": "sha256:eff6b2b06c9376c63d2221fbe15e3fed4cc77b0472c64df71f3730883d440877",
+      "report": "fixed-web-1024/report.json",
+      "reportSHA": "aacc4383a2de4ed9767eb6b678b0aac7dc83b679baad68a61d9dcf0b794c47f9",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "exactPupilSource": "20b37f919166829e2908963c9e81713c5e3af83d",
+      "runner": "c9a3bb2eb82c08d28ce7727c6af38cc0f1c1242b",
+      "host": "web",
+      "viewport": [
+        1024,
+        571
+      ],
+      "scope": "Five fixed/passive initial frames and one exact static event. Three fixed CRT and B1 no controls or motion; S01 only file overlay previously approved in 48331258904, with stationary stage checked t=0; C03 only authored static Lorentz beta .6 to .4 and restore previously approved in 48024875442; no other input, camera, selection or motion.",
+      "rows": [
+        {
+          "id": "builder-composite-em-field/misconception-lorentz-work",
+          "scope": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+          "images": [
+            {
+              "file": "misconception-lorentz-work-cold.png",
+              "sha256": "f432fedacf374f9dd327aea93dc45b5f3acff666fd9902a19107b41f954756ff",
+              "bytes": 277780
+            },
+            {
+              "file": "misconception-lorentz-work-reload.png",
+              "sha256": "f432fedacf374f9dd327aea93dc45b5f3acff666fd9902a19107b41f954756ff",
+              "bytes": 277780
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "t": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "t": 0
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-plate-contact",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-plate-contact-cold.png",
+              "sha256": "bebf054d1d2c13dbbc997b15c28984f425db615a7950d28e40ef3e1bbe180026",
+              "bytes": 257733
+            },
+            {
+              "file": "crt-plate-contact-reload.png",
+              "sha256": "bebf054d1d2c13dbbc997b15c28984f425db615a7950d28e40ef3e1bbe180026",
+              "bytes": 257733
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-screen-miss",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-screen-miss-cold.png",
+              "sha256": "6b657d8ae53c33f6ab8a4126c38ed8260f5f2e5799d056353f5699f987e88c05",
+              "bytes": 257774
+            },
+            {
+              "file": "crt-screen-miss-reload.png",
+              "sha256": "6b657d8ae53c33f6ab8a4126c38ed8260f5f2e5799d056353f5699f987e88c05",
+              "bytes": 257774
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-no-acceleration-cold.png",
+              "sha256": "9483f59aee20715c02e3181f5cd771df9d768ae3a642951c2faedd43670ba58f",
+              "bytes": 257345
+            },
+            {
+              "file": "crt-no-acceleration-reload.png",
+              "sha256": "9483f59aee20715c02e3181f5cd771df9d768ae3a642951c2faedd43670ba58f",
+              "bytes": 257345
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+          "scope": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+          "images": [
+            {
+              "file": "mirror-trapped-bounce-cold.png",
+              "sha256": "7e7f193a8e22db8650d535501f3d6ea400a5640b68cb7a5a70920d4e65cc5200",
+              "bytes": 224471
+            },
+            {
+              "file": "mirror-trapped-bounce-reload.png",
+              "sha256": "7e7f193a8e22db8650d535501f3d6ea400a5640b68cb7a5a70920d4e65cc5200",
+              "bytes": 224471
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  970,
+                  507
+                ],
+                "buffer": [
+                  970,
+                  507
+                ],
+                "t": 0,
+                "paused": "运行",
+                "source": "real Three canvas; only on-screen clock and paused control read"
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  970,
+                  507
+                ],
+                "buffer": [
+                  970,
+                  507
+                ],
+                "t": 0,
+                "paused": "运行",
+                "source": "real Three canvas; only on-screen clock and paused control read"
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+          "scope": "AUTHORIZED_STATIC_EVENT_ONLY",
+          "images": [
+            {
+              "file": "minkowski-lorentz-twins-cold.png",
+              "sha256": "f64557cf30d689f0f4a081a0cd8cbb7bcd4fd9b10bad0a917f1bb1cdc80367d2",
+              "bytes": 262080
+            },
+            {
+              "file": "minkowski-lorentz-twins-reload.png",
+              "sha256": "f64557cf30d689f0f4a081a0cd8cbb7bcd4fd9b10bad0a917f1bb1cdc80367d2",
+              "bytes": 262080
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-native-static-beta.png",
+              "sha256": "58a8a241538a36cb53d921d804e6f51edd0065c91dccfa817e35212206b0eb1d",
+              "bytes": 261450
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-static-restoration.png",
+              "sha256": "34b7eb6c169d3e9294452e94deee5ef4bf41f2a208addcd6518600e07f8528d6",
+              "bytes": 262424
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "errors": [],
+          "authorizedStaticInputs": [
+            {
+              "beta": 0.4,
+              "expected": {
+                "g": 1.0910894511799618,
+                "xp": 1.0910894511799618,
+                "ctp": 4.146139914483855,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.4,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.0910894511799618,
+                "xPrime": 1.0910894511799618,
+                "ctPrime": 4.146139914483855,
+                "s2": 16,
+                "roundTrip": 3.552713678800501e-15
+              }
+            },
+            {
+              "beta": 0.6,
+              "expected": {
+                "g": 1.25,
+                "xp": 0,
+                "ctp": 4,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  53,
+                  62.984375,
+                  972,
+                  509
+                ],
+                "buffer": [
+                  972,
+                  509
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        }
+      ]
+    },
+    {
+      "artifact": 16516074632,
+      "zip": "sha256:039ec23905c9cbcd9a39441524e85210246cf9a69850bd40ae46b353fd451047",
+      "report": "fixed-web-3840/report.json",
+      "reportSHA": "c36f5fa732bc644259ed5518aa3371b12169c704752deef92926d08ab441ddf3",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "exactPupilSource": "20b37f919166829e2908963c9e81713c5e3af83d",
+      "runner": "c9a3bb2eb82c08d28ce7727c6af38cc0f1c1242b",
+      "host": "web",
+      "viewport": [
+        3840,
+        2160
+      ],
+      "scope": "Five fixed/passive initial frames and one exact static event. Three fixed CRT and B1 no controls or motion; S01 only file overlay previously approved in 48331258904, with stationary stage checked t=0; C03 only authored static Lorentz beta .6 to .4 and restore previously approved in 48024875442; no other input, camera, selection or motion.",
+      "rows": [
+        {
+          "id": "builder-composite-em-field/misconception-lorentz-work",
+          "scope": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+          "images": [
+            {
+              "file": "misconception-lorentz-work-cold.png",
+              "sha256": "327cf7687b95d73014a9f87995a625dcc1021975326b257c0f62565a93040d8d",
+              "bytes": 1960412
+            },
+            {
+              "file": "misconception-lorentz-work-reload.png",
+              "sha256": "327cf7687b95d73014a9f87995a625dcc1021975326b257c0f62565a93040d8d",
+              "bytes": 1960412
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "t": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "t": 0
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-plate-contact",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-plate-contact-cold.png",
+              "sha256": "471e76bb46cee3d96aa9e75366015e9a3eaabe574adafd65692a90408cef2b05",
+              "bytes": 1834665
+            },
+            {
+              "file": "crt-plate-contact-reload.png",
+              "sha256": "471e76bb46cee3d96aa9e75366015e9a3eaabe574adafd65692a90408cef2b05",
+              "bytes": 1834665
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-screen-miss",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-screen-miss-cold.png",
+              "sha256": "c58e955fb1e36c9a1634cfee7b374640c6ffb9a452fc278a6be1afc1a4c8663b",
+              "bytes": 1829934
+            },
+            {
+              "file": "crt-screen-miss-reload.png",
+              "sha256": "c58e955fb1e36c9a1634cfee7b374640c6ffb9a452fc278a6be1afc1a4c8663b",
+              "bytes": 1829934
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": true
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+          "scope": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+          "images": [
+            {
+              "file": "crt-no-acceleration-cold.png",
+              "sha256": "8d78b501a6b5de8817488a587e3e100c8efc280b5ae86ff22037688dd0d402ed",
+              "bytes": 1828207
+            },
+            {
+              "file": "crt-no-acceleration-reload.png",
+              "sha256": "8d78b501a6b5de8817488a587e3e100c8efc280b5ae86ff22037688dd0d402ed",
+              "bytes": 1828207
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "t": 0,
+                "mode": "oscilloscope-lissajous",
+                "lit": false
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+          "scope": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+          "images": [
+            {
+              "file": "mirror-trapped-bounce-cold.png",
+              "sha256": "6aae44dfc834ad7a610147158cbece852391d82411d8c350aa9c76f97b65e5b0",
+              "bytes": 1506868
+            },
+            {
+              "file": "mirror-trapped-bounce-reload.png",
+              "sha256": "6aae44dfc834ad7a610147158cbece852391d82411d8c350aa9c76f97b65e5b0",
+              "bytes": 1506868
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3643,
+                  1926
+                ],
+                "buffer": [
+                  3643,
+                  1926
+                ],
+                "t": 0,
+                "paused": "运行",
+                "source": "real Three canvas; only on-screen clock and paused control read"
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3643,
+                  1926
+                ],
+                "buffer": [
+                  3643,
+                  1926
+                ],
+                "t": 0,
+                "paused": "运行",
+                "source": "real Three canvas; only on-screen clock and paused control read"
+              }
+            }
+          ],
+          "errors": [],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        },
+        {
+          "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+          "scope": "AUTHORIZED_STATIC_EVENT_ONLY",
+          "images": [
+            {
+              "file": "minkowski-lorentz-twins-cold.png",
+              "sha256": "72e24bf2cb841fbf0594d09db0958d8f85c2ac8f4942e25cbc3a398d2885cdc6",
+              "bytes": 1603992
+            },
+            {
+              "file": "minkowski-lorentz-twins-reload.png",
+              "sha256": "72e24bf2cb841fbf0594d09db0958d8f85c2ac8f4942e25cbc3a398d2885cdc6",
+              "bytes": 1603992
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-native-static-beta.png",
+              "sha256": "84e6438ac5dc1ead077231de0df5577c9f62239829105f132d6f0658e81c1588",
+              "bytes": 1596918
+            },
+            {
+              "file": "minkowski-lorentz-twins-authorized-static-restoration.png",
+              "sha256": "89d1c489bfa920c0d2559c47741f188d90a4e6addbb358f7bb663cef8ed560d3",
+              "bytes": 1602027
+            }
+          ],
+          "reads": [
+            {
+              "phase": "cold",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            },
+            {
+              "phase": "reload",
+              "observation": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "errors": [],
+          "authorizedStaticInputs": [
+            {
+              "beta": 0.4,
+              "expected": {
+                "g": 1.0910894511799618,
+                "xp": 1.0910894511799618,
+                "ctp": 4.146139914483855,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.4,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.0910894511799618,
+                "xPrime": 1.0910894511799618,
+                "ctPrime": 4.146139914483855,
+                "s2": 16,
+                "roundTrip": 3.552713678800501e-15
+              }
+            },
+            {
+              "beta": 0.6,
+              "expected": {
+                "g": 1.25,
+                "xp": 0,
+                "ctp": 4,
+                "s2": 16
+              },
+              "actual": {
+                "box": [
+                  196,
+                  233.5,
+                  3645,
+                  1927
+                ],
+                "buffer": [
+                  3645,
+                  1927
+                ],
+                "mode": "minkowski-relativity",
+                "t": 0,
+                "beta": 0.6,
+                "x": 3,
+                "ct": 5,
+                "gamma": 1.25,
+                "xPrime": 0,
+                "ctPrime": 4,
+                "s2": 16,
+                "roundTrip": 0
+              }
+            }
+          ],
+          "status": "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY"
+        }
+      ]
+    }
+  ]
+}

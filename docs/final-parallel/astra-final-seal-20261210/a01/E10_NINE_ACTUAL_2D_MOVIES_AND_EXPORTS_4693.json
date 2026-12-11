@@ -1,0 +1,2985 @@
+{
+  "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48774788744",
+  "scope": "Both real teacher deployment roots, all nine original E10 named lessons. Six native outputs each, 108 objects; each hash and byte count independently verified against actual artifact bytes; 36 separate original source frame PNGs checked. 18 native 2D-projection recordings additionally decoded by FFmpeg. The finite-solenoid deliberately exercises the native 3D recorder refusal and returns to the genuine 2D path; not evidence of 3D recording, 60 Hz or hardware.",
+  "archives": [
+    {
+      "artifact": 16519195022,
+      "zip": "sha256:9b8085e14e2a0af9e95c2f6014f902e5d3c4b313863f0c5540392f9312d122f4",
+      "report": "exports-root-1/report.json",
+      "reportSHA": "2c57fbef772fdd9b4ec33a30d7b8b72bc941ab9699a215794d57b83039ea8035",
+      "decodeSHA": "d5313fc13a663a77c6ae82115ccac1111b03b6e81cc73834ed23ed8a6750cce2",
+      "buildManifestSHA": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "source": "e9774254afe65b906839dad8eef20062b8ced008",
+      "base": "root",
+      "pack": "1",
+      "rows": [
+        {
+          "key": "uniform-3d-helical-pitch",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-3d-helical-pitch-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 94832,
+              "sha256": "b22e47a4bdfbf0295545d616ba4b8896fdc6254a36f939a39b066d46637a81d1"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-3d-helical-pitch-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 6236,
+              "sha256": "8286546013fdcc2037e666db21790f59a90982bcb27ee308674b7dbca22e0b7b"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-3d-helical-pitch-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 859024,
+              "sha256": "9bbc933bccff67f57b383cd56298bc305b57efd2469841ab9ee24ea804a02b91"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-3d-helical-pitch-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 7000,
+              "sha256": "6734400f33d906080ff7b1468768f861e0940aaab682b3736c74af018e0a4c70"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-3d-helical-pitch-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 405,
+              "sha256": "bf767076481dc5a2b52aa22e7e6171252ed6baa55be8cac36ab22cea960c113b"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-3d-helical-pitch-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 92160,
+              "sha256": "7be0dc5b3230f34a29a4e7cdeb73e292cc54065a959a50eef36355822123e179"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-3d-helical-pitch-first-source.png",
+              "sha256": "af33a1e58b4d0baccfdc633070abb420f24bf7128da4c27128a33b7547051a1c",
+              "width": 1366,
+              "height": 812,
+              "t": 0.4500000000000036,
+              "points": [
+                0.9874950850940833,
+                -0.2837924014022333,
+                -0.7500000000000162
+              ]
+            },
+            {
+              "file": "uniform-3d-helical-pitch-last-source.png",
+              "sha256": "86f862ee8f273a17127c9eb55c5e38dd20cda2af695bea5f0094976a0cddd32e",
+              "width": 1366,
+              "height": 812,
+              "t": 1.0500000000000107,
+              "points": [
+                1.047407209044978,
+                -1.1286342637382298,
+                -0.15000000000000568
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.4500000000000036,
+            1.0500000000000107
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 8
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 17,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 3D 匀强磁场斜射等距螺旋线",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=2 T   ·   q/m=1 C/kg",
+              "t=2.41667 s   ·   |v|=1.803 m/s   ·   v_z=1 m/s",
+              "|B|=2 T   ·   |a洛|=3 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1,
+            "vPerp": 1.5,
+            "vParallel": 1,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 12,
+            "unique": 12,
+            "maxMeanDiff": 0.4923735119047619,
+            "frameSha256": [
+              "7b36012361d031f46eae3f050ea502e27ec4e841be43c0f51d4967f4010d1e03",
+              "99571998e6a53b1c6930c9e08e8d7cc291930f226f443336582a256d71a86961",
+              "2dc57dd4a3d76255f25f01649af992461b72a5ae9cceaa4d3785766d8ce260e9",
+              "636b9084578d8428f0e2a72fb7040c80823a1c39676d0f294c52b1635b3c51d8",
+              "f3b988dee09d2c5619dd8de4900d7ce09d978aed528430544ea137cccccf3b9b",
+              "ff2b3a61859b02456876c282d868ab4d60dd4c3d0e9f31d04f066a81af9c3280",
+              "b1c635fc9cbe61acdf8596941b3847388bc25ef5179a478d8b743f96c3bb82fc",
+              "73eb0bc87e5ca8187a589b9e6ad03510c8ca4a91a974eabd6cea385cbac075f6",
+              "5b42cb49ca0f2d9133140c14f059d1f6fb604b3c4bb2e10cf0719eed0bbdf9a0",
+              "fe2f50df031167e9a15f411bf61df541d6bf375195fa8867cc5db957f1e3fccb",
+              "098f527c66c52ce99be4e0f796d9ce4fb309cd6a5c91b47c2e7ef0277e5d0948",
+              "3494c8d9568291256c4c16081828ad4d49e35fa543c82693709e9eed82c6b081"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-1/uniform-3d-helical-pitch-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "uniform-negative-charge",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-negative-charge-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 57144,
+              "sha256": "9c9c5bc6047c939acdbfba0dbb46e0c465357792fbf6b4ff7e4c274998d8b40d"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-negative-charge-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 6542,
+              "sha256": "0579d3af407d53ee5393d0d1dce0e4c22e357c7b2d471d9e651ce77eaf5a7102"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-negative-charge-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 799897,
+              "sha256": "56bb70ffcff14a601e3cd13fc864a84297cc9950c7255371b6432706f9b27245"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-negative-charge-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 7111,
+              "sha256": "9e82da0413a4b91dff87b21b412a2515d16a274caf157ce795275eba50a95263"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-negative-charge-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 409,
+              "sha256": "8469f2a42bc319bd4ca3aec2bc9dd954050952ee55b51b8f993fa9a3ce24e0b1"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-negative-charge-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 63708,
+              "sha256": "877d647dbe602bdf89b8e358a757b4f248270e13e7011b692c655de6c3b1c084"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-negative-charge-first-source.png",
+              "sha256": "ad3e65dce9c0642baf6740c90d34421632425e0c51df2101df77dde606de046b",
+              "width": 1366,
+              "height": 812,
+              "t": 0.39999999999999863,
+              "points": [
+                0.41748207524984665,
+                0.0010222263390989661,
+                -1.4799999999997453
+              ]
+            },
+            {
+              "file": "uniform-negative-charge-last-source.png",
+              "sha256": "9c35c0129e748aa6b0cf8115e47afa62a7ece82c286d246709b2b2011fcc2bbc",
+              "width": 1366,
+              "height": 812,
+              "t": 0.8999999999999969,
+              "points": [
+                0.5448488462851472,
+                0.18897193515675753,
+                -1.829999999999427
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.39999999999999863,
+            0.8999999999999969
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 5
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 17,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 负电荷 · 反向回旋",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=4 T   ·   q/m=-4 C/kg",
+              "t=2.05000 s   ·   |v|=2.5 m/s   ·   v_z=-0.7 m/s",
+              "|B|=4 T   ·   |a洛|=38.4 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": -4,
+            "vPerp": 2.4,
+            "vParallel": -0.7,
+            "uniformBz": 4
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 9,
+            "unique": 9,
+            "maxMeanDiff": 0.41431051587301587,
+            "frameSha256": [
+              "6e9b5281acd0ed3465c0cab2ebf861bbaccd0c934ba668d0f81064f579721771",
+              "301fd03da1bc90fee524ea0d747131976977495f51ff1b431b6ca1931e50682f",
+              "4c9eb506fa626fe518c48393fdb57da0c1ffffafc634f503205444862d1d87b5",
+              "cc10150657e3b8300c35b9554bbef3ace10f24bb2e71d00b46be0d0a897f064e",
+              "38f5e12e60dbcf57488bfee3360e411974b1d958a66b5ef0b754d7cd52ed4ba2",
+              "b6cc35197707436eda984bddb224bc8c9dc51e0e35fc9a64ff5dba4c291cc05d",
+              "9e783338df85df0e7f67290e6e3fd3710ae43b943b06da8b4e30d3dc99908fa7",
+              "5737e81edcd6ab125e752406720e0a2e42101cd22099c788f8c6a2cfb7a4b455",
+              "8a84049675d034b3c80285b406f47f4d79a6f17d66fab9f6b957a601d9f1ca9c"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-1/uniform-negative-charge-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "uniform-negative-field",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-negative-field-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 106616,
+              "sha256": "4acf4812ce7032fbfe14ae6df7875debed31b470a46eda3f9784ef42aa023e34"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-negative-field-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 6822,
+              "sha256": "feaf82a4e23526d600fb4a527b2016ebee35d755fe8b2000b4c666df3bcf5b93"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-negative-field-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 794335,
+              "sha256": "dea0e8cf0cf99042de3ccbde290201d6c4e95d9a7f22f2373233deac0be094df"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-negative-field-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 7108,
+              "sha256": "09f4b51845c5abdf205fe5b6571c932cb8955ff4ee187e228226a43061af1421"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-negative-field-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 409,
+              "sha256": "377d952ebfe2e902cd8637a9233b136e4c09a5e02b1f990adab51786fd268177"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-negative-field-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 64405,
+              "sha256": "b2de1353dc130040a3a6b5a15fdc75ca9d029641c42441566ad971fa68e84612"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-negative-field-first-source.png",
+              "sha256": "708affe0fbc65147894e07a5fb1eb8a2693485f80e138a2b62cf59d57709fea4",
+              "width": 1366,
+              "height": 812,
+              "t": 0.34583333333333216,
+              "points": [
+                0.2977702388802618,
+                0.04023171705177737,
+                -1.4420833333331131
+              ]
+            },
+            {
+              "file": "uniform-negative-field-last-source.png",
+              "sha256": "a327190d7bac109fd319b445e9e914db16aa54bb9dcb215f7b9571531ac50f9e",
+              "width": 1366,
+              "height": 812,
+              "t": 0.8958333333333303,
+              "points": [
+                0.5471232834331803,
+                0.1792359277574831,
+                -1.827083333332763
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.34583333333333216,
+            0.8958333333333303
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 8
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 17,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 反向磁场 · 正电荷",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=-4 T   ·   q/m=4 C/kg",
+              "t=2.28333 s   ·   |v|=2.5 m/s   ·   v_z=-0.7 m/s",
+              "|B|=4 T   ·   |a洛|=38.4 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 4,
+            "vPerp": 2.4,
+            "vParallel": -0.7,
+            "uniformBz": -4
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 14,
+            "unique": 14,
+            "maxMeanDiff": 0.4611235119047619,
+            "frameSha256": [
+              "3c99fb4b8dca69b2fe1a8c8462cda130b7e308e48bbdb5adc6bf8f9dd209c4cc",
+              "c05d70161d747727447a98d0abbeecd76a5b0e4d7dd64a32f34ae68269450ad5",
+              "49e2b2561038cd98e15890c050f0f140666d53c9ae95f7e3994fc512b9d2a27f",
+              "ecfde61ae85647ddda03a27c06ae5397939924c4df2d56f35bffb6f5b4a49d65",
+              "a34a9dfb8f240e474bf70b7ea604de42121e3e225d7cd2013a41eafd11169ea9",
+              "2d5bf54f736f9110f8ecde712d102b66d1061951be80012d71be158d8de79b87",
+              "1774b383481c4ef03afdc3a70d668cd27ab1d433aed80d9bd4cb62bf434046bf",
+              "70e5d9eb04104c6325f428e6c90be3f26abb24264af50dd021e755fc5c78b922",
+              "89f3ff2a5447891bf2bfd9e5c3cac0d65a0c762b179ae64ff92b7184da46c897",
+              "4887e1127e65194fc0a571cc4ef7bd1c5906c3a850df580c092079cbab0a249f",
+              "118cf25c34319f54d2d8b36ddfa34acb4dd92a34dc9394d739c54fbb4eb49ab1",
+              "2ef55951c9014858986e519048b644b58d2c4de1f8b7151e5bcdb6a99d430eae",
+              "a4da1472c66d46a697e341b885bfc34371f92de5a0f38445a294b3ff88b5a459",
+              "44435ec80d05cd0f046a5ae6ac1754db415f8a436bef25afc2a35a175913bd70"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-1/uniform-negative-field-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        }
+      ],
+      "scope": "Real teacher workbench export controls; offline pupil host has no authoring Export Studio. Nine permitted ideal magnetic classroom lessons. WebGL view first distinguishes the explicit non-2D recorder boundary. The actual recorder is then used via a native user switch to the real 2D teaching chart: no false 3D movie claim. PDF physical dot-pitch and external device output are not claimed."
+    },
+    {
+      "artifact": 16518975780,
+      "zip": "sha256:c05b6e21568b0d53751def6ee97e108f92c330805dc5c23bae08f70995b7267b",
+      "report": "exports-pages-1/report.json",
+      "reportSHA": "c12f87462a3708a6c7420a8c904ed17c9980ebb771bbae88ebfc9bb620bb1817",
+      "decodeSHA": "93af1172dd6023c4688555a76a18806884a1c7b4da6308ae7663035ea5bb96b5",
+      "buildManifestSHA": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "source": "e9774254afe65b906839dad8eef20062b8ced008",
+      "base": "pages",
+      "pack": "1",
+      "rows": [
+        {
+          "key": "uniform-3d-helical-pitch",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-3d-helical-pitch-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 105300,
+              "sha256": "4c312ec7cc149c8d0f0a038381ad1d6dbd675ba8de6c998d9bc80f9452316799"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-3d-helical-pitch-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 6476,
+              "sha256": "903352fe24f23806897b8f6a525caea70ebd90efcff0d88f3ecd36428ab3ee41"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-3d-helical-pitch-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 860575,
+              "sha256": "8fa7945b143245823163a60dd9a7d1f5d3c31dfc91a32fa2547fafcd72d380c1"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-3d-helical-pitch-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 5556,
+              "sha256": "c378d5f75e0491665acc1bc307fb44ad11f4aa404b4d23af0eff39ac93ccb47a"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-3d-helical-pitch-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 405,
+              "sha256": "bf767076481dc5a2b52aa22e7e6171252ed6baa55be8cac36ab22cea960c113b"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-3d-helical-pitch-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 93282,
+              "sha256": "74a713c059766ae06be745e1e6aef005b3b1463283b26164d5234bb5eca47d81"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-3d-helical-pitch-first-source.png",
+              "sha256": "ff015677f2bb2494ad27850f75208ada7391815ad9e69dbe6574572d818f6e48",
+              "width": 1366,
+              "height": 812,
+              "t": 0.6291666666666744,
+              "points": [
+                1.1136844263183219,
+                -0.519447317016939,
+                -0.5708333333333454
+              ]
+            },
+            {
+              "file": "uniform-3d-helical-pitch-last-source.png",
+              "sha256": "1f2cee434459eeacde34896322c67855cf9d0f764863c3795bd17236c84952a5",
+              "width": 1366,
+              "height": 812,
+              "t": 1.1791666666666631,
+              "points": [
+                0.9291948709824003,
+                -1.2814628759621114,
+                -0.02083333333333895
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.6291666666666744,
+            1.1791666666666631
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 7
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 17,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 3D 匀强磁场斜射等距螺旋线",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=2 T   ·   q/m=1 C/kg",
+              "t=2.66667 s   ·   |v|=1.803 m/s   ·   v_z=1 m/s",
+              "|B|=2 T   ·   |a洛|=3 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1,
+            "vPerp": 1.5,
+            "vParallel": 1,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 13,
+            "unique": 13,
+            "maxMeanDiff": 0.49875992063492064,
+            "frameSha256": [
+              "73974396b360b2d21860ee95618ff3bb31f933377e0b996b6c62c85402ed7c3b",
+              "13154c18d1e61bd277db4b168120de7f07daa9db506131f836aec901a4935ef1",
+              "b5b4e449de0079af7cd94ca4371396d163861f0e4c40a6a5ea58489f32fddbdb",
+              "f05bb490c827a2395114d32f92dc4a2e0f772f21ac3bcebf1ae11ce80c5a912f",
+              "fb218c115235dd2dea45e03600b98972308d1fb90a69983a6ab1a4cee092169d",
+              "bae798849f3f0d6542526f42d4bf64e160aa644dfd04ea3850188267abacb681",
+              "711f5d1468d754b05bb2a5f427537ebb19118eee590c15bdeae7e6b536cf1095",
+              "43e7245e59be4640eaab821caf22e77cfe8c5d490056c26f43b80990ad0ce077",
+              "4dcae2edb70cf18e73af7368ada6cdbcfb24277812516c5bd58e1e652af886d0",
+              "b9cc1b87965f2d85d395af8e3916f4fe01dd2f6abe1a53f10f0c5e308992867d",
+              "aeee0a5c4ce1b556f023c4f2e690a92c7bf07f20b36ef0849e3daccef314a479",
+              "cd3075a2ff4034f7252423d772ae8fbb785e09bd65ca3b4574bc444528e5165a",
+              "1b29142889dd0b92231aad8010dc410ff80e2c457383343a5b27243bed189006"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-1/uniform-3d-helical-pitch-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "uniform-negative-charge",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-negative-charge-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 81084,
+              "sha256": "ee2dd24a4c3547488543e6eab00aa7cc4b379feebfc668acb2a908cda35b6a2f"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-negative-charge-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 6742,
+              "sha256": "ffdd40b2742e2684d82d0c50a8255ae1aa2ad9a069793ce7b665b74865588004"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-negative-charge-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 804067,
+              "sha256": "fe2e0bf6f418d38baccaeeae0effeaf3134e96a2a3d2b4ade078fbcf675df6d5"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-negative-charge-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 7108,
+              "sha256": "a22bbb497093808fac45b9322742fc3e882e11a953d7f195fbb4bcc270b19abb"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-negative-charge-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 409,
+              "sha256": "8469f2a42bc319bd4ca3aec2bc9dd954050952ee55b51b8f993fa9a3ce24e0b1"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-negative-charge-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 65982,
+              "sha256": "c9248e30cb28213179e965058d5c4af2becf1a043a7903bd90567d5ffbe58c7b"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-negative-charge-first-source.png",
+              "sha256": "cf59dba963bf29bea677b204468552839b4f30cac8dadff07ba3cbd12d7dd644",
+              "width": 1366,
+              "height": 812,
+              "t": 0.5291666666666649,
+              "points": [
+                0.5227162685785464,
+                0.2362595932413225,
+                -1.5704166666663297
+              ]
+            },
+            {
+              "file": "uniform-negative-charge-last-source.png",
+              "sha256": "a95e21838e7be02783adef56c038e71dcaef1d38e5b997115e72877fc6b25d57",
+              "width": 1366,
+              "height": 812,
+              "t": 0.9791666666666633,
+              "points": [
+                0.40619348192541116,
+                0.29987208139490085,
+                -1.8854166666660432
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.5291666666666649,
+            0.9791666666666633
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 6
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 17,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 负电荷 · 反向回旋",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=4 T   ·   q/m=-4 C/kg",
+              "t=2.21667 s   ·   |v|=2.5 m/s   ·   v_z=-0.7 m/s",
+              "|B|=4 T   ·   |a洛|=38.4 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": -4,
+            "vPerp": 2.4,
+            "vParallel": -0.7,
+            "uniformBz": 4
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 11,
+            "unique": 11,
+            "maxMeanDiff": 0.4680059523809524,
+            "frameSha256": [
+              "dbe50f34e4b3a4c99576c9ecb54dde024c3b06add9503f3f2802c789afb4bebe",
+              "7f2ff5b4570b50717f538d913fbebcf35f95c177e4d4831cbf14d8af948ec10e",
+              "2e0bf900836c15c73240061603a8d7e95cb7d0d6b23263bebe17ad9bb3daded3",
+              "102616621e14971a2d1859f7532e1d50aabf9f4dd5e3f5fb50dac51176efacb6",
+              "59e52f96f2b65fc3df9ccfd2cf90f1096347aca7a37265c4cdb7a08fd3b03b3f",
+              "93cf68feddcfdc592156d473b193d69f729c337ecb50070a40e7df3ea11dfa1d",
+              "bbbae8dfd7f51ac3ba2bdb4b5d8f7b11875dee02bc48183e78ba21be3c982e3b",
+              "8041deb71cb09d4ef72ad390bc016503958bd8be5afc45c68bad4d0714c59bba",
+              "892d528b9c0b3aa803cf7b9a9469f759431975a9dbfad2ee6b066b06eb0d8a1d",
+              "b26ebf6e0bb56f998783b8883855fd1ebeaa53b55ca73aca8c63fc58cae6afaa",
+              "a43ea2bac1f51092e23c795e2df8ce3fcdbd1adb105ebd9128794d0b0c055bf4"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-1/uniform-negative-charge-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "uniform-negative-field",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-negative-field-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 90895,
+              "sha256": "3649c01c392160493baa7accecf08700c5adce01229ec52565adeade3f9863c7"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-negative-field-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 6796,
+              "sha256": "2ce759389552a2a82530748bac62347290a7fa23d01940280078f211d10577aa"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-negative-field-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 793734,
+              "sha256": "8010bcb8c6efcf637e333f51be10ed4ddeee2ea3825ef40d6e46d4fc18fb7e97"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-negative-field-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 7110,
+              "sha256": "581c52d90bfbeb472d4621bacb39c95e282053ad28e4f2aae6eabda14fc364fd"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-negative-field-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 409,
+              "sha256": "377d952ebfe2e902cd8637a9233b136e4c09a5e02b1f990adab51786fd268177"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-negative-field-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 63487,
+              "sha256": "9faea5e6a0f57573a31fd5cb433931d588d05c1bce026c1d35d8048011def08b"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-negative-field-first-source.png",
+              "sha256": "33e02a3f903d4d71d25b2fdb3d9dfdfb314bbadad32b0625e4ac9954c06c41d3",
+              "width": 1366,
+              "height": 812,
+              "t": 0.479166666666665,
+              "points": [
+                0.5473760994346054,
+                0.12206641241369763,
+                -1.5354166666663616
+              ]
+            },
+            {
+              "file": "uniform-negative-field-last-source.png",
+              "sha256": "421584278f27b5e11b5c86ecbe5cca54ba2399315f5ffc1ed68ed73e9477e8a3",
+              "width": 1366,
+              "height": 812,
+              "t": 0.9791666666666633,
+              "points": [
+                0.40619348192541116,
+                0.29987208139490085,
+                -1.8854166666660432
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.479166666666665,
+            0.9791666666666633
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 8
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 17,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 反向磁场 · 正电荷",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=-4 T   ·   q/m=4 C/kg",
+              "t=2.26667 s   ·   |v|=2.5 m/s   ·   v_z=-0.7 m/s",
+              "|B|=4 T   ·   |a洛|=38.4 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 4,
+            "vPerp": 2.4,
+            "vParallel": -0.7,
+            "uniformBz": -4
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 12,
+            "unique": 12,
+            "maxMeanDiff": 0.4508308531746032,
+            "frameSha256": [
+              "00906d2d66fb55c2ebcc6b014ae905618cd393f77c1aa6f3119a9432d0b246e9",
+              "547ab10c5fd33ae2f415f7ee79cbd9b7b18adb9599e0dec311021c037bac155c",
+              "e873f7e0e27f81453bcacd4f67a2a9e42f6cafbde7e7fc21a79ca869587cfc9c",
+              "906a59cc2afe40c25b9de1e1824f80dca3f4143d91706be0e3934e4d70c57ea6",
+              "a427ec4d2e3282eb4a6e9b8e6a9f836ab5a477e6662ab7494e55e8ed208a9fd4",
+              "1ed562e4a849779ace4a43e7396815a1a84d970e9eab129397afb8ef5f0186e1",
+              "9580d3b124e2aa672b7ce8c79fb7452277b30a343b31de6b325eea7384294fc9",
+              "bac6ec8ce95d17f5895be921860bc4a63a161e5762808f6ec538783e5f41dc50",
+              "707a36e9bd77a3f9bafcd1ba535ca82fbc2a169c83c7cb171921a9d2b1f1c356",
+              "95d1f32350536eeac293aa4e0a6d8637d16b9b3cf89120c78b1452bd1d3c437d",
+              "436f15c2cf0444d40c5bdb8af755741690884ad40ed9b1bac298c7cdd702157d",
+              "35f1ac03d87bde48a48d72d68b6921fd89d4ee9a571f409c81521539a89fc68e"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-1/uniform-negative-field-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        }
+      ],
+      "scope": "Real teacher workbench export controls; offline pupil host has no authoring Export Studio. Nine permitted ideal magnetic classroom lessons. WebGL view first distinguishes the explicit non-2D recorder boundary. The actual recorder is then used via a native user switch to the real 2D teaching chart: no false 3D movie claim. PDF physical dot-pitch and external device output are not claimed."
+    },
+    {
+      "artifact": 16518740384,
+      "zip": "sha256:f067f632116973011a09511093d1b644fdeefdd2779472ca7f5bdd3ed129fd08",
+      "report": "exports-pages-0/report.json",
+      "reportSHA": "8c5bf138e6d69342a1893cc1cf75eedde58566bd8d9ba2f25adf87e145be082c",
+      "decodeSHA": "bd5ad54915b7a849dc58ab65d840f2a34fa331eb82bf72f2a34be71fb6dc84fd",
+      "buildManifestSHA": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "source": "e9774254afe65b906839dad8eef20062b8ced008",
+      "base": "pages",
+      "pack": "0",
+      "rows": [
+        {
+          "key": "helmholtz-uniform-core-3d",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "helmholtz-uniform-core-3d-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 135502,
+              "sha256": "7584cba0c9837c84886ae954168a5b3a1c1a0f492a42936f35ceebed51b449ab"
+            },
+            {
+              "format": "svg",
+              "file": "helmholtz-uniform-core-3d-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 16602,
+              "sha256": "2509026a3640293a4b78c012709f9d620bce59f9eb25436a12e9512489929552"
+            },
+            {
+              "format": "print6x",
+              "file": "helmholtz-uniform-core-3d-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 1052953,
+              "sha256": "fa74b5e89e626b6f1fb2d8f029c6bcbaa54458c27395410484a940f92591c08b"
+            },
+            {
+              "format": "tikz",
+              "file": "helmholtz-uniform-core-3d-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 14782,
+              "sha256": "ced350dab5ac31340b3cdf76c39d3ccbc2262a7bc9ce5b905b829a3ce4a85628"
+            },
+            {
+              "format": "scene",
+              "file": "helmholtz-uniform-core-3d-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 410,
+              "sha256": "dcd46b1265b0c6493dd5dbecf84c75eb2a91d14ddb83ba68e476917b3b24bd95"
+            },
+            {
+              "format": "strobe",
+              "file": "helmholtz-uniform-core-3d-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 118429,
+              "sha256": "6f4b06ed8ef6c66a309b2637d8ea98669e75a34edeaaabe0af2b6a7c5702744e"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "helmholtz-coil",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "helmholtz-uniform-core-3d-first-source.png",
+              "sha256": "019cc496129eae62b100162c23521b1eced44e8d8af3a67c64a944d26b30bd60",
+              "width": 1366,
+              "height": 812,
+              "t": 0.5166666666666655,
+              "points": [
+                0.703556870578722,
+                -0.36078418558916336,
+                -0.5732425846814491
+              ]
+            },
+            {
+              "file": "helmholtz-uniform-core-3d-last-source.png",
+              "sha256": "0ae932347cbfd6f72615896588900b9574495e10425aaee41bd54a487132a49b",
+              "width": 1366,
+              "height": 812,
+              "t": 1.066666666666667,
+              "points": [
+                0.1545502819131838,
+                -0.5168528105937928,
+                -0.48181890773084846
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.5166666666666655,
+            1.066666666666667
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 7
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 33,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 亥姆霍兹双线圈 3D 磁感线与匀强中心区",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "I=2 A   ·   q/m=1.5 × 10⁶ C/kg",
+              "t=2.51667 s   ·   |v|=1.389 m/s   ·   v_z=0.5805 m/s",
+              "|B|=0.000002144 T   ·   |a洛|=4.273 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "helmholtz-coil",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1.5,
+            "vPerp": 1.2,
+            "vParallel": 0.7,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 13,
+            "unique": 13,
+            "maxMeanDiff": 0.37624007936507936,
+            "frameSha256": [
+              "7e2952def6437ad07ced37e93aa1a5292bc08b9611ec688c758e211d0cd7c9c1",
+              "bad6fbf721d8bb0c2e2095160d4f19c88fdebd0bc4c67555dda5c2105ba5a95c",
+              "09e0e0b13491440fd3d7b558b01916442b335f09aa6ca5bcc7c4c5577ddacc0b",
+              "57e9c66aaa2c0d43f1a8fafa46a584fdfe91bd2dc783016c9a4db6756d1890f4",
+              "a8ab8266dfbe30a9e3fa0efa0c1190264e5dbd37f72e30a01ab6aeb71e5cf5c0",
+              "27cd50cb3e90a4881dd960f2975a9e58be23375a993790e333bb0e85e2d07f0a",
+              "cd495838a6efd509fa439d3ee47455d1f92135db424a52f7f488dcb1820a116e",
+              "f1cafcbad5e6e20d1c133477eaeaafd098ad521255aec2027db2152c4c6789a1",
+              "1e6af52d74dd6a137451067b25344a883050a53c0a5aa19e288bf440b3add799",
+              "7f7e19e1af327bd080e4c9b4cc2d39286a53b0c9145a079a1c8056b4665ee265",
+              "668d9759d13caa0704022c3a2e32b6f1c46a348e1e048d9c9ef6c9c98230b573",
+              "4ea330e80c59176c4cf6b9a77395aa5eca79c4021362d8a39698c7f2cfa2ea0e",
+              "2751139ef183308193f156b522fd098f3123d03b31e0a9048ecdc6500de20eb2"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-0/helmholtz-uniform-core-3d-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "single-loop-biot-savart",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "single-loop-biot-savart-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 80917,
+              "sha256": "206f10d98881ee25cf3565cf70dd8a258b11cc55bdc9a10fe29b8847cde630a6"
+            },
+            {
+              "format": "svg",
+              "file": "single-loop-biot-savart-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 15045,
+              "sha256": "99a4163b6e9ffbbbf2bceee916e1771330269cb9eef4dfe97fef1de81cd0f77c"
+            },
+            {
+              "format": "print6x",
+              "file": "single-loop-biot-savart-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 961743,
+              "sha256": "56d75acee575d1a8b7622f543620b3e509ebde5d3b767861ca30db7b42ecd3b3"
+            },
+            {
+              "format": "tikz",
+              "file": "single-loop-biot-savart-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 13350,
+              "sha256": "682d56afe219c07eff1167c7c6fb361f452d7c571550cd9406cd90d0e5d971d7"
+            },
+            {
+              "format": "scene",
+              "file": "single-loop-biot-savart-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 407,
+              "sha256": "7ea3726c73ef06faddf61eb899f27f23f10f5b04b5ec59fa001a5777d91b207d"
+            },
+            {
+              "format": "strobe",
+              "file": "single-loop-biot-savart-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 108966,
+              "sha256": "633c94111fef4de7d5606a20655995fe3a239be83940c6ec0e371e2e37bbdf05"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "single-loop",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "single-loop-biot-savart-first-source.png",
+              "sha256": "26f9af61fed3b34c7fb16845cfc3a56c765781d89289f8b792736490b0440ec3",
+              "width": 1366,
+              "height": 812,
+              "t": 0.4791666666666656,
+              "points": [
+                0.7104716246418203,
+                -0.12372446047610297,
+                -0.5223523383025755
+              ]
+            },
+            {
+              "file": "single-loop-biot-savart-last-source.png",
+              "sha256": "c224bd46e83f32121d93109bf076a7c57d35636a621bef00d4a2f3209411a133",
+              "width": 1366,
+              "height": 812,
+              "t": 0.929166666666664,
+              "points": [
+                1.005724272964234,
+                -0.5254751876830223,
+                -0.25601348388055145
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.4791666666666656,
+            0.929166666666664
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 6
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 27,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 单匝环形电流安培定则",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "I=2.5 A   ·   q/m=1.2 × 10⁶ C/kg",
+              "t=2.21667 s   ·   |v|=1.281 m/s   ·   v_z=0.129 m/s",
+              "|B|=4.806e-8 T   ·   |a洛|=0.07272 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "single-loop",
+            "currentI": 2.5,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1.2,
+            "vPerp": 1,
+            "vParallel": 0.8,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 9,
+            "unique": 9,
+            "maxMeanDiff": 0.4166666666666667,
+            "frameSha256": [
+              "a01c4a47a826696b891b8b6703008338dcd9be5f026662f13e02dc3de2cf66d5",
+              "ec61e0e978a78c00d4272e869c463f507f5b44316b2237a3ab56cd6a3cd10960",
+              "a95bc4876aaa24ed676b9baa46a83d96cc5879edc12b4f72dd32d561d99e1d64",
+              "8a7ac38d04b9187e48e3e718553f43e3de8cf2e444fe55a943266b15b1314ebe",
+              "52dc0b2b95115b3e5df4d10c05e1dc3cb6842b78d19ba7cb75f2831d7f3828e6",
+              "d577a1733ddb692789cd8538950304b22faabeb67f0f1fe4766730cff0977f8b",
+              "4d67edfb46b31e9e9390805fe0a6d74bc0913de8a4b1143eadc1ee267304ec5a",
+              "e6c6ffe074aa89003b485b19c7b0953fc5fcbee3ffac56656bf4299f1a8b0e92",
+              "9ad5b1b92956c0e774f60de5444d120c044de7c6cf812b70bf57ad2cec2fd01b"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-0/single-loop-biot-savart-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "finite-solenoid-3d",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "finite-solenoid-3d-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 143050,
+              "sha256": "0b81df475c29082969bf3c603e135115660d382f673ccad2baae2fe1f9dafe0e"
+            },
+            {
+              "format": "svg",
+              "file": "finite-solenoid-3d-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 87187,
+              "sha256": "7d46509945fcfe1d8fcd085e9c290eb3e2152ea07366f658f908cd7946b1880c"
+            },
+            {
+              "format": "print6x",
+              "file": "finite-solenoid-3d-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 1303861,
+              "sha256": "04646e8ed8af331f6fd7fe92e1e683a371e7de115b816635af5d29bd20c730ab"
+            },
+            {
+              "format": "tikz",
+              "file": "finite-solenoid-3d-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 85108,
+              "sha256": "3fadea62e871d2fb74cef867002f600f99217d39111085638fa455ad0add28b2"
+            },
+            {
+              "format": "scene",
+              "file": "finite-solenoid-3d-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 413,
+              "sha256": "d54982e501421afe97166f92ac00cb46af3356c27b9560b3a17f027b30958a20"
+            },
+            {
+              "format": "strobe",
+              "file": "finite-solenoid-3d-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 247033,
+              "sha256": "949ddd6670a2664588bf44623d813f95a13d9ce4dbdbde6dcc7f08a1ffd77b54"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "initial3DBoundary": {
+            "actualText": "当前处于非 2D Canvas 视图，请切换回 2D 主画布后录制。",
+            "noFalseRecording": true,
+            "noDownload": true
+          },
+          "mode": "finite-solenoid",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "finite-solenoid-3d-first-source.png",
+              "sha256": "44db21fbd12ba2f9c5b1d8200e529732c3e024434bb24669d7244d813d69db4d",
+              "width": 1366,
+              "height": 812,
+              "t": 0.5791666666666653,
+              "points": [
+                0.2422156443586266,
+                0.06519275817326652,
+                0.025034075610640447
+              ]
+            },
+            {
+              "file": "finite-solenoid-3d-last-source.png",
+              "sha256": "7b40b1ecb002d27a4a15e0e97b6d142bf4ac9bf1d9c397d90ac33c34b1fad6ae",
+              "width": 1366,
+              "height": 812,
+              "t": 1.0791666666666677,
+              "points": [
+                0.18546598079182097,
+                0.1267912891832314,
+                0.4408571388646775
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.5791666666666653,
+            1.0791666666666677
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 8
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 133,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 有限长通电螺线管空间 3D 磁感应线",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "I=2 A   ·   q/m=1.5 × 10⁶ C/kg",
+              "t=2.41667 s   ·   |v|=1.204 m/s   ·   v_z=1.1 m/s",
+              "|B|=0.000001046 T   ·   |a洛|=0.6514 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "finite-solenoid",
+            "currentI": 2,
+            "radiusR": 0.7,
+            "solenoidTurns": 10,
+            "qOverM": 1.5,
+            "vPerp": 0.8,
+            "vParallel": 0.9,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 10,
+            "unique": 10,
+            "maxMeanDiff": 0.5487351190476191,
+            "frameSha256": [
+              "dfacb159edface9948bd98e754e6ea2da7a1a7b1bfd2fc6431fff24628d1e47a",
+              "9b3c09402535c881eb3e06d0bf088fc725de04e6cf7289c57a975ba02c42321c",
+              "eba03e3e11428eaa8dbf4966e571f36a313ada0ea316c5790f56b39b264043c7",
+              "684926a8088ac3a9baef5988f1e3343fb6b5197e941ce976add5d97510117ce4",
+              "71bc40a08efb9758015cc598c84c079e7d896c812c544a4bdee0bc0cc3a3a54c",
+              "9551df85b1d9ccb2ccbad8a9b2bfdbdbd177031ba86b11a71e91508bd2f2f4cf",
+              "2813a8973a895f5d995b99f7125ebcb287946d533dff39268338c45f88c523af",
+              "303c9ca890c66d23828c4d85f848ec384c91b56cbdae452ebe2359c7cfa52b5f",
+              "3acbc33274c41fb411b66f74a8a54ff427ce719364c3786171ae97a7e8a960b0",
+              "af6a484cbf6f6b768953b04d5f181a5ac39e1c7a4f09bd980b682307cdef8d5f"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-0/finite-solenoid-3d-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        }
+      ],
+      "scope": "Real teacher workbench export controls; offline pupil host has no authoring Export Studio. Nine permitted ideal magnetic classroom lessons. WebGL view first distinguishes the explicit non-2D recorder boundary. The actual recorder is then used via a native user switch to the real 2D teaching chart: no false 3D movie claim. PDF physical dot-pitch and external device output are not claimed."
+    },
+    {
+      "artifact": 16518610713,
+      "zip": "sha256:2fbc8c2d79348da27b8e3f449c5ea549af28176a5eeafd94b43a7e6c5ff7b3d9",
+      "report": "exports-pages-2/report.json",
+      "reportSHA": "703f2452d6173145dc722b8e81595590b6fbc6fde4d0f9f33eeb6ca98e94f475",
+      "decodeSHA": "643c100882ee36a5e24243a949be2acc798ccc97559f772d821dae8b52acb052",
+      "buildManifestSHA": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "source": "e9774254afe65b906839dad8eef20062b8ced008",
+      "base": "pages",
+      "pack": "2",
+      "rows": [
+        {
+          "key": "uniform-zero-field",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-zero-field-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 34226,
+              "sha256": "b00518943065f7c5f6198592772bc564f19dd22868e5a0b8888cb6355179a6e3"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-zero-field-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 4208,
+              "sha256": "1ff3a73acdcc5d374223c23c2a5a216252f217833aea715254e4606fde03ab5b"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-zero-field-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 739185,
+              "sha256": "76d00932e24ec47eef1ef8b939f1cc5bef0f7bac677232d1b2f8fdbeef347119"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-zero-field-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 4242,
+              "sha256": "555b3fea2f909badf4c122a27b28646ecb280443a62ad2f23fa78095b096e88d"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-zero-field-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 405,
+              "sha256": "0710756ad9e16d76c802db55a4389a6f10d0fbc9724b424885c6ac5997427297"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-zero-field-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 39119,
+              "sha256": "1ec3c54ff14afae70b454c531fca0fb4fbbce7b97093eaec469229d706da7afb"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-zero-field-first-source.png",
+              "sha256": "7cd75efe80d358b0d5ad072c79ec66a63aec45107eb12a3a11194c3a4433ebdc",
+              "width": 1366,
+              "height": 812,
+              "t": 0.49999999999999883,
+              "points": [
+                1.1500000000000088,
+                0,
+                -0.6999999999999912
+              ]
+            },
+            {
+              "file": "uniform-zero-field-last-source.png",
+              "sha256": "556ac9d86bd1d324e011bfc829cd4b5bcf2c05e80245fc4650d741a2852c548a",
+              "width": 1366,
+              "height": 812,
+              "t": 1.266666666666677,
+              "points": [
+                2.300000000000004,
+                0,
+                0.06666666666667363
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.49999999999999883,
+            1.266666666666677
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 2
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 5,
+            "labels": [
+              "v",
+              "空间磁场 · 零磁场 · 匀速直线",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=0 T   ·   q/m=1 C/kg",
+              "t=2.13333 s   ·   |v|=1.803 m/s   ·   v_z=1 m/s",
+              "|B|=0 T   ·   |a洛|=0 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1,
+            "vPerp": 1.5,
+            "vParallel": 1,
+            "uniformBz": 0
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 8,
+            "unique": 8,
+            "maxMeanDiff": 0.2165798611111111,
+            "frameSha256": [
+              "213735696b078abae966013bc0f30f6f84f1d6c619f7cfa62058a2c3cf174594",
+              "c9bc364efcc6614d78994dfa12947759e3b58fd1812c08ac878cead783830f9f",
+              "921d04d3d61059380d1c80120f107d4624ec19ee85604e4fc5030164b2c68a72",
+              "6b1ac291af90b6f3cc2fd15fd9db9be158f2af151c4e46fdf137b41525258804",
+              "fed29e895f82be33e6492e9f3ecc8cd3fde9937dd0b6711cfdc395cc6d1f70c2",
+              "8e26ed07b7502895b067eaca4d72f3f1543470b55015ab68dd84153d9b79ed75",
+              "13dd7f7469ba3eec0c8c4c20cb11c2c0d2a808e50aa0541876e8a34c0643b521",
+              "2525b4cff9e5e18518daed9f9be8f67bed51a6b1dacf5863f3a55aa189d1f5d4"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-2/uniform-zero-field-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "uniform-parallel-only",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-parallel-only-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 87095,
+              "sha256": "60ee2b713a8991de2d38c44ca73cc8bb417b98311fb232e7e10840a5fc06286c"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-parallel-only-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 4808,
+              "sha256": "40ec1313ca24d6611d9e974bce1a82da6e9f0a24aed547a817c6cb208c0b848e"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-parallel-only-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 762724,
+              "sha256": "c1d1e223076fa541a318fb3b11878522c846546b1a33a6b5f2d2175bb0db5cbe"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-parallel-only-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 3830,
+              "sha256": "9dc7f881c3864d1631a3ed538f2b88d327e741cc80f360e7d7f7828772313816"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-parallel-only-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 403,
+              "sha256": "492a44943ba98401742abb79b2b2c868f03d8f5769974fc7afff33a9be7d2946"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-parallel-only-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 36667,
+              "sha256": "9f655487043e00e1574f84e2a12e902adda542b2fa4644409b1e517af65b8735"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-parallel-only-first-source.png",
+              "sha256": "8e0ed4c183d7a34f83ff53504e1a3d493fa33dc2d3e0e5c55872e2c9bd2e767f",
+              "width": 1366,
+              "height": 812,
+              "t": 0.37916666666666865,
+              "points": [
+                0.4,
+                0,
+                -0.8208333333333512
+              ]
+            },
+            {
+              "file": "uniform-parallel-only-last-source.png",
+              "sha256": "dbecaf962fd3e1c5d42c1cd7772e150b035d566b7b83a299988d71ea5638dc16",
+              "width": 1366,
+              "height": 812,
+              "t": 1.0458333333333445,
+              "points": [
+                0.4,
+                0,
+                -0.1541666666666723
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.37916666666666865,
+            1.0458333333333445
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 7
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 16,
+            "labels": [
+              "v",
+              "B",
+              "空间磁场 · 沿轴向入射 · 无洛伦兹力",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=2 T   ·   q/m=1 C/kg",
+              "t=2.38333 s   ·   |v|=1 m/s   ·   v_z=1 m/s",
+              "|B|=2 T   ·   |a洛|=0 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1,
+            "vPerp": 0,
+            "vParallel": 1,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 14,
+            "unique": 14,
+            "maxMeanDiff": 0.30009920634920634,
+            "frameSha256": [
+              "a3fd8f9126cca9f31a33a06c038d08f1fd79a740600cba8ca1b177391a16722d",
+              "f9f125f36c80e7f61dee25fdadfbf0c27c7f75543bdbeaf46b7a1d709fe0d6b6",
+              "6501293d745ed74f71b62b2afc7a3efa6b29739eea8126388e91a7487caf06ba",
+              "66d1098349b396fc57a6a57966941081de52c6de31cb0f3ceded9119a1af0c8c",
+              "64b6eb27fca10d57b6f337c22ebb3e7983e276ac9786b1bd1474ac10056f421c",
+              "57de8cf4c1aac57cee59925ad76265083e794fdabb591a389bbe8fd729bdd6da",
+              "546f04c7526e532fb6d2675ecfd1607fe330d5852c2858f48e5cde624687df2e",
+              "9254978d53d8917b764f67ea14a25d98acf8afa8618d7573e5e7455d09c2ebf0",
+              "4d98f5bacbd28a081a982e6f3c1c5759c86d7991348b8f17d6222a328ab134c8",
+              "1eee0c9c83771b8e90965fd8f70fd81dd089e914fb677bea5c7bdc70b14501e5",
+              "021c86b0b158cb0928326e61ac1c5466f24998b9380f5c4b35499a3b4c927219",
+              "f71a9553c524102cdcaf5c70414078854caa99796d49e64c8b2b911f7f96b503",
+              "5aa9b13dff316e9089da3e06d38eb33058e9e06dcab20596e99879d1b5ee5c05",
+              "b45bc06be900a134d5754c918bd2e41c75427a6d136aca059cadaf085dbc1a5e"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-2/uniform-parallel-only-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "finite-wire-reverse",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "finite-wire-reverse-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 77239,
+              "sha256": "1bd3adaf068d98541b4975eac81ce66db791127f532c2cfbf8f89b2607e08955"
+            },
+            {
+              "format": "svg",
+              "file": "finite-wire-reverse-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 47031,
+              "sha256": "3fddea3678e43076d87ce638f07717c2712a979a9defcd32fc5128de521e5d4f"
+            },
+            {
+              "format": "print6x",
+              "file": "finite-wire-reverse-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 905768,
+              "sha256": "b23ff5c1c020ce67fb61fc4c3ee962b2828c5713e1c9ae1a942811427967ddc9"
+            },
+            {
+              "format": "tikz",
+              "file": "finite-wire-reverse-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 45813,
+              "sha256": "b8f8de39fa3390d84af754c3a0618c7ff831af33b752cdd49a9e7abcb7271d5d"
+            },
+            {
+              "format": "scene",
+              "file": "finite-wire-reverse-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 410,
+              "sha256": "46cb5c4e564bcf27ec6b146b576a00c4e3a71eeae5c0381f2d71fb2f766d7ae7"
+            },
+            {
+              "format": "strobe",
+              "file": "finite-wire-reverse-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 65747,
+              "sha256": "40380286d4ccfa621ae1c0025e991b71818df71d73454c00ea5e76d262b94d64"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "straight-wire",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "finite-wire-reverse-first-source.png",
+              "sha256": "4ead6c9ec7e3315cd0781f030d278c793f2386cb41e5f6558e817e44402b11c9",
+              "width": 1366,
+              "height": 812,
+              "t": 0.5124999999999988,
+              "points": [
+                0.8120710422818029,
+                0,
+                -0.8562158040357379
+              ]
+            },
+            {
+              "file": "finite-wire-reverse-last-source.png",
+              "sha256": "0841a82c63d2188ae2455771032c5426c1a9320421f228460a2f5bca40145291",
+              "width": 1366,
+              "height": 812,
+              "t": 1.1625000000000052,
+              "points": [
+                1.4879956036427002,
+                0,
+                -1.1141322281223787
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.5124999999999988,
+            1.1625000000000052
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 6
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 38,
+            "labels": [
+              "横截面 x-y · +z 出纸面",
+              "有限导线 · 横截面",
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 有限直导线 · 反向电流",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "I=-2.5 A   ·   q/m=1.2 × 10⁶ C/kg",
+              "t=2.35000 s   ·   |v|=1.118 m/s   ·   v_z=-0.8196 m/s",
+              "|B|=1.546e-7 T   ·   |a洛|=0.2074 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "straight-wire",
+            "currentI": -2.5,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1.2,
+            "vPerp": 1,
+            "vParallel": 0.5,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 10,
+            "unique": 10,
+            "maxMeanDiff": 0.4343377976190476,
+            "frameSha256": [
+              "39f1a7f2b2ed39499a810d37c32905370c24ab7c2d76c0e7765004452c435662",
+              "7fa85a1622b83515f9d7655351884fedcf727059df342014b2e00a7473a6d8b8",
+              "aa81808fcb615bb396baf5f382f0541d873c7fad7268db5fedf926c66d4eda07",
+              "445cb4e28dc634a98831159b7addd3c36e475c5cedbefb9c317e4b976c9abf62",
+              "a4f7845d86772e02809f8038a0f49c9c71daee7ac2ea717d607a65e2d8a6f030",
+              "8f46a300a0da30756565a1d36d14015a7a978e5450d421d9c7bf844ed8622771",
+              "f83996e3023b264ac0e809fe518d60b46c5ce4f82a032a4708d91bc8a220e144",
+              "535e57ad98e5d6cc9b483e71ce27c8603ff5b9c74ecf89ac81e5a75a910b3a8e",
+              "d47b94123ef3f32b2a04fd1b5fd0f5632cdb8cdc717bae0b4d92190ee36e7f64",
+              "bc3bf698edc5318a9048059322f195bca74e2d124b8f31ff9ee85e1dd6ef9f3d"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-2/finite-wire-reverse-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        }
+      ],
+      "scope": "Real teacher workbench export controls; offline pupil host has no authoring Export Studio. Nine permitted ideal magnetic classroom lessons. WebGL view first distinguishes the explicit non-2D recorder boundary. The actual recorder is then used via a native user switch to the real 2D teaching chart: no false 3D movie claim. PDF physical dot-pitch and external device output are not claimed."
+    },
+    {
+      "artifact": 16517758195,
+      "zip": "sha256:7b9d5565741189fc1b43c854f26d99e1f47bf3fc2116276ce739db0ec64a6f02",
+      "report": "exports-root-0/report.json",
+      "reportSHA": "14f118631281d8b7f0c6b9c16c23bf82f5ca39d81fb4ae379b09101c2ac3600d",
+      "decodeSHA": "bb8746270dc71c785ce48af2312a17088076b9c13e3d43a1a0f0853644e3c899",
+      "buildManifestSHA": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "source": "e9774254afe65b906839dad8eef20062b8ced008",
+      "base": "root",
+      "pack": "0",
+      "rows": [
+        {
+          "key": "helmholtz-uniform-core-3d",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "helmholtz-uniform-core-3d-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 109835,
+              "sha256": "e8c157b211f5fdb37dd43f845270c71dc666a4e1332eaafbfb678eb93d433410"
+            },
+            {
+              "format": "svg",
+              "file": "helmholtz-uniform-core-3d-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 16664,
+              "sha256": "4478e3c9240813f965572e3810b91d4cb52a0b4375c3aea357337199f637b7d2"
+            },
+            {
+              "format": "print6x",
+              "file": "helmholtz-uniform-core-3d-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 1058002,
+              "sha256": "d8ff88fb6e58a9dd5e44a35365fbc4712ec9f35e6c0f839e27622e99e56f1517"
+            },
+            {
+              "format": "tikz",
+              "file": "helmholtz-uniform-core-3d-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 14820,
+              "sha256": "4e513c3a009ec6b8d41d2d53b3e3933599185cf78251d143c6e7513a56869314"
+            },
+            {
+              "format": "scene",
+              "file": "helmholtz-uniform-core-3d-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 410,
+              "sha256": "dcd46b1265b0c6493dd5dbecf84c75eb2a91d14ddb83ba68e476917b3b24bd95"
+            },
+            {
+              "format": "strobe",
+              "file": "helmholtz-uniform-core-3d-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 119155,
+              "sha256": "e8fdd7fc84c63e8e1073df3c5a6ec625a5a32059930ab9b09ac6fd90f078d190"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "helmholtz-coil",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "helmholtz-uniform-core-3d-first-source.png",
+              "sha256": "3baa3dbe78bda2980798638d3c5866d0d057c9fdfff0ce77e5ecdeed386691c6",
+              "width": 1366,
+              "height": 812,
+              "t": 0.7999999999999978,
+              "points": [
+                0.4883508379593378,
+                -0.6387154151559764,
+                -0.5020506772862172
+              ]
+            },
+            {
+              "file": "helmholtz-uniform-core-3d-last-source.png",
+              "sha256": "0cae92592f058c1bea867a02724547d017249f1dbd8ed913899b17c4629ddca1",
+              "width": 1366,
+              "height": 812,
+              "t": 1.2500000000000095,
+              "points": [
+                0.03298195564728569,
+                -0.29636426559466494,
+                -0.4743170392460312
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.7999999999999978,
+            1.2500000000000095
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 6
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 33,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 亥姆霍兹双线圈 3D 磁感线与匀强中心区",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "I=2 A   ·   q/m=1.5 × 10⁶ C/kg",
+              "t=2.60000 s   ·   |v|=1.389 m/s   ·   v_z=0.6212 m/s",
+              "|B|=0.000001938 T   ·   |a洛|=3.781 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "helmholtz-coil",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1.5,
+            "vPerp": 1.2,
+            "vParallel": 0.7,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 12,
+            "unique": 12,
+            "maxMeanDiff": 0.474640376984127,
+            "frameSha256": [
+              "e9ce179ed9066cd5bbd27d31cf0d6cd51196688f37292d32f4748855353e4afd",
+              "b055c4c86a7539a743324d119bb65f86cd1e783b98e5b877ed90868c6da85e64",
+              "755df10bbc5a47c65b7c6e53d24d5f75a1795d7322ec7096d3becdc5517c0666",
+              "dac862277676dc4fdbcf9f191f4c5c52cff60f8849fe3e9f6c7fb49b794af910",
+              "a78269d92bc6bc90d2582187bc8cb5beea3aa304101090736967a829a01d9b7f",
+              "113456ba43b0476047ff8f3784f1da79c3d4245b8acc29d5ac24796c0c8af27a",
+              "7db8776457c4c4646abe7bba45a98f1ee7b13d6ac885dbabbe34b82f7b4e82f6",
+              "e92f6e7a2f6b7361505a07523154108e231011f61819ccbbf28d781b6e0274ee",
+              "640c53a2eecb2c05d700733f84977270b2be609bb1deb336defe5b5f8dfbf109",
+              "fbd9f0b95e154ce5ed8029d33801099484534731cf74641e73d8020d9647f1e2",
+              "1d451a54440f1ab7e013dab9cdde3b0eddd84c0a7696663d172bb60ed1ce6311",
+              "7f7320a4902871dfe9d0e05c14d66a7c7fc02af61631eed907cad42ca25b1e41"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-0/helmholtz-uniform-core-3d-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "single-loop-biot-savart",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "single-loop-biot-savart-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 123180,
+              "sha256": "dd56b2dbe6974d2564cc4d40e0d052f86fa9a8d9e49dbb0ed5a698abca253ddc"
+            },
+            {
+              "format": "svg",
+              "file": "single-loop-biot-savart-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 15173,
+              "sha256": "f00753a786b95beccd91c4f99bb0f4b92d18526b5dde9ce7b3a2408edbf4021e"
+            },
+            {
+              "format": "print6x",
+              "file": "single-loop-biot-savart-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 951208,
+              "sha256": "75aa454a787612337b95c39aa6071b22ff12d01475ddb6f519c27a36bbf66a68"
+            },
+            {
+              "format": "tikz",
+              "file": "single-loop-biot-savart-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 15832,
+              "sha256": "0adee0058ac2f776655f7219ff1bf86958e03a2594538d4729cc1866a3869ecd"
+            },
+            {
+              "format": "scene",
+              "file": "single-loop-biot-savart-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 407,
+              "sha256": "7ea3726c73ef06faddf61eb899f27f23f10f5b04b5ec59fa001a5777d91b207d"
+            },
+            {
+              "format": "strobe",
+              "file": "single-loop-biot-savart-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 100816,
+              "sha256": "a74686f7ba954d052b5e93b37d7e1a9a25bb3ed35d1053baeddae8734aabcc29"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "single-loop",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "single-loop-biot-savart-first-source.png",
+              "sha256": "bf22907f302cef177acff5516f2d944990f3710465e960cc6eca95698521efc1",
+              "width": 1366,
+              "height": 812,
+              "t": 0.5999999999999985,
+              "points": [
+                0.8093035749925669,
+                -0.20338364848546409,
+                -0.4341838489842814
+              ]
+            },
+            {
+              "file": "single-loop-biot-savart-last-source.png",
+              "sha256": "808b963139696a109769ca6619f248f8525701ee20ba3a1c36f8e76101fe6e16",
+              "width": 1366,
+              "height": 812,
+              "t": 0.9999999999999971,
+              "points": [
+                1.0407305709737347,
+                -0.6065104933634423,
+                -0.23519040161645516
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.5999999999999985,
+            0.9999999999999971
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 8
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 27,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 单匝环形电流安培定则",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "I=2.5 A   ·   q/m=1.2 × 10⁶ C/kg",
+              "t=2.40000 s   ·   |v|=1.281 m/s   ·   v_z=0.1289 m/s",
+              "|B|=3.645e-8 T   ·   |a洛|=0.05545 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "single-loop",
+            "currentI": 2.5,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1.2,
+            "vPerp": 1,
+            "vParallel": 0.8,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 11,
+            "unique": 11,
+            "maxMeanDiff": 0.4153645833333333,
+            "frameSha256": [
+              "ea7ab1fa95e6a90e86659eede8292ca50a7f691e7cf15eebbe92897a59771514",
+              "4760cb29c02ac85dcd3c18b0c8678fb51d74284ce841b79b9c23ff4b1e9a6202",
+              "93229a7505de26b3be7f79a7e40c75122589335ca3636abda61108acebbfbd71",
+              "a3389d1a261ea92c77358f3649f0b0a8449cb0759494d9127f4efcbba698106b",
+              "ad995e698ce4fe3e392032ebed1d7495371a4438db2a6ab329bf8ecd5da5c0e6",
+              "975d6c1450eb62fdbc572a93614249fce16fa676cef85b237684dd35ec40ec04",
+              "959277b73281c6713828441ea48991daec3b8da3ad6b793a7685250b5f2b6aed",
+              "4f6f5c37d6f7afbfb7b942cac38c164bd4b10b86dbcabf3ba3a0433adce99575",
+              "574059a7aa43ad56b29315026c1354e6a500a3f32a3ea548169e703ffd4453a0",
+              "8c635b62f4d0c47103415d4f54c79cf1926a10f31f4a35ff0c8e4dd3137cbfbe",
+              "40c78345dd2c41c88db51621606c1886318be0594752dde32897ac36b773d778"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-0/single-loop-biot-savart-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "finite-solenoid-3d",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "finite-solenoid-3d-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 165277,
+              "sha256": "8f62fa5743170204b529e13a77004d29002ab8471fa4eaaa79e2c9dfd9d94ab0"
+            },
+            {
+              "format": "svg",
+              "file": "finite-solenoid-3d-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 87175,
+              "sha256": "41c5689afdd3d0b31cfa14eabcf3451f339f1bf710ecbc40a8be6a4a03a853ef"
+            },
+            {
+              "format": "print6x",
+              "file": "finite-solenoid-3d-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 1303287,
+              "sha256": "e4634a8d1ee22bad328b0b623aae067804cacd1bab0a946e5ab6f7734049d4f2"
+            },
+            {
+              "format": "tikz",
+              "file": "finite-solenoid-3d-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 85092,
+              "sha256": "0c1ed96344dfa682a3eb832bd922e253d22a85ce32410902ff08439f55b96526"
+            },
+            {
+              "format": "scene",
+              "file": "finite-solenoid-3d-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 413,
+              "sha256": "d54982e501421afe97166f92ac00cb46af3356c27b9560b3a17f027b30958a20"
+            },
+            {
+              "format": "strobe",
+              "file": "finite-solenoid-3d-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 246722,
+              "sha256": "43bca9b67f78c8b132dc5ec75e51f0128d5cf82651bee59277dab42837f5a33b"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "initial3DBoundary": {
+            "actualText": "当前处于非 2D Canvas 视图，请切换回 2D 主画布后录制。",
+            "noFalseRecording": true,
+            "noDownload": true
+          },
+          "mode": "finite-solenoid",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "finite-solenoid-3d-first-source.png",
+              "sha256": "c128edf7aa2e142904f2deeadbea8dc040583bdd8db4eee0dff1b50d02b7912c",
+              "width": 1366,
+              "height": 812,
+              "t": 0.5999999999999985,
+              "points": [
+                0.22390949278972283,
+                0.06565489454666026,
+                0.04208304300357263
+              ]
+            },
+            {
+              "file": "finite-solenoid-3d-last-source.png",
+              "sha256": "b9d06b264d8b52cdd1c427cf727215a3ccd9224aab98a79053d29bad88c670d9",
+              "width": 1366,
+              "height": 812,
+              "t": 1.0499999999999996,
+              "points": [
+                0.190232977715593,
+                0.10196533126995201,
+                0.41668780619867185
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.5999999999999985,
+            1.0499999999999996
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 6
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 133,
+            "labels": [
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 有限长通电螺线管空间 3D 磁感应线",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "I=2 A   ·   q/m=1.5 × 10⁶ C/kg",
+              "t=2.40000 s   ·   |v|=1.204 m/s   ·   v_z=1.104 m/s",
+              "|B|=0.000001082 T   ·   |a洛|=0.68 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "finite-solenoid",
+            "currentI": 2,
+            "radiusR": 0.7,
+            "solenoidTurns": 10,
+            "qOverM": 1.5,
+            "vPerp": 0.8,
+            "vParallel": 0.9,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 11,
+            "unique": 11,
+            "maxMeanDiff": 0.5238715277777778,
+            "frameSha256": [
+              "fd17e1b8de48abc7ad7588fffeca91b15b007b2c511e45cb40b1c1c2d96e7a76",
+              "e1b8eb03aca8d7984631ec3bfae0ef9657750a2e3c595001bb311da0ac97be98",
+              "6ccbc207de854591b25a2ae1bb71da1a0246ff3abcea375ce82e09ce8ca5ee28",
+              "19b6ed1209dbb7c771a480be8a0532d9ec789fd89c599caaf26044dce81121b5",
+              "6f7dfb0e591a3fcf124a974be86328fd9a39eda98e9f804c52e32155d58513a5",
+              "e0c4fd82bdb40f77b9c305a3ce28813655f97fd05c8c6f7962187836d8395c4f",
+              "507909c2bdde62f4dbf43c3b9b82d8c4788eef6136d46db6b751bedb23176102",
+              "6cd8f7beba92ff00e072b1b7703e46e6d3fc86c86791ff172a32445c578ca27e",
+              "7b6343248b0210278a86bdf02d5e105f70b88fbb66cc0f2f86fa1a309bb3c774",
+              "755ec4ca4e6a1fb63b7dd7c2af4a294b69ffd20a2141f72daf5c670bfb340f0a",
+              "bbf95d7f5ab5d3128786d0f9f968f696191ccffbaf339d8f3d6607bcf9eb4806"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-0/finite-solenoid-3d-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        }
+      ],
+      "scope": "Real teacher workbench export controls; offline pupil host has no authoring Export Studio. Nine permitted ideal magnetic classroom lessons. WebGL view first distinguishes the explicit non-2D recorder boundary. The actual recorder is then used via a native user switch to the real 2D teaching chart: no false 3D movie claim. PDF physical dot-pitch and external device output are not claimed."
+    },
+    {
+      "artifact": 16517593673,
+      "zip": "sha256:118ad98072befabfd0d5b006ddcf247c59b05b66a9a0f15e3e2aa9bc2cff09d2",
+      "report": "exports-root-2/report.json",
+      "reportSHA": "142d4bf4bcd105d33de019ae1ceb5bb57e4a18467090a976b6a649034e11e64b",
+      "decodeSHA": "527b160a51300085e97d3d2fbb13213dae96888c9093bca4dddde169180720dc",
+      "buildManifestSHA": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "source": "e9774254afe65b906839dad8eef20062b8ced008",
+      "base": "root",
+      "pack": "2",
+      "rows": [
+        {
+          "key": "uniform-zero-field",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-zero-field-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 26244,
+              "sha256": "f33b287b6eef8d265809af6de008ecb72b6bfd46527fb2d68afa454ccb0c287d"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-zero-field-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 4490,
+              "sha256": "37412f5abca0347b9cb2366ff6e21037efaf8771e4f6875c87253bc1699561e6"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-zero-field-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 740882,
+              "sha256": "0e014d3f8262cfe5e58b20882748952eb69a131f1943860773c4d642479311c8"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-zero-field-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 4298,
+              "sha256": "05604e5e0e951648f46cb6e6a57dc2d96ea67c8a434ef9f4e318a892abc48679"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-zero-field-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 405,
+              "sha256": "0710756ad9e16d76c802db55a4389a6f10d0fbc9724b424885c6ac5997427297"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-zero-field-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 38662,
+              "sha256": "4f48ab74935367c644ec3944623465c3ec75ffb31c175261ef1b089a2194f959"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-zero-field-first-source.png",
+              "sha256": "7cd75efe80d358b0d5ad072c79ec66a63aec45107eb12a3a11194c3a4433ebdc",
+              "width": 1366,
+              "height": 812,
+              "t": 0.49999999999999883,
+              "points": [
+                1.1500000000000088,
+                0,
+                -0.6999999999999912
+              ]
+            },
+            {
+              "file": "uniform-zero-field-last-source.png",
+              "sha256": "556ac9d86bd1d324e011bfc829cd4b5bcf2c05e80245fc4650d741a2852c548a",
+              "width": 1366,
+              "height": 812,
+              "t": 1.266666666666677,
+              "points": [
+                2.300000000000004,
+                0,
+                0.06666666666667363
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.49999999999999883,
+            1.266666666666677
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 3
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 5,
+            "labels": [
+              "v",
+              "空间磁场 · 零磁场 · 匀速直线",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=0 T   ·   q/m=1 C/kg",
+              "t=2.43333 s   ·   |v|=1.803 m/s   ·   v_z=1 m/s",
+              "|B|=0 T   ·   |a洛|=0 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1,
+            "vPerp": 1.5,
+            "vParallel": 1,
+            "uniformBz": 0
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 7,
+            "unique": 7,
+            "maxMeanDiff": 0.11861359126984126,
+            "frameSha256": [
+              "213735696b078abae966013bc0f30f6f84f1d6c619f7cfa62058a2c3cf174594",
+              "c9bc364efcc6614d78994dfa12947759e3b58fd1812c08ac878cead783830f9f",
+              "921d04d3d61059380d1c80120f107d4624ec19ee85604e4fc5030164b2c68a72",
+              "f1c9861ec42b3d5cd887c10ce2f0060e210e70cf20e6d52e1597af8ed3058a41",
+              "42c3a1be1c2a6096b019b749bb93218fc3a7970c7b2fb5038e404b4c068feaa3",
+              "2372deb8de363b37b893fc9662c4024ed56f82d01f0b4c104b6087c8740f61c8",
+              "724070d1c7b5d00131d1745e66f356e08ee4031109293edd3eb8346e60f43469"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-2/uniform-zero-field-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "uniform-parallel-only",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "uniform-parallel-only-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 82419,
+              "sha256": "1c0c29b10b79c301ce93f0ec394f0b2c0116c88fd379d1fefa55a3e8f739c6f7"
+            },
+            {
+              "format": "svg",
+              "file": "uniform-parallel-only-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 4892,
+              "sha256": "071eb7902c884c713a8f547fe2a6582ed61c8a967e69c5f16727e34eed7edc8f"
+            },
+            {
+              "format": "print6x",
+              "file": "uniform-parallel-only-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 763165,
+              "sha256": "3b6434a39af63035b5ce816c01b15893138de3746f24dfec1f919def2f6cb682"
+            },
+            {
+              "format": "tikz",
+              "file": "uniform-parallel-only-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 3249,
+              "sha256": "15a4888f4eb0e299f2b94dabd4d4983362569a022a953bfa022498c0eb1bbe51"
+            },
+            {
+              "format": "scene",
+              "file": "uniform-parallel-only-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 403,
+              "sha256": "492a44943ba98401742abb79b2b2c868f03d8f5769974fc7afff33a9be7d2946"
+            },
+            {
+              "format": "strobe",
+              "file": "uniform-parallel-only-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 40225,
+              "sha256": "344051c659eda7c29643bd0902dc7aed0e728dc64f67c4578c0a5bd7bc70009d"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "uniform-helix",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "uniform-parallel-only-first-source.png",
+              "sha256": "a2c631916591205a730cf46915e7eb5b9ef0a90bdaa8c341d29b34a0b0a4e0d3",
+              "width": 1366,
+              "height": 812,
+              "t": 0.5166666666666718,
+              "points": [
+                0.4,
+                0,
+                -0.683333333333348
+              ]
+            },
+            {
+              "file": "uniform-parallel-only-last-source.png",
+              "sha256": "430eec54b5bc1436fcaf30de246345df3f4c611aff1a967c166895dc0ddde04d",
+              "width": 1366,
+              "height": 812,
+              "t": 1.216666666666659,
+              "points": [
+                0.4,
+                0,
+                0.016666666666661042
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.5166666666666718,
+            1.216666666666659
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 6
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 16,
+            "labels": [
+              "v",
+              "B",
+              "空间磁场 · 沿轴向入射 · 无洛伦兹力",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "Bz=2 T   ·   q/m=1 C/kg",
+              "t=2.55000 s   ·   |v|=1 m/s   ·   v_z=1 m/s",
+              "|B|=2 T   ·   |a洛|=0 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "uniform-helix",
+            "currentI": 2,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1,
+            "vPerp": 0,
+            "vParallel": 1,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 13,
+            "unique": 13,
+            "maxMeanDiff": 0.28986855158730157,
+            "frameSha256": [
+              "d7a4094836397a3ed1f62974186718a5cac103e4977f821de518533c6d444df5",
+              "162816bcc77a24d2e85431b085c081e3ad27b145781c7667a6277c988878c695",
+              "4d4ac8251b39deb6722cacacdbfecfeddd0299f248f3f9bf258ef9ffc21696dc",
+              "194fb2faca42a6702c7bf1fda49bff1db247d53713a8108a8b6c1a256b9d9237",
+              "a0084770c8fdc8855b406d0bc7d3d26393cc42522ee938b1868dcd296773b62c",
+              "f258a64a18a6733af62fa298ebd03c4c531f5e0b1ea218640ef23a2853c4af22",
+              "69beb42b459251e0dc5ecc51e3822fb7cda6ca7f6a1670e43566082ddf33d567",
+              "0eb4ddf54332bd2938a92cb2250e05a818604a57e3118dcffab46735ba108d8e",
+              "d63d519a9a0507f17c124a16783d962466e9d0e03512cbd4c7f84131f3d29a43",
+              "fa9f4dd5887680668fb1c5496dbe69b48e5b77c5f5c28c657ebd4a852e1fecb7",
+              "c926cac1a8e467860f3978fff53c0178732e7c793eaad762640ce0812bf23543",
+              "05d97190ad6de73ccb1bc053e0c32230a7b910dac1b8bca9d16e9344d218f7af",
+              "53ab75aeefa127c231c08dc3b76e64018a5672be291463fefcea8147bd8a4662"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-2/uniform-parallel-only-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        },
+        {
+          "key": "finite-wire-reverse",
+          "model": "em-3d-magnetic-fields",
+          "objects": [
+            {
+              "format": "webm",
+              "file": "finite-wire-reverse-webm-em-3d-magnetic-fields-recording.webm",
+              "bytes": 60745,
+              "sha256": "37c3972987997ada5d305dcffaea42c27a578822924787fd600a13ea5513557a"
+            },
+            {
+              "format": "svg",
+              "file": "finite-wire-reverse-svg-em-3d-magnetic-fields-diagram.svg",
+              "bytes": 46871,
+              "sha256": "891c7720da546ad4a2084c8f3583f8b8f580d65925752b257b3929bde0ee5e11"
+            },
+            {
+              "format": "print6x",
+              "file": "finite-wire-reverse-print6x-em-3d-magnetic-fields-600dpi.png",
+              "bytes": 906415,
+              "sha256": "8014eeb7c800282f1219babc52795240b8df4f1692f6fea8fe2e9b237d323ef7"
+            },
+            {
+              "format": "tikz",
+              "file": "finite-wire-reverse-tikz-em-3d-magnetic-fields.tex",
+              "bytes": 46306,
+              "sha256": "e70ae8c016f573ecf97eb36456b3ece756a379947d2e2d17a3423dd29e9af387"
+            },
+            {
+              "format": "scene",
+              "file": "finite-wire-reverse-scene-em-3d-magnetic-fields-preset.json",
+              "bytes": 410,
+              "sha256": "46cb5c4e564bcf27ec6b146b576a00c4e3a71eeae5c0381f2d71fb2f766d7ae7"
+            },
+            {
+              "format": "strobe",
+              "file": "finite-wire-reverse-strobe-em-3d-magnetic-fields-strobe.png",
+              "bytes": 64282,
+              "sha256": "9e5d253636582b9008129322fe0d07811d0ee7b47271b90dd5f078dfd5e72028"
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "mode": "straight-wire",
+          "start": 0,
+          "sourceSurface": "actual native 2D magnetic teaching projection; not a three-dimensional video",
+          "sourceFrames": [
+            {
+              "file": "finite-wire-reverse-first-source.png",
+              "sha256": "90caafae956d708af6642e5d6566d0c26739834bcb9e92db97157b14eceb354c",
+              "width": 1366,
+              "height": 812,
+              "t": 0.4791666666666656,
+              "points": [
+                0.7753299757424146,
+                0,
+                -0.8499778537105724
+              ]
+            },
+            {
+              "file": "finite-wire-reverse-last-source.png",
+              "sha256": "96d8944ee875b38490cd2ad34a475e6642c1edf105e89c4194960939f5f3adf2",
+              "width": 1366,
+              "height": 812,
+              "t": 1.0291666666666652,
+              "points": [
+                1.356238663957233,
+                0,
+                -1.0444382798860106
+              ]
+            }
+          ],
+          "recordedClock": [
+            0.4791666666666656,
+            1.0291666666666652
+          ],
+          "actualPlayback": {
+            "width": 1366,
+            "height": 812,
+            "held": false,
+            "actualNativePlayback": true,
+            "frameCount": 5
+          },
+          "worksheet": {
+            "error": null,
+            "w": 960,
+            "h": 680,
+            "lines": 38,
+            "labels": [
+              "横截面 x-y · +z 出纸面",
+              "有限导线 · 横截面",
+              "v",
+              "B",
+              "a洛",
+              "空间磁场 · 有限直导线 · 反向电流",
+              "z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意",
+              "I=-2.5 A   ·   q/m=1.2 × 10⁶ C/kg",
+              "t=2.06667 s   ·   |v|=1.118 m/s   ·   v_z=-0.7754 m/s",
+              "|B|=1.783e-7 T   ·   |a洛|=0.2392 m/s²",
+              "虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面"
+            ]
+          },
+          "printPixels": [
+            5760,
+            4080
+          ],
+          "params": {
+            "geometryType": "straight-wire",
+            "currentI": -2.5,
+            "radiusR": 1,
+            "solenoidTurns": 10,
+            "qOverM": 1.2,
+            "vPerp": 1,
+            "vParallel": 0.5,
+            "uniformBz": 2
+          },
+          "strobePixels": [
+            960,
+            560
+          ],
+          "independent": {
+            "held": false,
+            "codec": "vp8",
+            "decoded": 9,
+            "unique": 9,
+            "maxMeanDiff": 0.392547123015873,
+            "frameSha256": [
+              "d27e1d944fa3e5e31599e991d9be0bfd3428620c382915b0bb184cc78d3585fa",
+              "6c5131e1f0c7150ae598b44029d3533ca47e379820b3f1de06f2306d3744a2e6",
+              "09e62ee389c268e8b6d400ae0518784da95229f4d8170ff9f8bc881dd21928bd",
+              "44f42652aa107c840cd6413f3d5f1c58cbdd10d72196da694afab24fa414bc2d",
+              "e39bc717f6f4eccb7181966b49e8726d14e7d99b6f660268827a08fe01fd7f3d",
+              "cbadd268e7b6dd676556e64acae650b9adc136fc3300adaf4091cb4c4662f664",
+              "1314ead5363c1235291df390b15324f09a2890961344577cf8a599dec93f64e3",
+              "004e58eb5b3fad90517e0e1656bac11a24c45cb8436ddad216c4bccad4aaa6cf",
+              "8b57c4fecceea91dcea41728ea460f29f2632c2aecc3f213668c5f5423a5bb0c"
+            ],
+            "command": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-2/finite-wire-reverse-webm-em-3d-magnetic-fields-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          "verifiedOriginalCount": 8
+        }
+      ],
+      "scope": "Real teacher workbench export controls; offline pupil host has no authoring Export Studio. Nine permitted ideal magnetic classroom lessons. WebGL view first distinguishes the explicit non-2D recorder boundary. The actual recorder is then used via a native user switch to the real 2D teaching chart: no false 3D movie claim. PDF physical dot-pitch and external device output are not claimed."
+    }
+  ]
+}
