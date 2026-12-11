@@ -54,7 +54,7 @@ export function inductionFieldPoints(p:InductionParams):readonly RodDiagramPoint
   // Nine columns across four rows indicate a uniform field, not a grid
   // of physical field sources. Keep zero and reversed field semantics.
   if(p.rodMode==='single'&&p.circuitLoad==='battery')
-    return Array.from({length:9},(_,i)=>(i-4)*.287).flatMap(x=>[-.345,-.115,.115,.345].map(y=>point(x,y*p.railWidth)));
+    return Array.from({length:9},(_,i)=>(i-4)*.30).flatMap(x=>[-.32,-.107,.107,.32].map(y=>point(x,y*p.railWidth)));
   const halfWidth=Math.max(p.railWidth,p.rodMode==='double'?getEffectiveL2(p):p.railWidth)*0.32;
   return Array.from({length:7},(_,i)=>(i-3)*0.6).flatMap(x=>[-halfWidth,0,halfWidth].map(y=>point(x,y)));
 }
