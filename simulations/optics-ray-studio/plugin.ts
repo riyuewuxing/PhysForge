@@ -125,7 +125,12 @@ function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,param
   const font='500 '+Math.round(17*fontScale)+'px system-ui, sans-serif';
   const labels:OpticalLabel[]=[],obstacles:Segment[]=[];
   const add=(text:string,color:string,x:number,y:number,side:'upper'|'lower',angleSector?:AngleSector)=>labels.push({text,color,x,y,font,angleSector,...(side==='upper'?{maxY:p.y-5*detail}:{minY:p.y+5*detail})});
-  const left=m.toX(-TIR_WINDOW.halfWidth),right=m.toX(TIR_WINDOW.halfWidth),top=m.toY(TIR_WINDOW.halfHeight),bottom=m.toY(-TIR_WINDOW.halfHeight);
+  const right0=m.toX(TIR_WINDOW.halfWidth),room=Math.max(0,(viewport.opticalLabelRight??viewport.width)-right0-16*detail);
+  // A finite painted window on two half spaces may be off-center.
+  // Never move the optical interface, rays, handle, or the measured normal.
+  const shift=viewport.width>=900&&viewport.height>=440&&viewport.width>viewport.height?Math.min(m.len(.33),room*.86):0;
+  const grow=shift>0?Math.min(m.len(.045),room-shift):0;
+  const left=m.toX(-TIR_WINDOW.halfWidth)+shift-grow,right=right0+shift+grow,top=m.toY(TIR_WINDOW.halfHeight),bottom=m.toY(-TIR_WINDOW.halfHeight);
   ctx.save();
   if(layers.has('medium')) {
     drawTirMediumWindow(ctx,left,right,top,bottom,p,paper,detail,dpr);

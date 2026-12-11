@@ -137,9 +137,9 @@ export function drawTirHitRing(ctx:CanvasRenderingContext2D,p:Point,warm:string,
     g.addColorStop(0,'rgba(255,221,151,.38)');g.addColorStop(.40,'rgba(255,205,125,.16)');g.addColorStop(1,'rgba(255,205,125,0)');
     ctx.fillStyle=g;ctx.fillRect(p.x-27*scale,p.y-27*scale,54*scale,54*scale);
   }
-  ctx.strokeStyle=warm;ctx.lineWidth=2.5*scale;ctx.fillStyle=paper?'#fff':'#14191f';
+  ctx.strokeStyle=warm;ctx.lineWidth=(paper?2.5:3)*scale;ctx.fillStyle=paper?'#fff':'rgba(253,210,133,.16)';
   if(!paper){ctx.shadowColor=warm;ctx.shadowBlur=13*scale*dpr;}
-  ctx.beginPath();ctx.arc(p.x,p.y,10*scale,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(p.x,p.y,(paper?10:16.5)*scale,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
   ctx.restore();
 }
 

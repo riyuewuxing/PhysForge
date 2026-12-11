@@ -1,0 +1,137 @@
+{
+  "stage": "Selected two positive scoped visual corrections only; no formal admission or project-wide closure",
+  "baseline": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+  "trialSource": "ed3a28d35952de7523507362a97b2d3d865b72c7",
+  "publicRun": 48751947021,
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48751947021/artifacts/16503781812",
+  "archiveSHA": "sha256:812a16edeb88ab8ff1c912b16a26ea01484c1bb2de6ceefcf7a6ca3cb04afdad",
+  "physicalState": [
+    {
+      "id": "E04",
+      "clock": {
+        "reference": 1.42,
+        "measured": 1.42,
+        "nativeSteps": 85,
+        "trace": {
+          "n": 86,
+          "first": 0,
+          "last": 1.42
+        }
+      },
+      "actualReadings": {
+        "t": 1.416666666666663,
+        "rodMode": "single",
+        "x1": 1.8947946337369452,
+        "x2": 0.3,
+        "v1": 1.1929680082324314,
+        "v2": 0,
+        "current": 2.1052739938256764,
+        "railWidth": 1,
+        "railWidth2": 0,
+        "magneticB": 1.5
+      },
+      "referenceSHA": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f"
+    },
+    {
+      "id": "B3",
+      "clock": {
+        "reference": 1.42,
+        "measured": 1.42,
+        "nativeSteps": 85,
+        "trace": {
+          "n": 86,
+          "first": 0,
+          "last": 1.42
+        }
+      },
+      "physics": {
+        "inputDeg": 35,
+        "refractedDeg": 59.357550964153546,
+        "R": 0.086,
+        "T": 0.914,
+        "fresnelR": 0.08613799146881218,
+        "originalContradiction": "reference shaft geometry vs angle labels is a separate decision"
+      },
+      "referenceSHA": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc"
+    }
+  ],
+  "scores": {
+    "sha": "68df70dd1456b39f301c114afee0b477d92bfa9e4568b6b7f8894f2d808d19cb",
+    "case": {
+      "E04": {
+        "reference": {
+          "railCenters": [
+            134.5,
+            351
+          ],
+          "railSeparation": 216.5,
+          "rodCenter": 533.5,
+          "inkSHA": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f"
+        },
+        "baseline": {
+          "railCenters": [
+            166.5,
+            320.5
+          ],
+          "railSeparation": 154,
+          "rodCenter": 500.5,
+          "inkSHA": "31010062cf21c184c9e3a4c9c539344c5b38c17ed00385af50be74d510d7611e"
+        },
+        "trial": {
+          "railCenters": [
+            159,
+            358.5
+          ],
+          "railSeparation": 199.5,
+          "rodCenter": 517,
+          "inkSHA": "2d26e00b361a62f56af3c1d6f42f3611b9c697c738d7e4a676be4ed4aeed8975"
+        },
+        "measure": "Point comparisons are technical evidence, not image equality or formal approval"
+      },
+      "B3": {
+        "reference": {
+          "tintLeft": 288,
+          "tintRight": 775,
+          "inkSHA": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc"
+        },
+        "baseline": {
+          "tintLeft": 261,
+          "tintRight": 738,
+          "inkSHA": "0020fbeebdaef3a8b9d1dbc42b58d1a4b51189ff48a13bfb1275ce075ba5eda5"
+        },
+        "trial": {
+          "tintLeft": 288,
+          "tintRight": 773,
+          "inkSHA": "d27d0004cd282b87ad7c9c68f6f43e459636c36817f0973408e020479b029391"
+        },
+        "measure": "Point comparisons are technical evidence, not image equality or formal approval"
+      }
+    }
+  },
+  "changed": [
+    {
+      "file": "simulations/em-induction-double-rod/diagramGeometry.ts",
+      "before": "976c1fe927776da0969b0352616ca3c022519852",
+      "after": "3a4f47246f38d10cac997cd7b57d303af6464a09"
+    },
+    {
+      "file": "simulations/optics-ray-studio/plugin.ts",
+      "before": "88f77cd201bf543a61edefe79caebde303abd958",
+      "after": "ceae4b46b68317130b2e579d16a7258959278155"
+    },
+    {
+      "file": "simulations/optics-ray-studio/visualStyle.ts",
+      "before": "fd94c51c58d3b6d316f99d72159f917028dd2483",
+      "after": "23ba31b732cabeedd81bd42f753e265d16fe57c4"
+    }
+  ],
+  "retainedNegative": {
+    "run": 48751363537,
+    "reason": "71/72; the first field stencil lost a live physical anchor at x=1.2. Restored the original extremes and tested unchanged owner cases."
+  },
+  "viewReview": "Compared reference, old and candidate original side-by-side at 1024x571 DPR 1. Reference left force for this battery state and B3 drawn slopes contradict original signed mechanics/Snell law: retain correct product directions. All other components including original gauges/left lead and parameter/tool layout remain for separate review; no gold approval.",
+  "limits": [
+    "No claim of four approved flagships, hardware, 60 Hz, or identical reference.",
+    "New runtime source must pass both build roots, bytes, recalibrated owner/visual checks before promoting older evidence."
+  ]
+}
