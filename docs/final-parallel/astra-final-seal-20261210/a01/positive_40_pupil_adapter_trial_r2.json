@@ -1,0 +1,60 @@
+{
+  "ids": [
+    "builder-custom-ode-lab/harmonic-undamped",
+    "builder-custom-ode-lab/kepler-elliptical-orbit",
+    "builder-custom-ode-lab/lagrangian-driven-pendulum",
+    "builder-custom-ode-lab/nonlinear-duffing-expr",
+    "comp-chaos-normal-coriolis/chaos-double-pendulum",
+    "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+    "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+    "comp-rigid-rolling-slip/bowling-backspin-return",
+    "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+    "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+    "em-electrostatic-field/deflection-capacitor-tube",
+    "em-electrostatic-field/deflection-negative-charge",
+    "em-electrostatic-field/deflection-neutral",
+    "em-electrostatic-field/deflection-plate-contact",
+    "em-electrostatic-field/dipole-opposite-charges",
+    "em-electrostatic-field/equal-same-sign-charges",
+    "em-electrostatic-field/uniform-equal-potential",
+    "em-electrostatic-field/uniform-reordered-potential",
+    "em-electrostatic-field/uniform-three-point-trisection",
+    "exp-electrical-error-lab/bulb-divider-vs-limit",
+    "exp-electrical-error-lab/caliper-micrometer-drill",
+    "exp-electrical-error-lab/emf-voltmeter-across-source",
+    "exp-electrical-error-lab/half-bias-rg-bias",
+    "mech-collision-recoil/boat-person-recoil",
+    "mech-collision-recoil/boat-zero-speed",
+    "mech-collision-recoil/elastic-1d-heavy-hits-light",
+    "mech-collision-recoil/oblique-equal-mass-elastic",
+    "mech-collision-recoil/oblique-grazing",
+    "mech-collision-recoil/oblique-miss",
+    "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+    "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+    "modern-photoelectric-compton/photoelectric-shutter-closed",
+    "modern-photoelectric-compton/photoelectric-sodium-violet",
+    "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+    "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+    "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+    "thermo-cycles-kinetic-md/md-400-pollen",
+    "thermo-cycles-kinetic-md/md-fast-sample",
+    "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+    "thermo-cycles-kinetic-md/rect-pv-wide"
+  ],
+  "entryBlob": "59420cf3679a80f45b795fa1c4e65433c43fc6a4",
+  "sources": {
+    "pupil40_trial_extension.mjs": "licensed-pupil-projection.mjs",
+    "pupil40_trial_react.ts": "src/licensedPupilProjection.ts",
+    "pupil40_trial_native_r2.css": "src/licensedPupilProjection.css"
+  },
+  "entryEdits": [
+    [
+      "import { wavePupilProjectionPlugin } from './wave-pupil-projection.mjs';",
+      "import { wavePupilProjectionPlugin } from './wave-pupil-projection.mjs';\nimport { licensedPupilProjectionPlugin } from './licensed-pupil-projection.mjs';"
+    ],
+    [
+      "      ...wavePupilProjectionPlugin(pluginDirName),",
+      "      ...wavePupilProjectionPlugin(pluginDirName),\n      ...licensedPupilProjectionPlugin(pluginDirName,preset,Boolean(presetData)),"
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+/* Scoped to this positive native classroom owner; never applied to the generic big-screen class. */
+@media (min-width: 900px) {
+  :root:has([data-testid="singlefile-shell"][data-licensed-pupil-projection="yes"]) { font-size:clamp(19px,1.65vw,32px); }
+  [data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section:has(>div:not([hidden]) [data-testid="sf-uplot"]) {
+    display:grid; grid-template-columns:minmax(0,1fr) clamp(210px,21.5%,365px); grid-template-rows:minmax(0,1fr);
+  }
+  [data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section>div:has([data-testid="sf-uplot"]) {
+    min-width:0; align-self:center;
+  }
+  [data-licensed-pupil-projection="yes"] main:has(>aside[hidden]) :has(>[data-testid="sf-scope-channel-a"]) {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:.25rem;
+  }
+  [data-licensed-pupil-projection="yes"] [data-testid^="sf-scope-channel-"] { min-width:0; max-width:100%; width:100%; }
+  [data-licensed-pupil-projection="yes"] header { padding:.28rem .45rem; gap:.2rem .4rem; }
+  [data-licensed-pupil-projection="yes"] header > div:last-child { gap:.2rem; }
+  [data-licensed-pupil-projection="yes"] header button,
+  [data-licensed-pupil-projection="yes"] header select { font-size:clamp(16px,1.1vw,25px); min-height:38px; padding:.18rem .36rem; white-space:nowrap; }
+}
