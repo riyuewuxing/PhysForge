@@ -1,0 +1,43 @@
+{
+  "base": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "entryBlob": "59420cf3679a80f45b795fa1c4e65433c43fc6a4",
+  "entryEdits": [
+    [
+      "import { wavePupilProjectionPlugin } from './wave-pupil-projection.mjs';",
+      "import { wavePupilProjectionPlugin } from './wave-pupil-projection.mjs';\nimport { licensedPupilProjectionPlugin } from './licensed-pupil-projection.mjs';"
+    ],
+    [
+      "      ...wavePupilProjectionPlugin(pluginDirName),",
+      "      ...wavePupilProjectionPlugin(pluginDirName),\n      ...licensedPupilProjectionPlugin(pluginDirName,preset,Boolean(presetData)),"
+    ]
+  ],
+  "models": [
+    {
+      "model": "builder-mechanics-lab",
+      "initial": "elastic-equal-mass",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "elastic-equal-mass",
+        "inelastic-collision",
+        "incline-slide-impact",
+        "newtons-cradle-chain",
+        "atwood-udwadia-analytical",
+        "ideal-spring-oscillator"
+      ],
+      "all": [
+        "elastic-equal-mass",
+        "inelastic-collision",
+        "incline-slide-impact",
+        "newtons-cradle-chain",
+        "atwood-udwadia-analytical",
+        "ideal-spring-oscillator"
+      ]
+    }
+  ],
+  "sources": {
+    "pupil169_trial_extension.mjs": "licensed-pupil-projection.mjs",
+    "pupil40_trial_react.ts": "src/licensedPupilProjection.ts",
+    "pupil40_trial_native_r4.css": "src/licensedPupilProjection.css",
+    "b4_native_css_lossless_trial.mjs": "b4-compression.mjs"
+  }
+}
