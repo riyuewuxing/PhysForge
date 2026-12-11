@@ -1,0 +1,1425 @@
+{
+  "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+  "runner": "dedbda5d9d78d07215b7407c98c23eb055014e61",
+  "run": 48745056888,
+  "scope": "Only these two real Web bases, four scene originals and signed synthetic credential/Vault paths. Never actual authentication, devices or visual formal acceptance.",
+  "artifacts": [
+    {
+      "name": "a01-cf3a-final-platform-root-system",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745056888/artifacts/16501091970",
+      "sha256": "1624c260c70396ab1e72b1fe359fac7d801edef0cbd78466204bede6c42c9146",
+      "reports": {
+        "p03-benign-presenter-root/report.json": {
+          "sha": "7286daad9bf21a7b3790ebe687eeac1c641580fb644ad8e74771f014811444e2",
+          "n": {
+            "checks": 8,
+            "errors": 0,
+            "external": 0
+          },
+          "v": {
+            "checks": [
+              {
+                "ok": true,
+                "label": "actual base and JS entry confirmed",
+                "data": "/assets/index-BzL3LYkn.js"
+              },
+              {
+                "ok": true,
+                "label": "real isolated presenter window contains no second simulation",
+                "data": "/"
+              },
+              {
+                "ok": true,
+                "label": "approved actual E04 classroom notes from primary"
+              },
+              {
+                "ok": true,
+                "label": "actual playing time published by primary to second window",
+                "data": 0.23
+              },
+              {
+                "ok": true,
+                "label": "real blackout toggles on/off in primary, synchronizes disabling laser affordance"
+              },
+              {
+                "ok": true,
+                "label": "actual previous beat resets and pauses via approved authored deck"
+              },
+              {
+                "ok": true,
+                "label": "closed primary leaves stale snapshot without active presenter controls"
+              },
+              {
+                "ok": true,
+                "label": "zero page/HTTP/external errors"
+              }
+            ],
+            "errors": [],
+            "external": [],
+            "status": "PASS_SCOPED_REAL_DUAL_WINDOW"
+          }
+        },
+        "pwa-vault/report.json": {
+          "sha": "926c8d6f766b20ba62a69099e7f9845d8707d9173784938e2bddd3ca0c815ce8",
+          "n": {
+            "checks": 9,
+            "errors": 0,
+            "external": 0
+          },
+          "v": {
+            "checks": [
+              {
+                "ok": true,
+                "label": "real service worker controls route and precache",
+                "data": {
+                  "scope": "http://127.0.0.1:45907/",
+                  "script": "http://127.0.0.1:45907/sw.js",
+                  "cacheKeys": [
+                    "workbox-precache-v2-http://127.0.0.1:45907/"
+                  ],
+                  "entries": 606
+                }
+              },
+              {
+                "ok": true,
+                "label": "real UI saves one IndexedDB record",
+                "data": [
+                  {
+                    "id": "user:em-induction-double-rod:1796977699167",
+                    "modelId": "em-induction-double-rod"
+                  }
+                ]
+              },
+              {
+                "ok": true,
+                "label": "offline reload still controlled"
+              },
+              {
+                "ok": true,
+                "label": "IndexedDB exact persisted record after offline reload"
+              },
+              {
+                "ok": true,
+                "label": "actual offline UI ZIP download",
+                "data": {
+                  "bytes": 6616,
+                  "sha256": "3b6ff1fc3e704acbde436c13bc869cdfb2339362ff7bdb082bdbeffa3e1a8ac3"
+                }
+              },
+              {
+                "ok": true,
+                "label": "offline lazy model switch and new real record",
+                "data": [
+                  {
+                    "id": "user:em-induction-double-rod:1796977699167",
+                    "modelId": "em-induction-double-rod"
+                  },
+                  {
+                    "id": "user:wave-vibration-coupling:1796977700931",
+                    "modelId": "wave-vibration-coupling"
+                  }
+                ]
+              },
+              {
+                "ok": true,
+                "label": "fresh context actual ZIP import restores exact user record"
+              },
+              {
+                "ok": true,
+                "label": "import persisted after fresh reload"
+              },
+              {
+                "ok": true,
+                "label": "zero page/console/external/HTTP errors"
+              }
+            ],
+            "errors": [],
+            "external": [],
+            "savedRecord": {
+              "id": "user:em-induction-double-rod:1796977699167",
+              "kind": "scene",
+              "modelId": "em-induction-double-rod",
+              "title": "电磁感应单杆与双杆切割综合模型 · 课堂快照",
+              "tags": [
+                "em-induction-double-rod",
+                "自定义场景"
+              ],
+              "updatedAt": "2026-12-11T08:28:19.167Z",
+              "source": "user",
+              "payload": {
+                "params": {
+                  "rodMode": "single",
+                  "circuitLoad": "battery",
+                  "magneticB": 1.5,
+                  "railWidth": 1,
+                  "railWidth2": 0,
+                  "inclineDeg": 0,
+                  "mass1": 4.5,
+                  "mass2": 1,
+                  "resistorR": 2,
+                  "rodResistance1": 0,
+                  "rodResistance2": 0.5,
+                  "capacitance": 0.25,
+                  "batteryEmf": 6,
+                  "externalForce": 0,
+                  "frictionMu": 0,
+                  "v1Initial": 0,
+                  "v2Initial": 0
+                },
+                "notes": "从 Ctrl+K 面板快速保存的物理实验参数"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "a01-cf3a-final-four-flagships",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745056888/artifacts/16501052251",
+      "sha256": "9400c22c329e9b6ed618ea1d7a7d1033783ecafd33ff84d53319644630b126f4",
+      "reports": {
+        "gold/result.json": {
+          "sha": "7ab802fecfd4ac6ebbad4ccccdde83b657fc508db9baac1115a70aee0e83b3be",
+          "n": {
+            "rows": 4
+          },
+          "v": {
+            "viewport": [
+              1024,
+              571
+            ],
+            "dpr": 1,
+            "formalGold": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "a01-cf3a-final-platform-pages-system",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745056888/artifacts/16500836471",
+      "sha256": "301bd52f90a7857639cd069f5bacac28c59056f31f8a33323457ce3473284a05",
+      "reports": {
+        "p03-benign-presenter-pages/report.json": {
+          "sha": "a2bed875a141ce240776dd4b1a56a92a7a8cece5f7e30668576e22bed2cb97c1",
+          "n": {
+            "checks": 8,
+            "errors": 0,
+            "external": 0
+          },
+          "v": {
+            "checks": [
+              {
+                "ok": true,
+                "label": "actual base and JS entry confirmed",
+                "data": "/PhysForge/assets/index-DS_Vwb7i.js"
+              },
+              {
+                "ok": true,
+                "label": "real isolated presenter window contains no second simulation",
+                "data": "/PhysForge/"
+              },
+              {
+                "ok": true,
+                "label": "approved actual E04 classroom notes from primary"
+              },
+              {
+                "ok": true,
+                "label": "actual playing time published by primary to second window",
+                "data": 0.25
+              },
+              {
+                "ok": true,
+                "label": "real blackout toggles on/off in primary, synchronizes disabling laser affordance"
+              },
+              {
+                "ok": true,
+                "label": "actual previous beat resets and pauses via approved authored deck"
+              },
+              {
+                "ok": true,
+                "label": "closed primary leaves stale snapshot without active presenter controls"
+              },
+              {
+                "ok": true,
+                "label": "zero page/HTTP/external errors"
+              }
+            ],
+            "errors": [],
+            "external": [],
+            "status": "PASS_SCOPED_REAL_DUAL_WINDOW"
+          }
+        },
+        "pwa-vault/report.json": {
+          "sha": "0177c671ff2f7488d44eec355e85e285d2496590950b8d49a650c2f2727407f8",
+          "n": {
+            "checks": 9,
+            "errors": 0,
+            "external": 0
+          },
+          "v": {
+            "checks": [
+              {
+                "ok": true,
+                "label": "real service worker controls route and precache",
+                "data": {
+                  "scope": "http://127.0.0.1:39103/PhysForge/",
+                  "script": "http://127.0.0.1:39103/PhysForge/sw.js",
+                  "cacheKeys": [
+                    "workbox-precache-v2-http://127.0.0.1:39103/PhysForge/"
+                  ],
+                  "entries": 606
+                }
+              },
+              {
+                "ok": true,
+                "label": "real UI saves one IndexedDB record",
+                "data": [
+                  {
+                    "id": "user:em-induction-double-rod:1796977701855",
+                    "modelId": "em-induction-double-rod"
+                  }
+                ]
+              },
+              {
+                "ok": true,
+                "label": "offline reload still controlled"
+              },
+              {
+                "ok": true,
+                "label": "IndexedDB exact persisted record after offline reload"
+              },
+              {
+                "ok": true,
+                "label": "actual offline UI ZIP download",
+                "data": {
+                  "bytes": 6617,
+                  "sha256": "c483e656b972d1824e8a5b44fdc2f954ca9fa56d468c74f0d6efb21ed14f9af3"
+                }
+              },
+              {
+                "ok": true,
+                "label": "offline lazy model switch and new real record",
+                "data": [
+                  {
+                    "id": "user:em-induction-double-rod:1796977701855",
+                    "modelId": "em-induction-double-rod"
+                  },
+                  {
+                    "id": "user:wave-vibration-coupling:1796977703664",
+                    "modelId": "wave-vibration-coupling"
+                  }
+                ]
+              },
+              {
+                "ok": true,
+                "label": "fresh context actual ZIP import restores exact user record"
+              },
+              {
+                "ok": true,
+                "label": "import persisted after fresh reload"
+              },
+              {
+                "ok": true,
+                "label": "zero page/console/external/HTTP errors"
+              }
+            ],
+            "errors": [],
+            "external": [],
+            "savedRecord": {
+              "id": "user:em-induction-double-rod:1796977701855",
+              "kind": "scene",
+              "modelId": "em-induction-double-rod",
+              "title": "电磁感应单杆与双杆切割综合模型 · 课堂快照",
+              "tags": [
+                "em-induction-double-rod",
+                "自定义场景"
+              ],
+              "updatedAt": "2026-12-11T08:28:21.855Z",
+              "source": "user",
+              "payload": {
+                "params": {
+                  "rodMode": "single",
+                  "circuitLoad": "battery",
+                  "magneticB": 1.5,
+                  "railWidth": 1,
+                  "railWidth2": 0,
+                  "inclineDeg": 0,
+                  "mass1": 4.5,
+                  "mass2": 1,
+                  "resistorR": 2,
+                  "rodResistance1": 0,
+                  "rodResistance2": 0.5,
+                  "capacitance": 0.25,
+                  "batteryEmf": 6,
+                  "externalForce": 0,
+                  "frictionMu": 0,
+                  "v1Initial": 0,
+                  "v2Initial": 0
+                },
+                "notes": "从 Ctrl+K 面板快速保存的物理实验参数"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "a01-cf3a-final-platform-root-export",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745056888/artifacts/16500567445",
+      "sha256": "02f4ed35774b96385b60ba4a2539d5e5d907e483788540cc90d2c6dd39de4605",
+      "reports": {
+        "p03-safe-export/report.json": {
+          "sha": "3a50fd11bccde2c3f9799622b589db699d9011529a85c8e84d7653044ba73a1d",
+          "n": {
+            "objects": 5,
+            "morph": 2
+          },
+          "v": {
+            "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+            "objects": [
+              {
+                "key": "strobe",
+                "name": "strobe-em-induction-double-rod-strobe.png",
+                "bytes": 131812,
+                "sha256": "54bf711e34c5cff8739bc95bbee8946c3f03a8f1eb55ce2dab0a55bee15acec9"
+              },
+              {
+                "key": "recording",
+                "name": "recording-em-induction-double-rod-recording.webm",
+                "bytes": 45749,
+                "sha256": "e86895d3b7fc69e4098bc544040072a39f1c599ea8e68a0cedf14cea914cb70c"
+              },
+              {
+                "key": "diagram",
+                "name": "diagram-em-induction-double-rod-diagram.svg",
+                "bytes": 7730,
+                "sha256": "b9015adb1392a6b699c3ff71ed732c93e6fb1b4debae983dbb15732872afb201"
+              },
+              {
+                "key": "typeset",
+                "name": "typeset-em-induction-double-rod.tex",
+                "bytes": 1888,
+                "sha256": "d1896ceefc942b9381b4c695e993cda9982303be8c076f1ae3c3ced8ea7e0144"
+              },
+              {
+                "key": "annotation",
+                "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+                "bytes": 682705,
+                "sha256": "63bdcc1a78051d87a87f96dfe7888036c797fa26c7f6272cf444998a1712d8a8"
+              }
+            ],
+            "morph": [
+              {
+                "model": "em-3d-magnetic-fields",
+                "intermediateMorph": true,
+                "flatCanvas": true,
+                "roundTrip": true,
+                "flatten": {
+                  "states": [
+                    {
+                      "progress": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 4808.4000000000015
+                    },
+                    {
+                      "progress": 0.2158120742305198,
+                      "width": 1162,
+                      "height": 898,
+                      "at": 5097.300000000003
+                    },
+                    {
+                      "progress": 0.9241481481481482,
+                      "width": 1162,
+                      "height": 898,
+                      "at": 5365.300000000003
+                    },
+                    {
+                      "progress": 1,
+                      "width": 1162,
+                      "height": 898,
+                      "at": 5562.0999999999985
+                    }
+                  ],
+                  "interior": 2,
+                  "actualFrame": {
+                    "file": "E10_3d-to-flat-first-interior.png",
+                    "bytes": 835791,
+                    "sha256": "078558f260154041366f9052b8415a749a4e65a8eccd4ad90484e1c6cd84fa18",
+                    "progress": 0.2158120742305198,
+                    "width": 1162,
+                    "height": 898
+                  }
+                },
+                "raise": {
+                  "states": [
+                    {
+                      "progress": 1,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 6452.200000000004
+                    },
+                    {
+                      "progress": 0.744255914676149,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 9615.5
+                    },
+                    {
+                      "progress": 0.04392209031585237,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 9896.200000000004
+                    },
+                    {
+                      "progress": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 10180.400000000001
+                    }
+                  ],
+                  "interior": 2,
+                  "actualFrame": {
+                    "file": "E10_flat-to-3d-first-interior.png",
+                    "bytes": 743085,
+                    "sha256": "617d5a0ee35818d2c5f0688baf3ca733c31ceaa785e9a3c20e158e659c201ce1",
+                    "progress": 0.744255914676149,
+                    "width": 1440,
+                    "height": 900
+                  }
+                }
+              },
+              {
+                "model": "em-induction-double-rod",
+                "intermediateMorph": true,
+                "flatCanvas": true,
+                "roundTrip": true,
+                "flatten": {
+                  "states": [
+                    {
+                      "progress": 0,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 4973.199999999997
+                    },
+                    {
+                      "progress": 0.0028009082880000465,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5053.5
+                    },
+                    {
+                      "progress": 0.05839337753600018,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5159.800000000003
+                    },
+                    {
+                      "progress": 0.1796621681398526,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5245.599999999991
+                    },
+                    {
+                      "progress": 0.4061701736201469,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5336.800000000003
+                    },
+                    {
+                      "progress": 0.7841879257694824,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5441.199999999997
+                    },
+                    {
+                      "progress": 0.9415110001398522,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5556.399999999994
+                    },
+                    {
+                      "progress": 0.9971864560545185,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5663.800000000003
+                    },
+                    {
+                      "progress": 1,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5768.300000000003
+                    }
+                  ],
+                  "interior": 7,
+                  "actualFrame": {
+                    "file": "E04_3d-to-flat-first-interior.png",
+                    "bytes": 168269,
+                    "sha256": "8cb0c8e186dab67fa87d543201147fcbd67530cf2e661581a1928a7f99e22cec",
+                    "progress": 0.0028009082880000465,
+                    "width": 1438,
+                    "height": 898
+                  }
+                },
+                "raise": {
+                  "states": [
+                    {
+                      "progress": 1,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 6629.699999999997
+                    },
+                    {
+                      "progress": 0.968,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 9027.5
+                    },
+                    {
+                      "progress": 0.7844162983158494,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 9163.800000000003
+                    },
+                    {
+                      "progress": 0.4065185185185185,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 9274.599999999991
+                    },
+                    {
+                      "progress": 0.14814814814814814,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 9377.399999999994
+                    },
+                    {
+                      "progress": 0.043922090315850926,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 9467.300000000003
+                    },
+                    {
+                      "progress": 0.005480386721185004,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 9551.199999999997
+                    },
+                    {
+                      "progress": 0,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 9630.699999999997
+                    }
+                  ],
+                  "interior": 6,
+                  "actualFrame": {
+                    "file": "E04_flat-to-3d-first-interior.png",
+                    "bytes": 28642,
+                    "sha256": "b7c1cd0774ff0104de5df718981d50b9bff2327c798152db65d8a5c08c025b7b",
+                    "progress": 0.968,
+                    "width": 1438,
+                    "height": 898
+                  }
+                }
+              }
+            ],
+            "directRecorderCheck": {
+              "size": 67522,
+              "mimeType": "video/webm",
+              "isEbml": true,
+              "dataEvents": 7,
+              "track": {
+                "kind": "video",
+                "readyState": "ended",
+                "muted": false,
+                "supportsRequestFrame": true
+              },
+              "canvas": {
+                "width": 1366,
+                "height": 812,
+                "pixels": 909870
+              }
+            },
+            "pngCheck": {
+              "found": true,
+              "size": 131812,
+              "signature": [
+                137,
+                80,
+                78,
+                71
+              ]
+            },
+            "webmCheck": {
+              "found": true,
+              "size": 45749,
+              "type": "video/webm",
+              "isEbml": true
+            },
+            "lifecycleAfter": [
+              {
+                "type": "pagehide",
+                "active": true,
+                "stack": "Error\n    at EventTarget.addEventListener (<anonymous>:38:107)\n    at st (http://127.0.0.1:40411/assets/percentages-BXMCSKIN-D_dBuHHq.js:8:117831)\n    at _x.addEventListeners (http://127.0.0.1:40411/assets/percentages-BXMCSKIN-D_dBuHHq.js:212:13189)\n    at _x.componentDidMount (http://127.0.0.1:40411/assets/percentages-BXMCSKIN-D_dBuHHq.js:212:10731)\n    at y1 (http://127.0.0.1:40411/assets/index-BzL3LYkn.js:49:106808)\n    at is (http://127.0.0.1:40411/assets/index-BzL3LYkn.js:49:118123)\n    at y1 (http://127.0.0.1:40411/assets/index-BzL3LYkn.js:49:106727)\n    at is (http://127.0.0.1:40411/assets/index-BzL3LYkn.js:49:118123)\n    at y1 (http://127.0.0.1:40411/assets/index-BzL3LYkn.js:49:107807)\n    at is (http://127.0.0.1:40411/assets/index-BzL3LYkn.js:49:118123)"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "a01-cf3a-final-platform-pages-vault-synthetic",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745056888/artifacts/16500218189",
+      "sha256": "46a6535f79e5e0bbbc042bd79515e402ecfc2b60148f3d4ba28224b980f6042b",
+      "reports": {
+        "byok-audit/report.json": {
+          "sha": "5e918304c5a0f3773f3827cbb59e5088adfc2b17ceee3a40306c577c5074adac",
+          "n": {
+            "checks": 4
+          },
+          "v": {
+            "checks": {
+              "deployment": "NOT_RUN",
+              "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+              "fixtureEndToEnd": "PASS",
+              "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+            },
+            "cors": []
+          }
+        },
+        "byok-audit/vault-report.json": {
+          "sha": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9",
+          "n": {
+            "checks": 4
+          },
+          "v": {
+            "result": "PASS",
+            "checks": {
+              "offlineTool": "PASS",
+              "importUnlockSwitch": "PASS",
+              "refreshAndForget": "PASS",
+              "cloudCiphertextFixture": "PASS"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "a01-cf3a-final-platform-pages-export",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745056888/artifacts/16499973546",
+      "sha256": "c7dd559923b55209b2abddbc404ead76bce828196a77d936a0f5390a7bd7464a",
+      "reports": {
+        "p03-safe-export/report.json": {
+          "sha": "cc2e694e66d48b8ccfacf5608b463eb6e71951e7ab042bad1981e948ad81af7d",
+          "n": {
+            "objects": 5,
+            "morph": 2
+          },
+          "v": {
+            "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+            "objects": [
+              {
+                "key": "strobe",
+                "name": "strobe-em-induction-double-rod-strobe.png",
+                "bytes": 131938,
+                "sha256": "da7e528ad563d45fc0d9f52c090772a3e7aee71f8c46bfacf2a72bfc1af3b94a"
+              },
+              {
+                "key": "recording",
+                "name": "recording-em-induction-double-rod-recording.webm",
+                "bytes": 38056,
+                "sha256": "a458d6cb5c7b0f84eb470dfdb529e6e85be402f09d79187a1a987729e0c35e60"
+              },
+              {
+                "key": "diagram",
+                "name": "diagram-em-induction-double-rod-diagram.svg",
+                "bytes": 7730,
+                "sha256": "b9015adb1392a6b699c3ff71ed732c93e6fb1b4debae983dbb15732872afb201"
+              },
+              {
+                "key": "typeset",
+                "name": "typeset-em-induction-double-rod.tex",
+                "bytes": 1888,
+                "sha256": "d1896ceefc942b9381b4c695e993cda9982303be8c076f1ae3c3ced8ea7e0144"
+              },
+              {
+                "key": "annotation",
+                "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+                "bytes": 682582,
+                "sha256": "bac275f4d6baf55f5ba09a9edfeb48e8b7e2a38b0b29bb4ae52864f5615a61e2"
+              }
+            ],
+            "morph": [
+              {
+                "model": "em-3d-magnetic-fields",
+                "intermediateMorph": true,
+                "flatCanvas": true,
+                "roundTrip": true,
+                "flatten": {
+                  "states": [
+                    {
+                      "progress": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 7401.500000000007
+                    },
+                    {
+                      "progress": 0.8201355855360003,
+                      "width": 1162,
+                      "height": 898,
+                      "at": 7864.799999999996
+                    },
+                    {
+                      "progress": 1,
+                      "width": 1162,
+                      "height": 898,
+                      "at": 8250.700000000004
+                    }
+                  ],
+                  "interior": 1,
+                  "actualFrame": {
+                    "file": "E10_3d-to-flat-first-interior.png",
+                    "bytes": 663281,
+                    "sha256": "90cde6002869c71aecd06eaec7d2a357113f1a1a56d1fa965c028cd2959f3c59",
+                    "progress": 0.8201355855360003,
+                    "width": 1162,
+                    "height": 898
+                  }
+                },
+                "raise": {
+                  "states": [
+                    {
+                      "progress": 1,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 9466.000000000007
+                    },
+                    {
+                      "progress": 0.6489393584640024,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 14234.599999999999
+                    },
+                    {
+                      "progress": 0.015069150464000258,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 14541.500000000007
+                    },
+                    {
+                      "progress": 0,
+                      "width": 1440,
+                      "height": 900,
+                      "at": 14845.500000000007
+                    }
+                  ],
+                  "interior": 2,
+                  "actualFrame": {
+                    "file": "E10_flat-to-3d-first-interior.png",
+                    "bytes": 778265,
+                    "sha256": "81cea44816d708d91848ba0ef9bcd8fefad9a9490975f402ac5ca6be22920ffe",
+                    "progress": 0.6489393584640024,
+                    "width": 1440,
+                    "height": 900
+                  }
+                }
+              },
+              {
+                "model": "em-induction-double-rod",
+                "intermediateMorph": true,
+                "flatCanvas": true,
+                "roundTrip": true,
+                "flatten": {
+                  "states": [
+                    {
+                      "progress": 0,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5712.900000000009
+                    },
+                    {
+                      "progress": 0.009453065472000158,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5820.100000000006
+                    },
+                    {
+                      "progress": 0.12039831738785216,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 5961.400000000009
+                    },
+                    {
+                      "progress": 0.4061701736201501,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 6080.300000000003
+                    },
+                    {
+                      "progress": 0.8201355855360003,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 6213.400000000009
+                    },
+                    {
+                      "progress": 0.9904900456201483,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 6368.200000000012
+                    },
+                    {
+                      "progress": 1,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 6509.600000000006
+                    }
+                  ],
+                  "interior": 5,
+                  "actualFrame": {
+                    "file": "E04_3d-to-flat-first-interior.png",
+                    "bytes": 167038,
+                    "sha256": "f3d91d0fd4f3da701ad4f9f4804a50e09e0457162675d05094785462accfeea8",
+                    "progress": 0.009453065472000158,
+                    "width": 1438,
+                    "height": 898
+                  }
+                },
+                "raise": {
+                  "states": [
+                    {
+                      "progress": 1,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 7024.200000000012
+                    },
+                    {
+                      "progress": 0.9241481481481482,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 10773.700000000012
+                    },
+                    {
+                      "progress": 0.5328529797119985,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 10939.800000000003
+                    },
+                    {
+                      "progress": 0.1205532037119994,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 11081
+                    },
+                    {
+                      "progress": 0.015069150464000258,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 11199.200000000012
+                    },
+                    {
+                      "progress": 0.000044957695999992,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 11308.5
+                    },
+                    {
+                      "progress": 0,
+                      "width": 1438,
+                      "height": 898,
+                      "at": 11414.100000000006
+                    }
+                  ],
+                  "interior": 5,
+                  "actualFrame": {
+                    "file": "E04_flat-to-3d-first-interior.png",
+                    "bytes": 28642,
+                    "sha256": "b7c1cd0774ff0104de5df718981d50b9bff2327c798152db65d8a5c08c025b7b",
+                    "progress": 0.9241481481481482,
+                    "width": 1438,
+                    "height": 898
+                  }
+                }
+              }
+            ],
+            "directRecorderCheck": {
+              "size": 11992,
+              "mimeType": "video/webm",
+              "isEbml": true,
+              "dataEvents": 6,
+              "track": {
+                "kind": "video",
+                "readyState": "ended",
+                "muted": false,
+                "supportsRequestFrame": true
+              },
+              "canvas": {
+                "width": 1366,
+                "height": 812,
+                "pixels": 909938
+              }
+            },
+            "pngCheck": {
+              "found": true,
+              "size": 131938,
+              "signature": [
+                137,
+                80,
+                78,
+                71
+              ]
+            },
+            "webmCheck": {
+              "found": true,
+              "size": 38056,
+              "type": "video/webm",
+              "isEbml": true
+            },
+            "lifecycleAfter": [
+              {
+                "type": "pagehide",
+                "active": true,
+                "stack": "Error\n    at EventTarget.addEventListener (<anonymous>:38:107)\n    at st (http://127.0.0.1:43295/PhysForge/assets/percentages-BXMCSKIN-BGYsdics.js:8:117831)\n    at _x.addEventListeners (http://127.0.0.1:43295/PhysForge/assets/percentages-BXMCSKIN-BGYsdics.js:212:13189)\n    at _x.componentDidMount (http://127.0.0.1:43295/PhysForge/assets/percentages-BXMCSKIN-BGYsdics.js:212:10731)\n    at y1 (http://127.0.0.1:43295/PhysForge/assets/index-DS_Vwb7i.js:49:106808)\n    at is (http://127.0.0.1:43295/PhysForge/assets/index-DS_Vwb7i.js:49:118123)\n    at y1 (http://127.0.0.1:43295/PhysForge/assets/index-DS_Vwb7i.js:49:106727)\n    at is (http://127.0.0.1:43295/PhysForge/assets/index-DS_Vwb7i.js:49:118123)\n    at y1 (http://127.0.0.1:43295/PhysForge/assets/index-DS_Vwb7i.js:49:107807)\n    at is (http://127.0.0.1:43295/PhysForge/assets/index-DS_Vwb7i.js:49:118123)"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "gold": {
+    "E04": {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-battery-drive",
+      "reference": "01_workbench_em.png",
+      "referenceSha256": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+      "drawings": [
+        {
+          "tag": "matched",
+          "file": "E04-matched.png",
+          "sha256": "31010062cf21c184c9e3a4c9c539344c5b38c17ed00385af50be74d510d7611e"
+        }
+      ],
+      "inputs": [],
+      "clock": {
+        "reference": 1.42,
+        "measured": 1.42,
+        "nativeSteps": 85,
+        "trace": [
+          0,
+          0.02,
+          0.03,
+          0.05,
+          0.07,
+          0.08,
+          0.1,
+          0.12,
+          0.13,
+          0.15,
+          0.17,
+          0.18,
+          0.2,
+          0.22,
+          0.23,
+          0.25,
+          0.27,
+          0.28,
+          0.3,
+          0.32,
+          0.33,
+          0.35,
+          0.37,
+          0.38,
+          0.4,
+          0.42,
+          0.43,
+          0.45,
+          0.47,
+          0.48,
+          0.5,
+          0.52,
+          0.53,
+          0.55,
+          0.57,
+          0.58,
+          0.6,
+          0.62,
+          0.63,
+          0.65,
+          0.67,
+          0.68,
+          0.7,
+          0.72,
+          0.73,
+          0.75,
+          0.77,
+          0.78,
+          0.8,
+          0.82,
+          0.83,
+          0.85,
+          0.87,
+          0.88,
+          0.9,
+          0.92,
+          0.93,
+          0.95,
+          0.97,
+          0.98,
+          1,
+          1.02,
+          1.03,
+          1.05,
+          1.07,
+          1.08,
+          1.1,
+          1.12,
+          1.13,
+          1.15,
+          1.17,
+          1.18,
+          1.2,
+          1.22,
+          1.23,
+          1.25,
+          1.27,
+          1.28,
+          1.3,
+          1.32,
+          1.33,
+          1.35,
+          1.37,
+          1.38,
+          1.4,
+          1.42
+        ]
+      },
+      "science": {
+        "t": 1.416666666666663,
+        "rodMode": "single",
+        "x1": 1.8947946337369452,
+        "x2": 0.3,
+        "v1": 1.1929680082324314,
+        "v2": 0,
+        "current": 2.1052739938256764,
+        "railWidth": 1,
+        "railWidth2": 0,
+        "magneticB": 1.5
+      }
+    },
+    "B3": {
+      "model": "builder-optics-ray",
+      "preset": "tir-water-air",
+      "reference": "02_optics_clean.png",
+      "referenceSha256": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+      "drawings": [
+        {
+          "tag": "matched",
+          "file": "B3-matched.png",
+          "sha256": "0020fbeebdaef3a8b9d1dbc42b58d1a4b51189ff48a13bfb1275ce075ba5eda5"
+        }
+      ],
+      "inputs": [
+        {
+          "key": "animateSweep",
+          "start": true,
+          "actual": false,
+          "why": "Reference is fixed at 35 deg with transmitted ray at t=1.42; auto sweep is a different physical state."
+        }
+      ],
+      "clock": {
+        "reference": 1.42,
+        "measured": 1.42,
+        "nativeSteps": 85,
+        "trace": [
+          0,
+          0.02,
+          0.03,
+          0.05,
+          0.07,
+          0.08,
+          0.1,
+          0.12,
+          0.13,
+          0.15,
+          0.17,
+          0.18,
+          0.2,
+          0.22,
+          0.23,
+          0.25,
+          0.27,
+          0.28,
+          0.3,
+          0.32,
+          0.33,
+          0.35,
+          0.37,
+          0.38,
+          0.4,
+          0.42,
+          0.43,
+          0.45,
+          0.47,
+          0.48,
+          0.5,
+          0.52,
+          0.53,
+          0.55,
+          0.57,
+          0.58,
+          0.6,
+          0.62,
+          0.63,
+          0.65,
+          0.67,
+          0.68,
+          0.7,
+          0.72,
+          0.73,
+          0.75,
+          0.77,
+          0.78,
+          0.8,
+          0.82,
+          0.83,
+          0.85,
+          0.87,
+          0.88,
+          0.9,
+          0.92,
+          0.93,
+          0.95,
+          0.97,
+          0.98,
+          1,
+          1.02,
+          1.03,
+          1.05,
+          1.07,
+          1.08,
+          1.1,
+          1.12,
+          1.13,
+          1.15,
+          1.17,
+          1.18,
+          1.2,
+          1.22,
+          1.23,
+          1.25,
+          1.27,
+          1.28,
+          1.3,
+          1.32,
+          1.33,
+          1.35,
+          1.37,
+          1.38,
+          1.4,
+          1.42
+        ]
+      },
+      "science": {
+        "inputDeg": 35,
+        "refractedDeg": 59.357550964153546,
+        "R": 0.086,
+        "T": 0.914,
+        "fresnelR": 0.08613799146881218,
+        "originalContradiction": "reference shaft geometry vs angle labels is a separate decision"
+      }
+    },
+    "B2": {
+      "model": "builder-circuit-mna",
+      "preset": "divider-lamp-measurement",
+      "reference": "03_circuit_mna.png",
+      "referenceSha256": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+      "drawings": [
+        {
+          "tag": "matched",
+          "file": "B2-matched.png",
+          "sha256": "9540bb042cb7ee56fe9d56810135b0e6c94233586ff47c2dfcc6631bac4bc7db"
+        }
+      ],
+      "inputs": [
+        {
+          "key": "internalR",
+          "start": 1,
+          "actual": 1.5,
+          "step": 0.1
+        },
+        {
+          "key": "sliderR",
+          "start": 10,
+          "actual": 10.5,
+          "step": 0.5
+        }
+      ],
+      "clock": {
+        "reference": 1.42,
+        "measured": 1.42,
+        "nativeSteps": 85,
+        "trace": [
+          0,
+          0.02,
+          0.03,
+          0.05,
+          0.07,
+          0.08,
+          0.1,
+          0.12,
+          0.13,
+          0.15,
+          0.17,
+          0.18,
+          0.2,
+          0.22,
+          0.23,
+          0.25,
+          0.27,
+          0.28,
+          0.3,
+          0.32,
+          0.33,
+          0.35,
+          0.37,
+          0.38,
+          0.4,
+          0.42,
+          0.43,
+          0.45,
+          0.47,
+          0.48,
+          0.5,
+          0.52,
+          0.53,
+          0.55,
+          0.57,
+          0.58,
+          0.6,
+          0.62,
+          0.63,
+          0.65,
+          0.67,
+          0.68,
+          0.7,
+          0.72,
+          0.73,
+          0.75,
+          0.77,
+          0.78,
+          0.8,
+          0.82,
+          0.83,
+          0.85,
+          0.87,
+          0.88,
+          0.9,
+          0.92,
+          0.93,
+          0.95,
+          0.97,
+          0.98,
+          1,
+          1.02,
+          1.03,
+          1.05,
+          1.07,
+          1.08,
+          1.1,
+          1.12,
+          1.13,
+          1.15,
+          1.17,
+          1.18,
+          1.2,
+          1.22,
+          1.23,
+          1.25,
+          1.27,
+          1.28,
+          1.3,
+          1.32,
+          1.33,
+          1.35,
+          1.37,
+          1.38,
+          1.4,
+          1.42
+        ]
+      },
+      "science": {}
+    },
+    "E10": {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-solenoid-3d",
+      "reference": "04_fullscreen_3d.png",
+      "referenceSha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387",
+      "drawings": [
+        {
+          "tag": "body",
+          "file": "E10-body.png",
+          "sha256": "b89fa7fb769a2005b4f7da4b469ec531d23ebc7536e69eebe9e4d0698eea0d00"
+        }
+      ],
+      "inputs": [],
+      "clock": {
+        "reference": null,
+        "nativeTime": 0,
+        "note": "Reference has no labelled physical time. Only independently matched camera/layers may be compared; no same-time science claim."
+      },
+      "science": {
+        "viewport": {
+          "width": 1024,
+          "height": 571
+        },
+        "bounds": {
+          "left": 25.928676541043103,
+          "right": 989.8617051161407,
+          "top": -93.36124085760468,
+          "bottom": 660.8148138248414,
+          "visible": true
+        },
+        "body": {
+          "left": 339.36530082189813,
+          "right": 704.8584994075942,
+          "top": 165.5804127669174,
+          "bottom": 429.7825316123047,
+          "visible": true
+        },
+        "safe": {
+          "left": 215,
+          "right": 824,
+          "top": 117.75,
+          "bottom": 477
+        },
+        "mode": "body",
+        "samples": 4915,
+        "bodySamples": 960,
+        "fitSamples": 960,
+        "overlays": [
+          {
+            "left": 836,
+            "right": 1008,
+            "top": 16,
+            "bottom": 212
+          },
+          {
+            "left": 384,
+            "right": 640,
+            "top": 497,
+            "bottom": 558
+          },
+          {
+            "left": 12,
+            "right": 820,
+            "top": 68,
+            "bottom": 117.75
+          }
+        ],
+        "overlaps": 2,
+        "fitOverlaps": 0
+      }
+    }
+  }
+}

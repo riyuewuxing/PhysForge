@@ -1,6 +1,6 @@
 {
   "schema": "physforge.a01.closure.v1",
-  "phase": "OPEN_PROJECT__17_WHOLE_PROVEN_ON_CF3A__FORMAL_SEAL_HOLD",
+  "phase": "OPEN_PROJECT__24_WHOLE_PROVEN_ON_CF3A__FORMAL_SEAL_HOLD",
   "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
   "handoff": "08be916e93c15698aed267ee03d0c4c001b419a1",
   "source": {
@@ -29,7 +29,8 @@
     "observed-native-glyph-or-export-defect": "Specific failure in real current derivatives, not an approval/runner issue; see referenced native artifact and engineering follow-up.",
     "bounded-current-evidence": "A subset of an originally waiting owner/host obligation has specific current evidence; any missing whole-key obligations remain NEEDS_WORK.",
     "all-authorized-e01-evidence": "All applicable original A–G technical gates for this exact classroom stock; scope, causal equivalence and original evidence per gate. No new admission.",
-    "all-authorized-passive-cycle-current": "Four authored static P–V thermal cycles completed applicable A–G on B442; original form and physical invalid case preserved. Independent per-key record, true native controls plus full current visual matrix and six actual teacher formats on both release hosts."
+    "all-authorized-passive-cycle-current": "Four authored static P–V thermal cycles completed applicable A–G on B442; original form and physical invalid case preserved. Independent per-key record, true native controls plus full current visual matrix and six actual teacher formats on both release hosts.",
+    "cf3a-21-reviewed-cohort": "Individually matched 21-family classroom case: actual current two-base compiled dependency footprint/named HTML, scoped direct controls, independent numerical/animation, 40 measured/qualified visual states and both roots native exports and independent media decoder; see stable-key casebook."
   },
   "isolated": {
     "id": "S03_COUNT_ONLY",
@@ -51,12 +52,12 @@
     "nonlegacyUnsignedIn256": 26,
     "originalExemptOutsideDenominator": 1,
     "rowsWithNewPairedEvidence": 225,
-    "wholeRowsVerified": 17,
-    "sourceNote": "225 historic two-host selected entry observations do not equal full acceptance. On CF3A, 40 named stock dependencies observed on both bases; 17 individually qualified on A-G.",
+    "wholeRowsVerified": 24,
+    "sourceNote": "225 two-host observations do not by themselves close stock keys. Exact whole-key denominator and unchanged 176/258 are separate; individual evidence is bound to the candidate.",
     "currentMeasuredWebEdgeKeys": 40,
-    "currentWholeRowsOpen": 208,
-    "originalOwnerWaitRowsStillNotWhole": 203,
-    "technicallyVerifiedOriginallyUnsigned": 16,
+    "currentWholeRowsOpen": 201,
+    "originalOwnerWaitRowsStillNotWhole": 196,
+    "technicallyVerifiedOriginallyUnsigned": 23,
     "newFormalApprovals": 0
   },
   "rows": [
@@ -12988,64 +12989,72 @@
         "48327112579"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "bounded-current-evidence",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
-          "hash": "abcaf1dd24475faa81a3c7f5d079a7a262fef14dda8b933a8c2569427a305bdc",
-          "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "standalone": "9d558c48a4c874190df380d8026dc42e6f65809ae2be550d250cd8e1bd1f47ef"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
-          "hash": "0786186edae68cd197f3b5e9f43c9ace40b926762903da5914dc185205116b48",
-          "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "C.independent_web_and_file": {
-          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
-          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
-          "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
-          "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
-          "scope": "Independent source-leakage MNA curve at every sampled U/I; measured E=ERv/(Rv+r), r=rRv/(Rv+r); actual canvas explicitly labels simulated fit, not measured."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "hash": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "scope": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted.",
+          "case": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4"
         },
-        "D.real_held_readings": {
-          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
-          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
-          "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
-          "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
-          "scope": "Real Play/Pause and time progressed across eight render samples; input-fixed algebraic readings stay fixed; no invented dynamics, no claim to every state."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502365557",
+          "hash": "511efbfb5779edb1dc56932f77639cf40e1801643ce3597e85e23f248d3dd452",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for algebraic precision apparatus.",
+          "case": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "rawWebM": "91535ec8d2fba712919c5de7754e02fac3ed83a8e8d7f8ecd39aba60a90f1939",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502358152"
         },
-        "F.scalar_and_selector": {
-          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
-          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963",
-          "hash": "58c7d19df4f09dc7c08a4cbe1c5ae20e46a673fb283509d67139f2a9c76483e2",
-          "reportHash": "5186ea3b1ca6f39eb5b2523cd0315f00dd2d28afd267520ce8c4bce78641cf9f",
-          "scope": "Native target-specific numeric controls and direct owner/state were verified in Web and disconnected file; compact instrument division enum for caliper. See 8/8 original rows, not substituted for direct drag."
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Circuit, load and meter/fit are separate from the owner controls; the caliper jaws, vernier and screw gauges are distinguishable. Pupil uses its native single layout in both presentation invocations. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "exp-electrical-error-lab/emf-voltmeter-across-source"
         },
-        "A.C.F.individual_html": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16431034948",
-          "hash": "3e9f40376a45cbbd3503b2b5a8f74ad164879e35d38b59b3d924b054123ad62c",
-          "scope": "Dedicated exact-key export and raw screenshot. Initial/readout/independent electrical or integer instrument oracle on Web and file; individual path p01-x02/report.json. Separate certified calibrated-touch proof required where applicable."
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "470f7097f152f67da74533e5f6f3e78954f17a2e",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748152026/artifacts/16502427473",
+          "hash": "7599cbadc55fd4d3189f2da2b6e76417c32273c867c0e327c18cfb0d485fea4e",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "Current.X02.native": {
-          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
-          "source": "d3d7fc53ba84a0740d02b1487a526f4c31d92430",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392/artifacts/16436561806",
-          "hash": "6fc69e234952d08a7fd25520862ce4509add108e1e26c7cc08703c6d06267c91",
-          "archiveHash": "100533d38b525838d697b5190baf9b0d76d8dd533649fbc4bab2baa9eadcde49",
-          "scope": "Real named stock standalone e6506bb04ec4577e5510f93387c260174e8e34bdf123d77c0181228b329f225d and stock-specific Web/file physics, eight bounded native cases across all four."
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "hash": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "scope": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "exp-electrical-error-lab/emf-voltmeter-across-source"
         }
       },
       "newFormalApproval": false,
@@ -13121,35 +13130,17 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "emf-voltmeter-across-source",
-        "disposition": "Three on-stage edit chips obscure native voltage-source symbols/value."
-      }
-    },
-    {
-      "id": "exp-electrical-error-lab/half-bias-rg-bias",
-      "model": "exp-electrical-error-lab",
-      "preset": "half-bias-rg-bias",
-      "package": "T07",
-      "owner": "P01",
-      "authorization": "MODEL_LOCAL_CLASSROOM",
-      "previousStatus": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
-      "originalFrozenVisual": "FOCUSED_LAB_BOUNDARIES_NOT_SIGNED",
-      "formalSigned": false,
-      "in220": true,
-      "evidenceRow": 124,
-      "previousRuns": [
-        "48327112579",
-        "48327112579"
-      ],
-      "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "bounded-current-evidence",
-      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close.",
-      "gateEvidence": {
+        "disposition": "Three on-stage edit chips obscure native voltage-source symbols/value.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#emf-voltmeter-across-source",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
         "A.web": {
           "product": "0899818fff8b32821c8826a2677c5094244826db",
           "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
-          "hash": "2587ab3b7618eb473cfc90390a40ca43476bf224dedee66967d5a574ddceb273",
+          "hash": "abcaf1dd24475faa81a3c7f5d079a7a262fef14dda8b933a8c2569427a305bdc",
           "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
           "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
         },
@@ -13157,7 +13148,7 @@
           "product": "0899818fff8b32821c8826a2677c5094244826db",
           "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
-          "hash": "f842f6e6d4dbfc6afbef3e54a1af8e447db4728b2803f25480f6fbdeedd91de8",
+          "hash": "0786186edae68cd197f3b5e9f43c9ace40b926762903da5914dc185205116b48",
           "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
           "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
         },
@@ -13167,7 +13158,7 @@
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
           "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
           "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
-          "scope": "Independent Rg R1/(Rg+R1) and strict low bias, observed real native readings on two hosts."
+          "scope": "Independent source-leakage MNA curve at every sampled U/I; measured E=ERv/(Rv+r), r=rRv/(Rv+r); actual canvas explicitly labels simulated fit, not measured."
         },
         "D.real_held_readings": {
           "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
@@ -13198,7 +13189,141 @@
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392/artifacts/16436561806",
           "hash": "6fc69e234952d08a7fd25520862ce4509add108e1e26c7cc08703c6d06267c91",
           "archiveHash": "100533d38b525838d697b5190baf9b0d76d8dd533649fbc4bab2baa9eadcde49",
-          "scope": "Real named stock standalone e09f0d8d8245182f34624d6ec345c4d282555c4655762a3b17a9641dceb06c42 and stock-specific Web/file physics, eight bounded native cases across all four."
+          "scope": "Real named stock standalone e6506bb04ec4577e5510f93387c260174e8e34bdf123d77c0181228b329f225d and stock-specific Web/file physics, eight bounded native cases across all four."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "exp-electrical-error-lab/emf-voltmeter-across-source",
+        "case": "emf-voltmeter-across-source",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+          "old": "9d558c48a4c874190df380d8026dc42e6f65809ae2be550d250cd8e1bd1f47ef",
+          "new": "9d558c48a4c874190df380d8026dc42e6f65809ae2be550d250cd8e1bd1f47ef",
+          "sizes": [
+            2193452,
+            2193452
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+    },
+    {
+      "id": "exp-electrical-error-lab/half-bias-rg-bias",
+      "model": "exp-electrical-error-lab",
+      "preset": "half-bias-rg-bias",
+      "package": "T07",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "previousStatus": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalFrozenVisual": "FOCUSED_LAB_BOUNDARIES_NOT_SIGNED",
+      "formalSigned": false,
+      "in220": true,
+      "evidenceRow": 124,
+      "previousRuns": [
+        "48327112579",
+        "48327112579"
+      ],
+      "directionalRun": null,
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "gateEvidence": {
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "exp-electrical-error-lab/half-bias-rg-bias",
+          "standalone": "3a59e985f84de90023baeb628845e0c1dd1be6eca45b56425490b9da0c5b51ed"
+        },
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "exp-electrical-error-lab/half-bias-rg-bias",
+          "short": 16,
+          "historicalLarge": 24
+        },
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "hash": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "scope": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted.",
+          "case": "exp-electrical-error-lab/half-bias-rg-bias",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4"
+        },
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502365557",
+          "hash": "511efbfb5779edb1dc56932f77639cf40e1801643ce3597e85e23f248d3dd452",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for algebraic precision apparatus.",
+          "case": "exp-electrical-error-lab/half-bias-rg-bias",
+          "rawWebM": "c66527d7a189af29182f37d2d070f157730f4834bd2f4322ea46d995ac0a1ce3",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502358152"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Circuit, load and meter/fit are separate from the owner controls; the caliper jaws, vernier and screw gauges are distinguishable. Pupil uses its native single layout in both presentation invocations. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "exp-electrical-error-lab/half-bias-rg-bias"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "470f7097f152f67da74533e5f6f3e78954f17a2e",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748152026/artifacts/16502427473",
+          "hash": "7599cbadc55fd4d3189f2da2b6e76417c32273c867c0e327c18cfb0d485fea4e",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "exp-electrical-error-lab/half-bias-rg-bias",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "hash": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "scope": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "exp-electrical-error-lab/half-bias-rg-bias"
         }
       },
       "newFormalApproval": false,
@@ -13270,34 +13395,13 @@
             ]
           ]
         }
-      ]
-    },
-    {
-      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
-      "model": "exp-electrical-error-lab",
-      "preset": "bulb-divider-vs-limit",
-      "package": "T07",
-      "owner": "P01",
-      "authorization": "MODEL_LOCAL_CLASSROOM",
-      "previousStatus": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
-      "originalFrozenVisual": "FOCUSED_LAB_BOUNDARIES_NOT_SIGNED",
-      "formalSigned": false,
-      "in220": true,
-      "evidenceRow": 125,
-      "previousRuns": [
-        "48327112579",
-        "48327112579"
       ],
-      "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "bounded-current-evidence",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
-      "gateEvidence": {
+      "historicalAuxiliaryEvidence": {
         "A.web": {
           "product": "0899818fff8b32821c8826a2677c5094244826db",
           "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
-          "hash": "777cf88079265ca540a3c4abb66e987dbc81fc11597cd921e081380fcfc4fcb5",
+          "hash": "2587ab3b7618eb473cfc90390a40ca43476bf224dedee66967d5a574ddceb273",
           "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
           "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
         },
@@ -13305,7 +13409,7 @@
           "product": "0899818fff8b32821c8826a2677c5094244826db",
           "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
-          "hash": "ab4aeb2b508e4b5ab7a5ea3ea51b67f74a4db972cc82be2630bf1505fb7be446",
+          "hash": "f842f6e6d4dbfc6afbef3e54a1af8e447db4728b2803f25480f6fbdeedd91de8",
           "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
           "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
         },
@@ -13315,7 +13419,7 @@
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
           "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
           "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
-          "scope": "Nonlinear bulb I=0.14 U (U+1e-6)^(-0.38), true divider/load relations; both hosts real original stock."
+          "scope": "Independent Rg R1/(Rg+R1) and strict low bias, observed real native readings on two hosts."
         },
         "D.real_held_readings": {
           "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
@@ -13346,15 +13450,141 @@
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392/artifacts/16436561806",
           "hash": "6fc69e234952d08a7fd25520862ce4509add108e1e26c7cc08703c6d06267c91",
           "archiveHash": "100533d38b525838d697b5190baf9b0d76d8dd533649fbc4bab2baa9eadcde49",
-          "scope": "Real named stock standalone 8e2a6a75c7e768be25a1fc3de08131c2e22d6cbe99d39545101000ea00ba309f and stock-specific Web/file physics, eight bounded native cases across all four."
+          "scope": "Real named stock standalone e09f0d8d8245182f34624d6ec345c4d282555c4655762a3b17a9641dceb06c42 and stock-specific Web/file physics, eight bounded native cases across all four."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "exp-electrical-error-lab/half-bias-rg-bias",
+        "case": "half-bias-rg-bias",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "exp-electrical-error-lab/half-bias-rg-bias",
+          "old": "3a59e985f84de90023baeb628845e0c1dd1be6eca45b56425490b9da0c5b51ed",
+          "new": "3a59e985f84de90023baeb628845e0c1dd1be6eca45b56425490b9da0c5b51ed",
+          "sizes": [
+            2193442,
+            2193442
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
         },
-        "Current.X02.touch": {
-          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
-          "source": "d3d7fc53ba84a0740d02b1487a526f4c31d92430",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392/artifacts/16436846955",
-          "hash": "293c3586818f50baa19f840f5a41e9d96111e90967ba3b69786b049249bd11fd",
-          "archiveHash": "6d40f58f5c87cf09d645be0d782b1f6f6ac0cc8c4c42f80b3cc1d4b73f72c149",
-          "scope": "Trusted touch edits 0.50→0.70 in both wiring modes on two hosts; hidden-target tap is ignored in each host; real offline err before interception."
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+    },
+    {
+      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "model": "exp-electrical-error-lab",
+      "preset": "bulb-divider-vs-limit",
+      "package": "T07",
+      "owner": "P01",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "previousStatus": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalFrozenVisual": "FOCUSED_LAB_BOUNDARIES_NOT_SIGNED",
+      "formalSigned": false,
+      "in220": true,
+      "evidenceRow": 125,
+      "previousRuns": [
+        "48327112579",
+        "48327112579"
+      ],
+      "directionalRun": null,
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "gateEvidence": {
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "standalone": "d11602c2e0dfa1b523250cbbffc83fc575e4ac28f9a5e497d57012ae1a90a6d5"
+        },
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "short": 16,
+          "historicalLarge": 24
+        },
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "hash": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "scope": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted.",
+          "case": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4"
+        },
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502365557",
+          "hash": "511efbfb5779edb1dc56932f77639cf40e1801643ce3597e85e23f248d3dd452",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for algebraic precision apparatus.",
+          "case": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "rawWebM": "c6f30cef10023ca91348bd8cc29c21d88d8de21e46c1a3272c1f8e39d84d5807",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502358152"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Circuit, load and meter/fit are separate from the owner controls; the caliper jaws, vernier and screw gauges are distinguishable. Pupil uses its native single layout in both presentation invocations. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "exp-electrical-error-lab/bulb-divider-vs-limit"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "470f7097f152f67da74533e5f6f3e78954f17a2e",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748152026/artifacts/16502427473",
+          "hash": "7599cbadc55fd4d3189f2da2b6e76417c32273c867c0e327c18cfb0d485fea4e",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "hash": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "scope": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "exp-electrical-error-lab/bulb-divider-vs-limit"
         }
       },
       "newFormalApproval": false,
@@ -13431,8 +13661,124 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "bulb-divider-vs-limit",
-        "disposition": "In small file circuit lower branch touches native chart heading/readout."
-      }
+        "disposition": "In small file circuit lower branch touches native chart heading/readout.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#bulb-divider-vs-limit",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
+          "hash": "777cf88079265ca540a3c4abb66e987dbc81fc11597cd921e081380fcfc4fcb5",
+          "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
+          "hash": "ab4aeb2b508e4b5ab7a5ea3ea51b67f74a4db972cc82be2630bf1505fb7be446",
+          "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "C.independent_web_and_file": {
+          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+          "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
+          "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
+          "scope": "Nonlinear bulb I=0.14 U (U+1e-6)^(-0.38), true divider/load relations; both hosts real original stock."
+        },
+        "D.real_held_readings": {
+          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+          "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
+          "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
+          "scope": "Real Play/Pause and time progressed across eight render samples; input-fixed algebraic readings stay fixed; no invented dynamics, no claim to every state."
+        },
+        "F.scalar_and_selector": {
+          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963",
+          "hash": "58c7d19df4f09dc7c08a4cbe1c5ae20e46a673fb283509d67139f2a9c76483e2",
+          "reportHash": "5186ea3b1ca6f39eb5b2523cd0315f00dd2d28afd267520ce8c4bce78641cf9f",
+          "scope": "Native target-specific numeric controls and direct owner/state were verified in Web and disconnected file; compact instrument division enum for caliper. See 8/8 original rows, not substituted for direct drag."
+        },
+        "A.C.F.individual_html": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16431034948",
+          "hash": "3e9f40376a45cbbd3503b2b5a8f74ad164879e35d38b59b3d924b054123ad62c",
+          "scope": "Dedicated exact-key export and raw screenshot. Initial/readout/independent electrical or integer instrument oracle on Web and file; individual path p01-x02/report.json. Separate certified calibrated-touch proof required where applicable."
+        },
+        "Current.X02.native": {
+          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
+          "source": "d3d7fc53ba84a0740d02b1487a526f4c31d92430",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392/artifacts/16436561806",
+          "hash": "6fc69e234952d08a7fd25520862ce4509add108e1e26c7cc08703c6d06267c91",
+          "archiveHash": "100533d38b525838d697b5190baf9b0d76d8dd533649fbc4bab2baa9eadcde49",
+          "scope": "Real named stock standalone 8e2a6a75c7e768be25a1fc3de08131c2e22d6cbe99d39545101000ea00ba309f and stock-specific Web/file physics, eight bounded native cases across all four."
+        },
+        "Current.X02.touch": {
+          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
+          "source": "d3d7fc53ba84a0740d02b1487a526f4c31d92430",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392/artifacts/16436846955",
+          "hash": "293c3586818f50baa19f840f5a41e9d96111e90967ba3b69786b049249bd11fd",
+          "archiveHash": "6d40f58f5c87cf09d645be0d782b1f6f6ac0cc8c4c42f80b3cc1d4b73f72c149",
+          "scope": "Trusted touch edits 0.50→0.70 in both wiring modes on two hosts; hidden-target tap is ignored in each host; real offline err before interception."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "exp-electrical-error-lab/bulb-divider-vs-limit",
+        "case": "bulb-divider-vs-limit",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+          "old": "d11602c2e0dfa1b523250cbbffc83fc575e4ac28f9a5e497d57012ae1a90a6d5",
+          "new": "d11602c2e0dfa1b523250cbbffc83fc575e4ac28f9a5e497d57012ae1a90a6d5",
+          "sizes": [
+            2193446,
+            2193446
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "exp-electrical-error-lab/caliper-micrometer-drill",
@@ -13451,72 +13797,72 @@
         "48327112579"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "bounded-current-evidence",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
-          "hash": "401e36a2baa28edb2795a0b84f493bc7e7ae948df780c4d93aeb07012f5de37f",
-          "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "standalone": "1da529451aed7d5d6fa75d6bfbc94e35a413cc0bf5313d91246b667723bc06a5"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
-          "hash": "bc2b2f7f5dec324a39ddea9b58d7f63b180d86e1693f5ebc29c0f2a4ba1ed24a",
-          "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "C.independent_web_and_file": {
-          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
-          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
-          "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
-          "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
-          "scope": "Integer graduation/quantization contract, actual 10/20/50-division native controls and ±half-tick samples on both hosts."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "hash": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "scope": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted.",
+          "case": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4"
         },
-        "D.real_held_readings": {
-          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
-          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
-          "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
-          "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
-          "scope": "Real Play/Pause and time progressed across eight render samples; input-fixed algebraic readings stay fixed; no invented dynamics, no claim to every state."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502365557",
+          "hash": "511efbfb5779edb1dc56932f77639cf40e1801643ce3597e85e23f248d3dd452",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for algebraic precision apparatus.",
+          "case": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "rawWebM": "03e16209bb264cac6558ae4ffb178c422a64e868fa02f8f16d5c3e3e7548e480",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502358152"
         },
-        "F.scalar_and_selector": {
-          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
-          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963",
-          "hash": "58c7d19df4f09dc7c08a4cbe1c5ae20e46a673fb283509d67139f2a9c76483e2",
-          "reportHash": "5186ea3b1ca6f39eb5b2523cd0315f00dd2d28afd267520ce8c4bce78641cf9f",
-          "scope": "Native target-specific numeric controls and direct owner/state were verified in Web and disconnected file; compact instrument division enum for caliper. See 8/8 original rows, not substituted for direct drag."
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Circuit, load and meter/fit are separate from the owner controls; the caliper jaws, vernier and screw gauges are distinguishable. Pupil uses its native single layout in both presentation invocations. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "exp-electrical-error-lab/caliper-micrometer-drill"
         },
-        "F.precision_native_touch": {
-          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
-          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430726496",
-          "hash": "61f6a12780d12f64884ae2776691da48c240ec8b01143cc5a26e2a3b53a058d5",
-          "reportHash": "71581ee02ddc6fa086a9a41ef6c585b1f79233c9c6b3e5fdf2e225c6b7b07337",
-          "scope": "6 actual direct precision-touch role rows across both hosts; byte-bound dedicated export. Browser touch is not physical iPad proof."
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "470f7097f152f67da74533e5f6f3e78954f17a2e",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748152026/artifacts/16502427473",
+          "hash": "7599cbadc55fd4d3189f2da2b6e76417c32273c867c0e327c18cfb0d485fea4e",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "A.C.F.individual_html": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16431034948",
-          "hash": "3e9f40376a45cbbd3503b2b5a8f74ad164879e35d38b59b3d924b054123ad62c",
-          "scope": "Dedicated exact-key export and raw screenshot. Initial/readout/independent electrical or integer instrument oracle on Web and file; individual path p01-x02/report.json. Separate certified calibrated-touch proof required where applicable."
-        },
-        "Current.X02.native": {
-          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
-          "source": "d3d7fc53ba84a0740d02b1487a526f4c31d92430",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392/artifacts/16436561806",
-          "hash": "6fc69e234952d08a7fd25520862ce4509add108e1e26c7cc08703c6d06267c91",
-          "archiveHash": "100533d38b525838d697b5190baf9b0d76d8dd533649fbc4bab2baa9eadcde49",
-          "scope": "Real named stock standalone b07f918c75e591d6e57ffb37199619586b687c95982eebe1166a7bdb75e848a1 and stock-specific Web/file physics, eight bounded native cases across all four."
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "hash": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "scope": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "exp-electrical-error-lab/caliper-micrometer-drill"
         }
       },
       "newFormalApproval": false,
@@ -13592,8 +13938,124 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "caliper-micrometer-drill",
-        "disposition": "Quantitative ruler digits collide with target and micro scale row; formal reading not acceptable despite actual scalar correctness."
-      }
+        "disposition": "Quantitative ruler digits collide with target and micro scale row; formal reading not acceptable despite actual scalar correctness.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#caliper-micrometer-drill",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
+          "hash": "401e36a2baa28edb2795a0b84f493bc7e7ae948df780c4d93aeb07012f5de37f",
+          "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427990600",
+          "hash": "bc2b2f7f5dec324a39ddea9b58d7f63b180d86e1693f5ebc29c0f2a4ba1ed24a",
+          "reportHash": "24c382bfbc6899028e4318c966223d4a8c994f6e0f5527fc21f7de3808e2ff71",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "C.independent_web_and_file": {
+          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+          "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
+          "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
+          "scope": "Integer graduation/quantization contract, actual 10/20/50-division native controls and ±half-tick samples on both hosts."
+        },
+        "D.real_held_readings": {
+          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425",
+          "hash": "8e760018a3b254d37b9041a952a5f1bcb03722a3c23513adf3952c8b02f91364",
+          "reportHash": "d37d56b8f622a86f1aadfc9115d4b02d57f5a007e9f60fe4f8b2d088883deb53",
+          "scope": "Real Play/Pause and time progressed across eight render samples; input-fixed algebraic readings stay fixed; no invented dynamics, no claim to every state."
+        },
+        "F.scalar_and_selector": {
+          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963",
+          "hash": "58c7d19df4f09dc7c08a4cbe1c5ae20e46a673fb283509d67139f2a9c76483e2",
+          "reportHash": "5186ea3b1ca6f39eb5b2523cd0315f00dd2d28afd267520ce8c4bce78641cf9f",
+          "scope": "Native target-specific numeric controls and direct owner/state were verified in Web and disconnected file; compact instrument division enum for caliper. See 8/8 original rows, not substituted for direct drag."
+        },
+        "F.precision_native_touch": {
+          "product": "5da12eb555eb571ad2d04d8bca91ef55434cccf9",
+          "source": "0a92b6250dd3f9805f8f0c89220cfe71446d5955",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430726496",
+          "hash": "61f6a12780d12f64884ae2776691da48c240ec8b01143cc5a26e2a3b53a058d5",
+          "reportHash": "71581ee02ddc6fa086a9a41ef6c585b1f79233c9c6b3e5fdf2e225c6b7b07337",
+          "scope": "6 actual direct precision-touch role rows across both hosts; byte-bound dedicated export. Browser touch is not physical iPad proof."
+        },
+        "A.C.F.individual_html": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "7b2e142e949963ab958f5a4f34778846ef58b807",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48605122010/artifacts/16431034948",
+          "hash": "3e9f40376a45cbbd3503b2b5a8f74ad164879e35d38b59b3d924b054123ad62c",
+          "scope": "Dedicated exact-key export and raw screenshot. Initial/readout/independent electrical or integer instrument oracle on Web and file; individual path p01-x02/report.json. Separate certified calibrated-touch proof required where applicable."
+        },
+        "Current.X02.native": {
+          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
+          "source": "d3d7fc53ba84a0740d02b1487a526f4c31d92430",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48611678392/artifacts/16436561806",
+          "hash": "6fc69e234952d08a7fd25520862ce4509add108e1e26c7cc08703c6d06267c91",
+          "archiveHash": "100533d38b525838d697b5190baf9b0d76d8dd533649fbc4bab2baa9eadcde49",
+          "scope": "Real named stock standalone b07f918c75e591d6e57ffb37199619586b687c95982eebe1166a7bdb75e848a1 and stock-specific Web/file physics, eight bounded native cases across all four."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "exp-electrical-error-lab/caliper-micrometer-drill",
+        "case": "caliper-micrometer-drill",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+          "old": "1da529451aed7d5d6fa75d6bfbc94e35a413cc0bf5313d91246b667723bc06a5",
+          "new": "1da529451aed7d5d6fa75d6bfbc94e35a413cc0bf5313d91246b667723bc06a5",
+          "sizes": [
+            2193449,
+            2193449
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "exp-mechanics-error-lab/af-under-compensated-f-intercept",
@@ -21682,44 +22144,72 @@
         "48042204011"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "149a10d5790bc2b3a2672ee800db22594dbcee3be73a7eabad7a3b9ddad4d132",
-          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "standalone": "7bc3bfe07327614f5e261596d3f9a1a9426f0a91f63fbce269e32faf4aab3449"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "66a1bb3dbfaf33cf7caf7bb5357d89762bf583392dd88b01c5b8f321de1873a6",
-          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "C.numeric_current_equivalent": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
-          "observedProduct": "2839844348a6b5e745e83c137b0e33b10409314d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48496552201/artifacts/16376914161",
-          "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
-          "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
-          "scope": "Independent mathematics for the stated native stock observations on both historical hosts; numerical dependency closure is identical to the current candidate. See two keyed records in THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json, including per-file real PNG/HTML/frames hashes. This is a subgate, not all criteria.",
-          "dependencyClosure": "THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json#/verifiedRuntimeClosure",
-          "status": "VERIFIED_EQUIVALENT"
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "hash": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "scope": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented.",
+          "case": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "D.scoped_original": {
-          "product": "2839844348a6b5e745e83c137b0e33b10409314d",
-          "source": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48496552201/artifacts/16376914161",
-          "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
-          "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
-          "scope": "Real, separately stored time-series, changing energy/pressure observables and true paused/reset originals on two original hosts. No current-time hardware certification."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502230292",
+          "hash": "1b3e9a709831ed2c7a426b91f928258a2c902b2def1ad254add65d6457100ca3",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for moving molecular gas.",
+          "case": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "rawWebM": "faacb6891cfba78ad181b6554e4f42d13d2133c031c834a43c7d627b3b4c97a5",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502830376"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Gas boundary, Maxwell histogram, speed scale and gas-count editor remain separate. Pollen is distinguishable for the two enabled samples and absent in the fast sample. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "d82a6e2e64800209f21f326a3c0cccd2e1c6101b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741504565/artifacts/16499111536",
+          "hash": "d44f7e0d99c4c69eece92d5d06c4630e9a0cbfbdd4938c1174c60ce300388416",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "hash": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "scope": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell"
         }
       },
       "newFormalApproval": false,
@@ -21795,8 +22285,96 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "kinetic-md-300-maxwell",
-        "disposition": "Initial samples editor covers the top of particle view and header."
-      }
+        "disposition": "Initial samples editor covers the top of particle view and header.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#kinetic-md-300-maxwell",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
+          "hash": "149a10d5790bc2b3a2672ee800db22594dbcee3be73a7eabad7a3b9ddad4d132",
+          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
+          "hash": "66a1bb3dbfaf33cf7caf7bb5357d89762bf583392dd88b01c5b8f321de1873a6",
+          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "C.numeric_current_equivalent": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
+          "observedProduct": "2839844348a6b5e745e83c137b0e33b10409314d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48496552201/artifacts/16376914161",
+          "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
+          "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
+          "scope": "Independent mathematics for the stated native stock observations on both historical hosts; numerical dependency closure is identical to the current candidate. See two keyed records in THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json, including per-file real PNG/HTML/frames hashes. This is a subgate, not all criteria.",
+          "dependencyClosure": "THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json#/verifiedRuntimeClosure",
+          "status": "VERIFIED_EQUIVALENT"
+        },
+        "D.scoped_original": {
+          "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+          "source": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48496552201/artifacts/16376914161",
+          "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
+          "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
+          "scope": "Real, separately stored time-series, changing energy/pressure observables and true paused/reset originals on two original hosts. No current-time hardware certification."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+        "case": "kinetic-md-300-maxwell",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              15,
+              15
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              15,
+              15
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          "old": "7bc3bfe07327614f5e261596d3f9a1a9426f0a91f63fbce269e32faf4aab3449",
+          "new": "7bc3bfe07327614f5e261596d3f9a1a9426f0a91f63fbce269e32faf4aab3449",
+          "sizes": [
+            2184906,
+            2184906
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
@@ -22331,44 +22909,72 @@
         "48042204011"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "da0dc7877248550020f629df723c762db048af89d30be029c1a5f747612a6925",
-          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "thermo-cycles-kinetic-md/md-400-pollen",
+          "standalone": "7c6b23fff4cfad2ab3c9449fcad315de20745fca2aa9f454e362f48fe88323b5"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "8a3d869834752f31736c1b0594307e3734057e3b03c6b433dba83150e3d0884c",
-          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "thermo-cycles-kinetic-md/md-400-pollen",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "C.numeric_current_equivalent": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
-          "observedProduct": "2839844348a6b5e745e83c137b0e33b10409314d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48496552201/artifacts/16376914161",
-          "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
-          "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
-          "scope": "Independent mathematics for the stated native stock observations on both historical hosts; numerical dependency closure is identical to the current candidate. See two keyed records in THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json, including per-file real PNG/HTML/frames hashes. This is a subgate, not all criteria.",
-          "dependencyClosure": "THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json#/verifiedRuntimeClosure",
-          "status": "VERIFIED_EQUIVALENT"
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "hash": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "scope": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented.",
+          "case": "thermo-cycles-kinetic-md/md-400-pollen",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "D.scoped_original": {
-          "product": "2839844348a6b5e745e83c137b0e33b10409314d",
-          "source": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48496552201/artifacts/16376914161",
-          "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
-          "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
-          "scope": "Real, separately stored time-series, changing energy/pressure observables and true paused/reset originals on two original hosts. No current-time hardware certification."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502230292",
+          "hash": "1b3e9a709831ed2c7a426b91f928258a2c902b2def1ad254add65d6457100ca3",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for moving molecular gas.",
+          "case": "thermo-cycles-kinetic-md/md-400-pollen",
+          "rawWebM": "11fc626d16a351fb44eca92af35d58dde5ee15a31eef840558be2a4d26a71ba4",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502830376"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Gas boundary, Maxwell histogram, speed scale and gas-count editor remain separate. Pollen is distinguishable for the two enabled samples and absent in the fast sample. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "thermo-cycles-kinetic-md/md-400-pollen"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "d82a6e2e64800209f21f326a3c0cccd2e1c6101b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741504565/artifacts/16499111536",
+          "hash": "d44f7e0d99c4c69eece92d5d06c4630e9a0cbfbdd4938c1174c60ce300388416",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "thermo-cycles-kinetic-md/md-400-pollen",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "hash": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "scope": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "thermo-cycles-kinetic-md/md-400-pollen"
         }
       },
       "newFormalApproval": false,
@@ -22444,35 +23050,17 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "md-400-pollen",
-        "disposition": "Initial samples editor occludes top of 400-particle box label; retain plotting/click capability."
-      }
-    },
-    {
-      "id": "thermo-cycles-kinetic-md/md-fast-sample",
-      "model": "thermo-cycles-kinetic-md",
-      "preset": "md-fast-sample",
-      "package": "T06",
-      "owner": "P02",
-      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
-      "previousStatus": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
-      "originalFrozenVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
-      "formalSigned": false,
-      "in220": true,
-      "evidenceRow": 228,
-      "previousRuns": [
-        "48042204011",
-        "48042204011"
-      ],
-      "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
-      "gateEvidence": {
+        "disposition": "Initial samples editor occludes top of 400-particle box label; retain plotting/click capability.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#md-400-pollen",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
         "A.web": {
           "product": "0899818fff8b32821c8826a2677c5094244826db",
           "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "71d2e8e73bd107143a5b5143b9ff37ee8246e9a2c4006d796802f53b4b7bc247",
+          "hash": "da0dc7877248550020f629df723c762db048af89d30be029c1a5f747612a6925",
           "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
           "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
         },
@@ -22480,7 +23068,7 @@
           "product": "0899818fff8b32821c8826a2677c5094244826db",
           "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "52e3e03b7cccb8c91bdec6e59b7cf235ebdb13a6264bb9c0fe3c99ca2d707eb4",
+          "hash": "8a3d869834752f31736c1b0594307e3734057e3b03c6b433dba83150e3d0884c",
           "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
           "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
         },
@@ -22502,6 +23090,140 @@
           "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
           "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
           "scope": "Real, separately stored time-series, changing energy/pressure observables and true paused/reset originals on two original hosts. No current-time hardware certification."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "thermo-cycles-kinetic-md/md-400-pollen",
+        "case": "md-400-pollen",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              15,
+              15
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              15,
+              15
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "thermo-cycles-kinetic-md/md-400-pollen",
+          "old": "7c6b23fff4cfad2ab3c9449fcad315de20745fca2aa9f454e362f48fe88323b5",
+          "new": "7c6b23fff4cfad2ab3c9449fcad315de20745fca2aa9f454e362f48fe88323b5",
+          "sizes": [
+            2184897,
+            2184897
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-fast-sample",
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-fast-sample",
+      "package": "T06",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "previousStatus": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "originalFrozenVisual": "FOCUSED_CYCLE_MD_FRAMES_NOT_SIGNED",
+      "formalSigned": false,
+      "in220": true,
+      "evidenceRow": 228,
+      "previousRuns": [
+        "48042204011",
+        "48042204011"
+      ],
+      "directionalRun": null,
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "gateEvidence": {
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "thermo-cycles-kinetic-md/md-fast-sample",
+          "standalone": "4683000f16960ee57c587e61cc119d27aac7358fd8cb5a0a1ae28bdfbd23afb8"
+        },
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "thermo-cycles-kinetic-md/md-fast-sample",
+          "short": 16,
+          "historicalLarge": 24
+        },
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "hash": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "scope": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented.",
+          "case": "thermo-cycles-kinetic-md/md-fast-sample",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502230292",
+          "hash": "1b3e9a709831ed2c7a426b91f928258a2c902b2def1ad254add65d6457100ca3",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for moving molecular gas.",
+          "case": "thermo-cycles-kinetic-md/md-fast-sample",
+          "rawWebM": "d0930006ec0ae765697b7b4c6623c16514a26128f4c06168c0c909c415986131",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502830376"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Gas boundary, Maxwell histogram, speed scale and gas-count editor remain separate. Pollen is distinguishable for the two enabled samples and absent in the fast sample. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "thermo-cycles-kinetic-md/md-fast-sample"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "d82a6e2e64800209f21f326a3c0cccd2e1c6101b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741504565/artifacts/16499111536",
+          "hash": "d44f7e0d99c4c69eece92d5d06c4630e9a0cbfbdd4938c1174c60ce300388416",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "thermo-cycles-kinetic-md/md-fast-sample",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "hash": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "scope": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "thermo-cycles-kinetic-md/md-fast-sample"
         }
       },
       "newFormalApproval": false,
@@ -22577,8 +23299,96 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "md-fast-sample",
-        "disposition": "Visible 200-particle box and plot unobstructed in this particular native capture; do not infer sibling clearance."
-      }
+        "disposition": "Visible 200-particle box and plot unobstructed in this particular native capture; do not infer sibling clearance.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#md-fast-sample",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
+          "hash": "71d2e8e73bd107143a5b5143b9ff37ee8246e9a2c4006d796802f53b4b7bc247",
+          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
+          "hash": "52e3e03b7cccb8c91bdec6e59b7cf235ebdb13a6264bb9c0fe3c99ca2d707eb4",
+          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "C.numeric_current_equivalent": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
+          "observedProduct": "2839844348a6b5e745e83c137b0e33b10409314d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48496552201/artifacts/16376914161",
+          "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
+          "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
+          "scope": "Independent mathematics for the stated native stock observations on both historical hosts; numerical dependency closure is identical to the current candidate. See two keyed records in THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json, including per-file real PNG/HTML/frames hashes. This is a subgate, not all criteria.",
+          "dependencyClosure": "THERMAL_SEVEN_INDEPENDENT_ORIGINAL_AUDIT.json#/verifiedRuntimeClosure",
+          "status": "VERIFIED_EQUIVALENT"
+        },
+        "D.scoped_original": {
+          "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+          "source": "968e7aaacb2bab1a6a6da9979c0ce4b3ad1a9a01",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48496552201/artifacts/16376914161",
+          "hash": "63ba95c7e6728210f31338cec5ba34733bcc11d18e55e692b07753d1e9ce798b",
+          "reportHash": "f87b1b1cc6d018b08092807d13b0e0bf26bdfed1023b0c6ed1548c2cc5359889",
+          "scope": "Real, separately stored time-series, changing energy/pressure observables and true paused/reset originals on two original hosts. No current-time hardware certification."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "thermo-cycles-kinetic-md/md-fast-sample",
+        "case": "md-fast-sample",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              15,
+              15
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              15,
+              15
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "thermo-cycles-kinetic-md/md-fast-sample",
+          "old": "4683000f16960ee57c587e61cc119d27aac7358fd8cb5a0a1ae28bdfbd23afb8",
+          "new": "4683000f16960ee57c587e61cc119d27aac7358fd8cb5a0a1ae28bdfbd23afb8",
+          "sizes": [
+            2184898,
+            2184898
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
@@ -26043,7 +26853,7 @@
   "acceptedHistoricalBase": "8361aed95767a994fab2b07c71b775249c97bbe8",
   "proposedUiFollowUp": "3ce7ca1ca116ca8a27bacf342c58d1eb77325563",
   "auditTarget": "b4428e50e06380cc50bf3ace21e7872363949fd4",
-  "latestPlatformVerifiedOn": "fb5542558debd156d15a77881deb31f5420acde4",
+  "latestPlatformVerifiedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
   "lastInterimScope": "17 current product whole keys, including 4 new originally unsigned safe optical cases. The 208 remaining technically open items and external gates are not waived.",
   "previousLedgerBasis": "fb5542558debd156d15a77881deb31f5420acde4"
 }

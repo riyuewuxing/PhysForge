@@ -676,11 +676,14 @@
         "A.file",
         "C.independent_web_and_file",
         "D.real_held_readings",
-        "F.scalar_and_selector"
+        "F.scalar_and_selector",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close."
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "exp-electrical-error-lab/half-bias-rg-bias",
@@ -700,11 +703,14 @@
         "A.file",
         "C.independent_web_and_file",
         "D.real_held_readings",
-        "F.scalar_and_selector"
+        "F.scalar_and_selector",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close."
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
@@ -724,11 +730,14 @@
         "A.file",
         "C.independent_web_and_file",
         "D.real_held_readings",
-        "F.scalar_and_selector"
+        "F.scalar_and_selector",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close."
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "exp-electrical-error-lab/caliper-micrometer-drill",
@@ -749,11 +758,14 @@
         "C.independent_web_and_file",
         "D.real_held_readings",
         "F.scalar_and_selector",
-        "F.precision_native_touch"
+        "F.precision_native_touch",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "Review exact current dependency equivalence, manually review newly produced originals / remaining applicable viewport cases and adjudicate missing gates; do not blanket close."
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "mech-collision-recoil/oblique-equal-mass-elastic",
@@ -1116,11 +1128,14 @@
         "A.web",
         "A.file",
         "C.numeric_current_equivalent",
-        "D.scoped_original"
+        "D.scoped_original",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
@@ -1191,11 +1206,14 @@
         "A.web",
         "A.file",
         "C.numeric_current_equivalent",
-        "D.scoped_original"
+        "D.scoped_original",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "thermo-cycles-kinetic-md/md-fast-sample",
@@ -1214,11 +1232,14 @@
         "A.web",
         "A.file",
         "C.numeric_current_equivalent",
-        "D.scoped_original"
+        "D.scoped_original",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",

@@ -1,5 +1,5 @@
 {
-  "phase": "OPEN_PROJECT__17_WHOLE_PROVEN_ON_CF3A__FORMAL_SEAL_HOLD",
+  "phase": "OPEN_PROJECT__24_WHOLE_PROVEN_ON_CF3A__FORMAL_SEAL_HOLD",
   "candidate": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
   "gates": [
     {
@@ -12,8 +12,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json; https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md; https://github.com/riyuewuxing/PhysForge/actions/runs/48538994766",
         "boundary": "P01 15、P02 16 保持既有范围；预设特殊只准初态/静态的明确记录；S03 两键仅计数。"
       },
-      "a01Status": "SCOPED_17_OF_225_WHOLE_KEYS__208_OPEN__ADMISSION_UNCHANGED",
-      "applicableNewEvidence": "ledger-origins,CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+      "a01Status": "SCOPED_24_OF_225_WHOLE_KEYS__201_OPEN__ADMISSION_UNCHANGED",
+      "applicableNewEvidence": [
+        "ledger-origins,CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+        "CF3A_CLASSROOM_21_CASEBOOK.json"
+      ],
       "officialApproval": false
     },
     {
@@ -26,8 +29,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48536180464; https://github.com/riyuewuxing/PhysForge/actions/runs/48537591035; https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16402944343; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16402512696",
         "boundary": "40 个受限演示表面和 8 个 S03 尺寸格未运行；4K CSS 并非实体 GPU/显示器。"
       },
-      "a01Status": "SCOPED_17_OF_225_WHOLE_KEYS__208_OPEN__ADMISSION_UNCHANGED",
-      "applicableNewEvidence": "CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+      "a01Status": "SCOPED_24_OF_225_WHOLE_KEYS__201_OPEN__ADMISSION_UNCHANGED",
+      "applicableNewEvidence": [
+        "CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+        "CF3A_CLASSROOM_21_CASEBOOK.json"
+      ],
       "officialApproval": false
     },
     {
@@ -40,8 +46,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json; https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md; https://github.com/riyuewuxing/PhysForge/actions/runs/48536819305; https://github.com/riyuewuxing/PhysForge/actions/runs/48534898408; https://github.com/riyuewuxing/PhysForge/actions/runs/48537654289",
         "boundary": "每项仅对应实际验收场景；不开放限制状态、不用时间推测全部物理。"
       },
-      "a01Status": "SCOPED_17_OF_225_WHOLE_KEYS__208_OPEN__ADMISSION_UNCHANGED",
-      "applicableNewEvidence": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+      "a01Status": "SCOPED_24_OF_225_WHOLE_KEYS__201_OPEN__ADMISSION_UNCHANGED",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+        "CF3A_CLASSROOM_21_CASEBOOK.json"
+      ],
       "officialApproval": false
     },
     {
@@ -54,8 +63,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48537654289/artifacts/16403210800; https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16403268315; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16402282845",
         "boundary": "非 60 Hz 结论，受限运动没有覆盖。"
       },
-      "a01Status": "SCOPED_17_OF_225_WHOLE_KEYS__208_OPEN__ADMISSION_UNCHANGED",
-      "applicableNewEvidence": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425,https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+      "a01Status": "SCOPED_24_OF_225_WHOLE_KEYS__201_OPEN__ADMISSION_UNCHANGED",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16431205425,https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+        "CF3A_CLASSROOM_21_CASEBOOK.json"
+      ],
       "officialApproval": false
     },
     {
@@ -68,8 +80,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48538736087/artifacts/16403247184; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401802985; https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16402944343",
         "boundary": "非 1224 全部人眼严格签字；每格机器校验与原图可审计，像素取舍留有权限者确认。"
       },
-      "a01Status": "SCOPED_17_OF_225_WHOLE_KEYS__208_OPEN__ADMISSION_UNCHANGED",
-      "applicableNewEvidence": "gold-native,B3-fixed35,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+      "a01Status": "SCOPED_24_OF_225_WHOLE_KEYS__201_OPEN__ADMISSION_UNCHANGED",
+      "applicableNewEvidence": [
+        "gold-native,B3-fixed35,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+        "CF3A_CLASSROOM_21_CASEBOOK.json"
+      ],
       "officialApproval": false
     },
     {
@@ -82,8 +97,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48536819305/artifacts/16401975612; https://github.com/riyuewuxing/PhysForge/actions/runs/48534102029/artifacts/16401165497; https://github.com/riyuewuxing/PhysForge/actions/runs/48536830550/artifacts/16401204342; https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16403174044; https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16401244878; https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457",
         "boundary": "触控为可信 Chrome 仿真，不签实物；浏览器核心用实际源码而非模拟组件。"
       },
-      "a01Status": "SCOPED_17_OF_225_WHOLE_KEYS__208_OPEN__ADMISSION_UNCHANGED",
-      "applicableNewEvidence": "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963,https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430726496,https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16429972711,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+      "a01Status": "SCOPED_24_OF_225_WHOLE_KEYS__201_OPEN__ADMISSION_UNCHANGED",
+      "applicableNewEvidence": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430971963,https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16430726496,https://github.com/riyuewuxing/PhysForge/actions/runs/48599464386/artifacts/16429972711,CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+        "CF3A_CLASSROOM_21_CASEBOOK.json"
+      ],
       "officialApproval": false
     },
     {
@@ -96,8 +114,11 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119545/artifacts/16403257740; https://github.com/riyuewuxing/PhysForge/blob/921fd748be89cbba5504591ffccaf45725553668/docs/final-parallel/sol-closure-20261210/p01/FINAL_OWNER_HANDOFF.json; https://github.com/riyuewuxing/PhysForge/blob/8b785696a151ca389d0e9418fe873c558253d830/docs/final-parallel/sol-closure-20261210/p02/DELIVERY.md",
         "boundary": "独立运行与正式批准分开，不扩大任何范围。"
       },
-      "a01Status": "SCOPED_17_OF_225_WHOLE_KEYS__208_OPEN__ADMISSION_UNCHANGED",
-      "applicableNewEvidence": "CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+      "a01Status": "SCOPED_24_OF_225_WHOLE_KEYS__201_OPEN__ADMISSION_UNCHANGED",
+      "applicableNewEvidence": [
+        "CURRENT475_VERIFIED_RECEIPTS.json,CURRENT_F244_RECEIPTS.json,CURRENT_B442_RECEIPTS.json,E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json,P03_FROZEN_TO_B442_NATIVE_EDGES.json,FOUR_STATIC_CYCLES_CURRENT.json,CURRENT_B442_TWENTYONE_RECEIPTS.json,PUPIL_NATIVE_COMPACT_DEFECTS.json; CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json (current product)",
+        "CF3A_CLASSROOM_21_CASEBOOK.json"
+      ],
       "officialApproval": false
     },
     {
@@ -236,7 +257,7 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16401244878; https://github.com/riyuewuxing/PhysForge/actions/runs/48539919753/artifacts/16403174044; https://github.com/riyuewuxing/PhysForge/actions/runs/48530655739; https://github.com/riyuewuxing/PhysForge/actions/runs/48536180464/artifacts/16400799444",
         "boundary": "真实在线 BYOK/CORS、凭证未授权且未测，不请在消息发送密钥。"
       },
-      "a01Status": "FB55_VERIFIED__CF3A_NEW_SHARED_RUN_PENDING__NO_FORMAL_OR_PHYSICAL_SIGNOFF",
+      "a01Status": "CF3A_CURRENT_BOTH_DEPLOY_ROOTS_PWA_9_AND_PRESENTER_8_EACH__SYNTHETIC_VAULT_AND_BYOK_ONLY",
       "applicableNewEvidence": [
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16431470668",
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48599174282/artifacts/16430990323",
@@ -247,7 +268,9 @@
         "CURRENT_F244_RECEIPTS.json",
         "CURRENT_B442_RECEIPTS.json",
         "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json",
-        "P03_FROZEN_TO_B442_NATIVE_EDGES.json"
+        "P03_FROZEN_TO_B442_NATIVE_EDGES.json",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48745056888",
+        "CF3A_PLATFORM_AND_GOLD.json"
       ],
       "officialApproval": false
     },
@@ -261,7 +284,7 @@
         "priorRefs": "https://github.com/riyuewuxing/PhysForge/actions/runs/48539119457/artifacts/16401802985",
         "boundary": "需要具备权限者确认可接受几何与场景差别。"
       },
-      "a01Status": "FB55_VERIFIED__CF3A_NEW_SHARED_RUN_PENDING__NO_FORMAL_OR_PHYSICAL_SIGNOFF",
+      "a01Status": "CF3A_FOUR_REPEATED_PIXEL_EXACT_TO_FB55__KNOWN_SCIENTIFIC_AND_OTHER_VISUAL_GAPS__NO_0_TO_4_APPROVAL",
       "applicableNewEvidence": [
         "gold-native",
         "B3-fixed35",
@@ -269,7 +292,9 @@
         "https://github.com/riyuewuxing/PhysForge/actions/runs/48600018928/artifacts/16429149834",
         "CURRENT475_VERIFIED_RECEIPTS.json",
         "E10_POSE_EXPERIMENT.json",
-        "CURRENT_F244_RECEIPTS.json"
+        "CURRENT_F244_RECEIPTS.json",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/48745056888",
+        "CF3A_PLATFORM_AND_GOLD.json"
       ],
       "officialApproval": false
     },

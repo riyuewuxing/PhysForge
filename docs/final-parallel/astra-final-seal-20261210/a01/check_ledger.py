@@ -38,6 +38,7 @@ need(len([r for r in rows if r['in220'] or not r['formalSigned']])+2==248, 'lega
 cycles = json.loads((here/'FOUR_STATIC_CYCLES_CURRENT.json').read_text(encoding='utf-8'))
 fb55 = json.loads((here/'FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json').read_text())
 cf3a = json.loads((here/'CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json').read_text())
+casebook = json.loads((here/'CF3A_CLASSROOM_21_CASEBOOK.json').read_text())
 for r in rows:
     id = r['id']; o = orig.get(id,{}); t = ts.get(id,{})
     need(key(r)==id and r['authorization']==o.get('executionBoundary') and r['previousStatus']==o.get('ownerCurrentStatus'), id+': scope or identity changed')
@@ -81,6 +82,26 @@ for r in rows:
         need(len(ph.get('traces',[]))==2 and {v['host'] for v in ph['traces']}=={'web','file'} and all(v['status']=='PASS_SCOPED' and v['beforeOracle'] and v['afterOracle'] and v['events'] for v in ph['traces']),id+': no real scientific edit/threshold')
         need(len(f.get('teacher',[]))==2 and all(len(x['objects'])==6 and x['held'] and x['decodedNativeFrames']>1 for x in f['teacher']),id+': missing original six-format export/decode')
         need(len(f.get('ink',[]))==4 and all(len(x['rows'])==2 and all(z[2]==z[3]==0 for z in x['rows']) for x in f['ink']),id+': actual corrected visible touch owner obscures chart')
+    if r.get('statusBasis')=='cf3a-21-reviewed-cohort':
+        z=casebook['rows'].get(r['preset'],{}); group=z.get('kind','')
+        need(z.get('product')==ledger['product'] and z.get('id')==id and group in {'t02','x02','b5','c01','c02'} and status=='VERIFIED_EQUIVALENT',id+': unknown/incomplete current casebook')
+        sf=z.get('singleFile',{}); ed=z.get('hosts',[]); vs=z.get('small',[]); vl=z.get('large',[])
+        need(len(sf.get('new',''))==64 and len(ed)==2 and {h['base'] for h in ed}=={'root','/PhysForge/'} and all(h['a']>0 and h['b']>0 and h['entry'] and h['actual'] and len(h['report'])==64 for h in ed),id+': missing named Web/file closure')
+        if group!='c01': need(sf.get('wholeExact') and sf.get('old')==sf.get('new') and all(not h['dif'] for h in ed),id+': historical functional evidence wrongly called equivalent')
+        need(len(vs)==16 and len(vl)==24 and all(d.get('changedShortRule') is False for d in vl) and len({(q['host'],q['theme'],q.get('w',q.get('W')),q['role']) for q in vs+vl})==40 and all(len(q.get('sha256',q.get('sha','')))==64 for q in vs+vl),id+': unproved visual scope')
+        if group in {'t02','x02'}: need(len(z['glyphs'])==4 and all(len(v['rows'])==2 and all(h[2]==h[3]==0 for h in v['rows']) for v in z['glyphs']),id+': frozen compact defect survived')
+        movies=z.get('teacher',[]);need(len(movies)==2 and {m['base'] for m in movies}=={'root','pages'},id+': missing teacher root')
+        for m in movies:
+            e=m['case']; f=m['secondDecoder']['case']; o=e.get('objects',[]); webm=next((x for x in o if x.get('format')=='webm'),{})
+            need(len(o)==6 and len({x['format'] for x in o})==6 and all(x.get('bytes',0)>64 and len(x.get('sha256',''))==64 for x in o) and e['decoded']>=2 and f['ffmpegFrames']>=2 and e['held']==f['held']==(group=='x02') and webm.get('sha256')==f['object']['sha256'],id+': unverified generated object or two-decoder result')
+            need((e['clock'][1]==e['clock'][0] and e['frames'][0]['sha256']==e['frames'][-1]['sha256']) if group=='x02' else (e['clock'][1]>e['clock'][0] and f['distinctDecoded']>1 and e['frames'][0]['sha256']!=e['frames'][-1]['sha256']),id+': physical clock/visible-frame contract')
+        s=z.get('science',[]);d=z.get('direct',{});need(len(s)>=1 and d.get('report') and all(len(h['report'])==64 for h in s),id+': no authentic physical or direct witness')
+        if group=='t02':
+            need({v['host'] for v in s}=={'web','file'} and all(v['case']['status']=='PASS' and v['case']['kind']=='md' and v['case']['frameCount']>=16 and v['case']['analytic']['maxRelE']<1e-9 and v['case']['analytic']['maxPressureError']<1e-8 and len(v['case']['raw']['sha256'])==64 for v in s),id+': missing real gas physics')
+            need(len(d.get('hosts',[]))==2 and all(v['case']['status']=='SCOPED_PASS' and v['case']['nativeSpeedDrag'] and v['case']['actualPresetReset'] for v in d['hosts']) and d.get('calibration',{}).get('reason')=='net::ERR_INTERNET_DISCONNECTED',id+': missing true gas owner evidence')
+        if group=='x02':
+            need({v['host'] for v in s}=={'web','file'} and all(v['case']['status']=='PASS_MODEL_LOCAL' and v['case']['observations'] and v['case']['paused'] for v in s),id+': missing true held independent apparatus readings')
+            need({v['host'] for v in d['hosts']}=={'web','offline'} and all(v['case']['status']=='PASS_SCOPED' and (v['case'].get('edits') or v['case'].get('selector')) for v in d['hosts']),id+': unexercised precision control')
 need(sum(r['technicalStatus'] in good for r in rows)==ledger['summary']['wholeRowsVerified'],'summary good keys != actual')
 need(sum(r['technicalStatus']=='NEEDS_WORK' for r in rows)==ledger['summary']['currentWholeRowsOpen'],'summary open keys != actual')
 
