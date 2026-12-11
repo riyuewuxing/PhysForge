@@ -1,0 +1,155 @@
+{
+  "status": "PREPROMOTION_ACTUAL_NATIVE_BENIGN_CLASSROOM",
+  "parentProduct": "0839bd4dad8f81c87f80f1b4cb5bbb381e12b718",
+  "runner": "36e116a4060d251b404664b477b34b8435c7be99",
+  "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48760056894",
+  "earlierRejectedSetup": [
+    {
+      "run": 48757373915,
+      "reason": "Tried to observe an initially deliberately hidden sample graph, before the first two physical samples. Test setup rejected and retained."
+    },
+    {
+      "run": 48758599083,
+      "reason": "Native panel-close + CSS prototype confirmed the defect; at 1729px the second selector could overflow. This is not the actual delivered implementation."
+    }
+  ],
+  "contract": "Two explicit classroom wave plugins only. Product builder composes native React state and uPlot options at compile time. Every expected adapter extension point is checked exactly once and a refactor fails loud. Original adapter and all B4 parameter, interaction and physics modes are unmodified. No synthetic click handler or CSS injection into delivered HTML.",
+  "sourceBlobs": {
+    "apps/singlefile-exporter/export.mjs": "59420cf3679a80f45b795fa1c4e65433c43fc6a4",
+    "apps/singlefile-exporter/wave-pupil-projection.mjs": "8087f5f2d9d5d30b8617bd7641031961d27c4ac8",
+    "apps/singlefile-exporter/src/wavePupilProjection.ts": "d14ecb182dd39c8539934c4e5f80e25000b633b1",
+    "apps/singlefile-exporter/src/wavePupilProjection.css": "38c345820616f6e20dec3481caeaaa1715cd5e88"
+  },
+  "sourceHashes": {
+    "exporter": "9368356be676b6b43458a537b26f8a74cc42ba828e3448ce5bc90b6014bcb7b2",
+    "compilerExtension": "46209446f7a043d0b3098f67177a70b3aa40330f354ad8d867c9dea83ffe897a",
+    "reactAndPlot": "f350835e74ccca5fd87b818c6338d002cdbac5b0f48030d5fab970a31d43baf3",
+    "conditionalCSS": "a4fc2e1aa1eb17e475c4f0969b0461e68acda23f0d4717a9e8bdafa203d20e64"
+  },
+  "probe": {
+    "stocks": [
+      "transverse-slope-rule",
+      "fdtd-single-slit-diffraction"
+    ],
+    "realPhysicalTime": 0.5,
+    "realNativeSteps": 30,
+    "observedSamples": 31,
+    "afterRestoringOneStep": 0.5166666666666667,
+    "closedInspectorRestores": true,
+    "initiallyOpenInspectorRestores": true,
+    "manuallyReopenInPresentation": true,
+    "zeroNetwork": true,
+    "scopeBothControlsAndChartInsideViewport": true,
+    "visualCheck": "Native 1729 W01 and 1024 W02 originals inspected. Distinct channel dropdowns fully within the chart; physical diagram, time and both traces remain. Other captured cells are measured geometry, not a manual fine-text signoff."
+  },
+  "samples": [
+    [
+      390,
+      640,
+      370,
+      220,
+      370,
+      220,
+      16,
+      12
+    ],
+    [
+      1024,
+      571,
+      684,
+      220,
+      730,
+      426,
+      19,
+      14.25
+    ],
+    [
+      1729,
+      863,
+      1389,
+      546,
+      1238,
+      653,
+      28.5285,
+      21.3964
+    ],
+    [
+      3840,
+      2160,
+      3500,
+      1843,
+      3064,
+      2007,
+      32,
+      24
+    ]
+  ],
+  "sampleColumns": [
+    "width",
+    "height",
+    "normalStageWidth",
+    "normalStageHeight",
+    "projectionStageWidth",
+    "projectionStageHeight",
+    "projectionTitleCSSpx",
+    "projectionCommandCSSpx"
+  ],
+  "reReviewedB4SizeOnly": {
+    "previousExporter": "2dbf0a19a84c77e19d2662e74cd74eb03d4efc17",
+    "nowExporter": "59420cf3679a80f45b795fa1c4e65433c43fc6a4",
+    "unchangedAdapter": "84bea6359053ef0e4ecf8905c7230b3e5c7866ad",
+    "neverOpened": true,
+    "ceiling": 2500000,
+    "originals": [
+      {
+        "key": "elastic-equal-mass",
+        "bytes": 2499920,
+        "sha256": "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+      },
+      {
+        "key": "inelastic-collision",
+        "bytes": 2499921,
+        "sha256": "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+      }
+    ]
+  },
+  "archives": [
+    {
+      "id": 16510736132,
+      "name": "a01-wave-real-trial-4-files",
+      "sha256": "6d1ffe751378341b60e26da5da253f1bcea5f5c325b7d3b51798143846b9e4a5",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48760056894/artifacts/16510736132"
+    },
+    {
+      "id": 16510186355,
+      "name": "a01-pupil-actual-compiled-3840",
+      "sha256": "deb9e8b1c28e4aa3f7bfcaf27ae84393d3681e8d1f14492ff52f21729094f023",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48760056894/artifacts/16510186355"
+    },
+    {
+      "id": 16509731344,
+      "name": "a01-pupil-actual-compiled-390",
+      "sha256": "4e25964053bc9e0f198645a650fc0d232c0371f9325185ab8676b778741c3277",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48760056894/artifacts/16509731344"
+    },
+    {
+      "id": 16509646533,
+      "name": "a01-pupil-actual-compiled-1729",
+      "sha256": "c5f40ac70ab6b2cf18fe0c51ccbe557ce20387deb4cc10e0b74e05ee0ad5e1e6",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48760056894/artifacts/16509646533"
+    },
+    {
+      "id": 16509367097,
+      "name": "a01-pupil-actual-compiled-1024",
+      "sha256": "5b8d7c2bc95e0cfe4ac76eff01881fd157fd5dcc4af7f93d43f7ecd9b8e669df",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48760056894/artifacts/16509367097"
+    },
+    {
+      "id": 16509316331,
+      "name": "a01-wave-real-compile-trial",
+      "sha256": "db3dcbbb65d3d97d61466e816624d61106b212aac9ee28768bd550d691d7f7df",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48760056894/artifacts/16509316331"
+    }
+  ],
+  "newFormalApproval": false
+}

@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { build } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import { wavePupilProjectionPlugin } from './wave-pupil-projection.mjs';
 import { b4CompressionPlugin, finalizeB4Html } from './b4-compression.mjs';
 import { assertB4StandaloneHanHtmlLimit, embedB4StandaloneHan } from './b4-standalone-han.mjs';
 
@@ -144,6 +145,7 @@ async function main() {
     configFile: false,
     logLevel: 'warn',
     plugins: [
+      ...wavePupilProjectionPlugin(pluginDirName),
       ...(pluginDirName === "mech-free-sandbox" ? [b4CompressionPlugin()] : []),
       react(),
       tailwindcss(),

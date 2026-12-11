@@ -1,0 +1,14 @@
+/* Only imported by the explicit W01 / W02 pupil build, not the classroom Web shell. */
+@media (min-width: 900px) {
+  :root:has([data-testid="singlefile-shell"].big-screen-mode) { font-size:clamp(19px,1.65vw,32px); }
+  .big-screen-mode main:has(>aside[hidden])>section:has([data-testid="sf-uplot"]) {
+    display:grid; grid-template-columns:minmax(0,1fr) clamp(236px,26%,720px); grid-template-rows:minmax(0,1fr);
+  }
+  .big-screen-mode main:has(>aside[hidden])>section>div:has([data-testid="sf-uplot"]) {
+    min-width:0; align-self:center;
+  }
+  .big-screen-mode main:has(>aside[hidden]) :has(>[data-testid="sf-scope-channel-a"]) {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:.25rem;
+  }
+  .big-screen-mode [data-testid^="sf-scope-channel-"] { min-width:0; max-width:100%; width:100%; }
+}

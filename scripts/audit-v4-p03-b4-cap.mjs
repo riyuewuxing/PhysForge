@@ -16,9 +16,11 @@ const BYTE_LIMIT = 2_500_000;
 const ADAPTER_PATH = 'apps/singlefile-exporter/src/SingleFileApp.tsx';
 const EXPORTER_PATH = 'apps/singlefile-exporter/export.mjs';
 const EXPECTED_ADAPTER_BLOB = '84bea6359053ef0e4ecf8905c7230b3e5c7866ad';
-// B1AF exporter re-reviewed against both exact B442 originals on public run 48719042619.
-// Historical FC87 pin refusal and the counterexample remain in the A01 evidence.
-const EXPECTED_EXPORTER_BLOB = '2dbf0a19a84c77e19d2662e74cd74eb03d4efc17';
+// B1AF retained both immutable B442 classroom originals (public run 48719042619).
+// Wave-only compiler extension independently reproduced both originals byte-for-byte in
+// public run 48760056894; the native B4 adapter is unchanged and receives no extension.
+// Preserve exact individual digests in addition to the unchanged strict byte ceiling.
+const EXPECTED_EXPORTER_BLOB = '59420cf3679a80f45b795fa1c4e65433c43fc6a4';
 const REVIEWED_FILES = Object.freeze({"elastic-equal-mass":{"bytes":2499920,"sha256":"2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"},"inelastic-collision":{"bytes":2499921,"sha256":"64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"}});
 const EXPORTER = path.join(ROOT, EXPORTER_PATH);
 const OUTPUT_DIR = path.join(ROOT, 'artifacts', 'b4-size-fixtures-r678');
