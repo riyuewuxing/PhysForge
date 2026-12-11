@@ -872,7 +872,7 @@
     "pair": "c92dbbe3feac649b845329125555d307e17ba3ee5ce6ea38562b4f1c6bb6d933",
     "report": "e90e545eb2372fbb86e14eba63e723d5ddae06fb006105466e190fa70a559ee9"
   },
-  "latestCandidate": "fb5542558debd156d15a77881deb31f5420acde4",
+  "latestCandidate": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
   "currentProductReadiness": "PARTIAL_OR_BLOCKED. 13 whole technical rows on B442, 212 more authorised open; real compact pupil visual defects under current investigation; original formal unchanged.",
   "releaseRuntimeComparison": {
     "file": "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json",
@@ -1016,5 +1016,16 @@
     "visibleNegatives": 4,
     "rollingNegative": 1,
     "newFormal": 0
+  },
+  "cf3aWeighted": {
+    "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+    "proof": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json",
+    "formalUnsignedMaterial": 16,
+    "whole": 17,
+    "open": 208,
+    "heldOriginals": 31,
+    "isolatedCount": 2,
+    "unchangedFormalSigned": 176,
+    "unchangedGold": 0
   }
 }

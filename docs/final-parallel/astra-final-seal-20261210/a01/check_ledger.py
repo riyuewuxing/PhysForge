@@ -37,6 +37,7 @@ need(sum(r['in220'] for r in rows)==220 and sum(r['in220'] and not r['formalSign
 need(len([r for r in rows if r['in220'] or not r['formalSigned']])+2==248, 'legacy union')
 cycles = json.loads((here/'FOUR_STATIC_CYCLES_CURRENT.json').read_text(encoding='utf-8'))
 fb55 = json.loads((here/'FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json').read_text())
+cf3a = json.loads((here/'CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json').read_text())
 for r in rows:
     id = r['id']; o = orig.get(id,{}); t = ts.get(id,{})
     need(key(r)==id and r['authorization']==o.get('executionBoundary') and r['previousStatus']==o.get('ownerCurrentStatus'), id+': scope or identity changed')
@@ -60,12 +61,12 @@ for r in rows:
         need(all(x.get('row',{}).get('kind') in {'rect','carnot','invalid'} and 'disabled' in x.get('row',{}).get('transport','') for x in st.get('science',{}).values()) and set(st.get('science',{}))=={'web','file'},id+': masked static transport')
         need(len(st.get('teacher',[]))==2 and all(len(x.get('case',{}).get('objects',[]))==6 and x.get('case',{}).get('playback') is True for x in st.get('teacher',[])),id+': missing scoped actual exports')
     if r.get('statusBasis')=='fb55-b442-equivalent-passive-cycle':
-        f=fb55['rows'].get(r['preset'],{}); dep=r.get('dependencyClosure',{}); rel=dep.get('fileRelation',{}); views=dep.get('shortScreens',[])
-        need(dep.get('product')==ledger['product']==fb55['product'] and dep.get('fileRelation')==f.get('fileRelation') and rel.get('wholeOtherThanScopedStyleExact') is True and rel.get('newMinusOnlyExactRule')==rel.get('old') and len(rel.get('new',''))==64,id+': no exact single-rule file comparison')
+        f=fb55['rows'].get(r['preset'],{}); dep=f; rel=dep.get('fileRelation',{}); views=dep.get('shortScreens',[])
+        need(dep.get('product')==fb55['product'] and r.get('dependencyClosure',{}).get('reference')==fb55['product'] and dep.get('fileRelation')==f.get('fileRelation') and rel.get('wholeOtherThanScopedStyleExact') is True and rel.get('newMinusOnlyExactRule')==rel.get('old') and len(rel.get('new',''))==64,id+': no exact single-rule file comparison')
         need(len(views)==8 and len({(v['lane'],v['mode']) for v in views})==8 and all(v.get('selectorMatched') is False and v.get('ownerGlyphCuts')==0 and len(v.get('pixelSHA',''))==64 for v in views),id+': static render dependency is not demonstrated inert')
         need(dep.get('trueDirect',{}).get('calibration',{}).get('reason')=='net::ERR_INTERNET_DISCONNECTED' and all(x.get('state')=='PASS' for x in dep.get('trueDirect',{}).get('scope',{}).values()) and set(dep.get('trueDirect',{}).get('scope',{}))=={'web','offline'},id+': no true current direct receipt')
     if r.get('statusBasis') in {'fb55-b442-equivalent-passive-cycle','all-authorized-e01-evidence'}:
-        d=r['dependencyClosure'];need(fb55['rows'].get(r['preset'],{}).get('rootAndPages')==d.get('rootAndPages') and {x.get('base') for x in d.get('rootAndPages',[])}=={'root','/PhysForge/'} and all(x['actualTeacherTabsAndPresentation'] and x['nontrivialChanges']==0 and x['requests']>0 for x in d['rootAndPages']),id+': no current real teacher/host observation')
+        d=r['dependencyClosure'];need(cf3a['rows'].get(r['preset'],{}).get('rootAndPages')==d.get('rootAndPages') and d.get('product')==ledger['product'] and d.get('singleFile',{}).get('wholeExact') is True and d.get('singleFile',{}).get('old')==d.get('singleFile',{}).get('new') and {x.get('base') for x in d.get('rootAndPages',[])}=={'root','/PhysForge/'} and all(x['actualTeacherTabsAndPresentation'] and x['nontrivialChanges']==0 and x['requests']>0 for x in d['rootAndPages']),id+': no current real teacher/host observation')
     if r.get('statusBasis')=='all-authorized-e01-evidence':
         need(r['model']=='em-electrostatic-field' and status=='VERIFIED_EQUIVALENT',id+': unexpected scope')
         need(set(r['gateEvidence'])==set('ABCDEFG') and r.get('historicalAuxiliaryEvidence') is not None,id+': historical/release provenance')
@@ -73,6 +74,13 @@ for r in rows:
         need(dep.get('product')==ledger['product'] and len(dep.get('offlineExact',''))==64 and len(dep.get('rootAndPages',[]))==2,id+': no two-base+offline proof')
         for ed in dep.get('rootAndPages',[]):
             need(ed.get('requests',0)>0 and ed.get('nontrivialChanges')==0 and len(ed.get('hash',''))==64,id+': compiled layout dependency is not equivalent')
+    if r.get('statusBasis')=='cf3a-visible-current-and-measured-large':
+        f=cf3a['rows'].get(r['preset'],{});vis=f.get('visual',{});ph=f.get('phys',{});cur=vis.get('current',[]);large=vis.get('priorLarge',[])
+        need(f.get('product')==ledger['product'] and f.get('visibleOnly') and r['model']=='modern-photoelectric-compton' and status=='VERIFIED_EQUIVALENT' and not r['newFormalApproval'],id+': wrong optical scope/approval')
+        need(len(cur)==16 and len(large)==24 and all(x['rule'] is False for x in large) and all(len(x['edit'])==len(x['sha'])==64 for x in cur) and len({(v['host'],v['theme'],v['w'],v['role']) for v in cur+large})==40,id+': incomplete authenticated optical state matrix')
+        need(len(ph.get('traces',[]))==2 and {v['host'] for v in ph['traces']}=={'web','file'} and all(v['status']=='PASS_SCOPED' and v['beforeOracle'] and v['afterOracle'] and v['events'] for v in ph['traces']),id+': no real scientific edit/threshold')
+        need(len(f.get('teacher',[]))==2 and all(len(x['objects'])==6 and x['held'] and x['decodedNativeFrames']>1 for x in f['teacher']),id+': missing original six-format export/decode')
+        need(len(f.get('ink',[]))==4 and all(len(x['rows'])==2 and all(z[2]==z[3]==0 for z in x['rows']) for x in f['ink']),id+': actual corrected visible touch owner obscures chart')
 need(sum(r['technicalStatus'] in good for r in rows)==ledger['summary']['wholeRowsVerified'],'summary good keys != actual')
 need(sum(r['technicalStatus']=='NEEDS_WORK' for r in rows)==ledger['summary']['currentWholeRowsOpen'],'summary open keys != actual')
 

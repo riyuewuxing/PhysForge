@@ -67,3 +67,6 @@ Recomputed the four explicitly approved 405/650-nm classroom cases from [origina
 
 ## FB55 verified intermediate, not closure
 Current product fb5542558debd156d15a77881deb31f5420acde4: 13/225 whole keys now have current per-key compiled two-base and standalone dependency transfer; four 1024 cathode labels and one pupil current proximity failed. 212 authorized whole keys remain open. See `FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json` and current single ledger. No change to 176/258 or 0/4; no publication.
+
+## CF3A interim evidence, not a seal
+Product `cf3a613aa2cf696c00306b7315b6c5a35aca7839`; 17/225 whole keys (+4 visible-light), 208 open; 16 originally unsigned technically supported but not approved. No main/deployment/publication. `CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json` contains direct, visual, science, exported-original, native disconnection and two-base dependencies; the ledger explicitly retains historical source dates. The independent structural pass is not a release decision.

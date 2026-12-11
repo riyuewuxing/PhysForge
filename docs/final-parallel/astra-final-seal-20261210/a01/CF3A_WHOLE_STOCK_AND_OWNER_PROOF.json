@@ -1,0 +1,4147 @@
+{
+  "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+  "previousProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+  "completedCaseCount": 17,
+  "formal": {
+    "signed": 176,
+    "total": 258,
+    "flagships": 0,
+    "changed": 0
+  },
+  "rows": {
+    "dipole-opposite-charges": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/dipole-opposite-charges",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/dipole-opposite-charges",
+        "old": "73f0f635ea88eda671f9ddb4c8a1ad7810ba1105f2e2912641392cef241277f1",
+        "new": "73f0f635ea88eda671f9ddb4c8a1ad7810ba1105f2e2912641392cef241277f1",
+        "sizes": [
+          2206346,
+          2206346
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/dipole-opposite-charges"
+    },
+    "equal-same-sign-charges": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/equal-same-sign-charges",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/equal-same-sign-charges",
+        "old": "149e0ce2f1c59ca5c6d33b1e10fbc881bc5654db2dc3fa42852aa17b8f2ca616",
+        "new": "149e0ce2f1c59ca5c6d33b1e10fbc881bc5654db2dc3fa42852aa17b8f2ca616",
+        "sizes": [
+          2206346,
+          2206346
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/equal-same-sign-charges"
+    },
+    "uniform-three-point-trisection": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/uniform-three-point-trisection",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/uniform-three-point-trisection",
+        "old": "c684bf897b66be93c6a2153aff072d3f8700a4d60100921ec42eb1daa422962f",
+        "new": "c684bf897b66be93c6a2153aff072d3f8700a4d60100921ec42eb1daa422962f",
+        "sizes": [
+          2206353,
+          2206353
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/uniform-three-point-trisection"
+    },
+    "deflection-capacitor-tube": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/deflection-capacitor-tube",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/deflection-capacitor-tube",
+        "old": "4aab828ef8f52dd8bd51626aeb2f053e6347cfb9ebc5ef10b8783b402a779b04",
+        "new": "4aab828ef8f52dd8bd51626aeb2f053e6347cfb9ebc5ef10b8783b402a779b04",
+        "sizes": [
+          2206348,
+          2206348
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/deflection-capacitor-tube"
+    },
+    "uniform-reordered-potential": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/uniform-reordered-potential",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/uniform-reordered-potential",
+        "old": "8fcc997a80c33388d2b738bf73f4417dd599d7080ce6d9e4ac944e99a9875f74",
+        "new": "8fcc997a80c33388d2b738bf73f4417dd599d7080ce6d9e4ac944e99a9875f74",
+        "sizes": [
+          2206350,
+          2206350
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/uniform-reordered-potential"
+    },
+    "uniform-equal-potential": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/uniform-equal-potential",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/uniform-equal-potential",
+        "old": "20311a7ac5cf1376ede7c1c9ed4674e7dcff89a6697c9944f258fb627c4ca0f6",
+        "new": "20311a7ac5cf1376ede7c1c9ed4674e7dcff89a6697c9944f258fb627c4ca0f6",
+        "sizes": [
+          2206346,
+          2206346
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/uniform-equal-potential"
+    },
+    "deflection-plate-contact": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/deflection-plate-contact",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/deflection-plate-contact",
+        "old": "632bb86ceb90be328e32c3f22709343711f185abd907dc58219df4f07787faf8",
+        "new": "632bb86ceb90be328e32c3f22709343711f185abd907dc58219df4f07787faf8",
+        "sizes": [
+          2206347,
+          2206347
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/deflection-plate-contact"
+    },
+    "deflection-negative-charge": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/deflection-negative-charge",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/deflection-negative-charge",
+        "old": "e9eb1af8396b94aced6f2a2e25674e654cc6e19030b7195d2bc6623fce2ade38",
+        "new": "e9eb1af8396b94aced6f2a2e25674e654cc6e19030b7195d2bc6623fce2ade38",
+        "sizes": [
+          2206349,
+          2206349
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/deflection-negative-charge"
+    },
+    "deflection-neutral": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/deflection-neutral",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "em-electrostatic-field/deflection-neutral",
+        "old": "9e889d423b0ee0e03f7535abb45ed083679a1b354bc9c4bceff14cc65dbee271",
+        "new": "9e889d423b0ee0e03f7535abb45ed083679a1b354bc9c4bceff14cc65dbee271",
+        "sizes": [
+          2206341,
+          2206341
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/deflection-neutral"
+    },
+    "photoelectric-sodium-violet": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/photoelectric-sodium-violet",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500122557",
+          "archive": "865f0638aa78cfa6f296a372819a2c809e331421f5bb7d408fa93077b55a50e9",
+          "hash": "59dc3e429228bc173d79b569602df507353bd3cf3c327f4018068056945dc4e8",
+          "base": "/PhysForge/",
+          "requests": 11,
+          "oldRequests": 11,
+          "nontrivialChanges": 1,
+          "dif": [
+            [
+              "assets/plugin-CbUo8E_v.js",
+              "assets/plugin-D92IqgOW.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+          "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+          "hash": "7874dbf810923d43a361254ed8217edfece72b5f3ac42f1f46f752d05704eea1",
+          "base": "root",
+          "requests": 11,
+          "oldRequests": 11,
+          "nontrivialChanges": 1,
+          "dif": [
+            [
+              "assets/plugin-BCyoLMmw.js",
+              "assets/plugin-C7ZY7MMF.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+        "old": "0188a553748b971a2721910ecae5e744d31d532d8a4252d902ec1215e8a8c12f",
+        "new": "f8d3c35920754aa1ee5556e598170eab50f3e824cd34cabb7904fe5a87301685",
+        "sizes": [
+          2186963,
+          2187334
+        ],
+        "wholeExact": false,
+        "embeddedChanges": []
+      },
+      "kind": "MIXED_CURRENT_AND_VERIFIED_EQUIVALENT_LARGE_POSES",
+      "visibleOnly": true,
+      "phys": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16500166647",
+        "archive": "154f65db3a9b21783b5380b4878a7c17833b02050fe190e9bf64046142f6a71e",
+        "hash": "d7598c45aeaee41c2ddb600a293cb4c8dd8f94bb23ed2f8795f80200a07703d4",
+        "raw": "visible-light-physics/report.json",
+        "traces": [
+          {
+            "preset": "photoelectric-sodium-violet",
+            "host": "web",
+            "status": "PASS_SCOPED",
+            "beforeOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "afterOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "events": [
+              {
+                "type": "input",
+                "trusted": true,
+                "key": null,
+                "id": "direct-scalar-value-intensityRel"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "id": "direct-scalar-value-intensityRel"
+              }
+            ],
+            "images": [
+              {
+                "file": "photoelectric-sodium-violet-web-authored.png",
+                "bytes": 445867,
+                "sha256": "ff178d985eeecf02016b8670dab6f0337c6960070392c1ef3ecb2b8a16f7592e"
+              },
+              {
+                "file": "photoelectric-sodium-violet-web-native-source-edit.png",
+                "bytes": 447319,
+                "sha256": "cfab3abb0bc8f15c6981878a0a51f2ca03ec5e0b1e580b951dab7b5b7598a195"
+              }
+            ]
+          },
+          {
+            "preset": "photoelectric-sodium-violet",
+            "host": "file",
+            "status": "PASS_SCOPED",
+            "beforeOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "afterOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "events": [
+              {
+                "type": "input",
+                "trusted": true,
+                "key": null,
+                "id": "direct-scalar-value-intensityRel"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "id": "direct-scalar-value-intensityRel"
+              }
+            ],
+            "images": [
+              {
+                "file": "photoelectric-sodium-violet-file-authored.png",
+                "bytes": 194527,
+                "sha256": "1f2e77c386b07e865e5a2ff71be10a683b7ce3f9fdb4ae0258440ac964a7da7b"
+              },
+              {
+                "file": "photoelectric-sodium-violet-file-native-source-edit.png",
+                "bytes": 191716,
+                "sha256": "d38ee3cd486f455c6e42a003a91719a124277c5d59b4da39178c64940088a529"
+              }
+            ]
+          }
+        ]
+      },
+      "teacher": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16500940005",
+          "archive": "0c2698a74ed20e17661ba3526cbf7ad99972193a9f8e3d5be34f294728a6f308",
+          "hash": "f03b0b19003bb9704b6f49954875a3c26b4dbe73c6ae7de7c78c38b944df3c55",
+          "raw": "exports-pages-vlight/report.json",
+          "objects": [
+            {
+              "format": "svg",
+              "file": "photoelectric-sodium-violet-svg-modern-photoelectric-compton-diagram.svg",
+              "bytes": 14669,
+              "sha256": "dfdfed3c1c97ce3aca078fcec540db8d5cd38f156f2bd2e2e598697464c94cc2"
+            },
+            {
+              "format": "print6x",
+              "file": "photoelectric-sodium-violet-print6x-modern-photoelectric-compton-600dpi.png",
+              "bytes": 1566985,
+              "sha256": "d5158ce8bc61641f41e070ee78d59ff0db2aa7212520c15a56bcfff9b1fd1ce3"
+            },
+            {
+              "format": "tikz",
+              "file": "photoelectric-sodium-violet-tikz-modern-photoelectric-compton.tex",
+              "bytes": 8568,
+              "sha256": "e0369d71ac9d4c2e1cc0e3b63dcf56bfe4708b5b36ef55583245b02a13842e48"
+            },
+            {
+              "format": "scene",
+              "file": "photoelectric-sodium-violet-scene-modern-photoelectric-compton-preset.json",
+              "bytes": 513,
+              "sha256": "e74e8c24083a43570d1c510d7a962eb1ee2b78415b87c0ba3c8a3d105a2f528f"
+            },
+            {
+              "format": "strobe",
+              "file": "photoelectric-sodium-violet-strobe-modern-photoelectric-compton-strobe.png",
+              "bytes": 67116,
+              "sha256": "b2032bd5a40fb2332de549f3b153459eb9c460c5f0771f1fa922d6f91c0c3f03"
+            },
+            {
+              "format": "webm",
+              "file": "photoelectric-sodium-violet-webm-modern-photoelectric-compton-recording.webm",
+              "bytes": 368078,
+              "sha256": "114c171423123880a792eb7afbd10cbd7be739e9327231e6c06d9bec840c1698"
+            }
+          ],
+          "held": true,
+          "decodedNativeFrames": 40,
+          "dimensions": [
+            1366,
+            812
+          ],
+          "maxSourceRGB": 0.9729042658730159,
+          "maxFirstRGB": 0.9736483134920635,
+          "clock": [
+            0,
+            0
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16499433230",
+          "archive": "5833465ffb51c4fd51d8792362b8b2b0214156ffacc3cfd0fe4f603d23c0fdc6",
+          "hash": "8d11cbc4ca420a70a441849b93d7dda27c08f9dea3657d2b8b1701a80afce05f",
+          "raw": "exports-root-vlight/report.json",
+          "objects": [
+            {
+              "format": "svg",
+              "file": "photoelectric-sodium-violet-svg-modern-photoelectric-compton-diagram.svg",
+              "bytes": 14669,
+              "sha256": "dfdfed3c1c97ce3aca078fcec540db8d5cd38f156f2bd2e2e598697464c94cc2"
+            },
+            {
+              "format": "print6x",
+              "file": "photoelectric-sodium-violet-print6x-modern-photoelectric-compton-600dpi.png",
+              "bytes": 1566985,
+              "sha256": "d5158ce8bc61641f41e070ee78d59ff0db2aa7212520c15a56bcfff9b1fd1ce3"
+            },
+            {
+              "format": "tikz",
+              "file": "photoelectric-sodium-violet-tikz-modern-photoelectric-compton.tex",
+              "bytes": 8568,
+              "sha256": "e0369d71ac9d4c2e1cc0e3b63dcf56bfe4708b5b36ef55583245b02a13842e48"
+            },
+            {
+              "format": "scene",
+              "file": "photoelectric-sodium-violet-scene-modern-photoelectric-compton-preset.json",
+              "bytes": 513,
+              "sha256": "e74e8c24083a43570d1c510d7a962eb1ee2b78415b87c0ba3c8a3d105a2f528f"
+            },
+            {
+              "format": "strobe",
+              "file": "photoelectric-sodium-violet-strobe-modern-photoelectric-compton-strobe.png",
+              "bytes": 67116,
+              "sha256": "b2032bd5a40fb2332de549f3b153459eb9c460c5f0771f1fa922d6f91c0c3f03"
+            },
+            {
+              "format": "webm",
+              "file": "photoelectric-sodium-violet-webm-modern-photoelectric-compton-recording.webm",
+              "bytes": 336999,
+              "sha256": "40393fea0c8336fa1d7827c0ca9a8c6b3ce6b8550bde5c3707207cb1359185be"
+            }
+          ],
+          "held": true,
+          "decodedNativeFrames": 34,
+          "dimensions": [
+            1366,
+            812
+          ],
+          "maxSourceRGB": 0.9729042658730159,
+          "maxFirstRGB": 0.9619295634920635,
+          "clock": [
+            0,
+            0
+          ]
+        }
+      ],
+      "visual": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744401229/artifacts/16500467426",
+        "archive": "7eebc03ae089efa981841c0787381acec4b57bc4938616715aad94347f713513",
+        "hash": "de5f15f2d8377c9a7eaf79580dc88df5abda498226ce878cc9d17c2be52f1a98",
+        "current": [
+          {
+            "source": 16500895243,
+            "report": "85ce136d9d5537c291a273c3e0e912c7a711ddc2b3b7855e69c70210f99f39e7",
+            "sha": "8faf44f7f92f6416348d0aa5bc9be7def05a5b7fea48a06fcaa483e9d73fef2a",
+            "role": "studio",
+            "host": "file",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "535406d778f3740c3483411f3957e429b005107e5edfeacb772f5eb3329eabdd"
+          },
+          {
+            "source": 16500895243,
+            "report": "85ce136d9d5537c291a273c3e0e912c7a711ddc2b3b7855e69c70210f99f39e7",
+            "sha": "9693e0c978a3ec772ed80f97d9632ccb68a1213681dbc3e37376e86beba9a7da",
+            "role": "presentation",
+            "host": "file",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "2b8cff00af5ecd21037a545508cff29f09002da67bdfa852c9977dd93f12bbff"
+          },
+          {
+            "source": 16500630432,
+            "report": "ed7098931ca80371e882449d7927c4172e2d761e67f4258e573d8d4ce14a708e",
+            "sha": "be104e0f3fa93fe62231df89942702060ae2496b41f983bdf4817b5ad85cbdf6",
+            "role": "studio",
+            "host": "file",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "359baaaee3e4d10c30ca40fdcc3d95b18cf7b54ce54d3f1d059c7d6369d500e1"
+          },
+          {
+            "source": 16500630432,
+            "report": "ed7098931ca80371e882449d7927c4172e2d761e67f4258e573d8d4ce14a708e",
+            "sha": "1adc1416d2dccd7a4c10cce40a7dbbdd3a8ee3ea159e6152d8f37c85b7402fb5",
+            "role": "presentation",
+            "host": "file",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "a87fc984a258edb819c4783018ff1372feab00bbbfd8b092a7e1170e645e6b1f"
+          },
+          {
+            "source": 16500476209,
+            "report": "9a32d4656836da88c0516bac27ce08c8e980a4b389855de60d232f6a5b2a94db",
+            "sha": "663a9324e479e7500ff19471d40ebdda3f626a011d490b70889cf9bd671ebace",
+            "role": "studio",
+            "host": "web",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "782d0707704125312eaeb22bc5e83ec82e66664070eb0dd81580293d37052dd8"
+          },
+          {
+            "source": 16500476209,
+            "report": "9a32d4656836da88c0516bac27ce08c8e980a4b389855de60d232f6a5b2a94db",
+            "sha": "0d4c5885ec8dfedbb97ebd9fa153822f51bc0b196379aac73c08d9728abf1c7f",
+            "role": "presentation",
+            "host": "web",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "293ad8194315ae061bbd68c49ba535c9d048e16a69bc4f86a67233a16d8815b9"
+          },
+          {
+            "source": 16500460679,
+            "report": "83daf4aeef3ca2139de19868d8ac4f51bdff0e7084835bab15ef142dcc3dbe4b",
+            "sha": "3bfc8a1528415f0ae8b41cec9349c51336c220e496e0f335c22ca5eeda129d65",
+            "role": "studio",
+            "host": "file",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "e2ad91427bd7aca338251e757a532bd24cf39c8ffb3e55360c26d2daa1b4511f"
+          },
+          {
+            "source": 16500460679,
+            "report": "83daf4aeef3ca2139de19868d8ac4f51bdff0e7084835bab15ef142dcc3dbe4b",
+            "sha": "b58ee56458d673acadcd88ccbb3dbf5cbe4506248af7d889b199104a4e053d34",
+            "role": "presentation",
+            "host": "file",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "5d457ca1975dca4dabb0f18ed6be357e59753f0dd642d0830aaf2ddc77713220"
+          },
+          {
+            "source": 16500356041,
+            "report": "fe341175a3abdc23e0aba9eb12dafae82d4d0a0197ce0615d04766fe552fcd75",
+            "sha": "4c3578a3dbd0189ed7504120d03d4eb85b3045e63bbe69c68985962ab7e6a700",
+            "role": "studio",
+            "host": "file",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "349cec634991b01a6e0a0840130a1688652d5cd5f2ebfabac86a8402949919df"
+          },
+          {
+            "source": 16500356041,
+            "report": "fe341175a3abdc23e0aba9eb12dafae82d4d0a0197ce0615d04766fe552fcd75",
+            "sha": "0ae01b749278bb458a20a3428132af549c426cdf0bcc71994f1088190f0b049d",
+            "role": "presentation",
+            "host": "file",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "f64eac4524ddf7d1cdb36526f4d458a70bbaf052c83607d4fba2a7410381301a"
+          },
+          {
+            "source": 16500315952,
+            "report": "09a8e3af1dda540549be5660fe180eb0fa25ef15116676944963346fd53408e4",
+            "sha": "7012416ec71b7ae5fc2b7f5611af0aaed238f4c7c81a7964e561d34156cd56ce",
+            "role": "studio",
+            "host": "web",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "c337ac5e1254c25e52453e81bd761b2a899501fbfd2f4bf1a1899b4e33806293"
+          },
+          {
+            "source": 16500315952,
+            "report": "09a8e3af1dda540549be5660fe180eb0fa25ef15116676944963346fd53408e4",
+            "sha": "72d29628a7e678f7bfd53b52b429f7b37e86b45e41bd4b64ec04ec1a01c11eb8",
+            "role": "presentation",
+            "host": "web",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "3c959ea2fe724723eb8f3a237de9d7ecca37e0083add4cc125a2c8f55c059cbe"
+          },
+          {
+            "source": 16500176799,
+            "report": "17b243716f9fd57cc928fe6c163545d484e85c5a5db63f0addab45b2adfcc745",
+            "sha": "759f232815c3e564c3900625460d56da412410ce5242eee3b5cc31d2bc1c91b5",
+            "role": "studio",
+            "host": "web",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "d4e40679eac5e9f920732494475a0444ab54aeee252524935626fd37abc90a2a"
+          },
+          {
+            "source": 16500176799,
+            "report": "17b243716f9fd57cc928fe6c163545d484e85c5a5db63f0addab45b2adfcc745",
+            "sha": "9018cfcdeeb71c4ea576e75932b8823a1faf1a47dac2a391a884ca261d04688c",
+            "role": "presentation",
+            "host": "web",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "8cea065131abf3424c4ee406939dc435d37b1d7d22e9cd733e8daaa44bef3b21"
+          },
+          {
+            "source": 16498929120,
+            "report": "3c28cc9a99cff13afa91bd1fb33de93ae740e46c48136168f491dff1bcb38542",
+            "sha": "bdd0884a35d4f9190e7e9aa40a982014386936ced35825128c972faeff584048",
+            "role": "studio",
+            "host": "web",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "24bc6256b8b62f3fed0a2f4269ec8cf5ed29a6b5d9120325c322b0f535d35edb"
+          },
+          {
+            "source": 16498929120,
+            "report": "3c28cc9a99cff13afa91bd1fb33de93ae740e46c48136168f491dff1bcb38542",
+            "sha": "4e4ba740f67f93634e9f51ca904798857c47395971f273917c2183bbd2995de8",
+            "role": "presentation",
+            "host": "web",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "6b140a3cdbf43f4998274abc1d963dac4b35133613ac58503f4b9ec77f0bce1d"
+          }
+        ],
+        "priorLarge": [
+          {
+            "source": 16490365257,
+            "img": "651c3a3e1195208afda0cfb7d05441756bc3fd94bb02aa9d6667d0b9cfffff51",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16490365257,
+            "img": "082e66e62be4d5d277909b7ad9018426139c925a49fbdd80f365666cfabf80a8",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16490300503,
+            "img": "f19c97edd3ee12c0e1e3553277df3c829c4ec65c8c56e733057e0728d4650a87",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490300503,
+            "img": "370f5f117c3ebc9bd18e93476a5d85c0f7b1f90924ec60b99efe91ade4ef162d",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490240439,
+            "img": "ee354b5ffd4b44c3a1dfce0c5614179c1518053824f5c9dddffbe9f45b9498a7",
+            "rule": false,
+            "pose": [
+              2430,
+              1285
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490240439,
+            "img": "274103a1e321495ed71de2e0b2f53f779fde7f0f34ece5e5cc6ca2c865b84df5",
+            "rule": false,
+            "pose": [
+              1936,
+              1188
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490086104,
+            "img": "103d3d24c79205cc87f59cd9f1ac5bf686b137316ade32233f4a4f9b6ebe7ec9",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16490086104,
+            "img": "d87440d10ec7bf07c8d82168e77b9eac2bd6d7f9aebda6e0c6dd676207074b86",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16489881499,
+            "img": "ceda753fa41592dcd95e90d072585e417725b2e512ccb16f5ad8950537059c67",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489881499,
+            "img": "35b4a9cb611eac52b5c1df1409d39f1ead9312abfaa1c8ef72305c32612fc959",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489857580,
+            "img": "75e2d48ef75195771deeee06170e516ce1821a1d94223056aa0f8a222623675a",
+            "rule": false,
+            "pose": [
+              1822,
+              963
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489857580,
+            "img": "675b868f9a97ef44d51da2fd68bc0261b791c7487c5501d3a8d6aae5127929df",
+            "rule": false,
+            "pose": [
+              1452,
+              881
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489658447,
+            "img": "8001addfb3af0cfa2d1c5f761ed53c4f40ffaaa772d3f078cd90958f473a6a24",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489658447,
+            "img": "3fff4d1ba48c24ba38011acf8b2b3d8293f254b4549cb569afcd5f7222bb3525",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489618278,
+            "img": "59b47a5cc061d384e309a08cbf4a13543c0ce5e9e07d0e65ff5248e106f98e1b",
+            "rule": false,
+            "pose": [
+              1822,
+              963
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489618278,
+            "img": "33669e9356f3d0dd62470acd57b0a24b1b421ed6a97e8b0b75fdffd5cde2dae4",
+            "rule": false,
+            "pose": [
+              1452,
+              881
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489593362,
+            "img": "1ae7ead736a0b15b83099348ef6382f697e77b92e1ee6bbca28f2e9de3a61ac8",
+            "rule": false,
+            "pose": [
+              3645,
+              1927
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489593362,
+            "img": "8cca14dbd28906ff4429606789929ec72cd147a0309cc6f702516d827bb458f2",
+            "rule": false,
+            "pose": [
+              2905,
+              1801
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978628,
+            "img": "9e5f0c135d98aa64bb78240fd61365a7024327f0cd74b2ec598dd66286d617f7",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978628,
+            "img": "7bd9fe05baf223d86a7771af91817246d4f043cc74a772159f2e1c7f2819e53c",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978438,
+            "img": "2a9d3bb3c1b6f9d6453f96f7d32a13bd34c180e98d3103f9552fc79d25aeb2cf",
+            "rule": false,
+            "pose": [
+              3645,
+              1927
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16488978438,
+            "img": "34612c017382c09ee524169d92a8243f02ad45befcf40b461cdbce6d87446067",
+            "rule": false,
+            "pose": [
+              2905,
+              1801
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16488962284,
+            "img": "d1a502b69b7f9ad1c048f33c1eeb9bdaf4ee1b7c8d65782b1bb944d0bd17bb86",
+            "rule": false,
+            "pose": [
+              2430,
+              1285
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16488962284,
+            "img": "ad9b2903d92c8224b0a6260719bfc47afc9c37ed5dd284bf31072ce07dbc0c00",
+            "rule": false,
+            "pose": [
+              1936,
+              1188
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 2560,
+            "theme": "projector"
+          }
+        ],
+        "review": "All eight prior per-stock/host sheets, then current short sheets and eight actual original-sized before/after crops reviewed. Cold 1024 teacher and pupil both show readable wavelength/shutter and an on-screen reachable cathode button. In full-size untouched views the guarded position branch is false for each measured camera; only the four legitimate visible light lessons at 405/650 nm are credited.",
+        "files": [
+          "photoelectric-sodium-violet--web--native-pair.jpg",
+          "photoelectric-sodium-violet--file--native-pair.jpg"
+        ]
+      },
+      "ink": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500635116",
+          "archive": "5b8e9d07dc0a72615e21c9d786bb3b45f6e6a914a5d37b2b732a669b736cd968",
+          "hash": "959a327584748a010c7892e55fc59f7a07bc052e3303e5afffd43961550693c9",
+          "raw": "current-glyphs-web-1024/report.json",
+          "host": "web",
+          "width": 1024,
+          "rows": [
+            [
+              "photoelectric-sodium-violet",
+              "studio",
+              0,
+              0,
+              3,
+              "420126a9e073910ad9f94f69886af4087ad292062b9bf1efe396412b5a4563ac"
+            ],
+            [
+              "photoelectric-sodium-violet",
+              "presentation",
+              0,
+              0,
+              3,
+              "72d29628a7e678f7bfd53b52b429f7b37e86b45e41bd4b64ec04ec1a01c11eb8"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500605150",
+          "archive": "82b95a316e6eed7cccdd2d95aba0e1e6ed339fa32f849da4462d3f511ba77b3d",
+          "hash": "ca80aa9050db6e833032ccaa78dcd343d403f5d5f943a5ccbc958a546bf4aa6a",
+          "raw": "current-glyphs-file-1280/report.json",
+          "host": "file",
+          "width": 1280,
+          "rows": [
+            [
+              "photoelectric-sodium-violet",
+              "studio",
+              0,
+              0,
+              3,
+              "be104e0f3fa93fe62231df89942702060ae2496b41f983bdf4817b5ad85cbdf6"
+            ],
+            [
+              "photoelectric-sodium-violet",
+              "presentation",
+              0,
+              0,
+              3,
+              "835605a8d33cd5913bdd90177de1cabe34a2c69ad2b4920b444f303d47799030"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500206243",
+          "archive": "8c3683fb05fdfa15a3f8886feaf793407cfaad7813f5f1fadb24eb980eff2d31",
+          "hash": "26d117562eeeb65f28ba8f702a6196f2cdeef3e1c4bd7d6b21dc94540f6238ac",
+          "raw": "current-glyphs-file-1024/report.json",
+          "host": "file",
+          "width": 1024,
+          "rows": [
+            [
+              "photoelectric-sodium-violet",
+              "studio",
+              0,
+              0,
+              3,
+              "4c3578a3dbd0189ed7504120d03d4eb85b3045e63bbe69c68985962ab7e6a700"
+            ],
+            [
+              "photoelectric-sodium-violet",
+              "presentation",
+              0,
+              0,
+              3,
+              "6e8975cbe7a5f8430674c74dbf71bc0f3c70ff7defb2e52534d3a165da05244b"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16499158393",
+          "archive": "fd050ecd5b565dbb9bfedac0fe034daa8f7be34e8addb501a77d3036c1db2980",
+          "hash": "67907b926683f1f27787c9cce61bdb4ebf500abe127638638991abaa1969a2c4",
+          "raw": "current-glyphs-web-1280/report.json",
+          "host": "web",
+          "width": 1280,
+          "rows": [
+            [
+              "photoelectric-sodium-violet",
+              "studio",
+              0,
+              0,
+              3,
+              "465a209a8f821287618304b80d3de98cf3875d4ae11d5af8d7a97c3138530cb4"
+            ],
+            [
+              "photoelectric-sodium-violet",
+              "presentation",
+              0,
+              0,
+              3,
+              "9018cfcdeeb71c4ea576e75932b8823a1faf1a47dac2a391a884ca261d04688c"
+            ]
+          ]
+        }
+      ],
+      "formal": false
+    },
+    "photoelectric-red-below-cutoff": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/photoelectric-red-below-cutoff",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500122557",
+          "archive": "865f0638aa78cfa6f296a372819a2c809e331421f5bb7d408fa93077b55a50e9",
+          "hash": "59dc3e429228bc173d79b569602df507353bd3cf3c327f4018068056945dc4e8",
+          "base": "/PhysForge/",
+          "requests": 11,
+          "oldRequests": 11,
+          "nontrivialChanges": 1,
+          "dif": [
+            [
+              "assets/plugin-CbUo8E_v.js",
+              "assets/plugin-D92IqgOW.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+          "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+          "hash": "7874dbf810923d43a361254ed8217edfece72b5f3ac42f1f46f752d05704eea1",
+          "base": "root",
+          "requests": 11,
+          "oldRequests": 11,
+          "nontrivialChanges": 1,
+          "dif": [
+            [
+              "assets/plugin-BCyoLMmw.js",
+              "assets/plugin-C7ZY7MMF.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+        "old": "e6788eda18612b9da29c4d53d5be9f24eb78fd26f69694449ad61e4ed07c40d7",
+        "new": "27d944b739e8106828c5512ac2b2cdcf24d339d09416a43041afbb2ba4a4ddbf",
+        "sizes": [
+          2186966,
+          2187337
+        ],
+        "wholeExact": false,
+        "embeddedChanges": []
+      },
+      "kind": "MIXED_CURRENT_AND_VERIFIED_EQUIVALENT_LARGE_POSES",
+      "visibleOnly": true,
+      "phys": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16500166647",
+        "archive": "154f65db3a9b21783b5380b4878a7c17833b02050fe190e9bf64046142f6a71e",
+        "hash": "d7598c45aeaee41c2ddb600a293cb4c8dd8f94bb23ed2f8795f80200a07703d4",
+        "raw": "visible-light-physics/report.json",
+        "traces": [
+          {
+            "preset": "photoelectric-red-below-cutoff",
+            "host": "web",
+            "status": "PASS_SCOPED",
+            "beforeOracle": {
+              "eph": 1.9074492066646194,
+              "threshold": false,
+              "light": false
+            },
+            "afterOracle": {
+              "eph": 1.9074492066646194,
+              "threshold": false,
+              "light": false
+            },
+            "events": [
+              {
+                "type": "input",
+                "trusted": true,
+                "key": null,
+                "id": "direct-scalar-value-intensityRel"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "id": "direct-scalar-value-intensityRel"
+              }
+            ],
+            "images": [
+              {
+                "file": "photoelectric-red-below-cutoff-web-authored.png",
+                "bytes": 436518,
+                "sha256": "2d44ffba4a814b58867a40ed49f8a387e30b13db9c055d63ca5aa79d07702af0"
+              },
+              {
+                "file": "photoelectric-red-below-cutoff-web-native-source-edit.png",
+                "bytes": 437350,
+                "sha256": "18eceb1eec02491dc52e13c46745eb325fbbd3d72599b5cdd6f68a4b218cf4dd"
+              }
+            ]
+          },
+          {
+            "preset": "photoelectric-red-below-cutoff",
+            "host": "file",
+            "status": "PASS_SCOPED",
+            "beforeOracle": {
+              "eph": 1.9074492066646194,
+              "threshold": false,
+              "light": false
+            },
+            "afterOracle": {
+              "eph": 1.9074492066646194,
+              "threshold": false,
+              "light": false
+            },
+            "events": [
+              {
+                "type": "input",
+                "trusted": true,
+                "key": null,
+                "id": "direct-scalar-value-intensityRel"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "id": "direct-scalar-value-intensityRel"
+              }
+            ],
+            "images": [
+              {
+                "file": "photoelectric-red-below-cutoff-file-authored.png",
+                "bytes": 181812,
+                "sha256": "e8f8715cc6e902a06604c7797ffd1d202184859c411a410aaa1c74b18bc27a33"
+              },
+              {
+                "file": "photoelectric-red-below-cutoff-file-native-source-edit.png",
+                "bytes": 178317,
+                "sha256": "b4d5e07c8c77b1717b37d8abd62b0310864aadb3a33da4426a1f156e686b927f"
+              }
+            ]
+          }
+        ]
+      },
+      "teacher": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16500940005",
+          "archive": "0c2698a74ed20e17661ba3526cbf7ad99972193a9f8e3d5be34f294728a6f308",
+          "hash": "f03b0b19003bb9704b6f49954875a3c26b4dbe73c6ae7de7c78c38b944df3c55",
+          "raw": "exports-pages-vlight/report.json",
+          "objects": [
+            {
+              "format": "svg",
+              "file": "photoelectric-red-below-cutoff-svg-modern-photoelectric-compton-diagram.svg",
+              "bytes": 11918,
+              "sha256": "3f2dc35f9cac9354adaddfac48251c08fa15fb73c98cc43fe97b8a1075bfc647"
+            },
+            {
+              "format": "print6x",
+              "file": "photoelectric-red-below-cutoff-print6x-modern-photoelectric-compton-600dpi.png",
+              "bytes": 1486748,
+              "sha256": "5f77afeb2bebc011aaaf2947bc48a6feaa358a34998818fc3dcf6bfc6324f826"
+            },
+            {
+              "format": "tikz",
+              "file": "photoelectric-red-below-cutoff-tikz-modern-photoelectric-compton.tex",
+              "bytes": 5927,
+              "sha256": "cb6f762fd3849a1297f7783b2a10c2be696e0741d72e170b41759855754bb212"
+            },
+            {
+              "format": "scene",
+              "file": "photoelectric-red-below-cutoff-scene-modern-photoelectric-compton-preset.json",
+              "bytes": 510,
+              "sha256": "13ab11714926d29427257c36f9856ab2f3ec72024abe5ede48e5c82d0488381d"
+            },
+            {
+              "format": "strobe",
+              "file": "photoelectric-red-below-cutoff-strobe-modern-photoelectric-compton-strobe.png",
+              "bytes": 60806,
+              "sha256": "e265b05c31622f9931c92303ec68b457d8fca8cb3005470446b5623df4a9bf55"
+            },
+            {
+              "format": "webm",
+              "file": "photoelectric-red-below-cutoff-webm-modern-photoelectric-compton-recording.webm",
+              "bytes": 276233,
+              "sha256": "3b92efc63cac2e61215a192ba797273ca5a8452ccc92ee0059524f090daadd8c"
+            }
+          ],
+          "held": true,
+          "decodedNativeFrames": 25,
+          "dimensions": [
+            1366,
+            812
+          ],
+          "maxSourceRGB": 0.9143105158730159,
+          "maxFirstRGB": 0.8178943452380952,
+          "clock": [
+            0,
+            0
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16499433230",
+          "archive": "5833465ffb51c4fd51d8792362b8b2b0214156ffacc3cfd0fe4f603d23c0fdc6",
+          "hash": "8d11cbc4ca420a70a441849b93d7dda27c08f9dea3657d2b8b1701a80afce05f",
+          "raw": "exports-root-vlight/report.json",
+          "objects": [
+            {
+              "format": "svg",
+              "file": "photoelectric-red-below-cutoff-svg-modern-photoelectric-compton-diagram.svg",
+              "bytes": 11918,
+              "sha256": "3f2dc35f9cac9354adaddfac48251c08fa15fb73c98cc43fe97b8a1075bfc647"
+            },
+            {
+              "format": "print6x",
+              "file": "photoelectric-red-below-cutoff-print6x-modern-photoelectric-compton-600dpi.png",
+              "bytes": 1486748,
+              "sha256": "5f77afeb2bebc011aaaf2947bc48a6feaa358a34998818fc3dcf6bfc6324f826"
+            },
+            {
+              "format": "tikz",
+              "file": "photoelectric-red-below-cutoff-tikz-modern-photoelectric-compton.tex",
+              "bytes": 5927,
+              "sha256": "cb6f762fd3849a1297f7783b2a10c2be696e0741d72e170b41759855754bb212"
+            },
+            {
+              "format": "scene",
+              "file": "photoelectric-red-below-cutoff-scene-modern-photoelectric-compton-preset.json",
+              "bytes": 510,
+              "sha256": "13ab11714926d29427257c36f9856ab2f3ec72024abe5ede48e5c82d0488381d"
+            },
+            {
+              "format": "strobe",
+              "file": "photoelectric-red-below-cutoff-strobe-modern-photoelectric-compton-strobe.png",
+              "bytes": 60806,
+              "sha256": "e265b05c31622f9931c92303ec68b457d8fca8cb3005470446b5623df4a9bf55"
+            },
+            {
+              "format": "webm",
+              "file": "photoelectric-red-below-cutoff-webm-modern-photoelectric-compton-recording.webm",
+              "bytes": 283375,
+              "sha256": "97779f77900f52d067184be4c0f245c8b2d58d343d18835f1b428de0ab6f1656"
+            }
+          ],
+          "held": true,
+          "decodedNativeFrames": 30,
+          "dimensions": [
+            1366,
+            812
+          ],
+          "maxSourceRGB": 0.9376240079365079,
+          "maxFirstRGB": 0.7578125,
+          "clock": [
+            0,
+            0
+          ]
+        }
+      ],
+      "visual": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744401229/artifacts/16500467426",
+        "archive": "7eebc03ae089efa981841c0787381acec4b57bc4938616715aad94347f713513",
+        "hash": "de5f15f2d8377c9a7eaf79580dc88df5abda498226ce878cc9d17c2be52f1a98",
+        "current": [
+          {
+            "source": 16500895243,
+            "report": "85ce136d9d5537c291a273c3e0e912c7a711ddc2b3b7855e69c70210f99f39e7",
+            "sha": "10d0f7320faef82f9ca9b5f21955fd7e8092748eb7864c64b08ad3cfbd352210",
+            "role": "studio",
+            "host": "file",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "a738862759bca1eeabaf870f9055a50cab660ae881217aeea8a76de260c6b3ba"
+          },
+          {
+            "source": 16500895243,
+            "report": "85ce136d9d5537c291a273c3e0e912c7a711ddc2b3b7855e69c70210f99f39e7",
+            "sha": "3732e8324cabac6646c4dc53fb2eb1beabe87893d6cf588c2017f3f0117cf1e2",
+            "role": "presentation",
+            "host": "file",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "734300ced3fc1e4b9ae39dba04d1fb8b325c7db012d023689b866dbef557c66f"
+          },
+          {
+            "source": 16500630432,
+            "report": "ed7098931ca80371e882449d7927c4172e2d761e67f4258e573d8d4ce14a708e",
+            "sha": "d0dad2a3b1038d87384cf6d209343ca519e50f67881bc9017259f0bc1ea45738",
+            "role": "studio",
+            "host": "file",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "3cd0dfe15e03c9fe6b80941afe1ccae9601cb8e19d7f27c0a8063c2eeb1acc9a"
+          },
+          {
+            "source": 16500630432,
+            "report": "ed7098931ca80371e882449d7927c4172e2d761e67f4258e573d8d4ce14a708e",
+            "sha": "951f0421d1651cad26a35fc64321ce4c3755138c13880c22874d91260a1364ac",
+            "role": "presentation",
+            "host": "file",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "8c19a4eaec65953216b34aaf2936945166aa6629bdab418bdae006d71421e2e5"
+          },
+          {
+            "source": 16500476209,
+            "report": "9a32d4656836da88c0516bac27ce08c8e980a4b389855de60d232f6a5b2a94db",
+            "sha": "e8c0147d4b68fe7e671c744e4f23beef5a5d157624cd12931f27f945e2d6de81",
+            "role": "studio",
+            "host": "web",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "7e601c384f0beaa58870f11126843ea2cf1ff0726a6515d7b96d0d1c335db87c"
+          },
+          {
+            "source": 16500476209,
+            "report": "9a32d4656836da88c0516bac27ce08c8e980a4b389855de60d232f6a5b2a94db",
+            "sha": "9116f14c55a3979cdf71016bb8f585bb36407d5ad7e5b163e4262d92a3e8cf81",
+            "role": "presentation",
+            "host": "web",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "099160e1f97917bb92e05c275f41fb286afff2be40334a3bc72e5a56769b4bb6"
+          },
+          {
+            "source": 16500460679,
+            "report": "83daf4aeef3ca2139de19868d8ac4f51bdff0e7084835bab15ef142dcc3dbe4b",
+            "sha": "e60992b3506f6314edd84093e83e89bfe4d7a0c4cd1c4242cd70e0ddd1b7a796",
+            "role": "studio",
+            "host": "file",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "87c543fcb096e1026398c5c3202c4a2ffc79210b497c258424893cb497e8cde8"
+          },
+          {
+            "source": 16500460679,
+            "report": "83daf4aeef3ca2139de19868d8ac4f51bdff0e7084835bab15ef142dcc3dbe4b",
+            "sha": "62e6e6f576bcb93ddd05ded726852b59a00c32460a2b2a72b48acff831d43045",
+            "role": "presentation",
+            "host": "file",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "b28eac012205489f56f7ddc8f9f7dc68b0edcaeb47daa53f9877fb3cb100b6a0"
+          },
+          {
+            "source": 16500356041,
+            "report": "fe341175a3abdc23e0aba9eb12dafae82d4d0a0197ce0615d04766fe552fcd75",
+            "sha": "d9f0870c1ae9571c37b644d4a6b518c2a38144a2cc87358056c7e4a9e4f9be7c",
+            "role": "studio",
+            "host": "file",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "c9236ec80024378bf949307840a72d8c19d47317cc492d552efc6f64845a1ae5"
+          },
+          {
+            "source": 16500356041,
+            "report": "fe341175a3abdc23e0aba9eb12dafae82d4d0a0197ce0615d04766fe552fcd75",
+            "sha": "c5ff91245f79041ed909c316cbc3a7a51f5002583a3c9889007aed37d682fb55",
+            "role": "presentation",
+            "host": "file",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "6e1a5c2a429f7b358736680e013041e25f3828701a7959f2971741b715f05510"
+          },
+          {
+            "source": 16500315952,
+            "report": "09a8e3af1dda540549be5660fe180eb0fa25ef15116676944963346fd53408e4",
+            "sha": "37200341065664652ee41bb88c19138e72800df62b97a54d659b1e4bc1c19690",
+            "role": "studio",
+            "host": "web",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "8b508579d227f5ea5f57595b0e4ad9038d94478f0e91dba30741d8d5f2c62ba0"
+          },
+          {
+            "source": 16500315952,
+            "report": "09a8e3af1dda540549be5660fe180eb0fa25ef15116676944963346fd53408e4",
+            "sha": "008713c093c6a82848c5d3cd483e962928d164e440fd8217016cdf10e26fca77",
+            "role": "presentation",
+            "host": "web",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "bb6dbbd865e8b520e9ed26391e04f947242c69449e169d486a57ee5e1f50577f"
+          },
+          {
+            "source": 16500176799,
+            "report": "17b243716f9fd57cc928fe6c163545d484e85c5a5db63f0addab45b2adfcc745",
+            "sha": "534a9429b204111f512287543102155e6758042e3d80fbb18e79d624467672b1",
+            "role": "studio",
+            "host": "web",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "5f0e15fc8276f98708f9bc963c9328c0b3a8f38d2e9d969000b9dceea0173ade"
+          },
+          {
+            "source": 16500176799,
+            "report": "17b243716f9fd57cc928fe6c163545d484e85c5a5db63f0addab45b2adfcc745",
+            "sha": "d8e47c18cb4e160f8bf04e53c1a25788422e8c27ab8678bccbb7b2b6874ebd2d",
+            "role": "presentation",
+            "host": "web",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "7a320dc492df67bee05434d77bab8fa7cb87eb8c4abbe876f7e11fc1405f7d0a"
+          },
+          {
+            "source": 16498929120,
+            "report": "3c28cc9a99cff13afa91bd1fb33de93ae740e46c48136168f491dff1bcb38542",
+            "sha": "a1245f7295c6ba77f1fd093a43ad155552f5e39444ec4d0ba95f81b62faa2912",
+            "role": "studio",
+            "host": "web",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "ceadba07c0966312b7b0cfdd81e0d55d813d05dbdee044ac924ee1b61e7753c8"
+          },
+          {
+            "source": 16498929120,
+            "report": "3c28cc9a99cff13afa91bd1fb33de93ae740e46c48136168f491dff1bcb38542",
+            "sha": "f99c5e2ed92692d98ce540b2bd263779e02f2e7a02ec4047cc8ba09bb964c85a",
+            "role": "presentation",
+            "host": "web",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "54b9ad354f862e04c9c507f6d9aeb8a665c1314aae5231aa4264aeab6a336a96"
+          }
+        ],
+        "priorLarge": [
+          {
+            "source": 16490365257,
+            "img": "abd0d5a644fa64eaa04160c4fb25dc3f2f11097535a79e388003eb413c475e50",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16490365257,
+            "img": "f29a268cceb13307c4098dcec9e60232ea6883016cd9901d68a7b30083d1c7ce",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16490300503,
+            "img": "795627c5d11aa6d0af68d479b34a6157612f99b0d3826c5c7e4c74e3ab75871c",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490300503,
+            "img": "d833dc8c4ebd25e72f29bd07261685b9557188065d6a75afe6082240669b844c",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490240439,
+            "img": "c17e54459165c48f5e2e5ed0aa0cef1a4221b640410491f5ceba5ea685d98178",
+            "rule": false,
+            "pose": [
+              2430,
+              1285
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490240439,
+            "img": "8bb3e4e2eacdc79f3a70b685de38335618bc13d1bf2b5ceabacd7ca7bd565aff",
+            "rule": false,
+            "pose": [
+              1936,
+              1188
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490086104,
+            "img": "2419ad7e4c22467399b06778613455220cf116fe3e27ed8e2d91fef2ccdd2025",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16490086104,
+            "img": "df197535ebbb36301fdb9fbf80317fba65fcd277a27ec69eefe2d39912fd9316",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16489881499,
+            "img": "8f0a3a7d0f2c77810345efc5a65bdd58f34a8890f1aa89b1e00c26ff2cdcea36",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489881499,
+            "img": "4a9516cfb6cd9b41edca212c2cbeac8a9c376332fdaf83638abeeaf12abea653",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489857580,
+            "img": "d93b07ddc649635bb737b92abe8b288a68c30b6824a2bd5c3fce3b168a0aeebc",
+            "rule": false,
+            "pose": [
+              1822,
+              963
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489857580,
+            "img": "98b0887dd05949dc7eb87999d6602f3d58629787853931502d8b133e663d1408",
+            "rule": false,
+            "pose": [
+              1452,
+              881
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489658447,
+            "img": "40348e2fb52024b0598c0fd5c059e495b12b3a78c7e902ae7acc73336dcc4ab8",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489658447,
+            "img": "d0f1ed484252a33d5cf2bcd67d11e8202ca13021dfb33ac7e6d4556b8264661d",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489618278,
+            "img": "bd8e85bcaa3f1291fc2b8cbde901fc6862b5975a8eab4bfe6f216d13b322d2f4",
+            "rule": false,
+            "pose": [
+              1822,
+              963
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489618278,
+            "img": "3738a2e372f99529ecb08e815a00f7c40912b9a53ffa06940dd40f684d5dcd44",
+            "rule": false,
+            "pose": [
+              1452,
+              881
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489593362,
+            "img": "74a5a0b4efa44675c5dc6ec051d2520d3a2cc1a9d9a1a8b19f7c5385dd9c983d",
+            "rule": false,
+            "pose": [
+              3645,
+              1927
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489593362,
+            "img": "369abfd92a3af6b0b4a7caa8c2bcb385285f44d013ab72f8f5828d711c642811",
+            "rule": false,
+            "pose": [
+              2905,
+              1801
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978628,
+            "img": "bcf52885439140d647b7e9d71fe75bb8306336cea94154f80fe2f67735c656df",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978628,
+            "img": "4d5404fdee044c6c508cef4a48a993b5f657f1b7cac82a563ee85b05b8e9675f",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978438,
+            "img": "0370f0aff43db9212012b7bc59c460e36df46bd434966099d600e39d0d1ebfa5",
+            "rule": false,
+            "pose": [
+              3645,
+              1927
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16488978438,
+            "img": "8d62511d754f69a697ed636e864d115b7f4e472f3852f39bdbe66dc56d59807b",
+            "rule": false,
+            "pose": [
+              2905,
+              1801
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16488962284,
+            "img": "0084c92dca48746cf0ee78f2a91f8325853128df3bfcc8e0f5ec083010bc03b4",
+            "rule": false,
+            "pose": [
+              2430,
+              1285
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16488962284,
+            "img": "28e57ad51afe6d15e2e31dd5635e0cd8dce7c9982bede45be98f69988c5cc8d5",
+            "rule": false,
+            "pose": [
+              1936,
+              1188
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 2560,
+            "theme": "projector"
+          }
+        ],
+        "review": "All eight prior per-stock/host sheets, then current short sheets and eight actual original-sized before/after crops reviewed. Cold 1024 teacher and pupil both show readable wavelength/shutter and an on-screen reachable cathode button. In full-size untouched views the guarded position branch is false for each measured camera; only the four legitimate visible light lessons at 405/650 nm are credited.",
+        "files": [
+          "photoelectric-red-below-cutoff--web--native-pair.jpg",
+          "photoelectric-red-below-cutoff--file--native-pair.jpg"
+        ]
+      },
+      "ink": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500635116",
+          "archive": "5b8e9d07dc0a72615e21c9d786bb3b45f6e6a914a5d37b2b732a669b736cd968",
+          "hash": "959a327584748a010c7892e55fc59f7a07bc052e3303e5afffd43961550693c9",
+          "raw": "current-glyphs-web-1024/report.json",
+          "host": "web",
+          "width": 1024,
+          "rows": [
+            [
+              "photoelectric-red-below-cutoff",
+              "studio",
+              0,
+              0,
+              3,
+              "1927d0ee113ad2f6877b71fe45e9d80744866b932ca00884739104e150a1eb3e"
+            ],
+            [
+              "photoelectric-red-below-cutoff",
+              "presentation",
+              0,
+              0,
+              3,
+              "008713c093c6a82848c5d3cd483e962928d164e440fd8217016cdf10e26fca77"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500605150",
+          "archive": "82b95a316e6eed7cccdd2d95aba0e1e6ed339fa32f849da4462d3f511ba77b3d",
+          "hash": "ca80aa9050db6e833032ccaa78dcd343d403f5d5f943a5ccbc958a546bf4aa6a",
+          "raw": "current-glyphs-file-1280/report.json",
+          "host": "file",
+          "width": 1280,
+          "rows": [
+            [
+              "photoelectric-red-below-cutoff",
+              "studio",
+              0,
+              0,
+              3,
+              "d0dad2a3b1038d87384cf6d209343ca519e50f67881bc9017259f0bc1ea45738"
+            ],
+            [
+              "photoelectric-red-below-cutoff",
+              "presentation",
+              0,
+              0,
+              3,
+              "5e788619202b321f008af1299683f2959e3ab5fd7a2a7ba737a091d84debcf03"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500206243",
+          "archive": "8c3683fb05fdfa15a3f8886feaf793407cfaad7813f5f1fadb24eb980eff2d31",
+          "hash": "26d117562eeeb65f28ba8f702a6196f2cdeef3e1c4bd7d6b21dc94540f6238ac",
+          "raw": "current-glyphs-file-1024/report.json",
+          "host": "file",
+          "width": 1024,
+          "rows": [
+            [
+              "photoelectric-red-below-cutoff",
+              "studio",
+              0,
+              0,
+              3,
+              "d9f0870c1ae9571c37b644d4a6b518c2a38144a2cc87358056c7e4a9e4f9be7c"
+            ],
+            [
+              "photoelectric-red-below-cutoff",
+              "presentation",
+              0,
+              0,
+              3,
+              "3869ad06c70aff88373b42bcc37e9067515e06a54ae16d3114f840b2b0d9dc70"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16499158393",
+          "archive": "fd050ecd5b565dbb9bfedac0fe034daa8f7be34e8addb501a77d3036c1db2980",
+          "hash": "67907b926683f1f27787c9cce61bdb4ebf500abe127638638991abaa1969a2c4",
+          "raw": "current-glyphs-web-1280/report.json",
+          "host": "web",
+          "width": 1280,
+          "rows": [
+            [
+              "photoelectric-red-below-cutoff",
+              "studio",
+              0,
+              0,
+              3,
+              "511548df0da68688ba1bab463a9a4f5822fbbd81eccc8bb1e037f93b8a3d78e1"
+            ],
+            [
+              "photoelectric-red-below-cutoff",
+              "presentation",
+              0,
+              0,
+              3,
+              "d8e47c18cb4e160f8bf04e53c1a25788422e8c27ab8678bccbb7b2b6874ebd2d"
+            ]
+          ]
+        }
+      ],
+      "formal": false
+    },
+    "photoelectric-shutter-closed": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/photoelectric-shutter-closed",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500122557",
+          "archive": "865f0638aa78cfa6f296a372819a2c809e331421f5bb7d408fa93077b55a50e9",
+          "hash": "59dc3e429228bc173d79b569602df507353bd3cf3c327f4018068056945dc4e8",
+          "base": "/PhysForge/",
+          "requests": 11,
+          "oldRequests": 11,
+          "nontrivialChanges": 1,
+          "dif": [
+            [
+              "assets/plugin-CbUo8E_v.js",
+              "assets/plugin-D92IqgOW.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+          "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+          "hash": "7874dbf810923d43a361254ed8217edfece72b5f3ac42f1f46f752d05704eea1",
+          "base": "root",
+          "requests": 11,
+          "oldRequests": 11,
+          "nontrivialChanges": 1,
+          "dif": [
+            [
+              "assets/plugin-BCyoLMmw.js",
+              "assets/plugin-C7ZY7MMF.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+        "old": "c4d7b787309d8f4755273227a5ddf15c2cdf023e1c275117930902c2be1026c1",
+        "new": "3f651c845d8c691423eb1ae54143879dd52dc6d83c497d2654a25d7281f5e7e4",
+        "sizes": [
+          2186964,
+          2187335
+        ],
+        "wholeExact": false,
+        "embeddedChanges": []
+      },
+      "kind": "MIXED_CURRENT_AND_VERIFIED_EQUIVALENT_LARGE_POSES",
+      "visibleOnly": true,
+      "phys": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16500166647",
+        "archive": "154f65db3a9b21783b5380b4878a7c17833b02050fe190e9bf64046142f6a71e",
+        "hash": "d7598c45aeaee41c2ddb600a293cb4c8dd8f94bb23ed2f8795f80200a07703d4",
+        "raw": "visible-light-physics/report.json",
+        "traces": [
+          {
+            "preset": "photoelectric-shutter-closed",
+            "host": "web",
+            "status": "PASS_SCOPED",
+            "beforeOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": false
+            },
+            "afterOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "events": [
+              {
+                "type": "input",
+                "trusted": true,
+                "key": null,
+                "id": "direct-scalar-value-intensityRel"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "id": "direct-scalar-value-intensityRel"
+              }
+            ],
+            "images": [
+              {
+                "file": "photoelectric-shutter-closed-web-authored.png",
+                "bytes": 437829,
+                "sha256": "e8d51b7ae66977a1cd12b2ab266f9f51927d838d4fb39a5d2773b469a7f72912"
+              },
+              {
+                "file": "photoelectric-shutter-closed-web-native-source-edit.png",
+                "bytes": 445925,
+                "sha256": "d4c2bc1d853f475292303f7485b67b0badcd0d3728a67a1218fcc60f8204b07b"
+              }
+            ]
+          },
+          {
+            "preset": "photoelectric-shutter-closed",
+            "host": "file",
+            "status": "PASS_SCOPED",
+            "beforeOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": false
+            },
+            "afterOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "events": [
+              {
+                "type": "input",
+                "trusted": true,
+                "key": null,
+                "id": "direct-scalar-value-intensityRel"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "id": "direct-scalar-value-intensityRel"
+              }
+            ],
+            "images": [
+              {
+                "file": "photoelectric-shutter-closed-file-authored.png",
+                "bytes": 180084,
+                "sha256": "5d3926fd56ce7eabfa8764ed20e3f29ae27cccbc0c6a1a7d99dbe7140424728c"
+              },
+              {
+                "file": "photoelectric-shutter-closed-file-native-source-edit.png",
+                "bytes": 190750,
+                "sha256": "3b59c9d81c7d3c6fe011c85aeb58d01e8b66f60ae0391ba3f4c9e392a6c74d9a"
+              }
+            ]
+          }
+        ]
+      },
+      "teacher": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16500940005",
+          "archive": "0c2698a74ed20e17661ba3526cbf7ad99972193a9f8e3d5be34f294728a6f308",
+          "hash": "f03b0b19003bb9704b6f49954875a3c26b4dbe73c6ae7de7c78c38b944df3c55",
+          "raw": "exports-pages-vlight/report.json",
+          "objects": [
+            {
+              "format": "svg",
+              "file": "photoelectric-shutter-closed-svg-modern-photoelectric-compton-diagram.svg",
+              "bytes": 13746,
+              "sha256": "5837ba476610906f8dc0fb2d3898fb2e07a4c6f9952ce708a1da648b81db44b2"
+            },
+            {
+              "format": "print6x",
+              "file": "photoelectric-shutter-closed-print6x-modern-photoelectric-compton-600dpi.png",
+              "bytes": 1481341,
+              "sha256": "7f68e3958d714f348be1d00cdcdc8447b85edc4b93adab6c4ebbfc222adab9da"
+            },
+            {
+              "format": "tikz",
+              "file": "photoelectric-shutter-closed-tikz-modern-photoelectric-compton.tex",
+              "bytes": 8057,
+              "sha256": "8229bbabb46705d4a6f285c3b31a82ae75ce9daea84a4aa57c826c4f3ee8aa84"
+            },
+            {
+              "format": "scene",
+              "file": "photoelectric-shutter-closed-scene-modern-photoelectric-compton-preset.json",
+              "bytes": 509,
+              "sha256": "1ef48fda12f16ff91ba430d298e77ee44ad8a3ab17b63f022296fd397b771579"
+            },
+            {
+              "format": "strobe",
+              "file": "photoelectric-shutter-closed-strobe-modern-photoelectric-compton-strobe.png",
+              "bytes": 62562,
+              "sha256": "b3764d7b3138046c42769eb4c97aaba99527391551260011955015001a7fddbf"
+            },
+            {
+              "format": "webm",
+              "file": "photoelectric-shutter-closed-webm-modern-photoelectric-compton-recording.webm",
+              "bytes": 314038,
+              "sha256": "9c83c880514a8953c001554ba1268b2623e7d60680cfad0ae12f443a58d5ac1e"
+            }
+          ],
+          "held": true,
+          "decodedNativeFrames": 38,
+          "dimensions": [
+            1366,
+            812
+          ],
+          "maxSourceRGB": 0.8643353174603174,
+          "maxFirstRGB": 0.7648809523809523,
+          "clock": [
+            0,
+            0
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16499433230",
+          "archive": "5833465ffb51c4fd51d8792362b8b2b0214156ffacc3cfd0fe4f603d23c0fdc6",
+          "hash": "8d11cbc4ca420a70a441849b93d7dda27c08f9dea3657d2b8b1701a80afce05f",
+          "raw": "exports-root-vlight/report.json",
+          "objects": [
+            {
+              "format": "svg",
+              "file": "photoelectric-shutter-closed-svg-modern-photoelectric-compton-diagram.svg",
+              "bytes": 13746,
+              "sha256": "5837ba476610906f8dc0fb2d3898fb2e07a4c6f9952ce708a1da648b81db44b2"
+            },
+            {
+              "format": "print6x",
+              "file": "photoelectric-shutter-closed-print6x-modern-photoelectric-compton-600dpi.png",
+              "bytes": 1481341,
+              "sha256": "7f68e3958d714f348be1d00cdcdc8447b85edc4b93adab6c4ebbfc222adab9da"
+            },
+            {
+              "format": "tikz",
+              "file": "photoelectric-shutter-closed-tikz-modern-photoelectric-compton.tex",
+              "bytes": 8057,
+              "sha256": "8229bbabb46705d4a6f285c3b31a82ae75ce9daea84a4aa57c826c4f3ee8aa84"
+            },
+            {
+              "format": "scene",
+              "file": "photoelectric-shutter-closed-scene-modern-photoelectric-compton-preset.json",
+              "bytes": 509,
+              "sha256": "1ef48fda12f16ff91ba430d298e77ee44ad8a3ab17b63f022296fd397b771579"
+            },
+            {
+              "format": "strobe",
+              "file": "photoelectric-shutter-closed-strobe-modern-photoelectric-compton-strobe.png",
+              "bytes": 62562,
+              "sha256": "b3764d7b3138046c42769eb4c97aaba99527391551260011955015001a7fddbf"
+            },
+            {
+              "format": "webm",
+              "file": "photoelectric-shutter-closed-webm-modern-photoelectric-compton-recording.webm",
+              "bytes": 279564,
+              "sha256": "4e948e0ef62f813c2d5e1f573ff7d07842d578a7147b047d72fdc54c3f1f37ba"
+            }
+          ],
+          "held": true,
+          "decodedNativeFrames": 27,
+          "dimensions": [
+            1366,
+            812
+          ],
+          "maxSourceRGB": 0.9094122023809523,
+          "maxFirstRGB": 0.9118303571428571,
+          "clock": [
+            0,
+            0
+          ]
+        }
+      ],
+      "visual": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744401229/artifacts/16500467426",
+        "archive": "7eebc03ae089efa981841c0787381acec4b57bc4938616715aad94347f713513",
+        "hash": "de5f15f2d8377c9a7eaf79580dc88df5abda498226ce878cc9d17c2be52f1a98",
+        "current": [
+          {
+            "source": 16500895243,
+            "report": "85ce136d9d5537c291a273c3e0e912c7a711ddc2b3b7855e69c70210f99f39e7",
+            "sha": "b153efc67a1637b21e3b68715880df3fe8c38174f178800a59f41eded2adbfea",
+            "role": "studio",
+            "host": "file",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "47b7011344d97a573b3f952d1d6d5daedc1ad2838f99eeaa55de64b7c51d938e"
+          },
+          {
+            "source": 16500895243,
+            "report": "85ce136d9d5537c291a273c3e0e912c7a711ddc2b3b7855e69c70210f99f39e7",
+            "sha": "1cf360c056b5542863bd7bb1e25ada282d38042272f1f8bd76b3a46ab97d38df",
+            "role": "presentation",
+            "host": "file",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "a7155c4a63933db48fb2ac63db4aead774417a65c57c574512f222f236cc07b3"
+          },
+          {
+            "source": 16500630432,
+            "report": "ed7098931ca80371e882449d7927c4172e2d761e67f4258e573d8d4ce14a708e",
+            "sha": "2b4efb6a70e00b26231d2c7aa282cd8e70e1689c4df97a3069ff41fe55a00dc5",
+            "role": "studio",
+            "host": "file",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "973fe1dfc7769a2f681d6079bb6096def5ce46e966f60c1702fd0496e0331647"
+          },
+          {
+            "source": 16500630432,
+            "report": "ed7098931ca80371e882449d7927c4172e2d761e67f4258e573d8d4ce14a708e",
+            "sha": "9df7ec2bcaf1133745d6dee043c9e0e25fa393fb8206615af79c2665969a2ccb",
+            "role": "presentation",
+            "host": "file",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "675fc52ece662487d11cee9c88144fa08671441dd109a0d1177b1699c3fbed66"
+          },
+          {
+            "source": 16500476209,
+            "report": "9a32d4656836da88c0516bac27ce08c8e980a4b389855de60d232f6a5b2a94db",
+            "sha": "a9df2a7ccd2b158786e9b65666352b1aab32b82dd7fbc2c73fe82b8718ff2a49",
+            "role": "studio",
+            "host": "web",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "f683f9f60d5d3b2eb1a0e991aebe15c1a08721b18103b2dac60e03c5ff9637e2"
+          },
+          {
+            "source": 16500476209,
+            "report": "9a32d4656836da88c0516bac27ce08c8e980a4b389855de60d232f6a5b2a94db",
+            "sha": "63a313fcde7c73f602909adf933ec141f44734afcf9b21b7360ac625a62300b3",
+            "role": "presentation",
+            "host": "web",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "616f28e26c1a24c70e3f9c476de13627b06deb4f0d25b74a512a2c86da4db0f6"
+          },
+          {
+            "source": 16500460679,
+            "report": "83daf4aeef3ca2139de19868d8ac4f51bdff0e7084835bab15ef142dcc3dbe4b",
+            "sha": "ec823a9f33b56412a0772170e963b2df818ae01bf26156786965b055743d8062",
+            "role": "studio",
+            "host": "file",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "8e83fe565c2fbfb1beadd4a33a80186850302701e581f0a9eb27fe3d7daad659"
+          },
+          {
+            "source": 16500460679,
+            "report": "83daf4aeef3ca2139de19868d8ac4f51bdff0e7084835bab15ef142dcc3dbe4b",
+            "sha": "e65080e97014ffdf57a79d314880849a6b950113cc69aa814b70efd26763ca49",
+            "role": "presentation",
+            "host": "file",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "fd498183819967e9e5ca515571fa99c08b07d1d218c8d68c81938383a55114c3"
+          },
+          {
+            "source": 16500356041,
+            "report": "fe341175a3abdc23e0aba9eb12dafae82d4d0a0197ce0615d04766fe552fcd75",
+            "sha": "8ece69c78e0a736b07e08c074099a0fadca8ec797c6758bd7b6e4ae5ebbe50b0",
+            "role": "studio",
+            "host": "file",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "eb9ad5e18467a167b8abaeed2a4f2879bce116b390c412f048735296aaec6840"
+          },
+          {
+            "source": 16500356041,
+            "report": "fe341175a3abdc23e0aba9eb12dafae82d4d0a0197ce0615d04766fe552fcd75",
+            "sha": "44f441d1bf0b4af387cd9eafc74967607182b1df6da7030035c2d111bb0fcba9",
+            "role": "presentation",
+            "host": "file",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "efd66af29856b6e253ced683b4998012763eed0f2afaa2e894df60719b683b19"
+          },
+          {
+            "source": 16500315952,
+            "report": "09a8e3af1dda540549be5660fe180eb0fa25ef15116676944963346fd53408e4",
+            "sha": "2bb5c57c97fb1c7aa15406babd599563bcbaab69ee5637df6ad30ce8a3f173b5",
+            "role": "studio",
+            "host": "web",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "6910e12c5daab1a7906f08b66e72e1c57dfd2df5e9f56626102073b372a363bd"
+          },
+          {
+            "source": 16500315952,
+            "report": "09a8e3af1dda540549be5660fe180eb0fa25ef15116676944963346fd53408e4",
+            "sha": "8ab9f271d889a68af36bfc432e449c214be4ee873a2deb4588e1dcd1407b0d6c",
+            "role": "presentation",
+            "host": "web",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "a4073898f40a59222aecbefe408fdd48dcd9b824062a2572ccabaa042c6bf119"
+          },
+          {
+            "source": 16500176799,
+            "report": "17b243716f9fd57cc928fe6c163545d484e85c5a5db63f0addab45b2adfcc745",
+            "sha": "ca2e5ed28506d6ea38d3d9ac6aec1e01b08b81857eb11047e10baf43db32521f",
+            "role": "studio",
+            "host": "web",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "c3b16a80b9123de82fe6cab0d8bbae63e899b6b532087f93068c8182a72be3e5"
+          },
+          {
+            "source": 16500176799,
+            "report": "17b243716f9fd57cc928fe6c163545d484e85c5a5db63f0addab45b2adfcc745",
+            "sha": "898d9bed7494a09af77d82b45cf79fca1819ae9d4d967a2d02da4da6e73bc281",
+            "role": "presentation",
+            "host": "web",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "258191db17250a45745aa7b0d1d921032b59293bd23cbb41eb88ff1917d46da5"
+          },
+          {
+            "source": 16498929120,
+            "report": "3c28cc9a99cff13afa91bd1fb33de93ae740e46c48136168f491dff1bcb38542",
+            "sha": "14b91801153147939fd58dd95bc827af7a93f9b17a360185abcc23971bdd8219",
+            "role": "studio",
+            "host": "web",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "9ffb5f86233627aa99639a2384c6cfe3c51c4d35f2610785b9a286193e0e6058"
+          },
+          {
+            "source": 16498929120,
+            "report": "3c28cc9a99cff13afa91bd1fb33de93ae740e46c48136168f491dff1bcb38542",
+            "sha": "ed379721ef36e59e9a468a876badc785dc9643d04c7daa3d821ec7d81dc1b4b5",
+            "role": "presentation",
+            "host": "web",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "cd6d6d8d286d2bcd292ead17384968ffe0b1834cab102a9aa8e3444a469a66cf"
+          }
+        ],
+        "priorLarge": [
+          {
+            "source": 16490365257,
+            "img": "fd1ef830514554932cd215fd31a813ca9668757bd2c433f0143807c2988efda7",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16490365257,
+            "img": "44cad0a07875d734f87ba86f5bfb11353dad35092ae9ca42063304a6dc258c4b",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16490300503,
+            "img": "b43420f66cbc52aa26da885692fba94d7159a18eebfdd9739fb6b21811139ff0",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490300503,
+            "img": "b77d4d9a0a32df17e35ac021f5889d241ab077fb40a693604a159f6bdf7a0257",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490240439,
+            "img": "e998695fcba115e16cb203a0204890ee58dac3da079c1f0de8375cb080fec00c",
+            "rule": false,
+            "pose": [
+              2430,
+              1285
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490240439,
+            "img": "40fe66a09c4f19bc34f86422767f30f5661ab7902d61ff5cf5154f1d514bf1c0",
+            "rule": false,
+            "pose": [
+              1936,
+              1188
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490086104,
+            "img": "294bb35faf817fa3bea4fa19c779b27fcb825fdd65fba23e369de74656183eb8",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16490086104,
+            "img": "5bef776f0a89049872dd62a0c71086c45910a84583f451fc84bffe5ef3ef2ce8",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16489881499,
+            "img": "7dd93e39373c478de3cded7241d10e4d0c014effae59cf0dbd5a9ccd04fc84c7",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489881499,
+            "img": "f15cb31ea88b6e39ac1bfc9c7c6e76eedf7873ff5a29ade794aee7d40f236b3e",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489857580,
+            "img": "a3b30250d51e281217f961c09c95391d2b2f7e80063b4751e1f4cbe9749a6be4",
+            "rule": false,
+            "pose": [
+              1822,
+              963
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489857580,
+            "img": "8eb9921deb28cbb2479195c3b73cf075dbfff4c568a021844601a4d21380e418",
+            "rule": false,
+            "pose": [
+              1452,
+              881
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489658447,
+            "img": "6abca696d1b07d34bf2bcef2d956ffee4865eaa7bc826c33735b1e83fc5d2adb",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489658447,
+            "img": "9ee8c1089de22388ed9810824b99172c3c2c0714085a94bc41de086522b82919",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489618278,
+            "img": "73aee95ec4edffae78cb03e56406e37cff0ed291ed73f840a2d8d2babebad437",
+            "rule": false,
+            "pose": [
+              1822,
+              963
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489618278,
+            "img": "2e89405261b7ca28e6e6e2c4f831b96dccf989afde422c6b06a528732471d933",
+            "rule": false,
+            "pose": [
+              1452,
+              881
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489593362,
+            "img": "f889d357d93a2f4a9ad3c2c0de18204bcd187dd537fa355a2293317a1c0a517c",
+            "rule": false,
+            "pose": [
+              3645,
+              1927
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489593362,
+            "img": "9f21ed6e346e734cd7ff6ddcb861fab074d3e45e06fb083afe01630950151ec1",
+            "rule": false,
+            "pose": [
+              2905,
+              1801
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978628,
+            "img": "0a65802b18e62982e3e568a434681648d93d9f64ee2c9ad4f0bc7598ddd01086",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978628,
+            "img": "e025fca12dc1621e4c17c17108714691085473777ca2014403555184223a44fb",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978438,
+            "img": "0c90c1ecc51f0779e1b1a182fe1d9ae53a13830810675f635dc5c4702938f503",
+            "rule": false,
+            "pose": [
+              3645,
+              1927
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16488978438,
+            "img": "e83bb809c7a8c1bb65eeb6cb9f29b4b63ce6ff0fe76112fa87663b653f36ddd7",
+            "rule": false,
+            "pose": [
+              2905,
+              1801
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16488962284,
+            "img": "1c75b022cb1590eb96a688f4db05bf1209244baa6aec7238d4de6f9db3f7ef15",
+            "rule": false,
+            "pose": [
+              2430,
+              1285
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16488962284,
+            "img": "10269a3af23f25bfde34f1a0f3da2cfc56436e1cfe8bed9f368a8a6b91e6e692",
+            "rule": false,
+            "pose": [
+              1936,
+              1188
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 2560,
+            "theme": "projector"
+          }
+        ],
+        "review": "All eight prior per-stock/host sheets, then current short sheets and eight actual original-sized before/after crops reviewed. Cold 1024 teacher and pupil both show readable wavelength/shutter and an on-screen reachable cathode button. In full-size untouched views the guarded position branch is false for each measured camera; only the four legitimate visible light lessons at 405/650 nm are credited.",
+        "files": [
+          "photoelectric-shutter-closed--web--native-pair.jpg",
+          "photoelectric-shutter-closed--file--native-pair.jpg"
+        ]
+      },
+      "ink": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500635116",
+          "archive": "5b8e9d07dc0a72615e21c9d786bb3b45f6e6a914a5d37b2b732a669b736cd968",
+          "hash": "959a327584748a010c7892e55fc59f7a07bc052e3303e5afffd43961550693c9",
+          "raw": "current-glyphs-web-1024/report.json",
+          "host": "web",
+          "width": 1024,
+          "rows": [
+            [
+              "photoelectric-shutter-closed",
+              "studio",
+              0,
+              0,
+              3,
+              "717e1ee1c76c119371c2f35cea5ea19aea9951216151d0c4972c4d42816920b9"
+            ],
+            [
+              "photoelectric-shutter-closed",
+              "presentation",
+              0,
+              0,
+              3,
+              "8ab9f271d889a68af36bfc432e449c214be4ee873a2deb4588e1dcd1407b0d6c"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500605150",
+          "archive": "82b95a316e6eed7cccdd2d95aba0e1e6ed339fa32f849da4462d3f511ba77b3d",
+          "hash": "ca80aa9050db6e833032ccaa78dcd343d403f5d5f943a5ccbc958a546bf4aa6a",
+          "raw": "current-glyphs-file-1280/report.json",
+          "host": "file",
+          "width": 1280,
+          "rows": [
+            [
+              "photoelectric-shutter-closed",
+              "studio",
+              0,
+              0,
+              3,
+              "2b4efb6a70e00b26231d2c7aa282cd8e70e1689c4df97a3069ff41fe55a00dc5"
+            ],
+            [
+              "photoelectric-shutter-closed",
+              "presentation",
+              0,
+              0,
+              3,
+              "b5dca580be837cf3f23e7e2086eb41c7c603a3b50e6a12ea1276bbb1534dd383"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500206243",
+          "archive": "8c3683fb05fdfa15a3f8886feaf793407cfaad7813f5f1fadb24eb980eff2d31",
+          "hash": "26d117562eeeb65f28ba8f702a6196f2cdeef3e1c4bd7d6b21dc94540f6238ac",
+          "raw": "current-glyphs-file-1024/report.json",
+          "host": "file",
+          "width": 1024,
+          "rows": [
+            [
+              "photoelectric-shutter-closed",
+              "studio",
+              0,
+              0,
+              3,
+              "8ece69c78e0a736b07e08c074099a0fadca8ec797c6758bd7b6e4ae5ebbe50b0"
+            ],
+            [
+              "photoelectric-shutter-closed",
+              "presentation",
+              0,
+              0,
+              3,
+              "44f441d1bf0b4af387cd9eafc74967607182b1df6da7030035c2d111bb0fcba9"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16499158393",
+          "archive": "fd050ecd5b565dbb9bfedac0fe034daa8f7be34e8addb501a77d3036c1db2980",
+          "hash": "67907b926683f1f27787c9cce61bdb4ebf500abe127638638991abaa1969a2c4",
+          "raw": "current-glyphs-web-1280/report.json",
+          "host": "web",
+          "width": 1280,
+          "rows": [
+            [
+              "photoelectric-shutter-closed",
+              "studio",
+              0,
+              0,
+              3,
+              "4f482cfe05712614a10d6a4a8d220a0474f59279117a0539b7dec9e30c37cfc3"
+            ],
+            [
+              "photoelectric-shutter-closed",
+              "presentation",
+              0,
+              0,
+              3,
+              "898d9bed7494a09af77d82b45cf79fca1819ae9d4d967a2d02da4da6e73bc281"
+            ]
+          ]
+        }
+      ],
+      "formal": false
+    },
+    "photoelectric-same-frequency-bright": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/photoelectric-same-frequency-bright",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500122557",
+          "archive": "865f0638aa78cfa6f296a372819a2c809e331421f5bb7d408fa93077b55a50e9",
+          "hash": "59dc3e429228bc173d79b569602df507353bd3cf3c327f4018068056945dc4e8",
+          "base": "/PhysForge/",
+          "requests": 11,
+          "oldRequests": 11,
+          "nontrivialChanges": 1,
+          "dif": [
+            [
+              "assets/plugin-CbUo8E_v.js",
+              "assets/plugin-D92IqgOW.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+          "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+          "hash": "7874dbf810923d43a361254ed8217edfece72b5f3ac42f1f46f752d05704eea1",
+          "base": "root",
+          "requests": 11,
+          "oldRequests": 11,
+          "nontrivialChanges": 1,
+          "dif": [
+            [
+              "assets/plugin-BCyoLMmw.js",
+              "assets/plugin-C7ZY7MMF.js",
+              "different bytes beyond filename rebasing"
+            ]
+          ],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499178933",
+        "archive": "853d81fe3590b0921a5c9b9466e318b303487dbcefd14a81f09b4b4e84069338",
+        "hash": "4589a2aa39176d992260693200134a953c4cc67bff86beb2bafcbbd3bcac7674",
+        "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+        "old": "64bc5cf5118e440712a885f1ed320b01bd70f7fe1e41084fe64af3d361dfd298",
+        "new": "761eea555b434106a0d035886826090f527d3cd684f6951560b1ba1377db4d0d",
+        "sizes": [
+          2186971,
+          2187342
+        ],
+        "wholeExact": false,
+        "embeddedChanges": []
+      },
+      "kind": "MIXED_CURRENT_AND_VERIFIED_EQUIVALENT_LARGE_POSES",
+      "visibleOnly": true,
+      "phys": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16500166647",
+        "archive": "154f65db3a9b21783b5380b4878a7c17833b02050fe190e9bf64046142f6a71e",
+        "hash": "d7598c45aeaee41c2ddb600a293cb4c8dd8f94bb23ed2f8795f80200a07703d4",
+        "raw": "visible-light-physics/report.json",
+        "traces": [
+          {
+            "preset": "photoelectric-same-frequency-bright",
+            "host": "web",
+            "status": "PASS_SCOPED",
+            "beforeOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "afterOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "events": [
+              {
+                "type": "input",
+                "trusted": true,
+                "key": null,
+                "id": "direct-scalar-value-intensityRel"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "id": "direct-scalar-value-intensityRel"
+              }
+            ],
+            "images": [
+              {
+                "file": "photoelectric-same-frequency-bright-web-authored.png",
+                "bytes": 446192,
+                "sha256": "b47fed9f61a0d19919b262f17c1414fa0d18fb78e65ebda4c5cfb8819511118b"
+              },
+              {
+                "file": "photoelectric-same-frequency-bright-web-native-source-edit.png",
+                "bytes": 447469,
+                "sha256": "2e4a96fc4be4c9bb75bc6eb7e0200b985874d10eaac9051d4399e75eb253afb3"
+              }
+            ]
+          },
+          {
+            "preset": "photoelectric-same-frequency-bright",
+            "host": "file",
+            "status": "PASS_SCOPED",
+            "beforeOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "afterOracle": {
+              "eph": 3.0613382329185246,
+              "threshold": true,
+              "light": true
+            },
+            "events": [
+              {
+                "type": "input",
+                "trusted": true,
+                "key": null,
+                "id": "direct-scalar-value-intensityRel"
+              },
+              {
+                "type": "keydown",
+                "trusted": true,
+                "key": "Enter",
+                "id": "direct-scalar-value-intensityRel"
+              }
+            ],
+            "images": [
+              {
+                "file": "photoelectric-same-frequency-bright-file-authored.png",
+                "bytes": 193718,
+                "sha256": "43f324a4e00281cb6b683f10868460a86d873dc0e0f26b31fbf098808992ba71"
+              },
+              {
+                "file": "photoelectric-same-frequency-bright-file-native-source-edit.png",
+                "bytes": 191916,
+                "sha256": "149db7fac754fb59fc68ce9ce5d38d15fc113905f3b0671ad03acb0bbad339e1"
+              }
+            ]
+          }
+        ]
+      },
+      "teacher": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16500940005",
+          "archive": "0c2698a74ed20e17661ba3526cbf7ad99972193a9f8e3d5be34f294728a6f308",
+          "hash": "f03b0b19003bb9704b6f49954875a3c26b4dbe73c6ae7de7c78c38b944df3c55",
+          "raw": "exports-pages-vlight/report.json",
+          "objects": [
+            {
+              "format": "svg",
+              "file": "photoelectric-same-frequency-bright-svg-modern-photoelectric-compton-diagram.svg",
+              "bytes": 14694,
+              "sha256": "42c4b6c3d3e5c59d3cdc0f05826616c2352602ec30313ba04d098e00aed6661c"
+            },
+            {
+              "format": "print6x",
+              "file": "photoelectric-same-frequency-bright-print6x-modern-photoelectric-compton-600dpi.png",
+              "bytes": 1576544,
+              "sha256": "b4d712877543b9f208a040cf4019ddfbbb8c1bf4664a7d1f98ef1e0185a29557"
+            },
+            {
+              "format": "tikz",
+              "file": "photoelectric-same-frequency-bright-tikz-modern-photoelectric-compton.tex",
+              "bytes": 8518,
+              "sha256": "637f5c64cc0e15ce538669b8b6bd15d88751bf6768b1b3b7cc82e7086d47f119"
+            },
+            {
+              "format": "scene",
+              "file": "photoelectric-same-frequency-bright-scene-modern-photoelectric-compton-preset.json",
+              "bytes": 509,
+              "sha256": "0036e26ad9addf4922db42ea9afb63f80a76c1d601a7af32b602c0f0789d26a2"
+            },
+            {
+              "format": "strobe",
+              "file": "photoelectric-same-frequency-bright-strobe-modern-photoelectric-compton-strobe.png",
+              "bytes": 67969,
+              "sha256": "c8d1b527d80de3edf299d7f6adc6e4649a5c78c697e11d8bdada5400875adcb0"
+            },
+            {
+              "format": "webm",
+              "file": "photoelectric-same-frequency-bright-webm-modern-photoelectric-compton-recording.webm",
+              "bytes": 329581,
+              "sha256": "7ed74b210c186331d11f30f65d9f9daf7826632c9cc218963554ad26499e88c3"
+            }
+          ],
+          "held": true,
+          "decodedNativeFrames": 35,
+          "dimensions": [
+            1366,
+            812
+          ],
+          "maxSourceRGB": 0.925719246031746,
+          "maxFirstRGB": 0.824280753968254,
+          "clock": [
+            0,
+            0
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743685705/artifacts/16499433230",
+          "archive": "5833465ffb51c4fd51d8792362b8b2b0214156ffacc3cfd0fe4f603d23c0fdc6",
+          "hash": "8d11cbc4ca420a70a441849b93d7dda27c08f9dea3657d2b8b1701a80afce05f",
+          "raw": "exports-root-vlight/report.json",
+          "objects": [
+            {
+              "format": "svg",
+              "file": "photoelectric-same-frequency-bright-svg-modern-photoelectric-compton-diagram.svg",
+              "bytes": 14694,
+              "sha256": "42c4b6c3d3e5c59d3cdc0f05826616c2352602ec30313ba04d098e00aed6661c"
+            },
+            {
+              "format": "print6x",
+              "file": "photoelectric-same-frequency-bright-print6x-modern-photoelectric-compton-600dpi.png",
+              "bytes": 1576544,
+              "sha256": "b4d712877543b9f208a040cf4019ddfbbb8c1bf4664a7d1f98ef1e0185a29557"
+            },
+            {
+              "format": "tikz",
+              "file": "photoelectric-same-frequency-bright-tikz-modern-photoelectric-compton.tex",
+              "bytes": 8518,
+              "sha256": "637f5c64cc0e15ce538669b8b6bd15d88751bf6768b1b3b7cc82e7086d47f119"
+            },
+            {
+              "format": "scene",
+              "file": "photoelectric-same-frequency-bright-scene-modern-photoelectric-compton-preset.json",
+              "bytes": 509,
+              "sha256": "0036e26ad9addf4922db42ea9afb63f80a76c1d601a7af32b602c0f0789d26a2"
+            },
+            {
+              "format": "strobe",
+              "file": "photoelectric-same-frequency-bright-strobe-modern-photoelectric-compton-strobe.png",
+              "bytes": 67969,
+              "sha256": "c8d1b527d80de3edf299d7f6adc6e4649a5c78c697e11d8bdada5400875adcb0"
+            },
+            {
+              "format": "webm",
+              "file": "photoelectric-same-frequency-bright-webm-modern-photoelectric-compton-recording.webm",
+              "bytes": 289641,
+              "sha256": "b6b03c2a4cb650b7a2dbc6204733ab5f0783ab36d4e847d2179ae6f75b9e6167"
+            }
+          ],
+          "held": true,
+          "decodedNativeFrames": 27,
+          "dimensions": [
+            1366,
+            812
+          ],
+          "maxSourceRGB": 0.9235491071428571,
+          "maxFirstRGB": 0.8236607142857143,
+          "clock": [
+            0,
+            0
+          ]
+        }
+      ],
+      "visual": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744401229/artifacts/16500467426",
+        "archive": "7eebc03ae089efa981841c0787381acec4b57bc4938616715aad94347f713513",
+        "hash": "de5f15f2d8377c9a7eaf79580dc88df5abda498226ce878cc9d17c2be52f1a98",
+        "current": [
+          {
+            "source": 16500895243,
+            "report": "85ce136d9d5537c291a273c3e0e912c7a711ddc2b3b7855e69c70210f99f39e7",
+            "sha": "6f5e0920cb3c8672316947a9c6e7f9470e4101ab0fcd47bc2a7ae7b0d78ad12d",
+            "role": "studio",
+            "host": "file",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "595183ea8eb3f94cd512aa03b670a88a6ae1cc7fedd3d8a041386680c51968b7"
+          },
+          {
+            "source": 16500895243,
+            "report": "85ce136d9d5537c291a273c3e0e912c7a711ddc2b3b7855e69c70210f99f39e7",
+            "sha": "04dbfc7683a622db2db6378438da2d40b4b95ef88c73ec0966184df7bbddcea2",
+            "role": "presentation",
+            "host": "file",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "1c7b9f6a23503517ff0409787d5eb644822b7eb4a0a3fa23b6a867c948b9c437"
+          },
+          {
+            "source": 16500630432,
+            "report": "ed7098931ca80371e882449d7927c4172e2d761e67f4258e573d8d4ce14a708e",
+            "sha": "dd9208a04706d5482f76a8ab5cfce132cca15a37ea664014da5fcc9859af5480",
+            "role": "studio",
+            "host": "file",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "00f96d8f136d4327668cbd1756cfc29992cb1e41f69f2a21a746f911acfa72e8"
+          },
+          {
+            "source": 16500630432,
+            "report": "ed7098931ca80371e882449d7927c4172e2d761e67f4258e573d8d4ce14a708e",
+            "sha": "92bcef0b00077fec8b656af071164cbf5220a39fb54adaa961fadb1748779e8a",
+            "role": "presentation",
+            "host": "file",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "da5969cf3443659adf9a907d88b9e894b32f4255bc79a1b43014844547baa1bf"
+          },
+          {
+            "source": 16500476209,
+            "report": "9a32d4656836da88c0516bac27ce08c8e980a4b389855de60d232f6a5b2a94db",
+            "sha": "a269ca536a6fcdfd51ef85c891f8f1d9f2ba8f142d34eb14942ec6f0f999e5c8",
+            "role": "studio",
+            "host": "web",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "c6934b343f6cb0aaaf93d8e8b359e2cdff859dc95671e45e6897a61da6c5742d"
+          },
+          {
+            "source": 16500476209,
+            "report": "9a32d4656836da88c0516bac27ce08c8e980a4b389855de60d232f6a5b2a94db",
+            "sha": "3da356bc1ee382bfc48f288cd9b895e5abd9c245da7d489c80779b6c4f3a9fc7",
+            "role": "presentation",
+            "host": "web",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "d08f6598833d03d4b9c6f6db0173733299961765a02acf001c0fb9bc034d93c3"
+          },
+          {
+            "source": 16500460679,
+            "report": "83daf4aeef3ca2139de19868d8ac4f51bdff0e7084835bab15ef142dcc3dbe4b",
+            "sha": "2e01247927d8dcb81e41912401909eda2e030735e18ab7adad2f8a0e0972f441",
+            "role": "studio",
+            "host": "file",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "43f9d0c5a14cad7b166e25fe9504f24aa4a0e8c0db2fb456034cb7e8ad986e9f"
+          },
+          {
+            "source": 16500460679,
+            "report": "83daf4aeef3ca2139de19868d8ac4f51bdff0e7084835bab15ef142dcc3dbe4b",
+            "sha": "8a0a92124e73c5864ddd66e8401433ea099683dc51446b420d874a32f76b41c6",
+            "role": "presentation",
+            "host": "file",
+            "w": 1024,
+            "theme": "chalkboard",
+            "edit": "adad718c0c935df41bfeae05209641e938a46dc8466d4a3eeaf53ad6e9325c9e"
+          },
+          {
+            "source": 16500356041,
+            "report": "fe341175a3abdc23e0aba9eb12dafae82d4d0a0197ce0615d04766fe552fcd75",
+            "sha": "8ebaf4485d31a8ecc8a636cdc7252e2595e4394c4ecebe1a714c050d9bdd134c",
+            "role": "studio",
+            "host": "file",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "f38b1dfd3caf2a8b958facdf621023f3a2106e7d5906fd8e10014ca2fb7431f1"
+          },
+          {
+            "source": 16500356041,
+            "report": "fe341175a3abdc23e0aba9eb12dafae82d4d0a0197ce0615d04766fe552fcd75",
+            "sha": "ee57296cf08af636f0cb876ec5026942cd6fc497804718a9441e0a91da6d6b99",
+            "role": "presentation",
+            "host": "file",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "02bd3972fd148fc58129418c0af08c34b93939c3506dc536b766115baf7e9868"
+          },
+          {
+            "source": 16500315952,
+            "report": "09a8e3af1dda540549be5660fe180eb0fa25ef15116676944963346fd53408e4",
+            "sha": "798e71356ac16aca7941348a19aa984b8c48002a4629afe5594019fc08c7ea48",
+            "role": "studio",
+            "host": "web",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "b3ff2baaf93255b807fb21ac7bac7976c2e7d39dfb2bd813d0b19b432a09872b"
+          },
+          {
+            "source": 16500315952,
+            "report": "09a8e3af1dda540549be5660fe180eb0fa25ef15116676944963346fd53408e4",
+            "sha": "9cff4230bf09e38874e48a4923faa944f713fff9d60fc2f39826783f84e13c7f",
+            "role": "presentation",
+            "host": "web",
+            "w": 1024,
+            "theme": "projector",
+            "edit": "200764ba62dd6d585244818903817cd3db5db73e895eb6832f47fe3692ab1ec1"
+          },
+          {
+            "source": 16500176799,
+            "report": "17b243716f9fd57cc928fe6c163545d484e85c5a5db63f0addab45b2adfcc745",
+            "sha": "e09a7f5936994e1ebf450f41639fef53970f1a7f6f2939f98b93c32263f6e8b9",
+            "role": "studio",
+            "host": "web",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "5865487b6e9d03700d85e8781c1ec18da9ce30e8d580841513451df0a43ef0be"
+          },
+          {
+            "source": 16500176799,
+            "report": "17b243716f9fd57cc928fe6c163545d484e85c5a5db63f0addab45b2adfcc745",
+            "sha": "d284c5dcad47f492d8804f465e5ca35444023d466104cc13fddfd58bc538ed1d",
+            "role": "presentation",
+            "host": "web",
+            "w": 1280,
+            "theme": "projector",
+            "edit": "0b62ecde285c92f1c540a228df8a4ac58c26e09a525298cda15b636cb73a0d17"
+          },
+          {
+            "source": 16498929120,
+            "report": "3c28cc9a99cff13afa91bd1fb33de93ae740e46c48136168f491dff1bcb38542",
+            "sha": "66bd167010431d7d4815ef60e2523b6a5ebcdfa275269c38a3c5da21c9633084",
+            "role": "studio",
+            "host": "web",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "50ec421181d2ba15614cdc6c9ba78d692ce173702acf2a5a8cc3539e45f92c56"
+          },
+          {
+            "source": 16498929120,
+            "report": "3c28cc9a99cff13afa91bd1fb33de93ae740e46c48136168f491dff1bcb38542",
+            "sha": "65802069fdbcbaa2117e6f085e6436f035aea0b4e53b8b12dea2422205a63f19",
+            "role": "presentation",
+            "host": "web",
+            "w": 1280,
+            "theme": "chalkboard",
+            "edit": "8da63039254a36042e3a7641e99eb0dd0edcb2d73406f2f57050cef76e1e7640"
+          }
+        ],
+        "priorLarge": [
+          {
+            "source": 16490365257,
+            "img": "8f767a6b63a79fd68626b2d0f795cad7c6ebbd8aafbac4c9776889c1c3e1e521",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16490365257,
+            "img": "8b384eb4e9798abfd78eb3a72ba1866a6f843a0bfc25e1910888a1515a3ffb79",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16490300503,
+            "img": "684529145dd0b9abe894bb8bad90d5071cba7a35cfa7fd6d3d1c7f141b588e53",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490300503,
+            "img": "8ed35c907c61c083cbf4deb0045f9316c7624347d521ef6885e5fcb65997aaf2",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490240439,
+            "img": "fa1cdf57b5b371d146672d81f5f29994327c563dd01f92ee8a0c17b7d28126b7",
+            "rule": false,
+            "pose": [
+              2430,
+              1285
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490240439,
+            "img": "9a45a50148e640c920aab290c6de066ecce7081dc68dd1717b8d2386990264f8",
+            "rule": false,
+            "pose": [
+              1936,
+              1188
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 2560,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16490086104,
+            "img": "abccc649470164c56ad31c32210dd866e56b8970192d072e4bf107492d4c9e88",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16490086104,
+            "img": "027436fc3bacd2ff25ab76a2c767d9229827675322c569b499f4b3bb4134a34d",
+            "rule": false,
+            "pose": [
+              2220,
+              1359
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16489881499,
+            "img": "34d15504b9767e7d88dc30397a17560d3bc316cfdbd0eef25803b25b2a9e24d1",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489881499,
+            "img": "2ac6348d80bd0d9d26d5895233bed73a5d80899f7cec975bc930dad68e5dab2e",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489857580,
+            "img": "b9f43e32001de6fb206859c92c6e4ef277b93e767d35d7c6def92d855b9db385",
+            "rule": false,
+            "pose": [
+              1822,
+              963
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489857580,
+            "img": "51df879013e866b146dade974984789c89acab37e369fa503878d909f1bb47a5",
+            "rule": false,
+            "pose": [
+              1452,
+              881
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489658447,
+            "img": "2dd0bcb76814f4a23fec6afecddd06e8304a3b0202d80eada8b2a0b36f6515ad",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489658447,
+            "img": "7ed2bc95493aa98330f94b1f1eb0caa669447cc0634fae22dbbce1a1a01a467b",
+            "rule": false,
+            "pose": [
+              1580,
+              999
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 1920,
+            "theme": "projector"
+          },
+          {
+            "source": 16489618278,
+            "img": "c5ae01bceda639617472606036f780a21a8d868a1809e035b2c4cdbc2736034c",
+            "rule": false,
+            "pose": [
+              1822,
+              963
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489618278,
+            "img": "23310233fbdc5d4b1da2efca053b5c331454467e8939acda10f89abcebfbb022",
+            "rule": false,
+            "pose": [
+              1452,
+              881
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 1920,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489593362,
+            "img": "58e45b392bf1e4f11b082182c439e0916be9623f857542c36f929ec1f783570b",
+            "rule": false,
+            "pose": [
+              3645,
+              1927
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16489593362,
+            "img": "3d7ddc2e585d0333c3cde4276d7c1b3c5de34b172cdf21fb642b1d68a2edcc77",
+            "rule": false,
+            "pose": [
+              2905,
+              1801
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978628,
+            "img": "cbb6c13379c4c11fb77ad0769e6d8cebb8eb2e27b93e70c27b7f4836e82f3e9d",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "studio",
+            "host": "file",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978628,
+            "img": "010a9d1aa2463734afdc0561522d2122851f25a56c12ed022bbcf02081ccc72a",
+            "rule": false,
+            "pose": [
+              3500,
+              2079
+            ],
+            "role": "presentation",
+            "host": "file",
+            "w": 3840,
+            "theme": "chalkboard"
+          },
+          {
+            "source": 16488978438,
+            "img": "7039c0b71f497f16a8c5bdfe6a90a2e427b81a4f0f13cb5afe05aae1f88b3de9",
+            "rule": false,
+            "pose": [
+              3645,
+              1927
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16488978438,
+            "img": "19c98229bbc8ffb5a79f88e6c44acd08f18f1e83b7142fc9cc921b3a998199a1",
+            "rule": false,
+            "pose": [
+              2905,
+              1801
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 3840,
+            "theme": "projector"
+          },
+          {
+            "source": 16488962284,
+            "img": "8ecc8f1fb7a4a798ccce622c5caa7f71e92e61a16cd970828ddb61a31339ed0f",
+            "rule": false,
+            "pose": [
+              2430,
+              1285
+            ],
+            "role": "studio",
+            "host": "web",
+            "w": 2560,
+            "theme": "projector"
+          },
+          {
+            "source": 16488962284,
+            "img": "d739041878bb4ddf0d4a5c1c8e3ffa8744d8555b9949cd68f6d32fc7bcb3fec1",
+            "rule": false,
+            "pose": [
+              1936,
+              1188
+            ],
+            "role": "presentation",
+            "host": "web",
+            "w": 2560,
+            "theme": "projector"
+          }
+        ],
+        "review": "All eight prior per-stock/host sheets, then current short sheets and eight actual original-sized before/after crops reviewed. Cold 1024 teacher and pupil both show readable wavelength/shutter and an on-screen reachable cathode button. In full-size untouched views the guarded position branch is false for each measured camera; only the four legitimate visible light lessons at 405/650 nm are credited.",
+        "files": [
+          "photoelectric-same-frequency-bright--web--native-pair.jpg",
+          "photoelectric-same-frequency-bright--file--native-pair.jpg"
+        ]
+      },
+      "ink": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500635116",
+          "archive": "5b8e9d07dc0a72615e21c9d786bb3b45f6e6a914a5d37b2b732a669b736cd968",
+          "hash": "959a327584748a010c7892e55fc59f7a07bc052e3303e5afffd43961550693c9",
+          "raw": "current-glyphs-web-1024/report.json",
+          "host": "web",
+          "width": 1024,
+          "rows": [
+            [
+              "photoelectric-same-frequency-bright",
+              "studio",
+              0,
+              0,
+              3,
+              "c3646ff6a03fdd97d69ae294f17021b5e85fd55ba83b16ec6fda2607e240b495"
+            ],
+            [
+              "photoelectric-same-frequency-bright",
+              "presentation",
+              0,
+              0,
+              3,
+              "9cff4230bf09e38874e48a4923faa944f713fff9d60fc2f39826783f84e13c7f"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500605150",
+          "archive": "82b95a316e6eed7cccdd2d95aba0e1e6ed339fa32f849da4462d3f511ba77b3d",
+          "hash": "ca80aa9050db6e833032ccaa78dcd343d403f5d5f943a5ccbc958a546bf4aa6a",
+          "raw": "current-glyphs-file-1280/report.json",
+          "host": "file",
+          "width": 1280,
+          "rows": [
+            [
+              "photoelectric-same-frequency-bright",
+              "studio",
+              0,
+              0,
+              3,
+              "dd9208a04706d5482f76a8ab5cfce132cca15a37ea664014da5fcc9859af5480"
+            ],
+            [
+              "photoelectric-same-frequency-bright",
+              "presentation",
+              0,
+              0,
+              3,
+              "3af49eddef6524d1221b48ab9511ad4163b4c82ba8b48bb4a6ed1d1e2189a5a6"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16500206243",
+          "archive": "8c3683fb05fdfa15a3f8886feaf793407cfaad7813f5f1fadb24eb980eff2d31",
+          "hash": "26d117562eeeb65f28ba8f702a6196f2cdeef3e1c4bd7d6b21dc94540f6238ac",
+          "raw": "current-glyphs-file-1024/report.json",
+          "host": "file",
+          "width": 1024,
+          "rows": [
+            [
+              "photoelectric-same-frequency-bright",
+              "studio",
+              0,
+              0,
+              3,
+              "8ebaf4485d31a8ecc8a636cdc7252e2595e4394c4ecebe1a714c050d9bdd134c"
+            ],
+            [
+              "photoelectric-same-frequency-bright",
+              "presentation",
+              0,
+              0,
+              3,
+              "6dabb86500028504f235b62c2712451497126efc73798a75b9c57cb7425a422b"
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16499158393",
+          "archive": "fd050ecd5b565dbb9bfedac0fe034daa8f7be34e8addb501a77d3036c1db2980",
+          "hash": "67907b926683f1f27787c9cce61bdb4ebf500abe127638638991abaa1969a2c4",
+          "raw": "current-glyphs-web-1280/report.json",
+          "host": "web",
+          "width": 1280,
+          "rows": [
+            [
+              "photoelectric-same-frequency-bright",
+              "studio",
+              0,
+              0,
+              3,
+              "1484bd312f726bbb5b6e70be1ac7f6d17bbf59bb7d5b47524c0fcc2da9301c44"
+            ],
+            [
+              "photoelectric-same-frequency-bright",
+              "presentation",
+              0,
+              0,
+              3,
+              "d284c5dcad47f492d8804f465e5ca35444023d466104cc13fddfd58bc538ed1d"
+            ]
+          ]
+        }
+      ],
+      "formal": false
+    },
+    "carnot-ideal-cycle": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/carnot-ideal-cycle",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+        "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+        "hash": "7af3bcefe25371a92b78e974c2eeb8a87c5570fbc52fbedeb8d07523310e3ae2",
+        "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+        "old": "8ebcd8a0702e84e7b1a9619e322b12ed53dc5e54afe0b0b8238999c8930ef53d",
+        "new": "8ebcd8a0702e84e7b1a9619e322b12ed53dc5e54afe0b0b8238999c8930ef53d",
+        "sizes": [
+          2184902,
+          2184902
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/carnot-ideal-cycle"
+    },
+    "rect-pv-thermo-cycle": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/rect-pv-thermo-cycle",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+        "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+        "hash": "7af3bcefe25371a92b78e974c2eeb8a87c5570fbc52fbedeb8d07523310e3ae2",
+        "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+        "old": "180b1494f42225db724cb84c4969df79a8e123ecf039103fd4e34ec6c3e3f4eb",
+        "new": "180b1494f42225db724cb84c4969df79a8e123ecf039103fd4e34ec6c3e3f4eb",
+        "sizes": [
+          2184904,
+          2184904
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/rect-pv-thermo-cycle"
+    },
+    "carnot-crossed-reservoirs": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/carnot-crossed-reservoirs",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+        "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+        "hash": "7af3bcefe25371a92b78e974c2eeb8a87c5570fbc52fbedeb8d07523310e3ae2",
+        "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+        "old": "95cae73bd273125674dd1de2559f1f9080194a1b13311e43f49a8da1427cb437",
+        "new": "95cae73bd273125674dd1de2559f1f9080194a1b13311e43f49a8da1427cb437",
+        "sizes": [
+          2184909,
+          2184909
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/carnot-crossed-reservoirs"
+    },
+    "rect-pv-wide": {
+      "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+      "reference": "fb5542558debd156d15a77881deb31f5420acde4",
+      "report": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/rect-pv-wide",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "base": "root",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+          "archive": "e6ed8abc9cd73e1a92eda2e4c3db6d0b9d7125f2205b372d917b53e128f20f7e",
+          "hash": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+          "base": "/PhysForge/",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "dif": [],
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+        "archive": "9ff7dcdddfffc7bf1eca159f796c13036a0e090db81338aac53e84822b911bbd",
+        "hash": "7af3bcefe25371a92b78e974c2eeb8a87c5570fbc52fbedeb8d07523310e3ae2",
+        "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+        "old": "8df631224841194ae426b723165febba5e3181bec93640d53cb8e74fe462714b",
+        "new": "8df631224841194ae426b723165febba5e3181bec93640d53cb8e74fe462714b",
+        "sizes": [
+          2184896,
+          2184896
+        ],
+        "wholeExact": true,
+        "embeddedChanges": []
+      },
+      "status": "VERIFIED_EQUIVALENT",
+      "previousProof": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/rect-pv-wide"
+    }
+  },
+  "scope": "Four genuinely retested visible-light lessons; 13 previously complete keys transferred after actual same-stock Web/standalone audits. E02/E04/B3/B2/E10 and unrelated stocks are not hereby signed.",
+  "C01Restored": {
+    "previousMax": 200.08762025088316,
+    "gate": "strictly <150 CSS px; do not relax",
+    "run": 48743750195,
+    "original": {
+      "file": {
+        "raw": "dot-direct-c01-remaining-inputs-offline/report.json",
+        "sha": "e73c81554d1dc720dba58d25030d5b61ff18d9d1a32a886d0e8f44a79d3e0a33",
+        "rows": [
+          [
+            "bowling-backspin-return",
+            "PASS_BASELINE_SCHEMA_WITH_R36_REUSE"
+          ],
+          [
+            "four-rigid-bodies-incline-race",
+            "PASS_SCOPED"
+          ]
+        ]
+      },
+      "file/rows/1/actual/localObjectAnchorMovesWithSelection/0": {
+        "name": "实心球",
+        "d": 124.08762027119514,
+        "g": 148.98532511393228
+      },
+      "file/rows/1/actual/localObjectAnchorMovesWithSelection/1": {
+        "name": "薄圆环",
+        "d": 95.31237508625063,
+        "g": 27.34062499999999
+      },
+      "file/rows/1/actual/localObjectAnchorMovesWithSelection/2": {
+        "name": "实心圆柱",
+        "d": 80.15121775905511,
+        "g": 20.06458333333336
+      },
+      "web": {
+        "raw": "dot-direct-c01-remaining-inputs-web/report.json",
+        "sha": "70417b1edb8be26964b160cccbe27c1fcb9ce5646a0e57b33101bab698236ff0",
+        "rows": [
+          [
+            "bowling-backspin-return",
+            "PASS_BASELINE_SCHEMA_WITH_R36_REUSE"
+          ],
+          [
+            "four-rigid-bodies-incline-race",
+            "PASS_SCOPED"
+          ]
+        ]
+      },
+      "web/rows/1/actual/localObjectAnchorMovesWithSelection/0": {
+        "name": "实心球",
+        "d": 92.11247172755282,
+        "g": 22.044111979166644
+      },
+      "web/rows/1/actual/localObjectAnchorMovesWithSelection/1": {
+        "name": "薄圆环",
+        "d": 98.86278420799239,
+        "g": 29.648578124999972
+      },
+      "web/rows/1/actual/localObjectAnchorMovesWithSelection/2": {
+        "name": "实心圆柱",
+        "d": 82.81720938885765,
+        "g": 22.044111979166644
+      }
+    }
+  },
+  "classroomMechanicsSix": {
+    "source": "fb5542558debd156d15a77881deb31f5420acde4",
+    "runs": [
+      48742133719,
+      48743366443
+    ],
+    "note": "Five actual cases passed on both prior originals; sixth one-dimensional elastic contact resolved at t=0.6666666666666655 with model impactTime=0.6666666666666181. An isolated equality of left/right limits within 2e-12s is not a physics tolerance enlargement across a time step. State values/laws tested on every real rendered snapshot. All six actual named standalones now whole-file exact and observed two-base dependency changes zero. Still no blanket whole-key signature."
+  },
+  "engineering": {
+    "source": "d6d66bc24da13eef37f2ae326d763a7e740c9f9f",
+    "run": 48743307027,
+    "build": {
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16499921907",
+      "archive": "696c531df21944122baad644df449f93f38b4889894a9d6ab14e8c8e13d03b3c",
+      "hash": "696c531df21944122baad644df449f93f38b4889894a9d6ab14e8c8e13d03b3c",
+      "roots": {
+        "root.json": {
+          "source": "d6d66bc24da13eef37f2ae326d763a7e740c9f9f",
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "base": "/",
+          "entry": "/assets/index-BzL3LYkn.js",
+          "gzip": 349593,
+          "count": 648,
+          "manifestSha256": "c23cde63826c1a91684e03f9068a670b009af9872e616aecf913caf7db6f9d6e"
+        },
+        "pages.json": {
+          "source": "d6d66bc24da13eef37f2ae326d763a7e740c9f9f",
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "base": "/PhysForge/",
+          "entry": "/PhysForge/assets/index-DS_Vwb7i.js",
+          "gzip": 349597,
+          "count": 648,
+          "manifestSha256": "cdd227dd7b584a450d2133de881266175c08a456d1480601300ed2076778bc58"
+        }
+      },
+      "b4": [
+        [
+          "b4-size-fixtures-r678/elastic-equal-mass.html",
+          2499920,
+          "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+        ],
+        [
+          "b4-size-fixtures-r678/inelastic-collision.html",
+          2499921,
+          "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+        ]
+      ]
+    },
+    "units": {
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743307027/artifacts/16498903742",
+      "archive": "279532231508fb29eb23ed2edb97da530fa2086cc61bd4900ac1dc7f2520561f",
+      "hash": "f79de7a58b988d69642f608049da6db58e0a4a3c245de90593fb11b7abf8ad42",
+      "sha": "f79de7a58b988d69642f608049da6db58e0a4a3c245de90593fb11b7abf8ad42",
+      "found": 209,
+      "files": 209,
+      "actual": 1224,
+      "exit": 0,
+      "raw": "e954bc067ade517b93e732309b3d2282375cfed25cce7ae1a9a9bd283d5b3ebe",
+      "canonical": {
+        "status": "NOT_RERUN__PROTECTED_FIXTURE_ABSENT",
+        "priorExit": 1,
+        "priorRun": 48539119545,
+        "priorArtifact": 16403257740,
+        "priorDiagnostics": 3
+      }
+    }
+  }
+}
