@@ -1,0 +1,395 @@
+{
+  "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "source": "P03/STOCK_RECONCILIATION.tsv",
+  "scope": "Only these 17 exact original rows. This low-level intake strictly never starts, steps, edits, moves camera, opens other models, changes initial parameters or acts on physical equipment. A named source, initial picture and successful reload are not the whole gate.",
+  "rows": [
+    {
+      "id": "astro-orbital-mechanics/binary-lagrange-roche",
+      "model": "astro-orbital-mechanics",
+      "key": "binary-lagrange-roche",
+      "executionBoundary": "AUTHORIZED_PAUSED_CLASSROOM_ONLY",
+      "original": "VERIFIED_LOCAL_CANDIDATE_INTAKEN_AWAITING_FINAL_HOST",
+      "originalLine": 5,
+      "previousRuns": [
+        "48195757387;48196805328",
+        "48195757387;48196805328"
+      ],
+      "contract": "READ_ONLY_PAUSED_CLASSROOM"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/square-wave-four-phases",
+      "model": "em-ac-field-oscilloscope",
+      "key": "square-wave-four-phases",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 54,
+      "previousRuns": [
+        "48331258904",
+        "48331258904"
+      ],
+      "contract": "FIXED_AUTHORED_PRESENTATION_ONLY"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1",
+      "model": "em-ac-field-oscilloscope",
+      "key": "oscilloscope-lissajous-2to1",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 55,
+      "previousRuns": [
+        "48331258904",
+        "48331258904"
+      ],
+      "contract": "FIXED_AUTHORED_PRESENTATION_ONLY"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/equivalent-gravity-tilted",
+      "model": "em-ac-field-oscilloscope",
+      "key": "equivalent-gravity-tilted",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 56,
+      "previousRuns": [
+        "48331258904",
+        "48331258904"
+      ],
+      "contract": "FIXED_AUTHORED_PRESENTATION_ONLY"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/sine-wave-acceleration",
+      "model": "em-ac-field-oscilloscope",
+      "key": "sine-wave-acceleration",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 57,
+      "previousRuns": [
+        "48331258904",
+        "48331258904"
+      ],
+      "contract": "FIXED_AUTHORED_PRESENTATION_ONLY"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/equivalent-gravity-zero",
+      "model": "em-ac-field-oscilloscope",
+      "key": "equivalent-gravity-zero",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 61,
+      "previousRuns": [
+        "48331258904",
+        "48331258904"
+      ],
+      "contract": "FIXED_AUTHORED_PRESENTATION_ONLY"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/equivalent-rod-compression",
+      "model": "em-ac-field-oscilloscope",
+      "key": "equivalent-rod-compression",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 62,
+      "previousRuns": [
+        "48331258904",
+        "48331258904"
+      ],
+      "contract": "FIXED_AUTHORED_PRESENTATION_ONLY"
+    },
+    {
+      "id": "em-eddy-vortex-field/betatron-vortex-acceleration",
+      "model": "em-eddy-vortex-field",
+      "key": "betatron-vortex-acceleration",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 77,
+      "previousRuns": [
+        "48328436505",
+        "48328436505"
+      ],
+      "contract": "ORDINARY_ELECTROMAGNETISM_INITIAL_ONLY"
+    },
+    {
+      "id": "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum",
+      "model": "em-eddy-vortex-field",
+      "key": "eddy-solid-vs-slotted-pendulum",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 78,
+      "previousRuns": [
+        "48328436505",
+        "48328436505"
+      ],
+      "contract": "ORDINARY_ELECTROMAGNETISM_INITIAL_ONLY"
+    },
+    {
+      "id": "em-eddy-vortex-field/outer-region-1overr-decay",
+      "model": "em-eddy-vortex-field",
+      "key": "outer-region-1overr-decay",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 79,
+      "previousRuns": [
+        "48328436505",
+        "48328436505"
+      ],
+      "contract": "ORDINARY_ELECTROMAGNETISM_INITIAL_ONLY"
+    },
+    {
+      "id": "em-eddy-vortex-field/vortex-negative-charge",
+      "model": "em-eddy-vortex-field",
+      "key": "vortex-negative-charge",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 80,
+      "previousRuns": [
+        "48328436505",
+        "48328436505"
+      ],
+      "contract": "ORDINARY_ELECTROMAGNETISM_INITIAL_ONLY"
+    },
+    {
+      "id": "em-eddy-vortex-field/vortex-neutral-crossing",
+      "model": "em-eddy-vortex-field",
+      "key": "vortex-neutral-crossing",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 81,
+      "previousRuns": [
+        "48328436505",
+        "48328436505"
+      ],
+      "contract": "ORDINARY_ELECTROMAGNETISM_INITIAL_ONLY"
+    },
+    {
+      "id": "em-eddy-vortex-field/vortex-zero-ramp",
+      "model": "em-eddy-vortex-field",
+      "key": "vortex-zero-ramp",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 82,
+      "previousRuns": [
+        "48328436505",
+        "48328436505"
+      ],
+      "contract": "ORDINARY_ELECTROMAGNETISM_INITIAL_ONLY"
+    },
+    {
+      "id": "em-eddy-vortex-field/eddy-zero-damping",
+      "model": "em-eddy-vortex-field",
+      "key": "eddy-zero-damping",
+      "executionBoundary": "MODEL_LOCAL_CLASSROOM",
+      "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
+      "originalLine": 83,
+      "previousRuns": [
+        "48328436505",
+        "48328436505"
+      ],
+      "contract": "ORDINARY_ELECTROMAGNETISM_INITIAL_ONLY"
+    },
+    {
+      "id": "mech-projectile-coupling/flat-throw-onto-37deg",
+      "model": "mech-projectile-coupling",
+      "key": "flat-throw-onto-37deg",
+      "executionBoundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "original": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "originalLine": 163,
+      "previousRuns": [
+        "48197852161;48206833386;48207524827",
+        "48197852161;48206833386;48207524827"
+      ],
+      "contract": "ORDINARY_BENIGN_TABLETOP_INITIAL_ONLY"
+    },
+    {
+      "id": "mech-projectile-coupling/semicircle-trough-hit",
+      "model": "mech-projectile-coupling",
+      "key": "semicircle-trough-hit",
+      "executionBoundary": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "original": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "originalLine": 164,
+      "previousRuns": [
+        "48023691291;48206833386;48207192400",
+        "48023691291;48206833386;48207192400"
+      ],
+      "contract": "ORDINARY_BENIGN_TABLETOP_INITIAL_ONLY"
+    },
+    {
+      "id": "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox",
+      "model": "stse-gravity-assist-rendezvous",
+      "key": "rendezvous-prograde-paradox",
+      "executionBoundary": "AUTHORIZED_PAUSED_CLASSROOM_ONLY",
+      "original": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "originalLine": 220,
+      "previousRuns": [
+        "48024875442",
+        "48024875442"
+      ],
+      "contract": "READ_ONLY_PAUSED_CLASSROOM"
+    }
+  ],
+  "historicalRuns": {
+    "48195757387": {
+      "id": 48195757387,
+      "source": "810ee5a5f60edc39f12dac731a6e987c17732a9d",
+      "head": "cloud/v4-direct-manipulation-dot",
+      "path": ".github/workflows/v4-dot-direct-m10-binary-static-r528.yml",
+      "status": "failure",
+      "arts": [
+        {
+          "name": "dot-direct-m10-static-binary",
+          "id": 16233367038,
+          "digest": "sha256:87e305b9c6cded55b69dc48fa68345cf8ba89ca9c181261a1534e4f9227af09d",
+          "expired": false,
+          "size": 1812810
+        }
+      ]
+    },
+    "48196805328": {
+      "id": 48196805328,
+      "source": "f544d6a2c31f44fbaba237c34b07409399d2b689",
+      "head": "cloud/v4-direct-manipulation-dot",
+      "path": ".github/workflows/v4-dot-direct-m10-binary-static-web-r535.yml",
+      "status": "success",
+      "arts": [
+        {
+          "name": "dot-direct-m10-static-binary",
+          "id": 16234442008,
+          "digest": "sha256:6d6729aaa2cc6b3f99259342402d811275de1db30f44f78bb4a3b8be5a820500",
+          "expired": false,
+          "size": 1290705
+        }
+      ]
+    },
+    "48331258904": {
+      "id": 48331258904,
+      "source": "34a9925435e22c2ad8e3957f605505607f13ef13",
+      "head": "cloud/v4-final-astra-p01-20261209",
+      "path": ".github/workflows/v4-astra-p01-fixed-presentations.yml",
+      "status": "failure",
+      "arts": [
+        {
+          "name": "p01-fixed-stock-lane-0",
+          "id": 16298382205,
+          "digest": "sha256:c6f6939296f2783e797188337979d93bed5769dfb93470f13bdfd91234f8a82d",
+          "expired": false,
+          "size": 25644729
+        },
+        {
+          "name": "p01-fixed-stock-lane-1",
+          "id": 16298232153,
+          "digest": "sha256:c5dab3d4920b2868d8b33d462462961cdba2e278e9270084461463b73c0a8a75",
+          "expired": false,
+          "size": 12854972
+        }
+      ]
+    },
+    "48328436505": {
+      "id": 48328436505,
+      "source": "5df25a91321e7ab40aceb16aa5b88ea7e039225e",
+      "head": "cloud/v4-final-astra-p01-20261209",
+      "path": ".github/workflows/v4-astra-p01-current-ordinary-stock.yml",
+      "status": "success",
+      "arts": [
+        {
+          "name": "p01-ordinary-stock-lane-2",
+          "id": 16297786855,
+          "digest": "sha256:1b96955abb05d5e565b0ae3053adcf9984d8f3413f8115663838b1d659ebfc5c",
+          "expired": false,
+          "size": 26673965
+        },
+        {
+          "name": "p01-ordinary-stock-lane-0",
+          "id": 16296638627,
+          "digest": "sha256:2df3cb6e21598e69f6533256a15f3feb9c858d6ad37ef3467cde07ed41a92a28",
+          "expired": false,
+          "size": 30535136
+        },
+        {
+          "name": "p01-ordinary-stock-lane-1",
+          "id": 16295274044,
+          "digest": "sha256:9459c60e3a8b3a7ba84e9b5d8c7e1d1e42a329a30558798385f59fe9ed403020",
+          "expired": false,
+          "size": 26501264
+        }
+      ]
+    },
+    "48197852161": {
+      "id": 48197852161,
+      "source": "01fb111632563c75f972cffb024012237bc36314",
+      "head": "cloud/v4-direct-manipulation-dot",
+      "path": ".github/workflows/v4-dot-direct-m04-classroom-mass-r543.yml",
+      "status": "success",
+      "arts": [
+        {
+          "name": "dot-direct-m04-classroom-mass",
+          "id": 16234881521,
+          "digest": "sha256:cd5e02a6a73ffe69daf6fc5370f7ec5d95a05357bc1d4b9a97623a44679e2306",
+          "expired": false,
+          "size": 2305173
+        }
+      ]
+    },
+    "48206833386": {
+      "id": 48206833386,
+      "source": "7797e3f4ea6baf6503bf15f16a5a701b54ac60ab",
+      "head": "cloud/v4-direct-manipulation-dot",
+      "path": ".github/workflows/v4-dot-direct-m04-presentation-r595.yml",
+      "status": "failure",
+      "arts": [
+        {
+          "name": "dot-direct-m04-static-compact",
+          "id": 16239136296,
+          "digest": "sha256:5114bbbd24bf49cc7955b8fc819fa462bad9141f8caaa23a1ef50b5ddf267935",
+          "expired": false,
+          "size": 5523365
+        }
+      ]
+    },
+    "48207524827": {
+      "id": 48207524827,
+      "source": "dbdf0e73585cbe7bdd9245905dd634714acdc92e",
+      "head": "cloud/v4-direct-manipulation-dot",
+      "path": ".github/workflows/v4-dot-direct-m04-s02-compact-r600.yml",
+      "status": "success",
+      "arts": [
+        {
+          "name": "dot-direct-m04-s02-compact-r600",
+          "id": 16237993130,
+          "digest": "sha256:c9c8b5a0c1ba3d4dcf3c092f7400a2b87c9e21261a2fd2aebe57d5c138c8733e",
+          "expired": false,
+          "size": 2912300
+        }
+      ]
+    },
+    "48207192400": {
+      "id": 48207192400,
+      "source": "c857698ebcc364bf4e78bda0105fb9bc45a1e50d",
+      "head": "cloud/v4-direct-manipulation-dot",
+      "path": ".github/workflows/v4-dot-direct-m04-compact-web-r597.yml",
+      "status": "failure",
+      "arts": [
+        {
+          "name": "dot-direct-m04-static-compact-web-r597",
+          "id": 16238802081,
+          "digest": "sha256:d1e564e797d364dfdbded9c178729fc03a33c6e88b301937ea3534d5c81d94fe",
+          "expired": false,
+          "size": 190745
+        }
+      ]
+    },
+    "48024875442": {
+      "id": 48024875442,
+      "source": "3c9d9e38c61b9979b101f403363941cc32b06ac2",
+      "head": "cloud/v4-direct-manipulation-dot",
+      "path": ".github/workflows/v4-dot-direct-compound-space.yml",
+      "status": "success",
+      "arts": [
+        {
+          "name": "dot-direct-compound-space-evidence",
+          "id": 16150927898,
+          "digest": "sha256:4716657e0afed02646c520cf40ff63473f801bca369144cfc7fe47d7b34dcf1b",
+          "expired": false,
+          "size": 5084966
+        }
+      ]
+    }
+  }
+}
