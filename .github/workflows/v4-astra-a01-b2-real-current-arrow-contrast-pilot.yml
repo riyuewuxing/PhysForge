@@ -1,0 +1,101 @@
+name: 'B2 temporary classroom pilot: recover real signed current arrows from the wire core; independent KCL, stock tests and native paint'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-b2-real-current-arrow-contrast-pilot.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 6542139db1e63f69b2f04ab92a13ba6e22e2f68e
+  PF_UI_PRODUCT: '6542139db1e63f69b2f04ab92a13ba6e22e2f68e'
+jobs:
+  engineering:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with: {name: a01-cf3a-final-four-flagships, path: baseline, repository: riyuewuxing/PhysForge, run-id: 48745056888, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - name: Build only a temporary protected candidate and measure the same native physical configuration
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/gold display
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          test "$(git rev-parse 'HEAD:simulations/circuit-dc-capacitor-mna/dividerView.ts')" = 15fa31b80f00a121c2a1395a6d4a2ea995c1f505
+          cp "$A01/b2-current-ink.ts.trial" simulations/circuit-dc-capacitor-mna/dividerView.ts
+          git diff --check
+          git diff -- simulations/circuit-dc-capacitor-mna/dividerView.ts > evidence/trial.diff
+          sha256sum evidence/trial.diff > evidence/trial.diff.SHA256
+          (cd fonts;sha256sum -c SHA256SUMS);install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          pnpm exec vitest run simulations/circuit-dc-capacitor-mna --reporter=json --outputFile=evidence/targeted-tests.json
+          VITE_BASE_PATH=/PhysForge/ pnpm -r --filter '!@physforge/singlefile-exporter' --if-present build >evidence/build.log 2>&1
+          mv apps/web/dist display/PhysForge
+          (cd display/PhysForge;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/pilot-pages.SHA256
+          test "$(wc -l <evidence/pilot-pages.SHA256)" = 648
+          export PF_ENTRY="$(node -e "const h=require('node:fs').readFileSync('display/PhysForge/index.html','utf8');const e=h.match(/src=\"(\/PhysForge\/assets\/index-[^\"]+\.js)\"/);if(!e)process.exit(1);console.log(e[1])")"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory display >evidence/local-http.log 2>&1 & srv=$!
+          trap 'kill "$srv" 2>/dev/null || true' EXIT
+          for i in {1..25}; do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null;then break;fi;sleep .2;done
+          node "$A01/goldpair_b2_independent_reference_pilot.mjs"
+          python3 -m venv "$RUNNER_TEMP/fig"; "$RUNNER_TEMP/fig/bin/pip" --disable-pip-version-check install Pillow==11.3.0
+          "$RUNNER_TEMP/fig/bin/python" "$A01/goldpair_b2_reference_ink_score.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-b2-independent-current-mark-actual-drawings, path: evidence/, if-no-files-found: error, retention-days: 30}
