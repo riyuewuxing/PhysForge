@@ -37,8 +37,8 @@ let browser,site;
 try{
  site=await startDistServer();browser=await launchBrowser();
  for(const c of stock){
-  const a=manifest.rows.find(q=>q.key===c.id&&q.model===model);assert.ok(a);const file=a.file,html=path.resolve('offline',file);
-  const raw=fs.readFileSync(html);assert.equal(h(raw),a.sha256);assert.equal(raw.length,a.bytes);assert.ok(raw.length<=2500000,'exact native HTML cap');report.exports.push({file,bytes:raw.length,sha256:h(raw)});
+  const stockFile=manifest.rows.find(q=>q.key===c.id&&q.model===model);assert.ok(stockFile);const file=stockFile.file,html=path.resolve('offline',file);
+  const raw=fs.readFileSync(html);assert.equal(h(raw),stockFile.sha256);assert.equal(raw.length,stockFile.bytes);assert.ok(raw.length<=2500000,'exact native HTML cap');report.exports.push({file,bytes:raw.length,sha256:h(raw)});
   for(const offline of [false,true]){
    const host=offline?'file':'web',cid=offline?'sf-canvas':'simulation-canvas';
    const row={host,preset:c.id,images:[],errors:[],status:'HOLD'};report.rows.push(row);
