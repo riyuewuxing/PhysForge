@@ -43,3 +43,6 @@ Viewed every tile of [contact sheets 079–081](https://github.com/riyuewuxing/P
 ## 2026-12-11 10:18 UTC · E04 / B3 / B2 的产品更正，E10 仍如实待验
 现行产品 `20b37f919166829e2908963c9e81713c5e3af83d` 的 Web 两根与 0839 全字节相同（[双根 648/648 全字节](https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888)）；[0839 四张原生匹配图及物理状态](https://github.com/riyuewuxing/PhysForge/actions/runs/48760515485/artifacts/16509412917)。E04 轨距154→199.5，对照216.5；杆中心500.5→517，对照533.5。保住场量输入/命中点。B3 玻璃左右边缘 261/738→288/773，对照288/775；保留 35°→59.35755° 及 Fresnel R=0.08614，不能为了仿图画错折射。[真实同状态原图与 72 项测试](https://github.com/riyuewuxing/PhysForge/actions/runs/48751947021)。B2 理想电源/灯泡测量仅拉开有符号箭头与导线间距，不给理想电压表画电流。[原图、旧/新与独立 KCL](https://github.com/riyuewuxing/PhysForge/actions/runs/48755370240/artifacts/16506041281)。E10 的参考没有时间戳，仅核已共同约束的机位/几何；云端软件光栅不能签 60 Hz 真设备，未冒称完全等价。
 三处均属局部技术改善；对照仍须逐字段确认。四套正式签字仍 0/4，不把四张图或工程绿灯当成正式认可。
+
+## 469323f1 同态四图复审（不是四个签字）
+在1024×571、DPR1、同一 Chromium 158.0.8127.88 逐组查看实际参考、实际课堂和仪表。原始可下载[四组PNG与同态数值](https://github.com/riyuewuxing/PhysForge/actions/runs/48767341602/artifacts/16512503456)；原件SHA与不同像素包围盒见 [机器索引](./CURRENT_4693_PLATFORM_AND_GOLD.json)。相对0839，B3与E10每个RGBA像素完全相同；B2有11个不同像素/584704（最大12/255），E04有20个（最大14/255）。B3保持35°入射时真实59.35755°折射，不能迁就参考错角；B2保留实际灯泡电流与理想电压计零流；E04保持力与感应方向；E10仍有真实回磁场线。同态测量不改变先前列出的工作台差异、参考没有给出独立E10时标之限制或真实硬件60Hz门槛。正式四组均未签字。
