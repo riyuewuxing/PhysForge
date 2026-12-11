@@ -1,0 +1,34 @@
+name: 'Verify exact isolated branch product push for only licensed pupil adapter and single local thermal stylesheet'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-check-native-header-css-and-licensed-pupil-source-before-promotion.yml']
+permissions: {contents: read}
+jobs:
+  headers:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+            /docs/final-parallel/astra-final-seal-20261210/a01/check_65_native_product_paths_before_commit.py
+      - name: Require artifact-only noncone and no product source paths
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "cloud/v4-astra-final-seal-a01-20261210"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 2
+          /usr/bin/python3 "docs/final-parallel/astra-final-seal-20261210/a01/check_65_native_product_paths_before_commit.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-65-unique-source-and-thermal-css-push-filter-audit, path: evidence/, retention-days: 30, if-no-files-found: error}
