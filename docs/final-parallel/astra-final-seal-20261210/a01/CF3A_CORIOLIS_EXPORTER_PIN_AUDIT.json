@@ -1,0 +1,85 @@
+{
+  "old": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+  "current": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+  "previousFailure": 48747861798,
+  "actualPins": [
+    [
+      "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "28f52949fa7ad2e4f1fdbf4607319353a358e662",
+      "28f52949fa7ad2e4f1fdbf4607319353a358e662",
+      "28f52949fa7ad2e4f1fdbf4607319353a358e662"
+    ],
+    [
+      "simulations/comp-chaos-normal-coriolis/engine.ts",
+      "38ad992b73c310b19296a37abc0a0967a520d9ee",
+      "38ad992b73c310b19296a37abc0a0967a520d9ee",
+      "38ad992b73c310b19296a37abc0a0967a520d9ee"
+    ],
+    [
+      "simulations/comp-chaos-normal-coriolis/presets.ts",
+      "092f44226fcf3f196a58602066b95b352492a174",
+      "092f44226fcf3f196a58602066b95b352492a174",
+      "092f44226fcf3f196a58602066b95b352492a174"
+    ],
+    [
+      "simulations/comp-chaos-normal-coriolis/PHYSICS_SPEC.md",
+      "e8e878aedc6a64380ff64ce6693df0851c30770c",
+      "e8e878aedc6a64380ff64ce6693df0851c30770c",
+      "e8e878aedc6a64380ff64ce6693df0851c30770c"
+    ],
+    [
+      "apps/web/src/App.tsx",
+      "53ff479264c610e1f94747cceb271b72fed7f9f6",
+      "53ff479264c610e1f94747cceb271b72fed7f9f6",
+      "53ff479264c610e1f94747cceb271b72fed7f9f6"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "b0179cf72dc6381f0424fa7209ec74849fd54d65",
+      "b0179cf72dc6381f0424fa7209ec74849fd54d65",
+      "b0179cf72dc6381f0424fa7209ec74849fd54d65"
+    ],
+    [
+      "apps/web/src/components/DirectScalarControls.tsx",
+      "d79ea1dfd67a1b8e9b4aceb3c1e66b715a48b433",
+      "d79ea1dfd67a1b8e9b4aceb3c1e66b715a48b433",
+      "d79ea1dfd67a1b8e9b4aceb3c1e66b715a48b433"
+    ],
+    [
+      "apps/web/src/components/RightControlPanel.tsx",
+      "d524f55e23e97e8b0c8d89e1e53003efa361d535",
+      "d524f55e23e97e8b0c8d89e1e53003efa361d535",
+      "d524f55e23e97e8b0c8d89e1e53003efa361d535"
+    ],
+    [
+      "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "84bea6359053ef0e4ecf8905c7230b3e5c7866ad",
+      "84bea6359053ef0e4ecf8905c7230b3e5c7866ad",
+      "84bea6359053ef0e4ecf8905c7230b3e5c7866ad"
+    ],
+    [
+      "apps/singlefile-exporter/export.mjs",
+      "78e2b7acdfa281a611e3fafd844715ea9d43e7c6",
+      "78e2b7acdfa281a611e3fafd844715ea9d43e7c6",
+      "2dbf0a19a84c77e19d2662e74cd74eb03d4efc17"
+    ],
+    [
+      "scripts/visual-audit.mjs",
+      "d16be8bfe52288d66dd30804c570b8ebee7d2c45",
+      "d16be8bfe52288d66dd30804c570b8ebee7d2c45",
+      "d16be8bfe52288d66dd30804c570b8ebee7d2c45"
+    ]
+  ],
+  "offline": {
+    "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+    "old": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb",
+    "new": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb",
+    "sizes": [
+      2189879,
+      2189879
+    ],
+    "wholeExact": true,
+    "embeddedChanges": []
+  },
+  "basis": "Only changed source pin is the real standalone exporter. Diff from historical SHA is a model-scoped short pupil CSS insertion limited to max-height:800; the 1440x900 named standalone was independently observed byte-identical to FB55 on CF3A; both historical and current exporter pins and the emitted file SHA are now required by the additional test. The original driver/old pin and failure are retained, every physics, camera, direct editing assertion unchanged."
+}
