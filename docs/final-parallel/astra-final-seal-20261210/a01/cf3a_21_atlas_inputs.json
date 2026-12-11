@@ -1,0 +1,87 @@
+[
+  {
+    "id": 16498965258,
+    "sha256": "78f4314774e0d522131342c58cf9014cc12c7303d3cb448015c05766fea22574",
+    "use": "unchanged18"
+  },
+  {
+    "id": 16498521556,
+    "sha256": "99c7cd301d3c76bdf0a4f9a13c164a55773909ec1b67416cd2c3a511d63af404",
+    "use": "unchanged18"
+  },
+  {
+    "id": 16497888600,
+    "sha256": "453571028e4cad8cd453d1f86798f84bfacad9f62faa27886a9362628081cbee",
+    "use": "unchanged18"
+  },
+  {
+    "id": 16497639811,
+    "sha256": "d79cd3cea89e7107368f4d757ca8d90944ad82b4355b8793f43b6c5fb1a315dd",
+    "use": "unchanged18"
+  },
+  {
+    "id": 16497394322,
+    "sha256": "40cf03c60fd4d7ee19babf04d4bda56c7943565dc04cde3bc768a38210f0018d",
+    "use": "unchanged18"
+  },
+  {
+    "id": 16497384407,
+    "sha256": "d7c3f2854aa8a6df13a94e81e0e43e1d1867555814edd823c5a4b0d4208761a8",
+    "use": "unchanged18"
+  },
+  {
+    "id": 16497334335,
+    "sha256": "98263dad167ec880eb0ca61eabf65622be487fd04752e976d8808b5cf1fa4013",
+    "use": "unchanged18"
+  },
+  {
+    "id": 16497239682,
+    "sha256": "23ac2ba85ec1463e8cf1de291884e7b58cf51df7e4fa5dc23f2d9c8580c39d68",
+    "use": "unchanged18"
+  },
+  {
+    "id": 16501210881,
+    "sha256": "6444216703355dbc13de4ccaab8c1e05b2af3b119db91328be4ee2744a7edac7",
+    "use": "corrected3"
+  },
+  {
+    "id": 16501066351,
+    "sha256": "a7ac549c1e892568f53dee1d68483225af7450270276a89ba268216bb3b88198",
+    "use": "corrected3"
+  },
+  {
+    "id": 16500626626,
+    "sha256": "096c017e1f59285a5ea4ed69f544886efbb8a7c271a902d5f5857fb28d451a8a",
+    "use": "corrected3"
+  },
+  {
+    "id": 16500477930,
+    "sha256": "724168ff9feebc2530bba33776a76cbf2c4ac460c975e848b84b826f6815010b",
+    "use": "corrected3"
+  },
+  {
+    "id": 16500467917,
+    "sha256": "c0b5255940532edda61626878d822cdbc8041d444a059cd011be9c2ea817acb8",
+    "use": "corrected3"
+  },
+  {
+    "id": 16500167934,
+    "sha256": "bac9ab81e0f3c785da671c4797caca6af5111ade848fa1218472807126177f88",
+    "use": "corrected3"
+  },
+  {
+    "id": 16499923083,
+    "sha256": "b08e181a2d67b0bb180fe3595ed8af9ef58da43183e6bcb22db0023a87db732d",
+    "use": "corrected3"
+  },
+  {
+    "id": 16498924978,
+    "sha256": "29dbc97d7719c383805a51d004e2f04d93e1a9c0443ee18b60c2ca46a7d6114e",
+    "use": "corrected3"
+  },
+  {
+    "id": 16443014111,
+    "sha256": "51b7f90425f3f795fab84609753523ddceababb9df05b10d5c4ac69522986d28",
+    "use": "prior504"
+  }
+]
