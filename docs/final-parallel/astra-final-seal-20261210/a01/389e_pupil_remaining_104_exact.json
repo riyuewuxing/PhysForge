@@ -1,0 +1,741 @@
+{
+  "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+  "oldAdapterGit": "d13a34ec3e6ddf01ff90de46a79ae08bbbbe487b",
+  "candidate": "be8e3a8b336c10e0e7011092e36f109a76c9e77d45889a3bcdd45871ef9f9604",
+  "css": "cb57e1199bcc4fbbdbc5e32bce595ff1e2f5acea8b443331cc811226e9c56b85",
+  "rows": [
+    {
+      "id": "builder-circuit-mna/bridge-capacitor-polarity",
+      "model": "builder-circuit-mna",
+      "key": "bridge-capacitor-polarity",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 0
+    },
+    {
+      "id": "builder-circuit-mna/closed-circuit-max-power",
+      "model": "builder-circuit-mna",
+      "key": "closed-circuit-max-power",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 1
+    },
+    {
+      "id": "builder-circuit-mna/closed-power-short-circuit",
+      "model": "builder-circuit-mna",
+      "key": "closed-power-short-circuit",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 2
+    },
+    {
+      "id": "builder-circuit-mna/divider-lamp-measurement",
+      "model": "builder-circuit-mna",
+      "key": "divider-lamp-measurement",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 3
+    },
+    {
+      "id": "builder-circuit-mna/nonlinear-diode-iv",
+      "model": "builder-circuit-mna",
+      "key": "nonlinear-diode-iv",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 4
+    },
+    {
+      "id": "builder-circuit-mna/nonlinear-lamp-iv",
+      "model": "builder-circuit-mna",
+      "key": "nonlinear-lamp-iv",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 5
+    },
+    {
+      "id": "builder-circuit-mna/rc-charging-curve",
+      "model": "builder-circuit-mna",
+      "key": "rc-charging-curve",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 6
+    },
+    {
+      "id": "builder-circuit-mna/rc-discharging-curve",
+      "model": "builder-circuit-mna",
+      "key": "rc-discharging-curve",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 7
+    },
+    {
+      "id": "builder-circuit-mna/series-parallel-branches",
+      "model": "builder-circuit-mna",
+      "key": "series-parallel-branches",
+      "adapterModel": "circuit-dc-capacitor-mna",
+      "shard": 8
+    },
+    {
+      "id": "builder-optics-ray/double-slit-interference",
+      "model": "builder-optics-ray",
+      "key": "double-slit-interference",
+      "adapterModel": "optics-ray-studio",
+      "shard": 9
+    },
+    {
+      "id": "builder-optics-ray/optical-fiber",
+      "model": "builder-optics-ray",
+      "key": "optical-fiber",
+      "adapterModel": "optics-ray-studio",
+      "shard": 10
+    },
+    {
+      "id": "builder-optics-ray/parallel-glass-slab",
+      "model": "builder-optics-ray",
+      "key": "parallel-glass-slab",
+      "adapterModel": "optics-ray-studio",
+      "shard": 11
+    },
+    {
+      "id": "builder-optics-ray/prism-dispersion",
+      "model": "builder-optics-ray",
+      "key": "prism-dispersion",
+      "adapterModel": "optics-ray-studio",
+      "shard": 12
+    },
+    {
+      "id": "builder-optics-ray/thin-lens-real-image",
+      "model": "builder-optics-ray",
+      "key": "thin-lens-real-image",
+      "adapterModel": "optics-ray-studio",
+      "shard": 13
+    },
+    {
+      "id": "builder-optics-ray/tir-water-air",
+      "model": "builder-optics-ray",
+      "key": "tir-water-air",
+      "adapterModel": "optics-ray-studio",
+      "shard": 14
+    },
+    {
+      "id": "em-ac-generator-rms/dc-ac-superposition",
+      "model": "em-ac-generator-rms",
+      "key": "dc-ac-superposition",
+      "adapterModel": "em-ac-generator-rms",
+      "shard": 15
+    },
+    {
+      "id": "em-ac-generator-rms/full-wave-rectifier-rms",
+      "model": "em-ac-generator-rms",
+      "key": "full-wave-rectifier-rms",
+      "adapterModel": "em-ac-generator-rms",
+      "shard": 16
+    },
+    {
+      "id": "em-ac-generator-rms/half-wave-rectifier-rms",
+      "model": "em-ac-generator-rms",
+      "key": "half-wave-rectifier-rms",
+      "adapterModel": "em-ac-generator-rms",
+      "shard": 17
+    },
+    {
+      "id": "em-ac-generator-rms/sine-ac-neutral-plane",
+      "model": "em-ac-generator-rms",
+      "key": "sine-ac-neutral-plane",
+      "adapterModel": "em-ac-generator-rms",
+      "shard": 18
+    },
+    {
+      "id": "em-capacitor-millikan/capacitor-reference-double-gap",
+      "model": "em-capacitor-millikan",
+      "key": "capacitor-reference-double-gap",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 19
+    },
+    {
+      "id": "em-capacitor-millikan/capacitor-reversed-polarity",
+      "model": "em-capacitor-millikan",
+      "key": "capacitor-reversed-polarity",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 20
+    },
+    {
+      "id": "em-capacitor-millikan/closed-switch-const-u",
+      "model": "em-capacitor-millikan",
+      "key": "closed-switch-const-u",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 21
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-free-fall",
+      "model": "em-capacitor-millikan",
+      "key": "millikan-free-fall",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 22
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-oil-drop-balance",
+      "model": "em-capacitor-millikan",
+      "key": "millikan-oil-drop-balance",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 23
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-rise-contact",
+      "model": "em-capacitor-millikan",
+      "key": "millikan-rise-contact",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 0
+    },
+    {
+      "id": "em-capacitor-millikan/open-switch-distance-invariant",
+      "model": "em-capacitor-millikan",
+      "key": "open-switch-distance-invariant",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 1
+    },
+    {
+      "id": "em-capacitor-millikan/top-plate-grounded-potential",
+      "model": "em-capacitor-millikan",
+      "key": "top-plate-grounded-potential",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 2
+    },
+    {
+      "id": "em-induction-double-rod/double-rod-constant-force",
+      "model": "em-induction-double-rod",
+      "key": "double-rod-constant-force",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 3
+    },
+    {
+      "id": "em-induction-double-rod/double-rod-momentum-conservation",
+      "model": "em-induction-double-rod",
+      "key": "double-rod-momentum-conservation",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 4
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-battery-drive",
+      "model": "em-induction-double-rod",
+      "key": "single-rod-battery-drive",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 5
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-capacitor",
+      "model": "em-induction-double-rod",
+      "key": "single-rod-capacitor",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 6
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+      "model": "em-induction-double-rod",
+      "key": "single-rod-ideal-cap-constant-force",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 7
+    },
+    {
+      "id": "em-induction-double-rod/unequal-double-rod-momentum",
+      "model": "em-induction-double-rod",
+      "key": "unequal-double-rod-momentum",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 8
+    },
+    {
+      "id": "em-lc-rlc-oscillation/lc-free-energy-exchange",
+      "model": "em-lc-rlc-oscillation",
+      "key": "lc-free-energy-exchange",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 9
+    },
+    {
+      "id": "em-lc-rlc-oscillation/lc-lossless-detuned",
+      "model": "em-lc-rlc-oscillation",
+      "key": "lc-lossless-detuned",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 10
+    },
+    {
+      "id": "em-lc-rlc-oscillation/lc-lossless-resonance",
+      "model": "em-lc-rlc-oscillation",
+      "key": "lc-lossless-resonance",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 11
+    },
+    {
+      "id": "em-lc-rlc-oscillation/lc-zero-excitation",
+      "model": "em-lc-rlc-oscillation",
+      "key": "lc-zero-excitation",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 12
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-critical-decay",
+      "model": "em-lc-rlc-oscillation",
+      "key": "rlc-critical-decay",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 13
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-damped-decay",
+      "model": "em-lc-rlc-oscillation",
+      "key": "rlc-damped-decay",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 14
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-detuned-driven",
+      "model": "em-lc-rlc-oscillation",
+      "key": "rlc-detuned-driven",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 15
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-overdamped-decay",
+      "model": "em-lc-rlc-oscillation",
+      "key": "rlc-overdamped-decay",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 16
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-series-resonance-peak",
+      "model": "em-lc-rlc-oscillation",
+      "key": "rlc-series-resonance-peak",
+      "adapterModel": "em-lc-rlc-oscillation",
+      "shard": 17
+    },
+    {
+      "id": "em-transformer-grid/grid-10x-reference",
+      "model": "em-transformer-grid",
+      "key": "grid-10x-reference",
+      "adapterModel": "em-transformer-grid",
+      "shard": 18
+    },
+    {
+      "id": "em-transformer-grid/grid-infeasible-request",
+      "model": "em-transformer-grid",
+      "key": "grid-infeasible-request",
+      "adapterModel": "em-transformer-grid",
+      "shard": 19
+    },
+    {
+      "id": "em-transformer-grid/grid-zero-power",
+      "model": "em-transformer-grid",
+      "key": "grid-zero-power",
+      "adapterModel": "em-transformer-grid",
+      "shard": 20
+    },
+    {
+      "id": "em-transformer-grid/high-voltage-10x-vs-20x",
+      "model": "em-transformer-grid",
+      "key": "high-voltage-10x-vs-20x",
+      "adapterModel": "em-transformer-grid",
+      "shard": 21
+    },
+    {
+      "id": "em-wireframe-rotation/circle-gradient-flux",
+      "model": "em-wireframe-rotation",
+      "key": "circle-gradient-flux",
+      "adapterModel": "em-wireframe-rotation",
+      "shard": 22
+    },
+    {
+      "id": "em-wireframe-rotation/disk-driven-power",
+      "model": "em-wireframe-rotation",
+      "key": "disk-driven-power",
+      "adapterModel": "em-wireframe-rotation",
+      "shard": 23
+    },
+    {
+      "id": "em-wireframe-rotation/disk-reverse-drive",
+      "model": "em-wireframe-rotation",
+      "key": "disk-reverse-drive",
+      "adapterModel": "em-wireframe-rotation",
+      "shard": 0
+    },
+    {
+      "id": "em-wireframe-rotation/dual-opposite-field-2x-emf",
+      "model": "em-wireframe-rotation",
+      "key": "dual-opposite-field-2x-emf",
+      "adapterModel": "em-wireframe-rotation",
+      "shard": 1
+    },
+    {
+      "id": "em-wireframe-rotation/faraday-copper-disk",
+      "model": "em-wireframe-rotation",
+      "key": "faraday-copper-disk",
+      "adapterModel": "em-wireframe-rotation",
+      "shard": 2
+    },
+    {
+      "id": "em-wireframe-rotation/rotating-rod-cutting",
+      "model": "em-wireframe-rotation",
+      "key": "rotating-rod-cutting",
+      "adapterModel": "em-wireframe-rotation",
+      "shard": 3
+    },
+    {
+      "id": "em-wireframe-rotation/triangle-loop-linear-emf",
+      "model": "em-wireframe-rotation",
+      "key": "triangle-loop-linear-emf",
+      "adapterModel": "em-wireframe-rotation",
+      "shard": 4
+    },
+    {
+      "id": "em-wireframe-rotation/wireframe-offgrid-flux",
+      "model": "em-wireframe-rotation",
+      "key": "wireframe-offgrid-flux",
+      "adapterModel": "em-wireframe-rotation",
+      "shard": 5
+    },
+    {
+      "id": "exp-mechanics-error-lab/af-ideal-compensated-origin",
+      "model": "exp-mechanics-error-lab",
+      "key": "af-ideal-compensated-origin",
+      "adapterModel": "exp-mechanics-error-lab",
+      "shard": 6
+    },
+    {
+      "id": "mech-block-conveyor/conveyor-horizontal-startup",
+      "model": "mech-block-conveyor",
+      "key": "conveyor-horizontal-startup",
+      "adapterModel": "mech-block-conveyor",
+      "shard": 7
+    },
+    {
+      "id": "mech-block-conveyor/conveyor-misconception-positive-friction",
+      "model": "mech-block-conveyor",
+      "key": "conveyor-misconception-positive-friction",
+      "adapterModel": "mech-block-conveyor",
+      "shard": 8
+    },
+    {
+      "id": "mech-block-conveyor/plank-smooth-ground-momentum",
+      "model": "mech-block-conveyor",
+      "key": "plank-smooth-ground-momentum",
+      "adapterModel": "mech-block-conveyor",
+      "shard": 9
+    },
+    {
+      "id": "mech-conical-turntable/conical-pendulum-rest",
+      "model": "mech-conical-turntable",
+      "key": "conical-pendulum-rest",
+      "adapterModel": "mech-conical-turntable",
+      "shard": 10
+    },
+    {
+      "id": "mech-conical-turntable/conical-pendulum-steady",
+      "model": "mech-conical-turntable",
+      "key": "conical-pendulum-steady",
+      "adapterModel": "mech-conical-turntable",
+      "shard": 11
+    },
+    {
+      "id": "mech-conical-turntable/turntable-a-dominant",
+      "model": "mech-conical-turntable",
+      "key": "turntable-a-dominant",
+      "adapterModel": "mech-conical-turntable",
+      "shard": 12
+    },
+    {
+      "id": "mech-conical-turntable/turntable-balanced",
+      "model": "mech-conical-turntable",
+      "key": "turntable-balanced",
+      "adapterModel": "mech-conical-turntable",
+      "shard": 13
+    },
+    {
+      "id": "mech-conical-turntable/turntable-breakout",
+      "model": "mech-conical-turntable",
+      "key": "turntable-breakout",
+      "adapterModel": "mech-conical-turntable",
+      "shard": 14
+    },
+    {
+      "id": "mech-conical-turntable/turntable-friction-flip",
+      "model": "mech-conical-turntable",
+      "key": "turntable-friction-flip",
+      "adapterModel": "mech-conical-turntable",
+      "shard": 15
+    },
+    {
+      "id": "mech-constrained-velocity/boat-dock-winch",
+      "model": "mech-constrained-velocity",
+      "key": "boat-dock-winch",
+      "adapterModel": "mech-constrained-velocity",
+      "shard": 16
+    },
+    {
+      "id": "mech-constrained-velocity/dual-rope-asymmetric",
+      "model": "mech-constrained-velocity",
+      "key": "dual-rope-asymmetric",
+      "adapterModel": "mech-constrained-velocity",
+      "shard": 17
+    },
+    {
+      "id": "mech-constrained-velocity/ladder-sliding-wall",
+      "model": "mech-constrained-velocity",
+      "key": "ladder-sliding-wall",
+      "adapterModel": "mech-constrained-velocity",
+      "shard": 18
+    },
+    {
+      "id": "mech-constrained-velocity/wedge-vertical-rod",
+      "model": "mech-constrained-velocity",
+      "key": "wedge-vertical-rod",
+      "adapterModel": "mech-constrained-velocity",
+      "shard": 19
+    },
+    {
+      "id": "mech-dynamic-equilibrium/active-pulley-symmetry",
+      "model": "mech-dynamic-equilibrium",
+      "key": "active-pulley-symmetry",
+      "adapterModel": "mech-dynamic-equilibrium",
+      "shard": 20
+    },
+    {
+      "id": "mech-dynamic-equilibrium/fixed-rod-support-moment",
+      "model": "mech-dynamic-equilibrium",
+      "key": "fixed-rod-support-moment",
+      "adapterModel": "mech-dynamic-equilibrium",
+      "shard": 21
+    },
+    {
+      "id": "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+      "model": "mech-dynamic-equilibrium",
+      "key": "hemisphere-suspended-rope",
+      "adapterModel": "mech-dynamic-equilibrium",
+      "shard": 22
+    },
+    {
+      "id": "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+      "model": "mech-dynamic-equilibrium",
+      "key": "hinged-rod-compression-tension",
+      "adapterModel": "mech-dynamic-equilibrium",
+      "shard": 23
+    },
+    {
+      "id": "mech-dynamic-equilibrium/similar-triangle-support",
+      "model": "mech-dynamic-equilibrium",
+      "key": "similar-triangle-support",
+      "adapterModel": "mech-dynamic-equilibrium",
+      "shard": 0
+    },
+    {
+      "id": "mech-kinematics-chase/both-braking-lock",
+      "model": "mech-kinematics-chase",
+      "key": "both-braking-lock",
+      "adapterModel": "mech-kinematics-chase",
+      "shard": 1
+    },
+    {
+      "id": "mech-kinematics-chase/brake-safe-margin",
+      "model": "mech-kinematics-chase",
+      "key": "brake-safe-margin",
+      "adapterModel": "mech-kinematics-chase",
+      "shard": 2
+    },
+    {
+      "id": "mech-kinematics-chase/catchup-acceleration",
+      "model": "mech-kinematics-chase",
+      "key": "catchup-acceleration",
+      "adapterModel": "mech-kinematics-chase",
+      "shard": 3
+    },
+    {
+      "id": "mech-shm-resonance/damped-phase-spiral",
+      "model": "mech-shm-resonance",
+      "key": "damped-phase-spiral",
+      "adapterModel": "mech-shm-resonance",
+      "shard": 4
+    },
+    {
+      "id": "mech-shm-resonance/forced-resonance-peak",
+      "model": "mech-shm-resonance",
+      "key": "forced-resonance-peak",
+      "adapterModel": "mech-shm-resonance",
+      "shard": 5
+    },
+    {
+      "id": "mech-shm-resonance/large-angle-nonisochronous",
+      "model": "mech-shm-resonance",
+      "key": "large-angle-nonisochronous",
+      "adapterModel": "mech-shm-resonance",
+      "shard": 6
+    },
+    {
+      "id": "mech-shm-resonance/small-angle-pendulum-reference",
+      "model": "mech-shm-resonance",
+      "key": "small-angle-pendulum-reference",
+      "adapterModel": "mech-shm-resonance",
+      "shard": 7
+    },
+    {
+      "id": "mech-shm-resonance/undamped-resonance",
+      "model": "mech-shm-resonance",
+      "key": "undamped-resonance",
+      "adapterModel": "mech-shm-resonance",
+      "shard": 8
+    },
+    {
+      "id": "mech-shm-resonance/zero-angle-equilibrium",
+      "model": "mech-shm-resonance",
+      "key": "zero-angle-equilibrium",
+      "adapterModel": "mech-shm-resonance",
+      "shard": 9
+    },
+    {
+      "id": "mech-spring-separation/external-pull-early-sep",
+      "model": "mech-spring-separation",
+      "key": "external-pull-early-sep",
+      "adapterModel": "mech-spring-separation",
+      "shard": 10
+    },
+    {
+      "id": "mech-spring-separation/horizontal-natural-length-sep",
+      "model": "mech-spring-separation",
+      "key": "horizontal-natural-length-sep",
+      "adapterModel": "mech-spring-separation",
+      "shard": 11
+    },
+    {
+      "id": "mech-vertical-circular/inner-loop-critical",
+      "model": "mech-vertical-circular",
+      "key": "inner-loop-critical",
+      "adapterModel": "mech-vertical-circular",
+      "shard": 12
+    },
+    {
+      "id": "mech-vertical-circular/inner-loop-side-turn",
+      "model": "mech-vertical-circular",
+      "key": "inner-loop-side-turn",
+      "adapterModel": "mech-vertical-circular",
+      "shard": 13
+    },
+    {
+      "id": "mech-vertical-circular/inner-loop-subcritical",
+      "model": "mech-vertical-circular",
+      "key": "inner-loop-subcritical",
+      "adapterModel": "mech-vertical-circular",
+      "shard": 14
+    },
+    {
+      "id": "optics-wave-interference/air-wedge-concave-defect",
+      "model": "optics-wave-interference",
+      "key": "air-wedge-concave-defect",
+      "adapterModel": "optics-wave-interference",
+      "shard": 15
+    },
+    {
+      "id": "optics-wave-interference/grating-missing-order-3",
+      "model": "optics-wave-interference",
+      "key": "grating-missing-order-3",
+      "adapterModel": "optics-wave-interference",
+      "shard": 16
+    },
+    {
+      "id": "optics-wave-interference/grating-overlap-invalid",
+      "model": "optics-wave-interference",
+      "key": "grating-overlap-invalid",
+      "adapterModel": "optics-wave-interference",
+      "shard": 17
+    },
+    {
+      "id": "optics-wave-interference/grating-rational-missing",
+      "model": "optics-wave-interference",
+      "key": "grating-rational-missing",
+      "adapterModel": "optics-wave-interference",
+      "shard": 18
+    },
+    {
+      "id": "optics-wave-interference/grating-single-slit",
+      "model": "optics-wave-interference",
+      "key": "grating-single-slit",
+      "adapterModel": "optics-wave-interference",
+      "shard": 19
+    },
+    {
+      "id": "optics-wave-interference/newton-bright-center",
+      "model": "optics-wave-interference",
+      "key": "newton-bright-center",
+      "adapterModel": "optics-wave-interference",
+      "shard": 20
+    },
+    {
+      "id": "optics-wave-interference/newton-dense-outer-rings",
+      "model": "optics-wave-interference",
+      "key": "newton-dense-outer-rings",
+      "adapterModel": "optics-wave-interference",
+      "shard": 21
+    },
+    {
+      "id": "optics-wave-interference/newtons-rings-standard",
+      "model": "optics-wave-interference",
+      "key": "newtons-rings-standard",
+      "adapterModel": "optics-wave-interference",
+      "shard": 22
+    },
+    {
+      "id": "optics-wave-interference/wedge-zero-angle",
+      "model": "optics-wave-interference",
+      "key": "wedge-zero-angle",
+      "adapterModel": "optics-wave-interference",
+      "shard": 23
+    },
+    {
+      "id": "thermo-piston-gas-laws/cylinder-cooling-hit-pin",
+      "model": "thermo-piston-gas-laws",
+      "key": "cylinder-cooling-hit-pin",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 0
+    },
+    {
+      "id": "thermo-piston-gas-laws/cylinder-pin-detach",
+      "model": "thermo-piston-gas-laws",
+      "key": "cylinder-pin-detach",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 1
+    },
+    {
+      "id": "thermo-piston-gas-laws/mercury-horizontal-reference",
+      "model": "thermo-piston-gas-laws",
+      "key": "mercury-horizontal-reference",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 2
+    },
+    {
+      "id": "thermo-piston-gas-laws/mercury-spill-conserved",
+      "model": "thermo-piston-gas-laws",
+      "key": "mercury-spill-conserved",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 3
+    },
+    {
+      "id": "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+      "model": "thermo-piston-gas-laws",
+      "key": "mercury-tube-inverted-spill",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 4
+    },
+    {
+      "id": "thermo-piston-gas-laws/pump-injection-stages",
+      "model": "thermo-piston-gas-laws",
+      "key": "pump-injection-stages",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 5
+    },
+    {
+      "id": "thermo-piston-gas-laws/pump-zero-stroke",
+      "model": "thermo-piston-gas-laws",
+      "key": "pump-zero-stroke",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 6
+    },
+    {
+      "id": "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+      "model": "thermo-piston-gas-laws",
+      "key": "vacuum-pump-boyle-strokes",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 7
+    }
+  ],
+  "sources": [
+    "PUPIL_123_PROTOTYPE_246_NATIVE_DISPOSITION.json",
+    "TWO_FEB_86_NATIVE_PROPOSALS_1204_REAL_MEASUREMENTS.json"
+  ],
+  "scope": "104 previous confirmed projector failures that did not enter the 65 released fixes. Each pair compares the genuine old BIG via authentic panel/raster state and separate camera scale, not the old studio as a stand-in for old mobile BIG. No sibling promotion or entry-only acceptance."
+}
