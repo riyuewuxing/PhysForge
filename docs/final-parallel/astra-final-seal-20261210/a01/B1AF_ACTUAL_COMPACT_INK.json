@@ -1,0 +1,422 @@
+{
+  "date": "2026-12-11",
+  "product": "b1afd9124632da9e9bc72bf58760d3f3c3fbf927",
+  "historicalFormal": [
+    176,
+    258
+  ],
+  "status": "original-file-visual fixes validated; Web defects reproduced separately",
+  "run": 48719042619,
+  "driver": "9ebd6889012eb9dae3236212c20b694f3839063c",
+  "files": [
+    {
+      "artifact": 16490270246,
+      "name": "a01-b1af-actual-layout-web-1280",
+      "sha256": "sha256:b819046d6724ae13664b4df375317dd7111caad1560b2d20e961a65b67ce523a",
+      "reportSha256": "0ebd0d39915e60691a9ff7fb544bee2e7b2d86af6e78216660152cc8bf5cda20",
+      "views": 26
+    },
+    {
+      "artifact": 16490060568,
+      "name": "a01-b1af-actual-layout-web-1024",
+      "sha256": "sha256:82ef9402c0d49b51ca7732838f9fc82cfdce34d5216424bc444bbd416c0ad4c0",
+      "reportSha256": "8b36f508fc9e1951e9062b40e6a2c5e490bfbe9472202777fdf6dce7f4eaadd7",
+      "views": 26
+    },
+    {
+      "artifact": 16489960881,
+      "name": "a01-b1af-actual-layout-file-1024",
+      "sha256": "sha256:10f2defd5a8ef999b9a7fe6bc819950ebcad275593e20ece883b67b1f365f547",
+      "reportSha256": "aef89eee45532b0297ee53501ec8827c09b14bc802f27bccfd4b9aa6380ab2f3",
+      "views": 26
+    },
+    {
+      "artifact": 16489686831,
+      "name": "a01-b1af-actual-layout-file-1280",
+      "sha256": "sha256:9936cfe876e4b92e94d22e9596563057ea116b9c2ca599a4991ef1132aeb8332",
+      "reportSha256": "ff981d2cc056b18a3905e023c2c94e0f2e8b437475fcca34f719073454518b45",
+      "views": 26
+    }
+  ],
+  "observations": [
+    {
+      "variant": "studio",
+      "key": "emf-voltmeter-across-source",
+      "measurement": "a01-b1af-actual-layout-web-1280",
+      "cut": [
+        [
+          "电源 E / r",
+          "E=3 V",
+          250
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 66,
+        "y": 78.5,
+        "w": 1215,
+        "h": 642,
+        "b": 720.5,
+        "r": 1281
+      },
+      "source": {
+        "name": "emf-voltmeter-across-source-studio.png",
+        "sha256": "58bb301b3e1ea55e4c03c3d7ca684ae0002d4465017e005efa86eb982eb299e0",
+        "bytes": 130787
+      }
+    },
+    {
+      "variant": "presentation",
+      "key": "emf-voltmeter-across-source",
+      "measurement": "a01-b1af-actual-layout-web-1280",
+      "cut": [
+        [
+          "电源 E / r",
+          "E=3 V",
+          250
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "w": 968,
+        "h": 647,
+        "b": 648,
+        "r": 969
+      },
+      "source": {
+        "name": "emf-voltmeter-across-source-presentation.png",
+        "sha256": "f8694bbb10a47df1f83c1b6d2b7f746cd76a510ab27d028364aa13d7104a3926",
+        "bytes": 79090
+      }
+    },
+    {
+      "variant": "studio",
+      "key": "half-bias-rg-bias",
+      "measurement": "a01-b1af-actual-layout-web-1280",
+      "cut": [
+        [
+          "电源 E",
+          "E=3 V",
+          231
+        ],
+        [
+          "表头 R_g",
+          "G · Rg=120 Ω",
+          573
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 66,
+        "y": 78.5,
+        "w": 1215,
+        "h": 642,
+        "b": 720.5,
+        "r": 1281
+      },
+      "source": {
+        "name": "half-bias-rg-bias-studio.png",
+        "sha256": "a29cdddced3a6e6ee6df7e737b7ebffceed4db6ce8413c4495e62f67f0a7c6a0",
+        "bytes": 117243
+      }
+    },
+    {
+      "variant": "presentation",
+      "key": "half-bias-rg-bias",
+      "measurement": "a01-b1af-actual-layout-web-1280",
+      "cut": [
+        [
+          "电源 E",
+          "E=3 V",
+          229
+        ],
+        [
+          "表头 R_g",
+          "G · Rg=120 Ω",
+          572
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "w": 968,
+        "h": 647,
+        "b": 648,
+        "r": 969
+      },
+      "source": {
+        "name": "half-bias-rg-bias-presentation.png",
+        "sha256": "594eb03b56c3117923aa69bce515173dcb28ca1e9d5eaaf5d416f21399d23de3",
+        "bytes": 66602
+      }
+    },
+    {
+      "variant": "studio",
+      "key": "bulb-divider-vs-limit",
+      "measurement": "a01-b1af-actual-layout-web-1280",
+      "cut": [
+        [
+          "电源 E",
+          "E=4.5 V",
+          231
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 66,
+        "y": 78.5,
+        "w": 1215,
+        "h": 642,
+        "b": 720.5,
+        "r": 1281
+      },
+      "source": {
+        "name": "bulb-divider-vs-limit-studio.png",
+        "sha256": "37c26b610a6f0c277cb7a9fc7b53243cc0344be85eb8df275ccb65fffd80adc3",
+        "bytes": 127823
+      }
+    },
+    {
+      "variant": "presentation",
+      "key": "bulb-divider-vs-limit",
+      "measurement": "a01-b1af-actual-layout-web-1280",
+      "cut": [
+        [
+          "电源 E",
+          "E=4.5 V",
+          229
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "w": 968,
+        "h": 647,
+        "b": 648,
+        "r": 969
+      },
+      "source": {
+        "name": "bulb-divider-vs-limit-presentation.png",
+        "sha256": "4d38477c879e8ac32a32a54cbc6391bb7adc7fff9046539e5d625d6aea060678",
+        "bytes": 73238
+      }
+    },
+    {
+      "variant": "studio",
+      "key": "bowling-backspin-return",
+      "measurement": "a01-b1af-actual-layout-web-1280",
+      "cut": [
+        [
+          "滑滚参数",
+          "R=0.12 m",
+          47
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 66,
+        "y": 78.5,
+        "w": 1215,
+        "h": 642,
+        "b": 720.5,
+        "r": 1281
+      },
+      "source": {
+        "name": "bowling-backspin-return-studio.png",
+        "sha256": "a685d0eb652f8908a6bfc7dd26db4219957f6159e9ec79f8a8c42ba11fcbe4c1",
+        "bytes": 144839
+      }
+    },
+    {
+      "variant": "studio",
+      "key": "solid-sphere-slip-to-roll",
+      "measurement": "a01-b1af-actual-layout-web-1280",
+      "cut": [
+        [
+          "滑滚参数",
+          "R=0.12 m",
+          47
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 66,
+        "y": 78.5,
+        "w": 1215,
+        "h": 642,
+        "b": 720.5,
+        "r": 1281
+      },
+      "source": {
+        "name": "solid-sphere-slip-to-roll-studio.png",
+        "sha256": "5b06fcb5e0a965509c5948213671aa7644a37c219cc5ec15778502af8a980d61",
+        "bytes": 143662
+      }
+    },
+    {
+      "variant": "studio",
+      "key": "four-rigid-bodies-incline-race",
+      "measurement": "a01-b1af-actual-layout-web-1024",
+      "cut": [
+        [
+          "刚体参数",
+          "四刚体理想纯滚动 · 同时静止释放",
+          112
+        ],
+        [
+          "刚体参数",
+          "静摩擦充足·四轨同尺·图标半径示意",
+          106
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 53,
+        "y": 62.984375,
+        "w": 972,
+        "h": 509,
+        "b": 571.984375,
+        "r": 1025
+      },
+      "source": {
+        "name": "four-rigid-bodies-incline-race-studio.png",
+        "sha256": "06e6c14f3ce7b5edcd0516b9cf605ff5f2e5ca105e2688ee137cc847a2aeefd4",
+        "bytes": 117840
+      }
+    },
+    {
+      "variant": "studio",
+      "key": "bowling-backspin-return",
+      "measurement": "a01-b1af-actual-layout-web-1024",
+      "cut": [
+        [
+          "滑滚参数",
+          "R=0.12 m",
+          142
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 53,
+        "y": 62.984375,
+        "w": 972,
+        "h": 509,
+        "b": 571.984375,
+        "r": 1025
+      },
+      "source": {
+        "name": "bowling-backspin-return-studio.png",
+        "sha256": "ed12163f7074ae4dd266b9935ae1f9f5b35f28a886a6b7d954685b85f61137ac",
+        "bytes": 113388
+      }
+    },
+    {
+      "variant": "presentation",
+      "key": "bowling-backspin-return",
+      "measurement": "a01-b1af-actual-layout-web-1024",
+      "cut": [
+        [
+          "滑滚参数",
+          "R=0.12 m",
+          55
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "w": 1024,
+        "h": 571,
+        "b": 572,
+        "r": 1025
+      },
+      "source": {
+        "name": "bowling-backspin-return-presentation.png",
+        "sha256": "99a8c6907bd122cdf6b1b5f905bc1483de9baf899f7c68d03715c70ae297d222",
+        "bytes": 73439
+      }
+    },
+    {
+      "variant": "studio",
+      "key": "solid-sphere-slip-to-roll",
+      "measurement": "a01-b1af-actual-layout-web-1024",
+      "cut": [
+        [
+          "滑滚参数",
+          "R=0.12 m",
+          142
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 53,
+        "y": 62.984375,
+        "w": 972,
+        "h": 509,
+        "b": 571.984375,
+        "r": 1025
+      },
+      "source": {
+        "name": "solid-sphere-slip-to-roll-studio.png",
+        "sha256": "cf1db87d7b354345d526ad01c31420e6a293710191511e9dd025db44b5856daa",
+        "bytes": 112255
+      }
+    },
+    {
+      "variant": "presentation",
+      "key": "solid-sphere-slip-to-roll",
+      "measurement": "a01-b1af-actual-layout-web-1024",
+      "cut": [
+        [
+          "滑滚参数",
+          "R=0.12 m",
+          55
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "w": 1024,
+        "h": 571,
+        "b": 572,
+        "r": 1025
+      },
+      "source": {
+        "name": "solid-sphere-slip-to-roll-presentation.png",
+        "sha256": "2efb0f718b2829579a41f1313716680e944b93f873fa08b5061543d7f65369d1",
+        "bytes": 72308
+      }
+    },
+    {
+      "variant": "studio",
+      "key": "harmonic-undamped",
+      "measurement": "a01-b1af-actual-layout-web-1024",
+      "cut": [
+        [
+          "方程参数",
+          "5",
+          47
+        ]
+      ],
+      "contact": [],
+      "canvas": {
+        "x": 53,
+        "y": 62.984375,
+        "w": 972,
+        "h": 509,
+        "b": 571.984375,
+        "r": 1025
+      },
+      "source": {
+        "name": "harmonic-undamped-studio.png",
+        "sha256": "12bd5c0abab596f2dd38f4f9131ce9e1c6ea88b63c1e4b505743100953563a22",
+        "bytes": 89878
+      }
+    }
+  ]
+}
