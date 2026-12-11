@@ -1,0 +1,116 @@
+[
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-double-slit-interference",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-single-slit-diffraction",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-obstacle-shadow-bend",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-refraction-snell",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-double-slit-fast",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-overlap-invalid",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "transverse-slope-rule",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "causal-wavefront-startup",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "interference-in-phase",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "interference-anti-phase-misconception",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "doppler-moving-source",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "standing-wave-nodes",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "supersonic-mach-cone",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "causal-wavefront-left",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "standing-wave-node",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "interference-causal-two-arrivals",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "doppler-sonic-boundary",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "doppler-offaxis",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "doppler-two-branches",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "formalHistorical": true
+  }
+]
