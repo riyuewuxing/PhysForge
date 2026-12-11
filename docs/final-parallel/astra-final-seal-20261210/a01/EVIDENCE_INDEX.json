@@ -1047,12 +1047,23 @@
       "acceptedWaveCoverage": "Open; wave matrix is not any of the ten."
     }
   },
-  "activeCandidate": "20b37f919166829e2908963c9e81713c5e3af83d",
-  "lastFormalStatus": "176/258; four flagships 0/4",
+  "activeCandidate": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "lastFormalStatus": "Frozen 176/258, flagships 0/4, no new admission, deployment or release.",
   "current20b3NativeReceipts": {
     "cdp": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
     "wave": "WAVE_19_CURRENT_20B3_NATIVE_MATRIX.json",
     "fixed": "SIX_FIXED_AUTHORED_20B3_NATIVE_ORIGINALS.json",
     "newFormal": 0
-  }
+  },
+  "current4693Receipts": [
+    "ROUTE_CURRENT_188_NATIVE_STOCKS.json",
+    "NATIVE_70_COMPILER_CLOSURES.json",
+    "FIVE_CONDITIONAL_SCIENCE_4693.json",
+    "SIX_CLASSROOM_FULL_ACTUAL_ROWS_4693.json",
+    "CURRENT_4693_PLATFORM_AND_GOLD.json",
+    "WHOLE_CANDIDATE_34_CURRENT_REBIND.json",
+    "COLD_ROUTE_NATIVE_4693_AND_SOURCE_PROOF.json",
+    "PUPIL_59_ACTUAL_PROJECTION_4693.json",
+    "E10_NINE_NATIVE_GEOMETRY_4693.json"
+  ]
 }
