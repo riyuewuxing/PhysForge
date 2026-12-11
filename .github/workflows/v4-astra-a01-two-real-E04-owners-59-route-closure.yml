@@ -83,22 +83,7 @@ jobs:
           fi
           if [ "$PF_BASE" = root ];then lid=16510367558; lh=b77dc64340de4622b1971aa65d8553c826f62848898f9055a920af8eb9d56a18;else lid=16510857540;lh=7661c9d8736d4629940c995a0f0d9dc7091589028e2498d16929ad8b09074eaa;fi
           down "$lid" "$RUNNER_TEMP/lex.zip";echo "$lh  $RUNNER_TEMP/lex.zip" | sha256sum -c -
-          mkdir -p network;LEXFILE="$(unzip -Z1 "$RUNNER_TEMP/lex.zip" | grep -E '(^|/)lexical[.]json > network/exact-two-owners.json
-          node "$A01/waveowner_effective_route_coverage.mjs"
-          python3 "$A01/waveowner_compare_59_compiled_resources.py" "$RUNNER_TEMP/old.zip" "$RUNNER_TEMP/new.zip" network/origins.json > network/equivalence.json
-          python3 - <<'PY'
-          import json,os
-          z=json.load(open('network/equivalence.json'));r=z[os.environ['PF_BASE']+'-dist/']['observed'];assert r and all(x['observed_old']>0 and x['observed_new']>0 for x in r)
-          print('Audited, NOT a whole-gate pass:',len(r),'rows; fully normalized observed dependencies:',sum(x['entry_html_equivalent'] and not x['mismatches'] for x in r));print('Genuine changes that require targeted retest:',sorted({v[0] for x in r for v in x['mismatches'] if v[0]}))
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: a01-20b3-effective-owner-59-${{ matrix.base }}-${{ matrix.pair }}
-          path: network/
-          retention-days: 30
-          if-no-files-found: error
-)";unzip -p "$RUNNER_TEMP/lex.zip" "$LEXFILE" > network/exact-two-owners.json
+          mkdir -p network;LEXFILE="$(unzip -Z1 "$RUNNER_TEMP/lex.zip" | grep -E '(^|/)lexical[.]json$')";unzip -p "$RUNNER_TEMP/lex.zip" "$LEXFILE" > network/exact-two-owners.json
           node "$A01/waveowner_effective_route_coverage.mjs"
           python3 "$A01/waveowner_compare_59_compiled_resources.py" "$RUNNER_TEMP/old.zip" "$RUNNER_TEMP/new.zip" network/origins.json > network/equivalence.json
           python3 - <<'PY'
