@@ -1,0 +1,80 @@
+name: 'Native 41 causal controls: original inspector closure and restore vs pupil return, exact raster plus turntable draw commands'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-original-panel-cycle-vs-proposed-pupil-restoration.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: 2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9
+  P01_VERIFIED_BUILD_SHA: 2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9
+  P01_X02_PRODUCT: 2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9
+  PHYSFORGE_BUILD_SHA: 2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  two_native_physics_edits:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {shard: [0,1,2,3,4]}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml apps packages simulations content scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with: {name: 'a01-4693-current-20-representative-pupils-${{ matrix.shard }}', path: authentic, repository: riyuewuxing/PhysForge, run-id: 48774552613, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: 'a01-4693-123-real-native-files-${{ matrix.shard }}', path: candidate, repository: riyuewuxing/PhysForge, run-id: 48777611511, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - name: Measure the genuine old inspector hide/restore and new pupil hide/restore plus model drawing-command streams
+        run: |
+          set -euo pipefail
+          (cd fonts;sha256sum -c SHA256SUMS);install -D -m0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          node "$A01/native_41_actual_original_panel_close_return.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-twofeb-native-41-panel-return-causal-${{ matrix.shard }}', path: evidence/, if-no-files-found: error, retention-days: 30}
