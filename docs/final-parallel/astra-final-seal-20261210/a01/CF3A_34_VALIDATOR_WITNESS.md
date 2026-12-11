@@ -1,0 +1,3 @@
+# Independent validator negative control
+
+[48753396082](https://github.com/riyuewuxing/PhysForge/actions/runs/48753396082) did not pass. The new per-stock loop overwrote the ledger’s `key(row)` callable with a string. Keep this failed original. The repair changes the local variable to `stock`; for the double pendulum it also compares exactly the displayed three-decimal values to the independently computed RK4 angle rounded to three decimals, not to fictitious six-decimal display measurements. Original case/trajectory objects, clock, readouts, energy, units gates and list of open rows are unchanged. No assertion skipped. True raw unrounded trajectories remain separately present for the two oscillator witnesses, not claimed for a rounded display.
