@@ -1,0 +1,1130 @@
+[
+  {
+    "model": "builder-circuit-mna",
+    "key": "bridge-capacitor-polarity",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-circuit-mna",
+    "key": "closed-circuit-max-power",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-circuit-mna",
+    "key": "closed-power-short-circuit",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-circuit-mna",
+    "key": "divider-lamp-measurement",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-circuit-mna",
+    "key": "nonlinear-diode-iv",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-circuit-mna",
+    "key": "nonlinear-lamp-iv",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-circuit-mna",
+    "key": "rc-charging-curve",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-circuit-mna",
+    "key": "rc-discharging-curve",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-circuit-mna",
+    "key": "series-parallel-branches",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-custom-ode-lab",
+    "key": "harmonic-undamped",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "builder-custom-ode-lab",
+    "key": "kepler-elliptical-orbit",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "builder-custom-ode-lab",
+    "key": "lagrangian-driven-pendulum",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "builder-custom-ode-lab",
+    "key": "nonlinear-duffing-expr",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "builder-mechanics-lab",
+    "key": "atwood-udwadia-analytical",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-mechanics-lab",
+    "key": "elastic-equal-mass",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-mechanics-lab",
+    "key": "ideal-spring-oscillator",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-mechanics-lab",
+    "key": "incline-slide-impact",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-mechanics-lab",
+    "key": "inelastic-collision",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-mechanics-lab",
+    "key": "newtons-cradle-chain",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-optics-ray",
+    "key": "double-slit-interference",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-optics-ray",
+    "key": "optical-fiber",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-optics-ray",
+    "key": "parallel-glass-slab",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-optics-ray",
+    "key": "prism-dispersion",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-optics-ray",
+    "key": "thin-lens-real-image",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "builder-optics-ray",
+    "key": "tir-water-air",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "comp-chaos-normal-coriolis",
+    "key": "chaos-double-pendulum",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "comp-chaos-normal-coriolis",
+    "key": "coriolis-rotating-disk",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "comp-chaos-normal-coriolis",
+    "key": "coupled-normal-modes-beat",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "comp-rigid-rolling-slip",
+    "key": "bowling-backspin-return",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "comp-rigid-rolling-slip",
+    "key": "four-rigid-bodies-incline-race",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "comp-rigid-rolling-slip",
+    "key": "solid-sphere-slip-to-roll",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-ac-generator-rms",
+    "key": "dc-ac-superposition",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-ac-generator-rms",
+    "key": "duty-square-wave-rms",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-ac-generator-rms",
+    "key": "full-wave-rectifier-rms",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-ac-generator-rms",
+    "key": "half-wave-rectifier-rms",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-ac-generator-rms",
+    "key": "sawtooth-wave-rms",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-ac-generator-rms",
+    "key": "sine-ac-neutral-plane",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-capacitor-millikan",
+    "key": "capacitor-reference-double-gap",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-capacitor-millikan",
+    "key": "capacitor-reversed-polarity",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-capacitor-millikan",
+    "key": "closed-switch-const-u",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-capacitor-millikan",
+    "key": "millikan-free-fall",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-capacitor-millikan",
+    "key": "millikan-oil-drop-balance",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-capacitor-millikan",
+    "key": "millikan-rise-contact",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-capacitor-millikan",
+    "key": "open-switch-distance-invariant",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-capacitor-millikan",
+    "key": "top-plate-grounded-potential",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-capacitor-tube",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-negative-charge",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-neutral",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-plate-contact",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "dipole-opposite-charges",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "equal-same-sign-charges",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-equal-potential",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-reordered-potential",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-three-point-trisection",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "em-induction-double-rod",
+    "key": "double-rod-constant-force",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-induction-double-rod",
+    "key": "double-rod-momentum-conservation",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-induction-double-rod",
+    "key": "single-rod-battery-drive",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-induction-double-rod",
+    "key": "single-rod-capacitor",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-induction-double-rod",
+    "key": "single-rod-ideal-cap-constant-force",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-induction-double-rod",
+    "key": "unequal-double-rod-momentum",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "lc-free-energy-exchange",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "lc-lossless-detuned",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "lc-lossless-resonance",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "lc-zero-excitation",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "rlc-critical-decay",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "rlc-damped-decay",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "rlc-detuned-driven",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "rlc-overdamped-decay",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-lc-rlc-oscillation",
+    "key": "rlc-series-resonance-peak",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-transformer-grid",
+    "key": "grid-10x-reference",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-transformer-grid",
+    "key": "grid-infeasible-request",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-transformer-grid",
+    "key": "grid-zero-power",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-transformer-grid",
+    "key": "high-voltage-10x-vs-20x",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-transformer-grid",
+    "key": "multi-tap-dual-secondary",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-transformer-grid",
+    "key": "multi-tap-open-load",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-transformer-grid",
+    "key": "primary-resistor-parallel-users",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-wireframe-rotation",
+    "key": "circle-gradient-flux",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-wireframe-rotation",
+    "key": "disk-driven-power",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-wireframe-rotation",
+    "key": "disk-reverse-drive",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-wireframe-rotation",
+    "key": "dual-opposite-field-2x-emf",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-wireframe-rotation",
+    "key": "faraday-copper-disk",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-wireframe-rotation",
+    "key": "rotating-rod-cutting",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-wireframe-rotation",
+    "key": "triangle-loop-linear-emf",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "em-wireframe-rotation",
+    "key": "wireframe-offgrid-flux",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "exp-electrical-error-lab",
+    "key": "bulb-divider-vs-limit",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "exp-electrical-error-lab",
+    "key": "caliper-micrometer-drill",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "exp-electrical-error-lab",
+    "key": "emf-voltmeter-across-source",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "exp-electrical-error-lab",
+    "key": "half-bias-rg-bias",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "exp-mechanics-error-lab",
+    "key": "af-heavy-hanger-bend",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "exp-mechanics-error-lab",
+    "key": "af-ideal-compensated-origin",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "exp-mechanics-error-lab",
+    "key": "af-over-compensated-a-intercept",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "exp-mechanics-error-lab",
+    "key": "af-under-compensated-f-intercept",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-block-conveyor",
+    "key": "conveyor-horizontal-startup",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-block-conveyor",
+    "key": "conveyor-inclined-downward-break",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-block-conveyor",
+    "key": "conveyor-misconception-positive-friction",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-block-conveyor",
+    "key": "plank-smooth-ground-momentum",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "boat-person-recoil",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "boat-zero-speed",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "elastic-1d-heavy-hits-light",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-equal-mass-elastic",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-grazing",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-miss",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "mech-conical-turntable",
+    "key": "conical-pendulum-rest",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-conical-turntable",
+    "key": "conical-pendulum-steady",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-conical-turntable",
+    "key": "turntable-a-dominant",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-conical-turntable",
+    "key": "turntable-balanced",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-conical-turntable",
+    "key": "turntable-breakout",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-conical-turntable",
+    "key": "turntable-friction-flip",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-constrained-velocity",
+    "key": "boat-dock-winch",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-constrained-velocity",
+    "key": "dual-rope-asymmetric",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-constrained-velocity",
+    "key": "ladder-sliding-wall",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-constrained-velocity",
+    "key": "wedge-vertical-rod",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-dynamic-equilibrium",
+    "key": "active-pulley-symmetry",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-dynamic-equilibrium",
+    "key": "dead-knot-triangle",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-dynamic-equilibrium",
+    "key": "fixed-rod-support-moment",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-dynamic-equilibrium",
+    "key": "hemisphere-suspended-rope",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-dynamic-equilibrium",
+    "key": "hinged-rod-compression-tension",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-dynamic-equilibrium",
+    "key": "similar-triangle-support",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-kinematics-chase",
+    "key": "both-braking-lock",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-kinematics-chase",
+    "key": "brake-safe-margin",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-kinematics-chase",
+    "key": "catchup-acceleration",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-shm-resonance",
+    "key": "damped-phase-spiral",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-shm-resonance",
+    "key": "forced-resonance-peak",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-shm-resonance",
+    "key": "large-angle-nonisochronous",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-shm-resonance",
+    "key": "small-angle-pendulum-reference",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-shm-resonance",
+    "key": "undamped-resonance",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-shm-resonance",
+    "key": "zero-angle-equilibrium",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-spring-separation",
+    "key": "external-pull-early-sep",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-spring-separation",
+    "key": "horizontal-natural-length-sep",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-spring-separation",
+    "key": "incline-spring-sep",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-spring-separation",
+    "key": "spring-initial-release",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-spring-separation",
+    "key": "spring-recontact",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-spring-separation",
+    "key": "spring-zero-tangent",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-vertical-circular",
+    "key": "inner-loop-critical",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-vertical-circular",
+    "key": "inner-loop-side-turn",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-vertical-circular",
+    "key": "inner-loop-subcritical",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-vertical-circular",
+    "key": "light-rod-full-loop",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-vertical-circular",
+    "key": "outer-launch-release",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "mech-vertical-circular",
+    "key": "smooth-dome-derail",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-red-below-cutoff",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-same-frequency-bright",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-shutter-closed",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-sodium-violet",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "air-wedge-concave-defect",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "air-wedge-flat-fringes",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "grating-missing-order-3",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "grating-overlap-invalid",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "grating-rational-missing",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "grating-single-slit",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "newton-bright-center",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "newton-dense-outer-rings",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "newtons-rings-standard",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "wedge-convex-defect",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "optics-wave-interference",
+    "key": "wedge-zero-angle",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "carnot-crossed-reservoirs",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "carnot-ideal-cycle",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "kinetic-md-300-maxwell",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "md-400-pollen",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "md-fast-sample",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "rect-pv-thermo-cycle",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "thermo-cycles-kinetic-md",
+    "key": "rect-pv-wide",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "thermo-piston-gas-laws",
+    "key": "cylinder-cooling-hit-pin",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "thermo-piston-gas-laws",
+    "key": "cylinder-pin-detach",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "thermo-piston-gas-laws",
+    "key": "mercury-horizontal-reference",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "thermo-piston-gas-laws",
+    "key": "mercury-spill-conserved",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "thermo-piston-gas-laws",
+    "key": "mercury-tube-inverted-spill",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "thermo-piston-gas-laws",
+    "key": "pump-injection-stages",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "thermo-piston-gas-laws",
+    "key": "pump-zero-stroke",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "thermo-piston-gas-laws",
+    "key": "vacuum-pump-boyle-strokes",
+    "deep": false,
+    "static": false
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-double-slit-fast",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-double-slit-interference",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-obstacle-shadow-bend",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-overlap-invalid",
+    "deep": true,
+    "static": true
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-refraction-snell",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-2d-ripple-fdtd",
+    "key": "fdtd-single-slit-diffraction",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "causal-wavefront-left",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "causal-wavefront-startup",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "doppler-moving-source",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "doppler-offaxis",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "doppler-sonic-boundary",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "doppler-two-branches",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "interference-anti-phase-misconception",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "interference-causal-two-arrivals",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "interference-in-phase",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "standing-wave-node",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "standing-wave-nodes",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "supersonic-mach-cone",
+    "deep": true,
+    "static": false
+  },
+  {
+    "model": "wave-vibration-coupling",
+    "key": "transverse-slope-rule",
+    "deep": true,
+    "static": false
+  }
+]
