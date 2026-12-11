@@ -1,0 +1,24 @@
+{
+  "product": "b1afd9124632da9e9bc72bf58760d3f3c3fbf927",
+  "previousProduct": "fc8720e6f04fbb3f93795e9d778254062775e867",
+  "boundary": "exactly two approved B4 size-only fixtures; actual artifact inspection only of elastic-equal-mass HTML since FC87 stopped before second artifact. No other B4 modes, no browser/time/parameter advancement.",
+  "old": {
+    "run": 48619664375,
+    "artifact": 16441115018,
+    "digest": "sha256:d66eac4a1272486fc3de76d71c81ef43533522588fa5c7a5827e00eca72ae1bf",
+    "bytes": 2499920
+  },
+  "before": {
+    "run": 48631989902,
+    "artifact": 16450420312,
+    "digest": "sha256:83844d54b23144ca976032bec59eaafcfc66764b1f715bfcd20d8bf3fa4edf15",
+    "bytes": 2499942
+  },
+  "exactCssAdded": ".shrink{flex-shrink:1}",
+  "exactCssRemoved": [],
+  "styleSizes": [
+    35369,
+    35391
+  ],
+  "observations": "The two JS bodies and secondary style in the actual HTML were identical; native CSS rule stems from unintentional new English comment candidate. One comment changed, no rendering policy or threshold changed. Both full original SHA256 required before acceptance."
+}
