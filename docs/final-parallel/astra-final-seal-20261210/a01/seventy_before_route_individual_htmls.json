@@ -1,0 +1,732 @@
+{
+  "oldProduct": "20b37f919166829e2908963c9e81713c5e3af83d",
+  "newProduct": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "inputs": [
+    {
+      "id": 16510437619,
+      "archive": "sha256:832fc7e312851d0096a2c685f948600253fa0444ec15cd7103ef91fb173fb240",
+      "manifest": "nineteen.json",
+      "manifestSHA": "b5bfe151d578ea7974dffa59516df7240c73877aac0cbdb6efc873867eed27f2"
+    },
+    {
+      "id": 16510432950,
+      "archive": "sha256:50ee9343e197c195b51a6dd660200e4c9ab34c739696869b7ac5f60dd15cac32",
+      "manifest": "21-manifest.json",
+      "manifestSHA": "366c4f656bc68b464515ce06f39fa10683fc2f4100f0278b1a947362a7e0b9ba"
+    },
+    {
+      "id": 16509897797,
+      "archive": "sha256:8e7c865080206ebd206e22a65c38080b5ee2fe8fbbb3c5b0016e5dabc9d25150",
+      "manifest": "waves.json",
+      "manifestSHA": "59f1b0012076f24c1029f3279232cb359d808f9953dd25892262f56ef51797e6"
+    },
+    {
+      "id": 16510929515,
+      "archive": "sha256:58a74dc62e3a4316bab9a4c846a24b562ea407624e3615bb58ffdd5ff160c662",
+      "manifest": "eleven.json",
+      "manifestSHA": "e582701be5a4c968d758d4cce8d6f6fd9d3b98f118540f27aded967e58f9679b"
+    }
+  ],
+  "rows": [
+    {
+      "model": "builder-composite-em-field",
+      "key": "misconception-lorentz-work",
+      "file": "misconception-lorentz-work.html",
+      "bytes": 2196218,
+      "sha256": "3815d5533f91d2386ccb13a23a2e775222eccdda9ae48dd2d242fbf3a044a8cf",
+      "authorization": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+      "kind": "initialOnly",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "key": "harmonic-undamped",
+      "file": "builder-custom-ode-lab--harmonic-undamped.html",
+      "bytes": 2186587,
+      "sha256": "055bb5a41d315108ac7e94d6c57a342c844f50098865b57b2567a94f16c3cca9",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "key": "kepler-elliptical-orbit",
+      "file": "builder-custom-ode-lab--kepler-elliptical-orbit.html",
+      "bytes": 2186593,
+      "sha256": "8700d61135e3ae38375138289123a170ad3d934ac1704876dfa6f2d47aecd55f",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "key": "lagrangian-driven-pendulum",
+      "file": "builder-custom-ode-lab--lagrangian-driven-pendulum.html",
+      "bytes": 2186596,
+      "sha256": "a8baad4d47fb51beeba3e774f1b9604386b27c776592e3c917fd644491c54533",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "key": "nonlinear-duffing-expr",
+      "file": "builder-custom-ode-lab--nonlinear-duffing-expr.html",
+      "bytes": 2186592,
+      "sha256": "a3c1710ffb5188f307823e6999516f2a23a5985bef5e26bbb662f92de64b5923",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "key": "chaos-double-pendulum",
+      "file": "comp-chaos-normal-coriolis--chaos-double-pendulum.html",
+      "bytes": 2189878,
+      "sha256": "5531e479cf52ecc702a62ccd8f7695e9985b209ed7447759afdea90dadc76f2e",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "key": "coriolis-rotating-disk",
+      "file": "comp-chaos-normal-coriolis--coriolis-rotating-disk.html",
+      "bytes": 2189879,
+      "sha256": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "key": "coupled-normal-modes-beat",
+      "file": "comp-chaos-normal-coriolis--coupled-normal-modes-beat.html",
+      "bytes": 2189882,
+      "sha256": "1ce6c78be595c558be92974ab97f72eecb9a4719bc76dfe13e41436ede80f522",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "key": "minkowski-lorentz-twins",
+      "file": "minkowski-lorentz-twins.html",
+      "bytes": 2182803,
+      "sha256": "c2e3b401578534f70e248c855a94c250d9090d286abef903ee9e4a74ba6358b6",
+      "authorization": "AUTHORIZED_STATIC_EVENT_ONLY",
+      "kind": "staticEvent",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "key": "bowling-backspin-return",
+      "file": "comp-rigid-rolling-slip--bowling-backspin-return.html",
+      "bytes": 2183200,
+      "sha256": "9910aea0bad6d74f68db93be8a85c65895127b30c5d62adfdc31f0ddc5d925ed",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "key": "four-rigid-bodies-incline-race",
+      "file": "comp-rigid-rolling-slip--four-rigid-bodies-incline-race.html",
+      "bytes": 2183207,
+      "sha256": "71e647205734569365efd46b27c03fa438c7c5fc4d135c38b10bd1ae9de00118",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "key": "solid-sphere-slip-to-roll",
+      "file": "comp-rigid-rolling-slip--solid-sphere-slip-to-roll.html",
+      "bytes": 2183202,
+      "sha256": "b4a85cc8e6fbbfe47c7ad4e3c0d08f9f587caf34e3ff4b3008ca67f8c0f0f7e0",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "key": "crt-no-acceleration",
+      "file": "crt-no-acceleration.html",
+      "bytes": 2188794,
+      "sha256": "fa93eb384b351afe44b1bede5a0576044db3a82b2a4705e77a822e21ac930639",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+      "kind": "initialOnly",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "key": "crt-plate-contact",
+      "file": "crt-plate-contact.html",
+      "bytes": 2188792,
+      "sha256": "7600cb1a659cb5004ee5f4dea8c1011e008452327d976a5d1d2c261d65aac5d7",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+      "kind": "initialOnly",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "key": "crt-screen-miss",
+      "file": "crt-screen-miss.html",
+      "bytes": 2188790,
+      "sha256": "945e0f9540f67b35ff1d80bfceb7560e04fd918af7d0992aab68e911bc83eb81",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+      "kind": "initialOnly",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "deflection-capacitor-tube",
+      "file": "em-electrostatic-field--deflection-capacitor-tube.html",
+      "bytes": 2206348,
+      "sha256": "4aab828ef8f52dd8bd51626aeb2f053e6347cfb9ebc5ef10b8783b402a779b04",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "deflection-negative-charge",
+      "file": "em-electrostatic-field--deflection-negative-charge.html",
+      "bytes": 2206349,
+      "sha256": "e9eb1af8396b94aced6f2a2e25674e654cc6e19030b7195d2bc6623fce2ade38",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "deflection-neutral",
+      "file": "em-electrostatic-field--deflection-neutral.html",
+      "bytes": 2206341,
+      "sha256": "9e889d423b0ee0e03f7535abb45ed083679a1b354bc9c4bceff14cc65dbee271",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "deflection-plate-contact",
+      "file": "em-electrostatic-field--deflection-plate-contact.html",
+      "bytes": 2206347,
+      "sha256": "632bb86ceb90be328e32c3f22709343711f185abd907dc58219df4f07787faf8",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "dipole-opposite-charges",
+      "file": "em-electrostatic-field--dipole-opposite-charges.html",
+      "bytes": 2206346,
+      "sha256": "73f0f635ea88eda671f9ddb4c8a1ad7810ba1105f2e2912641392cef241277f1",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "equal-same-sign-charges",
+      "file": "em-electrostatic-field--equal-same-sign-charges.html",
+      "bytes": 2206346,
+      "sha256": "149e0ce2f1c59ca5c6d33b1e10fbc881bc5654db2dc3fa42852aa17b8f2ca616",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "uniform-equal-potential",
+      "file": "em-electrostatic-field--uniform-equal-potential.html",
+      "bytes": 2206346,
+      "sha256": "20311a7ac5cf1376ede7c1c9ed4674e7dcff89a6697c9944f258fb627c4ca0f6",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "uniform-reordered-potential",
+      "file": "em-electrostatic-field--uniform-reordered-potential.html",
+      "bytes": 2206350,
+      "sha256": "8fcc997a80c33388d2b738bf73f4417dd599d7080ce6d9e4ac944e99a9875f74",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "em-electrostatic-field",
+      "key": "uniform-three-point-trisection",
+      "file": "em-electrostatic-field--uniform-three-point-trisection.html",
+      "bytes": 2206353,
+      "sha256": "c684bf897b66be93c6a2153aff072d3f8700a4d60100921ec42eb1daa422962f",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "key": "bulb-divider-vs-limit",
+      "file": "exp-electrical-error-lab--bulb-divider-vs-limit.html",
+      "bytes": 2193446,
+      "sha256": "d11602c2e0dfa1b523250cbbffc83fc575e4ac28f9a5e497d57012ae1a90a6d5",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "key": "caliper-micrometer-drill",
+      "file": "exp-electrical-error-lab--caliper-micrometer-drill.html",
+      "bytes": 2193449,
+      "sha256": "1da529451aed7d5d6fa75d6bfbc94e35a413cc0bf5313d91246b667723bc06a5",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "key": "emf-voltmeter-across-source",
+      "file": "exp-electrical-error-lab--emf-voltmeter-across-source.html",
+      "bytes": 2193452,
+      "sha256": "9d558c48a4c874190df380d8026dc42e6f65809ae2be550d250cd8e1bd1f47ef",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "key": "half-bias-rg-bias",
+      "file": "exp-electrical-error-lab--half-bias-rg-bias.html",
+      "bytes": 2193442,
+      "sha256": "3a59e985f84de90023baeb628845e0c1dd1be6eca45b56425490b9da0c5b51ed",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "mech-collision-recoil",
+      "key": "boat-person-recoil",
+      "file": "mech-collision-recoil--boat-person-recoil.html",
+      "bytes": 2194886,
+      "sha256": "f15fc1440af8f53084eff84762e1eab0e5098f5f73746d55bba590093d2c7d58",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "mech-collision-recoil",
+      "key": "boat-zero-speed",
+      "file": "mech-collision-recoil--boat-zero-speed.html",
+      "bytes": 2194883,
+      "sha256": "b020dd0695ff6ae849416e23846df6df1ac67ef90fd5ceeac8746b28d2790ce4",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "mech-collision-recoil",
+      "key": "elastic-1d-heavy-hits-light",
+      "file": "mech-collision-recoil--elastic-1d-heavy-hits-light.html",
+      "bytes": 2194895,
+      "sha256": "767dce75a182d5e122685f583df11ad64f5724f6e0fdfc138e055675138e3848",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "mech-collision-recoil",
+      "key": "oblique-equal-mass-elastic",
+      "file": "mech-collision-recoil--oblique-equal-mass-elastic.html",
+      "bytes": 2194894,
+      "sha256": "6a081151db85bf22522344b42ac3abc0dec26823547dce656c898152bcb9cf33",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "mech-collision-recoil",
+      "key": "oblique-grazing",
+      "file": "mech-collision-recoil--oblique-grazing.html",
+      "bytes": 2194883,
+      "sha256": "48793746dc996dd628778820357242e6ca093aac4399fa53d7571ca7476df24a",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "mech-collision-recoil",
+      "key": "oblique-miss",
+      "file": "mech-collision-recoil--oblique-miss.html",
+      "bytes": 2194880,
+      "sha256": "9b4b9c06a03d0b525504c06ffb084d20882f88cdf77e1d66ea5cce198143e410",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "key": "half-life-mc-ensemble",
+      "file": "half-life-mc-ensemble.html",
+      "bytes": 2186706,
+      "sha256": "02478e24b258b88681883c578c1ff10e463a8ee4cd3e1781468a42bea851df1a",
+      "authorization": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY",
+      "kind": "syntheticHalfLifeOnly",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "key": "photoelectric-red-below-cutoff",
+      "file": "modern-photoelectric-compton--photoelectric-red-below-cutoff.html",
+      "bytes": 2187337,
+      "sha256": "27d944b739e8106828c5512ac2b2cdcf24d339d09416a43041afbb2ba4a4ddbf",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "key": "photoelectric-same-frequency-bright",
+      "file": "modern-photoelectric-compton--photoelectric-same-frequency-bright.html",
+      "bytes": 2187342,
+      "sha256": "761eea555b434106a0d035886826090f527d3cd684f6951560b1ba1377db4d0d",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "key": "photoelectric-shutter-closed",
+      "file": "modern-photoelectric-compton--photoelectric-shutter-closed.html",
+      "bytes": 2187335,
+      "sha256": "3f651c845d8c691423eb1ae54143879dd52dc6d83c497d2654a25d7281f5e7e4",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "key": "photoelectric-sodium-violet",
+      "file": "modern-photoelectric-compton--photoelectric-sodium-violet.html",
+      "bytes": 2187334,
+      "sha256": "f8d3c35920754aa1ee5556e598170eab50f3e824cd34cabb7904fe5a87301685",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16510437619
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "key": "bohr-balmer-ensemble-vs-single",
+      "file": "bohr-balmer-ensemble-vs-single.html",
+      "bytes": 2190882,
+      "sha256": "8f20f724733c0566df01540e678918efa04db8a529c57e186995addc7dc4ed40",
+      "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+      "kind": "atomicLightOnly",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "key": "bohr-photon-vs-electron-excitation",
+      "file": "bohr-photon-vs-electron-excitation.html",
+      "bytes": 2190886,
+      "sha256": "1d61ef44c9273248d1d6570a0db5abfb7bb52dcf1048f19d115cf41432b80fbf",
+      "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+      "kind": "atomicLightOnly",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "key": "flowmeter-open-circuit",
+      "file": "flowmeter-open-circuit.html",
+      "bytes": 2217648,
+      "sha256": "cd109edce7ac14d0d879d79f778b341ca9043f12e8c70c270d62fbd39a551dd2",
+      "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+      "kind": "staticHallOrFlow",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "key": "hall-electron-vs-hole",
+      "file": "hall-electron-vs-hole.html",
+      "bytes": 2217647,
+      "sha256": "95856b3deaf527281bfc6e6176996ae78b70880e678bd5366d6add2132f18cd7",
+      "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+      "kind": "staticHallOrFlow",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "key": "mirror-trapped-bounce",
+      "file": "mirror-trapped-bounce.html",
+      "bytes": 2186494,
+      "sha256": "1f6a2248ccdd43c377c745f60f29c46dac917b804d3432ae972f2905bec5a5de",
+      "authorization": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+      "kind": "initialOnly",
+      "inputArtifact": 16510929515
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "carnot-crossed-reservoirs",
+      "file": "thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+      "bytes": 2184909,
+      "sha256": "95cae73bd273125674dd1de2559f1f9080194a1b13311e43f49a8da1427cb437",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "carnot-ideal-cycle",
+      "file": "thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+      "bytes": 2184902,
+      "sha256": "8ebcd8a0702e84e7b1a9619e322b12ed53dc5e54afe0b0b8238999c8930ef53d",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "kinetic-md-300-maxwell",
+      "file": "thermo-cycles-kinetic-md--kinetic-md-300-maxwell.html",
+      "bytes": 2184906,
+      "sha256": "7bc3bfe07327614f5e261596d3f9a1a9426f0a91f63fbce269e32faf4aab3449",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "md-400-pollen",
+      "file": "thermo-cycles-kinetic-md--md-400-pollen.html",
+      "bytes": 2184897,
+      "sha256": "7c6b23fff4cfad2ab3c9449fcad315de20745fca2aa9f454e362f48fe88323b5",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "md-fast-sample",
+      "file": "thermo-cycles-kinetic-md--md-fast-sample.html",
+      "bytes": 2184898,
+      "sha256": "4683000f16960ee57c587e61cc119d27aac7358fd8cb5a0a1ae28bdfbd23afb8",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "rect-pv-thermo-cycle",
+      "file": "thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+      "bytes": 2184904,
+      "sha256": "180b1494f42225db724cb84c4969df79a8e123ecf039103fd4e34ec6c3e3f4eb",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "rect-pv-wide",
+      "file": "thermo-cycles-kinetic-md--rect-pv-wide.html",
+      "bytes": 2184896,
+      "sha256": "8df631224841194ae426b723165febba5e3181bec93640d53cb8e74fe462714b",
+      "authorization": null,
+      "kind": null,
+      "inputArtifact": 16510432950
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "key": "fdtd-double-slit-fast",
+      "file": "wave-2d-ripple-fdtd--fdtd-double-slit-fast.html",
+      "bytes": 2197911,
+      "sha256": "e60d994361f6aa616cf437f91fb92cb2e78ae21da9bf021fbb130cfc4f9ad9b5",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "key": "fdtd-double-slit-interference",
+      "file": "wave-2d-ripple-fdtd--fdtd-double-slit-interference.html",
+      "bytes": 2197919,
+      "sha256": "4437f0dbd71e0c4de229a442138bfdcf61a883bd4f33ceeea4b980fbe5c53bae",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "key": "fdtd-obstacle-shadow-bend",
+      "file": "wave-2d-ripple-fdtd--fdtd-obstacle-shadow-bend.html",
+      "bytes": 2197915,
+      "sha256": "3ed308c96cee5063776b5f6dc525b6ce0542ab999d302bce67cb8407ce5f3973",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "key": "fdtd-overlap-invalid",
+      "file": "wave-2d-ripple-fdtd--fdtd-overlap-invalid.html",
+      "bytes": 2197910,
+      "sha256": "f97f6514686a658f399fb44670bdc8d743468cba34ba1fd12076d651959a910c",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "key": "fdtd-refraction-snell",
+      "file": "wave-2d-ripple-fdtd--fdtd-refraction-snell.html",
+      "bytes": 2197911,
+      "sha256": "2964bbfe4167f170b74752e95d1e46bec807f9ae6af21b1606eb5d90235e256e",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "key": "fdtd-single-slit-diffraction",
+      "file": "wave-2d-ripple-fdtd--fdtd-single-slit-diffraction.html",
+      "bytes": 2197918,
+      "sha256": "576c8ef7f4669517e14031aed5954b916ccc2ee331af2c1ba9558972646d9a29",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "causal-wavefront-left",
+      "file": "wave-vibration-coupling--causal-wavefront-left.html",
+      "bytes": 2204743,
+      "sha256": "764c10c57ba88622b6a55c8fc1baefad0276549ba0f08ea2dbc8e71c8ad35799",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "causal-wavefront-startup",
+      "file": "wave-vibration-coupling--causal-wavefront-startup.html",
+      "bytes": 2204746,
+      "sha256": "3821b5737cb013a1691dd2de19168476893b49253a5427e88021bf005137b37d",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "doppler-moving-source",
+      "file": "wave-vibration-coupling--doppler-moving-source.html",
+      "bytes": 2204743,
+      "sha256": "541cf4e8b02ceb29d49cc6d67746db37c27ba846c29323f2cf723f3bc542f6dc",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "doppler-offaxis",
+      "file": "wave-vibration-coupling--doppler-offaxis.html",
+      "bytes": 2204737,
+      "sha256": "c498605f7d59ed3c45c02150705f223a7fb5f53a98d60564cd28906f39bf9661",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "doppler-sonic-boundary",
+      "file": "wave-vibration-coupling--doppler-sonic-boundary.html",
+      "bytes": 2204744,
+      "sha256": "263ffd3b451551ce468712c3d7cb5c143ffd1dd55cfc044aee36a602ca758342",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "doppler-two-branches",
+      "file": "wave-vibration-coupling--doppler-two-branches.html",
+      "bytes": 2204742,
+      "sha256": "fc04682766fd906172f8a7ec2ac35383e9fd44ffe082597f09ee1e7f822a1d35",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "interference-anti-phase-misconception",
+      "file": "wave-vibration-coupling--interference-anti-phase-misconception.html",
+      "bytes": 2204759,
+      "sha256": "4a795eea096cc4e4e041673d3da7ebef86ceda2bd967fa66a643c9db32071409",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "interference-causal-two-arrivals",
+      "file": "wave-vibration-coupling--interference-causal-two-arrivals.html",
+      "bytes": 2204754,
+      "sha256": "6ca95fc3c29d437f1c6045948549634b12dd57bf740b9d4bb8bbfb138ef0008f",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "interference-in-phase",
+      "file": "wave-vibration-coupling--interference-in-phase.html",
+      "bytes": 2204743,
+      "sha256": "a6949b72f3f785550de10b543dca3be024947e09dbf70ea03771337dcf5fbf49",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "standing-wave-node",
+      "file": "wave-vibration-coupling--standing-wave-node.html",
+      "bytes": 2204740,
+      "sha256": "32d08bf1abf3fc2e05beb817e205d5b6d3bb3f019ffcd64eb648533e87128880",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "standing-wave-nodes",
+      "file": "wave-vibration-coupling--standing-wave-nodes.html",
+      "bytes": 2204741,
+      "sha256": "1a058044f4a8efd0aba18956f9697aa3857516dec5eaedc739961f53380c9c57",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "supersonic-mach-cone",
+      "file": "wave-vibration-coupling--supersonic-mach-cone.html",
+      "bytes": 2204742,
+      "sha256": "a843a9a5154139302c9cbcbdd19f52d4a8692de849cea422551b7057adf2f731",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "key": "transverse-slope-rule",
+      "file": "wave-vibration-coupling--transverse-slope-rule.html",
+      "bytes": 2204743,
+      "sha256": "31b0b767b66c4ea03e02d33004332fbc2c29b6ce99167fde98bc189aa2ea14c7",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "kind": null,
+      "inputArtifact": 16509897797
+    }
+  ]
+}
