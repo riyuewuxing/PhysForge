@@ -1,0 +1,363 @@
+{
+  "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "trialProductBefore": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "formula": "exact candidate stable IDs = 123 known missing native pupil minus 37 distinct cases with at least one rejected calibrated pixel pair from 48777611511. No new whole approvals.",
+  "source": "9f226aa6875c564738d420260fb41170bc46e422",
+  "sourcePath": "PUPIL_123_PROTOTYPE_246_NATIVE_DISPOSITION.json",
+  "oldAdapterGit": "06f112905b04a7f504b042003789caaa630f90a1",
+  "candidate": "0dc460d28589c86ac9d98afc81a9553544c1b12cfddcc2d4b574cf2ba8b501d6",
+  "rows": [
+    {
+      "id": "em-ac-generator-rms/duty-square-wave-rms",
+      "model": "em-ac-generator-rms",
+      "key": "duty-square-wave-rms",
+      "adapterModel": "em-ac-generator-rms",
+      "blockedSibling": "sine-ac-neutral-plane",
+      "shard": 13
+    },
+    {
+      "id": "em-ac-generator-rms/sawtooth-wave-rms",
+      "model": "em-ac-generator-rms",
+      "key": "sawtooth-wave-rms",
+      "adapterModel": "em-ac-generator-rms",
+      "blockedSibling": "sine-ac-neutral-plane",
+      "shard": 16
+    },
+    {
+      "id": "em-transformer-grid/primary-resistor-parallel-users",
+      "model": "em-transformer-grid",
+      "key": "primary-resistor-parallel-users",
+      "adapterModel": "em-transformer-grid",
+      "blockedSibling": "high-voltage-10x-vs-20x",
+      "shard": 17
+    },
+    {
+      "id": "em-transformer-grid/multi-tap-dual-secondary",
+      "model": "em-transformer-grid",
+      "key": "multi-tap-dual-secondary",
+      "adapterModel": "em-transformer-grid",
+      "blockedSibling": "high-voltage-10x-vs-20x",
+      "shard": 1
+    },
+    {
+      "id": "em-transformer-grid/multi-tap-open-load",
+      "model": "em-transformer-grid",
+      "key": "multi-tap-open-load",
+      "adapterModel": "em-transformer-grid",
+      "blockedSibling": "high-voltage-10x-vs-20x",
+      "shard": 5
+    },
+    {
+      "id": "exp-mechanics-error-lab/af-under-compensated-f-intercept",
+      "model": "exp-mechanics-error-lab",
+      "key": "af-under-compensated-f-intercept",
+      "adapterModel": "exp-mechanics-error-lab",
+      "blockedSibling": "af-ideal-compensated-origin",
+      "shard": 14
+    },
+    {
+      "id": "exp-mechanics-error-lab/af-over-compensated-a-intercept",
+      "model": "exp-mechanics-error-lab",
+      "key": "af-over-compensated-a-intercept",
+      "adapterModel": "exp-mechanics-error-lab",
+      "blockedSibling": "af-ideal-compensated-origin",
+      "shard": 15
+    },
+    {
+      "id": "exp-mechanics-error-lab/af-heavy-hanger-bend",
+      "model": "exp-mechanics-error-lab",
+      "key": "af-heavy-hanger-bend",
+      "adapterModel": "exp-mechanics-error-lab",
+      "blockedSibling": "af-ideal-compensated-origin",
+      "shard": 16
+    },
+    {
+      "id": "mech-block-conveyor/conveyor-inclined-downward-break",
+      "model": "mech-block-conveyor",
+      "key": "conveyor-inclined-downward-break",
+      "adapterModel": "mech-block-conveyor",
+      "blockedSibling": "conveyor-horizontal-startup",
+      "shard": 0
+    },
+    {
+      "id": "mech-dynamic-equilibrium/dead-knot-triangle",
+      "model": "mech-dynamic-equilibrium",
+      "key": "dead-knot-triangle",
+      "adapterModel": "mech-dynamic-equilibrium",
+      "blockedSibling": "active-pulley-symmetry",
+      "shard": 8
+    },
+    {
+      "id": "mech-spring-separation/incline-spring-sep",
+      "model": "mech-spring-separation",
+      "key": "incline-spring-sep",
+      "adapterModel": "mech-spring-separation",
+      "blockedSibling": "horizontal-natural-length-sep",
+      "shard": 17
+    },
+    {
+      "id": "mech-spring-separation/spring-recontact",
+      "model": "mech-spring-separation",
+      "key": "spring-recontact",
+      "adapterModel": "mech-spring-separation",
+      "blockedSibling": "horizontal-natural-length-sep",
+      "shard": 1
+    },
+    {
+      "id": "mech-spring-separation/spring-zero-tangent",
+      "model": "mech-spring-separation",
+      "key": "spring-zero-tangent",
+      "adapterModel": "mech-spring-separation",
+      "blockedSibling": "horizontal-natural-length-sep",
+      "shard": 2
+    },
+    {
+      "id": "mech-spring-separation/spring-initial-release",
+      "model": "mech-spring-separation",
+      "key": "spring-initial-release",
+      "adapterModel": "mech-spring-separation",
+      "blockedSibling": "horizontal-natural-length-sep",
+      "shard": 3
+    },
+    {
+      "id": "mech-vertical-circular/smooth-dome-derail",
+      "model": "mech-vertical-circular",
+      "key": "smooth-dome-derail",
+      "adapterModel": "mech-vertical-circular",
+      "blockedSibling": "inner-loop-subcritical",
+      "shard": 4
+    },
+    {
+      "id": "mech-vertical-circular/light-rod-full-loop",
+      "model": "mech-vertical-circular",
+      "key": "light-rod-full-loop",
+      "adapterModel": "mech-vertical-circular",
+      "blockedSibling": "inner-loop-subcritical",
+      "shard": 6
+    },
+    {
+      "id": "mech-vertical-circular/outer-launch-release",
+      "model": "mech-vertical-circular",
+      "key": "outer-launch-release",
+      "adapterModel": "mech-vertical-circular",
+      "blockedSibling": "inner-loop-subcritical",
+      "shard": 8
+    },
+    {
+      "id": "optics-wave-interference/air-wedge-flat-fringes",
+      "model": "optics-wave-interference",
+      "key": "air-wedge-flat-fringes",
+      "adapterModel": "optics-wave-interference",
+      "blockedSibling": "air-wedge-concave-defect",
+      "shard": 10
+    },
+    {
+      "id": "optics-wave-interference/wedge-convex-defect",
+      "model": "optics-wave-interference",
+      "key": "wedge-convex-defect",
+      "adapterModel": "optics-wave-interference",
+      "blockedSibling": "air-wedge-concave-defect",
+      "shard": 11
+    }
+  ],
+  "raw86": "c7be17f22a38749485b46e8ba35c401ce2df26a5f709462e9101dddc40b0134c",
+  "eligibleCount": 19,
+  "proofRun": 48783648071,
+  "proofSource": "47f4dc850430b5ba39979d360c97be5222ee8410",
+  "prior": {
+    "0": {
+      "archive": 16521968954,
+      "zip": "sha256:81ca01c6ab4510d9d01e0ecd8f9303fd03553e17d6b8548d3e66c146e49762ed",
+      "report": "01783fa89e2d51c96082a0940dfc3a99532d5b9238a7ea401d86e3a3ec7abc77",
+      "mapped": [
+        "mech-block-conveyor/conveyor-inclined-downward-break"
+      ]
+    },
+    "1": {
+      "archive": 16522033894,
+      "zip": "sha256:2b9f522f3d2a677937f34b4dde0bb7b3f838bc524ca03eff08e6732e32325df7",
+      "report": "ceb9f79f788ac39f5052b1384af129eee1359e634d1e7283aa9b8945a5d04c2b",
+      "mapped": [
+        "em-transformer-grid/multi-tap-dual-secondary",
+        "mech-spring-separation/spring-recontact"
+      ]
+    },
+    "2": {
+      "archive": 16521789458,
+      "zip": "sha256:b4ce300b28fd17b4dab6ab49e8fd1804a0e4c6995f6a6a70fde03b9807e4c06b",
+      "report": "9b879ba570b5934174e362dac555c3e8cf5b1a60c43e6a87bb7dd486b8614b8c",
+      "mapped": [
+        "mech-spring-separation/spring-zero-tangent"
+      ]
+    },
+    "3": {
+      "archive": 16521809368,
+      "zip": "sha256:c1bba60d41914a6f39c223e1b733ccfc843b8a6ef6b26b3a0287fc829b24fdb8",
+      "report": "33360e14160a135ed6dff7a2a745a51698320f3e2f115e306b6b12fb7746a92e",
+      "mapped": [
+        "mech-spring-separation/spring-initial-release"
+      ]
+    },
+    "4": {
+      "archive": 16522402847,
+      "zip": "sha256:74f5251c31161881b4b44152ec4fcb32d790a820c42edd85062e8083fe3c4adc",
+      "report": "b6459ee568ede335027a50b2078f648b162a2c2957e62e68ee7aa21dbdc70714",
+      "mapped": [
+        "mech-vertical-circular/smooth-dome-derail"
+      ]
+    },
+    "5": {
+      "archive": 16520419759,
+      "zip": "sha256:2da75546ef07e23dc801a650e5554115c9b968e12803657eedcb807d32d3cf49",
+      "report": "8ed8012f47b7932df430dc2549d43a89ba7cde20b8118567bd41d2f87d0e3749",
+      "mapped": [
+        "em-transformer-grid/multi-tap-open-load"
+      ]
+    },
+    "6": {
+      "archive": 16523625565,
+      "zip": "sha256:89dbeb058eaa355ce98351b3ac80a56100dd9a08665be362412cafe3a793872e",
+      "report": "3c95d3cccedcf5783d0480f3fc898357d82d80831e9e75a6d33fcd484e3a661f",
+      "mapped": [
+        "mech-vertical-circular/light-rod-full-loop"
+      ]
+    },
+    "8": {
+      "archive": 16523625964,
+      "zip": "sha256:4140d5683c6b7ace8889e7817f22ed3eece20bd1ae8fb3550eb4d2b82503da75",
+      "report": "bf8bab90bbb2e95e525345312274a1966bed80939c61732d9a927e33060f1a81",
+      "mapped": [
+        "mech-dynamic-equilibrium/dead-knot-triangle",
+        "mech-vertical-circular/outer-launch-release"
+      ]
+    },
+    "10": {
+      "archive": 16523870808,
+      "zip": "sha256:fbab509fdbd8e117220b2852fdd909bb3072194a5bf33dce310413e4a3ce87ef",
+      "report": "bfff316b5d43df696c951334dd549d0c0639ecdad267fe33445c3cac1ea3703e",
+      "mapped": [
+        "optics-wave-interference/air-wedge-flat-fringes"
+      ]
+    },
+    "11": {
+      "archive": 16523580181,
+      "zip": "sha256:aeb66da3a67ce010c03a47e8eac6765837a5bafc3923091e1eb570a3001c005a",
+      "report": "ee71b8e408fb487ebe36c1025a4bf1e418cd73375d1966c5311fa925e3e1fe2e",
+      "mapped": [
+        "optics-wave-interference/wedge-convex-defect"
+      ]
+    },
+    "13": {
+      "archive": 16522054406,
+      "zip": "sha256:51919068d95055750a3c959d70102d5aa07a5023b889bdd86eb2a6895bfac6c2",
+      "report": "9b71d50598362e6abe9365a5b2cb210db4e0cf00d372f8cf373aee93f2ab3fee",
+      "mapped": [
+        "em-ac-generator-rms/duty-square-wave-rms"
+      ]
+    },
+    "14": {
+      "archive": 16523382191,
+      "zip": "sha256:456ecc29531122b885f99ecd0256a87bfe2ab35df5fc49a13bda99775313efc7",
+      "report": "1d5007432bc1b2f4a59ce80a7ca3f06713f8c8418336ff2ce0b776a4f7078f52",
+      "mapped": [
+        "exp-mechanics-error-lab/af-under-compensated-f-intercept"
+      ]
+    },
+    "15": {
+      "archive": 16523921721,
+      "zip": "sha256:307bc2aa65e78567e62ebf0a1b5f2b8a3c6eab252f0915a4a5feeaa53b2a951c",
+      "report": "4edd091dab570fb786d84c7ce24feb58615442e7e8641d45f44537ef54bd352e",
+      "mapped": [
+        "exp-mechanics-error-lab/af-over-compensated-a-intercept"
+      ]
+    },
+    "16": {
+      "archive": 16523737083,
+      "zip": "sha256:d0151af4fd589391b464cf365d3ec5671eb8a1cc143928939667189fc8c5d828",
+      "report": "0a90105f12b221a65f822142751b3876511331933a5bbe8656c5a7d1165a7ac2",
+      "mapped": [
+        "em-ac-generator-rms/sawtooth-wave-rms",
+        "exp-mechanics-error-lab/af-heavy-hanger-bend"
+      ]
+    },
+    "17": {
+      "archive": 16523211136,
+      "zip": "sha256:206ac485462f00e1561f9444537d052f0681c5c20211cd1e052ccb4defa65df3",
+      "report": "a3c79adabe5535454ca16d13be536601222a444b7c10816bc212353d754095cc",
+      "mapped": [
+        "em-transformer-grid/primary-resistor-parallel-users",
+        "mech-spring-separation/incline-spring-sep"
+      ]
+    }
+  },
+  "auth": "Only the nineteen sources with an actual full 14/14 comparison (266 pairs), recovered independently from all eighteen archives. F02 R3 targets the four static lessons; no other model receives its tray. The 67 other R1 proofs had at least one genuine negative and are deliberately excluded from this product candidate.",
+  "siblings": {
+    "builder-circuit-mna/divider-lamp-measurement": "circuit-dc-capacitor-mna",
+    "builder-circuit-mna/rc-charging-curve": "circuit-dc-capacitor-mna",
+    "builder-circuit-mna/rc-discharging-curve": "circuit-dc-capacitor-mna",
+    "builder-circuit-mna/closed-circuit-max-power": "circuit-dc-capacitor-mna",
+    "builder-circuit-mna/bridge-capacitor-polarity": "circuit-dc-capacitor-mna",
+    "builder-circuit-mna/nonlinear-diode-iv": "circuit-dc-capacitor-mna",
+    "builder-circuit-mna/closed-power-short-circuit": "circuit-dc-capacitor-mna",
+    "builder-circuit-mna/series-parallel-branches": "circuit-dc-capacitor-mna",
+    "builder-circuit-mna/nonlinear-lamp-iv": "circuit-dc-capacitor-mna",
+    "builder-optics-ray/tir-water-air": "optics-ray-studio",
+    "builder-optics-ray/parallel-glass-slab": "optics-ray-studio",
+    "em-ac-generator-rms/sine-ac-neutral-plane": "em-ac-generator-rms",
+    "em-ac-generator-rms/half-wave-rectifier-rms": "em-ac-generator-rms",
+    "em-ac-generator-rms/dc-ac-superposition": "em-ac-generator-rms",
+    "em-ac-generator-rms/full-wave-rectifier-rms": "em-ac-generator-rms",
+    "em-capacitor-millikan/open-switch-distance-invariant": "em-capacitor-millikan",
+    "em-capacitor-millikan/closed-switch-const-u": "em-capacitor-millikan",
+    "em-capacitor-millikan/millikan-oil-drop-balance": "em-capacitor-millikan",
+    "em-capacitor-millikan/top-plate-grounded-potential": "em-capacitor-millikan",
+    "em-capacitor-millikan/millikan-free-fall": "em-capacitor-millikan",
+    "em-capacitor-millikan/millikan-rise-contact": "em-capacitor-millikan",
+    "em-capacitor-millikan/capacitor-reversed-polarity": "em-capacitor-millikan",
+    "em-induction-double-rod/double-rod-momentum-conservation": "em-induction-double-rod",
+    "em-induction-double-rod/double-rod-constant-force": "em-induction-double-rod",
+    "em-lc-rlc-oscillation/lc-free-energy-exchange": "em-lc-rlc-oscillation",
+    "em-lc-rlc-oscillation/rlc-series-resonance-peak": "em-lc-rlc-oscillation",
+    "em-lc-rlc-oscillation/rlc-damped-decay": "em-lc-rlc-oscillation",
+    "em-lc-rlc-oscillation/rlc-critical-decay": "em-lc-rlc-oscillation",
+    "em-lc-rlc-oscillation/rlc-overdamped-decay": "em-lc-rlc-oscillation",
+    "em-lc-rlc-oscillation/rlc-detuned-driven": "em-lc-rlc-oscillation",
+    "em-lc-rlc-oscillation/lc-lossless-resonance": "em-lc-rlc-oscillation",
+    "em-lc-rlc-oscillation/lc-lossless-detuned": "em-lc-rlc-oscillation",
+    "em-lc-rlc-oscillation/lc-zero-excitation": "em-lc-rlc-oscillation",
+    "em-transformer-grid/high-voltage-10x-vs-20x": "em-transformer-grid",
+    "em-transformer-grid/grid-10x-reference": "em-transformer-grid",
+    "em-transformer-grid/grid-infeasible-request": "em-transformer-grid",
+    "em-transformer-grid/grid-zero-power": "em-transformer-grid",
+    "em-wireframe-rotation/dual-opposite-field-2x-emf": "em-wireframe-rotation",
+    "em-wireframe-rotation/triangle-loop-linear-emf": "em-wireframe-rotation",
+    "em-wireframe-rotation/rotating-rod-cutting": "em-wireframe-rotation",
+    "em-wireframe-rotation/faraday-copper-disk": "em-wireframe-rotation",
+    "em-wireframe-rotation/wireframe-offgrid-flux": "em-wireframe-rotation",
+    "em-wireframe-rotation/disk-driven-power": "em-wireframe-rotation",
+    "em-wireframe-rotation/disk-reverse-drive": "em-wireframe-rotation",
+    "em-wireframe-rotation/circle-gradient-flux": "em-wireframe-rotation",
+    "mech-block-conveyor/conveyor-horizontal-startup": "mech-block-conveyor",
+    "mech-block-conveyor/conveyor-misconception-positive-friction": "mech-block-conveyor",
+    "mech-block-conveyor/plank-smooth-ground-momentum": "mech-block-conveyor",
+    "mech-conical-turntable/conical-pendulum-steady": "mech-conical-turntable",
+    "mech-conical-turntable/conical-pendulum-rest": "mech-conical-turntable",
+    "mech-constrained-velocity/boat-dock-winch": "mech-constrained-velocity",
+    "mech-constrained-velocity/ladder-sliding-wall": "mech-constrained-velocity",
+    "mech-constrained-velocity/wedge-vertical-rod": "mech-constrained-velocity",
+    "mech-kinematics-chase/brake-safe-margin": "mech-kinematics-chase",
+    "mech-shm-resonance/small-angle-pendulum-reference": "mech-shm-resonance",
+    "mech-shm-resonance/large-angle-nonisochronous": "mech-shm-resonance",
+    "mech-shm-resonance/damped-phase-spiral": "mech-shm-resonance",
+    "mech-shm-resonance/forced-resonance-peak": "mech-shm-resonance",
+    "mech-shm-resonance/zero-angle-equilibrium": "mech-shm-resonance",
+    "mech-shm-resonance/undamped-resonance": "mech-shm-resonance",
+    "mech-spring-separation/horizontal-natural-length-sep": "mech-spring-separation",
+    "mech-spring-separation/external-pull-early-sep": "mech-spring-separation",
+    "mech-vertical-circular/inner-loop-subcritical": "mech-vertical-circular",
+    "mech-vertical-circular/inner-loop-critical": "mech-vertical-circular",
+    "mech-vertical-circular/inner-loop-side-turn": "mech-vertical-circular",
+    "thermo-piston-gas-laws/cylinder-pin-detach": "thermo-piston-gas-laws",
+    "thermo-piston-gas-laws/cylinder-cooling-hit-pin": "thermo-piston-gas-laws"
+  }
+}
