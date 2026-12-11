@@ -1,0 +1,40 @@
+{
+  "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "old": "0fd8d4b8c570615f3f2b05e35676f0b04ba93e23de68994be63ead83bddcf416",
+  "sources": {
+    "f02_header_owner_r3.mjs": "licensed-pupil-projection.mjs",
+    "f02_header_owner_r2.css": "src/licensedThermalOwnerLane.css"
+  },
+  "hashes": {
+    "f02_header_owner_r2.css": "616f19460bf9db06e82b71585262cc8d8616ff5346dda01dd6cbcb215bb880c4",
+    "f02_header_owner_r3.mjs": "b9e617080a62ca8081ea98e16a0911e468f014c39aa414574c77f6e2abca7662"
+  },
+  "controlRun": 48784820949,
+  "controlRunner": "b58a5d565bee3bfd00d0df57ee6c5cf6e2f697ea",
+  "baselines": {
+    "thermo-cycles-kinetic-md/rect-pv-wide": {
+      "artifact": 16523760008,
+      "zip": "sha256:8eb6a2c262d2b715144fe0f7e4f6129c5742cc62e11f3ec943f81513ce0acf4a",
+      "report": "68b72250da1042f234c77d4bb42b358371e5806d9dd354da725080d224e7a997"
+    },
+    "thermo-cycles-kinetic-md/rect-pv-thermo-cycle": {
+      "artifact": 16523425196,
+      "zip": "sha256:4e27bb1029ca4ce4e551b3c22dd227ef28be191c2644de58979f4431811cc40e",
+      "report": "dbec77393947ad8475ade0a1ba3b9fcaae33a7bf389e93f7bf357feacb3c5119"
+    },
+    "thermo-cycles-kinetic-md/carnot-ideal-cycle": {
+      "artifact": 16523221425,
+      "zip": "sha256:b2359c30555a26a02c54afa3a80169bc414ee6d87fb5cf58e74cd74f68201695",
+      "report": "fbffdd31c6a6661b9ccb1656e8d7a52c134e80cdef59da1198bfc4d7c0f480eb"
+    },
+    "thermo-cycles-kinetic-md/carnot-crossed-reservoirs": {
+      "artifact": 16522438870,
+      "zip": "sha256:a9a0e3c382b68f4cabc49712464b108ee75219e6cd882767db1f763780355a7a",
+      "report": "76724a4066823a55943176997bebe86ad5bb1587c5058bef4144bc924d4cb0da"
+    }
+  },
+  "rejectR2": {
+    "run": 48785402793,
+    "why": "The absolutely positioned tray had inadvertently become the last child. The original 1280 CSS therefore no longer targeted the actual toolbar: the projected canvas shortened 658➝635 px and the invalid-reservoir unit 161.0784➝155.448 px, below the studio 156.4272. Keep both genuine first/last slot addresses intact."
+  }
+}
