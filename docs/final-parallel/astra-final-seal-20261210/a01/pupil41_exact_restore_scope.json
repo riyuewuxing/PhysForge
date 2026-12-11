@@ -1,0 +1,322 @@
+[
+  {
+    "shard": 2,
+    "models": [
+      {
+        "model": "builder-optics-ray",
+        "initial": "tir-water-air",
+        "authentic": "763a4101c17bb34cf68a832457010bbe6fc91b5d3d84ccbc736594cf6d66ab98",
+        "candidate": "a0e9b1c5546a97f80720c7a3a5de1cbc442a0339350a1721c4525c440834b27d",
+        "candidateBytes": 2204003,
+        "negative": [
+          {
+            "id": "builder-optics-ray/prism-dispersion",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "builder-optics-ray/optical-fiber",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "builder-optics-ray/double-slit-interference",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "builder-optics-ray/thin-lens-real-image",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      },
+      {
+        "model": "mech-constrained-velocity",
+        "initial": "boat-dock-winch",
+        "authentic": "2a49ff3012962a81eb6ac8f04c3d3abb0bc246e277bf7eb130bb6f6af2be1f43",
+        "candidate": "c55b1c4248e1673ab9f3c055f4cf9bbf0d2cd10c95fdb06f4f705aeaeb9e7343",
+        "candidateBytes": 2193732,
+        "negative": [
+          {
+            "id": "mech-constrained-velocity/dual-rope-asymmetric",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "shard": 3,
+    "models": [
+      {
+        "model": "mech-dynamic-equilibrium",
+        "initial": "dead-knot-triangle",
+        "authentic": "c4783956b0d2ba50544e3c9887b73beaa9302eef0a48e8aec8b24191f15919e4",
+        "candidate": "e67d84d5c7819912bbcfed43f23691dae22fb3df860927c6cefbe5313989c24e",
+        "candidateBytes": 2193333,
+        "negative": [
+          {
+            "id": "mech-dynamic-equilibrium/active-pulley-symmetry",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-dynamic-equilibrium/similar-triangle-support",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-dynamic-equilibrium/fixed-rod-support-moment",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      },
+      {
+        "model": "optics-wave-interference",
+        "initial": "air-wedge-flat-fringes",
+        "authentic": "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+        "candidate": "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf",
+        "candidateBytes": 2200586,
+        "negative": [
+          {
+            "id": "optics-wave-interference/air-wedge-concave-defect",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "optics-wave-interference/newtons-rings-standard",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "optics-wave-interference/grating-missing-order-3",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "optics-wave-interference/wedge-zero-angle",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "optics-wave-interference/newton-bright-center",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "optics-wave-interference/grating-rational-missing",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "optics-wave-interference/grating-single-slit",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "optics-wave-interference/grating-overlap-invalid",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "optics-wave-interference/newton-dense-outer-rings",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "shard": 0,
+    "models": [
+      {
+        "model": "em-induction-double-rod",
+        "initial": "double-rod-momentum-conservation",
+        "authentic": "8b6e114b909d69b089869ca46a926b25f79a22d527392f960cbbfc429aa06d2c",
+        "candidate": "4cd2a86c40450526b5dc4aa65637299ac36e69d16547d058cdeb41d54772010d",
+        "candidateBytes": 2206552,
+        "negative": [
+          {
+            "id": "em-induction-double-rod/single-rod-capacitor",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "em-induction-double-rod/single-rod-battery-drive",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "em-induction-double-rod/unequal-double-rod-momentum",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "shard": 1,
+    "models": [
+      {
+        "model": "mech-conical-turntable",
+        "initial": "turntable-friction-flip",
+        "authentic": "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+        "candidate": "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33",
+        "candidateBytes": 2201194,
+        "negative": [
+          {
+            "id": "mech-conical-turntable/turntable-friction-flip",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-conical-turntable/turntable-friction-flip",
+            "W": 1729,
+            "palette": "projector"
+          },
+          {
+            "id": "mech-conical-turntable/turntable-breakout",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-conical-turntable/turntable-breakout",
+            "W": 1729,
+            "palette": "projector"
+          },
+          {
+            "id": "mech-conical-turntable/turntable-a-dominant",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-conical-turntable/turntable-a-dominant",
+            "W": 1729,
+            "palette": "projector"
+          },
+          {
+            "id": "mech-conical-turntable/turntable-balanced",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-conical-turntable/turntable-balanced",
+            "W": 1729,
+            "palette": "projector"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "shard": 4,
+    "models": [
+      {
+        "model": "em-capacitor-millikan",
+        "initial": "open-switch-distance-invariant",
+        "authentic": "e36b3b027315566f7061b251c7f5c3983833eee0b6ad719d313ae035ca284ee4",
+        "candidate": "1d1930a935cc2dfe8092c079307d9a36a1d63754c49be40cf991e371bb6e3238",
+        "candidateBytes": 2199136,
+        "negative": [
+          {
+            "id": "em-capacitor-millikan/capacitor-reference-double-gap",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      },
+      {
+        "model": "exp-mechanics-error-lab",
+        "initial": "af-under-compensated-f-intercept",
+        "authentic": "e8d45c57437e04c35e1d9d2e964324a92253c1334f66a8f871c0c43180f935c7",
+        "candidate": "e09624f641e16e8d2693fe81a202dd909c883c85bff228dfb586ce8bab928ea2",
+        "candidateBytes": 2195232,
+        "negative": [
+          {
+            "id": "exp-mechanics-error-lab/af-ideal-compensated-origin",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      },
+      {
+        "model": "mech-kinematics-chase",
+        "initial": "brake-safe-margin",
+        "authentic": "b700714ce462e314adc06533a4ae2a5bcd891741fce820fc68370422aea3e373",
+        "candidate": "b22d502074d1dfdd19b4df7d26ad88a61c8ce73ed7d316b681e4ecd6dc4e55b1",
+        "candidateBytes": 2175434,
+        "negative": [
+          {
+            "id": "mech-kinematics-chase/catchup-acceleration",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "mech-kinematics-chase/both-braking-lock",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      },
+      {
+        "model": "thermo-piston-gas-laws",
+        "initial": "cylinder-pin-detach",
+        "authentic": "3971afe826cf4844157285e971f40df8b4c81829c672028dfc7df578902a4fb7",
+        "candidate": "3f01bbd57fb05ca0ffae6a9885ba4dc890dced29c49e6ae588a54742316a507b",
+        "candidateBytes": 2189570,
+        "negative": [
+          {
+            "id": "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "thermo-piston-gas-laws/mercury-spill-conserved",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "thermo-piston-gas-laws/mercury-horizontal-reference",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "thermo-piston-gas-laws/pump-injection-stages",
+            "W": 1024,
+            "palette": "chalkboard"
+          },
+          {
+            "id": "thermo-piston-gas-laws/pump-zero-stroke",
+            "W": 1024,
+            "palette": "chalkboard"
+          }
+        ]
+      }
+    ]
+  }
+]

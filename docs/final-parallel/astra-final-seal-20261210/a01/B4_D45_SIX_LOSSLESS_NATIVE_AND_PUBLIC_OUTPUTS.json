@@ -1,0 +1,3882 @@
+{
+  "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+  "trial": "https://github.com/riyuewuxing/PhysForge/actions/runs/48778606259",
+  "scope": "All six exact authored native B4 HTML files in an explicitly temporary packaging/projection trial. 2481434–2481441 bytes instead of 2499920–2499927, 18486 bytes saved per file, while including working desktop projection. Complete CSS source (37533 bytes) recovered byte-exactly by native isolated Chrome, same original 21 WOFF2, exact same source state and three genuine steps for each of six native classroom cases, real disconnected cold/reload and two mobile states matched source pixels exactly. Not an already-merged product fix; ordinary 4693/D45 B4 native files still have no projector effect.",
+  "archives": [
+    {
+      "artifact": 16520043597,
+      "zip": "sha256:09389f20c45c1fe653a8d30836568cfe386578e8f6c3b4c4fa9552155757c634",
+      "path": "report.json",
+      "reportSHA": "3bb340d1ccec88c6a0af6ed27b15d1b76d20661139b794684577c9fee287a1de",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "candidate": {
+        "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+        "licensed-pupil-projection.mjs": "e7149f7500b4e54f2d795488e271c78067c5a87bfcaa957a8a75a5b0fa5e8d9b",
+        "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+        "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8",
+        "b4-compression.mjs": "3b98813e92a4c847960a26b9cd932d0139fb2cd9a2cb768f2d2d26f1e6ddb455"
+      },
+      "outputs": [
+        {
+          "key": "incline-slide-impact",
+          "authentic": {
+            "file": ".b4-authentic/incline-slide-impact.html",
+            "bytes": 2499922,
+            "sha256": "6e515d409e6aa9b540122c7c50583e8acd6b388c96ca338228afe688366c9556"
+          },
+          "proposed": {
+            "file": "pupils/incline-slide-impact.html",
+            "bytes": 2481436,
+            "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70"
+          },
+          "css": {
+            "file": "incline-slide-impact-uncompressed-source.css",
+            "sha256": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+            "bytes": 37533
+          }
+        },
+        {
+          "key": "ideal-spring-oscillator",
+          "authentic": {
+            "file": ".b4-authentic/ideal-spring-oscillator.html",
+            "bytes": 2499925,
+            "sha256": "95697ae2d822a589f4e5f2ec6e8a57951a569e2a1217b50bf21d87fa5ecdae08"
+          },
+          "proposed": {
+            "file": "pupils/ideal-spring-oscillator.html",
+            "bytes": 2481439,
+            "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62"
+          },
+          "css": {
+            "file": "ideal-spring-oscillator-uncompressed-source.css",
+            "sha256": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+            "bytes": 37533
+          }
+        }
+      ],
+      "observations": [
+        {
+          "key": "incline-slide-impact",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "incline-slide-impact-authentic-390-chalkboard-native.png",
+              "bytes": 56207,
+              "sha256": "c31d548b5f8ca9b5c740373407e80264ffc08fb41cece310247fcddadee5ce9e"
+            },
+            {
+              "file": "incline-slide-impact-authentic-390-chalkboard-large.png",
+              "bytes": 56407,
+              "sha256": "eadca26ab6b90450859293016ac4c26c2d849b4c272f67ee87c12a0a4173b5c6"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.0027821431797135994,
+              "potentialEnergy": 18.91895170211792,
+              "totalMomentumX": 0.06460042339339223,
+              "primaryX": -2.455366611480713,
+              "primaryVx": 0.06460042297840118,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.43053728342056274,
+              "sliderVy": -0.037297073751688004,
+              "sliderAngle": -0.5236027240753174,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.011128562239037798,
+              "potentialEnergy": 18.909254050254823,
+              "totalMomentumX": 0.12920078630963822,
+              "primaryX": -2.453725576400757,
+              "primaryVx": 0.1292007863521576,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.4295724034309387,
+              "sliderVy": -0.07459411025047302,
+              "sliderAngle": -0.5236057043075562,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.025039222433860503,
+              "potentialEnergy": 18.893555676937105,
+              "totalMomentumX": 0.1938010150655722,
+              "primaryX": -2.4510064125061035,
+              "primaryVx": 0.19380101561546326,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.42798912525177,
+              "sliderVy": -0.11189106851816177,
+              "sliderAngle": -0.5236079096794128,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "incline-slide",
+            "kineticEnergy": 0,
+            "potentialEnergy": 18.922668812275745,
+            "totalMomentumX": 0,
+            "primaryX": -2.4559292143521043,
+            "primaryVx": 0,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "sliderY": 0.43088457268119873,
+            "sliderVy": 0,
+            "sliderAngle": -0.5235987755982988,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "incline-slide-impact",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "incline-slide-impact-candidate-390-chalkboard-native.png",
+              "bytes": 56207,
+              "sha256": "c31d548b5f8ca9b5c740373407e80264ffc08fb41cece310247fcddadee5ce9e"
+            },
+            {
+              "file": "incline-slide-impact-candidate-390-chalkboard-large.png",
+              "bytes": 56407,
+              "sha256": "eadca26ab6b90450859293016ac4c26c2d849b4c272f67ee87c12a0a4173b5c6"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.0027821431797135994,
+              "potentialEnergy": 18.91895170211792,
+              "totalMomentumX": 0.06460042339339223,
+              "primaryX": -2.455366611480713,
+              "primaryVx": 0.06460042297840118,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.43053728342056274,
+              "sliderVy": -0.037297073751688004,
+              "sliderAngle": -0.5236027240753174,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.011128562239037798,
+              "potentialEnergy": 18.909254050254823,
+              "totalMomentumX": 0.12920078630963822,
+              "primaryX": -2.453725576400757,
+              "primaryVx": 0.1292007863521576,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.4295724034309387,
+              "sliderVy": -0.07459411025047302,
+              "sliderAngle": -0.5236057043075562,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.025039222433860503,
+              "potentialEnergy": 18.893555676937105,
+              "totalMomentumX": 0.1938010150655722,
+              "primaryX": -2.4510064125061035,
+              "primaryVx": 0.19380101561546326,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.42798912525177,
+              "sliderVy": -0.11189106851816177,
+              "sliderAngle": -0.5236079096794128,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "incline-slide",
+            "kineticEnergy": 0,
+            "potentialEnergy": 18.922668812275745,
+            "totalMomentumX": 0,
+            "primaryX": -2.4559292143521043,
+            "primaryVx": 0,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "sliderY": 0.43088457268119873,
+            "sliderVy": 0,
+            "sliderAngle": -0.5235987755982988,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "incline-slide-impact",
+          "version": "authentic",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "incline-slide-impact-authentic-1024-projector-native.png",
+              "bytes": 106216,
+              "sha256": "43fd731e1f242b9a400eb4586fb22102fcebc8b6aa730af8244515338ff23736"
+            },
+            {
+              "file": "incline-slide-impact-authentic-1024-projector-large.png",
+              "bytes": 106821,
+              "sha256": "6aafed4e0bf6a0481b14972ac93512200f5052a685df2fed15f1bd6cc578a2e8"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.0027821431797135994,
+              "potentialEnergy": 18.91895170211792,
+              "totalMomentumX": 0.06460042339339223,
+              "primaryX": -2.455366611480713,
+              "primaryVx": 0.06460042297840118,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.43053728342056274,
+              "sliderVy": -0.037297073751688004,
+              "sliderAngle": -0.5236027240753174,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.011128562239037798,
+              "potentialEnergy": 18.909254050254823,
+              "totalMomentumX": 0.12920078630963822,
+              "primaryX": -2.453725576400757,
+              "primaryVx": 0.1292007863521576,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.4295724034309387,
+              "sliderVy": -0.07459411025047302,
+              "sliderAngle": -0.5236057043075562,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.025039222433860503,
+              "potentialEnergy": 18.893555676937105,
+              "totalMomentumX": 0.1938010150655722,
+              "primaryX": -2.4510064125061035,
+              "primaryVx": 0.19380101561546326,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.42798912525177,
+              "sliderVy": -0.11189106851816177,
+              "sliderAngle": -0.5236079096794128,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "incline-slide",
+            "kineticEnergy": 0,
+            "potentialEnergy": 18.922668812275745,
+            "totalMomentumX": 0,
+            "primaryX": -2.4559292143521043,
+            "primaryVx": 0,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "sliderY": 0.43088457268119873,
+            "sliderVy": 0,
+            "sliderAngle": -0.5235987755982988,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "incline-slide-impact",
+          "version": "candidate",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "incline-slide-impact-candidate-1024-projector-native.png",
+              "bytes": 106216,
+              "sha256": "43fd731e1f242b9a400eb4586fb22102fcebc8b6aa730af8244515338ff23736"
+            },
+            {
+              "file": "incline-slide-impact-candidate-1024-projector-large.png",
+              "bytes": 69171,
+              "sha256": "4638b0a5880f5d99fb26ab38532ccdf031529bc3af717b90e7d955dbb9322c8a"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.0027821431797135994,
+              "potentialEnergy": 18.91895170211792,
+              "totalMomentumX": 0.06460042339339223,
+              "primaryX": -2.455366611480713,
+              "primaryVx": 0.06460042297840118,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.43053728342056274,
+              "sliderVy": -0.037297073751688004,
+              "sliderAngle": -0.5236027240753174,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.011128562239037798,
+              "potentialEnergy": 18.909254050254823,
+              "totalMomentumX": 0.12920078630963822,
+              "primaryX": -2.453725576400757,
+              "primaryVx": 0.1292007863521576,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.4295724034309387,
+              "sliderVy": -0.07459411025047302,
+              "sliderAngle": -0.5236057043075562,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.025039222433860503,
+              "potentialEnergy": 18.893555676937105,
+              "totalMomentumX": 0.1938010150655722,
+              "primaryX": -2.4510064125061035,
+              "primaryVx": 0.19380101561546326,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.42798912525177,
+              "sliderVy": -0.11189106851816177,
+              "sliderAngle": -0.5236079096794128,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "incline-slide",
+            "kineticEnergy": 0,
+            "potentialEnergy": 18.922668812275745,
+            "totalMomentumX": 0,
+            "primaryX": -2.4559292143521043,
+            "primaryVx": 0,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "sliderY": 0.43088457268119873,
+            "sliderVy": 0,
+            "sliderAngle": -0.5235987755982988,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            12.88,
+            113.78,
+            775,
+            446
+          ],
+          "font": [
+            16,
+            19
+          ],
+          "button": [
+            14,
+            16
+          ]
+        },
+        {
+          "key": "incline-slide-impact",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "incline-slide-impact-authentic-1729-chalkboard-native.png",
+              "bytes": 137336,
+              "sha256": "94e0062ab69daf94bf46579f91a25c195175d7828edda4ab8fa5499683d05c0b"
+            },
+            {
+              "file": "incline-slide-impact-authentic-1729-chalkboard-large.png",
+              "bytes": 137812,
+              "sha256": "a173406198d2f7ae4cbfe78b4098034316ccae65d0c48b99a7acd594b22cb4dc"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.0027821431797135994,
+              "potentialEnergy": 18.91895170211792,
+              "totalMomentumX": 0.06460042339339223,
+              "primaryX": -2.455366611480713,
+              "primaryVx": 0.06460042297840118,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.43053728342056274,
+              "sliderVy": -0.037297073751688004,
+              "sliderAngle": -0.5236027240753174,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.011128562239037798,
+              "potentialEnergy": 18.909254050254823,
+              "totalMomentumX": 0.12920078630963822,
+              "primaryX": -2.453725576400757,
+              "primaryVx": 0.1292007863521576,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.4295724034309387,
+              "sliderVy": -0.07459411025047302,
+              "sliderAngle": -0.5236057043075562,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.025039222433860503,
+              "potentialEnergy": 18.893555676937105,
+              "totalMomentumX": 0.1938010150655722,
+              "primaryX": -2.4510064125061035,
+              "primaryVx": 0.19380101561546326,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.42798912525177,
+              "sliderVy": -0.11189106851816177,
+              "sliderAngle": -0.5236079096794128,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "incline-slide",
+            "kineticEnergy": 0,
+            "potentialEnergy": 18.922668812275745,
+            "totalMomentumX": 0,
+            "primaryX": -2.4559292143521043,
+            "primaryVx": 0,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "sliderY": 0.43088457268119873,
+            "sliderVy": 0,
+            "sliderAngle": -0.5235987755982988,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "incline-slide-impact",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "incline-slide-impact-candidate-1729-chalkboard-native.png",
+              "bytes": 137336,
+              "sha256": "94e0062ab69daf94bf46579f91a25c195175d7828edda4ab8fa5499683d05c0b"
+            },
+            {
+              "file": "incline-slide-impact-candidate-1729-chalkboard-large.png",
+              "bytes": 103386,
+              "sha256": "349212d2654412623a0eeff084419d2c12ab30974c009ebf8308f26b9702a594"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.0027821431797135994,
+              "potentialEnergy": 18.91895170211792,
+              "totalMomentumX": 0.06460042339339223,
+              "primaryX": -2.455366611480713,
+              "primaryVx": 0.06460042297840118,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.43053728342056274,
+              "sliderVy": -0.037297073751688004,
+              "sliderAngle": -0.5236027240753174,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.011128562239037798,
+              "potentialEnergy": 18.909254050254823,
+              "totalMomentumX": 0.12920078630963822,
+              "primaryX": -2.453725576400757,
+              "primaryVx": 0.1292007863521576,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.4295724034309387,
+              "sliderVy": -0.07459411025047302,
+              "sliderAngle": -0.5236057043075562,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "incline-slide",
+              "kineticEnergy": 0.025039222433860503,
+              "potentialEnergy": 18.893555676937105,
+              "totalMomentumX": 0.1938010150655722,
+              "primaryX": -2.4510064125061035,
+              "primaryVx": 0.19380101561546326,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "sliderY": 0.42798912525177,
+              "sliderVy": -0.11189106851816177,
+              "sliderAngle": -0.5236079096794128,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "incline-slide",
+            "kineticEnergy": 0,
+            "potentialEnergy": 18.922668812275745,
+            "totalMomentumX": 0,
+            "primaryX": -2.4559292143521043,
+            "primaryVx": 0,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "sliderY": 0.43088457268119873,
+            "sliderVy": 0,
+            "sliderAngle": -0.5235987755982988,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            18.83,
+            154.06,
+            1315,
+            692
+          ],
+          "font": [
+            16,
+            28.5285
+          ],
+          "button": [
+            14,
+            19.019
+          ]
+        },
+        {
+          "key": "ideal-spring-oscillator",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "ideal-spring-oscillator-authentic-390-chalkboard-native.png",
+              "bytes": 52352,
+              "sha256": "bcea232d9cad4e77d097ec1b39581d994db0e2bd95cad619687ee6b8666acd02"
+            },
+            {
+              "file": "ideal-spring-oscillator-authentic-390-chalkboard-large.png",
+              "bytes": 52506,
+              "sha256": "29e5508d42b15e79e22bd42e321e24b7007c24cca52ef3cbfbb029c0b7b38d2c"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.08664492355434493,
+              "potentialEnergy": 17.890355076445662,
+              "totalMomentumX": -0.4162809713507091,
+              "primaryX": 0.7965293849904087,
+              "primaryVx": -0.4162809713507091,
+              "springPotentialEnergy": 15.538355076445663,
+              "springMechanicalEnergy": 15.625000000000009,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.34465781446627886,
+              "potentialEnergy": 17.63234218553374,
+              "totalMomentumX": -0.8302503411216148,
+              "primaryX": 0.7861368122313056,
+              "primaryVx": -0.8302503411216148,
+              "springPotentialEnergy": 15.280342185533742,
+              "springMechanicalEnergy": 15.625000000000021,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.7683156628902723,
+              "potentialEnergy": 17.20868433710976,
+              "totalMomentumX": -1.2396093440195362,
+              "primaryX": 0.7688799915131006,
+              "primaryVx": -1.2396093440195362,
+              "springPotentialEnergy": 14.85668433710976,
+              "springMechanicalEnergy": 15.625000000000032,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "spring-oscillator",
+            "kineticEnergy": 0,
+            "potentialEnergy": 17.977,
+            "totalMomentumX": 0,
+            "primaryX": 0.8,
+            "primaryVx": 0,
+            "springPotentialEnergy": 15.625,
+            "springMechanicalEnergy": 15.625,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "ideal-spring-oscillator",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "ideal-spring-oscillator-candidate-390-chalkboard-native.png",
+              "bytes": 52352,
+              "sha256": "bcea232d9cad4e77d097ec1b39581d994db0e2bd95cad619687ee6b8666acd02"
+            },
+            {
+              "file": "ideal-spring-oscillator-candidate-390-chalkboard-large.png",
+              "bytes": 52506,
+              "sha256": "29e5508d42b15e79e22bd42e321e24b7007c24cca52ef3cbfbb029c0b7b38d2c"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.08664492355434493,
+              "potentialEnergy": 17.890355076445662,
+              "totalMomentumX": -0.4162809713507091,
+              "primaryX": 0.7965293849904087,
+              "primaryVx": -0.4162809713507091,
+              "springPotentialEnergy": 15.538355076445663,
+              "springMechanicalEnergy": 15.625000000000009,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.34465781446627886,
+              "potentialEnergy": 17.63234218553374,
+              "totalMomentumX": -0.8302503411216148,
+              "primaryX": 0.7861368122313056,
+              "primaryVx": -0.8302503411216148,
+              "springPotentialEnergy": 15.280342185533742,
+              "springMechanicalEnergy": 15.625000000000021,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.7683156628902723,
+              "potentialEnergy": 17.20868433710976,
+              "totalMomentumX": -1.2396093440195362,
+              "primaryX": 0.7688799915131006,
+              "primaryVx": -1.2396093440195362,
+              "springPotentialEnergy": 14.85668433710976,
+              "springMechanicalEnergy": 15.625000000000032,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "spring-oscillator",
+            "kineticEnergy": 0,
+            "potentialEnergy": 17.977,
+            "totalMomentumX": 0,
+            "primaryX": 0.8,
+            "primaryVx": 0,
+            "springPotentialEnergy": 15.625,
+            "springMechanicalEnergy": 15.625,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "ideal-spring-oscillator",
+          "version": "authentic",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "ideal-spring-oscillator-authentic-1024-projector-native.png",
+              "bytes": 101887,
+              "sha256": "12671802ebb45e3b03548efb9c1c62769b34d341ecc7c0cc476293ec80ec47c3"
+            },
+            {
+              "file": "ideal-spring-oscillator-authentic-1024-projector-large.png",
+              "bytes": 102532,
+              "sha256": "fd517156c7c8e3aa47e91b7a701b4d0c98579968136f3f1436caddb237b85bde"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.08664492355434493,
+              "potentialEnergy": 17.890355076445662,
+              "totalMomentumX": -0.4162809713507091,
+              "primaryX": 0.7965293849904087,
+              "primaryVx": -0.4162809713507091,
+              "springPotentialEnergy": 15.538355076445663,
+              "springMechanicalEnergy": 15.625000000000009,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.34465781446627886,
+              "potentialEnergy": 17.63234218553374,
+              "totalMomentumX": -0.8302503411216148,
+              "primaryX": 0.7861368122313056,
+              "primaryVx": -0.8302503411216148,
+              "springPotentialEnergy": 15.280342185533742,
+              "springMechanicalEnergy": 15.625000000000021,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.7683156628902723,
+              "potentialEnergy": 17.20868433710976,
+              "totalMomentumX": -1.2396093440195362,
+              "primaryX": 0.7688799915131006,
+              "primaryVx": -1.2396093440195362,
+              "springPotentialEnergy": 14.85668433710976,
+              "springMechanicalEnergy": 15.625000000000032,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "spring-oscillator",
+            "kineticEnergy": 0,
+            "potentialEnergy": 17.977,
+            "totalMomentumX": 0,
+            "primaryX": 0.8,
+            "primaryVx": 0,
+            "springPotentialEnergy": 15.625,
+            "springMechanicalEnergy": 15.625,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "ideal-spring-oscillator",
+          "version": "candidate",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "ideal-spring-oscillator-candidate-1024-projector-native.png",
+              "bytes": 101887,
+              "sha256": "12671802ebb45e3b03548efb9c1c62769b34d341ecc7c0cc476293ec80ec47c3"
+            },
+            {
+              "file": "ideal-spring-oscillator-candidate-1024-projector-large.png",
+              "bytes": 66498,
+              "sha256": "99725045790580ceec5ea194e9b9ebb760bceedec1d9953eb3000a0007a26012"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.08664492355434493,
+              "potentialEnergy": 17.890355076445662,
+              "totalMomentumX": -0.4162809713507091,
+              "primaryX": 0.7965293849904087,
+              "primaryVx": -0.4162809713507091,
+              "springPotentialEnergy": 15.538355076445663,
+              "springMechanicalEnergy": 15.625000000000009,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.34465781446627886,
+              "potentialEnergy": 17.63234218553374,
+              "totalMomentumX": -0.8302503411216148,
+              "primaryX": 0.7861368122313056,
+              "primaryVx": -0.8302503411216148,
+              "springPotentialEnergy": 15.280342185533742,
+              "springMechanicalEnergy": 15.625000000000021,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.7683156628902723,
+              "potentialEnergy": 17.20868433710976,
+              "totalMomentumX": -1.2396093440195362,
+              "primaryX": 0.7688799915131006,
+              "primaryVx": -1.2396093440195362,
+              "springPotentialEnergy": 14.85668433710976,
+              "springMechanicalEnergy": 15.625000000000032,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "spring-oscillator",
+            "kineticEnergy": 0,
+            "potentialEnergy": 17.977,
+            "totalMomentumX": 0,
+            "primaryX": 0.8,
+            "primaryVx": 0,
+            "springPotentialEnergy": 15.625,
+            "springMechanicalEnergy": 15.625,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            12.88,
+            113.78,
+            775,
+            446
+          ],
+          "font": [
+            16,
+            19
+          ],
+          "button": [
+            14,
+            16
+          ]
+        },
+        {
+          "key": "ideal-spring-oscillator",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "ideal-spring-oscillator-authentic-1729-chalkboard-native.png",
+              "bytes": 131818,
+              "sha256": "00911755aec1af1c0ca58176771777cf13f4f3bed88cd1cda898d2423dff9de5"
+            },
+            {
+              "file": "ideal-spring-oscillator-authentic-1729-chalkboard-large.png",
+              "bytes": 132421,
+              "sha256": "81d281d21e0987a7bc407d981b1903d7524185fac5bffd435adf9a4b16ee158a"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.08664492355434493,
+              "potentialEnergy": 17.890355076445662,
+              "totalMomentumX": -0.4162809713507091,
+              "primaryX": 0.7965293849904087,
+              "primaryVx": -0.4162809713507091,
+              "springPotentialEnergy": 15.538355076445663,
+              "springMechanicalEnergy": 15.625000000000009,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.34465781446627886,
+              "potentialEnergy": 17.63234218553374,
+              "totalMomentumX": -0.8302503411216148,
+              "primaryX": 0.7861368122313056,
+              "primaryVx": -0.8302503411216148,
+              "springPotentialEnergy": 15.280342185533742,
+              "springMechanicalEnergy": 15.625000000000021,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.7683156628902723,
+              "potentialEnergy": 17.20868433710976,
+              "totalMomentumX": -1.2396093440195362,
+              "primaryX": 0.7688799915131006,
+              "primaryVx": -1.2396093440195362,
+              "springPotentialEnergy": 14.85668433710976,
+              "springMechanicalEnergy": 15.625000000000032,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "spring-oscillator",
+            "kineticEnergy": 0,
+            "potentialEnergy": 17.977,
+            "totalMomentumX": 0,
+            "primaryX": 0.8,
+            "primaryVx": 0,
+            "springPotentialEnergy": 15.625,
+            "springMechanicalEnergy": 15.625,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "ideal-spring-oscillator",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "ideal-spring-oscillator-candidate-1729-chalkboard-native.png",
+              "bytes": 131818,
+              "sha256": "00911755aec1af1c0ca58176771777cf13f4f3bed88cd1cda898d2423dff9de5"
+            },
+            {
+              "file": "ideal-spring-oscillator-candidate-1729-chalkboard-large.png",
+              "bytes": 96670,
+              "sha256": "242291146b3f7492dce3c84a4a01238748d410b8d3c72d872fc0444b4ec7e15b"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.08664492355434493,
+              "potentialEnergy": 17.890355076445662,
+              "totalMomentumX": -0.4162809713507091,
+              "primaryX": 0.7965293849904087,
+              "primaryVx": -0.4162809713507091,
+              "springPotentialEnergy": 15.538355076445663,
+              "springMechanicalEnergy": 15.625000000000009,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.34465781446627886,
+              "potentialEnergy": 17.63234218553374,
+              "totalMomentumX": -0.8302503411216148,
+              "primaryX": 0.7861368122313056,
+              "primaryVx": -0.8302503411216148,
+              "springPotentialEnergy": 15.280342185533742,
+              "springMechanicalEnergy": 15.625000000000021,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "spring-oscillator",
+              "kineticEnergy": 0.7683156628902723,
+              "potentialEnergy": 17.20868433710976,
+              "totalMomentumX": -1.2396093440195362,
+              "primaryX": 0.7688799915131006,
+              "primaryVx": -1.2396093440195362,
+              "springPotentialEnergy": 14.85668433710976,
+              "springMechanicalEnergy": 15.625000000000032,
+              "constraintTensionN": 0,
+              "rapierActive": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "spring-oscillator",
+            "kineticEnergy": 0,
+            "potentialEnergy": 17.977,
+            "totalMomentumX": 0,
+            "primaryX": 0.8,
+            "primaryVx": 0,
+            "springPotentialEnergy": 15.625,
+            "springMechanicalEnergy": 15.625,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            18.83,
+            154.06,
+            1315,
+            692
+          ],
+          "font": [
+            16,
+            28.5285
+          ],
+          "button": [
+            14,
+            19.019
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": 16520003554,
+      "zip": "sha256:f3ad898095cb24714462be4179cbfa9b4eedc22925ef43d0cda654b13ba5bc51",
+      "path": "report.json",
+      "reportSHA": "cc8cc046c9975e99118b3817ed22673c353d54de10764802bf1c7d1695cc7876",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "candidate": {
+        "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+        "licensed-pupil-projection.mjs": "e7149f7500b4e54f2d795488e271c78067c5a87bfcaa957a8a75a5b0fa5e8d9b",
+        "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+        "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8",
+        "b4-compression.mjs": "3b98813e92a4c847960a26b9cd932d0139fb2cd9a2cb768f2d2d26f1e6ddb455"
+      },
+      "outputs": [
+        {
+          "key": "elastic-equal-mass",
+          "authentic": {
+            "file": ".b4-authentic/elastic-equal-mass.html",
+            "bytes": 2499920,
+            "sha256": "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+          },
+          "proposed": {
+            "file": "pupils/elastic-equal-mass.html",
+            "bytes": 2481434,
+            "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0"
+          },
+          "css": {
+            "file": "elastic-equal-mass-uncompressed-source.css",
+            "sha256": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+            "bytes": 37533
+          }
+        },
+        {
+          "key": "newtons-cradle-chain",
+          "authentic": {
+            "file": ".b4-authentic/newtons-cradle-chain.html",
+            "bytes": 2499922,
+            "sha256": "70359b0c8ba1c70d6b5805f173ca0e71606b0da14e07f6d0769347169f02a70b"
+          },
+          "proposed": {
+            "file": "pupils/newtons-cradle-chain.html",
+            "bytes": 2481436,
+            "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4"
+          },
+          "css": {
+            "file": "newtons-cradle-chain-uncompressed-source.css",
+            "sha256": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+            "bytes": 37533
+          }
+        }
+      ],
+      "observations": [
+        {
+          "key": "elastic-equal-mass",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "elastic-equal-mass-authentic-390-chalkboard-native.png",
+              "bytes": 54828,
+              "sha256": "33b7568cddfcca441c889a784fbb63061caf09466b5d069661138863b3e7a68e"
+            },
+            {
+              "file": "elastic-equal-mass-authentic-390-chalkboard-large.png",
+              "bytes": 55001,
+              "sha256": "5ab4f4038ef3116b830f0e043925decb173af4e34a347bd5a7ceaf5f31a7995f"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.89967312335968,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899425454139709,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899238533973693,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 4.9,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "elastic-equal-mass",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "elastic-equal-mass-candidate-390-chalkboard-native.png",
+              "bytes": 54828,
+              "sha256": "33b7568cddfcca441c889a784fbb63061caf09466b5d069661138863b3e7a68e"
+            },
+            {
+              "file": "elastic-equal-mass-candidate-390-chalkboard-large.png",
+              "bytes": 55001,
+              "sha256": "5ab4f4038ef3116b830f0e043925decb173af4e34a347bd5a7ceaf5f31a7995f"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.89967312335968,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899425454139709,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899238533973693,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 4.9,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "elastic-equal-mass",
+          "version": "authentic",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "elastic-equal-mass-authentic-1024-projector-native.png",
+              "bytes": 104798,
+              "sha256": "b037f6116ed87145dab71052d18f4dfde7159d78da250aaa66d878e29c4592b3"
+            },
+            {
+              "file": "elastic-equal-mass-authentic-1024-projector-large.png",
+              "bytes": 105432,
+              "sha256": "b6487c524e7c15678c6738598383718559feab9ab9dcb303c91bda8f8a7c180f"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.89967312335968,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899425454139709,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899238533973693,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 4.9,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "elastic-equal-mass",
+          "version": "candidate",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "elastic-equal-mass-candidate-1024-projector-native.png",
+              "bytes": 104798,
+              "sha256": "b037f6116ed87145dab71052d18f4dfde7159d78da250aaa66d878e29c4592b3"
+            },
+            {
+              "file": "elastic-equal-mass-candidate-1024-projector-large.png",
+              "bytes": 67270,
+              "sha256": "f21ec9e06c6830540204fa4f0dbffd419e91a4d7e9e6659e83fd2296b5a4479a"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.89967312335968,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899425454139709,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899238533973693,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 4.9,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            12.88,
+            113.78,
+            775,
+            446
+          ],
+          "font": [
+            16,
+            19
+          ],
+          "button": [
+            14,
+            16
+          ]
+        },
+        {
+          "key": "elastic-equal-mass",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "elastic-equal-mass-authentic-1729-chalkboard-native.png",
+              "bytes": 134822,
+              "sha256": "f2b015926991efa0b97afbbe8a200458f8cf6edbc6e82eb2c3e723484daeb602"
+            },
+            {
+              "file": "elastic-equal-mass-authentic-1729-chalkboard-large.png",
+              "bytes": 135419,
+              "sha256": "8e398001c8ccc8a18803531bc48328094b98cf32eef0d342f81cec7f24a9cb2b"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.89967312335968,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899425454139709,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899238533973693,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 4.9,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "elastic-equal-mass",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "elastic-equal-mass-candidate-1729-chalkboard-native.png",
+              "bytes": 134822,
+              "sha256": "f2b015926991efa0b97afbbe8a200458f8cf6edbc6e82eb2c3e723484daeb602"
+            },
+            {
+              "file": "elastic-equal-mass-candidate-1729-chalkboard-large.png",
+              "bytes": 101618,
+              "sha256": "7fe0b994e90e637d062649c4b92cdceff7f8648c6cf02449727d8002a44e8117"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.89967312335968,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899425454139709,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 4.899238533973693,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 4.9,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            18.83,
+            154.06,
+            1315,
+            692
+          ],
+          "font": [
+            16,
+            28.5285
+          ],
+          "button": [
+            14,
+            19.019
+          ]
+        },
+        {
+          "key": "newtons-cradle-chain",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "newtons-cradle-chain-authentic-390-chalkboard-native.png",
+              "bytes": 57862,
+              "sha256": "83b054d71b3f9631029571c8c98ba729e2f6c6dcb4bcf7bdfb2dc73a1fb108a7"
+            },
+            {
+              "file": "newtons-cradle-chain-authentic-390-chalkboard-large.png",
+              "bytes": 57952,
+              "sha256": "6cc26362a0a34c8dd222cf9e7f15cae9352f99e898a98bdb481dcdb9ba5e0f5c"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.407348957061766,
+              "totalMomentumX": 3,
+              "primaryX": -1.9500007629394531,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.40685128211975,
+              "totalMomentumX": 3,
+              "primaryX": -1.9000015258789062,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.406477441787718,
+              "totalMomentumX": 3,
+              "primaryX": -1.8500022888183594,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "newtons-cradle",
+            "kineticEnergy": 4.5,
+            "potentialEnergy": 9.408,
+            "totalMomentumX": 3,
+            "primaryX": -2,
+            "primaryVx": 3,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "lastBallVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "newtons-cradle-chain",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "newtons-cradle-chain-candidate-390-chalkboard-native.png",
+              "bytes": 57862,
+              "sha256": "83b054d71b3f9631029571c8c98ba729e2f6c6dcb4bcf7bdfb2dc73a1fb108a7"
+            },
+            {
+              "file": "newtons-cradle-chain-candidate-390-chalkboard-large.png",
+              "bytes": 57952,
+              "sha256": "6cc26362a0a34c8dd222cf9e7f15cae9352f99e898a98bdb481dcdb9ba5e0f5c"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.407348957061766,
+              "totalMomentumX": 3,
+              "primaryX": -1.9500007629394531,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.40685128211975,
+              "totalMomentumX": 3,
+              "primaryX": -1.9000015258789062,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.406477441787718,
+              "totalMomentumX": 3,
+              "primaryX": -1.8500022888183594,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "newtons-cradle",
+            "kineticEnergy": 4.5,
+            "potentialEnergy": 9.408,
+            "totalMomentumX": 3,
+            "primaryX": -2,
+            "primaryVx": 3,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "lastBallVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "newtons-cradle-chain",
+          "version": "authentic",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "newtons-cradle-chain-authentic-1024-projector-native.png",
+              "bytes": 107794,
+              "sha256": "a4409966d1c5e80200963aa276b41c6729e54fe53315cbf7eb3581466ec0c820"
+            },
+            {
+              "file": "newtons-cradle-chain-authentic-1024-projector-large.png",
+              "bytes": 108394,
+              "sha256": "30fcd4ef5c20e6d1a8ccf1042d5a284032ef0f0f737e8725e1fd2a9defff5fe9"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.407348957061766,
+              "totalMomentumX": 3,
+              "primaryX": -1.9500007629394531,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.40685128211975,
+              "totalMomentumX": 3,
+              "primaryX": -1.9000015258789062,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.406477441787718,
+              "totalMomentumX": 3,
+              "primaryX": -1.8500022888183594,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "newtons-cradle",
+            "kineticEnergy": 4.5,
+            "potentialEnergy": 9.408,
+            "totalMomentumX": 3,
+            "primaryX": -2,
+            "primaryVx": 3,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "lastBallVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "newtons-cradle-chain",
+          "version": "candidate",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "newtons-cradle-chain-candidate-1024-projector-native.png",
+              "bytes": 107794,
+              "sha256": "a4409966d1c5e80200963aa276b41c6729e54fe53315cbf7eb3581466ec0c820"
+            },
+            {
+              "file": "newtons-cradle-chain-candidate-1024-projector-large.png",
+              "bytes": 70739,
+              "sha256": "e34d80bcd90a82978474cfbc0f69d003a646c22111e32297a036e9bf93e369ff"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.407348957061766,
+              "totalMomentumX": 3,
+              "primaryX": -1.9500007629394531,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.40685128211975,
+              "totalMomentumX": 3,
+              "primaryX": -1.9000015258789062,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.406477441787718,
+              "totalMomentumX": 3,
+              "primaryX": -1.8500022888183594,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "newtons-cradle",
+            "kineticEnergy": 4.5,
+            "potentialEnergy": 9.408,
+            "totalMomentumX": 3,
+            "primaryX": -2,
+            "primaryVx": 3,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "lastBallVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            12.88,
+            113.78,
+            775,
+            446
+          ],
+          "font": [
+            16,
+            19
+          ],
+          "button": [
+            14,
+            16
+          ]
+        },
+        {
+          "key": "newtons-cradle-chain",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "newtons-cradle-chain-authentic-1729-chalkboard-native.png",
+              "bytes": 138452,
+              "sha256": "c5eaf7df7f8832089241dbf67c9f3aa3d6f216007c2c2bc68a56476ce0b5ef01"
+            },
+            {
+              "file": "newtons-cradle-chain-authentic-1729-chalkboard-large.png",
+              "bytes": 138916,
+              "sha256": "0c7ea0f4af0d830b011aa616b5201f42b891b15989e731f8eb05881cec482c80"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.407348957061766,
+              "totalMomentumX": 3,
+              "primaryX": -1.9500007629394531,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.40685128211975,
+              "totalMomentumX": 3,
+              "primaryX": -1.9000015258789062,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.406477441787718,
+              "totalMomentumX": 3,
+              "primaryX": -1.8500022888183594,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "newtons-cradle",
+            "kineticEnergy": 4.5,
+            "potentialEnergy": 9.408,
+            "totalMomentumX": 3,
+            "primaryX": -2,
+            "primaryVx": 3,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "lastBallVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "newtons-cradle-chain",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "newtons-cradle-chain-candidate-1729-chalkboard-native.png",
+              "bytes": 138452,
+              "sha256": "c5eaf7df7f8832089241dbf67c9f3aa3d6f216007c2c2bc68a56476ce0b5ef01"
+            },
+            {
+              "file": "newtons-cradle-chain-candidate-1729-chalkboard-large.png",
+              "bytes": 107123,
+              "sha256": "b01ef496487799c81d2a128a23616e23a4ced19e0d2d22f26873cd3a40f29cae"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.407348957061766,
+              "totalMomentumX": 3,
+              "primaryX": -1.9500007629394531,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.40685128211975,
+              "totalMomentumX": 3,
+              "primaryX": -1.9000015258789062,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "newtons-cradle",
+              "kineticEnergy": 4.5,
+              "potentialEnergy": 9.406477441787718,
+              "totalMomentumX": 3,
+              "primaryX": -1.8500022888183594,
+              "primaryVx": 3,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "lastBallVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "newtons-cradle",
+            "kineticEnergy": 4.5,
+            "potentialEnergy": 9.408,
+            "totalMomentumX": 3,
+            "primaryX": -2,
+            "primaryVx": 3,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "lastBallVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            18.83,
+            154.06,
+            1315,
+            692
+          ],
+          "font": [
+            16,
+            28.5285
+          ],
+          "button": [
+            14,
+            19.019
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": 16518329230,
+      "zip": "sha256:298df3fc9763cd73d3966fd25281293a963341b2e8f53bd6ce0e6989147642d6",
+      "path": "report.json",
+      "reportSHA": "0bb43e03e1b6c28df1e42d2610542f8240e4f7cd1fc2cd9c401351944d96dfc0",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "candidate": {
+        "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+        "licensed-pupil-projection.mjs": "e7149f7500b4e54f2d795488e271c78067c5a87bfcaa957a8a75a5b0fa5e8d9b",
+        "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+        "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8",
+        "b4-compression.mjs": "3b98813e92a4c847960a26b9cd932d0139fb2cd9a2cb768f2d2d26f1e6ddb455"
+      },
+      "outputs": [
+        {
+          "key": "inelastic-collision",
+          "authentic": {
+            "file": ".b4-authentic/inelastic-collision.html",
+            "bytes": 2499921,
+            "sha256": "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+          },
+          "proposed": {
+            "file": "pupils/inelastic-collision.html",
+            "bytes": 2481435,
+            "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85"
+          },
+          "css": {
+            "file": "inelastic-collision-uncompressed-source.css",
+            "sha256": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+            "bytes": 37533
+          }
+        },
+        {
+          "key": "atwood-udwadia-analytical",
+          "authentic": {
+            "file": ".b4-authentic/atwood-udwadia-analytical.html",
+            "bytes": 2499927,
+            "sha256": "141a37c03aa9b2711f8ef4c289317fe73ea4261dad133fa955e41ac5d5ff2534"
+          },
+          "proposed": {
+            "file": "pupils/atwood-udwadia-analytical.html",
+            "bytes": 2481441,
+            "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389"
+          },
+          "css": {
+            "file": "atwood-udwadia-analytical-uncompressed-source.css",
+            "sha256": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+            "bytes": 37533
+          }
+        }
+      ],
+      "observations": [
+        {
+          "key": "inelastic-collision",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "inelastic-collision-authentic-390-chalkboard-native.png",
+              "bytes": 54908,
+              "sha256": "1f479505d1c15739344751514155e0d1d5ab04919fffe2529a5afd023ee0ec29"
+            },
+            {
+              "file": "inelastic-collision-authentic-390-chalkboard-large.png",
+              "bytes": 55075,
+              "sha256": "10304a22f633bfa0e6a22b2d4aae835d8daa694f0c610bb666aa05fa4ece47c3"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.34950968503952,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.349138181209563,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.348857800960539,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 7.3500000000000005,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "inelastic-collision",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "inelastic-collision-candidate-390-chalkboard-native.png",
+              "bytes": 54908,
+              "sha256": "1f479505d1c15739344751514155e0d1d5ab04919fffe2529a5afd023ee0ec29"
+            },
+            {
+              "file": "inelastic-collision-candidate-390-chalkboard-large.png",
+              "bytes": 55075,
+              "sha256": "10304a22f633bfa0e6a22b2d4aae835d8daa694f0c610bb666aa05fa4ece47c3"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.34950968503952,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.349138181209563,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.348857800960539,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 7.3500000000000005,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "inelastic-collision",
+          "version": "authentic",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "inelastic-collision-authentic-1024-projector-native.png",
+              "bytes": 104879,
+              "sha256": "7f64f3ffd317e6a8918722053750e5657e9fb96c177d0a8bd1fb927d2283bd30"
+            },
+            {
+              "file": "inelastic-collision-authentic-1024-projector-large.png",
+              "bytes": 105509,
+              "sha256": "ddbb4f05abcda2db46ff25e081b5af7a3c7727df340ad5fb0f3345d4822a0fdb"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.34950968503952,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.349138181209563,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.348857800960539,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 7.3500000000000005,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "inelastic-collision",
+          "version": "candidate",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "inelastic-collision-candidate-1024-projector-native.png",
+              "bytes": 104879,
+              "sha256": "7f64f3ffd317e6a8918722053750e5657e9fb96c177d0a8bd1fb927d2283bd30"
+            },
+            {
+              "file": "inelastic-collision-candidate-1024-projector-large.png",
+              "bytes": 67348,
+              "sha256": "fa92c942f368eaf53edc0ae4c7664e6e95f31a52aabc647a4596fcf4bb4fbfc8"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.34950968503952,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.349138181209563,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.348857800960539,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 7.3500000000000005,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            12.88,
+            113.78,
+            775,
+            446
+          ],
+          "font": [
+            16,
+            19
+          ],
+          "button": [
+            14,
+            16
+          ]
+        },
+        {
+          "key": "inelastic-collision",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "inelastic-collision-authentic-1729-chalkboard-native.png",
+              "bytes": 135238,
+              "sha256": "a549352891490730126ac7c711ec3458e006dd492d3ac7b82c8f9c1d5d2a0acd"
+            },
+            {
+              "file": "inelastic-collision-authentic-1729-chalkboard-large.png",
+              "bytes": 135845,
+              "sha256": "6187dca29a2c7f1eab4ad11d06e4cbea093fa0019d7347b81095471adca3c15e"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.34950968503952,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.349138181209563,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.348857800960539,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 7.3500000000000005,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "inelastic-collision",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "inelastic-collision-candidate-1729-chalkboard-native.png",
+              "bytes": 135238,
+              "sha256": "a549352891490730126ac7c711ec3458e006dd492d3ac7b82c8f9c1d5d2a0acd"
+            },
+            {
+              "file": "inelastic-collision-candidate-1729-chalkboard-large.png",
+              "bytes": 101717,
+              "sha256": "689b75ddea30f836da629147bd2d373c38d1c00770da2d99052af58d52bcbed1"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.34950968503952,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.756666898727417,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.349138181209563,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.7133338451385498,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "elastic-collision",
+              "kineticEnergy": 3.3799997520446823,
+              "potentialEnergy": 7.348857800960539,
+              "totalMomentumX": 2.5999999046325684,
+              "primaryX": -1.6700007915496826,
+              "primaryVx": 2.5999999046325684,
+              "constraintTensionN": 0,
+              "rapierActive": 1,
+              "secondaryVx": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "elastic-collision",
+            "kineticEnergy": 3.3800000000000003,
+            "potentialEnergy": 7.3500000000000005,
+            "totalMomentumX": 2.6,
+            "primaryX": -1.8,
+            "primaryVx": 2.6,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "secondaryVx": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            18.83,
+            154.06,
+            1315,
+            692
+          ],
+          "font": [
+            16,
+            28.5285
+          ],
+          "button": [
+            14,
+            19.019
+          ]
+        },
+        {
+          "key": "atwood-udwadia-analytical",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "atwood-udwadia-analytical-authentic-390-chalkboard-native.png",
+              "bytes": 50045,
+              "sha256": "56a80da5b0a58c3eb39cc7a39b0007ed51a7776880ac15e341f0da1867c8e808"
+            },
+            {
+              "file": "atwood-udwadia-analytical-authentic-390-chalkboard-large.png",
+              "bytes": 50226,
+              "sha256": "6ae393660b1f5ced7f2560d451464434e9b32c794798635dec35f8d457381d06"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.004446296296296298,
+              "potentialEnergy": 38.215553703703705,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10045370370370371,
+              "primaryVy": 0.054444444444444455,
+              "secondaryY": 0.0995462962962963,
+              "secondaryVy": -0.054444444444444455,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.017785185185185192,
+              "potentialEnergy": 38.202214814814816,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10181481481481483,
+              "primaryVy": 0.10888888888888891,
+              "secondaryY": 0.09818518518518518,
+              "secondaryVy": -0.10888888888888891,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.040016666666666666,
+              "potentialEnergy": 38.17998333333333,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10408333333333335,
+              "primaryVy": 0.16333333333333333,
+              "secondaryY": 0.09591666666666666,
+              "secondaryVy": -0.16333333333333333,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "atwood-constrained",
+            "kineticEnergy": 0,
+            "potentialEnergy": 38.220000000000006,
+            "totalMomentumX": 0,
+            "primaryX": -0.28,
+            "primaryVx": 0,
+            "primaryY": 0.1,
+            "primaryVy": 0,
+            "secondaryY": 0.1,
+            "secondaryVy": 0,
+            "constraintTensionN": 13.066666666666668,
+            "rapierActive": 0,
+            "atwoodAtLimit": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "atwood-udwadia-analytical",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 390,
+          "H": 640,
+          "images": [
+            {
+              "file": "atwood-udwadia-analytical-candidate-390-chalkboard-native.png",
+              "bytes": 50045,
+              "sha256": "56a80da5b0a58c3eb39cc7a39b0007ed51a7776880ac15e341f0da1867c8e808"
+            },
+            {
+              "file": "atwood-udwadia-analytical-candidate-390-chalkboard-large.png",
+              "bytes": 50226,
+              "sha256": "6ae393660b1f5ced7f2560d451464434e9b32c794798635dec35f8d457381d06"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.004446296296296298,
+              "potentialEnergy": 38.215553703703705,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10045370370370371,
+              "primaryVy": 0.054444444444444455,
+              "secondaryY": 0.0995462962962963,
+              "secondaryVy": -0.054444444444444455,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.017785185185185192,
+              "potentialEnergy": 38.202214814814816,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10181481481481483,
+              "primaryVy": 0.10888888888888891,
+              "secondaryY": 0.09818518518518518,
+              "secondaryVy": -0.10888888888888891,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.040016666666666666,
+              "potentialEnergy": 38.17998333333333,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10408333333333335,
+              "primaryVy": 0.16333333333333333,
+              "secondaryY": 0.09591666666666666,
+              "secondaryVy": -0.16333333333333333,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "atwood-constrained",
+            "kineticEnergy": 0,
+            "potentialEnergy": 38.220000000000006,
+            "totalMomentumX": 0,
+            "primaryX": -0.28,
+            "primaryVx": 0,
+            "primaryY": 0.1,
+            "primaryVy": 0,
+            "secondaryY": 0.1,
+            "secondaryVy": 0,
+            "constraintTensionN": 13.066666666666668,
+            "rapierActive": 0,
+            "atwoodAtLimit": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "largeBox": [
+            11,
+            236,
+            370,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "atwood-udwadia-analytical",
+          "version": "authentic",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "atwood-udwadia-analytical-authentic-1024-projector-native.png",
+              "bytes": 96364,
+              "sha256": "695227df3f614ae04b537492c5f856c7cb135599d7be0112b16d01638e1af927"
+            },
+            {
+              "file": "atwood-udwadia-analytical-authentic-1024-projector-large.png",
+              "bytes": 97002,
+              "sha256": "223f6dd5a7aa6d391d5eb534bb92cb162664db62ad2d1cdff45c6f640b273980"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.004446296296296298,
+              "potentialEnergy": 38.215553703703705,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10045370370370371,
+              "primaryVy": 0.054444444444444455,
+              "secondaryY": 0.0995462962962963,
+              "secondaryVy": -0.054444444444444455,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.017785185185185192,
+              "potentialEnergy": 38.202214814814816,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10181481481481483,
+              "primaryVy": 0.10888888888888891,
+              "secondaryY": 0.09818518518518518,
+              "secondaryVy": -0.10888888888888891,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.040016666666666666,
+              "potentialEnergy": 38.17998333333333,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10408333333333335,
+              "primaryVy": 0.16333333333333333,
+              "secondaryY": 0.09591666666666666,
+              "secondaryVy": -0.16333333333333333,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "atwood-constrained",
+            "kineticEnergy": 0,
+            "potentialEnergy": 38.220000000000006,
+            "totalMomentumX": 0,
+            "primaryX": -0.28,
+            "primaryVx": 0,
+            "primaryY": 0.1,
+            "primaryVy": 0,
+            "secondaryY": 0.1,
+            "secondaryVy": 0,
+            "constraintTensionN": 13.066666666666668,
+            "rapierActive": 0,
+            "atwoodAtLimit": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "atwood-udwadia-analytical",
+          "version": "candidate",
+          "theme": "projector",
+          "W": 1024,
+          "H": 571,
+          "images": [
+            {
+              "file": "atwood-udwadia-analytical-candidate-1024-projector-native.png",
+              "bytes": 96364,
+              "sha256": "695227df3f614ae04b537492c5f856c7cb135599d7be0112b16d01638e1af927"
+            },
+            {
+              "file": "atwood-udwadia-analytical-candidate-1024-projector-large.png",
+              "bytes": 63783,
+              "sha256": "93febfe10a1e6bac11703e4f28e389e9ca1b1df82a3577e79b8daa2562fd9dae"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.004446296296296298,
+              "potentialEnergy": 38.215553703703705,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10045370370370371,
+              "primaryVy": 0.054444444444444455,
+              "secondaryY": 0.0995462962962963,
+              "secondaryVy": -0.054444444444444455,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.017785185185185192,
+              "potentialEnergy": 38.202214814814816,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10181481481481483,
+              "primaryVy": 0.10888888888888891,
+              "secondaryY": 0.09818518518518518,
+              "secondaryVy": -0.10888888888888891,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.040016666666666666,
+              "potentialEnergy": 38.17998333333333,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10408333333333335,
+              "primaryVy": 0.16333333333333333,
+              "secondaryY": 0.09591666666666666,
+              "secondaryVy": -0.16333333333333333,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "atwood-constrained",
+            "kineticEnergy": 0,
+            "potentialEnergy": 38.220000000000006,
+            "totalMomentumX": 0,
+            "primaryX": -0.28,
+            "primaryVx": 0,
+            "primaryY": 0.1,
+            "primaryVy": 0,
+            "secondaryY": 0.1,
+            "secondaryVy": 0,
+            "constraintTensionN": 13.066666666666668,
+            "rapierActive": 0,
+            "atwoodAtLimit": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            124,
+            684,
+            220
+          ],
+          "largeBox": [
+            12.88,
+            113.78,
+            775,
+            446
+          ],
+          "font": [
+            16,
+            19
+          ],
+          "button": [
+            14,
+            16
+          ]
+        },
+        {
+          "key": "atwood-udwadia-analytical",
+          "version": "authentic",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "atwood-udwadia-analytical-authentic-1729-chalkboard-native.png",
+              "bytes": 127794,
+              "sha256": "cea7466e1fefd01a53e78d222b6d9235ed8c7ef5c53a8510cf965d1e109965cc"
+            },
+            {
+              "file": "atwood-udwadia-analytical-authentic-1729-chalkboard-large.png",
+              "bytes": 128392,
+              "sha256": "f2b2a9e8babb68733ac64573656743f6e2b40ce14d89f3b8a3122c65c016b810"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.004446296296296298,
+              "potentialEnergy": 38.215553703703705,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10045370370370371,
+              "primaryVy": 0.054444444444444455,
+              "secondaryY": 0.0995462962962963,
+              "secondaryVy": -0.054444444444444455,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.017785185185185192,
+              "potentialEnergy": 38.202214814814816,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10181481481481483,
+              "primaryVy": 0.10888888888888891,
+              "secondaryY": 0.09818518518518518,
+              "secondaryVy": -0.10888888888888891,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.040016666666666666,
+              "potentialEnergy": 38.17998333333333,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10408333333333335,
+              "primaryVy": 0.16333333333333333,
+              "secondaryY": 0.09591666666666666,
+              "secondaryVy": -0.16333333333333333,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "26990bc4c6d81b0470672e44884061dc9b86cd365563156ddc045c54cd16ba90",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "atwood-constrained",
+            "kineticEnergy": 0,
+            "potentialEnergy": 38.220000000000006,
+            "totalMomentumX": 0,
+            "primaryX": -0.28,
+            "primaryVx": 0,
+            "primaryY": 0.1,
+            "primaryVy": 0,
+            "secondaryY": 0.1,
+            "secondaryVy": 0,
+            "constraintTensionN": 13.066666666666668,
+            "rapierActive": 0,
+            "atwoodAtLimit": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "font": [
+            16,
+            16
+          ],
+          "button": [
+            14,
+            14
+          ]
+        },
+        {
+          "key": "atwood-udwadia-analytical",
+          "version": "candidate",
+          "theme": "chalkboard",
+          "W": 1729,
+          "H": 863,
+          "images": [
+            {
+              "file": "atwood-udwadia-analytical-candidate-1729-chalkboard-native.png",
+              "bytes": 127794,
+              "sha256": "cea7466e1fefd01a53e78d222b6d9235ed8c7ef5c53a8510cf965d1e109965cc"
+            },
+            {
+              "file": "atwood-udwadia-analytical-candidate-1729-chalkboard-large.png",
+              "bytes": 95329,
+              "sha256": "ae6b2b765296cc407a63433d1fe03e393a5a842bb35dcdd89d9c11cadffb1754"
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.016666666666666666,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.004446296296296298,
+              "potentialEnergy": 38.215553703703705,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10045370370370371,
+              "primaryVy": 0.054444444444444455,
+              "secondaryY": 0.0995462962962963,
+              "secondaryVy": -0.054444444444444455,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.03333333333333333,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.017785185185185192,
+              "potentialEnergy": 38.202214814814816,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10181481481481483,
+              "primaryVy": 0.10888888888888891,
+              "secondaryY": 0.09818518518518518,
+              "secondaryVy": -0.10888888888888891,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            },
+            {
+              "t": 0.049999999999999996,
+              "scenario": "atwood-constrained",
+              "kineticEnergy": 0.040016666666666666,
+              "potentialEnergy": 38.17998333333333,
+              "totalMomentumX": 0,
+              "primaryX": -0.28,
+              "primaryVx": 0,
+              "primaryY": 0.10408333333333335,
+              "primaryVy": 0.16333333333333333,
+              "secondaryY": 0.09591666666666666,
+              "secondaryVy": -0.16333333333333333,
+              "constraintTensionN": 13.066666666666668,
+              "rapierActive": 0,
+              "atwoodAtLimit": 0,
+              "engineUnavailable": 0
+            }
+          ],
+          "status": "VERIFIED_NATIVE_FILE",
+          "css": "b831d6412fdd0b7e38d5060f1486d9cdd7313971798a9b06057636b7cdfee3dc",
+          "fontDigest": "67df0e6f0a2bd6fed8806155acafd0c111413b7c6d701bb64a9e07b584aff3a2",
+          "fontCount": 21,
+          "initial": {
+            "t": 0,
+            "scenario": "atwood-constrained",
+            "kineticEnergy": 0,
+            "potentialEnergy": 38.220000000000006,
+            "totalMomentumX": 0,
+            "primaryX": -0.28,
+            "primaryVx": 0,
+            "primaryY": 0.1,
+            "primaryVy": 0,
+            "secondaryY": 0.1,
+            "secondaryVy": 0,
+            "constraintTensionN": 13.066666666666668,
+            "rapierActive": 0,
+            "atwoodAtLimit": 0,
+            "engineUnavailable": 0
+          },
+          "standBox": [
+            11,
+            72,
+            1389,
+            543
+          ],
+          "largeBox": [
+            18.83,
+            154.06,
+            1315,
+            692
+          ],
+          "font": [
+            16,
+            28.5285
+          ],
+          "button": [
+            14,
+            19.019
+          ]
+        }
+      ]
+    }
+  ],
+  "nativeFiles": [
+    {
+      "artifact": 16519438761,
+      "digest": "sha256:df837f9358ea08c8a189688cdedd9687bc6e1f9449afbc39a06812a1afc8b08e",
+      "files": [
+        [
+          "elastic-equal-mass.html",
+          2481434,
+          "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0"
+        ],
+        [
+          "newtons-cradle-chain.html",
+          2481436,
+          "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4"
+        ]
+      ]
+    },
+    {
+      "artifact": 16519103901,
+      "digest": "sha256:575c788e0dc11a792930152c98088cce1de5d68f64d8b7fc24b41b9b3123b018",
+      "files": [
+        [
+          "ideal-spring-oscillator.html",
+          2481439,
+          "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62"
+        ],
+        [
+          "incline-slide-impact.html",
+          2481436,
+          "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70"
+        ]
+      ]
+    },
+    {
+      "artifact": 16518733698,
+      "digest": "sha256:21e34378030916d3916f78838673e53864fa088f0d15754274cf75827a37e56d",
+      "files": [
+        [
+          "atwood-udwadia-analytical.html",
+          2481441,
+          "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389"
+        ],
+        [
+          "inelastic-collision.html",
+          2481435,
+          "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85"
+        ]
+      ]
+    }
+  ]
+}

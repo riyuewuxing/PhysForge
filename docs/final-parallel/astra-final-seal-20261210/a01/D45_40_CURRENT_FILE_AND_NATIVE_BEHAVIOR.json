@@ -1,0 +1,2355 @@
+{
+  "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+  "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48778606248",
+  "scope": "Exact compiler output on committed D45 matches all 40 native R4 prospective binary SHA-256, plus old before files; 31 of 40 initially passed all three native file physics/step-or-static/reload/composition comparisons. Nine strict comparisons remain red (four X02 compare viewport-dependent instrument handles across intentionally different layouts; five 1–4 changed inspector edge pixels after six steps). Do not treat all 40 as whole-key signoffs. Each actual counterexample and original stays reachable.",
+  "archives": [
+    {
+      "artifact": 16520465046,
+      "zip": "sha256:13d0b2ebb07d0941c5ce79b03becb59424411ff161c35f4cccbdb921714e38b0",
+      "report": "08172a7863cf08fe45f184973150147fa6517c0d2449b7154835925a4420cb7d",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "rows": [
+        [
+          "em-electrostatic-field/deflection-capacitor-tube",
+          {
+            "file": ".d45-baseline/deflection-capacitor-tube.html",
+            "sha256": "4aab828ef8f52dd8bd51626aeb2f053e6347cfb9ebc5ef10b8783b402a779b04",
+            "bytes": 2206348
+          },
+          {
+            "file": "pupils/deflection-capacitor-tube.html",
+            "sha256": "967b0259e72601e898ee17ba957a5c0b43a6cc1220e4cb96f0df0b88bfc11da7",
+            "bytes": 2210044
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "thermo-cycles-kinetic-md/rect-pv-wide",
+          {
+            "file": ".d45-baseline/rect-pv-wide.html",
+            "sha256": "8df631224841194ae426b723165febba5e3181bec93640d53cb8e74fe462714b",
+            "bytes": 2184896
+          },
+          {
+            "file": "pupils/rect-pv-wide.html",
+            "sha256": "a3886adaf9f97944fe36438c8ecb7c2111a334edac41b852714935da9a101474",
+            "bytes": 2188448
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              1
+            ]
+          ]
+        ],
+        [
+          "em-electrostatic-field/uniform-reordered-potential",
+          {
+            "file": ".d45-baseline/uniform-reordered-potential.html",
+            "sha256": "8fcc997a80c33388d2b738bf73f4417dd599d7080ce6d9e4ac944e99a9875f74",
+            "bytes": 2206350
+          },
+          {
+            "file": "pupils/uniform-reordered-potential.html",
+            "sha256": "2a9ee4b659062a4dff837d790fb9b06db7a0ce9d2225480bbf5ab958e9859f86",
+            "bytes": 2210046
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          {
+            "file": ".d45-baseline/coriolis-rotating-disk.html",
+            "sha256": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb",
+            "bytes": 2189879
+          },
+          {
+            "file": "pupils/coriolis-rotating-disk.html",
+            "sha256": "9574e1a73b4f3c4c2036418a76542ff73cdbb7415d6604871039b900e516031c",
+            "bytes": 2193355
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "mech-collision-recoil/oblique-grazing",
+          {
+            "file": ".d45-baseline/oblique-grazing.html",
+            "sha256": "48793746dc996dd628778820357242e6ca093aac4399fa53d7571ca7476df24a",
+            "bytes": 2194883
+          },
+          {
+            "file": "pupils/oblique-grazing.html",
+            "sha256": "7eb7a320cc406c1fe304e78b033418e4a8ce73d72026a3da9dec3d7c5c406c46",
+            "bytes": 2198427
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "artifact": 16520155493,
+      "zip": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+      "report": "f8cbc240663cb46f03f8ee20394afe1269bff55b65ddf9f12a6562e8ffa7c719",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "rows": [
+        [
+          "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          {
+            "file": ".d45-baseline/lagrangian-driven-pendulum.html",
+            "sha256": "a8baad4d47fb51beeba3e774f1b9604386b27c776592e3c917fd644491c54533",
+            "bytes": 2186596
+          },
+          {
+            "file": "pupils/lagrangian-driven-pendulum.html",
+            "sha256": "d882c93f8aaeeb2db971851e82514923a4c3088bfe6a98e4ea052000a493d84b",
+            "bytes": 2190106
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "modern-photoelectric-compton/photoelectric-shutter-closed",
+          {
+            "file": ".d45-baseline/photoelectric-shutter-closed.html",
+            "sha256": "3f651c845d8c691423eb1ae54143879dd52dc6d83c497d2654a25d7281f5e7e4",
+            "bytes": 2187335
+          },
+          {
+            "file": "pupils/photoelectric-shutter-closed.html",
+            "sha256": "1f9dba51372f1b5a012dda00153d642b40866f47c5411dfba4bd69331e957340",
+            "bytes": 2190868
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              1
+            ]
+          ]
+        ],
+        [
+          "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          {
+            "file": ".d45-baseline/solid-sphere-slip-to-roll.html",
+            "sha256": "b4a85cc8e6fbbfe47c7ad4e3c0d08f9f587caf34e3ff4b3008ca67f8c0f0f7e0",
+            "bytes": 2183202
+          },
+          {
+            "file": "pupils/solid-sphere-slip-to-roll.html",
+            "sha256": "16cfe1c836b1fc6c458b5e38362f160a8eea41e5b625a00f66ac876cc89e65bd",
+            "bytes": 2186696
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "modern-photoelectric-compton/photoelectric-sodium-violet",
+          {
+            "file": ".d45-baseline/photoelectric-sodium-violet.html",
+            "sha256": "f8d3c35920754aa1ee5556e598170eab50f3e824cd34cabb7904fe5a87301685",
+            "bytes": 2187334
+          },
+          {
+            "file": "pupils/photoelectric-sodium-violet.html",
+            "sha256": "e22e084219d64a0e547c3aa39f4ae9bd837dc07e1e2fae669835b03127b3548d",
+            "bytes": 2190867
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              1
+            ]
+          ]
+        ],
+        [
+          "exp-electrical-error-lab/bulb-divider-vs-limit",
+          {
+            "file": ".d45-baseline/bulb-divider-vs-limit.html",
+            "sha256": "d11602c2e0dfa1b523250cbbffc83fc575e4ac28f9a5e497d57012ae1a90a6d5",
+            "bytes": 2193446
+          },
+          {
+            "file": "pupils/bulb-divider-vs-limit.html",
+            "sha256": "dfb5a515b2fdb00951c906993ed5b2b94804ac44d66792e668ae773a088b8afe",
+            "bytes": 2196942
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    E: 4.5,\\n    N: 50,\\n    R: 20,\\n    bulb: {\\n...\\n    caliperHandle: {\\n+     x: 510.5919588480001,\\n+     y: 171.22996799999999\\n-     x: 446.685962496,\\n-     y: 217.01673599999998\\n    },\\n    emf: {\\n      eAnalyticV: 4.485049833887043,\\n      eFittedV: 4.485049833887044,\\n      fitErro\"]",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              null,
+              "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+              7
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "artifact": 16520088499,
+      "zip": "sha256:0158019bc1c75afe5a96a54ba69ca0a0a7818f01019fd74ca4be7a3be209ebc9",
+      "report": "cc8919bbb3b266111910f243d29cbb9033d399acd3d5ae57be551b61961a2a25",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "rows": [
+        [
+          "em-electrostatic-field/dipole-opposite-charges",
+          {
+            "file": ".d45-baseline/dipole-opposite-charges.html",
+            "sha256": "73f0f635ea88eda671f9ddb4c8a1ad7810ba1105f2e2912641392cef241277f1",
+            "bytes": 2206346
+          },
+          {
+            "file": "pupils/dipole-opposite-charges.html",
+            "sha256": "7645c8c78e85f5ea5ceca6b346526356d31407cca7e27efad86be32bc7a13c62",
+            "bytes": 2210042
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+          {
+            "file": ".d45-baseline/carnot-ideal-cycle.html",
+            "sha256": "8ebcd8a0702e84e7b1a9619e322b12ed53dc5e54afe0b0b8238999c8930ef53d",
+            "bytes": 2184902
+          },
+          {
+            "file": "pupils/carnot-ideal-cycle.html",
+            "sha256": "06efae0ee10fa5ed547431bd882ff54449b8f71cff902ce2e5a11999f350ecfc",
+            "bytes": 2188454
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              1
+            ]
+          ]
+        ],
+        [
+          "exp-electrical-error-lab/caliper-micrometer-drill",
+          {
+            "file": ".d45-baseline/caliper-micrometer-drill.html",
+            "sha256": "1da529451aed7d5d6fa75d6bfbc94e35a413cc0bf5313d91246b667723bc06a5",
+            "bytes": 2193449
+          },
+          {
+            "file": "pupils/caliper-micrometer-drill.html",
+            "sha256": "b65204074f90c0f08b57baee20d475f50abbc944f2612f7dd0efc044cf3219df",
+            "bytes": 2196945
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    E: 3,\\n    N: 50,\\n    R: 20,\\n    bulb: {\\n...\\n    caliperHandle: {\\n+     x: 510.5919588480001,\\n+     y: 171.22996799999999\\n-     x: 446.685962496,\\n-     y: 217.01673599999998\\n    },\\n    emf: {\\n      eAnalyticV: 2.9702970297029703,\\n      eFittedV: 2.9702970297029694,\\n      fitErro\"]",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              null,
+              "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+              1
+            ]
+          ]
+        ],
+        [
+          "builder-custom-ode-lab/harmonic-undamped",
+          {
+            "file": ".d45-baseline/harmonic-undamped.html",
+            "sha256": "055bb5a41d315108ac7e94d6c57a342c844f50098865b57b2567a94f16c3cca9",
+            "bytes": 2186587
+          },
+          {
+            "file": "pupils/harmonic-undamped.html",
+            "sha256": "6178aedc6738f3786158e82f4e7763adc73c6dedfda3f922c16a4eee00f77d97",
+            "bytes": 2190097
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+          {
+            "file": ".d45-baseline/photoelectric-red-below-cutoff.html",
+            "sha256": "27d944b739e8106828c5512ac2b2cdcf24d339d09416a43041afbb2ba4a4ddbf",
+            "bytes": 2187337
+          },
+          {
+            "file": "pupils/photoelectric-red-below-cutoff.html",
+            "sha256": "8a99f01d09f072ec8dabed07f4fe1937c51af85294649f7f6abe9f765466147e",
+            "bytes": 2190870
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "artifact": 16519694903,
+      "zip": "sha256:a74d9d0d37a01460adbbb72d35b592558b177bbf2d69db830e5b261dffdeda2c",
+      "report": "4e3496bc120504e9f44b59610d59872cc903989dbf92c514720af0cf499f2d45",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "rows": [
+        [
+          "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          {
+            "file": ".d45-baseline/coupled-normal-modes-beat.html",
+            "sha256": "1ce6c78be595c558be92974ab97f72eecb9a4719bc76dfe13e41436ede80f522",
+            "bytes": 2189882
+          },
+          {
+            "file": "pupils/coupled-normal-modes-beat.html",
+            "sha256": "3be8380c016a8dc4d58727646b026323675b5d8783be0aabeed4d176b2edf846",
+            "bytes": 2193358
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "mech-collision-recoil/oblique-equal-mass-elastic",
+          {
+            "file": ".d45-baseline/oblique-equal-mass-elastic.html",
+            "sha256": "6a081151db85bf22522344b42ac3abc0dec26823547dce656c898152bcb9cf33",
+            "bytes": 2194894
+          },
+          {
+            "file": "pupils/oblique-equal-mass-elastic.html",
+            "sha256": "5fde41ad4d17b913d06f04464acc3b61ea3d9433b93a0614ef3d2cd52b1a54e3",
+            "bytes": 2198438
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "em-electrostatic-field/deflection-neutral",
+          {
+            "file": ".d45-baseline/deflection-neutral.html",
+            "sha256": "9e889d423b0ee0e03f7535abb45ed083679a1b354bc9c4bceff14cc65dbee271",
+            "bytes": 2206341
+          },
+          {
+            "file": "pupils/deflection-neutral.html",
+            "sha256": "2cbe55d22ce2d70a5c1e4dab841f55d139ec4b85024da97d246da90c62fb1297",
+            "bytes": 2210037
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+          {
+            "file": ".d45-baseline/carnot-crossed-reservoirs.html",
+            "sha256": "95cae73bd273125674dd1de2559f1f9080194a1b13311e43f49a8da1427cb437",
+            "bytes": 2184909
+          },
+          {
+            "file": "pupils/carnot-crossed-reservoirs.html",
+            "sha256": "0d5d5d0b10aa3ba3b98038c884e0cbf3bb672ee69b4cf74ad83f1fdaebe9b01a",
+            "bytes": 2188461
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              1
+            ]
+          ]
+        ],
+        [
+          "exp-electrical-error-lab/emf-voltmeter-across-source",
+          {
+            "file": ".d45-baseline/emf-voltmeter-across-source.html",
+            "sha256": "9d558c48a4c874190df380d8026dc42e6f65809ae2be550d250cd8e1bd1f47ef",
+            "bytes": 2193452
+          },
+          {
+            "file": "pupils/emf-voltmeter-across-source.html",
+            "sha256": "ff5723893cb87700243492da449545fd7449a5ff5939a04991bd536e168a1c19",
+            "bytes": 2196948
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    E: 3,\\n    N: 50,\\n    R: 20,\\n    bulb: {\\n...\\n    caliperHandle: {\\n+     x: 510.5919588480001,\\n+     y: 171.22996799999999\\n-     x: 446.685962496,\\n-     y: 217.01673599999998\\n    },\\n    emf: {\\n      eAnalyticV: 2.9702970297029703,\\n      eFittedV: 2.9702970297029694,\\n      fitErro\"]",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              null,
+              "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+              7
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "artifact": 16519458761,
+      "zip": "sha256:649477f4eeb59eb1d7f6723434e3163d9bd79e77120f7cea8f3aed6eaeea02f8",
+      "report": "2e8426177de0ad491f59f5f427bc5b900d56bad4e3e042133015ca26793c5189",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "rows": [
+        [
+          "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+          {
+            "file": ".d45-baseline/photoelectric-same-frequency-bright.html",
+            "sha256": "761eea555b434106a0d035886826090f527d3cd684f6951560b1ba1377db4d0d",
+            "bytes": 2187342
+          },
+          {
+            "file": "pupils/photoelectric-same-frequency-bright.html",
+            "sha256": "2572c62024049c83d99773a51a3ecd9d941276c45111084b865b5419b399f646",
+            "bytes": 2190875
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              1
+            ]
+          ]
+        ],
+        [
+          "em-electrostatic-field/equal-same-sign-charges",
+          {
+            "file": ".d45-baseline/equal-same-sign-charges.html",
+            "sha256": "149e0ce2f1c59ca5c6d33b1e10fbc881bc5654db2dc3fa42852aa17b8f2ca616",
+            "bytes": 2206346
+          },
+          {
+            "file": "pupils/equal-same-sign-charges.html",
+            "sha256": "1a53c92c910d310c80c7d2f68b8ed02c1509f771f13cd95a38b1f13057e14e12",
+            "bytes": 2210042
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "thermo-cycles-kinetic-md/md-400-pollen",
+          {
+            "file": ".d45-baseline/md-400-pollen.html",
+            "sha256": "7c6b23fff4cfad2ab3c9449fcad315de20745fca2aa9f454e362f48fe88323b5",
+            "bytes": 2184897
+          },
+          {
+            "file": "pupils/md-400-pollen.html",
+            "sha256": "f03722b0998148b7e1c5968db1e8ab510f5409f3366316103b05369c479509a2",
+            "bytes": 2188449
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "em-electrostatic-field/uniform-equal-potential",
+          {
+            "file": ".d45-baseline/uniform-equal-potential.html",
+            "sha256": "20311a7ac5cf1376ede7c1c9ed4674e7dcff89a6697c9944f258fb627c4ca0f6",
+            "bytes": 2206346
+          },
+          {
+            "file": "pupils/uniform-equal-potential.html",
+            "sha256": "d9cbcd4bb78c3c4c18b05915ebfa61a9f1466ffd1b6b708cec64032007a8bd2b",
+            "bytes": 2210042
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "builder-custom-ode-lab/nonlinear-duffing-expr",
+          {
+            "file": ".d45-baseline/nonlinear-duffing-expr.html",
+            "sha256": "a3c1710ffb5188f307823e6999516f2a23a5985bef5e26bbb662f92de64b5923",
+            "bytes": 2186592
+          },
+          {
+            "file": "pupils/nonlinear-duffing-expr.html",
+            "sha256": "155fbc4ebe1dcd29c2bb3df2aace3a716bb2af2fbd20647296e4fe4ec49d5775",
+            "bytes": 2190102
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "artifact": 16519348985,
+      "zip": "sha256:767488f2e06dce13b755f95b1d523285a101c84232b6a4edf0d939d24649df5d",
+      "report": "4183c167290f7ad3cd51eff02dedbe6bb169c56833ed3faf65293a3309f3dcd5",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "rows": [
+        [
+          "em-electrostatic-field/uniform-three-point-trisection",
+          {
+            "file": ".d45-baseline/uniform-three-point-trisection.html",
+            "sha256": "c684bf897b66be93c6a2153aff072d3f8700a4d60100921ec42eb1daa422962f",
+            "bytes": 2206353
+          },
+          {
+            "file": "pupils/uniform-three-point-trisection.html",
+            "sha256": "407c1c6203ba1c5ff4b2f5a116e704f8f5b281fe1389e659a8f4367b7b0ccfa0",
+            "bytes": 2210049
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          {
+            "file": ".d45-baseline/chaos-double-pendulum.html",
+            "sha256": "5531e479cf52ecc702a62ccd8f7695e9985b209ed7447759afdea90dadc76f2e",
+            "bytes": 2189878
+          },
+          {
+            "file": "pupils/chaos-double-pendulum.html",
+            "sha256": "a4554a04ddf448c2a9e3567b1ae698239c354f7160cbd97184f8fd4b7dcec470",
+            "bytes": 2193354
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "mech-collision-recoil/elastic-1d-heavy-hits-light",
+          {
+            "file": ".d45-baseline/elastic-1d-heavy-hits-light.html",
+            "sha256": "767dce75a182d5e122685f583df11ad64f5724f6e0fdfc138e055675138e3848",
+            "bytes": 2194895
+          },
+          {
+            "file": "pupils/elastic-1d-heavy-hits-light.html",
+            "sha256": "7d6ef823f305edfecf6de68f29fc9534d3b68c4a92307380e9f881bd2d5652a6",
+            "bytes": 2198439
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "em-electrostatic-field/deflection-plate-contact",
+          {
+            "file": ".d45-baseline/deflection-plate-contact.html",
+            "sha256": "632bb86ceb90be328e32c3f22709343711f185abd907dc58219df4f07787faf8",
+            "bytes": 2206347
+          },
+          {
+            "file": "pupils/deflection-plate-contact.html",
+            "sha256": "8d6d7220bd0f760e63f32ee0e489e9f33e28b88d657dae9e44b4de87cd40cba3",
+            "bytes": 2210043
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+          {
+            "file": ".d45-baseline/kinetic-md-300-maxwell.html",
+            "sha256": "7bc3bfe07327614f5e261596d3f9a1a9426f0a91f63fbce269e32faf4aab3449",
+            "bytes": 2184906
+          },
+          {
+            "file": "pupils/kinetic-md-300-maxwell.html",
+            "sha256": "17daa3c4637558a7c05391a544dbf6eec6d69b666d7927296037a3f0c9c57ba0",
+            "bytes": 2188458
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "artifact": 16518239298,
+      "zip": "sha256:4e81c957467a4b2d4dd84279397c21e8d910dfe3dca1b98f7b23bc53ac5eefce",
+      "report": "f7edac50c2aa12d65eeddc43fa1a0af4944fc3fd0e38287f7edee38cbe1bd4a0",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "rows": [
+        [
+          "exp-electrical-error-lab/half-bias-rg-bias",
+          {
+            "file": ".d45-baseline/half-bias-rg-bias.html",
+            "sha256": "3a59e985f84de90023baeb628845e0c1dd1be6eca45b56425490b9da0c5b51ed",
+            "bytes": 2193442
+          },
+          {
+            "file": "pupils/half-bias-rg-bias.html",
+            "sha256": "6ccb171da7e8e26ac6ae2d8b2f99af3dbbee799766c85fce397a16d593e593b5",
+            "bytes": 2196938
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    E: 3,\\n    N: 20,\\n    R: 20,\\n    bulb: {\\n...\\n    caliperHandle: {\\n+     x: 476.9036452800001,\\n+     y: 171.22996799999999\\n-     x: 403.98941856,\\n-     y: 217.01673599999998\\n    },\\n    emf: {\\n      eAnalyticV: 3,\\n      eFittedV: 2.9999999999999996,\\n      fitError: 4.4408920985006\"]",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              null,
+              "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+              7
+            ]
+          ]
+        ],
+        [
+          "comp-rigid-rolling-slip/bowling-backspin-return",
+          {
+            "file": ".d45-baseline/bowling-backspin-return.html",
+            "sha256": "9910aea0bad6d74f68db93be8a85c65895127b30c5d62adfdc31f0ddc5d925ed",
+            "bytes": 2183200
+          },
+          {
+            "file": "pupils/bowling-backspin-return.html",
+            "sha256": "b87bbce26cb9d74c3d888a10e8b2cf7bc3118c502dcb93d185c7afe47fc6b184",
+            "bytes": 2186694
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "mech-collision-recoil/oblique-miss",
+          {
+            "file": ".d45-baseline/oblique-miss.html",
+            "sha256": "9b4b9c06a03d0b525504c06ffb084d20882f88cdf77e1d66ea5cce198143e410",
+            "bytes": 2194880
+          },
+          {
+            "file": "pupils/oblique-miss.html",
+            "sha256": "100376f4b78609600b8c604b3d2e27984fa1e66ad4233fe33fb32a242cf4beec",
+            "bytes": 2198424
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          {
+            "file": ".d45-baseline/four-rigid-bodies-incline-race.html",
+            "sha256": "71e647205734569365efd46b27c03fa438c7c5fc4d135c38b10bd1ae9de00118",
+            "bytes": 2183207
+          },
+          {
+            "file": "pupils/four-rigid-bodies-incline-race.html",
+            "sha256": "174da73e90e3cebda4661f07948355cfa4f2cb2d5600c6bc35db84d208b4a9d5",
+            "bytes": 2186701
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "thermo-cycles-kinetic-md/md-fast-sample",
+          {
+            "file": ".d45-baseline/md-fast-sample.html",
+            "sha256": "4683000f16960ee57c587e61cc119d27aac7358fd8cb5a0a1ae28bdfbd23afb8",
+            "bytes": 2184898
+          },
+          {
+            "file": "pupils/md-fast-sample.html",
+            "sha256": "bc2a26e58ecabb70c5f333a7604eecd3748158239d394287a63dcc44368f7414",
+            "bytes": 2188450
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "artifact": 16518189542,
+      "zip": "sha256:ce1a2dfd42fd366b060c3455c3ae73c27fd342b1976753d12291b15daf7af991",
+      "report": "008b8a7f801b77f34194b19b0a8bab6ddbe73cee02e411437805598373ed8920",
+      "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+      "runner": "5a5379b758a05acf414531ec673d4988348dcfc3",
+      "rows": [
+        [
+          "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+          {
+            "file": ".d45-baseline/rect-pv-thermo-cycle.html",
+            "sha256": "180b1494f42225db724cb84c4969df79a8e123ecf039103fd4e34ec6c3e3f4eb",
+            "bytes": 2184904
+          },
+          {
+            "file": "pupils/rect-pv-thermo-cycle.html",
+            "sha256": "bc9a5714c485a07ebf1c78ee114aca8f460d56371972c9f3decee98140a53ecf",
+            "bytes": 2188456
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              1
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              1
+            ]
+          ]
+        ],
+        [
+          "mech-collision-recoil/boat-person-recoil",
+          {
+            "file": ".d45-baseline/boat-person-recoil.html",
+            "sha256": "f15fc1440af8f53084eff84762e1eab0e5098f5f73746d55bba590093d2c7d58",
+            "bytes": 2194886
+          },
+          {
+            "file": "pupils/boat-person-recoil.html",
+            "sha256": "541b5d5c941761643586998c8dc71f527f31729d1755fb2aa27758355df8db42",
+            "bytes": 2198430
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "builder-custom-ode-lab/kepler-elliptical-orbit",
+          {
+            "file": ".d45-baseline/kepler-elliptical-orbit.html",
+            "sha256": "8700d61135e3ae38375138289123a170ad3d934ac1704876dfa6f2d47aecd55f",
+            "bytes": 2186593
+          },
+          {
+            "file": "pupils/kepler-elliptical-orbit.html",
+            "sha256": "ce356314a52f116550ec8016931056b60b24dde7cad9d6bce93fbf93c51e0b72",
+            "bytes": 2190103
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "mech-collision-recoil/boat-zero-speed",
+          {
+            "file": ".d45-baseline/boat-zero-speed.html",
+            "sha256": "b020dd0695ff6ae849416e23846df6df1ac67ef90fd5ceeac8746b28d2790ce4",
+            "bytes": 2194883
+          },
+          {
+            "file": "pupils/boat-zero-speed.html",
+            "sha256": "b9fda40f59b7093154eadc7e5860d5a0b51030c50fc33aa79ca65d00b3556c9f",
+            "bytes": 2198427
+          },
+          "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+          "",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ],
+        [
+          "em-electrostatic-field/deflection-negative-charge",
+          {
+            "file": ".d45-baseline/deflection-negative-charge.html",
+            "sha256": "e9eb1af8396b94aced6f2a2e25674e654cc6e19030b7195d2bc6623fce2ade38",
+            "bytes": 2206349
+          },
+          {
+            "file": "pupils/deflection-negative-charge.html",
+            "sha256": "2b5479cee50128364a7090f6f5df71383d08fce5c5c44d719acdb030e990065c",
+            "bytes": 2210045
+          },
+          null,
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+          [
+            [
+              "old-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-studio",
+              "PASS",
+              "",
+              7
+            ],
+            [
+              "new-projector",
+              "PASS",
+              "",
+              7
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "em-electrostatic-field/deflection-capacitor-tube",
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '919627e4add3f037c062815891cec8dff4d9ef562a67885dd930be249ba1c444'\n- '8051dff00db73d589282bfb916a9211efdec7920f422974c03ee7cc53ae8d03f'\n\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:507",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "q1MicroC",
+            "q2MicroC",
+            "phiA",
+            "phiB",
+            "phiC",
+            "testChargeRatio",
+            "uAccelV",
+            "uDeflectV",
+            "px",
+            "py",
+            "vx",
+            "vy",
+            "Ex",
+            "Ey",
+            "eMag",
+            "phi",
+            "ek",
+            "tubeWork",
+            "energyResidual",
+            "tubePhase"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "q1MicroC",
+            "q2MicroC",
+            "phiA",
+            "phiB",
+            "phiC",
+            "testChargeRatio",
+            "uAccelV",
+            "uDeflectV",
+            "px",
+            "py",
+            "vx",
+            "vy",
+            "Ex",
+            "Ey",
+            "eMag",
+            "phi",
+            "ek",
+            "tubeWork",
+            "energyResidual",
+            "tubePhase"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-projector",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "q1MicroC",
+            "q2MicroC",
+            "phiA",
+            "phiB",
+            "phiC",
+            "testChargeRatio",
+            "uAccelV",
+            "uDeflectV",
+            "px",
+            "py",
+            "vx",
+            "vy",
+            "Ex",
+            "Ey",
+            "eMag",
+            "phi",
+            "ek",
+            "tubeWork",
+            "energyResidual",
+            "tubePhase"
+          ],
+          "evidenceN": 7
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 3,
+          "max": 4,
+          "box": [
+            1421,
+            667,
+            1421,
+            677
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '702862e24a975501f9bc89ba6273b8f52556a8fca3473dda859014e9a3154dcc'\n- '69d5c9ae1455fbe3311cd1a6c5e11e837e08d156ce6bcc867d9509726603c60e'\n\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:507",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "sf-f11-labRadius",
+            "sf-f11-rotRadius",
+            "sf-f11-coriolisDeviation",
+            "sf-f11-coriolisVelocityError",
+            "sf-f11-coriolisAccel",
+            "sf-f11-centrifugalAccel"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "sf-f11-labRadius",
+            "sf-f11-rotRadius",
+            "sf-f11-coriolisDeviation",
+            "sf-f11-coriolisVelocityError",
+            "sf-f11-coriolisAccel",
+            "sf-f11-centrifugalAccel"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-projector",
+          "failure": "",
+          "startKeys": [
+            "sf-f11-labRadius",
+            "sf-f11-rotRadius",
+            "sf-f11-coriolisDeviation",
+            "sf-f11-coriolisVelocityError",
+            "sf-f11-coriolisAccel",
+            "sf-f11-centrifugalAccel"
+          ],
+          "evidenceN": 7
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 4,
+          "max": 3,
+          "box": [
+            1433,
+            653,
+            1433,
+            668
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "failure": "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    E: 4.5,\\n    N: 50,\\n    R: 20,\\n    bulb: {\\n...\\n    caliperHandle: {\\n+     x: 510.5919588480001,\\n+     y: 171.22996799999999\\n-     x: 446.685962496,\\n-     y: 217.01673599999998\\n    },\\n    emf: {\\n      eAnalyticV: 4.485049833887043,\\n      eFittedV: 4.485049833887044,\\n      fitErro\"]\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:307",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-projector",
+          "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    E: 4.5,\n    N: 50,\n    R: 20,\n    bulb: {\n...\n    caliperHandle: {\n+     x: 510.5919588480001,\n+     y: 171.22996799999999\n-     x: 446.685962496,\n-     y: 217.01673599999998\n    },\n    emf: {\n      eAnalyticV: 4.485049833887043,\n      eFittedV: 4.485049833887044,\n      fitError: 1.2212453270876722e-15,\n...\n    microHandle: {\n+     x: 474.9415571520001,\n+     y: 367.00372799999997\n-     x: 401.50266950400004,\n-     y: 465.14025599999997\n    },\n    mode: 'bulb-iv-curve',\n+   pxPerCaliperMm: 3.6979488,\n+   pxPerMicroMm: 8.918582399999998,\n-   pxPerCaliperMm: 4.6867776,\n-   pxPerMicroMm: 11.3034048,\n    r: 1,\n    rA: 0.4,\n    rV: 300,\n    t: 0,\n    targetM: 5.73,\n\n    at view (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:5:1858)\n    at async file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:263",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+      "failure": "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    E: 3,\\n    N: 50,\\n    R: 20,\\n    bulb: {\\n...\\n    caliperHandle: {\\n+     x: 510.5919588480001,\\n+     y: 171.22996799999999\\n-     x: 446.685962496,\\n-     y: 217.01673599999998\\n    },\\n    emf: {\\n      eAnalyticV: 2.9702970297029703,\\n      eFittedV: 2.9702970297029694,\\n      fitErro\"]\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:307",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 1
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 1
+        },
+        {
+          "mode": "new-projector",
+          "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    E: 3,\n    N: 50,\n    R: 20,\n    bulb: {\n...\n    caliperHandle: {\n+     x: 510.5919588480001,\n+     y: 171.22996799999999\n-     x: 446.685962496,\n-     y: 217.01673599999998\n    },\n    emf: {\n      eAnalyticV: 2.9702970297029703,\n      eFittedV: 2.9702970297029694,\n      fitError: 2.886579864025407e-15,\n...\n    microHandle: {\n+     x: 474.9415571520001,\n+     y: 367.00372799999997\n-     x: 401.50266950400004,\n-     y: 465.14025599999997\n    },\n    mode: 'caliper-micrometer',\n+   pxPerCaliperMm: 3.6979488,\n+   pxPerMicroMm: 8.918582399999998,\n-   pxPerCaliperMm: 4.6867776,\n-   pxPerMicroMm: 11.3034048,\n    r: 1.5,\n    rA: 0.4,\n    rV: 150,\n    t: 0,\n    targetM: 5.73,\n\n    at view (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:5:1858)\n    at async file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:263",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 1
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+      "failure": "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    E: 3,\\n    N: 50,\\n    R: 20,\\n    bulb: {\\n...\\n    caliperHandle: {\\n+     x: 510.5919588480001,\\n+     y: 171.22996799999999\\n-     x: 446.685962496,\\n-     y: 217.01673599999998\\n    },\\n    emf: {\\n      eAnalyticV: 2.9702970297029703,\\n      eFittedV: 2.9702970297029694,\\n      fitErro\"]\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:307",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-projector",
+          "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    E: 3,\n    N: 50,\n    R: 20,\n    bulb: {\n...\n    caliperHandle: {\n+     x: 510.5919588480001,\n+     y: 171.22996799999999\n-     x: 446.685962496,\n-     y: 217.01673599999998\n    },\n    emf: {\n      eAnalyticV: 2.9702970297029703,\n      eFittedV: 2.9702970297029694,\n      fitError: 2.886579864025407e-15,\n...\n    microHandle: {\n+     x: 474.9415571520001,\n+     y: 367.00372799999997\n-     x: 401.50266950400004,\n-     y: 465.14025599999997\n    },\n    mode: 'emf-inner-outer',\n+   pxPerCaliperMm: 3.6979488,\n+   pxPerMicroMm: 8.918582399999998,\n-   pxPerCaliperMm: 4.6867776,\n-   pxPerMicroMm: 11.3034048,\n    r: 1.5,\n    rA: 0.4,\n    rV: 150,\n    t: 0,\n    targetM: 5.73,\n\n    at view (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:5:1858)\n    at async file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:263",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '7bf39a10e4589c0ef36386da66dfc00cc3527e3298bd5f5dced549bf964dfe72'\n- 'c4b273cff2015028b177bcdeb856b659c40db4e9382d12ecd8372f6bc7a356b3'\n\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:507",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "template",
+            "solverValid",
+            "x",
+            "v",
+            "kineticEnergy"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "template",
+            "solverValid",
+            "x",
+            "v",
+            "kineticEnergy"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-projector",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "template",
+            "solverValid",
+            "x",
+            "v",
+            "kineticEnergy"
+          ],
+          "evidenceN": 7
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 1,
+          "max": 26,
+          "box": [
+            1421,
+            569,
+            1421,
+            569
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '57116e92da6c87128355cbfde6838579aac5f2359566f2557d21a9a592b7b7d5'\n- '89cc9c904ac50262c1e8c10085789bf492e6380c02ee66fb07854fc89bcdfded'\n\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:507",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "mode",
+            "molesN",
+            "tHotK",
+            "tColdK",
+            "compressionRatioV2OverV1",
+            "rectPressureRatio",
+            "particleCountN",
+            "seed",
+            "brownianPollen",
+            "mdSpeedScale",
+            "outerTime",
+            "cycle",
+            "initialKineticEnergy",
+            "boxSize",
+            "gasSpeeds",
+            "pollenCount",
+            "wallGap",
+            "trailCount",
+            "t",
+            "kineticEnergy",
+            "pressureMeasured",
+            "wallImpulseTotal"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "mode",
+            "molesN",
+            "tHotK",
+            "tColdK",
+            "compressionRatioV2OverV1",
+            "rectPressureRatio",
+            "particleCountN",
+            "seed",
+            "brownianPollen",
+            "mdSpeedScale",
+            "outerTime",
+            "cycle",
+            "initialKineticEnergy",
+            "boxSize",
+            "gasSpeeds",
+            "pollenCount",
+            "wallGap",
+            "trailCount",
+            "t",
+            "kineticEnergy",
+            "pressureMeasured",
+            "wallImpulseTotal"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-projector",
+          "failure": "",
+          "startKeys": [
+            "mode",
+            "molesN",
+            "tHotK",
+            "tColdK",
+            "compressionRatioV2OverV1",
+            "rectPressureRatio",
+            "particleCountN",
+            "seed",
+            "brownianPollen",
+            "mdSpeedScale",
+            "outerTime",
+            "cycle",
+            "initialKineticEnergy",
+            "boxSize",
+            "gasSpeeds",
+            "pollenCount",
+            "wallGap",
+            "trailCount",
+            "t",
+            "kineticEnergy",
+            "pressureMeasured",
+            "wallImpulseTotal"
+          ],
+          "evidenceN": 7
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 4,
+          "max": 3,
+          "box": [
+            1433,
+            628,
+            1433,
+            643
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab/half-bias-rg-bias",
+      "failure": "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\\n+ actual - expected\\n... Skipped lines\\n\\n  {\\n    E: 3,\\n    N: 20,\\n    R: 20,\\n    bulb: {\\n...\\n    caliperHandle: {\\n+     x: 476.9036452800001,\\n+     y: 171.22996799999999\\n-     x: 403.98941856,\\n-     y: 217.01673599999998\\n    },\\n    emf: {\\n      eAnalyticV: 3,\\n      eFittedV: 2.9999999999999996,\\n      fitError: 4.4408920985006\"]\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:307",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-projector",
+          "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    E: 3,\n    N: 20,\n    R: 20,\n    bulb: {\n...\n    caliperHandle: {\n+     x: 476.9036452800001,\n+     y: 171.22996799999999\n-     x: 403.98941856,\n-     y: 217.01673599999998\n    },\n    emf: {\n      eAnalyticV: 3,\n      eFittedV: 2.9999999999999996,\n      fitError: 4.440892098500626e-16,\n...\n    microHandle: {\n+     x: 453.09103027200007,\n+     y: 367.00372799999997\n-     x: 373.80932774400003,\n-     y: 465.14025599999997\n    },\n    mode: 'half-bias-rg',\n+   pxPerCaliperMm: 3.6979488,\n+   pxPerMicroMm: 8.918582399999998,\n-   pxPerCaliperMm: 4.6867776,\n-   pxPerMicroMm: 11.3034048,\n    r: 1,\n    rA: 0.5,\n    rV: 200,\n    t: 0,\n    targetM: 3.28,\n\n    at view (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:5:1858)\n    at async file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:263",
+          "startKeys": [
+            "t",
+            "mode",
+            "emfWiring",
+            "E",
+            "r",
+            "rA",
+            "rV",
+            "emf",
+            "half",
+            "halfSupply",
+            "bulbWiring",
+            "R",
+            "bulb",
+            "bulbCurve",
+            "instrument",
+            "N",
+            "targetV",
+            "targetM",
+            "caliperHandle",
+            "microHandle",
+            "pxPerCaliperMm",
+            "pxPerMicroMm"
+          ],
+          "evidenceN": 7
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        }
+      ]
+    },
+    {
+      "id": "em-electrostatic-field/deflection-negative-charge",
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '69bfe15882cf1e0f535cc886498712d5aafb62d24a6751461edf6994a1f2bf67'\n- '330b3a3409045ac95c33e45629bf800134200538802597281c97ab97a5446daf'\n\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_current_forty_true_slices.mjs:6:507",
+      "native": [
+        {
+          "mode": "old-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "q1MicroC",
+            "q2MicroC",
+            "phiA",
+            "phiB",
+            "phiC",
+            "testChargeRatio",
+            "uAccelV",
+            "uDeflectV",
+            "px",
+            "py",
+            "vx",
+            "vy",
+            "Ex",
+            "Ey",
+            "eMag",
+            "phi",
+            "ek",
+            "tubeWork",
+            "energyResidual",
+            "tubePhase"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-studio",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "q1MicroC",
+            "q2MicroC",
+            "phiA",
+            "phiB",
+            "phiC",
+            "testChargeRatio",
+            "uAccelV",
+            "uDeflectV",
+            "px",
+            "py",
+            "vx",
+            "vy",
+            "Ex",
+            "Ey",
+            "eMag",
+            "phi",
+            "ek",
+            "tubeWork",
+            "energyResidual",
+            "tubePhase"
+          ],
+          "evidenceN": 7
+        },
+        {
+          "mode": "new-projector",
+          "failure": "",
+          "startKeys": [
+            "t",
+            "mode",
+            "q1MicroC",
+            "q2MicroC",
+            "phiA",
+            "phiB",
+            "phiC",
+            "testChargeRatio",
+            "uAccelV",
+            "uDeflectV",
+            "px",
+            "py",
+            "vx",
+            "vy",
+            "Ex",
+            "Ey",
+            "eMag",
+            "phi",
+            "ek",
+            "tubeWork",
+            "energyResidual",
+            "tubePhase"
+          ],
+          "evidenceN": 7
+        }
+      ],
+      "beforeAfterPng": [
+        {
+          "n": 0,
+          "max": 0,
+          "box": null
+        },
+        {
+          "n": 3,
+          "max": 4,
+          "box": [
+            1421,
+            667,
+            1421,
+            677
+          ]
+        }
+      ]
+    }
+  ]
+}

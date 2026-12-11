@@ -1,0 +1,713 @@
+{
+  "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48779260072",
+  "archive": 16520315797,
+  "zip": "sha256:f99accb99c645ceff18430eee2cafb425b2b7a992ad266a9fa2d44b25a11bea4",
+  "native": {
+    "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+    "runner": "968b4390dbbf47088592a864d44d69f90b6c4501",
+    "source": "Six exact authored classroom W02 IDs only. Reference uses independent centered PDE residual including known hard/soft source, physical sponge, hard walls and refraction. Late raw screen samples and sums independently reconstructed; settle threshold is a nominal classroom estimator NOT an exact causal-arrival theorem.",
+    "rows": [
+      {
+        "id": "fdtd-double-slit-interference",
+        "initial": "9a413b131ecf0ccfb02a837ddb33766d8604cc00da7937b79bd363b53c8d7d86",
+        "params": {
+          "mode": "double-slit",
+          "wavelengthCells": 10,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitSepCells": 30,
+          "slitWidthCells": 5,
+          "refractiveIndexN": 1.6
+        },
+        "T": 0.5,
+        "nominalSettle": 9.33921459131494,
+        "firstTick": 2242,
+        "mask": 420,
+        "speedErr": 0,
+        "active": 28888,
+        "nearInterface": 0,
+        "maxSource": 2.793763098640767e-8,
+        "maxResidual": 2.3510721014474711e-7,
+        "maxWall": 0,
+        "samples": [
+          {
+            "step": 2242,
+            "t": 9.341666666666667,
+            "source": -0.9135454297065735,
+            "u": -0.016728905960917473,
+            "rawMean": 0.00027985629464922016,
+            "published": 0.0002798562927637249,
+            "maxScreen": 3.559718741996676e-9,
+            "maxResidual": 1.9040372656320415e-7,
+            "rawField": "5006fd5c80fba331066819af7cc876f1ea89573b8931595a6945e770a9965d12"
+          },
+          {
+            "step": 2243,
+            "t": 9.345833333333333,
+            "source": -0.9335803985595703,
+            "u": 0.0014043005649000406,
+            "rawMean": 0.00014091417736289936,
+            "published": 0.00014091416960582137,
+            "maxScreen": 5.151723492247129e-9,
+            "maxResidual": 2.3510721014474711e-7,
+            "rawField": "5307eb96d85f21bd72c75823d49554f406212ade8b2a5b5afcc07c7cf1a69f1b"
+          },
+          {
+            "step": 2244,
+            "t": 9.35,
+            "source": -0.9510565400123596,
+            "u": 0.019505029544234276,
+            "rawMean": 0.0002207581774157502,
+            "published": 0.0002207581710536033,
+            "maxScreen": 5.605428718413741e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "e11f0dce7e1a77ba5406e87023ffc6960e02181ec455e94e01205acdf7a94493"
+          },
+          {
+            "step": 2245,
+            "t": 9.354166666666666,
+            "source": -0.9659258127212524,
+            "u": 0.03753790259361267,
+            "rawMean": 0.0005178421658437009,
+            "published": 0.0005178421852178872,
+            "maxScreen": 7.63206275955497e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "c6cd5b4ad47063ea5847b8c85e217672f2e3424c75ef9d5015fad63a3e7512bf"
+          },
+          {
+            "step": 2246,
+            "t": 9.358333333333333,
+            "source": -0.9781476259231567,
+            "u": 0.055467862635850906,
+            "rawMean": 0.0010296104897528856,
+            "published": 0.0010296105174347758,
+            "maxScreen": 5.238715766742175e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "876d9441749be780a5c302de2254b0da6e35029b124885af03d8a80cf094145c"
+          },
+          {
+            "step": 2247,
+            "t": 9.3625,
+            "source": -0.9876883625984192,
+            "u": 0.07326015084981918,
+            "rawMean": 0.0017525170252171152,
+            "published": 0.0017525170696899295,
+            "maxScreen": 6.81080288000846e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "53b413adc507a77cd1f5d0ab91eedaac5719f6ea000beebbd5c1ac30584b47c2"
+          },
+          {
+            "step": 2248,
+            "t": 9.366666666666667,
+            "source": -0.9945219159126282,
+            "u": 0.09088028967380524,
+            "rawMean": 0.002682047028928206,
+            "published": 0.002682046964764595,
+            "maxScreen": 7.939012627855568e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "cddff9d107cf1522499bacfcfdf0813a75c89a73cd44b756c2b706322c39f1cf"
+          },
+          {
+            "step": 2249,
+            "t": 9.370833333333334,
+            "source": -0.9986295104026794,
+            "u": 0.1082940548658371,
+            "rawMean": 0.003812741440222797,
+            "published": 0.0038127414882183075,
+            "maxScreen": 7.457543693689672e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "aa448fd5288e220e8baab0d2b426a636130d5fc2290857fce2603731edbb3611"
+          },
+          {
+            "step": 2250,
+            "t": 9.375,
+            "source": -1,
+            "u": 0.125467449426651,
+            "rawMean": 0.005138223598601289,
+            "published": 0.005138223525136709,
+            "maxScreen": 6.270175295641778e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "90e64fdae3bb5aa0d2a4d4cb359685b54562c2ca575c2cedb577e058b58663ec"
+          },
+          {
+            "step": 2251,
+            "t": 9.379166666666666,
+            "source": -0.9986295104026794,
+            "u": 0.1423667073249817,
+            "rawMean": 0.00665122917419686,
+            "published": 0.006651229225099087,
+            "maxScreen": 6.2603887907020095e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "4c38f2c44858a7d3b8b666b54ce7ba88c2b06658a33471066c5a706aab1df77b"
+          }
+        ],
+        "partitionIdentical": true
+      },
+      {
+        "id": "fdtd-single-slit-diffraction",
+        "initial": "9a413b131ecf0ccfb02a837ddb33766d8604cc00da7937b79bd363b53c8d7d86",
+        "params": {
+          "mode": "single-slit",
+          "wavelengthCells": 12,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitSepCells": 28,
+          "slitWidthCells": 8,
+          "refractiveIndexN": 1.6
+        },
+        "T": 0.6000000000000001,
+        "nominalSettle": 9.539214591314941,
+        "firstTick": 2290,
+        "mask": 426,
+        "speedErr": 0,
+        "active": 28884,
+        "nearInterface": 0,
+        "maxSource": 2.2333510418803826e-7,
+        "maxResidual": 2.2333510418803826e-7,
+        "maxWall": 0,
+        "samples": [
+          {
+            "step": 2290,
+            "t": 9.541666666666666,
+            "source": -0.8006902933120728,
+            "u": -0.23237751424312592,
+            "rawMean": 0.05399930912581419,
+            "published": 0.05399930849671364,
+            "maxScreen": 1.83436577039231e-9,
+            "maxResidual": 1.1755360507237356e-7,
+            "rawField": "85fccb816fb708e223a92a9b3e9f1ead35399ab6dbea401f16e2e21541b7a207"
+          },
+          {
+            "step": 2291,
+            "t": 9.545833333333333,
+            "source": -0.8661869764328003,
+            "u": -0.2358126938343048,
+            "rawMean": 0.05480346784960288,
+            "published": 0.05480346828699112,
+            "maxScreen": 2.6391310248286004e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "dbb738369a44440acedbc7b161a9dd74992f07038331a5f6c3a3971d9d6c3d7e"
+          },
+          {
+            "step": 2292,
+            "t": 9.55,
+            "source": -0.9302700161933899,
+            "u": -0.2388128936290741,
+            "rawMean": 0.05554617795423241,
+            "published": 0.05554617941379547,
+            "maxScreen": 3.466204656632499e-9,
+            "maxResidual": 1.1755360507237356e-7,
+            "rawField": "1385022a104dd5a56427e94a98d3544165d8e934fc69f4bdca1675a375a93d72"
+          },
+          {
+            "step": 2293,
+            "t": 9.554166666666667,
+            "source": -0.9928116798400879,
+            "u": -0.24137526750564575,
+            "rawMean": 0.05622513840652982,
+            "published": 0.056225139647722244,
+            "maxScreen": 3.802068992975194e-9,
+            "maxResidual": 1.183814473115774e-7,
+            "rawField": "9df519c94588e8f3d141f175958bae9ea3bcac172cbb9d4c6cd29ae66b02baba"
+          },
+          {
+            "step": 2294,
+            "t": 9.558333333333334,
+            "source": -1.0536853075027466,
+            "u": -0.2434975504875183,
+            "rawMean": 0.05683832214390816,
+            "published": 0.056838322430849075,
+            "maxScreen": 3.884018530408984e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "04d1d0e12def8f41b49d6bfae76eaf3ebb07607c0b36c80d4c5c7a699a46fea4"
+          },
+          {
+            "step": 2295,
+            "t": 9.5625,
+            "source": -1.1127655506134033,
+            "u": -0.24517805874347687,
+            "rawMean": 0.057383981868126765,
+            "published": 0.057383980602025986,
+            "maxScreen": 3.8166615076717925e-9,
+            "maxResidual": 1.47254681337472e-7,
+            "rawField": "41be478dd8692fe74a7d2b8a76c195fd8955af6a75dd79a32da19b6567fe2e9b"
+          },
+          {
+            "step": 2296,
+            "t": 9.566666666666666,
+            "source": -1.169929027557373,
+            "u": -0.2464156299829483,
+            "rawMean": 0.05786065055837913,
+            "published": 0.05786065012216568,
+            "maxScreen": 4.586641511039602e-9,
+            "maxResidual": 1.519438730390732e-7,
+            "rawField": "11505248dd10463c860e3db613e1bfa2cae4668e6e8eb5c17150ffc6814679db"
+          },
+          {
+            "step": 2297,
+            "t": 9.570833333333333,
+            "source": -1.2250546216964722,
+            "u": -0.24720962345600128,
+            "rawMean": 0.05826714397973898,
+            "published": 0.05826714262366295,
+            "maxScreen": 4.540098325067632e-9,
+            "maxResidual": 1.734288939125861e-7,
+            "rawField": "e1d62fa539bc4d587b4af78a754b9a950c445a854822e78ab5f3359e202567b8"
+          },
+          {
+            "step": 2298,
+            "t": 9.575,
+            "source": -1.2780241966247559,
+            "u": -0.24755990505218506,
+            "rawMean": 0.0586025620474843,
+            "published": 0.05860256031155586,
+            "maxScreen": 4.7347776324646595e-9,
+            "maxResidual": 2.2333510418803826e-7,
+            "rawField": "bc55f4f4f7f01be3c9ad04cb7d56429294994d84dd42f389a982698d37230768"
+          },
+          {
+            "step": 2299,
+            "t": 9.579166666666666,
+            "source": -1.3287230730056763,
+            "u": -0.2474668025970459,
+            "rawMean": 0.0588662876814964,
+            "published": 0.05886628478765488,
+            "maxScreen": 5.0082813868312925e-9,
+            "maxResidual": 2.2160353330136218e-7,
+            "rawField": "daf8443dea7efa737bc6d9184eb6b58512008e461b6da95664396a7f1991a61f"
+          }
+        ],
+        "partitionIdentical": true
+      },
+      {
+        "id": "fdtd-obstacle-shadow-bend",
+        "initial": "9a413b131ecf0ccfb02a837ddb33766d8604cc00da7937b79bd363b53c8d7d86",
+        "params": {
+          "mode": "obstacle-diffraction",
+          "wavelengthCells": 12,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitSepCells": 28,
+          "slitWidthCells": 5,
+          "refractiveIndexN": 1.6
+        },
+        "T": 0.6000000000000001,
+        "nominalSettle": 9.539214591314941,
+        "firstTick": 2290,
+        "mask": 33,
+        "speedErr": 0,
+        "active": 29271,
+        "nearInterface": 0,
+        "maxSource": 2.467927628924116e-8,
+        "maxResidual": 5.960464477539063e-8,
+        "maxWall": 0,
+        "samples": [
+          {
+            "step": 2290,
+            "t": 9.541666666666666,
+            "source": -0.5735764503479004,
+            "u": -0.5938971638679504,
+            "rawMean": 0.3527138412503952,
+            "published": 0.35271385312080383,
+            "maxScreen": 5.60796706849942e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "a58cc87b67ae3afbc4bdb83f4021a9f9ee1390e42328bafa1237d365dd52e84b"
+          },
+          {
+            "step": 2291,
+            "t": 9.545833333333333,
+            "source": -0.537299633026123,
+            "u": -0.5995202660560608,
+            "rawMean": 0.35606919533116255,
+            "published": 0.3560692071914673,
+            "maxScreen": 5.799169855436048e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "0ac25e6af79c72bbcbc19381d019debd70f04a0e3098e45a1bb245900a405030"
+          },
+          {
+            "step": 2292,
+            "t": 9.55,
+            "source": -0.5,
+            "u": -0.6041784882545471,
+            "rawMean": 0.3590566787772917,
+            "published": 0.359056681394577,
+            "maxScreen": 6.915101846693972e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "ba97ea918e7a8dd055db5580c5c0ea59000360e9f3b981d7232e0e43d4ffcefa"
+          },
+          {
+            "step": 2293,
+            "t": 9.554166666666667,
+            "source": -0.4617486000061035,
+            "u": -0.607882559299469,
+            "rawMean": 0.36167281055808687,
+            "published": 0.3616728186607361,
+            "maxScreen": 9.928288235983018e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "148c16f3d41de0e46265c9267688b348c8b7343cd459e50f8828756ea6f41a25"
+          },
+          {
+            "step": 2294,
+            "t": 9.558333333333334,
+            "source": -0.4226182699203491,
+            "u": -0.6106435060501099,
+            "rawMean": 0.3639153467427036,
+            "published": 0.363915354013443,
+            "maxScreen": 1.1284533618649562e-7,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "05b8c8e1d174cdcbffbd7a27eab24752e9b34d4d0bd17faa7489b26c464306d8"
+          },
+          {
+            "step": 2295,
+            "t": 9.5625,
+            "source": -0.3826834261417389,
+            "u": -0.612472414970398,
+            "rawMean": 0.36578319880219823,
+            "published": 0.3657832145690918,
+            "maxScreen": 1.2403799587445974e-7,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "73555340da04ecf78d4bcc8d7c68341ab74c2b0d5c98f20a6210d4753e2ff9a1"
+          },
+          {
+            "step": 2296,
+            "t": 9.566666666666666,
+            "source": -0.3420201539993286,
+            "u": -0.6133802533149719,
+            "rawMean": 0.3672763611385612,
+            "published": 0.3672763705253601,
+            "maxScreen": 9.353109464704801e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "5dbc9859098962cab2cc31c1bdd9d3a25db5805b4683dc29c7c6cbecd3e9266c"
+          },
+          {
+            "step": 2297,
+            "t": 9.570833333333333,
+            "source": -0.30070579051971436,
+            "u": -0.6133777499198914,
+            "rawMean": 0.36839584900833966,
+            "published": 0.3683958649635315,
+            "maxScreen": 9.095244513090961e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "91333da32b031f5a3d318a5c9d1b5faab691973b653df1d5a7f1e3a4681f5885"
+          },
+          {
+            "step": 2298,
+            "t": 9.575,
+            "source": -0.258819043636322,
+            "u": -0.6124750971794128,
+            "rawMean": 0.3691436151924054,
+            "published": 0.36914363503456116,
+            "maxScreen": 1.1077551276272857e-7,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "5719a09d2ee994e53209c840adfbc61594a3f47b4f64adb43f0bb0150044a138"
+          },
+          {
+            "step": 2299,
+            "t": 9.579166666666666,
+            "source": -0.2164396196603775,
+            "u": -0.6106820106506348,
+            "rawMean": 0.36952250548639504,
+            "published": 0.3695225119590759,
+            "maxScreen": 1.1725253790118018e-7,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "a445e8243e2c8616e9bc67e34a65619e0f528b98145efd3217ff00683f399fb7"
+          }
+        ],
+        "partitionIdentical": true
+      },
+      {
+        "id": "fdtd-refraction-snell",
+        "initial": "9a413b131ecf0ccfb02a837ddb33766d8604cc00da7937b79bd363b53c8d7d86",
+        "params": {
+          "mode": "refraction-prism",
+          "wavelengthCells": 11,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitSepCells": 28,
+          "slitWidthCells": 6,
+          "refractiveIndexN": 1.75
+        },
+        "T": 0.55,
+        "nominalSettle": 15.693625534801145,
+        "firstTick": 3767,
+        "mask": 0,
+        "speedErr": 2.5544847792602354e-8,
+        "active": 29264,
+        "nearInterface": 1.2916760444641113,
+        "maxSource": 1.3538090870568453e-8,
+        "maxResidual": 5.960464477539063e-8,
+        "maxWall": 0,
+        "samples": [
+          {
+            "step": 3767,
+            "t": 15.695833333333333,
+            "source": -0.2357589304447174,
+            "u": 0.5405075550079346,
+            "rawMean": 0.2921484170206554,
+            "published": 0.2921484112739563,
+            "maxScreen": 2.927388109696949e-8,
+            "maxResidual": 5.91907236557887e-8,
+            "rawField": "b1df518408dd8b919d49b8e743470d33437aad37b5cb32ea200b7c67224712a3"
+          },
+          {
+            "step": 3768,
+            "t": 15.7,
+            "source": -0.28173255920410156,
+            "u": 0.5429806709289551,
+            "rawMean": 0.2934882130115568,
+            "published": 0.29348820447921753,
+            "maxScreen": 2.437915291864101e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "762400dd9bbbac348b014000f7d5cfd90abdc7a131ce04aeedfa6753e13b2858"
+          },
+          {
+            "step": 3769,
+            "t": 15.704166666666666,
+            "source": -0.3270679712295532,
+            "u": 0.5442804098129272,
+            "rawMean": 0.29440586350974723,
+            "published": 0.29440584778785706,
+            "maxScreen": 3.070466669807814e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "14c06907aee96ff1946256b9fa3a412ee9c1f6f5e65de382b650f297651e685f"
+          },
+          {
+            "step": 3770,
+            "t": 15.708333333333334,
+            "source": -0.3716624677181244,
+            "u": 0.5443984270095825,
+            "rawMean": 0.29489680946493735,
+            "published": 0.29489681124687195,
+            "maxScreen": 4.886023052819155e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "4e7214f1e2ae0bdabded6eaf73282fb96ee108ba4affac09f702598287305f42"
+          },
+          {
+            "step": 3771,
+            "t": 15.7125,
+            "source": -0.4154150187969208,
+            "u": 0.5433288812637329,
+            "rawMean": 0.2949587022150098,
+            "published": 0.2949587106704712,
+            "maxScreen": 6.249173334360592e-8,
+            "maxResidual": 5.95620339716163e-8,
+            "rawField": "e8159ae91d66a112397f21175976d5ebe0e07f7dd65d17c1fb769261061204be"
+          },
+          {
+            "step": 3772,
+            "t": 15.716666666666667,
+            "source": -0.4582265317440033,
+            "u": 0.5410684943199158,
+            "rawMean": 0.2945914377701116,
+            "published": 0.2945914566516876,
+            "maxScreen": 6.204873115311926e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "175eca996f60c3c19477d6a4a9e38c312e65e30e81cc8074ea491c937825950e"
+          },
+          {
+            "step": 3773,
+            "t": 15.720833333333333,
+            "source": -0.5,
+            "u": 0.5376166105270386,
+            "rawMean": 0.29379717807646444,
+            "published": 0.29379719495773315,
+            "maxScreen": 7.855848749294125e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "510927359846054eeff949a10604bcc41b036e399a28be9477f8b5f6ddf2dcaa"
+          },
+          {
+            "step": 3774,
+            "t": 15.725,
+            "source": -0.5406408309936523,
+            "u": 0.5329751968383789,
+            "rawMean": 0.29258035087252,
+            "published": 0.29258036613464355,
+            "maxScreen": 6.655468798300035e-8,
+            "maxResidual": 5.960464477539063e-8,
+            "rawField": "574da5ffe90d9eb92f426d1abc09ecf628ece888df9a3cd4d93d1152eb96f36f"
+          },
+          {
+            "step": 3775,
+            "t": 15.729166666666666,
+            "source": -0.58005690574646,
+            "u": 0.5271489024162292,
+            "rawMean": 0.2909476413665328,
+            "published": 0.29094764590263367,
+            "maxScreen": 4.835303279993042e-8,
+            "maxResidual": 5.91907236557887e-8,
+            "rawField": "5afa2262009d44526dad2ebe0f72db55b53619df7db224d550b0af3ada4a122d"
+          },
+          {
+            "step": 3776,
+            "t": 15.733333333333333,
+            "source": -0.6181589961051941,
+            "u": 0.5201449990272522,
+            "rawMean": 0.2889079592311855,
+            "published": 0.2889079749584198,
+            "maxScreen": 4.8095410321025156e-8,
+            "maxResidual": 5.91907236557887e-8,
+            "rawField": "870d131199a880b54270a90b7a66cf3a50dba597177e406571c365a141d460b5"
+          }
+        ],
+        "partitionIdentical": true
+      },
+      {
+        "id": "fdtd-double-slit-fast",
+        "initial": "9a413b131ecf0ccfb02a837ddb33766d8604cc00da7937b79bd363b53c8d7d86",
+        "params": {
+          "mode": "double-slit",
+          "wavelengthCells": 10,
+          "waveSpeed": 2,
+          "amplitude": 1,
+          "slitSepCells": 30,
+          "slitWidthCells": 5,
+          "refractiveIndexN": 1.6
+        },
+        "T": 0.25,
+        "nominalSettle": 4.66960729565747,
+        "firstTick": 1121,
+        "mask": 420,
+        "speedErr": 0,
+        "active": 28889,
+        "nearInterface": 0,
+        "maxSource": 2.7936029045605437e-8,
+        "maxResidual": 2.053048877570518e-7,
+        "maxWall": 0,
+        "samples": [
+          {
+            "step": 1121,
+            "t": 4.670833333333333,
+            "source": -0.9135454297065735,
+            "u": -0.008350684307515621,
+            "rawMean": 0.00006973392840378765,
+            "published": 0.000069733927375637,
+            "maxScreen": 3.5543052945286036e-9,
+            "maxResidual": 2.053048877570518e-7,
+            "rawField": "fdbba4438de2c5108359f7bb221787b1eeb94f1de85999effadf2ec3b4956a04"
+          },
+          {
+            "step": 1122,
+            "t": 4.675,
+            "source": -0.9510565400123596,
+            "u": 0.02775632031261921,
+            "rawMean": 0.0004200736228502527,
+            "published": 0.0004200736293569207,
+            "maxScreen": 4.331877523355843e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "9d32adeecff7de46dfb8df20ec813a60462c63a2e3a1f0211a0e327f8974870f"
+          },
+          {
+            "step": 1123,
+            "t": 4.679166666666666,
+            "source": -0.9781476259231567,
+            "u": 0.0636347234249115,
+            "rawMean": 0.0016298417570218286,
+            "published": 0.001629841746762395,
+            "maxScreen": 3.374410681433737e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "3f3dd5e76d9b43afddf8bb6c403a2e562d2f50754196dd76bb0b39a4276427a3"
+          },
+          {
+            "step": 1124,
+            "t": 4.683333333333334,
+            "source": -0.9945219159126282,
+            "u": 0.09900537878274918,
+            "rawMean": 0.0036728975747452814,
+            "published": 0.003672897582873702,
+            "maxScreen": 3.6612016751647047e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "af3cf574afc3386a24fe22bb13ca21619125bff942f7dbc76a071eac312694fa"
+          },
+          {
+            "step": 1125,
+            "t": 4.6875,
+            "source": -1,
+            "u": 0.13358864188194275,
+            "rawMean": 0.006507503107768614,
+            "published": 0.00650750333443284,
+            "maxScreen": 4.9825303050088365e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "b821a2bc14b087f23b032e2335d7c5291f1c117ae14de33b1574eebb4a814dfe"
+          },
+          {
+            "step": 1126,
+            "t": 4.691666666666666,
+            "source": -0.9945219159126282,
+            "u": 0.1671038717031479,
+            "rawMean": 0.01007686991283753,
+            "published": 0.010076870210468769,
+            "maxScreen": 4.1739445927335694e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "2fc331a39ae3798cfd9b2c897338ddbb36f79c19f69dad6490261c8c5b66d9dd"
+          },
+          {
+            "step": 1127,
+            "t": 4.695833333333333,
+            "source": -0.9781476259231567,
+            "u": 0.19926920533180237,
+            "rawMean": 0.014309919381513313,
+            "published": 0.014309919439256191,
+            "maxScreen": 4.380154017269433e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "f3a51f1cc44eb9462d0a720b24b2ad67b368471a6a51b4d7b7d709f9cc469665"
+          },
+          {
+            "step": 1128,
+            "t": 4.7,
+            "source": -0.9510565400123596,
+            "u": 0.22980177402496338,
+            "rawMean": 0.01912228637695169,
+            "published": 0.019122285768389702,
+            "maxScreen": 7.125261380913628e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "11693e37fd3586818da807d9395ce95879da93c86a54e61b58cd4a0f1a076b1f"
+          },
+          {
+            "step": 1129,
+            "t": 4.704166666666667,
+            "source": -0.9135454297065735,
+            "u": 0.258418470621109,
+            "rawMean": 0.024417599663751833,
+            "published": 0.02441759966313839,
+            "maxScreen": 6.538127761412937e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "5933a70aa1aee91f0ae3724f2cade47d42038daa550ccc35340489a895f589e4"
+          },
+          {
+            "step": 1130,
+            "t": 4.708333333333333,
+            "source": -0.8660253882408142,
+            "u": 0.2848372757434845,
+            "rawMean": 0.030089067062673634,
+            "published": 0.030089067295193672,
+            "maxScreen": 9.488223276510332e-9,
+            "maxResidual": 1.1920928955078125e-7,
+            "rawField": "649923e5083019350495ef76918afda0811a029a79efa8155cc04c42d51c8c97"
+          }
+        ],
+        "partitionIdentical": true
+      },
+      {
+        "id": "fdtd-overlap-invalid",
+        "initial": "9a413b131ecf0ccfb02a837ddb33766d8604cc00da7937b79bd363b53c8d7d86",
+        "params": {
+          "mode": "double-slit",
+          "wavelengthCells": 10,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitSepCells": 14,
+          "slitWidthCells": 20,
+          "refractiveIndexN": 1.6
+        },
+        "halt": {
+          "actual": true,
+          "advanced": 0,
+          "fieldBytes": "9a413b131ecf0ccfb02a837ddb33766d8604cc00da7937b79bd363b53c8d7d86"
+        }
+      }
+    ]
+  },
+  "nativeSHA": "f6406980122fbc1a60446532f8f8ee924553c25d18c58e2f440b6873a7ea249f",
+  "testSHA": "3856e468562dca24aa15aeceb4993952809f3b934ad08f6cb04bfad182078f57",
+  "tests": 7
+}

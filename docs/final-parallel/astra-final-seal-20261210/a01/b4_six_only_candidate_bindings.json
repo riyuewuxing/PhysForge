@@ -1,0 +1,85 @@
+{
+  "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+  "cases": [
+    {
+      "m": "builder-mechanics-lab",
+      "k": "incline-slide-impact",
+      "bytes": 2481436,
+      "digest": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70"
+    },
+    {
+      "m": "builder-mechanics-lab",
+      "k": "ideal-spring-oscillator",
+      "bytes": 2481439,
+      "digest": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62"
+    },
+    {
+      "m": "builder-mechanics-lab",
+      "k": "elastic-equal-mass",
+      "bytes": 2481434,
+      "digest": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0"
+    },
+    {
+      "m": "builder-mechanics-lab",
+      "k": "newtons-cradle-chain",
+      "bytes": 2481436,
+      "digest": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4"
+    },
+    {
+      "m": "builder-mechanics-lab",
+      "k": "inelastic-collision",
+      "bytes": 2481435,
+      "digest": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85"
+    },
+    {
+      "m": "builder-mechanics-lab",
+      "k": "atwood-udwadia-analytical",
+      "bytes": 2481441,
+      "digest": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389"
+    }
+  ],
+  "old40": [
+    {
+      "m": "em-electrostatic-field",
+      "k": "deflection-capacitor-tube",
+      "bytes": 2210044,
+      "digest": "967b0259e72601e898ee17ba957a5c0b43a6cc1220e4cb96f0df0b88bfc11da7"
+    },
+    {
+      "m": "comp-chaos-normal-coriolis",
+      "k": "coupled-normal-modes-beat",
+      "bytes": 2193358,
+      "digest": "3be8380c016a8dc4d58727646b026323675b5d8783be0aabeed4d176b2edf846"
+    },
+    {
+      "m": "builder-custom-ode-lab",
+      "k": "nonlinear-duffing-expr",
+      "bytes": 2190102,
+      "digest": "155fbc4ebe1dcd29c2bb3df2aace3a716bb2af2fbd20647296e4fe4ec49d5775"
+    }
+  ],
+  "other129": [
+    {
+      "m": "em-ac-generator-rms",
+      "k": "sine-ac-neutral-plane",
+      "bytes": 2180549,
+      "digest": "bb71396f954bbf603ccf6b3bf608f2ba06eec89d457d922a0ae8c376ebe7f10a"
+    },
+    {
+      "m": "optics-wave-interference",
+      "k": "air-wedge-flat-fringes",
+      "bytes": 2196915,
+      "digest": "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd"
+    },
+    {
+      "m": "em-lc-rlc-oscillation",
+      "k": "lc-free-energy-exchange",
+      "bytes": 2191739,
+      "digest": "8d7c3a6da327bacbfb6d515236150f6e20f89b5ac6d65939950ae37eb6dd6161"
+    }
+  ],
+  "source": {
+    "licensed-pupil-projection.mjs": "0fd8d4b8c570615f3f2b05e35676f0b04ba93e23de68994be63ead83bddcf416",
+    "b4-compression.mjs": "3b98813e92a4c847960a26b9cd932d0139fb2cd9a2cb768f2d2d26f1e6ddb455"
+  }
+}

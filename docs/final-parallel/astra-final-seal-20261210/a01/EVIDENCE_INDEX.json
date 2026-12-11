@@ -1047,7 +1047,7 @@
       "acceptedWaveCoverage": "Open; wave matrix is not any of the ten."
     }
   },
-  "activeCandidate": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "activeCandidate": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
   "lastFormalStatus": "Frozen 176/258, flagships 0/4, no new admission, deployment or release.",
   "current20b3NativeReceipts": {
     "cdp": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
@@ -1065,5 +1065,17 @@
     "COLD_ROUTE_NATIVE_4693_AND_SOURCE_PROOF.json",
     "PUPIL_59_ACTUAL_PROJECTION_4693.json",
     "E10_NINE_NATIVE_GEOMETRY_4693.json"
+  ],
+  "currentD45Receipts": [
+    "D45_40_PRODUCT_PROMOTION.json",
+    "PUPIL_40_R4_REAL_UNIT_AND_RASTER.json",
+    "D45_40_CURRENT_FILE_AND_NATIVE_BEHAVIOR.json",
+    "B4_D45_SIX_LOSSLESS_NATIVE_AND_PUBLIC_OUTPUTS.json",
+    "W02_D45_EXTERNAL_STENCIL_AND_SCREEN_SAMPLES.json",
+    "PUPIL_123_PROTOTYPE_246_NATIVE_DISPOSITION.json",
+    "SEVENTEEN_4693_AUTHORED_INTAKE.json",
+    "SIX_AUTHORIZED_FIXED_OR_STATIC_4693.json",
+    "PUPIL_129_ADDITIONAL_NATIVE_NOOP_4693.json",
+    "E10_NINE_ACTUAL_2D_MOVIES_AND_EXPORTS_4693.json"
   ]
 }
