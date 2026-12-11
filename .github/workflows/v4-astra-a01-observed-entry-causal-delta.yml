@@ -63,6 +63,7 @@ jobs:
           gh api 'repos/riyuewuxing/PhysForge/actions/artifacts/16499352990/zip' > "$RUNNER_TEMP/cf3a.zip"
           gh api 'repos/riyuewuxing/PhysForge/actions/artifacts/16505017682/zip' > "$RUNNER_TEMP/gold.zip"
           python3 "$A01/goldpair_shared_entry_normalizer.py" "$RUNNER_TEMP/cf3a.zip" "$RUNNER_TEMP/gold.zip" "$RUNNER_TEMP/entry-evidence"
+          test -r node_modules/.pnpm/acorn@8.19.0/node_modules/acorn/dist/acorn.mjs
           node "$A01/goldpair_shared_entry_token_ranges.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
