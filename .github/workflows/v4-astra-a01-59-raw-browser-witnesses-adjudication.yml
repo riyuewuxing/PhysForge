@@ -71,4 +71,4 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: a01-6542-confirmed-59-${{ matrix.base }}-${{ matrix.pair }}, path: network/, if-no-files-found: error, retention-days: 30}
+        with: {name: 'a01-6542-confirmed-59-${{ matrix.base }}-${{ matrix.pair }}', path: network/, if-no-files-found: error, retention-days: 30}
