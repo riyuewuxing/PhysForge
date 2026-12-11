@@ -78,7 +78,7 @@ describe('X02 landscape owner clearance at measured native short frames',()=>{
   const get=(p:ElectricalErrorParams,v?:Viewport)=>expElectricalErrorLabPlugin.getDirectScalarGroups!(p,v);
   const box=(g:ReturnType<typeof get>[number])=>(g as typeof g & {ownerLane?:{x:number;y:number}}).ownerLane!;
   it('leaves the source value and circuit top clear without moving or changing an electrical control',()=>{
-    for(const [w,h] of [[684,430],[940,430],[774,447]] as const){
+    for(const [w,h] of [[684,430],[940,430],[774,447],[1215,642],[968,647]] as const){
       const v=view(w,h),mapper=createWorldMapper(v),a=get(q,v),plain=get(q);
       expect(a.map(t=>[t.position,t.keys,t.requiredLayer])).toEqual(plain.map(t=>[t.position,t.keys,t.requiredLayer]));
       const [source,ammeter,voltmeter]=a.map(box),wire=mapper.toScreen(-1.73,.81),top=mapper.toScreen(0,1.3).y;

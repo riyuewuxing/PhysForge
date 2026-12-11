@@ -237,11 +237,19 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
     { id: 'axes', label: '参考坐标与中心质点', defaultVisible: true }
   ],
   telemetryChannels:channels,
-  getDirectScalarGroups:p=>[{
-    id:'b5-model-inputs',label:p.template==='kepler-2d'?'轨道初始参数':'方程参数',requiredLayer:'axes',
-    position:{x:.60*b5ChartBounds(p).minX,y:.66*b5ChartBounds(p).maxY},
-    keys:p.template==='kepler-2d'?['initialVel','stiffness','mass']:['mass','stiffness','damping','driveAmp','driveOmega']
-  }],
+  getDirectScalarGroups:(p,v)=>{
+    const bounds=b5ChartBounds(p),position={x:.60*bounds.minX,y:.66*bounds.maxY};
+    const common={id:'b5-model-inputs',label:p.template==='kepler-2d'?'轨道初始参数':'方程参数',requiredLayer:'axes',position,
+      keys:p.template==='kepler-2d'?['initialVel','stiffness','mass']:['mass','stiffness','damping','driveAmp','driveOmega']};
+    if(v&&p.template==='harmonic-custom'&&v.width>=900&&v.width<=1040&&v.height>=450&&v.height<=550){
+      const m=createWorldMapper(v),left=m.toX(bounds.minX),y=m.toY(position.y);
+      if(left>=150&&m.toX(bounds.maxX)<=v.width-10&&y>=34&&y<v.height-50){
+        const width=Math.min(180,Math.floor(left-20)),top=Math.max(5,Math.min(v.height-175,y+18));
+        return [{...common,ownerLane:{x:Math.max(6,left-width-18),y,top,bottom:Math.min(v.height-5,top+168),editorWidth:width}}];
+      }
+    }
+    return [common];
+  },
   getControlHandles:(state,params)=>state.t===0?[{
     id:'initial-pos',
     label:params.template==='kepler-2d'?'初始半径':params.template==='lagrangian-pendulum'?'初始角相点':'初始相点',

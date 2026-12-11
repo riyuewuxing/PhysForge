@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { resolvePluginParams } from '@physforge/sim-sdk';
-import { b5ChartOrdinateScale,builderCustomOdeLabPlugin as model } from './plugin.js';
+import { resolvePluginParams, createWorldMapper, type Viewport } from '@physforge/sim-sdk';
+import { b5ChartBounds,b5ChartOrdinateScale,builderCustomOdeLabPlugin as model } from './plugin.js';
 
 describe('B5 model-local editing of inputs rather than chart outputs',()=>{
  for(const template of ['harmonic-custom','custom-expr','lagrangian-pendulum','kepler-2d'] as const){
@@ -18,4 +18,11 @@ describe('B5 model-local editing of inputs rather than chart outputs',()=>{
      expect(g?.keys.includes('initialVel')).toBe(template==='kepler-2d');
    });
  }
+});
+
+it('puts the harmonic owner before the fitted chart edge without changing the measured ordinate or control',()=>{
+  const p=resolvePluginParams(model.paramSchema,{template:'harmonic-custom'}),b=b5ChartBounds(p),v:Viewport={width:972,height:509,dpr:1,scale:.52,offsetX:0,offsetY:0};
+  const a=model.getDirectScalarGroups!(p,v)[0]!,orig=model.getDirectScalarGroups!(p)[0]!;const lane=(a as typeof a & {ownerLane?:{x:number;y:number;editorWidth:number}}).ownerLane;
+  expect(lane).toBeDefined();expect([a.position,a.id,a.keys]).toEqual([orig.position,orig.id,orig.keys]);expect(lane!.x+12+lane!.editorWidth).toBeLessThan(createWorldMapper(v).toX(b.minX));
+  expect(model.getDirectScalarGroups!(p,{...v,offsetX:-400})[0]).not.toHaveProperty('ownerLane');
 });

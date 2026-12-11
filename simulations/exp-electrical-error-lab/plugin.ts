@@ -153,7 +153,7 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
     // hides its value at 1024 and 1280. Keep each actual world anchor and move
     // only the chip into adjacent blank space, using the drawn circuit itself.
     const landscapeLane=(role:'source'|'upperLeft'|'upperRight')=>{
-      if(!viewport||viewport.width<590||viewport.height<300||viewport.height>520)return {};
+      if(!viewport||viewport.width<590||viewport.height<300||(viewport.height>520&&(viewport.width<950||viewport.height>675)))return {};
       const m=createWorldMapper(viewport),left=m.toScreen(-1.73,.81),right=m.toScreen(1.73,.81),top=m.toScreen(0,1.3).y;
       if(left.x<128||right.x>viewport.width-14||top<72||left.y<80||left.y>viewport.height-80)return {};
       const x=role==='source'?left.x-122:role==='upperLeft'?m.toScreen(-.82,1.3).x-96:m.toScreen(-.05,1.3).x+1;

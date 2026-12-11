@@ -1,9 +1,9 @@
-import { resolvePluginParams, type SimulationPluginV2 } from '@physforge/sim-sdk';
+import { resolvePluginParams, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { compRigidRollingSlipPlugin } from './plugin.js';
 import { rigidRollingPresets } from './presets.js';
 import { createInitialState, stepRigidRollingSlip, type RigidRollingParams, type RigidRollingState } from './engine.js';
-import { rollingScene, SPEED_SCALE } from './geometry.js';
+import { rollingScene, rollingViewBounds, SPEED_SCALE } from './geometry.js';
 
 function params(idx:number, overrides:Partial<RigidRollingParams>={}):RigidRollingParams{
   return resolvePluginParams(compRigidRollingSlipPlugin.paramSchema,{...rigidRollingPresets[idx]!.params,...overrides});
@@ -65,4 +65,11 @@ describe('C01 direct manipulation contract',()=>{
     expect(plugin.getDirectScalarGroups?.(race)[0]?.keys).toEqual(['shape','massKg','radiusM']);
     expect(plugin.getParamFields?.(race).find(f=>f.key==='radiusM')?.label).toContain('图标不按比例');
   });
+});
+
+it('C01 short classroom side margin preserves the identical world/edit contract for a race and a sliding ball',()=>{
+  const v:Viewport={width:972,height:509,dpr:1,scale:.65,offsetX:0,offsetY:0};
+  for(const scenario of ['flat-bowling-slip','incline-race'] as const){const p=params(0,{scenario});const a=plugin.getDirectScalarGroups!(p,v)[0]!,b=plugin.getDirectScalarGroups!(p)[0]!;const lane=(a as typeof a & {ownerLane?:{x:number;y:number;editorWidth:number}}).ownerLane;
+    expect(lane).toBeDefined();expect([a.position,a.keys,a.id]).toEqual([b.position,b.keys,b.id]);expect(lane!.x+12+lane!.editorWidth).toBeLessThan(rollingViewBounds(p,v).left);
+    expect(plugin.getDirectScalarGroups!(p,{...v,offsetX:-360})[0]).not.toHaveProperty('ownerLane');}
 });

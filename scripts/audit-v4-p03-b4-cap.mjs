@@ -16,7 +16,10 @@ const BYTE_LIMIT = 2_500_000;
 const ADAPTER_PATH = 'apps/singlefile-exporter/src/SingleFileApp.tsx';
 const EXPORTER_PATH = 'apps/singlefile-exporter/export.mjs';
 const EXPECTED_ADAPTER_BLOB = '84bea6359053ef0e4ecf8905c7230b3e5c7866ad';
-const EXPECTED_EXPORTER_BLOB = '78e2b7acdfa281a611e3fafd844715ea9d43e7c6';
+// B1AF exporter re-reviewed against both exact B442 originals on public run 48719042619.
+// Historical FC87 pin refusal and the counterexample remain in the A01 evidence.
+const EXPECTED_EXPORTER_BLOB = '2dbf0a19a84c77e19d2662e74cd74eb03d4efc17';
+const REVIEWED_FILES = Object.freeze({"elastic-equal-mass":{"bytes":2499920,"sha256":"2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"},"inelastic-collision":{"bytes":2499921,"sha256":"64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"}});
 const EXPORTER = path.join(ROOT, EXPORTER_PATH);
 const OUTPUT_DIR = path.join(ROOT, 'artifacts', 'b4-size-fixtures-r678');
 const RECEIPT = path.join(ROOT, 'artifacts', 'premerge', 'b4-size-receipt-r678.json');
@@ -101,6 +104,8 @@ for (const row of rows) {
   assert.ok(row.bytes < BYTE_LIMIT,
     `${row.preset}: ${row.bytes} bytes must be under the hard ${BYTE_LIMIT}-byte cap`);
   assert.match(row.sha256, /^[a-f0-9]{64}$/);
+  assert.equal(row.bytes, REVIEWED_FILES[row.preset].bytes, 'The immutable size-only classroom original changed');
+  assert.equal(row.sha256, REVIEWED_FILES[row.preset].sha256, 'The immutable classroom HTML changed despite passing the size envelope');
 }
 
 console.log(JSON.stringify({ receipt: path.relative(ROOT, RECEIPT), ...receipt }, null, 2));
