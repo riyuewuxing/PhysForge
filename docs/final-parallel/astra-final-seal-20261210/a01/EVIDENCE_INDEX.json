@@ -872,7 +872,7 @@
     "pair": "c92dbbe3feac649b845329125555d307e17ba3ee5ce6ea38562b4f1c6bb6d933",
     "report": "e90e545eb2372fbb86e14eba63e723d5ddae06fb006105466e190fa70a559ee9"
   },
-  "latestCandidate": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+  "latestCandidate": "fb5542558debd156d15a77881deb31f5420acde4",
   "currentProductReadiness": "PARTIAL_OR_BLOCKED. 13 whole technical rows on B442, 212 more authorised open; real compact pupil visual defects under current investigation; original formal unchanged.",
   "releaseRuntimeComparison": {
     "file": "CURRENT_ALLOWED_RUNTIME_EQUIVALENCE.json",
@@ -1008,5 +1008,13 @@
   "frozenOwnerEdges": "P03_FROZEN_TO_B442_NATIVE_EDGES.json",
   "fourThermalCurrent": "FOUR_STATIC_CYCLES_CURRENT.json",
   "current21": "CURRENT_B442_TWENTYONE_RECEIPTS.json",
-  "compactFileNegative": "PUPIL_NATIVE_COMPACT_DEFECTS.json"
+  "compactFileNegative": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
+  "fb55Requalification": {
+    "wholePositive": 13,
+    "notWhole": 212,
+    "receipts": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json",
+    "visibleNegatives": 4,
+    "rollingNegative": 1,
+    "newFormal": 0
+  }
 }

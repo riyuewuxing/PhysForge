@@ -36,6 +36,7 @@ need(sum(r['formalSigned'] for r in rows)==176 and len(rows)-176+2==82, 'frozen 
 need(sum(r['in220'] for r in rows)==220 and sum(r['in220'] and not r['formalSigned'] for r in rows)==54,'legacy-open intersection')
 need(len([r for r in rows if r['in220'] or not r['formalSigned']])+2==248, 'legacy union')
 cycles = json.loads((here/'FOUR_STATIC_CYCLES_CURRENT.json').read_text(encoding='utf-8'))
+fb55 = json.loads((here/'FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json').read_text())
 for r in rows:
     id = r['id']; o = orig.get(id,{}); t = ts.get(id,{})
     need(key(r)==id and r['authorization']==o.get('executionBoundary') and r['previousStatus']==o.get('ownerCurrentStatus'), id+': scope or identity changed')
@@ -53,11 +54,18 @@ for r in rows:
     if status in blocked:
         need(bool(r.get('statusBasis')) and bool(r.get('next')) and (r['statusBasis'] in ledger['terms'] or r.get('blockerEvidence')),id+': no blocker, evidence or remedy')
     if status=='NOT_APPLICABLE': need(bool(r.get('specification')),id+': no specification')
-    if r.get('statusBasis')=='all-authorized-passive-cycle-current':
+    if r.get('statusBasis') in {'all-authorized-passive-cycle-current','fb55-b442-equivalent-passive-cycle'}:
         st=cycles['rows'].get(r['preset'],{})
-        need(r['model']=='thermo-cycles-kinetic-md' and status=='VERIFIED_CURRENT' and len(st.get('file',{}).get('sha256',''))==64 and st.get('visuals',{}).get('shaCompact'),id+': missing actual static-cycle originals')
+        need(r['model']=='thermo-cycles-kinetic-md' and status==('VERIFIED_CURRENT' if r.get('statusBasis')=='all-authorized-passive-cycle-current' else 'VERIFIED_EQUIVALENT') and len(st.get('file',{}).get('sha256',''))==64 and st.get('visuals',{}).get('shaCompact'),id+': missing actual static-cycle originals')
         need(all(x.get('row',{}).get('kind') in {'rect','carnot','invalid'} and 'disabled' in x.get('row',{}).get('transport','') for x in st.get('science',{}).values()) and set(st.get('science',{}))=={'web','file'},id+': masked static transport')
         need(len(st.get('teacher',[]))==2 and all(len(x.get('case',{}).get('objects',[]))==6 and x.get('case',{}).get('playback') is True for x in st.get('teacher',[])),id+': missing scoped actual exports')
+    if r.get('statusBasis')=='fb55-b442-equivalent-passive-cycle':
+        f=fb55['rows'].get(r['preset'],{}); dep=r.get('dependencyClosure',{}); rel=dep.get('fileRelation',{}); views=dep.get('shortScreens',[])
+        need(dep.get('product')==ledger['product']==fb55['product'] and dep.get('fileRelation')==f.get('fileRelation') and rel.get('wholeOtherThanScopedStyleExact') is True and rel.get('newMinusOnlyExactRule')==rel.get('old') and len(rel.get('new',''))==64,id+': no exact single-rule file comparison')
+        need(len(views)==8 and len({(v['lane'],v['mode']) for v in views})==8 and all(v.get('selectorMatched') is False and v.get('ownerGlyphCuts')==0 and len(v.get('pixelSHA',''))==64 for v in views),id+': static render dependency is not demonstrated inert')
+        need(dep.get('trueDirect',{}).get('calibration',{}).get('reason')=='net::ERR_INTERNET_DISCONNECTED' and all(x.get('state')=='PASS' for x in dep.get('trueDirect',{}).get('scope',{}).values()) and set(dep.get('trueDirect',{}).get('scope',{}))=={'web','offline'},id+': no true current direct receipt')
+    if r.get('statusBasis') in {'fb55-b442-equivalent-passive-cycle','all-authorized-e01-evidence'}:
+        d=r['dependencyClosure'];need(fb55['rows'].get(r['preset'],{}).get('rootAndPages')==d.get('rootAndPages') and {x.get('base') for x in d.get('rootAndPages',[])}=={'root','/PhysForge/'} and all(x['actualTeacherTabsAndPresentation'] and x['nontrivialChanges']==0 and x['requests']>0 for x in d['rootAndPages']),id+': no current real teacher/host observation')
     if r.get('statusBasis')=='all-authorized-e01-evidence':
         need(r['model']=='em-electrostatic-field' and status=='VERIFIED_EQUIVALENT',id+': unexpected scope')
         need(set(r['gateEvidence'])==set('ABCDEFG') and r.get('historicalAuxiliaryEvidence') is not None,id+': historical/release provenance')

@@ -1145,7 +1145,7 @@
         "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "VERIFIED_CURRENT",
+      "wholeRow": "VERIFIED_EQUIVALENT",
       "next": "Formal review of candidate is separate. Reopen if interactive gates, product, type or browser dependencies change."
     },
     {
@@ -1171,7 +1171,7 @@
         "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "VERIFIED_CURRENT",
+      "wholeRow": "VERIFIED_EQUIVALENT",
       "next": "Formal review of candidate is separate. Reopen if interactive gates, product, type or browser dependencies change."
     },
     {
@@ -1243,7 +1243,7 @@
         "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "VERIFIED_CURRENT",
+      "wholeRow": "VERIFIED_EQUIVALENT",
       "next": "Formal review of candidate is separate. Reopen if interactive gates, product, type or browser dependencies change."
     },
     {
@@ -1269,7 +1269,7 @@
         "G"
       ],
       "newFormalApproval": false,
-      "wholeRow": "VERIFIED_CURRENT",
+      "wholeRow": "VERIFIED_EQUIVALENT",
       "next": "Formal review of candidate is separate. Reopen if interactive gates, product, type or browser dependencies change."
     }
   ],
@@ -1303,5 +1303,5 @@
     "rows": 2,
     "storeOnlyAggregate": true
   },
-  "product": "b4428e50e06380cc50bf3ace21e7872363949fd4"
+  "product": "fb5542558debd156d15a77881deb31f5420acde4"
 }

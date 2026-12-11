@@ -1,0 +1,1731 @@
+{
+  "product": "fb5542558debd156d15a77881deb31f5420acde4",
+  "priorWhole": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+  "notFormal": true,
+  "observedOn": "2026-12-11T08:12:29.515Z",
+  "rows": {
+    "dipole-opposite-charges": {
+      "id": "em-electrostatic-field/dipole-opposite-charges",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/dipole-opposite-charges",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "73f0f635ea88eda671f9ddb4c8a1ad7810ba1105f2e2912641392cef241277f1",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--dipole-opposite-charges.html",
+        "bytes": 2206346,
+        "sha256": "73f0f635ea88eda671f9ddb4c8a1ad7810ba1105f2e2912641392cef241277f1"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/dipole-opposite-charges"
+    },
+    "equal-same-sign-charges": {
+      "id": "em-electrostatic-field/equal-same-sign-charges",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/equal-same-sign-charges",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "149e0ce2f1c59ca5c6d33b1e10fbc881bc5654db2dc3fa42852aa17b8f2ca616",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--equal-same-sign-charges.html",
+        "bytes": 2206346,
+        "sha256": "149e0ce2f1c59ca5c6d33b1e10fbc881bc5654db2dc3fa42852aa17b8f2ca616"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/equal-same-sign-charges"
+    },
+    "uniform-three-point-trisection": {
+      "id": "em-electrostatic-field/uniform-three-point-trisection",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/uniform-three-point-trisection",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "c684bf897b66be93c6a2153aff072d3f8700a4d60100921ec42eb1daa422962f",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--uniform-three-point-trisection.html",
+        "bytes": 2206353,
+        "sha256": "c684bf897b66be93c6a2153aff072d3f8700a4d60100921ec42eb1daa422962f"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/uniform-three-point-trisection"
+    },
+    "deflection-capacitor-tube": {
+      "id": "em-electrostatic-field/deflection-capacitor-tube",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/deflection-capacitor-tube",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "4aab828ef8f52dd8bd51626aeb2f053e6347cfb9ebc5ef10b8783b402a779b04",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--deflection-capacitor-tube.html",
+        "bytes": 2206348,
+        "sha256": "4aab828ef8f52dd8bd51626aeb2f053e6347cfb9ebc5ef10b8783b402a779b04"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/deflection-capacitor-tube"
+    },
+    "uniform-reordered-potential": {
+      "id": "em-electrostatic-field/uniform-reordered-potential",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/uniform-reordered-potential",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "8fcc997a80c33388d2b738bf73f4417dd599d7080ce6d9e4ac944e99a9875f74",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--uniform-reordered-potential.html",
+        "bytes": 2206350,
+        "sha256": "8fcc997a80c33388d2b738bf73f4417dd599d7080ce6d9e4ac944e99a9875f74"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/uniform-reordered-potential"
+    },
+    "uniform-equal-potential": {
+      "id": "em-electrostatic-field/uniform-equal-potential",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/uniform-equal-potential",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "20311a7ac5cf1376ede7c1c9ed4674e7dcff89a6697c9944f258fb627c4ca0f6",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--uniform-equal-potential.html",
+        "bytes": 2206346,
+        "sha256": "20311a7ac5cf1376ede7c1c9ed4674e7dcff89a6697c9944f258fb627c4ca0f6"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/uniform-equal-potential"
+    },
+    "deflection-plate-contact": {
+      "id": "em-electrostatic-field/deflection-plate-contact",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/deflection-plate-contact",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "632bb86ceb90be328e32c3f22709343711f185abd907dc58219df4f07787faf8",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--deflection-plate-contact.html",
+        "bytes": 2206347,
+        "sha256": "632bb86ceb90be328e32c3f22709343711f185abd907dc58219df4f07787faf8"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/deflection-plate-contact"
+    },
+    "deflection-negative-charge": {
+      "id": "em-electrostatic-field/deflection-negative-charge",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/deflection-negative-charge",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "e9eb1af8396b94aced6f2a2e25674e654cc6e19030b7195d2bc6623fce2ade38",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--deflection-negative-charge.html",
+        "bytes": 2206349,
+        "sha256": "e9eb1af8396b94aced6f2a2e25674e654cc6e19030b7195d2bc6623fce2ade38"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/deflection-negative-charge"
+    },
+    "deflection-neutral": {
+      "id": "em-electrostatic-field/deflection-neutral",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 16,
+          "oldRequests": 16,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/deflection-neutral",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "offlineExact": "9e889d423b0ee0e03f7535abb45ed083679a1b354bc9c4bceff14cc65dbee271",
+      "singleFile": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48739994487/artifacts/16498058344",
+        "archive": "3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849",
+        "report": "e294e61a201bc4cc70a2aefc287d9daa15afab8ad659eb550ffbc70656945701",
+        "file": "em-electrostatic-field--deflection-neutral.html",
+        "bytes": 2206341,
+        "sha256": "9e889d423b0ee0e03f7535abb45ed083679a1b354bc9c4bceff14cc65dbee271"
+      },
+      "previousClosure": "E01_FINAL_DEPENDENCY_AND_KEY_PROOF.json#rows/deflection-neutral"
+    },
+    "carnot-ideal-cycle": {
+      "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/carnot-ideal-cycle",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "fileRelation": {
+        "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+        "old": "578fe880de8c26e170555331512eabe3ca416f6afce45f417af4846d78da651b",
+        "new": "8ebcd8a0702e84e7b1a9619e322b12ed53dc5e54afe0b0b8238999c8930ef53d",
+        "sizes": [
+          2184608,
+          2184902
+        ],
+        "newMinusOnlyExactRule": "578fe880de8c26e170555331512eabe3ca416f6afce45f417af4846d78da651b",
+        "wholeOtherThanScopedStyleExact": true,
+        "scopedRuleSHA": "bdd072322c7b8ce95c7fe73a36d71839200f032c34bf4f6ea9285c10453eacb2"
+      },
+      "shortScreens": [
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499361519",
+          "archive": "47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58",
+          "report": "02136428705e4653c784b0ab211c9a448a98b3b11a7f850cb13e93f80e56a7e7",
+          "lane": "a01-fb55-ink-cycle-file-1280",
+          "mode": "studio",
+          "original": "carnot-ideal-cycle-studio.png",
+          "pixelSHA": "3df0bbd036e370df7dd13156c4980149ad4477beee06bc27f14a5b123a402f34",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499361519",
+          "archive": "47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58",
+          "report": "02136428705e4653c784b0ab211c9a448a98b3b11a7f850cb13e93f80e56a7e7",
+          "lane": "a01-fb55-ink-cycle-file-1280",
+          "mode": "presentation",
+          "original": "carnot-ideal-cycle-presentation.png",
+          "pixelSHA": "785327de4ded1a598b942f09d1e71a2793ef1fec89e86e4f79d44c21e512e1a2",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499281781",
+          "archive": "1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55",
+          "report": "9ea38b65f96a3dc8ef85f47637dece3ea1ea24ce2717f6e7cd2b1e6a8243ff30",
+          "lane": "a01-fb55-ink-cycle-file-1024",
+          "mode": "studio",
+          "original": "carnot-ideal-cycle-studio.png",
+          "pixelSHA": "d7f18cd0a1374e15fc4be7201768ed53804b54e143bacfc415f222b941867646",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499281781",
+          "archive": "1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55",
+          "report": "9ea38b65f96a3dc8ef85f47637dece3ea1ea24ce2717f6e7cd2b1e6a8243ff30",
+          "lane": "a01-fb55-ink-cycle-file-1024",
+          "mode": "presentation",
+          "original": "carnot-ideal-cycle-presentation.png",
+          "pixelSHA": "b35eb1ef7a0fd2c01d0556ce6bd9e2f6f9b1e9f419fa0109bd603972249cc457",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499196796",
+          "archive": "6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7",
+          "report": "16f4ea033f0488083c40d20ce8833a54aeb5f82e8e90af295b56f8d87528b6a6",
+          "lane": "a01-fb55-ink-cycle-web-1280",
+          "mode": "studio",
+          "original": "carnot-ideal-cycle-studio.png",
+          "pixelSHA": "161f224ed1e4c71cae690faa200dc73abb6540bdc14e67abeb0e0911ece3d6f6",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499196796",
+          "archive": "6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7",
+          "report": "16f4ea033f0488083c40d20ce8833a54aeb5f82e8e90af295b56f8d87528b6a6",
+          "lane": "a01-fb55-ink-cycle-web-1280",
+          "mode": "presentation",
+          "original": "carnot-ideal-cycle-presentation.png",
+          "pixelSHA": "72abe66f946f0299d3103b4d43f7061b86b80b8e19b3c12898687cf71a946246",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498374525",
+          "archive": "73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819",
+          "report": "a562890aa60e2f2a1614da63a1d91f741b84fb1607062a57eeb1e9ed7c3906b1",
+          "lane": "a01-fb55-ink-cycle-web-1024",
+          "mode": "studio",
+          "original": "carnot-ideal-cycle-studio.png",
+          "pixelSHA": "08701dc4b349151b05587a462f5d25ded780b83eb34211c5b4ae545c3a1405b6",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498374525",
+          "archive": "73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819",
+          "report": "a562890aa60e2f2a1614da63a1d91f741b84fb1607062a57eeb1e9ed7c3906b1",
+          "lane": "a01-fb55-ink-cycle-web-1024",
+          "mode": "presentation",
+          "original": "carnot-ideal-cycle-presentation.png",
+          "pixelSHA": "c881ae53b952b3ac672930f88d0680728801595d3946e1be848e9429891f44ee",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        }
+      ],
+      "trueDirect": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741504565/artifacts/16499900527",
+        "archive": "3c788e26ef393219d6f37e0ef4480e4bd0923842b7abf9fdcba0682e45625326",
+        "report": "93685efe318c9ca0f549a47487150a6669a2e7624c6ca2bb93d701cabf3cb27b",
+        "name": "direct-results/direct-t02-stock-audit.json",
+        "scope": {
+          "web": {
+            "n": 7,
+            "key": [
+              "idealInitialReusedBaseline",
+              "idealLocalMolesEdit",
+              "idealNativeHotSourceDrag",
+              "idealActualPresetReset",
+              "crossedReservoirsInitial",
+              "crossedReservoirNativeRecovery",
+              "crossedActualPresetReset"
+            ],
+            "state": "PASS"
+          },
+          "offline": {
+            "n": 7,
+            "key": [
+              "idealInitialReusedBaseline",
+              "idealLocalMolesEdit",
+              "idealNativeHotSourceDrag",
+              "idealActualPresetReset",
+              "crossedReservoirsInitial",
+              "crossedReservoirNativeRecovery",
+              "crossedActualPresetReset"
+            ],
+            "state": "PASS"
+          }
+        },
+        "calibration": {
+          "online": 200,
+          "reason": "net::ERR_INTERNET_DISCONNECTED",
+          "priorToFile": true,
+          "routes": 0
+        }
+      },
+      "styleProof": "Only inserted normalized file rule is selected by main>section:has(>div:not([hidden]) [data-testid=sf-uplot]); exact active media range <=800px at tested 1024x571/1280x720 for actual Web/file, studio/presentation. Static cycle never had a matching plot; larger required modes are outside the rule. Wall/MD modes are not thereby approved."
+    },
+    "rect-pv-thermo-cycle": {
+      "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/rect-pv-thermo-cycle",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "fileRelation": {
+        "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+        "old": "ac453c750583249f297176743d5ce57271e0153757a81cd10d89b4297f0b2184",
+        "new": "180b1494f42225db724cb84c4969df79a8e123ecf039103fd4e34ec6c3e3f4eb",
+        "sizes": [
+          2184610,
+          2184904
+        ],
+        "newMinusOnlyExactRule": "ac453c750583249f297176743d5ce57271e0153757a81cd10d89b4297f0b2184",
+        "wholeOtherThanScopedStyleExact": true,
+        "scopedRuleSHA": "bdd072322c7b8ce95c7fe73a36d71839200f032c34bf4f6ea9285c10453eacb2"
+      },
+      "shortScreens": [
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499361519",
+          "archive": "47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58",
+          "report": "02136428705e4653c784b0ab211c9a448a98b3b11a7f850cb13e93f80e56a7e7",
+          "lane": "a01-fb55-ink-cycle-file-1280",
+          "mode": "studio",
+          "original": "rect-pv-thermo-cycle-studio.png",
+          "pixelSHA": "00889242f6fa2a3456757d14e270c93a1fd8e9791b76eee4700881c571c626f1",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499361519",
+          "archive": "47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58",
+          "report": "02136428705e4653c784b0ab211c9a448a98b3b11a7f850cb13e93f80e56a7e7",
+          "lane": "a01-fb55-ink-cycle-file-1280",
+          "mode": "presentation",
+          "original": "rect-pv-thermo-cycle-presentation.png",
+          "pixelSHA": "eb9bfb1807905522361831bdafc6e79ea9e424d609dad3cfc02e058bcbb954c6",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499281781",
+          "archive": "1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55",
+          "report": "9ea38b65f96a3dc8ef85f47637dece3ea1ea24ce2717f6e7cd2b1e6a8243ff30",
+          "lane": "a01-fb55-ink-cycle-file-1024",
+          "mode": "studio",
+          "original": "rect-pv-thermo-cycle-studio.png",
+          "pixelSHA": "8f67653b779c8b2e114074b7ea109bc35fa7d0a59506492fae9d78f4669dd7ea",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499281781",
+          "archive": "1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55",
+          "report": "9ea38b65f96a3dc8ef85f47637dece3ea1ea24ce2717f6e7cd2b1e6a8243ff30",
+          "lane": "a01-fb55-ink-cycle-file-1024",
+          "mode": "presentation",
+          "original": "rect-pv-thermo-cycle-presentation.png",
+          "pixelSHA": "ae4725e3a51a27c878db6aac1ed3e0f8a05fb236149a386b554fe8dd75fd5f73",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499196796",
+          "archive": "6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7",
+          "report": "16f4ea033f0488083c40d20ce8833a54aeb5f82e8e90af295b56f8d87528b6a6",
+          "lane": "a01-fb55-ink-cycle-web-1280",
+          "mode": "studio",
+          "original": "rect-pv-thermo-cycle-studio.png",
+          "pixelSHA": "a5e0eb4dc86391e68912ceae6ae5f219bffa0c7bcf474397acc131fc4383a1e2",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499196796",
+          "archive": "6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7",
+          "report": "16f4ea033f0488083c40d20ce8833a54aeb5f82e8e90af295b56f8d87528b6a6",
+          "lane": "a01-fb55-ink-cycle-web-1280",
+          "mode": "presentation",
+          "original": "rect-pv-thermo-cycle-presentation.png",
+          "pixelSHA": "6147d097ac8a9f390f6cd45c8dda0397ab2d0eee9f327f17012be9792df4c38a",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498374525",
+          "archive": "73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819",
+          "report": "a562890aa60e2f2a1614da63a1d91f741b84fb1607062a57eeb1e9ed7c3906b1",
+          "lane": "a01-fb55-ink-cycle-web-1024",
+          "mode": "studio",
+          "original": "rect-pv-thermo-cycle-studio.png",
+          "pixelSHA": "a0f25ed3d751744d07159bc4bafc9722b1eaf4e88a35a86f584c6fd140d8fd59",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498374525",
+          "archive": "73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819",
+          "report": "a562890aa60e2f2a1614da63a1d91f741b84fb1607062a57eeb1e9ed7c3906b1",
+          "lane": "a01-fb55-ink-cycle-web-1024",
+          "mode": "presentation",
+          "original": "rect-pv-thermo-cycle-presentation.png",
+          "pixelSHA": "4102aabb4424aacf453b92a98fe02bdd50a3804c7f1adaf55df55e966b8bdd6f",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        }
+      ],
+      "trueDirect": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741504565/artifacts/16499111536",
+        "archive": "5781bd5ed9e8d702cedc0cbf70a6408184510753cf9617de288260cb54d0eac4",
+        "report": "d44f7e0d99c4c69eece92d5d06c4630e9a0cbfbdd4938c1174c60ce300388416",
+        "name": "direct-results/direct-t02-md-stock-gap-audit.json",
+        "scope": {
+          "web": {
+            "n": 5,
+            "key": [
+              "kinetic-md-300-maxwell",
+              "md-400-pollen",
+              "md-fast-sample",
+              "rect-pv-thermo-cycle",
+              "rect-pv-wide"
+            ],
+            "state": "PASS"
+          },
+          "offline": {
+            "n": 5,
+            "key": [
+              "kinetic-md-300-maxwell",
+              "md-400-pollen",
+              "md-fast-sample",
+              "rect-pv-thermo-cycle",
+              "rect-pv-wide"
+            ],
+            "state": "PASS"
+          }
+        },
+        "calibration": {
+          "online": 200,
+          "reason": "net::ERR_INTERNET_DISCONNECTED",
+          "priorToFile": true,
+          "routes": 0
+        }
+      },
+      "styleProof": "Only inserted normalized file rule is selected by main>section:has(>div:not([hidden]) [data-testid=sf-uplot]); exact active media range <=800px at tested 1024x571/1280x720 for actual Web/file, studio/presentation. Static cycle never had a matching plot; larger required modes are outside the rule. Wall/MD modes are not thereby approved."
+    },
+    "carnot-crossed-reservoirs": {
+      "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/carnot-crossed-reservoirs",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "fileRelation": {
+        "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+        "old": "197db80b68ad2b56bc43c49098452073a0bcf2f9322120accd65c1ad7a4c0fe4",
+        "new": "95cae73bd273125674dd1de2559f1f9080194a1b13311e43f49a8da1427cb437",
+        "sizes": [
+          2184615,
+          2184909
+        ],
+        "newMinusOnlyExactRule": "197db80b68ad2b56bc43c49098452073a0bcf2f9322120accd65c1ad7a4c0fe4",
+        "wholeOtherThanScopedStyleExact": true,
+        "scopedRuleSHA": "bdd072322c7b8ce95c7fe73a36d71839200f032c34bf4f6ea9285c10453eacb2"
+      },
+      "shortScreens": [
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499361519",
+          "archive": "47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58",
+          "report": "02136428705e4653c784b0ab211c9a448a98b3b11a7f850cb13e93f80e56a7e7",
+          "lane": "a01-fb55-ink-cycle-file-1280",
+          "mode": "studio",
+          "original": "carnot-crossed-reservoirs-studio.png",
+          "pixelSHA": "36e9a9f23312f3c95a286d7a888405cdc1ef6cb23b54e295b07ae918a01a337c",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499361519",
+          "archive": "47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58",
+          "report": "02136428705e4653c784b0ab211c9a448a98b3b11a7f850cb13e93f80e56a7e7",
+          "lane": "a01-fb55-ink-cycle-file-1280",
+          "mode": "presentation",
+          "original": "carnot-crossed-reservoirs-presentation.png",
+          "pixelSHA": "153cbbf6dda4c8b1c12ecc197c87a03bf5f4802924bb5517ecf9c4574812fe93",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499281781",
+          "archive": "1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55",
+          "report": "9ea38b65f96a3dc8ef85f47637dece3ea1ea24ce2717f6e7cd2b1e6a8243ff30",
+          "lane": "a01-fb55-ink-cycle-file-1024",
+          "mode": "studio",
+          "original": "carnot-crossed-reservoirs-studio.png",
+          "pixelSHA": "7e1cbe23ecc9c96d4defca6503f0b54f403b370a0009cb9bb78d96a61b3b5567",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499281781",
+          "archive": "1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55",
+          "report": "9ea38b65f96a3dc8ef85f47637dece3ea1ea24ce2717f6e7cd2b1e6a8243ff30",
+          "lane": "a01-fb55-ink-cycle-file-1024",
+          "mode": "presentation",
+          "original": "carnot-crossed-reservoirs-presentation.png",
+          "pixelSHA": "f47b9155d2a499c5a59c0c2cedc1c04be4682537ceb9a9f94f5f0768733bf12b",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499196796",
+          "archive": "6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7",
+          "report": "16f4ea033f0488083c40d20ce8833a54aeb5f82e8e90af295b56f8d87528b6a6",
+          "lane": "a01-fb55-ink-cycle-web-1280",
+          "mode": "studio",
+          "original": "carnot-crossed-reservoirs-studio.png",
+          "pixelSHA": "94ba5a7cf546899420579abba370ea592897319fb47d622853f9a415c7fc158b",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499196796",
+          "archive": "6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7",
+          "report": "16f4ea033f0488083c40d20ce8833a54aeb5f82e8e90af295b56f8d87528b6a6",
+          "lane": "a01-fb55-ink-cycle-web-1280",
+          "mode": "presentation",
+          "original": "carnot-crossed-reservoirs-presentation.png",
+          "pixelSHA": "231462019568e6e95c62181a28bb5f70fc06b109f2d42e370915348609a18646",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498374525",
+          "archive": "73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819",
+          "report": "a562890aa60e2f2a1614da63a1d91f741b84fb1607062a57eeb1e9ed7c3906b1",
+          "lane": "a01-fb55-ink-cycle-web-1024",
+          "mode": "studio",
+          "original": "carnot-crossed-reservoirs-studio.png",
+          "pixelSHA": "bdd8232daaa3be8e570c8ef7a40739c9d46e7ecf5b43a30b829493d1dde02e37",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498374525",
+          "archive": "73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819",
+          "report": "a562890aa60e2f2a1614da63a1d91f741b84fb1607062a57eeb1e9ed7c3906b1",
+          "lane": "a01-fb55-ink-cycle-web-1024",
+          "mode": "presentation",
+          "original": "carnot-crossed-reservoirs-presentation.png",
+          "pixelSHA": "1d00256b3523c3966beff06fa287152a9daaa51462d59f1665e49b4758dee416",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        }
+      ],
+      "trueDirect": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741504565/artifacts/16499900527",
+        "archive": "3c788e26ef393219d6f37e0ef4480e4bd0923842b7abf9fdcba0682e45625326",
+        "report": "93685efe318c9ca0f549a47487150a6669a2e7624c6ca2bb93d701cabf3cb27b",
+        "name": "direct-results/direct-t02-stock-audit.json",
+        "scope": {
+          "web": {
+            "n": 7,
+            "key": [
+              "idealInitialReusedBaseline",
+              "idealLocalMolesEdit",
+              "idealNativeHotSourceDrag",
+              "idealActualPresetReset",
+              "crossedReservoirsInitial",
+              "crossedReservoirNativeRecovery",
+              "crossedActualPresetReset"
+            ],
+            "state": "PASS"
+          },
+          "offline": {
+            "n": 7,
+            "key": [
+              "idealInitialReusedBaseline",
+              "idealLocalMolesEdit",
+              "idealNativeHotSourceDrag",
+              "idealActualPresetReset",
+              "crossedReservoirsInitial",
+              "crossedReservoirNativeRecovery",
+              "crossedActualPresetReset"
+            ],
+            "state": "PASS"
+          }
+        },
+        "calibration": {
+          "online": 200,
+          "reason": "net::ERR_INTERNET_DISCONNECTED",
+          "priorToFile": true,
+          "routes": 0
+        }
+      },
+      "styleProof": "Only inserted normalized file rule is selected by main>section:has(>div:not([hidden]) [data-testid=sf-uplot]); exact active media range <=800px at tested 1024x571/1280x720 for actual Web/file, studio/presentation. Static cycle never had a matching plot; larger required modes are outside the rule. Wall/MD modes are not thereby approved."
+    },
+    "rect-pv-wide": {
+      "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+      "reference": "b4428e50e06380cc50bf3ace21e7872363949fd4",
+      "product": "fb5542558debd156d15a77881deb31f5420acde4",
+      "rootAndPages": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16499055077",
+          "archive": "b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975",
+          "report": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "base": "root",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "hash": "22b8fe9f6ab9ec420a030621ef24d691ed2407ca71af4f86b75bbc49f88ddc64",
+          "actualTeacherTabsAndPresentation": true
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514/artifacts/16498816152",
+          "archive": "04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596",
+          "report": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "base": "/PhysForge/",
+          "requests": 15,
+          "oldRequests": 15,
+          "nontrivialChanges": 0,
+          "hash": "4ceda21bbdef000516d9f5b70fe978937df5fbfba8ce523133172c017846813a",
+          "actualTeacherTabsAndPresentation": true
+        }
+      ],
+      "report": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/rect-pv-wide",
+      "unchangedOrigins": "Each actually navigated named stock, native picker, teacher export tabs and authentic enter/leave presentation on both bases; emitted asset identity compared after resolving compiler references, not just same TS filename. Old gate receipts retain exact original measurement SHA and original file.",
+      "fileRelation": {
+        "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+        "old": "cd4f6e1bd236ff4ac80be8759c4dc764c54c6281c8b6d5b149ed8f6865d2f524",
+        "new": "8df631224841194ae426b723165febba5e3181bec93640d53cb8e74fe462714b",
+        "sizes": [
+          2184602,
+          2184896
+        ],
+        "newMinusOnlyExactRule": "cd4f6e1bd236ff4ac80be8759c4dc764c54c6281c8b6d5b149ed8f6865d2f524",
+        "wholeOtherThanScopedStyleExact": true,
+        "scopedRuleSHA": "bdd072322c7b8ce95c7fe73a36d71839200f032c34bf4f6ea9285c10453eacb2"
+      },
+      "shortScreens": [
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499361519",
+          "archive": "47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58",
+          "report": "02136428705e4653c784b0ab211c9a448a98b3b11a7f850cb13e93f80e56a7e7",
+          "lane": "a01-fb55-ink-cycle-file-1280",
+          "mode": "studio",
+          "original": "rect-pv-wide-studio.png",
+          "pixelSHA": "c332ed92bb69c14f596741d896097dabf001edc901597998ce40bdb46136b348",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499361519",
+          "archive": "47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58",
+          "report": "02136428705e4653c784b0ab211c9a448a98b3b11a7f850cb13e93f80e56a7e7",
+          "lane": "a01-fb55-ink-cycle-file-1280",
+          "mode": "presentation",
+          "original": "rect-pv-wide-presentation.png",
+          "pixelSHA": "b6807f0a96e20a8496940b96f5f327ec5f71e6a3f5c1f4ae762d630252f2470e",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499281781",
+          "archive": "1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55",
+          "report": "9ea38b65f96a3dc8ef85f47637dece3ea1ea24ce2717f6e7cd2b1e6a8243ff30",
+          "lane": "a01-fb55-ink-cycle-file-1024",
+          "mode": "studio",
+          "original": "rect-pv-wide-studio.png",
+          "pixelSHA": "b8d3ce4ce7896463f756f8e53dca89bf306c9110c08dbd43b9ebca15701ccd32",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499281781",
+          "archive": "1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55",
+          "report": "9ea38b65f96a3dc8ef85f47637dece3ea1ea24ce2717f6e7cd2b1e6a8243ff30",
+          "lane": "a01-fb55-ink-cycle-file-1024",
+          "mode": "presentation",
+          "original": "rect-pv-wide-presentation.png",
+          "pixelSHA": "db283acfcda6cd40c564b9157c4b662c8686cc7450da49a9788208c7854e3b9f",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499196796",
+          "archive": "6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7",
+          "report": "16f4ea033f0488083c40d20ce8833a54aeb5f82e8e90af295b56f8d87528b6a6",
+          "lane": "a01-fb55-ink-cycle-web-1280",
+          "mode": "studio",
+          "original": "rect-pv-wide-studio.png",
+          "pixelSHA": "c7322b644607e46985f5bdc2131cf996b925132f5782a3744a3159ccef029532",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499196796",
+          "archive": "6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7",
+          "report": "16f4ea033f0488083c40d20ce8833a54aeb5f82e8e90af295b56f8d87528b6a6",
+          "lane": "a01-fb55-ink-cycle-web-1280",
+          "mode": "presentation",
+          "original": "rect-pv-wide-presentation.png",
+          "pixelSHA": "c7e5ec062fff8984ef703d117d7424a04518d48ba01c1c78717445e8752c6865",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498374525",
+          "archive": "73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819",
+          "report": "a562890aa60e2f2a1614da63a1d91f741b84fb1607062a57eeb1e9ed7c3906b1",
+          "lane": "a01-fb55-ink-cycle-web-1024",
+          "mode": "studio",
+          "original": "rect-pv-wide-studio.png",
+          "pixelSHA": "eb7f7f3263a4a5b25e883f15bd3182aa27deeb493da28caaf633d18b9e88f03d",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        },
+        {
+          "source": "b5e79486e907d581891e5604debdb9266857f63e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498374525",
+          "archive": "73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819",
+          "report": "a562890aa60e2f2a1614da63a1d91f741b84fb1607062a57eeb1e9ed7c3906b1",
+          "lane": "a01-fb55-ink-cycle-web-1024",
+          "mode": "presentation",
+          "original": "rect-pv-wide-presentation.png",
+          "pixelSHA": "4d5381c02682213988bfb46f868b5a4cf27a6880c5c555547d8ef0f7cc1db98f",
+          "selectorMatched": false,
+          "ownerGlyphCuts": 0
+        }
+      ],
+      "trueDirect": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741504565/artifacts/16499111536",
+        "archive": "5781bd5ed9e8d702cedc0cbf70a6408184510753cf9617de288260cb54d0eac4",
+        "report": "d44f7e0d99c4c69eece92d5d06c4630e9a0cbfbdd4938c1174c60ce300388416",
+        "name": "direct-results/direct-t02-md-stock-gap-audit.json",
+        "scope": {
+          "web": {
+            "n": 5,
+            "key": [
+              "kinetic-md-300-maxwell",
+              "md-400-pollen",
+              "md-fast-sample",
+              "rect-pv-thermo-cycle",
+              "rect-pv-wide"
+            ],
+            "state": "PASS"
+          },
+          "offline": {
+            "n": 5,
+            "key": [
+              "kinetic-md-300-maxwell",
+              "md-400-pollen",
+              "md-fast-sample",
+              "rect-pv-thermo-cycle",
+              "rect-pv-wide"
+            ],
+            "state": "PASS"
+          }
+        },
+        "calibration": {
+          "online": 200,
+          "reason": "net::ERR_INTERNET_DISCONNECTED",
+          "priorToFile": true,
+          "routes": 0
+        }
+      },
+      "styleProof": "Only inserted normalized file rule is selected by main>section:has(>div:not([hidden]) [data-testid=sf-uplot]); exact active media range <=800px at tested 1024x571/1280x720 for actual Web/file, studio/presentation. Static cycle never had a matching plot; larger required modes are outside the rule. Wall/MD modes are not thereby approved."
+    }
+  },
+  "negativeVisible": {
+    "photoelectric-sodium-violet": {
+      "wholePassed": false,
+      "views": 40,
+      "atlas": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740204629/artifacts/16498463524",
+        "archive": "6e9ac6ca525be19449ae197180292d17124866bb67f4d61550a6403dcd6f105d",
+        "report": "63fdf32b5f527014493f30a58e61efc5cf848292370dda6d3efceca4458b8ba1",
+        "review": "Personally examined the actual 20-frame sheet for each host on all four stocks; enlarged original 1024 Web sodium and file red located wavelength/shutter overlap, reproduced quantitatively on all four stocks."
+      },
+      "native": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499785716",
+          "archive": "162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e",
+          "report": "56eed3fafa613200aa4d0accd6ff7c2a51401fcf88fc46e2b4d453ccad718c42",
+          "name": "a01-fb55-ink-visible-web-1280",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-sodium-violet-studio.png",
+            "sha256": "1232fecf2867fe4738f2ebb5c767ecc51d25dc8d563fad9171f5f59cce401b49",
+            "bytes": 150030
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499785716",
+          "archive": "162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e",
+          "report": "56eed3fafa613200aa4d0accd6ff7c2a51401fcf88fc46e2b4d453ccad718c42",
+          "name": "a01-fb55-ink-visible-web-1280",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-sodium-violet-presentation.png",
+            "sha256": "9018cfcdeeb71c4ea576e75932b8823a1faf1a47dac2a391a884ca261d04688c",
+            "bytes": 107294
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499323188",
+          "archive": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+          "report": "2465485b11cda20c5ec47daa3076b6f321e05564b28fa7e77f172c7ccc682ff0",
+          "name": "a01-fb55-ink-visible-file-1024",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-sodium-violet-studio.png",
+            "sha256": "edc3aa8e4e35307ddb482305878d9b315000e1069c4df5946bc82b081be215ef",
+            "bytes": 136107
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 405 nm",
+              327
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499323188",
+          "archive": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+          "report": "2465485b11cda20c5ec47daa3076b6f321e05564b28fa7e77f172c7ccc682ff0",
+          "name": "a01-fb55-ink-visible-file-1024",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-sodium-violet-presentation.png",
+            "sha256": "b0a6fd88c22a9eea40b3d557068f9e7ed2beb996e689f143f10d1d2d763a41fc",
+            "bytes": 136836
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 405 nm",
+              270
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499182344",
+          "archive": "16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2",
+          "report": "586548a839a04ab525b088df0d70fe62f94a2f4d813d79fd10e80b38a137b8a2",
+          "name": "a01-fb55-ink-visible-file-1280",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-sodium-violet-studio.png",
+            "sha256": "be104e0f3fa93fe62231df89942702060ae2496b41f983bdf4817b5ad85cbdf6",
+            "bytes": 165184
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499182344",
+          "archive": "16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2",
+          "report": "586548a839a04ab525b088df0d70fe62f94a2f4d813d79fd10e80b38a137b8a2",
+          "name": "a01-fb55-ink-visible-file-1280",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-sodium-violet-presentation.png",
+            "sha256": "835605a8d33cd5913bdd90177de1cabe34a2c69ad2b4920b444f303d47799030",
+            "bytes": 166035
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498543887",
+          "archive": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+          "report": "e6fa1da13a9c7976a9a025837eb6b0f9a31a1f4304bc9117fdec2cf576df09b7",
+          "name": "a01-fb55-ink-visible-web-1024",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-sodium-violet-studio.png",
+            "sha256": "e44f9ee026fe90316a26a4c00a31bb7325689a37bd71ecb5c1a02396387cfd1f",
+            "bytes": 119313
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 405 nm",
+              215
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498543887",
+          "archive": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+          "report": "e6fa1da13a9c7976a9a025837eb6b0f9a31a1f4304bc9117fdec2cf576df09b7",
+          "name": "a01-fb55-ink-visible-web-1024",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-sodium-violet-presentation.png",
+            "sha256": "c13fc177181f929cfcb29d2d1ce46cbfb58c2faf0980706b27f5c025ba8c9663",
+            "bytes": 88529
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 405 nm",
+              354
+            ]
+          ]
+        }
+      ]
+    },
+    "photoelectric-red-below-cutoff": {
+      "wholePassed": false,
+      "views": 40,
+      "atlas": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740204629/artifacts/16498463524",
+        "archive": "6e9ac6ca525be19449ae197180292d17124866bb67f4d61550a6403dcd6f105d",
+        "report": "63fdf32b5f527014493f30a58e61efc5cf848292370dda6d3efceca4458b8ba1",
+        "review": "Personally examined the actual 20-frame sheet for each host on all four stocks; enlarged original 1024 Web sodium and file red located wavelength/shutter overlap, reproduced quantitatively on all four stocks."
+      },
+      "native": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499785716",
+          "archive": "162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e",
+          "report": "56eed3fafa613200aa4d0accd6ff7c2a51401fcf88fc46e2b4d453ccad718c42",
+          "name": "a01-fb55-ink-visible-web-1280",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-red-below-cutoff-studio.png",
+            "sha256": "511548df0da68688ba1bab463a9a4f5822fbbd81eccc8bb1e037f93b8a3d78e1",
+            "bytes": 144112
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499785716",
+          "archive": "162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e",
+          "report": "56eed3fafa613200aa4d0accd6ff7c2a51401fcf88fc46e2b4d453ccad718c42",
+          "name": "a01-fb55-ink-visible-web-1280",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-red-below-cutoff-presentation.png",
+            "sha256": "d8e47c18cb4e160f8bf04e53c1a25788422e8c27ab8678bccbb7b2b6874ebd2d",
+            "bytes": 99930
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499323188",
+          "archive": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+          "report": "2465485b11cda20c5ec47daa3076b6f321e05564b28fa7e77f172c7ccc682ff0",
+          "name": "a01-fb55-ink-visible-file-1024",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-red-below-cutoff-studio.png",
+            "sha256": "76aa151ee966a611e01574cc7aa61304a0466c2b16921b12bc4131024bcd248a",
+            "bytes": 130928
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 650 nm",
+              327
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499323188",
+          "archive": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+          "report": "2465485b11cda20c5ec47daa3076b6f321e05564b28fa7e77f172c7ccc682ff0",
+          "name": "a01-fb55-ink-visible-file-1024",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-red-below-cutoff-presentation.png",
+            "sha256": "515c90aee27b8744e71e69617eebc4f7958545e005b6819cbfbd8c4cc1617dbd",
+            "bytes": 131638
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 650 nm",
+              270
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499182344",
+          "archive": "16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2",
+          "report": "586548a839a04ab525b088df0d70fe62f94a2f4d813d79fd10e80b38a137b8a2",
+          "name": "a01-fb55-ink-visible-file-1280",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-red-below-cutoff-studio.png",
+            "sha256": "d0dad2a3b1038d87384cf6d209343ca519e50f67881bc9017259f0bc1ea45738",
+            "bytes": 157875
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499182344",
+          "archive": "16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2",
+          "report": "586548a839a04ab525b088df0d70fe62f94a2f4d813d79fd10e80b38a137b8a2",
+          "name": "a01-fb55-ink-visible-file-1280",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-red-below-cutoff-presentation.png",
+            "sha256": "5e788619202b321f008af1299683f2959e3ab5fd7a2a7ba737a091d84debcf03",
+            "bytes": 158668
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498543887",
+          "archive": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+          "report": "e6fa1da13a9c7976a9a025837eb6b0f9a31a1f4304bc9117fdec2cf576df09b7",
+          "name": "a01-fb55-ink-visible-web-1024",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-red-below-cutoff-studio.png",
+            "sha256": "9251a8e70389cef3926ee54a7249c67ecb81bfff204ffc8d7bd91ea80dcd8474",
+            "bytes": 113576
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 650 nm",
+              215
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498543887",
+          "archive": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+          "report": "e6fa1da13a9c7976a9a025837eb6b0f9a31a1f4304bc9117fdec2cf576df09b7",
+          "name": "a01-fb55-ink-visible-web-1024",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-red-below-cutoff-presentation.png",
+            "sha256": "bf7e8aeadf83fc6f0f5e390ac3f02579ea8bfa783326db4f7d649c7a9aeb9458",
+            "bytes": 82349
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 650 nm",
+              354
+            ]
+          ]
+        }
+      ]
+    },
+    "photoelectric-shutter-closed": {
+      "wholePassed": false,
+      "views": 40,
+      "atlas": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740204629/artifacts/16498463524",
+        "archive": "6e9ac6ca525be19449ae197180292d17124866bb67f4d61550a6403dcd6f105d",
+        "report": "63fdf32b5f527014493f30a58e61efc5cf848292370dda6d3efceca4458b8ba1",
+        "review": "Personally examined the actual 20-frame sheet for each host on all four stocks; enlarged original 1024 Web sodium and file red located wavelength/shutter overlap, reproduced quantitatively on all four stocks."
+      },
+      "native": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499785716",
+          "archive": "162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e",
+          "report": "56eed3fafa613200aa4d0accd6ff7c2a51401fcf88fc46e2b4d453ccad718c42",
+          "name": "a01-fb55-ink-visible-web-1280",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-shutter-closed-studio.png",
+            "sha256": "e3061c929b58aa75a1d87c867a82cac516107a5e6a6488985a183bf313bd00f0",
+            "bytes": 144972
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499785716",
+          "archive": "162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e",
+          "report": "56eed3fafa613200aa4d0accd6ff7c2a51401fcf88fc46e2b4d453ccad718c42",
+          "name": "a01-fb55-ink-visible-web-1280",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-shutter-closed-presentation.png",
+            "sha256": "898d9bed7494a09af77d82b45cf79fca1819ae9d4d967a2d02da4da6e73bc281",
+            "bytes": 100271
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499323188",
+          "archive": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+          "report": "2465485b11cda20c5ec47daa3076b6f321e05564b28fa7e77f172c7ccc682ff0",
+          "name": "a01-fb55-ink-visible-file-1024",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-shutter-closed-studio.png",
+            "sha256": "918b4de6858301b2a521c27159cde3943c92231b687b6a2a6674d1c183460bf1",
+            "bytes": 127186
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "光源关闭 · λ=405 nm",
+              369
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499323188",
+          "archive": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+          "report": "2465485b11cda20c5ec47daa3076b6f321e05564b28fa7e77f172c7ccc682ff0",
+          "name": "a01-fb55-ink-visible-file-1024",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-shutter-closed-presentation.png",
+            "sha256": "5e55812a7785f921dc6b65490b6fb8ec94705d527d478b04fa8efd099f936f5f",
+            "bytes": 127944
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "光源关闭 · λ=405 nm",
+              305
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499182344",
+          "archive": "16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2",
+          "report": "586548a839a04ab525b088df0d70fe62f94a2f4d813d79fd10e80b38a137b8a2",
+          "name": "a01-fb55-ink-visible-file-1280",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-shutter-closed-studio.png",
+            "sha256": "2b4efb6a70e00b26231d2c7aa282cd8e70e1689c4df97a3069ff41fe55a00dc5",
+            "bytes": 157450
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499182344",
+          "archive": "16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2",
+          "report": "586548a839a04ab525b088df0d70fe62f94a2f4d813d79fd10e80b38a137b8a2",
+          "name": "a01-fb55-ink-visible-file-1280",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-shutter-closed-presentation.png",
+            "sha256": "b5dca580be837cf3f23e7e2086eb41c7c603a3b50e6a12ea1276bbb1534dd383",
+            "bytes": 158184
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498543887",
+          "archive": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+          "report": "e6fa1da13a9c7976a9a025837eb6b0f9a31a1f4304bc9117fdec2cf576df09b7",
+          "name": "a01-fb55-ink-visible-web-1024",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-shutter-closed-studio.png",
+            "sha256": "73ab41a76f3375e57c5f85fe16fb54cbd39b8119d765afbfe7ca7641cc03988b",
+            "bytes": 114905
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "光源关闭 · λ=405 nm",
+              215
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498543887",
+          "archive": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+          "report": "e6fa1da13a9c7976a9a025837eb6b0f9a31a1f4304bc9117fdec2cf576df09b7",
+          "name": "a01-fb55-ink-visible-web-1024",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-shutter-closed-presentation.png",
+            "sha256": "5d507b22b07a5642ea80e5d104d7a0383d261fd4fe5ae1e65ee686d1aa2c805d",
+            "bytes": 84004
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "光源关闭 · λ=405 nm",
+              354
+            ]
+          ]
+        }
+      ]
+    },
+    "photoelectric-same-frequency-bright": {
+      "wholePassed": false,
+      "views": 40,
+      "atlas": {
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740204629/artifacts/16498463524",
+        "archive": "6e9ac6ca525be19449ae197180292d17124866bb67f4d61550a6403dcd6f105d",
+        "report": "63fdf32b5f527014493f30a58e61efc5cf848292370dda6d3efceca4458b8ba1",
+        "review": "Personally examined the actual 20-frame sheet for each host on all four stocks; enlarged original 1024 Web sodium and file red located wavelength/shutter overlap, reproduced quantitatively on all four stocks."
+      },
+      "native": [
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499785716",
+          "archive": "162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e",
+          "report": "56eed3fafa613200aa4d0accd6ff7c2a51401fcf88fc46e2b4d453ccad718c42",
+          "name": "a01-fb55-ink-visible-web-1280",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-same-frequency-bright-studio.png",
+            "sha256": "853a0c493338c24215eb0317bc71a184bc3b749c63c976be63c76d7a882e5059",
+            "bytes": 150747
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499785716",
+          "archive": "162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e",
+          "report": "56eed3fafa613200aa4d0accd6ff7c2a51401fcf88fc46e2b4d453ccad718c42",
+          "name": "a01-fb55-ink-visible-web-1280",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-same-frequency-bright-presentation.png",
+            "sha256": "d284c5dcad47f492d8804f465e5ca35444023d466104cc13fddfd58bc538ed1d",
+            "bytes": 108390
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499323188",
+          "archive": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+          "report": "2465485b11cda20c5ec47daa3076b6f321e05564b28fa7e77f172c7ccc682ff0",
+          "name": "a01-fb55-ink-visible-file-1024",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-same-frequency-bright-studio.png",
+            "sha256": "d0dd8808c06c234f7267a6e182b26c57b1b182f092ec18e0da9717c13e826db6",
+            "bytes": 134864
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 405 nm",
+              327
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499323188",
+          "archive": "9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc",
+          "report": "2465485b11cda20c5ec47daa3076b6f321e05564b28fa7e77f172c7ccc682ff0",
+          "name": "a01-fb55-ink-visible-file-1024",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-same-frequency-bright-presentation.png",
+            "sha256": "1360acf0d272b69386a18a88400f0b4bfdaea692da2c0e6b8c76e7b01466f897",
+            "bytes": 135620
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 405 nm",
+              270
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499182344",
+          "archive": "16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2",
+          "report": "586548a839a04ab525b088df0d70fe62f94a2f4d813d79fd10e80b38a137b8a2",
+          "name": "a01-fb55-ink-visible-file-1280",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-same-frequency-bright-studio.png",
+            "sha256": "dd9208a04706d5482f76a8ab5cfce132cca15a37ea664014da5fcc9859af5480",
+            "bytes": 164563
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16499182344",
+          "archive": "16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2",
+          "report": "586548a839a04ab525b088df0d70fe62f94a2f4d813d79fd10e80b38a137b8a2",
+          "name": "a01-fb55-ink-visible-file-1280",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-same-frequency-bright-presentation.png",
+            "sha256": "3af49eddef6524d1221b48ab9511ad4163b4c82ba8b48bb4a6ed1d1e2189a5a6",
+            "bytes": 165396
+          },
+          "glyphs": []
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498543887",
+          "archive": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+          "report": "e6fa1da13a9c7976a9a025837eb6b0f9a31a1f4304bc9117fdec2cf576df09b7",
+          "name": "a01-fb55-ink-visible-web-1024",
+          "variant": "studio",
+          "authoritativeImage": {
+            "name": "photoelectric-same-frequency-bright-studio.png",
+            "sha256": "1caa4021de811e4fa81474117a1aed6a8c763f6fd523b5f65542b6faad03f1e4",
+            "bytes": 119676
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 405 nm",
+              215
+            ]
+          ]
+        },
+        {
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48741967340/artifacts/16498543887",
+          "archive": "b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81",
+          "report": "e6fa1da13a9c7976a9a025837eb6b0f9a31a1f4304bc9117fdec2cf576df09b7",
+          "name": "a01-fb55-ink-visible-web-1024",
+          "variant": "presentation",
+          "authoritativeImage": {
+            "name": "photoelectric-same-frequency-bright-presentation.png",
+            "sha256": "57048d267e2641783d2da497ffffbcaa0c6da18f48c08fbc97c2b867b50ffb1e",
+            "bytes": 89145
+          },
+          "glyphs": [
+            [
+              "阴极材料",
+              "入射 λ = 405 nm",
+              354
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "nativeRaw": [
+    {
+      "name": "a01-fb55-selected-edges-root-ordinary",
+      "id": 16499055077,
+      "zip": "sha256:b554a4cc7f2577a509d02dc29690f4e9f08c3fb527ef818792a84ce9098a6975"
+    },
+    {
+      "name": "a01-fb55-selected-edges-pages-ordinary",
+      "id": 16498816152,
+      "zip": "sha256:04746a2e9347832fbad8d6f23dfdf8bbb94af526c9eefe73d37f3a588ea1d596"
+    },
+    {
+      "name": "a01-fb55-ink-visible-web-1280",
+      "id": 16499785716,
+      "zip": "sha256:162566bc45b54ed0a4a337bd4377cdb36d1df58a8b22d6f090bf48146b2f3a6e"
+    },
+    {
+      "name": "a01-fb55-ink-cycle-file-1280",
+      "id": 16499361519,
+      "zip": "sha256:47be6c58bf3620b6a6a8145b80ae658c957a7f0fd53c03f67473636e6acf0e58"
+    },
+    {
+      "name": "a01-fb55-ink-visible-file-1024",
+      "id": 16499323188,
+      "zip": "sha256:9afefb55ad0a820c50300de0ef1e9b2a9e365f391600f76ad445377fd295f3fc"
+    },
+    {
+      "name": "a01-fb55-ink-cycle-file-1024",
+      "id": 16499281781,
+      "zip": "sha256:1746fe3bc90c3248fe581f0ea815291b1f88bc3f165e8d7f6d30e0840813fb55"
+    },
+    {
+      "name": "a01-fb55-ink-cycle-web-1280",
+      "id": 16499196796,
+      "zip": "sha256:6c204ea792488d00f1e3fe390fdaed6700fc9052ba6df74a4d366b1e37542ab7"
+    },
+    {
+      "name": "a01-fb55-ink-visible-file-1280",
+      "id": 16499182344,
+      "zip": "sha256:16f95b58bf9f38c189aa956bcff1b0649c32594e24bc7274b290ba4a0373a7e2"
+    },
+    {
+      "name": "a01-fb55-ink-visible-web-1024",
+      "id": 16498543887,
+      "zip": "sha256:b428fa882fe1d6039ac6233df14a10881abe0df6ecd284e30d3c816a3647be81"
+    },
+    {
+      "name": "a01-fb55-ink-cycle-web-1024",
+      "id": 16498374525,
+      "zip": "sha256:73a65ee61dfbfe4463d72bad3a2102bb6fa2bef2f078d56ea78b7ef0e6986819"
+    },
+    {
+      "name": "a01-fb55-exact-thermal-direct-stock",
+      "id": 16499900527,
+      "zip": "sha256:3c788e26ef393219d6f37e0ef4480e4bd0923842b7abf9fdcba0682e45625326"
+    },
+    {
+      "name": "a01-fb55-exact-thermal-direct-md-stock-gap",
+      "id": 16499111536,
+      "zip": "sha256:5781bd5ed9e8d702cedc0cbf70a6408184510753cf9617de288260cb54d0eac4"
+    },
+    {
+      "name": "a01-fb55-19-positive-standalones",
+      "id": 16498058344,
+      "zip": "sha256:3ce56b2db055b10b5a41978bdb82238f0465158522b6c93efec8447f7b0d0849"
+    }
+  ],
+  "provenance": {
+    "isolatedBuild": "https://github.com/riyuewuxing/PhysForge/actions/runs/48720195896",
+    "runtime": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740085514",
+    "independentWholeSamples": "No numerical evidence is re-dated. Measurements made on the previous SHA are preserved and specifically bound, per preset, to the current runtime and file."
+  }
+}
