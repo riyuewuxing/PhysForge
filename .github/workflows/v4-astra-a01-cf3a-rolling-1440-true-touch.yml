@@ -1,0 +1,176 @@
+name: 'CF3A: restore native race owner contact, touch, and the existing 150px distance without loosening any threshold'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-cf3a-rolling-1440-true-touch.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: cf3a613aa2cf696c00306b7315b6c5a35aca7839
+  P01_VERIFIED_BUILD_SHA: cf3a613aa2cf696c00306b7315b6c5a35aca7839
+  P01_X02_PRODUCT: cf3a613aa2cf696c00306b7315b6c5a35aca7839
+  PHYSFORGE_BUILD_SHA: cf3a613aa2cf696c00306b7315b6c5a35aca7839
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  local_dynamics:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {lane: [c01-remaining,c01-qualified]}
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Bind 648 current Pages runtime files before running a real classroom host
+        uses: actions/download-artifact@v4
+        with:
+          name: a01-cf3a-final-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48743307027
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-cf3a-final-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48743307027
+          github-token: ${{ github.token }}
+          path: native-manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Bind process, build, origins and fonts with SHA manifests
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web artifacts/premerge
+          mv native-bases/pages-dist apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>artifacts/premerge/pages.SHA256SUMS
+          cmp artifacts/premerge/pages.SHA256SUMS native-manifest/p03-closure-build/pages.SHA256SUMS
+          test "$(wc -l <artifacts/premerge/pages.SHA256SUMS)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          echo "$GITHUB_SHA $PF_PRODUCT" > artifacts/premerge/exact-source-product.txt
+          google-chrome --version
+      - name: Verify positive classroom inventory and scoped runtime; store companion manifest outside served distribution
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+          const dist='apps/web/dist',hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const f=path.join(p,e.name);return e.isDirectory()?walk(f):[[path.relative(dist,f),hash(fs.readFileSync(f))]];});
+          const list=walk(dist);assert.equal(list.length,648);
+          const r={source:process.env.PF_PRODUCT,distSha256:hash(JSON.stringify(list)),indexSha256:hash(fs.readFileSync(dist+'/index.html'))};
+          fs.writeFileSync('artifacts/premerge/exact-selected-build.json',JSON.stringify(r,null,2));
+          const by={'comp-rigid-rolling-slip':['solid-sphere-slip-to-roll','bowling-backspin-return','four-rigid-bodies-incline-race'],'comp-chaos-normal-coriolis':['chaos-double-pendulum','coupled-normal-modes-beat','coriolis-rotating-disk'],'builder-custom-ode-lab':['harmonic-undamped','nonlinear-duffing-expr','kepler-elliptical-orbit','lagrangian-driven-pendulum']};
+          const ledger=JSON.parse(fs.readFileSync(process.env.A01+'/FINAL_CLOSURE_LEDGER.json'));for(const [model,ids] of Object.entries(by)){const rows=ledger.rows.filter(x=>x.model===model);assert.deepEqual(rows.map(x=>x.preset).sort(),ids.slice().sort());assert.ok(rows.every(x=>!x.formalSigned&&x.authorization==='AUTHORIZED_ORIGINAL_CLASSROOM_STOCK'&&x.technicalStatus!=='BLOCKED_SCOPE'));}
+          JS
+          export PHYSFORGE_PRODUCT_SHA="$PF_PRODUCT"
+          mkdir -p artifacts/direct-offline-html
+          makehtml () { local file="artifacts/direct-offline-html/$1-$2.html"; node apps/singlefile-exporter/export.mjs --model "$1" --preset "$2" --out "$file"; test -s "$file"; test "$(stat -c %s "$file")" -lt 2500000; sha256sum "$file" >>artifacts/premerge/standalone.sha256; }
+          case "$LANE" in
+            c01-*)
+              model=comp-rigid-rolling-slip
+              case "$LANE" in
+                c01-qualified) driver=qualification;set -- solid-sphere-slip-to-roll ;;
+                c01-events) driver=complete;set -- bowling-backspin-return four-rigid-bodies-incline-race ;;
+                c01-remaining) driver=remaining-inputs;set -- bowling-backspin-return four-rigid-bodies-incline-race ;;
+                c01-stockviews) driver=stock-view-gates;set -- bowling-backspin-return four-rigid-bodies-incline-race ;;
+              esac
+              for preset in "$@";do makehtml "$model" "$preset";done
+              # Run both hosts even if one fails; preserve both actual exit codes; the combined job fails if either does.
+              set +e; timeout 700 node "scripts/audit-dot-direct-c01-$driver.mjs" web; x=$?; timeout 700 node "scripts/audit-dot-direct-c01-$driver.mjs" offline; y=$?; set -e
+              printf 'web=%s file=%s\n' "$x" "$y" | tee artifacts/premerge/native-exits.txt; test "$x" = 0 && test "$y" = 0 ;;
+            c02-presentation) timeout 1200 node scripts/audit-dot-direct-c02-presentation-r506.mjs ;;
+            c02-native-bob) timeout 850 node scripts/audit-dot-direct-c02-bob-capture-r503.mjs ;;
+            c02-physics)
+              model=comp-chaos-normal-coriolis
+              for pair in 'double-pendulum chaos-double-pendulum' 'coriolis coriolis-rotating-disk';do
+                read -r ds preset <<<"$pair"; makehtml "$model" "$preset"; export PF_C02_OFFLINE_HTML="$(realpath artifacts/direct-offline-html/$model-$preset.html)"
+                if [ "$ds" = coriolis ];then f="$A01/audit-dot-direct-c02-coriolis_current.mjs";else f="scripts/audit-dot-direct-c02-double-pendulum.mjs";fi
+                set +e;timeout 450 node "$f";x=$?;timeout 450 node "$f" --offline;y=$?;set -e
+                printf '%s web=%s file=%s\n' "$preset" "$x" "$y" >>artifacts/premerge/native-exits.txt
+              done
+              set +e;timeout 400 node "$A01/audit-dot-direct-c02-signed-vectors_current.mjs";zz=$?;set -e
+              cat artifacts/premerge/native-exits.txt; test "$zz" = 0 && test "$(grep -c 'web=0 file=0' artifacts/premerge/native-exits.txt)" -eq 2 ;;
+            b5-presentation) timeout 1200 node scripts/audit-dot-direct-b5-presentation-r499.mjs ;;
+            b5-dynamics) timeout 1000 node "$A01/b5_current_dynamics.mjs" ;;
+            b5-nonlinear) timeout 700 node scripts/audit-dot-direct-b5-two-classroom-odes-r484.mjs ;;
+            b5-conservation) timeout 700 node scripts/audit-dot-direct-b5-central-conservation-r492.mjs ;;
+            *) exit 2 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-cf3a-classroom-trajectory-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/direct-offline-html
+            artifacts/dot-direct-c01-*
+            artifacts/dot-direct-c02-*
+            artifacts/dot-direct-b5-*
+            artifacts/requalification-b5-*
+          retention-days: 30
+          if-no-files-found: error
