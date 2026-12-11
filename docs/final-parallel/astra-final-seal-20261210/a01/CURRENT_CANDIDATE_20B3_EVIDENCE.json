@@ -1,0 +1,134 @@
+{
+  "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+  "priorProvedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+  "previousNativeProduct": "0839bd4dad8f81c87f80f1b4cb5bbb381e12b718",
+  "phase": "ACTIVE_20B3__EXACT_0839_WEB__34_PREVIOUS_FULL_CF3A_NOT_BLANKET_TRANSFERRED",
+  "scope": "This is a projection on the active product while preserving the proven CF3A per-gate historical ledger and unmodified admission. No prior whole row is automatically a current whole green. The two scope-only extra keys remain aggregate only.",
+  "shaRoot": "efa7137d399d61ddb5b2a3d2372c2e627ab085cf7f867e89bd0bf4eb747ccd9f",
+  "shaPages": "197c5fcec788201e3ddda1c5d9d4b424953627b73db3571fb1180f2adf9d6be9",
+  "zip": [
+    {
+      "id": 16511336798,
+      "name": "a01-waveowner-final-static",
+      "sha256": "82205c1c9ede9a03dd377c2745cbf80c9f562d58d7210075b2ef5f94cbba1e06",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16511336798"
+    },
+    {
+      "id": 16511032704,
+      "name": "a01-waveowner-true-current-layout-web-1024",
+      "sha256": "effb807052ff17fffcc1aaf289adb8fca3413c88014b710c2ce2fc9fef501635",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16511032704"
+    },
+    {
+      "id": 16510979436,
+      "name": "a01-waveowner-true-current-layout-file-1024",
+      "sha256": "d18a27e75f155ae4f19535adacf1223ac7c6d7862e5a5e5fb74fc5d1c3d696c6",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16510979436"
+    },
+    {
+      "id": 16510734586,
+      "name": "a01-waveowner-final-build",
+      "sha256": "3c096760ce8c4df6741197e7d31eff3cbfde8adb2fe9f840ed2c64509519ea18",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16510734586"
+    },
+    {
+      "id": 16510532726,
+      "name": "a01-waveowner-true-current-layout-file-1280",
+      "sha256": "1bdccb4df2cdb212dbf7e6d07094b368c4c155a7af567610cd9d0f17fa934ec4",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16510532726"
+    },
+    {
+      "id": 16510437619,
+      "name": "a01-waveowner-19-positive-standalones",
+      "sha256": "832fc7e312851d0096a2c685f948600253fa0444ec15cd7103ef91fb173fb240",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16510437619"
+    },
+    {
+      "id": 16510432950,
+      "name": "a01-waveowner-21-specific-standalones",
+      "sha256": "50ee9343e197c195b51a6dd660200e4c9ab34c739696869b7ac5f60dd15cac32",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16510432950"
+    },
+    {
+      "id": 16510377945,
+      "name": "a01-waveowner-true-current-layout-web-1280",
+      "sha256": "3f68b31f6f33ce453c3e4820d6782dd845fba016f8172f683d249d06721645f8",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16510377945"
+    },
+    {
+      "id": 16510234426,
+      "name": "a01-waveowner-final-bases",
+      "sha256": "3811dabbb96bd14879347e8401c0b4dce1d3283546149903f9c1f3917f2d046d",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16510234426"
+    },
+    {
+      "id": 16510049311,
+      "name": "a01-waveowner-final-physics-contracts",
+      "sha256": "d38b168cb55eb20fe62765abd5e97234bd2715d9059670972cfbb44bd4f50cc3",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16510049311"
+    },
+    {
+      "id": 16509897797,
+      "name": "a01-waveowner-19-waves-standalones",
+      "sha256": "8e7c865080206ebd206e22a65c38080b5ee2fe8fbbb3c5b0016e5dabc9d25150",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888/artifacts/16509897797"
+    }
+  ],
+  "lexical": {
+    "run": 48761439910,
+    "sources": "CF3A exact complete Web archive to 0839 exact complete Web archive; current bases proven equal to 0839.",
+    "packageReaderCount": 18,
+    "statements": 1848,
+    "rawDifferences": 92,
+    "boundASTDifferences": 2,
+    "stableIndices": [
+      230,
+      231
+    ],
+    "obs": "inductionDiagramGeometry and inductionFieldPoints: only current/rod battery schematic geometry. Global/property names and all other statement ASTs match after preserving observable names/properties. Need native routes/owner evidence plus file objects before closing any key.",
+    "zips": [
+      {
+        "id": 16510857540,
+        "name": "a01-0839-real-bound-shared-ast-pages",
+        "digest": "sha256:7661c9d8736d4629940c995a0f0d9dc7091589028e2498d16929ad8b09074eaa"
+      },
+      {
+        "id": 16510367558,
+        "name": "a01-0839-real-bound-shared-ast-root",
+        "digest": "sha256:b77dc64340de4622b1971aa65d8553c826f62848898f9055a920af8eb9d56a18"
+      }
+    ]
+  },
+  "olderWhole": {
+    "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+    "count": 34,
+    "totalAuthorizedOrPartial": 225,
+    "open191": 191,
+    "legacyOpen186": 186,
+    "originallyUnsignedTechnicallyReady": 33
+  },
+  "formal": {
+    "product": "8361aed95767a994fab2b07c71b775249c97bbe8",
+    "signed": 176,
+    "total": 258,
+    "unsigned": 82,
+    "flagshipsSigned": 0,
+    "flagships": 4,
+    "newApprovals": 0
+  },
+  "evidence": {
+    "base": 48761439888,
+    "webPlatformAndGold": 48760515485,
+    "sixOrdinarySpheresAndCivicBoats": 48760515620,
+    "independentWaveActualNative": 48760056894,
+    "priorWaveLocalAndMedia": "docs/final-parallel/astra-final-seal-20261210/a01/WAVE_19_6542_PARTIAL_COHORT.json",
+    "priorBreakages": [
+      48757373915,
+      48758485150,
+      48760168140
+    ]
+  },
+  "status": "PARTIAL_OR_BLOCKED__LIVE_ENGINEERING",
+  "scopeRulesUnchanged": true,
+  "wholeWebArtifactComparison": "648/648 path+bytes per full URL root, current versus 0839, not equivalent to every previous candidate."
+}

@@ -913,7 +913,7 @@
   ],
   "recentNativeReceipts": "CURRENT475_VERIFIED_RECEIPTS.json",
   "lastVisualProductExperiment": "E10_POSE_EXPERIMENT.json",
-  "activeEvidenceSnapshot": "CURRENT_B442_RECEIPTS.json",
+  "activeEvidenceSnapshot": "CURRENT_CANDIDATE_20B3_EVIDENCE.json",
   "nativeRunIndex": {
     "48608962188": {
       "name": "Current gated engineering + platform + B2 E10 and four flagship",
@@ -1046,5 +1046,7 @@
       },
       "acceptedWaveCoverage": "Open; wave matrix is not any of the ten."
     }
-  }
+  },
+  "activeCandidate": "20b37f919166829e2908963c9e81713c5e3af83d",
+  "lastFormalStatus": "176/258; four flagships 0/4"
 }

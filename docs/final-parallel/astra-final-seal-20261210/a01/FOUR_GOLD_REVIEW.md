@@ -38,3 +38,8 @@ Viewed every tile of [contact sheets 079–081](https://github.com/riyuewuxing/P
 - B2：`9540bb042cb7ee56fe9d56810135b0e6c94233586ff47c2dfcc6631bac4bc7db`。真实旋钮调内阻与滑阻到目标状态，保留原生正确伏安线路及下方I–U图；用户未确认匹配度。
 - E10：`b89fa7fb769a2005b4f7da4b469ec531d23ebc7536e69eebe9e4d0698eea0d00`。实际3D自由场线及已改善的线圈外形保持；回线颜色/亮度和端头细节仍需对比，云端软件帧率仍低于60，真实GPU未知。
 正式四旗舰 **0/4**；只代表这些固定状态，绝非新的正式签收。
+
+
+## 2026-12-11 10:18 UTC · E04 / B3 / B2 的产品更正，E10 仍如实待验
+现行产品 `20b37f919166829e2908963c9e81713c5e3af83d` 的 Web 两根与 0839 全字节相同（[双根 648/648 全字节](https://github.com/riyuewuxing/PhysForge/actions/runs/48761439888)）；[0839 四张原生匹配图及物理状态](https://github.com/riyuewuxing/PhysForge/actions/runs/48760515485/artifacts/16509412917)。E04 轨距154→199.5，对照216.5；杆中心500.5→517，对照533.5。保住场量输入/命中点。B3 玻璃左右边缘 261/738→288/773，对照288/775；保留 35°→59.35755° 及 Fresnel R=0.08614，不能为了仿图画错折射。[真实同状态原图与 72 项测试](https://github.com/riyuewuxing/PhysForge/actions/runs/48751947021)。B2 理想电源/灯泡测量仅拉开有符号箭头与导线间距，不给理想电压表画电流。[原图、旧/新与独立 KCL](https://github.com/riyuewuxing/PhysForge/actions/runs/48755370240/artifacts/16506041281)。E10 的参考没有时间戳，仅核已共同约束的机位/几何；云端软件光栅不能签 60 Hz 真设备，未冒称完全等价。
+三处均属局部技术改善；对照仍须逐字段确认。四套正式签字仍 0/4，不把四张图或工程绿灯当成正式认可。

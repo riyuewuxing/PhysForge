@@ -1,6 +1,6 @@
 {
   "schema": "physforge.a01.closure.v1",
-  "phase": "OPEN_PROJECT__34_WHOLE_PROVEN_ON_CF3A__FORMAL_SEAL_HOLD",
+  "phase": "ACTIVE_20B3__EXACT_0839_WEB__34_PREVIOUS_FULL_CF3A_NOT_BLANKET_TRANSFERRED",
   "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
   "handoff": "08be916e93c15698aed267ee03d0c4c001b419a1",
   "source": {
@@ -82,7 +82,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "astro-orbital-mechanics/hohmann-geo-transfer",
@@ -105,7 +112,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "astro-orbital-mechanics/solar-escape-velocity",
@@ -128,7 +142,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "astro-orbital-mechanics/binary-lagrange-roche",
@@ -172,7 +193,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/divider-lamp-measurement",
@@ -291,7 +318,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/rc-charging-curve",
@@ -410,7 +444,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/rc-discharging-curve",
@@ -529,7 +570,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/closed-circuit-max-power",
@@ -648,7 +696,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/bridge-capacitor-polarity",
@@ -767,7 +822,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/nonlinear-diode-iv",
@@ -886,7 +948,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/closed-power-short-circuit",
@@ -1005,7 +1074,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/series-parallel-branches",
@@ -1124,7 +1200,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-circuit-mna/nonlinear-lamp-iv",
@@ -1243,7 +1326,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-composite-em-field/circle-magnetic-focusing",
@@ -1266,7 +1356,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-composite-em-field/halfspace-rotating-circles",
@@ -1289,7 +1386,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-composite-em-field/circle-scaling-circles",
@@ -1312,7 +1416,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-composite-em-field/crossed-eb-cycloid",
@@ -1335,7 +1446,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-composite-em-field/misconception-lorentz-work",
@@ -1379,7 +1497,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-custom-ode-lab/harmonic-undamped",
@@ -1631,7 +1755,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
@@ -1874,7 +2005,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
@@ -2117,7 +2255,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
@@ -2360,7 +2505,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-mechanics-lab/elastic-equal-mass",
@@ -2469,7 +2621,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-mechanics-lab/inelastic-collision",
@@ -2578,7 +2736,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-mechanics-lab/incline-slide-impact",
@@ -2687,7 +2851,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-mechanics-lab/newtons-cradle-chain",
@@ -2796,7 +2966,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-mechanics-lab/atwood-udwadia-analytical",
@@ -2905,7 +3081,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-mechanics-lab/ideal-spring-oscillator",
@@ -3014,7 +3196,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-optics-ray/tir-water-air",
@@ -3123,7 +3311,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-optics-ray/parallel-glass-slab",
@@ -3232,7 +3426,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-optics-ray/prism-dispersion",
@@ -3341,7 +3541,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-optics-ray/optical-fiber",
@@ -3450,7 +3656,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-optics-ray/double-slit-interference",
@@ -3559,7 +3771,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "builder-optics-ray/thin-lens-real-image",
@@ -3668,7 +3886,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
@@ -3911,7 +4135,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
@@ -4156,7 +4387,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
@@ -4400,7 +4638,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-relativity-quantum-tunneling/tdse-sub-barrier-tunneling",
@@ -4423,7 +4668,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-relativity-quantum-tunneling/tdse-double-barrier-resonance",
@@ -4446,7 +4698,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
@@ -4490,7 +4749,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
@@ -4727,7 +4992,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-rigid-rolling-slip/bowling-backspin-return",
@@ -4978,7 +5250,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
@@ -5237,7 +5516,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/helmholtz-uniform-core-3d",
@@ -5293,7 +5579,13 @@
           "scope": "Select em-3d-magnetic-fields/helmholtz-uniform-core-3d in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/single-loop-biot-savart",
@@ -5349,7 +5641,13 @@
           "scope": "Select em-3d-magnetic-fields/single-loop-biot-savart in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/finite-solenoid-3d",
@@ -5405,7 +5703,13 @@
           "scope": "Select em-3d-magnetic-fields/finite-solenoid-3d in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/uniform-3d-helical-pitch",
@@ -5461,7 +5765,13 @@
           "scope": "Select em-3d-magnetic-fields/uniform-3d-helical-pitch in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/uniform-negative-charge",
@@ -5517,7 +5827,13 @@
           "scope": "Select em-3d-magnetic-fields/uniform-negative-charge in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/uniform-negative-field",
@@ -5573,7 +5889,13 @@
           "scope": "Select em-3d-magnetic-fields/uniform-negative-field in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/uniform-zero-field",
@@ -5629,7 +5951,13 @@
           "scope": "Select em-3d-magnetic-fields/uniform-zero-field in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/uniform-parallel-only",
@@ -5685,7 +6013,13 @@
           "scope": "Select em-3d-magnetic-fields/uniform-parallel-only in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-3d-magnetic-fields/finite-wire-reverse",
@@ -5741,7 +6075,13 @@
           "scope": "Select em-3d-magnetic-fields/finite-wire-reverse in the real host: 12 actual sample states; independent magnetic-field, trajectory, symmetry/boundary/classroom oracles. This does not certify hardware or camera UI for all stock."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/square-wave-four-phases",
@@ -5785,7 +6125,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1",
@@ -5829,7 +6175,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/equivalent-gravity-tilted",
@@ -5873,7 +6225,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/sine-wave-acceleration",
@@ -5917,7 +6275,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/crt-plate-contact",
@@ -5961,7 +6325,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/crt-screen-miss",
@@ -6005,7 +6375,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/crt-no-acceleration",
@@ -6049,7 +6425,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/equivalent-gravity-zero",
@@ -6093,7 +6475,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-field-oscilloscope/equivalent-rod-compression",
@@ -6137,7 +6525,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-generator-rms/sine-ac-neutral-plane",
@@ -6246,7 +6640,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-generator-rms/half-wave-rectifier-rms",
@@ -6355,7 +6755,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-generator-rms/duty-square-wave-rms",
@@ -6464,7 +6870,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-generator-rms/dc-ac-superposition",
@@ -6573,7 +6985,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-generator-rms/full-wave-rectifier-rms",
@@ -6682,7 +7100,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-ac-generator-rms/sawtooth-wave-rms",
@@ -6791,7 +7215,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-capacitor-millikan/open-switch-distance-invariant",
@@ -6900,7 +7330,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-capacitor-millikan/closed-switch-const-u",
@@ -7009,7 +7445,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-capacitor-millikan/millikan-oil-drop-balance",
@@ -7118,7 +7560,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-capacitor-millikan/top-plate-grounded-potential",
@@ -7227,7 +7675,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-capacitor-millikan/millikan-free-fall",
@@ -7336,7 +7790,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-capacitor-millikan/millikan-rise-contact",
@@ -7445,7 +7905,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-capacitor-millikan/capacitor-reversed-polarity",
@@ -7554,7 +8020,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-capacitor-millikan/capacitor-reference-double-gap",
@@ -7663,7 +8135,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-eddy-vortex-field/betatron-vortex-acceleration",
@@ -7707,7 +8185,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum",
@@ -7751,7 +8235,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-eddy-vortex-field/outer-region-1overr-decay",
@@ -7795,7 +8285,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-eddy-vortex-field/vortex-negative-charge",
@@ -7839,7 +8335,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-eddy-vortex-field/vortex-neutral-crossing",
@@ -7883,7 +8385,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-eddy-vortex-field/vortex-zero-ramp",
@@ -7927,7 +8435,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-eddy-vortex-field/eddy-zero-damping",
@@ -7971,7 +8485,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/dipole-opposite-charges",
@@ -8267,7 +8787,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/equal-same-sign-charges",
@@ -8572,7 +9099,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/uniform-three-point-trisection",
@@ -8887,7 +9421,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/deflection-capacitor-tube",
@@ -9183,7 +9724,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/uniform-reordered-potential",
@@ -9498,7 +10046,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/uniform-equal-potential",
@@ -9813,7 +10368,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/deflection-plate-contact",
@@ -10109,7 +10671,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/deflection-negative-charge",
@@ -10405,7 +10974,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-electrostatic-field/deflection-neutral",
@@ -10701,7 +11277,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-induction-double-rod/double-rod-momentum-conservation",
@@ -10810,7 +11393,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-induction-double-rod/double-rod-constant-force",
@@ -10919,7 +11509,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-induction-double-rod/single-rod-capacitor",
@@ -11028,7 +11625,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-induction-double-rod/single-rod-battery-drive",
@@ -11137,7 +11741,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-induction-double-rod/unequal-double-rod-momentum",
@@ -11246,7 +11857,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-induction-double-rod/single-rod-ideal-cap-constant-force",
@@ -11355,7 +11973,14 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "revised named flagship owner; a fixed photograph is not other stock, and is not a formal visual signature",
+        "routeRun": 48760515485,
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/lc-free-energy-exchange",
@@ -11464,7 +12089,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/rlc-series-resonance-peak",
@@ -11573,7 +12204,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/rlc-damped-decay",
@@ -11682,7 +12319,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/rlc-critical-decay",
@@ -11791,7 +12434,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/rlc-overdamped-decay",
@@ -11900,7 +12549,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/rlc-detuned-driven",
@@ -12009,7 +12664,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/lc-lossless-resonance",
@@ -12118,7 +12779,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/lc-lossless-detuned",
@@ -12227,7 +12894,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-lc-rlc-oscillation/lc-zero-excitation",
@@ -12336,7 +13009,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-transformer-grid/primary-resistor-parallel-users",
@@ -12466,7 +13145,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-transformer-grid/high-voltage-10x-vs-20x",
@@ -12596,7 +13281,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-transformer-grid/multi-tap-dual-secondary",
@@ -12726,7 +13417,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-transformer-grid/grid-10x-reference",
@@ -12856,7 +13553,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-transformer-grid/grid-infeasible-request",
@@ -12986,7 +13689,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-transformer-grid/grid-zero-power",
@@ -13116,7 +13825,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-transformer-grid/multi-tap-open-load",
@@ -13246,7 +13961,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-wireframe-rotation/dual-opposite-field-2x-emf",
@@ -13355,7 +14076,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-wireframe-rotation/triangle-loop-linear-emf",
@@ -13464,7 +14191,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-wireframe-rotation/rotating-rod-cutting",
@@ -13573,7 +14306,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-wireframe-rotation/faraday-copper-disk",
@@ -13682,7 +14421,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-wireframe-rotation/wireframe-offgrid-flux",
@@ -13791,7 +14536,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-wireframe-rotation/disk-driven-power",
@@ -13900,7 +14651,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-wireframe-rotation/disk-reverse-drive",
@@ -14009,7 +14766,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "em-wireframe-rotation/circle-gradient-flux",
@@ -14118,7 +14881,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
@@ -14387,7 +15156,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "exp-electrical-error-lab/half-bias-rg-bias",
@@ -14648,7 +15424,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
@@ -14926,7 +15709,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "exp-electrical-error-lab/caliper-micrometer-drill",
@@ -15203,7 +15993,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "exp-mechanics-error-lab/af-under-compensated-f-intercept",
@@ -15312,7 +16109,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "exp-mechanics-error-lab/af-over-compensated-a-intercept",
@@ -15421,7 +16224,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "exp-mechanics-error-lab/af-heavy-hanger-bend",
@@ -15530,7 +16339,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "exp-mechanics-error-lab/af-ideal-compensated-origin",
@@ -15639,7 +16454,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-block-conveyor/conveyor-horizontal-startup",
@@ -15748,7 +16569,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-block-conveyor/conveyor-inclined-downward-break",
@@ -15857,7 +16684,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-block-conveyor/conveyor-misconception-positive-friction",
@@ -15966,7 +16799,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-block-conveyor/plank-smooth-ground-momentum",
@@ -16075,7 +16914,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/oblique-equal-mass-elastic",
@@ -16119,7 +16964,35 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "current Web package exactly equals tested 0839; native independent physics verified. Fresh pupil bytes still require binding, and other A–G requirements not waived.",
+        "web": {
+          "run": 48760515620,
+          "artifact": 16511091285,
+          "frames": 49,
+          "trace": {
+            "file": "oblique-equal-mass-elastic-frames.json",
+            "sha256": "00c5585337983638733e4f151d3086ce62f1a01c65ced273ecaeaa4e311625cb"
+          }
+        },
+        "priorStandalone": {
+          "run": 48760515620,
+          "artifact": 16509462929,
+          "frames": 44,
+          "html": {
+            "sha256": "6a081151db85bf22522344b42ac3abc0dec26823547dce656c898152bcb9cf33",
+            "bytes": 2194894
+          },
+          "trace": {
+            "file": "oblique-equal-mass-elastic-frames.json",
+            "sha256": "98bffd65dd2b5fd88509dd872d1f5a49447fbcefad180dce8b983ed4c44c58bb"
+          }
+        },
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/elastic-1d-heavy-hits-light",
@@ -16163,7 +17036,35 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "current Web package exactly equals tested 0839; native independent physics verified. Fresh pupil bytes still require binding, and other A–G requirements not waived.",
+        "web": {
+          "run": 48760515620,
+          "artifact": 16511091285,
+          "frames": 59,
+          "trace": {
+            "file": "elastic-1d-heavy-hits-light-frames.json",
+            "sha256": "a5f123d213c7e1a78a46516b556ee358292d32ea7276829f2ccdb940fb0cf75c"
+          }
+        },
+        "priorStandalone": {
+          "run": 48760515620,
+          "artifact": 16509462929,
+          "frames": 46,
+          "html": {
+            "sha256": "767dce75a182d5e122685f583df11ad64f5724f6e0fdfc138e055675138e3848",
+            "bytes": 2194895
+          },
+          "trace": {
+            "file": "elastic-1d-heavy-hits-light-frames.json",
+            "sha256": "e9856e737bd206e6e06b2f897d164cdb61e904c8e40f959b7e777f1fab81c891"
+          }
+        },
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/bullet-hits-block",
@@ -16186,7 +17087,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/boat-person-recoil",
@@ -16230,7 +17138,35 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "current Web package exactly equals tested 0839; native independent physics verified. Fresh pupil bytes still require binding, and other A–G requirements not waived.",
+        "web": {
+          "run": 48760515620,
+          "artifact": 16511091285,
+          "frames": 178,
+          "trace": {
+            "file": "boat-person-recoil-frames.json",
+            "sha256": "5814354f1488cac10a75d0bb089fbb3eec76eb3ed9fd6aa7927d18756dd38589"
+          }
+        },
+        "priorStandalone": {
+          "run": 48760515620,
+          "artifact": 16509462929,
+          "frames": 137,
+          "html": {
+            "sha256": "f15fc1440af8f53084eff84762e1eab0e5098f5f73746d55bba590093d2c7d58",
+            "bytes": 2194886
+          },
+          "trace": {
+            "file": "boat-person-recoil-frames.json",
+            "sha256": "efe268df34ef58b1b5d6be301c8cc46188ec9f474128e76ddf9c015d623211b8"
+          }
+        },
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/oblique-miss",
@@ -16274,7 +17210,35 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "current Web package exactly equals tested 0839; native independent physics verified. Fresh pupil bytes still require binding, and other A–G requirements not waived.",
+        "web": {
+          "run": 48760515620,
+          "artifact": 16511091285,
+          "frames": 58,
+          "trace": {
+            "file": "oblique-miss-frames.json",
+            "sha256": "e46a8699e17adf6bf7acd89bc8e302a9ea16ca0e19cb399c270678a254f94763"
+          }
+        },
+        "priorStandalone": {
+          "run": 48760515620,
+          "artifact": 16509462929,
+          "frames": 44,
+          "html": {
+            "sha256": "9b4b9c06a03d0b525504c06ffb084d20882f88cdf77e1d66ea5cce198143e410",
+            "bytes": 2194880
+          },
+          "trace": {
+            "file": "oblique-miss-frames.json",
+            "sha256": "fe1fa66f73faab3ceaac9af933da51fb248dcfee75651055b14c078532b09067"
+          }
+        },
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/oblique-grazing",
@@ -16318,7 +17282,35 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "current Web package exactly equals tested 0839; native independent physics verified. Fresh pupil bytes still require binding, and other A–G requirements not waived.",
+        "web": {
+          "run": 48760515620,
+          "artifact": 16511091285,
+          "frames": 58,
+          "trace": {
+            "file": "oblique-grazing-frames.json",
+            "sha256": "bf810b455a7db25e0e37037ea99f6d0797319e40655ab40d53e063b614380f3e"
+          }
+        },
+        "priorStandalone": {
+          "run": 48760515620,
+          "artifact": 16509462929,
+          "frames": 50,
+          "html": {
+            "sha256": "48793746dc996dd628778820357242e6ca093aac4399fa53d7571ca7476df24a",
+            "bytes": 2194883
+          },
+          "trace": {
+            "file": "oblique-grazing-frames.json",
+            "sha256": "08fb2a54958d16823532eff2ca113f3f15f3ae233d82b66e7f1895d784cdb91d"
+          }
+        },
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/bullet-exit",
@@ -16341,7 +17333,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/block-force-pair",
@@ -16364,7 +17363,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-collision-recoil/boat-zero-speed",
@@ -16408,7 +17414,35 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "current Web package exactly equals tested 0839; native independent physics verified. Fresh pupil bytes still require binding, and other A–G requirements not waived.",
+        "web": {
+          "run": 48760515620,
+          "artifact": 16511091285,
+          "frames": 40,
+          "trace": {
+            "file": "boat-zero-speed-frames.json",
+            "sha256": "d1f8b972ff35578e017d73cc08ae5f603ff63575bd2dbf1b034e712bdc52ecc6"
+          }
+        },
+        "priorStandalone": {
+          "run": 48760515620,
+          "artifact": 16509462929,
+          "frames": 33,
+          "html": {
+            "sha256": "b020dd0695ff6ae849416e23846df6df1ac67ef90fd5ceeac8746b28d2790ce4",
+            "bytes": 2194883
+          },
+          "trace": {
+            "file": "boat-zero-speed-frames.json",
+            "sha256": "b1cf88d55bdff68eee8e4f7ce8865d4bb5e59b71f9cc642c0238c25d148dba9d"
+          }
+        },
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-conical-turntable/turntable-friction-flip",
@@ -16517,7 +17551,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-conical-turntable/turntable-breakout",
@@ -16626,7 +17666,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-conical-turntable/conical-pendulum-steady",
@@ -16735,7 +17781,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-conical-turntable/turntable-a-dominant",
@@ -16844,7 +17896,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-conical-turntable/turntable-balanced",
@@ -16953,7 +18011,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-conical-turntable/conical-pendulum-rest",
@@ -17062,7 +18126,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-constrained-velocity/boat-dock-winch",
@@ -17171,7 +18241,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-constrained-velocity/ladder-sliding-wall",
@@ -17280,7 +18356,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-constrained-velocity/wedge-vertical-rod",
@@ -17389,7 +18471,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-constrained-velocity/dual-rope-asymmetric",
@@ -17498,7 +18586,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-dynamic-equilibrium/dead-knot-triangle",
@@ -17607,7 +18701,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-dynamic-equilibrium/active-pulley-symmetry",
@@ -17716,7 +18816,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-dynamic-equilibrium/similar-triangle-support",
@@ -17825,7 +18931,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-dynamic-equilibrium/hemisphere-suspended-rope",
@@ -17934,7 +19046,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-dynamic-equilibrium/hinged-rod-compression-tension",
@@ -18043,7 +19161,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-dynamic-equilibrium/fixed-rod-support-moment",
@@ -18152,7 +19276,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-kinematics-chase/brake-safe-margin",
@@ -18261,7 +19391,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-kinematics-chase/catchup-acceleration",
@@ -18370,7 +19506,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-kinematics-chase/both-braking-lock",
@@ -18479,7 +19621,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-projectile-coupling/flat-throw-onto-37deg",
@@ -18523,7 +19671,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-projectile-coupling/semicircle-trough-hit",
@@ -18567,7 +19721,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-projectile-coupling/oblique-safety-envelope",
@@ -18590,7 +19750,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-projectile-coupling/oblique-escape-rim",
@@ -18613,7 +19780,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-shm-resonance/small-angle-pendulum-reference",
@@ -18722,7 +19896,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-shm-resonance/large-angle-nonisochronous",
@@ -18831,7 +20011,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-shm-resonance/damped-phase-spiral",
@@ -18940,7 +20126,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-shm-resonance/forced-resonance-peak",
@@ -19049,7 +20241,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-shm-resonance/zero-angle-equilibrium",
@@ -19158,7 +20356,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-shm-resonance/undamped-resonance",
@@ -19267,7 +20471,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-spring-separation/horizontal-natural-length-sep",
@@ -19376,7 +20586,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-spring-separation/incline-spring-sep",
@@ -19485,7 +20701,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-spring-separation/external-pull-early-sep",
@@ -19594,7 +20816,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-spring-separation/spring-recontact",
@@ -19703,7 +20931,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-spring-separation/spring-zero-tangent",
@@ -19812,7 +21046,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-spring-separation/spring-initial-release",
@@ -19921,7 +21161,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-vertical-circular/smooth-dome-derail",
@@ -20030,7 +21276,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-vertical-circular/inner-loop-subcritical",
@@ -20139,7 +21391,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-vertical-circular/light-rod-full-loop",
@@ -20248,7 +21506,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-vertical-circular/inner-loop-critical",
@@ -20357,7 +21621,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-vertical-circular/outer-launch-release",
@@ -20466,7 +21736,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "mech-vertical-circular/inner-loop-side-turn",
@@ -20575,7 +21851,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-nuclear-recoil-decay/cloud-chamber-alpha-external",
@@ -20598,7 +21880,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-nuclear-recoil-decay/cloud-chamber-beta-internal",
@@ -20621,7 +21910,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-nuclear-recoil-decay/half-life-mc-ensemble",
@@ -20665,7 +21961,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-nuclear-recoil-decay/chain-fission-control-rod",
@@ -20688,7 +21990,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
@@ -20888,6 +22197,13 @@
         "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
         "decision": "CF3A_A_TO_G_TECHNICAL_ONLY",
         "evidence": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/photoelectric-sodium-violet"
+      },
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
       }
     },
     {
@@ -21088,6 +22404,13 @@
         "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
         "decision": "CF3A_A_TO_G_TECHNICAL_ONLY",
         "evidence": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/photoelectric-red-below-cutoff"
+      },
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
       }
     },
     {
@@ -21111,7 +22434,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
@@ -21311,6 +22641,13 @@
         "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
         "decision": "CF3A_A_TO_G_TECHNICAL_ONLY",
         "evidence": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/photoelectric-shutter-closed"
+      },
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
       }
     },
     {
@@ -21511,6 +22848,13 @@
         "original": "CHECK_CURRENT_DEPENDENCY_OR_REPRODUCE",
         "decision": "CF3A_A_TO_G_TECHNICAL_ONLY",
         "evidence": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json#rows/photoelectric-same-frequency-bright"
+      },
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
       }
     },
     {
@@ -21534,7 +22878,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-photoelectric-compton/compton-forward-zero",
@@ -21557,7 +22908,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-photoelectric-compton/compton-backscatter",
@@ -21580,7 +22938,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-photoelectric-compton/compton-short-xray",
@@ -21603,7 +22968,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-rutherford-bohr/rutherford-gold-foil-scatter",
@@ -21626,7 +22998,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
@@ -21670,7 +23049,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
@@ -21714,7 +23099,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/air-wedge-flat-fringes",
@@ -21823,7 +23214,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/air-wedge-concave-defect",
@@ -21932,7 +23329,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/newtons-rings-standard",
@@ -22041,7 +23444,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/grating-missing-order-3",
@@ -22150,7 +23559,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/wedge-zero-angle",
@@ -22259,7 +23674,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/wedge-convex-defect",
@@ -22368,7 +23789,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/newton-bright-center",
@@ -22477,7 +23904,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/grating-rational-missing",
@@ -22586,7 +24019,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/grating-single-slit",
@@ -22695,7 +24134,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/grating-overlap-invalid",
@@ -22804,7 +24249,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "optics-wave-interference/newton-dense-outer-rings",
@@ -22913,7 +24364,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-em-devices-suite/cyclotron-classic-vs-rel",
@@ -22936,7 +24393,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-em-devices-suite/hall-electron-vs-hole",
@@ -22980,7 +24444,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-em-devices-suite/mhd-peak-power",
@@ -23003,7 +24473,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-em-devices-suite/velocity-selector-spectrometer",
@@ -23026,7 +24503,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-em-devices-suite/cyclotron-gap-classroom",
@@ -23049,7 +24533,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-em-devices-suite/flowmeter-open-circuit",
@@ -23093,7 +24584,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-gravity-assist-rendezvous/slingshot-trailing-speedup",
@@ -23116,7 +24613,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-gravity-assist-rendezvous/slingshot-leading-braking",
@@ -23139,7 +24643,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "OUTSIDE_CURRENT_SCOPE_NOT_RUN",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox",
@@ -23183,7 +24694,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
@@ -23227,7 +24744,13 @@
           "scope": "Truly passive authored entry; no input, editing, stepping, play or later event. Dedicated HTML initial authored key or same Web deep link, two distinct stable-time reads; no other mode touched."
         }
       },
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-tokamak-magnetic-mirror/mirror-loss-cone-escape",
@@ -23250,7 +24773,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "stse-tokamak-magnetic-mirror/tokamak-helical-confinement",
@@ -23273,7 +24803,14 @@
       "statusBasis": "scope",
       "next": "preserve-restriction",
       "gateEvidence": {},
-      "newFormalApproval": false
+      "newFormalApproval": false,
+      "activeCandidateReview": {
+        "status": "BLOCKED_SCOPE",
+        "basis": "historical exact owner scope unchanged; no new checkout, runtime evidence or admission",
+        "originalDisposition": "BLOCKED_EXISTING_SCOPE",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
@@ -23522,7 +25059,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
@@ -23780,6 +25324,13 @@
         "offlineExact": "8ebcd8a0702e84e7b1a9619e322b12ed53dc5e54afe0b0b8238999c8930ef53d",
         "previousFB55Evidence": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/carnot-ideal-cycle",
         "previousB442Receipt": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/carnot-ideal-cycle"
+      },
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
       }
     },
     {
@@ -24038,6 +25589,13 @@
         "offlineExact": "180b1494f42225db724cb84c4969df79a8e123ecf039103fd4e34ec6c3e3f4eb",
         "previousFB55Evidence": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/rect-pv-thermo-cycle",
         "previousB442Receipt": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/rect-pv-thermo-cycle"
+      },
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
       }
     },
     {
@@ -24287,7 +25845,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-cycles-kinetic-md/md-fast-sample",
@@ -24536,7 +26101,14 @@
         },
         "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
       },
-      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval.",
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
@@ -24794,6 +26366,13 @@
         "offlineExact": "95cae73bd273125674dd1de2559f1f9080194a1b13311e43f49a8da1427cb437",
         "previousFB55Evidence": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/carnot-crossed-reservoirs",
         "previousB442Receipt": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/carnot-crossed-reservoirs"
+      },
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
       }
     },
     {
@@ -25052,6 +26631,13 @@
         "offlineExact": "8df631224841194ae426b723165febba5e3181bec93640d53cb8e74fe462714b",
         "previousFB55Evidence": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/rect-pv-wide",
         "previousB442Receipt": "FB55_WHOLE_BRIDGE_AND_REAL_NEGATIVES.json#rows/rect-pv-wide"
+      },
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "prior whole A–G bound to CF3A; two precise changed native E04 functions isolated on both complete Web roots. Need show route isolation and exact stand-alone bytes or repeat the changed requirement.",
+        "historicalWhole": "VERIFIED_EQUIVALENT",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
       }
     },
     {
@@ -25161,7 +26747,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-piston-gas-laws/mercury-tube-inverted-spill",
@@ -25270,7 +26862,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
@@ -25379,7 +26977,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-piston-gas-laws/cylinder-cooling-hit-pin",
@@ -25488,7 +27092,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-piston-gas-laws/mercury-spill-conserved",
@@ -25597,7 +27207,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-piston-gas-laws/mercury-horizontal-reference",
@@ -25706,7 +27322,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-piston-gas-laws/pump-injection-stages",
@@ -25815,7 +27437,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "thermo-piston-gas-laws/pump-zero-stroke",
@@ -25924,7 +27552,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "No new whole disposition. Existing exact original authorization and stable-row prior evidence remain; on this candidate evaluate requested scope, not generic suite success.",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-2d-ripple-fdtd/fdtd-double-slit-interference",
@@ -26033,7 +27667,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-double-slit-interference",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction",
@@ -26142,7 +27784,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-single-slit-diffraction",
+        "fixture": "native actual A/B with original time/readings, accessible inspector and both chart controls (48760056894), not all theme/size and A–G",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend",
@@ -26251,7 +27901,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-2d-ripple-fdtd/fdtd-refraction-snell",
@@ -26360,7 +28018,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-refraction-snell",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-2d-ripple-fdtd/fdtd-double-slit-fast",
@@ -26469,7 +28135,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-double-slit-fast",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-2d-ripple-fdtd/fdtd-overlap-invalid",
@@ -26578,7 +28252,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-2d-ripple-fdtd/fdtd-overlap-invalid",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/transverse-slope-rule",
@@ -26687,7 +28369,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/transverse-slope-rule",
+        "fixture": "native actual A/B with original time/readings, accessible inspector and both chart controls (48760056894), not all theme/size and A–G",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/causal-wavefront-startup",
@@ -26796,7 +28486,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/causal-wavefront-startup",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/interference-in-phase",
@@ -26905,7 +28603,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/interference-in-phase",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/interference-anti-phase-misconception",
@@ -27014,7 +28720,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/interference-anti-phase-misconception",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/doppler-moving-source",
@@ -27123,7 +28837,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/doppler-moving-source",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/standing-wave-nodes",
@@ -27232,7 +28954,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/standing-wave-nodes",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/supersonic-mach-cone",
@@ -27341,7 +29071,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/supersonic-mach-cone",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/causal-wavefront-left",
@@ -27450,7 +29188,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/causal-wavefront-left",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/standing-wave-node",
@@ -27559,7 +29305,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/standing-wave-node",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/interference-causal-two-arrivals",
@@ -27668,7 +29422,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/interference-causal-two-arrivals",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/doppler-sonic-boundary",
@@ -27777,7 +29539,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/doppler-sonic-boundary",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/doppler-offaxis",
@@ -27886,7 +29656,15 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/doppler-offaxis",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     },
     {
       "id": "wave-vibration-coupling/doppler-two-branches",
@@ -27995,13 +29773,31 @@
             ]
           ]
         }
-      ]
+      ],
+      "activeCandidateReview": {
+        "status": "NEEDS_WORK",
+        "basis": "new named pupil component genuinely changed the presentation; old offline images and whole-key PASS not transferred",
+        "actualSubgate": "see WAVE_19_6542_PARTIAL_COHORT.json#wave-vibration-coupling/doppler-two-branches",
+        "fixture": "19 individual current files emitted on 48761439888; prior 38 owner checks and 228 exported teacher objects are prior-source only until dependency/route review",
+        "product": "20b37f919166829e2908963c9e81713c5e3af83d",
+        "newFormalApproval": false
+      }
     }
   ],
   "acceptedHistoricalBase": "8361aed95767a994fab2b07c71b775249c97bbe8",
   "proposedUiFollowUp": "3ce7ca1ca116ca8a27bacf342c58d1eb77325563",
   "auditTarget": "b4428e50e06380cc50bf3ace21e7872363949fd4",
-  "latestPlatformVerifiedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
-  "lastInterimScope": "17 current product whole keys, including 4 new originally unsigned safe optical cases. The 208 remaining technically open items and external gates are not waived.",
-  "previousLedgerBasis": "fb5542558debd156d15a77881deb31f5420acde4"
+  "latestPlatformVerifiedOn": "20b37f919166829e2908963c9e81713c5e3af83d",
+  "lastInterimScope": "CF3A 34/225 and 191 open are proven at CF3A only. Active 20b3 per-key disposition is in activeCandidateReview. Do not report the historical denominator as current whole acceptances.",
+  "previousLedgerBasis": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+  "activeCandidate": "20b37f919166829e2908963c9e81713c5e3af83d",
+  "activeCandidateSummary": {
+    "checkedInIsolation": 256,
+    "unapprovedOrdinaryScope": 31,
+    "separateIsolated": 2,
+    "currentProvenWhole": 0,
+    "stillRequiringAtLeastARebindOrWork": 225,
+    "wholeHistoricalCF3A": 34,
+    "gateSnapshot": "CURRENT_CANDIDATE_20B3_EVIDENCE.json"
+  }
 }
