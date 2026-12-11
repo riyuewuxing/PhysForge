@@ -1,0 +1,46 @@
+name: 'CF3A: independently audit 34 actual complete teaching stocks; terminal must still refuse 191 remaining'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-cf3a-34-casebook-independent-confirm.yml']
+permissions: {contents: read}
+jobs:
+  structural:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+            /docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv
+      - name: Verify exact protected source and run independent structural plus real fail-closed termination mode
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          test "$(git rev-parse HEAD:docs/final-parallel/astra-final-seal-20261210/a01)" = "$(git rev-parse 3e9169d3ab6d135f0bb11b9710b352e18789616e:docs/final-parallel/astra-final-seal-20261210/a01)"
+          cd "docs/final-parallel/astra-final-seal-20261210/a01"; mkdir -p "$RUNNER_TEMP/checked"
+          python3 check_ledger.py > "$RUNNER_TEMP/checked/structural.json"
+          set +e; python3 check_ledger.py --require-terminal > "$RUNNER_TEMP/checked/terminal.json"; code=$?; set -e
+          echo "$code" > "$RUNNER_TEMP/checked/terminal.exit"; test "$code" = 2
+          python3 - <<'PY'
+          import json,os,pathlib
+          q=pathlib.Path(os.environ['RUNNER_TEMP'])/'checked'
+          a=json.loads((q/'structural.json').read_text());b=json.loads((q/'terminal.json').read_text());assert a==b and not a['errors']
+          assert a['product']=='cf3a613aa2cf696c00306b7315b6c5a35aca7839' and a['technicalCounts']=={'BLOCKED_SCOPE':31,'NEEDS_WORK':191,'VERIFIED_EQUIVALENT':34}
+          assert len(a['openIDs'])==191 and len(a['unadjudicatedOldIDs'])==186
+          print(a['technicalCounts'],'terminal must and did refuse with exit 2')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-cf3a-34-confirmed-ledger-checked, path: '${{ runner.temp }}/checked/', if-no-files-found: error, retention-days: 30}
