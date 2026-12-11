@@ -102,6 +102,29 @@ for r in rows:
         if group=='x02':
             need({v['host'] for v in s}=={'web','file'} and all(v['case']['status']=='PASS_MODEL_LOCAL' and v['case']['observations'] and v['case']['paused'] for v in s),id+': missing true held independent apparatus readings')
             need({v['host'] for v in d['hosts']}=={'web','offline'} and all(v['case']['status']=='PASS_SCOPED' and (v['case'].get('edits') or v['case'].get('selector')) for v in d['hosts']),id+': unexercised precision control')
+        if group in {'b5','c01','c02'}:
+            key=r['preset']; need({x['host'] for x in s}=={'web','file'} and {x['host'] for x in d['hosts']}=={'web','file'} and all(len(h.get('report',''))==64 and len(h.get('zip',''))==64 and h.get('source') and h.get('path') and h.get('archive') for h in s+d['hosts']),id+': case-specific immutable A01 archive/report or true host missing')
+            need(all(v['case']['status']=='PASS_SCOPED' for v in s) and all(v['case']['status'] in {'PASS','PASS_SCOPED'} for v in d['hosts']),id+': classroom event/oracle held')
+            if group=='c01':need(not sf['wholeExact'] and sf['old']!=sf['new'] and z.get('changedOwnerNote') and all(h['dif'] for h in ed),id+': changed rolling owner cannot inherit raw functional proof')
+            for v in s:
+                a=v['case'];b=next((x['case'] for x in d['hosts'] if x['host']==v['host']),{})
+                if key in {'harmonic-undamped','coupled-normal-modes-beat'}:
+                    m=a['maxima']; need(a['samples']>=90 and a['last']['t']>0 and not a['errors'] and m['errPos']<1e-5 and m['errVel']<3e-5 and m['relativeEnergyDrift']<5e-6 and b['frames']['n']==12 and b['frames']['last']['t']>b['frames']['first']['t'] and b['edit']['to']!=b['edit']['from'] and b['edit']['sharedState']==b['edit']['to'] and b['reset']['t']==0 and b['reset']['input']==b['edit']['from'],id+': independent oscillator trajectories or native local edit/reset absent')
+                elif key in {'nonlinear-duffing-expr','lagrangian-driven-pendulum'}:
+                    need(not a['errors'] and a['final']['t']>0.25 and max(a['maxError'].values())<1e-6 and a['reference']!=a['originalDriveAtSameTime'] and a['events']['count']>=5 and a['events']['first']['trust'],id+': missing native edit and independent driven-equation reference')
+                elif key=='kepler-elliptical-orbit':
+                    inv=a['invariants'];need(not a['errors'] and inv['energyMax']<1e-6 and inv['angularMax']<1e-7 and a['samples']['count']>=10 and a['samples']['first']['t']<a['samples']['last']['t'] and a['edited']!=a['before'] and all(q['trust'] for q in a['native']),id+': missing abstract central-force invariant or direct edit')
+                elif key=='solid-sphere-slip-to-roll':
+                    q=a['revolution'];need(q['turns']>1 and abs(q['physics']['v']-q['physics']['omegaR'])<1e-9 and q['initialSpoke']!=q['finalSpoke'] and a['cancel']['captured'] and a['reset']['afterT']==0 and a['layer']['hiddenHandleCount']==0,id+': rolling state, capture and one rotation not all shown')
+                elif key=='bowling-backspin-return':
+                    q=a['physics'];need(q['preLock']['t']<q['transitionTimeExpectedS']<q['postLock']['t'] and q['postLock']['u']==0 and q['afterOrigin']['x']<0 and q['afterOrigin']['t']>q['returnToOriginExpectedS'] and len(a['scalarChanges'])>=3,id+': friction, switch or actual return not shown')
+                elif key=='four-rigid-bodies-incline-race':
+                    q=a['physics'];need(len(q['paintedRows']['distanceVelocity'])==4 and len(q['paintedRows']['accelerationAndTraction'])==4 and abs(q['live']['v']-q['live']['omegaR'])<1e-8 and q['selectedStaticFrictionN']<0 and len(a['scalarChanges'])>=2 and len(d['supplemental'])==2,id+': four actual displayed inclines or local inputs missing')
+                elif key=='chaos-double-pendulum':
+                    q=a['dynamicReadout'];need(a['nativeLocalMassEdit']['invalid4Rejected'] and abs(a['initialEnergy']['readoutJ']-a['initialEnergy']['independentJ'])<1e-8 and q['timeS']>0 and abs(q['theta1Rad']-q['theta1Rk4Rad'])<1e-6 and abs(q['theta2Rad']-q['theta2Rk4Rad'])<1e-6 and a['rigidLengthOracle']['sampled'] and len(d['supplemental'])==2,id+': mass edit, articulated body, RK4 or bob-capture missing')
+                elif key=='coriolis-rotating-disk':
+                    q=a['dynamicReadouts'];need(q['time']>0 and q['positionError']<1e-6 and q['velocityError']<1e-6 and a['modeLocalNativeInput']['invalid2p1Rejected'] and len(a['independentRotatingFrameOracle'])==7,id+': missing native input and signed rotating-frame readout')
+                else: need(False,id+': no dedicated deep-owner contract')
 need(sum(r['technicalStatus'] in good for r in rows)==ledger['summary']['wholeRowsVerified'],'summary good keys != actual')
 need(sum(r['technicalStatus']=='NEEDS_WORK' for r in rows)==ledger['summary']['currentWholeRowsOpen'],'summary open keys != actual')
 

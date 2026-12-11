@@ -1020,9 +1020,9 @@
   "cf3aWeighted": {
     "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
     "proof": "CF3A_WHOLE_STOCK_AND_OWNER_PROOF.json",
-    "formalUnsignedMaterial": 23,
-    "whole": 24,
-    "open": 201,
+    "formalUnsignedMaterial": 33,
+    "whole": 34,
+    "open": 191,
     "heldOriginals": 31,
     "isolatedCount": 2,
     "unchangedFormalSigned": 176,
@@ -1030,6 +1030,21 @@
     "casebook": "CF3A_CLASSROOM_21_CASEBOOK.json",
     "actualShortAudited": 336,
     "outOfPredicateLarge": 504,
-    "platformRun": 48745056888
+    "platformRun": 48745056888,
+    "latest19Numeric": {
+      "independentPriorLedger": 48749883697,
+      "currentTen": [
+        48743750195,
+        48747861798,
+        48748469324,
+        48750214362,
+        48752170157
+      ],
+      "successfulTwoEditedOwners": {
+        "web": 16502609614,
+        "file": 16503816480
+      },
+      "acceptedWaveCoverage": "Open; wave matrix is not any of the ten."
+    }
   }
 }

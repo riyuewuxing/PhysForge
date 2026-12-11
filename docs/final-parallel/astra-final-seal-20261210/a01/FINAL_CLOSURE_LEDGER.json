@@ -1,6 +1,6 @@
 {
   "schema": "physforge.a01.closure.v1",
-  "phase": "OPEN_PROJECT__24_WHOLE_PROVEN_ON_CF3A__FORMAL_SEAL_HOLD",
+  "phase": "OPEN_PROJECT__34_WHOLE_PROVEN_ON_CF3A__FORMAL_SEAL_HOLD",
   "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
   "handoff": "08be916e93c15698aed267ee03d0c4c001b419a1",
   "source": {
@@ -52,12 +52,12 @@
     "nonlegacyUnsignedIn256": 26,
     "originalExemptOutsideDenominator": 1,
     "rowsWithNewPairedEvidence": 225,
-    "wholeRowsVerified": 24,
+    "wholeRowsVerified": 34,
     "sourceNote": "225 two-host observations do not by themselves close stock keys. Exact whole-key denominator and unchanged 176/258 are separate; individual evidence is bound to the candidate.",
     "currentMeasuredWebEdgeKeys": 40,
-    "currentWholeRowsOpen": 201,
-    "originalOwnerWaitRowsStillNotWhole": 196,
-    "technicallyVerifiedOriginallyUnsigned": 23,
+    "currentWholeRowsOpen": 191,
+    "originalOwnerWaitRowsStillNotWhole": 186,
+    "technicallyVerifiedOriginallyUnsigned": 33,
     "newFormalApprovals": 0
   },
   "rows": [
@@ -1398,47 +1398,72 @@
         "48024212457,48025399435"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "bounded-current-evidence",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
-          "hash": "4f6c587404f092dfb8bab8348a9b3b3d463d4c0955704757019272d1602bca57",
-          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "builder-custom-ode-lab/harmonic-undamped",
+          "standalone": "055bb5a41d315108ac7e94d6c57a342c844f50098865b57b2567a94f16c3cca9"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
-          "hash": "f234dbd27aa9927f85db35e73c5cb44a3c61874683097f4e97ee2d6e5cd9cfd8",
-          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "builder-custom-ode-lab/harmonic-undamped",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "B.E.F.four_sizes": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
-          "hash": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
-          "scope": "Authored B5 exact stock on 4 viewports × 2 true hosts; per-case image pairs/positive direct-control targets. Does not substitute for quantitative trajectory proof."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "59f6b5fd65d59f70b529dbf0ebb228ea9a848aaf",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48750214362/artifacts/16502793007",
+          "hash": "65a3ba0e859ab2a7e0e6e0804cf1da02d1d4515a2e96d2516c3a2753e643c5dc",
+          "scope": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host.",
+          "case": "builder-custom-ode-lab/harmonic-undamped",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "C.D.G.independent_dynamics": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
-          "hash": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
-          "scope": "Actual four exact classroom Web branches: fixed dt, finite trace, independently derived event and conservation comparisons and same-state fullscreen, not final file dynamical qualification."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501661025",
+          "hash": "8b4331bd81354c54267149bf9c220c6d6cdf6b1224732032cf7383b95dae32c1",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "builder-custom-ode-lab/harmonic-undamped",
+          "rawWebM": "e6538a254f6793b00e16b7bcd3ab7174b14d4fc803238374a4521d9afe3d7019",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502596407"
         },
-        "Current.WebFile.C/D/G": {
-          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
-          "source": "420aec04a037fd9501c5ef10670fceddba11c619",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48610099129/artifacts/16435439220",
-          "hash": "8fb2ecb33c1cb6e69cc1369127d9d963506b548086cef07ed764c08eb4e67e50",
-          "archiveHash": "6b360c019435cd117836bde93a0a2902dcc61ecb394c53d16f2197ebc7d085fe",
-          "scope": "Stock-specific independent analytic position/velocity, energy and event phase crossings, actual web:108,file:103 rendered states. Stable paused time and exact stock separate files."
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Held phase-space origin, initial point and formula sidebar remain visible for each family; luminous center is drawn only in the central-force case. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "builder-custom-ode-lab/harmonic-undamped"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "d5c7111f3d7d513d7f890d2ea4087d0a73c9ed28",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48752170157/artifacts/16503816480",
+          "hash": "0d6096d603a19e91da8ea107bf91f3f01a308e16aa59ae8c16e508be804b2c69",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "builder-custom-ode-lab/harmonic-undamped",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "59f6b5fd65d59f70b529dbf0ebb228ea9a848aaf",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48750214362/artifacts/16502793007",
+          "hash": "65a3ba0e859ab2a7e0e6e0804cf1da02d1d4515a2e96d2516c3a2753e643c5dc",
+          "scope": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "builder-custom-ode-lab/harmonic-undamped"
         }
       },
       "newFormalApproval": false,
@@ -1514,8 +1539,99 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "harmonic-undamped",
-        "disposition": "Axes, point, initial state and label are distinct at native size; one scalar editor adjacent to zero axis; compare group-wide fix without touching its state."
-      }
+        "disposition": "Axes, point, initial state and label are distinct at native size; one scalar editor adjacent to zero axis; compare group-wide fix without touching its state.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#harmonic-undamped",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
+          "hash": "4f6c587404f092dfb8bab8348a9b3b3d463d4c0955704757019272d1602bca57",
+          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
+          "hash": "f234dbd27aa9927f85db35e73c5cb44a3c61874683097f4e97ee2d6e5cd9cfd8",
+          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "B.E.F.four_sizes": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
+          "hash": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
+          "scope": "Authored B5 exact stock on 4 viewports × 2 true hosts; per-case image pairs/positive direct-control targets. Does not substitute for quantitative trajectory proof."
+        },
+        "C.D.G.independent_dynamics": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
+          "hash": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
+          "scope": "Actual four exact classroom Web branches: fixed dt, finite trace, independently derived event and conservation comparisons and same-state fullscreen, not final file dynamical qualification."
+        },
+        "Current.WebFile.C/D/G": {
+          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
+          "source": "420aec04a037fd9501c5ef10670fceddba11c619",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48610099129/artifacts/16435439220",
+          "hash": "8fb2ecb33c1cb6e69cc1369127d9d963506b548086cef07ed764c08eb4e67e50",
+          "archiveHash": "6b360c019435cd117836bde93a0a2902dcc61ecb394c53d16f2197ebc7d085fe",
+          "scope": "Stock-specific independent analytic position/velocity, energy and event phase crossings, actual web:108,file:103 rendered states. Stable paused time and exact stock separate files."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "builder-custom-ode-lab/harmonic-undamped",
+        "case": "harmonic-undamped",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "builder-custom-ode-lab/harmonic-undamped",
+          "old": "055bb5a41d315108ac7e94d6c57a342c844f50098865b57b2567a94f16c3cca9",
+          "new": "055bb5a41d315108ac7e94d6c57a342c844f50098865b57b2567a94f16c3cca9",
+          "sizes": [
+            2186587,
+            2186587
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
@@ -1534,46 +1650,72 @@
         "48187346197"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
-          "hash": "a3152a9ed1ddc1f6ef0900f95c78461a864831b8c14e02c793f31683082d6f40",
-          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "standalone": "a3c1710ffb5188f307823e6999516f2a23a5985bef5e26bbb662f92de64b5923"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
-          "hash": "99ce4038b5be704b17cd4c3d4d466f73e75d7af8da13b9da6d8b1f89ec134a1d",
-          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "B.E.F.four_sizes": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
-          "hash": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
-          "scope": "Authored B5 exact stock on 4 viewports × 2 true hosts; per-case image pairs/positive direct-control targets. Does not substitute for quantitative trajectory proof."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "hash": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "scope": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host.",
+          "case": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "C.D.G.independent_dynamics": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
-          "hash": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
-          "scope": "Actual four exact classroom Web branches: fixed dt, finite trace, independently derived event and conservation comparisons and same-state fullscreen, not final file dynamical qualification."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501661025",
+          "hash": "8b4331bd81354c54267149bf9c220c6d6cdf6b1224732032cf7383b95dae32c1",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "rawWebM": "4faf01cbc81e2e95f25117ecba341cb57966497087b9e94c931efdf6c361a8d0",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502596407"
         },
-        "C.F.native_dual": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434556117",
-          "hash": "7c98c05bf51de89d582fbbb029a2d660c750c5ce144fd55b499648122d6646b4",
-          "scope": "Only the selected authored scalar Duffing or classroom driven pendulum, both hosts with true edit and independent assumptions."
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Held phase-space origin, initial point and formula sidebar remain visible for each family; luminous center is drawn only in the central-force case. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "builder-custom-ode-lab/nonlinear-duffing-expr"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "hash": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "hash": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "scope": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "builder-custom-ode-lab/nonlinear-duffing-expr"
         }
       },
       "newFormalApproval": false,
@@ -1645,7 +1787,94 @@
             ]
           ]
         }
-      ]
+      ],
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
+          "hash": "a3152a9ed1ddc1f6ef0900f95c78461a864831b8c14e02c793f31683082d6f40",
+          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
+          "hash": "99ce4038b5be704b17cd4c3d4d466f73e75d7af8da13b9da6d8b1f89ec134a1d",
+          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "B.E.F.four_sizes": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
+          "hash": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
+          "scope": "Authored B5 exact stock on 4 viewports × 2 true hosts; per-case image pairs/positive direct-control targets. Does not substitute for quantitative trajectory proof."
+        },
+        "C.D.G.independent_dynamics": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
+          "hash": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
+          "scope": "Actual four exact classroom Web branches: fixed dt, finite trace, independently derived event and conservation comparisons and same-state fullscreen, not final file dynamical qualification."
+        },
+        "C.F.native_dual": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434556117",
+          "hash": "7c98c05bf51de89d582fbbb029a2d660c750c5ce144fd55b499648122d6646b4",
+          "scope": "Only the selected authored scalar Duffing or classroom driven pendulum, both hosts with true edit and independent assumptions."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "builder-custom-ode-lab/nonlinear-duffing-expr",
+        "case": "nonlinear-duffing-expr",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+          "old": "a3c1710ffb5188f307823e6999516f2a23a5985bef5e26bbb662f92de64b5923",
+          "new": "a3c1710ffb5188f307823e6999516f2a23a5985bef5e26bbb662f92de64b5923",
+          "sizes": [
+            2186592,
+            2186592
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
@@ -1664,46 +1893,72 @@
         "48188623514"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
-          "hash": "100e76b96c637fd8501b5cbd396babb7cda1b19f24e27ffc07279f9d82cb47b2",
-          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "standalone": "8700d61135e3ae38375138289123a170ad3d934ac1704876dfa6f2d47aecd55f"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
-          "hash": "c190adeb5f1b194e7e3fab20c8c40486cb4b321f1ca83eb7067e3d4a6bd361a5",
-          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "B.E.F.four_sizes": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
-          "hash": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
-          "scope": "Authored B5 exact stock on 4 viewports × 2 true hosts; per-case image pairs/positive direct-control targets. Does not substitute for quantitative trajectory proof."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502690171",
+          "hash": "ba380594b73fef29dbee3fa380eac63f765411a7fcdc7b761c2b65c2b703a6ed",
+          "scope": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host.",
+          "case": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "C.D.G.independent_dynamics": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
-          "hash": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
-          "scope": "Actual four exact classroom Web branches: fixed dt, finite trace, independently derived event and conservation comparisons and same-state fullscreen, not final file dynamical qualification."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501661025",
+          "hash": "8b4331bd81354c54267149bf9c220c6d6cdf6b1224732032cf7383b95dae32c1",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "rawWebM": "5969d1715e963fc0d9572f19ac5e75003a4161440385a96be2a951ee1d212035",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502596407"
         },
-        "C.F.abstract_central_conservation": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434850776",
-          "hash": "c5488ad123909ddaa8ec3ae2fad8af105d7beef448ed79259ce7a99b84675a40",
-          "scope": "Authored abstract central-force chart only; initial scalar direct input, current conservation on both origins; NOT trajectory planning."
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Held phase-space origin, initial point and formula sidebar remain visible for each family; luminous center is drawn only in the central-force case. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "builder-custom-ode-lab/kepler-elliptical-orbit"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502690171",
+          "hash": "ba380594b73fef29dbee3fa380eac63f765411a7fcdc7b761c2b65c2b703a6ed",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502690171",
+          "hash": "ba380594b73fef29dbee3fa380eac63f765411a7fcdc7b761c2b65c2b703a6ed",
+          "scope": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "builder-custom-ode-lab/kepler-elliptical-orbit"
         }
       },
       "newFormalApproval": false,
@@ -1775,7 +2030,94 @@
             ]
           ]
         }
-      ]
+      ],
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
+          "hash": "100e76b96c637fd8501b5cbd396babb7cda1b19f24e27ffc07279f9d82cb47b2",
+          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
+          "hash": "c190adeb5f1b194e7e3fab20c8c40486cb4b321f1ca83eb7067e3d4a6bd361a5",
+          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "B.E.F.four_sizes": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
+          "hash": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
+          "scope": "Authored B5 exact stock on 4 viewports × 2 true hosts; per-case image pairs/positive direct-control targets. Does not substitute for quantitative trajectory proof."
+        },
+        "C.D.G.independent_dynamics": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
+          "hash": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
+          "scope": "Actual four exact classroom Web branches: fixed dt, finite trace, independently derived event and conservation comparisons and same-state fullscreen, not final file dynamical qualification."
+        },
+        "C.F.abstract_central_conservation": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434850776",
+          "hash": "c5488ad123909ddaa8ec3ae2fad8af105d7beef448ed79259ce7a99b84675a40",
+          "scope": "Authored abstract central-force chart only; initial scalar direct input, current conservation on both origins; NOT trajectory planning."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "builder-custom-ode-lab/kepler-elliptical-orbit",
+        "case": "kepler-elliptical-orbit",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+          "old": "8700d61135e3ae38375138289123a170ad3d934ac1704876dfa6f2d47aecd55f",
+          "new": "8700d61135e3ae38375138289123a170ad3d934ac1704876dfa6f2d47aecd55f",
+          "sizes": [
+            2186593,
+            2186593
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
@@ -1794,46 +2136,72 @@
         "48187346197"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
-          "hash": "412ee7036fa67b4d28c92b6e66b5d1e0bf804f3aa615fe707b3b82d07e2217be",
-          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "standalone": "a8baad4d47fb51beeba3e774f1b9604386b27c776592e3c917fd644491c54533"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
-          "hash": "61cf87f396253b5fcfd9ea1dc62f7cf991eba2b09e0334af0a56289ac7ed8a2e",
-          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "B.E.F.four_sizes": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
-          "hash": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
-          "scope": "Authored B5 exact stock on 4 viewports × 2 true hosts; per-case image pairs/positive direct-control targets. Does not substitute for quantitative trajectory proof."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "hash": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "scope": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host.",
+          "case": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "C.D.G.independent_dynamics": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
-          "hash": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
-          "scope": "Actual four exact classroom Web branches: fixed dt, finite trace, independently derived event and conservation comparisons and same-state fullscreen, not final file dynamical qualification."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501661025",
+          "hash": "8b4331bd81354c54267149bf9c220c6d6cdf6b1224732032cf7383b95dae32c1",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "rawWebM": "7be8bffba6cee8bcb3a0ddf2f65528735d647a287871c467d7269b39feb8d1f7",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502596407"
         },
-        "C.F.native_dual": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434556117",
-          "hash": "7c98c05bf51de89d582fbbb029a2d660c750c5ce144fd55b499648122d6646b4",
-          "scope": "Only the selected authored scalar Duffing or classroom driven pendulum, both hosts with true edit and independent assumptions."
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Held phase-space origin, initial point and formula sidebar remain visible for each family; luminous center is drawn only in the central-force case. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "builder-custom-ode-lab/lagrangian-driven-pendulum"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "hash": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "hash": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "scope": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "builder-custom-ode-lab/lagrangian-driven-pendulum"
         }
       },
       "newFormalApproval": false,
@@ -1905,7 +2273,94 @@
             ]
           ]
         }
-      ]
+      ],
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
+          "hash": "412ee7036fa67b4d28c92b6e66b5d1e0bf804f3aa615fe707b3b82d07e2217be",
+          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427472651",
+          "hash": "61cf87f396253b5fcfd9ea1dc62f7cf991eba2b09e0334af0a56289ac7ed8a2e",
+          "reportHash": "7d2256141cace12e021d5258e15a6a60b7ccb4c864d74e418594e3140de87818",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "B.E.F.four_sizes": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434996767",
+          "hash": "a49a12feebfc74fe5841859b116ea0d82e5756eebb64d82d3e5d3095792f1d6a",
+          "scope": "Authored B5 exact stock on 4 viewports × 2 true hosts; per-case image pairs/positive direct-control targets. Does not substitute for quantitative trajectory proof."
+        },
+        "C.D.G.independent_dynamics": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435730595",
+          "hash": "2a7968804dd63e2f8651a26a91cf7ad53aef0b185103173e6a31b6ea9bbbdc99",
+          "scope": "Actual four exact classroom Web branches: fixed dt, finite trace, independently derived event and conservation comparisons and same-state fullscreen, not final file dynamical qualification."
+        },
+        "C.F.native_dual": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434556117",
+          "hash": "7c98c05bf51de89d582fbbb029a2d660c750c5ce144fd55b499648122d6646b4",
+          "scope": "Only the selected authored scalar Duffing or classroom driven pendulum, both hosts with true edit and independent assumptions."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+        "case": "lagrangian-driven-pendulum",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+          "old": "a8baad4d47fb51beeba3e774f1b9604386b27c776592e3c917fd644491c54533",
+          "new": "a8baad4d47fb51beeba3e774f1b9604386b27c776592e3c917fd644491c54533",
+          "sizes": [
+            2186596,
+            2186596
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "builder-mechanics-lab/elastic-equal-mass",
@@ -3232,46 +3687,72 @@
         "48174276759,48179313082"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
-          "hash": "5e668201c70308eacf73c75e8151d934073da96f67bcc28e6667b7cd11fd1592",
-          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "standalone": "5531e479cf52ecc702a62ccd8f7695e9985b209ed7447759afdea90dadc76f2e"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
-          "hash": "4b9fd48408d5ba08a85ba16b6ef0221a9998b0d696016f7ccf496e04f3df72e8",
-          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "B.E.F.four_sizes": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435185434",
-          "hash": "3fec4ed00f4e75f6e070a40b9d868ce8da07335212ed6266aade086df8666d83",
-          "scope": "Four standard viewports × two actual hosts, per-key native edit affordance reachability and correct model data; 24 rows across the three cases, not a dynamics proof."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "hash": "12b31153816d68fb327782ec666f23bf015593cb1fa661c26818527008ae424b",
+          "scope": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts.",
+          "case": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "C.D.F.native_dynamics": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434356522",
-          "hash": "2163df4f2e9bbbbef62552d853d0b454d14410a53a135e210be8932dd91b9814",
-          "scope": "This selected classroom disk or double pendulum on both origins with original HTML, native motion and parameter links. Additional signed vectors only for rotating disk, Web. Normal-mode not in this audit."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502012058",
+          "hash": "503453ea16ece1c72b3620752ed4710c6d8b71cffee80dee767b41f37f268456",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "rawWebM": "b0abf7cce5db2a6ef5c5323bcf67cca9f01b2358acd2397dc7fde90878d671a4",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502737526"
         },
-        "F.true_bob_capture": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432654095",
-          "hash": "90adaf8c567bb09e5c81699191591325d3d1fbcc6dba794aa7f5f8c5bf247c3a",
-          "scope": "Both origins, genuine second-bob rod radius edit, owner layer/cancellation, no unrelated preset."
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "The double pendulum/phase plane, spring pair with beat chart or separate rotating/inertial disks remain complete and separated from the formula card. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "comp-chaos-normal-coriolis/chaos-double-pendulum"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "hash": "12b31153816d68fb327782ec666f23bf015593cb1fa661c26818527008ae424b",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "hash": "12b31153816d68fb327782ec666f23bf015593cb1fa661c26818527008ae424b",
+          "scope": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "comp-chaos-normal-coriolis/chaos-double-pendulum"
         }
       },
       "newFormalApproval": false,
@@ -3343,7 +3824,94 @@
             ]
           ]
         }
-      ]
+      ],
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
+          "hash": "5e668201c70308eacf73c75e8151d934073da96f67bcc28e6667b7cd11fd1592",
+          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
+          "hash": "4b9fd48408d5ba08a85ba16b6ef0221a9998b0d696016f7ccf496e04f3df72e8",
+          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "B.E.F.four_sizes": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435185434",
+          "hash": "3fec4ed00f4e75f6e070a40b9d868ce8da07335212ed6266aade086df8666d83",
+          "scope": "Four standard viewports × two actual hosts, per-key native edit affordance reachability and correct model data; 24 rows across the three cases, not a dynamics proof."
+        },
+        "C.D.F.native_dynamics": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434356522",
+          "hash": "2163df4f2e9bbbbef62552d853d0b454d14410a53a135e210be8932dd91b9814",
+          "scope": "This selected classroom disk or double pendulum on both origins with original HTML, native motion and parameter links. Additional signed vectors only for rotating disk, Web. Normal-mode not in this audit."
+        },
+        "F.true_bob_capture": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432654095",
+          "hash": "90adaf8c567bb09e5c81699191591325d3d1fbcc6dba794aa7f5f8c5bf247c3a",
+          "scope": "Both origins, genuine second-bob rod radius edit, owner layer/cancellation, no unrelated preset."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+        "case": "chaos-double-pendulum",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+          "old": "5531e479cf52ecc702a62ccd8f7695e9985b209ed7447759afdea90dadc76f2e",
+          "new": "5531e479cf52ecc702a62ccd8f7695e9985b209ed7447759afdea90dadc76f2e",
+          "sizes": [
+            2189878,
+            2189878
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
@@ -3362,40 +3930,72 @@
         "48017138270"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "bounded-current-evidence",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
-          "hash": "2665b29a1b28420d8b0697db7444a6df40b7f732b619d4c32ffafe88aa74f8a6",
-          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "standalone": "1ce6c78be595c558be92974ab97f72eecb9a4719bc76dfe13e41436ede80f522"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
-          "hash": "4ba992b0e6e81c4aea5d32d399b5525543f8d07627784de19eb34c716fdace79",
-          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "B.E.F.four_sizes": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435185434",
-          "hash": "3fec4ed00f4e75f6e070a40b9d868ce8da07335212ed6266aade086df8666d83",
-          "scope": "Four standard viewports × two actual hosts, per-key native edit affordance reachability and correct model data; 24 rows across the three cases, not a dynamics proof."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "59f6b5fd65d59f70b529dbf0ebb228ea9a848aaf",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48750214362/artifacts/16502793007",
+          "hash": "65a3ba0e859ab2a7e0e6e0804cf1da02d1d4515a2e96d2516c3a2753e643c5dc",
+          "scope": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts.",
+          "case": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "Current.WebFile.C/D/G": {
-          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
-          "source": "420aec04a037fd9501c5ef10670fceddba11c619",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48610099129/artifacts/16435439220",
-          "hash": "8fb2ecb33c1cb6e69cc1369127d9d963506b548086cef07ed764c08eb4e67e50",
-          "archiveHash": "6b360c019435cd117836bde93a0a2902dcc61ecb394c53d16f2197ebc7d085fe",
-          "scope": "Stock-specific independent analytic position/velocity, energy and event phase crossings, actual web:130,file:125 rendered states. Stable paused time and exact stock separate files."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502012058",
+          "hash": "503453ea16ece1c72b3620752ed4710c6d8b71cffee80dee767b41f37f268456",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "rawWebM": "f363464d66284d082232176ff14e1374c6de8318a95145aff99403b43a854a37",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502737526"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "The double pendulum/phase plane, spring pair with beat chart or separate rotating/inertial disks remain complete and separated from the formula card. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "comp-chaos-normal-coriolis/coupled-normal-modes-beat"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "d5c7111f3d7d513d7f890d2ea4087d0a73c9ed28",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48752170157/artifacts/16503816480",
+          "hash": "0d6096d603a19e91da8ea107bf91f3f01a308e16aa59ae8c16e508be804b2c69",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "59f6b5fd65d59f70b529dbf0ebb228ea9a848aaf",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48750214362/artifacts/16502793007",
+          "hash": "65a3ba0e859ab2a7e0e6e0804cf1da02d1d4515a2e96d2516c3a2753e643c5dc",
+          "scope": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "comp-chaos-normal-coriolis/coupled-normal-modes-beat"
         }
       },
       "newFormalApproval": false,
@@ -3471,8 +4071,92 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "coupled-normal-modes-beat",
-        "disposition": "Parameterized owner button overlays right spring/mass at compact file presentation."
-      }
+        "disposition": "Parameterized owner button overlays right spring/mass at compact file presentation.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#coupled-normal-modes-beat",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
+          "hash": "2665b29a1b28420d8b0697db7444a6df40b7f732b619d4c32ffafe88aa74f8a6",
+          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
+          "hash": "4ba992b0e6e81c4aea5d32d399b5525543f8d07627784de19eb34c716fdace79",
+          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "B.E.F.four_sizes": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435185434",
+          "hash": "3fec4ed00f4e75f6e070a40b9d868ce8da07335212ed6266aade086df8666d83",
+          "scope": "Four standard viewports × two actual hosts, per-key native edit affordance reachability and correct model data; 24 rows across the three cases, not a dynamics proof."
+        },
+        "Current.WebFile.C/D/G": {
+          "product": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
+          "source": "420aec04a037fd9501c5ef10670fceddba11c619",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48610099129/artifacts/16435439220",
+          "hash": "8fb2ecb33c1cb6e69cc1369127d9d963506b548086cef07ed764c08eb4e67e50",
+          "archiveHash": "6b360c019435cd117836bde93a0a2902dcc61ecb394c53d16f2197ebc7d085fe",
+          "scope": "Stock-specific independent analytic position/velocity, energy and event phase crossings, actual web:130,file:125 rendered states. Stable paused time and exact stock separate files."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+        "case": "coupled-normal-modes-beat",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+          "old": "1ce6c78be595c558be92974ab97f72eecb9a4719bc76dfe13e41436ede80f522",
+          "new": "1ce6c78be595c558be92974ab97f72eecb9a4719bc76dfe13e41436ede80f522",
+          "sizes": [
+            2189882,
+            2189882
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
@@ -3491,39 +4175,72 @@
         "48181042267"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
-          "hash": "d04b9d96a72b7ee666c19da1b55fec5d985aca0b40a1a0779eb48977f183cdc9",
-          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "standalone": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
-          "hash": "f8de1bcb0a47082f6e65e0823e795cb3f72f2193842a08bd76e434eb4d6bc026",
-          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "B.E.F.four_sizes": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435185434",
-          "hash": "3fec4ed00f4e75f6e070a40b9d868ce8da07335212ed6266aade086df8666d83",
-          "scope": "Four standard viewports × two actual hosts, per-key native edit affordance reachability and correct model data; 24 rows across the three cases, not a dynamics proof."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "hash": "bd84c0598c8f1878e65ffce0f1d4dfcb5353e94938b3e9c4de35c3766d70c96e",
+          "scope": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts.",
+          "case": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "C.D.F.native_dynamics": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434356522",
-          "hash": "2163df4f2e9bbbbef62552d853d0b454d14410a53a135e210be8932dd91b9814",
-          "scope": "This selected classroom disk or double pendulum on both origins with original HTML, native motion and parameter links. Additional signed vectors only for rotating disk, Web. Normal-mode not in this audit."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502012058",
+          "hash": "503453ea16ece1c72b3620752ed4710c6d8b71cffee80dee767b41f37f268456",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "rawWebM": "cbb3194071b5dfacbf81e07745b8a18fbac746b46dbcf1f91c1697b92045e8d1",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502737526"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "The double pendulum/phase plane, spring pair with beat chart or separate rotating/inertial disks remain complete and separated from the formula card. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "comp-chaos-normal-coriolis/coriolis-rotating-disk"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "hash": "bd84c0598c8f1878e65ffce0f1d4dfcb5353e94938b3e9c4de35c3766d70c96e",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "hash": "bd84c0598c8f1878e65ffce0f1d4dfcb5353e94938b3e9c4de35c3766d70c96e",
+          "scope": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "comp-chaos-normal-coriolis/coriolis-rotating-disk"
         }
       },
       "newFormalApproval": false,
@@ -3599,8 +4316,91 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "coriolis-rotating-disk",
-        "disposition": "Initial-condition button covers paired coordinate axes near center."
-      }
+        "disposition": "Initial-condition button covers paired coordinate axes near center.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#coriolis-rotating-disk",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
+          "hash": "d04b9d96a72b7ee666c19da1b55fec5d985aca0b40a1a0779eb48977f183cdc9",
+          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16427226223",
+          "hash": "f8de1bcb0a47082f6e65e0823e795cb3f72f2193842a08bd76e434eb4d6bc026",
+          "reportHash": "b153ff67e5538f116fef2090783b1c8629c2a1782bf3dbb56be2bfff3ad4113d",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "B.E.F.four_sizes": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435185434",
+          "hash": "3fec4ed00f4e75f6e070a40b9d868ce8da07335212ed6266aade086df8666d83",
+          "scope": "Four standard viewports × two actual hosts, per-key native edit affordance reachability and correct model data; 24 rows across the three cases, not a dynamics proof."
+        },
+        "C.D.F.native_dynamics": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434356522",
+          "hash": "2163df4f2e9bbbbef62552d853d0b454d14410a53a135e210be8932dd91b9814",
+          "scope": "This selected classroom disk or double pendulum on both origins with original HTML, native motion and parameter links. Additional signed vectors only for rotating disk, Web. Normal-mode not in this audit."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+        "case": "coriolis-rotating-disk",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              12,
+              12
+            ],
+            "changes": 0
+          }
+        ],
+        "singleFile": {
+          "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+          "old": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb",
+          "new": "d7b82899d74d84ee608ebb96ea860963ba08acd4d3d861ff956c2d6c4acf84cb",
+          "sizes": [
+            2189879,
+            2189879
+          ],
+          "wholeExact": true,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "comp-relativity-quantum-tunneling/tdse-sub-barrier-tunneling",
@@ -3709,32 +4509,72 @@
         "48017662809,48023486878,48029053532,48029470897"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "380d0bc92353304a305e1415aabe1ad1a4ce976169970b57cc2f44701e5a7575",
-          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "standalone": "b4a85cc8e6fbbfe47c7ad4e3c0d08f9f587caf34e3ff4b3008ca67f8c0f0f7e0"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "a78425a7a7b2f6bc6bc5cfeff890275420e41659bd11af42ab23c34c83c05142",
-          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "C.D.F.native_sphere": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16433918408",
-          "hash": "c1c32c467a34ce23c010374a004943f7affcd4abdefd464cae9ff4b104fa6904",
-          "scope": "This signed-input classical rolling sphere: 2 real hosts / original dedicated offline file, edit/cancel, layer and prediction mask, angular revolution and reset. Old baseline dynamic facts are NOT recertified merely because mentioned in the report."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "bd292ffc71d3e626ade3046309c238c613bd4ba5",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743750195/artifacts/16500800750",
+          "hash": "49c85ea33c0d022689fd987c47ee2eacf4688b83cdf2cd14e47be96e35b4e7a2",
+          "scope": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence.",
+          "case": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502185308",
+          "hash": "45c13e62a247636bacbaeae9d8afe54ad4b36eb21d2ca045b75e06fec0517ee6",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "rawWebM": "e70b7ba84771f609983255874847455da506d4600dbf8ed68545405c400b6f4b",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502027589"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "The two velocity/energy tracks remain distinct, and the four labelled inclines with individually anchored owners do not collapse under the workbench panel. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "bd292ffc71d3e626ade3046309c238c613bd4ba5",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743750195/artifacts/16500800750",
+          "hash": "49c85ea33c0d022689fd987c47ee2eacf4688b83cdf2cd14e47be96e35b4e7a2",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "bd292ffc71d3e626ade3046309c238c613bd4ba5",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743750195/artifacts/16500800750",
+          "hash": "49c85ea33c0d022689fd987c47ee2eacf4688b83cdf2cd14e47be96e35b4e7a2",
+          "scope": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll"
         }
       },
       "newFormalApproval": false,
@@ -3810,8 +4650,84 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "solid-sphere-slip-to-roll",
-        "disposition": "Same native furniture obscures part of energy strip; do not re-use different physical case."
-      }
+        "disposition": "Same native furniture obscures part of energy strip; do not re-use different physical case.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#solid-sphere-slip-to-roll",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
+          "hash": "380d0bc92353304a305e1415aabe1ad1a4ce976169970b57cc2f44701e5a7575",
+          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
+          "hash": "a78425a7a7b2f6bc6bc5cfeff890275420e41659bd11af42ab23c34c83c05142",
+          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "C.D.F.native_sphere": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16433918408",
+          "hash": "c1c32c467a34ce23c010374a004943f7affcd4abdefd464cae9ff4b104fa6904",
+          "scope": "This signed-input classical rolling sphere: 2 real hosts / original dedicated offline file, edit/cancel, layer and prediction mask, angular revolution and reset. Old baseline dynamic facts are NOT recertified merely because mentioned in the report."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+        "case": "solid-sphere-slip-to-roll",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 1
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 1
+          }
+        ],
+        "singleFile": {
+          "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          "old": "0596cc03e58715165c0cef3c53d4475fc5bfdacf9c736e5dd6ccb55d93a8f950",
+          "new": "b4a85cc8e6fbbfe47c7ad4e3c0d08f9f587caf34e3ff4b3008ca67f8c0f0f7e0",
+          "sizes": [
+            2183125,
+            2183202
+          ],
+          "wholeExact": false,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "comp-rigid-rolling-slip/bowling-backspin-return",
@@ -3830,46 +4746,72 @@
         "48022186689,48031804633,48034433502,48034794064"
       ],
       "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
       "gateEvidence": {
-        "A.web": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "6bea0965bfa9f3e813df6c39410366c85fa9e350f1271d603b4f7084e2f7f91e",
-          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
-          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "standalone": "9910aea0bad6d74f68db93be8a85c65895127b30c5d62adfdc31f0ddc5d925ed"
         },
-        "A.file": {
-          "product": "0899818fff8b32821c8826a2677c5094244826db",
-          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "73e9a9ea6b88dfdb860a342df6bfbc7d32204ad22f794c61dc33a9ccb2237f89",
-          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
-          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "short": 16,
+          "historicalLarge": 24
         },
-        "C.D.G.real_events": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434862018",
-          "hash": "c5cc0503f3a95c738f6d0d1ff85649e69e8e6b4dcdc7e99fc42d9e20c09297f5",
-          "scope": "This exact key on both actual hosts: trusted geometry and scalar edits, actual rolling event traces and independent known inclination/backspin equations; evidence complete-web and complete-offline separately hashed."
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "hash": "7357425fec636b316ab16ee6f4ab01129e2db8c5d56d7dbe5801335d4a21a80c",
+          "scope": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence.",
+          "case": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
         },
-        "B.E.F.stock_camera": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435825561",
-          "hash": "c2c6ecae26f5fcdd10e6c609e082566bed6acee8cdfb36fce777986fdee03c66",
-          "scope": "Selected stock on real Web and disconnected HTML; regular/large/restored mode, 1024/1440, DPR2, actual layers/negative masks and images. Not a full 4K size claim."
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502185308",
+          "hash": "45c13e62a247636bacbaeae9d8afe54ad4b36eb21d2ca045b75e06fec0517ee6",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "rawWebM": "5cb68df5197f08152a876620bdbd26182bcadb913181c583a77286b2ffad1c0b",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502027589"
         },
-        "F.remaining_controls": {
-          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
-          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
-          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432464772",
-          "hash": "7d3d7c0ba9a70ca8874a338d681caa0db54ee3c111d9712dac407300fc6f9cdd",
-          "scope": "Only matching documented key. Old R36-compatible baseline counts as old; true changed edits and native events are labelled separately in row."
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "The two velocity/energy tracks remain distinct, and the four labelled inclines with individually anchored owners do not collapse under the workbench panel. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "comp-rigid-rolling-slip/bowling-backspin-return"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "hash": "7357425fec636b316ab16ee6f4ab01129e2db8c5d56d7dbe5801335d4a21a80c",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "hash": "7357425fec636b316ab16ee6f4ab01129e2db8c5d56d7dbe5801335d4a21a80c",
+          "scope": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "comp-rigid-rolling-slip/bowling-backspin-return"
         }
       },
       "newFormalApproval": false,
@@ -3945,35 +4887,17 @@
       "currentNativeVisualFinding": {
         "source": "PUPIL_NATIVE_COMPACT_DEFECTS.json",
         "stock": "bowling-backspin-return",
-        "disposition": "Edit chip sits over lower energy strip in this compact file; compare positive/negative runs."
-      }
-    },
-    {
-      "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
-      "model": "comp-rigid-rolling-slip",
-      "preset": "four-rigid-bodies-incline-race",
-      "package": "T07",
-      "owner": "P02",
-      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
-      "previousStatus": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
-      "originalFrozenVisual": "FOCUSED_ROLLING_EVENT_SAMPLES_NOT_SIGNED",
-      "formalSigned": false,
-      "in220": true,
-      "evidenceRow": 44,
-      "previousRuns": [
-        "48022186689,48031804633,48031804633,48034433502,48034794064",
-        "48022186689,48031804633,48031804633,48034433502,48034794064"
-      ],
-      "directionalRun": null,
-      "technicalStatus": "NEEDS_WORK",
-      "statusBasis": "not-arbitrated",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim.",
-      "gateEvidence": {
+        "disposition": "Edit chip sits over lower energy strip in this compact file; compare positive/negative runs.",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#bowling-backspin-return",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
         "A.web": {
           "product": "0899818fff8b32821c8826a2677c5094244826db",
           "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "74aae9ca38e8a0aea00cac81f7cad8c0d07aa120a51e878ab27f51030e62d42b",
+          "hash": "6bea0965bfa9f3e813df6c39410366c85fa9e350f1271d603b4f7084e2f7f91e",
           "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
           "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
         },
@@ -3981,7 +4905,7 @@
           "product": "0899818fff8b32821c8826a2677c5094244826db",
           "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
-          "hash": "3a4f98d782bf62c08bc0ce4d92c2a01b7e41eedbe81a212b3ed84c4acec1c3ef",
+          "hash": "73e9a9ea6b88dfdb860a342df6bfbc7d32204ad22f794c61dc33a9ccb2237f89",
           "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
           "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
         },
@@ -4005,6 +4929,140 @@
           "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432464772",
           "hash": "7d3d7c0ba9a70ca8874a338d681caa0db54ee3c111d9712dac407300fc6f9cdd",
           "scope": "Only matching documented key. Old R36-compatible baseline counts as old; true changed edits and native events are labelled separately in row."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "comp-rigid-rolling-slip/bowling-backspin-return",
+        "case": "bowling-backspin-return",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 1
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 1
+          }
+        ],
+        "singleFile": {
+          "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+          "old": "cf921926da755cc79c4255a2a3a8fe2a555d29aee4e9e52e526f727b46b9a91f",
+          "new": "9910aea0bad6d74f68db93be8a85c65895127b30c5d62adfdc31f0ddc5d925ed",
+          "sizes": [
+            2183123,
+            2183200
+          ],
+          "wholeExact": false,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
+    },
+    {
+      "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+      "model": "comp-rigid-rolling-slip",
+      "preset": "four-rigid-bodies-incline-race",
+      "package": "T07",
+      "owner": "P02",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "previousStatus": "INTEGRATION_RECHECK_DEPENDS_ON_P03_FINAL_HOST",
+      "originalFrozenVisual": "FOCUSED_ROLLING_EVENT_SAMPLES_NOT_SIGNED",
+      "formalSigned": false,
+      "in220": true,
+      "evidenceRow": 44,
+      "previousRuns": [
+        "48022186689,48031804633,48031804633,48034433502,48034794064",
+        "48022186689,48031804633,48031804633,48034433502,48034794064"
+      ],
+      "directionalRun": null,
+      "technicalStatus": "VERIFIED_EQUIVALENT",
+      "statusBasis": "cf3a-21-reviewed-cohort",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "gateEvidence": {
+        "A": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "f14009bd1dd00a438b8dd6ece35b6f518962dc79",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+          "hash": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+          "scope": "Current named HTML is bound by exact bytes; real selected stock exercised on the two deployment URL bases. Independent native-file and progression proof is included.",
+          "case": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "standalone": "71e647205734569365efd46b27c03fa438c7c5fc4d135c38b10bd1ae9de00118"
+        },
+        "B": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "Individually viewed short compositions and source-predicate-qualified large originals: five viewport sizes, both native hosts and themes and both invocations, 40 per key.",
+          "case": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "short": 16,
+          "historicalLarge": 24
+        },
+        "C": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "hash": "7357425fec636b316ab16ee6f4ab01129e2db8c5d56d7dbe5801335d4a21a80c",
+          "scope": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence.",
+          "case": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "D": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16502185308",
+          "hash": "45c13e62a247636bacbaeae9d8afe54ad4b36eb21d2ca045b75e06fec0517ee6",
+          "scope": "Native independent clock/readings plus six genuine teacher exports on each release root; moving/held original and independent second decoding are intentionally distinguished for classroom dynamical model.",
+          "case": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "rawWebM": "6238ab153d5669787129128c67ca5988ebaada281fa526546341ed5f60546032",
+          "decoder": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16502027589"
+        },
+        "E": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "c449bf1faa0f5844543670b07dd77087122f3bdc",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "hash": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "scope": "The two velocity/energy tracks remain distinct, and the four labelled inclines with individually anchored owners do not collapse under the workbench panel. All 24 large native stock poses lie beyond the source change, not claimed as newly captured.",
+          "case": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race"
+        },
+        "F": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "hash": "7357425fec636b316ab16ee6f4ab01129e2db8c5d56d7dbe5801335d4a21a80c",
+          "scope": "Real case-specific native scalar, geometry, or instrument control and reset on named web and pupil paths; see two exact stock witnesses and the public originals.",
+          "case": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
+        },
+        "G": {
+          "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "source": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "hash": "7357425fec636b316ab16ee6f4ab01129e2db8c5d56d7dbe5801335d4a21a80c",
+          "scope": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence. Independent clock/energy, analytic or integer-readout witness is preserved, not inferred from UI screenshots.",
+          "case": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race"
         }
       },
       "newFormalApproval": false,
@@ -4088,8 +5146,98 @@
         "meaning": "Stock singled out by authentic 1440x900 pupil touch regression, Web remained green; do not replace proximity criterion with no-glyph-contact alone.",
         "latestCorrection": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
         "originalTouchGate": "Reproduced and repaired: selected sphere in true 1440 pupil now 124.08762 px, other selected outlines below 100 px; both real hosts passed.",
-        "measuredOriginal": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743750195/artifacts/16500440657"
-      }
+        "measuredOriginal": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743750195/artifacts/16500440657",
+        "resolvedOn": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "latestEvidence": "CF3A_CLASSROOM_21_CASEBOOK.json#four-rigid-bodies-incline-race",
+        "note": "Pre-fix native visual negative retained as historical rather than erased."
+      },
+      "historicalAuxiliaryEvidence": {
+        "A.web": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
+          "hash": "74aae9ca38e8a0aea00cac81f7cad8c0d07aa120a51e878ab27f51030e62d42b",
+          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
+          "scope": "True deep link resolved to stock, native choice, selected title and painted stage, reset retains stock at 1280×720."
+        },
+        "A.file": {
+          "product": "0899818fff8b32821c8826a2677c5094244826db",
+          "source": "ee249ebc0938b7bf219c5b4a26aaedeb337abd0d",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48592537664/artifacts/16426273488",
+          "hash": "3a4f98d782bf62c08bc0ce4d92c2a01b7e41eedbe81a212b3ed84c4acec1c3ef",
+          "reportHash": "af40089e0d65b8bfa34b34070b7575cee2948f7bec367ea56961404a775f4771",
+          "scope": "Offline file:// original representative HTML; native in-file choice and painted stage, selected stock conserved through reset. Not a distinct standalone export of this sibling."
+        },
+        "C.D.G.real_events": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16434862018",
+          "hash": "c5cc0503f3a95c738f6d0d1ff85649e69e8e6b4dcdc7e99fc42d9e20c09297f5",
+          "scope": "This exact key on both actual hosts: trusted geometry and scalar edits, actual rolling event traces and independent known inclination/backspin equations; evidence complete-web and complete-offline separately hashed."
+        },
+        "B.E.F.stock_camera": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16435825561",
+          "hash": "c2c6ecae26f5fcdd10e6c609e082566bed6acee8cdfb36fce777986fdee03c66",
+          "scope": "Selected stock on real Web and disconnected HTML; regular/large/restored mode, 1024/1440, DPR2, actual layers/negative masks and images. Not a full 4K size claim."
+        },
+        "F.remaining_controls": {
+          "product": "475d3ddd6b8cb3df8a3aa36cf47c4133b7f63ba0",
+          "source": "797caa9a645a2f36b65ae64662f57e61d65df93b",
+          "original": "https://github.com/riyuewuxing/PhysForge/actions/runs/48607480203/artifacts/16432464772",
+          "hash": "7d3d7c0ba9a70ca8874a338d681caa0db54ee3c111d9712dac407300fc6f9cdd",
+          "scope": "Only matching documented key. Old R36-compatible baseline counts as old; true changed edits and native events are labelled separately in row."
+        }
+      },
+      "dependencyClosure": {
+        "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+        "sourceFile": "CF3A_CLASSROOM_21_CASEBOOK.json",
+        "stableId": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+        "case": "four-rigid-bodies-incline-race",
+        "previous": "fb5542558debd156d15a77881deb31f5420acde4",
+        "roots": [
+          {
+            "base": "root",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16500816314",
+            "report": "fc22ac02b6cbb9dc6b4eff1f7b07fabe3b7cd570af57ba53ddc796e23ce25a96",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 1
+          },
+          {
+            "base": "/PhysForge/",
+            "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48744116572/artifacts/16499972691",
+            "report": "4a12ad59ffec37c0b99f4e49e6b519c31d48660a814cd103bfc240ba692e0909",
+            "requestCounts": [
+              11,
+              11
+            ],
+            "changes": 1
+          }
+        ],
+        "singleFile": {
+          "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+          "old": "477c26e7e01c3a5f4cc593ba893ed8ae3260da05b8a230d12ba71e323f716479",
+          "new": "71e647205734569365efd46b27c03fa438c7c5fc4d135c38b10bd1ae9de00118",
+          "sizes": [
+            2183130,
+            2183207
+          ],
+          "wholeExact": false,
+          "embeddedChanges": []
+        },
+        "visuals": {
+          "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/48745871818/artifacts/16501011956",
+          "report": "b3c27a7b5190e47f173814383b4a6bd1c3844ac5da74857a52bfb81afc6998f5",
+          "currentOrProvenShort": 16,
+          "priorOutOfPredicate": 24
+        },
+        "why": "Every one of the 40 frames is bound to a concrete archive, original PNG SHA, viewport and role. Emitted Web dependencies were exercised through the real picker, presentation and all Export Studio tabs. Native controls, independent science and actual generated objects are scoped to this stable key."
+      },
+      "legacyAdjudication": "Original owner waiting language retained as history, superseded only for this exact stock on the explicit candidate; no approval."
     },
     {
       "id": "em-3d-magnetic-fields/helmholtz-uniform-core-3d",

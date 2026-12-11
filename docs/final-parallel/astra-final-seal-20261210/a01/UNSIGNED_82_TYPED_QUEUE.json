@@ -45,11 +45,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
@@ -66,11 +69,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
@@ -87,11 +93,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
@@ -108,11 +117,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
@@ -129,11 +141,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
@@ -150,11 +165,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
@@ -171,11 +189,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
@@ -213,11 +234,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "comp-rigid-rolling-slip/bowling-backspin-return",
@@ -234,11 +258,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "audit-remaining-A-through-G-requirements-not-covered-by-entry/reset"
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
@@ -255,11 +282,14 @@
       },
       "actualSubgates": [
         "A.web",
-        "A.file"
+        "A.file",
+        "A-G.casebook.native.specific",
+        "teacher.root-and-pages.raw-six-and-second-decoder"
       ],
       "newFormalApproval": false,
-      "wholeRow": "NEEDS_WORK",
-      "next": "Resolve measured or supported compact-file question; keep positive mathematical/interaction/teacher exports without a premature all-green claim."
+      "wholeRow": "VERIFIED_EQUIVALENT",
+      "next": "Technical packet ready for user review; do not change the historical admission.",
+      "latestProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839"
     },
     {
       "id": "em-3d-magnetic-fields/helmholtz-uniform-core-3d",
