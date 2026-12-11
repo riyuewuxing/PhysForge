@@ -1,0 +1,485 @@
+name: '389E final-source authorized units, packages/scenes, two native Web roots and B4 preserved original RED'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-389e-final-joint-and-thermal-exports.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 389e43bec0e209c15ff552d1439fd7aa57a31e53
+  PF_UI_PRODUCT: '389e43bec0e209c15ff552d1439fd7aa57a31e53'
+jobs:
+  engineering:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [static, physics-contracts, build]
+    env:
+      PF_GATE: '${{ matrix.gate }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with: {name: a01-2feb-joint-static, path: receipt-static, repository: riyuewuxing/PhysForge, run-id: 48780932719, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: a01-2feb-joint-physics-contracts, path: receipt-content, repository: riyuewuxing/PhysForge, run-id: 48780932719, github-token: '${{ github.token }}'}
+      - name: Assert exact source and run the selected gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          mkdir -p artifacts/p03-closure-build artifacts/p03-closure-static
+          case "$PF_GATE" in
+            build)
+              d=artifacts/p03-closure-build
+              VITE_BASE_PATH=/ pnpm --filter @physforge/web build > "$d/root.log" 2>&1
+              mv apps/web/dist artifacts/root-dist
+              VITE_BASE_PATH=/PhysForge/ pnpm -r --filter '!@physforge/singlefile-exporter' --if-present build > "$d/pages-and-packages.log" 2>&1
+              mv apps/web/dist artifacts/pages-dist
+              for p in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault;do test -s "packages/$p/dist/index.js";done
+              for o in root pages;do (cd "artifacts/$o-dist";find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/$o.SHA256SUMS";done
+              node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          import {createHash} from 'node:crypto';
+          for(const [o,base] of [['root','/'],['pages','/PhysForge/']]){
+            const d='artifacts/'+o+'-dist/', orig='artifacts/p03-closure-build/';
+            const entry=fs.readFileSync(d+'index.html','utf8').match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];
+            assert.ok(entry?.startsWith(base+'assets/index-'),entry);
+            const gzip=gzipSync(fs.readFileSync(d+entry.slice(base.length))).length;
+            const manifest=fs.readFileSync(orig+o+'.SHA256SUMS'),count=manifest.toString().trim().split('\n').length;
+            const proof={source:process.env.GITHUB_SHA,product:process.env.PF_UI_PRODUCT,base,entry,gzip,count,manifestSha256:createHash('sha256').update(manifest).digest('hex')};
+            fs.writeFileSync(orig+o+'.json',JSON.stringify(proof,null,2)+'\n');
+            console.log(proof);
+            assert.ok(gzip<350000,'strict entry limit: '+gzip);
+            assert.equal(count,648);
+          }
+          JS
+              node "$A01/389e_original_B4_preserved_and_strict_current_companion.mjs" | tee "$d/separate-B4.log"
+              node apps/singlefile-exporter/export.mjs --model builder-circuit-mna --preset divider-lamp-measurement --out "$d/b2-divider-candidate.html" > "$d/b2-export.log" 2>&1
+              node apps/singlefile-exporter/export.mjs --model em-3d-magnetic-fields --preset finite-solenoid-3d --out "$d/em-3d-magnetic-fields--finite-solenoid-3d.html" > "$d/e10-export.log" 2>&1
+              (cd "$d";sha256sum b2-divider-candidate.html em-3d-magnetic-fields--finite-solenoid-3d.html) > "$d/singlefiles.sha256"
+              for h in "$d"/*.html;do test "$(stat -c %s "$h")" -lt 2500000;done
+              ;;
+            static)
+              d=artifacts/p03-closure-static
+              # Do not read or run any mixed fixture to manufacture a new green or red.
+              # Previous canonical diagnostic originals are separately indexed; this checkout only validates legal source groups.
+              printf '%s\n' '{"status":"NOT_RERUN__PROTECTED_FIXTURE_ABSENT","priorExit":1,"priorRun":48539119545,"priorArtifact":16403257740,"priorDiagnostics":3}' > "$d/canonical-status.json"
+              pnpm -r --filter '!@physforge/simulations' --if-present typecheck > "$d/non-sim-packages.log" 2>&1
+              pnpm exec tsc -p scripts/tsconfig.json --noEmit > "$d/scripts.log" 2>&1
+              printf '%s\n' '{"extends":"./tsconfig.json","compilerOptions":{"noEmit":true},"exclude":["./stse-em-devices-suite/p06-controls.test.ts"]}' > simulations/.p03-closure-static.json
+              pnpm exec tsc -p simulations/.p03-closure-static.json --noEmit > "$d/allowed-sims.log" 2>&1
+              printf '%s\n' '{"allowedTypecheck":"PASS","canonicalSeparate":true,"excludedMixedTest":"stse-em-devices-suite/p06-controls.test.ts"}' > "$d/allowed-status.json"
+              node docs/final-parallel/astra-final-seal-20261210/a01/joint_units_cf3a.mjs
+              python3 docs/final-parallel/astra-final-seal-20261210/a01/check_ledger.py > "$d/ledger.json"
+              ;;
+            physics-contracts)
+              node docs/final-parallel/astra-final-seal-20261210/a01/joint_content.mjs
+              ;;
+            *) exit 1 ;;
+          esac
+      - name: Require the exact both-base binaries from the previously tested eight-scenario recovery, not just similar byte counts
+        if: matrix.gate == 'build'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:apps/web/src/App.tsx)" = 14181cfa22cdaf164e3eeeb64c53081701dcf6c4
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+          for(const [name,want,size] of [['root','296db933908ae10b914d52df788d5723de2c79006f61d947e1b2fb9805a47b0c',349922],['pages','00171402a608a861f9dcc71716a59bf84cb94e2cdf30e5f211093d9147072f98',349944]]){const r=JSON.parse(fs.readFileSync('artifacts/p03-closure-build/'+name+'.json')),js=fs.readFileSync('artifacts/'+name+'-dist/'+r.entry.slice(r.base.length));assert.equal(createHash('sha256').update(js).digest('hex'),want);assert.equal(r.gzip,size);assert.equal(r.count,648);}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-389e-honest-current-${{ matrix.gate }}
+          path: |
+            artifacts/premerge
+            artifacts/p03-closure-static
+            artifacts/p03-closure-build
+            artifacts/b4-size-fixtures-r678
+            artifacts/p03-engineering
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: matrix.gate == 'build'
+        with:
+          name: a01-389e-honest-current-bases
+          path: |
+            artifacts/root-dist
+            artifacts/pages-dist
+          if-no-files-found: error
+          retention-days: 21
+  actual:
+    needs: engineering
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lane: system, origin: root}
+          - {lane: system, origin: pages}
+          - {lane: export, origin: root}
+          - {lane: export, origin: pages}
+          - {lane: vault-synthetic, origin: pages}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /scripts/visual-audit.mjs
+            /scripts/e2e-subpath-and-export.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /scripts/audit-v4-p03-safe-pwa.mjs
+            /scripts/audit-v4-p03-benign-presenter.mjs
+            /scripts/audit-v4-p03-safe-export.mjs
+            /scripts/audit-v4-p03-vault-fixture.mjs
+            /scripts/audit-v4-p03-byok-fixture.mjs
+      - name: Verify the exact public branch, positive source set and runtime tree before dependency install
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 11
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p artifacts/premerge
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - run: pnpm install --ignore-scripts --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-389e-honest-current-bases
+          repository: riyuewuxing/PhysForge
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: final-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-389e-honest-current-build
+          repository: riyuewuxing/PhysForge
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: final-manifests
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Check every runtime byte and use genuine browser fixtures without any live credential
+        env:
+          ORIGIN: ${{ matrix.origin }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web
+          mv "final-bases/$ORIGIN-dist" apps/web/dist
+          P=final-manifests/p03-closure-build
+          (cd apps/web/dist;find . -type f -print0 | sort -z | xargs -0 sha256sum)>artifacts/premerge/bound.SHA256SUMS
+          cmp artifacts/premerge/bound.SHA256SUMS "$P/$ORIGIN.SHA256SUMS"
+          test "$(wc -l < artifacts/premerge/bound.SHA256SUMS)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          export VITE_BASE_PATH="$(jq -er '.base' "$P/$ORIGIN.json")" PF_SHELL_EXPECTED_ENTRY="$(jq -er '.entry' "$P/$ORIGIN.json")"
+          export PF_E2E_BASE_PATH="$VITE_BASE_PATH"
+          google-chrome --version
+          printf '%s\n' "$GITHUB_SHA $PF_UI_PRODUCT $ORIGIN $LANE $VITE_BASE_PATH $PF_SHELL_EXPECTED_ENTRY" > artifacts/premerge/exact.txt
+          case "$LANE" in
+            system)
+              timeout 195 node scripts/audit-v4-p03-safe-pwa.mjs
+              timeout 195 node scripts/audit-v4-p03-benign-presenter.mjs ;;
+            export)
+              timeout 340 node scripts/audit-v4-p03-safe-export.mjs ;;
+            vault-synthetic)
+              test "$VITE_BASE_PATH" = /PhysForge/
+              mkdir -p local-http
+              ln -s "$PWD/apps/web/dist" local-http/PhysForge
+              python3 -m http.server 4173 --bind 127.0.0.1 --directory local-http > artifacts/premerge/local-http.log 2>&1 &
+              PID=$!; trap 'kill "$PID" 2>/dev/null || true' EXIT
+              for i in {1..25};do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null;then break;fi;sleep .2;done
+              timeout 195 node scripts/audit-v4-p03-vault-fixture.mjs
+              timeout 195 node scripts/audit-v4-p03-byok-fixture.mjs ;;
+            *) exit 2;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-389e-honest-current-platform-${{ matrix.origin }}-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/pwa-vault
+            artifacts/p03-benign-presenter-*
+            artifacts/p03-safe-export
+            artifacts/byok-audit
+          if-no-files-found: error
+          retention-days: 30
+  gold:
+    needs: engineering
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-389e-honest-current-bases
+          repository: riyuewuxing/PhysForge
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-389e-honest-current-build
+          repository: riyuewuxing/PhysForge
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Bind deployed bytes, font, exact reference parameters and browser input
+        run: |
+          set -euo pipefail
+          mkdir -p display; mv native-bases/pages-dist display/PhysForge
+          (cd display/PhysForge; find . -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/pages.SHA256SUMS
+          cmp evidence/pages.SHA256SUMS "$(find proof -name pages.SHA256SUMS -print -quit)"
+          test "$(wc -l <evidence/pages.SHA256SUMS)" = 648
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          meta="$(find proof -name pages.json -print -quit)"
+          export PF_ENTRY="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).entry' "$meta")"
+          test -n "$PF_ENTRY" && test "$PF_ENTRY" != undefined
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory display > evidence/local-http.log 2>&1 &
+          srv=$!
+          trap 'kill "$srv" 2>/dev/null || true' EXIT
+          for i in {1..25}; do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null; then break; fi; sleep .2; done
+          node "$A01/current_four_gold.mjs"
+      - name: Publish native reference and exact screenshot side by side with no retouching
+        if: ${{ always() && hashFiles('evidence/gold/result.json') != '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/a01-image"
+          "$RUNNER_TEMP/a01-image/bin/pip" --disable-pip-version-check install Pillow==11.3.0
+          "$RUNNER_TEMP/a01-image/bin/python" - <<'PY'
+          from PIL import Image
+          import pathlib, json, os, shutil
+          out=pathlib.Path('evidence/gold')
+          if (out/'result.json').is_file():
+           for row in json.loads((out/'result.json').read_text())['rows']:
+            if not row.get('drawings'):continue
+            ref=pathlib.Path('docs/ui-benchmark')/row['reference']
+            shutil.copyfile(ref,out/(row['id']+'-reference.png'))
+            for d in row['drawings']:
+             a=Image.open(ref).convert('RGB'); b=Image.open(out/d['file']).convert('RGB')
+             assert a.size==b.size==(1024,571)
+             duo=Image.new('RGB',(2048,571));duo.paste(a,(0,0));duo.paste(b,(1024,0));duo.save(out/(row['id']+'-pair-'+d['tag']+'.png'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-389e-honest-current-four-flagships
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  four_thermal_export:
+    needs: engineering
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix: {base: [root, pages]}
+    env:
+      PF_BASE: ${{ matrix.base }}
+      PF_CLASSROOM: t02b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-389e-honest-current-bases
+          repository: riyuewuxing/PhysForge
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-389e-honest-current-build
+          repository: riyuewuxing/PhysForge
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Exact new root and Pages payload; real paused physics, six authored formats, native browser plus independent FFmpeg
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          command -v ffmpeg
+          export PF_E2E_BASE_PATH="$(jq -er .base "$(find proof -name "$PF_BASE.json" -print -quit)")"
+          node "$A01/389e_four_true_thermal_exports.mjs"
+          python3 "$A01/389e_four_independent_held_decode.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-389e-four-native-thermal-exports-${{ matrix.base }}', path: evidence/, retention-days: 30, if-no-files-found: error}
