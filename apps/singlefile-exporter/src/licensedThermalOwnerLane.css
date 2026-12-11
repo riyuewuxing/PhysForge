@@ -1,0 +1,23 @@
+/* The graph's original backing store and viewport do not resize during an edit.
+ * Keep a real state/units readable: place the on-diagram trigger in blank canvas
+ * chrome and temporarily give the visible header to the editor, not the plot. */
+[data-model-id="thermo-cycles-kinetic-md"] :is([data-scalar-group="carnot-cycle-scalars"],[data-scalar-group="rect-cycle-scalars"]) {
+  left:12px !important;top:8px !important;
+}
+[data-model-id="thermo-cycles-kinetic-md"] header:has(#sf-thermal-owner-editor) {position:relative}
+#sf-thermal-owner-editor:empty {display:none}
+[data-model-id="thermo-cycles-kinetic-md"] header:has(#sf-thermal-owner-editor:not(:empty)) > :not(#sf-thermal-owner-editor) {visibility:hidden}
+#sf-thermal-owner-editor:not(:empty) {
+  position:absolute;inset:0;z-index:30;overflow:auto;display:flex;align-items:flex-start;gap:8px;
+  padding:3px 8px;border-bottom:1px solid var(--pf-border);
+  background:var(--pf-surface);color:var(--pf-text);
+}
+#sf-thermal-owner-editor > button {
+  flex:0 0 auto;padding:4px 7px;min-height:30px;border:1px solid var(--pf-border);
+  border-radius:6px;background:var(--pf-surface-elevated);font-size:12px;
+}
+#sf-thermal-owner-editor > div {
+  position:static !important;flex:1;width:auto !important;max-height:none !important;
+  display:flex;flex-wrap:wrap;gap:3px 8px;align-items:start;padding:2px 4px !important;
+}
+#sf-thermal-owner-editor form {flex:1 1 120px;min-width:95px;max-width:180px}
