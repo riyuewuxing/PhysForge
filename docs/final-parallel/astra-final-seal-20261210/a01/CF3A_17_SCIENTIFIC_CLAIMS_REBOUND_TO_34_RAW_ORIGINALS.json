@@ -1,0 +1,1288 @@
+{
+  "priorDocument": {
+    "sha": "fbbf532d9ca5dcd2811e68c5fed206b88c4c5bd1",
+    "product": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+    "path": "CF3A_CLASSROOM_21_CASEBOOK.json"
+  },
+  "activeProduct": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "scope": "Correcting inaccurate per-sibling historical science prose. 17 distinct keys × 2 real hosts. For EACH stock and host the selected numeric fields and identifiers were actually found together at exactly one JSON object in the signed raw report, after independent ZIP SHA and report SHA verification. These are historical measured scopes; this correction alone transfers zero whole-key approvals or native-host proofs to 2FEB.",
+  "rows": [
+    {
+      "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+      "priorScienceClaim": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented.",
+      "correctedScope": "300 deterministically seeded gas disks plus the separate heavy pollen, scale 1. Compare each frame’s box wall impulse against pressure × perimeter × reduced time and particle kinetic energy sum; a nonzero pollen energy is actually observed.",
+      "raw": [
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "run": 48746902640,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "archiveSHA256": "01179bf5ccb63096be08d71c3acd139e520938d3a6b0fcd50ba3ebd744ae8c39",
+          "report": "thermal-seven-current-file/report.json",
+          "reportSHA256": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "analytic": {
+              "N": 300,
+              "pollen": true,
+              "speed": 1,
+              "E0": 2272.032653071082,
+              "maxRelE": 8.006000270670177e-16,
+              "maxPressureError": 4.547473508864641e-13,
+              "maxPollenEnergy": 18.608926920448994,
+              "maxCollision": 2260,
+              "impulse": 1929.4924969330511
+            }
+          }
+        },
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "run": 48746902640,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501822067",
+          "archiveSHA256": "594d86158d67b07fa427d70a46703613905d771eb2ecf1192f22aa32f3a044d8",
+          "report": "thermal-seven-current-web/report.json",
+          "reportSHA256": "fc1417680cdb70093ef48f8f1bf1b2b69a9575ef7d8a0662ffb5c8755763106c",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "analytic": {
+              "N": 300,
+              "pollen": true,
+              "speed": 1,
+              "E0": 2272.032653071082,
+              "maxRelE": 8.006000270670177e-16,
+              "maxPressureError": 4.547473508864641e-13,
+              "maxPollenEnergy": 17.330789588746484,
+              "maxCollision": 2507,
+              "impulse": 2143.9362305381737
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-400-pollen",
+      "priorScienceClaim": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented.",
+      "correctedScope": "400 gas disks plus heavy pollen, scale 1. Numerical energy closure, real collisions, cumulative wall impulse and absence of a pressure value at t=0 are checked on the actual host.",
+      "raw": [
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "run": 48746902640,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "archiveSHA256": "01179bf5ccb63096be08d71c3acd139e520938d3a6b0fcd50ba3ebd744ae8c39",
+          "report": "thermal-seven-current-file/report.json",
+          "reportSHA256": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "actualJSONPointer": "root.rows[1]",
+          "observed": {
+            "analytic": {
+              "N": 400,
+              "pollen": true,
+              "speed": 1,
+              "E0": 2842.470682138671,
+              "maxRelE": 2.5597300474912924e-15,
+              "maxPressureError": 4.547473508864641e-13,
+              "maxPollenEnergy": 11.213137457798439,
+              "maxCollision": 4664,
+              "impulse": 2876.612324795041
+            }
+          }
+        },
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "run": 48746902640,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501822067",
+          "archiveSHA256": "594d86158d67b07fa427d70a46703613905d771eb2ecf1192f22aa32f3a044d8",
+          "report": "thermal-seven-current-web/report.json",
+          "reportSHA256": "fc1417680cdb70093ef48f8f1bf1b2b69a9575ef7d8a0662ffb5c8755763106c",
+          "actualJSONPointer": "root.rows[1]",
+          "observed": {
+            "analytic": {
+              "N": 400,
+              "pollen": true,
+              "speed": 1,
+              "E0": 2842.470682138671,
+              "maxRelE": 2.719713175459498e-15,
+              "maxPressureError": 4.547473508864641e-13,
+              "maxPollenEnergy": 11.213137457797984,
+              "maxCollision": 5518,
+              "impulse": 3304.633247218781
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-fast-sample",
+      "priorScienceClaim": "The observed wall impulse, finite collision count, kinetic energy and nonstationary pollen or no-pollen control were recomputed on the real chart at every recorded distinct model time; no early pressure was invented.",
+      "correctedScope": "200 gas disks, scale 2, no pollen (not a thermodynamic temperature multiplier). Gas sum accounts for all energy to roundoff, zero pollen trail, pressure from wall impulse only after t>0.",
+      "raw": [
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "run": 48746902640,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501950445",
+          "archiveSHA256": "01179bf5ccb63096be08d71c3acd139e520938d3a6b0fcd50ba3ebd744ae8c39",
+          "report": "thermal-seven-current-file/report.json",
+          "reportSHA256": "af6f1e2ebc256ed3ea1cc4555e3670c17fca7db038406f2de9bcd6339b476a9f",
+          "actualJSONPointer": "root.rows[2]",
+          "observed": {
+            "analytic": {
+              "N": 200,
+              "pollen": false,
+              "speed": 2,
+              "E0": 5706.879887879835,
+              "maxRelE": 1.1155768191181792e-15,
+              "maxPressureError": 9.094947017729282e-13,
+              "maxPollenEnergy": 1.8189894035458565e-12,
+              "maxCollision": 1729,
+              "impulse": 4191.554162710374
+            }
+          }
+        },
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "9fa6c6ecb351386701cde7c4f1e9da84a2f477cc",
+          "run": 48746902640,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48746902640/artifacts/16501822067",
+          "archiveSHA256": "594d86158d67b07fa427d70a46703613905d771eb2ecf1192f22aa32f3a044d8",
+          "report": "thermal-seven-current-web/report.json",
+          "reportSHA256": "fc1417680cdb70093ef48f8f1bf1b2b69a9575ef7d8a0662ffb5c8755763106c",
+          "actualJSONPointer": "root.rows[2]",
+          "observed": {
+            "analytic": {
+              "N": 200,
+              "pollen": false,
+              "speed": 2,
+              "E0": 5706.879887879835,
+              "maxRelE": 1.1155768191181792e-15,
+              "maxPressureError": 9.094947017729282e-13,
+              "maxPollenEnergy": 9.094947017729282e-13,
+              "maxCollision": 1810,
+              "impulse": 4283.321288439271
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+      "priorScienceClaim": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted.",
+      "correctedScope": "Five loaded-source U–I points. Real internal parameters 3 V and 1.5 Ω are distinct from the actual finite-voltmeter best fit 2.970297 V and 1.485149 Ω.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+          "runner": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "run": 48740318614,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "archiveSHA256": "260b6d18284382f4034b5ae0f2bd43fd8f03acb12fb1c19406b8824748ac81e9",
+          "report": "p01-x02/report.json",
+          "reportSHA256": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "observations": [
+              {
+                "wiring": "voltmeter-across-source",
+                "true": [
+                  3,
+                  1.5
+                ],
+                "measured": [
+                  2.9702970297029694,
+                  1.4851485148514822
+                ],
+                "curvePoints": 5
+              }
+            ]
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+          "runner": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "run": 48740318614,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "archiveSHA256": "260b6d18284382f4034b5ae0f2bd43fd8f03acb12fb1c19406b8824748ac81e9",
+          "report": "p01-x02/report.json",
+          "reportSHA256": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "actualJSONPointer": "root.rows[1]",
+          "observed": {
+            "observations": [
+              {
+                "wiring": "voltmeter-across-source",
+                "true": [
+                  3,
+                  1.5
+                ],
+                "measured": [
+                  2.9702970297029694,
+                  1.4851485148514822
+                ],
+                "curvePoints": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab/half-bias-rg-bias",
+      "priorScienceClaim": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted.",
+      "correctedScope": "Half-deflection circuit: series resistance 2880 Ω and actual galvanometer 120 Ω give a measured 115.2 Ω, a 4% downward bias; not an exact equal-halves resistance.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+          "runner": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "run": 48740318614,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "archiveSHA256": "260b6d18284382f4034b5ae0f2bd43fd8f03acb12fb1c19406b8824748ac81e9",
+          "report": "p01-x02/report.json",
+          "reportSHA256": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "actualJSONPointer": "root.rows[2]",
+          "observed": {
+            "observations": [
+              {
+                "r1Ohm": 2880,
+                "rgTrueOhm": 120,
+                "rgMeasuredOhm": 115.19999999999996,
+                "biasRelativeError": 0.040000000000000334
+              }
+            ]
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+          "runner": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "run": 48740318614,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "archiveSHA256": "260b6d18284382f4034b5ae0f2bd43fd8f03acb12fb1c19406b8824748ac81e9",
+          "report": "p01-x02/report.json",
+          "reportSHA256": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "actualJSONPointer": "root.rows[3]",
+          "observed": {
+            "observations": [
+              {
+                "r1Ohm": 2880,
+                "rgTrueOhm": 120,
+                "rgMeasuredOhm": 115.19999999999996,
+                "biasRelativeError": 0.040000000000000334
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "priorScienceClaim": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted.",
+      "correctedScope": "Finite source, nonlinear lamp and voltage-divider wiring: real lamp 1.391046 V, 0.171791 A; power 0.238969 W equals the product, with 11 characterized points. No claim of Ohmic linearity.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+          "runner": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "run": 48740318614,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "archiveSHA256": "260b6d18284382f4034b5ae0f2bd43fd8f03acb12fb1c19406b8824748ac81e9",
+          "report": "p01-x02/report.json",
+          "reportSHA256": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "actualJSONPointer": "root.rows[4]",
+          "observed": {
+            "observations": [
+              {
+                "wiring": "voltage-divider",
+                "voltageV": 1.3910463721455397,
+                "currentA": 0.17179072557089212,
+                "powerW": 0.23896886557363947,
+                "curveSamples": 11
+              }
+            ]
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+          "runner": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "run": 48740318614,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "archiveSHA256": "260b6d18284382f4034b5ae0f2bd43fd8f03acb12fb1c19406b8824748ac81e9",
+          "report": "p01-x02/report.json",
+          "reportSHA256": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "actualJSONPointer": "root.rows[5]",
+          "observed": {
+            "observations": [
+              {
+                "wiring": "voltage-divider",
+                "voltageV": 1.3910463721455397,
+                "currentA": 0.17179072557089212,
+                "powerW": 0.23896886557363947,
+                "curveSamples": 11
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+      "priorScienceClaim": "Raw loaded-source and half-deflection circuit observations, nonlinear lamp relation or integer-graduation instrument readings were independently compared per stock. Play advances the host clock, but fixed apparatus readings do not drift; a moving apparatus is not asserted.",
+      "correctedScope": "Separate vernier and micrometer indicate 23.46 mm and 5.73 mm at authored geometry; exact integer tick indices govern quantization, including negative controls on off-grid inputs. Do not replace a physical measurement with screen coordinates.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+          "runner": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "run": 48740318614,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "archiveSHA256": "260b6d18284382f4034b5ae0f2bd43fd8f03acb12fb1c19406b8824748ac81e9",
+          "report": "p01-x02/report.json",
+          "reportSHA256": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "actualJSONPointer": "root.rows[6]",
+          "observed": {
+            "observations": [
+              {
+                "targetMm": [
+                  23.46,
+                  5.73
+                ],
+                "tick": [
+                  1173,
+                  573
+                ],
+                "N": 50,
+                "readout": [
+                  23.46,
+                  5.73
+                ],
+                "indices": [
+                  23,
+                  23
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "fb5542558debd156d15a77881deb31f5420acde4",
+          "runner": "ddfee5b2ae61cad7026a6bf0993a5a7f71875532",
+          "run": 48740318614,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48740318614/artifacts/16498698019",
+          "archiveSHA256": "260b6d18284382f4034b5ae0f2bd43fd8f03acb12fb1c19406b8824748ac81e9",
+          "report": "p01-x02/report.json",
+          "reportSHA256": "f928b86d551b59077bfcd8a1f990b2cbfac831073261f2f9d2077a3d013b026e",
+          "actualJSONPointer": "root.rows[7]",
+          "observed": {
+            "observations": [
+              {
+                "targetMm": [
+                  23.46,
+                  5.73
+                ],
+                "tick": [
+                  1173,
+                  573
+                ],
+                "N": 50,
+                "readout": [
+                  23.46,
+                  5.73
+                ],
+                "indices": [
+                  23,
+                  23
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "builder-custom-ode-lab/harmonic-undamped",
+      "priorScienceClaim": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host.",
+      "correctedScope": "This row alone checks x=1.5 cos(4t) and v=−6 sin(4t), signed zero crossings and near-constant energy. Scope is actual samples and explicit twelve-step input check, not sibling ODEs.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "59f6b5fd65d59f70b529dbf0ebb228ea9a848aaf",
+          "run": 48750214362,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48750214362/artifacts/16502793007",
+          "archiveSHA256": "e0a2a4fc814dcc7ea63896024462c0bdc83f91948a63101dbd271ad7a6d43bed",
+          "report": "a01-oscillators/report.json",
+          "reportSHA256": "65a3ba0e859ab2a7e0e6e0804cf1da02d1d4515a2e96d2516c3a2753e643c5dc",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "maxima": {
+              "errPos": 5.367451483273555e-9,
+              "errVel": 2.459367587359651e-8,
+              "relativeEnergyDrift": 1.282963858607723e-10
+            }
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "59f6b5fd65d59f70b529dbf0ebb228ea9a848aaf",
+          "run": 48750214362,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48750214362/artifacts/16502793007",
+          "archiveSHA256": "e0a2a4fc814dcc7ea63896024462c0bdc83f91948a63101dbd271ad7a6d43bed",
+          "report": "a01-oscillators/report.json",
+          "reportSHA256": "65a3ba0e859ab2a7e0e6e0804cf1da02d1d4515a2e96d2516c3a2753e643c5dc",
+          "actualJSONPointer": "root.rows[1]",
+          "observed": {
+            "maxima": {
+              "errPos": 5.452338247557975e-9,
+              "errVel": 2.4590463887363967e-8,
+              "relativeEnergyDrift": 1.2859422169084508e-10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+      "priorScienceClaim": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host.",
+      "correctedScope": "Damped, driven nonlinear custom expression: after native forcing edit, independently integrated position/velocity and kinetic (not conserved mechanical) energy match at the product time. Unedited drive at the same time gives a visibly different response. No harmonic closed form is asserted.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "archiveSHA256": "db1e0e220a6bebb6d8f3b23ef91f43380d6544d35deb309c46e7baa4f2f2dac8",
+          "report": "dot-direct-b5-two-classroom-odes/report.json",
+          "reportSHA256": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "final": {
+              "t": 0.8958333333333314,
+              "template": "custom-expr",
+              "solverValid": 1,
+              "x": -0.8236961860027744,
+              "v": -1.3384379462100373,
+              "kineticEnergy": 0.8957080679274714
+            },
+            "reference": {
+              "x": -0.8236961862481876,
+              "v": -1.3384379442767076,
+              "energy": 0.8957080653398295
+            },
+            "maxError": {
+              "pos": 4.259614050372562e-10,
+              "vel": 1.933329718539767e-9,
+              "energy": 2.766249451724434e-9
+            }
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "archiveSHA256": "db1e0e220a6bebb6d8f3b23ef91f43380d6544d35deb309c46e7baa4f2f2dac8",
+          "report": "dot-direct-b5-two-classroom-odes/report.json",
+          "reportSHA256": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "actualJSONPointer": "root.rows[1]",
+          "observed": {
+            "final": {
+              "t": 0.9166666666666646,
+              "template": "custom-expr",
+              "solverValid": 1,
+              "x": -0.849956871994056,
+              "v": -1.181609444437999,
+              "kineticEnergy": 0.6981004395925383
+            },
+            "reference": {
+              "x": -0.8499568722085218,
+              "v": -1.1816094423984764,
+              "energy": 0.6981004371826192
+            },
+            "maxError": {
+              "pos": 4.261369868086007e-10,
+              "vel": 2.039522550845163e-9,
+              "energy": 2.787619690636234e-9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+      "priorScienceClaim": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host.",
+      "correctedScope": "Ideal central two-body worksheet: outside the separately marked core, the orbital energy and signed angular momentum are conserved. Compare the actual authored central-force orbit with the independent invariants; not a scalar spring oscillator.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502690171",
+          "archiveSHA256": "eb495df38bb2fe4d47a0c1160172e6d3fea00363382544b78798d46f648df3c7",
+          "report": "dot-direct-b5-ideal-central-conservation/report.json",
+          "reportSHA256": "ba380594b73fef29dbee3fa380eac63f765411a7fcdc7b761c2b65c2b703a6ed",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "invariants": {
+              "expectedEnergy": -3.0057142857142853,
+              "expectedAngular": 2.2399999999999998,
+              "energyMax": 3.3898555074074466e-9,
+              "angularMax": 1.2878587085651816e-14
+            }
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502690171",
+          "archiveSHA256": "eb495df38bb2fe4d47a0c1160172e6d3fea00363382544b78798d46f648df3c7",
+          "report": "dot-direct-b5-ideal-central-conservation/report.json",
+          "reportSHA256": "ba380594b73fef29dbee3fa380eac63f765411a7fcdc7b761c2b65c2b703a6ed",
+          "actualJSONPointer": "root.rows[1]",
+          "observed": {
+            "invariants": {
+              "expectedEnergy": -3.0057142857142853,
+              "expectedAngular": 2.2399999999999998,
+              "energyMax": 3.4670506465772633e-9,
+              "angularMax": 1.2878587085651816e-14
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+      "priorScienceClaim": "Against x=1.5cos(4t), 108 Web and 92 offline distinct real samples include signed zero-crossing brackets; local mass changes 1 to 2 and twelve exact fixed-tick coordinates and velocities are checked on each host.",
+      "correctedScope": "Driven angular pendulum uses its own nonlinear equation and native drive edit. Compare actual angle, angular speed and the specific recorded energy field with an independent numerical trajectory for that drive; no unforced energy conservation claim.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "archiveSHA256": "db1e0e220a6bebb6d8f3b23ef91f43380d6544d35deb309c46e7baa4f2f2dac8",
+          "report": "dot-direct-b5-two-classroom-odes/report.json",
+          "reportSHA256": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "actualJSONPointer": "root.rows[2]",
+          "observed": {
+            "final": {
+              "t": 0.912499999999998,
+              "template": "lagrangian-pendulum",
+              "solverValid": 1,
+              "theta": -0.8378490190004139,
+              "omega": -1.505895617954819,
+              "energy": 4.377043467555669
+            },
+            "reference": {
+              "x": -0.8378490191694205,
+              "v": -1.5058956168823494,
+              "energy": 4.377043467171587
+            },
+            "maxError": {
+              "pos": 2.9099056497727815e-10,
+              "vel": 1.0724696686281732e-9,
+              "energy": 5.872839992093759e-10
+            }
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16501143079",
+          "archiveSHA256": "db1e0e220a6bebb6d8f3b23ef91f43380d6544d35deb309c46e7baa4f2f2dac8",
+          "report": "dot-direct-b5-two-classroom-odes/report.json",
+          "reportSHA256": "06f4adea7fd8361c32a614b7a9204be0b8701f206b8037e03779ebc3e12321f4",
+          "actualJSONPointer": "root.rows[3]",
+          "observed": {
+            "final": {
+              "t": 0.9291666666666646,
+              "template": "lagrangian-pendulum",
+              "solverValid": 1,
+              "theta": -0.8619529486559543,
+              "omega": -1.3862444241720138,
+              "energy": 4.3814660683357936
+            },
+            "reference": {
+              "x": -0.8619529488069979,
+              "v": -1.38624442306547,
+              "energy": 4.381466067925516
+            },
+            "maxError": {
+              "pos": 2.9208807594827135e-10,
+              "vel": 1.1065437455215488e-9,
+              "energy": 5.885150144990803e-10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+      "priorScienceClaim": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence.",
+      "correctedScope": "Finite contact with kinetic Coulomb friction until no slip; the separate native edited pure-rolling control retains ẋ = Rω and actual multi-revolution phase. Rigid-body spin is not the host wall-clock angle.",
+      "raw": [
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "bd292ffc71d3e626ade3046309c238c613bd4ba5",
+          "run": 48743750195,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743750195/artifacts/16500800750",
+          "archiveSHA256": "fb924b36754ce5a1b7f7449dd65060ec503770f62ffd389c991b827afe16a6ce",
+          "report": "dot-direct-c01-qualification-offline/report.json",
+          "reportSHA256": "49c85ea33c0d022689fd987c47ee2eacf4688b83cdf2cd14e47be96e35b4e7a2",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "revolution": {
+              "geometry": [
+                {
+                  "key": "v0Mps",
+                  "start": {
+                    "x": 438.0236842105263,
+                    "y": 209.68315789473684
+                  },
+                  "target": {
+                    "x": 434.16315789473686,
+                    "y": 209.68315789473684
+                  },
+                  "expected": 6,
+                  "parameter": 6,
+                  "rendered": 6,
+                  "t": 0
+                },
+                {
+                  "key": "omega0Radps",
+                  "start": {
+                    "x": 411,
+                    "y": 252.14894736842103
+                  },
+                  "target": {
+                    "x": 387.83684210526314,
+                    "y": 252.14894736842103
+                  },
+                  "expected": 50,
+                  "parameter": 50,
+                  "rendered": 50,
+                  "t": 0
+                }
+              ],
+              "t": 0.1791666666666668,
+              "thetaRad": 8.958333333333332,
+              "turns": 1.4257630318648955,
+              "omegaRadPerS": 50,
+              "viewAngleRad": -8.958333333333332,
+              "rollingMode": "pure-rolling",
+              "physics": {
+                "t": 0.1791666666666668,
+                "x": 1.0750000000000002,
+                "v": 6,
+                "omegaR": 6,
+                "slipSpeed": 0,
+                "currentEnergyJ": 50.4,
+                "translationalEnergyJ": 36,
+                "rotationalEnergyJ": 14.399999999999999,
+                "potentialEnergyJ": 0,
+                "dissipatedEnergyJ": 0,
+                "frictionN": 0,
+                "accelerationMps2": 0,
+                "angularMomentumContact": 2.016,
+                "requiredStaticMu": 0
+              },
+              "initialSpoke": {
+                "start": {
+                  "x": 400,
+                  "y": 270.22789473684213
+                },
+                "tip": {
+                  "x": 415.4421052631579,
+                  "y": 270.22789473684213
+                },
+                "line": {
+                  "from": {
+                    "x": 400,
+                    "y": 270.22789473684213
+                  },
+                  "to": {
+                    "x": 415.4421052631579,
+                    "y": 270.22789473684213
+                  },
+                  "stroke": "#fb7185",
+                  "width": 1.899999976158142,
+                  "time": 1157.9000000000233
+                },
+                "expectedAngle": 0,
+                "theta": 0
+              },
+              "finalSpoke": {
+                "start": {
+                  "x": 535.1184210526317,
+                  "y": 270.22789473684213
+                },
+                "tip": {
+                  "x": 521.3259522048435,
+                  "y": 277.17241905757453
+                },
+                "line": {
+                  "from": {
+                    "x": 535.1184210526317,
+                    "y": 270.22789473684213
+                  },
+                  "to": {
+                    "x": 521.3259522048435,
+                    "y": 277.17241905757453
+                  },
+                  "stroke": "#4ade80",
+                  "width": 1.899999976158142,
+                  "time": 3077.7000000000116
+                },
+                "expectedAngle": -8.958333333333332,
+                "theta": 8.958333333333332
+              },
+              "lateFrameGeometryEdit": "blocked"
+            }
+          }
+        },
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "bd292ffc71d3e626ade3046309c238c613bd4ba5",
+          "run": 48743750195,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48743750195/artifacts/16500800750",
+          "archiveSHA256": "fb924b36754ce5a1b7f7449dd65060ec503770f62ffd389c991b827afe16a6ce",
+          "report": "dot-direct-c01-qualification-web/report.json",
+          "reportSHA256": "bb221b9353002537332f38b714f65651d12b9c3c509d054b0a12d57df33499bf",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "revolution": {
+              "geometry": [
+                {
+                  "key": "v0Mps",
+                  "start": {
+                    "x": 637.5602758379888,
+                    "y": 219.89207053072624
+                  },
+                  "target": {
+                    "x": 632.935593575419,
+                    "y": 219.89207053072624
+                  },
+                  "expected": 6,
+                  "parameter": 6,
+                  "rendered": 6,
+                  "t": 0
+                },
+                {
+                  "key": "omega0Radps",
+                  "start": {
+                    "x": 605.1875,
+                    "y": 270.7635754189944
+                  },
+                  "target": {
+                    "x": 577.439406424581,
+                    "y": 270.7635754189944
+                  },
+                  "expected": 50,
+                  "parameter": 50,
+                  "rendered": 50,
+                  "t": 0
+                }
+              ],
+              "t": 0.2000000000000002,
+              "thetaRad": 10.000000000000002,
+              "turns": 1.5915494309189537,
+              "omegaRadPerS": 50,
+              "viewAngleRad": -10.000000000000002,
+              "rollingMode": "pure-rolling",
+              "physics": {
+                "t": 0.2000000000000002,
+                "x": 1.1999999999999997,
+                "v": 6,
+                "omegaR": 6,
+                "slipSpeed": 0,
+                "currentEnergyJ": 50.4,
+                "translationalEnergyJ": 36,
+                "rotationalEnergyJ": 14.399999999999999,
+                "potentialEnergyJ": 0,
+                "dissipatedEnergyJ": 0,
+                "frictionN": 0,
+                "accelerationMps2": 0,
+                "angularMomentumContact": 2.016,
+                "requiredStaticMu": 0
+              },
+              "initialSpoke": {
+                "start": {
+                  "x": 531.0625,
+                  "y": 290.4853282122905
+                },
+                "tip": {
+                  "x": 549.5612290502793,
+                  "y": 290.4853282122905
+                },
+                "line": {
+                  "from": {
+                    "x": 531.0625,
+                    "y": 290.4853282122905
+                  },
+                  "to": {
+                    "x": 549.5612290502793,
+                    "y": 290.4853282122905
+                  },
+                  "stroke": "#fb7185",
+                  "width": 1.899999976158142,
+                  "time": 633.2000000000116
+                },
+                "expectedAngle": 0,
+                "theta": 0
+              },
+              "finalSpoke": {
+                "start": {
+                  "x": 692.9263791899441,
+                  "y": 290.4853282122905
+                },
+                "tip": {
+                  "x": 677.4046223197553,
+                  "y": 280.42162908431607
+                },
+                "line": {
+                  "from": {
+                    "x": 692.9263791899441,
+                    "y": 290.4853282122905
+                  },
+                  "to": {
+                    "x": 677.4046223197553,
+                    "y": 280.42162908431607
+                  },
+                  "stroke": "#4ade80",
+                  "width": 1.899999976158142,
+                  "time": 9361.299999999988
+                },
+                "expectedAngle": -10.000000000000002,
+                "theta": 10.000000000000002
+              },
+              "lateFrameGeometryEdit": "blocked"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+      "priorScienceClaim": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence.",
+      "correctedScope": "Edited cylinder: u₀=21 m/s, center stops before rolling locks, then signed velocity locks at −2 m/s and the center subsequently passes back through its origin. Distinguish center stop, no-slip transition and origin return.",
+      "raw": [
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "archiveSHA256": "c6a67dfe5711fd5a4031bfd268e144084dfd0fa8cc858abfb6cdee43b9bdddcb",
+          "report": "dot-direct-c01-complete-offline/report.json",
+          "reportSHA256": "7357425fec636b316ab16ee6f4ab01129e2db8c5d56d7dbe5801335d4a21a80c",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "physics": {
+              "editedInputs": {
+                "v0Mps": 5,
+                "omega0Radps": -100,
+                "radiusM": 0.16,
+                "shape": "solid-cylinder",
+                "massKg": 2.5,
+                "muK": 0.35
+              },
+              "u0": 21,
+              "transitionTimeExpectedS": 2.040816326530612,
+              "transitionSpeedExpectedMps": -2,
+              "comStopTimeS": 1.4577259475218658,
+              "returnToOriginExpectedS": 3.571428571428571,
+              "initialEnergyJ": 191.25,
+              "preLock": {
+                "t": 1.7124999999999952,
+                "x": 3.5329945312499174,
+                "v": -0.8738750000000272,
+                "u": 3.378374999999911,
+                "frictionN": -8.575000000000001
+              },
+              "postLock": {
+                "t": 2.212500000000005,
+                "x": 2.717857142857039,
+                "v": -1.999999999999992,
+                "omegaR": -1.999999999999992,
+                "u": 0
+              },
+              "afterOrigin": {
+                "t": 3.8125000000000844,
+                "x": -0.4821428571429495,
+                "v": -1.999999999999992,
+                "u": 0
+              }
+            }
+          }
+        },
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "archiveSHA256": "c6a67dfe5711fd5a4031bfd268e144084dfd0fa8cc858abfb6cdee43b9bdddcb",
+          "report": "dot-direct-c01-complete-web/report.json",
+          "reportSHA256": "a8d07310fba9830629361469e5f2f54985965db3bbbe627e7e8b0cb1c875c721",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "physics": {
+              "editedInputs": {
+                "v0Mps": 5,
+                "omega0Radps": -100,
+                "radiusM": 0.16,
+                "shape": "solid-cylinder",
+                "massKg": 2.5,
+                "muK": 0.35
+              },
+              "u0": 21,
+              "transitionTimeExpectedS": 2.040816326530612,
+              "transitionSpeedExpectedMps": -2,
+              "comStopTimeS": 1.4577259475218658,
+              "returnToOriginExpectedS": 3.571428571428571,
+              "initialEnergyJ": 191.25,
+              "preLock": {
+                "t": 1.6958333333333286,
+                "x": 3.547082725694363,
+                "v": -0.8167083333333603,
+                "u": 3.5498749999999113,
+                "frictionN": -8.575000000000001
+              },
+              "postLock": {
+                "t": 2.1625000000000023,
+                "x": 2.8178571428570387,
+                "v": -1.999999999999992,
+                "omegaR": -1.999999999999992,
+                "u": 0
+              },
+              "afterOrigin": {
+                "t": 3.762500000000082,
+                "x": -0.3821428571429499,
+                "v": -1.999999999999992,
+                "u": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+      "priorScienceClaim": "Real notebook C01 native rigid-body trajectories, impact/rolling event or owner reaction and original independent signed-timing checks; see exact per-host evidence.",
+      "correctedScope": "Four shape-dependent accelerations for pure rolling under gravity. Native 32° requested on the authored grid snaps to 30°; a thin ring gives a=g sinθ/(1+I/mR²)=2.45 m/s², not an impact or a common acceleration.",
+      "raw": [
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "archiveSHA256": "c6a67dfe5711fd5a4031bfd268e144084dfd0fa8cc858abfb6cdee43b9bdddcb",
+          "report": "dot-direct-c01-complete-offline/report.json",
+          "reportSHA256": "7357425fec636b316ab16ee6f4ab01129e2db8c5d56d7dbe5801335d4a21a80c",
+          "actualJSONPointer": "root.rows[1]",
+          "observed": {
+            "physics": {
+              "editedInputs": {
+                "shape": "thin-ring",
+                "massKg": 2.5,
+                "radiusM": 0.16,
+                "requestedInclineDeg": 32,
+                "snappedInclineDeg": 30
+              },
+              "inactive": {
+                "v0Mps": "hidden; initialized to zero",
+                "omega0Radps": "hidden; initialized to zero",
+                "muK": "hidden; not used in ideal race"
+              },
+              "selectedAccelerationMps2": 2.4499999999999997,
+              "selectedStaticFrictionN": -6.124999999999999,
+              "selectedRequiredStaticMu": 0.28867513459481287,
+              "live": {
+                "t": 0.6999999999999987,
+                "x": 0.600250000000001,
+                "v": 1.7150000000000043,
+                "omegaR": 1.7150000000000043,
+                "frictionN": -6.124999999999999,
+                "energyJ": 2.5757174171303632e-14
+              },
+              "paintedRows": {
+                "distanceVelocity": [
+                  "s=0.86 m · v=2.45 m/s",
+                  "s=0.8 m · v=2.29 m/s",
+                  "s=0.72 m · v=2.06 m/s",
+                  "s=0.6 m · v=1.71 m/s"
+                ],
+                "accelerationAndTraction": [
+                  "a=3.5 m/s² · μₛ≥0.165",
+                  "a=3.27 m/s² · μₛ≥0.192",
+                  "a=2.94 m/s² · μₛ≥0.231",
+                  "a=2.45 m/s² · μₛ≥0.289"
+                ],
+                "bodyTimeEstimates": [
+                  0.7000000000000001,
+                  0.7010204081632654,
+                  0.7006802721088435,
+                  0.6979591836734694
+                ]
+              }
+            }
+          }
+        },
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "e30b99d39049baa730c4d050951fd4354c4ea1cd",
+          "run": 48747861798,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48747861798/artifacts/16502457192",
+          "archiveSHA256": "c6a67dfe5711fd5a4031bfd268e144084dfd0fa8cc858abfb6cdee43b9bdddcb",
+          "report": "dot-direct-c01-complete-web/report.json",
+          "reportSHA256": "a8d07310fba9830629361469e5f2f54985965db3bbbe627e7e8b0cb1c875c721",
+          "actualJSONPointer": "root.rows[1]",
+          "observed": {
+            "physics": {
+              "editedInputs": {
+                "shape": "thin-ring",
+                "massKg": 2.5,
+                "radiusM": 0.16,
+                "requestedInclineDeg": 32,
+                "snappedInclineDeg": 30
+              },
+              "inactive": {
+                "v0Mps": "hidden; initialized to zero",
+                "omega0Radps": "hidden; initialized to zero",
+                "muK": "hidden; not used in ideal race"
+              },
+              "selectedAccelerationMps2": 2.4499999999999997,
+              "selectedStaticFrictionN": -6.124999999999999,
+              "selectedRequiredStaticMu": 0.28867513459481287,
+              "live": {
+                "t": 0.6458333333333323,
+                "x": 0.5109483506944457,
+                "v": 1.5822916666666704,
+                "omegaR": 1.5822916666666702,
+                "frictionN": -6.124999999999999,
+                "energyJ": 1.509903313490213e-14
+              },
+              "paintedRows": {
+                "distanceVelocity": [
+                  "s=0.73 m · v=2.26 m/s",
+                  "s=0.68 m · v=2.11 m/s",
+                  "s=0.61 m · v=1.9 m/s",
+                  "s=0.51 m · v=1.58 m/s"
+                ],
+                "accelerationAndTraction": [
+                  "a=3.5 m/s² · μₛ≥0.165",
+                  "a=3.27 m/s² · μₛ≥0.192",
+                  "a=2.94 m/s² · μₛ≥0.231",
+                  "a=2.45 m/s² · μₛ≥0.289"
+                ],
+                "bodyTimeEstimates": [
+                  0.6457142857142857,
+                  0.6459183673469389,
+                  0.6462585034013605,
+                  0.6448979591836735
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+      "priorScienceClaim": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts.",
+      "correctedScope": "Native m₁ 1→1.5 kg with independent t=0 energy and two rigid-link length constraints through a live sample. The measurement is calculated from native angles and parameters, not inferred from the picture. No assertion of harmonic normal-mode beating.",
+      "raw": [
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "run": 48748469324,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "archiveSHA256": "e6c822a34676a884a5fd99c08e966ed4732400bcd6943eb55953c9f0099906dc",
+          "report": "dot-direct-c02-double-pendulum-offline/report.json",
+          "reportSHA256": "12b31153816d68fb327782ec666f23bf015593cb1fa661c26818527008ae424b",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "initialEnergy": {
+              "readoutJ": 24.25376259469858,
+              "independentJ": 24.25376259469858
+            },
+            "rigidLengthOracle": {
+              "initial": {
+                "upperLengthM": 1,
+                "lowerLengthM": 1
+              },
+              "sampled": {
+                "upperLengthM": 1,
+                "lowerLengthM": 1.0000000000000002
+              },
+              "note": "Analytic rigid-chain coordinates computed independently from visible live parameters and angle readouts; not a pixel-derived rod-length measurement."
+            }
+          }
+        },
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "run": 48748469324,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "archiveSHA256": "e6c822a34676a884a5fd99c08e966ed4732400bcd6943eb55953c9f0099906dc",
+          "report": "dot-direct-c02-double-pendulum-web/report.json",
+          "reportSHA256": "458c6f81f3eeccfad4bbd4c843eba252a482f5381b727b6b98ad2df4da2b05bc",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "initialEnergy": {
+              "readoutJ": 24.25376259469858,
+              "independentJ": 24.25376259469858
+            },
+            "rigidLengthOracle": {
+              "initial": {
+                "upperLengthM": 1,
+                "lowerLengthM": 1
+              },
+              "sampled": {
+                "upperLengthM": 1,
+                "lowerLengthM": 0.9999999999999999
+              },
+              "note": "Analytic rigid-chain coordinates computed independently from visible live parameters and angle readouts; not a pixel-derived rod-length measurement."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+      "priorScienceClaim": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts.",
+      "correctedScope": "This row alone checks superposition of the symmetric/antisymmetric eigenmodes, signed energy transfer, and the change of coupling constant. Distinct actual host samples and independent modal residuals are reported per origin.",
+      "raw": [
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "59f6b5fd65d59f70b529dbf0ebb228ea9a848aaf",
+          "run": 48750214362,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48750214362/artifacts/16502793007",
+          "archiveSHA256": "e0a2a4fc814dcc7ea63896024462c0bdc83f91948a63101dbd271ad7a6d43bed",
+          "report": "a01-oscillators/report.json",
+          "reportSHA256": "65a3ba0e859ab2a7e0e6e0804cf1da02d1d4515a2e96d2516c3a2753e643c5dc",
+          "actualJSONPointer": "root.rows[2]",
+          "observed": {
+            "maxima": {
+              "errPos": 0.000003164839794414509,
+              "errVel": 0.000018021882082774887,
+              "relativeEnergyDrift": 0.0000019820132219588212
+            }
+          }
+        },
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "59f6b5fd65d59f70b529dbf0ebb228ea9a848aaf",
+          "run": 48750214362,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48750214362/artifacts/16502793007",
+          "archiveSHA256": "e0a2a4fc814dcc7ea63896024462c0bdc83f91948a63101dbd271ad7a6d43bed",
+          "report": "a01-oscillators/report.json",
+          "reportSHA256": "65a3ba0e859ab2a7e0e6e0804cf1da02d1d4515a2e96d2516c3a2753e643c5dc",
+          "actualJSONPointer": "root.rows[3]",
+          "observed": {
+            "maxima": {
+              "errPos": 0.000003155862712003743,
+              "errVel": 0.000017944745587250566,
+              "relativeEnergyDrift": 0.0000019688861143039664
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+      "priorScienceClaim": "Independent two-eigenfrequency superposition against 130 Web and 108 offline distinct real samples, signed transfer and energy; kc 10 to 15 verified with twelve fixed-clock positions on both hosts.",
+      "correctedScope": "Native straight inertial track rotating into disk coordinates. Compare actual r_rot=R(−Ωt)r_lab, rotated velocity, Coriolis and centrifugal magnitudes after the speed edit. This study is not a pair of coupled oscillators.",
+      "raw": [
+        {
+          "host": "file",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "run": 48748469324,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "archiveSHA256": "e6c822a34676a884a5fd99c08e966ed4732400bcd6943eb55953c9f0099906dc",
+          "report": "dot-direct-c02-coriolis-offline/report.json",
+          "reportSHA256": "bd84c0598c8f1878e65ffce0f1d4dfcb5353e94938b3e9c4de35c3766d70c96e",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "dynamicReadouts": {
+              "time": 0.30000000000000016,
+              "labRadius": 0.39,
+              "rotRadius": 0.39,
+              "positionError": 2.246e-15,
+              "velocityError": 2.895e-15,
+              "coriolisAccel": 3.316,
+              "centrifugalAccel": 0.562
+            },
+            "independentRotatingFrameOracle": {
+              "labRadius": 0.39000000000000024,
+              "rotX": 0.3649997612343948,
+              "rotY": -0.13738695097728523,
+              "rotVx": 1.0518015296085732,
+              "rotVy": -0.8959562167388908,
+              "coriolisAccel": 3.3160184317943715,
+              "centrifugalAccel": 0.5616000000000003
+            }
+          }
+        },
+        {
+          "host": "web",
+          "observedProduct": "cf3a613aa2cf696c00306b7315b6c5a35aca7839",
+          "runner": "819c55a97e08a2d6dee41ce26b6b79b03c3667ca",
+          "run": 48748469324,
+          "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/48748469324/artifacts/16501507855",
+          "archiveSHA256": "e6c822a34676a884a5fd99c08e966ed4732400bcd6943eb55953c9f0099906dc",
+          "report": "dot-direct-c02-coriolis-web/report.json",
+          "reportSHA256": "20ca29b9b2af76f51b96eeb071e678a928b6332663577e30d31324a497cc2d10",
+          "actualJSONPointer": "root.rows[0]",
+          "observed": {
+            "dynamicReadouts": {
+              "time": 0.28333333333333355,
+              "labRadius": 0.368,
+              "rotRadius": 0.368,
+              "positionError": 2.084e-15,
+              "velocityError": 2.62e-15,
+              "coriolisAccel": 3.295,
+              "centrifugalAccel": 0.53
+            },
+            "independentRotatingFrameOracle": {
+              "labRadius": 0.3683333333333336,
+              "rotX": 0.3472479684696078,
+              "rotY": -0.12283441227186681,
+              "rotVx": 1.07817977046061,
+              "rotVy": -0.8502307819465884,
+              "coriolisAccel": 3.2954053832571195,
+              "centrifugalAccel": 0.5304000000000004
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
