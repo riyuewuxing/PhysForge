@@ -1,0 +1,78 @@
+[
+  {
+    "model": "em-electrostatic-field",
+    "key": "dipole-opposite-charges"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "equal-same-sign-charges"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-three-point-trisection"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-capacitor-tube"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-reordered-potential"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "uniform-equal-potential"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-plate-contact"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-negative-charge"
+  },
+  {
+    "model": "em-electrostatic-field",
+    "key": "deflection-neutral"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-equal-mass-elastic"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "elastic-1d-heavy-hits-light"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "boat-person-recoil"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-miss"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "oblique-grazing"
+  },
+  {
+    "model": "mech-collision-recoil",
+    "key": "boat-zero-speed"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-sodium-violet"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-red-below-cutoff"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-shutter-closed"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-same-frequency-bright"
+  }
+]
