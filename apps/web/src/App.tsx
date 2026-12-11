@@ -26,6 +26,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { isSimulationPluginV3, selectLiveFormulas, type ParamRecord, type SceneDSL, type SimulationPluginV2 } from '@physforge/sim-sdk';
+import { resolveCanonicalModelId } from '@physforge/simulations/catalog';
 import { getStoryDecks, resolvePresentationHotkey, useClassroomStore } from './store/useClassroomStore.js';
 import type { IntentEvidenceDocumentV1 } from '@physforge/workspace-vault';
 import type { StoryCameraCapture } from './presentation/storyCamera.js';
@@ -272,13 +273,6 @@ const ClassroomApp: React.FC = () => {
     v2Plugin.renderMode === 'hybrid' ||
     Boolean(v2Plugin.mountThreeScene);
 
-  useEffect(() => {
-    const search = new URLSearchParams(window.location.search);
-    const modelId = search.get('model');
-    if (modelId) {
-      void store.applyExternalState(modelId, search.get('preset') ?? undefined);
-    }
-  }, [store.applyExternalState]);
 
   const openPresenter = () => {
     if (typeof BroadcastChannel === 'undefined') { setPresenterError('当前浏览器不支持双屏通信'); return; }
@@ -1177,6 +1171,23 @@ const ClassroomApp: React.FC = () => {
   );
 };
 
+/** Resolve a direct classroom link before mounting a *physics* stage. Otherwise
+ * a genuinely different default experiment can paint, collect teacher data and
+ * expose the wrong controls while the named lazy model is still arriving. */
+function RequestedClassroom({model,preset}:{model:string; preset:string|undefined}) {
+  const [readiness,setReadiness]=useState<0|1|2>(0);
+  useEffect(()=>{
+    let mounted=true;
+    void Promise.resolve(useClassroomStore.getState().applyExternalState(model,preset)).then(
+      ()=>{if(mounted)setReadiness(useClassroomStore.getState().loadedPlugin.meta.id===resolveCanonicalModelId(model)?1:2);},
+      ()=>{if(mounted)setReadiness(2);}
+    );
+    return ()=>{mounted=false;};
+  },[model,preset]);
+  if(readiness===1)return <ClassroomApp />;
+  return <div role={readiness===2?'alert':'status'} className="grid h-screen place-items-center">{readiness===2?<span>实验加载失败。<a href={location.pathname}>返回工作台</a></span>:'正在打开所选实验…'}</div>;
+}
+
 export const App: React.FC = () => {
   const query = new URLSearchParams(window.location.search);
   if (query.get('mode') === 'presenter') {
@@ -1184,7 +1195,8 @@ export const App: React.FC = () => {
       <LazyPresenterView sessionId={query.get('session') ?? ''} />
     </Suspense>;
   }
-  return <ClassroomApp />;
+  const model=query.get('model'),preset=query.get('preset')??undefined;
+  return model?<RequestedClassroom key={model+'|'+(preset??'')} model={model} preset={preset}/>:<ClassroomApp />;
 };
 
 export default App;
