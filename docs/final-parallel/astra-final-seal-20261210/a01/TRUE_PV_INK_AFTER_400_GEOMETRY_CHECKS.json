@@ -1,0 +1,197 @@
+{
+  "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "firstPrototype": 48772366120,
+  "r2": 48773585420,
+  "r3": 48774410817,
+  "r3Status": "All 400 native dimension/typography/restore checks passed. NOT PROMOTED: direct raster check of heat cycle found real artwork shrink despite larger canvas on three desktop sizes.",
+  "measuredActualGoldPV": [
+    {
+      "width": 1024,
+      "normal": 84,
+      "projection": 90
+    },
+    {
+      "width": 1729,
+      "normal": 153,
+      "projection": 141
+    },
+    {
+      "width": 1920,
+      "normal": 198,
+      "projection": 181
+    },
+    {
+      "width": 3840,
+      "normal": 417,
+      "projection": 411
+    }
+  ],
+  "measurement": "rect-pv-wide, chalkboard; highest-population horizontal gold segment in the actual left 57% of native canvas, RGB r>145,g>100,r>g,g-b>70; horizontal span. Original source PNG hashes are in the following receipts. Below, contact was also visually inspected; width tracking applies only to this mark.",
+  "archives": [
+    {
+      "artifact": 16519150078,
+      "zip": "sha256:aaf3f67effb5996592ab76424069a6c095879264a845aa1bc678420bd7fff6ee",
+      "report": "b9559736d3f5a0af4d9d15c840996ae6652c597e23b0fac6fc3d9b1fea66940b",
+      "rows": [
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+          "W": 390,
+          "images": [
+            {
+              "name": "rect-pv-wide-390-chalkboard-studio.png",
+              "sha256": "2b1668e3713304da82f9569f74261c7283c42bae31d2c81258cc2961a37cab80",
+              "bytes": 64319
+            },
+            {
+              "name": "rect-pv-wide-390-chalkboard-projector.png",
+              "sha256": "2c9f878f1ac4bb65c7dd795eaf8f8f6a80f8c4a4a6fff00698d8b5e8f755be30",
+              "bytes": 64413
+            },
+            {
+              "name": "rect-pv-wide-390-chalkboard-restored.png",
+              "sha256": "2b1668e3713304da82f9569f74261c7283c42bae31d2c81258cc2961a37cab80",
+              "bytes": 64319
+            },
+            {
+              "name": "rect-pv-wide-390-chalkboard-authentic-studio.png",
+              "sha256": "2b1668e3713304da82f9569f74261c7283c42bae31d2c81258cc2961a37cab80",
+              "bytes": 64319
+            },
+            {
+              "name": "rect-pv-wide-390-chalkboard-authentic-projector.png",
+              "sha256": "2c9f878f1ac4bb65c7dd795eaf8f8f6a80f8c4a4a6fff00698d8b5e8f755be30",
+              "bytes": 64413
+            }
+          ]
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+          "W": 1024,
+          "images": [
+            {
+              "name": "rect-pv-wide-1024-chalkboard-studio.png",
+              "sha256": "fbdeb3194ae401a3bbd0410fe7f083506ba784bf7c8ee7a8c0a0de5a30796dcc",
+              "bytes": 126587
+            },
+            {
+              "name": "rect-pv-wide-1024-chalkboard-projector.png",
+              "sha256": "2dcb85c58743d5432c2b42e76318308da39a558f245889b98d59d0ac7f9d6bf6",
+              "bytes": 82622
+            },
+            {
+              "name": "rect-pv-wide-1024-chalkboard-restored.png",
+              "sha256": "fbdeb3194ae401a3bbd0410fe7f083506ba784bf7c8ee7a8c0a0de5a30796dcc",
+              "bytes": 126587
+            }
+          ]
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+          "W": 1729,
+          "images": [
+            {
+              "name": "rect-pv-wide-1729-chalkboard-studio.png",
+              "sha256": "31eaeabb118e735d042ae05f677f772d68a2fbe3526fa24c577fbe96989a17e4",
+              "bytes": 191981
+            },
+            {
+              "name": "rect-pv-wide-1729-chalkboard-projector.png",
+              "sha256": "d47f2ab4d9bc1687c9a481d6aed16a66bd45ac289bbb26c24247ab3427ccab85",
+              "bytes": 129984
+            },
+            {
+              "name": "rect-pv-wide-1729-chalkboard-restored.png",
+              "sha256": "31eaeabb118e735d042ae05f677f772d68a2fbe3526fa24c577fbe96989a17e4",
+              "bytes": 191981
+            }
+          ]
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+          "W": 1920,
+          "images": [
+            {
+              "name": "rect-pv-wide-1920-chalkboard-studio.png",
+              "sha256": "c236a5fbf2f8dd5a6a3e63c67f14024a0e1672dc3db49b90621028854fa14ec4",
+              "bytes": 227822
+            },
+            {
+              "name": "rect-pv-wide-1920-chalkboard-projector.png",
+              "sha256": "6aca585754085af7e5823e9a78b3bd620adb48dccd945c7db91e8ab006f1601c",
+              "bytes": 169886
+            },
+            {
+              "name": "rect-pv-wide-1920-chalkboard-restored.png",
+              "sha256": "c236a5fbf2f8dd5a6a3e63c67f14024a0e1672dc3db49b90621028854fa14ec4",
+              "bytes": 227822
+            }
+          ]
+        },
+        {
+          "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+          "W": 3840,
+          "images": [
+            {
+              "name": "rect-pv-wide-3840-chalkboard-studio.png",
+              "sha256": "887ae4f9ae2804a259c81596af34abfc8e1afa8295d56919f0232c1fad28cd41",
+              "bytes": 264508
+            },
+            {
+              "name": "rect-pv-wide-3840-chalkboard-projector.png",
+              "sha256": "cb62c35155ae8740a08f13292f38ad1e7f729e531f3076fee5fe6282e82d3d2a",
+              "bytes": 215313
+            },
+            {
+              "name": "rect-pv-wide-3840-chalkboard-restored.png",
+              "sha256": "887ae4f9ae2804a259c81596af34abfc8e1afa8295d56919f0232c1fad28cd41",
+              "bytes": 264508
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": 16519075073,
+      "zip": "sha256:9580e9c3634082ba696ef78f39fde236752a600bf97d670605e0785958cd0c2f",
+      "report": "bec12581fbe9c576932ea763e471595d84afba17021271ddeb35e00c72323d2f",
+      "rows": []
+    },
+    {
+      "artifact": 16518345650,
+      "zip": "sha256:cfffef123d4bb6fefd7e49e477a1749641c2d1805a03430b49acc03333cd1a92",
+      "report": "f7955531391951112fde69c39831333ad9fc2ef870b50deb5dcffbad8ae3f55d",
+      "rows": []
+    },
+    {
+      "artifact": 16518160740,
+      "zip": "sha256:02b2b2de6063956f557a262560cbdefe79b5db09c2a4c0b52124f8a9fe8f7c29",
+      "report": "ec5af28c4b038c286fe35c596f5673f666dc34a77346f5a584cd4bcc0ce7f171",
+      "rows": []
+    },
+    {
+      "artifact": 16517767921,
+      "zip": "sha256:a55f7ab16f957a628504825a028de5704298b824043d39bb0dbe0d04243044c2",
+      "report": "1039e846f53d4217d02a6bb453130c4ebbc6202fa277f37ed1f859754ae83978",
+      "rows": []
+    },
+    {
+      "artifact": 16517757676,
+      "zip": "sha256:bbbe029787123c879df699439e894655a9224cfbbec56b5ba199953f9983a133",
+      "report": "5b0ea7db15d399b318292613cf117a5178fe58b3d2ac0917cb0d262d0f77997a",
+      "rows": []
+    },
+    {
+      "artifact": 16517009960,
+      "zip": "sha256:700d7642d4c515577d3fe9d6d54a81ef3bc29f40649b38014fdd28c26eb3b668",
+      "report": "5f84a8303e8423a5739f3ba442f31a1c5a2dae529d417bb99aee9fbb91870792",
+      "rows": []
+    },
+    {
+      "artifact": 16516994633,
+      "zip": "sha256:35f86f72ede466be7cb52e168c0b7e4124c282b324bbc93c4a6cb78ae8b5402e",
+      "report": "bb5939fbe4faf969fc1f4ed8e4d2977b1b5ad7260c966df2159b74acd7ae5dcb",
+      "rows": []
+    }
+  ],
+  "next": "Repair true static geometry by preserving full-height desktop stage with genuine tools still visible, measure rendered physical unit as well as stage; do not claim previous UI test alone accepted visual."
+}
