@@ -26,6 +26,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { isSimulationPluginV3, selectLiveFormulas, type ParamRecord, type SceneDSL, type SimulationPluginV2 } from '@physforge/sim-sdk';
+import { resolveCanonicalModelId } from '@physforge/simulations/catalog';
 import { getStoryDecks, resolvePresentationHotkey, useClassroomStore } from './store/useClassroomStore.js';
 import type { IntentEvidenceDocumentV1 } from '@physforge/workspace-vault';
 import type { StoryCameraCapture } from './presentation/storyCamera.js';
@@ -1177,14 +1178,14 @@ function RequestedClassroom({model,preset}:{model:string; preset:string|undefine
   const [readiness,setReadiness]=useState<0|1|2>(0);
   useEffect(()=>{
     let mounted=true;
-    void useClassroomStore.getState().applyExternalState(model,preset).then(
-      ()=>{if(mounted)setReadiness(1);},
+    void Promise.resolve(useClassroomStore.getState().applyExternalState(model,preset)).then(
+      ()=>{if(mounted)setReadiness(useClassroomStore.getState().loadedPlugin.meta.id===resolveCanonicalModelId(model)?1:2);},
       ()=>{if(mounted)setReadiness(2);}
     );
     return ()=>{mounted=false;};
   },[model,preset]);
   if(readiness===1)return <ClassroomApp />;
-  return <div role={readiness===2?'alert':'status'} className="grid h-screen place-items-center">{readiness===2?'实验加载失败，请刷新重试。':'正在打开所选实验…'}</div>;
+  return <div role={readiness===2?'alert':'status'} className="grid h-screen place-items-center">{readiness===2?<span>实验加载失败。<a href={location.pathname}>返回工作台</a></span>:'正在打开所选实验…'}</div>;
 }
 
 export const App: React.FC = () => {

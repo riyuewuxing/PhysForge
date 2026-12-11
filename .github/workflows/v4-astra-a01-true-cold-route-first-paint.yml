@@ -15,6 +15,7 @@ env:
 jobs:
   photographed_first_paint:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    # R2: await the declared void-or-promise and handle a resolved unknown model.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
