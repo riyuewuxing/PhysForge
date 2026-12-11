@@ -1,0 +1,116 @@
+name: '4693 all nine authorized E10 classroom stocks: actual WebGL picking, hidden-geometry negative and zero-field particle control, true new native physics both hosts'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-nine-lawful-e10-native-ray-owners.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: 469323f1592d3e9f49d907652f3f57d7c73f6792
+  P01_VERIFIED_BUILD_SHA: 469323f1592d3e9f49d907652f3f57d7c73f6792
+  P01_X02_PRODUCT: 469323f1592d3e9f49d907652f3f57d7c73f6792
+  PHYSFORGE_BUILD_SHA: 469323f1592d3e9f49d907652f3f57d7c73f6792
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  two_native_physics_edits:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {lane: [conductor,uniform,zero,web-physics,file-physics]}
+    env:
+      PF_BASE: pages
+      PF_LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml apps packages simulations content scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-route4693-final-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48767341602
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-route4693-final-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48767341602
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Verify delivered release bytes before launching unmodified teaching plugin
+        run: |
+          set -euo pipefail
+          (cd "native-bases/$PF_BASE-dist"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "evidence/$PF_BASE.SHA256SUMS"
+          cmp "evidence/$PF_BASE.SHA256SUMS" "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/$PF_BASE.SHA256SUMS)" = 648
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          mkdir -p apps/web;mv "native-bases/$PF_BASE-dist" apps/web/dist
+          if [ "$PF_LANE" = web-physics ] || [ "$PF_LANE" = file-physics ];then
+            export PF_HOST="${PF_LANE%-physics}"
+            mkdir -p offline;cp "$(find proof -name 'em-3d-magnetic-fields--finite-solenoid-3d.html' -print -quit)" offline/
+            PF_ENTRY="$(jq -er '.entry' "$(find proof -name 'pages.json' -print -quit)")";export PF_ENTRY
+            mkdir -p display;ln -s "$PWD/apps/web/dist" display/PhysForge
+            python3 -m http.server 4173 --directory display --bind 127.0.0.1 >evidence/physics-http.log 2>&1 &
+            trap 'jobs -pr|xargs -r kill 2>/dev/null || true' EXIT
+            timeout 640 node "$A01/e10_nine_native.mjs"
+          else
+            timeout 640 node "$A01/route4693_nine_actual_3d_owners.mjs"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-4693-e10-native-${{ matrix.lane }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
