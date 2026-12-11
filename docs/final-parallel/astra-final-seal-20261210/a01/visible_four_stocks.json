@@ -1,0 +1,26 @@
+[
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-sodium-violet",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "measurement": "quantumRendered"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-red-below-cutoff",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "measurement": "quantumRendered"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-shutter-closed",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "measurement": "quantumRendered"
+  },
+  {
+    "model": "modern-photoelectric-compton",
+    "key": "photoelectric-same-frequency-bright",
+    "authorization": "MODEL_LOCAL_CLASSROOM",
+    "measurement": "quantumRendered"
+  }
+]
