@@ -1,0 +1,444 @@
+{
+  "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "source": "native_cold_allowlist.json + exact complement of PUPIL_59_ACTUAL_PROJECTION_4693.json",
+  "models": [
+    {
+      "model": "builder-circuit-mna",
+      "initial": "divider-lamp-measurement",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "divider-lamp-measurement",
+        "rc-charging-curve",
+        "rc-discharging-curve",
+        "closed-circuit-max-power",
+        "bridge-capacitor-polarity",
+        "nonlinear-diode-iv",
+        "closed-power-short-circuit",
+        "series-parallel-branches",
+        "nonlinear-lamp-iv"
+      ],
+      "all": [
+        "divider-lamp-measurement",
+        "rc-charging-curve",
+        "rc-discharging-curve",
+        "closed-circuit-max-power",
+        "bridge-capacitor-polarity",
+        "nonlinear-diode-iv",
+        "closed-power-short-circuit",
+        "series-parallel-branches",
+        "nonlinear-lamp-iv"
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "initial": "elastic-equal-mass",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "elastic-equal-mass",
+        "inelastic-collision",
+        "incline-slide-impact",
+        "newtons-cradle-chain",
+        "atwood-udwadia-analytical",
+        "ideal-spring-oscillator"
+      ],
+      "all": [
+        "elastic-equal-mass",
+        "inelastic-collision",
+        "incline-slide-impact",
+        "newtons-cradle-chain",
+        "atwood-udwadia-analytical",
+        "ideal-spring-oscillator"
+      ]
+    },
+    {
+      "model": "builder-optics-ray",
+      "initial": "tir-water-air",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "tir-water-air",
+        "parallel-glass-slab",
+        "prism-dispersion",
+        "optical-fiber",
+        "double-slit-interference",
+        "thin-lens-real-image"
+      ],
+      "all": [
+        "tir-water-air",
+        "parallel-glass-slab",
+        "prism-dispersion",
+        "optical-fiber",
+        "double-slit-interference",
+        "thin-lens-real-image"
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "initial": "sine-ac-neutral-plane",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "sine-ac-neutral-plane",
+        "half-wave-rectifier-rms",
+        "duty-square-wave-rms",
+        "dc-ac-superposition",
+        "full-wave-rectifier-rms",
+        "sawtooth-wave-rms"
+      ],
+      "all": [
+        "sine-ac-neutral-plane",
+        "half-wave-rectifier-rms",
+        "duty-square-wave-rms",
+        "dc-ac-superposition",
+        "full-wave-rectifier-rms",
+        "sawtooth-wave-rms"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "initial": "open-switch-distance-invariant",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "open-switch-distance-invariant",
+        "closed-switch-const-u",
+        "millikan-oil-drop-balance",
+        "top-plate-grounded-potential",
+        "millikan-free-fall",
+        "millikan-rise-contact",
+        "capacitor-reversed-polarity",
+        "capacitor-reference-double-gap"
+      ],
+      "all": [
+        "open-switch-distance-invariant",
+        "closed-switch-const-u",
+        "millikan-oil-drop-balance",
+        "top-plate-grounded-potential",
+        "millikan-free-fall",
+        "millikan-rise-contact",
+        "capacitor-reversed-polarity",
+        "capacitor-reference-double-gap"
+      ]
+    },
+    {
+      "model": "em-induction-double-rod",
+      "initial": "double-rod-momentum-conservation",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "double-rod-momentum-conservation",
+        "double-rod-constant-force",
+        "single-rod-capacitor",
+        "single-rod-battery-drive",
+        "unequal-double-rod-momentum",
+        "single-rod-ideal-cap-constant-force"
+      ],
+      "all": [
+        "double-rod-momentum-conservation",
+        "double-rod-constant-force",
+        "single-rod-capacitor",
+        "single-rod-battery-drive",
+        "unequal-double-rod-momentum",
+        "single-rod-ideal-cap-constant-force"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "initial": "lc-free-energy-exchange",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "lc-free-energy-exchange",
+        "rlc-series-resonance-peak",
+        "rlc-damped-decay",
+        "rlc-critical-decay",
+        "rlc-overdamped-decay",
+        "rlc-detuned-driven",
+        "lc-lossless-resonance",
+        "lc-lossless-detuned",
+        "lc-zero-excitation"
+      ],
+      "all": [
+        "lc-free-energy-exchange",
+        "rlc-series-resonance-peak",
+        "rlc-damped-decay",
+        "rlc-critical-decay",
+        "rlc-overdamped-decay",
+        "rlc-detuned-driven",
+        "lc-lossless-resonance",
+        "lc-lossless-detuned",
+        "lc-zero-excitation"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "initial": "primary-resistor-parallel-users",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "primary-resistor-parallel-users",
+        "high-voltage-10x-vs-20x",
+        "multi-tap-dual-secondary",
+        "grid-10x-reference",
+        "grid-infeasible-request",
+        "grid-zero-power",
+        "multi-tap-open-load"
+      ],
+      "all": [
+        "primary-resistor-parallel-users",
+        "high-voltage-10x-vs-20x",
+        "multi-tap-dual-secondary",
+        "grid-10x-reference",
+        "grid-infeasible-request",
+        "grid-zero-power",
+        "multi-tap-open-load"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "initial": "dual-opposite-field-2x-emf",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "dual-opposite-field-2x-emf",
+        "triangle-loop-linear-emf",
+        "rotating-rod-cutting",
+        "faraday-copper-disk",
+        "wireframe-offgrid-flux",
+        "disk-driven-power",
+        "disk-reverse-drive",
+        "circle-gradient-flux"
+      ],
+      "all": [
+        "dual-opposite-field-2x-emf",
+        "triangle-loop-linear-emf",
+        "rotating-rod-cutting",
+        "faraday-copper-disk",
+        "wireframe-offgrid-flux",
+        "disk-driven-power",
+        "disk-reverse-drive",
+        "circle-gradient-flux"
+      ]
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "initial": "af-under-compensated-f-intercept",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "af-under-compensated-f-intercept",
+        "af-over-compensated-a-intercept",
+        "af-heavy-hanger-bend",
+        "af-ideal-compensated-origin"
+      ],
+      "all": [
+        "af-under-compensated-f-intercept",
+        "af-over-compensated-a-intercept",
+        "af-heavy-hanger-bend",
+        "af-ideal-compensated-origin"
+      ]
+    },
+    {
+      "model": "mech-block-conveyor",
+      "initial": "conveyor-horizontal-startup",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "conveyor-horizontal-startup",
+        "conveyor-inclined-downward-break",
+        "conveyor-misconception-positive-friction",
+        "plank-smooth-ground-momentum"
+      ],
+      "all": [
+        "conveyor-horizontal-startup",
+        "conveyor-inclined-downward-break",
+        "conveyor-misconception-positive-friction",
+        "plank-smooth-ground-momentum"
+      ]
+    },
+    {
+      "model": "mech-conical-turntable",
+      "initial": "turntable-friction-flip",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "turntable-friction-flip",
+        "turntable-breakout",
+        "conical-pendulum-steady",
+        "turntable-a-dominant",
+        "turntable-balanced",
+        "conical-pendulum-rest"
+      ],
+      "all": [
+        "turntable-friction-flip",
+        "turntable-breakout",
+        "conical-pendulum-steady",
+        "turntable-a-dominant",
+        "turntable-balanced",
+        "conical-pendulum-rest"
+      ]
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "initial": "boat-dock-winch",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "boat-dock-winch",
+        "ladder-sliding-wall",
+        "wedge-vertical-rod",
+        "dual-rope-asymmetric"
+      ],
+      "all": [
+        "boat-dock-winch",
+        "ladder-sliding-wall",
+        "wedge-vertical-rod",
+        "dual-rope-asymmetric"
+      ]
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "initial": "dead-knot-triangle",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "dead-knot-triangle",
+        "active-pulley-symmetry",
+        "similar-triangle-support",
+        "hemisphere-suspended-rope",
+        "hinged-rod-compression-tension",
+        "fixed-rod-support-moment"
+      ],
+      "all": [
+        "dead-knot-triangle",
+        "active-pulley-symmetry",
+        "similar-triangle-support",
+        "hemisphere-suspended-rope",
+        "hinged-rod-compression-tension",
+        "fixed-rod-support-moment"
+      ]
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "initial": "brake-safe-margin",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "brake-safe-margin",
+        "catchup-acceleration",
+        "both-braking-lock"
+      ],
+      "all": [
+        "brake-safe-margin",
+        "catchup-acceleration",
+        "both-braking-lock"
+      ]
+    },
+    {
+      "model": "mech-shm-resonance",
+      "initial": "small-angle-pendulum-reference",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "small-angle-pendulum-reference",
+        "large-angle-nonisochronous",
+        "damped-phase-spiral",
+        "forced-resonance-peak",
+        "zero-angle-equilibrium",
+        "undamped-resonance"
+      ],
+      "all": [
+        "small-angle-pendulum-reference",
+        "large-angle-nonisochronous",
+        "damped-phase-spiral",
+        "forced-resonance-peak",
+        "zero-angle-equilibrium",
+        "undamped-resonance"
+      ]
+    },
+    {
+      "model": "mech-spring-separation",
+      "initial": "horizontal-natural-length-sep",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "horizontal-natural-length-sep",
+        "incline-spring-sep",
+        "external-pull-early-sep",
+        "spring-recontact",
+        "spring-zero-tangent",
+        "spring-initial-release"
+      ],
+      "all": [
+        "horizontal-natural-length-sep",
+        "incline-spring-sep",
+        "external-pull-early-sep",
+        "spring-recontact",
+        "spring-zero-tangent",
+        "spring-initial-release"
+      ]
+    },
+    {
+      "model": "mech-vertical-circular",
+      "initial": "smooth-dome-derail",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "smooth-dome-derail",
+        "inner-loop-subcritical",
+        "light-rod-full-loop",
+        "inner-loop-critical",
+        "outer-launch-release",
+        "inner-loop-side-turn"
+      ],
+      "all": [
+        "smooth-dome-derail",
+        "inner-loop-subcritical",
+        "light-rod-full-loop",
+        "inner-loop-critical",
+        "outer-launch-release",
+        "inner-loop-side-turn"
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "initial": "air-wedge-flat-fringes",
+      "auth": "MODEL_LOCAL_CLASSROOM",
+      "keys": [
+        "air-wedge-flat-fringes",
+        "air-wedge-concave-defect",
+        "newtons-rings-standard",
+        "grating-missing-order-3",
+        "wedge-zero-angle",
+        "wedge-convex-defect",
+        "newton-bright-center",
+        "grating-rational-missing",
+        "grating-single-slit",
+        "grating-overlap-invalid",
+        "newton-dense-outer-rings"
+      ],
+      "all": [
+        "air-wedge-flat-fringes",
+        "air-wedge-concave-defect",
+        "newtons-rings-standard",
+        "grating-missing-order-3",
+        "wedge-zero-angle",
+        "wedge-convex-defect",
+        "newton-bright-center",
+        "grating-rational-missing",
+        "grating-single-slit",
+        "grating-overlap-invalid",
+        "newton-dense-outer-rings"
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "initial": "cylinder-pin-detach",
+      "auth": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "keys": [
+        "cylinder-pin-detach",
+        "mercury-tube-inverted-spill",
+        "vacuum-pump-boyle-strokes",
+        "cylinder-cooling-hit-pin",
+        "mercury-spill-conserved",
+        "mercury-horizontal-reference",
+        "pump-injection-stages",
+        "pump-zero-stroke"
+      ],
+      "all": [
+        "cylinder-pin-detach",
+        "mercury-tube-inverted-spill",
+        "vacuum-pump-boyle-strokes",
+        "cylinder-cooling-hit-pin",
+        "mercury-spill-conserved",
+        "mercury-horizontal-reference",
+        "pump-injection-stages",
+        "pump-zero-stroke"
+      ]
+    }
+  ]
+}
