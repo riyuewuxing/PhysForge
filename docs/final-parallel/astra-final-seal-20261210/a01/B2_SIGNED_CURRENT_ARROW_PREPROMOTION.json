@@ -1,0 +1,68 @@
+{
+  "productParent": "6542139db1e63f69b2f04ab92a13ba6e22e2f68e",
+  "path": "simulations/circuit-dc-capacitor-mna/dividerView.ts",
+  "oldBlob": "15fa31b80f00a121c2a1395a6d4a2ea995c1f505",
+  "newBlob": "a3b5ba317a8c5353674cdf2860d80f30eefa327a",
+  "trialSource": "docs/final-parallel/astra-final-seal-20261210/a01/b2-current-ink.ts.trial",
+  "authoringEvidence": "https://github.com/riyuewuxing/PhysForge/actions/runs/48755370240",
+  "artifact": {
+    "id": 16506041281,
+    "name": "a01-b2-independent-current-mark-actual-drawings",
+    "digest": "sha256:5a2c895568ac7d6a2fa767c2d9e52ccf95ac45ed84c668bf32c8780d3f9618cd"
+  },
+  "screen": {
+    "viewport": [
+      1024,
+      571
+    ],
+    "DPR": 1,
+    "physicalTime": 1.4166666666666667,
+    "steps": 85
+  },
+  "score": {
+    "reference": {
+      "wireX": 243,
+      "maxVisibleSeparation": 15,
+      "nativeArrowInkOutsideCore": 71,
+      "nativeSha": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf"
+    },
+    "before": {
+      "wireX": 235,
+      "maxVisibleSeparation": 1,
+      "nativeArrowInkOutsideCore": 0,
+      "nativeSha": "9540bb042cb7ee56fe9d56810135b0e6c94233586ff47c2dfcc6631bac4bc7db"
+    },
+    "trial": {
+      "wireX": 235,
+      "maxVisibleSeparation": 13,
+      "nativeArrowInkOutsideCore": 72,
+      "nativeSha": "3de08b9d80c46395662cc1d39e3a8d022e14d02071c87a3a07ec616264c44532"
+    }
+  },
+  "reader": {
+    "conditions": {
+      "emf": 12,
+      "internal": 1.5,
+      "bottom": 10.5,
+      "top": 9.5
+    },
+    "observed": {
+      "source": 10.783,
+      "lamp": 3.074,
+      "current": 0.519,
+      "power": 1.594
+    },
+    "oracle": {
+      "source": 10.782797572977891,
+      "lamp": 3.0738488685045366,
+      "current": 0.5187207733952595,
+      "power": 1.5944692623708165
+    },
+    "branchCurrent": 0.8114682846814059,
+    "mode": "Independent scalar KCL bisection, comparing published three decimal readings, not raster inference"
+  },
+  "tests": 49,
+  "rawSHA": "fb2dee39b7791e8de6407111c066e9704c6d72eb8afec9f6818343fdf1fa230f",
+  "reportSHA": "be32f9b6d1971cab125fef24a4e27f94c2adf12a6303e90c563d84e1cf0d98ef",
+  "review": "Reviewed reference/old/trial at matched native state. Old direction glyph is swallowed by its same-color wire. Trial separates physically signed arrows from wire and improves silhouette. Original lead coordinates, potentials, signed branch current, lamp response, open voltmeter and editable slider preserved. Did not add current to the ideal voltmeter branch or adopt a physically inconsistent direction from the drawing. Not a full visual match, no formal signoff or hardware run."
+}

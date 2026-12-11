@@ -146,7 +146,13 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
     // current arrows are drawn on the ideal voltmeter branch.
     const phase=((state.t*.55*Math.tanh(Math.abs(current))+0.12)%1+1)%1;
     const t=direction>0?.22+.56*phase:.78-.56*phase;
-    const q=s(pt(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)),head=len(.048),half=len(.032);
+    const q=s(pt(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t));
+    // Put the signed arrow alongside long straight branches, not inside the
+    // brighter wire core. Direction, current, phase and electrical junctions stay unchanged.
+    const along=d>=.65, gap=along?Math.min(12,len(.10)):0;
+    if(along&&Math.abs(b.y-a.y)<1e-8)q.y-=gap;
+    else if(along&&Math.abs(b.x-a.x)<1e-8)q.x+=(a.x>1.3?1:-1)*gap;
+    const head=len(along?.063:.048),half=len(along?.046:.032);
     ctx.save();ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=paper?0:9;ctx.beginPath();ctx.moveTo(q.x+u*head,q.y-v*head);
     ctx.lineTo(q.x-u*head-v*half,q.y+v*head-u*half);ctx.lineTo(q.x-u*head+v*half,q.y+v*head+u*half);ctx.closePath();ctx.fill();ctx.restore();
   }
