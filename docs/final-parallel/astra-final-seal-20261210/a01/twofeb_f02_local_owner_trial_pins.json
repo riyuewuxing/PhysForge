@@ -1,0 +1,12 @@
+{
+  "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "old": "0fd8d4b8c570615f3f2b05e35676f0b04ba93e23de68994be63ead83bddcf416",
+  "sources": {
+    "f02_measured_local_owner_candidate.mjs": "licensed-pupil-projection.mjs",
+    "f02_measured_local_owner_candidate.css": "src/licensedThermalOwnerLane.css"
+  },
+  "hashes": {
+    "f02_measured_local_owner_candidate.mjs": "87a225bfac9f3b197b4751a2187017b0011633b9f42a1784b0ab137fba1bf2bf",
+    "f02_measured_local_owner_candidate.css": "632394eeaac03d0d9506d1a6326567a13f5a39ac66ff4e7d2c67dab7ef9a8686"
+  }
+}
