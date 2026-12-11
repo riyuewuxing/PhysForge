@@ -1,0 +1,716 @@
+{
+  "productBefore": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+  "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "source": {
+    "source": "f4d7f283af7b38254d04fb480ec9d90901a997f6",
+    "repo": "riyuewuxing/PhysForge",
+    "branch": "cloud/v4-astra-final-seal-a01-20261210",
+    "tree": "72ef158626456e2af63826ea2e3e6d44d1b6366c",
+    "productPaths": [
+      "apps/singlefile-exporter/licensed-pupil-projection.mjs",
+      "apps/singlefile-exporter/b4-compression.mjs"
+    ],
+    "files": 825,
+    "hits": [],
+    "indeterminate": [],
+    "report": "trigger-filters.json",
+    "sha256": "dc90d1d69a7eb9da1137492d9646eb0d5528682454843b0c2bc3988cb2ff6f7e"
+  },
+  "strictSourceHashes": {
+    "licensed-pupil-projection.mjs": "0fd8d4b8c570615f3f2b05e35676f0b04ba93e23de68994be63ead83bddcf416",
+    "b4-compression.mjs": "3b98813e92a4c847960a26b9cd932d0139fb2cd9a2cb768f2d2d26f1e6ddb455"
+  },
+  "scoped40Addendum": {
+    "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48780398096",
+    "original": "D45_40_CURRENT_FILE_AND_NATIVE_BEHAVIOR.json",
+    "status": "39/40 exact bounded native behavior (NOT whole A-G). Eight of the nine first red comparisons resolved. Four X02 explicitly separate their real changing ruler pixels-per-mm/handle location from the invariant physical reading. Caliper direct native drag verified with independent 1/N-mm quantization on all three routes. B5 Duffing screenshot did not reach three equal captures on authentic old studio or committed D45; keep the red and investigate its source, do not lower threshold.",
+    "archives": [
+      {
+        "artifact": 16521765353,
+        "digest": "sha256:87bb200bee884eded2fe9533f02b70a9d093d7f10f9d34908f2a343cbb010e27",
+        "runner": "f4d7f283af7b38254d04fb480ec9d90901a997f6",
+        "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+        "sha256": "5b6ed5f21f7dc5c2cc82ff96e51680a538f799a829465e60f591d7989e6723f4",
+        "rows": [
+          {
+            "id": "em-electrostatic-field/deflection-capacitor-tube",
+            "status": "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+            "failure": "",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "deflection-capacitor-tube-old-studio-initial.png",
+                    "sha256": "ecff16ffdee767bde604241080935af267419fcc2b6afbd618d752590eb57c88",
+                    "bytes": 121161,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "deflection-capacitor-tube-old-studio-after.png",
+                    "sha256": "8051dff00db73d589282bfb916a9211efdec7920f422974c03ee7cc53ae8d03f",
+                    "bytes": 132922,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "deflection-capacitor-tube-new-studio-initial.png",
+                    "sha256": "ecff16ffdee767bde604241080935af267419fcc2b6afbd618d752590eb57c88",
+                    "bytes": 121161,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "deflection-capacitor-tube-new-studio-after.png",
+                    "sha256": "8051dff00db73d589282bfb916a9211efdec7920f422974c03ee7cc53ae8d03f",
+                    "bytes": 132922,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "deflection-capacitor-tube-new-projector-initial.png",
+                    "sha256": "22c5331821cdaac1bd28bb55224ff2c4ec24285e7b64ebe66fde813469b547e6",
+                    "bytes": 86206,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "deflection-capacitor-tube-new-projector-after.png",
+                    "sha256": "8dc6d44a3495e390beeb49c80a124f3c5e33b43bc02038a9aa3a25fea1f2a779",
+                    "bytes": 91630,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+            "status": "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+            "failure": "",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "emf-voltmeter-across-source-old-studio-initial.png",
+                    "sha256": "3655b0503cf0c8d580ff8e244af7e09f4ed288c2fa2136c3608d31e0ae1a82b9",
+                    "bytes": 143675,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "emf-voltmeter-across-source-old-studio-after.png",
+                    "sha256": "967aeeea0f624db2e84bbd0b9bd701c2fa79d8ecfe31f5aec191d9f08088e0d1",
+                    "bytes": 147347,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "emf-voltmeter-across-source-new-studio-initial.png",
+                    "sha256": "3655b0503cf0c8d580ff8e244af7e09f4ed288c2fa2136c3608d31e0ae1a82b9",
+                    "bytes": 143675,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "emf-voltmeter-across-source-new-studio-after.png",
+                    "sha256": "967aeeea0f624db2e84bbd0b9bd701c2fa79d8ecfe31f5aec191d9f08088e0d1",
+                    "bytes": 147347,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "emf-voltmeter-across-source-new-projector-initial.png",
+                    "sha256": "2bdbdc6bb5167882639f88c2345b672e686808c66a2164cb457168991620964c",
+                    "bytes": 113785,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "emf-voltmeter-across-source-new-projector-after.png",
+                    "sha256": "a45c1c6b1ebbcd44570b55a46aedb2d89ca77dc9897d1d5719afa59d54814389",
+                    "bytes": 113411,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+            "status": "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+            "failure": "",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "bulb-divider-vs-limit-old-studio-initial.png",
+                    "sha256": "ee7bc356202bac33d16bc3d7d656d5a9b98591865a863dc2d53cb4f0c7e4abe5",
+                    "bytes": 135442,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "bulb-divider-vs-limit-old-studio-after.png",
+                    "sha256": "72e07369716fa3fdbe073fb36d4a7b0e6cecc427843b9503faf557213fc83438",
+                    "bytes": 139729,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "bulb-divider-vs-limit-new-studio-initial.png",
+                    "sha256": "ee7bc356202bac33d16bc3d7d656d5a9b98591865a863dc2d53cb4f0c7e4abe5",
+                    "bytes": 135442,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "bulb-divider-vs-limit-new-studio-after.png",
+                    "sha256": "72e07369716fa3fdbe073fb36d4a7b0e6cecc427843b9503faf557213fc83438",
+                    "bytes": 139729,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "bulb-divider-vs-limit-new-projector-initial.png",
+                    "sha256": "d2b327e3684283b00db4e9c493d5597289ad7da3089e92c1db942be2e2eb0f24",
+                    "bytes": 108851,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "bulb-divider-vs-limit-new-projector-after.png",
+                    "sha256": "ae5aa8f5787e6fe3b6094a1223877bbe8532d96ba4560af44f87d172ef43f31d",
+                    "bytes": 108304,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "artifact": 16521600688,
+        "digest": "sha256:fcf6dac2e513d2248dc3c9a5d363a414b3fc33d1df537cc20aec1b07a753458c",
+        "runner": "f4d7f283af7b38254d04fb480ec9d90901a997f6",
+        "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+        "sha256": "6b751fa885830cf79ef42951bb2bb0fd48408ce4d584583c33a2276643ce1399",
+        "rows": [
+          {
+            "id": "exp-electrical-error-lab/half-bias-rg-bias",
+            "status": "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+            "failure": "",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "half-bias-rg-bias-old-studio-initial.png",
+                    "sha256": "23911ce1ffa66e9843099b10e06cd8cb49b9f10d31db281887a2feb0ab0f0a59",
+                    "bytes": 131014,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "half-bias-rg-bias-old-studio-after.png",
+                    "sha256": "cb7ec284d3f4e8f524e35aaf051c3c219d349aeb8ff60f88ce8698e032e65c98",
+                    "bytes": 137332,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "half-bias-rg-bias-new-studio-initial.png",
+                    "sha256": "23911ce1ffa66e9843099b10e06cd8cb49b9f10d31db281887a2feb0ab0f0a59",
+                    "bytes": 131014,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "half-bias-rg-bias-new-studio-after.png",
+                    "sha256": "cb7ec284d3f4e8f524e35aaf051c3c219d349aeb8ff60f88ce8698e032e65c98",
+                    "bytes": 137332,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "half-bias-rg-bias-new-projector-initial.png",
+                    "sha256": "06d413b4be650f7a2dc2487763d52ce1bf1378b64d741edc851742f19eeb7d90",
+                    "bytes": 103637,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "half-bias-rg-bias-new-projector-after.png",
+                    "sha256": "07ee65be68241354cf6b4f70b313c2afc43eed01ee236520244f22ee3f6badc3",
+                    "bytes": 105325,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+            "status": "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+            "failure": "",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "coriolis-rotating-disk-old-studio-initial.png",
+                    "sha256": "1d646277c6744338e41b5bc0076930298a8bf25edf75cfef295e534bebfb4baa",
+                    "bytes": 157858,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "coriolis-rotating-disk-old-studio-after.png",
+                    "sha256": "702862e24a975501f9bc89ba6273b8f52556a8fca3473dda859014e9a3154dcc",
+                    "bytes": 170745,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "coriolis-rotating-disk-new-studio-initial.png",
+                    "sha256": "1d646277c6744338e41b5bc0076930298a8bf25edf75cfef295e534bebfb4baa",
+                    "bytes": 157858,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "coriolis-rotating-disk-new-studio-after.png",
+                    "sha256": "702862e24a975501f9bc89ba6273b8f52556a8fca3473dda859014e9a3154dcc",
+                    "bytes": 170745,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "coriolis-rotating-disk-new-projector-initial.png",
+                    "sha256": "f7e923ecb3de4616e8d0bcf76e9ed26f8d9839cbb0280edc93131da2fc078be5",
+                    "bytes": 132279,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "coriolis-rotating-disk-new-projector-after.png",
+                    "sha256": "0e23580b46dea498e1e12da2e2c35cdefa3c8a87b64e2b750835ad98855ab12f",
+                    "bytes": 137895,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "em-electrostatic-field/deflection-negative-charge",
+            "status": "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+            "failure": "",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "deflection-negative-charge-old-studio-initial.png",
+                    "sha256": "089f3f76e51a7555f0cf0a9ae5bb5a9121c4bf5861cc673ad7df20520267f222",
+                    "bytes": 121166,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "deflection-negative-charge-old-studio-after.png",
+                    "sha256": "69bfe15882cf1e0f535cc886498712d5aafb62d24a6751461edf6994a1f2bf67",
+                    "bytes": 134487,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "deflection-negative-charge-new-studio-initial.png",
+                    "sha256": "089f3f76e51a7555f0cf0a9ae5bb5a9121c4bf5861cc673ad7df20520267f222",
+                    "bytes": 121166,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "deflection-negative-charge-new-studio-after.png",
+                    "sha256": "69bfe15882cf1e0f535cc886498712d5aafb62d24a6751461edf6994a1f2bf67",
+                    "bytes": 134487,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "deflection-negative-charge-new-projector-initial.png",
+                    "sha256": "22c5331821cdaac1bd28bb55224ff2c4ec24285e7b64ebe66fde813469b547e6",
+                    "bytes": 86206,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "deflection-negative-charge-new-projector-after.png",
+                    "sha256": "48c70c0d0ae484ee24789883c7aed23794ef24a6207c0f8185d2f4880bb93c53",
+                    "bytes": 91911,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "artifact": 16521325488,
+        "digest": "sha256:1ca4ffecd05629fa5d92f858c26dbd63ce4e762a192685cb0938a53d48869ab6",
+        "runner": "f4d7f283af7b38254d04fb480ec9d90901a997f6",
+        "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+        "sha256": "6c34de4c9897a011a5dc93997b5a92a8e0b248253446a36d3ee6b3048483a60b",
+        "rows": [
+          {
+            "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+            "status": "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+            "failure": "",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "",
+                "physicalFrames": 1,
+                "caliper": {
+                  "start": 23.46,
+                  "end": 25.96,
+                  "stationaryMicro": 5.73,
+                  "N": 50,
+                  "readout": 25.96,
+                  "pixelPerMillimetre": 3.6979488,
+                  "startScreen": [
+                    521.5919588480001,
+                    243.22996799999999
+                  ],
+                  "endScreen": [
+                    530.8368308480001,
+                    243.22996799999999
+                  ]
+                },
+                "images": [
+                  {
+                    "file": "caliper-micrometer-drill-old-studio-initial.png",
+                    "sha256": "41a1decc505b9cf908513b01d4ff69a5e842a64914a96f7471c53e6c09e6c491",
+                    "bytes": 150477,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "caliper-micrometer-drill-old-studio-after.png",
+                    "sha256": "41a1decc505b9cf908513b01d4ff69a5e842a64914a96f7471c53e6c09e6c491",
+                    "bytes": 150477,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-studio",
+                "error": "",
+                "physicalFrames": 1,
+                "caliper": {
+                  "start": 23.46,
+                  "end": 25.96,
+                  "stationaryMicro": 5.73,
+                  "N": 50,
+                  "readout": 25.96,
+                  "pixelPerMillimetre": 3.6979488,
+                  "startScreen": [
+                    521.5919588480001,
+                    243.22996799999999
+                  ],
+                  "endScreen": [
+                    530.8368308480001,
+                    243.22996799999999
+                  ]
+                },
+                "images": [
+                  {
+                    "file": "caliper-micrometer-drill-new-studio-initial.png",
+                    "sha256": "41a1decc505b9cf908513b01d4ff69a5e842a64914a96f7471c53e6c09e6c491",
+                    "bytes": 150477,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "caliper-micrometer-drill-new-studio-after.png",
+                    "sha256": "41a1decc505b9cf908513b01d4ff69a5e842a64914a96f7471c53e6c09e6c491",
+                    "bytes": 150477,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 1,
+                "caliper": {
+                  "start": 23.46,
+                  "end": 25.96,
+                  "stationaryMicro": 5.73,
+                  "N": 50,
+                  "readout": 25.96,
+                  "pixelPerMillimetre": 4.6867776,
+                  "startScreen": [
+                    465.514087496,
+                    370.594861
+                  ],
+                  "endScreen": [
+                    477.231031496,
+                    370.594861
+                  ]
+                },
+                "images": [
+                  {
+                    "file": "caliper-micrometer-drill-new-projector-initial.png",
+                    "sha256": "00e7d2694be73ce52aacb7482165b8d79221a718483255619339474072bbb501",
+                    "bytes": 127814,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "caliper-micrometer-drill-new-projector-after.png",
+                    "sha256": "00e7d2694be73ce52aacb7482165b8d79221a718483255619339474072bbb501",
+                    "bytes": 127814,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+            "status": null,
+            "failure": "AssertionError [ERR_ASSERTION]: [\"AssertionError [ERR_ASSERTION]: true screenshot does not settle\\n    at snapshot (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:4:2411)\\n    at async view (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:5:733)\\n \",\"AssertionError [ERR_ASSERTION]: true screenshot does not settle\\n    at snapshot (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:4:2411)\\n    at async view (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:5:733)\\n \"]\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:6:307",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "AssertionError [ERR_ASSERTION]: true screenshot does not settle\n    at snapshot (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:4:2411)\n    at async view (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:5:733)\n    at async file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:6:263",
+                "physicalFrames": 1,
+                "caliper": null,
+                "images": []
+              },
+              {
+                "mode": "new-studio",
+                "error": "AssertionError [ERR_ASSERTION]: true screenshot does not settle\n    at snapshot (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:4:2411)\n    at async view (file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:5:733)\n    at async file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/d45_nine_distinct_real_native_calibrations.mjs:6:263",
+                "physicalFrames": 1,
+                "caliper": null,
+                "images": []
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "nonlinear-duffing-expr-new-projector-initial.png",
+                    "sha256": "7e4d729edf669f3ee21bde555b17a58bc2b151fdd918ca103c17997ae2da157f",
+                    "bytes": 88934,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "nonlinear-duffing-expr-new-projector-after.png",
+                    "sha256": "71a852bd80c683bac23bd00a5788404a25f25b048e93ab10e9a61325b244c43b",
+                    "bytes": 98692,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+            "status": "VERIFIED_BOUND_NATIVE_BINARIES_AND_MEASURED_SCENE",
+            "failure": "",
+            "native": [
+              {
+                "mode": "old-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "kinetic-md-300-maxwell-old-studio-initial.png",
+                    "sha256": "8223075d2df1500a935055ac66218e93241f22719ff1f79c01877d4fa8fa62ff",
+                    "bytes": 218428,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "kinetic-md-300-maxwell-old-studio-after.png",
+                    "sha256": "89cc9c904ac50262c1e8c10085789bf492e6380c02ee66fb07854fc89bcdfded",
+                    "bytes": 231543,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-studio",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "kinetic-md-300-maxwell-new-studio-initial.png",
+                    "sha256": "8223075d2df1500a935055ac66218e93241f22719ff1f79c01877d4fa8fa62ff",
+                    "bytes": 218428,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "kinetic-md-300-maxwell-new-studio-after.png",
+                    "sha256": "89cc9c904ac50262c1e8c10085789bf492e6380c02ee66fb07854fc89bcdfded",
+                    "bytes": 231543,
+                    "repeats": 3
+                  }
+                ]
+              },
+              {
+                "mode": "new-projector",
+                "error": "",
+                "physicalFrames": 7,
+                "caliper": null,
+                "images": [
+                  {
+                    "file": "kinetic-md-300-maxwell-new-projector-initial.png",
+                    "sha256": "5cf77da5cee6e4644813f50e8c544da17d8d9a2819efc5f604c456968fa11ef8",
+                    "bytes": 190471,
+                    "repeats": 3
+                  },
+                  {
+                    "file": "kinetic-md-300-maxwell-new-projector-after.png",
+                    "sha256": "e190d649f346cda7bdf3e0d1aeca1c7ade1a9d77239a22452a569f8baa979e35",
+                    "bytes": 197125,
+                    "repeats": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "oldD45Audit": {
+    "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48780398023",
+    "archive": 16520113068,
+    "product": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+    "formal": [
+      176,
+      258
+    ],
+    "formalGold": [
+      0,
+      4
+    ],
+    "statuses": {
+      "BLOCKED_SCOPE": 31,
+      "NEEDS_WORK": 225
+    },
+    "structuralErrors": [],
+    "unattributedGates": [],
+    "staleActiveWaits": [],
+    "missingEvidencePASS": [],
+    "newApprovals": 0,
+    "uninspectedLegacySources": [],
+    "openids": 225,
+    "old220WithoutWhole": 220,
+    "exit": 2,
+    "files": {
+      "active-structural.json": "14bdc9a20ba12e862f248133ff7da953ca13b4b3ec0e757357c8e384063823ef",
+      "active-terminal-exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "active-terminal.json": "14bdc9a20ba12e862f248133ff7da953ca13b4b3ec0e757357c8e384063823ef",
+      "historical-structural.json": "fe861b825ccd76c596baba8dddb39c2c33f3536f423cf02d8fd638b53f241b4a",
+      "historical-terminal-exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "historical-terminal.json": "fe861b825ccd76c596baba8dddb39c2c33f3536f423cf02d8fd638b53f241b4a",
+      "source.SHA256SUMS": "ef98566ab132133ecd446f98a11165cb695ea2c6b9ff85c5278da8efc024347c"
+    }
+  },
+  "retainedControls": "B4_SIX_ONLY_BYTE_BINDING_BEFORE_PRODUCT.json",
+  "joint": "New product 2FEB; actual same-source joint now being run. No formal approval, deployment, push to main or PR."
+}
