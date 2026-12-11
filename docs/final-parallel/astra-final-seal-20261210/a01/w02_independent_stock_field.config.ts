@@ -1,0 +1,1 @@
+import {defineConfig} from 'vitest/config';export default defineConfig({test:{include:['docs/final-parallel/astra-final-seal-20261210/a01/w02_independent_stock_field.test.ts'],environment:'node',globals:false,fileParallelism:false}});

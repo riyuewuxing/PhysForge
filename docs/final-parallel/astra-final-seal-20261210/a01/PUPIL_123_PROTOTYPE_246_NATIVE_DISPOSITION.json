@@ -1,0 +1,5725 @@
+{
+  "productBefore": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "run": "https://github.com/riyuewuxing/PhysForge/actions/runs/48777611511",
+  "status": "NOT_PROMOTED__205_OF_246_PAIRED_STATES_MATCHED_STRICT_COMPLETE_PROTOTYPE_CHECK",
+  "positive": 205,
+  "negative": 41,
+  "disposition": "33 red rows had exactly zero changed stage pixels but differences on 5–53 inspector-edge pixels; eight actual native turntable stage rows changed 26–151 mostly horizontal antialiased pixels in the native canvas itself. No threshold reduced. Compare matched focus, actual finite CSS transitions, old native exit, and browser capture without readback of the product canvas; canvas readback itself can alter the Chrome rendering backend and is NOT yet established as the cause.",
+  "archives": [
+    {
+      "artifact": 16520041994,
+      "zip": "sha256:ca3421227db41cd95dc599c7268582c0cce7858b420071905e5fa8166691e768",
+      "path": "projection/report.json",
+      "reportSHA": "69464af9363e6c4e0ec517c6e89bd168583f5bc30b52f67579cb6ad63336f092",
+      "candidate": {
+        "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+        "licensed-pupil-projection.mjs": "e7149f7500b4e54f2d795488e271c78067c5a87bfcaa957a8a75a5b0fa5e8d9b",
+        "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+        "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8"
+      },
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "runner": "de8edb715f9dd8b97e2b3798c295063e9b6b0924",
+      "scope": "Temporary native adapter: 123 original classroom choices in 19 specific fully authorized models; compare genuine current 4693 studio/hash and restoration with large mode. B4 six excluded for separately instrumented file size/physics. Single representative compiler output per model; not individual files for all siblings; no whole-key signoff.",
+      "files": [
+        [
+          "builder-optics-ray",
+          "a0e9b1c5546a97f80720c7a3a5de1cbc442a0339350a1721c4525c440834b27d",
+          2204003
+        ],
+        [
+          "em-transformer-grid",
+          "24828f7761128074a064b3cf4d56320f0b8c22c102920b5c0eaa2965f6e1d14e",
+          2190034
+        ],
+        [
+          "mech-constrained-velocity",
+          "c55b1c4248e1673ab9f3c055f4cf9bbf0d2cd10c95fdb06f4f705aeaeb9e7343",
+          2193732
+        ],
+        [
+          "mech-vertical-circular",
+          "c86d835a6315f2e7436560ea4b719148727232aedffcbed1c06ce3a88827f436",
+          2194976
+        ]
+      ],
+      "rows": [
+        [
+          "builder-optics-ray/tir-water-air",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/tir-water-air",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/parallel-glass-slab",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/parallel-glass-slab",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/prism-dispersion",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/prism-dispersion",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/optical-fiber",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/optical-fiber",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/double-slit-interference",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/double-slit-interference",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/thin-lens-real-image",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-optics-ray/thin-lens-real-image",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/primary-resistor-parallel-users",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/primary-resistor-parallel-users",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/high-voltage-10x-vs-20x",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/high-voltage-10x-vs-20x",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/multi-tap-dual-secondary",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/multi-tap-dual-secondary",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/grid-10x-reference",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/grid-10x-reference",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/grid-infeasible-request",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/grid-infeasible-request",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/grid-zero-power",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/grid-zero-power",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/multi-tap-open-load",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "em-transformer-grid/multi-tap-open-load",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "mech-constrained-velocity/boat-dock-winch",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-constrained-velocity/boat-dock-winch",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-constrained-velocity/ladder-sliding-wall",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-constrained-velocity/ladder-sliding-wall",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-constrained-velocity/wedge-vertical-rod",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-constrained-velocity/wedge-vertical-rod",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-constrained-velocity/dual-rope-asymmetric",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-constrained-velocity/dual-rope-asymmetric",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/smooth-dome-derail",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/smooth-dome-derail",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/inner-loop-subcritical",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/inner-loop-subcritical",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/light-rod-full-loop",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/light-rod-full-loop",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/inner-loop-critical",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/inner-loop-critical",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/outer-launch-release",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/outer-launch-release",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/inner-loop-side-turn",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-vertical-circular/inner-loop-side-turn",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "artifact": 16519467707,
+      "zip": "sha256:3fd8c3784b81f570182bcf801d669da7d10c3993d8e56efdeebf0b25a11e5ad6",
+      "path": "projection/report.json",
+      "reportSHA": "3f0958209293178dfba348cd9cf1537f4efb84f12993b7f5543ba4167a6a44fd",
+      "candidate": {
+        "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+        "licensed-pupil-projection.mjs": "e7149f7500b4e54f2d795488e271c78067c5a87bfcaa957a8a75a5b0fa5e8d9b",
+        "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+        "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8"
+      },
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "runner": "de8edb715f9dd8b97e2b3798c295063e9b6b0924",
+      "scope": "Temporary native adapter: 123 original classroom choices in 19 specific fully authorized models; compare genuine current 4693 studio/hash and restoration with large mode. B4 six excluded for separately instrumented file size/physics. Single representative compiler output per model; not individual files for all siblings; no whole-key signoff.",
+      "files": [
+        [
+          "em-ac-generator-rms",
+          "e43c5eef65bda0f702b6745c6ed9c19c1b91b2ec6b00632afee85f592e623a19",
+          2184102
+        ],
+        [
+          "em-wireframe-rotation",
+          "bbabec2003dfc4ac7c66ddf3980dc99d34fa14ae12066b2510721f9cf282c406",
+          2195702
+        ],
+        [
+          "mech-dynamic-equilibrium",
+          "e67d84d5c7819912bbcfed43f23691dae22fb3df860927c6cefbe5313989c24e",
+          2193333
+        ],
+        [
+          "optics-wave-interference",
+          "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf",
+          2200586
+        ]
+      ],
+      "rows": [
+        [
+          "em-ac-generator-rms/sine-ac-neutral-plane",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/sine-ac-neutral-plane",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/half-wave-rectifier-rms",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/half-wave-rectifier-rms",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/duty-square-wave-rms",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/duty-square-wave-rms",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/dc-ac-superposition",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/dc-ac-superposition",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/full-wave-rectifier-rms",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/full-wave-rectifier-rms",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/sawtooth-wave-rms",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-ac-generator-rms/sawtooth-wave-rms",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/dual-opposite-field-2x-emf",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/dual-opposite-field-2x-emf",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/triangle-loop-linear-emf",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/triangle-loop-linear-emf",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/rotating-rod-cutting",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/rotating-rod-cutting",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/faraday-copper-disk",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/faraday-copper-disk",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/wireframe-offgrid-flux",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/wireframe-offgrid-flux",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/disk-driven-power",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/disk-driven-power",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/disk-reverse-drive",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/disk-reverse-drive",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/circle-gradient-flux",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-wireframe-rotation/circle-gradient-flux",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/dead-knot-triangle",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/dead-knot-triangle",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/active-pulley-symmetry",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/active-pulley-symmetry",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/similar-triangle-support",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/similar-triangle-support",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/fixed-rod-support-moment",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-dynamic-equilibrium/fixed-rod-support-moment",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/air-wedge-flat-fringes",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/air-wedge-flat-fringes",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/air-wedge-concave-defect",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/air-wedge-concave-defect",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/newtons-rings-standard",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/newtons-rings-standard",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/grating-missing-order-3",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/grating-missing-order-3",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/wedge-zero-angle",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/wedge-zero-angle",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/wedge-convex-defect",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/wedge-convex-defect",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/newton-bright-center",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/newton-bright-center",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/grating-rational-missing",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/grating-rational-missing",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/grating-single-slit",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/grating-single-slit",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/grating-overlap-invalid",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/grating-overlap-invalid",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/newton-dense-outer-rings",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "optics-wave-interference/newton-dense-outer-rings",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "artifact": 16519422783,
+      "zip": "sha256:aaf2fddda05dbe93e9fab632709cbb5c48f5ec5fbbf5dbb367af0c04f65af46a",
+      "path": "projection/report.json",
+      "reportSHA": "34e30cc5df7bb6382ede68be51595d5e292e219b98ada11e24ee40e0d425e5c9",
+      "candidate": {
+        "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+        "licensed-pupil-projection.mjs": "e7149f7500b4e54f2d795488e271c78067c5a87bfcaa957a8a75a5b0fa5e8d9b",
+        "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+        "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8"
+      },
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "runner": "de8edb715f9dd8b97e2b3798c295063e9b6b0924",
+      "scope": "Temporary native adapter: 123 original classroom choices in 19 specific fully authorized models; compare genuine current 4693 studio/hash and restoration with large mode. B4 six excluded for separately instrumented file size/physics. Single representative compiler output per model; not individual files for all siblings; no whole-key signoff.",
+      "files": [
+        [
+          "builder-circuit-mna",
+          "fc3cbc1dd2d6c0d4fbf08669687f646469f4926d3b3adeb2b2f7c6c192e0aa26",
+          2212011
+        ],
+        [
+          "em-induction-double-rod",
+          "4cd2a86c40450526b5dc4aa65637299ac36e69d16547d058cdeb41d54772010d",
+          2206552
+        ],
+        [
+          "mech-block-conveyor",
+          "e6259fdf619668b7fa8ffe06ffffe754c4e8bb508412548f9ed9063c9e9ab240",
+          2188842
+        ],
+        [
+          "mech-shm-resonance",
+          "bf09e3db3a1d52cb593a47d3d4bef4e43957d44b537bd56f4ae464721733b687",
+          2190824
+        ]
+      ],
+      "rows": [
+        [
+          "builder-circuit-mna/divider-lamp-measurement",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/divider-lamp-measurement",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/rc-charging-curve",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/rc-charging-curve",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/rc-discharging-curve",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/rc-discharging-curve",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/closed-circuit-max-power",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/closed-circuit-max-power",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/bridge-capacitor-polarity",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/bridge-capacitor-polarity",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/nonlinear-diode-iv",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/nonlinear-diode-iv",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/closed-power-short-circuit",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/closed-power-short-circuit",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/series-parallel-branches",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/series-parallel-branches",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/nonlinear-lamp-iv",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "builder-circuit-mna/nonlinear-lamp-iv",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/double-rod-momentum-conservation",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/double-rod-momentum-conservation",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/double-rod-constant-force",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/double-rod-constant-force",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/single-rod-capacitor",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/single-rod-capacitor",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/single-rod-battery-drive",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/single-rod-battery-drive",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/unequal-double-rod-momentum",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/unequal-double-rod-momentum",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-block-conveyor/conveyor-horizontal-startup",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-block-conveyor/conveyor-horizontal-startup",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-block-conveyor/conveyor-inclined-downward-break",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-block-conveyor/conveyor-inclined-downward-break",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-block-conveyor/conveyor-misconception-positive-friction",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-block-conveyor/conveyor-misconception-positive-friction",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-block-conveyor/plank-smooth-ground-momentum",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-block-conveyor/plank-smooth-ground-momentum",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/small-angle-pendulum-reference",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/small-angle-pendulum-reference",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/large-angle-nonisochronous",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/large-angle-nonisochronous",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/damped-phase-spiral",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/damped-phase-spiral",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/forced-resonance-peak",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/forced-resonance-peak",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/zero-angle-equilibrium",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/zero-angle-equilibrium",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/undamped-resonance",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-shm-resonance/undamped-resonance",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "artifact": 16519163003,
+      "zip": "sha256:33e6b137e06512ad8bdf9b1f6d4e099522cfd43e7b943ad619bce6b20fd15780",
+      "path": "projection/report.json",
+      "reportSHA": "34660bab4ed629e4bfccda21b156e2924242d9ef182bbb2ed190e0d793b0986e",
+      "candidate": {
+        "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+        "licensed-pupil-projection.mjs": "e7149f7500b4e54f2d795488e271c78067c5a87bfcaa957a8a75a5b0fa5e8d9b",
+        "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+        "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8"
+      },
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "runner": "de8edb715f9dd8b97e2b3798c295063e9b6b0924",
+      "scope": "Temporary native adapter: 123 original classroom choices in 19 specific fully authorized models; compare genuine current 4693 studio/hash and restoration with large mode. B4 six excluded for separately instrumented file size/physics. Single representative compiler output per model; not individual files for all siblings; no whole-key signoff.",
+      "files": [
+        [
+          "em-lc-rlc-oscillation",
+          "9d07256e86ecd82c6e068d2aeb00ab6de4cb421733d08eb888d2c50d7c0bec4d",
+          2195346
+        ],
+        [
+          "mech-conical-turntable",
+          "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33",
+          2201194
+        ],
+        [
+          "mech-spring-separation",
+          "15985a554298db0df81a79605efc229f444bf874fa7c215de22ad013a66a73fb",
+          2193894
+        ]
+      ],
+      "rows": [
+        [
+          "em-lc-rlc-oscillation/lc-free-energy-exchange",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/lc-free-energy-exchange",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-series-resonance-peak",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-series-resonance-peak",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-damped-decay",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-damped-decay",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-critical-decay",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-critical-decay",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-overdamped-decay",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-overdamped-decay",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-detuned-driven",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/rlc-detuned-driven",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/lc-lossless-resonance",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/lc-lossless-resonance",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/lc-lossless-detuned",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/lc-lossless-detuned",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/lc-zero-excitation",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-lc-rlc-oscillation/lc-zero-excitation",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/turntable-friction-flip",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+            "+ actual - expected",
+            "... Skipped lines"
+          ],
+          null,
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/turntable-friction-flip",
+          1729,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/turntable-breakout",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/turntable-breakout",
+          1729,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/conical-pendulum-steady",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/conical-pendulum-steady",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/turntable-a-dominant",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:",
+            "+ actual - expected",
+            "... Skipped lines"
+          ],
+          null,
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/turntable-a-dominant",
+          1729,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/turntable-balanced",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/turntable-balanced",
+          1729,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/conical-pendulum-rest",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-conical-turntable/conical-pendulum-rest",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/horizontal-natural-length-sep",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/horizontal-natural-length-sep",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/incline-spring-sep",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/incline-spring-sep",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/external-pull-early-sep",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/external-pull-early-sep",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/spring-recontact",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/spring-recontact",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/spring-zero-tangent",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/spring-zero-tangent",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/spring-initial-release",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-spring-separation/spring-initial-release",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "artifact": 16518408720,
+      "zip": "sha256:8889f91a65285a34025264067bd2581c277cf80803a92dad98c413fd437f3917",
+      "path": "projection/report.json",
+      "reportSHA": "7faf381373f73c6c97b94f6fc1a6df2bc85cebbc65e5324ede3031c97feca468",
+      "candidate": {
+        "export.mjs": "20d6107aa90a96747056346916d3b7f5a06d5f2a0ff0d61b0cecbdea2bab86de",
+        "licensed-pupil-projection.mjs": "e7149f7500b4e54f2d795488e271c78067c5a87bfcaa957a8a75a5b0fa5e8d9b",
+        "src/licensedPupilProjection.ts": "61f71cf7f36893ee2d608e37d9bc8eabfeb95acf03dd285b51de0e2bb4065406",
+        "src/licensedPupilProjection.css": "a03e638d4dcdf01446036d80217fb29022cba88bcddc3295c2ab89c210e5f8e8"
+      },
+      "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+      "runner": "de8edb715f9dd8b97e2b3798c295063e9b6b0924",
+      "scope": "Temporary native adapter: 123 original classroom choices in 19 specific fully authorized models; compare genuine current 4693 studio/hash and restoration with large mode. B4 six excluded for separately instrumented file size/physics. Single representative compiler output per model; not individual files for all siblings; no whole-key signoff.",
+      "files": [
+        [
+          "em-capacitor-millikan",
+          "1d1930a935cc2dfe8092c079307d9a36a1d63754c49be40cf991e371bb6e3238",
+          2199136
+        ],
+        [
+          "exp-mechanics-error-lab",
+          "e09624f641e16e8d2693fe81a202dd909c883c85bff228dfb586ce8bab928ea2",
+          2195232
+        ],
+        [
+          "mech-kinematics-chase",
+          "b22d502074d1dfdd19b4df7d26ad88a61c8ce73ed7d316b681e4ecd6dc4e55b1",
+          2175434
+        ],
+        [
+          "thermo-piston-gas-laws",
+          "3f01bbd57fb05ca0ffae6a9885ba4dc890dced29c49e6ae588a54742316a507b",
+          2189570
+        ]
+      ],
+      "rows": [
+        [
+          "em-capacitor-millikan/open-switch-distance-invariant",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.4862831097351221,
+            "height": 1.311764705882353,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/open-switch-distance-invariant",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/closed-switch-const-u",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.4862831097351221,
+            "height": 1.311764705882353,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/closed-switch-const-u",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/millikan-oil-drop-balance",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.4862831097351221,
+            "height": 1.311764705882353,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/millikan-oil-drop-balance",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/top-plate-grounded-potential",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.4862831097351221,
+            "height": 1.311764705882353,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/top-plate-grounded-potential",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/millikan-free-fall",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.4862831097351221,
+            "height": 1.311764705882353,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/millikan-free-fall",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/millikan-rise-contact",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.4862831097351221,
+            "height": 1.311764705882353,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/millikan-rise-contact",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/capacitor-reversed-polarity",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.4862831097351221,
+            "height": 1.311764705882353,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/capacitor-reversed-polarity",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/capacitor-reference-double-gap",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.4862831097351221,
+            "height": 1.311764705882353,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "em-capacitor-millikan/capacitor-reference-double-gap",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "exp-mechanics-error-lab/af-under-compensated-f-intercept",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "exp-mechanics-error-lab/af-under-compensated-f-intercept",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "exp-mechanics-error-lab/af-over-compensated-a-intercept",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "exp-mechanics-error-lab/af-over-compensated-a-intercept",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "exp-mechanics-error-lab/af-heavy-hanger-bend",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "exp-mechanics-error-lab/af-heavy-hanger-bend",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "exp-mechanics-error-lab/af-ideal-compensated-origin",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "exp-mechanics-error-lab/af-ideal-compensated-origin",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-kinematics-chase/brake-safe-margin",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-kinematics-chase/brake-safe-margin",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-kinematics-chase/catchup-acceleration",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-kinematics-chase/catchup-acceleration",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-kinematics-chase/both-braking-lock",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "mech-kinematics-chase/both-braking-lock",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.1998776361627335,
+            "height": 1.2673992673992673,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/cylinder-pin-detach",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/cylinder-pin-detach",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/cylinder-cooling-hit-pin",
+          1024,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 2.2969829877724615,
+            "height": 2.0272727272727273,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/cylinder-cooling-hit-pin",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2813722154974854,
+            "height": 1.3534798534798536,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          true,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/mercury-spill-conserved",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/mercury-spill-conserved",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/mercury-horizontal-reference",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/mercury-horizontal-reference",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/pump-injection-stages",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/pump-injection-stages",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/pump-zero-stroke",
+          1024,
+          null,
+          [
+            "AssertionError [ERR_ASSERTION]: restored native pixels",
+            "+ actual - expected",
+            ""
+          ],
+          {
+            "area": 1.5751021389089161,
+            "height": 1.0593607305936072,
+            "title": 1.1875,
+            "button": 1.1428571428571428,
+            "root": 1.1875
+          },
+          true,
+          false,
+          null,
+          null
+        ],
+        [
+          "thermo-piston-gas-laws/pump-zero-stroke",
+          1729,
+          "OBSERVED",
+          [
+            ""
+          ],
+          {
+            "area": 1.2708152657250336,
+            "height": 1.026854219948849,
+            "title": 1.78303125,
+            "button": 1.3584999999999998,
+            "root": 1.78303125
+          },
+          true,
+          false,
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "rawNativeBeforeAfter": [
+    [
+      "builder-optics-ray/prism-dispersion",
+      1024,
+      9,
+      [
+        717,
+        373,
+        718,
+        377
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.00001539240367775832,
+      "5c496710aca91d9e1cf988f55568179b8c472dc32c61ce481fcb3fc71daeb5f7",
+      "7753f63c5c2ba511aad7c77fb24212bc4962d0ed9750ad7177bb04333046fe3b"
+    ],
+    [
+      "builder-optics-ray/optical-fiber",
+      1024,
+      29,
+      [
+        717,
+        391,
+        728,
+        427
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.000049597745183887916,
+      "a3164b9244161597a4881a161855a9498b9dc3ff21be572855c5290e6286319e",
+      "2eda644133ccc4a29dfe9639c28d067cd42e035b93e418493e019073c76980d5"
+    ],
+    [
+      "builder-optics-ray/double-slit-interference",
+      1024,
+      29,
+      [
+        717,
+        441,
+        728,
+        477
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.000049597745183887916,
+      "65b49b010dbb465c8cac23d2c6312b99fed3c7034587491ca6e875a330fbf95d",
+      "82645cbad6fe0fd43e51ae9413aecbfd8a4c7f48eb1c215d78a3a1aa61e8aabc"
+    ],
+    [
+      "builder-optics-ray/thin-lens-real-image",
+      1024,
+      29,
+      [
+        717,
+        491,
+        728,
+        527
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.000049597745183887916,
+      "b5b169f90a949de5812451bd4692f7e9e7b8f5fd976f7b5cf774a0d986acdf9c",
+      "22622242051efadc63630aca7a165f33a5bbaee7a5208ef5f885f4b0ae8210a3"
+    ],
+    [
+      "mech-constrained-velocity/dual-rope-asymmetric",
+      1024,
+      53,
+      [
+        717,
+        371,
+        1011,
+        407
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.00009064415499124343,
+      "8e48535ce7592170cbb0303c91a39da7d0efa8ed77e1b87b6ff3baecb2a6c23f",
+      "108eb811f0d1ad0a0c43d2af6977a86a4cae6addfd6ab4ad7e424417733dc1df"
+    ],
+    [
+      "mech-dynamic-equilibrium/active-pulley-symmetry",
+      1024,
+      24,
+      [
+        717,
+        427,
+        1011,
+        563
+      ],
+      0,
+      0,
+      0,
+      2,
+      0,
+      0.000042756676882662,
+      "303f7865cde278d1448ad85fd5f5a75008505845bf29d2277182aa15ebb569a6",
+      "0069a02c5d7b6a4beac408cc2d3a70188169ed74e0db7480d2dac50b378d438b"
+    ],
+    [
+      "mech-dynamic-equilibrium/similar-triangle-support",
+      1024,
+      24,
+      [
+        717,
+        427,
+        1011,
+        563
+      ],
+      0,
+      0,
+      0,
+      2,
+      0,
+      0.000042756676882662,
+      "d1e3a2bc61f9ac9e0b6f7705090d5ceb9b7499982d1c79150b8ed0a4c729cd80",
+      "0eb2d689ae81527bdf077749dea084a10743e944e36b933b5d1c5daf669de8f5"
+    ],
+    [
+      "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+      1024,
+      34,
+      [
+        717,
+        417,
+        1011,
+        428
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.000058149080560420316,
+      "b7e0282cc735c3addd808caad21513f51bbcd37ded6f729d776923ff268430f5",
+      "e66787c0d1689c63bd8f305a6fa1d40e622cd2baa09b211e912922a9871b7f40"
+    ],
+    [
+      "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+      1024,
+      44,
+      [
+        717,
+        368,
+        1011,
+        428
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.00007525175131348511,
+      "7268a7e268ed2e3a04809b5f7527cadbe3be7879194899114e14cf1816fc87c8",
+      "0e9f1323de646c4443a69eb1a50e38e23999743006cea42d5cab5f4f1bc905cc"
+    ],
+    [
+      "mech-dynamic-equilibrium/fixed-rod-support-moment",
+      1024,
+      33,
+      [
+        717,
+        368,
+        1011,
+        428
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.000056438813485113836,
+      "9ea5f7ac346ca85824b30509ed9979bd5d349189557b2e41a0c4b9f84c5656dd",
+      "e91200cb2dd54e6d4ba1fb7bce84b9191cbbf624eb352501bbf7a6accda412ee"
+    ],
+    [
+      "optics-wave-interference/air-wedge-concave-defect",
+      1024,
+      7,
+      [
+        716,
+        501,
+        716,
+        531
+      ],
+      0,
+      0,
+      0,
+      26,
+      7,
+      0.00019839098073555167,
+      "337958a2f1f79bf690522f7b81f86a32ff71e03341486cbf097195b2b7e92d68",
+      "cbc61680e87aab6cb7d819c0756a14f69a9620c2e443b97266a42feb106c6a0d"
+    ],
+    [
+      "optics-wave-interference/newtons-rings-standard",
+      1024,
+      7,
+      [
+        716,
+        503,
+        716,
+        547
+      ],
+      0,
+      0,
+      0,
+      26,
+      7,
+      0.00020865258318739053,
+      "b0d23b8969ce1e3e7364aa9d441e39cee0a71142a429491f4d26cee314e2eac5",
+      "73d5ede7a44d1638d95d5a2aba3b6af8691708373562bc42578cb8bc923aa25b"
+    ],
+    [
+      "optics-wave-interference/grating-missing-order-3",
+      1024,
+      7,
+      [
+        716,
+        410,
+        716,
+        570
+      ],
+      0,
+      0,
+      0,
+      26,
+      7,
+      0.00017444724168126093,
+      "3de9005e5c0c90c6d432ea0224e8cd2ba6095c15136ef2cef575ec407424c566",
+      "e463d68e0c80e8fe0fca1ac7cec22ca472db4c62346de9589448dec8a9d0b88c"
+    ],
+    [
+      "optics-wave-interference/wedge-zero-angle",
+      1024,
+      8,
+      [
+        716,
+        503,
+        716,
+        550
+      ],
+      0,
+      0,
+      0,
+      26,
+      8,
+      0.00021891418563922942,
+      "b38cd5ca7bef1afc3430ff10d82b792b97cfd33db05cdcbb60f81a9d1ffaa612",
+      "716b495ebf55c3c694741eb7fbf0f0945050ebb3659c0dd362f2295124a4a858"
+    ],
+    [
+      "optics-wave-interference/newton-bright-center",
+      1024,
+      7,
+      [
+        716,
+        503,
+        716,
+        547
+      ],
+      0,
+      0,
+      0,
+      26,
+      7,
+      0.00020865258318739053,
+      "4716d6fdb305a660a27fc2e914dee68e1d5fa8a14291e77dc442e265e45be95d",
+      "23efa63f0ced16add516eba04faffcecd400497955eea76b8fd84b61b19ba279"
+    ],
+    [
+      "optics-wave-interference/grating-rational-missing",
+      1024,
+      7,
+      [
+        716,
+        410,
+        716,
+        570
+      ],
+      0,
+      0,
+      0,
+      26,
+      7,
+      0.00017444724168126093,
+      "90c0b6a7e0658b31139d25b8e0d65f1506f0215ef113491f701f3508ff4a75ff",
+      "298e3d092c02b3f7b6a2851b8eab0104a21adb34b3efe4cbbd2a8f8a852a33dc"
+    ],
+    [
+      "optics-wave-interference/grating-single-slit",
+      1024,
+      14,
+      [
+        716,
+        468,
+        1012,
+        559
+      ],
+      0,
+      0,
+      0,
+      26,
+      14,
+      0.00028048380035026267,
+      "d8cc48f5418b519ec17eae5ba5c18bc27e209d30028bbb37564fac8f13763ebe",
+      "9205f074490aaf46cc225dff2343834491eb2340cda0bce1482e00793de8e6d1"
+    ],
+    [
+      "optics-wave-interference/grating-overlap-invalid",
+      1024,
+      14,
+      [
+        716,
+        470,
+        1012,
+        561
+      ],
+      0,
+      0,
+      0,
+      26,
+      14,
+      0.00028048380035026267,
+      "434cd2e1c1a95ccaa85af991185d13c172516f40d2acf8530fe37c7199c55567",
+      "995bd72d8582a51765e84ece762e4b4a5e207e347bc400fc048b16a3b89d13f1"
+    ],
+    [
+      "optics-wave-interference/newton-dense-outer-rings",
+      1024,
+      7,
+      [
+        716,
+        503,
+        716,
+        547
+      ],
+      0,
+      0,
+      0,
+      26,
+      7,
+      0.00020865258318739053,
+      "9edabdcd79ae6c6a3336d8e456f78a406a6db6649921ad6432d3768bc8c95bf1",
+      "d90b15e3bc5ac207c5c8362d570d5cef78ed04d1ea8754c63bebcff7a4dd5464"
+    ],
+    [
+      "em-induction-double-rod/single-rod-capacitor",
+      1024,
+      18,
+      [
+        717,
+        368,
+        718,
+        397
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.00003078480735551664,
+      "3bc0a105239e585559b4f548f09925f283767425987f97235ecc766118597ccd",
+      "910c6164b1b494724460d70383e128450f62dc4b0b9aca66a1dca1754c875879"
+    ],
+    [
+      "em-induction-double-rod/single-rod-battery-drive",
+      1024,
+      29,
+      [
+        717,
+        411,
+        728,
+        447
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.000049597745183887916,
+      "db0870bde9f1cfc50df81895530d271743a0879c303b2d294cb59e9baf47c169",
+      "07d79c2678ecd99335579f0f1e5145d44b80697c2361fd9d2a37017180059172"
+    ],
+    [
+      "em-induction-double-rod/unequal-double-rod-momentum",
+      1024,
+      29,
+      [
+        717,
+        461,
+        728,
+        497
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.000049597745183887916,
+      "6f47f34768d19ca295076304d6f8db1c9b578b44ffea3b56c50018d0afc7cdfb",
+      "4d19e16fa51f348900e3031b9b88c9212bd69111c834b5564e1f271fa53c07ec"
+    ],
+    [
+      "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+      1024,
+      29,
+      [
+        717,
+        511,
+        728,
+        553
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.000049597745183887916,
+      "b38d3a13f318564fc4ec194a1fedd5bb6411081567fcf9dad79c91067c60f786",
+      "13efbb1ccdb77725abc9cf196dc0cf346d55c13c43f3dd56a340579c05d33c40"
+    ],
+    [
+      "mech-conical-turntable/turntable-friction-flip",
+      1024,
+      62,
+      [
+        271,
+        225,
+        330,
+        226
+      ],
+      9,
+      62,
+      24,
+      9,
+      24,
+      0.00041388463222416814,
+      "7246eafee85f179f48992eb00d1741926f3225f9f9e57be9fd54086a638f8825",
+      "3f415a8178971007f780c150c6cb18d417b58137311786d793a6dd9f865bfe25"
+    ],
+    [
+      "mech-conical-turntable/turntable-friction-flip",
+      1729,
+      151,
+      [
+        332,
+        318,
+        501,
+        319
+      ],
+      11,
+      151,
+      71,
+      11,
+      71,
+      0.0004101527550939029,
+      "b3c94e36691475e1d459b6f0c4f665552f4d9b82e9a755df312af6a609812355",
+      "a3a76bd81effe64abb290e635f2f6b000ac2acfa9516e17095530e17f9a606b0"
+    ],
+    [
+      "mech-conical-turntable/turntable-breakout",
+      1024,
+      26,
+      [
+        286,
+        225,
+        330,
+        226
+      ],
+      6,
+      26,
+      11,
+      6,
+      11,
+      0.00015221376970227672,
+      "d564fd4a40f2219bc9a40b4d1cd0968030ead41f918b28ef1bc7a87ceef1b0a7",
+      "1272d313db2480e6a85614df6022074093e4ba59f0db73d164426d1ab4aef9b8"
+    ],
+    [
+      "mech-conical-turntable/turntable-breakout",
+      1729,
+      71,
+      [
+        367,
+        318,
+        501,
+        319
+      ],
+      11,
+      71,
+      33,
+      11,
+      33,
+      0.00025601037981351455,
+      "2c520374869f76c7b19ec89af9591cb1a61580e296fe48e56175ea56a2fb5270",
+      "9c76721ff8a92445d3c363ce3cb7c871b0393e7c81d5d33153e71a78cd7d78dc"
+    ],
+    [
+      "mech-conical-turntable/turntable-a-dominant",
+      1024,
+      75,
+      [
+        261,
+        225,
+        330,
+        226
+      ],
+      9,
+      75,
+      29,
+      9,
+      29,
+      0.0005370238616462347,
+      "c8bff9a6c9ed10af023cf6be5ffd4f86d0433f5dcc4ed91fe9c8048595ec5399",
+      "b024e2e205cdc67352258b0d0865bf9004886c37bf4d86db339f3254c07440a7"
+    ],
+    [
+      "mech-conical-turntable/turntable-a-dominant",
+      1729,
+      226,
+      [
+        276,
+        318,
+        501,
+        319
+      ],
+      11,
+      226,
+      104,
+      11,
+      104,
+      0.0005502212613269514,
+      "32e866bdaee7559614b597b489a4e9a7339e8bfecbd9c5b20a8c26ac95b37e1b",
+      "8c312a72c82e6333373b00aea6dd86ecdd6f11bb83f4b09ee71f372d29d6e339"
+    ],
+    [
+      "mech-conical-turntable/turntable-balanced",
+      1024,
+      25,
+      [
+        286,
+        225,
+        330,
+        226
+      ],
+      6,
+      25,
+      7,
+      6,
+      7,
+      0.00011629816112084063,
+      "91207ae27163f244de03399011645af23f66398340eba32849b6f9e43688aa02",
+      "35a3a2733b830923b25a098008bf72ec5baf1bd06f873aab32e2ef7849f4ee15"
+    ],
+    [
+      "mech-conical-turntable/turntable-balanced",
+      1729,
+      71,
+      [
+        367,
+        318,
+        501,
+        319
+      ],
+      11,
+      71,
+      33,
+      11,
+      33,
+      0.00025601037981351455,
+      "4cf51afeca81cdef02c6b8de90ccbc453aad590c0dcee75e546beb09ae55d397",
+      "3adb188848b9f67670fe65d6d5dd9709fbd4637df52e0edad62be2215c8d3f30"
+    ],
+    [
+      "em-capacitor-millikan/capacitor-reference-double-gap",
+      1024,
+      9,
+      [
+        717,
+        352,
+        718,
+        356
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.00001539240367775832,
+      "4f51c22c0d4efe9821588125f7abdc46d15ae0f0b9e848dfa7e125a76707b030",
+      "cde0b2b280fa24675c2c5472baa16297d64064c8cf029ffb7d93cf36ae24e60b"
+    ],
+    [
+      "exp-mechanics-error-lab/af-ideal-compensated-origin",
+      1024,
+      53,
+      [
+        717,
+        377,
+        1011,
+        413
+      ],
+      0,
+      0,
+      0,
+      1,
+      0,
+      0.00009064415499124343,
+      "5cba2285a5ef9a6cb1992d5f9d18a409909551711c59356217c55e5e8bc15729",
+      "da99d849766d048f23d9f408b1bbfed99e4c353c6c22833456089b18ac631d0e"
+    ],
+    [
+      "mech-kinematics-chase/catchup-acceleration",
+      1024,
+      24,
+      [
+        717,
+        387,
+        1011,
+        543
+      ],
+      0,
+      0,
+      0,
+      2,
+      0,
+      0.000042756676882662,
+      "959403da7211a4a3f638f63193a25c029b267fbcef738d943cb707c3769901c6",
+      "1db4fc835040ae317ea49d5d582addf795cd30439c5f0fe18b34d304e5a66434"
+    ],
+    [
+      "mech-kinematics-chase/both-braking-lock",
+      1024,
+      24,
+      [
+        717,
+        387,
+        1011,
+        543
+      ],
+      0,
+      0,
+      0,
+      2,
+      0,
+      0.000042756676882662,
+      "db8c2485bdecd5fb8b7fb071d607a85453e31603fd01aea14bcb143163ccbb4d",
+      "deb0307a7ee4b849268f491695f475a7cd17831960a6b1540dd35a63278d4206"
+    ],
+    [
+      "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+      1024,
+      5,
+      [
+        716,
+        393,
+        716,
+        453
+      ],
+      0,
+      0,
+      0,
+      8,
+      5,
+      0.000047887478108581436,
+      "6cdc784372626bb75551916b075a7388f9dd430989a12172b259e88f583227e1",
+      "4c1f590b721cc076a4f42eb52eb2be441aac3b20b98ea9016577da900fb100d3"
+    ],
+    [
+      "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+      1024,
+      8,
+      [
+        716,
+        393,
+        716,
+        449
+      ],
+      0,
+      0,
+      0,
+      8,
+      8,
+      0.00007525175131348511,
+      "3749560e17bab1c0350339b321a41cdb5e989799e4b3a9d6c0ca16d6abc77105",
+      "e6bd10db1379f65fad2c67d3655b5f2877c300bc6853ab2b77dcc55af6f10a2e"
+    ],
+    [
+      "thermo-piston-gas-laws/mercury-spill-conserved",
+      1024,
+      5,
+      [
+        716,
+        393,
+        716,
+        453
+      ],
+      0,
+      0,
+      0,
+      8,
+      5,
+      0.000047887478108581436,
+      "e69be275d4e5653ff59cddd0c1a98a0dbdcb94db1a4490dd4e19314713bfacd4",
+      "797398d5f6b946580dfba73727de02d33f72b32bea402568df66573bda0a96cf"
+    ],
+    [
+      "thermo-piston-gas-laws/mercury-horizontal-reference",
+      1024,
+      5,
+      [
+        716,
+        393,
+        716,
+        453
+      ],
+      0,
+      0,
+      0,
+      8,
+      5,
+      0.000047887478108581436,
+      "9e79fc0be253b2e97cd486f1b3dd00a08b981dddf3958db3311439569b9025b4",
+      "b415816533e84ac07f0f3d2500b7e772d1edf01c0a125ddc07d82a8459b17544"
+    ],
+    [
+      "thermo-piston-gas-laws/pump-injection-stages",
+      1024,
+      8,
+      [
+        716,
+        393,
+        716,
+        449
+      ],
+      0,
+      0,
+      0,
+      8,
+      8,
+      0.00007525175131348511,
+      "3d245c51eadb984efd1665facb657a31f087ac5413f3508a69d6e242b337a3f3",
+      "d7705d48d9ca88be2c7e5b6fb66c3c85864a90e0ae66e2bfd251558f25d357ab"
+    ],
+    [
+      "thermo-piston-gas-laws/pump-zero-stroke",
+      1024,
+      8,
+      [
+        716,
+        393,
+        716,
+        449
+      ],
+      0,
+      0,
+      0,
+      8,
+      8,
+      0.00007525175131348511,
+      "3eb1e0092a1b083d3cd392856894613afcc01357587d6c8e19ab74e3359bfca3",
+      "014fef32ebd5b75e6acb757588294ed1eb4a0664d871ab2dd4311e95a598cf98"
+    ]
+  ]
+}
