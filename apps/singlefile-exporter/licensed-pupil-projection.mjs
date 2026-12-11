@@ -56,6 +56,14 @@ const cases={
     "md-fast-sample",
     "rect-pv-thermo-cycle",
     "rect-pv-wide"
+  ],
+  "mech-free-sandbox": [
+    "elastic-equal-mass",
+    "inelastic-collision",
+    "incline-slide-impact",
+    "newtons-cradle-chain",
+    "atwood-udwadia-analytical",
+    "ideal-spring-oscillator"
   ]
 };
 export function licensedPupilProjectionPlugin(model,authored,embedded) {

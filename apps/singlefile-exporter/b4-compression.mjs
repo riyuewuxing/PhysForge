@@ -204,5 +204,31 @@ export function finalizeB4Html(html) {
   const packageDir = path.dirname(require.resolve('fflate/package.json'));
   const license = fs.readFileSync(path.join(packageDir, 'LICENSE'), 'utf8');
   if (license.includes('--') || !license.includes('MIT License')) throw new Error('Unexpected decoder license text');
-  return packB4KatexWoff2(reduceB4FontFallbacks(html)) + '\n<!-- fflate 0.8.3 (MIT)\n' + license + '\n-->\n';
+  return packB4ClassroomCSS(packB4KatexWoff2(reduceB4FontFallbacks(html))) + '\n<!-- fflate 0.8.3 (MIT)\n' + license + '\n-->\n';
+}
+// Lossless literal and previous-byte runs for the existing native stylesheet, not JavaScript.
+// Desktop/headless browsers use the same synchronous UTF-8 reconstruction before first paint.
+function encodeB4ClassroomCSS(bytes){
+ const out=[],buf=[],hist=new Map(),flush=()=>{while(buf.length){const a=buf.splice(0,128);out.push(a.length-1,...a)}};
+ const id=i=>bytes[i]*65536+bytes[i+1]*256+bytes[i+2];
+ function put(i){if(i+2>=bytes.length)return;const k=id(i),a=hist.get(k)||[];a.push(i);if(a.length>64)a.shift();hist.set(k,a)}
+ for(let i=0;i<bytes.length;){let n=0,d=0;if(i+3<bytes.length){const prior=hist.get(id(i))||[];for(let k=prior.length-1;k>=0;k--){const j=prior[k];if(i-j>32767)break;let s=0;for(;s<131&&i+s<bytes.length&&bytes[i+s]===bytes[j+s];s++);if(s>n){n=s;d=i-j}if(n===131)break;}}
+ if(n>=4){flush();out.push(128+n-4,d>>>8,d&255);for(let k=0;k<n;k++)put(i+k);i+=n;}else{buf.push(bytes[i]);put(i++);if(buf.length===128)flush();}}
+ flush();return Uint8Array.from(out);
+}
+function decodeB4ClassroomCSS(data,n){
+ const out=new Uint8Array(n);let i=0,j=0;
+ while(i<data.length){const h=data[i++];if(h<128){const k=h+1;if(i+k>data.length||j+k>n)throw Error('Invalid B4 literal');out.set(data.subarray(i,i+k),j);j+=k;i+=k;}else{if(i+2>data.length)throw Error('Invalid B4 distance');const dist=data[i++]*256+data[i++],k=h-128+4;if(!dist||dist>j||j+k>n)throw Error('Invalid B4 backreference');for(let x=0;x<k;x++,j++)out[j]=out[j-dist];}}
+ if(j!==n)throw Error('Incomplete B4 stylesheet');return out;
+}
+export function packB4ClassroomCSS(html,observe){
+ const rx=/<style rel="stylesheet" crossorigin>([\s\S]*?)<\/style>/g,m=[...html.matchAll(rx)];
+ if(m.length!==1||m[0][1].split('/*! tailwindcss ').length!==2 || !m[0][1].includes('@layer')||m[0].index>html.indexOf('</head>'))throw Error('Unexpected native B4 stylesheet; packaging must be reviewed');
+ const orig=m[0][1],raw=Buffer.from(orig,'utf8'),coded=encodeB4ClassroomCSS(raw);
+ if(raw.toString('utf8')!==orig||!Buffer.from(decodeB4ClassroomCSS(coded,raw.length)).equals(raw))throw Error('B4 stylesheet roundtrip');
+ const bytes=Buffer.from(coded).toString('base64');
+ const replacement='<style rel="stylesheet" crossorigin></style><script>(function(){const a=Uint8Array.from(atob("'+bytes+'"),c=>c.charCodeAt(0));const out=('+decodeB4ClassroomCSS.toString()+')(a,'+raw.length+');document.currentScript.previousElementSibling.textContent=new TextDecoder("utf-8",{fatal:true}).decode(out);})();</script>';
+ if(observe)observe(orig,coded.length);
+ if(Buffer.byteLength(replacement)>=Buffer.byteLength(m[0][0]))return html;
+ return html.slice(0,m[0].index)+replacement+html.slice(m[0].index+m[0][0].length);
 }
