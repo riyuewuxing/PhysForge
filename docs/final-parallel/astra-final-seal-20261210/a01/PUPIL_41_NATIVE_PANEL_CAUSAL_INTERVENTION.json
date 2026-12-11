@@ -1,0 +1,4050 @@
+{
+  "base": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "hostAtRun": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "runner": "dde650610b1bbc5fe9555490af92d67f1f316947",
+  "run": 48782879249,
+  "status": "30_OF_41_PASSED_ALL_UNMODIFIED_STRICT_RASTER_CONDITIONS; 41_OF_41_MATCHED_OLD_AFTER_SAME_REAL_PANEL_TRANSITION",
+  "remarks": [
+    "No marketing/whole-key promotion or tolerance relaxation. Baseline same-width points were previously red against the old no-op native big button. Intervention actually hides/shows the old native inspector, comparing like post-transition focus and redraw without altering product code. All 41 old-vs-proposed restored full and stage after both real cycles match, 30 also pass the original stronger entire gate.",
+    "Three wave-optics first full screens differ even though the scientific stage matches and both postcycles match. Four turntable keys ×2 sizes have an inherited small before/after physical raster difference in both versions. Each proposed full native returned raster is EXACTLY its matched actual old control, and for each the last complete 232–296 native Canvas2D command list from full-surface background fill until end (including CTM, paint, geometry, dash, alpha, line etc for witnessed operations) is byte-identical in original/proposed studio, returned, and repeat; uninstrumented raster remains true red. No software/hardware-wide attribution from this test."
+  ],
+  "artifacts": [
+    {
+      "id": 16522167822,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782879249/artifacts/16522167822",
+      "zip": "sha256:f3fe0a4cfa268cb2acdcbb175533cb0a897e3a8180815a239197a43b4037f2d6",
+      "report": "d5e1971766822be8a1e8cbf7d4240343adab6f36c11e7e3b3437c2004a139e33",
+      "rows": [
+        {
+          "id": "em-capacitor-millikan/capacitor-reference-double-gap",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "e36b3b027315566f7061b251c7f5c3983833eee0b6ad719d313ae035ca284ee4",
+            "1d1930a935cc2dfe8092c079307d9a36a1d63754c49be40cf991e371bb6e3238"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "4f51c22c0d4efe9821588125f7abdc46d15ae0f0b9e848dfa7e125a76707b030",
+                "6eb88ab0dd43d7ce8bd7cd0fc34fcd743a6aeafc9177eb6aa9f73a474a723c05"
+              ],
+              [
+                "projected",
+                "ea5c9a324fe33f47be17d833284deba954955bf4415ad3a0a83be96c878eb629",
+                "a3b1cbcbd76065e38b723436b965edde5e9a43aeab07c9d63e39f48c2296ff89"
+              ],
+              [
+                "returned",
+                "cde0b2b280fa24675c2c5472baa16297d64064c8cf029ffb7d93cf36ae24e60b",
+                "6eb88ab0dd43d7ce8bd7cd0fc34fcd743a6aeafc9177eb6aa9f73a474a723c05"
+              ],
+              [
+                "return2",
+                "cde0b2b280fa24675c2c5472baa16297d64064c8cf029ffb7d93cf36ae24e60b",
+                "6eb88ab0dd43d7ce8bd7cd0fc34fcd743a6aeafc9177eb6aa9f73a474a723c05"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "4f51c22c0d4efe9821588125f7abdc46d15ae0f0b9e848dfa7e125a76707b030",
+                "6eb88ab0dd43d7ce8bd7cd0fc34fcd743a6aeafc9177eb6aa9f73a474a723c05"
+              ],
+              [
+                "projected",
+                "b069065bfa2b8c635013a1fc0cef9d9513b5f56886be2d4ba00c2c44aacb9eb7",
+                "5854a0e8a2006083fe93e1d8aa976d925a972a3648ab2a9bf29b8bbb770b8ac6"
+              ],
+              [
+                "returned",
+                "cde0b2b280fa24675c2c5472baa16297d64064c8cf029ffb7d93cf36ae24e60b",
+                "6eb88ab0dd43d7ce8bd7cd0fc34fcd743a6aeafc9177eb6aa9f73a474a723c05"
+              ],
+              [
+                "return2",
+                "cde0b2b280fa24675c2c5472baa16297d64064c8cf029ffb7d93cf36ae24e60b",
+                "6eb88ab0dd43d7ce8bd7cd0fc34fcd743a6aeafc9177eb6aa9f73a474a723c05"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "exp-mechanics-error-lab/af-ideal-compensated-origin",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "e8d45c57437e04c35e1d9d2e964324a92253c1334f66a8f871c0c43180f935c7",
+            "e09624f641e16e8d2693fe81a202dd909c883c85bff228dfb586ce8bab928ea2"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "5cba2285a5ef9a6cb1992d5f9d18a409909551711c59356217c55e5e8bc15729",
+                "2a18d9bb6019ca88f29c8106a3f0a98ded2e2d3e87f56c9c50386a056bd2b7a8"
+              ],
+              [
+                "projected",
+                "434584adb5efc3371a5243af18942651e6253b82fb5d16d6ce51856202c80cf0",
+                "5f361d4815682da627a6d88110ed83da97944a7537be41c17395f6e0b8479f61"
+              ],
+              [
+                "returned",
+                "da99d849766d048f23d9f408b1bbfed99e4c353c6c22833456089b18ac631d0e",
+                "2a18d9bb6019ca88f29c8106a3f0a98ded2e2d3e87f56c9c50386a056bd2b7a8"
+              ],
+              [
+                "return2",
+                "da99d849766d048f23d9f408b1bbfed99e4c353c6c22833456089b18ac631d0e",
+                "2a18d9bb6019ca88f29c8106a3f0a98ded2e2d3e87f56c9c50386a056bd2b7a8"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "5cba2285a5ef9a6cb1992d5f9d18a409909551711c59356217c55e5e8bc15729",
+                "2a18d9bb6019ca88f29c8106a3f0a98ded2e2d3e87f56c9c50386a056bd2b7a8"
+              ],
+              [
+                "projected",
+                "a322593c1fa9dc0a14c7dfcf5af1ac07043d06aec371409222b3fc2bfde13b66",
+                "505b4ce9e449c2f77ef5a7a16a0ae94db4023c66073c454f4b1d558ba262259e"
+              ],
+              [
+                "returned",
+                "da99d849766d048f23d9f408b1bbfed99e4c353c6c22833456089b18ac631d0e",
+                "2a18d9bb6019ca88f29c8106a3f0a98ded2e2d3e87f56c9c50386a056bd2b7a8"
+              ],
+              [
+                "return2",
+                "da99d849766d048f23d9f408b1bbfed99e4c353c6c22833456089b18ac631d0e",
+                "2a18d9bb6019ca88f29c8106a3f0a98ded2e2d3e87f56c9c50386a056bd2b7a8"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-kinematics-chase/catchup-acceleration",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "b700714ce462e314adc06533a4ae2a5bcd891741fce820fc68370422aea3e373",
+            "b22d502074d1dfdd19b4df7d26ad88a61c8ce73ed7d316b681e4ecd6dc4e55b1"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "959403da7211a4a3f638f63193a25c029b267fbcef738d943cb707c3769901c6",
+                "343b4b76b94205c7d616c7329701364355ecb6aaa797d14e5642cb2160ab908e"
+              ],
+              [
+                "projected",
+                "52c5044ea3a2df2660938d589a40defa210a617b5c3f69ad1b825faf4d1921ae",
+                "22ba0cf1d4064bc1d26f965a01a313316dee6a1100a8e04ae6ff839038bb8f28"
+              ],
+              [
+                "returned",
+                "1db4fc835040ae317ea49d5d582addf795cd30439c5f0fe18b34d304e5a66434",
+                "343b4b76b94205c7d616c7329701364355ecb6aaa797d14e5642cb2160ab908e"
+              ],
+              [
+                "return2",
+                "1db4fc835040ae317ea49d5d582addf795cd30439c5f0fe18b34d304e5a66434",
+                "343b4b76b94205c7d616c7329701364355ecb6aaa797d14e5642cb2160ab908e"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "959403da7211a4a3f638f63193a25c029b267fbcef738d943cb707c3769901c6",
+                "343b4b76b94205c7d616c7329701364355ecb6aaa797d14e5642cb2160ab908e"
+              ],
+              [
+                "projected",
+                "b80512624ebf81edd96e508f5d20f655cb3932e44899f3f9f21350c51e4bc5cd",
+                "881d0937ad67364d7b149cfd33357a48dc1f610bfad6e9f158dcaf3db42c6bee"
+              ],
+              [
+                "returned",
+                "1db4fc835040ae317ea49d5d582addf795cd30439c5f0fe18b34d304e5a66434",
+                "343b4b76b94205c7d616c7329701364355ecb6aaa797d14e5642cb2160ab908e"
+              ],
+              [
+                "return2",
+                "1db4fc835040ae317ea49d5d582addf795cd30439c5f0fe18b34d304e5a66434",
+                "343b4b76b94205c7d616c7329701364355ecb6aaa797d14e5642cb2160ab908e"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-kinematics-chase/both-braking-lock",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "b700714ce462e314adc06533a4ae2a5bcd891741fce820fc68370422aea3e373",
+            "b22d502074d1dfdd19b4df7d26ad88a61c8ce73ed7d316b681e4ecd6dc4e55b1"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "db8c2485bdecd5fb8b7fb071d607a85453e31603fd01aea14bcb143163ccbb4d",
+                "d81bb785fee1381bf36efa1a558d4c06aba861bf0d29ffc7fef1cba30bd63939"
+              ],
+              [
+                "projected",
+                "c5c02c8c68fa875d5bea0598f39002fc2b4b44be6bd6d003fbfe9d51e085df4e",
+                "fa23ef54f9cde85572048321c3a9a6401b58c74a2c087c961d3537f47775468d"
+              ],
+              [
+                "returned",
+                "deb0307a7ee4b849268f491695f475a7cd17831960a6b1540dd35a63278d4206",
+                "d81bb785fee1381bf36efa1a558d4c06aba861bf0d29ffc7fef1cba30bd63939"
+              ],
+              [
+                "return2",
+                "deb0307a7ee4b849268f491695f475a7cd17831960a6b1540dd35a63278d4206",
+                "d81bb785fee1381bf36efa1a558d4c06aba861bf0d29ffc7fef1cba30bd63939"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "db8c2485bdecd5fb8b7fb071d607a85453e31603fd01aea14bcb143163ccbb4d",
+                "d81bb785fee1381bf36efa1a558d4c06aba861bf0d29ffc7fef1cba30bd63939"
+              ],
+              [
+                "projected",
+                "14527a15b90bb89fd3669b8c0bb2719779f85ca0eb7e7031faad265ec4d1bda6",
+                "bbe48bece6934f3b20e44b3fc589546e665443ab958c8c6f7517be33d8ebcdef"
+              ],
+              [
+                "returned",
+                "deb0307a7ee4b849268f491695f475a7cd17831960a6b1540dd35a63278d4206",
+                "d81bb785fee1381bf36efa1a558d4c06aba861bf0d29ffc7fef1cba30bd63939"
+              ],
+              [
+                "return2",
+                "deb0307a7ee4b849268f491695f475a7cd17831960a6b1540dd35a63278d4206",
+                "d81bb785fee1381bf36efa1a558d4c06aba861bf0d29ffc7fef1cba30bd63939"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "3971afe826cf4844157285e971f40df8b4c81829c672028dfc7df578902a4fb7",
+            "3f01bbd57fb05ca0ffae6a9885ba4dc890dced29c49e6ae588a54742316a507b"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "6cdc784372626bb75551916b075a7388f9dd430989a12172b259e88f583227e1",
+                "40c710d6ff22f03bcc7b08972b8f6d78ad49263a4b4a12d117c5d2e067f98d3b"
+              ],
+              [
+                "projected",
+                "1431a7a4a9666798e227e4755142b0d558e8c840dbd20f7a016038694d4a05a3",
+                "aa2fa356abad585dc777f7231cf9f8db1420b1242e32f5a781c624b1b8a29393"
+              ],
+              [
+                "returned",
+                "4c1f590b721cc076a4f42eb52eb2be441aac3b20b98ea9016577da900fb100d3",
+                "40c710d6ff22f03bcc7b08972b8f6d78ad49263a4b4a12d117c5d2e067f98d3b"
+              ],
+              [
+                "return2",
+                "4c1f590b721cc076a4f42eb52eb2be441aac3b20b98ea9016577da900fb100d3",
+                "40c710d6ff22f03bcc7b08972b8f6d78ad49263a4b4a12d117c5d2e067f98d3b"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "6cdc784372626bb75551916b075a7388f9dd430989a12172b259e88f583227e1",
+                "40c710d6ff22f03bcc7b08972b8f6d78ad49263a4b4a12d117c5d2e067f98d3b"
+              ],
+              [
+                "projected",
+                "3c97147fcb09a32de6dc967f16d6cd3492b8ed176fddc56af7afd2b1580efe41",
+                "31f50aaacaf5030ade78a14190cb8e7274911d187ede1d6fada37b07b0994da5"
+              ],
+              [
+                "returned",
+                "4c1f590b721cc076a4f42eb52eb2be441aac3b20b98ea9016577da900fb100d3",
+                "40c710d6ff22f03bcc7b08972b8f6d78ad49263a4b4a12d117c5d2e067f98d3b"
+              ],
+              [
+                "return2",
+                "4c1f590b721cc076a4f42eb52eb2be441aac3b20b98ea9016577da900fb100d3",
+                "40c710d6ff22f03bcc7b08972b8f6d78ad49263a4b4a12d117c5d2e067f98d3b"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "3971afe826cf4844157285e971f40df8b4c81829c672028dfc7df578902a4fb7",
+            "3f01bbd57fb05ca0ffae6a9885ba4dc890dced29c49e6ae588a54742316a507b"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "3749560e17bab1c0350339b321a41cdb5e989799e4b3a9d6c0ca16d6abc77105",
+                "83628109797feb3a6ba1a8b447a76b781245dfc3e00cb0c83a85c69158fe8c5f"
+              ],
+              [
+                "projected",
+                "be977e7935f858fc333b839e69b0bc3dfb7d50f07808ed014eb6c9bb50df643d",
+                "e57252020773f873231dc36f79123ac4b353b1657ce5c254cf8d38762d92e471"
+              ],
+              [
+                "returned",
+                "e6bd10db1379f65fad2c67d3655b5f2877c300bc6853ab2b77dcc55af6f10a2e",
+                "83628109797feb3a6ba1a8b447a76b781245dfc3e00cb0c83a85c69158fe8c5f"
+              ],
+              [
+                "return2",
+                "e6bd10db1379f65fad2c67d3655b5f2877c300bc6853ab2b77dcc55af6f10a2e",
+                "83628109797feb3a6ba1a8b447a76b781245dfc3e00cb0c83a85c69158fe8c5f"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "3749560e17bab1c0350339b321a41cdb5e989799e4b3a9d6c0ca16d6abc77105",
+                "83628109797feb3a6ba1a8b447a76b781245dfc3e00cb0c83a85c69158fe8c5f"
+              ],
+              [
+                "projected",
+                "b45e33d43e1d65424e6f77cfd2b970c1fd7d6699a5f4fce05c0829227d541539",
+                "27b19b4fad6585d57d73f2935390911637016cfdc0f498cea47160c88657198b"
+              ],
+              [
+                "returned",
+                "e6bd10db1379f65fad2c67d3655b5f2877c300bc6853ab2b77dcc55af6f10a2e",
+                "83628109797feb3a6ba1a8b447a76b781245dfc3e00cb0c83a85c69158fe8c5f"
+              ],
+              [
+                "return2",
+                "e6bd10db1379f65fad2c67d3655b5f2877c300bc6853ab2b77dcc55af6f10a2e",
+                "83628109797feb3a6ba1a8b447a76b781245dfc3e00cb0c83a85c69158fe8c5f"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "thermo-piston-gas-laws/mercury-spill-conserved",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "3971afe826cf4844157285e971f40df8b4c81829c672028dfc7df578902a4fb7",
+            "3f01bbd57fb05ca0ffae6a9885ba4dc890dced29c49e6ae588a54742316a507b"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "e69be275d4e5653ff59cddd0c1a98a0dbdcb94db1a4490dd4e19314713bfacd4",
+                "3007a0ada98054eb8aa981e7ae1550b5381f60fcac4601c05c44d73c8fe0bd1a"
+              ],
+              [
+                "projected",
+                "5a598e79defe691d30da83cefc7054579e34582180aae6a96ab09426183f0772",
+                "130e760ce73ab99f2708e18fbd30d0c8699ed5c988572f444bdfa46a878538a9"
+              ],
+              [
+                "returned",
+                "797398d5f6b946580dfba73727de02d33f72b32bea402568df66573bda0a96cf",
+                "3007a0ada98054eb8aa981e7ae1550b5381f60fcac4601c05c44d73c8fe0bd1a"
+              ],
+              [
+                "return2",
+                "797398d5f6b946580dfba73727de02d33f72b32bea402568df66573bda0a96cf",
+                "3007a0ada98054eb8aa981e7ae1550b5381f60fcac4601c05c44d73c8fe0bd1a"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "e69be275d4e5653ff59cddd0c1a98a0dbdcb94db1a4490dd4e19314713bfacd4",
+                "3007a0ada98054eb8aa981e7ae1550b5381f60fcac4601c05c44d73c8fe0bd1a"
+              ],
+              [
+                "projected",
+                "32507fbc7ae768a091e95f2560d9b54f37b2875765dcdcf92436c923f755dc89",
+                "4ca5ccf91af783c0e3d951737f4325cabed92d58d1e8315ab78d2c954caa8389"
+              ],
+              [
+                "returned",
+                "797398d5f6b946580dfba73727de02d33f72b32bea402568df66573bda0a96cf",
+                "3007a0ada98054eb8aa981e7ae1550b5381f60fcac4601c05c44d73c8fe0bd1a"
+              ],
+              [
+                "return2",
+                "797398d5f6b946580dfba73727de02d33f72b32bea402568df66573bda0a96cf",
+                "3007a0ada98054eb8aa981e7ae1550b5381f60fcac4601c05c44d73c8fe0bd1a"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "thermo-piston-gas-laws/mercury-horizontal-reference",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "3971afe826cf4844157285e971f40df8b4c81829c672028dfc7df578902a4fb7",
+            "3f01bbd57fb05ca0ffae6a9885ba4dc890dced29c49e6ae588a54742316a507b"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "9e79fc0be253b2e97cd486f1b3dd00a08b981dddf3958db3311439569b9025b4",
+                "a9a121befd6fdad7d52b11c61bd931c5280202ac1f45f5474c450e60b35f0d54"
+              ],
+              [
+                "projected",
+                "3d6701f60e43f5b4f4c2575893a203163f1d729f352352353d1def4bc87bf90f",
+                "74f509ce504725dfb7b6b892987e8b430e9ba275b3419dadd2f0c0b4fcaf7075"
+              ],
+              [
+                "returned",
+                "b415816533e84ac07f0f3d2500b7e772d1edf01c0a125ddc07d82a8459b17544",
+                "a9a121befd6fdad7d52b11c61bd931c5280202ac1f45f5474c450e60b35f0d54"
+              ],
+              [
+                "return2",
+                "b415816533e84ac07f0f3d2500b7e772d1edf01c0a125ddc07d82a8459b17544",
+                "a9a121befd6fdad7d52b11c61bd931c5280202ac1f45f5474c450e60b35f0d54"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "9e79fc0be253b2e97cd486f1b3dd00a08b981dddf3958db3311439569b9025b4",
+                "a9a121befd6fdad7d52b11c61bd931c5280202ac1f45f5474c450e60b35f0d54"
+              ],
+              [
+                "projected",
+                "efff3e7e2cbf11c3cfb10b816348c609a589fb393c3005ce362563d9a3a6fd3a",
+                "4bc38f51012a4fe55fedb72566575e5cf4d0181a4ef2ccacf87f0e4d53d16c77"
+              ],
+              [
+                "returned",
+                "b415816533e84ac07f0f3d2500b7e772d1edf01c0a125ddc07d82a8459b17544",
+                "a9a121befd6fdad7d52b11c61bd931c5280202ac1f45f5474c450e60b35f0d54"
+              ],
+              [
+                "return2",
+                "b415816533e84ac07f0f3d2500b7e772d1edf01c0a125ddc07d82a8459b17544",
+                "a9a121befd6fdad7d52b11c61bd931c5280202ac1f45f5474c450e60b35f0d54"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "thermo-piston-gas-laws/pump-injection-stages",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "3971afe826cf4844157285e971f40df8b4c81829c672028dfc7df578902a4fb7",
+            "3f01bbd57fb05ca0ffae6a9885ba4dc890dced29c49e6ae588a54742316a507b"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "3d245c51eadb984efd1665facb657a31f087ac5413f3508a69d6e242b337a3f3",
+                "151d5c76c33122b2fa6a647dcb71635efad31fc5af66448577c31671a9284fa7"
+              ],
+              [
+                "projected",
+                "8ffbffa539a71280d348608f864529502b7d9e9d6302e83c0c85ba59b0090240",
+                "06b870ad45c69cbb43a8a6f3990f7d4e07d1af835ea69cda092622c8d11cdbea"
+              ],
+              [
+                "returned",
+                "d7705d48d9ca88be2c7e5b6fb66c3c85864a90e0ae66e2bfd251558f25d357ab",
+                "151d5c76c33122b2fa6a647dcb71635efad31fc5af66448577c31671a9284fa7"
+              ],
+              [
+                "return2",
+                "d7705d48d9ca88be2c7e5b6fb66c3c85864a90e0ae66e2bfd251558f25d357ab",
+                "151d5c76c33122b2fa6a647dcb71635efad31fc5af66448577c31671a9284fa7"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "3d245c51eadb984efd1665facb657a31f087ac5413f3508a69d6e242b337a3f3",
+                "151d5c76c33122b2fa6a647dcb71635efad31fc5af66448577c31671a9284fa7"
+              ],
+              [
+                "projected",
+                "ecbda2f7dee52882e909134de583466e6c9eb176b83b24ef58b34798fc8b399c",
+                "bacb8643b14562ce7ea57344a88b4b8b3884a5d5a147a853ddb42393392a983d"
+              ],
+              [
+                "returned",
+                "d7705d48d9ca88be2c7e5b6fb66c3c85864a90e0ae66e2bfd251558f25d357ab",
+                "151d5c76c33122b2fa6a647dcb71635efad31fc5af66448577c31671a9284fa7"
+              ],
+              [
+                "return2",
+                "d7705d48d9ca88be2c7e5b6fb66c3c85864a90e0ae66e2bfd251558f25d357ab",
+                "151d5c76c33122b2fa6a647dcb71635efad31fc5af66448577c31671a9284fa7"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "thermo-piston-gas-laws/pump-zero-stroke",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "3971afe826cf4844157285e971f40df8b4c81829c672028dfc7df578902a4fb7",
+            "3f01bbd57fb05ca0ffae6a9885ba4dc890dced29c49e6ae588a54742316a507b"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "3eb1e0092a1b083d3cd392856894613afcc01357587d6c8e19ab74e3359bfca3",
+                "8524f60b941e36455fde12915be444871ea668518439acd5bc18ebb9f7679c0d"
+              ],
+              [
+                "projected",
+                "30d1918db8fe674c65d067c1c0ba38aadad6542b9c36686839984dda7002af6c",
+                "3be5ebb3881f269c2fad7958394fa2df6a727b9ed70be870adb809af210157cc"
+              ],
+              [
+                "returned",
+                "014fef32ebd5b75e6acb757588294ed1eb4a0664d871ab2dd4311e95a598cf98",
+                "8524f60b941e36455fde12915be444871ea668518439acd5bc18ebb9f7679c0d"
+              ],
+              [
+                "return2",
+                "014fef32ebd5b75e6acb757588294ed1eb4a0664d871ab2dd4311e95a598cf98",
+                "8524f60b941e36455fde12915be444871ea668518439acd5bc18ebb9f7679c0d"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "3eb1e0092a1b083d3cd392856894613afcc01357587d6c8e19ab74e3359bfca3",
+                "8524f60b941e36455fde12915be444871ea668518439acd5bc18ebb9f7679c0d"
+              ],
+              [
+                "projected",
+                "7b6bad7a3f15db8fffe48d57810b526c681c4e13b28f70b7bd5311c48975aac0",
+                "7c7eea8c13bb96647add3d7669ce04bfc0ff34079f3e87af87e712e4b4c7b0d5"
+              ],
+              [
+                "returned",
+                "014fef32ebd5b75e6acb757588294ed1eb4a0664d871ab2dd4311e95a598cf98",
+                "8524f60b941e36455fde12915be444871ea668518439acd5bc18ebb9f7679c0d"
+              ],
+              [
+                "return2",
+                "014fef32ebd5b75e6acb757588294ed1eb4a0664d871ab2dd4311e95a598cf98",
+                "8524f60b941e36455fde12915be444871ea668518439acd5bc18ebb9f7679c0d"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16521193465,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782879249/artifacts/16521193465",
+      "zip": "sha256:8e597e7fd98c46d783950e306c891b345e2b7cb53faad0487ee5f5f52b3fc165",
+      "report": "b0a95ccf5f30a9c353ab43123d880c275edb8f19b36f638ef887904cf099f17c",
+      "rows": [
+        {
+          "id": "builder-optics-ray/prism-dispersion",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "763a4101c17bb34cf68a832457010bbe6fc91b5d3d84ccbc736594cf6d66ab98",
+            "a0e9b1c5546a97f80720c7a3a5de1cbc442a0339350a1721c4525c440834b27d"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "5c496710aca91d9e1cf988f55568179b8c472dc32c61ce481fcb3fc71daeb5f7",
+                "894251925367b575adb8d76cca79ee95801ebb77e01c824d2b89f7bd3c296f3f"
+              ],
+              [
+                "projected",
+                "c2afebdeed6d431936d2e99084e56d6b36a41587d78da98a30702d119167101c",
+                "f85a79659a4e0fb07f07d42e4ada5ab640dcf776070bdc1a74f49c93cd2cb230"
+              ],
+              [
+                "returned",
+                "7753f63c5c2ba511aad7c77fb24212bc4962d0ed9750ad7177bb04333046fe3b",
+                "894251925367b575adb8d76cca79ee95801ebb77e01c824d2b89f7bd3c296f3f"
+              ],
+              [
+                "return2",
+                "7753f63c5c2ba511aad7c77fb24212bc4962d0ed9750ad7177bb04333046fe3b",
+                "894251925367b575adb8d76cca79ee95801ebb77e01c824d2b89f7bd3c296f3f"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "5c496710aca91d9e1cf988f55568179b8c472dc32c61ce481fcb3fc71daeb5f7",
+                "894251925367b575adb8d76cca79ee95801ebb77e01c824d2b89f7bd3c296f3f"
+              ],
+              [
+                "projected",
+                "eb40b6391b86db61b7534da48a5514cc3456e85f559440cc170d7b7c3fd05877",
+                "65376bab28fb4be051ff3dbeb0492ce490f9dca178798c4ff41fddc0f4f2f3df"
+              ],
+              [
+                "returned",
+                "7753f63c5c2ba511aad7c77fb24212bc4962d0ed9750ad7177bb04333046fe3b",
+                "894251925367b575adb8d76cca79ee95801ebb77e01c824d2b89f7bd3c296f3f"
+              ],
+              [
+                "return2",
+                "7753f63c5c2ba511aad7c77fb24212bc4962d0ed9750ad7177bb04333046fe3b",
+                "894251925367b575adb8d76cca79ee95801ebb77e01c824d2b89f7bd3c296f3f"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "builder-optics-ray/optical-fiber",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "763a4101c17bb34cf68a832457010bbe6fc91b5d3d84ccbc736594cf6d66ab98",
+            "a0e9b1c5546a97f80720c7a3a5de1cbc442a0339350a1721c4525c440834b27d"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "a3164b9244161597a4881a161855a9498b9dc3ff21be572855c5290e6286319e",
+                "137c214221e3ff71187c7be9d1077a86d7db1fcd73b867499d9642b0182b477e"
+              ],
+              [
+                "projected",
+                "4c5a39d9885dc608e5a0e628d3cb6c664afd4208591c7eb7e723aedd8daa762f",
+                "d87a8678050c4b5ceaaf75ddc03f481ac7eea9c6d732b521d261dc3db3510dd5"
+              ],
+              [
+                "returned",
+                "2eda644133ccc4a29dfe9639c28d067cd42e035b93e418493e019073c76980d5",
+                "137c214221e3ff71187c7be9d1077a86d7db1fcd73b867499d9642b0182b477e"
+              ],
+              [
+                "return2",
+                "2eda644133ccc4a29dfe9639c28d067cd42e035b93e418493e019073c76980d5",
+                "137c214221e3ff71187c7be9d1077a86d7db1fcd73b867499d9642b0182b477e"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "a3164b9244161597a4881a161855a9498b9dc3ff21be572855c5290e6286319e",
+                "137c214221e3ff71187c7be9d1077a86d7db1fcd73b867499d9642b0182b477e"
+              ],
+              [
+                "projected",
+                "e2956806d5f46c624a7fde9991913d82622ee3d9b8177e8c150059304b242cb6",
+                "05cbd315f7a314ca3a7413eb7734b5d182c719df869dda13407e915f8b5fefc7"
+              ],
+              [
+                "returned",
+                "2eda644133ccc4a29dfe9639c28d067cd42e035b93e418493e019073c76980d5",
+                "137c214221e3ff71187c7be9d1077a86d7db1fcd73b867499d9642b0182b477e"
+              ],
+              [
+                "return2",
+                "2eda644133ccc4a29dfe9639c28d067cd42e035b93e418493e019073c76980d5",
+                "137c214221e3ff71187c7be9d1077a86d7db1fcd73b867499d9642b0182b477e"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "builder-optics-ray/double-slit-interference",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "763a4101c17bb34cf68a832457010bbe6fc91b5d3d84ccbc736594cf6d66ab98",
+            "a0e9b1c5546a97f80720c7a3a5de1cbc442a0339350a1721c4525c440834b27d"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "65b49b010dbb465c8cac23d2c6312b99fed3c7034587491ca6e875a330fbf95d",
+                "6609b18d643c9359a7c0c3cc7e7ad6ba96a5ce5ed049608f9bb590dbe93aa138"
+              ],
+              [
+                "projected",
+                "c81e8b9cdc5d94e5523de69a94b71b254447eca6ee7b4bb56f69d409e4c94f4d",
+                "e185416e5ae250f6a7605d9b501bf1eae1f74746ecd0b70c4205714731ce326e"
+              ],
+              [
+                "returned",
+                "82645cbad6fe0fd43e51ae9413aecbfd8a4c7f48eb1c215d78a3a1aa61e8aabc",
+                "6609b18d643c9359a7c0c3cc7e7ad6ba96a5ce5ed049608f9bb590dbe93aa138"
+              ],
+              [
+                "return2",
+                "82645cbad6fe0fd43e51ae9413aecbfd8a4c7f48eb1c215d78a3a1aa61e8aabc",
+                "6609b18d643c9359a7c0c3cc7e7ad6ba96a5ce5ed049608f9bb590dbe93aa138"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "65b49b010dbb465c8cac23d2c6312b99fed3c7034587491ca6e875a330fbf95d",
+                "6609b18d643c9359a7c0c3cc7e7ad6ba96a5ce5ed049608f9bb590dbe93aa138"
+              ],
+              [
+                "projected",
+                "cc6a9d8488bc874119dbb64d0d0af38564cf0d8335edf4a754b34b9486222479",
+                "c319795a9e5484ec79820cfd1dc5ee5acc425a97b31cfb08de283bfe4c9675eb"
+              ],
+              [
+                "returned",
+                "82645cbad6fe0fd43e51ae9413aecbfd8a4c7f48eb1c215d78a3a1aa61e8aabc",
+                "6609b18d643c9359a7c0c3cc7e7ad6ba96a5ce5ed049608f9bb590dbe93aa138"
+              ],
+              [
+                "return2",
+                "82645cbad6fe0fd43e51ae9413aecbfd8a4c7f48eb1c215d78a3a1aa61e8aabc",
+                "6609b18d643c9359a7c0c3cc7e7ad6ba96a5ce5ed049608f9bb590dbe93aa138"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "builder-optics-ray/thin-lens-real-image",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "763a4101c17bb34cf68a832457010bbe6fc91b5d3d84ccbc736594cf6d66ab98",
+            "a0e9b1c5546a97f80720c7a3a5de1cbc442a0339350a1721c4525c440834b27d"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "b5b169f90a949de5812451bd4692f7e9e7b8f5fd976f7b5cf774a0d986acdf9c",
+                "255cc2e0c3c0eb92512653e73233bfdf759d6136b47914a811c8f6faf8662507"
+              ],
+              [
+                "projected",
+                "95182e44f3b02ec1d6d1bd36202b134467d7c12ad2a5dc10027caeaefba3cf41",
+                "0db62c21d195b286b3d17f4244b4e9f0872ffd487ace8e17b353accff21e3f11"
+              ],
+              [
+                "returned",
+                "22622242051efadc63630aca7a165f33a5bbaee7a5208ef5f885f4b0ae8210a3",
+                "255cc2e0c3c0eb92512653e73233bfdf759d6136b47914a811c8f6faf8662507"
+              ],
+              [
+                "return2",
+                "22622242051efadc63630aca7a165f33a5bbaee7a5208ef5f885f4b0ae8210a3",
+                "255cc2e0c3c0eb92512653e73233bfdf759d6136b47914a811c8f6faf8662507"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "b5b169f90a949de5812451bd4692f7e9e7b8f5fd976f7b5cf774a0d986acdf9c",
+                "255cc2e0c3c0eb92512653e73233bfdf759d6136b47914a811c8f6faf8662507"
+              ],
+              [
+                "projected",
+                "2ad438aa348cab14579ae1288c54c74d2f3b65f781cb01ef72906621c5d72417",
+                "d5fdb50fafd97ce33a532a67b0d60d4614127f24f725250f3eb9ea83bd9e323a"
+              ],
+              [
+                "returned",
+                "22622242051efadc63630aca7a165f33a5bbaee7a5208ef5f885f4b0ae8210a3",
+                "255cc2e0c3c0eb92512653e73233bfdf759d6136b47914a811c8f6faf8662507"
+              ],
+              [
+                "return2",
+                "22622242051efadc63630aca7a165f33a5bbaee7a5208ef5f885f4b0ae8210a3",
+                "255cc2e0c3c0eb92512653e73233bfdf759d6136b47914a811c8f6faf8662507"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-constrained-velocity/dual-rope-asymmetric",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "2a49ff3012962a81eb6ac8f04c3d3abb0bc246e277bf7eb130bb6f6af2be1f43",
+            "c55b1c4248e1673ab9f3c055f4cf9bbf0d2cd10c95fdb06f4f705aeaeb9e7343"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "8e48535ce7592170cbb0303c91a39da7d0efa8ed77e1b87b6ff3baecb2a6c23f",
+                "c6ddd5ac02a52fa45131629d67a63ba01ee51ce73f17bd9f8d66baf555b76a7d"
+              ],
+              [
+                "projected",
+                "f808cae20deaf8035a2b0f098aa5f6888e74707d5acdc4654e433359ac142447",
+                "e9ffe3a8ec0c659754d061ce461ca18e2533c8ce0d2ed4c3b96b9baa32eeabf0"
+              ],
+              [
+                "returned",
+                "108eb811f0d1ad0a0c43d2af6977a86a4cae6addfd6ab4ad7e424417733dc1df",
+                "c6ddd5ac02a52fa45131629d67a63ba01ee51ce73f17bd9f8d66baf555b76a7d"
+              ],
+              [
+                "return2",
+                "108eb811f0d1ad0a0c43d2af6977a86a4cae6addfd6ab4ad7e424417733dc1df",
+                "c6ddd5ac02a52fa45131629d67a63ba01ee51ce73f17bd9f8d66baf555b76a7d"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "8e48535ce7592170cbb0303c91a39da7d0efa8ed77e1b87b6ff3baecb2a6c23f",
+                "c6ddd5ac02a52fa45131629d67a63ba01ee51ce73f17bd9f8d66baf555b76a7d"
+              ],
+              [
+                "projected",
+                "263c631bdce536a31312eef9007364485b5e03cb5e23ffaad152995f5fdec129",
+                "ea7bc83bf058579b4332d57b1ab46fc90019153085eb438c529ca46e44743051"
+              ],
+              [
+                "returned",
+                "108eb811f0d1ad0a0c43d2af6977a86a4cae6addfd6ab4ad7e424417733dc1df",
+                "c6ddd5ac02a52fa45131629d67a63ba01ee51ce73f17bd9f8d66baf555b76a7d"
+              ],
+              [
+                "return2",
+                "108eb811f0d1ad0a0c43d2af6977a86a4cae6addfd6ab4ad7e424417733dc1df",
+                "c6ddd5ac02a52fa45131629d67a63ba01ee51ce73f17bd9f8d66baf555b76a7d"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16520878700,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782879249/artifacts/16520878700",
+      "zip": "sha256:0d689e062d132add835e2360c2fa04d2a93fcaf1869259cd77688bc3f4ceb7d5",
+      "report": "9f22b841c66cf909c2a6401f2c732c8f7a1af241968e097638001ce2c41a6021",
+      "rows": [
+        {
+          "id": "mech-conical-turntable/turntable-friction-flip",
+          "width": 1024,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              false
+            ],
+            [
+              3,
+              true,
+              true,
+              false
+            ]
+          ],
+          "sources": [
+            "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+            "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "7246eafee85f179f48992eb00d1741926f3225f9f9e57be9fd54086a638f8825",
+                "711df730e2bebe60b49514b9855ac34e1dfd15028817cc69dc817a077c4ceeac"
+              ],
+              [
+                "projected",
+                "796c386dabc4e0fc0417dcd42faccc439316e0d44b50dc8883b90706dbb24e5e",
+                "7b10752eb226429db0571b664d0a68167c694ada58ef333e4469ee83f4ed25d4"
+              ],
+              [
+                "returned",
+                "3f415a8178971007f780c150c6cb18d417b58137311786d793a6dd9f865bfe25",
+                "dc96e0c0e213819772fabcf7be7e0d488490648a3d3f874f53cad9c586b0e60c"
+              ],
+              [
+                "return2",
+                "3f415a8178971007f780c150c6cb18d417b58137311786d793a6dd9f865bfe25",
+                "dc96e0c0e213819772fabcf7be7e0d488490648a3d3f874f53cad9c586b0e60c"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "7246eafee85f179f48992eb00d1741926f3225f9f9e57be9fd54086a638f8825",
+                "711df730e2bebe60b49514b9855ac34e1dfd15028817cc69dc817a077c4ceeac"
+              ],
+              [
+                "projected",
+                "6cc4e378e2b639f5c82670073e5b5487e8ff1c40931359526fc248ffdd557e04",
+                "3944714928e53c64ad6a99256b71041c36413fc94a6cb064bbfbcd9433b8ef38"
+              ],
+              [
+                "returned",
+                "3f415a8178971007f780c150c6cb18d417b58137311786d793a6dd9f865bfe25",
+                "dc96e0c0e213819772fabcf7be7e0d488490648a3d3f874f53cad9c586b0e60c"
+              ],
+              [
+                "return2",
+                "3f415a8178971007f780c150c6cb18d417b58137311786d793a6dd9f865bfe25",
+                "dc96e0c0e213819772fabcf7be7e0d488490648a3d3f874f53cad9c586b0e60c"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-conical-turntable/turntable-friction-flip",
+          "width": 1729,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              false
+            ],
+            [
+              3,
+              true,
+              true,
+              false
+            ]
+          ],
+          "sources": [
+            "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+            "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "b3c94e36691475e1d459b6f0c4f665552f4d9b82e9a755df312af6a609812355",
+                "7183961298a7ae83b2b1c67220facbbdf949cd2bd9155a6e3a68eeba9136e2fe"
+              ],
+              [
+                "projected",
+                "5fd3d3e48a3a1c8469766a92d1ffb57c13ffcbddb8d72c453e531ab304859a16",
+                "08e31dac8993093d65276c3181a07f3bbed49793d781074a915aa75c338fbc4d"
+              ],
+              [
+                "returned",
+                "a3a76bd81effe64abb290e635f2f6b000ac2acfa9516e17095530e17f9a606b0",
+                "1cda95f73ac081ee2d0c5146b364f1c56d2aab13d7396fea555a8edfd0b0bf12"
+              ],
+              [
+                "return2",
+                "a3a76bd81effe64abb290e635f2f6b000ac2acfa9516e17095530e17f9a606b0",
+                "1cda95f73ac081ee2d0c5146b364f1c56d2aab13d7396fea555a8edfd0b0bf12"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "b3c94e36691475e1d459b6f0c4f665552f4d9b82e9a755df312af6a609812355",
+                "7183961298a7ae83b2b1c67220facbbdf949cd2bd9155a6e3a68eeba9136e2fe"
+              ],
+              [
+                "projected",
+                "b39834fb73abe4ea0d59a50d0b6157956313068d2615e87e59e84a85f7224516",
+                "d9ed9830e674f50e450fd6b69171bbc20f4ef7e1201bb8112655d45d4404c33b"
+              ],
+              [
+                "returned",
+                "a3a76bd81effe64abb290e635f2f6b000ac2acfa9516e17095530e17f9a606b0",
+                "1cda95f73ac081ee2d0c5146b364f1c56d2aab13d7396fea555a8edfd0b0bf12"
+              ],
+              [
+                "return2",
+                "a3a76bd81effe64abb290e635f2f6b000ac2acfa9516e17095530e17f9a606b0",
+                "1cda95f73ac081ee2d0c5146b364f1c56d2aab13d7396fea555a8edfd0b0bf12"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-conical-turntable/turntable-breakout",
+          "width": 1024,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              false
+            ],
+            [
+              3,
+              true,
+              true,
+              false
+            ]
+          ],
+          "sources": [
+            "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+            "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "d564fd4a40f2219bc9a40b4d1cd0968030ead41f918b28ef1bc7a87ceef1b0a7",
+                "b9b4aa3e86c1d252a4fe460afc26aac8a64cd8995c9f0c046e4343f6650c645d"
+              ],
+              [
+                "projected",
+                "92f673012e632b132d94a0ff7c4328c6b59001a7664fdea3594eded85b5c0599",
+                "fd43312e532e26779c11885ae80e00bf34c1559937a591a86e6721482d4d76ac"
+              ],
+              [
+                "returned",
+                "1272d313db2480e6a85614df6022074093e4ba59f0db73d164426d1ab4aef9b8",
+                "4be3d151f4a4d18cae2aafdddc66ef0229eee1710d00a7d43be728c2b08b93ba"
+              ],
+              [
+                "return2",
+                "1272d313db2480e6a85614df6022074093e4ba59f0db73d164426d1ab4aef9b8",
+                "4be3d151f4a4d18cae2aafdddc66ef0229eee1710d00a7d43be728c2b08b93ba"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "d564fd4a40f2219bc9a40b4d1cd0968030ead41f918b28ef1bc7a87ceef1b0a7",
+                "b9b4aa3e86c1d252a4fe460afc26aac8a64cd8995c9f0c046e4343f6650c645d"
+              ],
+              [
+                "projected",
+                "04e1f459e1bbac7a3f33fa2ccec94de26e6b5d7814ef546b1f3f1b509cf80ddd",
+                "86d499b13d46a036e038a6904ea36f515c38fddb1c6b2c9fb979dece1d53b6a8"
+              ],
+              [
+                "returned",
+                "1272d313db2480e6a85614df6022074093e4ba59f0db73d164426d1ab4aef9b8",
+                "4be3d151f4a4d18cae2aafdddc66ef0229eee1710d00a7d43be728c2b08b93ba"
+              ],
+              [
+                "return2",
+                "1272d313db2480e6a85614df6022074093e4ba59f0db73d164426d1ab4aef9b8",
+                "4be3d151f4a4d18cae2aafdddc66ef0229eee1710d00a7d43be728c2b08b93ba"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-conical-turntable/turntable-breakout",
+          "width": 1729,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              false
+            ],
+            [
+              3,
+              true,
+              true,
+              false
+            ]
+          ],
+          "sources": [
+            "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+            "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "2c520374869f76c7b19ec89af9591cb1a61580e296fe48e56175ea56a2fb5270",
+                "77051a35c1d013441efc36e617f3bd846d5c49b21a6b96661a777bd7a1404cab"
+              ],
+              [
+                "projected",
+                "98c5a007ae195c98238e6eedc522de0574e6533d07c11157796db88b4cda28cc",
+                "633dd7f974d92001c910da7f65996725285be0fbc1dca499c7a7d633cff5e7cb"
+              ],
+              [
+                "returned",
+                "9c76721ff8a92445d3c363ce3cb7c871b0393e7c81d5d33153e71a78cd7d78dc",
+                "b1a096adf5a36f39ae8c7497e221268e4a0e738e534ef333be938e0899edbd9b"
+              ],
+              [
+                "return2",
+                "9c76721ff8a92445d3c363ce3cb7c871b0393e7c81d5d33153e71a78cd7d78dc",
+                "b1a096adf5a36f39ae8c7497e221268e4a0e738e534ef333be938e0899edbd9b"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "2c520374869f76c7b19ec89af9591cb1a61580e296fe48e56175ea56a2fb5270",
+                "77051a35c1d013441efc36e617f3bd846d5c49b21a6b96661a777bd7a1404cab"
+              ],
+              [
+                "projected",
+                "d9bde7ae4bd8773e63f00df4ecffd8ed19152ee23639cd80bb92b075cc027e98",
+                "74370e7b4ceedcc756ac33109260dd6405fb35d8927aa2bad38fb777ad3da5e4"
+              ],
+              [
+                "returned",
+                "9c76721ff8a92445d3c363ce3cb7c871b0393e7c81d5d33153e71a78cd7d78dc",
+                "b1a096adf5a36f39ae8c7497e221268e4a0e738e534ef333be938e0899edbd9b"
+              ],
+              [
+                "return2",
+                "9c76721ff8a92445d3c363ce3cb7c871b0393e7c81d5d33153e71a78cd7d78dc",
+                "b1a096adf5a36f39ae8c7497e221268e4a0e738e534ef333be938e0899edbd9b"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-conical-turntable/turntable-a-dominant",
+          "width": 1024,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              false
+            ],
+            [
+              3,
+              true,
+              true,
+              false
+            ]
+          ],
+          "sources": [
+            "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+            "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "c8bff9a6c9ed10af023cf6be5ffd4f86d0433f5dcc4ed91fe9c8048595ec5399",
+                "acfb1876c874568b2b6e3eaa606ee2de8654b4212945d2fd174b3994c30ddac6"
+              ],
+              [
+                "projected",
+                "7aa88505ef17781af04ab24a112ea43c81e97340a6c3f88b04a73560672d85b5",
+                "a8ef8bbe4dbe28848e71a359e009be4c558a2b39b37622d46992b84ff4066560"
+              ],
+              [
+                "returned",
+                "b024e2e205cdc67352258b0d0865bf9004886c37bf4d86db339f3254c07440a7",
+                "982594977d911b6225a9a89ba328f58f2960d24f2da5cb0ce3f642903c19958c"
+              ],
+              [
+                "return2",
+                "b024e2e205cdc67352258b0d0865bf9004886c37bf4d86db339f3254c07440a7",
+                "982594977d911b6225a9a89ba328f58f2960d24f2da5cb0ce3f642903c19958c"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "c8bff9a6c9ed10af023cf6be5ffd4f86d0433f5dcc4ed91fe9c8048595ec5399",
+                "acfb1876c874568b2b6e3eaa606ee2de8654b4212945d2fd174b3994c30ddac6"
+              ],
+              [
+                "projected",
+                "8efcc27ca90cefa0a98356ef94577e518cca60ed22066d572cf5c86bbc97bc21",
+                "4749f96730c3761297c33ff895027eb65de822e3db08810c15834f19ab0d0899"
+              ],
+              [
+                "returned",
+                "b024e2e205cdc67352258b0d0865bf9004886c37bf4d86db339f3254c07440a7",
+                "982594977d911b6225a9a89ba328f58f2960d24f2da5cb0ce3f642903c19958c"
+              ],
+              [
+                "return2",
+                "b024e2e205cdc67352258b0d0865bf9004886c37bf4d86db339f3254c07440a7",
+                "982594977d911b6225a9a89ba328f58f2960d24f2da5cb0ce3f642903c19958c"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-conical-turntable/turntable-a-dominant",
+          "width": 1729,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              false
+            ],
+            [
+              3,
+              true,
+              true,
+              false
+            ]
+          ],
+          "sources": [
+            "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+            "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "32e866bdaee7559614b597b489a4e9a7339e8bfecbd9c5b20a8c26ac95b37e1b",
+                "efc9d95e687a029f369de902478ff08bc0c3562fea3ad304db2a5492fc443d4e"
+              ],
+              [
+                "projected",
+                "289693bdc464e6b1fc803766810195ad78b4266e2e0ab97ef78942c70eb7c88c",
+                "b2158a5fbbc1aa41950071806590a3a4c6bd4a41bf2cdc696552d3c6366cfbe9"
+              ],
+              [
+                "returned",
+                "8c312a72c82e6333373b00aea6dd86ecdd6f11bb83f4b09ee71f372d29d6e339",
+                "9922cae66612441736d79c8b4efffc2cbd805f9c946007c6cbd34def55af8260"
+              ],
+              [
+                "return2",
+                "8c312a72c82e6333373b00aea6dd86ecdd6f11bb83f4b09ee71f372d29d6e339",
+                "9922cae66612441736d79c8b4efffc2cbd805f9c946007c6cbd34def55af8260"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "32e866bdaee7559614b597b489a4e9a7339e8bfecbd9c5b20a8c26ac95b37e1b",
+                "efc9d95e687a029f369de902478ff08bc0c3562fea3ad304db2a5492fc443d4e"
+              ],
+              [
+                "projected",
+                "b1af1c0e0185230282fc1b345f03be4d8fdb59f3507d2ea1cfe4fbd959398f37",
+                "aa0193ae52bbe22ba8f5ae19f6569de63cf3e39ea20780650c1d60e77de16a0d"
+              ],
+              [
+                "returned",
+                "8c312a72c82e6333373b00aea6dd86ecdd6f11bb83f4b09ee71f372d29d6e339",
+                "9922cae66612441736d79c8b4efffc2cbd805f9c946007c6cbd34def55af8260"
+              ],
+              [
+                "return2",
+                "8c312a72c82e6333373b00aea6dd86ecdd6f11bb83f4b09ee71f372d29d6e339",
+                "9922cae66612441736d79c8b4efffc2cbd805f9c946007c6cbd34def55af8260"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-conical-turntable/turntable-balanced",
+          "width": 1024,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              false
+            ],
+            [
+              3,
+              true,
+              true,
+              false
+            ]
+          ],
+          "sources": [
+            "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+            "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "91207ae27163f244de03399011645af23f66398340eba32849b6f9e43688aa02",
+                "51b2aff6134a009520e730a64e85131908834ea4995c2258d0daa397145eedc2"
+              ],
+              [
+                "projected",
+                "4309aa9914cfe65746fe6db0df37f6af903cc6d1fb352947857a7b78698a3897",
+                "300fc16eb32cee24ed1c7299551411dc2ee1ccb393d7bd8c0d16b2c22bcbde57"
+              ],
+              [
+                "returned",
+                "35a3a2733b830923b25a098008bf72ec5baf1bd06f873aab32e2ef7849f4ee15",
+                "53de67c2ddada15043d038eea3f264b4acd1c2ccf56a20c8b78b3b4f51fbdb36"
+              ],
+              [
+                "return2",
+                "35a3a2733b830923b25a098008bf72ec5baf1bd06f873aab32e2ef7849f4ee15",
+                "53de67c2ddada15043d038eea3f264b4acd1c2ccf56a20c8b78b3b4f51fbdb36"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "91207ae27163f244de03399011645af23f66398340eba32849b6f9e43688aa02",
+                "51b2aff6134a009520e730a64e85131908834ea4995c2258d0daa397145eedc2"
+              ],
+              [
+                "projected",
+                "165c2d757af93b2bd8336e70bbd9ec1cebd0168561bad053b967b5df41c8a10a",
+                "38f913936179b5d3469a6d517f0549b149722926e928f032d1d573bc2630195a"
+              ],
+              [
+                "returned",
+                "35a3a2733b830923b25a098008bf72ec5baf1bd06f873aab32e2ef7849f4ee15",
+                "53de67c2ddada15043d038eea3f264b4acd1c2ccf56a20c8b78b3b4f51fbdb36"
+              ],
+              [
+                "return2",
+                "35a3a2733b830923b25a098008bf72ec5baf1bd06f873aab32e2ef7849f4ee15",
+                "53de67c2ddada15043d038eea3f264b4acd1c2ccf56a20c8b78b3b4f51fbdb36"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-conical-turntable/turntable-balanced",
+          "width": 1729,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              false
+            ],
+            [
+              3,
+              true,
+              true,
+              false
+            ]
+          ],
+          "sources": [
+            "2f25d8c57f9a5d6b10784d93faec38b3766d36123dcce561d6665ee52ab6e288",
+            "8acd0dcd3305a7bf62d2c97ae7135ea39b9ebaefe746d553f05d7a20f493fc33"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "4cf51afeca81cdef02c6b8de90ccbc453aad590c0dcee75e546beb09ae55d397",
+                "06fff83b385762b23a0b718767a440a30b37f4737c6863405e1c2d9a3dcbb705"
+              ],
+              [
+                "projected",
+                "a814ead0a06d0689b8ff299d5761addfc0f08b9f99e92911adcd470c6ddb2ea4",
+                "03f268f6090decb7c7972d2ac90ea25fb2bf70ef7d3c766a82fb6040f46df21a"
+              ],
+              [
+                "returned",
+                "3adb188848b9f67670fe65d6d5dd9709fbd4637df52e0edad62be2215c8d3f30",
+                "c3f456dac061b83fbd956b308b5a65af305ddee003b40f751a7c96044307e06f"
+              ],
+              [
+                "return2",
+                "3adb188848b9f67670fe65d6d5dd9709fbd4637df52e0edad62be2215c8d3f30",
+                "c3f456dac061b83fbd956b308b5a65af305ddee003b40f751a7c96044307e06f"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "4cf51afeca81cdef02c6b8de90ccbc453aad590c0dcee75e546beb09ae55d397",
+                "06fff83b385762b23a0b718767a440a30b37f4737c6863405e1c2d9a3dcbb705"
+              ],
+              [
+                "projected",
+                "0ccebdf8b41cfc2faf93176b74dfd6f61ec82c5fc8b6b9b7b50bb8b29056f483",
+                "4d664f8e296541c70db663192c52d485dc634cd986a742749edaff0ee1698a16"
+              ],
+              [
+                "returned",
+                "3adb188848b9f67670fe65d6d5dd9709fbd4637df52e0edad62be2215c8d3f30",
+                "c3f456dac061b83fbd956b308b5a65af305ddee003b40f751a7c96044307e06f"
+              ],
+              [
+                "return2",
+                "3adb188848b9f67670fe65d6d5dd9709fbd4637df52e0edad62be2215c8d3f30",
+                "c3f456dac061b83fbd956b308b5a65af305ddee003b40f751a7c96044307e06f"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16520578333,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782879249/artifacts/16520578333",
+      "zip": "sha256:8ceb43d05b6ac521cae1df676c8e98f52c47ee33d43973b96197c3382ac0551b",
+      "report": "e2d9c8da98c0bdfc777c1f9849b667af605c07972b80dd01925830b79e5fda4f",
+      "rows": [
+        {
+          "id": "em-induction-double-rod/single-rod-capacitor",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "8b6e114b909d69b089869ca46a926b25f79a22d527392f960cbbfc429aa06d2c",
+            "4cd2a86c40450526b5dc4aa65637299ac36e69d16547d058cdeb41d54772010d"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "3bc0a105239e585559b4f548f09925f283767425987f97235ecc766118597ccd",
+                "d01df8e0380223deb644340b480720a345f77015b0943625adeed6f796a46581"
+              ],
+              [
+                "projected",
+                "865aedd690bba9a643f4f6e5eb07e39e1b93d12afcbb379f20e5340c9fc7f190",
+                "ff705980d2a4e9d1328575d171d605ed4847ec202a6446d2d2b215b4cd768c79"
+              ],
+              [
+                "returned",
+                "910c6164b1b494724460d70383e128450f62dc4b0b9aca66a1dca1754c875879",
+                "d01df8e0380223deb644340b480720a345f77015b0943625adeed6f796a46581"
+              ],
+              [
+                "return2",
+                "910c6164b1b494724460d70383e128450f62dc4b0b9aca66a1dca1754c875879",
+                "d01df8e0380223deb644340b480720a345f77015b0943625adeed6f796a46581"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "3bc0a105239e585559b4f548f09925f283767425987f97235ecc766118597ccd",
+                "d01df8e0380223deb644340b480720a345f77015b0943625adeed6f796a46581"
+              ],
+              [
+                "projected",
+                "b7233f180e3cd174fb5db56b2c479506ba97b7601652049736cde8b0e1849203",
+                "92986496cf5191fa914d3a7fe67dd6cca3c1ddcb9ff7bc1bf6fb983132ec165a"
+              ],
+              [
+                "returned",
+                "910c6164b1b494724460d70383e128450f62dc4b0b9aca66a1dca1754c875879",
+                "d01df8e0380223deb644340b480720a345f77015b0943625adeed6f796a46581"
+              ],
+              [
+                "return2",
+                "910c6164b1b494724460d70383e128450f62dc4b0b9aca66a1dca1754c875879",
+                "d01df8e0380223deb644340b480720a345f77015b0943625adeed6f796a46581"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "em-induction-double-rod/single-rod-battery-drive",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "8b6e114b909d69b089869ca46a926b25f79a22d527392f960cbbfc429aa06d2c",
+            "4cd2a86c40450526b5dc4aa65637299ac36e69d16547d058cdeb41d54772010d"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "db0870bde9f1cfc50df81895530d271743a0879c303b2d294cb59e9baf47c169",
+                "0d3d3021f7a0b2c3fd7697e3fa9898bbd517d27d25dbd0d9944220d707e84ce1"
+              ],
+              [
+                "projected",
+                "8248b00d2af247299544712e7048c5dffe844250437cea58c560d084d5214684",
+                "83c28752ea27f1c9cc366f9455ec2caca2d4fa5ee3151d59e1435a57c95df85b"
+              ],
+              [
+                "returned",
+                "07d79c2678ecd99335579f0f1e5145d44b80697c2361fd9d2a37017180059172",
+                "0d3d3021f7a0b2c3fd7697e3fa9898bbd517d27d25dbd0d9944220d707e84ce1"
+              ],
+              [
+                "return2",
+                "07d79c2678ecd99335579f0f1e5145d44b80697c2361fd9d2a37017180059172",
+                "0d3d3021f7a0b2c3fd7697e3fa9898bbd517d27d25dbd0d9944220d707e84ce1"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "db0870bde9f1cfc50df81895530d271743a0879c303b2d294cb59e9baf47c169",
+                "0d3d3021f7a0b2c3fd7697e3fa9898bbd517d27d25dbd0d9944220d707e84ce1"
+              ],
+              [
+                "projected",
+                "a593640738e71bf86c88101e3d6b305f40062d0d4adb399c88b5087a6e49f2b0",
+                "0339cc35aef941e21b99b458536b9c459060a549c275e5e6d2810ab11df65cab"
+              ],
+              [
+                "returned",
+                "07d79c2678ecd99335579f0f1e5145d44b80697c2361fd9d2a37017180059172",
+                "0d3d3021f7a0b2c3fd7697e3fa9898bbd517d27d25dbd0d9944220d707e84ce1"
+              ],
+              [
+                "return2",
+                "07d79c2678ecd99335579f0f1e5145d44b80697c2361fd9d2a37017180059172",
+                "0d3d3021f7a0b2c3fd7697e3fa9898bbd517d27d25dbd0d9944220d707e84ce1"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "em-induction-double-rod/unequal-double-rod-momentum",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "8b6e114b909d69b089869ca46a926b25f79a22d527392f960cbbfc429aa06d2c",
+            "4cd2a86c40450526b5dc4aa65637299ac36e69d16547d058cdeb41d54772010d"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "6f47f34768d19ca295076304d6f8db1c9b578b44ffea3b56c50018d0afc7cdfb",
+                "8c74e3328edbf92f724c609fe5dde7711760cb5db8bf4b4e820f31c546a2cf0c"
+              ],
+              [
+                "projected",
+                "0f06f6ece42ec367e6833bca2d09ae9ccc302e762c87f316021ebb819e474d7a",
+                "f5c079cfdebcf9bb63b9fa0032704e09317d1b723612d0518f0043ac737cb79a"
+              ],
+              [
+                "returned",
+                "4d19e16fa51f348900e3031b9b88c9212bd69111c834b5564e1f271fa53c07ec",
+                "8c74e3328edbf92f724c609fe5dde7711760cb5db8bf4b4e820f31c546a2cf0c"
+              ],
+              [
+                "return2",
+                "4d19e16fa51f348900e3031b9b88c9212bd69111c834b5564e1f271fa53c07ec",
+                "8c74e3328edbf92f724c609fe5dde7711760cb5db8bf4b4e820f31c546a2cf0c"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "6f47f34768d19ca295076304d6f8db1c9b578b44ffea3b56c50018d0afc7cdfb",
+                "8c74e3328edbf92f724c609fe5dde7711760cb5db8bf4b4e820f31c546a2cf0c"
+              ],
+              [
+                "projected",
+                "87fd5d7031d39c37c5e4921fb645da1dfc9650072d4a2bad8775ee4d3b5c05a3",
+                "ba9123b44fa2096925121efa4dbd2f770ad87bcf301ec89c87c96d6384c85025"
+              ],
+              [
+                "returned",
+                "4d19e16fa51f348900e3031b9b88c9212bd69111c834b5564e1f271fa53c07ec",
+                "8c74e3328edbf92f724c609fe5dde7711760cb5db8bf4b4e820f31c546a2cf0c"
+              ],
+              [
+                "return2",
+                "4d19e16fa51f348900e3031b9b88c9212bd69111c834b5564e1f271fa53c07ec",
+                "8c74e3328edbf92f724c609fe5dde7711760cb5db8bf4b4e820f31c546a2cf0c"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "8b6e114b909d69b089869ca46a926b25f79a22d527392f960cbbfc429aa06d2c",
+            "4cd2a86c40450526b5dc4aa65637299ac36e69d16547d058cdeb41d54772010d"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "b38d3a13f318564fc4ec194a1fedd5bb6411081567fcf9dad79c91067c60f786",
+                "80e264bbba73d0d6bf52952407caf9e795345059e96b9b0bd0f8c08f3227d426"
+              ],
+              [
+                "projected",
+                "47c168d9555e4b37ef04bb9f3750d0eb7bf702cdd20796c15c50687534e30e3d",
+                "edee66d58938aa485fcb8765c425a29a965749fb3b2f926e7d61dff8e58238f4"
+              ],
+              [
+                "returned",
+                "13efbb1ccdb77725abc9cf196dc0cf346d55c13c43f3dd56a340579c05d33c40",
+                "80e264bbba73d0d6bf52952407caf9e795345059e96b9b0bd0f8c08f3227d426"
+              ],
+              [
+                "return2",
+                "13efbb1ccdb77725abc9cf196dc0cf346d55c13c43f3dd56a340579c05d33c40",
+                "80e264bbba73d0d6bf52952407caf9e795345059e96b9b0bd0f8c08f3227d426"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "b38d3a13f318564fc4ec194a1fedd5bb6411081567fcf9dad79c91067c60f786",
+                "80e264bbba73d0d6bf52952407caf9e795345059e96b9b0bd0f8c08f3227d426"
+              ],
+              [
+                "projected",
+                "67fa258b9872a347e90ed4c3fc5b45124e4f33d8fa236ea17a5e9eabbf6f8457",
+                "2b0ae280007cd745abfb6f41a70af84740e24b97fb1c69f19fb93d72323b43d2"
+              ],
+              [
+                "returned",
+                "13efbb1ccdb77725abc9cf196dc0cf346d55c13c43f3dd56a340579c05d33c40",
+                "80e264bbba73d0d6bf52952407caf9e795345059e96b9b0bd0f8c08f3227d426"
+              ],
+              [
+                "return2",
+                "13efbb1ccdb77725abc9cf196dc0cf346d55c13c43f3dd56a340579c05d33c40",
+                "80e264bbba73d0d6bf52952407caf9e795345059e96b9b0bd0f8c08f3227d426"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16520538431,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782879249/artifacts/16520538431",
+      "zip": "sha256:00cc1765fec5a9ef01d51be4e8fb0a94e13cb1966632ee6b28ae7b640c573295",
+      "report": "e27d1678dca7f2022b8fef1453eed6736a1fa32c10fafa13d1c3ac3ba7665d40",
+      "rows": [
+        {
+          "id": "mech-dynamic-equilibrium/active-pulley-symmetry",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "c4783956b0d2ba50544e3c9887b73beaa9302eef0a48e8aec8b24191f15919e4",
+            "e67d84d5c7819912bbcfed43f23691dae22fb3df860927c6cefbe5313989c24e"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "303f7865cde278d1448ad85fd5f5a75008505845bf29d2277182aa15ebb569a6",
+                "20e902b9f8f3230ce86449bef1ff73b78f66f5ba9d2c2e342614c985b558572e"
+              ],
+              [
+                "projected",
+                "153d64263938336b911b2bd9636300502add95ddd49382cdabf467967a72275a",
+                "4e6e311fc29c9d92358db23e96f3acaaf979687be54b5000865d20de8a8a3290"
+              ],
+              [
+                "returned",
+                "0069a02c5d7b6a4beac408cc2d3a70188169ed74e0db7480d2dac50b378d438b",
+                "20e902b9f8f3230ce86449bef1ff73b78f66f5ba9d2c2e342614c985b558572e"
+              ],
+              [
+                "return2",
+                "0069a02c5d7b6a4beac408cc2d3a70188169ed74e0db7480d2dac50b378d438b",
+                "20e902b9f8f3230ce86449bef1ff73b78f66f5ba9d2c2e342614c985b558572e"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "303f7865cde278d1448ad85fd5f5a75008505845bf29d2277182aa15ebb569a6",
+                "20e902b9f8f3230ce86449bef1ff73b78f66f5ba9d2c2e342614c985b558572e"
+              ],
+              [
+                "projected",
+                "d22bb9e303976fd9ec0e50617bfe3096a356230884c53c6b55415f78c935a451",
+                "a3fe2d8c666c8aeedb1835ae5ab13c98465d1f07fff6a4931c508c4682a4fd67"
+              ],
+              [
+                "returned",
+                "0069a02c5d7b6a4beac408cc2d3a70188169ed74e0db7480d2dac50b378d438b",
+                "20e902b9f8f3230ce86449bef1ff73b78f66f5ba9d2c2e342614c985b558572e"
+              ],
+              [
+                "return2",
+                "0069a02c5d7b6a4beac408cc2d3a70188169ed74e0db7480d2dac50b378d438b",
+                "20e902b9f8f3230ce86449bef1ff73b78f66f5ba9d2c2e342614c985b558572e"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-dynamic-equilibrium/similar-triangle-support",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "c4783956b0d2ba50544e3c9887b73beaa9302eef0a48e8aec8b24191f15919e4",
+            "e67d84d5c7819912bbcfed43f23691dae22fb3df860927c6cefbe5313989c24e"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "d1e3a2bc61f9ac9e0b6f7705090d5ceb9b7499982d1c79150b8ed0a4c729cd80",
+                "8ff0343abe0c7def02803b9bec0ac3474053e10901b72c37df2c787ca0ba140e"
+              ],
+              [
+                "projected",
+                "ba1ff44baca45919aad75c44143021a685759ea2d0dbd4142062b269a3fa6e72",
+                "effee587982b457f9b564cb730d0da390af1981004dd5a37a4c31ce5525bbea8"
+              ],
+              [
+                "returned",
+                "0eb2d689ae81527bdf077749dea084a10743e944e36b933b5d1c5daf669de8f5",
+                "8ff0343abe0c7def02803b9bec0ac3474053e10901b72c37df2c787ca0ba140e"
+              ],
+              [
+                "return2",
+                "0eb2d689ae81527bdf077749dea084a10743e944e36b933b5d1c5daf669de8f5",
+                "8ff0343abe0c7def02803b9bec0ac3474053e10901b72c37df2c787ca0ba140e"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "d1e3a2bc61f9ac9e0b6f7705090d5ceb9b7499982d1c79150b8ed0a4c729cd80",
+                "8ff0343abe0c7def02803b9bec0ac3474053e10901b72c37df2c787ca0ba140e"
+              ],
+              [
+                "projected",
+                "7ad1efebac51a6a7a4309e1b0d69c2d956d26a41ab3abca0f40c03b7622dff18",
+                "f298beef7669f7299da43b6f36db82c6dfeb89ace1b943143817e8a20a66c162"
+              ],
+              [
+                "returned",
+                "0eb2d689ae81527bdf077749dea084a10743e944e36b933b5d1c5daf669de8f5",
+                "8ff0343abe0c7def02803b9bec0ac3474053e10901b72c37df2c787ca0ba140e"
+              ],
+              [
+                "return2",
+                "0eb2d689ae81527bdf077749dea084a10743e944e36b933b5d1c5daf669de8f5",
+                "8ff0343abe0c7def02803b9bec0ac3474053e10901b72c37df2c787ca0ba140e"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "c4783956b0d2ba50544e3c9887b73beaa9302eef0a48e8aec8b24191f15919e4",
+            "e67d84d5c7819912bbcfed43f23691dae22fb3df860927c6cefbe5313989c24e"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "b7e0282cc735c3addd808caad21513f51bbcd37ded6f729d776923ff268430f5",
+                "c4ffa64c62a78627c82cafe631cc01ebb4248224c18873d1198696171e62764f"
+              ],
+              [
+                "projected",
+                "88c567f16575ba3b65f038cfcbb20f2451aacdd37d969926df18dd0cab7ce13b",
+                "488c8e4f12067cfc5e52163f48f4e5f6b303c44889ceb8036f3f27b16268b75c"
+              ],
+              [
+                "returned",
+                "e66787c0d1689c63bd8f305a6fa1d40e622cd2baa09b211e912922a9871b7f40",
+                "c4ffa64c62a78627c82cafe631cc01ebb4248224c18873d1198696171e62764f"
+              ],
+              [
+                "return2",
+                "e66787c0d1689c63bd8f305a6fa1d40e622cd2baa09b211e912922a9871b7f40",
+                "c4ffa64c62a78627c82cafe631cc01ebb4248224c18873d1198696171e62764f"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "b7e0282cc735c3addd808caad21513f51bbcd37ded6f729d776923ff268430f5",
+                "c4ffa64c62a78627c82cafe631cc01ebb4248224c18873d1198696171e62764f"
+              ],
+              [
+                "projected",
+                "d51457a1440292c705748b40f9d3b62f0a9147c2fa8cc73fa92d7ce01d3c7ac2",
+                "38ae12ca1b57b487297aac07de7b8b11f1633fd7dd491136a138362cba0491a2"
+              ],
+              [
+                "returned",
+                "e66787c0d1689c63bd8f305a6fa1d40e622cd2baa09b211e912922a9871b7f40",
+                "c4ffa64c62a78627c82cafe631cc01ebb4248224c18873d1198696171e62764f"
+              ],
+              [
+                "return2",
+                "e66787c0d1689c63bd8f305a6fa1d40e622cd2baa09b211e912922a9871b7f40",
+                "c4ffa64c62a78627c82cafe631cc01ebb4248224c18873d1198696171e62764f"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "c4783956b0d2ba50544e3c9887b73beaa9302eef0a48e8aec8b24191f15919e4",
+            "e67d84d5c7819912bbcfed43f23691dae22fb3df860927c6cefbe5313989c24e"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "7268a7e268ed2e3a04809b5f7527cadbe3be7879194899114e14cf1816fc87c8",
+                "7935377314ee8998549b46712df68a170eb1e078dc6a8613b2523c3fe3815c77"
+              ],
+              [
+                "projected",
+                "eb188539bb3c1666536f3452eb56715ebef35de2cb75f5239b62b153be104cd8",
+                "8cfe54a1aeea56bc007fed91d011cd251c9c4bcf6681605ae40c12d9c5886336"
+              ],
+              [
+                "returned",
+                "0e9f1323de646c4443a69eb1a50e38e23999743006cea42d5cab5f4f1bc905cc",
+                "7935377314ee8998549b46712df68a170eb1e078dc6a8613b2523c3fe3815c77"
+              ],
+              [
+                "return2",
+                "0e9f1323de646c4443a69eb1a50e38e23999743006cea42d5cab5f4f1bc905cc",
+                "7935377314ee8998549b46712df68a170eb1e078dc6a8613b2523c3fe3815c77"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "7268a7e268ed2e3a04809b5f7527cadbe3be7879194899114e14cf1816fc87c8",
+                "7935377314ee8998549b46712df68a170eb1e078dc6a8613b2523c3fe3815c77"
+              ],
+              [
+                "projected",
+                "a65d8bd866523b3e62ae85de6a69d3616d5cc54810b290fd6710ab54f4bce828",
+                "841632bb9b5b1bb6cb1999cbd58e8bfb1d191c00ae1b3e07e0d11b1462bb60e7"
+              ],
+              [
+                "returned",
+                "0e9f1323de646c4443a69eb1a50e38e23999743006cea42d5cab5f4f1bc905cc",
+                "7935377314ee8998549b46712df68a170eb1e078dc6a8613b2523c3fe3815c77"
+              ],
+              [
+                "return2",
+                "0e9f1323de646c4443a69eb1a50e38e23999743006cea42d5cab5f4f1bc905cc",
+                "7935377314ee8998549b46712df68a170eb1e078dc6a8613b2523c3fe3815c77"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "mech-dynamic-equilibrium/fixed-rod-support-moment",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "c4783956b0d2ba50544e3c9887b73beaa9302eef0a48e8aec8b24191f15919e4",
+            "e67d84d5c7819912bbcfed43f23691dae22fb3df860927c6cefbe5313989c24e"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "9ea5f7ac346ca85824b30509ed9979bd5d349189557b2e41a0c4b9f84c5656dd",
+                "0c54e527455d60612f87ff697011d394aeaa9f3f4d6983f47d062a37e88e2db4"
+              ],
+              [
+                "projected",
+                "bff6c5d0c69ae5eaf9bb2eb2ecaf6e109995e72bc4cf1385cf8821afd1b60a24",
+                "e035889c2f41d45172bf1a154705cf1722989aaf14354d8d8cd82fd983d44f6c"
+              ],
+              [
+                "returned",
+                "e91200cb2dd54e6d4ba1fb7bce84b9191cbbf624eb352501bbf7a6accda412ee",
+                "0c54e527455d60612f87ff697011d394aeaa9f3f4d6983f47d062a37e88e2db4"
+              ],
+              [
+                "return2",
+                "e91200cb2dd54e6d4ba1fb7bce84b9191cbbf624eb352501bbf7a6accda412ee",
+                "0c54e527455d60612f87ff697011d394aeaa9f3f4d6983f47d062a37e88e2db4"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "9ea5f7ac346ca85824b30509ed9979bd5d349189557b2e41a0c4b9f84c5656dd",
+                "0c54e527455d60612f87ff697011d394aeaa9f3f4d6983f47d062a37e88e2db4"
+              ],
+              [
+                "projected",
+                "ae93c61ac282cd359023c7d55b57543a8d2ec5851e26b5757a6c4577f152263a",
+                "210877c54fd577d32017c052186e6465ef36ccc4a618fe54e12e9a8b65ed276b"
+              ],
+              [
+                "returned",
+                "e91200cb2dd54e6d4ba1fb7bce84b9191cbbf624eb352501bbf7a6accda412ee",
+                "0c54e527455d60612f87ff697011d394aeaa9f3f4d6983f47d062a37e88e2db4"
+              ],
+              [
+                "return2",
+                "e91200cb2dd54e6d4ba1fb7bce84b9191cbbf624eb352501bbf7a6accda412ee",
+                "0c54e527455d60612f87ff697011d394aeaa9f3f4d6983f47d062a37e88e2db4"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/air-wedge-concave-defect",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "337958a2f1f79bf690522f7b81f86a32ff71e03341486cbf097195b2b7e92d68",
+                "e70cd96263c669383fd13516a357d42e171e445a35c2c5b25f7ffa38fb609c73"
+              ],
+              [
+                "projected",
+                "fae3f28e40e5a6fcb81792933d7007ef9bb449e0caa416a8b6e4f67f81616156",
+                "f6d6c060088faae89f9fbf2c774962b61c6d341aee8a7763d23d9342bd48f5aa"
+              ],
+              [
+                "returned",
+                "cbc61680e87aab6cb7d819c0756a14f69a9620c2e443b97266a42feb106c6a0d",
+                "e70cd96263c669383fd13516a357d42e171e445a35c2c5b25f7ffa38fb609c73"
+              ],
+              [
+                "return2",
+                "cbc61680e87aab6cb7d819c0756a14f69a9620c2e443b97266a42feb106c6a0d",
+                "e70cd96263c669383fd13516a357d42e171e445a35c2c5b25f7ffa38fb609c73"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "337958a2f1f79bf690522f7b81f86a32ff71e03341486cbf097195b2b7e92d68",
+                "e70cd96263c669383fd13516a357d42e171e445a35c2c5b25f7ffa38fb609c73"
+              ],
+              [
+                "projected",
+                "c894e562da6c8fe4c62920500331e44153471f7f59272cd2f9ab71b2ed5ddcb2",
+                "f9e4bf9cec280da38531fc94519c1e1cebd1f3ac441ea981f1401cffa26b60b4"
+              ],
+              [
+                "returned",
+                "cbc61680e87aab6cb7d819c0756a14f69a9620c2e443b97266a42feb106c6a0d",
+                "e70cd96263c669383fd13516a357d42e171e445a35c2c5b25f7ffa38fb609c73"
+              ],
+              [
+                "return2",
+                "cbc61680e87aab6cb7d819c0756a14f69a9620c2e443b97266a42feb106c6a0d",
+                "e70cd96263c669383fd13516a357d42e171e445a35c2c5b25f7ffa38fb609c73"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/newtons-rings-standard",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "b0d23b8969ce1e3e7364aa9d441e39cee0a71142a429491f4d26cee314e2eac5",
+                "db248900e689995435967dbcb5dbcf25475391c1ef7da7ea5ca65b326184271a"
+              ],
+              [
+                "projected",
+                "0e40cbf100ce35026679ffecfc3d8baefdf13ff690dfb47351c2468b2d89af06",
+                "da03ef2c0d6436bce5ad210fc775e1079e53401173420bcbfd62507c5e58b38a"
+              ],
+              [
+                "returned",
+                "73d5ede7a44d1638d95d5a2aba3b6af8691708373562bc42578cb8bc923aa25b",
+                "db248900e689995435967dbcb5dbcf25475391c1ef7da7ea5ca65b326184271a"
+              ],
+              [
+                "return2",
+                "73d5ede7a44d1638d95d5a2aba3b6af8691708373562bc42578cb8bc923aa25b",
+                "db248900e689995435967dbcb5dbcf25475391c1ef7da7ea5ca65b326184271a"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "b0d23b8969ce1e3e7364aa9d441e39cee0a71142a429491f4d26cee314e2eac5",
+                "db248900e689995435967dbcb5dbcf25475391c1ef7da7ea5ca65b326184271a"
+              ],
+              [
+                "projected",
+                "683ea5bbebb303da1df8df9622dc351fbebff4babed0b45620692e53537724b6",
+                "f06db3003b106d97ba6d8445cccbefd410672b546bb688dbe2d1bcdbfe8e9519"
+              ],
+              [
+                "returned",
+                "73d5ede7a44d1638d95d5a2aba3b6af8691708373562bc42578cb8bc923aa25b",
+                "db248900e689995435967dbcb5dbcf25475391c1ef7da7ea5ca65b326184271a"
+              ],
+              [
+                "return2",
+                "73d5ede7a44d1638d95d5a2aba3b6af8691708373562bc42578cb8bc923aa25b",
+                "db248900e689995435967dbcb5dbcf25475391c1ef7da7ea5ca65b326184271a"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/grating-missing-order-3",
+          "width": 1024,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "3de9005e5c0c90c6d432ea0224e8cd2ba6095c15136ef2cef575ec407424c566",
+                "e35d1b625d296548420336f042b8af0a87de8a9c24cff7910b5cd38b2f2f9c5b"
+              ],
+              [
+                "projected",
+                "98f0d57f317505bcd53aa7fb0c9bf11a91102a3ec19452de9ab73363e644f844",
+                "27cf1c53aea663bef4716e32d2d41b8d5c5df0e216b6007d6c0be263ca49f15b"
+              ],
+              [
+                "returned",
+                "e463d68e0c80e8fe0fca1ac7cec22ca472db4c62346de9589448dec8a9d0b88c",
+                "e35d1b625d296548420336f042b8af0a87de8a9c24cff7910b5cd38b2f2f9c5b"
+              ],
+              [
+                "return2",
+                "e463d68e0c80e8fe0fca1ac7cec22ca472db4c62346de9589448dec8a9d0b88c",
+                "e35d1b625d296548420336f042b8af0a87de8a9c24cff7910b5cd38b2f2f9c5b"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "5d32f613a3942e1c2ec1ef5d0de578442f43154976440c6e41b74b562261df2b",
+                "e35d1b625d296548420336f042b8af0a87de8a9c24cff7910b5cd38b2f2f9c5b"
+              ],
+              [
+                "projected",
+                "f48d97771ffb2d86cdfa5bbed2111082cec46b6e3b3af462afa1386b91aab368",
+                "40f147d7cb0be205b1b2ad8bb1788d76e2c158a3d521f89d49fedbd52ba28cde"
+              ],
+              [
+                "returned",
+                "e463d68e0c80e8fe0fca1ac7cec22ca472db4c62346de9589448dec8a9d0b88c",
+                "e35d1b625d296548420336f042b8af0a87de8a9c24cff7910b5cd38b2f2f9c5b"
+              ],
+              [
+                "return2",
+                "e463d68e0c80e8fe0fca1ac7cec22ca472db4c62346de9589448dec8a9d0b88c",
+                "e35d1b625d296548420336f042b8af0a87de8a9c24cff7910b5cd38b2f2f9c5b"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/wedge-zero-angle",
+          "width": 1024,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "d69799cf25907a12fdd68f29e25c23c5566357ab9381a16ade4d9623fa93075c",
+                "7e4e1d1ad1d39821196f64b20b9797338a5d05ef60ecb861e48a97f37db36968"
+              ],
+              [
+                "projected",
+                "001e8bc8d3ecbaa563af58b6087a63159dbafdab024b8f784e6b1fd2a588147e",
+                "0ce2a6e2336486b2908091e7b8af1d5df910c87db4be7db8c2d749d4942198fc"
+              ],
+              [
+                "returned",
+                "716b495ebf55c3c694741eb7fbf0f0945050ebb3659c0dd362f2295124a4a858",
+                "7e4e1d1ad1d39821196f64b20b9797338a5d05ef60ecb861e48a97f37db36968"
+              ],
+              [
+                "return2",
+                "716b495ebf55c3c694741eb7fbf0f0945050ebb3659c0dd362f2295124a4a858",
+                "7e4e1d1ad1d39821196f64b20b9797338a5d05ef60ecb861e48a97f37db36968"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "b38cd5ca7bef1afc3430ff10d82b792b97cfd33db05cdcbb60f81a9d1ffaa612",
+                "7e4e1d1ad1d39821196f64b20b9797338a5d05ef60ecb861e48a97f37db36968"
+              ],
+              [
+                "projected",
+                "140149369ba3eebebdf535321993ea24f50cafec1c95a88a3917e3b06fb27cbd",
+                "d6732593bea3dc87466e5c64fcf36a27cff961fff0d9b9db678cda319ad5bea8"
+              ],
+              [
+                "returned",
+                "716b495ebf55c3c694741eb7fbf0f0945050ebb3659c0dd362f2295124a4a858",
+                "7e4e1d1ad1d39821196f64b20b9797338a5d05ef60ecb861e48a97f37db36968"
+              ],
+              [
+                "return2",
+                "716b495ebf55c3c694741eb7fbf0f0945050ebb3659c0dd362f2295124a4a858",
+                "7e4e1d1ad1d39821196f64b20b9797338a5d05ef60ecb861e48a97f37db36968"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/newton-bright-center",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "4716d6fdb305a660a27fc2e914dee68e1d5fa8a14291e77dc442e265e45be95d",
+                "c000ffa494b5c24483c9f90e4861fa6dfb8037095e061fe84e56a6ac812d2fcb"
+              ],
+              [
+                "projected",
+                "9188cdd21604372c0253829c0e5dd8ca766a21034b43e86448571a72c3762411",
+                "916990d3b50404a1bbc41391ddf627cae34d5bee1f846a7e89307982f6de2017"
+              ],
+              [
+                "returned",
+                "23efa63f0ced16add516eba04faffcecd400497955eea76b8fd84b61b19ba279",
+                "c000ffa494b5c24483c9f90e4861fa6dfb8037095e061fe84e56a6ac812d2fcb"
+              ],
+              [
+                "return2",
+                "23efa63f0ced16add516eba04faffcecd400497955eea76b8fd84b61b19ba279",
+                "c000ffa494b5c24483c9f90e4861fa6dfb8037095e061fe84e56a6ac812d2fcb"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "4716d6fdb305a660a27fc2e914dee68e1d5fa8a14291e77dc442e265e45be95d",
+                "c000ffa494b5c24483c9f90e4861fa6dfb8037095e061fe84e56a6ac812d2fcb"
+              ],
+              [
+                "projected",
+                "88453d7c21a90fa8fdebfdf0ce3fd75deb2c60d48f1bc2e9bfdd495cd439986a",
+                "4091faff7c844731f63f052c1ce9dfdf09b0ac924bc47e8dd802e429faa2f628"
+              ],
+              [
+                "returned",
+                "23efa63f0ced16add516eba04faffcecd400497955eea76b8fd84b61b19ba279",
+                "c000ffa494b5c24483c9f90e4861fa6dfb8037095e061fe84e56a6ac812d2fcb"
+              ],
+              [
+                "return2",
+                "23efa63f0ced16add516eba04faffcecd400497955eea76b8fd84b61b19ba279",
+                "c000ffa494b5c24483c9f90e4861fa6dfb8037095e061fe84e56a6ac812d2fcb"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/grating-rational-missing",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "90c0b6a7e0658b31139d25b8e0d65f1506f0215ef113491f701f3508ff4a75ff",
+                "87bcc4c98bd6bc9badb9d22d05c1d005adf0179f6f6dffc8f626c9081baead90"
+              ],
+              [
+                "projected",
+                "be327da78bd9b6c0da9d9f9f58e2e74fb20dc32ca78a034b7019548f63ee5313",
+                "ff7ca9eef295f1b07305c14e33216552ca98a39f7fefc56ff848db339353a3fc"
+              ],
+              [
+                "returned",
+                "298e3d092c02b3f7b6a2851b8eab0104a21adb34b3efe4cbbd2a8f8a852a33dc",
+                "87bcc4c98bd6bc9badb9d22d05c1d005adf0179f6f6dffc8f626c9081baead90"
+              ],
+              [
+                "return2",
+                "298e3d092c02b3f7b6a2851b8eab0104a21adb34b3efe4cbbd2a8f8a852a33dc",
+                "87bcc4c98bd6bc9badb9d22d05c1d005adf0179f6f6dffc8f626c9081baead90"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "90c0b6a7e0658b31139d25b8e0d65f1506f0215ef113491f701f3508ff4a75ff",
+                "87bcc4c98bd6bc9badb9d22d05c1d005adf0179f6f6dffc8f626c9081baead90"
+              ],
+              [
+                "projected",
+                "d069bbbb5ede325cadd4a1bb6bddfc047b23803a263b75ce1137c65ff0027cc0",
+                "94f5fc8b985b7cbe2feb8458a8ab9455f75ff3410edb86be32b13bcc4ecbe241"
+              ],
+              [
+                "returned",
+                "298e3d092c02b3f7b6a2851b8eab0104a21adb34b3efe4cbbd2a8f8a852a33dc",
+                "87bcc4c98bd6bc9badb9d22d05c1d005adf0179f6f6dffc8f626c9081baead90"
+              ],
+              [
+                "return2",
+                "298e3d092c02b3f7b6a2851b8eab0104a21adb34b3efe4cbbd2a8f8a852a33dc",
+                "87bcc4c98bd6bc9badb9d22d05c1d005adf0179f6f6dffc8f626c9081baead90"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/grating-single-slit",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "d8cc48f5418b519ec17eae5ba5c18bc27e209d30028bbb37564fac8f13763ebe",
+                "6517ca617f03c9cbb31a7c56667607e03db5cdf54f9f5e750603e534fd427a07"
+              ],
+              [
+                "projected",
+                "c86517f846bb8341dbef61b3bc63ed0f8e4e5af42f06c99f9c99afa868c1832a",
+                "d0820784340c2358ea3832a127a012b42cddf2fa5b652e77cf339e4b33b80737"
+              ],
+              [
+                "returned",
+                "9205f074490aaf46cc225dff2343834491eb2340cda0bce1482e00793de8e6d1",
+                "6517ca617f03c9cbb31a7c56667607e03db5cdf54f9f5e750603e534fd427a07"
+              ],
+              [
+                "return2",
+                "9205f074490aaf46cc225dff2343834491eb2340cda0bce1482e00793de8e6d1",
+                "6517ca617f03c9cbb31a7c56667607e03db5cdf54f9f5e750603e534fd427a07"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "d8cc48f5418b519ec17eae5ba5c18bc27e209d30028bbb37564fac8f13763ebe",
+                "6517ca617f03c9cbb31a7c56667607e03db5cdf54f9f5e750603e534fd427a07"
+              ],
+              [
+                "projected",
+                "9b6d3206480baaab031f1ab9902b084575e077ef057e840ae0c266ec17b944c2",
+                "5aa788fd0a3685bd4898bb72f23246557b6c5d7807c9bc4816ef0e6a504918eb"
+              ],
+              [
+                "returned",
+                "9205f074490aaf46cc225dff2343834491eb2340cda0bce1482e00793de8e6d1",
+                "6517ca617f03c9cbb31a7c56667607e03db5cdf54f9f5e750603e534fd427a07"
+              ],
+              [
+                "return2",
+                "9205f074490aaf46cc225dff2343834491eb2340cda0bce1482e00793de8e6d1",
+                "6517ca617f03c9cbb31a7c56667607e03db5cdf54f9f5e750603e534fd427a07"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/grating-overlap-invalid",
+          "width": 1024,
+          "strict": false,
+          "matched": [
+            [
+              0,
+              false,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "44987b5aa26367e663ef89bbda7493180fa4f0e113b89bcd82b64d9e71eadc36",
+                "97943cd77eebfb092022453022995bcdedc8612dbeb477129cd5e63ba7ce9e05"
+              ],
+              [
+                "projected",
+                "75d1bbfdfa72665a0ee79a5aa84f52400f1bd7533df8e44bad070182e2869e59",
+                "db72f778c79471f462febd1a450132ef56fef7ebcb2ee12daf36203b70e3c523"
+              ],
+              [
+                "returned",
+                "995bd72d8582a51765e84ece762e4b4a5e207e347bc400fc048b16a3b89d13f1",
+                "97943cd77eebfb092022453022995bcdedc8612dbeb477129cd5e63ba7ce9e05"
+              ],
+              [
+                "return2",
+                "995bd72d8582a51765e84ece762e4b4a5e207e347bc400fc048b16a3b89d13f1",
+                "97943cd77eebfb092022453022995bcdedc8612dbeb477129cd5e63ba7ce9e05"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "434cd2e1c1a95ccaa85af991185d13c172516f40d2acf8530fe37c7199c55567",
+                "97943cd77eebfb092022453022995bcdedc8612dbeb477129cd5e63ba7ce9e05"
+              ],
+              [
+                "projected",
+                "0375784e54b5ccb11efe6fe1b00e9d40429ee264a04970083bbeec37ced50550",
+                "c78f4faab3d192dac325fb82a127b4b4d45dc9fae012d94939a669c6cf738440"
+              ],
+              [
+                "returned",
+                "995bd72d8582a51765e84ece762e4b4a5e207e347bc400fc048b16a3b89d13f1",
+                "97943cd77eebfb092022453022995bcdedc8612dbeb477129cd5e63ba7ce9e05"
+              ],
+              [
+                "return2",
+                "995bd72d8582a51765e84ece762e4b4a5e207e347bc400fc048b16a3b89d13f1",
+                "97943cd77eebfb092022453022995bcdedc8612dbeb477129cd5e63ba7ce9e05"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "optics-wave-interference/newton-dense-outer-rings",
+          "width": 1024,
+          "strict": true,
+          "matched": [
+            [
+              0,
+              true,
+              true,
+              true
+            ],
+            [
+              2,
+              true,
+              true,
+              true
+            ],
+            [
+              3,
+              true,
+              true,
+              true
+            ]
+          ],
+          "sources": [
+            "174dfe6bf1a064821506003e29562d4e1ca871e55e7171d791cd655a0d1c0edd",
+            "bed02d2b87127952286f38fc3b9971133886a15af52eb871795673e0fd9f89cf"
+          ],
+          "originals": [
+            [
+              [
+                "studio",
+                "9edabdcd79ae6c6a3336d8e456f78a406a6db6649921ad6432d3768bc8c95bf1",
+                "44a2a340a42def382b50596484b644436a38e5a17cad1bee3bec30986c14827c"
+              ],
+              [
+                "projected",
+                "5765ed12759e2af60b03c1bfd166705700a577f54aa0c9b545baa19f684d76ca",
+                "63cab52cb21653e6f52f2d59a04cef893e9ac51e8db6e59c1c71ed155a672eff"
+              ],
+              [
+                "returned",
+                "d90b15e3bc5ac207c5c8362d570d5cef78ed04d1ea8754c63bebcff7a4dd5464",
+                "44a2a340a42def382b50596484b644436a38e5a17cad1bee3bec30986c14827c"
+              ],
+              [
+                "return2",
+                "d90b15e3bc5ac207c5c8362d570d5cef78ed04d1ea8754c63bebcff7a4dd5464",
+                "44a2a340a42def382b50596484b644436a38e5a17cad1bee3bec30986c14827c"
+              ]
+            ],
+            [
+              [
+                "studio",
+                "9edabdcd79ae6c6a3336d8e456f78a406a6db6649921ad6432d3768bc8c95bf1",
+                "44a2a340a42def382b50596484b644436a38e5a17cad1bee3bec30986c14827c"
+              ],
+              [
+                "projected",
+                "fb830eebc0e11e71872e87bc192899adc934c975d13803b5b53baa45cc517ec6",
+                "c98489626cea3a4c6b37cf970101542b31f288bad926d9d3fd39bc922ce720b6"
+              ],
+              [
+                "returned",
+                "d90b15e3bc5ac207c5c8362d570d5cef78ed04d1ea8754c63bebcff7a4dd5464",
+                "44a2a340a42def382b50596484b644436a38e5a17cad1bee3bec30986c14827c"
+              ],
+              [
+                "return2",
+                "d90b15e3bc5ac207c5c8362d570d5cef78ed04d1ea8754c63bebcff7a4dd5464",
+                "44a2a340a42def382b50596484b644436a38e5a17cad1bee3bec30986c14827c"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "turntableLastActualFrames": [
+    {
+      "id": "mech-conical-turntable/turntable-friction-flip",
+      "W": 1024,
+      "nativeBeforeEqualsRestored": true,
+      "candidateBeforeEqualsRestored": true,
+      "candidateEqualsOldFirst": true,
+      "candidateEqualsOldAfter": true,
+      "repeat": true,
+      "groups": {
+        "authentic.studio": {
+          "n": 281,
+          "fullRaw": "8c68684dbf8fc10d42bd5cbaa09536fe2bcddba172b7753318676deceeedaa1c",
+          "frameSHA": "834f897983ee4e1f14fc8bd3460ccd9ca89fe43039936374d82c4d8eb854a977",
+          "path": "turntable-friction-flip-1024-authentic-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.returned": {
+          "n": 281,
+          "fullRaw": "10bf25e30036cb968d5b76c3529aabe94ff3ed563dc95836db9d57ae74ea4a46",
+          "frameSHA": "834f897983ee4e1f14fc8bd3460ccd9ca89fe43039936374d82c4d8eb854a977",
+          "path": "turntable-friction-flip-1024-authentic-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.return2": {
+          "n": 281,
+          "fullRaw": "0ac84da49bb364f9edd54454acce60424e6cb456bdfc06e55a5ae388bfb02342",
+          "frameSHA": "834f897983ee4e1f14fc8bd3460ccd9ca89fe43039936374d82c4d8eb854a977",
+          "path": "turntable-friction-flip-1024-authentic-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.projected": {
+          "n": 281,
+          "fullRaw": "81c1ac09008e27423eaa6f91350aa153f427b894cf5427020527166f56fb5efa",
+          "frameSHA": "6530f11bcdaafdea562a786a47e5b9d45d8de21d4b3445b78de2943618d6636b",
+          "path": "turntable-friction-flip-1024-authentic-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1004,
+            220
+          ]
+        },
+        "candidate.studio": {
+          "n": 281,
+          "fullRaw": "8c68684dbf8fc10d42bd5cbaa09536fe2bcddba172b7753318676deceeedaa1c",
+          "frameSHA": "834f897983ee4e1f14fc8bd3460ccd9ca89fe43039936374d82c4d8eb854a977",
+          "path": "turntable-friction-flip-1024-candidate-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.returned": {
+          "n": 281,
+          "fullRaw": "e172689187630baef8549128b2b7d822ddc707682f9a1eda418a2b8d41bd0d9b",
+          "frameSHA": "834f897983ee4e1f14fc8bd3460ccd9ca89fe43039936374d82c4d8eb854a977",
+          "path": "turntable-friction-flip-1024-candidate-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.return2": {
+          "n": 281,
+          "fullRaw": "6ed579e0e109747c2b1085fc21b41371777dbc26970b3952b4e9e0894a2515b9",
+          "frameSHA": "834f897983ee4e1f14fc8bd3460ccd9ca89fe43039936374d82c4d8eb854a977",
+          "path": "turntable-friction-flip-1024-candidate-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.projected": {
+          "n": 305,
+          "fullRaw": "7ad3b75eee1481fe48f1179df5b58eb5a0577bf30d070f4b3001fbf551674605",
+          "frameSHA": "310fb3bf0f1a5d93086df72beb1128de0374a3cfcf8177b2918d63983646caba",
+          "path": "turntable-friction-flip-1024-candidate-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            775,
+            446
+          ]
+        }
+      }
+    },
+    {
+      "id": "mech-conical-turntable/turntable-friction-flip",
+      "W": 1729,
+      "nativeBeforeEqualsRestored": true,
+      "candidateBeforeEqualsRestored": true,
+      "candidateEqualsOldFirst": true,
+      "candidateEqualsOldAfter": true,
+      "repeat": true,
+      "groups": {
+        "authentic.studio": {
+          "n": 296,
+          "fullRaw": "6515166b230958a118384c48cf7db38f4c014743814dfc9c1cbfbe3216d9c7d1",
+          "frameSHA": "6a24d29c089bca4ba9db3da51f8a25b27d0fc362bdd6640867ee9200e45a5a20",
+          "path": "turntable-friction-flip-1729-authentic-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.returned": {
+          "n": 296,
+          "fullRaw": "8ac18366c257a556f54db73c05d83901c0f214abde56a3d5eb7dc47c8f772e25",
+          "frameSHA": "6a24d29c089bca4ba9db3da51f8a25b27d0fc362bdd6640867ee9200e45a5a20",
+          "path": "turntable-friction-flip-1729-authentic-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.return2": {
+          "n": 296,
+          "fullRaw": "6f2b34629dec581792d031ac7d708d241e31d7a11b23d10ea6fb9e8d288089d4",
+          "frameSHA": "6a24d29c089bca4ba9db3da51f8a25b27d0fc362bdd6640867ee9200e45a5a20",
+          "path": "turntable-friction-flip-1729-authentic-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.projected": {
+          "n": 296,
+          "fullRaw": "c42b90f4d2d0fbcff8ccfc597f30efb1224f5fe1c866d8cdf3fca211e2b45419",
+          "frameSHA": "3df7c60f18ecae2a55972cce1bd8263d54080820f5e7b60bd42d738dc9207221",
+          "path": "turntable-friction-flip-1729-authentic-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1709,
+            546
+          ]
+        },
+        "candidate.studio": {
+          "n": 296,
+          "fullRaw": "6515166b230958a118384c48cf7db38f4c014743814dfc9c1cbfbe3216d9c7d1",
+          "frameSHA": "6a24d29c089bca4ba9db3da51f8a25b27d0fc362bdd6640867ee9200e45a5a20",
+          "path": "turntable-friction-flip-1729-candidate-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.returned": {
+          "n": 296,
+          "fullRaw": "3373485ec21290520addc095125568d56fa71550d57572e30ae9f910368a7de8",
+          "frameSHA": "6a24d29c089bca4ba9db3da51f8a25b27d0fc362bdd6640867ee9200e45a5a20",
+          "path": "turntable-friction-flip-1729-candidate-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.return2": {
+          "n": 296,
+          "fullRaw": "fedbb39b85a11ab7c98e1e19fac2b18263cf2be21a3e5dad31f0455b46263160",
+          "frameSHA": "6a24d29c089bca4ba9db3da51f8a25b27d0fc362bdd6640867ee9200e45a5a20",
+          "path": "turntable-friction-flip-1729-candidate-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.projected": {
+          "n": 296,
+          "fullRaw": "adadf968db96e314a60a94a36916eb879fa280866f229f10a37beb64dd362cd7",
+          "frameSHA": "32e311c1060794e8f88ac31b8d14c612bc3d5cb902b7afa71148219f27e3f858",
+          "path": "turntable-friction-flip-1729-candidate-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1315,
+            692
+          ]
+        }
+      }
+    },
+    {
+      "id": "mech-conical-turntable/turntable-breakout",
+      "W": 1024,
+      "nativeBeforeEqualsRestored": true,
+      "candidateBeforeEqualsRestored": true,
+      "candidateEqualsOldFirst": true,
+      "candidateEqualsOldAfter": true,
+      "repeat": true,
+      "groups": {
+        "authentic.studio": {
+          "n": 272,
+          "fullRaw": "94197458a19189d4d233879a07d9b9df555decc325d5b8cc5fdeed15de5de9b1",
+          "frameSHA": "a87c4daf95f258b345dfa77882c1e143be9a79cb3f724364879c2d3c69a5b59e",
+          "path": "turntable-breakout-1024-authentic-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.returned": {
+          "n": 272,
+          "fullRaw": "9e9cd7d2984176fcfe58d5eb398093cd463fd88ed7d8f40b757d855c0ec60ea6",
+          "frameSHA": "a87c4daf95f258b345dfa77882c1e143be9a79cb3f724364879c2d3c69a5b59e",
+          "path": "turntable-breakout-1024-authentic-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.return2": {
+          "n": 272,
+          "fullRaw": "e13707e7c3bfe569eefe6b9dca16c0a6a54ae0eaff79e9c34b862fd8cfefd1ba",
+          "frameSHA": "a87c4daf95f258b345dfa77882c1e143be9a79cb3f724364879c2d3c69a5b59e",
+          "path": "turntable-breakout-1024-authentic-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.projected": {
+          "n": 272,
+          "fullRaw": "5ca8ceb535c0e9a9059c17bb6aee349ff316005fe4944e8c0ee368b6f99866c5",
+          "frameSHA": "1d594cf9e81854e7eac095d8a3974768ab1bf60e96f92f8e920a19c66e929278",
+          "path": "turntable-breakout-1024-authentic-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1004,
+            220
+          ]
+        },
+        "candidate.studio": {
+          "n": 272,
+          "fullRaw": "94197458a19189d4d233879a07d9b9df555decc325d5b8cc5fdeed15de5de9b1",
+          "frameSHA": "a87c4daf95f258b345dfa77882c1e143be9a79cb3f724364879c2d3c69a5b59e",
+          "path": "turntable-breakout-1024-candidate-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.returned": {
+          "n": 272,
+          "fullRaw": "52d834f8517acbfa7ebae166d387187f1dd81a091542e84076f92cb081e23d92",
+          "frameSHA": "a87c4daf95f258b345dfa77882c1e143be9a79cb3f724364879c2d3c69a5b59e",
+          "path": "turntable-breakout-1024-candidate-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.return2": {
+          "n": 272,
+          "fullRaw": "52893fe41583edbee97d49b905754ee759b514389f0b86bd61f71a80dbca76e2",
+          "frameSHA": "a87c4daf95f258b345dfa77882c1e143be9a79cb3f724364879c2d3c69a5b59e",
+          "path": "turntable-breakout-1024-candidate-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.projected": {
+          "n": 293,
+          "fullRaw": "48e7f391e294dfbcc8089b4b434ae45ff916c36faaf8e9c4311cf1ce46908acc",
+          "frameSHA": "dd182fde0fb4ade3e67fe48c187e27b1f01cdbdd266d18d54a1bf389b999db59",
+          "path": "turntable-breakout-1024-candidate-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            775,
+            446
+          ]
+        }
+      }
+    },
+    {
+      "id": "mech-conical-turntable/turntable-breakout",
+      "W": 1729,
+      "nativeBeforeEqualsRestored": true,
+      "candidateBeforeEqualsRestored": true,
+      "candidateEqualsOldFirst": true,
+      "candidateEqualsOldAfter": true,
+      "repeat": true,
+      "groups": {
+        "authentic.studio": {
+          "n": 279,
+          "fullRaw": "ff0c102e622e913e0825f9b017c800a6194d6e5ca3c2e4afa3ccd57c4198a99d",
+          "frameSHA": "182af25ef38846337266e0739fc5a8c594493fc9559eec7f8f03afbba483cb67",
+          "path": "turntable-breakout-1729-authentic-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.returned": {
+          "n": 279,
+          "fullRaw": "04ff4058297e9474ee5cb3b1e46d852341b4ae77e24438aa48408d78eb62a81f",
+          "frameSHA": "182af25ef38846337266e0739fc5a8c594493fc9559eec7f8f03afbba483cb67",
+          "path": "turntable-breakout-1729-authentic-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.return2": {
+          "n": 279,
+          "fullRaw": "2441f7f32ec43b97bd1bdc6c8346493c22bf39705cde015fc18fc52a061a9cb3",
+          "frameSHA": "182af25ef38846337266e0739fc5a8c594493fc9559eec7f8f03afbba483cb67",
+          "path": "turntable-breakout-1729-authentic-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.projected": {
+          "n": 279,
+          "fullRaw": "5001eae75524ff05edf3fa1aad16df11649c614bffbeec8b8bc2f9187843bcc9",
+          "frameSHA": "1a636254d1ede8ead59be68e70534d57eb10f0fa908b4c21643e50764bf71ac3",
+          "path": "turntable-breakout-1729-authentic-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1709,
+            546
+          ]
+        },
+        "candidate.studio": {
+          "n": 279,
+          "fullRaw": "ff0c102e622e913e0825f9b017c800a6194d6e5ca3c2e4afa3ccd57c4198a99d",
+          "frameSHA": "182af25ef38846337266e0739fc5a8c594493fc9559eec7f8f03afbba483cb67",
+          "path": "turntable-breakout-1729-candidate-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.returned": {
+          "n": 279,
+          "fullRaw": "43b00b2a16478bdf85d6fbed8d31a90916509f7ec0828e1ad1775b2b30e2ba28",
+          "frameSHA": "182af25ef38846337266e0739fc5a8c594493fc9559eec7f8f03afbba483cb67",
+          "path": "turntable-breakout-1729-candidate-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.return2": {
+          "n": 279,
+          "fullRaw": "ea1ac61a223b67b5ae9002beb9ff08ccb63ea9d9ac6883c4299be8c48624349d",
+          "frameSHA": "182af25ef38846337266e0739fc5a8c594493fc9559eec7f8f03afbba483cb67",
+          "path": "turntable-breakout-1729-candidate-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.projected": {
+          "n": 279,
+          "fullRaw": "dd51007bef509b70ec080cdbfa5cf26f7592a9d131877bad5bf5299e20a0fc5a",
+          "frameSHA": "e4db259aa4cc5bc63503143c20c787034dbe018ba437fe69aae22ff6742341df",
+          "path": "turntable-breakout-1729-candidate-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1315,
+            692
+          ]
+        }
+      }
+    },
+    {
+      "id": "mech-conical-turntable/turntable-a-dominant",
+      "W": 1024,
+      "nativeBeforeEqualsRestored": true,
+      "candidateBeforeEqualsRestored": true,
+      "candidateEqualsOldFirst": true,
+      "candidateEqualsOldAfter": true,
+      "repeat": true,
+      "groups": {
+        "authentic.studio": {
+          "n": 267,
+          "fullRaw": "9840406423e8c346cdd857e243f1c9e85af130fb375f7b03cdeb4e9e57e7b76d",
+          "frameSHA": "f6970e4f2e8b305a193d5b094ab1a23ebd841c3dc17769b65ec760a99976e871",
+          "path": "turntable-a-dominant-1024-authentic-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.returned": {
+          "n": 267,
+          "fullRaw": "a0c6e4f1e561223f2b0ce331d480ea8d1045a25a336d133a457d89fa590f6645",
+          "frameSHA": "f6970e4f2e8b305a193d5b094ab1a23ebd841c3dc17769b65ec760a99976e871",
+          "path": "turntable-a-dominant-1024-authentic-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.return2": {
+          "n": 267,
+          "fullRaw": "58ccb1ad3dc435a12cdd1e925abe595ccb7c7cd4285c6844a712c9b180f09b89",
+          "frameSHA": "f6970e4f2e8b305a193d5b094ab1a23ebd841c3dc17769b65ec760a99976e871",
+          "path": "turntable-a-dominant-1024-authentic-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.projected": {
+          "n": 267,
+          "fullRaw": "84351754f3eecd7c41485fdbe1d522f62b14633327cdf70db5d3fd18ce24954a",
+          "frameSHA": "db9b9f04c734abd2fcc7aac4a0d202c37092c29c910ab03f67459c6d03d1d29d",
+          "path": "turntable-a-dominant-1024-authentic-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1004,
+            220
+          ]
+        },
+        "candidate.studio": {
+          "n": 267,
+          "fullRaw": "9840406423e8c346cdd857e243f1c9e85af130fb375f7b03cdeb4e9e57e7b76d",
+          "frameSHA": "f6970e4f2e8b305a193d5b094ab1a23ebd841c3dc17769b65ec760a99976e871",
+          "path": "turntable-a-dominant-1024-candidate-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.returned": {
+          "n": 267,
+          "fullRaw": "c588d7b8a1862402cd5fb4fd7c47b0d98a94b9a302b04f1a4b7b2cc8a01942ff",
+          "frameSHA": "f6970e4f2e8b305a193d5b094ab1a23ebd841c3dc17769b65ec760a99976e871",
+          "path": "turntable-a-dominant-1024-candidate-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.return2": {
+          "n": 267,
+          "fullRaw": "99063a833b1488a58463b953f0cb49693d17732d46288d4bd225bebeae85db9f",
+          "frameSHA": "f6970e4f2e8b305a193d5b094ab1a23ebd841c3dc17769b65ec760a99976e871",
+          "path": "turntable-a-dominant-1024-candidate-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.projected": {
+          "n": 294,
+          "fullRaw": "6df11198997aac0bf2b71ad65107a569f8a4142baadc2e4ad730f6bc25c096dd",
+          "frameSHA": "a80d216ff2cc19d6e5ebee0dfe42ffa0b899a9c0d90e86a760aa407b4b28c9e4",
+          "path": "turntable-a-dominant-1024-candidate-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            775,
+            446
+          ]
+        }
+      }
+    },
+    {
+      "id": "mech-conical-turntable/turntable-a-dominant",
+      "W": 1729,
+      "nativeBeforeEqualsRestored": true,
+      "candidateBeforeEqualsRestored": true,
+      "candidateEqualsOldFirst": true,
+      "candidateEqualsOldAfter": true,
+      "repeat": true,
+      "groups": {
+        "authentic.studio": {
+          "n": 286,
+          "fullRaw": "e848218ba2f57682cc3a9d059a304831c629a791f77a230d68246a8a5f7b2a13",
+          "frameSHA": "22e0b51d9d0a050bae651e7daf0f19f2eb34e4f1f1ed62ea78cac1179d4b695b",
+          "path": "turntable-a-dominant-1729-authentic-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.returned": {
+          "n": 286,
+          "fullRaw": "22ed3c0e4ecd83aefa215cd2f27862cce0ab5ae30d57f8177dbe3165a3d4bec2",
+          "frameSHA": "22e0b51d9d0a050bae651e7daf0f19f2eb34e4f1f1ed62ea78cac1179d4b695b",
+          "path": "turntable-a-dominant-1729-authentic-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.return2": {
+          "n": 286,
+          "fullRaw": "edc93c601344fe440b68fd9f829e11330fa3c90145266ddc71238c8c58d7b7dd",
+          "frameSHA": "22e0b51d9d0a050bae651e7daf0f19f2eb34e4f1f1ed62ea78cac1179d4b695b",
+          "path": "turntable-a-dominant-1729-authentic-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.projected": {
+          "n": 286,
+          "fullRaw": "8026f50bb68343b72c2092a32132e5085425a9778dbb727224f4b461e5b716a0",
+          "frameSHA": "9679fbeff09a3d7b629c07ae8a372cf116b1a76b12262839107196f242ea39a3",
+          "path": "turntable-a-dominant-1729-authentic-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1709,
+            546
+          ]
+        },
+        "candidate.studio": {
+          "n": 286,
+          "fullRaw": "e848218ba2f57682cc3a9d059a304831c629a791f77a230d68246a8a5f7b2a13",
+          "frameSHA": "22e0b51d9d0a050bae651e7daf0f19f2eb34e4f1f1ed62ea78cac1179d4b695b",
+          "path": "turntable-a-dominant-1729-candidate-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.returned": {
+          "n": 286,
+          "fullRaw": "b578236c7480d60578ef74f02257f8ece2ace14ff35ce97b3ba206f726dfc993",
+          "frameSHA": "22e0b51d9d0a050bae651e7daf0f19f2eb34e4f1f1ed62ea78cac1179d4b695b",
+          "path": "turntable-a-dominant-1729-candidate-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.return2": {
+          "n": 286,
+          "fullRaw": "148358771707451a81f9b20092317d060d3f35eaed046b58d8eab8b37af3cad6",
+          "frameSHA": "22e0b51d9d0a050bae651e7daf0f19f2eb34e4f1f1ed62ea78cac1179d4b695b",
+          "path": "turntable-a-dominant-1729-candidate-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.projected": {
+          "n": 286,
+          "fullRaw": "450d36510182f60e42c94a3d3464d812599c52d6feb548273111e027534209b6",
+          "frameSHA": "e7f221bd565e5ed246ff85a1805a76ffc258e50f10e0348056de6631e0228396",
+          "path": "turntable-a-dominant-1729-candidate-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1315,
+            692
+          ]
+        }
+      }
+    },
+    {
+      "id": "mech-conical-turntable/turntable-balanced",
+      "W": 1024,
+      "nativeBeforeEqualsRestored": true,
+      "candidateBeforeEqualsRestored": true,
+      "candidateEqualsOldFirst": true,
+      "candidateEqualsOldAfter": true,
+      "repeat": true,
+      "groups": {
+        "authentic.studio": {
+          "n": 232,
+          "fullRaw": "edd61581516692d1a5b4fc12549c949e19caeed3f98262629bec8aa4ccb305d1",
+          "frameSHA": "69eb3c3a5c72b81cc16f6f022f1623fa5bb8d175451244e5c917d36bb3d1927c",
+          "path": "turntable-balanced-1024-authentic-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.returned": {
+          "n": 232,
+          "fullRaw": "4094a9dfb1b8b411fbb509c3ad1a3182f6e288aa17427f4113f0fe1ca2bfadd8",
+          "frameSHA": "69eb3c3a5c72b81cc16f6f022f1623fa5bb8d175451244e5c917d36bb3d1927c",
+          "path": "turntable-balanced-1024-authentic-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.return2": {
+          "n": 232,
+          "fullRaw": "fc6b391231c7616b4b588507dca86bb42a54512d17caeeb40594bbdfee378aa3",
+          "frameSHA": "69eb3c3a5c72b81cc16f6f022f1623fa5bb8d175451244e5c917d36bb3d1927c",
+          "path": "turntable-balanced-1024-authentic-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "authentic.projected": {
+          "n": 232,
+          "fullRaw": "84d3426459cbd744bb1ff240b1742f7beee276454a01c47d40e8ffafa8956664",
+          "frameSHA": "6e77b9f1660be609acc6b7e40fb27c68169cb98115520f3138614f9756df2bba",
+          "path": "turntable-balanced-1024-authentic-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1004,
+            220
+          ]
+        },
+        "candidate.studio": {
+          "n": 232,
+          "fullRaw": "edd61581516692d1a5b4fc12549c949e19caeed3f98262629bec8aa4ccb305d1",
+          "frameSHA": "69eb3c3a5c72b81cc16f6f022f1623fa5bb8d175451244e5c917d36bb3d1927c",
+          "path": "turntable-balanced-1024-candidate-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.returned": {
+          "n": 232,
+          "fullRaw": "02474e0b00a5c18fde573fa6f97c0b929e38298e473651927217c45ea5e8a103",
+          "frameSHA": "69eb3c3a5c72b81cc16f6f022f1623fa5bb8d175451244e5c917d36bb3d1927c",
+          "path": "turntable-balanced-1024-candidate-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.return2": {
+          "n": 232,
+          "fullRaw": "cc045a3ca1d2cb8c761976eaa66c8b77bca284115bbe82124747c2944e61e8d2",
+          "frameSHA": "69eb3c3a5c72b81cc16f6f022f1623fa5bb8d175451244e5c917d36bb3d1927c",
+          "path": "turntable-balanced-1024-candidate-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            684,
+            220
+          ]
+        },
+        "candidate.projected": {
+          "n": 280,
+          "fullRaw": "3f01db896940463b23828673f7fbd1c75772b3895914ed692a16c6e0556104e7",
+          "frameSHA": "2b1d8de64e5efc35f9aabfd3ad97e6239a90b4d1bf1218c606587fdccba75f98",
+          "path": "turntable-balanced-1024-candidate-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            775,
+            446
+          ]
+        }
+      }
+    },
+    {
+      "id": "mech-conical-turntable/turntable-balanced",
+      "W": 1729,
+      "nativeBeforeEqualsRestored": true,
+      "candidateBeforeEqualsRestored": true,
+      "candidateEqualsOldFirst": true,
+      "candidateEqualsOldAfter": true,
+      "repeat": true,
+      "groups": {
+        "authentic.studio": {
+          "n": 266,
+          "fullRaw": "8826f5ce226934d8edc60cc26904e1ab2717fccc09dc8a194460ff70e82d8e09",
+          "frameSHA": "c6dd9ed554985457785ac8ea371db253ce300c40a2a3dffae2d3f48a1581fcd4",
+          "path": "turntable-balanced-1729-authentic-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.returned": {
+          "n": 266,
+          "fullRaw": "048e60be202137efa7a61b40869c1c1ab1f257611dad2070b71c900bba2fbafa",
+          "frameSHA": "c6dd9ed554985457785ac8ea371db253ce300c40a2a3dffae2d3f48a1581fcd4",
+          "path": "turntable-balanced-1729-authentic-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.return2": {
+          "n": 266,
+          "fullRaw": "b5b939fdb0a6077c782f7edabf2d5279f5801e207d1fd58180795757ec0cccca",
+          "frameSHA": "c6dd9ed554985457785ac8ea371db253ce300c40a2a3dffae2d3f48a1581fcd4",
+          "path": "turntable-balanced-1729-authentic-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "authentic.projected": {
+          "n": 266,
+          "fullRaw": "b7d26de0c8963ab913d50dd7fa92b86d22b772259153c34f8c524863b2deb5d1",
+          "frameSHA": "a61a4e3c45b11dfa816db86a54e565f2bd030764fb61a58c34fe87052eb1600a",
+          "path": "turntable-balanced-1729-authentic-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1709,
+            546
+          ]
+        },
+        "candidate.studio": {
+          "n": 266,
+          "fullRaw": "8826f5ce226934d8edc60cc26904e1ab2717fccc09dc8a194460ff70e82d8e09",
+          "frameSHA": "c6dd9ed554985457785ac8ea371db253ce300c40a2a3dffae2d3f48a1581fcd4",
+          "path": "turntable-balanced-1729-candidate-studio-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.returned": {
+          "n": 266,
+          "fullRaw": "6aefeec62f4c92f536bb95bfa6b8c074a986fded223ab0f16d361863605fae8c",
+          "frameSHA": "c6dd9ed554985457785ac8ea371db253ce300c40a2a3dffae2d3f48a1581fcd4",
+          "path": "turntable-balanced-1729-candidate-returned-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.return2": {
+          "n": 266,
+          "fullRaw": "219cc1483dbec864bbb3904c15ea510c3aa8a5681aa579623882e39ca72872d8",
+          "frameSHA": "c6dd9ed554985457785ac8ea371db253ce300c40a2a3dffae2d3f48a1581fcd4",
+          "path": "turntable-balanced-1729-candidate-return2-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1389,
+            546
+          ]
+        },
+        "candidate.projected": {
+          "n": 266,
+          "fullRaw": "001bb1eb3cfaa89fdc95b102b11a5ce9c89d39383371a5b8d77bf92bb1839fde",
+          "frameSHA": "b67294670d31f323672d0b6e7818d553cdb8a55e96d4247d74dc5297b31ac0c5",
+          "path": "turntable-balanced-1729-candidate-projected-native-commands.json",
+          "first": [
+            "fillRect",
+            0,
+            0,
+            1315,
+            692
+          ]
+        }
+      }
+    }
+  ]
+}

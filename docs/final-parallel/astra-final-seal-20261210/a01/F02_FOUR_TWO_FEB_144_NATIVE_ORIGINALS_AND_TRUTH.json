@@ -1,0 +1,3483 @@
+{
+  "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "runner": "70b49860a5c37cf70f5c1bfa567010f5e259574d",
+  "run": 48781617823,
+  "scope": "Four actual individually authored and hash-verified files, seven actual viewport widths × two palettes; two scientific drawing modes per cell plus genuine local control on four widths × both palettes. Native controls, geometry, nonzero scientific checks and reload, not elapsed physical time. Confirmed 56 paired cells, 32 actual edits, 144 original PNGs. No formal approval.",
+  "rows": [
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+      "native": {
+        "file": "pupils/rect-pv-wide.html",
+        "bytes": 2188448,
+        "sha256": "a3886adaf9f97944fe36438c8ecb7c2111a334edac41b852714935da9a101474"
+      },
+      "artifact": 16520854074,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48781617823/artifacts/16520854074",
+      "zip": "sha256:1a615e7edbaede22f69a38e7d865f52460ae4c31a651e84baa058a8547617cfc",
+      "hashes": {
+        "rect-pv-wide-1024-chalkboard-genuine-edit.png": "fb64fb825e9bfb80fbc842e5f616340c83b0d14cfa6c8477d8dfaeacf39acf4f",
+        "rect-pv-wide-1024-chalkboard-studio.png": "fbdeb3194ae401a3bbd0410fe7f083506ba784bf7c8ee7a8c0a0de5a30796dcc",
+        "rect-pv-wide-1024-chalkboard-projector.png": "2dcb85c58743d5432c2b42e76318308da39a558f245889b98d59d0ac7f9d6bf6",
+        "rect-pv-wide-1024-projector-genuine-edit.png": "89bab58a7bf417f6b1d324e5300cf86dcabab48dfcbf7c154702c89406db1937",
+        "rect-pv-wide-1024-projector-projector.png": "7919c384080ab88bb676a2ed5230ef5e5980906bbf7cec996f1a8b4fddd02564",
+        "rect-pv-wide-1024-projector-studio.png": "b8d3ce4ce7896463f756f8e53dca89bf306c9110c08dbd43b9ebca15701ccd32",
+        "rect-pv-wide-1280-chalkboard-projector.png": "0971bdf0645e6981132a62cc3096f4bb0c36b4f00d3791ab9882767090cb7545",
+        "rect-pv-wide-1280-chalkboard-studio.png": "b1b74c2a2f511b9502438289ee4d20902c59a16bec5c3b10829dc393ab19fa2c",
+        "rect-pv-wide-1280-projector-projector.png": "e74831fee44cb0d7753494804cccd29e9fcae474dc703b528139c6b7698299ba",
+        "rect-pv-wide-1280-projector-studio.png": "c332ed92bb69c14f596741d896097dabf001edc901597998ce40bdb46136b348",
+        "rect-pv-wide-1729-chalkboard-genuine-edit.png": "60200ead9b720cd2f49329530ac5b8e70054fdda18495b93f97a107fba420e48",
+        "rect-pv-wide-1729-chalkboard-projector.png": "a3d502f7688b49e0bd1f01f364cf230e098d995835e77435bd6b76d7967271a5",
+        "rect-pv-wide-1729-chalkboard-studio.png": "31eaeabb118e735d042ae05f677f772d68a2fbe3526fa24c577fbe96989a17e4",
+        "rect-pv-wide-1729-projector-genuine-edit.png": "b48f39d702152a3b72696fe3a797839971a03362b163200b57c91df50d719e16",
+        "rect-pv-wide-1729-projector-projector.png": "d5b6074f72146441bc4170e295f75a18875212953d32d95f25ecbbd8f4ec7b86",
+        "rect-pv-wide-1729-projector-studio.png": "a9d7ec6cb660615a9f67becb85fc402d5eaeda0427e9000bbdd4972c315aa063",
+        "rect-pv-wide-1920-chalkboard-projector.png": "ce6f9273114ad1d1727258458bf90b208654ab484327f7a5e98f541830222254",
+        "rect-pv-wide-1920-chalkboard-studio.png": "c236a5fbf2f8dd5a6a3e63c67f14024a0e1672dc3db49b90621028854fa14ec4",
+        "rect-pv-wide-1920-projector-projector.png": "3183fdbe4de14cf9917c1e26f120752f54b5a096052a1991b4afbdd62ef75713",
+        "rect-pv-wide-1920-projector-studio.png": "b4b95be37e1a39a7fcbad60daaf4b1c142fe33b7ea5b1fd3ca471e9ce74228ac",
+        "rect-pv-wide-2560-chalkboard-projector.png": "6be2cfa36a976649ab89253d2fbc83d638ecd6d88f4d9dfab759ef151d13ee80",
+        "rect-pv-wide-2560-chalkboard-studio.png": "78be6be16235b3fe855c67f8de041a7a6195dc91c6af0dc0b4f4f0965d2b7387",
+        "rect-pv-wide-2560-projector-projector.png": "acd55219a3604394cd262acf895d9973cc5df130ac1bc25192370efe8907432d",
+        "rect-pv-wide-2560-projector-studio.png": "9715bb7d31c251de08084b3e2741a0ff498e2fb17000f0a65cbe13ae067e9cf5",
+        "rect-pv-wide-3840-chalkboard-genuine-edit.png": "838ca9f040bea0c285f236d59593bf551b4593932d62d5c677130b04f57bc401",
+        "rect-pv-wide-3840-chalkboard-projector.png": "60d6f2b193d1d0eeefa77be472f2ba61cef60e8e741f7f42693974998e9a4814",
+        "rect-pv-wide-3840-chalkboard-studio.png": "887ae4f9ae2804a259c81596af34abfc8e1afa8295d56919f0232c1fad28cd41",
+        "rect-pv-wide-3840-projector-genuine-edit.png": "762466850925fbb16295160e867e5980069d635442b3448374334e95c2f97ad9",
+        "rect-pv-wide-3840-projector-projector.png": "0e8004dfb8ef20c8c86ae1a5842f5c2d823b6fd9a5276a21f3dde352e1090dad",
+        "rect-pv-wide-3840-projector-studio.png": "4b1930f71cda5021982c294325831cedf8c1f619863353e2c484f8c602bd6a8e",
+        "rect-pv-wide-390-chalkboard-genuine-edit.png": "cb95893c521e9e9edc7bfac9b49f31a37a9fbc2c3ff3e2a3c5ef0c27017399c1",
+        "rect-pv-wide-390-chalkboard-projector.png": "2c9f878f1ac4bb65c7dd795eaf8f8f6a80f8c4a4a6fff00698d8b5e8f755be30",
+        "rect-pv-wide-390-chalkboard-studio.png": "2b1668e3713304da82f9569f74261c7283c42bae31d2c81258cc2961a37cab80",
+        "rect-pv-wide-390-projector-genuine-edit.png": "b5fe327d42b7c191607270e101ea4afa657d709c4b58407dd62e9b038359ca22",
+        "rect-pv-wide-390-projector-projector.png": "b06033885dde001096c4de9bddce312c10b46fb06c1c36695d6fae25cd5e0b5f",
+        "rect-pv-wide-390-projector-studio.png": "3f9122d409012a9f0dea946a1a3ff50dd9961f7b8ce504d8729151b535d67f2c",
+        "report.json": "fd8cb4d18ff84e4be24c2005a1029e1b0546ecb02558c98253291b83a7a77c4d"
+      },
+      "baseline": {
+        "valid": true,
+        "n": 1,
+        "Tc": 300,
+        "hot": 3600,
+        "W": 14966.032712675831,
+        "read": 14966.03271267583,
+        "efficiency": 23.52941176470588,
+        "maxPV": 0,
+        "segs": [
+          {
+            "q": 7483.016356337916,
+            "w": 0,
+            "du": 7483.016356337916,
+            "v": [
+              5,
+              5
+            ],
+            "p": [
+              498.86775708919436,
+              1496.603271267583
+            ]
+          },
+          {
+            "q": 56122.622672534366,
+            "w": 22449.049069013745,
+            "du": 33673.57360352062,
+            "v": [
+              5,
+              20
+            ],
+            "p": [
+              1496.603271267583,
+              1496.603271267583
+            ]
+          },
+          {
+            "q": -29932.065425351662,
+            "w": 0,
+            "du": -29932.065425351662,
+            "v": [
+              20,
+              20
+            ],
+            "p": [
+              1496.603271267583,
+              498.86775708919436
+            ]
+          },
+          {
+            "q": -18707.540890844786,
+            "w": -7483.016356337916,
+            "du": -11224.524534506872,
+            "v": [
+              20,
+              5
+            ],
+            "p": [
+              498.86775708919436,
+              498.86775708919436
+            ]
+          }
+        ]
+      },
+      "cells": [
+        {
+          "width": 390,
+          "palette": "chalkboard",
+          "ppms": [
+            65.53030303030303,
+            65.53030303030303
+          ],
+          "type": [
+            16,
+            16
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 3600,
+              "W": 22449.049069013745,
+              "read": 22449.04906901374,
+              "efficiency": 23.52941176470588,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 11224.524534506872,
+                  "w": 0,
+                  "du": 11224.524534506872,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": 84183.93400880153,
+                  "w": 33673.573603520614,
+                  "du": 50510.360405280924,
+                  "v": [
+                    5,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": -44898.09813802749,
+                  "w": 0,
+                  "du": -44898.09813802749,
+                  "v": [
+                    20,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -28061.311336267183,
+                  "w": -11224.524534506872,
+                  "du": -16836.78680176031,
+                  "v": [
+                    20,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 390,
+          "palette": "projector",
+          "ppms": [
+            65.53030303030303,
+            65.53030303030303
+          ],
+          "type": [
+            16,
+            16
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 3600,
+              "W": 22449.049069013745,
+              "read": 22449.04906901374,
+              "efficiency": 23.52941176470588,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 11224.524534506872,
+                  "w": 0,
+                  "du": 11224.524534506872,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": 84183.93400880153,
+                  "w": 33673.573603520614,
+                  "du": 50510.360405280924,
+                  "v": [
+                    5,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": -44898.09813802749,
+                  "w": 0,
+                  "du": -44898.09813802749,
+                  "v": [
+                    20,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -28061.311336267183,
+                  "w": -11224.524534506872,
+                  "du": -16836.78680176031,
+                  "v": [
+                    20,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1024,
+          "palette": "chalkboard",
+          "ppms": [
+            123.95209580838323,
+            131.7365269461078
+          ],
+          "type": [
+            16,
+            19
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 3600,
+              "W": 22449.049069013745,
+              "read": 22449.04906901374,
+              "efficiency": 23.52941176470588,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 11224.524534506872,
+                  "w": 0,
+                  "du": 11224.524534506872,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": 84183.93400880153,
+                  "w": 33673.573603520614,
+                  "du": 50510.360405280924,
+                  "v": [
+                    5,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": -44898.09813802749,
+                  "w": 0,
+                  "du": -44898.09813802749,
+                  "v": [
+                    20,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -28061.311336267183,
+                  "w": -11224.524534506872,
+                  "du": -16836.78680176031,
+                  "v": [
+                    20,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1024,
+          "palette": "projector",
+          "ppms": [
+            123.95209580838323,
+            131.7365269461078
+          ],
+          "type": [
+            16,
+            19
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 3600,
+              "W": 22449.049069013745,
+              "read": 22449.04906901374,
+              "efficiency": 23.52941176470588,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 11224.524534506872,
+                  "w": 0,
+                  "du": 11224.524534506872,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": 84183.93400880153,
+                  "w": 33673.573603520614,
+                  "du": 50510.360405280924,
+                  "v": [
+                    5,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": -44898.09813802749,
+                  "w": 0,
+                  "du": -44898.09813802749,
+                  "v": [
+                    20,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -28061.311336267183,
+                  "w": -11224.524534506872,
+                  "du": -16836.78680176031,
+                  "v": [
+                    20,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1280,
+          "palette": "chalkboard",
+          "ppms": [
+            173.4848484848485,
+            189.82035928143713
+          ],
+          "type": [
+            16,
+            21.12
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1280,
+          "palette": "projector",
+          "ppms": [
+            173.4848484848485,
+            189.82035928143713
+          ],
+          "type": [
+            16,
+            21.12
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1729,
+          "palette": "chalkboard",
+          "ppms": [
+            226.94610778443115,
+            233.23353293413174
+          ],
+          "type": [
+            16,
+            28.5285
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 3600,
+              "W": 22449.049069013745,
+              "read": 22449.04906901374,
+              "efficiency": 23.52941176470588,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 11224.524534506872,
+                  "w": 0,
+                  "du": 11224.524534506872,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": 84183.93400880153,
+                  "w": 33673.573603520614,
+                  "du": 50510.360405280924,
+                  "v": [
+                    5,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": -44898.09813802749,
+                  "w": 0,
+                  "du": -44898.09813802749,
+                  "v": [
+                    20,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -28061.311336267183,
+                  "w": -11224.524534506872,
+                  "du": -16836.78680176031,
+                  "v": [
+                    20,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1729,
+          "palette": "projector",
+          "ppms": [
+            226.94610778443115,
+            233.23353293413174
+          ],
+          "type": [
+            16,
+            28.5285
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 3600,
+              "W": 22449.049069013745,
+              "read": 22449.04906901374,
+              "efficiency": 23.52941176470588,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 11224.524534506872,
+                  "w": 0,
+                  "du": 11224.524534506872,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": 84183.93400880153,
+                  "w": 33673.573603520614,
+                  "du": 50510.360405280924,
+                  "v": [
+                    5,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": -44898.09813802749,
+                  "w": 0,
+                  "du": -44898.09813802749,
+                  "v": [
+                    20,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -28061.311336267183,
+                  "w": -11224.524534506872,
+                  "du": -16836.78680176031,
+                  "v": [
+                    20,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1920,
+          "palette": "chalkboard",
+          "ppms": [
+            291.9161676646707,
+            296.10778443113776
+          ],
+          "type": [
+            16,
+            31.68
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1920,
+          "palette": "projector",
+          "ppms": [
+            291.9161676646707,
+            296.10778443113776
+          ],
+          "type": [
+            16,
+            31.68
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 2560,
+          "palette": "chalkboard",
+          "ppms": [
+            399.70059880239523,
+            403.5928143712574
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 2560,
+          "palette": "projector",
+          "ppms": [
+            399.70059880239523,
+            403.5928143712574
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 3840,
+          "palette": "chalkboard",
+          "ppms": [
+            615.2694610778443,
+            619.1616766467066
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 3600,
+              "W": 22449.049069013745,
+              "read": 22449.04906901374,
+              "efficiency": 23.52941176470588,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 11224.524534506872,
+                  "w": 0,
+                  "du": 11224.524534506872,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": 84183.93400880153,
+                  "w": 33673.573603520614,
+                  "du": 50510.360405280924,
+                  "v": [
+                    5,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": -44898.09813802749,
+                  "w": 0,
+                  "du": -44898.09813802749,
+                  "v": [
+                    20,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -28061.311336267183,
+                  "w": -11224.524534506872,
+                  "du": -16836.78680176031,
+                  "v": [
+                    20,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 3840,
+          "palette": "projector",
+          "ppms": [
+            615.2694610778443,
+            619.1616766467066
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 3600,
+              "W": 22449.049069013745,
+              "read": 22449.04906901374,
+              "efficiency": 23.52941176470588,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 11224.524534506872,
+                  "w": 0,
+                  "du": 11224.524534506872,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": 84183.93400880153,
+                  "w": 33673.573603520614,
+                  "du": 50510.360405280924,
+                  "v": [
+                    5,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    2244.9049069013745
+                  ]
+                },
+                {
+                  "q": -44898.09813802749,
+                  "w": 0,
+                  "du": -44898.09813802749,
+                  "v": [
+                    20,
+                    20
+                  ],
+                  "p": [
+                    2244.9049069013745,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -28061.311336267183,
+                  "w": -11224.524534506872,
+                  "du": -16836.78680176031,
+                  "v": [
+                    20,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        }
+      ]
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "native": {
+        "file": "pupils/rect-pv-thermo-cycle.html",
+        "bytes": 2188456,
+        "sha256": "bc9a5714c485a07ebf1c78ee114aca8f460d56371972c9f3decee98140a53ecf"
+      },
+      "artifact": 16520854059,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48781617823/artifacts/16520854059",
+      "zip": "sha256:b468e373788e33ea48f641fd6c52ba874a43daf136cf0e82f3562b4e02731beb",
+      "hashes": {
+        "rect-pv-thermo-cycle-1024-chalkboard-genuine-edit.png": "628d213ac10b202728e30673652303a812ffeebd7602beb99f5dc98a4e5ca037",
+        "rect-pv-thermo-cycle-1024-chalkboard-projector.png": "9742c03577c4c5dbab95f579511aed7ff565a6a30205c44da47ee378a38b27da",
+        "rect-pv-thermo-cycle-1024-chalkboard-studio.png": "5c10a01aa364919f3a4a54cee336d9f86009eddd334da7f8b4cde9a232d3ceea",
+        "rect-pv-thermo-cycle-1024-projector-genuine-edit.png": "60b6388037d8d0ce5028537b8763ef2d69bf7955d24aaa8b5d608995968c6bb8",
+        "rect-pv-thermo-cycle-1024-projector-projector.png": "52eb58b7506372243a66fda5e6eb1b8d90d52622b03030fecfcc0f140909d02d",
+        "rect-pv-thermo-cycle-1024-projector-studio.png": "8f67653b779c8b2e114074b7ea109bc35fa7d0a59506492fae9d78f4669dd7ea",
+        "rect-pv-thermo-cycle-1280-chalkboard-projector.png": "e9a63c5a3be5abd484f52aff51de5872fb37b2c98c841bd88ed92c22911685d7",
+        "rect-pv-thermo-cycle-1280-chalkboard-studio.png": "4d25d986fb0e0c2bad483b2a3b48b3f278c8b9e4dda48e89fcf0266e8403d964",
+        "rect-pv-thermo-cycle-1280-projector-projector.png": "87cde8581493d0699e72c9dc1ba868680fca7f391b809da9056817b75b45dc45",
+        "rect-pv-thermo-cycle-1280-projector-studio.png": "00889242f6fa2a3456757d14e270c93a1fd8e9791b76eee4700881c571c626f1",
+        "rect-pv-thermo-cycle-1729-chalkboard-genuine-edit.png": "ac1494721156f4f2b935121fd994691f2f84fa88b7aac19cfb7c51c0e02c5837",
+        "rect-pv-thermo-cycle-1729-chalkboard-projector.png": "cd1b4a5203d44d150ed19caf8ec4b62f028b7204f38b0598531f49a64c7fcb59",
+        "rect-pv-thermo-cycle-1729-chalkboard-studio.png": "8911f83feb5795e4c6af78425eef1b559251eb922a423fab4e10dbc9c4eea829",
+        "rect-pv-thermo-cycle-1729-projector-genuine-edit.png": "5df3aacf701ea73409026c4a9a3a7c4a0ede3d2d171d0ce8a1550a0774759f34",
+        "rect-pv-thermo-cycle-1729-projector-projector.png": "72b2aae635245f2026feeed476c9a1b21c23d31d1692b58f210cf7fea3ae6237",
+        "rect-pv-thermo-cycle-1729-projector-studio.png": "121e260207c0180eece1b424fcc2569181531d65b5393fe02f7fdd64ea6b4b52",
+        "rect-pv-thermo-cycle-1920-chalkboard-studio.png": "1446f1a1b7745302665d4f5419d66080f85919239995e5f9dea10cb961b509ea",
+        "rect-pv-thermo-cycle-1920-projector-projector.png": "a8881ec1f4f47ab77b0b2c97c94d7ebe0e6a176096092247e372c34dcc1e2842",
+        "rect-pv-thermo-cycle-1920-chalkboard-projector.png": "59238ecf43c9d3d6a12417d87500be35c42d4a6774003dab0779f19213d20990",
+        "rect-pv-thermo-cycle-1920-projector-studio.png": "d53e7e4ab554420de82c2ec0a4cb80913f2704c168539f08abe6ae622ba14364",
+        "rect-pv-thermo-cycle-2560-chalkboard-projector.png": "b2aff75a3518b488f35cde34d23db6814356cac03bcb59c2700cb506b5e4a952",
+        "rect-pv-thermo-cycle-2560-chalkboard-studio.png": "591e001f08fa9d29e58344e558a85c571757c878d297d4d37846040c0066a14d",
+        "rect-pv-thermo-cycle-2560-projector-studio.png": "e263707c7c2dec4e1b6b9848421181456b2dad1836f45f438d0233d1cd1d9fe4",
+        "rect-pv-thermo-cycle-2560-projector-projector.png": "ffb165fde81e9ea3831fe72f9cebc0a9ba009691ae0ee65761ba1dd863e2ecea",
+        "rect-pv-thermo-cycle-3840-chalkboard-genuine-edit.png": "330217d051badd696cb854cc588bc1b06884647701cc9ddd63a51c59de16d251",
+        "rect-pv-thermo-cycle-3840-chalkboard-projector.png": "16610713369e7c8cd7f3099108afd4aa7cb05a34a16281f33a160eeafe650b43",
+        "rect-pv-thermo-cycle-3840-chalkboard-studio.png": "4e4d837c65c79fac9ef62d9531a2a997eece338403c8df8bbfc6308a43c9d329",
+        "rect-pv-thermo-cycle-3840-projector-genuine-edit.png": "1e1c2cafd0d4de845caac5a8ee310c15e954118ed7b9a62e011c31f4cabf2757",
+        "rect-pv-thermo-cycle-3840-projector-projector.png": "9774891c2bef7528fc3758e4260e06607ec1e18f47bf39c4338caf823d065c19",
+        "rect-pv-thermo-cycle-3840-projector-studio.png": "3dd4fdcd83cf42a94c0a5e20eac3528ec2676fc7e070a03a7ebdb84ee098d2cd",
+        "rect-pv-thermo-cycle-390-chalkboard-genuine-edit.png": "6e1e64b5fbe98e12e9a976031d2bea4a9ae9531c61189b30221971923e2bb6ec",
+        "rect-pv-thermo-cycle-390-chalkboard-projector.png": "686104c478ff126398d2d8185d3185777abf976d4b909438dfb9a20a185a6e2f",
+        "rect-pv-thermo-cycle-390-chalkboard-studio.png": "92b13761db0e3d5ca7706f1a3c5409994b2ad46591ee70026be1dd28c0c19d20",
+        "rect-pv-thermo-cycle-390-projector-genuine-edit.png": "4fcfdabdb6f2d1c2f059d9cf7c7fc0f34502db9ddcde120d637d945f5b3d2f68",
+        "rect-pv-thermo-cycle-390-projector-projector.png": "0eca7f23f5dbbcdf7320154b2e211a5b7da42c22f5df1053f0464af6c8c86a4c",
+        "rect-pv-thermo-cycle-390-projector-studio.png": "54a3159a41b71c8d3f2cafd8124fae719d18ae07c1b9d19dff212fa1b4cd9475",
+        "report.json": "5eaf488587e0a797d5a8fe46f6af426f43d69783c73699843dc66f56f4b6dff3"
+      },
+      "baseline": {
+        "valid": true,
+        "n": 1,
+        "Tc": 300,
+        "hot": 1320,
+        "W": 2993.206542535167,
+        "read": 2993.2065425351666,
+        "efficiency": 15.999999999999998,
+        "maxPV": 0,
+        "segs": [
+          {
+            "q": 3741.508178168958,
+            "w": 0,
+            "du": 3741.508178168958,
+            "v": [
+              5,
+              5
+            ],
+            "p": [
+              498.86775708919436,
+              997.7355141783887
+            ]
+          },
+          {
+            "q": 14966.032712675835,
+            "w": 5986.413085070333,
+            "du": 8979.619627605502,
+            "v": [
+              5,
+              11.000000000000002
+            ],
+            "p": [
+              997.7355141783887,
+              997.7355141783887
+            ]
+          },
+          {
+            "q": -8231.317991971708,
+            "w": 0,
+            "du": -8231.317991971708,
+            "v": [
+              11.000000000000002,
+              11.000000000000002
+            ],
+            "p": [
+              997.7355141783887,
+              498.86775708919436
+            ]
+          },
+          {
+            "q": -7483.016356337917,
+            "w": -2993.2065425351666,
+            "du": -4489.809813802751,
+            "v": [
+              11.000000000000002,
+              5
+            ],
+            "p": [
+              498.86775708919436,
+              498.86775708919436
+            ]
+          }
+        ]
+      },
+      "cells": [
+        {
+          "width": 390,
+          "palette": "chalkboard",
+          "ppms": [
+            65.53030303030303,
+            65.53030303030303
+          ],
+          "type": [
+            16,
+            16
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 1320,
+              "W": 4489.80981380275,
+              "read": 4489.80981380275,
+              "efficiency": 16,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 5612.262267253437,
+                  "w": 0,
+                  "du": 5612.262267253437,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": 22449.04906901375,
+                  "w": 8979.6196276055,
+                  "du": 13469.429441408249,
+                  "v": [
+                    5,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": -12346.976987957562,
+                  "w": 0,
+                  "du": -12346.976987957562,
+                  "v": [
+                    11.000000000000002,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -11224.524534506874,
+                  "w": -4489.80981380275,
+                  "du": -6734.714720704124,
+                  "v": [
+                    11.000000000000002,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 390,
+          "palette": "projector",
+          "ppms": [
+            65.53030303030303,
+            65.53030303030303
+          ],
+          "type": [
+            16,
+            16
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 1320,
+              "W": 4489.80981380275,
+              "read": 4489.80981380275,
+              "efficiency": 16,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 5612.262267253437,
+                  "w": 0,
+                  "du": 5612.262267253437,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": 22449.04906901375,
+                  "w": 8979.6196276055,
+                  "du": 13469.429441408249,
+                  "v": [
+                    5,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": -12346.976987957562,
+                  "w": 0,
+                  "du": -12346.976987957562,
+                  "v": [
+                    11.000000000000002,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -11224.524534506874,
+                  "w": -4489.80981380275,
+                  "du": -6734.714720704124,
+                  "v": [
+                    11.000000000000002,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1024,
+          "palette": "chalkboard",
+          "ppms": [
+            123.95209580838323,
+            131.7365269461078
+          ],
+          "type": [
+            16,
+            19
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 1320,
+              "W": 4489.80981380275,
+              "read": 4489.80981380275,
+              "efficiency": 16,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 5612.262267253437,
+                  "w": 0,
+                  "du": 5612.262267253437,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": 22449.04906901375,
+                  "w": 8979.6196276055,
+                  "du": 13469.429441408249,
+                  "v": [
+                    5,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": -12346.976987957562,
+                  "w": 0,
+                  "du": -12346.976987957562,
+                  "v": [
+                    11.000000000000002,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -11224.524534506874,
+                  "w": -4489.80981380275,
+                  "du": -6734.714720704124,
+                  "v": [
+                    11.000000000000002,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1024,
+          "palette": "projector",
+          "ppms": [
+            123.95209580838323,
+            131.7365269461078
+          ],
+          "type": [
+            16,
+            19
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 1320,
+              "W": 4489.80981380275,
+              "read": 4489.80981380275,
+              "efficiency": 16,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 5612.262267253437,
+                  "w": 0,
+                  "du": 5612.262267253437,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": 22449.04906901375,
+                  "w": 8979.6196276055,
+                  "du": 13469.429441408249,
+                  "v": [
+                    5,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": -12346.976987957562,
+                  "w": 0,
+                  "du": -12346.976987957562,
+                  "v": [
+                    11.000000000000002,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -11224.524534506874,
+                  "w": -4489.80981380275,
+                  "du": -6734.714720704124,
+                  "v": [
+                    11.000000000000002,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1280,
+          "palette": "chalkboard",
+          "ppms": [
+            173.4848484848485,
+            189.82035928143713
+          ],
+          "type": [
+            16,
+            21.12
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1280,
+          "palette": "projector",
+          "ppms": [
+            173.4848484848485,
+            189.82035928143713
+          ],
+          "type": [
+            16,
+            21.12
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1729,
+          "palette": "chalkboard",
+          "ppms": [
+            226.94610778443115,
+            233.23353293413174
+          ],
+          "type": [
+            16,
+            28.5285
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 1320,
+              "W": 4489.80981380275,
+              "read": 4489.80981380275,
+              "efficiency": 16,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 5612.262267253437,
+                  "w": 0,
+                  "du": 5612.262267253437,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": 22449.04906901375,
+                  "w": 8979.6196276055,
+                  "du": 13469.429441408249,
+                  "v": [
+                    5,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": -12346.976987957562,
+                  "w": 0,
+                  "du": -12346.976987957562,
+                  "v": [
+                    11.000000000000002,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -11224.524534506874,
+                  "w": -4489.80981380275,
+                  "du": -6734.714720704124,
+                  "v": [
+                    11.000000000000002,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1729,
+          "palette": "projector",
+          "ppms": [
+            226.94610778443115,
+            233.23353293413174
+          ],
+          "type": [
+            16,
+            28.5285
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 1320,
+              "W": 4489.80981380275,
+              "read": 4489.80981380275,
+              "efficiency": 16,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 5612.262267253437,
+                  "w": 0,
+                  "du": 5612.262267253437,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": 22449.04906901375,
+                  "w": 8979.6196276055,
+                  "du": 13469.429441408249,
+                  "v": [
+                    5,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": -12346.976987957562,
+                  "w": 0,
+                  "du": -12346.976987957562,
+                  "v": [
+                    11.000000000000002,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -11224.524534506874,
+                  "w": -4489.80981380275,
+                  "du": -6734.714720704124,
+                  "v": [
+                    11.000000000000002,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1920,
+          "palette": "chalkboard",
+          "ppms": [
+            291.9161676646707,
+            296.10778443113776
+          ],
+          "type": [
+            16,
+            31.68
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1920,
+          "palette": "projector",
+          "ppms": [
+            291.9161676646707,
+            296.10778443113776
+          ],
+          "type": [
+            16,
+            31.68
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 2560,
+          "palette": "chalkboard",
+          "ppms": [
+            399.70059880239523,
+            403.5928143712574
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 2560,
+          "palette": "projector",
+          "ppms": [
+            399.70059880239523,
+            403.5928143712574
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 3840,
+          "palette": "chalkboard",
+          "ppms": [
+            615.2694610778443,
+            619.1616766467066
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 1320,
+              "W": 4489.80981380275,
+              "read": 4489.80981380275,
+              "efficiency": 16,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 5612.262267253437,
+                  "w": 0,
+                  "du": 5612.262267253437,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": 22449.04906901375,
+                  "w": 8979.6196276055,
+                  "du": 13469.429441408249,
+                  "v": [
+                    5,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": -12346.976987957562,
+                  "w": 0,
+                  "du": -12346.976987957562,
+                  "v": [
+                    11.000000000000002,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -11224.524534506874,
+                  "w": -4489.80981380275,
+                  "du": -6734.714720704124,
+                  "v": [
+                    11.000000000000002,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 3840,
+          "palette": "projector",
+          "ppms": [
+            615.2694610778443,
+            619.1616766467066
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "direct": {
+            "kind": "on-diagram amount-of-substance editor",
+            "before": 1,
+            "requested": 1.5,
+            "after": {
+              "valid": true,
+              "n": 1.5,
+              "Tc": 300,
+              "hot": 1320,
+              "W": 4489.80981380275,
+              "read": 4489.80981380275,
+              "efficiency": 16,
+              "maxPV": 0,
+              "segs": [
+                {
+                  "q": 5612.262267253437,
+                  "w": 0,
+                  "du": 5612.262267253437,
+                  "v": [
+                    5,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": 22449.04906901375,
+                  "w": 8979.6196276055,
+                  "du": 13469.429441408249,
+                  "v": [
+                    5,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    1496.603271267583
+                  ]
+                },
+                {
+                  "q": -12346.976987957562,
+                  "w": 0,
+                  "du": -12346.976987957562,
+                  "v": [
+                    11.000000000000002,
+                    11.000000000000002
+                  ],
+                  "p": [
+                    1496.603271267583,
+                    748.3016356337915
+                  ]
+                },
+                {
+                  "q": -11224.524534506874,
+                  "w": -4489.80981380275,
+                  "du": -6734.714720704124,
+                  "v": [
+                    11.000000000000002,
+                    5
+                  ],
+                  "p": [
+                    748.3016356337915,
+                    748.3016356337915
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        }
+      ]
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "native": {
+        "file": "pupils/carnot-crossed-reservoirs.html",
+        "bytes": 2188461,
+        "sha256": "0d5d5d0b10aa3ba3b98038c884e0cbf3bb672ee69b4cf74ad83f1fdaebe9b01a"
+      },
+      "artifact": 16520686928,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48781617823/artifacts/16520686928",
+      "zip": "sha256:780be2fe9aec7d61357bd0a522dfa9761bef43d5a47027ad9f69603b22e1bfaa",
+      "hashes": {
+        "carnot-crossed-reservoirs-1024-chalkboard-genuine-edit.png": "a3e2e1b33e582b6e2a87079f1f5324590ae65964f1649e37b150d7f02cfb31c8",
+        "carnot-crossed-reservoirs-1024-chalkboard-studio.png": "ee34dba2214ec8d5201a44c59806bf53780032c392a839701ddd2057bee5b6dd",
+        "carnot-crossed-reservoirs-1024-chalkboard-projector.png": "a15f09910dbdd54909b6b2a0e55b53d6a17de43fee855d7adb86e0f2dfb9bb71",
+        "carnot-crossed-reservoirs-1024-projector-genuine-edit.png": "3cb9281715c0a0bad545629b3f4a6bc15890a5d8e7987ba4d97aa94c3eb14aec",
+        "carnot-crossed-reservoirs-1024-projector-projector.png": "bf33deb0de28ffb8e40cd6bfbb8c60a9698c49a80937e901fbb1f8a223a88b52",
+        "carnot-crossed-reservoirs-1024-projector-studio.png": "7e1cbe23ecc9c96d4defca6503f0b54f403b370a0009cb9bb78d96a61b3b5567",
+        "carnot-crossed-reservoirs-1280-chalkboard-projector.png": "30e7a3e77dbc4b5ffe3287983b8c4001bb4598d1d313a0f6247910e4a5019535",
+        "carnot-crossed-reservoirs-1280-chalkboard-studio.png": "8791b660de7399247562b06af184d499ab73a0f00fa856320a123a810c25d8f0",
+        "carnot-crossed-reservoirs-1280-projector-projector.png": "c3d6dd28b318077c1e185039a730a373b63a0da72882cf2b717ca0c483b993d3",
+        "carnot-crossed-reservoirs-1280-projector-studio.png": "36e9a9f23312f3c95a286d7a888405cdc1ef6cb23b54e295b07ae918a01a337c",
+        "carnot-crossed-reservoirs-1729-chalkboard-genuine-edit.png": "35b19b4cd8a17423f17e12b34b1f663e89555449313ab0c809943c7b19d3344b",
+        "carnot-crossed-reservoirs-1729-chalkboard-projector.png": "9b8f827c605c83dae91aa02564276686a5809769e45b12411e615760d31595b3",
+        "carnot-crossed-reservoirs-1729-chalkboard-studio.png": "cb0847bba33e97c9d880704ebc39a3422a597821eacd88c8aa62c5f96d7b834e",
+        "carnot-crossed-reservoirs-1729-projector-genuine-edit.png": "21ae5c3c42e1618ee104070b4adb92b7cec09724a57803b228b51a72a481e378",
+        "carnot-crossed-reservoirs-1729-projector-projector.png": "0d03e9ef93424fe5781047e2d6fa7d3732f44fb7275b730b9d5b4b07307b161c",
+        "carnot-crossed-reservoirs-1729-projector-studio.png": "76d0176997ffeffa0642bc8e06b4a7b1b28287066afd903bb2c4d2ccf6046d33",
+        "carnot-crossed-reservoirs-1920-chalkboard-projector.png": "86943cd654474a7efd6ed32f32516b77b63096b5fe7885838de407a1d63eded0",
+        "carnot-crossed-reservoirs-1920-chalkboard-studio.png": "39f44e1c032d790a6d3f1c129d2574f17f7189d25547137c73d0def5bd7b717c",
+        "carnot-crossed-reservoirs-1920-projector-projector.png": "9f67f30fdcdb85b1ad146d03f930dd9195aded0d2ce248a43f2a59f853cf1dab",
+        "carnot-crossed-reservoirs-1920-projector-studio.png": "cbcd2591be92b7e5bfbeae70a32b8370df3854cd9983a1776ee00cef05fb92fe",
+        "carnot-crossed-reservoirs-2560-chalkboard-projector.png": "8587f595b8155ae4995a99faddc587f061162bd23a064b504498e7d3c493205e",
+        "carnot-crossed-reservoirs-2560-projector-projector.png": "81b2e2a34765b30b6613cc32457966d7b02f2b945269ccdd5d18243dd37c2f35",
+        "carnot-crossed-reservoirs-2560-chalkboard-studio.png": "37540e0645c1a5621c1e1ace7c29ebc07982fef4453bfb69892b590761b6513d",
+        "carnot-crossed-reservoirs-2560-projector-studio.png": "31bf76fbf5ad6409ede532d7fa62f581638d225de48b103016587e6f45bff93e",
+        "carnot-crossed-reservoirs-3840-chalkboard-genuine-edit.png": "aca1d2435d5ac47670eac1b89891decb20f0ba7a5e99829ab7ffa336a06c8f71",
+        "carnot-crossed-reservoirs-3840-chalkboard-projector.png": "7ccffaa427ea70b6c3b4c2fbb949ac30314218ea278e2245cae850cd260aa1d9",
+        "carnot-crossed-reservoirs-3840-chalkboard-studio.png": "35e524f9202fd2930cb46c9afd11a77e327174c6195407423ed3f457bcc9d6b3",
+        "carnot-crossed-reservoirs-3840-projector-genuine-edit.png": "b79ae89dfe62f6999dc9612e81f1501c824fe94b1b1575404ddc3ed352014ee9",
+        "carnot-crossed-reservoirs-3840-projector-projector.png": "351fd39549d25aa3dc965b30ffc23fc23d63ead27f7bc5763f7b2b51da932658",
+        "carnot-crossed-reservoirs-3840-projector-studio.png": "3ffbe0294955a832d137c87f84c4d231d3adbd4277febc0b11b80bf3e9ae6f1e",
+        "carnot-crossed-reservoirs-390-chalkboard-genuine-edit.png": "4dde52a603a9b8eb1cc4d2e518869439762864443201d046199a481f8233fcae",
+        "carnot-crossed-reservoirs-390-chalkboard-projector.png": "068f6fd6655c4ab0474c6b1248278d5c0fd64ce316ffe4704f615d4042b99680",
+        "carnot-crossed-reservoirs-390-chalkboard-studio.png": "f5af82e0ecf8217a9718ced6709ec44f7240953eac37dfc8f0d3c78fc52c1558",
+        "carnot-crossed-reservoirs-390-projector-genuine-edit.png": "54681d8b210fb2c891962f09c378551c650f4d1fe56966a4636fe97938192c78",
+        "carnot-crossed-reservoirs-390-projector-projector.png": "537d7d44ac7cc2ee872de29b5a3e69d647406aa45cf3b83063e8c7a87459f1fc",
+        "carnot-crossed-reservoirs-390-projector-studio.png": "5ad6515f96a98e1f67273fcbccd74a0e7a488187f4ec390f503c4f7f960770d8",
+        "report.json": "7bb1d264f0470c84e0cc66656e86c008262e5b286537d38b585941169317a8e8"
+      },
+      "baseline": {
+        "valid": false,
+        "Tc": 450,
+        "Th": 400
+      },
+      "cells": [
+        {
+          "width": 390,
+          "palette": "chalkboard",
+          "ppms": [
+            90.576,
+            90.576
+          ],
+          "type": [
+            16,
+            16
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 400,
+            "requested": 500,
+            "from": [
+              139.2272,
+              381.74896
+            ],
+            "to": [
+              166.4,
+              381.74896
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 450,
+              "hot": 500,
+              "W": 380.92325187639676,
+              "read": 380.92325187639756,
+              "efficiency": 10.00000000000002,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 3809.232518763968,
+                  "w": 3809.232518763968,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    831.446261815324,
+                    332.5785047261296
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 623.584696361493,
+                  "du": -623.584696361493,
+                  "v": [
+                    12.5,
+                    14.640174352631387
+                  ],
+                  "p": [
+                    332.5785047261296,
+                    255.56445490667733
+                  ]
+                },
+                {
+                  "q": -3428.3092668875706,
+                  "w": -3428.3092668875706,
+                  "du": 0,
+                  "v": [
+                    14.640174352631387,
+                    5.856069741052554
+                  ],
+                  "p": [
+                    255.56445490667733,
+                    638.9111372666932
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -623.584696361493,
+                  "du": 623.584696361493,
+                  "v": [
+                    5.856069741052554,
+                    5
+                  ],
+                  "p": [
+                    638.9111372666932,
+                    831.4462618153241
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 390,
+          "palette": "projector",
+          "ppms": [
+            90.576,
+            90.576
+          ],
+          "type": [
+            16,
+            16
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 400,
+            "requested": 500,
+            "from": [
+              139.2272,
+              381.74896
+            ],
+            "to": [
+              166.4,
+              381.74896
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 450,
+              "hot": 500,
+              "W": 380.92325187639676,
+              "read": 380.92325187639756,
+              "efficiency": 10.00000000000002,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 3809.232518763968,
+                  "w": 3809.232518763968,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    831.446261815324,
+                    332.5785047261296
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 623.584696361493,
+                  "du": -623.584696361493,
+                  "v": [
+                    12.5,
+                    14.640174352631387
+                  ],
+                  "p": [
+                    332.5785047261296,
+                    255.56445490667733
+                  ]
+                },
+                {
+                  "q": -3428.3092668875706,
+                  "w": -3428.3092668875706,
+                  "du": 0,
+                  "v": [
+                    14.640174352631387,
+                    5.856069741052554
+                  ],
+                  "p": [
+                    255.56445490667733,
+                    638.9111372666932
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -623.584696361493,
+                  "du": 623.584696361493,
+                  "v": [
+                    5.856069741052554,
+                    5
+                  ],
+                  "p": [
+                    638.9111372666932,
+                    831.4462618153241
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1024,
+          "palette": "chalkboard",
+          "ppms": [
+            107.2224,
+            113.5872
+          ],
+          "type": [
+            16,
+            19
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 400,
+            "requested": 500,
+            "from": [
+              397.09509,
+              257.040412
+            ],
+            "to": [
+              431.17125000000004,
+              257.040412
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 450,
+              "hot": 500,
+              "W": 380.92325187639676,
+              "read": 380.92325187639756,
+              "efficiency": 10.00000000000002,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 3809.232518763968,
+                  "w": 3809.232518763968,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    831.446261815324,
+                    332.5785047261296
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 623.584696361493,
+                  "du": -623.584696361493,
+                  "v": [
+                    12.5,
+                    14.640174352631387
+                  ],
+                  "p": [
+                    332.5785047261296,
+                    255.56445490667733
+                  ]
+                },
+                {
+                  "q": -3428.3092668875706,
+                  "w": -3428.3092668875706,
+                  "du": 0,
+                  "v": [
+                    14.640174352631387,
+                    5.856069741052554
+                  ],
+                  "p": [
+                    255.56445490667733,
+                    638.9111372666932
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -623.584696361493,
+                  "du": 623.584696361493,
+                  "v": [
+                    5.856069741052554,
+                    5
+                  ],
+                  "p": [
+                    638.9111372666932,
+                    831.4462618153241
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1024,
+          "palette": "projector",
+          "ppms": [
+            107.2224,
+            113.5872
+          ],
+          "type": [
+            16,
+            19
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 400,
+            "requested": 500,
+            "from": [
+              397.09509,
+              257.040412
+            ],
+            "to": [
+              431.17125000000004,
+              257.040412
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 450,
+              "hot": 500,
+              "W": 380.92325187639676,
+              "read": 380.92325187639756,
+              "efficiency": 10.00000000000002,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 3809.232518763968,
+                  "w": 3809.232518763968,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    831.446261815324,
+                    332.5785047261296
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 623.584696361493,
+                  "du": -623.584696361493,
+                  "v": [
+                    12.5,
+                    14.640174352631387
+                  ],
+                  "p": [
+                    332.5785047261296,
+                    255.56445490667733
+                  ]
+                },
+                {
+                  "q": -3428.3092668875706,
+                  "w": -3428.3092668875706,
+                  "du": 0,
+                  "v": [
+                    14.640174352631387,
+                    5.856069741052554
+                  ],
+                  "p": [
+                    255.56445490667733,
+                    638.9111372666932
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -623.584696361493,
+                  "du": 623.584696361493,
+                  "v": [
+                    5.856069741052554,
+                    5
+                  ],
+                  "p": [
+                    638.9111372666932,
+                    831.4462618153241
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1280,
+          "palette": "chalkboard",
+          "ppms": [
+            156.4272,
+            161.0784
+          ],
+          "type": [
+            16,
+            21.12
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1280,
+          "palette": "projector",
+          "ppms": [
+            156.4272,
+            161.0784
+          ],
+          "type": [
+            16,
+            21.12
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1729,
+          "palette": "chalkboard",
+          "ppms": [
+            191.4336,
+            196.5744
+          ],
+          "type": [
+            16,
+            28.5285
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 400,
+            "requested": 500,
+            "from": [
+              668.57018,
+              319.511074
+            ],
+            "to": [
+              727.5425,
+              319.511074
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 450,
+              "hot": 500,
+              "W": 380.92325187639676,
+              "read": 380.92325187639756,
+              "efficiency": 10.00000000000002,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 3809.232518763968,
+                  "w": 3809.232518763968,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    831.446261815324,
+                    332.5785047261296
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 623.584696361493,
+                  "du": -623.584696361493,
+                  "v": [
+                    12.5,
+                    14.640174352631387
+                  ],
+                  "p": [
+                    332.5785047261296,
+                    255.56445490667733
+                  ]
+                },
+                {
+                  "q": -3428.3092668875706,
+                  "w": -3428.3092668875706,
+                  "du": 0,
+                  "v": [
+                    14.640174352631387,
+                    5.856069741052554
+                  ],
+                  "p": [
+                    255.56445490667733,
+                    638.9111372666932
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -623.584696361493,
+                  "du": 623.584696361493,
+                  "v": [
+                    5.856069741052554,
+                    5
+                  ],
+                  "p": [
+                    638.9111372666932,
+                    831.4462618153241
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1729,
+          "palette": "projector",
+          "ppms": [
+            191.4336,
+            196.5744
+          ],
+          "type": [
+            16,
+            28.5285
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 400,
+            "requested": 500,
+            "from": [
+              668.57018,
+              319.511074
+            ],
+            "to": [
+              727.5425,
+              319.511074
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 450,
+              "hot": 500,
+              "W": 380.92325187639676,
+              "read": 380.92325187639756,
+              "efficiency": 10.00000000000002,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 3809.232518763968,
+                  "w": 3809.232518763968,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    831.446261815324,
+                    332.5785047261296
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 623.584696361493,
+                  "du": -623.584696361493,
+                  "v": [
+                    12.5,
+                    14.640174352631387
+                  ],
+                  "p": [
+                    332.5785047261296,
+                    255.56445490667733
+                  ]
+                },
+                {
+                  "q": -3428.3092668875706,
+                  "w": -3428.3092668875706,
+                  "du": 0,
+                  "v": [
+                    14.640174352631387,
+                    5.856069741052554
+                  ],
+                  "p": [
+                    255.56445490667733,
+                    638.9111372666932
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -623.584696361493,
+                  "du": 623.584696361493,
+                  "v": [
+                    5.856069741052554,
+                    5
+                  ],
+                  "p": [
+                    638.9111372666932,
+                    831.4462618153241
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1920,
+          "palette": "chalkboard",
+          "ppms": [
+            244.55519999999999,
+            247.9824
+          ],
+          "type": [
+            16,
+            31.68
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1920,
+          "palette": "projector",
+          "ppms": [
+            244.55519999999999,
+            247.9824
+          ],
+          "type": [
+            16,
+            31.68
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 2560,
+          "palette": "chalkboard",
+          "ppms": [
+            332.6832,
+            335.8656
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 2560,
+          "palette": "projector",
+          "ppms": [
+            332.6832,
+            335.8656
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 3840,
+          "palette": "chalkboard",
+          "ppms": [
+            508.93919999999997,
+            512.1216
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 400,
+            "requested": 500,
+            "from": [
+              1460.6528950000002,
+              749.633711
+            ],
+            "to": [
+              1614.289375,
+              749.633711
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 450,
+              "hot": 500,
+              "W": 380.92325187639676,
+              "read": 380.92325187639756,
+              "efficiency": 10.00000000000002,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 3809.232518763968,
+                  "w": 3809.232518763968,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    831.446261815324,
+                    332.5785047261296
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 623.584696361493,
+                  "du": -623.584696361493,
+                  "v": [
+                    12.5,
+                    14.640174352631387
+                  ],
+                  "p": [
+                    332.5785047261296,
+                    255.56445490667733
+                  ]
+                },
+                {
+                  "q": -3428.3092668875706,
+                  "w": -3428.3092668875706,
+                  "du": 0,
+                  "v": [
+                    14.640174352631387,
+                    5.856069741052554
+                  ],
+                  "p": [
+                    255.56445490667733,
+                    638.9111372666932
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -623.584696361493,
+                  "du": 623.584696361493,
+                  "v": [
+                    5.856069741052554,
+                    5
+                  ],
+                  "p": [
+                    638.9111372666932,
+                    831.4462618153241
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 3840,
+          "palette": "projector",
+          "ppms": [
+            508.93919999999997,
+            512.1216
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 400,
+            "requested": 500,
+            "from": [
+              1460.6528950000002,
+              749.633711
+            ],
+            "to": [
+              1614.289375,
+              749.633711
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 450,
+              "hot": 500,
+              "W": 380.92325187639676,
+              "read": 380.92325187639756,
+              "efficiency": 10.00000000000002,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 3809.232518763968,
+                  "w": 3809.232518763968,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    831.446261815324,
+                    332.5785047261296
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 623.584696361493,
+                  "du": -623.584696361493,
+                  "v": [
+                    12.5,
+                    14.640174352631387
+                  ],
+                  "p": [
+                    332.5785047261296,
+                    255.56445490667733
+                  ]
+                },
+                {
+                  "q": -3428.3092668875706,
+                  "w": -3428.3092668875706,
+                  "du": 0,
+                  "v": [
+                    14.640174352631387,
+                    5.856069741052554
+                  ],
+                  "p": [
+                    255.56445490667733,
+                    638.9111372666932
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -623.584696361493,
+                  "du": 623.584696361493,
+                  "v": [
+                    5.856069741052554,
+                    5
+                  ],
+                  "p": [
+                    638.9111372666932,
+                    831.4462618153241
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        }
+      ]
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "native": {
+        "file": "pupils/carnot-ideal-cycle.html",
+        "bytes": 2188454,
+        "sha256": "06efae0ee10fa5ed547431bd882ff54449b8f71cff902ce2e5a11999f350ecfc"
+      },
+      "artifact": 16520544766,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48781617823/artifacts/16520544766",
+      "zip": "sha256:d6bf4853ffb4ec1ca33d67469676327d13f5cde9802c7ad081511d05da669177",
+      "hashes": {
+        "carnot-ideal-cycle-1024-chalkboard-genuine-edit.png": "4502e7361c92c093d1a0ff76bb9fcffb7c754b0f07daf73196013600bf3804e1",
+        "carnot-ideal-cycle-1024-chalkboard-projector.png": "51c6ff77a5de9550cb3734c1c771e61492f029d4104b09536c39b22d2dfb8a76",
+        "carnot-ideal-cycle-1024-chalkboard-studio.png": "fe595988df1339b5c69a6cb1253141f947dfb0a5b1682e7248c3f9a46e914fb8",
+        "carnot-ideal-cycle-1024-projector-genuine-edit.png": "1ddfaf75e4d7f04df7e66c282e485e9d0cb42ce3f8adba41547f963cca7821b4",
+        "carnot-ideal-cycle-1024-projector-projector.png": "1119d8b3f6cd8e052f13651db250123d7e9291781513da506a38ffefa6cfe5e1",
+        "carnot-ideal-cycle-1280-chalkboard-projector.png": "04741331f7efe17274a28ab7f414751252de08a6dd73e2a46e2c20bd3f6b1078",
+        "carnot-ideal-cycle-1024-projector-studio.png": "d7f18cd0a1374e15fc4be7201768ed53804b54e143bacfc415f222b941867646",
+        "carnot-ideal-cycle-1280-chalkboard-studio.png": "e66f9fdc747bc0a2bab94c65c328fe24c24d689a799f2b01ea4641ec43b468cc",
+        "carnot-ideal-cycle-1280-projector-projector.png": "11d7aad8a32b9cd781be3839cfdfc679f234946b375825226850fb7e66f3b8c3",
+        "carnot-ideal-cycle-1280-projector-studio.png": "3df0bbd036e370df7dd13156c4980149ad4477beee06bc27f14a5b123a402f34",
+        "carnot-ideal-cycle-1729-chalkboard-genuine-edit.png": "129fef36a2790447b266d857c64207a46f78d8dcd1e62d949a5ad51278d3e002",
+        "carnot-ideal-cycle-1729-chalkboard-projector.png": "354fb551b01d04a68e6888aca102e5d241786a9fba2b8b9e6826fd1b25d61684",
+        "carnot-ideal-cycle-1729-chalkboard-studio.png": "6bda204508f54c4cd377be5dc0ba3b2a3983c3616e3efe27fbe1e94fd72a9241",
+        "carnot-ideal-cycle-1729-projector-genuine-edit.png": "98c0622aa9482b7e2616965b5300acbf47855ac903e1b551b97f8be7f9b7230a",
+        "carnot-ideal-cycle-1729-projector-projector.png": "d18b5b9112c9df0f2df41aa2a0fab3f3b244d4a66634e2cfe7e66627d420254e",
+        "carnot-ideal-cycle-1729-projector-studio.png": "493f8f561ee3ca4e277cbc2bdbb2c3bfc727d99d27355d4bf8aa9877a42b74a6",
+        "carnot-ideal-cycle-1920-chalkboard-projector.png": "e8c59b9f909bf44c36f0f16362d9882f93350aba275e20f1800487ebd4e4bd84",
+        "carnot-ideal-cycle-1920-chalkboard-studio.png": "5605f24273c421612053a19fa73d47d8dc23fcc26ab18f2e0bc59f827bbadc2d",
+        "carnot-ideal-cycle-1920-projector-projector.png": "688ba5475a31cf159fa41aea0c2b328987259d0c8957be00cab117ea180ac404",
+        "carnot-ideal-cycle-1920-projector-studio.png": "8e4fdf22326f07cead634749e233e6729bacc2e4378c387ab1349b5f8cab7ff2",
+        "carnot-ideal-cycle-2560-chalkboard-projector.png": "d35cf7a483474724ab360c0cd2af2de5300916fcd0eabdabe05f7ad6d399a785",
+        "carnot-ideal-cycle-2560-chalkboard-studio.png": "493b6424f2aafab9814767fd1cfa89c448d3d519218195564e3afe710095b19b",
+        "carnot-ideal-cycle-2560-projector-projector.png": "c8bcd051f26e1142dac0d6086f161a3df2776819d96e2029861260b2a16b00b6",
+        "carnot-ideal-cycle-2560-projector-studio.png": "f6a0c916ea61433939dfddd3009266c0017d067c155f38c17b4261036a780500",
+        "carnot-ideal-cycle-3840-chalkboard-genuine-edit.png": "b9a3d1c21949b504d6c97d288a6cf203e26dc483a77c98c6195108dc02b46a95",
+        "carnot-ideal-cycle-3840-chalkboard-projector.png": "4ae15d21cd423866da058dae797cb57d23a73d63cbe7292f8111514089b9df3f",
+        "carnot-ideal-cycle-3840-projector-genuine-edit.png": "fd7cbb75b7f072358f7520c3f195c74e2e3467f1ba06c0182cf8a6edd73d655e",
+        "carnot-ideal-cycle-3840-projector-projector.png": "0ecd2f43e199e3dcce42b7380c291e44e54a6d4b9fb73d0aa071f7eaac350e59",
+        "carnot-ideal-cycle-3840-chalkboard-studio.png": "e337f0b8d8a52438f543895b468f71ea1fa3e655e01a1f01c76751e2512fdcb1",
+        "carnot-ideal-cycle-3840-projector-studio.png": "e7185dfdd784fd25e913c141693a4319ebf7c6cd0c7e0dce8ef56663feb34a5a",
+        "carnot-ideal-cycle-390-chalkboard-genuine-edit.png": "db40874662f0ec42f1df6e328f8274adc39bf66ffff5a4c392b04f28b8543b69",
+        "carnot-ideal-cycle-390-chalkboard-projector.png": "6d20feef470e66f84c94fe117307c4a2ca16272bb10eb7e88d8503466530449b",
+        "carnot-ideal-cycle-390-projector-genuine-edit.png": "4f77feee8c2ec7ba4073b7b67605d8b9db359c80196e2024ab30451e6c9a29ae",
+        "carnot-ideal-cycle-390-projector-projector.png": "9adba3e226ca0edf0a364f4ebaf91346af9e8d7f28a4a74870bbf709d8070ba1",
+        "carnot-ideal-cycle-390-chalkboard-studio.png": "44296227e8180066a9abcee664360b0d688fd12ac545ef358be03ea7763fd70c",
+        "carnot-ideal-cycle-390-projector-studio.png": "26fb6962db182f6c205775dbc24240783e4863260a5fee3d4f51b2903adc243d",
+        "report.json": "651f9802101a2a5045d324f23ba5c4da864aac7b2647c2e649f3ba4b79af7b7e"
+      },
+      "baseline": {
+        "valid": true,
+        "n": 1,
+        "Tc": 300,
+        "hot": 600,
+        "W": 2285.539511258381,
+        "read": 2285.539511258382,
+        "efficiency": 50.00000000000002,
+        "maxPV": 4.440892098500626e-16,
+        "segs": [
+          {
+            "q": 4571.079022516762,
+            "w": 4571.079022516762,
+            "du": 0,
+            "v": [
+              5,
+              12.5
+            ],
+            "p": [
+              997.7355141783887,
+              399.0942056713555
+            ]
+          },
+          {
+            "q": 0,
+            "w": 3741.508178168958,
+            "du": -3741.508178168958,
+            "v": [
+              12.5,
+              35.35533905932738
+            ],
+            "p": [
+              399.0942056713555,
+              70.55055479061853
+            ]
+          },
+          {
+            "q": -2285.539511258381,
+            "w": -2285.539511258381,
+            "du": 0,
+            "v": [
+              35.35533905932738,
+              14.14213562373095
+            ],
+            "p": [
+              70.55055479061855,
+              176.37638697654637
+            ]
+          },
+          {
+            "q": 0,
+            "w": -3741.508178168958,
+            "du": 3741.508178168958,
+            "v": [
+              14.14213562373095,
+              5.000000000000001
+            ],
+            "p": [
+              176.37638697654637,
+              997.7355141783885
+            ]
+          }
+        ]
+      },
+      "cells": [
+        {
+          "width": 390,
+          "palette": "chalkboard",
+          "ppms": [
+            65.53030303030303,
+            65.53030303030303
+          ],
+          "type": [
+            16,
+            16
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 600,
+            "requested": 700,
+            "from": [
+              124.57196969696967,
+              544.4507575757575
+            ],
+            "to": [
+              145.54166666666663,
+              544.4507575757576
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 300,
+              "hot": 700,
+              "W": 3047.386015011174,
+              "read": 3047.386015011175,
+              "efficiency": 57.14285714285715,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 5332.925526269555,
+                  "w": 5332.925526269555,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    1164.0247665414536,
+                    465.60990661658144
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 4988.677570891944,
+                  "du": -4988.677570891944,
+                  "v": [
+                    12.5,
+                    44.55281925651511
+                  ],
+                  "p": [
+                    465.60990661658144,
+                    55.98610429307943
+                  ]
+                },
+                {
+                  "q": -2285.5395112583806,
+                  "w": -2285.5395112583806,
+                  "du": 0,
+                  "v": [
+                    44.55281925651511,
+                    17.821127702606045
+                  ],
+                  "p": [
+                    55.98610429307942,
+                    139.96526073269854
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -4988.677570891944,
+                  "du": 4988.677570891944,
+                  "v": [
+                    17.821127702606045,
+                    5.000000000000001
+                  ],
+                  "p": [
+                    139.96526073269854,
+                    1164.0247665414533
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 390,
+          "palette": "projector",
+          "ppms": [
+            65.53030303030303,
+            65.53030303030303
+          ],
+          "type": [
+            16,
+            16
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 600,
+            "requested": 700,
+            "from": [
+              124.57196969696967,
+              544.4507575757575
+            ],
+            "to": [
+              145.54166666666663,
+              544.4507575757576
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 300,
+              "hot": 700,
+              "W": 3047.386015011174,
+              "read": 3047.386015011175,
+              "efficiency": 57.14285714285715,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 5332.925526269555,
+                  "w": 5332.925526269555,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    1164.0247665414536,
+                    465.60990661658144
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 4988.677570891944,
+                  "du": -4988.677570891944,
+                  "v": [
+                    12.5,
+                    44.55281925651511
+                  ],
+                  "p": [
+                    465.60990661658144,
+                    55.98610429307943
+                  ]
+                },
+                {
+                  "q": -2285.5395112583806,
+                  "w": -2285.5395112583806,
+                  "du": 0,
+                  "v": [
+                    44.55281925651511,
+                    17.821127702606045
+                  ],
+                  "p": [
+                    55.98610429307942,
+                    139.96526073269854
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -4988.677570891944,
+                  "du": 4988.677570891944,
+                  "v": [
+                    17.821127702606045,
+                    5.000000000000001
+                  ],
+                  "p": [
+                    139.96526073269854,
+                    1164.0247665414533
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1024,
+          "palette": "chalkboard",
+          "ppms": [
+            123.95209580838323,
+            131.7365269461078
+          ],
+          "type": [
+            16,
+            19
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 600,
+            "requested": 700,
+            "from": [
+              368.93843562874247,
+              535.8596556886228
+            ],
+            "to": [
+              411.09412425149696,
+              535.8596556886228
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 300,
+              "hot": 700,
+              "W": 3047.386015011174,
+              "read": 3047.386015011175,
+              "efficiency": 57.14285714285715,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 5332.925526269555,
+                  "w": 5332.925526269555,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    1164.0247665414536,
+                    465.60990661658144
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 4988.677570891944,
+                  "du": -4988.677570891944,
+                  "v": [
+                    12.5,
+                    44.55281925651511
+                  ],
+                  "p": [
+                    465.60990661658144,
+                    55.98610429307943
+                  ]
+                },
+                {
+                  "q": -2285.5395112583806,
+                  "w": -2285.5395112583806,
+                  "du": 0,
+                  "v": [
+                    44.55281925651511,
+                    17.821127702606045
+                  ],
+                  "p": [
+                    55.98610429307942,
+                    139.96526073269854
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -4988.677570891944,
+                  "du": 4988.677570891944,
+                  "v": [
+                    17.821127702606045,
+                    5.000000000000001
+                  ],
+                  "p": [
+                    139.96526073269854,
+                    1164.0247665414533
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1024,
+          "palette": "projector",
+          "ppms": [
+            123.95209580838323,
+            131.7365269461078
+          ],
+          "type": [
+            16,
+            19
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 600,
+            "requested": 700,
+            "from": [
+              368.93843562874247,
+              535.8596556886228
+            ],
+            "to": [
+              411.09412425149696,
+              535.8596556886228
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 300,
+              "hot": 700,
+              "W": 3047.386015011174,
+              "read": 3047.386015011175,
+              "efficiency": 57.14285714285715,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 5332.925526269555,
+                  "w": 5332.925526269555,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    1164.0247665414536,
+                    465.60990661658144
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 4988.677570891944,
+                  "du": -4988.677570891944,
+                  "v": [
+                    12.5,
+                    44.55281925651511
+                  ],
+                  "p": [
+                    465.60990661658144,
+                    55.98610429307943
+                  ]
+                },
+                {
+                  "q": -2285.5395112583806,
+                  "w": -2285.5395112583806,
+                  "du": 0,
+                  "v": [
+                    44.55281925651511,
+                    17.821127702606045
+                  ],
+                  "p": [
+                    55.98610429307942,
+                    139.96526073269854
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -4988.677570891944,
+                  "du": 4988.677570891944,
+                  "v": [
+                    17.821127702606045,
+                    5.000000000000001
+                  ],
+                  "p": [
+                    139.96526073269854,
+                    1164.0247665414533
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1280,
+          "palette": "chalkboard",
+          "ppms": [
+            173.4848484848485,
+            189.82035928143713
+          ],
+          "type": [
+            16,
+            21.12
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1280,
+          "palette": "projector",
+          "ppms": [
+            173.4848484848485,
+            189.82035928143713
+          ],
+          "type": [
+            16,
+            21.12
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1729,
+          "palette": "chalkboard",
+          "ppms": [
+            226.94610778443115,
+            233.23353293413174
+          ],
+          "type": [
+            16,
+            28.5285
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 600,
+            "requested": 700,
+            "from": [
+              610.8379491017963,
+              809.9638847305389
+            ],
+            "to": [
+              685.4726796407185,
+              809.9638847305389
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 300,
+              "hot": 700,
+              "W": 3047.386015011174,
+              "read": 3047.386015011175,
+              "efficiency": 57.14285714285715,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 5332.925526269555,
+                  "w": 5332.925526269555,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    1164.0247665414536,
+                    465.60990661658144
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 4988.677570891944,
+                  "du": -4988.677570891944,
+                  "v": [
+                    12.5,
+                    44.55281925651511
+                  ],
+                  "p": [
+                    465.60990661658144,
+                    55.98610429307943
+                  ]
+                },
+                {
+                  "q": -2285.5395112583806,
+                  "w": -2285.5395112583806,
+                  "du": 0,
+                  "v": [
+                    44.55281925651511,
+                    17.821127702606045
+                  ],
+                  "p": [
+                    55.98610429307942,
+                    139.96526073269854
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -4988.677570891944,
+                  "du": 4988.677570891944,
+                  "v": [
+                    17.821127702606045,
+                    5.000000000000001
+                  ],
+                  "p": [
+                    139.96526073269854,
+                    1164.0247665414533
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1729,
+          "palette": "projector",
+          "ppms": [
+            226.94610778443115,
+            233.23353293413174
+          ],
+          "type": [
+            16,
+            28.5285
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 600,
+            "requested": 700,
+            "from": [
+              610.8379491017963,
+              809.9638847305389
+            ],
+            "to": [
+              685.4726796407185,
+              809.9638847305389
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 300,
+              "hot": 700,
+              "W": 3047.386015011174,
+              "read": 3047.386015011175,
+              "efficiency": 57.14285714285715,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 5332.925526269555,
+                  "w": 5332.925526269555,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    1164.0247665414536,
+                    465.60990661658144
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 4988.677570891944,
+                  "du": -4988.677570891944,
+                  "v": [
+                    12.5,
+                    44.55281925651511
+                  ],
+                  "p": [
+                    465.60990661658144,
+                    55.98610429307943
+                  ]
+                },
+                {
+                  "q": -2285.5395112583806,
+                  "w": -2285.5395112583806,
+                  "du": 0,
+                  "v": [
+                    44.55281925651511,
+                    17.821127702606045
+                  ],
+                  "p": [
+                    55.98610429307942,
+                    139.96526073269854
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -4988.677570891944,
+                  "du": 4988.677570891944,
+                  "v": [
+                    17.821127702606045,
+                    5.000000000000001
+                  ],
+                  "p": [
+                    139.96526073269854,
+                    1164.0247665414533
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1920,
+          "palette": "chalkboard",
+          "ppms": [
+            291.9161676646707,
+            296.10778443113776
+          ],
+          "type": [
+            16,
+            31.68
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 1920,
+          "palette": "projector",
+          "ppms": [
+            291.9161676646707,
+            296.10778443113776
+          ],
+          "type": [
+            16,
+            31.68
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 2560,
+          "palette": "chalkboard",
+          "ppms": [
+            399.70059880239523,
+            403.5928143712574
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 2560,
+          "palette": "projector",
+          "ppms": [
+            399.70059880239523,
+            403.5928143712574
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 3840,
+          "palette": "chalkboard",
+          "ppms": [
+            615.2694610778443,
+            619.1616766467066
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 600,
+            "requested": 700,
+            "from": [
+              1245.72314745509,
+              2044.793506736527
+            ],
+            "to": [
+              1443.854883982036,
+              2044.793506736527
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 300,
+              "hot": 700,
+              "W": 3047.386015011174,
+              "read": 3047.386015011175,
+              "efficiency": 57.14285714285715,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 5332.925526269555,
+                  "w": 5332.925526269555,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    1164.0247665414536,
+                    465.60990661658144
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 4988.677570891944,
+                  "du": -4988.677570891944,
+                  "v": [
+                    12.5,
+                    44.55281925651511
+                  ],
+                  "p": [
+                    465.60990661658144,
+                    55.98610429307943
+                  ]
+                },
+                {
+                  "q": -2285.5395112583806,
+                  "w": -2285.5395112583806,
+                  "du": 0,
+                  "v": [
+                    44.55281925651511,
+                    17.821127702606045
+                  ],
+                  "p": [
+                    55.98610429307942,
+                    139.96526073269854
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -4988.677570891944,
+                  "du": 4988.677570891944,
+                  "v": [
+                    17.821127702606045,
+                    5.000000000000001
+                  ],
+                  "p": [
+                    139.96526073269854,
+                    1164.0247665414533
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        },
+        {
+          "width": 3840,
+          "palette": "projector",
+          "ppms": [
+            615.2694610778443,
+            619.1616766467066
+          ],
+          "type": [
+            16,
+            32
+          ],
+          "direct": {
+            "kind": "actual native T_H handle",
+            "before": 600,
+            "requested": 700,
+            "from": [
+              1245.72314745509,
+              2044.793506736527
+            ],
+            "to": [
+              1443.854883982036,
+              2044.793506736527
+            ],
+            "after": {
+              "valid": true,
+              "n": 1,
+              "Tc": 300,
+              "hot": 700,
+              "W": 3047.386015011174,
+              "read": 3047.386015011175,
+              "efficiency": 57.14285714285715,
+              "maxPV": 4.440892098500626e-16,
+              "segs": [
+                {
+                  "q": 5332.925526269555,
+                  "w": 5332.925526269555,
+                  "du": 0,
+                  "v": [
+                    5,
+                    12.5
+                  ],
+                  "p": [
+                    1164.0247665414536,
+                    465.60990661658144
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": 4988.677570891944,
+                  "du": -4988.677570891944,
+                  "v": [
+                    12.5,
+                    44.55281925651511
+                  ],
+                  "p": [
+                    465.60990661658144,
+                    55.98610429307943
+                  ]
+                },
+                {
+                  "q": -2285.5395112583806,
+                  "w": -2285.5395112583806,
+                  "du": 0,
+                  "v": [
+                    44.55281925651511,
+                    17.821127702606045
+                  ],
+                  "p": [
+                    55.98610429307942,
+                    139.96526073269854
+                  ]
+                },
+                {
+                  "q": 0,
+                  "w": -4988.677570891944,
+                  "du": 4988.677570891944,
+                  "v": [
+                    17.821127702606045,
+                    5.000000000000001
+                  ],
+                  "p": [
+                    139.96526073269854,
+                    1164.0247665414533
+                  ]
+                }
+              ]
+            }
+          },
+          "status": "VERIFIED_NATIVE_STATIC_DRAWING_SCIENCE_AND_SCOPED_INPUT"
+        }
+      ]
+    }
+  ],
+  "visualReview": {
+    "actuallyOpened": "144 unique PNGs represented in four 28-image studio/projector sheets and four 8-image true-edit sheets; additional native-resolution 390px pairs for all four, across both themes. Full enumeration and image hashes above.",
+    "rect": "Both rectangular cycles keep distinct A/B/C/D, solid pressure and volume legs, axis units and four-row W/Q/ΔU table; input causes W∝n. Near-touch between baseline rect wide high corner B and the floating native control deserves a measured clearance test.",
+    "carnot": "Valid ideal 600/300 renders two isotherms and two adiabats, heat source handle; crossed 400/450 has no fabricated path or efficiency, genuine drag to 500/450 yields correct 10% and a visible path. At 390px after this physical edit the input chip is above the high-pressure end and conceals the A label. Confirmed from actual full native edited white screenshot. Needs owner position/expanded editor repair; not a whole-key verdict.",
+    "next": "Compare the visible local owner against its hidden diagnostic raster, restore immediately, keep native edit usable, and capture old/new same scientific state; maintain genuine graph, no physical or data edits."
+  }
+}

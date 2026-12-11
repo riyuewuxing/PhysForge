@@ -1,0 +1,1208 @@
+{
+  "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+  "sameProductStaticAndPhysics": {
+    "run": 48780932719,
+    "source": "11feda73db85e5b4b3611d4129122b8b1a3507df",
+    "files": 209,
+    "assertions": 1224,
+    "packs": 5,
+    "scenes": 7,
+    "firstJointConclusion": "FAIL_UNMODIFIED_HISTORICAL_B4_EXPORTER_PIN; downstream skipped in that original run"
+  },
+  "continuation": {
+    "run": 48782429307,
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307",
+    "jobs": 7,
+    "conclusion": "all seven actually executed and succeeded; two labelled conditions: prior same-product scope, unchanged historical gate still RED. A green companion does not make the historical original green."
+  },
+  "artifacts": [
+    {
+      "id": 16522445451,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307/artifacts/16522445451",
+      "name": "a01-2feb-honest-current-platform-pages-vault-synthetic",
+      "bytes": 2490464,
+      "zip": "sha256:e1637fd965ac6d23c882f76a6fbe4ce4cc36bbb9c0a031b2bc6322db4059c275",
+      "hashes": {
+        "byok-audit/03-candidate-config.png": "78c9c29444bef4c37c8336ba55bc27aa3f0a3063e6c101d448b4216e4fac1a40",
+        "byok-audit/05-applied-physics.png": "be183d7c0d0321541a8460a761b611bf8318f6e25802908f09d8dcdb7353b88d",
+        "byok-audit/04-candidate-refined-scene.png": "97a640071f3e206044b31c321b7b1604dcc489a15d535c65410a2484854f4aa9",
+        "byok-audit/06-safe-error.png": "12eaa6c4115f0c1282cb0351145893691517d74630163b41931cff32eac8b4c4",
+        "byok-audit/08-restored-preset.png": "ff178d985eeecf02016b8670dab6f0337c6960070392c1ef3ecb2b8a16f7592e",
+        "byok-audit/09-offline-encryption-tool.png": "3b706ff7ec263f295c51e3f4193154f0476326e162bf2b16462986ced56f3061",
+        "byok-audit/10-workbench-unlocked-vault.png": "ccb8240c39d1fe08a47482dd1cf4931d72a1f1597135c07a88986b620d598f6d",
+        "byok-audit/11-vault-after-refresh-locked.png": "d5792cb8d10ad09c53d0498e7d734d327d9fdbb4968dd2db7b61d77254ba90d9",
+        "byok-audit/physforge-ai-vault.html": "8a2864eced5c33689c04a2c10fae2ed8c77f945f8c7e319eb5ef6ca9809fa542",
+        "byok-audit/report.json": "c9a1db49ca306da6a3da904860121597b54d0b93089a926141daea146947d75d",
+        "byok-audit/vault-report.json": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9",
+        "premerge/bound.SHA256SUMS": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+        "premerge/exact.txt": "7a2ae6f6626d3281e80570869f992417d8613006c4ddb16fe63acde651f43eff",
+        "premerge/local-http.log": "db4f1eab135e5cf72a1afe4a6b96829b6c7d3089a3983b45b69d609612ea81e1"
+      },
+      "reports": {
+        "byok-audit/report.json": {
+          "sha": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "headSha": null,
+          "checks": {
+            "deployment": "NOT_RUN",
+            "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+            "fixtureEndToEnd": "PASS",
+            "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+          },
+          "cors": []
+        },
+        "byok-audit/vault-report.json": {
+          "result": "PASS",
+          "checks": {
+            "offlineTool": "PASS",
+            "importUnlockSwitch": "PASS",
+            "refreshAndForget": "PASS",
+            "cloudCiphertextFixture": "PASS"
+          }
+        }
+      }
+    },
+    {
+      "id": 16522202321,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307/artifacts/16522202321",
+      "name": "a01-2feb-honest-current-platform-pages-export",
+      "bytes": 4706523,
+      "zip": "sha256:6fba2e0bc5ef238a75a2f7b36b6f3ea2c609fbf6c4762ce514d5e31fd3aaceef",
+      "hashes": {
+        "p03-safe-export/E04_3d-to-flat-first-interior.png": "343aaae4b83cb890fef99522c37cd0beaab808be39bda2072b69745f75eebcf3",
+        "p03-safe-export/E04_3d.png": "299be6272b253ef50b15cfbc5b37db9e975aef2386702c3c5bb1885e7590ef08",
+        "p03-safe-export/E04_3d-to-flat-hybrid.json": "b824a86ddb485032ad2bd988172dd6461477ee20a1617ccb450ec71842332a14",
+        "p03-safe-export/E04_flat-to-3d-first-interior.png": "b7c1cd0774ff0104de5df718981d50b9bff2327c798152db65d8a5c08c025b7b",
+        "p03-safe-export/E04_flat-to-3d-hybrid.json": "c08c1ca539b095af66c5981056b356e7fc2538e8bb38f8901a6b719ee85430ee",
+        "p03-safe-export/E10_3d-to-flat-first-interior.png": "e00d6e552917da8db2b8e5ee2c48bbd5315ce1946d045bb156c549b5860e62f6",
+        "p03-safe-export/E04_flat.png": "9f478ff94a0ec31d39cacc7216aba4ccd4c05849e8a3a9114a88b4570bf04c7e",
+        "p03-safe-export/E10_3d-to-flat-hybrid.json": "bdeecf44194496775b26620afb023e528119070d0e36941b79bc43bbc6093347",
+        "p03-safe-export/E10_3d.png": "bb6b76683309ea812d08e5df11e00f44acc6fc938c52a726a59a9e73d0c7ea09",
+        "p03-safe-export/E10_flat-to-3d-first-interior.png": "a495b42e119981314af56d8953be4b70262cf74b8e9857f11e72c3654d58a84d",
+        "p03-safe-export/E10_flat-to-3d-hybrid.json": "59f9a16bb38f7ef2d1cf6be58421bef75b7c76a7fb991adcfc3bd63cad093c99",
+        "p03-safe-export/E10_flat.png": "96879aad68c773de5b21c417c1fbdc052ead625fe990e792f3e501e14e6d8de3",
+        "p03-safe-export/annotation-physforge-em-induction-double-rod-annotated.png": "9e7a3c984348a471cbc9d90c2f58549e40d649b9ce3de84dcc6347d5b8a67d13",
+        "p03-safe-export/diagram-em-induction-double-rod-diagram.svg": "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca",
+        "p03-safe-export/recording-em-induction-double-rod-recording.webm": "584d54ce026bda3f952e5881bd0ce2e61bbb76aeb10f2849fe1213a05c139a5a",
+        "p03-safe-export/strobe-em-induction-double-rod-strobe.png": "7bfb26daf18123dec736265d5c2f8164f5cfcfa2a88f95799e34dc859ad37eae",
+        "p03-safe-export/report.json": "b20ea2d3f672ced941d1c76d8066153ea3d42fa01342cfc8ed7a380b1786d4d7",
+        "p03-safe-export/typeset-em-induction-double-rod.tex": "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004",
+        "premerge/bound.SHA256SUMS": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+        "premerge/exact.txt": "9f78c7f0dd675ccfbf5b85279e1c0ef0c758f9e857d69b59090329082289c317"
+      },
+      "reports": {
+        "p03-safe-export/report.json": {
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "base": "/PhysForge/",
+          "objects": [
+            {
+              "key": "strobe",
+              "name": "strobe-em-induction-double-rod-strobe.png",
+              "bytes": 126834,
+              "sha256": "7bfb26daf18123dec736265d5c2f8164f5cfcfa2a88f95799e34dc859ad37eae"
+            },
+            {
+              "key": "recording",
+              "name": "recording-em-induction-double-rod-recording.webm",
+              "bytes": 58106,
+              "sha256": "584d54ce026bda3f952e5881bd0ce2e61bbb76aeb10f2849fe1213a05c139a5a"
+            },
+            {
+              "key": "diagram",
+              "name": "diagram-em-induction-double-rod-diagram.svg",
+              "bytes": 12058,
+              "sha256": "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca"
+            },
+            {
+              "key": "typeset",
+              "name": "typeset-em-induction-double-rod.tex",
+              "bytes": 2895,
+              "sha256": "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004"
+            },
+            {
+              "key": "annotation",
+              "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+              "bytes": 704913,
+              "sha256": "9e7a3c984348a471cbc9d90c2f58549e40d649b9ce3de84dcc6347d5b8a67d13"
+            }
+          ],
+          "validation": {
+            "directRecorder": {
+              "size": 18909,
+              "mimeType": "video/webm",
+              "isEbml": true,
+              "dataEvents": 6,
+              "track": {
+                "kind": "video",
+                "readyState": "ended",
+                "muted": false,
+                "supportsRequestFrame": true
+              },
+              "canvas": {
+                "width": 1366,
+                "height": 812,
+                "pixels": 939242
+              }
+            },
+            "png": {
+              "found": true,
+              "size": 126834,
+              "signature": [
+                137,
+                80,
+                78,
+                71
+              ]
+            },
+            "webm": {
+              "found": true,
+              "size": 58106,
+              "type": "video/webm",
+              "isEbml": true
+            }
+          },
+          "external": [],
+          "scope": "five actual saved objects: strobe PNG, WebM, SVG, TikZ, annotation PNG; not the independent six-format matrix"
+        }
+      }
+    },
+    {
+      "id": 16522167468,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307/artifacts/16522167468",
+      "name": "a01-2feb-honest-current-four-flagships",
+      "bytes": 6224052,
+      "zip": "sha256:74adc9f64d251970da50f30a32296ab4868c0ccb83f6947d05a3b631aa2324b4",
+      "hashes": {
+        "gold/B2-matched.png": "167e6508dc9bf26187168071fec76f9c8b7e2b70175273f61f40e325b1b7d6cd",
+        "gold/B2-pair-matched.png": "e13457a46ea73dbfaa322626533948b9921c55dcb8af9b34e512b36e2e54614b",
+        "gold/B2-reference.png": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+        "gold/B3-matched.png": "d27d0004cd282b87ad7c9c68f6f43e459636c36817f0973408e020479b029391",
+        "gold/B3-pair-matched.png": "4577c46bfb21bb48f45795fc3a1531d61e89237cb7165b0c94e13002b2c03255",
+        "gold/B3-reference.png": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+        "gold/E04-matched.png": "2d26e00b361a62f56af3c1d6f42f3611b9c697c738d7e4a676be4ed4aeed8975",
+        "gold/E04-pair-matched.png": "4be6b0d1e8ae371b5f0186a254c0cfd477781058d70bf06aa70c86d09335b9eb",
+        "gold/E04-reference.png": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+        "gold/E10-body.png": "b89fa7fb769a2005b4f7da4b469ec531d23ebc7536e69eebe9e4d0698eea0d00",
+        "gold/E10-pair-body.png": "592e27fed47abcd22afc5cb7206c23f369d785076b874ed6bca19183e7e46564",
+        "gold/E10-reference.png": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387",
+        "gold/result.json": "6e474e20d4ac6ef1e9f8e1bf56bfb0ed90768804edbbb83ab7fe14a5e9705951",
+        "local-http.log": "ff6fd962f52cf7f203189bf6630923965aaf269ee87bd306e39d265c83656ff1",
+        "pages.SHA256SUMS": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2"
+      },
+      "reports": {
+        "gold/result.json": {
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "runner": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "viewport": [
+            1024,
+            571
+          ],
+          "dpr": 1,
+          "browser": "158.0.8127.88",
+          "formalGold": 0,
+          "photos": [
+            {
+              "id": "E04",
+              "preset": "single-rod-battery-drive",
+              "reference": "01_workbench_em.png",
+              "sha": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+              "inputActions": [],
+              "clock": {
+                "reference": 1.42,
+                "measured": 1.42,
+                "nativeSteps": 85,
+                "trace": [
+                  0,
+                  0.02,
+                  0.03,
+                  0.05,
+                  0.07,
+                  0.08,
+                  0.1,
+                  0.12,
+                  0.13,
+                  0.15,
+                  0.17,
+                  0.18,
+                  0.2,
+                  0.22,
+                  0.23,
+                  0.25,
+                  0.27,
+                  0.28,
+                  0.3,
+                  0.32,
+                  0.33,
+                  0.35,
+                  0.37,
+                  0.38,
+                  0.4,
+                  0.42,
+                  0.43,
+                  0.45,
+                  0.47,
+                  0.48,
+                  0.5,
+                  0.52,
+                  0.53,
+                  0.55,
+                  0.57,
+                  0.58,
+                  0.6,
+                  0.62,
+                  0.63,
+                  0.65,
+                  0.67,
+                  0.68,
+                  0.7,
+                  0.72,
+                  0.73,
+                  0.75,
+                  0.77,
+                  0.78,
+                  0.8,
+                  0.82,
+                  0.83,
+                  0.85,
+                  0.87,
+                  0.88,
+                  0.9,
+                  0.92,
+                  0.93,
+                  0.95,
+                  0.97,
+                  0.98,
+                  1,
+                  1.02,
+                  1.03,
+                  1.05,
+                  1.07,
+                  1.08,
+                  1.1,
+                  1.12,
+                  1.13,
+                  1.15,
+                  1.17,
+                  1.18,
+                  1.2,
+                  1.22,
+                  1.23,
+                  1.25,
+                  1.27,
+                  1.28,
+                  1.3,
+                  1.32,
+                  1.33,
+                  1.35,
+                  1.37,
+                  1.38,
+                  1.4,
+                  1.42
+                ]
+              }
+            },
+            {
+              "id": "B3",
+              "preset": "tir-water-air",
+              "reference": "02_optics_clean.png",
+              "sha": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+              "inputActions": [
+                {
+                  "key": "animateSweep",
+                  "start": true,
+                  "actual": false,
+                  "why": "Reference is fixed at 35 deg with transmitted ray at t=1.42; auto sweep is a different physical state."
+                }
+              ],
+              "clock": {
+                "reference": 1.42,
+                "measured": 1.42,
+                "nativeSteps": 85,
+                "trace": [
+                  0,
+                  0.02,
+                  0.03,
+                  0.05,
+                  0.07,
+                  0.08,
+                  0.1,
+                  0.12,
+                  0.13,
+                  0.15,
+                  0.17,
+                  0.18,
+                  0.2,
+                  0.22,
+                  0.23,
+                  0.25,
+                  0.27,
+                  0.28,
+                  0.3,
+                  0.32,
+                  0.33,
+                  0.35,
+                  0.37,
+                  0.38,
+                  0.4,
+                  0.42,
+                  0.43,
+                  0.45,
+                  0.47,
+                  0.48,
+                  0.5,
+                  0.52,
+                  0.53,
+                  0.55,
+                  0.57,
+                  0.58,
+                  0.6,
+                  0.62,
+                  0.63,
+                  0.65,
+                  0.67,
+                  0.68,
+                  0.7,
+                  0.72,
+                  0.73,
+                  0.75,
+                  0.77,
+                  0.78,
+                  0.8,
+                  0.82,
+                  0.83,
+                  0.85,
+                  0.87,
+                  0.88,
+                  0.9,
+                  0.92,
+                  0.93,
+                  0.95,
+                  0.97,
+                  0.98,
+                  1,
+                  1.02,
+                  1.03,
+                  1.05,
+                  1.07,
+                  1.08,
+                  1.1,
+                  1.12,
+                  1.13,
+                  1.15,
+                  1.17,
+                  1.18,
+                  1.2,
+                  1.22,
+                  1.23,
+                  1.25,
+                  1.27,
+                  1.28,
+                  1.3,
+                  1.32,
+                  1.33,
+                  1.35,
+                  1.37,
+                  1.38,
+                  1.4,
+                  1.42
+                ]
+              }
+            },
+            {
+              "id": "B2",
+              "preset": "divider-lamp-measurement",
+              "reference": "03_circuit_mna.png",
+              "sha": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+              "inputActions": [
+                {
+                  "key": "internalR",
+                  "start": 1,
+                  "actual": 1.5,
+                  "step": 0.1
+                },
+                {
+                  "key": "sliderR",
+                  "start": 10,
+                  "actual": 10.5,
+                  "step": 0.5
+                }
+              ],
+              "clock": {
+                "reference": 1.42,
+                "measured": 1.42,
+                "nativeSteps": 85,
+                "trace": [
+                  0,
+                  0.02,
+                  0.03,
+                  0.05,
+                  0.07,
+                  0.08,
+                  0.1,
+                  0.12,
+                  0.13,
+                  0.15,
+                  0.17,
+                  0.18,
+                  0.2,
+                  0.22,
+                  0.23,
+                  0.25,
+                  0.27,
+                  0.28,
+                  0.3,
+                  0.32,
+                  0.33,
+                  0.35,
+                  0.37,
+                  0.38,
+                  0.4,
+                  0.42,
+                  0.43,
+                  0.45,
+                  0.47,
+                  0.48,
+                  0.5,
+                  0.52,
+                  0.53,
+                  0.55,
+                  0.57,
+                  0.58,
+                  0.6,
+                  0.62,
+                  0.63,
+                  0.65,
+                  0.67,
+                  0.68,
+                  0.7,
+                  0.72,
+                  0.73,
+                  0.75,
+                  0.77,
+                  0.78,
+                  0.8,
+                  0.82,
+                  0.83,
+                  0.85,
+                  0.87,
+                  0.88,
+                  0.9,
+                  0.92,
+                  0.93,
+                  0.95,
+                  0.97,
+                  0.98,
+                  1,
+                  1.02,
+                  1.03,
+                  1.05,
+                  1.07,
+                  1.08,
+                  1.1,
+                  1.12,
+                  1.13,
+                  1.15,
+                  1.17,
+                  1.18,
+                  1.2,
+                  1.22,
+                  1.23,
+                  1.25,
+                  1.27,
+                  1.28,
+                  1.3,
+                  1.32,
+                  1.33,
+                  1.35,
+                  1.37,
+                  1.38,
+                  1.4,
+                  1.42
+                ]
+              }
+            },
+            {
+              "id": "E10",
+              "preset": "finite-solenoid-3d",
+              "reference": "04_fullscreen_3d.png",
+              "sha": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387",
+              "inputActions": [],
+              "clock": {
+                "reference": null,
+                "nativeTime": 0,
+                "note": "Reference has no labelled physical time. Only independently matched camera/layers may be compared; no same-time science claim."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 16521448331,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307/artifacts/16521448331",
+      "name": "a01-2feb-honest-current-platform-root-system",
+      "bytes": 1554090,
+      "zip": "sha256:e147f7301bfef6cd3afc95a7a5c88d574e2e35ef30d3de297c60a11b1b59c01b",
+      "hashes": {
+        "p03-benign-presenter-root/presenter-beat-1.png": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+        "p03-benign-presenter-root/presenter-primary-closed.png": "206dfcb38116d751581d415a9bf6b6c6e1902d3717831c49e1741f3dc6bd11bc",
+        "p03-benign-presenter-root/primary-beat-1.png": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+        "p03-benign-presenter-root/primary-blackout.png": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+        "p03-benign-presenter-root/report.json": "1515a3972dd338eb81a94dddf39e89d40a60542f1495b712866ecee624d97972",
+        "premerge/bound.SHA256SUMS": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+        "premerge/exact.txt": "bba6f7badac8048a189ede2fa09df46196a3d33d359b0d26b8fb68ca31ceecac",
+        "pwa-vault/offline-model.png": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08",
+        "pwa-vault/offline-vault.png": "1845468f1b539bc162aad4328241a4f7b2b95df47db7691eb11a657b049c262c",
+        "pwa-vault/report.json": "22de8828bc7ba255ad3d424fbdf180618f8d54bfe8e0bc35c519eb59500cbe9a",
+        "pwa-vault/restored-vault.png": "3bc2af8819696bee75b7671b9e25fd6514270bd1ecf49ee0204d391321758702",
+        "pwa-vault/synthetic-vault-backup.zip": "eacac92991e69bb8b372536bcb86cef4a152a24ad5d455991db61087f5dd81d8"
+      },
+      "reports": {
+        "p03-benign-presenter-root/report.json": {
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "base": "/",
+          "checks": [
+            {
+              "ok": true,
+              "label": "actual base and JS entry confirmed",
+              "data": "/assets/index-x3sVGyIv.js"
+            },
+            {
+              "ok": true,
+              "label": "real isolated presenter window contains no second simulation",
+              "data": "/"
+            },
+            {
+              "ok": true,
+              "label": "approved actual E04 classroom notes from primary"
+            },
+            {
+              "ok": true,
+              "label": "actual playing time published by primary to second window",
+              "data": 0.2
+            },
+            {
+              "ok": true,
+              "label": "real blackout toggles on/off in primary, synchronizes disabling laser affordance"
+            },
+            {
+              "ok": true,
+              "label": "actual previous beat resets and pauses via approved authored deck"
+            },
+            {
+              "ok": true,
+              "label": "closed primary leaves stale snapshot without active presenter controls"
+            },
+            {
+              "ok": true,
+              "label": "zero page/HTTP/external errors"
+            }
+          ],
+          "shots": [
+            {
+              "file": "primary-beat-1.png",
+              "sha256": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+              "bytes": 257699
+            },
+            {
+              "file": "presenter-beat-1.png",
+              "sha256": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+              "bytes": 118798
+            },
+            {
+              "file": "primary-blackout.png",
+              "sha256": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+              "bytes": 9976
+            },
+            {
+              "file": "presenter-primary-closed.png",
+              "sha256": "206dfcb38116d751581d415a9bf6b6c6e1902d3717831c49e1741f3dc6bd11bc",
+              "bytes": 123531
+            }
+          ]
+        },
+        "pwa-vault/report.json": {
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "base": "/",
+          "checks": [
+            {
+              "ok": true,
+              "label": "real service worker controls route and precache",
+              "data": {
+                "scope": "http://127.0.0.1:45425/",
+                "script": "http://127.0.0.1:45425/sw.js",
+                "cacheKeys": [
+                  "workbox-precache-v2-http://127.0.0.1:45425/"
+                ],
+                "entries": 606
+              }
+            },
+            {
+              "ok": true,
+              "label": "real UI saves one IndexedDB record",
+              "data": [
+                {
+                  "id": "user:em-induction-double-rod:1796992193269",
+                  "modelId": "em-induction-double-rod"
+                }
+              ]
+            },
+            {
+              "ok": true,
+              "label": "offline reload still controlled"
+            },
+            {
+              "ok": true,
+              "label": "IndexedDB exact persisted record after offline reload"
+            },
+            {
+              "ok": true,
+              "label": "actual offline UI ZIP download",
+              "data": {
+                "bytes": 6616,
+                "sha256": "eacac92991e69bb8b372536bcb86cef4a152a24ad5d455991db61087f5dd81d8"
+              }
+            },
+            {
+              "ok": true,
+              "label": "offline lazy model switch and new real record",
+              "data": [
+                {
+                  "id": "user:em-induction-double-rod:1796992193269",
+                  "modelId": "em-induction-double-rod"
+                },
+                {
+                  "id": "user:wave-vibration-coupling:1796992194967",
+                  "modelId": "wave-vibration-coupling"
+                }
+              ]
+            },
+            {
+              "ok": true,
+              "label": "fresh context actual ZIP import restores exact user record"
+            },
+            {
+              "ok": true,
+              "label": "import persisted after fresh reload"
+            },
+            {
+              "ok": true,
+              "label": "zero page/console/external/HTTP errors"
+            }
+          ],
+          "files": [
+            {
+              "name": "synthetic-vault-backup.zip",
+              "sha256": "eacac92991e69bb8b372536bcb86cef4a152a24ad5d455991db61087f5dd81d8"
+            },
+            {
+              "name": "offline-vault.png",
+              "sha256": "1845468f1b539bc162aad4328241a4f7b2b95df47db7691eb11a657b049c262c"
+            },
+            {
+              "name": "offline-model.png",
+              "sha256": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08"
+            },
+            {
+              "name": "restored-vault.png",
+              "sha256": "3bc2af8819696bee75b7671b9e25fd6514270bd1ecf49ee0204d391321758702"
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": 16520998568,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307/artifacts/16520998568",
+      "name": "a01-2feb-honest-current-platform-pages-system",
+      "bytes": 1554585,
+      "zip": "sha256:81cf9a98a3969681a9d78674ae88e6df203b83409f2988ce00e6f8aa0f7f3e9e",
+      "hashes": {
+        "p03-benign-presenter-pages/presenter-beat-1.png": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+        "p03-benign-presenter-pages/presenter-primary-closed.png": "c9c481e87bff02f035ecc01af3acab6caa060c563814477ff3be378f4bddf4f1",
+        "p03-benign-presenter-pages/primary-beat-1.png": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+        "p03-benign-presenter-pages/primary-blackout.png": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+        "p03-benign-presenter-pages/report.json": "cea853dbe33cee590f3c4c4e3fc78fecd5630fc93fd0bd96a94b527b60abddba",
+        "premerge/bound.SHA256SUMS": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+        "premerge/exact.txt": "bb25a971a13c4884912b1516a10ada4129e0d2eb85ac55a59218849c62e87403",
+        "pwa-vault/offline-model.png": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08",
+        "pwa-vault/offline-vault.png": "a537becf85a95502f62bb95469b73063dc541ff05608c9a9eadd4df3a8beeabb",
+        "pwa-vault/report.json": "f44cdf54de29d6ca2256492202976f07c400e3ba03ed2b38416f5b95dfa4856d",
+        "pwa-vault/restored-vault.png": "323e0864c2f99e1be360d0506f5998b3a0c3ee1a791544823f09b869c7370d0b",
+        "pwa-vault/synthetic-vault-backup.zip": "a9ef16829e2d8edaeac067f60ffc4ec3ea67cb21ef42610feb82bccbddc0ef3c"
+      },
+      "reports": {
+        "p03-benign-presenter-pages/report.json": {
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "base": "/PhysForge/",
+          "checks": [
+            {
+              "ok": true,
+              "label": "actual base and JS entry confirmed",
+              "data": "/PhysForge/assets/index-iUjhK71N.js"
+            },
+            {
+              "ok": true,
+              "label": "real isolated presenter window contains no second simulation",
+              "data": "/PhysForge/"
+            },
+            {
+              "ok": true,
+              "label": "approved actual E04 classroom notes from primary"
+            },
+            {
+              "ok": true,
+              "label": "actual playing time published by primary to second window",
+              "data": 0.2
+            },
+            {
+              "ok": true,
+              "label": "real blackout toggles on/off in primary, synchronizes disabling laser affordance"
+            },
+            {
+              "ok": true,
+              "label": "actual previous beat resets and pauses via approved authored deck"
+            },
+            {
+              "ok": true,
+              "label": "closed primary leaves stale snapshot without active presenter controls"
+            },
+            {
+              "ok": true,
+              "label": "zero page/HTTP/external errors"
+            }
+          ],
+          "shots": [
+            {
+              "file": "primary-beat-1.png",
+              "sha256": "42a0d611d6b000f4c3257d855873df3048f6fe31acbfe635c95aad16b2603105",
+              "bytes": 257699
+            },
+            {
+              "file": "presenter-beat-1.png",
+              "sha256": "b09dcf0ded96d5779328694f942f3fc42a60c1f07b75c2bef652a39ceabae49c",
+              "bytes": 118798
+            },
+            {
+              "file": "primary-blackout.png",
+              "sha256": "26f7b0c0cfb33ace5657b48f0383f52b665416d99fa3e352593bb5af39e5b06b",
+              "bytes": 9976
+            },
+            {
+              "file": "presenter-primary-closed.png",
+              "sha256": "c9c481e87bff02f035ecc01af3acab6caa060c563814477ff3be378f4bddf4f1",
+              "bytes": 123464
+            }
+          ]
+        },
+        "pwa-vault/report.json": {
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "base": "/PhysForge/",
+          "checks": [
+            {
+              "ok": true,
+              "label": "real service worker controls route and precache",
+              "data": {
+                "scope": "http://127.0.0.1:46301/PhysForge/",
+                "script": "http://127.0.0.1:46301/PhysForge/sw.js",
+                "cacheKeys": [
+                  "workbox-precache-v2-http://127.0.0.1:46301/PhysForge/"
+                ],
+                "entries": 606
+              }
+            },
+            {
+              "ok": true,
+              "label": "real UI saves one IndexedDB record",
+              "data": [
+                {
+                  "id": "user:em-induction-double-rod:1796992204109",
+                  "modelId": "em-induction-double-rod"
+                }
+              ]
+            },
+            {
+              "ok": true,
+              "label": "offline reload still controlled"
+            },
+            {
+              "ok": true,
+              "label": "IndexedDB exact persisted record after offline reload"
+            },
+            {
+              "ok": true,
+              "label": "actual offline UI ZIP download",
+              "data": {
+                "bytes": 6617,
+                "sha256": "a9ef16829e2d8edaeac067f60ffc4ec3ea67cb21ef42610feb82bccbddc0ef3c"
+              }
+            },
+            {
+              "ok": true,
+              "label": "offline lazy model switch and new real record",
+              "data": [
+                {
+                  "id": "user:em-induction-double-rod:1796992204109",
+                  "modelId": "em-induction-double-rod"
+                },
+                {
+                  "id": "user:wave-vibration-coupling:1796992205652",
+                  "modelId": "wave-vibration-coupling"
+                }
+              ]
+            },
+            {
+              "ok": true,
+              "label": "fresh context actual ZIP import restores exact user record"
+            },
+            {
+              "ok": true,
+              "label": "import persisted after fresh reload"
+            },
+            {
+              "ok": true,
+              "label": "zero page/console/external/HTTP errors"
+            }
+          ],
+          "files": [
+            {
+              "name": "synthetic-vault-backup.zip",
+              "sha256": "a9ef16829e2d8edaeac067f60ffc4ec3ea67cb21ef42610feb82bccbddc0ef3c"
+            },
+            {
+              "name": "offline-vault.png",
+              "sha256": "a537becf85a95502f62bb95469b73063dc541ff05608c9a9eadd4df3a8beeabb"
+            },
+            {
+              "name": "offline-model.png",
+              "sha256": "6837d72ccc4498b9741651d69a7c4fb10e49bd8b567b85c2aeef7767c8f74d08"
+            },
+            {
+              "name": "restored-vault.png",
+              "sha256": "323e0864c2f99e1be360d0506f5998b3a0c3ee1a791544823f09b869c7370d0b"
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    {
+      "id": 16520937707,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307/artifacts/16520937707",
+      "name": "a01-2feb-honest-current-bases",
+      "bytes": 41761494,
+      "zip": "sha256:36a54e12a2b4dca582a39e0f29b19c87b790b1d034eb538e9b1ecb7c8c519100"
+    },
+    {
+      "id": 16520733605,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307/artifacts/16520733605",
+      "name": "a01-2feb-honest-current-platform-root-export",
+      "bytes": 4629084,
+      "zip": "sha256:e62eda325160569dddcd215ca4e50ff18bafd39532421d0a1d99d559cb2b673c",
+      "hashes": {
+        "p03-safe-export/E04_3d-to-flat-first-interior.png": "5c15dc874b2b0eb2560983e626273b4bdcc520606fff53cecdf4a813ca1e5ab0",
+        "p03-safe-export/E04_3d.png": "299be6272b253ef50b15cfbc5b37db9e975aef2386702c3c5bb1885e7590ef08",
+        "p03-safe-export/E04_3d-to-flat-hybrid.json": "f48907b258e9ab6743f6c84e66ca725fc529be73d8fd192ba18b20806e8e528a",
+        "p03-safe-export/E04_flat-to-3d-first-interior.png": "b7c1cd0774ff0104de5df718981d50b9bff2327c798152db65d8a5c08c025b7b",
+        "p03-safe-export/E04_flat-to-3d-hybrid.json": "b6af02ddf2a442bfdd2ec6eadcbdb5c060920db8e1f0a20e29b86e127d8ddf24",
+        "p03-safe-export/E04_flat.png": "9f478ff94a0ec31d39cacc7216aba4ccd4c05849e8a3a9114a88b4570bf04c7e",
+        "p03-safe-export/E10_3d-to-flat-first-interior.png": "8b7187034d0f03a9a7fecbbc6cd64e1e06b17dac23e9b2f34c3ebd6e795c0f9d",
+        "p03-safe-export/E10_3d-to-flat-hybrid.json": "92e7efcc340f2dfff912565adca8d321d6e017ec67a3209a830e19949aa42613",
+        "p03-safe-export/E10_3d.png": "bb6b76683309ea812d08e5df11e00f44acc6fc938c52a726a59a9e73d0c7ea09",
+        "p03-safe-export/E10_flat-to-3d-first-interior.png": "ea387bee4c91c4e39bab30aa467615c851c0ce939f6f5a4641853174a1cb3f9b",
+        "p03-safe-export/E10_flat-to-3d-hybrid.json": "b5a2adc1ad2bfd26b3346cbb03824d1cde07354edc76528cd87995b49dd51959",
+        "p03-safe-export/E10_flat.png": "96879aad68c773de5b21c417c1fbdc052ead625fe990e792f3e501e14e6d8de3",
+        "p03-safe-export/annotation-physforge-em-induction-double-rod-annotated.png": "2103d8f61ca40c84a8439ccf40b736d55d9da46a8e205b6116e0645276709885",
+        "p03-safe-export/diagram-em-induction-double-rod-diagram.svg": "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca",
+        "p03-safe-export/recording-em-induction-double-rod-recording.webm": "d46345a78a143a746cd19b54dc86ea079991f951ed1e8c2a5cf56e898b8a47f2",
+        "p03-safe-export/report.json": "14f3cb0273034aefa23f8655f6b92684240b3252f17c803cb4ab7420eb7ae5f1",
+        "p03-safe-export/strobe-em-induction-double-rod-strobe.png": "b8f2f5ab3663e85b4b17d9befe4b0a315af64bb0a733cc0ae50c5e9980faccae",
+        "p03-safe-export/typeset-em-induction-double-rod.tex": "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004",
+        "premerge/bound.SHA256SUMS": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+        "premerge/exact.txt": "c1a0038c54364f75bc96689ba35b52c2742d83d9417d4fd19c4c845ed25367b9"
+      },
+      "reports": {
+        "p03-safe-export/report.json": {
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "base": "/",
+          "objects": [
+            {
+              "key": "strobe",
+              "name": "strobe-em-induction-double-rod-strobe.png",
+              "bytes": 127120,
+              "sha256": "b8f2f5ab3663e85b4b17d9befe4b0a315af64bb0a733cc0ae50c5e9980faccae"
+            },
+            {
+              "key": "recording",
+              "name": "recording-em-induction-double-rod-recording.webm",
+              "bytes": 87662,
+              "sha256": "d46345a78a143a746cd19b54dc86ea079991f951ed1e8c2a5cf56e898b8a47f2"
+            },
+            {
+              "key": "diagram",
+              "name": "diagram-em-induction-double-rod-diagram.svg",
+              "bytes": 12058,
+              "sha256": "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca"
+            },
+            {
+              "key": "typeset",
+              "name": "typeset-em-induction-double-rod.tex",
+              "bytes": 2895,
+              "sha256": "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004"
+            },
+            {
+              "key": "annotation",
+              "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+              "bytes": 704718,
+              "sha256": "2103d8f61ca40c84a8439ccf40b736d55d9da46a8e205b6116e0645276709885"
+            }
+          ],
+          "validation": {
+            "directRecorder": {
+              "size": 101623,
+              "mimeType": "video/webm",
+              "isEbml": true,
+              "dataEvents": 9,
+              "track": {
+                "kind": "video",
+                "readyState": "ended",
+                "muted": false,
+                "supportsRequestFrame": true
+              },
+              "canvas": {
+                "width": 1366,
+                "height": 812,
+                "pixels": 938966
+              }
+            },
+            "png": {
+              "found": true,
+              "size": 127120,
+              "signature": [
+                137,
+                80,
+                78,
+                71
+              ]
+            },
+            "webm": {
+              "found": true,
+              "size": 87662,
+              "type": "video/webm",
+              "isEbml": true
+            }
+          },
+          "external": [],
+          "scope": "five actual saved objects: strobe PNG, WebM, SVG, TikZ, annotation PNG; not the independent six-format matrix"
+        }
+      }
+    },
+    {
+      "id": 16520238363,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48782429307/artifacts/16520238363",
+      "name": "a01-2feb-honest-current-build",
+      "bytes": 11598970,
+      "zip": "sha256:e492995f8e44b50a8a74bfc21c3ebf1ef7db544734ff6aa6b14390b7dd62b70f",
+      "hashes": {
+        "premerge/fixture-only-registry.diff": "9a087dfa5904360f568b59eda66e0591e55b1d6a04f2210e27e7340cf0c1778f",
+        "p03-closure-build/all-six-b4/atwood-udwadia-analytical.html": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+        "p03-closure-build/all-six-b4/elastic-equal-mass.html": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+        "p03-closure-build/all-six-b4/ideal-spring-oscillator.html": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+        "p03-closure-build/all-six-b4/incline-slide-impact.html": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+        "p03-closure-build/all-six-b4/inelastic-collision.html": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+        "p03-closure-build/all-six-b4/newtons-cradle-chain.html": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+        "p03-closure-build/all-six-b4-size-native.json": "075f63d93ada6122579a6bffbd28349a6e8aa76807304626b08c7c5de258c31b",
+        "p03-closure-build/b2-divider-candidate.html": "4882539613bc9c6c8f062381e48b88b68a520e280037ebf3235297138e7f68ac",
+        "p03-closure-build/b2-export.log": "37a9ab60c0554a78ed6a82f2128e4212860ef8a37b9b3f9630266ba83119aa51",
+        "p03-closure-build/canonical-B4-diagnostic.txt": "7808b739fec3a50774d9d72af9dbb70c1d33da8480017975a1e69a115913f0e4",
+        "p03-closure-build/e10-export.log": "cc84a6c2cd3cc3a9ecbf8d97839992ca0c9a307e8e46f423da4bd3680130f0ca",
+        "p03-closure-build/em-3d-magnetic-fields--finite-solenoid-3d.html": "2244a9109004465f14235a53624c9048284ff0df6bc7c78a7dc93ce27f3afb38",
+        "p03-closure-build/pages-and-packages.log": "1213905899b79db7a6e7aea040cd35f4af443c8f7e16081a1cb8414d16bf36c1",
+        "p03-closure-build/pages.SHA256SUMS": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+        "p03-closure-build/pages.json": "25ddd9464e6c60ca53258c5a274991563574320c1774bfb0bd7c331edea91c45",
+        "p03-closure-build/root.SHA256SUMS": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+        "p03-closure-build/root.json": "d6c36436a492badbc7288ac196383e92966975e9cd7a6fe7141fd2a0b28b59c7",
+        "p03-closure-build/root.log": "346212b06b3a87c1f94fcc2c1e8deebb8d61be1e92b52c396bff265a72a4f1d3",
+        "p03-closure-build/separate-B4.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "p03-closure-build/separate-original-and-current-B4-gates.json": "c0ce4c9c65549592d0ea13e7607256457aee8087e989960aa793fab8628aeddf",
+        "p03-closure-build/singlefiles.sha256": "fe23358cf6289031f4cfaae1e95544465dc8705cb41117a950206a712e787853"
+      },
+      "reports": {
+        "p03-closure-build/all-six-b4-size-native.json": {
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "runner": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "branch": "cloud/v4-astra-final-seal-a01-20261210",
+          "source": "post-product-commit build, actual six separate HTML files byte-bound to previous native file/render/physics/CSS/font samples",
+          "rows": [
+            {
+              "id": "builder-mechanics-lab/elastic-equal-mass",
+              "file": "artifacts/p03-closure-build/all-six-b4/elastic-equal-mass.html",
+              "bytes": 2481434,
+              "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+              "headroom": 18566
+            },
+            {
+              "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+              "file": "artifacts/p03-closure-build/all-six-b4/atwood-udwadia-analytical.html",
+              "bytes": 2481441,
+              "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+              "headroom": 18559
+            },
+            {
+              "id": "builder-mechanics-lab/ideal-spring-oscillator",
+              "file": "artifacts/p03-closure-build/all-six-b4/ideal-spring-oscillator.html",
+              "bytes": 2481439,
+              "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+              "headroom": 18561
+            },
+            {
+              "id": "builder-mechanics-lab/inelastic-collision",
+              "file": "artifacts/p03-closure-build/all-six-b4/inelastic-collision.html",
+              "bytes": 2481435,
+              "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+              "headroom": 18565
+            },
+            {
+              "id": "builder-mechanics-lab/incline-slide-impact",
+              "file": "artifacts/p03-closure-build/all-six-b4/incline-slide-impact.html",
+              "bytes": 2481436,
+              "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+              "headroom": 18564
+            },
+            {
+              "id": "builder-mechanics-lab/newtons-cradle-chain",
+              "file": "artifacts/p03-closure-build/all-six-b4/newtons-cradle-chain.html",
+              "bytes": 2481436,
+              "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+              "headroom": 18564
+            }
+          ]
+        },
+        "p03-closure-build/pages.json": {
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "base": "/PhysForge/",
+          "entry": "/PhysForge/assets/index-iUjhK71N.js",
+          "gzip": 349944,
+          "count": 648,
+          "manifestSha256": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2"
+        },
+        "p03-closure-build/root.json": {
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "base": "/",
+          "entry": "/assets/index-x3sVGyIv.js",
+          "gzip": 349922,
+          "count": 648,
+          "manifestSha256": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4"
+        },
+        "p03-closure-build/separate-original-and-current-B4-gates.json": {
+          "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+          "source": "c928376e90ded4309c85c3a5bbd865c530bf7abb",
+          "immutableHistoricalCanonical": {
+            "status": "EXPECTED_RED__ORIGINAL_FROZEN_SOURCE_FINGERPRINT_CHANGED__NOT_A_CURRENT_PASS",
+            "exit": 1,
+            "diagnostic": "canonical-B4-diagnostic.txt",
+            "originalSource": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+            "oldReviewed": [
+              [
+                "elastic-equal-mass",
+                2499920,
+                "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+              ],
+              [
+                "inelastic-collision",
+                2499921,
+                "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+              ]
+            ]
+          },
+          "currentCompanion": {
+            "sameTwo": [
+              {
+                "id": "builder-mechanics-lab/elastic-equal-mass",
+                "file": "artifacts/p03-closure-build/all-six-b4/elastic-equal-mass.html",
+                "bytes": 2481434,
+                "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+                "headroom": 18566
+              },
+              {
+                "id": "builder-mechanics-lab/inelastic-collision",
+                "file": "artifacts/p03-closure-build/all-six-b4/inelastic-collision.html",
+                "bytes": 2481435,
+                "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+                "headroom": 18565
+              }
+            ],
+            "additionalFour": [
+              {
+                "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+                "file": "artifacts/p03-closure-build/all-six-b4/atwood-udwadia-analytical.html",
+                "bytes": 2481441,
+                "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+                "headroom": 18559
+              },
+              {
+                "id": "builder-mechanics-lab/ideal-spring-oscillator",
+                "file": "artifacts/p03-closure-build/all-six-b4/ideal-spring-oscillator.html",
+                "bytes": 2481439,
+                "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+                "headroom": 18561
+              },
+              {
+                "id": "builder-mechanics-lab/incline-slide-impact",
+                "file": "artifacts/p03-closure-build/all-six-b4/incline-slide-impact.html",
+                "bytes": 2481436,
+                "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+                "headroom": 18564
+              },
+              {
+                "id": "builder-mechanics-lab/newtons-cradle-chain",
+                "file": "artifacts/p03-closure-build/all-six-b4/newtons-cradle-chain.html",
+                "bytes": 2481436,
+                "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+                "headroom": 18564
+              }
+            ],
+            "hardLimitExclusive": 2500000,
+            "negativeControlsRejected": 4,
+            "originalSourceDigestsNeverRewritten": true
+          },
+          "earlierSameProductStaticAndPhysics": {
+            "run": 48780932719,
+            "source": "11feda73db85e5b4b3611d4129122b8b1a3507df",
+            "files": 209,
+            "assertions": 1224,
+            "individualNonzeroDiscovery": true,
+            "sceneCount": 7,
+            "packCount": 5
+          },
+          "formalChanged": false
+        }
+      }
+    }
+  ],
+  "formal": {
+    "signed": 176,
+    "total": 258,
+    "gold": 0,
+    "goldTotal": 4,
+    "changed": false
+  },
+  "originalCanonical": {
+    "archivalB4": "FAIL_UNCHANGED_ORIGINAL_FROZEN_HASH_AFTER_REAL_PRODUCT_FIX",
+    "s02": "ORIGINAL_CANONICAL_HISTORICAL_EXIT_1_THREE_TS2322_MIXED_FIXTURE_NOT_READ_OR_RERUN"
+  },
+  "limits": [
+    "No hardware GPU or physical projector/iPad or live BYOK",
+    "Five export objects in each root are not nine globally distinct full-format stock checks.",
+    "This receipt is not全库封板."
+  ]
+}
