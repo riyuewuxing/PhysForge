@@ -1,0 +1,181 @@
+name: '0839 two wave models: compiled pupil layout/axis typography A-B; immutable B4 exact bytes only'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-wave-native-pupil-extension-trial.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: 0839bd4dad8f81c87f80f1b4cb5bbb381e12b718
+  P01_VERIFIED_BUILD_SHA: 0839bd4dad8f81c87f80f1b4cb5bbb381e12b718
+  P01_X02_PRODUCT: 0839bd4dad8f81c87f80f1b4cb5bbb381e12b718
+  PHYSFORGE_BUILD_SHA: 0839bd4dad8f81c87f80f1b4cb5bbb381e12b718
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  compile_only:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Two exact native wave HTML controls, separately reviewed immutable B4 size pair; never run B4
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/export.mjs)" = 2dbf0a19a84c77e19d2662e74cd74eb03d4efc17
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 84bea6359053ef0e4ecf8905c7230b3e5c7866ad
+          for p in apps packages simulations content pnpm-lock.yaml scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p inputs/{standard,trial} evidence/b4
+          for v in standard trial; do
+            if test "$v" = trial; then
+              cp "$A01/wave-pupil-exporter.mjs.trial" apps/singlefile-exporter/export.mjs
+              cp "$A01/wave-pupil-projection.mjs.trial" apps/singlefile-exporter/wave-pupil-projection.mjs
+              cp "$A01/wavePupilProjection.ts.trial" apps/singlefile-exporter/src/wavePupilProjection.ts
+              cp "$A01/wavePupilProjection.css.trial" apps/singlefile-exporter/src/wavePupilProjection.css
+              node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {wavePupilProjectionPlugin as factory} from './apps/singlefile-exporter/wave-pupil-projection.mjs';
+          assert.deepEqual(factory('mech-free-sandbox'),[]);const [plugin]=factory('wave-vibration-coupling');assert.equal(factory('wave-2d-ripple-fdtd').length,1);
+          const f='apps/singlefile-exporter/src/SingleFileApp.tsx';const r=plugin.transform.call({error(s){throw Error(s)}},fs.readFileSync(f,'utf8'),f);assert.ok(r.code.includes('wavePupilOptions'));fs.writeFileSync('apps/singlefile-exporter/src/WaveAdapterToleranceProbe.tsx',r.code);
+          JS
+              pnpm exec tsc -p apps/singlefile-exporter/tsconfig.json --noEmit >evidence/native-wave-types.log 2>&1
+            fi
+            node apps/singlefile-exporter/export.mjs --model wave-vibration-coupling --preset transverse-slope-rule --out "inputs/$v/transverse-slope-rule.html" >"evidence/$v-W01-build.log"
+            node apps/singlefile-exporter/export.mjs --model wave-2d-ripple-fdtd --preset fdtd-single-slit-diffraction --out "inputs/$v/fdtd-single-slit-diffraction.html" >"evidence/$v-W02-build.log"
+          done
+          node apps/singlefile-exporter/export.mjs --model builder-mechanics-lab --preset elastic-equal-mass --out evidence/b4/elastic-equal-mass.html >evidence/b4-one.log
+          node apps/singlefile-exporter/export.mjs --model builder-mechanics-lab --preset inelastic-collision --out evidence/b4/inelastic-collision.html >evidence/b4-two.log
+          (cd evidence/b4; printf '%s\n' '2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1  elastic-equal-mass.html' '64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9  inelastic-collision.html' | sha256sum -c -)
+          test "$(stat -c %s evidence/b4/elastic-equal-mass.html)" = 2499920
+          test "$(stat -c %s evidence/b4/inelastic-collision.html)" = 2499921
+          (cd inputs; find . -type f -print0 | sort -z | xargs -0 sha256sum) >evidence/native-files.SHA256SUMS
+          test "$(wc -l <evidence/native-files.SHA256SUMS)" = 4
+          sha256sum apps/singlefile-exporter/{export.mjs,wave-pupil-projection.mjs,src/wavePupilProjection.ts,src/wavePupilProjection.css} >evidence/actual-working-source.SHA256SUMS
+          (cd evidence/b4; sha256sum *.html; wc -c *.html) >evidence/B4-unchanged-originals.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-wave-real-compile-trial, path: evidence/, retention-days: 30, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        with: {name: a01-wave-real-trial-4-files, path: inputs/, retention-days: 30, if-no-files-found: error}
+  native_offline:
+    needs: compile_only
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        width: [390,1024,1729,3840]
+    env:
+      PF_BASE: pages
+      PF_WIDTH: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml apps packages simulations content scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with: {name: a01-wave-real-trial-4-files, path: inputs}
+      - uses: actions/download-artifact@v4
+        with: {name: a01-wave-real-compile-trial, path: proof}
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - name: Measure native studio, projected physics, two scope selectors, prior inspector, restore and resumed step
+        run: |
+          set -euo pipefail
+          (cd inputs; sha256sum -c ../proof/native-files.SHA256SUMS)
+          (cd fonts; sha256sum -c SHA256SUMS);install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          timeout 500 node "$A01/wave_real_compiled_pupil_presentation.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-pupil-actual-compiled-${{ matrix.width }}', path: evidence/, retention-days: 30, if-no-files-found: error}
