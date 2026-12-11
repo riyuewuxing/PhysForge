@@ -1,0 +1,94 @@
+name: 'Map genuine B442 to B1AF host/teacher dependencies on 178 positives and compare 21 real classroom files exactly'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-b1af-two-product-causal-edges.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: b1afd9124632da9e9bc72bf58760d3f3c3fbf927
+jobs:
+  runtime:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 36
+    strategy:
+      fail-fast: false
+      matrix: {base: [root, pages], shard: [0,1,2,3]}
+    env:
+      PF_BASE: ${{ matrix.base }}
+      PF_SHARD: ${{ matrix.shard }}
+      PF_OLD: b4428e50e06380cc50bf3ace21e7872363949fd4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 80
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          mkdir -p evidence offline display/PhysForge
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - name: Bind both complete public isolated ZIPs exactly; only enter the 28 positively authorised classroom simulations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/16440835281/zip > "$RUNNER_TEMP/old.zip"
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/16489241664/zip > "$RUNNER_TEMP/new.zip"
+          echo "164a95e205158ce0fb91f728f8cd9ce6ac99fa68efef80e2190f6429b72cfccc  $RUNNER_TEMP/old.zip" | sha256sum -c -
+          echo "96949c8951e8f6af7ba8ec51dad0f07965edc25cfe7a705d84e9a9cd118cb8d3  $RUNNER_TEMP/new.zip" | sha256sum -c -
+          for v in old new;do
+            d="$RUNNER_TEMP/site-$v";mkdir -p "$d"
+            # Archived products both built with the original protected item excluded before installing/building.
+            unzip -q "$RUNNER_TEMP/$v.zip" "$PF_BASE-dist/*" -d "$d"
+            if [ "$PF_BASE" = pages ];then mv "$d/pages-dist" "$d/PhysForge";else d="$d/root-dist";fi
+            port=4173;if [ "$v" = new ];then port=4174;fi
+            python3 -m http.server "$port" --bind 127.0.0.1 --directory "$d" > "evidence/$v-http.log" 2>&1 &
+          done
+          trap 'jobs -pr | xargs -r kill 2>/dev/null || true' EXIT
+          if [ "$PF_BASE-$PF_SHARD" = root-0 ];then
+            gh api repos/riyuewuxing/PhysForge/actions/artifacts/16443007405/zip > "$RUNNER_TEMP/old-classroom.zip"
+            gh api repos/riyuewuxing/PhysForge/actions/artifacts/16488812513/zip > "$RUNNER_TEMP/new-classroom.zip"
+            mkdir -p network;python3 "$A01/b1af_compare_named_html.py" "$RUNNER_TEMP/old-classroom.zip" "$RUNNER_TEMP/new-classroom.zip" "$A01/unsigned_classroom_21.json" > network/21-true-standalones.json
+          fi
+          node "$A01/b1af_observe_real_routes.mjs"
+          python3 "$A01/b1af_trace_real_routes.py" "$RUNNER_TEMP/old.zip" "$RUNNER_TEMP/new.zip" network/origins.json > network/equivalence.json
+          python3 - <<'PY'
+          import json,os
+          z=json.load(open('network/equivalence.json'));r=z[os.environ['PF_BASE']+'-dist/']['observed'];assert r and all(x['observed_old']>0 and x['observed_new']>0 for x in r)
+          print('Audited, NOT a whole-gate pass:',len(r),'rows; fully normalized observed dependencies:',sum(x['entry_html_equivalent'] and not x['mismatches'] for x in r));print('Genuine changes that require targeted retest:',sorted({v[0] for x in r for v in x['mismatches'] if v[0]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-b1af-178-real-edges-${{ matrix.base }}-${{ matrix.shard }}
+          path: network/
+          retention-days: 30
+          if-no-files-found: error
