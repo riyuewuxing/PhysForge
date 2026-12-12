@@ -238,6 +238,15 @@ export function magneticProjectionScene(s:Magnetic3dState,p:Magnetic3dParams,lay
           const preferred=candidate(1),alternate=candidate(-1),gap=clearance(preferred);
           const chosen=gap<.18*R&&clearance(alternate)>gap?alternate:preferred;
           label(chosen.x,chosen.y,name,tone);
+        }else if(tone==='field'&&Math.abs(end.y-pos.y)>Math.abs(end.x-pos.x)){
+          // On a vertical projection, an upward-only inset can put the
+          // letter B back on its own arrowhead. Offset along its normal.
+          const dx=end.x-pos.x,dy=end.y-pos.y,len=Math.hypot(dx,dy);
+          label(end.x-.21*R*dy/len,end.y+.21*R*dx/len,name,tone);
+        }else if(tone==='field'&&p.geometryType==='finite-solenoid'){
+          // Parallel v and B need two captions. Reserve the far side of
+          // the tip for B instead of bumping it up into the return lines.
+          label(end.x+Math.sign(end.x-pos.x)*.14*R,end.y+.12*R,name,tone);
         }else label(end.x,end.y+.12*R,name,tone);
       }
     }

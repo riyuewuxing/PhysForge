@@ -357,7 +357,21 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
           x=lanes.waveLeft-w/2-edgeRulerHalf-15;
         }
       }
-      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope||stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide?{height:Math.ceil(px)+3}:{})};
+      // Keep the annotations outside the plotted envelope when the lower
+      // gutter fits. In particular the last x tick must not be displaced by
+      // the unit onto a physical node, or confused with the measured probe.
+      const ruler=!lanes&&tone==='muted'&&(p.mode==='standing'||(p.mode==='transverse'&&p.causalFront))
+        &&q.y===-.24&&q.x>=-4&&q.x<=4&&Number.isInteger(q.x)&&q.text===String(q.x);
+      if(ruler&&m.len(.20)>=px*.68+3){
+        y=m.toScreen(q.x,-extent(p)-.205).y;
+        if(q.x===0)x+=w/2+scaled(7);
+      }
+      // The instantaneous field and phase curves behind these three
+      // captions vary with time. Give only their text a legible backplate.
+      const overField=p.mode==='interference'&&(tone==='source'||tone==='probe'||q.text.startsWith('实线：'));
+      const label={id:'w01-'+i,x,y,text:q.text,color,font,
+        ...(slope||stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide||ruler||overField?{height:Math.ceil(px)+3}:{}),
+        ...(overField?{bgColor:paper?'rgba(255,255,255,.94)':'rgba(15,23,42,.94)'}:{})};
       if(smallCausalHost&&tone==='source'&&q.text==='波前'&&Math.abs(q.x)<=.6){
         // Give the near-source tag the open upper-left side of the true
         // stroke first. The normal resolver can otherwise move it down

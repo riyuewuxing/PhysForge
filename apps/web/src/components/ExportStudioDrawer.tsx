@@ -149,7 +149,15 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   const [activeTab, setActiveTab] = useState<'svg' | 'tikz' | 'media'>('svg');
   const [statusText, setStatusText] = useState<string | null>(null);
   const [recording, setRecording] = useState(false);
+  const [arming, setArming] = useState(false);
   const recorderRef = useRef<CanvasRecorderController | null>(null);
+  const armTimeout = useRef<number | undefined>(undefined);
+  React.useEffect(() => () => {
+    window.clearTimeout(armTimeout.current);
+    const rec = recorderRef.current;
+    recorderRef.current = null;
+    rec?.discard();
+  }, []);
 
   const handleDownloadSvg = () => {
     downloadBlob(
@@ -218,7 +226,9 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   };
 
   const handleToggleRecord = async () => {
+    if (arming) return;
     if (!recording) {
+      if (recorderRef.current) return;
       const canvas = simCanvasRef.current;
       if (!canvas) {
         setStatusText('当前处于非 2D Canvas 视图，请切换回 2D 主画布后录制。');
@@ -227,10 +237,29 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
       try {
         const rec = createCanvasWebmRecorder(canvas, 60);
         recorderRef.current = rec;
-        rec.start();
-        setRecording(true);
-        setStatusText(`正在 60fps 录制画布动画 (${rec.mimeType})...`);
+        setArming(true);
+        setStatusText('正在启动浏览器编码器…');
+        const abort = () => {
+          if (recorderRef.current !== rec) return;
+          window.clearTimeout(armTimeout.current);
+          recorderRef.current = null;
+          rec.discard();
+          setArming(false);
+          setRecording(false);
+          setStatusText('浏览器未能正常录制，没有保存视频。请重试。');
+        };
+        armTimeout.current = window.setTimeout(abort, 8000);
+        rec.start(() => {
+          if (recorderRef.current !== rec) return;
+          window.clearTimeout(armTimeout.current);
+          setArming(false);
+          setRecording(true);
+          setStatusText('正在录制画布动画（目标 60 fps，实际帧率取决于浏览器）');
+        }, abort);
       } catch (err) {
+        window.clearTimeout(armTimeout.current);
+        recorderRef.current = null;
+        setArming(false);
         setStatusText(err instanceof Error ? err.message : String(err));
       }
     } else {
@@ -253,13 +282,15 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
     <button
       type="button"
       data-testid="btn-toggle-webm-record"
+      disabled={arming}
+      aria-busy={arming}
       onClick={() => void handleToggleRecord()}
       className={`px-3 py-1.5 text-sm ${
         recording ? 'pf-sec-btn-danger' : 'pf-sec-btn-primary'
       }`}
     >
       {recording ? <Square className="w-4 h-4" /> : <Film className="w-4 h-4" />}
-      <span>{recording ? '停止并下载 WebM' : '开始录制 WebM'}</span>
+      <span>{arming ? '正在启动录制…' : recording ? '停止并下载 WebM' : '开始录制 WebM'}</span>
     </button>
   );
 

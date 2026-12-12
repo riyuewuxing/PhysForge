@@ -91,7 +91,9 @@ export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
   text(-1.30,2.94,'能级高度按能量线性标尺');
   line(lx-.13,y0,lx-.13,y1);text(lx-.13,y1+.05,'E/eV','ink','end');
   for(const e of [-13.6,-10,-5,0]){line(lx-.17,Y(e),lx-.13,Y(e));if(e!==0)text(lx-.19,Y(e),String(e),'ink','end');}
-  line(lx,y1,rx,y1,'grid',true);text(lx+.08,y1+.18,'E=0 连续态','ink','start');
+  // Label the continuum from the axis margin. In a compact projection
+  // the subtitle would otherwise push the label across high-n transitions.
+  line(lx,y1,rx,y1,'grid',true);text(lx-.24,y1+.39,'E=0 连续态','ink','end');
   for(let level=1;level<=n;level++){
     const e=bohrEnergyEv(level),y=Y(e);
     line(lx,y,rx,y,'energy');

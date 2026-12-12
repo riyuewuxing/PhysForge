@@ -1,6 +1,7 @@
 export interface CanvasRecorderController {
   readonly mimeType: string;
-  readonly start: () => void;
+  readonly start: (onLive?: () => void, onError?: () => void) => void;
+  readonly discard: () => void;
   readonly stop: () => Promise<Blob>;
 }
 
@@ -66,8 +67,24 @@ export function createCanvasWebmRecorder(
   if (Number.isFinite(nativeRate) && nativeRate > 0) {
     options.videoBitsPerSecond = Math.min(24_000_000, Math.max(6_000_000, Math.round(nativeRate)));
   }
-  const recorder = new MediaRecorder(stream, options);
+  let released = false;
+  const cleanup = (): void => {
+    if (released) return;
+    released = true;
+    stopPaint();
+    for (const track of stream.getTracks()) track.stop();
+  };
+  let recorder: MediaRecorder;
+  try { recorder = new MediaRecorder(stream, options); }
+  catch (error) { cleanup(); throw error; }
   const chunks: BlobPart[] = [];
+  const discard = (): void => {
+    if (released) return;
+    recorder.onstart = recorder.onerror = recorder.onstop = recorder.ondataavailable = null;
+    chunks.length = 0;
+    try { if (recorder.state !== 'inactive') recorder.stop(); }
+    finally { cleanup(); }
+  };
 
   recorder.ondataavailable = (ev) => {
     if (ev.data && ev.data.size > 0) {
@@ -77,16 +94,23 @@ export function createCanvasWebmRecorder(
 
   return {
     mimeType,
-    start: () => {
+    discard,
+    start: (onLive, onError) => {
       chunks.length = 0;
-      recorder.start(100);
-      active = true;
-      present();
-      requestFrame();
+      // start() schedules native encoding. It is not a completion signal:
+      // the user-facing live state must follow the browser's start event.
+      recorder.onstart = () => { if (!released) onLive?.(); };
+      recorder.onerror = () => { discard(); onError?.(); };
+      try {
+        recorder.start(100);
+        active = true;
+        present();
+        requestFrame();
+      } catch (error) { discard(); throw error; }
     },
     stop: () =>
       new Promise<Blob>((resolve, reject) => {
-        const cleanup = (): void => { stopPaint(); for (const track of stream.getTracks()) track.stop(); };
+        recorder.onstart = null;;
         const finish = (): void => {
           cleanup();
           const result = new Blob(chunks, { type: mimeType });
@@ -95,16 +119,18 @@ export function createCanvasWebmRecorder(
         };
         recorder.onerror = () => { cleanup(); reject(new Error('MediaRecorder 录制失败，未导出文件。')); };
         recorder.onstop = finish;
-        if (recorder.state !== 'inactive') {
-          if (recorder.state === 'recording') {
-            paint();
-            requestFrame();
-            recorder.requestData();
+        try {
+          if (recorder.state !== 'inactive') {
+            if (recorder.state === 'recording') {
+              paint();
+              requestFrame();
+              recorder.requestData();
+            }
+            recorder.stop();
+          } else {
+            finish();
           }
-          recorder.stop();
-        } else {
-          finish();
-        }
+        } catch (error) { cleanup(); reject(error); }
       })
   };
 }
