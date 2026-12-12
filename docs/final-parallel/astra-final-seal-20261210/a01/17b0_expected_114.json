@@ -1,0 +1,2634 @@
+{
+ "product": "17b0c09c1610bca7b16f235eda2d0328c482bc82",
+ "origin": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+ "sourceContext": "R2 and followup exact genuine exports; 79 admitted + 19 older + 7 thermal + 6 B4 + 3 unadmitted controls. Three additional previous outside controls are now nominated: assert old sha and test new. No automatic visual signoff.",
+ "pins": {
+  "adapter": "2e479f61eff022ad50a893cecd5961ee0bbcce3e",
+  "css": "a6e8197050f53285dfd00dfe1be5f1ad34609642"
+ },
+ "sourcePins": {
+  "apps/singlefile-exporter/licensed-pupil-projection.mjs": "2e479f61eff022ad50a893cecd5961ee0bbcce3e",
+  "apps/singlefile-exporter/src/licensedPupilViewportBudget.css": "af300305a11e568865e9965289d1db9320a49d67",
+  "apps/singlefile-exporter/src/licensedMotionTrace.css": "b901592fa6e58bd29ee1452050ec4b1fca8d144b",
+  "apps/singlefile-exporter/src/licensedThermoHeading.css": "f328cf8d76e53ae14aa6a50e856db8c06fd0aa20",
+  "apps/web/src/index.css": "af90fc850ea8ccf8c2cfa37f49e7302c39ef1fa3"
+ },
+ "rows": [
+  {
+   "id": "builder-circuit-mna/bridge-capacitor-polarity",
+   "kind": "promoted79",
+   "sha256": "d05c99a9c6eff71f15491a6b232f0fe4be10a75985bcf89d33fbb76f5fa02786",
+   "bytes": 2212289,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606147267,
+    "digest": "sha256:4e3f6027a4b9b8a707accf3c837ee70ef2ea68adc7250a27c95b20612039ff50",
+    "member": "bc3964e7b3b73655efdf3f2bdba8ddf5166d90cd4ccc79f970a92ccf5c689acd"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523269787,
+    "digest": "sha256:6f1c35b4f6237ea35b0dff903936c3af3df2a2640d6eb2ff244f0b5e908836c4",
+    "path": "native/proposed/builder-circuit-mna--bridge-capacitor-polarity.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-circuit-mna/closed-circuit-max-power",
+   "kind": "promoted79",
+   "sha256": "51443bc3c32bd4fb22a85f26750aa670da791771f946601fb046c02e248b80e8",
+   "bytes": 2212288,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605889436,
+    "digest": "sha256:5ad7757d126359d128a4a37cd08f5123553f6668eb3cb218b708b6dd550908ff",
+    "member": "60784c52fc29c79957d4ec3ba6187f8b0ad2adebf45f928a328928b4ebfdbfd3"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524594603,
+    "digest": "sha256:170266bde47a5ab8a4b356cfcb93da51057a8ca0515f9e0a92e4db4367b3fe33",
+    "path": "native/proposed/builder-circuit-mna--closed-circuit-max-power.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-circuit-mna/closed-power-short-circuit",
+   "kind": "promoted79",
+   "sha256": "cb67615000249755e07491832fbc9df44fc956b10cd21c850e1075388942067f",
+   "bytes": 2212290,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606266592,
+    "digest": "sha256:0547847a61c008ed204b55efd35c48b59db797dfda59501961eb6f22beb00c97",
+    "member": "d374f39a2b21550261c027d34ee2470666c9797f2296386a295fc99fe670a89a"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524887014,
+    "digest": "sha256:2e9a68ea0c8f22f1ef05b08fd4f24c38a2b6a56d29aa7dac33232a605c8c0ab6",
+    "path": "native/proposed/builder-circuit-mna--closed-power-short-circuit.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-circuit-mna/divider-lamp-measurement",
+   "kind": "promoted79",
+   "sha256": "fca5fa629fa2b4529edde5414a2698f9960d1e5b40a48ac195c6eccf69c58336",
+   "bytes": 2212288,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606416198,
+    "digest": "sha256:817887706fbb85098b01b2cdbee6e768ce5a90449e25bb89b63ebcc364eddc39",
+    "member": "f6421a7664ff9bfbdac5afb1dae22028b0f7380d4f68ea4e7c1d2532adacfd81"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525690028,
+    "digest": "sha256:402e7e9c5a09864a6fd62535de0653d3a93a1409690137dc426b3ca8f82e808d",
+    "path": "native/proposed/builder-circuit-mna--divider-lamp-measurement.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "chalkboard",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-circuit-mna/nonlinear-diode-iv",
+   "kind": "promoted79",
+   "sha256": "bdf64f8411f015dcbf56e3541a2088ea0be8206e500ac094291f9d40e18c827f",
+   "bytes": 2212282,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605344714,
+    "digest": "sha256:3c3299a617c406e900d50656d324b16384661b77d938c85bcb683d87a5124048",
+    "member": "29b56b9dbc5c37dcc2853ada10a2bb106f62095782a6d9cabad84d43dcfae9ab"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523654537,
+    "digest": "sha256:ab8a23751da14017b1410f3ebd2b37d6beb3a6951646ca4e02c805ae1962b2e6",
+    "path": "native/proposed/builder-circuit-mna--nonlinear-diode-iv.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-circuit-mna/nonlinear-lamp-iv",
+   "kind": "promoted79",
+   "sha256": "c1ade78b436ccd64646732d5bf75d63a11ceee4da19090b38a96e418ec8dddf3",
+   "bytes": 2212281,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605449422,
+    "digest": "sha256:bd1aa9b14fcbab254f735d3d884dd95325cebe2db0f1224335ae3c4a40ed77ed",
+    "member": "6d57b9c919ae1c99f02a830e7de5463694d23ce2525dda367cbeca2b9f456294"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525505362,
+    "digest": "sha256:b0611439e91b8e90a38d47db4454a295035537375a15096d701557373c4f59f9",
+    "path": "native/proposed/builder-circuit-mna--nonlinear-lamp-iv.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-circuit-mna/rc-charging-curve",
+   "kind": "promoted79",
+   "sha256": "30ce79c24871dcfd01cae4daa5429340db8557664776809bb5ef1ebad6f4823f",
+   "bytes": 2212281,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605544497,
+    "digest": "sha256:1ba23473722d196349e877c2b736c0e7e96e005ceee0eb110021baafc93ac16c",
+    "member": "72678825d09b1fdec62e95386b9b049ddf4c613f760a73b3155d402c831a8a92"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524033842,
+    "digest": "sha256:3c26a73d928a8eda15dfc2ae1e67093afae151b2a0f89ef7beaee143c7ce0570",
+    "path": "native/proposed/builder-circuit-mna--rc-charging-curve.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-circuit-mna/rc-discharging-curve",
+   "kind": "promoted79",
+   "sha256": "12d2cb3cf3d80504db329b8950286f3fc90f56803baa1a8ab8acd3d9f38f3f74",
+   "bytes": 2212284,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605654528,
+    "digest": "sha256:b4cb28a62781a207a5ebe44ae86b1a73dc2805ca5cebcad63042f2aafbaecd4d",
+    "member": "02a858c86648d269c16d681956c9b2ba7ceb570a5a7f79b5ad84ba0e8714917d"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524634506,
+    "digest": "sha256:1f010ded42df88a5f9bc7429fbe8ee488f796311f96e68d8af0423ab21d6fcfb",
+    "path": "native/proposed/builder-circuit-mna--rc-discharging-curve.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-circuit-mna/series-parallel-branches",
+   "kind": "promoted79",
+   "sha256": "e5098a1149b8adc45dda16cf92e6d91866ae66822eb422305b4ab5371781201c",
+   "bytes": 2212288,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605594861,
+    "digest": "sha256:cc89681636a10985b094f667d0243db08d7f336614575b1b19cf9e1e162d7117",
+    "member": "54a263a8c86fb1f77c81a56f694101b0764c7da6b62f7ae4c6f067cde09e1f42"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523319876,
+    "digest": "sha256:633f6abeba5c9eb5c57afab5d177579997361e5a6aa20a7f7f6984488134954c",
+    "path": "native/proposed/builder-circuit-mna--series-parallel-branches.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-optics-ray/double-slit-interference",
+   "kind": "promoted79",
+   "sha256": "8005b7d77d18d9c5e2f22a43838b7cb47141ae8218a3337d5b7745e98bedaccd",
+   "bytes": 2204291,
+   "report": {
+    "run": 48948793338,
+    "runner": "dbf6ab14b8936c61baf03748bf95327e854e34a3",
+    "artifact": 16606425320,
+    "digest": "sha256:4f598fe2d5fc7f9f847742ae02e112de60ef0b0c74221740d3df1d47346579c0",
+    "member": "398f9498cd07f5d46e019045108d7f7fdaf566a210eb866a299f781e87a8669c"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526125166,
+    "digest": "sha256:2de5bf127499d3dbcec169d388d8e6c2214fa96e1ab0daf5d505375214c4a64e",
+    "path": "native/proposed/builder-optics-ray--double-slit-interference.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-optics-ray/optical-fiber",
+   "kind": "promoted79",
+   "sha256": "d73073e0d0fafdb80d5eff63aa8f60a95d0245bc93dbd744455f337df8994c10",
+   "bytes": 2204280,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606481346,
+    "digest": "sha256:b6ef1db159bacc16fe6899acef9ee37c5dfaa0e868630c56ba427c361b4d3515",
+    "member": "f89438ba4794a5561d724e29c1274a1db9f00e70c8ed23c06dcce66b6cfd8145"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525161257,
+    "digest": "sha256:337f9ef81649023e9c2ac6b9bdd18a1e9f580b4e193c35d64a3f0e7be84aa4b6",
+    "path": "native/proposed/builder-optics-ray--optical-fiber.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-optics-ray/parallel-glass-slab",
+   "kind": "promoted79",
+   "sha256": "d13339d0f10c298e7c8c0ea0bf7ae63c4613140e3a296df17d28121ce4287b66",
+   "bytes": 2204286,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606272393,
+    "digest": "sha256:3f3903427d9ec4d340f32fedf68e756278c745ab60cdbc39727aa2652fdc8777",
+    "member": "70629ff30028d909b32e964c11459163ae65cdbf602e2eb10ba3fbba7dcb8aec"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525955841,
+    "digest": "sha256:71e210eecc29686e2564678f011ee8ab83b641fe222174067c0d85e29b60d1d5",
+    "path": "native/proposed/builder-optics-ray--parallel-glass-slab.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-optics-ray/prism-dispersion",
+   "kind": "promoted79",
+   "sha256": "85cecb85846ab909335ba053225d57f2cb22ac8962ebbccb29bae25f1b6ddbfc",
+   "bytes": 2204283,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606735583,
+    "digest": "sha256:2ffc3e8ca5bb583e5b56024b59558848844d2633d03db17622b341414643ccc5",
+    "member": "2d91b5afa3691a941c4ef2f239f9f40e7e40efa4d2d9688aac3f24c36564eea2"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526295191,
+    "digest": "sha256:9493d5cb460c08024d9b873230d6de4ad321569a460457f98ec76bd2039c6f46",
+    "path": "native/proposed/builder-optics-ray--prism-dispersion.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "builder-optics-ray/thin-lens-real-image",
+   "kind": "promoted79",
+   "sha256": "2a4a3bdbfb93386942b2132d7c6f74e300396c8c635447c36c56eb184a9b99b6",
+   "bytes": 2204287,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606406974,
+    "digest": "sha256:4385d0f8315388dff01a4bdc04af998257ded6957d5517c6239ac0387c5cf8ef",
+    "member": "132f674bcbd2171cbc6113f8e378abc5b03c9a7aa60fae9cc2010c267b1f9228"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524034476,
+    "digest": "sha256:1e3caa2bd8296a65fb5988b72117c3b0e92ae45b513cc3c511cf7fd108e500cc",
+    "path": "native/proposed/builder-optics-ray--thin-lens-real-image.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "builder-optics-ray/tir-water-air",
+   "kind": "promoted79",
+   "sha256": "0d662324a241e0fc4528b352666a3e5e15290c9f2fcfbe02dc0bc152e42f3d87",
+   "bytes": 2204280,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606282795,
+    "digest": "sha256:2d45123aa30fd0e6839fd2a52efe8ce051a8f6791aa560f3c88ad99a480bf90e",
+    "member": "7e4e6ee25a81582bd18077022046c79b8bfac59dfc7d3f61edc78915d5721259"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526115581,
+    "digest": "sha256:c28e0c7729bf7ba04fa22722cf1228486e5ab54c54243a6c9939ae4d584c6497",
+    "path": "native/proposed/builder-optics-ray--tir-water-air.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-ac-generator-rms/dc-ac-superposition",
+   "kind": "promoted79",
+   "sha256": "5fc7a64046e38657b2c023f94c2315f910e422324feb7d38874bc937f3fc1fa8",
+   "bytes": 2184334,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606506145,
+    "digest": "sha256:c7094c526511dc58892adffb313e1d4fe52a9aa4e59d02fe217644af25097124",
+    "member": "bc70d85304d4a5477ed7a840fc2fe155d941bc5439306b79509559184aef65da"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525545826,
+    "digest": "sha256:028fe568a6fe38c8f1acaa8350ced611e8c395fb44a240596e60626705fc5b61",
+    "path": "native/proposed/em-ac-generator-rms--dc-ac-superposition.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-ac-generator-rms/full-wave-rectifier-rms",
+   "kind": "promoted79",
+   "sha256": "6791822c7f204a76d4a8f8fdca4994bd4db522132aecff924de3d21420aab9ec",
+   "bytes": 2184338,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606277702,
+    "digest": "sha256:805ead9b1da6044642561a7e52d21095f99d7f37f3c2081d5f82113406f8a13b",
+    "member": "72c489fbfab7e3c350392bad422838be95190de645529f24f4233be97228eab4"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525312637,
+    "digest": "sha256:c1638f2ff0a9542fab166c2ed323e72191c5dd2c5328c43f9ba80e256565c811",
+    "path": "native/proposed/em-ac-generator-rms--full-wave-rectifier-rms.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-ac-generator-rms/half-wave-rectifier-rms",
+   "kind": "promoted79",
+   "sha256": "3feadd1a5e2e82b46a115e2d796b66e1849188850ecdf991c56c07d718cd2b19",
+   "bytes": 2184338,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606437649,
+    "digest": "sha256:681993b050cae6b5e513efc7aa92449eef7bddd0eaea89b3e704b45be6eb1a38",
+    "member": "cafa39088dc766b1df74ca1a0f83cdf807bc2f157863ddb2014d1e61a9f8e06e"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525213075,
+    "digest": "sha256:eb940a883b74b5f0a2537af21c619e3a21d9143f6b6740fcec9bb0cb6e5f3307",
+    "path": "native/proposed/em-ac-generator-rms--half-wave-rectifier-rms.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-ac-generator-rms/sine-ac-neutral-plane",
+   "kind": "promoted79",
+   "sha256": "b73ffda4412afa8c3d1b940b5e35214012c1dd29f99ebefc087b36253bcfeb7a",
+   "bytes": 2184336,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606457699,
+    "digest": "sha256:eb60899cfb490afccf8e1c603649ce8a11d02a8d2dd135f02a4d14c7d57a2769",
+    "member": "367aa5e315a0fe4e481102add506c681e5fe967e13316ccaf01efd2ed35c4b34"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524812168,
+    "digest": "sha256:2a3964b615626e86b88b6a27d9a80e2e9763f18ce6dc301f61679af921dc8118",
+    "path": "native/proposed/em-ac-generator-rms--sine-ac-neutral-plane.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/lc-free-energy-exchange",
+   "kind": "promoted79",
+   "sha256": "a3bb0d5d1df1ef84582fff5344192f09a9f6584f48af24a56f48fb2813e7d9ed",
+   "bytes": 2195623,
+   "report": {
+    "run": 48948793338,
+    "runner": "dbf6ab14b8936c61baf03748bf95327e854e34a3",
+    "artifact": 16606425320,
+    "digest": "sha256:4f598fe2d5fc7f9f847742ae02e112de60ef0b0c74221740d3df1d47346579c0",
+    "member": "398f9498cd07f5d46e019045108d7f7fdaf566a210eb866a299f781e87a8669c"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526125166,
+    "digest": "sha256:2de5bf127499d3dbcec169d388d8e6c2214fa96e1ab0daf5d505375214c4a64e",
+    "path": "native/proposed/em-lc-rlc-oscillation--lc-free-energy-exchange.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/lc-lossless-detuned",
+   "kind": "promoted79",
+   "sha256": "9e8e7bc0e7c563b0968a40d0a90d79f4c51b1ae423bae603b534c7b3a3f01d73",
+   "bytes": 2195619,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606481346,
+    "digest": "sha256:b6ef1db159bacc16fe6899acef9ee37c5dfaa0e868630c56ba427c361b4d3515",
+    "member": "f89438ba4794a5561d724e29c1274a1db9f00e70c8ed23c06dcce66b6cfd8145"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525161257,
+    "digest": "sha256:337f9ef81649023e9c2ac6b9bdd18a1e9f580b4e193c35d64a3f0e7be84aa4b6",
+    "path": "native/proposed/em-lc-rlc-oscillation--lc-lossless-detuned.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/lc-lossless-resonance",
+   "kind": "promoted79",
+   "sha256": "a16f6cd3c2a0c59ed12e4a67d4cfeb318f50b0afecc64e132d5cf376b6e0f73e",
+   "bytes": 2195621,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606272393,
+    "digest": "sha256:3f3903427d9ec4d340f32fedf68e756278c745ab60cdbc39727aa2652fdc8777",
+    "member": "70629ff30028d909b32e964c11459163ae65cdbf602e2eb10ba3fbba7dcb8aec"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525955841,
+    "digest": "sha256:71e210eecc29686e2564678f011ee8ab83b641fe222174067c0d85e29b60d1d5",
+    "path": "native/proposed/em-lc-rlc-oscillation--lc-lossless-resonance.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/lc-zero-excitation",
+   "kind": "promoted79",
+   "sha256": "e99a60b37e54c9a485cc05a77479a1af6db7b3b7bd08d69ba0bf4b116a000679",
+   "bytes": 2195618,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606735583,
+    "digest": "sha256:2ffc3e8ca5bb583e5b56024b59558848844d2633d03db17622b341414643ccc5",
+    "member": "2d91b5afa3691a941c4ef2f239f9f40e7e40efa4d2d9688aac3f24c36564eea2"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526295191,
+    "digest": "sha256:9493d5cb460c08024d9b873230d6de4ad321569a460457f98ec76bd2039c6f46",
+    "path": "native/proposed/em-lc-rlc-oscillation--lc-zero-excitation.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/rlc-critical-decay",
+   "kind": "promoted79",
+   "sha256": "9d7e651025d8f6c06fc5247a5af3f80635fafc99098ab491b1b7769ab915e9bf",
+   "bytes": 2195618,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606406974,
+    "digest": "sha256:4385d0f8315388dff01a4bdc04af998257ded6957d5517c6239ac0387c5cf8ef",
+    "member": "132f674bcbd2171cbc6113f8e378abc5b03c9a7aa60fae9cc2010c267b1f9228"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524034476,
+    "digest": "sha256:1e3caa2bd8296a65fb5988b72117c3b0e92ae45b513cc3c511cf7fd108e500cc",
+    "path": "native/proposed/em-lc-rlc-oscillation--rlc-critical-decay.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/rlc-damped-decay",
+   "kind": "promoted79",
+   "sha256": "27a2294e50bf22b0816db57c66f977e6147bb25a136a0f7fe14cd05d952f9c0b",
+   "bytes": 2195616,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606282795,
+    "digest": "sha256:2d45123aa30fd0e6839fd2a52efe8ce051a8f6791aa560f3c88ad99a480bf90e",
+    "member": "7e4e6ee25a81582bd18077022046c79b8bfac59dfc7d3f61edc78915d5721259"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526115581,
+    "digest": "sha256:c28e0c7729bf7ba04fa22722cf1228486e5ab54c54243a6c9939ae4d584c6497",
+    "path": "native/proposed/em-lc-rlc-oscillation--rlc-damped-decay.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/rlc-detuned-driven",
+   "kind": "promoted79",
+   "sha256": "59a615344c6abc6b38c5cc00cbde31d1782032a2f30138b8621ac4aaaac5a406",
+   "bytes": 2195618,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606506145,
+    "digest": "sha256:c7094c526511dc58892adffb313e1d4fe52a9aa4e59d02fe217644af25097124",
+    "member": "bc70d85304d4a5477ed7a840fc2fe155d941bc5439306b79509559184aef65da"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525545826,
+    "digest": "sha256:028fe568a6fe38c8f1acaa8350ced611e8c395fb44a240596e60626705fc5b61",
+    "path": "native/proposed/em-lc-rlc-oscillation--rlc-detuned-driven.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/rlc-overdamped-decay",
+   "kind": "promoted79",
+   "sha256": "53dcffae84cfe1fc68e1d15ebddceadfd4f0944c548dc07a0c48203a074e2d25",
+   "bytes": 2195620,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606277702,
+    "digest": "sha256:805ead9b1da6044642561a7e52d21095f99d7f37f3c2081d5f82113406f8a13b",
+    "member": "72c489fbfab7e3c350392bad422838be95190de645529f24f4233be97228eab4"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525312637,
+    "digest": "sha256:c1638f2ff0a9542fab166c2ed323e72191c5dd2c5328c43f9ba80e256565c811",
+    "path": "native/proposed/em-lc-rlc-oscillation--rlc-overdamped-decay.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-lc-rlc-oscillation/rlc-series-resonance-peak",
+   "kind": "promoted79",
+   "sha256": "7822278629c1e457be9a91a3fc5a2cf714820bd5e76b5fbcf3b575ccf4ba02b0",
+   "bytes": 2195625,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606437649,
+    "digest": "sha256:681993b050cae6b5e513efc7aa92449eef7bddd0eaea89b3e704b45be6eb1a38",
+    "member": "cafa39088dc766b1df74ca1a0f83cdf807bc2f157863ddb2014d1e61a9f8e06e"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525213075,
+    "digest": "sha256:eb940a883b74b5f0a2537af21c619e3a21d9143f6b6740fcec9bb0cb6e5f3307",
+    "path": "native/proposed/em-lc-rlc-oscillation--rlc-series-resonance-peak.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-transformer-grid/grid-10x-reference",
+   "kind": "promoted79",
+   "sha256": "9c380ba03985a4931b2cb1e3268fb8f5c50dc04f5ba197fbe2be1692f64ec8b4",
+   "bytes": 2190215,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606457699,
+    "digest": "sha256:eb60899cfb490afccf8e1c603649ce8a11d02a8d2dd135f02a4d14c7d57a2769",
+    "member": "367aa5e315a0fe4e481102add506c681e5fe967e13316ccaf01efd2ed35c4b34"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524812168,
+    "digest": "sha256:2a3964b615626e86b88b6a27d9a80e2e9763f18ce6dc301f61679af921dc8118",
+    "path": "native/proposed/em-transformer-grid--grid-10x-reference.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-transformer-grid/grid-infeasible-request",
+   "kind": "promoted79",
+   "sha256": "74af3eed45d80d80859b12027ffa1a2823c6f97a51765fbfeca54864d0092637",
+   "bytes": 2190220,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16607140204,
+    "digest": "sha256:65e3b6a996998134c454ec09e2e02f0eed3b7c0e895c2788f29958317a7e0051",
+    "member": "b5b2f68bab04c1ee1a5c5441181ed743dd060c01227c5745325cf4735ace6402"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525243035,
+    "digest": "sha256:5a8814aad690a7bde3c0cfa7b85a21a6a9d5b27b3aceafe669fb091057553ad6",
+    "path": "native/proposed/em-transformer-grid--grid-infeasible-request.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-transformer-grid/grid-zero-power",
+   "kind": "promoted79",
+   "sha256": "9bcbebbb2de0acf9f9750e4d33779981a1ade1c8c1020a8005682b36ae906024",
+   "bytes": 2190212,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606821009,
+    "digest": "sha256:24de99b47fd95ac6ca15e831ee62f63f2565c44ef8a263ed27160da018436bf6",
+    "member": "66e1fa8d042f90fe37fc0a91c8806a7a629a0c5e8817acd9a2b86063a7318118"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526240097,
+    "digest": "sha256:b5c279b21d04d975ab90d6dc05a33aa6a872682b207e8068aca5f851cc74808d",
+    "path": "native/proposed/em-transformer-grid--grid-zero-power.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-transformer-grid/high-voltage-10x-vs-20x",
+   "kind": "promoted79",
+   "sha256": "3cbf9bbbd3bfa0c0964ba50ca0e760c5f612a93fb1831987814aaba3ec2b208d",
+   "bytes": 2190220,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16607125980,
+    "digest": "sha256:a1ff3fc4413814ee8d954a34b4629454963a9f0956800f7c8e79e6cbe955638d",
+    "member": "eeeede144dc54cd09795ebc9813e8b17d0c056490646bbae37d93ed35b56b29a"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525368213,
+    "digest": "sha256:8f704d6858b1a4397f2060dabf85808593319f3a29bb96eefb7245e7b9353cb7",
+    "path": "native/proposed/em-transformer-grid--high-voltage-10x-vs-20x.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-wireframe-rotation/circle-gradient-flux",
+   "kind": "promoted79",
+   "sha256": "25f6f70121e2ea7df877bbfa5972b7f899e0b02f5138ab651152053d1d4b7c6a",
+   "bytes": 2195973,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606144053,
+    "digest": "sha256:57017ad572dd04d95dd75ccaf5ff94c8bb10ea6f17eec1ec6b3f39ea82efb3a6",
+    "member": "53eaed347bedc8bab66d04f4eb304176f2ee53645c1ac9ae50211d6a9c7da9fa"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525068901,
+    "digest": "sha256:8143e3e79edf844059004b242208b6c43c975096b76f5569c20a013eb1c5963b",
+    "path": "native/proposed/em-wireframe-rotation--circle-gradient-flux.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-wireframe-rotation/disk-driven-power",
+   "kind": "promoted79",
+   "sha256": "bf1afe3a7e5d99b73e20724771e957c4c9f3d31858e7f64bf6d63a4863bdddf6",
+   "bytes": 2195970,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606945870,
+    "digest": "sha256:cbb7969121054cfc06f6b41788ed77a62b0f3f1781779257a7929b9177af4935",
+    "member": "c1ab88e8e27d4d773076ca731a03a479a66e65dd98a40ce8ba602a9e7f7697c2"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525187026,
+    "digest": "sha256:4c78f78e39203a01a26f02dbad9f75bd5ec048a3b1f7db8b3795db4b0df154f6",
+    "path": "native/proposed/em-wireframe-rotation--disk-driven-power.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-wireframe-rotation/disk-reverse-drive",
+   "kind": "promoted79",
+   "sha256": "436cfcb15af921cfd85412ab2e221014f0bc30f61bb43187e73252a33b47a5b4",
+   "bytes": 2195971,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606147267,
+    "digest": "sha256:4e3f6027a4b9b8a707accf3c837ee70ef2ea68adc7250a27c95b20612039ff50",
+    "member": "bc3964e7b3b73655efdf3f2bdba8ddf5166d90cd4ccc79f970a92ccf5c689acd"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523269787,
+    "digest": "sha256:6f1c35b4f6237ea35b0dff903936c3af3df2a2640d6eb2ff244f0b5e908836c4",
+    "path": "native/proposed/em-wireframe-rotation--disk-reverse-drive.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-wireframe-rotation/dual-opposite-field-2x-emf",
+   "kind": "promoted79",
+   "sha256": "d8778706d7efed255d23d238ad67ff946da582bab6e949d1edb0d1b2cdd48ac6",
+   "bytes": 2195979,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605889436,
+    "digest": "sha256:5ad7757d126359d128a4a37cd08f5123553f6668eb3cb218b708b6dd550908ff",
+    "member": "60784c52fc29c79957d4ec3ba6187f8b0ad2adebf45f928a328928b4ebfdbfd3"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524594603,
+    "digest": "sha256:170266bde47a5ab8a4b356cfcb93da51057a8ca0515f9e0a92e4db4367b3fe33",
+    "path": "native/proposed/em-wireframe-rotation--dual-opposite-field-2x-emf.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-wireframe-rotation/faraday-copper-disk",
+   "kind": "promoted79",
+   "sha256": "3e58c718c7175b3fc92564408358d0731a1d36f267814f37be3fae7685e1b18a",
+   "bytes": 2195972,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606266592,
+    "digest": "sha256:0547847a61c008ed204b55efd35c48b59db797dfda59501961eb6f22beb00c97",
+    "member": "d374f39a2b21550261c027d34ee2470666c9797f2296386a295fc99fe670a89a"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524887014,
+    "digest": "sha256:2e9a68ea0c8f22f1ef05b08fd4f24c38a2b6a56d29aa7dac33232a605c8c0ab6",
+    "path": "native/proposed/em-wireframe-rotation--faraday-copper-disk.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-wireframe-rotation/rotating-rod-cutting",
+   "kind": "promoted79",
+   "sha256": "ab4d3657d683456f39db6ec3d6c37e772f071c35a2ad46715c021b9469bbb838",
+   "bytes": 2195973,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606416198,
+    "digest": "sha256:817887706fbb85098b01b2cdbee6e768ce5a90449e25bb89b63ebcc364eddc39",
+    "member": "f6421a7664ff9bfbdac5afb1dae22028b0f7380d4f68ea4e7c1d2532adacfd81"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525690028,
+    "digest": "sha256:402e7e9c5a09864a6fd62535de0653d3a93a1409690137dc426b3ca8f82e808d",
+    "path": "native/proposed/em-wireframe-rotation--rotating-rod-cutting.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-wireframe-rotation/triangle-loop-linear-emf",
+   "kind": "promoted79",
+   "sha256": "10c221d2a0ee754d63cc19350e1140cd693f667738cc93fd9d16852be3ce1f70",
+   "bytes": 2195977,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605344714,
+    "digest": "sha256:3c3299a617c406e900d50656d324b16384661b77d938c85bcb683d87a5124048",
+    "member": "29b56b9dbc5c37dcc2853ada10a2bb106f62095782a6d9cabad84d43dcfae9ab"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523654537,
+    "digest": "sha256:ab8a23751da14017b1410f3ebd2b37d6beb3a6951646ca4e02c805ae1962b2e6",
+    "path": "native/proposed/em-wireframe-rotation--triangle-loop-linear-emf.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "em-wireframe-rotation/wireframe-offgrid-flux",
+   "kind": "promoted79",
+   "sha256": "6f2ee14c779d8aaccd6d3ba9a7cd21354cb561a62e26360bdcf5a7381ab54fb8",
+   "bytes": 2195975,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605449422,
+    "digest": "sha256:bd1aa9b14fcbab254f735d3d884dd95325cebe2db0f1224335ae3c4a40ed77ed",
+    "member": "6d57b9c919ae1c99f02a830e7de5463694d23ce2525dda367cbeca2b9f456294"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525505362,
+    "digest": "sha256:b0611439e91b8e90a38d47db4454a295035537375a15096d701557373c4f59f9",
+    "path": "native/proposed/em-wireframe-rotation--wireframe-offgrid-flux.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "exp-mechanics-error-lab/af-ideal-compensated-origin",
+   "kind": "promoted79",
+   "sha256": "efedf70e2e45c88b1e9439431181de8cb5fefbac3da06fcb12061c6eb51691db",
+   "bytes": 2195412,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605544497,
+    "digest": "sha256:1ba23473722d196349e877c2b736c0e7e96e005ceee0eb110021baafc93ac16c",
+    "member": "72678825d09b1fdec62e95386b9b049ddf4c613f760a73b3155d402c831a8a92"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524033842,
+    "digest": "sha256:3c26a73d928a8eda15dfc2ae1e67093afae151b2a0f89ef7beaee143c7ce0570",
+    "path": "native/proposed/exp-mechanics-error-lab--af-ideal-compensated-origin.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-block-conveyor/conveyor-horizontal-startup",
+   "kind": "promoted79",
+   "sha256": "0d77859f4c9a79c5799b2c45df8419f72763415d89b6f2456b5b17adb44d2e50",
+   "bytes": 2189319,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16607050373,
+    "digest": "sha256:10681c4f4d9f369cde3732c7af0ac4d837de0b1e45adbe1f4040d499472f9ad0",
+    "member": "a999bb3440e63c50dabd8fe22636f4833107a095791a21631ee833b285ec3ba0"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606636361,
+    "digest": "sha256:d9c7f12198049f94392f0b9c845ddf6206f7fe05ff35d2e23c05013408eb20ce",
+    "path": "native/proposed/mech-block-conveyor--conveyor-horizontal-startup.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-block-conveyor/conveyor-misconception-positive-friction",
+   "kind": "promoted79",
+   "sha256": "08463301b2770ebe6d842e9647bcecdae2114e4ae28bc77ce97d1823fa8b79ac",
+   "bytes": 2189332,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16606531542,
+    "digest": "sha256:df1996c20618fdc7c8b4de778eaeda474953b572e921b9bf25e1c3bbbe0ac50f",
+    "member": "d2974917f7bfd49a244cbc4845bebc239134a96819287be51cf2ae736f3f128f"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606751061,
+    "digest": "sha256:7a6cd2bdc16f9d4260b6edd7318792b48fd882695e814318f49f060ba4e0365f",
+    "path": "native/proposed/mech-block-conveyor--conveyor-misconception-positive-friction.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-block-conveyor/plank-smooth-ground-momentum",
+   "kind": "promoted79",
+   "sha256": "17251a4056e25dbbad90582b341761ca48e44233d36ad669c8ee3882c1e314f7",
+   "bytes": 2189320,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16606243573,
+    "digest": "sha256:42101793a545cf978e5f37b23aebe5ec57b9cdd8c37bdffd5330d8bfe5d8e2c1",
+    "member": "80d7b15822eff17c2a77b1c757be611af6f167aa5ad48c3c6493cca1ab36c8b5"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606203546,
+    "digest": "sha256:aa1bb4f477045281cb42cd559d5d198967e4f628d2df446f39ac0d1ae335eb8e",
+    "path": "native/proposed/mech-block-conveyor--plank-smooth-ground-momentum.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-constrained-velocity/boat-dock-winch",
+   "kind": "promoted79",
+   "sha256": "c8c5ff09b9c24afed566c06a127dcbefe9e7925a21b4b180c7a25d8171e23d28",
+   "bytes": 2194244,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16606506885,
+    "digest": "sha256:c0a5f4d7b87bf8b2c2179ae30869569c848a8e5533a63733bff975b34c515650",
+    "member": "cc751fb7ee09ab80560e901d242dd260e31dd73606b89ca08821c77667a2cbba"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606851048,
+    "digest": "sha256:59bc361629aa89a4dfc1ca9db4c038b48b2665a39b8cfe25e684a4003c5c191d",
+    "path": "native/proposed/mech-constrained-velocity--boat-dock-winch.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-constrained-velocity/dual-rope-asymmetric",
+   "kind": "promoted79",
+   "sha256": "ba24e7784e0b543888af3925d5f2aa2da9449de4f34b7fa9c64e9021e56f53d7",
+   "bytes": 2194249,
+   "report": {
+    "run": 48950697136,
+    "runner": "6ece08fd4887e46bffaa21f37f177e35d808ae36",
+    "artifact": 16606911335,
+    "digest": "sha256:8dcd1cb4362b47917a448ca136b50bf1e3fe34e68e1c1468449097aa1f6baf9c",
+    "member": "99185e8bd3670d2aba0b4622227fa061c12cc99bbf8a62613e699f6457cd34db"
+   },
+   "binary": {
+    "run": 48950697136,
+    "artifact": 16606841445,
+    "digest": "sha256:eb736fd9325295947e11c27c1290dbb15bc12a5b73c4427b244ca41f6f10e54b",
+    "path": "native/proposed/mech-constrained-velocity--dual-rope-asymmetric.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-constrained-velocity/ladder-sliding-wall",
+   "kind": "promoted79",
+   "sha256": "bdb85bb7c73c5998ed2c75837aa8f7f8c3eae800a1ff1f7a8085f530cdf14da4",
+   "bytes": 2194248,
+   "report": {
+    "run": 48950697136,
+    "runner": "6ece08fd4887e46bffaa21f37f177e35d808ae36",
+    "artifact": 16606303447,
+    "digest": "sha256:8d0f01a9d1d7383394ab40bd3e209a5b7833abc36606ef59f7e82e177d000b15",
+    "member": "9d58d4be663fd6ec9f0655b2780e8d5f449995a347a82091e1361915b40fa1b1"
+   },
+   "binary": {
+    "run": 48950697136,
+    "artifact": 16606857469,
+    "digest": "sha256:fcd6bbe9557392e6c1f077fed476022acaf98024442418690e4a80580f5bc142",
+    "path": "native/proposed/mech-constrained-velocity--ladder-sliding-wall.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-constrained-velocity/wedge-vertical-rod",
+   "kind": "promoted79",
+   "sha256": "a045ac19803a6eaf3072510934f9c7c06653b935664230aecd00c28dd923117b",
+   "bytes": 2194247,
+   "report": {
+    "run": 48950697136,
+    "runner": "6ece08fd4887e46bffaa21f37f177e35d808ae36",
+    "artifact": 16606478220,
+    "digest": "sha256:bcdb551cb646741439d868b9cc23209becec520c646b4841455da4bf92e62ec5",
+    "member": "db05fe0c7cfa3601b5ff9784635f42f27e02b0b57a77bee57f97aaf51e50a47b"
+   },
+   "binary": {
+    "run": 48950697136,
+    "artifact": 16607221189,
+    "digest": "sha256:3dc9f21879c4a85cb412b3384e3e23ef499397ff1b99eb79260f0d964a2d8765",
+    "path": "native/proposed/mech-constrained-velocity--wedge-vertical-rod.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-dynamic-equilibrium/active-pulley-symmetry",
+   "kind": "promoted79",
+   "sha256": "27cc85f370d3fea427971da0fda14b6518fcc851573a47bdde595d91a978c620",
+   "bytes": 2193593,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606821009,
+    "digest": "sha256:24de99b47fd95ac6ca15e831ee62f63f2565c44ef8a263ed27160da018436bf6",
+    "member": "66e1fa8d042f90fe37fc0a91c8806a7a629a0c5e8817acd9a2b86063a7318118"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526240097,
+    "digest": "sha256:b5c279b21d04d975ab90d6dc05a33aa6a872682b207e8068aca5f851cc74808d",
+    "path": "native/proposed/mech-dynamic-equilibrium--active-pulley-symmetry.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-dynamic-equilibrium/fixed-rod-support-moment",
+   "kind": "promoted79",
+   "sha256": "b11c556b70242f0d064f903889e04652a0ef29a42cb818d731b60f8bdb0fc19f",
+   "bytes": 2193595,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16607125980,
+    "digest": "sha256:a1ff3fc4413814ee8d954a34b4629454963a9f0956800f7c8e79e6cbe955638d",
+    "member": "eeeede144dc54cd09795ebc9813e8b17d0c056490646bbae37d93ed35b56b29a"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525368213,
+    "digest": "sha256:8f704d6858b1a4397f2060dabf85808593319f3a29bb96eefb7245e7b9353cb7",
+    "path": "native/proposed/mech-dynamic-equilibrium--fixed-rod-support-moment.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+   "kind": "promoted79",
+   "sha256": "4bf642fb26ced46adf48fcad8604e0bc29931b0a01e88cccf08f5d4a7f04cd6c",
+   "bytes": 2193596,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606144053,
+    "digest": "sha256:57017ad572dd04d95dd75ccaf5ff94c8bb10ea6f17eec1ec6b3f39ea82efb3a6",
+    "member": "53eaed347bedc8bab66d04f4eb304176f2ee53645c1ac9ae50211d6a9c7da9fa"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525068901,
+    "digest": "sha256:8143e3e79edf844059004b242208b6c43c975096b76f5569c20a013eb1c5963b",
+    "path": "native/proposed/mech-dynamic-equilibrium--hemisphere-suspended-rope.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+   "kind": "promoted79",
+   "sha256": "67869fbb70346c33dc5c4210e78c85b2f3fb7bcdf2a67df62e9528874415add4",
+   "bytes": 2193601,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606945870,
+    "digest": "sha256:cbb7969121054cfc06f6b41788ed77a62b0f3f1781779257a7929b9177af4935",
+    "member": "c1ab88e8e27d4d773076ca731a03a479a66e65dd98a40ce8ba602a9e7f7697c2"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525187026,
+    "digest": "sha256:4c78f78e39203a01a26f02dbad9f75bd5ec048a3b1f7db8b3795db4b0df154f6",
+    "path": "native/proposed/mech-dynamic-equilibrium--hinged-rod-compression-tension.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-dynamic-equilibrium/similar-triangle-support",
+   "kind": "promoted79",
+   "sha256": "274da61f121db79f9af552393b8fef95f4b50472b9bee93557a812989d38b1cc",
+   "bytes": 2193595,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606147267,
+    "digest": "sha256:4e3f6027a4b9b8a707accf3c837ee70ef2ea68adc7250a27c95b20612039ff50",
+    "member": "bc3964e7b3b73655efdf3f2bdba8ddf5166d90cd4ccc79f970a92ccf5c689acd"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523269787,
+    "digest": "sha256:6f1c35b4f6237ea35b0dff903936c3af3df2a2640d6eb2ff244f0b5e908836c4",
+    "path": "native/proposed/mech-dynamic-equilibrium--similar-triangle-support.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "mech-shm-resonance/damped-phase-spiral",
+   "kind": "promoted79",
+   "sha256": "8ec3f34b690bed62108b2bb03811f696322a8320aeaf0c787ae52eeb337618e8",
+   "bytes": 2191090,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605344714,
+    "digest": "sha256:3c3299a617c406e900d50656d324b16384661b77d938c85bcb683d87a5124048",
+    "member": "29b56b9dbc5c37dcc2853ada10a2bb106f62095782a6d9cabad84d43dcfae9ab"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523654537,
+    "digest": "sha256:ab8a23751da14017b1410f3ebd2b37d6beb3a6951646ca4e02c805ae1962b2e6",
+    "path": "native/proposed/mech-shm-resonance--damped-phase-spiral.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-shm-resonance/forced-resonance-peak",
+   "kind": "promoted79",
+   "sha256": "82d5e230961a098f01bc5799f9edabbb1446156392745e854bf13efcbfd3e5c2",
+   "bytes": 2191092,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605449422,
+    "digest": "sha256:bd1aa9b14fcbab254f735d3d884dd95325cebe2db0f1224335ae3c4a40ed77ed",
+    "member": "6d57b9c919ae1c99f02a830e7de5463694d23ce2525dda367cbeca2b9f456294"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525505362,
+    "digest": "sha256:b0611439e91b8e90a38d47db4454a295035537375a15096d701557373c4f59f9",
+    "path": "native/proposed/mech-shm-resonance--forced-resonance-peak.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-shm-resonance/large-angle-nonisochronous",
+   "kind": "promoted79",
+   "sha256": "c09e3c9e14e0e507cfe8f85134f7aa10d2b406419c63cce539ff15a443470a44",
+   "bytes": 2191097,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605544497,
+    "digest": "sha256:1ba23473722d196349e877c2b736c0e7e96e005ceee0eb110021baafc93ac16c",
+    "member": "72678825d09b1fdec62e95386b9b049ddf4c613f760a73b3155d402c831a8a92"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524033842,
+    "digest": "sha256:3c26a73d928a8eda15dfc2ae1e67093afae151b2a0f89ef7beaee143c7ce0570",
+    "path": "native/proposed/mech-shm-resonance--large-angle-nonisochronous.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-shm-resonance/small-angle-pendulum-reference",
+   "kind": "promoted79",
+   "sha256": "10f617ae3f4f30205e7495c8cacb8c284dc4e8f0078b835fe10febb71454a3c9",
+   "bytes": 2191101,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605654528,
+    "digest": "sha256:b4cb28a62781a207a5ebe44ae86b1a73dc2805ca5cebcad63042f2aafbaecd4d",
+    "member": "02a858c86648d269c16d681956c9b2ba7ceb570a5a7f79b5ad84ba0e8714917d"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524634506,
+    "digest": "sha256:1f010ded42df88a5f9bc7429fbe8ee488f796311f96e68d8af0423ab21d6fcfb",
+    "path": "native/proposed/mech-shm-resonance--small-angle-pendulum-reference.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-shm-resonance/undamped-resonance",
+   "kind": "promoted79",
+   "sha256": "51302c274e48b165d44e57da6049a0daf0ff172a359a6165b7099cbe95bde1bd",
+   "bytes": 2191089,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605594861,
+    "digest": "sha256:cc89681636a10985b094f667d0243db08d7f336614575b1b19cf9e1e162d7117",
+    "member": "54a263a8c86fb1f77c81a56f694101b0764c7da6b62f7ae4c6f067cde09e1f42"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523319876,
+    "digest": "sha256:633f6abeba5c9eb5c57afab5d177579997361e5a6aa20a7f7f6984488134954c",
+    "path": "native/proposed/mech-shm-resonance--undamped-resonance.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-shm-resonance/zero-angle-equilibrium",
+   "kind": "promoted79",
+   "sha256": "335130a2642194be67ca78eac65cf2e791789b80c24a8cd539b2fe0e2a31e8aa",
+   "bytes": 2191093,
+   "report": {
+    "run": 48948793338,
+    "runner": "dbf6ab14b8936c61baf03748bf95327e854e34a3",
+    "artifact": 16606425320,
+    "digest": "sha256:4f598fe2d5fc7f9f847742ae02e112de60ef0b0c74221740d3df1d47346579c0",
+    "member": "398f9498cd07f5d46e019045108d7f7fdaf566a210eb866a299f781e87a8669c"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526125166,
+    "digest": "sha256:2de5bf127499d3dbcec169d388d8e6c2214fa96e1ab0daf5d505375214c4a64e",
+    "path": "native/proposed/mech-shm-resonance--zero-angle-equilibrium.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-vertical-circular/inner-loop-critical",
+   "kind": "promoted79",
+   "sha256": "4d40e494938fb0794d28588247ca5dedf2e9d9765cd644478bb33c03a626bbcf",
+   "bytes": 2195188,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606735583,
+    "digest": "sha256:2ffc3e8ca5bb583e5b56024b59558848844d2633d03db17622b341414643ccc5",
+    "member": "2d91b5afa3691a941c4ef2f239f9f40e7e40efa4d2d9688aac3f24c36564eea2"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526295191,
+    "digest": "sha256:9493d5cb460c08024d9b873230d6de4ad321569a460457f98ec76bd2039c6f46",
+    "path": "native/proposed/mech-vertical-circular--inner-loop-critical.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-vertical-circular/inner-loop-side-turn",
+   "kind": "promoted79",
+   "sha256": "ab2a638ccdf4541fe0ead28996e9be00f9d52e538638401382a24e08be3d664a",
+   "bytes": 2195189,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606406974,
+    "digest": "sha256:4385d0f8315388dff01a4bdc04af998257ded6957d5517c6239ac0387c5cf8ef",
+    "member": "132f674bcbd2171cbc6113f8e378abc5b03c9a7aa60fae9cc2010c267b1f9228"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524034476,
+    "digest": "sha256:1e3caa2bd8296a65fb5988b72117c3b0e92ae45b513cc3c511cf7fd108e500cc",
+    "path": "native/proposed/mech-vertical-circular--inner-loop-side-turn.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "mech-vertical-circular/inner-loop-subcritical",
+   "kind": "promoted79",
+   "sha256": "430434c5eda5cf3a6f29fdbbca20a19cf4a3d0993f3e327f84aa22f770d3b818",
+   "bytes": 2195191,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606282795,
+    "digest": "sha256:2d45123aa30fd0e6839fd2a52efe8ce051a8f6791aa560f3c88ad99a480bf90e",
+    "member": "7e4e6ee25a81582bd18077022046c79b8bfac59dfc7d3f61edc78915d5721259"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526115581,
+    "digest": "sha256:c28e0c7729bf7ba04fa22722cf1228486e5ab54c54243a6c9939ae4d584c6497",
+    "path": "native/proposed/mech-vertical-circular--inner-loop-subcritical.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "optics-wave-interference/air-wedge-concave-defect",
+   "kind": "promoted79",
+   "sha256": "c82e62a07dbc6a136abdc4b9ce53e89d1dc612d9a7ea849e9fbdfbd90c2725d9",
+   "bytes": 2200818,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606506145,
+    "digest": "sha256:c7094c526511dc58892adffb313e1d4fe52a9aa4e59d02fe217644af25097124",
+    "member": "bc70d85304d4a5477ed7a840fc2fe155d941bc5439306b79509559184aef65da"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525545826,
+    "digest": "sha256:028fe568a6fe38c8f1acaa8350ced611e8c395fb44a240596e60626705fc5b61",
+    "path": "native/proposed/optics-wave-interference--air-wedge-concave-defect.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "optics-wave-interference/grating-missing-order-3",
+   "kind": "promoted79",
+   "sha256": "17ba546e371be223540a4d9ee8be6fc3444440298e1bd8b37be5bf7df5162919",
+   "bytes": 2200817,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606277702,
+    "digest": "sha256:805ead9b1da6044642561a7e52d21095f99d7f37f3c2081d5f82113406f8a13b",
+    "member": "72c489fbfab7e3c350392bad422838be95190de645529f24f4233be97228eab4"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525312637,
+    "digest": "sha256:c1638f2ff0a9542fab166c2ed323e72191c5dd2c5328c43f9ba80e256565c811",
+    "path": "native/proposed/optics-wave-interference--grating-missing-order-3.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "optics-wave-interference/grating-overlap-invalid",
+   "kind": "promoted79",
+   "sha256": "aaf7d8b1d5d607443646fe486c5fe242544dafbcdfa417e69f87290a8438f4a9",
+   "bytes": 2200817,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606437649,
+    "digest": "sha256:681993b050cae6b5e513efc7aa92449eef7bddd0eaea89b3e704b45be6eb1a38",
+    "member": "cafa39088dc766b1df74ca1a0f83cdf807bc2f157863ddb2014d1e61a9f8e06e"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525213075,
+    "digest": "sha256:eb940a883b74b5f0a2537af21c619e3a21d9143f6b6740fcec9bb0cb6e5f3307",
+    "path": "native/proposed/optics-wave-interference--grating-overlap-invalid.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "optics-wave-interference/grating-rational-missing",
+   "kind": "promoted79",
+   "sha256": "984a4672a406986df24da3d71c98beba03ec1c9adfa438b95bce4ddf94215621",
+   "bytes": 2200818,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606457699,
+    "digest": "sha256:eb60899cfb490afccf8e1c603649ce8a11d02a8d2dd135f02a4d14c7d57a2769",
+    "member": "367aa5e315a0fe4e481102add506c681e5fe967e13316ccaf01efd2ed35c4b34"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524812168,
+    "digest": "sha256:2a3964b615626e86b88b6a27d9a80e2e9763f18ce6dc301f61679af921dc8118",
+    "path": "native/proposed/optics-wave-interference--grating-rational-missing.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "optics-wave-interference/grating-single-slit",
+   "kind": "promoted79",
+   "sha256": "07da251122fcb6a0995dac0dddb8998eda918eb5c24ed42ad1c4a2513dcc5e23",
+   "bytes": 2200813,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16607140204,
+    "digest": "sha256:65e3b6a996998134c454ec09e2e02f0eed3b7c0e895c2788f29958317a7e0051",
+    "member": "b5b2f68bab04c1ee1a5c5441181ed743dd060c01227c5745325cf4735ace6402"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525243035,
+    "digest": "sha256:5a8814aad690a7bde3c0cfa7b85a21a6a9d5b27b3aceafe669fb091057553ad6",
+    "path": "native/proposed/optics-wave-interference--grating-single-slit.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "optics-wave-interference/newton-bright-center",
+   "kind": "promoted79",
+   "sha256": "21d5eff4c32299c8536bcb17488286dfdb26ab11baaf4a92a13b18f70d90db9a",
+   "bytes": 2200814,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606821009,
+    "digest": "sha256:24de99b47fd95ac6ca15e831ee62f63f2565c44ef8a263ed27160da018436bf6",
+    "member": "66e1fa8d042f90fe37fc0a91c8806a7a629a0c5e8817acd9a2b86063a7318118"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16526240097,
+    "digest": "sha256:b5c279b21d04d975ab90d6dc05a33aa6a872682b207e8068aca5f851cc74808d",
+    "path": "native/proposed/optics-wave-interference--newton-bright-center.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "optics-wave-interference/newton-dense-outer-rings",
+   "kind": "promoted79",
+   "sha256": "9d3e229c902eb4fdd8f814d0489f176452c3004b10ee4ecc85221a3ed89ff3ea",
+   "bytes": 2200818,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16607125980,
+    "digest": "sha256:a1ff3fc4413814ee8d954a34b4629454963a9f0956800f7c8e79e6cbe955638d",
+    "member": "eeeede144dc54cd09795ebc9813e8b17d0c056490646bbae37d93ed35b56b29a"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525368213,
+    "digest": "sha256:8f704d6858b1a4397f2060dabf85808593319f3a29bb96eefb7245e7b9353cb7",
+    "path": "native/proposed/optics-wave-interference--newton-dense-outer-rings.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "optics-wave-interference/newtons-rings-standard",
+   "kind": "promoted79",
+   "sha256": "54da14a6b2a245f8b095bf08d78f96cccc07d47c3d1094e4622d99928dcb1572",
+   "bytes": 2200816,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606144053,
+    "digest": "sha256:57017ad572dd04d95dd75ccaf5ff94c8bb10ea6f17eec1ec6b3f39ea82efb3a6",
+    "member": "53eaed347bedc8bab66d04f4eb304176f2ee53645c1ac9ae50211d6a9c7da9fa"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525068901,
+    "digest": "sha256:8143e3e79edf844059004b242208b6c43c975096b76f5569c20a013eb1c5963b",
+    "path": "native/proposed/optics-wave-interference--newtons-rings-standard.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "optics-wave-interference/wedge-zero-angle",
+   "kind": "promoted79",
+   "sha256": "e6583faafeb86d7c660c06360c5dfd593fbc730602cc325bb1d6dff8a714773e",
+   "bytes": 2200810,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606945870,
+    "digest": "sha256:cbb7969121054cfc06f6b41788ed77a62b0f3f1781779257a7929b9177af4935",
+    "member": "c1ab88e8e27d4d773076ca731a03a479a66e65dd98a40ce8ba602a9e7f7697c2"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16525187026,
+    "digest": "sha256:4c78f78e39203a01a26f02dbad9f75bd5ec048a3b1f7db8b3795db4b0df154f6",
+    "path": "native/proposed/optics-wave-interference--wedge-zero-angle.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "thermo-piston-gas-laws/cylinder-cooling-hit-pin",
+   "kind": "promoted79",
+   "sha256": "0ad749811990f50105dc46941447015a2cf84c997692b420ff2011e81fefa752",
+   "bytes": 2189852,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16606147267,
+    "digest": "sha256:4e3f6027a4b9b8a707accf3c837ee70ef2ea68adc7250a27c95b20612039ff50",
+    "member": "bc3964e7b3b73655efdf3f2bdba8ddf5166d90cd4ccc79f970a92ccf5c689acd"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16523269787,
+    "digest": "sha256:6f1c35b4f6237ea35b0dff903936c3af3df2a2640d6eb2ff244f0b5e908836c4",
+    "path": "native/proposed/thermo-piston-gas-laws--cylinder-cooling-hit-pin.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "thermo-piston-gas-laws/cylinder-pin-detach",
+   "kind": "promoted79",
+   "sha256": "891f337520e82008d2be53704623d0ecbbbf3fb9715b8abf0335ec6940b1b766",
+   "bytes": 2189847,
+   "report": {
+    "run": 48949224462,
+    "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+    "artifact": 16605889436,
+    "digest": "sha256:5ad7757d126359d128a4a37cd08f5123553f6668eb3cb218b708b6dd550908ff",
+    "member": "60784c52fc29c79957d4ec3ba6187f8b0ad2adebf45f928a328928b4ebfdbfd3"
+   },
+   "binary": {
+    "run": 48789319321,
+    "artifact": 16524594603,
+    "digest": "sha256:170266bde47a5ab8a4b356cfcb93da51057a8ca0515f9e0a92e4db4367b3fe33",
+    "path": "native/proposed/thermo-piston-gas-laws--cylinder-pin-detach.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "thermo-piston-gas-laws/mercury-horizontal-reference",
+   "kind": "promoted79",
+   "sha256": "0e2d56d87f31afa128a788d06be09b18a6908d9b1d432720c4441bc23a2e466a",
+   "bytes": 2190390,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16607225754,
+    "digest": "sha256:b6d8fefb10e980a68c884aee7c5c5fe5ba241ca75c123a4e9785390da60f8c7c",
+    "member": "d8076f14457456a609022e02df98eab44878e4fd1969151effcd3f12650f7bfa"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606857238,
+    "digest": "sha256:c52453dbd4d924a93a7ab1c6cb7fe51b2d665af50481cd87bff849aaf22aa7cb",
+    "path": "native/proposed/thermo-piston-gas-laws--mercury-horizontal-reference.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "thermo-piston-gas-laws/mercury-spill-conserved",
+   "kind": "promoted79",
+   "sha256": "d622d9c499a9fa11bf8d1035eae22348c906f88b40a2be5fc423a32a75a5074b",
+   "bytes": 2190385,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16606971357,
+    "digest": "sha256:25f07e3bda817ce2f790249705b7d66d2676a2b4c43fb61de5747a13627e62ef",
+    "member": "9a7afb682e38b852ad015318358a5d7a73eb0bd63ccf002cb1611a3487a26461"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606352570,
+    "digest": "sha256:1bc33160a59d463a359a919f68b710bea6c3fd01a07ba30817317cb1d14e884c",
+    "path": "native/proposed/thermo-piston-gas-laws--mercury-spill-conserved.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+   "kind": "promoted79",
+   "sha256": "6a4f2718da073e41a89bc639050cf0f8fe3ff7c2024964b2d476e180826113e9",
+   "bytes": 2190389,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16606865872,
+    "digest": "sha256:b4f3f9eabd20f8a53e77934132f44773ad99daea350a0a2abd42b16d532d5674",
+    "member": "66cdd73a53444ffe901f38592caab4a27e629e763cde0c030c107d566d2a633b"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606446721,
+    "digest": "sha256:0fe5b677fbd97f8a8ed2893c4b311c840b003db0ce2f46250b79f659ed47c30e",
+    "path": "native/proposed/thermo-piston-gas-laws--mercury-tube-inverted-spill.html"
+   },
+   "strict": 14,
+   "heldOriginalDifference": []
+  },
+  {
+   "id": "thermo-piston-gas-laws/pump-injection-stages",
+   "kind": "promoted79",
+   "sha256": "d3d8eaecfe96130c69ba1ed0bccb22a45d46c9a6b50bba89e5f91f354cc8853b",
+   "bytes": 2190383,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16606800888,
+    "digest": "sha256:37afe430dee40bd9e624ad736202e44939f6be0d5f3376b8c295d5648643ce5d",
+    "member": "9ca017e6b9e2e41519397b911b9527a0f9b43c70eb9d4d6452adef204432b200"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606950539,
+    "digest": "sha256:39696f5f6e6a1b0133b3553a46194cfb103bc898cf3d667187893361da7b8a2c",
+    "path": "native/proposed/thermo-piston-gas-laws--pump-injection-stages.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "thermo-piston-gas-laws/pump-zero-stroke",
+   "kind": "promoted79",
+   "sha256": "efc682d5f50e790f3a368c7b5495d0aab9418367e21962d74c5c6bc76d91f43f",
+   "bytes": 2190378,
+   "report": {
+    "run": 48950236028,
+    "runner": "2f406cdb1c52caf85bc594789092185a859ab91b",
+    "artifact": 16607041219,
+    "digest": "sha256:5e2987f069a3708159c978a517b851311cadd01fb43e526feb8993fd43292a99",
+    "member": "6e3ee03d1b7548d4d2774b998354f983766424fd3ada829ef60e88e34064baf3"
+   },
+   "binary": {
+    "run": 48950236028,
+    "artifact": 16606647000,
+    "digest": "sha256:e6eb2c0aa43f5b726d0e8967b8a250baf4d2d899b5ff16d0fa03039d9673d147",
+    "path": "native/proposed/thermo-piston-gas-laws--pump-zero-stroke.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+   "kind": "promoted79",
+   "sha256": "ade8d56299a08b3b031c3221f28482e36a6bac125f346197f60944b20ae32480",
+   "bytes": 2190387,
+   "report": {
+    "run": 48949997526,
+    "runner": "d1d0d12ea5fdc55508dc0e4a210467c99d664544",
+    "artifact": 16605724796,
+    "digest": "sha256:f0df504105dd678ef3222294c77dd816088547b7e45b873456ad617def6046a3",
+    "member": "5c5858d2b8743818c8fa034739e6b34cbeeb037323963a4e1a0a44b602179fec"
+   },
+   "binary": {
+    "run": 48949997526,
+    "artifact": 16606446289,
+    "digest": "sha256:81964966dcffa161b3d59840f5f34810cab7f3ddde9f6345ee3468190bb69275",
+    "path": "native/proposed/thermo-piston-gas-laws--vacuum-pump-boyle-strokes.html"
+   },
+   "strict": 13,
+   "heldOriginalDifference": [
+    [
+     390,
+     "projector",
+     false,
+     false
+    ]
+   ]
+  },
+  {
+   "id": "exp-mechanics-error-lab/af-over-compensated-a-intercept",
+   "kind": "19",
+   "bytes": 2195201,
+   "sha256": "63935294209a613bcece1497d3a30d5d8285f745fe9fc9cefcafb229c8a4764e",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16524560342,
+    "digest": "sha256:db6abe8441506beaacb5410b2618f8048a26a76fd1619b048a89e6448e05bbf5",
+    "member": "122a9b2df9124a83dd22c7ffd9be2ab835c2c89752b15f803e4da32a137f1d47"
+   },
+   "binary": {
+    "artifact": 16523842239,
+    "digest": "sha256:c13f51e4ccef201371b1349616a3f676ad1953300403b8a98a3edef8290db725",
+    "path": "proposed/exp-mechanics-error-lab--af-over-compensated-a-intercept.html"
+   }
+  },
+  {
+   "id": "em-transformer-grid/multi-tap-open-load",
+   "kind": "19",
+   "bytes": 2189931,
+   "sha256": "426b1600c71c4c11e5d64f5afeffe783528210f675870efa1bffedfa98a72f8b",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16524530070,
+    "digest": "sha256:5ba48572b3b3394a48cc482d8f51b2dcd7bfc3bbb01e5b9a525bc2ab2d665ad5",
+    "member": "2ebf9f35879f24f5216045f7703180193c8ce944130c5e29dea4de815489092c"
+   },
+   "binary": {
+    "artifact": 16523037155,
+    "digest": "sha256:293fb1c7d9a28966b9f8ed7badf872f1baf5543b936cbad95118b7fe8875b43a",
+    "path": "proposed/em-transformer-grid--multi-tap-open-load.html"
+   }
+  },
+  {
+   "id": "mech-spring-separation/spring-zero-tangent",
+   "kind": "19",
+   "bytes": 2193826,
+   "sha256": "bbf9cdd2c9311ee3cc2a58084540ec6ac9afa09257121ca8d09e751392285bc2",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16524411964,
+    "digest": "sha256:e81062364929242b362c6896b697846f05481dcfe2e05a098ff10044c60d924b",
+    "member": "42f348659b12cff74e0d256b88b9e49950cc07f76159319148919f910ce39c5c"
+   },
+   "binary": {
+    "artifact": 16524302277,
+    "digest": "sha256:e1885b33fb2a1dd2ff96e99252cf41b3e9775c3c39426039ee1bd5c5891f6a73",
+    "path": "proposed/mech-spring-separation--spring-zero-tangent.html"
+   }
+  },
+  {
+   "id": "mech-dynamic-equilibrium/dead-knot-triangle",
+   "kind": "19",
+   "bytes": 2193193,
+   "sha256": "1da9ef34de010124978bb73aaf0bf987bd1a90bd538000df69432f6601fe9adc",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16524382569,
+    "digest": "sha256:debb491bbeb953640aec6fb6776e694046c2cf76c55e3224f7d91c375aff6661",
+    "member": "3101a9f7af90e35ed816d4f19ba42578e669dfe9ed8ed9bad9725be7f84ecf6a"
+   },
+   "binary": {
+    "artifact": 16524243113,
+    "digest": "sha256:33a5514fcf00afb4db39cd66a5f155e90dec379112dac783666aaad7b3c19ef3",
+    "path": "proposed/mech-dynamic-equilibrium--dead-knot-triangle.html"
+   }
+  },
+  {
+   "id": "mech-vertical-circular/outer-launch-release",
+   "kind": "19",
+   "bytes": 2194908,
+   "sha256": "a24fffef3a018dc1a5062d2494bc2e38cb16733d500db955fa45f085d218cd11",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16524382569,
+    "digest": "sha256:debb491bbeb953640aec6fb6776e694046c2cf76c55e3224f7d91c375aff6661",
+    "member": "3101a9f7af90e35ed816d4f19ba42578e669dfe9ed8ed9bad9725be7f84ecf6a"
+   },
+   "binary": {
+    "artifact": 16524243113,
+    "digest": "sha256:33a5514fcf00afb4db39cd66a5f155e90dec379112dac783666aaad7b3c19ef3",
+    "path": "proposed/mech-vertical-circular--outer-launch-release.html"
+   }
+  },
+  {
+   "id": "mech-vertical-circular/smooth-dome-derail",
+   "kind": "19",
+   "bytes": 2194906,
+   "sha256": "7d6c04c3c3c7575b69e81ab5fa96a50eaaf01d3aa0cb839d42b7625cae796716",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16524166335,
+    "digest": "sha256:26db1a64b5b67c1c517799c12109cc658fb3f17683f854959de616c90f4cc440",
+    "member": "d971776354038f9279d16a7dd9daf307598766430411e625e66aed758d83174a"
+   },
+   "binary": {
+    "artifact": 16523272028,
+    "digest": "sha256:75932c9db8cafe5f2bb3b353551560cb68d6f2e3fb73e21b0c009cb7a099c1c2",
+    "path": "proposed/mech-vertical-circular--smooth-dome-derail.html"
+   }
+  },
+  {
+   "id": "em-transformer-grid/primary-resistor-parallel-users",
+   "kind": "19",
+   "bytes": 2189943,
+   "sha256": "49dc12f4b1576fbd8f4becbc64ed0f5940f3aac4d9d22aedbb48b5e7712bc37b",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16524061856,
+    "digest": "sha256:bbd124fb88b7e2982e5843221a02e376fc5c53ffbe7f4002332200f6eea662c4",
+    "member": "88c5887d70e5b984fdf7e5960a5f21f5074db8e51fdbf89af08f92114a3c8778"
+   },
+   "binary": {
+    "artifact": 16523162541,
+    "digest": "sha256:d8f81ddddea542f9f7e7c3291fc613ceb309b37d75e034f44d28e26947ce735d",
+    "path": "proposed/em-transformer-grid--primary-resistor-parallel-users.html"
+   }
+  },
+  {
+   "id": "mech-spring-separation/incline-spring-sep",
+   "kind": "19",
+   "bytes": 2193825,
+   "sha256": "8411938d74314f61a9e8f05207a3cdd95e9161578dc62f7c6c4e25f0a7e7f88c",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16524061856,
+    "digest": "sha256:bbd124fb88b7e2982e5843221a02e376fc5c53ffbe7f4002332200f6eea662c4",
+    "member": "88c5887d70e5b984fdf7e5960a5f21f5074db8e51fdbf89af08f92114a3c8778"
+   },
+   "binary": {
+    "artifact": 16523162541,
+    "digest": "sha256:d8f81ddddea542f9f7e7c3291fc613ceb309b37d75e034f44d28e26947ce735d",
+    "path": "proposed/mech-spring-separation--incline-spring-sep.html"
+   }
+  },
+  {
+   "id": "mech-vertical-circular/light-rod-full-loop",
+   "kind": "19",
+   "bytes": 2194907,
+   "sha256": "ad243f50ba935d5ae250c91392e705b1515595180aff02a1283f5d9a6fc4bed3",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523686935,
+    "digest": "sha256:813da5c8f04e0c3a58bef3a860aab283ada9ea9e64a7e9dcddf246e5d6a942d3",
+    "member": "91d33e7687dd9cec0d6c149fae2265e2aafcf319e0f4e61d36a54b56604e295a"
+   },
+   "binary": {
+    "artifact": 16523846727,
+    "digest": "sha256:d9a9c873c11671e3f01985dccd606960d48b399d63b289f88bb26768926d751f",
+    "path": "proposed/mech-vertical-circular--light-rod-full-loop.html"
+   }
+  },
+  {
+   "id": "em-ac-generator-rms/duty-square-wave-rms",
+   "kind": "19",
+   "bytes": 2184003,
+   "sha256": "ef80d0b1b6b6d55327a82ab6bef05d032cb9b3be82836aa34f738c5c86a79dd1",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523646923,
+    "digest": "sha256:6c8106d9fc9eb4950bc8092b8f51b51c1ef0c6f581b72b36087b895e4b00a46e",
+    "member": "98dfed3e2c08e39c004d999de11bc9294f39c1f1d632fdf7102985a72cf7767c"
+   },
+   "binary": {
+    "artifact": 16524246276,
+    "digest": "sha256:592c358d2e072c4cea625e5b0f1e607a2e1bd1e26010da392a4fd3b4fb437237",
+    "path": "proposed/em-ac-generator-rms--duty-square-wave-rms.html"
+   }
+  },
+  {
+   "id": "mech-block-conveyor/conveyor-inclined-downward-break",
+   "kind": "19",
+   "bytes": 2188743,
+   "sha256": "a77a4858338224c625ee22415ffc7b311d9f2bda079726fc4fe728ac399a5d0b",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523629246,
+    "digest": "sha256:38c1720eef52679d4befa7197d01736af6e09f74c1b872fe913213685ea8098e",
+    "member": "12a08bb490bdd2fa050000e4abeebe44455d06979a8f65d155f69a7f50f6e674"
+   },
+   "binary": {
+    "artifact": 16523237374,
+    "digest": "sha256:28be56c058831a369a6b6cdea0c1d1603ce73c53e055cb645d7f0747f4432aa2",
+    "path": "proposed/mech-block-conveyor--conveyor-inclined-downward-break.html"
+   }
+  },
+  {
+   "id": "optics-wave-interference/air-wedge-flat-fringes",
+   "kind": "19",
+   "bytes": 2200364,
+   "sha256": "fac70de2259311de76d91707b8f03faeeeb95112d29c9684638e9a2d22e0096b",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523387425,
+    "digest": "sha256:c6dad4a8511c6cd52c806741bb3d137eaf5e8a2b586b5178e6f6070db48e8d3c",
+    "member": "e8f85cdf8103328b2e429507153195297d8f3c43ff50142439b4c40f91e1811f"
+   },
+   "binary": {
+    "artifact": 16523529917,
+    "digest": "sha256:05749fa5b572255b069e8afa06dca931973e6fadb82ff3dc129cbe9f87b268c6",
+    "path": "proposed/optics-wave-interference--air-wedge-flat-fringes.html"
+   }
+  },
+  {
+   "id": "exp-mechanics-error-lab/af-under-compensated-f-intercept",
+   "kind": "19",
+   "bytes": 2195202,
+   "sha256": "eb7ac12ca844db87bcf5d9f9f08fb22e12ddd7c42467ab9189f62b58ff0bf170",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523357537,
+    "digest": "sha256:e60ca45599f1f14b9b0eb93ce61a1e8295763fb3502164991d9c2e7d4e2c2993",
+    "member": "88c3b9053286f86472531a572bdde339422b8ffad1089a057d62be0f3bd23603"
+   },
+   "binary": {
+    "artifact": 16523167596,
+    "digest": "sha256:a1f3d7c51332a445abf0691ea371ade21bc4c4d07b1d61101155a34959d0dfda",
+    "path": "proposed/exp-mechanics-error-lab--af-under-compensated-f-intercept.html"
+   }
+  },
+  {
+   "id": "em-ac-generator-rms/sawtooth-wave-rms",
+   "kind": "19",
+   "bytes": 2184000,
+   "sha256": "f94cbcaba5a06777958a4001341b6706c1e2ff82c9720ea0d1c0bf8dea9ce1a3",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523197968,
+    "digest": "sha256:d0290e21b8bd6b46b282292fb3ea0bc8a31da5cbb13b3ea81cbeb01f1eaa7cd6",
+    "member": "375b85bcf270ed5ee05f66939edb33370ec9627fffd1254870b81f6bf3b039b6"
+   },
+   "binary": {
+    "artifact": 16523859981,
+    "digest": "sha256:9147e3e695174474c1c9dd12be24176826d4436d575cf71e376dcbc4a20623b3",
+    "path": "proposed/em-ac-generator-rms--sawtooth-wave-rms.html"
+   }
+  },
+  {
+   "id": "exp-mechanics-error-lab/af-heavy-hanger-bend",
+   "kind": "19",
+   "bytes": 2195190,
+   "sha256": "07711d88f55112dbfa8822313638aa1e5be9a760f9d190865ab1269c134d3d4f",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523197968,
+    "digest": "sha256:d0290e21b8bd6b46b282292fb3ea0bc8a31da5cbb13b3ea81cbeb01f1eaa7cd6",
+    "member": "375b85bcf270ed5ee05f66939edb33370ec9627fffd1254870b81f6bf3b039b6"
+   },
+   "binary": {
+    "artifact": 16523859981,
+    "digest": "sha256:9147e3e695174474c1c9dd12be24176826d4436d575cf71e376dcbc4a20623b3",
+    "path": "proposed/exp-mechanics-error-lab--af-heavy-hanger-bend.html"
+   }
+  },
+  {
+   "id": "mech-spring-separation/spring-initial-release",
+   "kind": "19",
+   "bytes": 2193829,
+   "sha256": "85b8117e449806c727c7506e973dc8d63d770ab6fad5e20e594a3b3c5a21813b",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523152362,
+    "digest": "sha256:eb6b85a80dc77234cb33b5a0ecc7c2a515e311210928acf596729b88516323c2",
+    "member": "d5efd087076a80ddf4aa5376dda2f2c91be08a9445e59e2a330fa603b612d9d6"
+   },
+   "binary": {
+    "artifact": 16523644520,
+    "digest": "sha256:c26fa8b923646cb97a7bdb8381523e849f75bbac54510c64641e2c2164937c2f",
+    "path": "proposed/mech-spring-separation--spring-initial-release.html"
+   }
+  },
+  {
+   "id": "em-transformer-grid/multi-tap-dual-secondary",
+   "kind": "19",
+   "bytes": 2189936,
+   "sha256": "695a5663e22b770daef53b5413e6af99e78f3620ab36f4f883ac4e9895d97160",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523112425,
+    "digest": "sha256:cede6cfa7db948c4fce96acab7b843422b86db51cff5ca4db3cf08f28de784d5",
+    "member": "75e2c9929b9bd351cf5c17e653d0d4829abccc2aea910b4b63c55bc3df57ec0d"
+   },
+   "binary": {
+    "artifact": 16523719445,
+    "digest": "sha256:58c58eeefd5f78811b40da331aa867335f84287447d461bb9f68ce6614532749",
+    "path": "proposed/em-transformer-grid--multi-tap-dual-secondary.html"
+   }
+  },
+  {
+   "id": "mech-spring-separation/spring-recontact",
+   "kind": "19",
+   "bytes": 2193823,
+   "sha256": "201f6af6346ad15a7cc793f16e9279a5a4ac90bfbabc7bd59ecc9c9ffe7f9737",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16523112425,
+    "digest": "sha256:cede6cfa7db948c4fce96acab7b843422b86db51cff5ca4db3cf08f28de784d5",
+    "member": "75e2c9929b9bd351cf5c17e653d0d4829abccc2aea910b4b63c55bc3df57ec0d"
+   },
+   "binary": {
+    "artifact": 16523719445,
+    "digest": "sha256:58c58eeefd5f78811b40da331aa867335f84287447d461bb9f68ce6614532749",
+    "path": "proposed/mech-spring-separation--spring-recontact.html"
+   }
+  },
+  {
+   "id": "optics-wave-interference/wedge-convex-defect",
+   "kind": "19",
+   "bytes": 2200361,
+   "sha256": "a8d3cdde7ab5952b6026063a36471b5d4f5f6b6ac3015b6ba5490e52159c3bdc",
+   "report": {
+    "run": 48786861691,
+    "artifact": 16522733153,
+    "digest": "sha256:165c86c4ecadd80c113287b4463c78012e99ae9f93fa862e5f8d2b055f50e59e",
+    "member": "5990e455862dc6152e241c0043d96c46c4397c05eefb45084a4825af5965cc74"
+   },
+   "binary": {
+    "artifact": 16524302725,
+    "digest": "sha256:38614b2da4131400ad23e25a455e40f8696dbaaf6e7fcba573eda124db8f4879",
+    "path": "proposed/optics-wave-interference--wedge-convex-defect.html"
+   }
+  },
+  {
+   "id": "thermo-cycles-kinetic-md/md-400-pollen",
+   "kind": "thermal",
+   "bytes": 2190139,
+   "sha256": "90a487efe3ca9344d2f61f5a62cac82cac6d3a752d4f066520e29e6aad4d7e06",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524397875,
+    "digest": "sha256:5cd11e30479dd64920de9b8b7f4d3cfa8ab874f80b758037306b75699dcaacdd"
+   },
+   "binary": {
+    "artifact": 16522608592,
+    "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+    "path": "md-400-pollen.html"
+   }
+  },
+  {
+   "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+   "kind": "thermal",
+   "bytes": 2190148,
+   "sha256": "2f4dae3f6b457775505f81e864f4c33173f7e0d89ce91a52a1e85ac7c31f62ca",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524397875,
+    "digest": "sha256:5cd11e30479dd64920de9b8b7f4d3cfa8ab874f80b758037306b75699dcaacdd"
+   },
+   "binary": {
+    "artifact": 16522608592,
+    "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+    "path": "kinetic-md-300-maxwell.html"
+   }
+  },
+  {
+   "id": "thermo-cycles-kinetic-md/md-fast-sample",
+   "kind": "thermal",
+   "bytes": 2190140,
+   "sha256": "c7e5f8d30513405f976ffbf4750f88f9eaa6749c458171229b9db883070e2d1c",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524397875,
+    "digest": "sha256:5cd11e30479dd64920de9b8b7f4d3cfa8ab874f80b758037306b75699dcaacdd"
+   },
+   "binary": {
+    "artifact": 16522608592,
+    "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+    "path": "md-fast-sample.html"
+   }
+  },
+  {
+   "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+   "kind": "thermal",
+   "bytes": 2190138,
+   "sha256": "d1c8fbeab987ec31f7e1c2e1aeec89313086b323ef2adfc3c45b4cb99c7af720",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524397875,
+    "digest": "sha256:5cd11e30479dd64920de9b8b7f4d3cfa8ab874f80b758037306b75699dcaacdd"
+   },
+   "binary": {
+    "artifact": 16522608592,
+    "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+    "path": "rect-pv-wide.html"
+   }
+  },
+  {
+   "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+   "kind": "thermal",
+   "bytes": 2190144,
+   "sha256": "6e944094b893f18d8dd2496424d39950abef44e718f4010f9bb7e797b7bd1823",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524397875,
+    "digest": "sha256:5cd11e30479dd64920de9b8b7f4d3cfa8ab874f80b758037306b75699dcaacdd"
+   },
+   "binary": {
+    "artifact": 16522608592,
+    "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+    "path": "carnot-ideal-cycle.html"
+   }
+  },
+  {
+   "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+   "kind": "thermal",
+   "bytes": 2190151,
+   "sha256": "dca3b56239c500e37a0bf82ef79e875fefb899050268a4ba4232aca8ab711e7a",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524397875,
+    "digest": "sha256:5cd11e30479dd64920de9b8b7f4d3cfa8ab874f80b758037306b75699dcaacdd"
+   },
+   "binary": {
+    "artifact": 16522608592,
+    "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+    "path": "carnot-crossed-reservoirs.html"
+   }
+  },
+  {
+   "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+   "kind": "thermal",
+   "bytes": 2190146,
+   "sha256": "2c99844fb50067582ed84bb31ef7aa7d7f119505b76da21a6c27b190d8ffebdf",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524397875,
+    "digest": "sha256:5cd11e30479dd64920de9b8b7f4d3cfa8ab874f80b758037306b75699dcaacdd"
+   },
+   "binary": {
+    "artifact": 16522608592,
+    "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+    "path": "rect-pv-thermo-cycle.html"
+   }
+  },
+  {
+   "id": "builder-mechanics-lab/elastic-equal-mass",
+   "kind": "B4",
+   "bytes": 2481434,
+   "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524317931,
+    "digest": "sha256:2f5d6c0880aab2c81c5584f84e7606e3a57f0dd5e795ee8fa7cdcee2929b3f2d"
+   },
+   "binary": {
+    "artifact": 16522583545,
+    "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+    "path": "elastic-equal-mass.html"
+   }
+  },
+  {
+   "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+   "kind": "B4",
+   "bytes": 2481441,
+   "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524317931,
+    "digest": "sha256:2f5d6c0880aab2c81c5584f84e7606e3a57f0dd5e795ee8fa7cdcee2929b3f2d"
+   },
+   "binary": {
+    "artifact": 16522583545,
+    "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+    "path": "atwood-udwadia-analytical.html"
+   }
+  },
+  {
+   "id": "builder-mechanics-lab/ideal-spring-oscillator",
+   "kind": "B4",
+   "bytes": 2481439,
+   "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524317931,
+    "digest": "sha256:2f5d6c0880aab2c81c5584f84e7606e3a57f0dd5e795ee8fa7cdcee2929b3f2d"
+   },
+   "binary": {
+    "artifact": 16522583545,
+    "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+    "path": "ideal-spring-oscillator.html"
+   }
+  },
+  {
+   "id": "builder-mechanics-lab/inelastic-collision",
+   "kind": "B4",
+   "bytes": 2481435,
+   "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524317931,
+    "digest": "sha256:2f5d6c0880aab2c81c5584f84e7606e3a57f0dd5e795ee8fa7cdcee2929b3f2d"
+   },
+   "binary": {
+    "artifact": 16522583545,
+    "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+    "path": "inelastic-collision.html"
+   }
+  },
+  {
+   "id": "builder-mechanics-lab/incline-slide-impact",
+   "kind": "B4",
+   "bytes": 2481436,
+   "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524317931,
+    "digest": "sha256:2f5d6c0880aab2c81c5584f84e7606e3a57f0dd5e795ee8fa7cdcee2929b3f2d"
+   },
+   "binary": {
+    "artifact": 16522583545,
+    "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+    "path": "incline-slide-impact.html"
+   }
+  },
+  {
+   "id": "builder-mechanics-lab/newtons-cradle-chain",
+   "kind": "B4",
+   "bytes": 2481436,
+   "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16524317931,
+    "digest": "sha256:2f5d6c0880aab2c81c5584f84e7606e3a57f0dd5e795ee8fa7cdcee2929b3f2d"
+   },
+   "binary": {
+    "artifact": 16522583545,
+    "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+    "path": "newtons-cradle-chain.html"
+   }
+  },
+  {
+   "id": "mech-conical-turntable/conical-pendulum-steady",
+   "kind": "outside",
+   "bytes": 2197648,
+   "sha256": "a62f91713c7d6c6dd248c121d10450ad62bca59c8c726e90a83090e2c6f15445",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16522713242,
+    "digest": "sha256:3a13a11203659a2a03b654d8a074896ab5afa94dd0e57ed0b12e6958da6b42f4"
+   },
+   "binary": {
+    "artifact": 16524382795,
+    "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+    "path": "conical-pendulum-steady.html"
+   }
+  },
+  {
+   "id": "em-capacitor-millikan/closed-switch-const-u",
+   "kind": "outside",
+   "bytes": 2195524,
+   "sha256": "e7fea056d21c23b377805c479948ec7f47505aa6ac7d5be2b7fb3169d21e715b",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16522713242,
+    "digest": "sha256:3a13a11203659a2a03b654d8a074896ab5afa94dd0e57ed0b12e6958da6b42f4"
+   },
+   "binary": {
+    "artifact": 16524382795,
+    "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+    "path": "closed-switch-const-u.html"
+   }
+  },
+  {
+   "id": "mech-spring-separation/external-pull-early-sep",
+   "kind": "outside",
+   "bytes": 2190341,
+   "sha256": "7be8af359a85df4673e2c6b0e95b3fd823aa7cf489e30f03f47600b84485d448",
+   "report": {
+    "run": 48787279029,
+    "artifact": 16522713242,
+    "digest": "sha256:3a13a11203659a2a03b654d8a074896ab5afa94dd0e57ed0b12e6958da6b42f4"
+   },
+   "binary": {
+    "artifact": 16524382795,
+    "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+    "path": "external-pull-early-sep.html"
+   }
+  }
+ ]
+}
