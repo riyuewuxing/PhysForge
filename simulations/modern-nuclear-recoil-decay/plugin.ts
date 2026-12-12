@@ -157,11 +157,21 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       // Portrait rendering translates the graph in screen space; convert its
       // exact t=0 endpoint back into the base world frame for the host overlay.
       const shift = halfLifeGraphOffset(viewport);
+      // At t=0, leave the trace origin, its ordinate and its legend visible.
+      // A wide chart has a real gutter beside the sample grid. Portrait is unchanged.
+      const shelf = viewport && viewport.width > 500 ? (() => {
+        const m = createWorldMapper(viewport);
+        const left = m.toScreen(-1.8, .9).x - (viewport.height<315 && !viewport.canvasControlHandles ? 10 : 0);
+        if (left < 134) return undefined;
+        const width = Math.min(182, left - 33), top = Math.max(6, m.toY(0) - 84);
+        return {x:Math.max(6,left-width-22),y:top+20,top:top+44,bottom:Math.min(viewport.height-6, top+193),editorWidth:width,measuredEditorLeft:left-width-10};
+      })() : undefined;
       return [{
         id: 'n03-half-life-initial-sample',
         label: 't=0 初始样本',
         keys: ['nucleiCountN0'],
         position: { x: 0.15 + shift.x, y: 0.9 + shift.y },
+        ...(shelf ? { ownerLane: shelf } : {}),
         requiredLayer: 'main'
       }];
     }
@@ -245,7 +255,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       width: 580,
       height: 440,
       viewBox: params.mode==='cloud-chamber-recoil'?RECOIL_EXPORT_BOUNDS:{ minX: -2.4, minY: -1.6, maxX: 2.4, maxY: 1.6 },
-      title: '云室衰变径迹与核反应配图',
+      title: params.mode === 'half-life-mc' ? '半衰期：合成样本与理论期望' : '云室衰变径迹与核反应配图',
       primitives: primitives.map(prim => prim.kind === 'text' ? {
         ...prim,
         svgFontSize: /^(?:G\d+|[\d.]+|N\/N₀|t \/ s)$/.test(prim.text) ? 14 :
@@ -348,6 +358,8 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
         const c = i % cols;
         ctx.fillStyle = state.decayedFlags[i] ? (projector?'#cbd5e1':'#334155') : (projector?'#15803d':'#4ade80');
         const point = m.toScreen(gx0 + c * cell, gy0 - r * cell);
+        // Leave real ink clearance for the 0.5 tick in the short, wide file.
+        if(viewport.width>500 && viewport.height<315 && !viewport.canvasControlHandles)point.x-=10;
         ctx.fillRect(point.x, point.y, m.len(cell * 0.78), m.len(cell * 0.78));
       }
 
@@ -393,7 +405,14 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       for(const tick of plot.ticksX){const a=graph.toScreen(tick.x,-.9),b=graph.toScreen(tick.x,-.95),p=graph.toScreen(tick.x,-1.1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='center';ctx.fillText(tick.text,p.x,p.y);}
       for(const tick of plot.ticksY){const a=graph.toScreen(.1,tick.y),b=graph.toScreen(.15,tick.y),p=graph.toScreen(.06,tick.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='right';ctx.fillText(tick.text,p.x,p.y+4*mark);}
       const yl=graph.toScreen(.15,1.04),xl=graph.toScreen(2.1,-1.3);ctx.textAlign='center';ctx.fillText('N/N₀',yl.x,yl.y);ctx.textAlign='right';ctx.fillText('t / s',xl.x,xl.y);
-      const compact = halfLifeCompactColumnFrame(viewport);
+      // CSS lettering is not part of the physical scale. In a short wide pupil
+      // canvas reserve two real caption rows instead of spilling N(t) onto the data.
+      const compact = halfLifeCompactColumnFrame(viewport) ??
+        (viewport.width > 500 && viewport.height < 315 && !viewport.canvasControlHandles ? {
+          summary:{x:viewport.width*.5,y:19},
+          gridLegend:{x:viewport.width*.32,y:47},
+          graphLegend:{x:viewport.width*.68,y:47}
+        } : undefined);
       const gridLegendAnchor=compact?.gridLegend ?? (portrait?m.toScreen(0,1.77):m.toScreen(-1.05,1.16));
       // Keep the unscaled grid legend clear of the anchored ordinate label.
       const yAxisObstacle={x:yl.x,y:yl.y-tickPx*.35,width:ctx.measureText('N/N₀').width+8,height:tickPx+8};

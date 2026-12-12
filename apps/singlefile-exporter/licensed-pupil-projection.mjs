@@ -102,6 +102,12 @@ const cases={
   ]
 };
 const added = {
+  // These six native classroom entries had a visual-only border toggle, no canvas growth.
+  // Each model has its own invocation and switching to an unlisted case ends ownership.
+  "comp-relativity-quantum-tunneling": ["minkowski-lorentz-twins"],
+  "stse-em-devices-suite": ["hall-electron-vs-hole","flowmeter-open-circuit"],
+  "modern-rutherford-bohr": ["bohr-balmer-ensemble-vs-single","bohr-photon-vs-electron-excitation"],
+  "modern-nuclear-recoil-decay": ["half-life-mc-ensemble"],
   "circuit-dc-capacitor-mna": [
     "bridge-capacitor-polarity",
     "closed-circuit-max-power",

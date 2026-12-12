@@ -584,7 +584,8 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     }
     // In the 370×220 classroom file canvas, screen-sized labels no longer fit
     // inside the scale-mapped sketch. Keep the arrows/data at their physical coordinates.
-    const shallowSchoolFrame=!viewport.presentationReadoutArea&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235;
+    const shallowSchoolFrame=(!viewport.presentationReadoutArea&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235) ||
+      ((params.device==='hall-sensor'||params.device==='em-flowmeter')&&viewport.width>500&&viewport.height<=310);
     for (const cue of diagram.cues) {
       const a=m.toScreen(cue.x,cue.y),b=m.toScreen(cue.x+cue.dx,cue.y+cue.dy);
       const angle=Math.atan2(b.y-a.y,b.x-a.x),size=8*strokeScale;
@@ -602,7 +603,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         // carrier-direction label stays over its own arrow, without covering either name.
         ctx.save();
         if(cue.id==='hall-carrier-drift'){
-          ctx.textAlign='center';ctx.fillText(cue.label,(a.x+b.x)/2,(a.y+b.y)/2-8*mark);
+          if(viewport.width>500){
+            ctx.textAlign='right';ctx.fillText(cue.label,m.toScreen(-1.31,0).x-6,m.toY(0)-23*mark);
+          }else{
+            ctx.textAlign='center';ctx.fillText(cue.label,(a.x+b.x)/2,(a.y+b.y)/2-8*mark);
+          }
         }else{
           const left=cue.id==='hall-equilibrium-electric',end=diagram.parts.find(q=>q.id===(left?'hall-current-left':'hall-current-right'))!;
           const edge=m.toScreen(end.x+(left?-1:1)*end.width/2,end.y).x,gap=5*mark;
@@ -610,7 +615,13 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         }
         ctx.restore();
       }else{
-        ctx.fillText(cue.label,(a.x+b.x)/2+6*mark,(a.y+b.y)/2-8*mark);
+        if(shallowSchoolFrame&&viewport.width>500&&params.device==='hall-sensor'&&cue.id==='hall-current'){
+          ctx.save();ctx.textAlign='left';ctx.fillText(cue.label,Math.max(a.x,b.x)+8,(a.y+b.y)/2-6);ctx.restore();
+        }else if(shallowSchoolFrame&&viewport.width>500&&params.device==='em-flowmeter'&&cue.id==='flowmeter-flow'){
+          ctx.save();ctx.textAlign='right';ctx.fillText(cue.label,m.toScreen(-1.45,0).x-7,(a.y+b.y)/2+4);ctx.restore();
+        }else{
+          ctx.fillText(cue.label,(a.x+b.x)/2+6*mark,(a.y+b.y)/2-8*mark);
+        }
       }
     }
     ctx.fillStyle=annotation;ctx.font=`${bodyPx}px system-ui, sans-serif`;ctx.textAlign='center';
@@ -621,6 +632,18 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       ctx.fillStyle=terminal?(projector?'#0f172a':'#f8fafc'):annotation;
       ctx.font=terminal?`bold ${terminalPx}px system-ui, sans-serif`:`${bodyPx}px system-ui, sans-serif`;
       let baseline=p.y;
+      if(shallowSchoolFrame && viewport.width>500 && params.device==='hall-sensor' && label.text.startsWith('横向电势差')){
+        // Upper terminal has a separate sign; never make it part of the U_H caption.
+        const upper=diagram.labels.find(q=>q.text.startsWith('上 '));
+        if(upper){
+          ctx.save();ctx.font=`bold ${terminalPx}px system-ui, sans-serif`;const ascent=measureInk(upper.text).ascent;ctx.restore();
+          baseline=Math.min(baseline,m.toScreen(upper.x,upper.y).y-ascent-measureInk(label.text).descent-5*mark);
+        }
+      }
+      if(shallowSchoolFrame && viewport.width>500 && params.device==='hall-sensor' && terminal){
+        const pen=measureInk(label.text);
+        baseline=label.text.startsWith('上 ')?m.toY(.375)-pen.descent-3:m.toY(-.375)+pen.ascent+2;
+      }
       // Keep the cyclotron hardware caption separate from the two live readout lines.
       // This is a Canvas-only placement; the shared 3D/export geometry stays unchanged.
       if(params.device==='cyclotron'&&label.text.startsWith('D 形盒')&&viewport.presentationReadoutArea){
@@ -651,6 +674,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         }
       }
       let x=p.x;
+      if(shallowSchoolFrame&&viewport.width>500&&params.device==='hall-sensor'&&terminal)x=m.toScreen(.35,0).x;
       if(params.device==='mhd-generator'&&(label.text==='外负载 R'||label.text==='导电流体通道')){
         const ink=measureInk(label.text),gap=Math.max(3,3*mark);
         const part=(id:string)=>diagram.parts.find(q=>q.id===id)!;
@@ -794,11 +818,32 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     ctx.restore();
   },
   getDirectScalarGroups:(params,viewport)=>{
-    type OwnerLane = {x:number;y:number;top:number;bottom:number;editorWidth?:number};
+    type OwnerLane = {x:number;y:number;top:number;bottom:number;editorWidth?:number;measuredEditorLeft?:number};
     const groups:(DirectScalarGroup & {ownerLane?:OwnerLane})[]=[];
     // Hall/flow controls retain their real model anchors. At a narrow screen
     // the idle chip and its scrollable editor take only a blank local lane.
     const sensorLane=():OwnerLane|undefined=>{
+      // Reserve real space beside the left terminal, not on top of the field,
+      // voltage signs or drift arrows. These two classroom controls only.
+      if(viewport && viewport.width>500 && (params.device==='hall-sensor'||params.device==='em-flowmeter')){
+        const m=createWorldMapper(viewport);
+        const hall=params.device==='hall-sensor';
+        const left=m.toScreen(hall?-1.31:-1.45,0).x-(hall&&viewport.height<=310?36:0);
+        if(hall&&left<130&&viewport.width>=900&&viewport.height>=500){
+          // Narrow Web presentation: the formula occupies the far right.
+          // The inner shelf is after the B rail, not over the semiconductor.
+          const rail=m.toScreen(1.28,0).x,y=m.toY(0);
+          const top=y-140,bottom=y-28;
+          return {x:rail+4,y:y-6,top,bottom,editorWidth:116,measuredEditorLeft:rail+16};
+        }
+        if(left>=130){
+          const short=viewport.height<=310,editorWidth=short?114:Math.min(184,left-31),y=m.toY(0),up=y>=245;
+          const top=up?y-221:Math.max(6,y-115),bottom=up?y-30:y-25;
+          if(bottom-top>=66){
+            return {x:short?6:Math.max(6,left-editorWidth-21),y:y-6,top,bottom,editorWidth,measuredEditorLeft:short?18:left-editorWidth-9};
+          }
+        }
+      }
       // The real short file canvas is 370×220, not the page's 390×640.
       // Its top/right shelf has the same visible height as the taller file's shelf.
       const shallowFile=viewport&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235&&
