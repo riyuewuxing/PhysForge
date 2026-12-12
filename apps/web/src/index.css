@@ -1943,3 +1943,12 @@ input[type="range"].pf-slider::-moz-range-thumb {
   #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="fullscreen-formula"]:has([data-readout-id="speed-statistics"]) { padding-block:4px; }
   #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="stage-formula-readouts"]:has([data-readout-id="speed-statistics"]) { margin-block-start:2px; padding-block-start:2px; }
 }
+
+/* E01 uses a responsive formula font inside a horizontal scroller.
+   Reserve the actual descent of subscripts and denominator line boxes
+   rather than reducing notation, removing overflow or suppressing inputs. */
+@media(min-width:900px) and (orientation:landscape){
+  [data-model-id="em-electrostatic-field"] [data-testid="fullscreen-formula"] :is([data-testid="live-formula-deflection-acceleration"], [data-testid="live-formula-two-charge-potential"]) .katex-display > .katex { padding-block-end:.25em; }
+  /* The draggable q/m used an inline border through m. Fit both rows of the fraction. */
+  [data-model-id="em-electrostatic-field"] [data-testid="fullscreen-formula"] [data-testid="live-formula-deflection-acceleration"] .katex-html .pf-live-var:has([data-param="testChargeRatio"]) { display:inline-block; padding-block-end:max(3px,.08em); }
+}
