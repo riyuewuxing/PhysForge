@@ -1,5 +1,5 @@
 import { fixedClock } from '../stage/clockPolicy.js';
-import { advancePhysicalTime, budgetFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
+import { advancePhysicalTime, settleFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';
 import { isStockS02Story } from '../presentation/storyCamera.js';
 import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-3d-magnetic-fields/engine.js';
@@ -4107,7 +4107,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         controlSimulation: (action) => {
           const current=latestRef.current;
           const playing = (action === 'play' || action === 'reset-play') &&
-            !fixedClock(current.plugin.meta.id,current.params);
+            !fixedClock(current.plugin.meta.id,current.params,current.plugin.timeSemantics);
           latestRef.current.isPlaying = playing;
           latestRef.current.scrubTime = null;
           storyCallbacksRef.current.onStoryPlaying?.(playing);
@@ -4278,7 +4278,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const { plugin: owner, params: pm } = current;
     const state = simStateRef.current;
     if (state === null || quanta === 0) return null;
-    if (fixedClock(owner.meta.id,pm)) {
+    if (fixedClock(owner.meta.id,pm,owner.timeSemantics)) {
       if (current.isPlaying) {
         current.isPlaying = false;
         lastFrameMsRef.current = null; accumulatorRef.current = 0;
@@ -4620,10 +4620,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         return;
       }
 
-      const budget = budgetFrame(lastFrameMsRef.current, nowMs, speed, accumulatorRef.current);
+      const start=lastFrameMsRef.current;
       lastFrameMsRef.current = nowMs;
-      accumulatorRef.current = budget.carry;
-      const result = integrate(budget.quanta, false, runner);
+      const {result,carry}=settleFrame(start,nowMs,speed,accumulatorRef.current,
+        q=>integrate(q,false,runner),()=>performance.now());
+      accumulatorRef.current=carry;
       if (!result) return;
       renderFrameToCanvas();
 

@@ -561,11 +561,11 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
         : [...s.activeLayers, layerId]
     })),
 
-  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params))?false:playing, scrubTime: playing ? null : s.scrubTime,
+  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params,s.loadedPlugin.timeSemantics))?false:playing, scrubTime: playing ? null : s.scrubTime,
     autoFreezeBadge: playing ? null : s.autoFreezeBadge })),
   togglePlaying: () =>
     set((s) => ({
-      isPlaying: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params))?false:!s.isPlaying,
+      isPlaying: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params,s.loadedPlugin.timeSemantics))?false:!s.isPlaying,
       scrubTime: !s.isPlaying ? null : s.scrubTime,
       autoFreezeBadge: !s.isPlaying ? null : s.autoFreezeBadge
     })),
@@ -693,7 +693,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       isPlaying: false,
       scrubTime: null,
-      stepOnceNonce: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params))?s.stepOnceNonce:s.stepOnceNonce + 1
+      stepOnceNonce: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params,s.loadedPlugin.timeSemantics))?s.stepOnceNonce:s.stepOnceNonce + 1
     })),
   setScrubTime: (t) => set({ scrubTime: t }),
   setTelemetry: (telemetry) => set({ telemetry })

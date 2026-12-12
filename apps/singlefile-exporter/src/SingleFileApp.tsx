@@ -1,7 +1,7 @@
 import { usePresentationSurface } from '../../web/src/presentation/usePresentationSurface.js';
 import { IntervalLens } from '../../web/src/components/IntervalLens.js';
 import type { ReadingContext } from '@physforge/sim-sdk';
-import { advancePhysicalTime, budgetFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
+import { advancePhysicalTime, settleFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
 import { isDirectObservationPatch } from '../../web/src/stage/directObservation.js';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
 import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
@@ -326,7 +326,9 @@ export const SingleFileApp: React.FC = () => {
   );
   const measuredScope=baseMeasuredScope||(regenSlice&&params.mode==='regen-brake');
   const mechanicsTapeStatic=mechanicsErrorSlice&&params.scenario==='synthetic-tape';
-  const thermoStaticSliceFor=(params:ParamRecord)=>(mechanicsErrorSlice&&params.scenario==='synthetic-tape')||(thermoSlice&&params.mode!=='stop-pin-cylinder')||(thermalCycleSlice&&params.mode!=='kinetic-md-box')||quantumSlice||(atomicSlice&&params.mode==='bohr')||(nuclearSlice&&params.mode!=='half-life-mc')||(relativitySlice&&params.mode==='minkowski-relativity');
+  const thermoStaticSliceFor=(params:ParamRecord)=>
+    (typeof targetPlugin.timeSemantics==='function' ? targetPlugin.timeSemantics(params) : targetPlugin.timeSemantics)==='static-analytic'||
+    (mechanicsErrorSlice&&params.scenario==='synthetic-tape')||(thermoSlice&&params.mode!=='stop-pin-cylinder')||(thermalCycleSlice&&params.mode!=='kinetic-md-box')||quantumSlice||(atomicSlice&&params.mode==='bohr')||(nuclearSlice&&params.mode!=='half-life-mc')||(relativitySlice&&params.mode==='minkowski-relativity');
   const thermoStaticSlice=thermoStaticSliceFor(params);
   const [activeLayers, setActiveLayers] = useState<string[]>(() =>
     __INITIAL_PRESET_DATA__?.visibleLayers?.length
@@ -1078,10 +1080,11 @@ export const SingleFileApp: React.FC = () => {
         lastFrameMsRef.current = nowMs;
         return;
       }
-      const budget = budgetFrame(lastFrameMsRef.current, nowMs, latestRef.current.playbackSpeed, accRef.current);
+      const start=lastFrameMsRef.current;
       lastFrameMsRef.current = nowMs;
-      accRef.current = budget.carry;
-      const result = integrate(budget.quanta, false);
+      const {result,carry}=settleFrame(start,nowMs,latestRef.current.playbackSpeed,accRef.current,
+        q=>integrate(q,false),()=>performance.now());
+      accRef.current=carry;
       if (!result) return;
       drawCanvas();
       syncPlot();
@@ -1221,7 +1224,7 @@ export const SingleFileApp: React.FC = () => {
               setIsPlaying((p) => !p);
               setScrubTime(null);
             }}
-            className={waveOpticsSlice||thermoStaticSlice?"pf-touch-target inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl border opacity-40 cursor-not-allowed":"pf-touch-target inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold cursor-pointer"}
+            className={transformerSlice||waveOpticsSlice||thermoStaticSlice?"pf-touch-target inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl border opacity-40 cursor-not-allowed":"pf-touch-target inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold cursor-pointer"}
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             <span>{isPlaying ? '暂停' : '运行'}</span>
@@ -1255,7 +1258,7 @@ export const SingleFileApp: React.FC = () => {
             <span>复位</span>
           </button>
           <select
-            aria-label="播放倍速" disabled={waveOpticsSlice||thermoStaticSlice}
+            aria-label="播放倍速" disabled={transformerSlice||waveOpticsSlice||thermoStaticSlice}
             value={playbackSpeed}
             onChange={(e) => setPlaybackSpeed(Number(e.target.value))}
             className="pf-touch-target rounded-xl border px-2 py-1 text-sm"
@@ -1269,7 +1272,7 @@ export const SingleFileApp: React.FC = () => {
           </select>
           <button
             type="button"
-            disabled={waveOpticsSlice||thermoStaticSlice}
+            disabled={transformerSlice||waveOpticsSlice||thermoStaticSlice}
             onClick={() => setStrobeEnabled((v) => !v)}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{ borderColor: strobeEnabled ? 'var(--pf-accent)' : 'var(--pf-border)' }}

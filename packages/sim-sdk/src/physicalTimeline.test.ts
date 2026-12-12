@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advancePhysicalTime, budgetFrame, PHYSICS_DT as h, retainSample, SINGLE_STEP_QUANTA,
+import { advancePhysicalTime, settleFrame, budgetFrame, PHYSICS_DT as h, retainSample, SINGLE_STEP_QUANTA,
   withDisplayTail, type PhysicalSample } from './physicalTimeline.js';
 import type { SimulationEngine } from './index.js';
 
@@ -92,5 +92,42 @@ describe('accepted time belongs to the solver, never the display', () => {
     retainSample(samples,{ t:8*h },2);
     expect(samples).toEqual([{t:4*h},{t:8*h}]);
     expect(() => retainSample(samples,{t:1*h},2)).toThrow();
+  });
+});
+
+describe('foreground debt service independent of solver time',()=>{
+  for(const hz of [2,3,5,7,10,12,17,20,60,144]) it('normal work at 2×, '+hz+' Hz: all 480 solver steps and 120 samples',()=>{
+    const {request,rows}=experiment();
+    let carry=0,total=0;
+    for(let i=0;i<hz;i++){
+      const paid=settleFrame(1000*i/hz,1000*(i+1)/hz,2,carry,q=>{
+        const r=advancePhysicalTime({...request,quanta:q});
+        Object.assign(request,{state:r.state,time:r.time,lastRecorded:r.lastRecorded});
+        return r;
+      },()=>0);
+      carry=paid.carry;total+=paid.steps;
+    }
+    expect(total).toBe(480);
+    expect(carry).toBeCloseTo(0,9);
+    expect(rows.length).toBe(120);
+    rows.forEach((s,i)=>{expect(s.t).toBeCloseTo((i+1)/60,11);expect(s.state.x).toBeCloseTo(s.t+s.t*s.t,11);});
+  });
+  it('expensive engines yield, preserve all unpaid debt, and never spin forever',()=>{
+    let cost=0;
+    const run=(steps:number)=>({steps,reason:null});
+    const a=settleFrame(0,1000,2,0,run,()=>{cost+=7;return cost;});
+    expect([a.steps,a.carry,a.batches]).toEqual([24,456,1]);
+    const b=settleFrame(1000,1000,2,a.carry,run,()=>0);
+    expect([b.steps,b.carry,b.batches]).toEqual([288,168,12]);
+    const c=settleFrame(1000,1000,2,b.carry,run,()=>0);
+    expect(c.carry).toBeCloseTo(0,11);expect(a.steps+b.steps+c.steps).toBe(480);
+  });
+  it('a terminal substep or teacher predicate ends a later batch before any further quantum',()=>{
+    for(const reason of ['terminal','predicate']){
+      let calls=0;
+      const r=settleFrame(0,290,2,0,steps=>++calls===3?{steps:1,reason}:{steps,reason:null},()=>0);
+      expect(r.result?.reason).toBe(reason);expect(r.steps).toBe(49);expect(calls).toBe(3);expect(r.carry).toBe(0);
+    }
+    expect(()=>settleFrame(0,250,2,0,steps=>({steps:steps-1,reason:null}),()=>0)).toThrow();
   });
 });

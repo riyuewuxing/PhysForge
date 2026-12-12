@@ -189,7 +189,7 @@ const ClassroomApp: React.FC = () => {
   const projectileHalted = useClassroomStore(state =>
     state.loadedPlugin.meta.id === 'mech-projectile-coupling' && Boolean(state.telemetry.observables.terminal));
   const projectileLocked=()=>plugin.meta.id==='mech-projectile-coupling'&&Boolean(useClassroomStore.getState().telemetry.observables.terminal);
-  const clockLocked=fixedClock(plugin.meta.id,store.params);
+  const clockLocked=fixedClock(plugin.meta.id,store.params,plugin.timeSemantics);
   const thermoStatic=mechanicsTapeStatic||(plugin.meta.id==='thermo-piston-gas-laws'&&store.params.mode!=='stop-pin-cylinder')||(thermalCycle&&store.params.mode!=='kinetic-md-box')||quantumStatic||atomicStatic||nuclearStatic||relativityStatic;
   const v2Plugin = plugin as SimulationPluginV2<ParamRecord, unknown>;
   const liveFormulas = selectLiveFormulas(isSimulationPluginV3(plugin) ? plugin.liveFormulas : undefined, store.params);

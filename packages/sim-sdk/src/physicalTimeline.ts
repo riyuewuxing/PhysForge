@@ -27,6 +27,36 @@ export function budgetFrame(previousMs: number, nowMs: number, speed: number, ca
   return { quanta, carry: Math.max(0, credit - quanta) };
 }
 
+/**
+ * One foreground paint can owe several solver batches (e.g. 2× on a
+ * projector at 5 Hz owes 96 quanta, not just 24). Drain cheap work while
+ * leaving a bounded turn to the browser. The host commits all events and
+ * history at each call. The last result only chooses the pose to paint.
+ * No timer or budget is used by the solver. No integration step is enlarged.
+ * A pause requested by an event/freeze ends the turn immediately.
+ */
+export function settleFrame<T extends { steps:number; reason:string|null }>(
+  previousMs:number, nowMs:number, speed:number, carry:number,
+  run:(quanta:number)=>T|null, monotonicMs:()=>number
+):{ result:T|null; carry:number; steps:number; batches:number } {
+  let part=budgetFrame(previousMs,nowMs,speed,carry);
+  let result:T|null=null,steps=0,batches=0;
+  // The normal high-refresh path does not even read the profiling clock.
+  const deadline=part.carry+ROUND_OFF>=1 ? monotonicMs()+6 : 0;
+  while(part.quanta) {
+    const delivered=run(part.quanta);
+    if(!delivered) return {result,steps,batches,carry:0}; // inactive owner
+    if(!Number.isInteger(delivered.steps)||delivered.steps<1||delivered.steps>part.quanta||
+       (delivered.reason===null && delivered.steps!==part.quanta))
+      throw new RangeError('Incomplete physical batch without a stop');
+    result=delivered;steps+=result.steps;batches++;
+    if(result.reason!==null) return {result,steps,batches,carry:0};
+    if(part.carry+ROUND_OFF<1 || batches>=12 || !(monotonicMs()<deadline)) break;
+    part=budgetFrame(nowMs,nowMs,0,part.carry);
+  }
+  return {result,steps,batches,carry:part.carry};
+}
+
 export interface PhysicalSample<State> {
   readonly t: number;
   readonly state: State;

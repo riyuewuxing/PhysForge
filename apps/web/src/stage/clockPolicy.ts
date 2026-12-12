@@ -3,7 +3,9 @@ import type { ParamRecord } from '@physforge/sim-sdk';
 /** A hidden oscilloscope does not imply a frozen clock (an optical sweep can
  * still run). Only genuinely fixed comparison modes reject play AND step.
  * Re-evaluate against the live parameters, including imperative story edits. */
-export function fixedClock(id:string, params:ParamRecord):boolean {
+type Declaration='static-analytic'|((params:ParamRecord)=>'static-analytic'|'evolving');
+export function fixedClock(id:string, params:ParamRecord, declaration?:Declaration):boolean {
+  if ((typeof declaration==='function' ? declaration(params) : declaration)==='static-analytic') return true;
   switch(id) {
     case 'em-transformer-grid':
     case 'optics-wave-interference':
