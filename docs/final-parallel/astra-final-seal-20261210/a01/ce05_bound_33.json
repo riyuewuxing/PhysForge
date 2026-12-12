@@ -1,0 +1,316 @@
+{
+  "product": "c01339fa6896f760f6f411cf439459022f59d140",
+  "origin": "0eb479957df868b758d7f2fada68e2aea06ba22a",
+  "scope": "All changed classroom natives and original controls after editor positioning. Remaining B4 and B2 HTMLs compiled in engineering against the same product. Reverse the header label only in the seven heat HTMLs. Eight E02 HTMLs must match the actual pre-promotion signed trial. Controls must match 0eb47 byte-for-byte.",
+  "pins": {
+    "adapter": "4f73a606e5aace1897763d86e32c8d39fc1055b6",
+    "css": "a6e8197050f53285dfd00dfe1be5f1ad34609642"
+  },
+  "sourcePins": {
+    "apps/singlefile-exporter/licensed-pupil-projection.mjs": "4f73a606e5aace1897763d86e32c8d39fc1055b6",
+    "apps/singlefile-exporter/src/licensedPupilViewportBudget.css": "af300305a11e568865e9965289d1db9320a49d67",
+    "apps/singlefile-exporter/src/licensedMotionTrace.css": "b901592fa6e58bd29ee1452050ec4b1fca8d144b",
+    "apps/singlefile-exporter/src/licensedThermoHeading.css": "f328cf8d76e53ae14aa6a50e856db8c06fd0aa20",
+    "apps/web/src/index.css": "42124337e6f9af390a77403484504d7e1b2ffcc8",
+    "apps/singlefile-exporter/src/licensedInductionInk.ts": "2c7b1c048301dfde6bfd2283f924d76b9e8ea0d6",
+    "apps/singlefile-exporter/src/licensedInductionAxes.css": "cf20197d0f269774ba06fe5020e1bcd51fdae027",
+    "apps/singlefile-exporter/src/licensedInlineTrace.ts": "3622542f0928ac9bcaea01426f25b77378f26ff8",
+    "apps/singlefile-exporter/src/licensedCompactLab.css": "d6f73e621f87f9f77922bb242d3b83802d6d8305",
+    "apps/singlefile-exporter/src/licensedSpectrumTrace.css": "0d4cb9890168d36e44782e0250a2d768ade02ef4",
+    "apps/singlefile-exporter/src/licensedPanelTrace.css": "8b73c72da349d7482f265e961c670308e180ee54",
+    "apps/web/src/components/DirectScalarControls.tsx": "af25732cce6d4209f929bfd2ebb4c951708f4da1",
+    "apps/web/vite.config.ts": "8d994d15bbeaf6f2e33174cf14440b1d1319a6ed",
+    "simulations/em-capacitor-millikan/layout.ts": "ee33453b5db7f8ccf533251bec49274b524c188d",
+    "simulations/em-capacitor-millikan/plugin.ts": "a66836eb8a10f17c83c6bfecd0fb7752e401284a",
+    "simulations/thermo-cycles-kinetic-md/plugin.ts": "10dbf1901879e0b1cef2cc82840461c784a6ef3c"
+  },
+  "rows": [
+    {
+      "id": "mech-conical-turntable/turntable-breakout",
+      "previous": "9fccdee1749905aee61bcb1b7c81952cd2514515c69d235e1fb616719a128d95",
+      "priorBytes": 2203039,
+      "sha256": "9fccdee1749905aee61bcb1b7c81952cd2514515c69d235e1fb616719a128d95",
+      "bytes": 2203039,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-conical-turntable/conical-pendulum-steady",
+      "previous": "178e6f47d279fca3092effa8ac3aab549e040c9ef024680b4f682adc77e7a1b7",
+      "priorBytes": 2203044,
+      "sha256": "178e6f47d279fca3092effa8ac3aab549e040c9ef024680b4f682adc77e7a1b7",
+      "bytes": 2203044,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-spring-separation/horizontal-natural-length-sep",
+      "previous": "e86ac4a36c03afc98f61a8ba2602231c4b08226157e4b4cb646680b3d49f3db0",
+      "priorBytes": 2195657,
+      "sha256": "e86ac4a36c03afc98f61a8ba2602231c4b08226157e4b4cb646680b3d49f3db0",
+      "bytes": 2195657,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-conical-turntable/turntable-friction-flip",
+      "previous": "3fa03ca854815ceff8e3d3c6f9e6d7d6865b77c49505fcbef1d243f7c2257e28",
+      "priorBytes": 2203044,
+      "sha256": "3fa03ca854815ceff8e3d3c6f9e6d7d6865b77c49505fcbef1d243f7c2257e28",
+      "bytes": 2203044,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-conical-turntable/turntable-a-dominant",
+      "previous": "765b8ecf6ee5d72694629c549eee5dbacd17e25ea9cc6dc9bcf449b8239de356",
+      "priorBytes": 2203041,
+      "sha256": "765b8ecf6ee5d72694629c549eee5dbacd17e25ea9cc6dc9bcf449b8239de356",
+      "bytes": 2203041,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-conical-turntable/turntable-balanced",
+      "previous": "54d62d5aae15bbc7ff823678eecf68d7f19f0553c9cef1b7325e14a1ef00fb5e",
+      "priorBytes": 2203039,
+      "sha256": "54d62d5aae15bbc7ff823678eecf68d7f19f0553c9cef1b7325e14a1ef00fb5e",
+      "bytes": 2203039,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-conical-turntable/conical-pendulum-rest",
+      "previous": "d3a51272b63453e4bd93d5a310e342d6cefc9b9341ec340ae1e8f9504aa7fb39",
+      "priorBytes": 2203042,
+      "sha256": "d3a51272b63453e4bd93d5a310e342d6cefc9b9341ec340ae1e8f9504aa7fb39",
+      "bytes": 2203042,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-spring-separation/external-pull-early-sep",
+      "previous": "fe840b5fd1ee930ac1e942105da7cb6b490e1495d927ea76ae00caa2d3a5842d",
+      "priorBytes": 2195651,
+      "sha256": "fe840b5fd1ee930ac1e942105da7cb6b490e1495d927ea76ae00caa2d3a5842d",
+      "bytes": 2195651,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-kinematics-chase/catchup-acceleration",
+      "previous": "502c0ae1b8449d715aed074ed542afb1e33057bc41efe705ecdd810ab3223fb0",
+      "priorBytes": 2177266,
+      "sha256": "502c0ae1b8449d715aed074ed542afb1e33057bc41efe705ecdd810ab3223fb0",
+      "bytes": 2177266,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-kinematics-chase/both-braking-lock",
+      "previous": "c2aa9c71638dca5c7b33ebde1da6ee4b8860b3217e489c8a21003b74399db2ae",
+      "priorBytes": 2177263,
+      "sha256": "c2aa9c71638dca5c7b33ebde1da6ee4b8860b3217e489c8a21003b74399db2ae",
+      "bytes": 2177263,
+      "kind": "unchanged"
+    },
+    {
+      "id": "mech-kinematics-chase/brake-safe-margin",
+      "previous": "3686f9b616a055a33af811375fece1ca2044e0605f6b218ff56c3acb23cb0b9c",
+      "priorBytes": 2177263,
+      "sha256": "3686f9b616a055a33af811375fece1ca2044e0605f6b218ff56c3acb23cb0b9c",
+      "bytes": 2177263,
+      "kind": "unchanged"
+    },
+    {
+      "id": "em-capacitor-millikan/top-plate-grounded-potential",
+      "previous": "343bd1b498e753aa420f16f0128b79f5ec755783b1858ac052b00254272767dd",
+      "priorBytes": 2201274,
+      "sha256": "c18a6ce33552575b14b9c639b59e7fd0c8881c70760cc39b6bbb53663e58b403",
+      "bytes": 2204296,
+      "kind": "new owner",
+      "archive": 16610723141,
+      "zip": "sha256:7b8b078e3c18e89e912387053dfe83aa1511161a12307ce03691f1a076f5e5aa"
+    },
+    {
+      "id": "em-capacitor-millikan/capacitor-reversed-polarity",
+      "previous": "bf532f392e162dbea7fe8e7a4d33ab3e5242361326dcfeda80e842249b8d08ae",
+      "priorBytes": 2201273,
+      "sha256": "cee37a3298ea39bc9087413f819c4fab4204c11563dd81f75f93978844f9e877",
+      "bytes": 2204295,
+      "kind": "new owner",
+      "archive": 16610723141,
+      "zip": "sha256:7b8b078e3c18e89e912387053dfe83aa1511161a12307ce03691f1a076f5e5aa"
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-free-fall",
+      "previous": "37aa21f41d603c6ad13b6778dd1bceb6ed8063eebb489d28eb876418a7f42421",
+      "priorBytes": 2201264,
+      "sha256": "982f567eced219cdfaffc13e109786f73759fc7624ce4296bedde49a50d65035",
+      "bytes": 2204286,
+      "kind": "new owner",
+      "archive": 16610723141,
+      "zip": "sha256:7b8b078e3c18e89e912387053dfe83aa1511161a12307ce03691f1a076f5e5aa"
+    },
+    {
+      "id": "em-capacitor-millikan/capacitor-reference-double-gap",
+      "previous": "b7838a7dd9625860705310248f86dd439de1f212c01d46e414051dc97a39377b",
+      "priorBytes": 2201276,
+      "sha256": "ed5da7033481352771ea998636f578b0273050b11cc54ad1a6bee10938f12f87",
+      "bytes": 2204298,
+      "kind": "new owner",
+      "archive": 16610723141,
+      "zip": "sha256:7b8b078e3c18e89e912387053dfe83aa1511161a12307ce03691f1a076f5e5aa"
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-oil-drop-balance",
+      "previous": "f2ec05c973ce9b774a1bc6651dbd3fb1e47be6b5ca347336886bcd15228cee9d",
+      "priorBytes": 2201271,
+      "sha256": "a308f0bd6f1dcfd2d285eea79051e7042b1447c3dccd2dfa3c7abcfca00c5e0d",
+      "bytes": 2204293,
+      "kind": "new owner",
+      "archive": 16610723141,
+      "zip": "sha256:7b8b078e3c18e89e912387053dfe83aa1511161a12307ce03691f1a076f5e5aa"
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-rise-contact",
+      "previous": "b974d5877c7b592551862cb8d62d14e41fbc62300ea9499b0ba9f8b6d98589dc",
+      "priorBytes": 2201267,
+      "sha256": "cdf228e017620818c779821a67838626beef577c084efa96787832aad2b1dfc9",
+      "bytes": 2204289,
+      "kind": "new owner",
+      "archive": 16610723141,
+      "zip": "sha256:7b8b078e3c18e89e912387053dfe83aa1511161a12307ce03691f1a076f5e5aa"
+    },
+    {
+      "id": "em-capacitor-millikan/closed-switch-const-u",
+      "previous": "46579d05ac8bb4332d68cbd36f9e9bf1ccd84acb588613a35d3f6a2008a56517",
+      "priorBytes": 2201267,
+      "sha256": "93485f2cd78b943c9932c0e37ea71c567aeaf8e8ecc71b4676009b7f0b9b2f47",
+      "bytes": 2204289,
+      "kind": "new owner",
+      "archive": 16610723141,
+      "zip": "sha256:7b8b078e3c18e89e912387053dfe83aa1511161a12307ce03691f1a076f5e5aa"
+    },
+    {
+      "id": "em-capacitor-millikan/open-switch-distance-invariant",
+      "previous": "48a45f3521e674cc6bcdb161544c0264290529a362af2b7c0f742ff028665f6d",
+      "priorBytes": 2201276,
+      "sha256": "37112ae0e7bd97d6219287e401e7572d4f7520d534c22730038f5cce9b69b1cc",
+      "bytes": 2204298,
+      "kind": "new owner",
+      "archive": 16610723141,
+      "zip": "sha256:7b8b078e3c18e89e912387053dfe83aa1511161a12307ce03691f1a076f5e5aa"
+    },
+    {
+      "id": "em-induction-double-rod/double-rod-constant-force",
+      "previous": "a91f62cfbfca1b0b9e6c0b650045c78338f507c7263d0439e75354dbd49c9b0a",
+      "priorBytes": 2212150,
+      "sha256": "a91f62cfbfca1b0b9e6c0b650045c78338f507c7263d0439e75354dbd49c9b0a",
+      "bytes": 2212150,
+      "kind": "unchanged"
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-capacitor",
+      "previous": "f37f99db2a5d906989005127cec43abd22c3509c9a4c14fe02fed0b48624c2d9",
+      "priorBytes": 2212145,
+      "sha256": "f37f99db2a5d906989005127cec43abd22c3509c9a4c14fe02fed0b48624c2d9",
+      "bytes": 2212145,
+      "kind": "unchanged"
+    },
+    {
+      "id": "em-induction-double-rod/unequal-double-rod-momentum",
+      "previous": "090de275ce44f67054801435b16ede0bad122b244b78e3f7f6c62eea66573ccc",
+      "priorBytes": 2212152,
+      "sha256": "090de275ce44f67054801435b16ede0bad122b244b78e3f7f6c62eea66573ccc",
+      "bytes": 2212152,
+      "kind": "unchanged"
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-battery-drive",
+      "previous": "89f40497449304a38c038e394f50391cb82df3e94305e062866cd061a64028e2",
+      "priorBytes": 2212149,
+      "sha256": "89f40497449304a38c038e394f50391cb82df3e94305e062866cd061a64028e2",
+      "bytes": 2212149,
+      "kind": "unchanged"
+    },
+    {
+      "id": "em-induction-double-rod/double-rod-momentum-conservation",
+      "previous": "9cfa718b9194102c30d13da3cd492098135a00264abfe25641323e9f270a72aa",
+      "priorBytes": 2212157,
+      "sha256": "9cfa718b9194102c30d13da3cd492098135a00264abfe25641323e9f270a72aa",
+      "bytes": 2212157,
+      "kind": "unchanged"
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+      "previous": "25fe0c90d43509345ad47f469ce11b870cfa523b6e590976197a865c3c9bd6c5",
+      "priorBytes": 2212160,
+      "sha256": "25fe0c90d43509345ad47f469ce11b870cfa523b6e590976197a865c3c9bd6c5",
+      "bytes": 2212160,
+      "kind": "unchanged"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-400-pollen",
+      "previous": "90a487efe3ca9344d2f61f5a62cac82cac6d3a752d4f066520e29e6aad4d7e06",
+      "priorBytes": 2190139,
+      "sha256": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "bytes": 2190118,
+      "kind": "one label",
+      "archive": 16609498578
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+      "previous": "2f4dae3f6b457775505f81e864f4c33173f7e0d89ce91a52a1e85ac7c31f62ca",
+      "priorBytes": 2190148,
+      "sha256": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "bytes": 2190127,
+      "kind": "one label",
+      "archive": 16609498578
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-fast-sample",
+      "previous": "c7e5f8d30513405f976ffbf4750f88f9eaa6749c458171229b9db883070e2d1c",
+      "priorBytes": 2190140,
+      "sha256": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "bytes": 2190119,
+      "kind": "one label",
+      "archive": 16609498578
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+      "previous": "d1c8fbeab987ec31f7e1c2e1aeec89313086b323ef2adfc3c45b4cb99c7af720",
+      "priorBytes": 2190138,
+      "sha256": "10ef5db4635be6d7784e113e05fa6a3045e0dcd6bf15b469f8e829a02a309bc7",
+      "bytes": 2190117,
+      "kind": "one label",
+      "archive": 16609498578
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "previous": "6e944094b893f18d8dd2496424d39950abef44e718f4010f9bb7e797b7bd1823",
+      "priorBytes": 2190144,
+      "sha256": "7c1492874239b00a43ea164640d0f363b2433b584e26148fc86ffbc48d432453",
+      "bytes": 2190123,
+      "kind": "one label",
+      "archive": 16609498578
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "previous": "dca3b56239c500e37a0bf82ef79e875fefb899050268a4ba4232aca8ab711e7a",
+      "priorBytes": 2190151,
+      "sha256": "77e4b3efc1d24d8861956f23187bc383eabe435c43b1f60f9e1649af357d5129",
+      "bytes": 2190130,
+      "kind": "one label",
+      "archive": 16609498578
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "previous": "2c99844fb50067582ed84bb31ef7aa7d7f119505b76da21a6c27b190d8ffebdf",
+      "priorBytes": 2190146,
+      "sha256": "03b515ac4aef089b52c632e870d08c8c9214d55687be4ad8c0e13e7e66e562b3",
+      "bytes": 2190125,
+      "kind": "one label",
+      "archive": 16609498578
+    },
+    {
+      "id": "mech-constrained-velocity/dual-rope-asymmetric",
+      "previous": "ba24e7784e0b543888af3925d5f2aa2da9449de4f34b7fa9c64e9021e56f53d7",
+      "priorBytes": 2194249,
+      "sha256": "ba24e7784e0b543888af3925d5f2aa2da9449de4f34b7fa9c64e9021e56f53d7",
+      "bytes": 2194249,
+      "kind": "unchanged"
+    }
+  ]
+}
