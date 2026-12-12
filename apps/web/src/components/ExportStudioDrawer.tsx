@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Camera, Check, Copy, Download, FileCode2, Film, Image as ImageIcon, Square, X } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
-import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
+import { resolveInitialCameraTransform, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 import { useClassroomStore } from '../store/useClassroomStore.js';
 import '../secondary-reference.css';
 import {
@@ -14,6 +14,69 @@ import {
   resolvePluginDiagramIR,
   type CanvasRecorderController
 } from '@physforge/export-studio';
+
+// One projection for every sample: changing it every frame would turn a
+// small physical displacement into a spurious camera motion. A detached
+// paper sheet has no sidebar, toolbar, teacher pan or device pixel ratio.
+function strobeViewport(plugin: AnySimulationPlugin, params: ParamRecord, state: unknown): Viewport {
+  const width = 960, height = 560;
+  const vp: Viewport = { width, height, dpr: 1, theme: 'projector', scale: 1, offsetX: 0, offsetY: 0 };
+  const safe = { left: 20, top: 16, right: width - 20, bottom: height - 16 };
+  // Use the layout owner for diagrams with a secondary plot / world
+  // envelope. Fitting the screen picture instead would still lose the plots.
+  if (plugin.meta.id === 'mech-kinematics-chase') {
+    type Owner = typeof import('../../../../simulations/mech-kinematics-chase/plugin.js').mechKinematicsChasePlugin;
+    type BoundsArgs = Parameters<Owner['chaseFitViewport']>;
+    const owner = plugin as unknown as Owner;
+    return owner.chaseFitViewport(
+      state as BoundsArgs[0], params as BoundsArgs[1], vp, owner.chaseSafeRect(width, height)
+    ) ?? vp;
+  }
+  if (plugin.meta.id === 'wave-vibration-coupling') {
+    type Owner = typeof import('../../../../simulations/wave-vibration-coupling/plugin.js').waveVibrationCouplingPlugin;
+    const owner = plugin as unknown as Owner;
+    return owner.fitWaveViewport(params as Parameters<Owner['fitWaveViewport']>[0], vp, safe) ?? vp;
+  }
+  if (plugin.meta.id === 'comp-rigid-rolling-slip') {
+    type Owner = typeof import('../../../../simulations/comp-rigid-rolling-slip/plugin.js').compRigidRollingSlipPlugin;
+    const owner = plugin as unknown as Owner;
+    return owner.fitRollingViewport(params as Parameters<Owner['fitRollingViewport']>[0], vp, safe) ?? vp;
+  }
+  if (plugin.meta.id === 'comp-chaos-normal-coriolis') {
+    type Owner = typeof import('../../../../simulations/comp-chaos-normal-coriolis/plugin.js').compChaosNormalCoriolisPlugin;
+    type BoundsArgs = Parameters<Owner['fitAdvancedViewport']>;
+    const owner = plugin as unknown as Owner;
+    return owner.fitAdvancedViewport(state as BoundsArgs[0], params as BoundsArgs[1], vp, safe) ?? vp;
+  }
+  // A blanket defaultView would reserve a phantom sidebar in many already
+  // fitted sheets. Limit it to owners whose extent otherwise leaves the page.
+  const natural = () => resolveInitialCameraTransform(plugin as SimulationPluginV2, params, width, height);
+  switch (plugin.meta.id) {
+    case 'em-lc-rlc-oscillation':
+    case 'em-capacitor-millikan':
+    case 'wave-2d-ripple-fdtd':
+    case 'mech-constrained-velocity':
+    case 'mech-conical-turntable':
+    case 'mech-collision-recoil':
+      return { ...vp, ...natural() };
+    case 'mech-block-conveyor':
+      return Number(params.inclineDeg) ? { ...vp, ...natural() } : vp;
+    case 'builder-mechanics-lab':
+      return params.scenario === 'spring-oscillator' ? { ...vp, ...natural() } : vp;
+    case 'modern-rutherford-bohr':
+      return params.mode === 'bohr' ? { ...vp, ...natural(), offsetX: width * .05 } : vp;
+    case 'mech-projectile-coupling':
+      return params.launchAngleDeg === 0 ? { ...vp, ...natural() } : vp;
+    case 'em-3d-magnetic-fields': {
+      if (params.geometryType !== 'straight-wire') return vp;
+      // Keep the inset frame and its caption below the projection heading.
+      const camera = natural();
+      return { ...vp, ...camera, scale: camera.scale * .86 };
+    }
+    default:
+      return vp;
+  }
+}
 
 interface ExportStudioDrawerProps {
   readonly plugin: AnySimulationPlugin;
@@ -140,11 +203,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
         ? frames
         : Array.from({ length: 12 }, (_, idx) => frames[Math.floor((idx * (frames.length - 1)) / 11)]!);
     const layerSet = new Set(activeLayers);
-    // The detached composite always has a white paper background, even
-    // when the live classroom uses chalk. Ask the renderer for paper ink.
-    const vp: Viewport = {
-      width: 960, height: 560, dpr: 1, scale: 1, offsetX: 0, offsetY: 0, theme: 'projector'
-    };
+    const vp = strobeViewport(plugin, params, latestState);
     const blob = await renderStrobeCompositePng(
       vp.width,
       vp.height,
