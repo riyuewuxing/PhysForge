@@ -1,0 +1,86 @@
+name: 'Held returned plate chart: test bottom-dock channel rail on current 4K browser artifact'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-8ea4-wide-electro-lane.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 8ea40b12c380f986d7c4a0977d77398fe233e096
+  PF_UI_PRODUCT: '8ea40b12c380f986d7c4a0977d77398fe233e096'
+jobs:
+  isolate:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {shard: 20, repo: 48955112981, report: a01-r11_wide_panels-real-gates-20, htmlRun: 48955112981, html: a01-r11_wide_panels-real-html-20}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.report }}
+          run-id: ${{ matrix.repo }}
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.html }}
+          run-id: ${{ matrix.htmlRun }}
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: native
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - name: Pin CJK before the unchanged control and intervention captures
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          (cd fonts;sha256sum -c SHA256SUMS);install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+      - run: node "$A01/8ea4_probe_electric_plate.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-8ea4-plate-opt-${{ matrix.shard }}
+          path: evidence
+          if-no-files-found: error
+          retention-days: 30
