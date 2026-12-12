@@ -132,6 +132,129 @@ function chargeExposures(
     color: magnetic ? '#b45309' : '#047857', radius: Math.max(3, mapper.len(.04)) };
 }
 
+// A moving classroom viewport is not an inertial coordinate system. In a
+// rolling window the same screen x can mean two different distances; in the
+// rotating comparison even the two origins move apart as the scene grows.
+// Composite the actual sampled centres on a detached, fixed ruler. The owner
+// still paints the complete final diagram, changing readouts and all, once.
+function mechanicsPaper(
+  id: string, params: ParamRecord, frames: readonly { state: unknown }[],
+  layers: ReadonlySet<string>, vp: Viewport
+) {
+  if (frames.length < 2) return;
+  type Point = { x: number; y: number };
+  type Sheet = { name: string; positions: Point[] };
+  const sheets: Sheet[] = [];
+  let oneDimensional = false, common = true;
+  let axis = 'x / m    ·    y / m';
+  if (id === 'comp-rigid-rolling-slip' && layers.has('main')) {
+    type Body = import('../../../../simulations/comp-rigid-rolling-slip/engine.js').RigidRollingState;
+    const bodies = frames.map(f => f.state as Body);
+    oneDimensional = true;
+    if (params.scenario === 'incline-race') {
+      axis = '沿斜面位移 s / m';
+      for (const [key, name] of [
+        ['solid-sphere', '实心球'], ['solid-cylinder', '实心圆柱'],
+        ['hollow-sphere', '空心球'], ['thin-ring', '薄圆环']
+      ] as const) sheets.push({ name, positions: bodies.map(b => ({ x: b.inclinePositions[key], y: 0 })) });
+    } else {
+      axis = '质心水平位置 x / m';
+      sheets.push({ name: '质心', positions: bodies.map(b => ({ x: b.x, y: 0 })) });
+    }
+  } else if (id === 'comp-chaos-normal-coriolis' && layers.has('main')) {
+    type Advanced = import('../../../../simulations/comp-chaos-normal-coriolis/engine.js').ChaosNormalCoriolisState;
+    const states = frames.map(f => f.state as Advanced);
+    if (params.mode === 'coriolis-disk') {
+      sheets.push({ name: '地面惯性系', positions: states.map(s => s.labPos) },
+        { name: '旋转坐标系', positions: states.map(s => ({ x: s.rotDirectState[0], y: s.rotDirectState[1] })) });
+    } else if (params.mode === 'normal-modes') {
+      oneDimensional = true;
+      axis = '相对各自平衡点的位移 x / m';
+      for (const i of [0, 1]) sheets.push({ name: i === 0 ? 'm₁' : 'm₂',
+        positions: states.map(s => ({ x: s.nmVerlet.positions[i]!, y: 0 })) });
+    } else if (params.mode === 'double-pendulum') {
+      // Both angles in the original state are absolute, down = 0.
+      const l1 = Number(params.l1M), l2 = Number(params.l2M);
+      for (const [which, name] of [['dpState', '主摆'], ['dpShadow', '邻近摆']] as const) {
+        const first = states.map(s => ({
+          x: l1 * Math.sin(s[which][0]), y: -l1 * Math.cos(s[which][0])
+        }));
+        sheets.push({ name: name + ' · 1', positions: first }, { name: name + ' · 2',
+          positions: states.map((s, i) => ({
+            x: first[i]!.x + l2 * Math.sin(s[which][1]), y: first[i]!.y - l2 * Math.cos(s[which][1])
+          })) });
+      }
+    }
+  } else if (id === 'builder-custom-ode-lab') {
+    type Ode = import('../../../../simulations/builder-custom-ode-lab/engine.js').CustomOdeState;
+    common = params.template === 'kepler-2d';
+    if (!common) axis = params.template === 'lagrangian-pendulum'
+      ? 'θ / rad    ·    ω / (rad/s)' : 'x / m    ·    v / (m/s)';
+    sheets.push({ name: common ? '轨道' : '相图', positions: frames.map(({ state }) => {
+      const s = state as Ode;
+      return { x: s.x, y: common ? s.y : s.vx };
+    }) });
+  }
+  if (!sheets.length) return;
+  const pts = sheets.flatMap(row => row.positions);
+  const times = frames.map(f => (f.state as {t: number}).t);
+  if (!pts.every(p => Number.isFinite(p.x) && Number.isFinite(p.y)) || !times.every(Number.isFinite))
+    throw new Error('频闪坐标或时刻不是有限数');
+  const height = oneDimensional ? 132 + 34 * sheets.length : 352;
+  const dx = Math.max(...pts.map(p => Math.abs(p.x))), dy = Math.max(...pts.map(p => Math.abs(p.y)));
+  const xCap = (common ? Math.max(dx, dy) : dx) || 1, yCap = common ? xCap : dy || 1;
+  const label = (v: number) => Number(v.toPrecision(4)).toString();
+  function paint(ctx: CanvasRenderingContext2D) {
+    const text = (s: string, x: number, y: number, align: CanvasTextAlign = 'center', fill = '#243449') => {
+      ctx.textAlign = align; ctx.fillStyle = fill; ctx.fillText(s, x, y);
+    };
+    const line = (x: number, y: number, a: number, b: number) => {
+      ctx.strokeStyle = '#adbfce'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(a, b); ctx.stroke();
+    };
+    const colour = (i: number) => i === times.length - 1 ? '#b83e0d' :
+      'hsl(203 78% ' + (57 - 33 * i / (times.length - 1)) + '%)';
+    const dot = (x: number, y: number, i: number) => {
+      ctx.beginPath(); ctx.fillStyle = colour(i); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fill();
+    };
+    ctx.save(); ctx.translate(0, vp.height);
+    ctx.textBaseline = 'middle'; ctx.font = '600 15px system-ui,sans-serif'; ctx.lineWidth = 1;
+    line(24, 0.5, vp.width - 24, 0.5);
+    text('频闪位置  ·  ' + axis, 26, 24, 'left');
+    text((oneDimensional ? '各行同尺' : common ? '横纵等尺' : '两轴独立刻度') +
+      '   /   浅蓝 → 深蓝，橙色为末次   /   上图为末帧', vp.width - 26, 24, 'right');
+    ctx.font = '14px system-ui,sans-serif';
+    if (oneDimensional) {
+      const lo = Math.min(0, ...pts.map(p => p.x)), hi = Math.max(0, ...pts.map(p => p.x));
+      const min = lo === hi ? -1 : lo, max = lo === hi ? 1 : hi;
+      const map = (x: number) => 132 + (vp.width - 326) * (x - min) / (max - min);
+      sheets.forEach(({ name, positions }, j) => {
+        const y = 58 + 34 * j;
+        text(name, 26, y, 'left'); line(map(min), y, map(max), y);
+        line(map(0), y - 8, map(0), y + 8);
+        positions.forEach((p, i) => dot(map(p.x), y, i));
+        text('末次 ' + label(positions[positions.length - 1]!.x) + ' m', vp.width - 26, y, 'right');
+      });
+      const bottom = 52 + 34 * sheets.length;
+      text(label(min), map(min), bottom); text(label(max), map(max), bottom);
+    } else {
+      sheets.forEach(({ name, positions }, j) => {
+        const cx = vp.width * (j + .5) / sheets.length, cy = 172, s = 92;
+        text(name, cx, 52); line(cx - s, cy, cx + s, cy); line(cx, cy - s, cx, cy + s);
+        positions.forEach((p, i) => dot(cx + s * p.x / xCap, cy - s * p.y / yCap, i));
+        text('横 ±' + label(xCap) + '    纵 ±' + label(yCap), cx, 286);
+      });
+    }
+    const row = height - 26;
+    text('t / s', 26, row, 'left');
+    times.forEach((t, i) => {
+      const x = 76 + (vp.width - 102) * (i + .5) / times.length;
+      dot(x, row - 11, i); text(label(t), x, row + 8);
+    });
+    ctx.restore();
+  }
+  return { height, paint };
+}
+
 interface ExportStudioDrawerProps {
   readonly plugin: AnySimulationPlugin;
   readonly params: ParamRecord;
@@ -304,11 +427,13 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
     const box = md ? diagramIr.primitives[0] : undefined;
     if (md && box?.kind !== 'rect') throw new Error('找不到 MD 气体盒的实际几何范围');
     const gasMap = md ? createWorldMapper(vp) : undefined;
+    const mechanics = mechanicsPaper(plugin.meta.id, params, sampled, layerSet, vp);
     const blob = await renderStrobeCompositePng(
       vp.width,
-      vp.height,
+      vp.height + (mechanics?.height ?? 0),
       sampled,
       (ctx, frame, _alpha, index) => {
+        if (mechanics && index < sampled.length - 1) return;
         if (gasMap && box?.kind === 'rect' && index < sampled.length - 1) {
           if (!layerSet.has('mainView')) return;
           type Gas = import('../../../../simulations/thermo-cycles-kinetic-md/engine.js').ThermoCycleMdState;
@@ -332,11 +457,12 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
           return;
         }
         plugin.renderCanvas(ctx, frame.state, params, vp, layerSet);
+        mechanics?.paint(ctx);
       },
       '#ffffff'
     );
     downloadBlob(blob, `${plugin.meta.id}-strobe.png`);
-    setStatusText(`已合成 ${sampled.length} 帧频闪长图 PNG（${(blob.size / 1024).toFixed(1)} KB）${exposures ? '；圆点为各次位置，标注与矢量为末帧' : md ? (layerSet.has('mainView') ? '；圆盘为各次位置，统计与刻度取末帧' : '；气体盒未显示，仅呈现末帧可见图层') : ''}`);
+    setStatusText(`已合成 ${sampled.length} 帧频闪长图 PNG（${(blob.size / 1024).toFixed(1)} KB）${mechanics ? '；末帧图下方附各次实测位置与时刻，固定坐标尺' : exposures ? '；圆点为各次位置，标注与矢量为末帧' : md ? (layerSet.has('mainView') ? '；圆盘为各次位置，统计与刻度取末帧' : '；气体盒未显示，仅呈现末帧可见图层') : ''}`);
   };
 
   const handleToggleRecord = async () => {
