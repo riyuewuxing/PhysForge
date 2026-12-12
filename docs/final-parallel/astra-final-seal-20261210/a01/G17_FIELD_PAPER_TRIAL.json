@@ -1,0 +1,1887 @@
+{
+ "source": "5adb39b537ffa53d6c87fdb82dae1dcdc4980467",
+ "change": {
+  "apps/web/src/components/ExportStudioDrawer.tsx": [
+   "d5b5462fccb9b88aa138c899d75a26218dea64f7",
+   "fda7fb1656c805b49981638111b65d868608291b"
+  ]
+ },
+ "trial": {
+  "run": 48984811276,
+  "source": "7e16438468afd719b8fb15be071254a2cf350161",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48984811276",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "only_this_proposal",
+    150665722093,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16620509467,
+    "name": "a01-g17-proposed-bases",
+    "bytes": 41779943,
+    "zip": "sha256:fc2f2acb55d18bfdb39095cf51681a8e60e844240ea70f3d86f7777dd0868e21",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48984811276/artifacts/16620509467",
+    "expiresAt": "2026-12-26T14:21:57Z"
+   },
+   {
+    "id": 16620484543,
+    "name": "a01-g17-proposed-cert",
+    "bytes": 102148,
+    "zip": "sha256:36682873c4b89d87dbf1d886a50878254bd868d81ee02e4333528b115201c4f1",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48984811276/artifacts/16620484543",
+    "expiresAt": "2027-01-11T14:21:55Z"
+   }
+  ]
+ },
+ "trialName": "trial:5adb39b537ffa53d6c87fdb82dae1dcdc4980467:984ac80fd622e55ceb1d13d10af1e84568b2a38b",
+ "build": {
+  "bases": {
+   "root": {
+    "source": "7e16438468afd719b8fb15be071254a2cf350161",
+    "product": "trial:5adb39b537ffa53d6c87fdb82dae1dcdc4980467:984ac80fd622e55ceb1d13d10af1e84568b2a38b",
+    "base": "/",
+    "entry": "/assets/index-CiDMdJDO.js",
+    "gzip": 349949,
+    "count": 648,
+    "manifestSha256": "cd906ed9ea6fb940414c8406440b9945040ab84a574943c046d415294e346ebc"
+   },
+   "pages": {
+    "source": "7e16438468afd719b8fb15be071254a2cf350161",
+    "product": "trial:5adb39b537ffa53d6c87fdb82dae1dcdc4980467:984ac80fd622e55ceb1d13d10af1e84568b2a38b",
+    "base": "/PhysForge/",
+    "entry": "/PhysForge/assets/index-Duvg6BMc.js",
+    "gzip": 349951,
+    "count": 648,
+    "manifestSha256": "42906429227a9f434a1b0d6d1fb49b74b88bc5ca7053cd02ef3b533eca13ea27"
+   }
+  },
+  "proposal": "4c3a3bd501e73f7a515b2917c54c59b1c8df05d69532906f11b136cb7ce4ab4a",
+  "isolation": "9a087dfa5904360f568b59eda66e0591e55b1d6a04f2210e27e7340cf0c1778f",
+  "tests": "63d27b205d25205fd19da4008c8e2f348b7537556a19b3f55d6069548f8e3208",
+  "native": {},
+  "ownerTests": "80300ad06f879c5d0c78213be4241e21fc0cb61dd9300290fb4254ee6d843455",
+  "physicalSuite": {
+   "em-electrostatic-field/direct-manipulation.test.ts": 5,
+   "em-electrostatic-field/engine.test.ts": 13,
+   "em-electrostatic-field/live-equipotential.test.ts": 5,
+   "em-electrostatic-field/native-worksheet.test.ts": 9,
+   "em-electrostatic-field/oppositeDipolePresentation.test.ts": 9,
+   "em-electrostatic-field/potentialProfile.test.ts": 3,
+   "thermo-cycles-kinetic-md/classroomLabels.test.ts": 8,
+   "thermo-cycles-kinetic-md/directManipulation.test.ts": 4,
+   "thermo-cycles-kinetic-md/engine.test.ts": 18,
+   "thermo-cycles-kinetic-md/native-grid.test.ts": 3,
+   "thermo-cycles-kinetic-md/q04-final-visual.test.ts": 17
+  }
+ },
+ "replay": {
+  "run": 48985028067,
+  "source": "16879214826c776fb0626e748dd4b9aee8fc1a33",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48985028067",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "corrected (root)",
+    150666398498,
+    "success"
+   ],
+   [
+    "corrected (pages)",
+    150666398705,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16621336710,
+    "name": "a01-g17-corrected-pages",
+    "bytes": 11150838,
+    "zip": "sha256:a271e93679e1b7f0ad73d481d77e9bb7b3980b75ba6d6e8fbd8ffb77a613352b",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48985028067/artifacts/16621336710",
+    "expiresAt": "2027-01-11T14:24:22Z"
+   },
+   {
+    "id": 16621043293,
+    "name": "a01-g17-corrected-root",
+    "bytes": 11271463,
+    "zip": "sha256:9b818e854801c9c4bf9bcc7347bbc0cbdf2c92e0503ec0287d362ae510697e01",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48985028067/artifacts/16621043293",
+    "expiresAt": "2027-01-11T14:24:10Z"
+   }
+  ]
+ },
+ "observed": {
+  "16621336710": {
+   "zip": "sha256:a271e93679e1b7f0ad73d481d77e9bb7b3980b75ba6d6e8fbd8ffb77a613352b",
+   "manifest": "42906429227a9f434a1b0d6d1fb49b74b88bc5ca7053cd02ef3b533eca13ea27",
+   "before": false,
+   "report": "dd55dbf62a14e952c6ec11a7d80e89c18f9f096862482284bb8d96b49184bd6b",
+   "base": "pages",
+   "source": "16879214826c776fb0626e748dd4b9aee8fc1a33",
+   "product": "trial:5adb39b537ffa53d6c87fdb82dae1dcdc4980467:984ac80fd622e55ceb1d13d10af1e84568b2a38b",
+   "rows": [
+    {
+     "key": "uniform-three-point-trisection",
+     "target": 3.2,
+     "when": [
+      4.557757680040118e-16,
+      3.295833333333356
+     ],
+     "maxError": 1.1318961949619963e-13,
+     "gap": 1.9860273225978185e-15,
+     "image": {
+      "name": "uniform-three-point-trisection-3.2.png",
+      "sha256": "f7167f84c5688d53cbe01ecb482cce5581cde67c0edd9c851d7ef9ea25823117",
+      "bytes": 299642
+     },
+     "dimensions": [
+      2850,
+      1635
+     ],
+     "ppm": 322.55999999999983,
+     "referenceSpan": 937.6459128690313,
+     "labels": {
+      "D (4V)": [
+       [
+        1401,
+        1245,
+        1438,
+        1258
+       ],
+       0
+      ],
+      "E = 4.45 V/m": [
+       [
+        1160,
+        824,
+        1235,
+        834
+       ],
+       0
+      ],
+      "A(0V)": [
+       [
+        1090,
+        1215,
+        1124,
+        1228
+       ],
+       0
+      ],
+      "B(4V)": [
+       [
+        1631,
+        570,
+        1664,
+        583
+       ],
+       0
+      ],
+      "C(12V)": [
+       [
+        2093,
+        1150,
+        2135,
+        1163
+       ],
+       0
+      ]
+     },
+     "anchors": {
+      "D": {
+       "pixels": 30.88035073468119,
+       "metres": 0.09573521433122895,
+       "correctNearest": true
+      },
+      "A": {
+       "pixels": 39.590993539494356,
+       "metres": 0.12273993532829358,
+       "correctNearest": true
+      },
+      "B": {
+       "pixels": 31.273011703863123,
+       "metres": 0.09695254124461539,
+       "correctNearest": true
+      },
+      "C": {
+       "pixels": 57.16589850496669,
+       "metres": 0.17722562780557638,
+       "correctNearest": true
+      }
+     },
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "uniform-reordered-potential",
+     "target": 3.2,
+     "when": [
+      -2.220446049250313e-16,
+      3.2791666666666353
+     ],
+     "maxError": 1.848179569091429e-13,
+     "gap": 0,
+     "image": {
+      "name": "uniform-reordered-potential-3.2.png",
+      "sha256": "8889707ba0db31801fec12e53fc59beab67d996c702a61e4947a218ffc6074b0",
+      "bytes": 488126
+     },
+     "dimensions": [
+      2653,
+      3393
+     ],
+     "ppm": 322.56000000000006,
+     "referenceSpan": 937.645912869032,
+     "labels": {
+      "D (4V)": [
+       [
+        1260,
+        814,
+        1317,
+        834
+       ],
+       0
+      ],
+      "E = 5.68 V/m": [
+       [
+        1089,
+        1060,
+        1204,
+        1076
+       ],
+       0
+      ],
+      "A(4V)": [
+       [
+        559,
+        889,
+        611,
+        909
+       ],
+       0
+      ],
+      "B(12V)": [
+       [
+        1071,
+        275,
+        1133,
+        295
+       ],
+       0
+      ],
+      "C(0V)": [
+       [
+        1526,
+        825,
+        1578,
+        845
+       ],
+       0
+      ]
+     },
+     "anchors": {
+      "D": {
+       "pixels": 151.3622324525344,
+       "metres": 0.46925295279183526,
+       "correctNearest": true
+      },
+      "A": {
+       "pixels": 63.337145752777154,
+       "metres": 0.1963577187276077,
+       "correctNearest": true
+      },
+      "B": {
+       "pixels": 32.218177486149735,
+       "metres": 0.09988274270259713,
+       "correctNearest": true
+      },
+      "C": {
+       "pixels": 70.09932675468472,
+       "metres": 0.2173218215361009,
+       "correctNearest": true
+      }
+     },
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "uniform-equal-potential",
+     "target": 3.2,
+     "when": [
+      -2.220446049250313e-16,
+      3.262499999999992
+     ],
+     "maxError": 3.3306690738754696e-16,
+     "gap": 5.551115123125783e-16,
+     "image": {
+      "name": "uniform-equal-potential-3.2.png",
+      "sha256": "4f4d6525fc860ad63ead453e439a41cdd3a56deb51ed5efd0c199172c31ac720",
+      "bytes": 111709
+     },
+     "dimensions": [
+      2304,
+      1344
+     ],
+     "ppm": 322.55999999999995,
+     "referenceSpan": 937.6459128690317,
+     "labels": {
+      "E = 0 · 全平面等势": [
+       [
+        979,
+        179,
+        1095,
+        196
+       ],
+       0
+      ],
+      "A(4V)": [
+       [
+        568,
+        900,
+        602,
+        913
+       ],
+       0
+      ],
+      "B(4V)": [
+       [
+        1085,
+        279,
+        1118,
+        292
+       ],
+       0
+      ],
+      "C(4V)": [
+       [
+        1503,
+        836,
+        1538,
+        849
+       ],
+       0
+      ]
+     },
+     "anchors": {
+      "A": {
+       "pixels": 55.80441803298382,
+       "metres": 0.17300476820741514,
+       "correctNearest": true
+      },
+      "B": {
+       "pixels": 31.68455775294959,
+       "metres": 0.09822841565274552,
+       "correctNearest": true
+      },
+      "C": {
+       "pixels": 55.29217724054634,
+       "metres": 0.17141672011578107,
+       "correctNearest": true
+      }
+     },
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-capacitor-tube",
+     "target": 3.2,
+     "when": [
+      0,
+      3.262499999999994
+     ],
+     "maxError": 1.1102230246251565e-15,
+     "gap": 0,
+     "image": {
+      "name": "deflection-capacitor-tube-3.2.png",
+      "sha256": "e3167bd23c15d27822fc6abbf4a6ce40ff636b63e5087e65648a3ebd535b11ef",
+      "bytes": 90960
+     },
+     "dimensions": [
+      2739,
+      884
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        747,
+        452,
+        763
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        442,
+        452,
+        458
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-negative-charge",
+     "target": 3.2,
+     "when": [
+      0,
+      3.262499999999994
+     ],
+     "maxError": 1.3322676295501878e-15,
+     "gap": 0,
+     "image": {
+      "name": "deflection-negative-charge-3.2.png",
+      "sha256": "830bd0c1a4e820a7b0085997de98f4ce2f27ab697b2c43876e3f8044c346d4c2",
+      "bytes": 90925
+     },
+     "dimensions": [
+      2739,
+      884
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        424,
+        452,
+        440
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        119,
+        452,
+        135
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-plate-contact",
+     "target": 0.64,
+     "when": [
+      -5.551115123125783e-17,
+      0.45355339059330346
+     ],
+     "maxError": 1.6786572132332367e-13,
+     "gap": 2.2887833992611187e-16,
+     "image": {
+      "name": "deflection-plate-contact-0.64.png",
+      "sha256": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+      "bytes": 24286
+     },
+     "dimensions": [
+      960,
+      560
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        423,
+        452,
+        439
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        119,
+        452,
+        135
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-neutral",
+     "target": 0.64,
+     "when": [
+      0,
+      0
+     ],
+     "maxError": 2.220446049250313e-16,
+     "gap": 2.220446049250313e-16,
+     "image": {
+      "name": "deflection-neutral-0.64.png",
+      "sha256": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+      "bytes": 17706
+     },
+     "dimensions": [
+      960,
+      560
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        423,
+        452,
+        439
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        119,
+        452,
+        135
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "uniform-reordered-potential",
+     "target": 0.18,
+     "when": [
+      -1.1402290523177283e-16,
+      0.28333333333333083
+     ],
+     "maxError": 7.703422383034161e-16,
+     "gap": 3.885780586188048e-16,
+     "image": {
+      "name": "uniform-reordered-potential-0.18.png",
+      "sha256": "76d846c4f9bf6b9f562d71b12e3f988fb082e3d7941f55d48a52b0573ed0db8e",
+      "bytes": 296560
+     },
+     "dimensions": [
+      2304,
+      1344
+     ],
+     "ppm": 322.55999999999995,
+     "referenceSpan": 937.6459128690317,
+     "labels": {
+      "D (4V)": [
+       [
+        1339,
+        742,
+        1376,
+        755
+       ],
+       0
+      ],
+      "E = 5.68 V/m": [
+       [
+        1109,
+        1050,
+        1184,
+        1060
+       ],
+       0
+      ],
+      "A(4V)": [
+       [
+        568,
+        900,
+        602,
+        913
+       ],
+       0
+      ],
+      "B(12V)": [
+       [
+        1082,
+        279,
+        1122,
+        292
+       ],
+       0
+      ],
+      "C(0V)": [
+       [
+        1503,
+        836,
+        1538,
+        849
+       ],
+       0
+      ]
+     },
+     "anchors": {
+      "D": {
+       "pixels": 50.03406871322783,
+       "metres": 0.15511554040559225,
+       "correctNearest": true
+      },
+      "A": {
+       "pixels": 55.80441803298382,
+       "metres": 0.17300476820741514,
+       "correctNearest": true
+      },
+      "B": {
+       "pixels": 31.69146888359702,
+       "metres": 0.09824984152900865,
+       "correctNearest": true
+      },
+      "C": {
+       "pixels": 55.29217724054634,
+       "metres": 0.17141672011578107,
+       "correctNearest": true
+      }
+     },
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-capacitor-tube",
+     "target": 0.18,
+     "when": [
+      -3.925231146709437e-17,
+      0.2500000000000185
+     ],
+     "maxError": 1.8041124150158794e-16,
+     "gap": 2.4672134748494927e-16,
+     "image": {
+      "name": "deflection-capacitor-tube-0.18.png",
+      "sha256": "49d9f7c35a8c1257289567655117fe07cab5516468c9dc7ac51ed1b3c27433a0",
+      "bytes": 22295
+     },
+     "dimensions": [
+      960,
+      560
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        423,
+        452,
+        439
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        119,
+        452,
+        135
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    }
+   ],
+   "controlGas": {
+    "zip": "sha256:a271e93679e1b7f0ad73d481d77e9bb7b3980b75ba6d6e8fbd8ffb77a613352b",
+    "rows": [
+     {
+      "key": "kinetic-md-300-maxwell",
+      "frames": 8,
+      "actual": [
+       0.243,
+       1.972
+      ],
+      "decoded": 15,
+      "unique": 15,
+      "clock": [
+       3.0458333333333796,
+       3.5458333333334044
+      ],
+      "starts": {
+       "file": "kinetic-md-300-maxwell-first-source.png",
+       "sha256": "de5a5e151931ac3ed31c83ec01a5a4fe54b2f0572ae9615c3fb25510d65773ef",
+       "width": 1366,
+       "height": 812,
+       "t": 3.0458333333333796
+      },
+      "ends": {
+       "file": "kinetic-md-300-maxwell-last-source.png",
+       "sha256": "cbedf0abe2c445655801350fcd0ac5e72eb5cb4a44b264e9bdfd4e5b19a36537",
+       "width": 1366,
+       "height": 812,
+       "t": 3.5458333333334044
+      },
+      "objects": [
+       {
+        "format": "svg",
+        "file": "kinetic-md-300-maxwell-svg-thermo-cycles-kinetic-md-diagram.svg",
+        "bytes": 41428,
+        "sha256": "885d8c7bc02a389af05cbacd278826ea521e57a84811630cab729ecda55c1674"
+       },
+       {
+        "format": "print6x",
+        "file": "kinetic-md-300-maxwell-print6x-thermo-cycles-kinetic-md-600dpi.png",
+        "bytes": 1617070,
+        "sha256": "d2a78e373985c10790796d841b0129886c223c091cea0fb3945d6d4f0cc8c12d"
+       },
+       {
+        "format": "tikz",
+        "file": "kinetic-md-300-maxwell-tikz-thermo-cycles-kinetic-md.tex",
+        "bytes": 23562,
+        "sha256": "4750f7f2ead5b8d7c498ae07dd8c001eef044f8361902868c168d6fcafff8182"
+       },
+       {
+        "format": "scene",
+        "file": "kinetic-md-300-maxwell-scene-thermo-cycles-kinetic-md-preset.json",
+        "bytes": 470,
+        "sha256": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7"
+       },
+       {
+        "format": "strobe",
+        "file": "kinetic-md-300-maxwell-strobe-thermo-cycles-kinetic-md-strobe.png",
+        "bytes": 233180,
+        "sha256": "0c0a3eed063170269d0bdd4d07363bb38e93dc7eb0514609afd22203d9d78ae5"
+       },
+       {
+        "format": "webm",
+        "file": "kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+        "bytes": 498542,
+        "sha256": "7f39f9116d8dfea8b7dd13c7e03bf150ae407edb0c2e00a4aab5d32fc21b16b3"
+       }
+      ],
+      "ffmpeg": [
+       "ffmpeg",
+       "-v",
+       "error",
+       "-threads",
+       "1",
+       "-i",
+       "evidence/exports-pages-md/kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+       "-map",
+       "0:v:0",
+       "-vf",
+       "scale=96:56",
+       "-fps_mode",
+       "passthrough",
+       "-pix_fmt",
+       "rgb24",
+       "-f",
+       "rawvideo",
+       "-"
+      ]
+     },
+     {
+      "key": "md-400-pollen",
+      "frames": 7,
+      "actual": [
+       0.44,
+       1.918
+      ],
+      "decoded": 13,
+      "unique": 13,
+      "clock": [
+       3.129166666666717,
+       3.529166666666737
+      ],
+      "starts": {
+       "file": "md-400-pollen-first-source.png",
+       "sha256": "337fc30dc0e70f508c702ae6ef65822c8e9861db4f5002d509311618aaf191db",
+       "width": 1366,
+       "height": 812,
+       "t": 3.129166666666717
+      },
+      "ends": {
+       "file": "md-400-pollen-last-source.png",
+       "sha256": "0796bcc0f38f57b5c7116433eb4eb770ab2dde801aff76e4a075506f22f14a2a",
+       "width": 1366,
+       "height": 812,
+       "t": 3.529166666666737
+      },
+      "objects": [
+       {
+        "format": "svg",
+        "file": "md-400-pollen-svg-thermo-cycles-kinetic-md-diagram.svg",
+        "bytes": 51758,
+        "sha256": "617170874896ea273fd0b1734a4d06ff804800d03153f1cde6ea4bba869252df"
+       },
+       {
+        "format": "print6x",
+        "file": "md-400-pollen-print6x-thermo-cycles-kinetic-md-600dpi.png",
+        "bytes": 1841003,
+        "sha256": "6cea2e21a65939b32ac2cc479e88f0f86118093d2f93256a7b358d44dbd3645b"
+       },
+       {
+        "format": "tikz",
+        "file": "md-400-pollen-tikz-thermo-cycles-kinetic-md.tex",
+        "bytes": 28664,
+        "sha256": "1951d13ce4f9fd0b1e3652fe8cf6d8e3e69ced1a7a3452b24c17ef9ca5bf2c3e"
+       },
+       {
+        "format": "scene",
+        "file": "md-400-pollen-scene-thermo-cycles-kinetic-md-preset.json",
+        "bytes": 470,
+        "sha256": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413"
+       },
+       {
+        "format": "strobe",
+        "file": "md-400-pollen-strobe-thermo-cycles-kinetic-md-strobe.png",
+        "bytes": 227014,
+        "sha256": "8103214636a8bb5d4db2ec97f4000c192a915ee80caf1246e73dff7dff54d697"
+       },
+       {
+        "format": "webm",
+        "file": "md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+        "bytes": 481886,
+        "sha256": "1726f22f01812f1ed6f1968328df4c1179a42cf5c81623347cfe2900e7f7eec4"
+       }
+      ],
+      "ffmpeg": [
+       "ffmpeg",
+       "-v",
+       "error",
+       "-threads",
+       "1",
+       "-i",
+       "evidence/exports-pages-md/md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+       "-map",
+       "0:v:0",
+       "-vf",
+       "scale=96:56",
+       "-fps_mode",
+       "passthrough",
+       "-pix_fmt",
+       "rgb24",
+       "-f",
+       "rawvideo",
+       "-"
+      ]
+     },
+     {
+      "key": "md-fast-sample",
+      "frames": 6,
+      "actual": [
+       0.407,
+       1.77
+      ],
+      "decoded": 12,
+      "unique": 12,
+      "clock": [
+       2.8791666666667046,
+       3.2791666666667245
+      ],
+      "starts": {
+       "file": "md-fast-sample-first-source.png",
+       "sha256": "5cf628eba02da1eb52c3a0029b9bdaf3841a976dc5ac3ccd6cb82af0d6aa1796",
+       "width": 1366,
+       "height": 812,
+       "t": 2.8791666666667046
+      },
+      "ends": {
+       "file": "md-fast-sample-last-source.png",
+       "sha256": "85a6c126240db6b9bda09c4900990ae4c672b62251d746497a03230196f3bd9e",
+       "width": 1366,
+       "height": 812,
+       "t": 3.2791666666667245
+      },
+      "objects": [
+       {
+        "format": "svg",
+        "file": "md-fast-sample-svg-thermo-cycles-kinetic-md-diagram.svg",
+        "bytes": 28012,
+        "sha256": "3cff8819f791b45a74619d14c8b434eab81c266ceb1ed4f6a17029c77c78782b"
+       },
+       {
+        "format": "print6x",
+        "file": "md-fast-sample-print6x-thermo-cycles-kinetic-md-600dpi.png",
+        "bytes": 1357043,
+        "sha256": "8651c22787cab6c8cab12ace471f2203e499543741ae5402dc487fea26837f99"
+       },
+       {
+        "format": "tikz",
+        "file": "md-fast-sample-tikz-thermo-cycles-kinetic-md.tex",
+        "bytes": 13578,
+        "sha256": "307dba9b3a4e521d59c89c26c971b8d01eb934d16689ebb4db9f2a2706ce187d"
+       },
+       {
+        "format": "scene",
+        "file": "md-fast-sample-scene-thermo-cycles-kinetic-md-preset.json",
+        "bytes": 471,
+        "sha256": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363"
+       },
+       {
+        "format": "strobe",
+        "file": "md-fast-sample-strobe-thermo-cycles-kinetic-md-strobe.png",
+        "bytes": 224759,
+        "sha256": "c07620a5ae9c3b5e5025c1509e79cd72ced876310b653f71204219e336ec5c1b"
+       },
+       {
+        "format": "webm",
+        "file": "md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+        "bytes": 319876,
+        "sha256": "eb4eb66de57231df6db14b77ad4f4b1add803e47df26f72dafd2a7e0cf67a4ed"
+       }
+      ],
+      "ffmpeg": [
+       "ffmpeg",
+       "-v",
+       "error",
+       "-threads",
+       "1",
+       "-i",
+       "evidence/exports-pages-md/md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+       "-map",
+       "0:v:0",
+       "-vf",
+       "scale=96:56",
+       "-fps_mode",
+       "passthrough",
+       "-pix_fmt",
+       "rgb24",
+       "-f",
+       "rawvideo",
+       "-"
+      ]
+     }
+    ],
+    "kind": "media",
+    "report": "b433f6269c302f524f0d0884064bb58d22156e8048f33fb5e6502fbb273651dd",
+    "extra": "06919b9264fbc6938e017de87c5466c6fecdf8150c7e7d85e40edc36047d2aae",
+    "base": "pages",
+    "product": "trial:5adb39b537ffa53d6c87fdb82dae1dcdc4980467:984ac80fd622e55ceb1d13d10af1e84568b2a38b",
+    "runner": "16879214826c776fb0626e748dd4b9aee8fc1a33"
+   }
+  },
+  "16621043293": {
+   "zip": "sha256:9b818e854801c9c4bf9bcc7347bbc0cbdf2c92e0503ec0287d362ae510697e01",
+   "manifest": "cd906ed9ea6fb940414c8406440b9945040ab84a574943c046d415294e346ebc",
+   "before": false,
+   "report": "58eec7f0350e1399fb1e67c625d7c606434fb5c790a4c3591ffd21805943b587",
+   "base": "root",
+   "source": "16879214826c776fb0626e748dd4b9aee8fc1a33",
+   "product": "trial:5adb39b537ffa53d6c87fdb82dae1dcdc4980467:984ac80fd622e55ceb1d13d10af1e84568b2a38b",
+   "rows": [
+    {
+     "key": "uniform-three-point-trisection",
+     "target": 3.2,
+     "when": [
+      -7.829993963145842e-16,
+      3.262500000000019
+     ],
+     "maxError": 9.999011507529685e-14,
+     "gap": 0,
+     "image": {
+      "name": "uniform-three-point-trisection-3.2.png",
+      "sha256": "73809380f929d5be8b10dcca003fa1cb819626ff24ec2ec77f607577a685655a",
+      "bytes": 298012
+     },
+     "dimensions": [
+      2816,
+      1620
+     ],
+     "ppm": 322.56,
+     "referenceSpan": 937.6459128690318,
+     "labels": {
+      "D (4V)": [
+       [
+        1367,
+        1231,
+        1404,
+        1244
+       ],
+       0
+      ],
+      "E = 4.45 V/m": [
+       [
+        1126,
+        809,
+        1201,
+        819
+       ],
+       0
+      ],
+      "A(0V)": [
+       [
+        1056,
+        1200,
+        1090,
+        1213
+       ],
+       0
+      ],
+      "B(4V)": [
+       [
+        1597,
+        555,
+        1630,
+        568
+       ],
+       0
+      ],
+      "C(12V)": [
+       [
+        2059,
+        1135,
+        2101,
+        1148
+       ],
+       0
+      ]
+     },
+     "anchors": {
+      "D": {
+       "pixels": 31.419976060987736,
+       "metres": 0.09740815991129631,
+       "correctNearest": true
+      },
+      "A": {
+       "pixels": 39.7138413855185,
+       "metres": 0.12312078802554098,
+       "correctNearest": true
+      },
+      "B": {
+       "pixels": 31.438521114902674,
+       "metres": 0.0974656532580068,
+       "correctNearest": true
+      },
+      "C": {
+       "pixels": 57.269785089871945,
+       "metres": 0.17754769683120022,
+       "correctNearest": true
+      }
+     },
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "uniform-reordered-potential",
+     "target": 3.2,
+     "when": [
+      0,
+      3.262499999999969
+     ],
+     "maxError": 1.793378273568824e-13,
+     "gap": 8.881784197001252e-16,
+     "image": {
+      "name": "uniform-reordered-potential-3.2.png",
+      "sha256": "57ddc6ae5507bf2a2930c784fb13e1448543cc74ca7b9b6c9f4fb5dc34d966a5",
+      "bytes": 485089
+     },
+     "dimensions": [
+      2638,
+      3365
+     ],
+     "ppm": 322.55999999999995,
+     "referenceSpan": 937.6459128690316,
+     "labels": {
+      "D (4V)": [
+       [
+        1260,
+        815,
+        1317,
+        835
+       ],
+       0
+      ],
+      "E = 5.68 V/m": [
+       [
+        1089,
+        1060,
+        1204,
+        1076
+       ],
+       0
+      ],
+      "A(4V)": [
+       [
+        559,
+        889,
+        611,
+        909
+       ],
+       0
+      ],
+      "B(12V)": [
+       [
+        1071,
+        275,
+        1132,
+        295
+       ],
+       0
+      ],
+      "C(0V)": [
+       [
+        1526,
+        825,
+        1578,
+        845
+       ],
+       0
+      ]
+     },
+     "anchors": {
+      "D": {
+       "pixels": 151.84198442400222,
+       "metres": 0.47074027909226884,
+       "correctNearest": true
+      },
+      "A": {
+       "pixels": 63.58288129075103,
+       "metres": 0.197119547652378,
+       "correctNearest": true
+      },
+      "B": {
+       "pixels": 32.46245497444887,
+       "metres": 0.10064005138408008,
+       "correctNearest": true
+      },
+      "C": {
+       "pixels": 70.40552549173803,
+       "metres": 0.21827109837468392,
+       "correctNearest": true
+      }
+     },
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "uniform-equal-potential",
+     "target": 3.2,
+     "when": [
+      -2.220446049250313e-16,
+      3.262499999999992
+     ],
+     "maxError": 3.3306690738754696e-16,
+     "gap": 5.551115123125783e-16,
+     "image": {
+      "name": "uniform-equal-potential-3.2.png",
+      "sha256": "4f4d6525fc860ad63ead453e439a41cdd3a56deb51ed5efd0c199172c31ac720",
+      "bytes": 111709
+     },
+     "dimensions": [
+      2304,
+      1344
+     ],
+     "ppm": 322.55999999999995,
+     "referenceSpan": 937.6459128690317,
+     "labels": {
+      "E = 0 · 全平面等势": [
+       [
+        979,
+        179,
+        1095,
+        196
+       ],
+       0
+      ],
+      "A(4V)": [
+       [
+        568,
+        900,
+        602,
+        913
+       ],
+       0
+      ],
+      "B(4V)": [
+       [
+        1085,
+        279,
+        1118,
+        292
+       ],
+       0
+      ],
+      "C(4V)": [
+       [
+        1503,
+        836,
+        1538,
+        849
+       ],
+       0
+      ]
+     },
+     "anchors": {
+      "A": {
+       "pixels": 55.80441803298382,
+       "metres": 0.17300476820741514,
+       "correctNearest": true
+      },
+      "B": {
+       "pixels": 31.68455775294959,
+       "metres": 0.09822841565274552,
+       "correctNearest": true
+      },
+      "C": {
+       "pixels": 55.29217724054634,
+       "metres": 0.17141672011578107,
+       "correctNearest": true
+      }
+     },
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-capacitor-tube",
+     "target": 3.2,
+     "when": [
+      0,
+      3.262499999999994
+     ],
+     "maxError": 1.1102230246251565e-15,
+     "gap": 0,
+     "image": {
+      "name": "deflection-capacitor-tube-3.2.png",
+      "sha256": "e3167bd23c15d27822fc6abbf4a6ce40ff636b63e5087e65648a3ebd535b11ef",
+      "bytes": 90960
+     },
+     "dimensions": [
+      2739,
+      884
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        747,
+        452,
+        763
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        442,
+        452,
+        458
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-negative-charge",
+     "target": 3.2,
+     "when": [
+      0,
+      3.262499999999994
+     ],
+     "maxError": 1.3322676295501878e-15,
+     "gap": 0,
+     "image": {
+      "name": "deflection-negative-charge-3.2.png",
+      "sha256": "830bd0c1a4e820a7b0085997de98f4ce2f27ab697b2c43876e3f8044c346d4c2",
+      "bytes": 90925
+     },
+     "dimensions": [
+      2739,
+      884
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        424,
+        452,
+        440
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        119,
+        452,
+        135
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-plate-contact",
+     "target": 0.64,
+     "when": [
+      -5.551115123125783e-17,
+      0.45355339059330346
+     ],
+     "maxError": 1.6786572132332367e-13,
+     "gap": 2.2887833992611187e-16,
+     "image": {
+      "name": "deflection-plate-contact-0.64.png",
+      "sha256": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+      "bytes": 24286
+     },
+     "dimensions": [
+      960,
+      560
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        423,
+        452,
+        439
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        119,
+        452,
+        135
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-neutral",
+     "target": 0.64,
+     "when": [
+      0,
+      0
+     ],
+     "maxError": 2.220446049250313e-16,
+     "gap": 2.220446049250313e-16,
+     "image": {
+      "name": "deflection-neutral-0.64.png",
+      "sha256": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+      "bytes": 17706
+     },
+     "dimensions": [
+      960,
+      560
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        423,
+        452,
+        439
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        119,
+        452,
+        135
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "uniform-reordered-potential",
+     "target": 0.18,
+     "when": [
+      -1.1402290523177283e-16,
+      0.2666666666666642
+     ],
+     "maxError": 6.169204204238422e-16,
+     "gap": 6.206335383118182e-16,
+     "image": {
+      "name": "uniform-reordered-potential-0.18.png",
+      "sha256": "97e69559989a8511f8097c6a2d04ffd8ab25182668531d536de7683b58daa4ae",
+      "bytes": 296154
+     },
+     "dimensions": [
+      2304,
+      1344
+     ],
+     "ppm": 322.55999999999995,
+     "referenceSpan": 937.6459128690317,
+     "labels": {
+      "D (4V)": [
+       [
+        1339,
+        742,
+        1376,
+        755
+       ],
+       0
+      ],
+      "E = 5.68 V/m": [
+       [
+        1109,
+        1050,
+        1184,
+        1060
+       ],
+       0
+      ],
+      "A(4V)": [
+       [
+        568,
+        900,
+        602,
+        913
+       ],
+       0
+      ],
+      "B(12V)": [
+       [
+        1082,
+        279,
+        1122,
+        292
+       ],
+       0
+      ],
+      "C(0V)": [
+       [
+        1503,
+        836,
+        1538,
+        849
+       ],
+       0
+      ]
+     },
+     "anchors": {
+      "D": {
+       "pixels": 50.03406871322783,
+       "metres": 0.15511554040559225,
+       "correctNearest": true
+      },
+      "A": {
+       "pixels": 55.80441803298382,
+       "metres": 0.17300476820741514,
+       "correctNearest": true
+      },
+      "B": {
+       "pixels": 31.69146888359702,
+       "metres": 0.09824984152900865,
+       "correctNearest": true
+      },
+      "C": {
+       "pixels": 55.29217724054634,
+       "metres": 0.17141672011578107,
+       "correctNearest": true
+      }
+     },
+     "overprints": 0,
+     "wrongNearest": []
+    },
+    {
+     "key": "deflection-capacitor-tube",
+     "target": 0.18,
+     "when": [
+      -3.925231146709437e-17,
+      0.2500000000000185
+     ],
+     "maxError": 1.8041124150158794e-16,
+     "gap": 2.4672134748494927e-16,
+     "image": {
+      "name": "deflection-capacitor-tube-0.18.png",
+      "sha256": "49d9f7c35a8c1257289567655117fe07cab5516468c9dc7ac51ed1b3c27433a0",
+      "bytes": 22295
+     },
+     "dimensions": [
+      960,
+      560
+     ],
+     "ppm": 134.39999999999998,
+     "referenceSpan": 268.79999999999995,
+     "labels": {
+      "+ 极板": [
+       [
+        413,
+        423,
+        452,
+        439
+       ],
+       0
+      ],
+      "− 极板": [
+       [
+        413,
+        119,
+        452,
+        135
+       ],
+       0
+      ]
+     },
+     "anchors": {},
+     "overprints": 0,
+     "wrongNearest": []
+    }
+   ],
+   "controlGas": {
+    "zip": "sha256:9b818e854801c9c4bf9bcc7347bbc0cbdf2c92e0503ec0287d362ae510697e01",
+    "rows": [
+     {
+      "key": "kinetic-md-300-maxwell",
+      "frames": 9,
+      "actual": [
+       0.392,
+       1.893
+      ],
+      "decoded": 14,
+      "unique": 14,
+      "clock": [
+       3.0458333333333796,
+       3.495833333333402
+      ],
+      "starts": {
+       "file": "kinetic-md-300-maxwell-first-source.png",
+       "sha256": "de5a5e151931ac3ed31c83ec01a5a4fe54b2f0572ae9615c3fb25510d65773ef",
+       "width": 1366,
+       "height": 812,
+       "t": 3.0458333333333796
+      },
+      "ends": {
+       "file": "kinetic-md-300-maxwell-last-source.png",
+       "sha256": "6edf1df9671f4d28d1047058b817b5cea3f7f2e8f48852262b89b9317fe00077",
+       "width": 1366,
+       "height": 812,
+       "t": 3.495833333333402
+      },
+      "objects": [
+       {
+        "format": "svg",
+        "file": "kinetic-md-300-maxwell-svg-thermo-cycles-kinetic-md-diagram.svg",
+        "bytes": 41240,
+        "sha256": "a6cead204f3bbfdcd4e0f7552ebaeafd1205e2ebba6084e870cc83ee05aea4cd"
+       },
+       {
+        "format": "print6x",
+        "file": "kinetic-md-300-maxwell-print6x-thermo-cycles-kinetic-md-600dpi.png",
+        "bytes": 1609984,
+        "sha256": "fabdbf9372af9f99ab61761b7ae44b4aeaeb86d9c8fb3e3e8db0e51de39cdf80"
+       },
+       {
+        "format": "tikz",
+        "file": "kinetic-md-300-maxwell-tikz-thermo-cycles-kinetic-md.tex",
+        "bytes": 23556,
+        "sha256": "4fcf321ae89ba554ac8b1d2e3f8dc28a4d71243bb4e5e7c19b72bac01f5f73af"
+       },
+       {
+        "format": "scene",
+        "file": "kinetic-md-300-maxwell-scene-thermo-cycles-kinetic-md-preset.json",
+        "bytes": 470,
+        "sha256": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7"
+       },
+       {
+        "format": "strobe",
+        "file": "kinetic-md-300-maxwell-strobe-thermo-cycles-kinetic-md-strobe.png",
+        "bytes": 233429,
+        "sha256": "2169780c150ecca37a817f7c7a53b2deecbadc7aca1ad5b68def937c2705d741"
+       },
+       {
+        "format": "webm",
+        "file": "kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+        "bytes": 459334,
+        "sha256": "3bedd5fe3c2da445cacccb8d3f701a2fde399583da6df7101378450b70bbfd72"
+       }
+      ],
+      "ffmpeg": [
+       "ffmpeg",
+       "-v",
+       "error",
+       "-threads",
+       "1",
+       "-i",
+       "evidence/exports-root-md/kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+       "-map",
+       "0:v:0",
+       "-vf",
+       "scale=96:56",
+       "-fps_mode",
+       "passthrough",
+       "-pix_fmt",
+       "rgb24",
+       "-f",
+       "rawvideo",
+       "-"
+      ]
+     },
+     {
+      "key": "md-400-pollen",
+      "frames": 10,
+      "actual": [
+       0.36,
+       2.194
+      ],
+      "decoded": 15,
+      "unique": 15,
+      "clock": [
+       3.229166666666722,
+       3.729166666666747
+      ],
+      "starts": {
+       "file": "md-400-pollen-first-source.png",
+       "sha256": "300670d72a3b2bdd351f59b88da245e6dd69d4f88b542e2f2b729cfefa2687bf",
+       "width": 1366,
+       "height": 812,
+       "t": 3.229166666666722
+      },
+      "ends": {
+       "file": "md-400-pollen-last-source.png",
+       "sha256": "32df6841f64eef35054a3d8aaaf3d2b1c4e3927252a8a64d8ca09c92f33e7ec0",
+       "width": 1366,
+       "height": 812,
+       "t": 3.729166666666747
+      },
+      "objects": [
+       {
+        "format": "svg",
+        "file": "md-400-pollen-svg-thermo-cycles-kinetic-md-diagram.svg",
+        "bytes": 51758,
+        "sha256": "617170874896ea273fd0b1734a4d06ff804800d03153f1cde6ea4bba869252df"
+       },
+       {
+        "format": "print6x",
+        "file": "md-400-pollen-print6x-thermo-cycles-kinetic-md-600dpi.png",
+        "bytes": 1841003,
+        "sha256": "6cea2e21a65939b32ac2cc479e88f0f86118093d2f93256a7b358d44dbd3645b"
+       },
+       {
+        "format": "tikz",
+        "file": "md-400-pollen-tikz-thermo-cycles-kinetic-md.tex",
+        "bytes": 28664,
+        "sha256": "d78b60e2a61b69f385b41fa36b83649a5b896f94884bde9e882216bfd314eaf6"
+       },
+       {
+        "format": "scene",
+        "file": "md-400-pollen-scene-thermo-cycles-kinetic-md-preset.json",
+        "bytes": 470,
+        "sha256": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413"
+       },
+       {
+        "format": "strobe",
+        "file": "md-400-pollen-strobe-thermo-cycles-kinetic-md-strobe.png",
+        "bytes": 227014,
+        "sha256": "8103214636a8bb5d4db2ec97f4000c192a915ee80caf1246e73dff7dff54d697"
+       },
+       {
+        "format": "webm",
+        "file": "md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+        "bytes": 574802,
+        "sha256": "1a63b12185cabeca62f5e7635634f255de7ed81e1b040739b83e4cf52bb1d5a6"
+       }
+      ],
+      "ffmpeg": [
+       "ffmpeg",
+       "-v",
+       "error",
+       "-threads",
+       "1",
+       "-i",
+       "evidence/exports-root-md/md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+       "-map",
+       "0:v:0",
+       "-vf",
+       "scale=96:56",
+       "-fps_mode",
+       "passthrough",
+       "-pix_fmt",
+       "rgb24",
+       "-f",
+       "rawvideo",
+       "-"
+      ]
+     },
+     {
+      "key": "md-fast-sample",
+      "frames": 9,
+      "actual": [
+       0.218,
+       1.894
+      ],
+      "decoded": 14,
+      "unique": 14,
+      "clock": [
+       2.8500000000000365,
+       3.300000000000059
+      ],
+      "starts": {
+       "file": "md-fast-sample-first-source.png",
+       "sha256": "a90c88a1bc44c47c1c17ad670a5f6e12b29071f5bb496afc2657434d90b03cef",
+       "width": 1366,
+       "height": 812,
+       "t": 2.8500000000000365
+      },
+      "ends": {
+       "file": "md-fast-sample-last-source.png",
+       "sha256": "c42988d1a6a10b025f6e6fd81b629d9fa23647d941ea4d148d4c9423e71bb733",
+       "width": 1366,
+       "height": 812,
+       "t": 3.300000000000059
+      },
+      "objects": [
+       {
+        "format": "svg",
+        "file": "md-fast-sample-svg-thermo-cycles-kinetic-md-diagram.svg",
+        "bytes": 28010,
+        "sha256": "b0e26e1951e5c5e6f9b6958bd69ff216843d486e12dc71ed4f801acf0fd50e75"
+       },
+       {
+        "format": "print6x",
+        "file": "md-fast-sample-print6x-thermo-cycles-kinetic-md-600dpi.png",
+        "bytes": 1355867,
+        "sha256": "d78252f76d5d1d5c39d3fb9d417cdfaea1751d6bbcac65ad2fe8226dbf5676ee"
+       },
+       {
+        "format": "tikz",
+        "file": "md-fast-sample-tikz-thermo-cycles-kinetic-md.tex",
+        "bytes": 13566,
+        "sha256": "1d75d38f5f95b5e4e03d3a6fb4ae35941fc74cf7fb6ac8f14c7ee05cdae75a80"
+       },
+       {
+        "format": "scene",
+        "file": "md-fast-sample-scene-thermo-cycles-kinetic-md-preset.json",
+        "bytes": 471,
+        "sha256": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363"
+       },
+       {
+        "format": "strobe",
+        "file": "md-fast-sample-strobe-thermo-cycles-kinetic-md-strobe.png",
+        "bytes": 224844,
+        "sha256": "ba2ad8f0fd89364b07b04686e6dc9d35d9fd7fb796e228fd9c924f25095e5cc7"
+       },
+       {
+        "format": "webm",
+        "file": "md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+        "bytes": 397658,
+        "sha256": "36c23b64e2a84ae09adb3ad9b99ed063c4c2c9dc67226ed3fb32413d43329d4c"
+       }
+      ],
+      "ffmpeg": [
+       "ffmpeg",
+       "-v",
+       "error",
+       "-threads",
+       "1",
+       "-i",
+       "evidence/exports-root-md/md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+       "-map",
+       "0:v:0",
+       "-vf",
+       "scale=96:56",
+       "-fps_mode",
+       "passthrough",
+       "-pix_fmt",
+       "rgb24",
+       "-f",
+       "rawvideo",
+       "-"
+      ]
+     }
+    ],
+    "kind": "media",
+    "report": "3dcc3c41b35489e9ddad2f969b7dfe476c522c7da92b0a5f1f3cc679b75dc1bb",
+    "extra": "5d269e50745d85420a4b376a186412142aba1cb3203bcf437576175e03caf82b",
+    "base": "root",
+    "product": "trial:5adb39b537ffa53d6c87fdb82dae1dcdc4980467:984ac80fd622e55ceb1d13d10af1e84568b2a38b",
+    "runner": "16879214826c776fb0626e748dd4b9aee8fc1a33"
+   }
+  }
+ },
+ "summary": [
+  {
+   "id": 16621336710,
+   "arm": "g17",
+   "base": "pages",
+   "typed": 9,
+   "maxError": 1.848179569091429e-13,
+   "maxGap": 1.9860273225978185e-15,
+   "overlapPixels": 0,
+   "wrongAnchor": [],
+   "maxPixels": 151.3622324525344,
+   "gasControls": [
+    [
+     "kinetic-md-300-maxwell",
+     8,
+     15
+    ],
+    [
+     "md-400-pollen",
+     7,
+     13
+    ],
+    [
+     "md-fast-sample",
+     6,
+     12
+    ]
+   ]
+  },
+  {
+   "id": 16621043293,
+   "arm": "g17",
+   "base": "root",
+   "typed": 9,
+   "maxError": 1.793378273568824e-13,
+   "maxGap": 8.881784197001252e-16,
+   "overlapPixels": 0,
+   "wrongAnchor": [],
+   "maxPixels": 151.84198442400222,
+   "gasControls": [
+    [
+     "kinetic-md-300-maxwell",
+     9,
+     14
+    ],
+    [
+     "md-400-pollen",
+     10,
+     15
+    ],
+    [
+     "md-fast-sample",
+     9,
+     14
+    ]
+   ]
+  }
+ ],
+ "verdict": "Held rather than promoted. Both real paths have zero prior ink inside drawn glyphs and no wrongly nearest anchor; nevertheless the long reordered D label sits 151.36–151.84 px from the point. This is over 0.46 m on the measured construction. It points ambiguously toward a different dashed level. See G18 for the corrected placement.",
+ "interpretation": "World-to-paper calibration from the measured triangle vertices or two real plates. For each centre, recover t by cancelling the known uniform acceleration perpendicular to E, or from the known horizontal drift; integrate through the exact plate entry/exit interval. Verify displayed last state, 12 increasing real opacity samples per exposure, measured raster legend ink, physical containment and known anchor proximity. Pixel counts refer only to those actual text draws at a real elapsed state. Gas/thermal regressions are controls, not additional classes or additional formal approvals."
+}

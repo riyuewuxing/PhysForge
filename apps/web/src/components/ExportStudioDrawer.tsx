@@ -110,9 +110,23 @@ function chargeExposures(
   const hiY = Math.max(vp.height, ...pixels.map(p => p.y + room + 16));
   const k = Math.min(vp.width / (hiX - loX), vp.height / (hiY - loY));
   const origin = old.toScreen(0, 0);
-  const paper = k === 1 ? vp : { ...vp, scale: vp.scale * k,
-    offsetX: (origin.x - (loX + hiX) / 2) * k + vp.width * .05,
-    offsetY: (origin.y - (loY + hiY) / 2) * k };
+  // The uniform field and plates are the scale reference. A long free
+  // drift must not compress a three-point construction to the width of a
+  // single caption. Grow the actual PNG paper before reducing world scale.
+  // Use the same affine map for all instants; no clamping of positions.
+  const extend = !magnetic && (params.mode === 'uniform-three-point' || params.mode === 'deflection-tube');
+  // In a three-point construction a 13px caption is wider than the
+  // distance between adjacent equipotentials at the old 134.4 px/m.
+  // Reserve print density for those same measured contour intervals.
+  const quality = params.mode === 'uniform-three-point' ? 2.85 : 1;
+  const fit = extend ? Math.min(quality, 4064 / Math.max(hiX - loX, hiY - loY)) : k;
+  const size = (span: number, min: number) => extend
+    ? Math.max(min, Math.min(4096, Math.ceil(span * fit + 32 * Math.max(0, 1 - fit)))) : min;
+  const width = size(hiX - loX, vp.width), height = size(hiY - loY, vp.height);
+  const paper = k === 1 && fit === 1 ? vp : { ...vp, width, height,
+    scale: vp.scale * fit * (Math.min(vp.width, vp.height) / Math.min(width, height)),
+    offsetX: (origin.x - (loX + hiX) / 2) * fit + width * .05,
+    offsetY: (origin.y - (loY + hiY) / 2) * fit };
   const mapper = createWorldMapper(paper);
   return { paper, dots: points.map(p => mapper.toScreen(p!.x, p!.y)),
     color: magnetic ? '#b45309' : '#047857', radius: Math.max(3, mapper.len(.04)) };
@@ -253,7 +267,35 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
     const layerSet = new Set(activeLayers);
     const original = strobeViewport(plugin, params, latestState);
     const exposures = chargeExposures(plugin.meta.id, params, sampled, layerSet, original);
-    const vp = exposures?.paper ?? original;
+    const vp: Viewport = exposures?.paper ?? original;
+    if (exposures && plugin.meta.id === 'em-electrostatic-field' && params.mode === 'uniform-three-point') {
+      // Supply the normal owner with the *actual paper* obstacles. In
+      // particular the triangle sides and levels are not axis-aligned.
+      // Sample along them, not their enclosing box, so a gap stays a gap.
+      const map = createWorldMapper(vp);
+      const occupied = exposures.dots.map(({ x, y }) => ({
+        x, y, width: 2 * (exposures.radius + 3), height: 2 * (exposures.radius + 3)
+      }));
+      type Point = { x: number; y: number };
+      const segment = (p: Point, q: Point) => {
+        const a = map.toScreen(p.x, p.y), b = map.toScreen(q.x, q.y);
+        const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 2));
+        for (let i = 0; i <= n; i++) occupied.push({
+          x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n, width: 4, height: 4
+        });
+      };
+      for (const item of diagramIr.primitives) {
+        if (item.kind === 'polyline' || item.kind === 'trajectory') {
+          if (item.dashed && !layerSet.has('equipotentials')) continue;
+          const points = item.points;
+          for (let i = 1; i < points.length; i++) segment(points[i - 1]!, points[i]!);
+          if (item.kind === 'polyline' && item.closed && points.length > 2) segment(points[points.length - 1]!, points[0]!);
+        } else if (item.kind === 'line' && (!item.dashed || layerSet.has('equipotentials'))) {
+          segment({x: item.x1, y: item.y1}, {x: item.x2, y: item.y2});
+        }
+      }
+      vp.hostLabelObstacles = [...(vp.hostLabelObstacles ?? []), ...occupied];
+    }
     // Only particle positions belong to earlier MD exposures. Reprinting
     // twelve different fitted CDFs, bin scales and tail values on top of
     // each other gives neither a snapshot nor a meaningful time average.
