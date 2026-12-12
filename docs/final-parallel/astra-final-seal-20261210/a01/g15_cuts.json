@@ -1,0 +1,15 @@
+{
+ "pins": {
+  "apps/web/src/components/ExportStudioDrawer.tsx": [
+   "d5b5462fccb9b88aa138c899d75a26218dea64f7",
+   "1039513a20c2c578665c863667a8b28d6569cb0c"
+  ]
+ },
+ "cuts": [
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "  const paper = k === 1 ? vp : { ...vp, scale: vp.scale * k,\n    offsetX: (origin.x - (loX + hiX) / 2) * k + vp.width * .05,\n    offsetY: (origin.y - (loY + hiY) / 2) * k };\n  const mapper = createWorldMapper(paper);",
+   "replace": "  // The uniform field and plates are the scale reference. A long free\n  // drift must not compress a three-point construction to the width of a\n  // single caption. Grow the actual PNG paper before reducing world scale.\n  // Use the same affine map for all instants; no clamping of positions.\n  const extend = !magnetic && (params.mode === 'uniform-three-point' || params.mode === 'deflection-tube');\n  const fit = extend ? Math.min(1, 4064 / Math.max(hiX - loX, hiY - loY)) : k;\n  const size = (span: number, min: number) => extend\n    ? Math.max(min, Math.min(4096, Math.ceil(span * fit + 32 * (1 - fit)))) : min;\n  const width = size(hiX - loX, vp.width), height = size(hiY - loY, vp.height);\n  const paper = k === 1 ? vp : { ...vp, width, height,\n    scale: vp.scale * fit * (Math.min(vp.width, vp.height) / Math.min(width, height)),\n    offsetX: (origin.x - (loX + hiX) / 2) * fit + width * .05,\n    offsetY: (origin.y - (loY + hiY) / 2) * fit };\n  const mapper = createWorldMapper(paper);"
+  }
+ ]
+}
