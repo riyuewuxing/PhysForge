@@ -1,0 +1,1529 @@
+{
+  "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+  "receipt": {
+    "run": 48980059674,
+    "source": "c63245cea6abaf8defd246f888facd417102759d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980059674",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "named_projection (1)",
+        150650561305,
+        "success"
+      ],
+      [
+        "named_projection (0)",
+        150650561533,
+        "success"
+      ],
+      [
+        "named_projection (3)",
+        150650561574,
+        "success"
+      ],
+      [
+        "named_projection (2)",
+        150650561579,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16619386476,
+        "name": "a01-g12-cycle-0",
+        "bytes": 5453989,
+        "zip": "sha256:30dc0dd5a9c83fced093bcf1b6ded85ca99bd9b8d4c5820aea15a7b5ec722c2b",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980059674/artifacts/16619386476",
+        "expiresAt": "2027-01-11T13:31:33Z"
+      },
+      {
+        "id": 16618818470,
+        "name": "a01-g12-cycle-2",
+        "bytes": 5705272,
+        "zip": "sha256:e789e0b2bc991173ce7714295691c179caab65ae87009f2db2451c26538e2123",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980059674/artifacts/16618818470",
+        "expiresAt": "2027-01-11T13:31:35Z"
+      },
+      {
+        "id": 16618687879,
+        "name": "a01-g12-cycle-3",
+        "bytes": 5795794,
+        "zip": "sha256:05558ef128fd9becd269e02b406e15aa8e751de2b7cc2502cc57e319ce2b951a",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980059674/artifacts/16618687879",
+        "expiresAt": "2027-01-11T13:31:22Z"
+      },
+      {
+        "id": 16618559566,
+        "name": "a01-g12-cycle-1",
+        "bytes": 3699700,
+        "zip": "sha256:ced5a9e197b4910da51a217702ae7c5241e270a01d9e317cd66162ad2a8a9acf",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980059674/artifacts/16618559566",
+        "expiresAt": "2027-01-11T13:31:19Z"
+      }
+    ]
+  },
+  "prior": "F02_NATIVE_R3_ZERO_COVERED_INK_AND_56_PAIRS.json",
+  "nativeSource": {
+    "run": 48979219227,
+    "source": "2a3ef0c33d093b461635abdb14a918e38b35ad51",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979219227",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "engineering (owner-files)",
+        150647733252,
+        "success"
+      ],
+      [
+        "named_projection (web, E01)",
+        150647733447,
+        "success"
+      ],
+      [
+        "named_projection (web, E10)",
+        150647733455,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16619185980,
+        "name": "a01-g11-real-web-E10",
+        "bytes": 4264584,
+        "zip": "sha256:64a9130b71340f94f6c345b23b405304ca32ece7d722b3f54d20affbb27bee91",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979219227/artifacts/16619185980",
+        "expiresAt": "2027-01-11T13:23:00Z"
+      },
+      {
+        "id": 16618383755,
+        "name": "a01-g11-seven-thermal",
+        "bytes": 8230155,
+        "zip": "sha256:43429f368c5f6114a519d72d2ef165b4655cf755ee524c888438bc6562cdca34",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979219227/artifacts/16618383755",
+        "expiresAt": "2027-01-11T13:22:25Z"
+      },
+      {
+        "id": 16618279396,
+        "name": "a01-g11-real-web-E01",
+        "bytes": 626586,
+        "zip": "sha256:cfa95b5ac52282dbdf7f16045d714b6ba865fdfe1811d910040f816822e19d8e",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979219227/artifacts/16618279396",
+        "expiresAt": "2027-01-11T13:22:38Z"
+      }
+    ]
+  },
+  "nativeManifest": {
+    "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+    "source": "2a3ef0c33d093b461635abdb14a918e38b35ad51",
+    "rows": [
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "kinetic-md-300-maxwell",
+        "file": "thermo-cycles-kinetic-md--kinetic-md-300-maxwell.html",
+        "sha256": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+        "bytes": 2190121
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "carnot-crossed-reservoirs",
+        "file": "thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+        "sha256": "9aacb827a3b14ec7411c5cf929763c363b6fc4799faaa923bef37091110bc4da",
+        "bytes": 2190124
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "rect-pv-wide",
+        "file": "thermo-cycles-kinetic-md--rect-pv-wide.html",
+        "sha256": "fd0c7fe0bda9fcef0acc8a8b5b96933429f02ae8d29dc8a797f0f816cda6b519",
+        "bytes": 2190111
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "md-fast-sample",
+        "file": "thermo-cycles-kinetic-md--md-fast-sample.html",
+        "sha256": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+        "bytes": 2190113
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "rect-pv-thermo-cycle",
+        "file": "thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+        "sha256": "a39fb9eba560696e322b508236f08d3c5d687364dd19901bf6a56f0499c81412",
+        "bytes": 2190119
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "md-400-pollen",
+        "file": "thermo-cycles-kinetic-md--md-400-pollen.html",
+        "sha256": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+        "bytes": 2190112
+      },
+      {
+        "model": "thermo-cycles-kinetic-md",
+        "key": "carnot-ideal-cycle",
+        "file": "thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+        "sha256": "b2cf0f832b3dcc291ae6ce1583ad7b0b0a5f78d7b20f37961da47d11ec4ff477",
+        "bytes": 2190117
+      }
+    ],
+    "zip": "sha256:43429f368c5f6114a519d72d2ef165b4655cf755ee524c888438bc6562cdca34",
+    "receipt": "b987ab2836665f2941ca452939de55a304143f38003f5d3dfe0020ff3d7a8bb3"
+  },
+  "rows": [
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "report": "e8622e9b0facbb00a781f669d49f67f5223af82586d786709d72ee09f550af6b",
+      "native": {
+        "file": "offline/thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+        "bytes": 2190117,
+        "sha256": "b2cf0f832b3dcc291ae6ce1583ad7b0b0a5f78d7b20f37961da47d11ec4ff477"
+      },
+      "source": "c63245cea6abaf8defd246f888facd417102759d",
+      "rows": [
+        {
+          "W": 390,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            16
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "c6f8d7ef42ef5cbc29c683e89f34dd8da1f14d982847d0d87c71535849c983e5",
+            "ab02f241017330c0d03b97f6c571986848db4de2d57191fe9851ce79bdc0f067",
+            "b2ae416f896a220f1b1e2ab4e3ef613c252ad81de35e538ea63c1f0ac9b0a595"
+          ],
+          "target": 700,
+          "after": {
+            "n": 1,
+            "eta": 57.14285714285714,
+            "W": 3047.386015011174,
+            "maxAbs": 9.094947017729282e-13
+          },
+          "different": []
+        },
+        {
+          "W": 390,
+          "theme": "projector",
+          "title": [
+            16,
+            16
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "420fda4e226555f728bcd2e6d64918b69a506c38ec34438af713b5d70b2bd28d",
+            "47be326c2b53ca633dddcef0b4de5d1a29c7e7dc3275ff657409c9cef03bd450",
+            "24d12c20201b0918ab6c014ce8785bb81a84a78c04ff377efba329454948cc5f"
+          ],
+          "target": 700,
+          "after": {
+            "n": 1,
+            "eta": 57.14285714285714,
+            "W": 3047.386015011174,
+            "maxAbs": 9.094947017729282e-13
+          },
+          "different": []
+        },
+        {
+          "W": 1024,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            19
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "9dbfff97cf9f311ac83249de320fd4cb6fc6f07a39ce524a70e0ce866c32bc04",
+            "41cd8d11681ca3d864e8f4a02213465fb2cdec055c84c25e3726f4fd48f6c145",
+            "bbfe015dcbe9a4582d92234c407bbcda562d6c05f7da04e64b9f2e0007bac24a"
+          ],
+          "target": 700,
+          "after": {
+            "n": 1,
+            "eta": 57.14285714285714,
+            "W": 3047.386015011174,
+            "maxAbs": 9.094947017729282e-13
+          },
+          "different": []
+        },
+        {
+          "W": 1024,
+          "theme": "projector",
+          "title": [
+            16,
+            19
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "d48fc58fdf6c9103d77a237348c0ef38f56f7660e38e4e0ad4f86968cdf67934",
+            "6bdc8488d98ee92093927ba8b79f65a1fcbb87ba7df358ebdb1ae462745486e5",
+            "2ac6dcd20a853ade2b3477e22d72800aafe6b1b65f645a0f0b7db5ffd3addbcb"
+          ],
+          "target": 700,
+          "after": {
+            "n": 1,
+            "eta": 57.14285714285714,
+            "W": 3047.386015011174,
+            "maxAbs": 9.094947017729282e-13
+          },
+          "different": []
+        },
+        {
+          "W": 1280,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            21.12
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "03d348b4f77256090e936a1b2531119e5e79de1657e0b11d1f92c5e0c713b0f6",
+            "38e367295ab07f206e9cff1910f539413d5b08a8ca69cc0adbeb8146f301bccd"
+          ],
+          "different": []
+        },
+        {
+          "W": 1280,
+          "theme": "projector",
+          "title": [
+            16,
+            21.12
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "89b8a420c6097766637640d7a6f34d2a845b7a0cad3367e15c999131d36ac580",
+            "09bff6d263a4c539c6f816c083873146fa8c194fb59874d88cd6f06a6ed78f83"
+          ],
+          "different": []
+        },
+        {
+          "W": 1729,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            28.5285
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "079307caea9e9eaeff7597e96828585d92bc0eae15f29572c8cd9168b1733fab",
+            "954801e0f7f84d9bc2295a125689aa77e6082856d66fe97e294bbe0dc8268d04",
+            "14ffd0b87ea7e9bb32ffe6f76e3caaa455bd6315ce01c85f44214961f03a6b33"
+          ],
+          "target": 700,
+          "after": {
+            "n": 1,
+            "eta": 57.14285714285714,
+            "W": 3047.386015011174,
+            "maxAbs": 9.094947017729282e-13
+          },
+          "different": []
+        },
+        {
+          "W": 1729,
+          "theme": "projector",
+          "title": [
+            16,
+            28.5285
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "2915c3c5cf8bfdf12b9c3ebe14b20ada25631f898a346082c2fa32fe0f92a757",
+            "2807e20a6ca1824af26dfd3aece390ba7c1bac297f442d9591dfba03a519e6b0",
+            "314d06ce87372a71df955c03c57a0ac6ff5e44cf84cd9704e4abf029fefaf4cc"
+          ],
+          "target": 700,
+          "after": {
+            "n": 1,
+            "eta": 57.14285714285714,
+            "W": 3047.386015011174,
+            "maxAbs": 9.094947017729282e-13
+          },
+          "different": []
+        },
+        {
+          "W": 1920,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            31.68
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "ede073d06cfc211f62bd2a512146f50e04efbdf97257bda983734722a88c4c4f",
+            "b966b4576f66a945c69898fad6d7203ee3fd367d805758c877f46d9352a413ba"
+          ],
+          "different": []
+        },
+        {
+          "W": 1920,
+          "theme": "projector",
+          "title": [
+            16,
+            31.68
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "66293e2af5cb783e9e5061e04a232039f3c27752dbb6a924bc2b1401fc39a38c",
+            "49fbef7ba56e314a28a9da972356d64c183dc6267f7a24c07083eedd37b77e5a"
+          ],
+          "different": []
+        },
+        {
+          "W": 2560,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "b6877a0e1264ce82fafac97784f57b03a051aeae8c834d65dacf9b7f11278b18",
+            "54032fcfb8c51aae031d90f0c6c459fb52e017f936569c39a82dbec6f77e2dcd"
+          ],
+          "different": []
+        },
+        {
+          "W": 2560,
+          "theme": "projector",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "05f31eebb3bbee796e6be709e85a21910d20e8629ca01fdd65c251a495e02e81",
+            "9467ef4a0a3a76e788ea2b3a7bde27496efdb71d471479bd29619ae96dec7ca1"
+          ],
+          "different": []
+        },
+        {
+          "W": 3840,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "d7551793dd6638704a3cb4f98a7fefb3edb5a6ee8457ee7e42990d543d37522e",
+            "ee0369f3a434075b53616c10b2575529d3a939e0beb5f6549624921b42979879",
+            "9539e5506d576edb5a2be3393079c038776e5024201628650ead0942595999df"
+          ],
+          "target": 700,
+          "after": {
+            "n": 1,
+            "eta": 57.14285714285714,
+            "W": 3047.386015011174,
+            "maxAbs": 9.094947017729282e-13
+          },
+          "different": []
+        },
+        {
+          "W": 3840,
+          "theme": "projector",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 50,
+            "W": 2285.539511258381,
+            "maxAbs": 2.2737367544323206e-12
+          },
+          "images": [
+            "19871440c0a47d7b49a6c17d703731da50f85ff794ba1c2126a6d68bdbf65456",
+            "cd705bb3c9821cf2d661d10b6ed12b959996c7b42871f0001b1fa8ca663fa92d",
+            "c72e8477f479b105f494f98faf4fe9cc679949891dd1b15c6b8d32a79801225b"
+          ],
+          "target": 700,
+          "after": {
+            "n": 1,
+            "eta": 57.14285714285714,
+            "W": 3047.386015011174,
+            "maxAbs": 9.094947017729282e-13
+          },
+          "different": []
+        }
+      ],
+      "compared": 36,
+      "equal": 36,
+      "stage": 36
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "report": "67fa84218844c4dea136f30adba7f741ba9f3c3a4ca4dbf1e6855347f1bfc77c",
+      "native": {
+        "file": "offline/thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+        "bytes": 2190119,
+        "sha256": "a39fb9eba560696e322b508236f08d3c5d687364dd19901bf6a56f0499c81412"
+      },
+      "source": "c63245cea6abaf8defd246f888facd417102759d",
+      "rows": [
+        {
+          "W": 390,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            16
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "09f0925894e2b6b36f3c640266281efd6d02de2ee8aabe612951ae744449bd54",
+            "284bcb09331a61b411fc6f07aeb099efcef41fdd4e7e3ec43fed2869e0612f28",
+            "3227d851e9a4ef61ceefb481eb83e12547d70abcea0c88e442908e40c4baaa1c",
+            "583df19bd271a00ac7d8790631d994b12980a8859c85ad4be59c74cedf228fb3"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 16,
+            "W": 4489.80981380275,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "different": []
+        },
+        {
+          "W": 390,
+          "theme": "projector",
+          "title": [
+            16,
+            16
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "014aaf67308b76d50d68638e7b10c2c729c5896efc4cef21f60a2cde51f304f1",
+            "e531c0bd91582a94f99972708a97b27008e6fec4e3906a22bfd43accf1db2bd5",
+            "dccfa2f6555c03ff271db8559fa636e8738b96af2142015ed53b1e24453834e7",
+            "edd2fc69858d7dd1162a5daf2ff2a666117d5698fa79ee2ab4e52b3ade45848b"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 16,
+            "W": 4489.80981380275,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1024,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            19
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "f13c1960e5629dd76dab1a11be8f4de603a32556a3333ecc830631ad5c1c6d18",
+            "7b89a2db1fc4b8c0ecdc280be7cd1f6541798810d24beac5330b99976b390f2d",
+            "7feb418bff14c8b5a89e74fcaf9ce7731bddddb577f0cde0aea59990265483f3",
+            "731ef2b95f2179574cacb1bfd5001a30d867b8bcdd5764c31bf75b86f052d287"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 16,
+            "W": 4489.80981380275,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1024,
+          "theme": "projector",
+          "title": [
+            16,
+            19
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "b8ff2e673456dcc00327402fefad495c54168a53419743f618cd4b90b115a335",
+            "a89bd63975346ab608f85d36facf61cacb724cea77cf583d2a302384a2fa4585",
+            "095aba2fcdeeb9dfa3269653c8980bf85a9dcab7a410ad10070947f61ae80a21",
+            "df68ab4bb12876bd0d3334e7fb49f3dfb604a1692c75e87a3daa338c0889c2e5"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 16,
+            "W": 4489.80981380275,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1280,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            21.12
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "e0ec46190ed4a906b2a579069cae450c4427ea09e307edc2b56c3a05b4799882",
+            "f046166facfe74305d04638d24883194cd2fdfc1700a1abd4173cb0b97daae51"
+          ],
+          "different": []
+        },
+        {
+          "W": 1280,
+          "theme": "projector",
+          "title": [
+            16,
+            21.12
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "cbc70ad5baf084678c273d2ca1d6305c21a035fbcb9f54a22d1fd3ae5075e19f",
+            "0ce59a7e56677e8d976dbb610f15ab366309c99fe0baf2edca2e06e4aa81a852"
+          ],
+          "different": []
+        },
+        {
+          "W": 1729,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            28.5285
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "c124698def66abbb94893f31c5665b39a81c7c6eeb9c36db2baadb4f391ec163",
+            "952eb46e7a2edee211384e46f3cda888078dd172286ef7b7bee1c10bc38a1088",
+            "9d73b07910b9444c9d1cd08b88cbc64d87a4649b86255a0dbd75efdf38e11f79",
+            "552ff9b1b4ef8c5ac4a0ccaec3a3079cdef4370f0ae8bda4d0985fee85b01f42"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 16,
+            "W": 4489.80981380275,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1729,
+          "theme": "projector",
+          "title": [
+            16,
+            28.5285
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "057820c4291025c13c4758a365fa10453081f039a24d0151ac59911ed0d9c977",
+            "e24d713e944a4dfea5786284648b9ed08f5211f1fce8f38c07f2c25f1d387a8c",
+            "b271abd1e6e1f7d98324344e32b59ce394d34f0e2d5a3d4756239281777c53d0",
+            "8bf163d4eddd146b4af82ba32b9fd797c0c00015703c65ec3ae6ccc08003f5a0"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 16,
+            "W": 4489.80981380275,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1920,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            31.68
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "8132b5a1c0c4b79be6b9b1bddcfdd857fae80f066ea4b2e7ba84b5e0f15000ab",
+            "f82fa6993c49df0039adf2b6b89c54b5f79cb751e98c72583c4c33c1f0309f1d"
+          ],
+          "different": []
+        },
+        {
+          "W": 1920,
+          "theme": "projector",
+          "title": [
+            16,
+            31.68
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "dddf58eafe26ebeb613609f2d7aaaff732be064b5566a987d08fad33e8de100d",
+            "7a8e7cd9c8ec68f7d2e8bdb30e6e665df90e1d8a59403e80fdb14c412cbd31ce"
+          ],
+          "different": []
+        },
+        {
+          "W": 2560,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "0f40b929ebd2871a215406d046395fa619b903e7a2e29acb2903aad953397f04",
+            "0a7ef069665be28d6836a9dd5c17b999d91d7877d63265a42ea6b78a1468e9df"
+          ],
+          "different": []
+        },
+        {
+          "W": 2560,
+          "theme": "projector",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "7dd007b7e0686b4966d43c83641ab1795d6d159f092dc11409c0275374c333bc",
+            "04356c82d7ee915ae04813c7e42b88349a473758e45c47f2eba1d208186d360b"
+          ],
+          "different": []
+        },
+        {
+          "W": 3840,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "72449cb7f099ad2921d9b69defbbc2aab191bf21d38354c81ff57f613f32f4f2",
+            "08fc8b83d07837f30b9c1e3c60877d6b8ec531da0b2f737ba2a2df675cc66da1",
+            "74e0c8f9abae6ed115d05a3335ec849852aeb586b2e6068f594b539fb4d2a72e",
+            "4c8e3fa94bb2f2e45b95a339a875876213284ec9ec13ade1bc229b801bcac6d6"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 16,
+            "W": 4489.80981380275,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "different": []
+        },
+        {
+          "W": 3840,
+          "theme": "projector",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 16,
+            "W": 2993.206542535167,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "5ba7088258c6c244af0f64125b97cba45c6e97ce7af914fe0b10243d8145ece1",
+            "c6fc848bf974c29ec7a4ebc3f243171b981e077e53664ed66bd8e610ff75a154",
+            "8b8bc956086bf221f20d38c1a9aaad012b2653802ce0152cd55f78c020386ece",
+            "af785ec14ca24c83e50bec70f223f2c0cff3c745c0fb2162689b4b9a6549674f"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 16,
+            "W": 4489.80981380275,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "different": []
+        }
+      ],
+      "compared": 44,
+      "equal": 44,
+      "stage": 36
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+      "report": "3052e6a8d3598df649a422e6e292966faf563e1a563e051ff23917cdfb3ed0f3",
+      "native": {
+        "file": "offline/thermo-cycles-kinetic-md--rect-pv-wide.html",
+        "bytes": 2190111,
+        "sha256": "fd0c7fe0bda9fcef0acc8a8b5b96933429f02ae8d29dc8a797f0f816cda6b519"
+      },
+      "source": "c63245cea6abaf8defd246f888facd417102759d",
+      "rows": [
+        {
+          "W": 390,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            16
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "0876ec770e331c2c8d7dd19cd1c6e6aa3ef430cf0a0086ac4396ffc4ebda7265",
+            "546fd94eeaa30215fc449b9f49e41ba60c5880da0111d0fb4d77e80112d5db0b",
+            "0f0a8c9dc24c2324afaa2f1af74ab503918781f454852ac095f27ec5b9e18c78",
+            "5245c58b99e694fef2ebcdee7a857f4222b67409d5ae8548d764a8c4a7998c6f"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 23.529411764705884,
+            "W": 22449.049069013745,
+            "maxAbs": 1.4551915228366852e-11
+          },
+          "different": []
+        },
+        {
+          "W": 390,
+          "theme": "projector",
+          "title": [
+            16,
+            16
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "8cc135ad8e208188fff97142d3b518e8a7dd71dbcaf473869dfdcdb1ecae4ff4",
+            "aae7e40285e03d079c64c2c76cc8b9e020fc528a1f53b97bbc172348b0c898bd",
+            "bc2daa5403aa2d9728d76455ee08bc9aae145b7e95da8f617add37cdad8e0633",
+            "e901ffd40bb6826fbea8c0f349a55094b35362bdf27a3dda67d4e581bdbc5523"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 23.529411764705884,
+            "W": 22449.049069013745,
+            "maxAbs": 1.4551915228366852e-11
+          },
+          "different": []
+        },
+        {
+          "W": 1024,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            19
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "7c39578cede47f2cc14f5640d458fc09e138287761ba66c73579a9b1013238f7",
+            "a8adedb6d7c71bfbcc9634ff73060baaf8b931170630401e8469c37a6b1037b9",
+            "bec0879a16e65a8f799d3b5db7f0bfbcae0f774dd5a633d1e003356eb84e4947",
+            "faee8b6a8195b7ef290424901da27bbe5eea98c39e00b1250c9af93d7d4ae5ea"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 23.529411764705884,
+            "W": 22449.049069013745,
+            "maxAbs": 1.4551915228366852e-11
+          },
+          "different": []
+        },
+        {
+          "W": 1024,
+          "theme": "projector",
+          "title": [
+            16,
+            19
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "09b76b813610226c81d5228bd9216a8739b3fcee7ddd834c27e892c7f5182a85",
+            "b45ba54f5ca9e9e37db1260810ce80c30f6437d677b91eb4ec1b130e68f0e4ed",
+            "5c659da2bc1289c33925b037fa0e59f52aa630d99c803f7742689ce29f2bf267",
+            "839ef80c1fb27dd093abe4d9ab2cfc78b5643c0075a3bf763c140bcfe6353fe7"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 23.529411764705884,
+            "W": 22449.049069013745,
+            "maxAbs": 1.4551915228366852e-11
+          },
+          "different": []
+        },
+        {
+          "W": 1280,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            21.12
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "28aa8d8ee149553db9b9c0fb097f29ee155414173ab1eda10fb8bdd93065d295",
+            "e7860cca441f6111d4b8764a648104b7e8ad4487caf47722e2e12efb2bd6acbc"
+          ],
+          "different": []
+        },
+        {
+          "W": 1280,
+          "theme": "projector",
+          "title": [
+            16,
+            21.12
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "35b4acf2aab2d25471377bada99428d927353e8863706b215d8d42ec5ad2c534",
+            "ad7e3f8169ad5ec3fa5530d1f43ca45dc03efd09e061ef354b006972191b1f24"
+          ],
+          "different": []
+        },
+        {
+          "W": 1729,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            28.5285
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "06574e3d207a812c93f1f80318be76c59e45327b928f9da2823e0ea2031ac647",
+            "9931814b56cd37855d780256c77469758214546b7007255504146aee9b449641",
+            "df729ac27f7c028436350db0b6ae83e92c61527c691960ca2aafbdd83b4734a2",
+            "ac08180ed121947291af537e80508adfbf6fd7bae79f7580b775228e85b9269a"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 23.529411764705884,
+            "W": 22449.049069013745,
+            "maxAbs": 1.4551915228366852e-11
+          },
+          "different": []
+        },
+        {
+          "W": 1729,
+          "theme": "projector",
+          "title": [
+            16,
+            28.5285
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "0e1f011272832d9f9627b3c9517d4d406138549a902c727d37650788b6487bb7",
+            "033c350cd6057eec0c3e92125a762820f7c5623ed7b3b888f5d12cf7aadea97c",
+            "940479213a1da7d30b8c10f7bae341bdfa2a920d12f7fbafb7db35cfac52d038",
+            "f25d233c8febe8a238144ce2e3039ba8b06235a36d0b94a0078ee7908ca8f2fc"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 23.529411764705884,
+            "W": 22449.049069013745,
+            "maxAbs": 1.4551915228366852e-11
+          },
+          "different": []
+        },
+        {
+          "W": 1920,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            31.68
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "dad970d78da9a8472ff036f1c0db018e8f1c87b40e310886b3d17354f352004d",
+            "f5a4b40a2709fa2e756cc49f0d6f1a11f731788cab4ec39d8671e2895d67c491"
+          ],
+          "different": []
+        },
+        {
+          "W": 1920,
+          "theme": "projector",
+          "title": [
+            16,
+            31.68
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "73ffb35e37bdd5f96c9ddf89d08f7dbb5808fa7366113097ee320eaa6c75a5e7",
+            "31ff5e6c7b827d68d9ccaacec36cd840201266e5310fb964765603036c078237"
+          ],
+          "different": []
+        },
+        {
+          "W": 2560,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "54de307b081ba673254d8f182e2e481de8c324423c71351cc94390fc67a55301",
+            "04926faada758f61a4828ff9c041b3465fcbd6265723c3947588df1adea30c7b"
+          ],
+          "different": []
+        },
+        {
+          "W": 2560,
+          "theme": "projector",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "1a6f9c0ff794f8601dffccb6b91b46c7a51d8166d8e304c04c4ce5ead06998e9",
+            "7d0e8a005dad92eef9d7c8a5532d20c70c80ca1501c9f4d4e7281040d2cb9f82"
+          ],
+          "different": []
+        },
+        {
+          "W": 3840,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "eb34165fd9cd3f26d12a28ae78b6007567d25fe6c1aab8ae48747d1f6e0fcd37",
+            "a7d4919c1b77e7d7b1b6fac1528996884335b43098a1b8ba3000107003e19e2f",
+            "fd8b74580672d727999c69a8d8fef236f59263ba52ce2250e0befc400c2166c9",
+            "1adf96252e49c788724ff633f6b0967d0a78add434aa2cdecdcb82457526dc14"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 23.529411764705884,
+            "W": 22449.049069013745,
+            "maxAbs": 1.4551915228366852e-11
+          },
+          "different": []
+        },
+        {
+          "W": 3840,
+          "theme": "projector",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "n": 1,
+            "eta": 23.529411764705884,
+            "W": 14966.032712675831,
+            "maxAbs": 1.8189894035458565e-12
+          },
+          "images": [
+            "96882a61230a75d999c2d189240ec58aa9f2c623664785f3d50a656c691a128b",
+            "45eeed02c040dee03043965761d24f0c0350ab2918f9844deef77782441db182",
+            "23fa98aac5e0db743d760c5c48ed763206e8f6c3aa9aee792c7ccef94585a483",
+            "b8847f3fa1af947b0131d973fb17024db01f2b81a00c5bae91a9d42ea71c1872"
+          ],
+          "target": 1.5,
+          "after": {
+            "n": 1.5,
+            "eta": 23.529411764705884,
+            "W": 22449.049069013745,
+            "maxAbs": 1.4551915228366852e-11
+          },
+          "different": []
+        }
+      ],
+      "compared": 44,
+      "equal": 44,
+      "stage": 36
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "report": "6033b4e5af3f9c5d9b5581812e20d7ed63486fd10fc9966e7147c63d3fa5195d",
+      "native": {
+        "file": "offline/thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+        "bytes": 2190124,
+        "sha256": "9aacb827a3b14ec7411c5cf929763c363b6fc4799faaa923bef37091110bc4da"
+      },
+      "source": "c63245cea6abaf8defd246f888facd417102759d",
+      "rows": [
+        {
+          "W": 390,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            16
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "f5af82e0ecf8217a9718ced6709ec44f7240953eac37dfc8f0d3c78fc52c1558",
+            "068f6fd6655c4ab0474c6b1248278d5c0fd64ce316ffe4704f615d4042b99680",
+            "e637d5486c0456867e8c063b85983e83b7f0d39d8de29e5cb726a874c8223579"
+          ],
+          "target": 500,
+          "after": {
+            "n": 1,
+            "eta": 9.999999999999998,
+            "W": 380.92325187639676,
+            "maxAbs": 2.327362145391573e-12
+          },
+          "different": []
+        },
+        {
+          "W": 390,
+          "theme": "projector",
+          "title": [
+            16,
+            16
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "5ad6515f96a98e1f67273fcbccd74a0e7a488187f4ec390f503c4f7f960770d8",
+            "537d7d44ac7cc2ee872de29b5a3e69d647406aa45cf3b83063e8c7a87459f1fc",
+            "56ae1ef3deb605a68882878455195c320a1a404ffaa3340d78672d02656c4d71"
+          ],
+          "target": 500,
+          "after": {
+            "n": 1,
+            "eta": 9.999999999999998,
+            "W": 380.92325187639676,
+            "maxAbs": 2.327362145391573e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1024,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            19
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "c119756019d3acd636beb0fe26d8f66a7cc0e09eeb012dd9354d0907ae4ab660",
+            "d31e05d78d490ce24950d88c176e33331b6205ca51773914b3010fd70f669b9a",
+            "d5f9e1b57981eea37abd6a6ea14c1dc50f0241d8a0cd3311bfbabef3753aeb2c"
+          ],
+          "target": 500,
+          "after": {
+            "n": 1,
+            "eta": 9.999999999999998,
+            "W": 380.92325187639676,
+            "maxAbs": 2.327362145391573e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1024,
+          "theme": "projector",
+          "title": [
+            16,
+            19
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "78ad59069476994f2f9aa80cad978d87faa3f20d2ffe9203124ad0e86d2a21a6",
+            "c2b8c421ca3fe2e428cc4af0005fc761d6a04f74d2c120d4ff0529aed19dca7d",
+            "4c933eded340a851f90f903858dbf2714fc8f7aa98843de83b9f55a0618b6626"
+          ],
+          "target": 500,
+          "after": {
+            "n": 1,
+            "eta": 9.999999999999998,
+            "W": 380.92325187639676,
+            "maxAbs": 2.327362145391573e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1280,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            21.12
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "782b2adfa999c1e68dcf53ea8bd9b1b829fb914baf093d8f93f2ec4b4702e4b1",
+            "c4c96dad49f7b17a5ad0da4e3fa71fb95d5df2f1169b61ef037bb8841b979c77"
+          ],
+          "different": []
+        },
+        {
+          "W": 1280,
+          "theme": "projector",
+          "title": [
+            16,
+            21.12
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "77c6ecf7ac8319fd964714085a26bba38eb0f075796311bc688d3f89fadb0581",
+            "e547a9ce6d8dc809b0797a54d1421f2bdfae5f38c00d959fe258e30046ff3dab"
+          ],
+          "different": []
+        },
+        {
+          "W": 1729,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            28.5285
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "fd6f0a38471e7987d17b102e460c81b0bb971fa3800f4afbf42604540782053a",
+            "2381e11acaaa8f6e0af962440a500744b706cb017ebb3c51c9422900eef821ac",
+            "95ffbe9015ec9117b3a66c579de79862954852a36912afc1fef8f5e148943c7b"
+          ],
+          "target": 500,
+          "after": {
+            "n": 1,
+            "eta": 9.999999999999998,
+            "W": 380.92325187639676,
+            "maxAbs": 2.327362145391573e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1729,
+          "theme": "projector",
+          "title": [
+            16,
+            28.5285
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "c807bd1f5a8e35338b60328f894c786e598bfa58a162bbbcdd255802ed12c808",
+            "cf129d1d9fabd86c05a0eb9f2e6b53a1928b877fed6df7bc3f0045e4fcbfb56f",
+            "a95cea7ff5eaf1c5d3f2ff8f49f3f27dff833c505a6afbb4f73452f28728e323"
+          ],
+          "target": 500,
+          "after": {
+            "n": 1,
+            "eta": 9.999999999999998,
+            "W": 380.92325187639676,
+            "maxAbs": 2.327362145391573e-12
+          },
+          "different": []
+        },
+        {
+          "W": 1920,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            31.68
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "e4a062611383af36d88bb9fbc6248b96cf559f2714d61c9a4ee25be2321f3958",
+            "5f4a0855f7e6108779b82ea3da45d85b3971720f574e14d29364d64524450f97"
+          ],
+          "different": []
+        },
+        {
+          "W": 1920,
+          "theme": "projector",
+          "title": [
+            16,
+            31.68
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "71fe639ede885eb2221e226c869b785e95261a48657c8406dac73159a3a4b41c",
+            "2c183dcbcc64dbc7905fefb4a6f017ad07915020193ed20ac74666023149d2f5"
+          ],
+          "different": []
+        },
+        {
+          "W": 2560,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "cde7d5fd0f5a145a5bf139e6fe41a98ca377c25e278678ed3dafaa6b3be10601",
+            "9b9f8d915ed65881d8b0b9a38f57d2a694444a238456920c4de4de0f3cbccb30"
+          ],
+          "different": []
+        },
+        {
+          "W": 2560,
+          "theme": "projector",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "ee05d871d5abb95cd5eb8cc664853e58b14b6758c54a41bee5bc5954a0c9bfe1",
+            "b35f2e885d711c5694afb0a66c55d456ba69089cf7870d1727cc966bb75918b1"
+          ],
+          "different": []
+        },
+        {
+          "W": 3840,
+          "theme": "chalkboard",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "98da3d5d3237402ba9e33d66afb9af360fbf6463f1a0738d67595e17a33b3fc1",
+            "8ad50c6b6839568ca5ff17c3328944f060c76105857f12913671d7f16f137387",
+            "eb4830aaaa970ac8780f5a5720c9dd549fbfe56cb59a6bdbb5f156ce83d30518"
+          ],
+          "target": 500,
+          "after": {
+            "n": 1,
+            "eta": 9.999999999999998,
+            "W": 380.92325187639676,
+            "maxAbs": 2.327362145391573e-12
+          },
+          "different": []
+        },
+        {
+          "W": 3840,
+          "theme": "projector",
+          "title": [
+            16,
+            32
+          ],
+          "start": {
+            "valid": false
+          },
+          "images": [
+            "aafe0bbbaf0cf0e1b5921d03be3596f9766f5ca59ea458357029cacaf94a9968",
+            "fc17b7ecb3d54c2e2d8859317499ffc6eca54fff7460d0af5dc40b605850103b",
+            "f4f382e43bc97fe3a063f06c7c177e9b4d2a61c5c3e9b33bd6ae6b4417856a82"
+          ],
+          "target": 500,
+          "after": {
+            "n": 1,
+            "eta": 9.999999999999998,
+            "W": 380.92325187639676,
+            "maxAbs": 2.327362145391573e-12
+          },
+          "different": []
+        }
+      ],
+      "compared": 36,
+      "equal": 36,
+      "stage": 36
+    }
+  ],
+  "summary": "7 viewports (390,1024,1280,1729,1920,2560,3840) × two themes × four. Current binary is deliberately NOT assumed equal to old pupil HTML. All 160 captured approved-comparison originals are byte-identical to the corresponding previously reviewed images; pointer reaches and owner edits re-exercised plus 144 coverage probes. Thermal cycles are authored static; invalid crossed reservoirs keep no cycle until the real input restores a valid state. Independent work/heat/efficiency recomputation in read_G12_cycle.py. No gas proof by these cycle controls, no L3 or device approval."
+}
