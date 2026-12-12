@@ -1,0 +1,106 @@
+{
+  "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+  "oldAdapterGit": "d13a34ec3e6ddf01ff90de46a79ae08bbbbe487b",
+  "oldTrial": "be8e3a8b336c10e0e7011092e36f109a76c9e77d45889a3bcdd45871ef9f9604",
+  "candidate": "1e1de3ab0fc46d2b2fe621175e08bf1c9780e23757dbc0fe0a05295a3a243fd8",
+  "css": "cb57e1199bcc4fbbdbc5e32bce595ff1e2f5acea8b443331cc811226e9c56b85",
+  "styles": {
+    "licensedMotionTrace": "18c73847f5d12064c575dba094cc8432427d7c5dbcc4f696d87711239930e519",
+    "licensedThermoHeading": "2e6f51fd3b744b2b566144414ad778ff76ff34c78ef95fd3c9f114b93a9b027b",
+    "licensedInductionAxes": "3cbef7a62ae2c0625aa6984d8e036d7cc870dec39b6e6a306afba8661b42f9b8"
+  },
+  "scope": "Specifically measured negative control, one candidate per authored ID, no authorisation beyond the named classroom. Original mobile presentation, actual returned pixels, no new differences, and all quantitative gates preserved.",
+  "rows": [
+    {
+      "id": "em-induction-double-rod/double-rod-constant-force",
+      "model": "em-induction-double-rod",
+      "key": "double-rod-constant-force",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 3,
+      "style": "licensedInductionAxes",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606416198,
+        "digest": "sha256:817887706fbb85098b01b2cdbee6e768ce5a90449e25bb89b63ebcc364eddc39",
+        "report": "f6421a7664ff9bfbdac5afb1dae22028b0f7380d4f68ea4e7c1d2532adacfd81",
+        "images": {
+          "id": 16606855205,
+          "zip": "sha256:2292bf9d3fedb055e6b8e2b89c8ff627ee6b4a2b824cc713cb19d5b4ec1611ad"
+        }
+      }
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-battery-drive",
+      "model": "em-induction-double-rod",
+      "key": "single-rod-battery-drive",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 5,
+      "style": "licensedInductionAxes",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605449422,
+        "digest": "sha256:bd1aa9b14fcbab254f735d3d884dd95325cebe2db0f1224335ae3c4a40ed77ed",
+        "report": "6d57b9c919ae1c99f02a830e7de5463694d23ce2525dda367cbeca2b9f456294",
+        "images": {
+          "id": 16605324822,
+          "zip": "sha256:90846d9d0a570d8e261ea017723750c368c2a74c8cddd7f7cce98dcb4f1f5256"
+        }
+      }
+    },
+    {
+      "id": "mech-block-conveyor/plank-smooth-ground-momentum",
+      "model": "mech-block-conveyor",
+      "key": "plank-smooth-ground-momentum",
+      "adapterModel": "mech-block-conveyor",
+      "shard": 9,
+      "style": "licensedMotionTrace",
+      "previous": {
+        "run": 48948793338,
+        "runner": "dbf6ab14b8936c61baf03748bf95327e854e34a3",
+        "artifact": 16606425320,
+        "digest": "sha256:4f598fe2d5fc7f9f847742ae02e112de60ef0b0c74221740d3df1d47346579c0",
+        "report": "398f9498cd07f5d46e019045108d7f7fdaf566a210eb866a299f781e87a8669c",
+        "images": {
+          "id": 16606425324,
+          "zip": "sha256:c956ac43f3ab8214bd7d14ac6d249cb50dbcd4d7b64ac3a9edb1b0375516ffd1"
+        }
+      }
+    },
+    {
+      "id": "mech-kinematics-chase/both-braking-lock",
+      "model": "mech-kinematics-chase",
+      "key": "both-braking-lock",
+      "adapterModel": "mech-kinematics-chase",
+      "shard": 1,
+      "style": "licensedMotionTrace",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605889436,
+        "digest": "sha256:5ad7757d126359d128a4a37cd08f5123553f6668eb3cb218b708b6dd550908ff",
+        "report": "60784c52fc29c79957d4ec3ba6187f8b0ad2adebf45f928a328928b4ebfdbfd3"
+      }
+    },
+    {
+      "id": "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+      "model": "thermo-piston-gas-laws",
+      "key": "vacuum-pump-boyle-strokes",
+      "adapterModel": "thermo-piston-gas-laws",
+      "shard": 7,
+      "style": "licensedThermoHeading",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605654528,
+        "digest": "sha256:b4cb28a62781a207a5ebe44ae86b1a73dc2805ca5cebcad63042f2aafbaecd4d",
+        "report": "02a858c86648d269c16d681956c9b2ba7ceb570a5a7f79b5ad84ba0e8714917d",
+        "images": {
+          "id": 16605774104,
+          "zip": "sha256:03e8872d0eb28bff21bc2dc70b9d669eb0635323fcd03a5546be8cbd71d3d81d"
+        }
+      }
+    }
+  ]
+}

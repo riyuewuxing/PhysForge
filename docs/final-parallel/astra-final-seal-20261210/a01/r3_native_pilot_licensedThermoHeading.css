@@ -1,0 +1,9 @@
+/* At the laptop breakpoint the T01 title and origin used to wrap together.
+ * Keep the scientific title and clock intact and take space out of padding. */
+@media(min-width:1280px) and (max-width:1600px) {
+ [data-licensed-pupil-projection="yes"][data-model-id="thermo-piston-gas-laws"]:has(main > section > div[hidden] [data-testid="sf-uplot"]) header button,
+ [data-licensed-pupil-projection="yes"][data-model-id="thermo-piston-gas-laws"]:has(main > section > div[hidden] [data-testid="sf-uplot"]) header select {
+   padding-inline:.18rem;
+ }
+ [data-licensed-pupil-projection="yes"][data-model-id="thermo-piston-gas-laws"]:has(main > section > div[hidden] [data-testid="sf-uplot"]) header .font-bold {font-size:clamp(18px,1.46vw,21px);}
+}

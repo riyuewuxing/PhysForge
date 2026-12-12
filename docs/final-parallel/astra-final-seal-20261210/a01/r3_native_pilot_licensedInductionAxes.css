@@ -1,0 +1,13 @@
+/* E04 can carry two different units. Pay for both complete numerical axes
+ * and both unit labels before allocating the visible sample plot. No scale,
+ * tick precision, trace, interaction or display resolution is discarded. */
+@media(min-width:900px){
+ [data-model-id="em-induction-double-rod"][data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section:has(>div:not([hidden]) [data-testid="sf-uplot"]) {
+   grid-template-columns:minmax(0,1fr) clamp(364px,32.5vw,604px);
+ }
+ /* The first rod on a single-rod diagram sits below the caption for B.
+  * Keep the trigger anchored on the rod's x, above the field annotation. */
+ [data-model-id="em-induction-double-rod"][data-licensed-pupil-projection="yes"] [aria-label="模型局部参数"]:has([data-scalar-group="single-load-input"]) [data-scalar-group="rod1-inputs"] {
+   transform:translateY(-2.35rem);
+ }
+}

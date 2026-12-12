@@ -1,0 +1,8 @@
+/* A moving observer on a long track must not lose pixels per metre when the
+ * readout rail gives way to the trace. The old 365px track and gutters were
+ * 32px wider than the entire inspector. Keep the actual two channel controls. */
+@media(min-width:900px) {
+ [data-model-id][data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section:has(>div:not([hidden]) [data-testid="sf-uplot"]){
+   grid-template-columns:minmax(0,1fr) clamp(222px,22vw,314px);
+ }
+}
