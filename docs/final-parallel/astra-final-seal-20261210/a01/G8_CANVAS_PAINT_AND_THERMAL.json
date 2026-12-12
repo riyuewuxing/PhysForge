@@ -1,0 +1,1573 @@
+{
+ "receipt": {
+  "run": 48976330374,
+  "source": "38d07d76c6db57b3ff23133bfb6ef361aa562081",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48976330374",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "named_projection (file, levels)",
+    150638534471,
+    "success"
+   ],
+   [
+    "engineering (owner-files)",
+    150638534656,
+    "success"
+   ],
+   [
+    "named_projection (web, levels)",
+    150638534677,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16617906400,
+    "name": "a01-g8-epoch-web-levels",
+    "bytes": 2264159,
+    "zip": "sha256:47578c18579eccce1c453c78a2042bb3a405c97151af8ad60c8bff55ba63bf67",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48976330374/artifacts/16617906400",
+    "expiresAt": "2027-01-11T12:51:26Z"
+   },
+   {
+    "id": 16617811656,
+    "name": "a01-g8-epoch-file-levels",
+    "bytes": 1119899,
+    "zip": "sha256:338587a090aab8404b882e3590abf6ffdac0e364ae2ddbc5e1663690aa82a445",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48976330374/artifacts/16617811656",
+    "expiresAt": "2027-01-11T12:51:37Z"
+   },
+   {
+    "id": 16617771742,
+    "name": "a01-g8-seven-thermal",
+    "bytes": 8230154,
+    "zip": "sha256:a2dbdbb6514fde81e3ffc8096d6d69f77c0271e39a6c56587f585a095086e842",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48976330374/artifacts/16617771742",
+    "expiresAt": "2027-01-11T12:51:32Z"
+   }
+  ]
+ },
+ "archives": {
+  "16617906400": {
+   "host": "web",
+   "report": "3aa81c8fbe12798c8979941d3a005c4ef8bcba289863f8e85525ca38cc8fcf16",
+   "rows": [
+    {
+     "id": "bohr-balmer-ensemble-vs-single",
+     "captures": [
+      {
+       "file": "bohr-balmer-ensemble-vs-single-normal.png",
+       "sha": "929da0cc032d9a6af0c64c218d7b2a22d339ae00f6e1bae8ec645003b7264b14",
+       "epoch": 4,
+       "continuum": [
+        256.2526596543214,
+        94.30421195652201,
+        334.0208023545167,
+        110.30421195652201
+       ],
+       "labels": 31,
+       "bitmap": [
+        1366,
+        812
+       ],
+       "css": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：光子 12.09 eV",
+        "激发 n=3",
+        "吸收 ΔE 12.0889 eV",
+        "容差 ±0.005 eV（非线宽）",
+        "5",
+        "15 eV",
+        "探针与发光初态独立",
+        "E=12.09 eV"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1366,
+         150,
+         1364.875,
+         810.8125,
+         1094.899999999965
+        ],
+        [
+         2,
+         "height",
+         1366,
+         812,
+         1364.875,
+         810.8125,
+         1094.899999999965
+        ],
+        [
+         3,
+         "width",
+         1366,
+         812,
+         1366,
+         812,
+         1267.5999999999767
+        ],
+        [
+         4,
+         "height",
+         1366,
+         812,
+         1366,
+         812,
+         1267.5999999999767
+        ]
+       ]
+      },
+      {
+       "file": "bohr-balmer-ensemble-vs-single-settled.png",
+       "sha": "929da0cc032d9a6af0c64c218d7b2a22d339ae00f6e1bae8ec645003b7264b14",
+       "epoch": 4,
+       "continuum": [
+        256.2526596543214,
+        94.30421195652201,
+        334.0208023545167,
+        110.30421195652201
+       ],
+       "labels": 31,
+       "bitmap": [
+        1366,
+        812
+       ],
+       "css": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：光子 12.09 eV",
+        "激发 n=3",
+        "吸收 ΔE 12.0889 eV",
+        "容差 ±0.005 eV（非线宽）",
+        "5",
+        "15 eV",
+        "探针与发光初态独立",
+        "E=12.09 eV"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1366,
+         150,
+         1364.875,
+         810.8125,
+         1094.899999999965
+        ],
+        [
+         2,
+         "height",
+         1366,
+         812,
+         1364.875,
+         810.8125,
+         1094.899999999965
+        ],
+        [
+         3,
+         "width",
+         1366,
+         812,
+         1366,
+         812,
+         1267.5999999999767
+        ],
+        [
+         4,
+         "height",
+         1366,
+         812,
+         1366,
+         812,
+         1267.5999999999767
+        ]
+       ]
+      },
+      {
+       "file": "bohr-balmer-ensemble-vs-single-mobile-speech.png",
+       "sha": "519f623eee72903a24b7072b3d5e8a82e75467f96b9152e2b8ea76056e3e247c",
+       "epoch": 10,
+       "continuum": [
+        15,
+        372.3630761070028,
+        73.07635498046875,
+        386.3630761070028
+       ],
+       "labels": 31,
+       "bitmap": [
+        390,
+        844
+       ],
+       "css": [
+        1,
+        1,
+        390,
+        844
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         1641,
+         769
+        ],
+        [
+         1729,
+         863
+        ]
+       ],
+       "priorLanes": [
+        "380",
+        "780",
+        "UV / IR 用示意颜色，不代表可见色",
+        "独立基态探针：光子 12.09 eV",
+        "激发至 n=3",
+        "吸收能级差 12.0889 eV",
+        "输入共振容差 ±0.005 eV（非线宽）",
+        "5",
+        "15 eV",
+        "探针与左侧发光初始 n 独立",
+        "E=12.09 eV"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1366,
+         150,
+         1364.875,
+         810.8125,
+         1094.899999999965
+        ],
+        [
+         2,
+         "height",
+         1366,
+         812,
+         1364.875,
+         810.8125,
+         1094.899999999965
+        ],
+        [
+         3,
+         "width",
+         1366,
+         812,
+         1366,
+         812,
+         1267.5999999999767
+        ],
+        [
+         4,
+         "height",
+         1366,
+         812,
+         1366,
+         812,
+         1267.5999999999767
+        ],
+        [
+         5,
+         "width",
+         1641,
+         812,
+         1366,
+         812,
+         2486.2999999999884
+        ],
+        [
+         6,
+         "height",
+         1641,
+         769,
+         1366,
+         812,
+         2486.399999999965
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bohr-photon-vs-electron-excitation",
+     "captures": [
+      {
+       "file": "bohr-photon-vs-electron-excitation-normal.png",
+       "sha": "2a47274964d38897c01e7803798f7556358d88011fee1fb2928e03998e1aeab1",
+       "epoch": 4,
+       "continuum": [
+        256.2526596543214,
+        94.30421195652201,
+        334.0208023545167,
+        110.30421195652201
+       ],
+       "labels": 29,
+       "bitmap": [
+        1366,
+        812
+       ],
+       "css": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：电子 12.50 eV",
+        "激发 n=3",
+        "入射电子剩余动能 0.411 eV",
+        "允许的最高已建模能级，仅示例",
+        "5",
+        "15 eV",
+        "探针与发光初态独立",
+        "E=12.50 eV"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1366,
+         150,
+         1364.875,
+         810.8125,
+         370.3999999999651
+        ],
+        [
+         2,
+         "height",
+         1366,
+         812,
+         1364.875,
+         810.8125,
+         370.5999999999767
+        ],
+        [
+         3,
+         "width",
+         1366,
+         812,
+         1366,
+         812,
+         426.29999999998836
+        ],
+        [
+         4,
+         "height",
+         1366,
+         812,
+         1366,
+         812,
+         426.29999999998836
+        ]
+       ]
+      },
+      {
+       "file": "bohr-photon-vs-electron-excitation-settled.png",
+       "sha": "2a47274964d38897c01e7803798f7556358d88011fee1fb2928e03998e1aeab1",
+       "epoch": 4,
+       "continuum": [
+        256.2526596543214,
+        94.30421195652201,
+        334.0208023545167,
+        110.30421195652201
+       ],
+       "labels": 29,
+       "bitmap": [
+        1366,
+        812
+       ],
+       "css": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：电子 12.50 eV",
+        "激发 n=3",
+        "入射电子剩余动能 0.411 eV",
+        "允许的最高已建模能级，仅示例",
+        "5",
+        "15 eV",
+        "探针与发光初态独立",
+        "E=12.50 eV"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1366,
+         150,
+         1364.875,
+         810.8125,
+         370.3999999999651
+        ],
+        [
+         2,
+         "height",
+         1366,
+         812,
+         1364.875,
+         810.8125,
+         370.5999999999767
+        ],
+        [
+         3,
+         "width",
+         1366,
+         812,
+         1366,
+         812,
+         426.29999999998836
+        ],
+        [
+         4,
+         "height",
+         1366,
+         812,
+         1366,
+         812,
+         426.29999999998836
+        ]
+       ]
+      },
+      {
+       "file": "bohr-photon-vs-electron-excitation-mobile-speech.png",
+       "sha": "10daa2544ee4ac966b53ab5cb8ac5bc205de4430c43a1ce1ba5da5761e1f14e5",
+       "epoch": 10,
+       "continuum": [
+        15,
+        372.5740136070028,
+        73.07635498046875,
+        386.5740136070028
+       ],
+       "labels": 29,
+       "bitmap": [
+        390,
+        844
+       ],
+       "css": [
+        1,
+        1,
+        390,
+        844
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         1641,
+         769
+        ],
+        [
+         1729,
+         863
+        ]
+       ],
+       "priorLanes": [
+        "380",
+        "780",
+        "UV / IR 用示意颜色，不代表可见色",
+        "独立基态探针：电子 12.50 eV",
+        "激发至 n=3",
+        "入射电子剩余动能 0.411 eV",
+        "允许的最高已建模能级，仅示例",
+        "5",
+        "15 eV",
+        "探针与左侧发光初始 n 独立",
+        "E=12.50 eV"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1366,
+         150,
+         1364.875,
+         810.8125,
+         370.3999999999651
+        ],
+        [
+         2,
+         "height",
+         1366,
+         812,
+         1364.875,
+         810.8125,
+         370.5999999999767
+        ],
+        [
+         3,
+         "width",
+         1366,
+         812,
+         1366,
+         812,
+         426.29999999998836
+        ],
+        [
+         4,
+         "height",
+         1366,
+         812,
+         1366,
+         812,
+         426.29999999998836
+        ],
+        [
+         5,
+         "width",
+         1641,
+         812,
+         1366,
+         812,
+         1551.5
+        ],
+        [
+         6,
+         "height",
+         1641,
+         769,
+         1366,
+         812,
+         1551.7000000000116
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "16617811656": {
+   "host": "file",
+   "report": "7a0305e6d7e79a5a1ddabbc8274dee8a393f421fb72e49cb89130e077240924c",
+   "rows": [
+    {
+     "id": "bohr-balmer-ensemble-vs-single",
+     "captures": [
+      {
+       "file": "bohr-balmer-ensemble-vs-single-normal.png",
+       "sha": "b24f4fd9955338c571e77c02cfcf3f50a1831682a016dd5081c56640f63a56dc",
+       "epoch": 4,
+       "continuum": [
+        152.70387552734377,
+        49.30107999999996,
+        215.70294474121096,
+        64.30107999999996
+       ],
+       "labels": 30,
+       "bitmap": [
+        1100,
+        819
+       ],
+       "css": [
+        11,
+        72,
+        1100,
+        819
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "可见 λ / nm（线性）",
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：光子 12.09 eV",
+        "激发 n=3",
+        "吸收 ΔE 12.0889 eV",
+        "容差 ±0.005 eV（非线宽）",
+        "5",
+        "15 eV",
+        "探针与发光初态独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1100,
+         150,
+         1098,
+         817,
+         582.1999999999971
+        ],
+        [
+         2,
+         "height",
+         1100,
+         819,
+         1098,
+         817,
+         582.2999999999956
+        ],
+        [
+         3,
+         "width",
+         1100,
+         819,
+         1100,
+         819,
+         725.0999999999985
+        ],
+        [
+         4,
+         "height",
+         1100,
+         819,
+         1100,
+         819,
+         725.0999999999985
+        ]
+       ]
+      },
+      {
+       "file": "bohr-balmer-ensemble-vs-single-settled.png",
+       "sha": "b24f4fd9955338c571e77c02cfcf3f50a1831682a016dd5081c56640f63a56dc",
+       "epoch": 4,
+       "continuum": [
+        152.70387552734377,
+        49.30107999999996,
+        215.70294474121096,
+        64.30107999999996
+       ],
+       "labels": 30,
+       "bitmap": [
+        1100,
+        819
+       ],
+       "css": [
+        11,
+        72,
+        1100,
+        819
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "可见 λ / nm（线性）",
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：光子 12.09 eV",
+        "激发 n=3",
+        "吸收 ΔE 12.0889 eV",
+        "容差 ±0.005 eV（非线宽）",
+        "5",
+        "15 eV",
+        "探针与发光初态独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1100,
+         150,
+         1098,
+         817,
+         582.1999999999971
+        ],
+        [
+         2,
+         "height",
+         1100,
+         819,
+         1098,
+         817,
+         582.2999999999956
+        ],
+        [
+         3,
+         "width",
+         1100,
+         819,
+         1100,
+         819,
+         725.0999999999985
+        ],
+        [
+         4,
+         "height",
+         1100,
+         819,
+         1100,
+         819,
+         725.0999999999985
+        ]
+       ]
+      },
+      {
+       "file": "bohr-balmer-ensemble-vs-single-after-close.png",
+       "sha": "9f5a37407e426d1406f8a3dceb6bed837f7420288171ad07afa728ab42b2a1da",
+       "epoch": 8,
+       "continuum": [
+        15,
+        175.94589999999994,
+        73.07635498046875,
+        189.94589999999994
+       ],
+       "labels": 30,
+       "bitmap": [
+        370,
+        599
+       ],
+       "css": [
+        11,
+        236,
+        370,
+        599
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         1100,
+         819
+        ],
+        [
+         1389,
+         782
+        ]
+       ],
+       "priorLanes": [
+        "可见光谱线（线性 nm 轴）",
+        "380",
+        "780",
+        "UV / IR 用示意颜色，不代表可见色",
+        "独立基态探针：光子 12.09 eV",
+        "激发至 n=3",
+        "吸收能级差 12.0889 eV",
+        "输入共振容差 ±0.005 eV（非线宽）",
+        "5",
+        "15 eV",
+        "探针与左侧发光初始 n 独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1100,
+         150,
+         1098,
+         817,
+         582.1999999999971
+        ],
+        [
+         2,
+         "height",
+         1100,
+         819,
+         1098,
+         817,
+         582.2999999999956
+        ],
+        [
+         3,
+         "width",
+         1100,
+         819,
+         1100,
+         819,
+         725.0999999999985
+        ],
+        [
+         4,
+         "height",
+         1100,
+         819,
+         1100,
+         819,
+         725.0999999999985
+        ],
+        [
+         5,
+         "width",
+         1389,
+         819,
+         1100,
+         819,
+         1752.3999999999942
+        ],
+        [
+         6,
+         "height",
+         1389,
+         782,
+         1100,
+         819,
+         1752.5
+        ]
+       ]
+      },
+      {
+       "file": "bohr-balmer-ensemble-vs-single-cold-mobile.png",
+       "sha": "b5c1e58c76efcfea7c58c70f4c56596f8630a38e6fc0d9ab003ed21eb106921d",
+       "epoch": 4,
+       "continuum": [
+        15,
+        175.94589999999994,
+        73.07635498046875,
+        189.94589999999994
+       ],
+       "labels": 30,
+       "bitmap": [
+        370,
+        599
+       ],
+       "css": [
+        11,
+        236,
+        370,
+        599
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "可见 λ / nm（线性）",
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：光子 12.09 eV",
+        "激发 n=3",
+        "吸收 ΔE 12.0889 eV",
+        "容差 ±0.005 eV（非线宽）",
+        "5",
+        "15 eV",
+        "探针与发光初态独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         370,
+         150,
+         368,
+         597,
+         72.20000000000437
+        ],
+        [
+         2,
+         "height",
+         370,
+         599,
+         368,
+         597,
+         72.40000000000146
+        ],
+        [
+         3,
+         "width",
+         370,
+         599,
+         370,
+         599,
+         79.40000000000146
+        ],
+        [
+         4,
+         "height",
+         370,
+         599,
+         370,
+         599,
+         79.40000000000146
+        ]
+       ]
+      },
+      {
+       "file": "bohr-balmer-ensemble-vs-single-mobile-roundtrip.png",
+       "sha": "b5c1e58c76efcfea7c58c70f4c56596f8630a38e6fc0d9ab003ed21eb106921d",
+       "epoch": 4,
+       "continuum": [
+        15,
+        175.94589999999994,
+        73.07635498046875,
+        189.94589999999994
+       ],
+       "labels": 30,
+       "bitmap": [
+        370,
+        599
+       ],
+       "css": [
+        11,
+        236,
+        370,
+        599
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "可见 λ / nm（线性）",
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：光子 12.09 eV",
+        "激发 n=3",
+        "吸收 ΔE 12.0889 eV",
+        "容差 ±0.005 eV（非线宽）",
+        "5",
+        "15 eV",
+        "探针与发光初态独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         370,
+         150,
+         368,
+         597,
+         72.20000000000437
+        ],
+        [
+         2,
+         "height",
+         370,
+         599,
+         368,
+         597,
+         72.40000000000146
+        ],
+        [
+         3,
+         "width",
+         370,
+         599,
+         370,
+         599,
+         79.40000000000146
+        ],
+        [
+         4,
+         "height",
+         370,
+         599,
+         370,
+         599,
+         79.40000000000146
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bohr-photon-vs-electron-excitation",
+     "captures": [
+      {
+       "file": "bohr-photon-vs-electron-excitation-normal.png",
+       "sha": "c610bf1d9b8a602394ddc2be3321c45b1ac1ed33ceabe9e59e0256512620b266",
+       "epoch": 4,
+       "continuum": [
+        152.70387552734377,
+        49.30107999999996,
+        215.70294474121096,
+        64.30107999999996
+       ],
+       "labels": 28,
+       "bitmap": [
+        1100,
+        819
+       ],
+       "css": [
+        11,
+        72,
+        1100,
+        819
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "可见 λ / nm（线性）",
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：电子 12.50 eV",
+        "激发 n=3",
+        "入射电子剩余动能 0.411 eV",
+        "允许的最高已建模能级，仅示例",
+        "5",
+        "15 eV",
+        "探针与发光初态独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1100,
+         150,
+         1098,
+         817,
+         180.29999999999563
+        ],
+        [
+         2,
+         "height",
+         1100,
+         819,
+         1098,
+         817,
+         180.5
+        ],
+        [
+         3,
+         "width",
+         1100,
+         819,
+         1100,
+         819,
+         217.89999999999418
+        ],
+        [
+         4,
+         "height",
+         1100,
+         819,
+         1100,
+         819,
+         218
+        ]
+       ]
+      },
+      {
+       "file": "bohr-photon-vs-electron-excitation-settled.png",
+       "sha": "c610bf1d9b8a602394ddc2be3321c45b1ac1ed33ceabe9e59e0256512620b266",
+       "epoch": 4,
+       "continuum": [
+        152.70387552734377,
+        49.30107999999996,
+        215.70294474121096,
+        64.30107999999996
+       ],
+       "labels": 28,
+       "bitmap": [
+        1100,
+        819
+       ],
+       "css": [
+        11,
+        72,
+        1100,
+        819
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "可见 λ / nm（线性）",
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：电子 12.50 eV",
+        "激发 n=3",
+        "入射电子剩余动能 0.411 eV",
+        "允许的最高已建模能级，仅示例",
+        "5",
+        "15 eV",
+        "探针与发光初态独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1100,
+         150,
+         1098,
+         817,
+         180.29999999999563
+        ],
+        [
+         2,
+         "height",
+         1100,
+         819,
+         1098,
+         817,
+         180.5
+        ],
+        [
+         3,
+         "width",
+         1100,
+         819,
+         1100,
+         819,
+         217.89999999999418
+        ],
+        [
+         4,
+         "height",
+         1100,
+         819,
+         1100,
+         819,
+         218
+        ]
+       ]
+      },
+      {
+       "file": "bohr-photon-vs-electron-excitation-after-close.png",
+       "sha": "9b045b8cc919b65cf0aa3235bfcb5378c7328cfd9f2acd5d5f366cc8fe389839",
+       "epoch": 8,
+       "continuum": [
+        15,
+        175.94589999999994,
+        73.07635498046875,
+        189.94589999999994
+       ],
+       "labels": 28,
+       "bitmap": [
+        370,
+        599
+       ],
+       "css": [
+        11,
+        236,
+        370,
+        599
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         1100,
+         819
+        ],
+        [
+         1389,
+         782
+        ]
+       ],
+       "priorLanes": [
+        "可见光谱线（线性 nm 轴）",
+        "380",
+        "780",
+        "UV / IR 用示意颜色，不代表可见色",
+        "独立基态探针：电子 12.50 eV",
+        "激发至 n=3",
+        "入射电子剩余动能 0.411 eV",
+        "允许的最高已建模能级，仅示例",
+        "5",
+        "15 eV",
+        "探针与左侧发光初始 n 独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         1100,
+         150,
+         1098,
+         817,
+         180.29999999999563
+        ],
+        [
+         2,
+         "height",
+         1100,
+         819,
+         1098,
+         817,
+         180.5
+        ],
+        [
+         3,
+         "width",
+         1100,
+         819,
+         1100,
+         819,
+         217.89999999999418
+        ],
+        [
+         4,
+         "height",
+         1100,
+         819,
+         1100,
+         819,
+         218
+        ],
+        [
+         5,
+         "width",
+         1389,
+         819,
+         1100,
+         819,
+         1012.5999999999985
+        ],
+        [
+         6,
+         "height",
+         1389,
+         782,
+         1100,
+         819,
+         1012.5999999999985
+        ]
+       ]
+      },
+      {
+       "file": "bohr-photon-vs-electron-excitation-cold-mobile.png",
+       "sha": "4e44d01ad3cc92b4011a9cfb69d938345ed7e601ad8f43406a744e3284889ec0",
+       "epoch": 4,
+       "continuum": [
+        15,
+        175.94589999999994,
+        73.07635498046875,
+        189.94589999999994
+       ],
+       "labels": 28,
+       "bitmap": [
+        370,
+        599
+       ],
+       "css": [
+        11,
+        236,
+        370,
+        599
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "可见 λ / nm（线性）",
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：电子 12.50 eV",
+        "激发 n=3",
+        "入射电子剩余动能 0.411 eV",
+        "允许的最高已建模能级，仅示例",
+        "5",
+        "15 eV",
+        "探针与发光初态独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         370,
+         150,
+         368,
+         597,
+         67.20000000000437
+        ],
+        [
+         2,
+         "height",
+         370,
+         599,
+         368,
+         597,
+         67.20000000000437
+        ],
+        [
+         3,
+         "width",
+         370,
+         599,
+         370,
+         599,
+         75.10000000000582
+        ],
+        [
+         4,
+         "height",
+         370,
+         599,
+         370,
+         599,
+         75.10000000000582
+        ]
+       ]
+      },
+      {
+       "file": "bohr-photon-vs-electron-excitation-mobile-roundtrip.png",
+       "sha": "4e44d01ad3cc92b4011a9cfb69d938345ed7e601ad8f43406a744e3284889ec0",
+       "epoch": 4,
+       "continuum": [
+        15,
+        175.94589999999994,
+        73.07635498046875,
+        189.94589999999994
+       ],
+       "labels": 28,
+       "bitmap": [
+        370,
+        599
+       ],
+       "css": [
+        11,
+        236,
+        370,
+        599
+       ],
+       "preceding": 45,
+       "priorBacking": [
+        [
+         300,
+         150
+        ]
+       ],
+       "priorLanes": [
+        "可见 λ / nm（线性）",
+        "380",
+        "780",
+        "UV/IR 颜色仅示意",
+        "探针：电子 12.50 eV",
+        "激发 n=3",
+        "入射电子剩余动能 0.411 eV",
+        "允许的最高已建模能级，仅示例",
+        "5",
+        "15 eV",
+        "探针与发光初态独立"
+       ],
+       "changes": [
+        [
+         1,
+         "width",
+         370,
+         150,
+         368,
+         597,
+         67.20000000000437
+        ],
+        [
+         2,
+         "height",
+         370,
+         599,
+         368,
+         597,
+         67.20000000000437
+        ],
+        [
+         3,
+         "width",
+         370,
+         599,
+         370,
+         599,
+         75.10000000000582
+        ],
+        [
+         4,
+         "height",
+         370,
+         599,
+         370,
+         599,
+         75.10000000000582
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "16617771742": {
+   "rows": [
+    {
+     "model": "thermo-cycles-kinetic-md",
+     "key": "kinetic-md-300-maxwell",
+     "file": "thermo-cycles-kinetic-md--kinetic-md-300-maxwell.html",
+     "sha256": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+     "bytes": 2190121
+    },
+    {
+     "model": "thermo-cycles-kinetic-md",
+     "key": "carnot-crossed-reservoirs",
+     "file": "thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+     "sha256": "9aacb827a3b14ec7411c5cf929763c363b6fc4799faaa923bef37091110bc4da",
+     "bytes": 2190124
+    },
+    {
+     "model": "thermo-cycles-kinetic-md",
+     "key": "rect-pv-wide",
+     "file": "thermo-cycles-kinetic-md--rect-pv-wide.html",
+     "sha256": "fd0c7fe0bda9fcef0acc8a8b5b96933429f02ae8d29dc8a797f0f816cda6b519",
+     "bytes": 2190111
+    },
+    {
+     "model": "thermo-cycles-kinetic-md",
+     "key": "md-fast-sample",
+     "file": "thermo-cycles-kinetic-md--md-fast-sample.html",
+     "sha256": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+     "bytes": 2190113
+    },
+    {
+     "model": "thermo-cycles-kinetic-md",
+     "key": "rect-pv-thermo-cycle",
+     "file": "thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+     "sha256": "a39fb9eba560696e322b508236f08d3c5d687364dd19901bf6a56f0499c81412",
+     "bytes": 2190119
+    },
+    {
+     "model": "thermo-cycles-kinetic-md",
+     "key": "md-400-pollen",
+     "file": "thermo-cycles-kinetic-md--md-400-pollen.html",
+     "sha256": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+     "bytes": 2190112
+    },
+    {
+     "model": "thermo-cycles-kinetic-md",
+     "key": "carnot-ideal-cycle",
+     "file": "thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+     "sha256": "b2cf0f832b3dcc291ae6ce1583ad7b0b0a5f78d7b20f37961da47d11ec4ff477",
+     "bytes": 2190117
+    }
+   ]
+  }
+ },
+ "prior": {
+  "run": 48968802696,
+  "source": "21f6a4156b6c47a258db3d17648ed6273740b998",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48968802696",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "engineering (spheres)",
+    150614656647,
+    "success"
+   ],
+   [
+    "engineering (lab)",
+    150614656959,
+    "success"
+   ],
+   [
+    "engineering (heat)",
+    150614656963,
+    "success"
+   ],
+   [
+    "engineering (dynamics)",
+    150614657011,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16614746654,
+    "name": "a01-g2-certified-lab",
+    "bytes": 9411451,
+    "zip": "sha256:fa985eae00e80bbf0c8cfb618e24acb992d3fef70ed13e92a22ae785ea9add30",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48968802696/artifacts/16614746654",
+    "expiresAt": "2027-01-11T11:29:31Z"
+   },
+   {
+    "id": 16614391976,
+    "name": "a01-g2-certified-heat",
+    "bytes": 8231367,
+    "zip": "sha256:015284539fb3d7262e7cdf93768f505b70b71ddd264ff3f03a41db4f68eb25e1",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48968802696/artifacts/16614391976",
+    "expiresAt": "2027-01-11T11:29:40Z"
+   },
+   {
+    "id": 16614187523,
+    "name": "a01-g2-certified-spheres",
+    "bytes": 7067397,
+    "zip": "sha256:ff226c2e17c9b26e09efc0f318a48b11aea5430f15da354102985eb209411506",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48968802696/artifacts/16614187523",
+    "expiresAt": "2027-01-11T11:29:28Z"
+   },
+   {
+    "id": 16614077730,
+    "name": "a01-g2-certified-dynamics",
+    "bytes": 11752585,
+    "zip": "sha256:50f6c7ed7825756da01a3371a6ebf1fa9e0e4f82e5e2985b4d41745fec8f6dcb",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48968802696/artifacts/16614077730",
+    "expiresAt": "2027-01-11T11:29:44Z"
+   }
+  ]
+ },
+ "decision": [
+  "Each named thermal HTML in the promoted product was separately built and its entire bytes and SHA-256 exactly matched prior G2.",
+  "All 16 targeted screenshots: current rendered label generation bounded, continuum tag not overlapping a second text box. The preceding Web generation was drawn while the bitmap still had the default 300 by 150 buffer; do not attribute historical marks to the 1366 by 812 image. This observer does not itself adjudicate presentation of a cold frame.",
+  "Native portrait after desktop keeps its overlay open; ordinary close, cold offline narrow startup and open/close work. Two exact-width 390px file images inspected at 1:1: E=0 lettering crosses the level axis and two transition lines. This is a genuine separate hit even though the label-only tests pass, still needs correction."
+ ]
+}

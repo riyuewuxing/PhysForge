@@ -1,0 +1,7616 @@
+{
+ "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+ "receipt": {
+  "run": 48975515330,
+  "source": "e5c3828891ae22d991395b61ebf26d3e5cb032d4",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48975515330",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "named_projection (file, magnet)",
+    150635945194,
+    "success"
+   ],
+   [
+    "named_projection (file, wave)",
+    150635945357,
+    "success"
+   ],
+   [
+    "named_projection (file, levels)",
+    150635945376,
+    "success"
+   ],
+   [
+    "named_projection (web, levels)",
+    150635945381,
+    "success"
+   ],
+   [
+    "named_projection (web, magnet)",
+    150635945448,
+    "success"
+   ],
+   [
+    "named_projection (web, wave)",
+    150635945539,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16617710563,
+    "name": "a01-g8-glyph-file-levels",
+    "bytes": 1158389,
+    "zip": "sha256:778cf95e5402d33d0ce849d3b7fa4e4476e6a23091c07f5e29661279b58a7077",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48975515330/artifacts/16617710563",
+    "expiresAt": "2027-01-11T12:42:37Z"
+   },
+   {
+    "id": 16617510964,
+    "name": "a01-g8-glyph-file-magnet",
+    "bytes": 3830781,
+    "zip": "sha256:6be4f24c3007b2bc5f30793326a4fd2525ea5157f7fce16f3a69f496fd22658d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48975515330/artifacts/16617510964",
+    "expiresAt": "2027-01-11T12:42:43Z"
+   },
+   {
+    "id": 16617416319,
+    "name": "a01-g8-glyph-web-wave",
+    "bytes": 23227701,
+    "zip": "sha256:8b024ebe0ff7c3a5878576526adf49bdb5864800a2a6c5a66cad1d5639b93fe8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48975515330/artifacts/16617416319",
+    "expiresAt": "2027-01-11T12:43:42Z"
+   },
+   {
+    "id": 16617206654,
+    "name": "a01-g8-glyph-web-levels",
+    "bytes": 2787742,
+    "zip": "sha256:7447811e3baff829e772d5882da402dbedf8c971f96086928d0fd222a20c28bc",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48975515330/artifacts/16617206654",
+    "expiresAt": "2027-01-11T12:43:08Z"
+   },
+   {
+    "id": 16617156786,
+    "name": "a01-g8-glyph-file-wave",
+    "bytes": 9278782,
+    "zip": "sha256:8f988cf22fe1d6e12fe02d861c243aded90817320cba3ea567df3858692a8950",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48975515330/artifacts/16617156786",
+    "expiresAt": "2027-01-11T12:43:17Z"
+   },
+   {
+    "id": 16616769505,
+    "name": "a01-g8-glyph-web-magnet",
+    "bytes": 10480253,
+    "zip": "sha256:fdb0e804f9310c6c78d23df373f2cf1a4f3d54d839ad428fdad3cf2e16ddbbfe",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48975515330/artifacts/16616769505",
+    "expiresAt": "2027-01-11T12:43:31Z"
+   }
+  ]
+ },
+ "observations": {
+  "16617710563": {
+   "source": "e5c3828891ae22d991395b61ebf26d3e5cb032d4",
+   "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+   "host": "file",
+   "kind": "levels",
+   "report": "c9d7191de36e911ecedbd80aae076b197299b7d6b42afc24751c96fdbfbedbe4",
+   "zip": "sha256:778cf95e5402d33d0ce849d3b7fa4e4476e6a23091c07f5e29661279b58a7077",
+   "observed": [
+    {
+     "key": "bohr-balmer-ensemble-vs-single",
+     "native": {
+      "path": "local/authorized-owners/modern-rutherford-bohr--bohr-balmer-ensemble-vs-single.html",
+      "sha256": "0b25060d383957f4fc44209818c4a9c5673dd8650e053815516143a3de91f4a0",
+      "bytes": 2190880
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        819
+       ],
+       "png": "b24f4fd9955338c571e77c02cfcf3f50a1831682a016dd5081c56640f63a56dc",
+       "labels": 30,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          152.7,
+          49.3,
+          215.7,
+          64.3
+         ]
+        ]
+       ],
+       "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        507
+       ],
+       "png": "26037674e5c1a32713cc93762bd19e389951bfbbbd04c1f1c06aa9c7d6e631ba",
+       "labels": 30,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          52.76,
+          27.45,
+          110.84,
+          41.45
+         ]
+        ]
+       ],
+       "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        782
+       ],
+       "png": "81f6bd026f317e9e9517a50572f1f2ef8b51adafd59ea34f91556a3c13d04f69",
+       "labels": 30,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          273.83,
+          45.9,
+          351.6,
+          61.9
+         ]
+        ]
+       ],
+       "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+      },
+      "portrait": {
+       "host": [
+        390,
+        844
+       ],
+       "canvas": [
+        11,
+        236,
+        370,
+        599
+       ],
+       "png": "725383de6dc235e9a50f9d1deb65e0ff03368aaf39c224bd6950254984e1b82c",
+       "labels": 30,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          15,
+          175.95,
+          73.08,
+          189.95
+         ]
+        ]
+       ],
+       "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "bohr-photon-vs-electron-excitation",
+     "native": {
+      "path": "local/authorized-owners/modern-rutherford-bohr--bohr-photon-vs-electron-excitation.html",
+      "sha256": "c3bea3517730c0aaa7265f12368905497358935b7006d08859f45a02d26ad2b7",
+      "bytes": 2190884
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        819
+       ],
+       "png": "c610bf1d9b8a602394ddc2be3321c45b1ac1ed33ceabe9e59e0256512620b266",
+       "labels": 28,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          152.7,
+          49.3,
+          215.7,
+          64.3
+         ]
+        ]
+       ],
+       "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        507
+       ],
+       "png": "ed2d67bedf3ce5ba27a8bd4877c6388c11363f1bfb4ac22fd679b07528b5bc8b",
+       "labels": 28,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          52.76,
+          27.45,
+          110.84,
+          41.45
+         ]
+        ]
+       ],
+       "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        782
+       ],
+       "png": "86519fae833eefce4683b85df500fbfccefa43c0979ae2672a4fc6a999b55879",
+       "labels": 28,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          273.83,
+          45.9,
+          351.6,
+          61.9
+         ]
+        ]
+       ],
+       "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+      },
+      "portrait": {
+       "host": [
+        390,
+        844
+       ],
+       "canvas": [
+        11,
+        236,
+        370,
+        599
+       ],
+       "png": "4ecae4acd2edff8c28f9c100a5e5258e2a203184c6fe1be3659055894f1607d8",
+       "labels": 28,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          15,
+          175.95,
+          73.08,
+          189.95
+         ]
+        ]
+       ],
+       "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    }
+   ]
+  },
+  "16617510964": {
+   "source": "e5c3828891ae22d991395b61ebf26d3e5cb032d4",
+   "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+   "host": "file",
+   "kind": "magnet",
+   "report": "64e233a0e93c516d8082f122eadda4d827556a4b31268ef4754004fffcb45c84",
+   "zip": "sha256:6be4f24c3007b2bc5f30793326a4fd2525ea5157f7fce16f3a69f496fd22658d",
+   "observed": [
+    {
+     "key": "finite-solenoid-3d",
+     "native": {
+      "path": "proof/p03-closure-build/em-3d-magnetic-fields--finite-solenoid-3d.html",
+      "sha256": "1661fbfad1fc69362dec1681581daf5e007153d50005bccc7f5f5caeb9515371",
+      "bytes": 2195456
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "99880a116059f542921a087f4feb941539e2c3f4eefccbe32fee856cc1f356db",
+       "labels": 4,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          493.63,
+          318.93,
+          515.51,
+          332.93
+         ]
+        ],
+        [
+         "B",
+         [
+          549.84,
+          254.85,
+          557.84,
+          265.85
+         ]
+        ],
+        [
+         "v",
+         [
+          525.18,
+          256.02,
+          533.18,
+          264.02
+         ]
+        ]
+       ],
+       "stateHash": "117ae71a404a0d723d381464336b350463aae2d7fb988d85066b90ae5996ac99"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "27aa539d32d025409da5423cf89169ea4f74adfcf37941046ed22761ecb3688a",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          314.5,
+          141.67,
+          333.26,
+          155.67
+         ]
+        ],
+        [
+         "B",
+         [
+          340.43,
+          94.72,
+          347.43,
+          103.72
+         ]
+        ],
+        [
+         "v",
+         [
+          330.43,
+          119.98,
+          337.43,
+          126.98
+         ]
+        ]
+       ],
+       "stateHash": "117ae71a404a0d723d381464336b350463aae2d7fb988d85066b90ae5996ac99"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "b2f6d902a5e2035c815af2960d04440a4e71364d22edb52fa340e7b15d92e235",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          642.15,
+          298.62,
+          662.47,
+          311.62
+         ]
+        ],
+        [
+         "B",
+         [
+          694.43,
+          239.19,
+          701.43,
+          249.19
+         ]
+        ],
+        [
+         "v",
+         [
+          671.45,
+          240.48,
+          678.45,
+          247.48
+         ]
+        ]
+       ],
+       "stateHash": "117ae71a404a0d723d381464336b350463aae2d7fb988d85066b90ae5996ac99"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-parallel-only",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-parallel-only.html",
+      "sha256": "b93117d149d466ffa14352a4e366c5ede0046349b01b7098c1b6047281d5e095",
+      "bytes": 2195459
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "282dbc2764e46e80d6158b5efba312fd8f9727ba3e03a6326a7cfcf2e4b54211",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "B",
+         [
+          407.12,
+          236.1,
+          415.12,
+          247.1
+         ]
+        ],
+        [
+         "v",
+         [
+          407.07,
+          263.1,
+          415.07,
+          271.1
+         ]
+        ]
+       ],
+       "stateHash": "8d057bb23ed814c18136da048e1a7e8d0fc4910ebdce00c7357fca794e85cdeb"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "474616e92d1c30fba67f827fd770f79fef067ba105610d0ea8a76375a9f30833",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "B",
+         [
+          283,
+          96.71,
+          290,
+          105.71
+         ]
+        ],
+        [
+         "v",
+         [
+          282.81,
+          122.71,
+          289.81,
+          129.71
+         ]
+        ]
+       ],
+       "stateHash": "8d057bb23ed814c18136da048e1a7e8d0fc4910ebdce00c7357fca794e85cdeb"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "0ed008125fffbb2074de78e3b2ac89f680f2fbd199732c48eed951848a158439",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "B",
+         [
+          560.69,
+          219.84,
+          567.69,
+          229.84
+         ]
+        ],
+        [
+         "v",
+         [
+          560.57,
+          246.84,
+          567.57,
+          253.84
+         ]
+        ]
+       ],
+       "stateHash": "8d057bb23ed814c18136da048e1a7e8d0fc4910ebdce00c7357fca794e85cdeb"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-3d-helical-pitch",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-3d-helical-pitch.html",
+      "sha256": "b75d8ce579d5ccfd095a55328c1c65cbbf8e4ae6028a753c4f0f747b8c137b59",
+      "bytes": 2195462
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "b84a481a6f7ba101113bf3a1e3f51a3f2f83e439a6c2407b204665000be5f116",
+       "labels": 4,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          316.2,
+          419.81,
+          338.08,
+          433.81
+         ]
+        ],
+        [
+         "B",
+         [
+          407.12,
+          260.1,
+          415.12,
+          271.1
+         ]
+        ],
+        [
+         "v",
+         [
+          354.59,
+          263.1,
+          362.59,
+          271.1
+         ]
+        ]
+       ],
+       "stateHash": "3a7b4f98fb0bf35feaa953ebf3447811442ede77202fe9d13b455ee337eee6fd"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "24b3b1c5d636572ce07f722ee625f55fd07b5f33a8786a3bf3b1135dbc4faa8e",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          242.92,
+          182.4,
+          261.68,
+          196.4
+         ]
+        ],
+        [
+         "B",
+         [
+          283,
+          120.71,
+          290,
+          129.71
+         ]
+        ],
+        [
+         "v",
+         [
+          261.69,
+          122.71,
+          268.69,
+          129.71
+         ]
+        ]
+       ],
+       "stateHash": "3a7b4f98fb0bf35feaa953ebf3447811442ede77202fe9d13b455ee337eee6fd"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "0cdc4722c0644d3722c326e017bda210925103776b21a5f6b320cfa1ee064281",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          475.47,
+          393.46,
+          495.79,
+          406.46
+         ]
+        ],
+        [
+         "B",
+         [
+          560.69,
+          243.84,
+          567.69,
+          253.84
+         ]
+        ],
+        [
+         "v",
+         [
+          511.38,
+          246.84,
+          518.38,
+          253.84
+         ]
+        ]
+       ],
+       "stateHash": "3a7b4f98fb0bf35feaa953ebf3447811442ede77202fe9d13b455ee337eee6fd"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "finite-wire-reverse",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--finite-wire-reverse.html",
+      "sha256": "9a02e23f6a75660f0dcc900469c1059d502ed3308ee168079df49ed36c10fde1",
+      "bytes": 2195457
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "a2c6ca735830153799a6eeae46f2415da9219eee023c23525248ebe4e27b22f7",
+       "labels": 6,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          388.38,
+          409.19,
+          410.26,
+          423.19
+         ]
+        ],
+        [
+         "B",
+         [
+          475.77,
+          450.11,
+          483.77,
+          461.11
+         ]
+        ],
+        [
+         "v",
+         [
+          479.4,
+          384.53,
+          487.4,
+          392.53
+         ]
+        ]
+       ],
+       "stateHash": "3147ede1aa894ded039f559566d859637cc01dc378f91aee3ddbc9c742dc43dd"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "3299f82a0f7315450e2123d7fb302c62d2244658b7cba3d26a911efda858f658",
+       "labels": 6,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          272.52,
+          177.67,
+          291.28,
+          191.67
+         ]
+        ],
+        [
+         "B",
+         [
+          310.89,
+          196.59,
+          317.89,
+          205.59
+         ]
+        ],
+        [
+         "v",
+         [
+          312.17,
+          171.24,
+          319.17,
+          178.24
+         ]
+        ]
+       ],
+       "stateHash": "3147ede1aa894ded039f559566d859637cc01dc378f91aee3ddbc9c742dc43dd"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "112a172c1f4267c7b253aff7d6f7fd594cc204405a10124dbbe63dbc54da1b4f",
+       "labels": 6,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          544.4,
+          382.45,
+          564.72,
+          395.45
+         ]
+        ],
+        [
+         "B",
+         [
+          625.63,
+          420.53,
+          632.63,
+          430.53
+         ]
+        ],
+        [
+         "v",
+         [
+          628.93,
+          359.83,
+          635.93,
+          366.83
+         ]
+        ]
+       ],
+       "stateHash": "3147ede1aa894ded039f559566d859637cc01dc378f91aee3ddbc9c742dc43dd"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-negative-charge",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-negative-charge.html",
+      "sha256": "d4f8a0301fffa7ae31e3639151b0c47a2d18a9577d729b4c3099836383ca9f2e",
+      "bytes": 2195461
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "3d747b4e43c9292797b66f3752857851fb0c5ce8e73bc529a1ae93afa1dec8e6",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          247.63,
+          149.81,
+          269.51,
+          163.81
+         ]
+        ],
+        [
+         "B",
+         [
+          407.12,
+          260.1,
+          415.12,
+          271.1
+         ]
+        ],
+        [
+         "v",
+         [
+          256.21,
+          263.1,
+          264.21,
+          271.1
+         ]
+        ]
+       ],
+       "stateHash": "2785af0f75a78d07d064f932ca7ea04483239a8e3d8e0290c4d871ab6e9fb2c3"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "b2794489580acb1cc9c6bf16e79a0bd6c790a23d6da5417bc9efa15a98d16a47",
+       "labels": 4,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          215.32,
+          73.73,
+          234.08,
+          87.73
+         ]
+        ],
+        [
+         "B",
+         [
+          283,
+          120.71,
+          290,
+          129.71
+         ]
+        ],
+        [
+         "v",
+         [
+          222.09,
+          122.71,
+          229.09,
+          129.71
+         ]
+        ]
+       ],
+       "stateHash": "2785af0f75a78d07d064f932ca7ea04483239a8e3d8e0290c4d871ab6e9fb2c3"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "9349dffac1ae2bd287a3662518b28ec389b740eaf621da89b1d97db566368cd8",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          411.21,
+          140.41,
+          431.53,
+          153.41
+         ]
+        ],
+        [
+         "B",
+         [
+          560.69,
+          243.84,
+          567.69,
+          253.84
+         ]
+        ],
+        [
+         "v",
+         [
+          419.19,
+          246.84,
+          426.19,
+          253.84
+         ]
+        ]
+       ],
+       "stateHash": "2785af0f75a78d07d064f932ca7ea04483239a8e3d8e0290c4d871ab6e9fb2c3"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "helmholtz-uniform-core-3d",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--helmholtz-uniform-core-3d.html",
+      "sha256": "da54f2a78f277a2fbea91f7bd318371a55b85ba8ddca185401117cc0d9abfbad",
+      "bytes": 2195463
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "5886ee78afb86b65a6dfdc32ff4a6a0dc1bf567b97e058ed56151a228b453932",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          324.45,
+          403.64,
+          346.33,
+          417.64
+         ]
+        ],
+        [
+         "B",
+         [
+          404.27,
+          263.18,
+          412.27,
+          274.18
+         ]
+        ],
+        [
+         "v",
+         [
+          353.83,
+          266.18,
+          361.83,
+          274.18
+         ]
+        ]
+       ],
+       "stateHash": "43dd5d59e148ca04cb0729216c7d8d431096629198ce604481006ecdbe899457"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "667654825da4843e79ee3f9172636329e4cf71c2bec836ff8cdca500bb7e0d5e",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          247.02,
+          175.46,
+          265.78,
+          189.46
+         ]
+        ],
+        [
+         "B",
+         [
+          282.37,
+          122.04,
+          289.37,
+          131.04
+         ]
+        ],
+        [
+         "v",
+         [
+          262.09,
+          124.04,
+          269.09,
+          131.04
+         ]
+        ]
+       ],
+       "stateHash": "43dd5d59e148ca04cb0729216c7d8d431096629198ce604481006ecdbe899457"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "b6eb6446e87674771a997e16afbe0c56ce0581e4382a537a0ee50091c0c49e30",
+       "labels": 4,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          485.03,
+          377.3,
+          505.35,
+          390.3
+         ]
+        ],
+        [
+         "B",
+         [
+          559.23,
+          246.92,
+          566.23,
+          256.92
+         ]
+        ],
+        [
+         "v",
+         [
+          512.32,
+          249.92,
+          519.32,
+          256.92
+         ]
+        ]
+       ],
+       "stateHash": "43dd5d59e148ca04cb0729216c7d8d431096629198ce604481006ecdbe899457"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-negative-field",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-negative-field.html",
+      "sha256": "7f75529d4642d4e5c85c2ede271cce37c2507501e61e22ede62e9a54c8f35ad4",
+      "bytes": 2195460
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "d4f8aa6870480e686903f0872ea446683808b92aa0a78d0c034a9a652eb41a63",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          247.63,
+          149.81,
+          269.51,
+          163.81
+         ]
+        ],
+        [
+         "B",
+         [
+          171.4,
+          260.1,
+          179.4,
+          271.1
+         ]
+        ],
+        [
+         "v",
+         [
+          256.21,
+          263.1,
+          264.21,
+          271.1
+         ]
+        ]
+       ],
+       "stateHash": "57b9bceb7dfaa6811ebab1cda49c72eba440238465ba7fe85a842300bf7bd185"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "234f72e3b88d08666d30368fa66d64df0b969eb54c8c498480c89bf07360292b",
+       "labels": 4,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          215.32,
+          73.73,
+          234.08,
+          87.73
+         ]
+        ],
+        [
+         "B",
+         [
+          188.12,
+          120.71,
+          195.12,
+          129.71
+         ]
+        ],
+        [
+         "v",
+         [
+          222.09,
+          122.71,
+          229.09,
+          129.71
+         ]
+        ]
+       ],
+       "stateHash": "57b9bceb7dfaa6811ebab1cda49c72eba440238465ba7fe85a842300bf7bd185"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "8913750263982266284166b414a7037d78b838c244fd8b71e1e20f61237a6650",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          411.21,
+          140.41,
+          431.53,
+          153.41
+         ]
+        ],
+        [
+         "B",
+         [
+          339.77,
+          243.84,
+          346.77,
+          253.84
+         ]
+        ],
+        [
+         "v",
+         [
+          419.19,
+          246.84,
+          426.19,
+          253.84
+         ]
+        ]
+       ],
+       "stateHash": "57b9bceb7dfaa6811ebab1cda49c72eba440238465ba7fe85a842300bf7bd185"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "single-loop-biot-savart",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--single-loop-biot-savart.html",
+      "sha256": "e4537507edcbce407f58ffa58b54c7710a3791cd7b5074e07561e13088f1a5a4",
+      "bytes": 2195461
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "524e8294b7b821efba0c2ced6f941d654ed69015d48a9654792c7bee6645397c",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          310.91,
+          411.16,
+          332.79,
+          425.16
+         ]
+        ],
+        [
+         "B",
+         [
+          394.49,
+          261.75,
+          402.49,
+          272.75
+         ]
+        ],
+        [
+         "v",
+         [
+          355.02,
+          264.75,
+          363.02,
+          272.75
+         ]
+        ]
+       ],
+       "stateHash": "88add7cc6c33b7f5268430561ddeb2f1454485af8ab7be1f40e0f059ca80fb1c"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "d8d12502d052793328017eaaf3b8915e0ee694f69e7eee693852557aedc4fb2b",
+       "labels": 4,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          241.62,
+          178.46,
+          260.38,
+          192.46
+         ]
+        ],
+        [
+         "B",
+         [
+          278.47,
+          97.46,
+          285.47,
+          106.46
+         ]
+        ],
+        [
+         "v",
+         [
+          262.56,
+          123.46,
+          269.56,
+          130.46
+         ]
+        ]
+       ],
+       "stateHash": "88add7cc6c33b7f5268430561ddeb2f1454485af8ab7be1f40e0f059ca80fb1c"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "31b47372a87a6841cfe053f0ae94ec8765a6989eb13949a3d831734124a80bfe",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          472.45,
+          384.28,
+          492.77,
+          397.28
+         ]
+        ],
+        [
+         "B",
+         [
+          550.15,
+          245.59,
+          557.15,
+          255.59
+         ]
+        ],
+        [
+         "v",
+         [
+          513.42,
+          248.59,
+          520.42,
+          255.59
+         ]
+        ]
+       ],
+       "stateHash": "88add7cc6c33b7f5268430561ddeb2f1454485af8ab7be1f40e0f059ca80fb1c"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-zero-field",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-zero-field.html",
+      "sha256": "cee5d95c0ef9f7c8dad605b779e363d295a8b2bdae70af16791b623510591315",
+      "bytes": 2195456
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "1795ae71d6b6d0b045809eb687e7aa49408cace22c693e19cda5313dfa5defa7",
+       "labels": 3,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "v",
+         [
+          354.59,
+          263.1,
+          362.59,
+          271.1
+         ]
+        ]
+       ],
+       "stateHash": "319c79db90d51b22ae16ab3c3ca2c839002447d3c858e6798fad862822e77359"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "628f5ebda277487d7eb33db5a2a8bd8d3eeac9c11112e7b57fe0e925216ae51b",
+       "labels": 3,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "v",
+         [
+          261.69,
+          122.71,
+          268.69,
+          129.71
+         ]
+        ]
+       ],
+       "stateHash": "319c79db90d51b22ae16ab3c3ca2c839002447d3c858e6798fad862822e77359"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "png": "176517b57afc6d427211623b02a3c19a71187e5d02b762df6702625aa1264a28",
+       "labels": 3,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "v",
+         [
+          511.38,
+          246.84,
+          518.38,
+          253.84
+         ]
+        ]
+       ],
+       "stateHash": "319c79db90d51b22ae16ab3c3ca2c839002447d3c858e6798fad862822e77359"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    }
+   ]
+  },
+  "16617416319": {
+   "source": "e5c3828891ae22d991395b61ebf26d3e5cb032d4",
+   "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+   "host": "web",
+   "kind": "wave",
+   "report": "989a2c89d474d62c9f007da7e17a93b8110b41ea83d7fc15595f12d1d8609bc6",
+   "zip": "sha256:8b024ebe0ff7c3a5878576526adf49bdb5864800a2a6c5a66cad1d5639b93fe8",
+   "observed": [
+    {
+     "key": "transverse-slope-rule",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--transverse-slope-rule.html",
+      "sha256": "5c0385bf32b29f60d05dda6eb6ddfb6efa1ad59d94f236ec88a21eef6c24ee68",
+      "bytes": 2205162
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "bd876a3d2527fe58c34973c8799f98c6ac9677a7547a0a5e6e5bb8b2697706b4",
+       "labels": 26,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          970.66,
+          269.95,
+          977.66,
+          277.95
+         ]
+        ],
+        [
+         "1",
+         [
+          644.59,
+          296.95,
+          649.59,
+          304.95
+         ]
+        ],
+        [
+         "0",
+         [
+          534.56,
+          296.95,
+          541.56,
+          304.95
+         ]
+        ]
+       ],
+       "stateHash": "01810787c71df470b6a628f9d99e92361f17e36f53d4418e9425349f73975c71"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "e413b34cb466ed6742e2f4e3a69f68b52bb7a5028967d73e0070d37dfde3050f",
+       "labels": 30,
+       "drawSpan": 51.6,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          970.66,
+          269.95,
+          977.66,
+          277.95
+         ]
+        ],
+        [
+         "1",
+         [
+          644.59,
+          296.95,
+          649.59,
+          304.95
+         ]
+        ],
+        [
+         "0",
+         [
+          534.56,
+          296.95,
+          541.56,
+          304.95
+         ]
+        ]
+       ],
+       "stateHash": "b4d2d5c772894a5121a72371d285ca12dd8b733d69bc909d1b34511b34b00435"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "de2ae880d4c08d775ef9d3352a1e299f7d9b41f23efbd3b25090d685c94d47c3",
+       "labels": 26,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          682.1,
+          184.46,
+          689.1,
+          192.46
+         ]
+        ],
+        [
+         "1",
+         [
+          457.28,
+          211.46,
+          462.28,
+          219.46
+         ]
+        ],
+        [
+         "0",
+         [
+          381,
+          211.46,
+          388,
+          219.46
+         ]
+        ]
+       ],
+       "stateHash": "b4d2d5c772894a5121a72371d285ca12dd8b733d69bc909d1b34511b34b00435"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "1878a8b58bcf17ec0aaa981d11873be7cecbe7c5aefe82220238d76226cd384a",
+       "labels": 26,
+       "drawSpan": 1.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1249.47,
+          480.19,
+          1256.47,
+          489.19
+         ]
+        ],
+        [
+         "1",
+         [
+          845.75,
+          480.19,
+          851.75,
+          489.19
+         ]
+        ],
+        [
+         "0",
+         [
+          709.84,
+          480.19,
+          716.84,
+          489.19
+         ]
+        ]
+       ],
+       "stateHash": "b4d2d5c772894a5121a72371d285ca12dd8b733d69bc909d1b34511b34b00435"
+      }
+     },
+     "physicalTicks": 31,
+     "lastT": 0.516666666666666
+    },
+    {
+     "key": "standing-wave-nodes",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--standing-wave-nodes.html",
+      "sha256": "64161cecd56ebdab52a0a3eb7f8447a84fe613a77f1c33e8a43526a80140338b",
+      "bytes": 2205160
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "5885632429915a8ef9398e5863284b0e2b5c4550e55945f9f3fa99dce6f0c4be",
+       "labels": 26,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          943.32,
+          385.93,
+          950.32,
+          393.93
+         ]
+        ],
+        [
+         "1",
+         [
+          637.75,
+          385.93,
+          642.75,
+          393.93
+         ]
+        ],
+        [
+         "0",
+         [
+          545.06,
+          385.93,
+          552.06,
+          393.93
+         ]
+        ]
+       ],
+       "stateHash": "25cf92c343bd1fa48e8301175eb1c792c2239f83aa709fdd8447f0efcf1bd866"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "02a17e9a4808603d78be3e6ea3b99c0bd28db92bdbe36ba0567d8e2f2b5b14d4",
+       "labels": 28,
+       "drawSpan": 53.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          943.32,
+          385.93,
+          950.32,
+          393.93
+         ]
+        ],
+        [
+         "1",
+         [
+          637.75,
+          385.93,
+          642.75,
+          393.93
+         ]
+        ],
+        [
+         "0",
+         [
+          545.06,
+          385.93,
+          552.06,
+          393.93
+         ]
+        ]
+       ],
+       "stateHash": "ec67de50285382bb942e192f89c5e64c2879382394d87d596b208490b9da8dfc"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "51174e20aa49c11c470e3ef88a1ce0c21a6c0959f3c073a8be721263e0504187",
+       "labels": 26,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          657.64,
+          271.8,
+          664.64,
+          279.8
+         ]
+        ],
+        [
+         "1",
+         [
+          451.16,
+          271.8,
+          456.16,
+          279.8
+         ]
+        ],
+        [
+         "0",
+         [
+          391.5,
+          271.8,
+          398.5,
+          279.8
+         ]
+        ]
+       ],
+       "stateHash": "ec67de50285382bb942e192f89c5e64c2879382394d87d596b208490b9da8dfc"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "fbc186e529f86d82cee4c4ce8a33b794ac88db882de2dfbf8b710c028d308527",
+       "labels": 26,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1188.99,
+          507.95,
+          1195.99,
+          516.95
+         ]
+        ],
+        [
+         "1",
+         [
+          830.66,
+          507.95,
+          836.66,
+          516.95
+         ]
+        ],
+        [
+         "0",
+         [
+          721.29,
+          507.95,
+          728.29,
+          516.95
+         ]
+        ]
+       ],
+       "stateHash": "ec67de50285382bb942e192f89c5e64c2879382394d87d596b208490b9da8dfc"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.516666666666666
+    },
+    {
+     "key": "doppler-sonic-boundary",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--doppler-sonic-boundary.html",
+      "sha256": "2edc15debeff908535845ffe043f52c1645ddf751e9e61a58f62954b3c9cc376",
+      "bytes": 2205163
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "d543ad5eb09f1153fd44305ed8924e906220d5155640c14fab9286c5fa51f2bb",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          514,
+          268.6,
+          563.12,
+          280.6
+         ]
+        ]
+       ],
+       "stateHash": "51c9c66b3b0bd7f537431cd9dee50c7feea7251140aca21bce95bd6034d6f870"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "10155400dca033529ca9c81362dc9dd2966a8705e09f183229d9c5bee1651e40",
+       "labels": 7,
+       "drawSpan": 53.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          572.2,
+          270.26,
+          621.32,
+          282.26
+         ]
+        ]
+       ],
+       "stateHash": "c75ed821a3f2edb27e9b4e274a3531e0b1e5c93dcfb513e72cc6827b8f7b3e2e"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "0edd73ebf13e6becc5e21a95d48619f9d24e35f97581d2fb7996f729f26ff631",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          407.92,
+          192.87,
+          457.05,
+          204.87
+         ]
+        ]
+       ],
+       "stateHash": "c75ed821a3f2edb27e9b4e274a3531e0b1e5c93dcfb513e72cc6827b8f7b3e2e"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "c5bdd94ade98ff873d3304a7f5c5703720179a8931ca65046000476e03160b59",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          753.52,
+          372.72,
+          807.03,
+          384.72
+         ]
+        ]
+       ],
+       "stateHash": "c75ed821a3f2edb27e9b4e274a3531e0b1e5c93dcfb513e72cc6827b8f7b3e2e"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "causal-wavefront-startup",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--causal-wavefront-startup.html",
+      "sha256": "f2643e38b2f5a57a0fc3595272a5819e4190e526045ccb67a0a607b69090843f",
+      "bytes": 2205165
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "33da6572a1b64254178d5b367f942a26a70af06793a7c274027adabf265de7f6",
+       "labels": 27,
+       "drawSpan": 0.6,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          970.66,
+          364,
+          977.66,
+          372
+         ]
+        ],
+        [
+         "1",
+         [
+          644.59,
+          364,
+          649.59,
+          372
+         ]
+        ],
+        [
+         "0",
+         [
+          545.06,
+          364,
+          552.06,
+          372
+         ]
+        ]
+       ],
+       "stateHash": "ddf83210106f1acdfc2411f36ae09f8128b345a19bcc93cfa02fad98b0b62a1f"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "7dd839f5b672adf0b899f644030a70d84db6f7e3efb7e00cc88911e146eb4637",
+       "labels": 29,
+       "drawSpan": 52.8,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          970.66,
+          364,
+          977.66,
+          372
+         ]
+        ],
+        [
+         "1",
+         [
+          644.59,
+          364,
+          649.59,
+          372
+         ]
+        ],
+        [
+         "0",
+         [
+          545.06,
+          364,
+          552.06,
+          372
+         ]
+        ]
+       ],
+       "stateHash": "5b611f7f92ecacbaa878ac56a70a10a16deabca2b035e562246f52ad59566187"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "a7b7d1122d427f06b8550098b3fd472268b371101973607ec3ae1386e23efde5",
+       "labels": 27,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          682.1,
+          257.75,
+          689.1,
+          265.75
+         ]
+        ],
+        [
+         "1",
+         [
+          457.28,
+          257.75,
+          462.28,
+          265.75
+         ]
+        ],
+        [
+         "0",
+         [
+          391.5,
+          257.75,
+          398.5,
+          265.75
+         ]
+        ]
+       ],
+       "stateHash": "5b611f7f92ecacbaa878ac56a70a10a16deabca2b035e562246f52ad59566187"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "1e32366aea92fba64b83050838865af905890032157dab41cb823f56051f3bad",
+       "labels": 27,
+       "drawSpan": 0.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1238.38,
+          484.55,
+          1245.38,
+          493.55
+         ]
+        ],
+        [
+         "1",
+         [
+          843,
+          484.55,
+          849,
+          493.55
+         ]
+        ],
+        [
+         "0",
+         [
+          721.29,
+          484.55,
+          728.29,
+          493.55
+         ]
+        ]
+       ],
+       "stateHash": "5b611f7f92ecacbaa878ac56a70a10a16deabca2b035e562246f52ad59566187"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "supersonic-mach-cone",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--supersonic-mach-cone.html",
+      "sha256": "dba5ed7d008b7c8e32677467e30d583b1c0348dd702354ae5f979ffec43747ec",
+      "bytes": 2205161
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "d800bb247964d9ad774c78a8c49a3b84be111c014852af859adeea8e14f9e2c4",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          679.67,
+          268.6,
+          728.8,
+          280.6
+         ]
+        ]
+       ],
+       "stateHash": "f4bc16872fe32b030d24a94d7cb46158787c01054911909f1b51ae86ae15945a"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "5ddfdcebca3c07a7fec6a3491ca4f39546c9b6a7ab673d977e364ce1076edeca",
+       "labels": 7,
+       "drawSpan": 51.9,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          679.67,
+          268.6,
+          728.8,
+          280.6
+         ]
+        ]
+       ],
+       "stateHash": "da156a89c77b0113497f511898c1016715b7f2ed1c88deb5d8cb34ce3f04d6d6"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "53c2ffffb883eebd493625283c14da4325dd359c94e5d3316f1e149766181934",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          472.56,
+          191.75,
+          521.68,
+          203.75
+         ]
+        ]
+       ],
+       "stateHash": "da156a89c77b0113497f511898c1016715b7f2ed1c88deb5d8cb34ce3f04d6d6"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "ef758c959249e8f461ce83b1ced19c326c17b48efe100bc572c1a39782f8bf23",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          881.63,
+          370.77,
+          935.15,
+          382.77
+         ]
+        ]
+       ],
+       "stateHash": "da156a89c77b0113497f511898c1016715b7f2ed1c88deb5d8cb34ce3f04d6d6"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "doppler-offaxis",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--doppler-offaxis.html",
+      "sha256": "c9d77b76d9c6ba61eda71a98d6679a25c0644caab4f31c50901a7f04de5a8383",
+      "bytes": 2205156
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "67c5e75b3e63c7b39f9a6a0e35e4009fd746785513dcd940844798d9eac0c1de",
+       "labels": 6,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          629.97,
+          177.48,
+          679.09,
+          189.48
+         ]
+        ]
+       ],
+       "stateHash": "c61e42d87a14ab942c6ea23d4ac85e84ed054bd6904b6dea39f5756a92ec7ac4"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "5663cec7d20f7029f5fe86a865af1e145b9357cc4abcdb00a4899ee89fab6307",
+       "labels": 8,
+       "drawSpan": 51.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          629.97,
+          177.48,
+          679.09,
+          189.48
+         ]
+        ]
+       ],
+       "stateHash": "11869710233d57d97807b9cc235d470b3d2a9ce86c86a355e38d1bf13fb69778"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "51d80f0badc51e2bcaf4294c790c37f5e82eac151cd4569d2a6da54028a7818f",
+       "labels": 6,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          438.92,
+          130.09,
+          488.05,
+          142.09
+         ]
+        ]
+       ],
+       "stateHash": "11869710233d57d97807b9cc235d470b3d2a9ce86c86a355e38d1bf13fb69778"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "eecfd3ce7d426dbf2dcf1d0eeb1547599fd5740397f4fa39053a6745205badea",
+       "labels": 6,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          823.38,
+          263.97,
+          876.89,
+          275.97
+         ]
+        ]
+       ],
+       "stateHash": "11869710233d57d97807b9cc235d470b3d2a9ce86c86a355e38d1bf13fb69778"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "interference-in-phase",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--interference-in-phase.html",
+      "sha256": "6be3a7f91ee750a1bdf629ebd70785f2821a724c38de2ba17905a62ac5031608",
+      "bytes": 2205162
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "009bf0ea97198d5deb7ea4c69faf745190f690d2eb604b78503a58f53297d895",
+       "labels": 8,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.59 m",
+         [
+          453.51,
+          172.82,
+          523.35,
+          182.82
+         ]
+        ],
+        [
+         "S2",
+         [
+          688.53,
+          332.9,
+          701.51,
+          340.9
+         ]
+        ],
+        [
+         "S1",
+         [
+          373.62,
+          332.9,
+          386.6,
+          340.9
+         ]
+        ]
+       ],
+       "stateHash": "4d95f568b6b0063201ee2480402068446b8b4f282c6d8aee07743f9b485e08dc"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "da13f8df7fd8f5555868d69d16778bf82d13072ecf619361ddcca7e1ffba1976",
+       "labels": 10,
+       "drawSpan": 48,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.45 m",
+         [
+          453.51,
+          172.82,
+          523.35,
+          182.82
+         ]
+        ],
+        [
+         "S2",
+         [
+          688.53,
+          332.9,
+          701.51,
+          340.9
+         ]
+        ],
+        [
+         "S1",
+         [
+          373.62,
+          332.9,
+          386.6,
+          340.9
+         ]
+        ],
+        [
+         "P · y=0.31 m",
+         [
+          453.51,
+          172.82,
+          523.35,
+          182.82
+         ]
+        ]
+       ],
+       "stateHash": "3f46aa749960cdeca6a9c38eb57c09577f207398efc136a55592829c0fb096dd"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "77790c16c8bd5f7bebf72243ac8d97b6c2f1fc874ad9d9cd28be8a75d834a517",
+       "labels": 8,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.45 m",
+         [
+          304.47,
+          127.58,
+          374.31,
+          137.58
+         ]
+        ],
+        [
+         "S2",
+         [
+          484.07,
+          235.92,
+          497.05,
+          243.92
+         ]
+        ],
+        [
+         "S1",
+         [
+          270.95,
+          235.92,
+          283.93,
+          243.92
+         ]
+        ]
+       ],
+       "stateHash": "3f46aa749960cdeca6a9c38eb57c09577f207398efc136a55592829c0fb096dd"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "eda381b9631d30838f65f99e6619de654586a0d88c7eeb9865869c05eed59ca7",
+       "labels": 8,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.45 m",
+         [
+          620.52,
+          258.17,
+          696.63,
+          270.17
+         ]
+        ],
+        [
+         "S2",
+         [
+          890.64,
+          445.8,
+          905.22,
+          454.8
+         ]
+        ],
+        [
+         "S1",
+         [
+          521.53,
+          445.8,
+          536.12,
+          454.8
+         ]
+        ]
+       ],
+       "stateHash": "3f46aa749960cdeca6a9c38eb57c09577f207398efc136a55592829c0fb096dd"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.6499999999999989
+    },
+    {
+     "key": "causal-wavefront-left",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--causal-wavefront-left.html",
+      "sha256": "382872fe519fbf7f0fbf4d917aa8adfbe9fa21e241f9a07f6b090f2aab3b4454",
+      "bytes": 2205162
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "14b60b881a4c3dd86131ab90d73eb6c14cf6d5b3fdbc9b3ca2055b2afaeca80b",
+       "labels": 27,
+       "drawSpan": 0.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          970.66,
+          358.55,
+          977.66,
+          366.55
+         ]
+        ],
+        [
+         "1",
+         [
+          644.59,
+          358.55,
+          649.59,
+          366.55
+         ]
+        ],
+        [
+         "0",
+         [
+          545.06,
+          358.55,
+          552.06,
+          366.55
+         ]
+        ]
+       ],
+       "stateHash": "f95239c50e6487f2b8d2bab4f705e2a03f43e201f08bbcd3ec66eb8eac421669"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "37a2e1a726263a5497aca72ab7dd0d01116b37fa7735d46e1d095a4d91df274b",
+       "labels": 29,
+       "drawSpan": 51.9,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          970.66,
+          358.55,
+          977.66,
+          366.55
+         ]
+        ],
+        [
+         "1",
+         [
+          644.59,
+          358.55,
+          649.59,
+          366.55
+         ]
+        ],
+        [
+         "0",
+         [
+          545.06,
+          358.55,
+          552.06,
+          366.55
+         ]
+        ]
+       ],
+       "stateHash": "bf7bca19f7f5904297c7c79d7373a8111f6a635f6bb4471e5cbdb344f8101746"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "4e134e7ccbc41a09d58fdb9c8d8250878b5d85ea5c71b35756f49c17d0cb48b1",
+       "labels": 27,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          682.1,
+          253.99,
+          689.1,
+          261.99
+         ]
+        ],
+        [
+         "1",
+         [
+          457.28,
+          253.99,
+          462.28,
+          261.99
+         ]
+        ],
+        [
+         "0",
+         [
+          391.5,
+          253.99,
+          398.5,
+          261.99
+         ]
+        ]
+       ],
+       "stateHash": "bf7bca19f7f5904297c7c79d7373a8111f6a635f6bb4471e5cbdb344f8101746"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "f323289daf5ec987429fa73e6266629234552969e1d8c2353cd5227dcf84f801",
+       "labels": 27,
+       "drawSpan": 0.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1249.51,
+          479.28,
+          1256.51,
+          488.28
+         ]
+        ],
+        [
+         "1",
+         [
+          845.79,
+          479.28,
+          851.79,
+          488.28
+         ]
+        ],
+        [
+         "0",
+         [
+          721.29,
+          479.28,
+          728.29,
+          488.28
+         ]
+        ]
+       ],
+       "stateHash": "bf7bca19f7f5904297c7c79d7373a8111f6a635f6bb4471e5cbdb344f8101746"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.4958333333333328
+    },
+    {
+     "key": "doppler-two-branches",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--doppler-two-branches.html",
+      "sha256": "d3c703aebdd30146ea69eb07ab87f05ee64cce9f229e08c4fec75f0c5b03e631",
+      "bytes": 2205161
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "8827791b900412ed218141f7aa141f3a2eafe362448bac4ebb065d52503a7b66",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          514,
+          268.6,
+          563.12,
+          280.6
+         ]
+        ]
+       ],
+       "stateHash": "3448b38bd5897832e455e3fc5a087607d59d2aab9edd2a82a1bee36f3544b460"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "22cfcd6a2bc062b989ebdd8e6498e0761818d16ef9ccaf953ee5841504646857",
+       "labels": 7,
+       "drawSpan": 50.9,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          572.2,
+          270.26,
+          621.32,
+          282.26
+         ]
+        ]
+       ],
+       "stateHash": "1c5c297dfa85fee83bbb980c6e99e76be2a475a2978a753d14e389dc4ffaf857"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "98f1170c66167f63b604ae201d09d0a3d11cdd4acbdcbefd10019f88cd174bd4",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          407.92,
+          192.87,
+          457.05,
+          204.87
+         ]
+        ]
+       ],
+       "stateHash": "1c5c297dfa85fee83bbb980c6e99e76be2a475a2978a753d14e389dc4ffaf857"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "1e0e7473e1c6352824fd7278c2ac95af56f67ea6f77e13a86ea3ff285ae05129",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          753.52,
+          372.72,
+          807.03,
+          384.72
+         ]
+        ]
+       ],
+       "stateHash": "1c5c297dfa85fee83bbb980c6e99e76be2a475a2978a753d14e389dc4ffaf857"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "interference-anti-phase-misconception",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--interference-anti-phase-misconception.html",
+      "sha256": "b6d657f337a8a57af461a9f1a008bf1a3a302d765c2dc60b35042c5dc2ecc550",
+      "bytes": 2205178
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "bfacd2096b9baca4ef7f75c12ad2e049de34f1e9c059194ca37ca2c0e709b439",
+       "labels": 8,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          453.51,
+          172.82,
+          523.35,
+          182.82
+         ]
+        ],
+        [
+         "S2",
+         [
+          688.53,
+          332.9,
+          701.51,
+          340.9
+         ]
+        ],
+        [
+         "S1",
+         [
+          373.62,
+          332.9,
+          386.6,
+          340.9
+         ]
+        ]
+       ],
+       "stateHash": "090c05a20b2549b6ca1d7b818df3bfb990399f8fe561a59745415e673d094634"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "0e189010f970af3082f7a3cf974c41a535f2f1192ad4721d20634a6256fc1a4e",
+       "labels": 9,
+       "drawSpan": 46,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          453.51,
+          172.82,
+          523.35,
+          182.82
+         ]
+        ],
+        [
+         "S2",
+         [
+          688.53,
+          332.9,
+          701.51,
+          340.9
+         ]
+        ],
+        [
+         "S1",
+         [
+          373.62,
+          332.9,
+          386.6,
+          340.9
+         ]
+        ]
+       ],
+       "stateHash": "b52e5a4507f143127ef3515424d098c770cf08455eb6a41940128301b7e7c2d8"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "aa6367d199d4076cc21e28ed2828499dd00daae08f17765cff5a36aef56f4425",
+       "labels": 8,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          304.47,
+          127.58,
+          374.31,
+          137.58
+         ]
+        ],
+        [
+         "S2",
+         [
+          484.07,
+          235.92,
+          497.05,
+          243.92
+         ]
+        ],
+        [
+         "S1",
+         [
+          270.95,
+          235.92,
+          283.93,
+          243.92
+         ]
+        ]
+       ],
+       "stateHash": "b52e5a4507f143127ef3515424d098c770cf08455eb6a41940128301b7e7c2d8"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "e97a54de227cf67034f2822a87224d0beb02d733c0c3d3084cfae4aa97d844de",
+       "labels": 8,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          620.52,
+          258.17,
+          696.63,
+          270.17
+         ]
+        ],
+        [
+         "S2",
+         [
+          890.64,
+          445.8,
+          905.22,
+          454.8
+         ]
+        ],
+        [
+         "S1",
+         [
+          521.53,
+          445.8,
+          536.12,
+          454.8
+         ]
+        ]
+       ],
+       "stateHash": "b52e5a4507f143127ef3515424d098c770cf08455eb6a41940128301b7e7c2d8"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.6499999999999989
+    },
+    {
+     "key": "standing-wave-node",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--standing-wave-node.html",
+      "sha256": "34f80a7879902c94b8aa8ebddf5befc909f32987cc6b432a20c12faa4bac5e44",
+      "bytes": 2205159
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "bf21ac3a022c503b11bb4697c9ccf25fb9e7ffdd122e14d36d497b1ffea15c11",
+       "labels": 26,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          902.11,
+          405.46,
+          909.11,
+          413.46
+         ]
+        ],
+        [
+         "1",
+         [
+          627.45,
+          405.46,
+          632.45,
+          413.46
+         ]
+        ],
+        [
+         "0",
+         [
+          545.06,
+          405.46,
+          552.06,
+          413.46
+         ]
+        ]
+       ],
+       "stateHash": "667f2dbdb0e95df0f32d05d3cf3bcc0b4abd81b6d8d0b659fa9fa88d1c939347"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "0301a550cc2b89a0dff7801866e6011268f912dd5c4e671dd3cc4c2cfa022b01",
+       "labels": 26,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          902.11,
+          405.46,
+          909.11,
+          413.46
+         ]
+        ],
+        [
+         "1",
+         [
+          627.45,
+          405.46,
+          632.45,
+          413.46
+         ]
+        ],
+        [
+         "0",
+         [
+          545.06,
+          405.46,
+          552.06,
+          413.46
+         ]
+        ]
+       ],
+       "stateHash": "8cdcb0911b00fd3524e0f6656f3530887f42ecd405ba2c9818dd74bc65461aaa"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "7bc42d5664541e4b4030b2476a0e9390a9ca821fd2b2a08ccaf172703509a84e",
+       "labels": 26,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          629.74,
+          285.02,
+          636.74,
+          293.02
+         ]
+        ],
+        [
+         "1",
+         [
+          444.19,
+          285.02,
+          449.19,
+          293.02
+         ]
+        ],
+        [
+         "0",
+         [
+          391.5,
+          285.02,
+          398.5,
+          293.02
+         ]
+        ]
+       ],
+       "stateHash": "8cdcb0911b00fd3524e0f6656f3530887f42ecd405ba2c9818dd74bc65461aaa"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "d05b9ff8742b94a2504b5d691680f297ee82528640ba457a62f769e4334e73d2",
+       "labels": 26,
+       "drawSpan": 0.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1140.68,
+          530.84,
+          1147.68,
+          539.84
+         ]
+        ],
+        [
+         "1",
+         [
+          818.58,
+          530.84,
+          824.58,
+          539.84
+         ]
+        ],
+        [
+         "0",
+         [
+          721.29,
+          530.84,
+          728.29,
+          539.84
+         ]
+        ]
+       ],
+       "stateHash": "8cdcb0911b00fd3524e0f6656f3530887f42ecd405ba2c9818dd74bc65461aaa"
+      }
+     },
+     "physicalTicks": 28,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "doppler-moving-source",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--doppler-moving-source.html",
+      "sha256": "d96ee86e34d6219a622bfcb3b9037bb19114d900bfa98dc4d5e99d87c4b48115",
+      "bytes": 2205162
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "d57c7cb65e63683e65f108d7ba426917142310a3281a519666d8a86e626580ad",
+       "labels": 6,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          679.67,
+          268.6,
+          728.8,
+          280.6
+         ]
+        ]
+       ],
+       "stateHash": "70870f7e0ec961ade2bbd79fcc58d27f42d9b7a740a24a04d311c8fc7d302b8d"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "6960416b6058d503d879c6691811af2bcc3b70da9b31fb02be250a14ce6b4cc0",
+       "labels": 8,
+       "drawSpan": 51.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          679.67,
+          268.6,
+          728.8,
+          280.6
+         ]
+        ]
+       ],
+       "stateHash": "943804abefa9f5065f8d8e1c8414125be6154dbc8f13b6ce55e0e76e4331da8f"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "01c48774952792b08c51436f62704235db78e642362251700a77b42f105d1b1c",
+       "labels": 6,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          472.56,
+          191.75,
+          521.68,
+          203.75
+         ]
+        ]
+       ],
+       "stateHash": "943804abefa9f5065f8d8e1c8414125be6154dbc8f13b6ce55e0e76e4331da8f"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "1129a54f06c7f0f3ce6f4055e22eaceab06eb3dcc3b9ca21501772a1857f5f62",
+       "labels": 6,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          881.63,
+          370.77,
+          935.15,
+          382.77
+         ]
+        ]
+       ],
+       "stateHash": "943804abefa9f5065f8d8e1c8414125be6154dbc8f13b6ce55e0e76e4331da8f"
+      }
+     },
+     "physicalTicks": 29,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "interference-causal-two-arrivals",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--interference-causal-two-arrivals.html",
+      "sha256": "4ef79c37b470de183dd787ebd8e35dddef0c355d5f61f55b9fb6c05f85be3ada",
+      "bytes": 2205173
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "9bc2748b48343db6d15098ac682be8d4de9abd122642f14b82b799a996c91eeb",
+       "labels": 8,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          497.25,
+          295.28,
+          567.09,
+          305.28
+         ]
+        ],
+        [
+         "S2",
+         [
+          706.02,
+          332.9,
+          719,
+          340.9
+         ]
+        ],
+        [
+         "S1",
+         [
+          356.12,
+          332.9,
+          369.1,
+          340.9
+         ]
+        ]
+       ],
+       "stateHash": "46012ee891a6e01f5f0ed0baf00348e50354b2331a54b61d69587ca63b2bcf66"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "12f2e3fe76157bad7dec55bae8f06c9dd6df7a29396757bd2d2e1e774e77fdb5",
+       "labels": 10,
+       "drawSpan": 54.7,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          497.25,
+          295.28,
+          567.09,
+          305.28
+         ]
+        ],
+        [
+         "S2",
+         [
+          706.02,
+          332.9,
+          719,
+          340.9
+         ]
+        ],
+        [
+         "S1",
+         [
+          356.12,
+          332.9,
+          369.1,
+          340.9
+         ]
+        ]
+       ],
+       "stateHash": "4c7eefe09c07e10d81b5c9d04b0ae8a1168b242d0cd9e6e0c0358d726c1383db"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "b268057ac5c3be5cb28691fb59e250806145426fd322bfcfb492dbbf3fc303a5",
+       "labels": 8,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          334.07,
+          210.46,
+          403.91,
+          220.46
+         ]
+        ],
+        [
+         "S2",
+         [
+          495.91,
+          235.92,
+          508.89,
+          243.92
+         ]
+        ],
+        [
+         "S1",
+         [
+          259.11,
+          235.92,
+          272.09,
+          243.92
+         ]
+        ]
+       ],
+       "stateHash": "4c7eefe09c07e10d81b5c9d04b0ae8a1168b242d0cd9e6e0c0358d726c1383db"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "ec32c2926f2edddedb7cd8c18234c590adfaed3d52591ad895c02f0cbad2437c",
+       "labels": 8,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          671.79,
+          401.71,
+          747.9,
+          413.71
+         ]
+        ],
+        [
+         "S2",
+         [
+          911.14,
+          445.8,
+          925.73,
+          454.8
+         ]
+        ],
+        [
+         "S1",
+         [
+          501.02,
+          445.8,
+          515.61,
+          454.8
+         ]
+        ]
+       ],
+       "stateHash": "4c7eefe09c07e10d81b5c9d04b0ae8a1168b242d0cd9e6e0c0358d726c1383db"
+      }
+     },
+     "physicalTicks": 28,
+     "lastT": 0.49999999999999944
+    }
+   ]
+  },
+  "16617206654": {
+   "source": "e5c3828891ae22d991395b61ebf26d3e5cb032d4",
+   "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+   "host": "web",
+   "kind": "levels",
+   "report": "8ec99043154b3233ea9c5ef0b43770d0f7addb3fe0edbf40dbff7b66c6d87b33",
+   "zip": "sha256:7447811e3baff829e772d5882da402dbedf8c971f96086928d0fd222a20c28bc",
+   "observed": [
+    {
+     "key": "bohr-balmer-ensemble-vs-single",
+     "native": {
+      "path": "local/authorized-owners/modern-rutherford-bohr--bohr-balmer-ensemble-vs-single.html",
+      "sha256": "0b25060d383957f4fc44209818c4a9c5673dd8650e053815516143a3de91f4a0",
+      "bytes": 2190880
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "929da0cc032d9a6af0c64c218d7b2a22d339ae00f6e1bae8ec645003b7264b14",
+       "labels": 31,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          256.25,
+          94.3,
+          334.02,
+          110.3
+         ]
+        ]
+       ],
+       "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "8569b2f4dba0ebcd63d9579d3ff5a1a1847e48ae38625dc8ffb4134d68d4f08b",
+       "labels": 31,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          155.95,
+          68.34,
+          214.02,
+          82.34
+         ]
+        ]
+       ],
+       "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "256abeb6615fa9234a13b638def3bd5a59371af40e3a578095a17756e474e392",
+       "labels": 31,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          439.42,
+          242.51,
+          527.03,
+          260.51
+         ]
+        ]
+       ],
+       "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+      },
+      "portrait": {
+       "host": [
+        390,
+        844
+       ],
+       "canvas": [
+        1,
+        1,
+        390,
+        844
+       ],
+       "png": "519f623eee72903a24b7072b3d5e8a82e75467f96b9152e2b8ea76056e3e247c",
+       "labels": 31,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          15,
+          372.36,
+          73.08,
+          386.36
+         ]
+        ]
+       ],
+       "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "bohr-photon-vs-electron-excitation",
+     "native": {
+      "path": "local/authorized-owners/modern-rutherford-bohr--bohr-photon-vs-electron-excitation.html",
+      "sha256": "c3bea3517730c0aaa7265f12368905497358935b7006d08859f45a02d26ad2b7",
+      "bytes": 2190884
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "d42d26cd0ec0c624c472569bc1335378d25d7990a27cdc4e7a60e03eec36a0f3",
+       "labels": 42,
+       "drawSpan": 49.6,
+       "outside": [
+        "探针与发光初态独立",
+        "激发 n=3",
+        "探针：电子 12.50 eV",
+        "UV/IR 颜色仅示意",
+        "可见 λ / nm（线性）",
+        "λ / nm（对数）",
+        "群体 6 / 单原子 3",
+        "选中 3 条",
+        "单原子：逐级级联示例",
+        "n=2",
+        "n=1"
+       ],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          256.25,
+          94.3,
+          334.02,
+          110.3
+         ]
+        ]
+       ],
+       "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "2d6d7f23acf92eec4833cbc4d6f386f93fa1f39dda644c3594dbd337c79404d2",
+       "labels": 29,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          155.95,
+          68.34,
+          214.02,
+          82.34
+         ]
+        ]
+       ],
+       "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1729,
+        863
+       ],
+       "png": "583ac96d99472210f8b134020c51ff0a5ecdab4eb11e7b8897432ff7d614b2f7",
+       "labels": 29,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          439.42,
+          242.51,
+          527.03,
+          260.51
+         ]
+        ]
+       ],
+       "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+      },
+      "portrait": {
+       "host": [
+        390,
+        844
+       ],
+       "canvas": [
+        1,
+        1,
+        390,
+        844
+       ],
+       "png": "10daa2544ee4ac966b53ab5cb8ac5bc205de4430c43a1ce1ba5da5761e1f14e5",
+       "labels": 29,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "E=0 连续态",
+         [
+          15,
+          372.57,
+          73.08,
+          386.57
+         ]
+        ]
+       ],
+       "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    }
+   ]
+  },
+  "16617156786": {
+   "source": "e5c3828891ae22d991395b61ebf26d3e5cb032d4",
+   "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+   "host": "file",
+   "kind": "wave",
+   "report": "2b58dc94874ec87e4cd44fd7baa9ad60b0f9155164e472f0d09d98523f6fe7a2",
+   "zip": "sha256:8f988cf22fe1d6e12fe02d861c243aded90817320cba3ea567df3858692a8950",
+   "observed": [
+    {
+     "key": "transverse-slope-rule",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--transverse-slope-rule.html",
+      "sha256": "5c0385bf32b29f60d05dda6eb6ddfb6efa1ad59d94f236ec88a21eef6c24ee68",
+      "bytes": 2205162
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "4929f51df404c997751c87185c5cdfbbf6ae2abdf6affddfbe48345d4ab3d896",
+       "labels": 26,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          973.45,
+          338.3,
+          980.45,
+          346.3
+         ]
+        ],
+        [
+         "1",
+         [
+          654.24,
+          338.3,
+          659.24,
+          346.3
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          338.3,
+          564,
+          346.3
+         ]
+        ]
+       ],
+       "stateHash": "01810787c71df470b6a628f9d99e92361f17e36f53d4418e9425349f73975c71"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "129c6a2cb277329c4f616e3800db211c82a603dab45f782fa7cec970afe001b6",
+       "labels": 30,
+       "drawSpan": 50.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          973.45,
+          338.3,
+          980.45,
+          346.3
+         ]
+        ],
+        [
+         "1",
+         [
+          654.24,
+          338.3,
+          659.24,
+          346.3
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          338.3,
+          564,
+          346.3
+         ]
+        ]
+       ],
+       "stateHash": "14ee0c3ce2045c0bbf0878a953ad2dc8050be842b55ddb539da69bcd69c520ed"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "4665b7b4b05d585b86290236bb8b1e44d882c2a99b869e426e06b1298b6f3d03",
+       "labels": 26,
+       "drawSpan": 0.6,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          502.71,
+          99.87,
+          509.71,
+          107.87
+         ]
+        ],
+        [
+         "1",
+         [
+          380.55,
+          126.87,
+          385.55,
+          134.87
+         ]
+        ],
+        [
+         "0",
+         [
+          338.5,
+          153.87,
+          345.5,
+          161.87
+         ]
+        ]
+       ],
+       "stateHash": "14ee0c3ce2045c0bbf0878a953ad2dc8050be842b55ddb539da69bcd69c520ed"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "50b735e0f8e0bf8273c3064235cfc0f627b60010db5658170207690879a4d8fb",
+       "labels": 26,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1101.4,
+          380.47,
+          1108.4,
+          388.47
+         ]
+        ],
+        [
+         "1",
+         [
+          737.97,
+          380.47,
+          742.97,
+          388.47
+         ]
+        ],
+        [
+         "0",
+         [
+          626,
+          380.47,
+          633,
+          388.47
+         ]
+        ]
+       ],
+       "stateHash": "14ee0c3ce2045c0bbf0878a953ad2dc8050be842b55ddb539da69bcd69c520ed"
+      }
+     },
+     "physicalTicks": 24,
+     "lastT": 0.5124999999999994
+    },
+    {
+     "key": "standing-wave-nodes",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--standing-wave-nodes.html",
+      "sha256": "64161cecd56ebdab52a0a3eb7f8447a84fe613a77f1c33e8a43526a80140338b",
+      "bytes": 2205160
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "aae15ce1f657741da64036a73583083e2920f795ecc5873cd57bd7524c65b0b9",
+       "labels": 26,
+       "drawSpan": 0.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          925.57,
+          360.28,
+          932.57,
+          368.28
+         ]
+        ],
+        [
+         "1",
+         [
+          642.27,
+          360.28,
+          647.27,
+          368.28
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          360.28,
+          564,
+          368.28
+         ]
+        ]
+       ],
+       "stateHash": "25cf92c343bd1fa48e8301175eb1c792c2239f83aa709fdd8447f0efcf1bd866"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "b0231b3b8b3ad36ae14c674871fd872d1d4782cc0fae601a36da5b8a55ecb8ad",
+       "labels": 29,
+       "drawSpan": 54.6,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          925.57,
+          360.28,
+          932.57,
+          368.28
+         ]
+        ],
+        [
+         "1",
+         [
+          642.27,
+          360.28,
+          647.27,
+          368.28
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          360.28,
+          564,
+          368.28
+         ]
+        ]
+       ],
+       "stateHash": "6e8ddc285b7e2244dc39cc208ed819d7fd58c75919176600497cbb0d0b3bd265"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "8dc67c02e0657f6f05ead19bc4617075629fcd71d8f3d3a2caed70a5b155dc8e",
+       "labels": 26,
+       "drawSpan": 0.8,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          484.3,
+          103.26,
+          491.3,
+          111.26
+         ]
+        ],
+        [
+         "1",
+         [
+          375.95,
+          127.26,
+          380.95,
+          135.26
+         ]
+        ],
+        [
+         "0",
+         [
+          338.5,
+          127.26,
+          345.5,
+          135.26
+         ]
+        ]
+       ],
+       "stateHash": "6e8ddc285b7e2244dc39cc208ed819d7fd58c75919176600497cbb0d0b3bd265"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "d7903d409a6468d2abe99dd0b9e451656c9109febccbc89c6db3b280b4f680ff",
+       "labels": 26,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1046.9,
+          405.48,
+          1053.9,
+          413.48
+         ]
+        ],
+        [
+         "1",
+         [
+          724.35,
+          405.48,
+          729.35,
+          413.48
+         ]
+        ],
+        [
+         "0",
+         [
+          626,
+          405.48,
+          633,
+          413.48
+         ]
+        ]
+       ],
+       "stateHash": "6e8ddc285b7e2244dc39cc208ed819d7fd58c75919176600497cbb0d0b3bd265"
+      }
+     },
+     "physicalTicks": 23,
+     "lastT": 0.5124999999999994
+    },
+    {
+     "key": "doppler-sonic-boundary",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--doppler-sonic-boundary.html",
+      "sha256": "2edc15debeff908535845ffe043f52c1645ddf751e9e61a58f62954b3c9cc376",
+      "bytes": 2205163
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "a3e69ded4fa8343e3d6c082278cbbecedf8375a73549ab3f958d7711dcebebde",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          525.94,
+          251.33,
+          575.06,
+          263.33
+         ]
+        ]
+       ],
+       "stateHash": "51c9c66b3b0bd7f537431cd9dee50c7feea7251140aca21bce95bd6034d6f870"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "674ebf04d15b0d01694406a63b5286d58a96a68f137a9dc696864f30c0e5cbfb",
+       "labels": 7,
+       "drawSpan": 63.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          581.73,
+          252.86,
+          630.85,
+          264.86
+         ]
+        ]
+       ],
+       "stateHash": "c75ed821a3f2edb27e9b4e274a3531e0b1e5c93dcfb513e72cc6827b8f7b3e2e"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "abe58bf212498589eea516092784196a4182aa628c8a33608b324b82ebfbb85d",
+       "labels": 5,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          354.82,
+          116.25,
+          403.94,
+          128.25
+         ]
+        ]
+       ],
+       "stateHash": "c75ed821a3f2edb27e9b4e274a3531e0b1e5c93dcfb513e72cc6827b8f7b3e2e"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "b3dd94355f4493a0da38f0e3f380a2c3bb836a10ea861e04c427175fc231209c",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          654.97,
+          283.52,
+          704.09,
+          295.52
+         ]
+        ]
+       ],
+       "stateHash": "c75ed821a3f2edb27e9b4e274a3531e0b1e5c93dcfb513e72cc6827b8f7b3e2e"
+      }
+     },
+     "physicalTicks": 22,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "causal-wavefront-startup",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--causal-wavefront-startup.html",
+      "sha256": "f2643e38b2f5a57a0fc3595272a5819e4190e526045ccb67a0a607b69090843f",
+      "bytes": 2205165
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "83e993ec153df2c3f367a8cce7c95ec744bc240faea225bf343d3272409a5d50",
+       "labels": 27,
+       "drawSpan": 0.9,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          964.65,
+          341.76,
+          971.65,
+          349.76
+         ]
+        ],
+        [
+         "1",
+         [
+          652.04,
+          341.76,
+          657.04,
+          349.76
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          341.76,
+          564,
+          349.76
+         ]
+        ]
+       ],
+       "stateHash": "ddf83210106f1acdfc2411f36ae09f8128b345a19bcc93cfa02fad98b0b62a1f"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "ae20c81b3f882da6936cad2449994260244be1a63f94a7abf05afa47e04ccbb8",
+       "labels": 30,
+       "drawSpan": 61.6,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          964.65,
+          341.76,
+          971.65,
+          349.76
+         ]
+        ],
+        [
+         "1",
+         [
+          652.04,
+          341.76,
+          657.04,
+          349.76
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          341.76,
+          564,
+          349.76
+         ]
+        ]
+       ],
+       "stateHash": "5b611f7f92ecacbaa878ac56a70a10a16deabca2b035e562246f52ad59566187"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "a78e7603b7c9b0eaa0005b90b45b737f8624fb9e5a09d55d49e9953a8a2c825b",
+       "labels": 27,
+       "drawSpan": 0.6,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          499.33,
+          102.94,
+          506.33,
+          110.94
+         ]
+        ],
+        [
+         "1",
+         [
+          403.71,
+          126.94,
+          408.71,
+          134.94
+         ]
+        ],
+        [
+         "0",
+         [
+          314.5,
+          150.94,
+          321.5,
+          158.94
+         ]
+        ]
+       ],
+       "stateHash": "5b611f7f92ecacbaa878ac56a70a10a16deabca2b035e562246f52ad59566187"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "cb3b86caeb55a4d3ebd85b13b06499e2589d5018df79d8ff0c510f972a1d4d89",
+       "labels": 27,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1091.38,
+          384.41,
+          1098.38,
+          392.41
+         ]
+        ],
+        [
+         "1",
+         [
+          735.47,
+          384.41,
+          740.47,
+          392.41
+         ]
+        ],
+        [
+         "0",
+         [
+          626,
+          384.41,
+          633,
+          392.41
+         ]
+        ]
+       ],
+       "stateHash": "5b611f7f92ecacbaa878ac56a70a10a16deabca2b035e562246f52ad59566187"
+      }
+     },
+     "physicalTicks": 27,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "supersonic-mach-cone",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--supersonic-mach-cone.html",
+      "sha256": "dba5ed7d008b7c8e32677467e30d583b1c0348dd702354ae5f979ffec43747ec",
+      "bytes": 2205161
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "92920a75a4156b7ceb68845755dd88e4bda87ad5dd9ff5e669380b75e352806f",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          679.57,
+          251.33,
+          728.7,
+          263.33
+         ]
+        ]
+       ],
+       "stateHash": "f4bc16872fe32b030d24a94d7cb46158787c01054911909f1b51ae86ae15945a"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "a60434560160cdb3bafddb1c1cf91899d65e537fe425f4913622e407d00480da",
+       "labels": 7,
+       "drawSpan": 32.6,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          679.57,
+          251.33,
+          728.7,
+          263.33
+         ]
+        ]
+       ],
+       "stateHash": "9cce79c44ddf6c41d849a988aea04354341cad2252dc324ad1c919f1183ee13b"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "40b89cc37aa1e5f1326575a9c12a57bcf3de6db3fff2bb7788f7f0320a59b8d9",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          377.03,
+          115.65,
+          426.15,
+          127.65
+         ]
+        ]
+       ],
+       "stateHash": "9cce79c44ddf6c41d849a988aea04354341cad2252dc324ad1c919f1183ee13b"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "494e6d228c002e6adc2e0326b3bf8bfc7829613c95a9e2d5a2572b0752cf6460",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          769.79,
+          281.77,
+          818.91,
+          293.77
+         ]
+        ]
+       ],
+       "stateHash": "9cce79c44ddf6c41d849a988aea04354341cad2252dc324ad1c919f1183ee13b"
+      }
+     },
+     "physicalTicks": 22,
+     "lastT": 0.5124999999999994
+    },
+    {
+     "key": "doppler-offaxis",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--doppler-offaxis.html",
+      "sha256": "c9d77b76d9c6ba61eda71a98d6679a25c0644caab4f31c50901a7f04de5a8383",
+      "bytes": 2205156
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "6a0363243e5c4fa9697af173a16274a0aea8442101be25c6a6ccd160017e1db9",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          633.48,
+          166.83,
+          682.61,
+          178.83
+         ]
+        ]
+       ],
+       "stateHash": "c61e42d87a14ab942c6ea23d4ac85e84ed054bd6904b6dea39f5756a92ec7ac4"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "b50b80d488f8a73c4787be39baed1a97645fc4aae59a8eb1c709a4ca97bb20c7",
+       "labels": 8,
+       "drawSpan": 62.8,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          633.48,
+          166.83,
+          682.61,
+          178.83
+         ]
+        ]
+       ],
+       "stateHash": "11869710233d57d97807b9cc235d470b3d2a9ce86c86a355e38d1bf13fb69778"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "b0c2158322c891881479427ae83b7b9c44a79bd23677dfef4a3fbd150437086c",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          359.3,
+          110.15,
+          408.43,
+          122.15
+         ]
+        ]
+       ],
+       "stateHash": "11869710233d57d97807b9cc235d470b3d2a9ce86c86a355e38d1bf13fb69778"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "dca88258ad4c00c7c59fb4538a746485e8977f6163e54e0bd74321eea212e8ec",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          717.33,
+          185.6,
+          766.46,
+          197.6
+         ]
+        ]
+       ],
+       "stateHash": "11869710233d57d97807b9cc235d470b3d2a9ce86c86a355e38d1bf13fb69778"
+      }
+     },
+     "physicalTicks": 25,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "interference-in-phase",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--interference-in-phase.html",
+      "sha256": "6be3a7f91ee750a1bdf629ebd70785f2821a724c38de2ba17905a62ac5031608",
+      "bytes": 2205162
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "c288a2bb51e89a97e8929473bcbe3495360ee32e17967c91b3704faef691ff01",
+       "labels": 7,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.59 m",
+         [
+          466.47,
+          162.65,
+          536.31,
+          172.65
+         ]
+        ],
+        [
+         "S2",
+         [
+          689.03,
+          311.1,
+          702.01,
+          319.1
+         ]
+        ],
+        [
+         "S1",
+         [
+          396.99,
+          311.1,
+          409.98,
+          319.1
+         ]
+        ]
+       ],
+       "stateHash": "4d95f568b6b0063201ee2480402068446b8b4f282c6d8aee07743f9b485e08dc"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "3fe51dc057ac1667008042e6911712c12e38a8957562b082525f5f8f596eeb34",
+       "labels": 11,
+       "drawSpan": 51.9,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=-0.35 m",
+         [
+          462.5,
+          162.65,
+          536.31,
+          172.65
+         ]
+        ],
+        [
+         "S2",
+         [
+          689.03,
+          311.1,
+          702.01,
+          319.1
+         ]
+        ],
+        [
+         "S1",
+         [
+          396.99,
+          311.1,
+          409.98,
+          319.1
+         ]
+        ],
+        [
+         "P · y=-0.46 m",
+         [
+          462.5,
+          162.65,
+          536.31,
+          172.65
+         ]
+        ],
+        [
+         "P · y=-0.71 m",
+         [
+          462.5,
+          162.65,
+          536.31,
+          172.65
+         ]
+        ]
+       ],
+       "stateHash": "318099eccc643749dd865de18f1c2d85058c23c431e2387559f9152573bb79e7"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "aca495d4c1607a31013c577cb88816cf1a274c21ecbfb3380ff8b8be6afd5157",
+       "labels": 7,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=-0.35 m",
+         [
+          262.49,
+          82.78,
+          336.29,
+          92.78
+         ]
+        ],
+        [
+         "S2",
+         [
+          391.17,
+          139.88,
+          404.15,
+          147.88
+         ]
+        ],
+        [
+         "S1",
+         [
+          278.85,
+          139.88,
+          291.83,
+          147.88
+         ]
+        ]
+       ],
+       "stateHash": "318099eccc643749dd865de18f1c2d85058c23c431e2387559f9152573bb79e7"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "797d4f617ee09deaebadc3e98c5c848cfa969f53123a30e550a0f75f5bd75b5a",
+       "labels": 7,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=-0.35 m",
+         [
+          529.71,
+          180.57,
+          603.51,
+          190.57
+         ]
+        ],
+        [
+         "S2",
+         [
+          778.19,
+          349.52,
+          791.17,
+          357.52
+         ]
+        ],
+        [
+         "S1",
+         [
+          445.83,
+          349.52,
+          458.82,
+          357.52
+         ]
+        ]
+       ],
+       "stateHash": "318099eccc643749dd865de18f1c2d85058c23c431e2387559f9152573bb79e7"
+      }
+     },
+     "physicalTicks": 26,
+     "lastT": 0.5624999999999992
+    },
+    {
+     "key": "causal-wavefront-left",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--causal-wavefront-left.html",
+      "sha256": "382872fe519fbf7f0fbf4d917aa8adfbe9fa21e241f9a07f6b090f2aab3b4454",
+      "bytes": 2205162
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "df5deb18977d5c0b823237962d13018804785495c2fdf1117193aaab8c116a79",
+       "labels": 27,
+       "drawSpan": 0.8,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          973.45,
+          337.59,
+          980.45,
+          345.59
+         ]
+        ],
+        [
+         "1",
+         [
+          654.24,
+          337.59,
+          659.24,
+          345.59
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          337.59,
+          564,
+          345.59
+         ]
+        ]
+       ],
+       "stateHash": "f95239c50e6487f2b8d2bab4f705e2a03f43e201f08bbcd3ec66eb8eac421669"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "70c58fb25a0b3cbb71d5123d463f116a0ef4a6c8947281667aac1058c75a727c",
+       "labels": 30,
+       "drawSpan": 63.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          973.45,
+          337.59,
+          980.45,
+          345.59
+         ]
+        ],
+        [
+         "1",
+         [
+          654.24,
+          337.59,
+          659.24,
+          345.59
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          337.59,
+          564,
+          345.59
+         ]
+        ]
+       ],
+       "stateHash": "bf7bca19f7f5904297c7c79d7373a8111f6a635f6bb4471e5cbdb344f8101746"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "2d62e758248901d27166a4c98d1b02e2762f9928e67ab084d7c609fbaed1a504",
+       "labels": 27,
+       "drawSpan": 0.6,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          502.71,
+          102.87,
+          509.71,
+          110.87
+         ]
+        ],
+        [
+         "1",
+         [
+          380.55,
+          126.87,
+          385.55,
+          134.87
+         ]
+        ],
+        [
+         "0",
+         [
+          314.5,
+          150.87,
+          321.5,
+          158.87
+         ]
+        ]
+       ],
+       "stateHash": "bf7bca19f7f5904297c7c79d7373a8111f6a635f6bb4471e5cbdb344f8101746"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "f253ea055e09d3363341a5e9dbbbaffcb96bb2f6159aca101b8ceb17c6abed2f",
+       "labels": 27,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1101.4,
+          379.67,
+          1108.4,
+          387.67
+         ]
+        ],
+        [
+         "1",
+         [
+          737.97,
+          379.67,
+          742.97,
+          387.67
+         ]
+        ],
+        [
+         "0",
+         [
+          626,
+          379.67,
+          633,
+          387.67
+         ]
+        ]
+       ],
+       "stateHash": "bf7bca19f7f5904297c7c79d7373a8111f6a635f6bb4471e5cbdb344f8101746"
+      }
+     },
+     "physicalTicks": 24,
+     "lastT": 0.4958333333333328
+    },
+    {
+     "key": "doppler-two-branches",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--doppler-two-branches.html",
+      "sha256": "d3c703aebdd30146ea69eb07ab87f05ee64cce9f229e08c4fec75f0c5b03e631",
+      "bytes": 2205161
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "b8c0da92a2df7feb7e08d661eb9e9cdcc9428103a7079ea1d664cb0f5616a7d9",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          525.94,
+          251.33,
+          575.06,
+          263.33
+         ]
+        ]
+       ],
+       "stateHash": "3448b38bd5897832e455e3fc5a087607d59d2aab9edd2a82a1bee36f3544b460"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "584428737f29c1925fcb4ba921b5951b52cf5c443de59c39d7023b68431a56a9",
+       "labels": 8,
+       "drawSpan": 61.5,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          581.73,
+          252.86,
+          630.85,
+          264.86
+         ]
+        ]
+       ],
+       "stateHash": "1c5c297dfa85fee83bbb980c6e99e76be2a475a2978a753d14e389dc4ffaf857"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "3220f20347fff592f42189d9e826696f991b830fcef5d7865a4ee1e75b2e4e44",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          354.82,
+          116.25,
+          403.94,
+          128.25
+         ]
+        ]
+       ],
+       "stateHash": "1c5c297dfa85fee83bbb980c6e99e76be2a475a2978a753d14e389dc4ffaf857"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "cdc05c802847af91a21fcdc591e2a6c48e78ed2022e814fc009d60de92bbd353",
+       "labels": 5,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          654.97,
+          283.52,
+          704.09,
+          295.52
+         ]
+        ]
+       ],
+       "stateHash": "1c5c297dfa85fee83bbb980c6e99e76be2a475a2978a753d14e389dc4ffaf857"
+      }
+     },
+     "physicalTicks": 26,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "interference-anti-phase-misconception",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--interference-anti-phase-misconception.html",
+      "sha256": "b6d657f337a8a57af461a9f1a008bf1a3a302d765c2dc60b35042c5dc2ecc550",
+      "bytes": 2205178
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "de98c07ad438cd788da4c45e4638aa0bf9dc56c4d18712b374c8f5693246f43b",
+       "labels": 7,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          466.47,
+          162.65,
+          536.31,
+          172.65
+         ]
+        ],
+        [
+         "S2",
+         [
+          689.03,
+          311.1,
+          702.01,
+          319.1
+         ]
+        ],
+        [
+         "S1",
+         [
+          396.99,
+          311.1,
+          409.98,
+          319.1
+         ]
+        ]
+       ],
+       "stateHash": "090c05a20b2549b6ca1d7b818df3bfb990399f8fe561a59745415e673d094634"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "24e1b5ca88942cf1a3e312f91ef254cd1e12d2904e0ca54f4f1b1be594bfaae4",
+       "labels": 9,
+       "drawSpan": 48,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          466.47,
+          162.65,
+          536.31,
+          172.65
+         ]
+        ],
+        [
+         "S2",
+         [
+          689.03,
+          311.1,
+          702.01,
+          319.1
+         ]
+        ],
+        [
+         "S1",
+         [
+          396.99,
+          311.1,
+          409.98,
+          319.1
+         ]
+        ]
+       ],
+       "stateHash": "4d4453a642503a99b7d8f055fe6efd1d58a051d8618ab2e0f6bad46a8b07cfee"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "f456c9fb6b59ecb4b117b4507c65ccb4d90c017bb224fc8e60b8c16e33ef526b",
+       "labels": 7,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          266.45,
+          82.78,
+          336.29,
+          92.78
+         ]
+        ],
+        [
+         "S2",
+         [
+          391.17,
+          139.88,
+          404.15,
+          147.88
+         ]
+        ],
+        [
+         "S1",
+         [
+          278.85,
+          139.88,
+          291.83,
+          147.88
+         ]
+        ]
+       ],
+       "stateHash": "4d4453a642503a99b7d8f055fe6efd1d58a051d8618ab2e0f6bad46a8b07cfee"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "8f9ff4da443509fe1c1922ac405835b1d2c051e72283d8910bbfa4ba78b0b3a4",
+       "labels": 7,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          533.68,
+          180.57,
+          603.51,
+          190.57
+         ]
+        ],
+        [
+         "S2",
+         [
+          778.19,
+          349.52,
+          791.17,
+          357.52
+         ]
+        ],
+        [
+         "S1",
+         [
+          445.83,
+          349.52,
+          458.82,
+          357.52
+         ]
+        ]
+       ],
+       "stateHash": "4d4453a642503a99b7d8f055fe6efd1d58a051d8618ab2e0f6bad46a8b07cfee"
+      }
+     },
+     "physicalTicks": 30,
+     "lastT": 0.5791666666666658
+    },
+    {
+     "key": "standing-wave-node",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--standing-wave-node.html",
+      "sha256": "34f80a7879902c94b8aa8ebddf5befc909f32987cc6b432a20c12faa4bac5e44",
+      "bytes": 2205159
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "6e50927855dbc59cefdda52d156ad7f29c0a2299a7bcff7f286f2bb119f1744c",
+       "labels": 26,
+       "drawSpan": 0.7,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          887.34,
+          378.39,
+          894.34,
+          386.39
+         ]
+        ],
+        [
+         "1",
+         [
+          632.71,
+          378.39,
+          637.71,
+          386.39
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          378.39,
+          564,
+          386.39
+         ]
+        ]
+       ],
+       "stateHash": "667f2dbdb0e95df0f32d05d3cf3bcc0b4abd81b6d8d0b659fa9fa88d1c939347"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "ba5ab639524722e6d7cbe9b737c5502c2d1075cc050e7be0aa4de8ca65f4e592",
+       "labels": 26,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          887.34,
+          378.39,
+          894.34,
+          386.39
+         ]
+        ],
+        [
+         "1",
+         [
+          632.71,
+          378.39,
+          637.71,
+          386.39
+         ]
+        ],
+        [
+         "0",
+         [
+          557,
+          378.39,
+          564,
+          386.39
+         ]
+        ]
+       ],
+       "stateHash": "8cdcb0911b00fd3524e0f6656f3530887f42ecd405ba2c9818dd74bc65461aaa"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "f5fc1f6ce3fc9847869086b9656ae749e6a4fad83f53410a416eb28296bbb680",
+       "labels": 26,
+       "drawSpan": 0.7,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          469.59,
+          103.57,
+          476.59,
+          111.57
+         ]
+        ],
+        [
+         "1",
+         [
+          372.27,
+          127.57,
+          377.27,
+          135.57
+         ]
+        ],
+        [
+         "0",
+         [
+          338.5,
+          127.57,
+          345.5,
+          135.57
+         ]
+        ]
+       ],
+       "stateHash": "8cdcb0911b00fd3524e0f6656f3530887f42ecd405ba2c9818dd74bc65461aaa"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "8d92a0dbafb08144397631f7e676744e06c9f8b7d84ad4e72d6cb41172dcbcd5",
+       "labels": 26,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "4",
+         [
+          1003.4,
+          426.09,
+          1010.4,
+          434.09
+         ]
+        ],
+        [
+         "1",
+         [
+          713.48,
+          426.09,
+          718.48,
+          434.09
+         ]
+        ],
+        [
+         "0",
+         [
+          626,
+          426.09,
+          633,
+          434.09
+         ]
+        ]
+       ],
+       "stateHash": "8cdcb0911b00fd3524e0f6656f3530887f42ecd405ba2c9818dd74bc65461aaa"
+      }
+     },
+     "physicalTicks": 24,
+     "lastT": 0.49999999999999944
+    },
+    {
+     "key": "doppler-moving-source",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--doppler-moving-source.html",
+      "sha256": "d96ee86e34d6219a622bfcb3b9037bb19114d900bfa98dc4d5e99d87c4b48115",
+      "bytes": 2205162
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "6a42fd4b77791c49a2f2d4a02ac7e126ee5c2eddaceae5dbc06796e322c68744",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          679.57,
+          251.33,
+          728.7,
+          263.33
+         ]
+        ]
+       ],
+       "stateHash": "70870f7e0ec961ade2bbd79fcc58d27f42d9b7a740a24a04d311c8fc7d302b8d"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "f774a29e2d21d99d4dfed53451abe48eb3a26689ab7011bafcc38335ef0fea62",
+       "labels": 8,
+       "drawSpan": 49.8,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          679.57,
+          251.33,
+          728.7,
+          263.33
+         ]
+        ]
+       ],
+       "stateHash": "3e6d78a9efbcf6a69526fb4c86cb326b650266cd29ed923cf02e641bbd834e48"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "e6d528a1e259f53ede1ba2d05877ca0a12415f078314042d873fa204f13dbdf6",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          377.03,
+          115.65,
+          426.15,
+          127.65
+         ]
+        ]
+       ],
+       "stateHash": "3e6d78a9efbcf6a69526fb4c86cb326b650266cd29ed923cf02e641bbd834e48"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "c62f5debdcc2161e12bc98ba1be2d75e26620bcad81308b54a841c0474c6ae59",
+       "labels": 5,
+       "drawSpan": 0,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · 未到达",
+         [
+          769.79,
+          281.77,
+          818.91,
+          293.77
+         ]
+        ]
+       ],
+       "stateHash": "3e6d78a9efbcf6a69526fb4c86cb326b650266cd29ed923cf02e641bbd834e48"
+      }
+     },
+     "physicalTicks": 31,
+     "lastT": 0.5124999999999994
+    },
+    {
+     "key": "interference-causal-two-arrivals",
+     "native": {
+      "path": "local/authorized-owners/wave-vibration-coupling--interference-causal-two-arrivals.html",
+      "sha256": "4ef79c37b470de183dd787ebd8e35dddef0c355d5f61f55b9fb6c05f85be3ada",
+      "bytes": 2205173
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "4010970517645687dd29c9cbe024a20a640da47edf9353c05a767fcba4d86eb6",
+       "labels": 7,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=0.00 m",
+         [
+          507.03,
+          276.22,
+          576.87,
+          286.22
+         ]
+        ],
+        [
+         "S2",
+         [
+          705.25,
+          311.1,
+          718.23,
+          319.1
+         ]
+        ],
+        [
+         "S1",
+         [
+          380.77,
+          311.1,
+          393.75,
+          319.1
+         ]
+        ]
+       ],
+       "stateHash": "46012ee891a6e01f5f0ed0baf00348e50354b2331a54b61d69587ca63b2bcf66"
+      },
+      "evolved": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        11,
+        72,
+        1100,
+        583
+       ],
+       "png": "52b1b0bca4e2fc9ffbcf573f4ff3ffb1ce645d691732aed2f2bd6d01e3196235",
+       "labels": 12,
+       "drawSpan": 51.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=-0.06 m",
+         [
+          503.06,
+          276.22,
+          576.87,
+          286.22
+         ]
+        ],
+        [
+         "S2",
+         [
+          705.25,
+          311.1,
+          718.23,
+          319.1
+         ]
+        ],
+        [
+         "S1",
+         [
+          380.77,
+          311.1,
+          393.75,
+          319.1
+         ]
+        ],
+        [
+         "P · y=0.00 m",
+         [
+          507.03,
+          276.22,
+          576.87,
+          286.22
+         ]
+        ]
+       ],
+       "stateHash": "d96930a017af9b9569d130e2253189b05b75302eccbb7bc7fc92a122f01b527a"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        11,
+        124,
+        684,
+        271
+       ],
+       "png": "aaf59a286766fd553b40d3fa7f7a82cea7ce8e32efb102ba8610c3fa5ab4ba45",
+       "labels": 7,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=-0.06 m",
+         [
+          278.09,
+          102.46,
+          351.89,
+          112.46
+         ]
+        ],
+        [
+         "S2",
+         [
+          397.41,
+          139.88,
+          410.39,
+          147.88
+         ]
+        ],
+        [
+         "S1",
+         [
+          272.61,
+          139.88,
+          285.59,
+          147.88
+         ]
+        ]
+       ],
+       "stateHash": "d96930a017af9b9569d130e2253189b05b75302eccbb7bc7fc92a122f01b527a"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        18.828125,
+        192.921875,
+        1238,
+        653
+       ],
+       "png": "8cb11521fa9d63deca0d5bd0868b7f8a974e835d683a5ad417ff42e007d32a51",
+       "labels": 7,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "P · y=-0.06 m",
+         [
+          575.87,
+          309.82,
+          649.67,
+          319.82
+         ]
+        ],
+        [
+         "S2",
+         [
+          796.65,
+          349.52,
+          809.63,
+          357.52
+         ]
+        ],
+        [
+         "S1",
+         [
+          427.37,
+          349.52,
+          440.35,
+          357.52
+         ]
+        ]
+       ],
+       "stateHash": "d96930a017af9b9569d130e2253189b05b75302eccbb7bc7fc92a122f01b527a"
+      }
+     },
+     "physicalTicks": 24,
+     "lastT": 0.5124999999999994
+    }
+   ]
+  },
+  "16616769505": {
+   "source": "e5c3828891ae22d991395b61ebf26d3e5cb032d4",
+   "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+   "host": "web",
+   "kind": "magnet",
+   "report": "4434b556209d75a2848a4022e36dd7670b152c032e33cc2850fd18a724fd0366",
+   "zip": "sha256:fdb0e804f9310c6c78d23df373f2cf1a4f3d54d839ad428fdad3cf2e16ddbbfe",
+   "observed": [
+    {
+     "key": "finite-solenoid-3d",
+     "native": {
+      "path": "proof/p03-closure-build/em-3d-magnetic-fields--finite-solenoid-3d.html",
+      "sha256": "1661fbfad1fc69362dec1681581daf5e007153d50005bccc7f5f5caeb9515371",
+      "bytes": 2195456
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "8d16ae02cfec9aa5b823374d282e6342f84bebb67b8107ffca9eb73ad3f9064d",
+       "labels": 4,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          609.07,
+          441.34,
+          637.76,
+          460.34
+         ]
+        ],
+        [
+         "B",
+         [
+          682.31,
+          358.27,
+          693.31,
+          372.27
+         ]
+        ],
+        [
+         "v",
+         [
+          650.04,
+          358.84,
+          660.04,
+          369.84
+         ]
+        ]
+       ],
+       "stateHash": "26890f304eff513ef54f60a25d7d15de04317f2b499e2eb0d5f38f3ca3c2758a"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "f89ed4e34d1f6e47f0faf7d3495014972200bc5c11ef61f3769254942d52ff2a",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          433.43,
+          313.57,
+          455.31,
+          327.57
+         ]
+        ],
+        [
+         "B",
+         [
+          485.56,
+          254.94,
+          493.56,
+          265.94
+         ]
+        ],
+        [
+         "v",
+         [
+          462.94,
+          256.26,
+          470.94,
+          264.26
+         ]
+        ]
+       ],
+       "stateHash": "26890f304eff513ef54f60a25d7d15de04317f2b499e2eb0d5f38f3ca3c2758a"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "98ab72a101093c9996ebfe8f5b1fa229201b5c064c97aacbc005023c0c23974b",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          622.26,
+          469.23,
+          652.52,
+          489.23
+         ]
+        ],
+        [
+         "B",
+         [
+          701.29,
+          380.41,
+          712.29,
+          395.41
+         ]
+        ],
+        [
+         "v",
+         [
+          665.91,
+          381.82,
+          676.91,
+          392.82
+         ]
+        ]
+       ],
+       "stateHash": "26890f304eff513ef54f60a25d7d15de04317f2b499e2eb0d5f38f3ca3c2758a"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-parallel-only",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-parallel-only.html",
+      "sha256": "b93117d149d466ffa14352a4e366c5ede0046349b01b7098c1b6047281d5e095",
+      "bytes": 2195459
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "af1d2216366c0fff011a22d5ea87e58c6d27ca22e92f5ad67624c977629e4b69",
+       "labels": 4,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "B",
+         [
+          601.56,
+          356.15,
+          612.56,
+          370.15
+         ]
+        ],
+        [
+         "v",
+         [
+          601.85,
+          388.15,
+          611.85,
+          399.15
+         ]
+        ]
+       ],
+       "stateHash": "fa6976ef429d5c4ec5361d3ddfb0799a471a7d1bfc37a8562a2c1c6042dc9803"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "167fe8b6b1fde1eec5c38ac9291b227dc9c2d272da48b237e9440a6edf042748",
+       "labels": 4,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "B",
+         [
+          429.6,
+          249.56,
+          437.6,
+          260.56
+         ]
+        ],
+        [
+         "v",
+         [
+          429.55,
+          276.56,
+          437.55,
+          284.56
+         ]
+        ]
+       ],
+       "stateHash": "fa6976ef429d5c4ec5361d3ddfb0799a471a7d1bfc37a8562a2c1c6042dc9803"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "32c2a0442dbaaaa4b4f5b27904b67d4e7b2ac6cd9047ff3b1bab405118a4db21",
+       "labels": 4,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "B",
+         [
+          615.13,
+          379.08,
+          626.13,
+          394.08
+         ]
+        ],
+        [
+         "v",
+         [
+          614.49,
+          413.08,
+          625.49,
+          424.08
+         ]
+        ]
+       ],
+       "stateHash": "fa6976ef429d5c4ec5361d3ddfb0799a471a7d1bfc37a8562a2c1c6042dc9803"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-3d-helical-pitch",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-3d-helical-pitch.html",
+      "sha256": "b75d8ce579d5ccfd095a55328c1c65cbbf8e4ae6028a753c4f0f747b8c137b59",
+      "bytes": 2195462
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "c3065254b4c08008b391711d0ed620c4ee3e3a02ce4833fcf8e71e4867e8385d",
+       "labels": 4,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          547.23,
+          470.07,
+          575.93,
+          489.07
+         ]
+        ],
+        [
+         "B",
+         [
+          601.56,
+          385.15,
+          612.56,
+          399.15
+         ]
+        ],
+        [
+         "v",
+         [
+          573.14,
+          388.15,
+          583.14,
+          399.15
+         ]
+        ]
+       ],
+       "stateHash": "ba3d24aba4956b45209c32a314c037f805b0b7840620f01b549cceb567c66bf1"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "95ce042a6730e1a69cd0bffdb35234eacbafa1f1a844bb39b3ff347e3f0b3afd",
+       "labels": 4,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          390.58,
+          333.49,
+          412.46,
+          347.49
+         ]
+        ],
+        [
+         "B",
+         [
+          429.6,
+          249.56,
+          437.6,
+          260.56
+         ]
+        ],
+        [
+         "v",
+         [
+          409.66,
+          276.56,
+          417.66,
+          284.56
+         ]
+        ]
+       ],
+       "stateHash": "ba3d24aba4956b45209c32a314c037f805b0b7840620f01b549cceb567c66bf1"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "976fd16dcfac8b2078cb7c4f6856cd79270421e7818b6c5f8d4a386f7fa745d8",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          556.29,
+          499.89,
+          586.55,
+          519.89
+         ]
+        ],
+        [
+         "B",
+         [
+          615.13,
+          409.08,
+          626.13,
+          424.08
+         ]
+        ],
+        [
+         "v",
+         [
+          583.86,
+          413.08,
+          594.86,
+          424.08
+         ]
+        ]
+       ],
+       "stateHash": "ba3d24aba4956b45209c32a314c037f805b0b7840620f01b549cceb567c66bf1"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "finite-wire-reverse",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--finite-wire-reverse.html",
+      "sha256": "9a02e23f6a75660f0dcc900469c1059d502ed3308ee168079df49ed36c10fde1",
+      "bytes": 2195457
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "cec3a191140aa383407e30312633683757a4db600cf639ebae86a764abf984bf",
+       "labels": 6,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          465.25,
+          418.38,
+          493.95,
+          437.38
+         ]
+        ],
+        [
+         "B",
+         [
+          582.18,
+          475.41,
+          593.18,
+          489.41
+         ]
+        ],
+        [
+         "v",
+         [
+          587.45,
+          385.6,
+          597.45,
+          396.6
+         ]
+        ]
+       ],
+       "stateHash": "f7e9c8609f87bcfd601f89b4b37e040c2c7e2666e939d49f48d2c5288a6d2415"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "15db08c0b21840e495366ad524ab9ab9424cf0b3664eb92dce4a4d2194b1a163",
+       "labels": 6,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          332.2,
+          297.84,
+          354.09,
+          311.84
+         ]
+        ],
+        [
+         "B",
+         [
+          415.43,
+          336.69,
+          423.43,
+          347.69
+         ]
+        ],
+        [
+         "v",
+         [
+          418.88,
+          274.67,
+          426.88,
+          282.67
+         ]
+        ]
+       ],
+       "stateHash": "f7e9c8609f87bcfd601f89b4b37e040c2c7e2666e939d49f48d2c5288a6d2415"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "761c6114369f06dd8cbdf3df079b0ad6e431de4ba405351e5205ead24f0c5db5",
+       "labels": 6,
+       "drawSpan": 0.3,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          476.89,
+          443.86,
+          507.15,
+          463.86
+         ]
+        ],
+        [
+         "B",
+         [
+          598.23,
+          502.37,
+          609.23,
+          517.37
+         ]
+        ],
+        [
+         "v",
+         [
+          602.71,
+          411.02,
+          613.71,
+          422.02
+         ]
+        ]
+       ],
+       "stateHash": "f7e9c8609f87bcfd601f89b4b37e040c2c7e2666e939d49f48d2c5288a6d2415"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-negative-charge",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-negative-charge.html",
+      "sha256": "d4f8a0301fffa7ae31e3639151b0c47a2d18a9577d729b4c3099836383ca9f2e",
+      "bytes": 2195461
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "f757278267b2768c90e5d7b0ea1deaff51908aec549da07b2235463ab32e2e8e",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          509.72,
+          322.36,
+          538.41,
+          341.36
+         ]
+        ],
+        [
+         "B",
+         [
+          601.56,
+          385.15,
+          612.56,
+          399.15
+         ]
+        ],
+        [
+         "v",
+         [
+          519.32,
+          388.15,
+          529.32,
+          399.15
+         ]
+        ]
+       ],
+       "stateHash": "0ff183d9e66969ee0e313ff2368dbb09dab737be54947fd46a79c8583f38394f"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "9996f6b4ce94b8748a5782885c7d25b1dc53c83ae3f242cda8880ecd71c3a049",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          364.59,
+          231.14,
+          386.47,
+          245.14
+         ]
+        ],
+        [
+         "B",
+         [
+          429.6,
+          273.56,
+          437.6,
+          284.56
+         ]
+        ],
+        [
+         "v",
+         [
+          372.37,
+          276.56,
+          380.37,
+          284.56
+         ]
+        ]
+       ],
+       "stateHash": "0ff183d9e66969ee0e313ff2368dbb09dab737be54947fd46a79c8583f38394f"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "ec0f7d45b86b71711b9dc355064a4d4e91a4a140aa0800a06f8a154654752510",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          516.27,
+          342.3,
+          546.53,
+          362.3
+         ]
+        ],
+        [
+         "B",
+         [
+          615.13,
+          409.08,
+          626.13,
+          424.08
+         ]
+        ],
+        [
+         "v",
+         [
+          526.44,
+          413.08,
+          537.44,
+          424.08
+         ]
+        ]
+       ],
+       "stateHash": "0ff183d9e66969ee0e313ff2368dbb09dab737be54947fd46a79c8583f38394f"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "helmholtz-uniform-core-3d",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--helmholtz-uniform-core-3d.html",
+      "sha256": "da54f2a78f277a2fbea91f7bd318371a55b85ba8ddca185401117cc0d9abfbad",
+      "bytes": 2195463
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "8611bb79f8272bc22305a895f81bc5414057d9a9f880f9b73ff023fdb69bdfd6",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          582.4,
+          470.07,
+          611.1,
+          489.07
+         ]
+        ],
+        [
+         "B",
+         [
+          636.06,
+          385.15,
+          647.06,
+          399.15
+         ]
+        ],
+        [
+         "v",
+         [
+          605.03,
+          388.15,
+          615.03,
+          399.15
+         ]
+        ]
+       ],
+       "stateHash": "cf6b05f6ee0307e7bcefd5691ce598ee92bfab9a6df963f6bbd67bb738df91be"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "03703678206127754a55ff5f8e4e95b5e6fd67e79340231389913a0b1f96e84e",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          414.95,
+          333.49,
+          436.83,
+          347.49
+         ]
+        ],
+        [
+         "B",
+         [
+          453.51,
+          273.56,
+          461.51,
+          284.56
+         ]
+        ],
+        [
+         "v",
+         [
+          431.76,
+          276.56,
+          439.76,
+          284.56
+         ]
+        ]
+       ],
+       "stateHash": "cf6b05f6ee0307e7bcefd5691ce598ee92bfab9a6df963f6bbd67bb738df91be"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "41ff5b5718fe6bb25ccafb65f27b16d35db81d3026ba706813d1410abb1996c0",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          593.81,
+          499.89,
+          624.07,
+          519.89
+         ]
+        ],
+        [
+         "B",
+         [
+          651.94,
+          409.08,
+          662.94,
+          424.08
+         ]
+        ],
+        [
+         "v",
+         [
+          617.88,
+          413.08,
+          628.88,
+          424.08
+         ]
+        ]
+       ],
+       "stateHash": "cf6b05f6ee0307e7bcefd5691ce598ee92bfab9a6df963f6bbd67bb738df91be"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-negative-field",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-negative-field.html",
+      "sha256": "7f75529d4642d4e5c85c2ede271cce37c2507501e61e22ede62e9a54c8f35ad4",
+      "bytes": 2195460
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "439140e533a24025bfa22f0225268c3c3a9ff1239071dfb1394470cf84a7cbbd",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          509.72,
+          322.36,
+          538.41,
+          341.36
+         ]
+        ],
+        [
+         "B",
+         [
+          472.6,
+          385.15,
+          483.6,
+          399.15
+         ]
+        ],
+        [
+         "v",
+         [
+          519.32,
+          388.15,
+          529.32,
+          399.15
+         ]
+        ]
+       ],
+       "stateHash": "56e777f61162539c83fe594f202ac6e39a97e6feffa0d0dada3e715c46d9a2af"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "ce90fe3652be1a129578d0a2cbae79fc47178e8edcfd7507194cb4dc7af1ae07",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          364.59,
+          231.14,
+          386.47,
+          245.14
+         ]
+        ],
+        [
+         "B",
+         [
+          340.25,
+          273.56,
+          348.25,
+          284.56
+         ]
+        ],
+        [
+         "v",
+         [
+          372.37,
+          276.56,
+          380.37,
+          284.56
+         ]
+        ]
+       ],
+       "stateHash": "56e777f61162539c83fe594f202ac6e39a97e6feffa0d0dada3e715c46d9a2af"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "5a205050b39f2f163f58da206c1b33e9d6c76d9cb7cb2922c71d0bcea840c3ae",
+       "labels": 4,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          516.27,
+          342.3,
+          546.53,
+          362.3
+         ]
+        ],
+        [
+         "B",
+         [
+          477.55,
+          409.08,
+          488.55,
+          424.08
+         ]
+        ],
+        [
+         "v",
+         [
+          526.44,
+          413.08,
+          537.44,
+          424.08
+         ]
+        ]
+       ],
+       "stateHash": "56e777f61162539c83fe594f202ac6e39a97e6feffa0d0dada3e715c46d9a2af"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "single-loop-biot-savart",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--single-loop-biot-savart.html",
+      "sha256": "e4537507edcbce407f58ffa58b54c7710a3791cd7b5074e07561e13088f1a5a4",
+      "bytes": 2195461
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "bf871b0447f49da86830a76ca195971aa66112f55205d8efcedddabc4b9051a8",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          582.4,
+          470.07,
+          611.1,
+          489.07
+         ]
+        ],
+        [
+         "B",
+         [
+          635.57,
+          356.15,
+          646.57,
+          370.15
+         ]
+        ],
+        [
+         "v",
+         [
+          612.82,
+          388.15,
+          622.82,
+          399.15
+         ]
+        ]
+       ],
+       "stateHash": "1196d907788f1c588bc168ec85380fa06875663dd9af289aa96993cdecbef97b"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "2b3c145bc4980bd4856449bbcde6527846c4ee48428105af14e0a9a1111394ff",
+       "labels": 4,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          414.95,
+          333.49,
+          436.83,
+          347.49
+         ]
+        ],
+        [
+         "B",
+         [
+          453.17,
+          249.56,
+          461.17,
+          260.56
+         ]
+        ],
+        [
+         "v",
+         [
+          437.15,
+          276.56,
+          445.15,
+          284.56
+         ]
+        ]
+       ],
+       "stateHash": "1196d907788f1c588bc168ec85380fa06875663dd9af289aa96993cdecbef97b"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "4062b7ace701fe13f4a36189581921925d1f1742f8a1f8c61f9f08e93c18be20",
+       "labels": 4,
+       "drawSpan": 0.4,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "a洛",
+         [
+          593.81,
+          499.89,
+          624.07,
+          519.89
+         ]
+        ],
+        [
+         "B",
+         [
+          651.42,
+          409.08,
+          662.42,
+          424.08
+         ]
+        ],
+        [
+         "v",
+         [
+          626.19,
+          413.08,
+          637.19,
+          424.08
+         ]
+        ]
+       ],
+       "stateHash": "1196d907788f1c588bc168ec85380fa06875663dd9af289aa96993cdecbef97b"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    },
+    {
+     "key": "uniform-zero-field",
+     "native": {
+      "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-zero-field.html",
+      "sha256": "cee5d95c0ef9f7c8dad605b779e363d295a8b2bdae70af16791b623510591315",
+      "bytes": 2195456
+     },
+     "steps": {
+      "normal": {
+       "host": [
+        1440,
+        900
+       ],
+       "canvas": [
+        74.125,
+        88.1875,
+        1366,
+        812
+       ],
+       "png": "b8ceceae27dedc0f666a87219dd91ee7bd73c7709e5f13ad794d3f6b6048783c",
+       "labels": 3,
+       "drawSpan": 0.1,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "v",
+         [
+          573.14,
+          388.15,
+          583.14,
+          399.15
+         ]
+        ]
+       ],
+       "stateHash": "c4d33cb3cd5df04bb9c4bf62d07d605299fed2ce4a1703afb02bd1d36a6a4517"
+      },
+      "compact": {
+       "host": [
+        1024,
+        640
+       ],
+       "canvas": [
+        53,
+        63,
+        972,
+        578
+       ],
+       "png": "0c1c86aa888339c251838e48ccf54f666e33d6592f5e4f5b07ea6b52c0b3dd33",
+       "labels": 3,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "v",
+         [
+          409.66,
+          276.56,
+          417.66,
+          284.56
+         ]
+        ]
+       ],
+       "stateHash": "c4d33cb3cd5df04bb9c4bf62d07d605299fed2ce4a1703afb02bd1d36a6a4517"
+      },
+      "presentation": {
+       "host": [
+        1729,
+        863
+       ],
+       "canvas": [
+        1,
+        1,
+        1402,
+        863
+       ],
+       "png": "8414a1b800c78fead632ce3e29fc3f395fd8db47aef15d73984236dd581f0729",
+       "labels": 3,
+       "drawSpan": 0.2,
+       "outside": [],
+       "measuredGlyphs": [
+        [
+         "v",
+         [
+          583.86,
+          413.08,
+          594.86,
+          424.08
+         ]
+        ]
+       ],
+       "stateHash": "c4d33cb3cd5df04bb9c4bf62d07d605299fed2ce4a1703afb02bd1d36a6a4517"
+      }
+     },
+     "physicalTicks": 0,
+     "lastT": null
+    }
+   ]
+  }
+ },
+ "assessment": [
+  "Viewed 174 screenshots as group contact sheets. 24 named Web + the same 24 exact network-disabled file keys; E10 canvas only for these 54, W01 104 frames across initial, true evolved, compact, presentation and N02 16 incl portrait. 705 sampled physical timestamps (377 web + 328 file) independently checked for continuous wave, causal onset, two paths, standing, and arrival branches.",
+  "Bohr web 1440x900 normal photon/electron: 11 candidate labels outside a 65ms group; image itself does not show them. A 65ms label collection is NOT a paint epoch. Verify clear/backing-store boundaries before judging. Mobile file after desktop rotation shows parameter panel open. Test closing, cold mobile and re-opening independently.",
+  "E10 teacher finite wire: open settings can cover inset at right. Diagnose exact projection, do not approve it from successful navigation. Zero-field state has very small subject. W01 lower graph vs teacher chart and short native area require isolated inspection. No formal count change."
+ ]
+}
