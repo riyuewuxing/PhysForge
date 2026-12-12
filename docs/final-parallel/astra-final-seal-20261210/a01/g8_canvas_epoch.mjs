@@ -1,0 +1,149 @@
+// Distinguish one painter epoch from a 65 ms historical window. Only two Bohr classroom cases. Browser observations are additive
+// to the primary projection, direct-input and independent render gates.
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+import {launchBrowser,startDistServer} from '../../../../scripts/visual-audit.mjs';
+const H=b=>createHash('sha256').update(b).digest('hex'),read=f=>JSON.parse(fs.readFileSync(f));
+const P=process.env.PF_PRODUCT,T=process.env.PF_ARTIFACT_SHA,host=process.env.PF_HOST,kind=process.env.PF_KIND,
+      file=host==='file',modes={wave:'wave-vibration-coupling',magnet:'em-3d-magnetic-fields',levels:'modern-rutherford-bohr'},
+      model=modes[kind],binding={wave:'waveRendered',magnet:'magneticRendered',levels:'atomicRendered'}[kind];
+assert.ok(model&&['file','web'].includes(host));
+assert.equal(P,'4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14');assert.equal(T,'759d8e0125e8a04e1f5526add75b266b209312ff');
+const ppt='proof/p03-closure-build/',ownerDir='local/authorized-owners/';
+const stock=read(ownerDir+'receipt.json'),base=read(ppt+'pages.json');
+for(const r of [stock,base])assert.ok(r.product===P&&r.source===T);
+assert.equal(base.manifestSha256,'8bc1d5442168cc0573b00d5ea50a40d299fa30a68236ade837b134c1a2b171c7');
+assert.equal(H(fs.readFileSync('evidence/bound-files.txt')),base.manifestSha256);
+const plan=fs.readFileSync(process.env.A01+'/g7_authorized_paper_subset.json');
+assert.equal(H(plan),'06b9c8f41452a665473ad5ab13b3973cd6b6fa1a0b12977c4e908fed0265e6b5');
+const keys=JSON.parse(plan).flat().filter(t=>t[0]===model).map(t=>t[1]);
+assert.equal(keys.length,{wave:13,magnet:9,levels:2}[kind]);
+const files={};for(const key of keys){
+ const f=model+'--'+key+'.html',anchor=key==='finite-solenoid-3d',fn=(anchor?ppt:ownerDir)+f,b=fs.readFileSync(fn);
+ if(anchor)assert.ok(fs.readFileSync(ppt+'singlefiles.sha256','utf8').split('\n').includes(H(b)+'  '+f));
+ else{const row=stock.rows.find(r=>r.model===model&&r.key===key);assert.ok(row.file===f&&row.bytes===b.length&&row.sha256===H(b));}
+ files[key]={path:fn,sha256:H(b),bytes:b.length};
+}
+assert.equal(kind,'levels');
+const out='evidence/bohr-epoch-'+host;
+fs.mkdirSync(out,{recursive:true});
+const response={source:process.env.GITHUB_SHA,product:P,runner:T,host,kind,model,binding,base,files,rows:[]};
+const browser=await launchBrowser(),server=file?null:await startDistServer();
+
+const obs=()=>{
+ const P=CanvasRenderingContext2D.prototype,C=HTMLCanvasElement.prototype;
+ const store=new WeakMap(),get=c=>{
+   let m=store.get(c);if(!m){m={epoch:0,events:[],text:[]};store.set(c,m)}return m;
+ };
+ const monitored=c=>['sf-canvas','simulation-canvas'].includes(c?.dataset?.testid);
+ const begin=(c,why)=>{
+   const m=get(c),r=c.getBoundingClientRect();m.epoch++;
+   m.events.push([m.epoch,why,c.width,c.height,r.width,r.height,performance.now()]);
+   if(m.events.length>220)m.events.shift();
+ };
+ for(const key of ['width','height']){
+   const d=Object.getOwnPropertyDescriptor(C,key);
+   Object.defineProperty(C,key,{...d,set(v){
+    const x=d.set.call(this,v);if(monitored(this))begin(this,key);return x;
+   }});
+ }
+ const wipe=P.clearRect,fill=P.fillText;
+ P.clearRect=function(...a){
+   const c=this.canvas;
+   if(monitored(c)){
+     const t=this.getTransform(),[x,y,w,h]=a;
+     if(Math.abs(t.b)+Math.abs(t.c)<1e-8&&t.a*x+t.e<1&&t.d*y+t.f<1&&t.a*(x+w)+t.e>=c.width-1&&t.d*(y+h)+t.f>=c.height-1)begin(c,'clear');
+   }
+   return wipe.apply(this,a);
+ };
+ P.fillText=function(...args){
+   const c=this.canvas;
+   if(monitored(c)){
+     const [tx,x,y,max]=args,s=String(tx),m=this.measureText(s),tr=this.getTransform(),r=c.getBoundingClientRect(),t=get(c);
+     const ratio=max>0&&m.width>0?Math.min(1,max/m.width):1;
+     const rect=[x-m.actualBoundingBoxLeft*ratio,y-m.actualBoundingBoxAscent,x+m.actualBoundingBoxRight*ratio,y+m.actualBoundingBoxDescent];
+     const bbox=rect.map((v,i)=>i%2?(tr.d*v+tr.f)*r.height/c.height:(tr.a*v+tr.e)*r.width/c.width);
+     t.text.push({epoch:t.epoch,s,bbox,bitmap:[c.width,c.height],css:[r.width,r.height],font:this.font,alpha:this.globalAlpha,rotation:Math.abs(tr.b)+Math.abs(tr.c)>1e-8,t:performance.now()});
+     if(t.text.length>1800)t.text.splice(0,600);
+   }
+   return fill.apply(this,args);
+ };
+ window.__readEpoch=c=>get(c);
+};
+const close=(actual,want,tol)=>assert.ok(Number.isFinite(actual)&&Math.abs(actual-want)<=tol,JSON.stringify({actual,want,tol}));
+const configs={'bohr-balmer-ensemble-vs-single':[6,'ensemble','photon',12.09],'bohr-photon-vs-electron-excitation':[4,'single-atom','electron',12.5]};
+function validate(s,key){
+ const [n,pop,probe,ev]=configs[key];assert.ok(s.mode==='bohr'&&s.populationMode===pop&&s.excitedLevelN===n&&s.probeKind===probe);
+ close(s.probeEnergyEv,ev,1e-7);assert.equal(s.totalCombinationLines,n*(n-1)/2);assert.equal(s.maxSingleAtomLines,n-1);
+ assert.equal(s.bohrLinesCount,pop==='ensemble'?n*(n-1)/2:n-1);
+}
+async function run(key){
+ const row={key,status:'HOLD',steps:[],errors:[],http:[]};response.rows.push(row);
+ const ctx=await browser.newContext({viewport:{width:1440,height:900},locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block',offline:file});
+ const pg=await ctx.newPage();pg.setDefaultTimeout(10500);
+ const get=k=>pg.getByTestId(k),id=file?'sf-canvas':'simulation-canvas',cv=get(id),readState=()=>cv.evaluate((el,m)=>JSON.parse(el.dataset[m]||'null'),binding);
+ await pg.addInitScript(obs);
+ pg.on('pageerror',e=>row.errors.push(e.message));
+ await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(/^https?:$/.test(u.protocol)&&(file||u.origin!==server.origin)){row.http.push(u.protocol+'//'+u.host);return r.abort()}return r.continue()});
+ const snap=async tag=>{
+  await pg.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<5;i++)await new Promise(requestAnimationFrame);});
+  const state=await readState();validate(state,key);
+
+  const flag=await cv.evaluate(c=>{
+   const {x,y,width:w,height:h}=c.getBoundingClientRect(),{events,text,epoch}=window.__readEpoch(c);
+   const marks=text.filter(t=>t.epoch===epoch&&t.alpha>=.3&&!t.rotation&&t.s);
+   const outside=b=>b.bbox[0]<-1||b.bbox[1]<-1||b.bbox[2]>w+1||b.bbox[3]>h+1;
+   const offscreen=marks.filter(outside).map(t=>t.s),prior=text.filter(t=>t.epoch<epoch&&outside(t)&&t.alpha>=.3&&!t.rotation&&t.s);
+   const used=marks.find(t=>t.s.includes('连续态'));
+   const collisions=marks.filter(k=>k!==used&&used&&Math.min(k.bbox[2],used.bbox[2])-Math.max(k.bbox[0],used.bbox[0])>1&&Math.min(k.bbox[3],used.bbox[3])-Math.max(k.bbox[1],used.bbox[1])>1).map(t=>t.s);
+   return {epoch,events,bitmap:[c.width,c.height],box:[x,y,w,h],view:[innerWidth,innerHeight],marks,prior:prior.slice(-45),offscreen,collisions,label:used?.bbox};
+  });
+  const f=key+'-'+tag+'.png',b=await pg.screenshot({path:out+'/'+f});
+  row.steps.push({tag,state,...flag,file:f,sha256:H(b),bytes:b.length});
+  assert.ok(flag.box[2]>50&&flag.box[3]>40&&flag.marks.length>=10&&flag.label,'missing settled paint');
+ };
+ try{
+  const where=file?pathToFileURL(path.resolve(files[key].path)).href:server.origin+'/PhysForge/?model='+model+'&preset='+key;
+  await pg.goto(where,{waitUntil:'load'});
+  if(!file){
+   await pg.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);
+   assert.equal(new URL(await pg.locator('script[type="module"][src]').first().getAttribute('src'),pg.url()).pathname,base.entry);
+   if(kind==='magnet'&&!await cv.isVisible()){if(!await get('btn-view-3d').isVisible())await get('btn-tools-menu').click();await get('btn-view-3d').click();if(await get('tools-menu').isVisible())await get('btn-tools-menu').click();}
+   if(!await get('preset-select').isVisible())await get('rail-btn-parameters').click();
+   assert.equal(await get('preset-select').inputValue(),key);
+  }else{
+   assert.equal(new URL(pg.url()).protocol,'file:');assert.equal(await pg.evaluate(()=>navigator.onLine),false);
+   assert.equal(await get('singlefile-shell').getAttribute('data-model-id'),model);
+  }
+  await pg.waitForFunction(([id,k])=>!!document.querySelector('[data-testid="'+id+'"]')?.dataset[k],[id,binding]);
+  const initial=await readState();validate(initial,key);assert.equal(initial.outerTime??initial.t,0);
+  await snap('normal');
+
+  await pg.waitForTimeout(370);await snap('settled');
+  await pg.setViewportSize({width:1729,height:863});await pg.waitForTimeout(330);
+  if(file){
+   await pg.getByRole('button',{name:'大屏模式',exact:true}).click();await pg.waitForFunction(()=>document.querySelector('[data-testid="singlefile-shell"]')?.classList.contains('big-screen-mode'));
+   const btn=get('sf-toggle-parameters'),panel=get('sf-parameter-panel');
+   await pg.setViewportSize({width:390,height:844});await pg.waitForTimeout(330);
+   assert.ok(await panel.isVisible());await btn.click();await panel.waitFor({state:'hidden'});await pg.waitForTimeout(310);
+   assert.equal(await btn.getAttribute('aria-expanded'),'false');await snap('after-close');
+   await pg.reload();await pg.waitForFunction(([id,k])=>!!document.querySelector('[data-testid="'+id+'"]')?.dataset[k],[id,binding]);
+   await pg.waitForTimeout(350);assert.equal(await pg.evaluate(()=>navigator.onLine),false);assert.equal(await btn.getAttribute('aria-expanded'),'false');assert.ok(!await panel.isVisible());await snap('cold-mobile');
+   await btn.click();await panel.waitFor({state:'visible'});await btn.click();await panel.waitFor({state:'hidden'});await pg.waitForTimeout(310);await snap('mobile-roundtrip');
+  }else{
+   await get('btn-fullscreen-speech').click();await pg.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='stage');
+   await pg.setViewportSize({width:390,height:844});await pg.waitForTimeout(350);await snap('mobile-speech');
+  }
+  for(const step of row.steps){
+   assert.deepEqual(step.offscreen,[]);assert.deepEqual(step.collisions,[]);
+   for(const t of step.marks)assert.deepEqual(t.bitmap,step.bitmap);
+  }
+  assert.deepEqual(row.errors,[]);assert.deepEqual(row.http,[]);row.status='OBSERVED';
+ }catch(e){row.error=String(e.stack||e).slice(0,1800);await pg.screenshot({path:out+'/'+key+'-hold.png'}).catch(()=>{});console.log(key,row.error);}
+ finally{await ctx.close();fs.writeFileSync(out+'/report.json',JSON.stringify(response));}
+}
+try{for(const key of keys)await run(key)}finally{await browser.close();if(server)await new Promise(r=>server.server.close(r));}
+assert.ok(response.rows.length===keys.length&&response.rows.every(r=>r.status==='OBSERVED'));
