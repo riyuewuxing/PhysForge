@@ -1,0 +1,91 @@
+{
+ "product": "5adb39b537ffa53d6c87fdb82dae1dcdc4980467",
+ "source": "2b8929c7bea6614513f9f7b3cee8375dbdb5061d",
+ "expectedNonzero": true,
+ "run": 48984638877,
+ "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48984638877",
+ "workflow": "failure",
+ "id": 150665183555,
+ "steps": [
+  [
+   "Set up job",
+   "success"
+  ],
+  [
+   "Run actions/checkout@v4",
+   "success"
+  ],
+  [
+   "Check immutable cohort and active candidate independently",
+   "success"
+  ],
+  [
+   "Original closure requirement (intentionally red while any executable obligations remain)",
+   "failure"
+  ],
+  [
+   "Run actions/upload-artifact@v4",
+   "success"
+  ],
+  [
+   "Post Run actions/checkout@v4",
+   "success"
+  ],
+  [
+   "Complete job",
+   "success"
+  ]
+ ],
+ "exit": [
+  "2026-12-12T14:18:40.4974723Z ##[error]Process completed with exit code 2."
+ ],
+ "archive": {
+  "id": 16620449130,
+  "zip": "sha256:8d8967a50184cefedb056ab79c3830054190619a79b14027d0bd2f06ebbee1f5",
+  "bytes": 10252,
+  "expires": "2027-01-11T14:18:40Z"
+ },
+ "readback": {
+  "files": {
+   "accounting.json": "6b92ec7196101e4239063173e9770ec2e61efd2826b362a0033dbadeae153143",
+   "cf3a-history.json": "fe861b825ccd76c596baba8dddb39c2c33f3536f423cf02d8fd638b53f241b4a",
+   "terminal.json": "6b92ec7196101e4239063173e9770ec2e61efd2826b362a0033dbadeae153143"
+  },
+  "closed": [
+   "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+   "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+   "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+   "thermo-cycles-kinetic-md/md-400-pollen",
+   "thermo-cycles-kinetic-md/md-fast-sample",
+   "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+   "thermo-cycles-kinetic-md/rect-pv-wide"
+  ],
+  "eligibleOpen": 218,
+  "legacyOpen": 213,
+  "gateOpen": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "T02-R",
+   "T03",
+   "T04–T07",
+   "T08",
+   "L3.unit",
+   "L3.pack",
+   "L3.web",
+   "L3.file",
+   "L3.platform",
+   "L3.gold",
+   "L3.performance"
+  ],
+  "formal": [
+   176,
+   258
+  ]
+ },
+ "meaning": "Accounting command and original CF3A checker succeeded. The additional require-terminal command exited 2 because further cloud work remains. The payload from both invocations was compared byte-for-JSON-value; no PASS inferred from table validity."
+}
