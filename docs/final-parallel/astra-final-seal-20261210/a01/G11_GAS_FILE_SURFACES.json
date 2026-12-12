@@ -1,0 +1,3344 @@
+{
+  "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+  "nativeArchive": {
+    "source": "38d07d76c6db57b3ff23133bfb6ef361aa562081",
+    "run": 48976330374,
+    "id": 16617771742,
+    "sha256": "sha256:a2dbdbb6514fde81e3ffc8096d6d69f77c0271e39a6c56587f585a095086e842",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48976330374/artifacts/16617771742",
+    "receipt": "bbafcda47d7629e64985a1973f9416efb06a3a35b77118313d7f5ced997866d4"
+  },
+  "browser": {
+    "run": 48978464179,
+    "source": "4ae4810c1a7cb59262b8708aa26c50c978dc6875",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978464179",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "named_projection (2560)",
+        150645339862,
+        "success"
+      ],
+      [
+        "named_projection (1280)",
+        150645340116,
+        "success"
+      ],
+      [
+        "named_projection (1024)",
+        150645340151,
+        "success"
+      ],
+      [
+        "named_projection (1729)",
+        150645340202,
+        "success"
+      ],
+      [
+        "named_projection (1920)",
+        150645340241,
+        "success"
+      ],
+      [
+        "named_projection (3840)",
+        150645340284,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16618985135,
+        "name": "a01-g11-gas-1729",
+        "bytes": 3435257,
+        "zip": "sha256:0342f1bab082de34d1fe04b29e548ec8fa65f5f8f768dda5b289ccc27746785a",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978464179/artifacts/16618985135",
+        "expiresAt": "2027-01-11T13:14:09Z"
+      },
+      {
+        "id": 16618566472,
+        "name": "a01-g11-gas-2560",
+        "bytes": 5269892,
+        "zip": "sha256:72cdf3a69d4860937de51bcc1e86fd9ad407fb22503f46ce5cd0da927632827d",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978464179/artifacts/16618566472",
+        "expiresAt": "2027-01-11T13:14:14Z"
+      },
+      {
+        "id": 16618516678,
+        "name": "a01-g11-gas-3840",
+        "bytes": 6725759,
+        "zip": "sha256:6501d774630e9c1730f4abe433ca30b983df3409cefb077e6b2110ba4d0d46a0",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978464179/artifacts/16618516678",
+        "expiresAt": "2027-01-11T13:14:34Z"
+      },
+      {
+        "id": 16618282935,
+        "name": "a01-g11-gas-1024",
+        "bytes": 2385248,
+        "zip": "sha256:b5572548776c92c345fee7094fe104d16451b40bb6fda1a3289f4381e9afcfda",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978464179/artifacts/16618282935",
+        "expiresAt": "2027-01-11T13:14:17Z"
+      },
+      {
+        "id": 16618208366,
+        "name": "a01-g11-gas-1280",
+        "bytes": 2802909,
+        "zip": "sha256:6f16b2fc59e3d9880f1580a3ed100d93cca7d5e86fd5e8c950fd8813b311a42d",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978464179/artifacts/16618208366",
+        "expiresAt": "2027-01-11T13:14:13Z"
+      },
+      {
+        "id": 16617999917,
+        "name": "a01-g11-gas-1920",
+        "bytes": 4255030,
+        "zip": "sha256:fc6b7409d9fe3c509afb29cfacf6b67e565487aa98fcc0b12cd0b461582e0698",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978464179/artifacts/16617999917",
+        "expiresAt": "2027-01-11T13:14:07Z"
+      }
+    ]
+  },
+  "classes": {
+    "16618985135": {
+      "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+      "runner": "4ae4810c1a7cb59262b8708aa26c50c978dc6875",
+      "width": 1729,
+      "height": 863,
+      "base": "bbafcda47d7629e64985a1973f9416efb06a3a35b77118313d7f5ced997866d4",
+      "rows": [
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 216565,
+              "sha256": "cd04ddd0d485d93116cd944d12c7be5ef4f926c7e27ce51aa8514a32306e66cf"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 190448,
+              "sha256": "12d11615eb62385dc8aec2588829b64fa36b35332c69355199e2670581d71870"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 191018,
+              "sha256": "e5c673cd71d637ed563ec8531a278ced294b8f65265519695833817319a23848"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1389,
+              546
+            ],
+            "origin": [
+              594.3800000000001,
+              323.16
+            ],
+            "ppm": 133.6608,
+            "start": [
+              281.61372800000015,
+              365.040384
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              18.828125,
+              153.578125,
+              1315,
+              692
+            ],
+            "origin": [
+              571.128125,
+              471.898125
+            ],
+            "ppm": 169.40159999999997,
+            "start": [
+              174.728381,
+              524.9772929999999
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              174.728381,
+              524.9772929999999
+            ],
+            "end": [
+              174.728381,
+              349.928973
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 215907,
+              "sha256": "ae55b3415df13f045d26a9ccd2cc6189c438058163af8c9dd8a744971e086fa3"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 189106,
+              "sha256": "0252709cfc68d03a627d22f87daa5f40b35323b83290927c2668cc58adc736ff"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 189708,
+              "sha256": "2b99ce7b4bd4f850495f479da8734f56aa40bec1959ea13d4ce420457f31f7d1"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1389,
+              546
+            ],
+            "origin": [
+              594.3800000000001,
+              323.16
+            ],
+            "ppm": 133.6608,
+            "start": [
+              281.61372800000015,
+              365.040384
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              18.828125,
+              153.578125,
+              1315,
+              692
+            ],
+            "origin": [
+              571.128125,
+              471.898125
+            ],
+            "ppm": 169.40159999999997,
+            "start": [
+              174.728381,
+              524.9772929999999
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              174.728381,
+              524.9772929999999
+            ],
+            "end": [
+              174.728381,
+              349.928973
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-fast-sample-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 199464,
+              "sha256": "f11d37d54ae96d126f4ec2e6cca9af87f694649f608f6912391e2aebc4370e63"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 171885,
+              "sha256": "5c83666ed7f40404751a2dbe182e761c4d1153699ebef9d831da0bb29207d5a5"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 171645,
+              "sha256": "de712d869905299ff69816911022cdf34e3bcf317cdb0532840b6ed47371fb58"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1389,
+              546
+            ],
+            "origin": [
+              594.3800000000001,
+              323.16
+            ],
+            "ppm": 133.6608,
+            "start": [
+              281.61372800000015,
+              226.92422400000004
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              18.828125,
+              153.578125,
+              1315,
+              692
+            ],
+            "origin": [
+              571.128125,
+              471.898125
+            ],
+            "ppm": 169.40159999999997,
+            "start": [
+              174.728381,
+              349.92897300000004
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              174.728381,
+              349.92897300000004
+            ],
+            "end": [
+              174.728381,
+              437.45313300000004
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-fast-sample-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 200078,
+              "sha256": "c9bcece49e207eac4504af6f64056a50bcda99ab8547039d55f6b88b63f66dd4"
+            },
+            {
+              "name": "md-fast-sample-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 171467,
+              "sha256": "41861bdb4f3cb46ee2a4735c97405596ad410822614517674340547804836acd"
+            },
+            {
+              "name": "md-fast-sample-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 171227,
+              "sha256": "4dde206a137ddf723a5e8e12031af0d04e071079db28dad73ce8fbeb87ee5028"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1389,
+              546
+            ],
+            "origin": [
+              594.3800000000001,
+              323.16
+            ],
+            "ppm": 133.6608,
+            "start": [
+              281.61372800000015,
+              226.92422400000004
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              18.828125,
+              153.578125,
+              1315,
+              692
+            ],
+            "origin": [
+              571.128125,
+              471.898125
+            ],
+            "ppm": 169.40159999999997,
+            "start": [
+              174.728381,
+              349.92897300000004
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              174.728381,
+              349.92897300000004
+            ],
+            "end": [
+              174.728381,
+              437.45313300000004
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-400-pollen-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 226573,
+              "sha256": "a546c001813ceeb042be708d43714898c7b59a61c5b967eccfaeae5f034ba50e"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 204870,
+              "sha256": "468ec492df1e6bfb7f4b1f7d6ad9191114b5a2a741d41916f531c6f463ad89ba"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 204392,
+              "sha256": "d10727666bb16c62c0338d2c9a829735046f3d336c9b4417f883efd5eb24e94d"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1389,
+              546
+            ],
+            "origin": [
+              594.3800000000001,
+              323.16
+            ],
+            "ppm": 133.6608,
+            "start": [
+              281.61372800000015,
+              365.040384
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              18.828125,
+              153.578125,
+              1315,
+              692
+            ],
+            "origin": [
+              571.128125,
+              471.898125
+            ],
+            "ppm": 169.40159999999997,
+            "start": [
+              174.728381,
+              524.9772929999999
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              174.728381,
+              524.9772929999999
+            ],
+            "end": [
+              174.728381,
+              349.928973
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-400-pollen-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 226241,
+              "sha256": "9b3dbdf4acf8dd342103ba059819933cfea3d94396e1d33024b09869eea88f85"
+            },
+            {
+              "name": "md-400-pollen-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 203465,
+              "sha256": "16695938d033c4052cb257600712c42d20f8fff9d30d526ff6e718cde0c51236"
+            },
+            {
+              "name": "md-400-pollen-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 203042,
+              "sha256": "e81edc98fcabe96419afe8cfeabd2436ff79114c9b2fae1e3afe4e974344e247"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1389,
+              546
+            ],
+            "origin": [
+              594.3800000000001,
+              323.16
+            ],
+            "ppm": 133.6608,
+            "start": [
+              281.61372800000015,
+              365.040384
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              18.828125,
+              153.578125,
+              1315,
+              692
+            ],
+            "origin": [
+              571.128125,
+              471.898125
+            ],
+            "ppm": 169.40159999999997,
+            "start": [
+              174.728381,
+              524.9772929999999
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              174.728381,
+              524.9772929999999
+            ],
+            "end": [
+              174.728381,
+              349.928973
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        }
+      ],
+      "zip": "sha256:0342f1bab082de34d1fe04b29e548ec8fa65f5f8f768dda5b289ccc27746785a",
+      "receipt": "e551c08f481c5aeeeaf87127a14ae22e633cb4de927437027dcbb44e1d6244c5"
+    },
+    "16618566472": {
+      "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+      "runner": "4ae4810c1a7cb59262b8708aa26c50c978dc6875",
+      "width": 2560,
+      "height": 1440,
+      "base": "bbafcda47d7629e64985a1973f9416efb06a3a35b77118313d7f5ced997866d4",
+      "rows": [
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 332190,
+              "sha256": "66b26903e679a0ee7a5e523ac213bd95c0d350559a42b90fe6c171e5df59dec1"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 299728,
+              "sha256": "3cadd1885d852e7901cca536475d59b277bcd8bba8d576d3641f7491db2e22df"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 301157,
+              "sha256": "db6532a4895b73e8ae91f6b4b2ed8404dd8b3d98c676abec9cb24c3edb6d8465"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              2220,
+              1123
+            ],
+            "origin": [
+              943.4,
+              588.58
+            ],
+            "ppm": 274.9104,
+            "start": [
+              300.10966400000007,
+              674.7185920000001
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              2139,
+              1301
+            ],
+            "origin": [
+              919.3800000000001,
+              718.36625
+            ],
+            "ppm": 318.4848,
+            "start": [
+              174.12556800000016,
+              818.1581540000001
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              174.12556800000016,
+              818.1581540000001
+            ],
+            "end": [
+              174.12556800000016,
+              489.057194
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 330761,
+              "sha256": "ed8d66c1efb544f55ce8f19ecdcce0ea1714153516c31ef28b6774b24e7f5114"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 296753,
+              "sha256": "afb3f15fabfb985b021af97c3c3b972c42212b46927fcedd9284d339736a6734"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 298482,
+              "sha256": "4046f2e7d1c3098cd308fe996d05af9675b2863e128d8fc4fd0ed0fc58fcca5e"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              2220,
+              1123
+            ],
+            "origin": [
+              943.4,
+              588.58
+            ],
+            "ppm": 274.9104,
+            "start": [
+              300.10966400000007,
+              674.7185920000001
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              2139,
+              1301
+            ],
+            "origin": [
+              919.3800000000001,
+              718.36625
+            ],
+            "ppm": 318.4848,
+            "start": [
+              174.12556800000016,
+              818.1581540000001
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              174.12556800000016,
+              818.1581540000001
+            ],
+            "end": [
+              174.12556800000016,
+              489.057194
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-fast-sample-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 300245,
+              "sha256": "0ed5b90ede1071a50c699909ae29ca8c4f3b05bf0d139684f983fe765f710b33"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 267245,
+              "sha256": "07ee0a0dffa6fc9d9250305616a9b992224d16b21b4d0730e511b82afdb9f843"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 267147,
+              "sha256": "74cf3fc3f3cd986a33a44379779e7bf9c6bae1c82fa19123bf0fc2fde04cb892"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              2220,
+              1123
+            ],
+            "origin": [
+              943.4,
+              588.58
+            ],
+            "ppm": 274.9104,
+            "start": [
+              300.10966400000007,
+              390.6445120000001
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              2139,
+              1301
+            ],
+            "origin": [
+              919.3800000000001,
+              718.36625
+            ],
+            "ppm": 318.4848,
+            "start": [
+              174.12556800000016,
+              489.0571940000001
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              174.12556800000016,
+              489.0571940000001
+            ],
+            "end": [
+              174.12556800000016,
+              653.6076740000001
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-fast-sample-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 299754,
+              "sha256": "7158b6e4747e8b1fd169e19e6ca84b8cd33cf795122ae6cd47603a5187e67dbc"
+            },
+            {
+              "name": "md-fast-sample-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 265228,
+              "sha256": "2e001ba7cf619556be246e671a5b121b6f6770c6723aa1da53f47f70f0973865"
+            },
+            {
+              "name": "md-fast-sample-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 265303,
+              "sha256": "89ee3b534bd84bf0bf446d4a0124b587c0fd9e8a4d47f6f86f638f8cfee5adbd"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              2220,
+              1123
+            ],
+            "origin": [
+              943.4,
+              588.58
+            ],
+            "ppm": 274.9104,
+            "start": [
+              300.10966400000007,
+              390.6445120000001
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              2139,
+              1301
+            ],
+            "origin": [
+              919.3800000000001,
+              718.36625
+            ],
+            "ppm": 318.4848,
+            "start": [
+              174.12556800000016,
+              489.0571940000001
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              174.12556800000016,
+              489.0571940000001
+            ],
+            "end": [
+              174.12556800000016,
+              653.6076740000001
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-400-pollen-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 356646,
+              "sha256": "9092a9b8accec24c139b12b12ca21c24e60eb4299dcb42c543d9e5f13ea09df1"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 325718,
+              "sha256": "fc419447a6d136417c94370ce0b3092a24e6db8d23ac36f3a85557c80abdf93e"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 325815,
+              "sha256": "a523389e2c50d89042d972f1bf6ac8a879d4a697d2dc83e5de29b500a67271d9"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              2220,
+              1123
+            ],
+            "origin": [
+              943.4,
+              588.58
+            ],
+            "ppm": 274.9104,
+            "start": [
+              300.10966400000007,
+              674.7185920000001
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              2139,
+              1301
+            ],
+            "origin": [
+              919.3800000000001,
+              718.36625
+            ],
+            "ppm": 318.4848,
+            "start": [
+              174.12556800000016,
+              818.1581540000001
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              174.12556800000016,
+              818.1581540000001
+            ],
+            "end": [
+              174.12556800000016,
+              489.057194
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-400-pollen-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 352909,
+              "sha256": "08adb93bceae122d21c83a8f41f432b5586470e13626d727ea34f58ea1f7d480"
+            },
+            {
+              "name": "md-400-pollen-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 323021,
+              "sha256": "5fd5dec07a69938af180194e1d84bc17f818bc6330a2f02b6ff40d209ade030e"
+            },
+            {
+              "name": "md-400-pollen-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 323370,
+              "sha256": "297c4d760b5351d0f805123976b83c566c814c9b4929792aad86b638844f7f72"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              2220,
+              1123
+            ],
+            "origin": [
+              943.4,
+              588.58
+            ],
+            "ppm": 274.9104,
+            "start": [
+              300.10966400000007,
+              674.7185920000001
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              2139,
+              1301
+            ],
+            "origin": [
+              919.3800000000001,
+              718.36625
+            ],
+            "ppm": 318.4848,
+            "start": [
+              174.12556800000016,
+              818.1581540000001
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              174.12556800000016,
+              818.1581540000001
+            ],
+            "end": [
+              174.12556800000016,
+              489.057194
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        }
+      ],
+      "zip": "sha256:72cdf3a69d4860937de51bcc1e86fd9ad407fb22503f46ce5cd0da927632827d",
+      "receipt": "24ff59a54867bbda3f6800c22bcb79b929ebd6fcc0162c0cab9ea9a6cad57e61"
+    },
+    "16618516678": {
+      "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+      "runner": "4ae4810c1a7cb59262b8708aa26c50c978dc6875",
+      "width": 3840,
+      "height": 2160,
+      "base": "bbafcda47d7629e64985a1973f9416efb06a3a35b77118313d7f5ced997866d4",
+      "rows": [
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 439226,
+              "sha256": "87dc0db27bb755ddeabe06a22de13dceb34cfa7a643cbf2017c0c166a6de7360"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 394412,
+              "sha256": "4f5e044a1dd78f07acd45b43f649afa679ddfb62fceb4e63161db6c71bf7ec13"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 395201,
+              "sha256": "50b43e02289c62b7560a8eab0f3d9b043460506b612229c7a2a55375219e5313"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              3500,
+              1843
+            ],
+            "origin": [
+              1481,
+              919.78
+            ],
+            "ppm": 451.1664,
+            "start": [
+              425.270624,
+              1061.145472
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              3419,
+              2021
+            ],
+            "origin": [
+              1456.98,
+              1049.56625
+            ],
+            "ppm": 494.7408,
+            "start": [
+              299.2865280000001,
+              1204.585034
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              299.2865280000001,
+              1204.585034
+            ],
+            "end": [
+              299.2865280000001,
+              693.352874
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 435348,
+              "sha256": "cee69b0ab7b32e7c6a2ac9daeea7cfbc19b0da6b3245c7ef8c5e8f6efa53cd93"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 391555,
+              "sha256": "9778cc7f26ce23ef16c8cf92234ce0c77ec0cf855bbb7a539b3128f40e335eee"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 392598,
+              "sha256": "42d74add3ebdb623c6a7e669540771f13b243f63688658483617575a23185194"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              3500,
+              1843
+            ],
+            "origin": [
+              1481,
+              919.78
+            ],
+            "ppm": 451.1664,
+            "start": [
+              425.270624,
+              1061.145472
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              3419,
+              2021
+            ],
+            "origin": [
+              1456.98,
+              1049.56625
+            ],
+            "ppm": 494.7408,
+            "start": [
+              299.2865280000001,
+              1204.585034
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              299.2865280000001,
+              1204.585034
+            ],
+            "end": [
+              299.2865280000001,
+              693.352874
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-fast-sample-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 381332,
+              "sha256": "afa9494851335409332094ef9d6c97bcbf79d30c8cf14a83d6f546b9855b6fb5"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 338523,
+              "sha256": "e88c40f81c22c35fe258d16ed549cd900c63345b81510445851f9eba6411ae9c"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 337977,
+              "sha256": "68ea45e30c3d46668a54b1fc76fff1ae21b1f3c0bbad6f525562b62017830f29"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              3500,
+              1843
+            ],
+            "origin": [
+              1481,
+              919.78
+            ],
+            "ppm": 451.1664,
+            "start": [
+              425.270624,
+              594.940192
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              3419,
+              2021
+            ],
+            "origin": [
+              1456.98,
+              1049.56625
+            ],
+            "ppm": 494.7408,
+            "start": [
+              299.2865280000001,
+              693.352874
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              299.2865280000001,
+              693.352874
+            ],
+            "end": [
+              299.2865280000001,
+              948.9689540000002
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-fast-sample-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 379405,
+              "sha256": "c27708ee2ab8c1829bf0b20971e3d4268b3c184a0dd2c720fa2b480dc33ce417"
+            },
+            {
+              "name": "md-fast-sample-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 336347,
+              "sha256": "3b06072a48b15d001a82904432c678cc32796d96b76e1b537ad005f59619f649"
+            },
+            {
+              "name": "md-fast-sample-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 335916,
+              "sha256": "9c43c0f7401efe8bf34c81c627d95b2e95ae2d2996cb542560c2fdaa42734b52"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              3500,
+              1843
+            ],
+            "origin": [
+              1481,
+              919.78
+            ],
+            "ppm": 451.1664,
+            "start": [
+              425.270624,
+              594.940192
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              3419,
+              2021
+            ],
+            "origin": [
+              1456.98,
+              1049.56625
+            ],
+            "ppm": 494.7408,
+            "start": [
+              299.2865280000001,
+              693.352874
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              299.2865280000001,
+              693.352874
+            ],
+            "end": [
+              299.2865280000001,
+              948.9689540000002
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-400-pollen-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 479630,
+              "sha256": "d957285787b39c5aa09ffc5ac7091ea266352a2dc21581d1d3c54b58441c2815"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 444301,
+              "sha256": "602e62c2a5d4ad9e4f431cd441de007a111609d9424980c74da0d040fb867eb6"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 446970,
+              "sha256": "7374f5beb3f63bf29e258de98d6a19f4e38801a82678392579d77da4ba3e51e8"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              3500,
+              1843
+            ],
+            "origin": [
+              1481,
+              919.78
+            ],
+            "ppm": 451.1664,
+            "start": [
+              425.270624,
+              1061.145472
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              3419,
+              2021
+            ],
+            "origin": [
+              1456.98,
+              1049.56625
+            ],
+            "ppm": 494.7408,
+            "start": [
+              299.2865280000001,
+              1204.585034
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              299.2865280000001,
+              1204.585034
+            ],
+            "end": [
+              299.2865280000001,
+              693.352874
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-400-pollen-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 476346,
+              "sha256": "146438472f4e6f4d7e7f5828d8ce91098312f6aa63262a7cfaf91c24a094bee1"
+            },
+            {
+              "name": "md-400-pollen-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 440266,
+              "sha256": "9cf0d45546077d831f36ce8befb678d4f63606a11f29a5d1c1ee649a44c12ea4"
+            },
+            {
+              "name": "md-400-pollen-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 442824,
+              "sha256": "7dd7d7557ef87dd18fc9ceb24b1cb5e8ad5bbcbdd77bc8522b2145fdeb01e580"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              3500,
+              1843
+            ],
+            "origin": [
+              1481,
+              919.78
+            ],
+            "ppm": 451.1664,
+            "start": [
+              425.270624,
+              1061.145472
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              21,
+              119.90625,
+              3419,
+              2021
+            ],
+            "origin": [
+              1456.98,
+              1049.56625
+            ],
+            "ppm": 494.7408,
+            "start": [
+              299.2865280000001,
+              1204.585034
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              299.2865280000001,
+              1204.585034
+            ],
+            "end": [
+              299.2865280000001,
+              693.352874
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        }
+      ],
+      "zip": "sha256:6501d774630e9c1730f4abe433ca30b983df3409cefb077e6b2110ba4d0d46a0",
+      "receipt": "5ad9828855dd23ac832f43af82b5c65e3388c973852ef2b0bc80cc70eff347b0"
+    },
+    "16618282935": {
+      "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+      "runner": "4ae4810c1a7cb59262b8708aa26c50c978dc6875",
+      "width": 1024,
+      "height": 571,
+      "base": "bbafcda47d7629e64985a1973f9416efb06a3a35b77118313d7f5ced997866d4",
+      "rows": [
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 163257,
+              "sha256": "ed83f8d6344bd4e7ad755bc4b7ecb3b181bd82a1e7a77c0c31fca1a07d9be95a"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 123437,
+              "sha256": "e6c1e3951d0ad0457acacd72c79e01386d33124599a7af7231a4530f48b912fe"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 123992,
+              "sha256": "74bbb2d636ad02e1da02eded1963dd5306f7fd73f7bc59650d2cd4b6d7440d63"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              124,
+              684,
+              430
+            ],
+            "origin": [
+              298.28000000000003,
+              321.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              51.96224000000001,
+              354.78272000000004
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              12.875,
+              113.78125,
+              775,
+              446
+            ],
+            "origin": [
+              338.375,
+              318.94125
+            ],
+            "ppm": 109.18079999999999,
+            "start": [
+              82.89192800000004,
+              353.151234
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              82.89192800000004,
+              353.151234
+            ],
+            "end": [
+              82.89192800000004,
+              240.33107400000003
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 164276,
+              "sha256": "465c38a9c049b2e5aa80dcccd0b58f8f690f0b1d72dfbf2ab3cca213a34d2268"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 123220,
+              "sha256": "43515140bd9808d1ee0ec2eb485d31063478bc9b9e907191e25cd400a22a0576"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 123799,
+              "sha256": "b6cf659f5213795187df6fa2483bbb7ec044cca72d50925553622b110454d79f"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              124,
+              684,
+              430
+            ],
+            "origin": [
+              298.28000000000003,
+              321.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              51.96224000000001,
+              354.78272000000004
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              12.875,
+              113.78125,
+              775,
+              446
+            ],
+            "origin": [
+              338.375,
+              318.94125
+            ],
+            "ppm": 109.18079999999999,
+            "start": [
+              82.89192800000004,
+              353.151234
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              82.89192800000004,
+              353.151234
+            ],
+            "end": [
+              82.89192800000004,
+              240.33107400000003
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-fast-sample-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 150321,
+              "sha256": "7f2f3ab620fb28366300762cba8c4b7d5869bdd8590d76ca23c283152d8f9f70"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 112921,
+              "sha256": "499ff40714589dcfa881dec8753c9bd915cf0ff75aa6af86f09e06aa1e3dd0fa"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 112666,
+              "sha256": "4cec502b976e5ac766a0cd39e7fbc9fc23a01d23a18e34bf331bc53ec75d165c"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              124,
+              684,
+              430
+            ],
+            "origin": [
+              298.28000000000003,
+              321.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              51.96224000000001,
+              246.00992000000002
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              12.875,
+              113.78125,
+              775,
+              446
+            ],
+            "origin": [
+              338.375,
+              318.94125
+            ],
+            "ppm": 109.18079999999999,
+            "start": [
+              82.89192800000004,
+              240.331074
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              82.89192800000004,
+              240.331074
+            ],
+            "end": [
+              82.89192800000004,
+              296.74115400000005
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-fast-sample-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 151487,
+              "sha256": "435e26a9d471dda385ff39d816a1b7aea46d0ee4ad122499e649476cd644e377"
+            },
+            {
+              "name": "md-fast-sample-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 113093,
+              "sha256": "bd935576a006415dbe377b54df69f4387eefe3f4aad693e4a0ec6a4cc81515b4"
+            },
+            {
+              "name": "md-fast-sample-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 112851,
+              "sha256": "d945acf53ad4e7dd3c265a1ee155568497838b0831ce1765d8a2e8e126489b28"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              124,
+              684,
+              430
+            ],
+            "origin": [
+              298.28000000000003,
+              321.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              51.96224000000001,
+              246.00992000000002
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              12.875,
+              113.78125,
+              775,
+              446
+            ],
+            "origin": [
+              338.375,
+              318.94125
+            ],
+            "ppm": 109.18079999999999,
+            "start": [
+              82.89192800000004,
+              240.331074
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              82.89192800000004,
+              240.331074
+            ],
+            "end": [
+              82.89192800000004,
+              296.74115400000005
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-400-pollen-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 167900,
+              "sha256": "540de17aec6b79cc9e79a7e3020fdd8e5108199547471072e413df1136e4076d"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 128947,
+              "sha256": "4080485d0dc1110c2dc794b3a045482ff980bbbe6ca7582b198d9ff12452208d"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 129205,
+              "sha256": "b85144d3e0d4e4af699c8a42d04c6bd14a47ad62afb5f32120752a2dc3fffa5f"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              124,
+              684,
+              430
+            ],
+            "origin": [
+              298.28000000000003,
+              321.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              51.96224000000001,
+              354.78272000000004
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              12.875,
+              113.78125,
+              775,
+              446
+            ],
+            "origin": [
+              338.375,
+              318.94125
+            ],
+            "ppm": 109.18079999999999,
+            "start": [
+              82.89192800000004,
+              353.151234
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              82.89192800000004,
+              353.151234
+            ],
+            "end": [
+              82.89192800000004,
+              240.33107400000003
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-400-pollen-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 168669,
+              "sha256": "507413743136dd6861a2f2e203fb18b42bbee7be151a4bc09e02613997ee0653"
+            },
+            {
+              "name": "md-400-pollen-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 128482,
+              "sha256": "debee45bb935f08dbdb57d045b57ad1a7902f25eff3beaf9b96587533ba1fd4f"
+            },
+            {
+              "name": "md-400-pollen-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 128716,
+              "sha256": "a04a0fc0739ff5fae1e4bd3dafef1e4d6bd3dde9ba1d52ce740c3a520e465af3"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              124,
+              684,
+              430
+            ],
+            "origin": [
+              298.28000000000003,
+              321.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              51.96224000000001,
+              354.78272000000004
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              12.875,
+              113.78125,
+              775,
+              446
+            ],
+            "origin": [
+              338.375,
+              318.94125
+            ],
+            "ppm": 109.18079999999999,
+            "start": [
+              82.89192800000004,
+              353.151234
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              82.89192800000004,
+              353.151234
+            ],
+            "end": [
+              82.89192800000004,
+              240.33107400000003
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        }
+      ],
+      "zip": "sha256:b5572548776c92c345fee7094fe104d16451b40bb6fda1a3289f4381e9afcfda",
+      "receipt": "eeba10195a60f8b6d7b2ec34e203553c70d322131df47b06bf2d55404ee53f1d"
+    },
+    "16618208366": {
+      "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+      "runner": "4ae4810c1a7cb59262b8708aa26c50c978dc6875",
+      "width": 1280,
+      "height": 720,
+      "base": "bbafcda47d7629e64985a1973f9416efb06a3a35b77118313d7f5ced997866d4",
+      "rows": [
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 192631,
+              "sha256": "a0f0f6344552ff95a0badf01c64828eecfa5b65c82f0bf03db9fcdf15456569b"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 144932,
+              "sha256": "dacbf0f6d86f60e38a12a295a41bdcdf103309fd94f6653a8d8e759826440791"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 145625,
+              "sha256": "f812945cc6bf721ea72cff91827c4d1ffa1ac616cc951e636f8d4299d061e637"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              940,
+              430
+            ],
+            "origin": [
+              405.8,
+              269.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              159.48224,
+              302.78272000000004
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              14.1875,
+              122.03125,
+              973,
+              585
+            ],
+            "origin": [
+              422.8475,
+              391.13125
+            ],
+            "ppm": 143.208,
+            "start": [
+              87.74078000000003,
+              436.00309000000004
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              87.74078000000003,
+              436.00309000000004
+            ],
+            "end": [
+              87.74078000000003,
+              288.02149000000003
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 193204,
+              "sha256": "d3e92b9c0cd05ef6e9d326c43e046fc07643a8c4ae6f7bffa7ad92d7265891c4"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 144746,
+              "sha256": "6f7ea3fab3ed987cd3a653623c1729a0c6c47b3cd0abc0e85627c7ce65ea59e2"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 145188,
+              "sha256": "b2b7e804c960625d1d0793642a96e5e3cbf047a5006ae37a3999b838c3349d2d"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              940,
+              430
+            ],
+            "origin": [
+              405.8,
+              269.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              159.48224,
+              302.78272000000004
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              14.1875,
+              122.03125,
+              973,
+              585
+            ],
+            "origin": [
+              422.8475,
+              391.13125
+            ],
+            "ppm": 143.208,
+            "start": [
+              87.74078000000003,
+              436.00309000000004
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              87.74078000000003,
+              436.00309000000004
+            ],
+            "end": [
+              87.74078000000003,
+              288.02149000000003
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-fast-sample-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 179579,
+              "sha256": "f93425a28dcae4d9ff2d58fdfe308992340f8d6d91ccab9b9aed71b9df007cfb"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 131865,
+              "sha256": "03d3e78761495ef37cec0578a0f09eb6d4dd2f49d4d926bbe6662c86939cd520"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 131884,
+              "sha256": "0cc0422b6e7a367f4e3329bc681667a020aba31283ff381467164dedaf7b0c32"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              940,
+              430
+            ],
+            "origin": [
+              405.8,
+              269.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              159.48224,
+              194.00992000000002
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              14.1875,
+              122.03125,
+              973,
+              585
+            ],
+            "origin": [
+              422.8475,
+              391.13125
+            ],
+            "ppm": 143.208,
+            "start": [
+              87.74078000000003,
+              288.02149000000003
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              87.74078000000003,
+              288.02149000000003
+            ],
+            "end": [
+              87.74078000000003,
+              362.01229
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-fast-sample-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 180466,
+              "sha256": "fcae1355c22e18c49f3b1862b25edc595daf02b3b9c45d3b140cb2a3611155d9"
+            },
+            {
+              "name": "md-fast-sample-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 131349,
+              "sha256": "c3af6bcebc791f7a67e3238c0567b91feb295d0319acbaf14a362c407c1757de"
+            },
+            {
+              "name": "md-fast-sample-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 131347,
+              "sha256": "5509789f5e736f629ded3439708df842e98d39bf51a95a0d5fd72c623dde3785"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              940,
+              430
+            ],
+            "origin": [
+              405.8,
+              269.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              159.48224,
+              194.00992000000002
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              14.1875,
+              122.03125,
+              973,
+              585
+            ],
+            "origin": [
+              422.8475,
+              391.13125
+            ],
+            "ppm": 143.208,
+            "start": [
+              87.74078000000003,
+              288.02149000000003
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              87.74078000000003,
+              288.02149000000003
+            ],
+            "end": [
+              87.74078000000003,
+              362.01229
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-400-pollen-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 199929,
+              "sha256": "63e8e32b3249d04897c8f4495bedd9465f064f038e8549893df8d93f13b684ff"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 156102,
+              "sha256": "05213bd4e43528d33dfc0ab545ffb9d52bbad368e2514fffc521ca385dadf649"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 156835,
+              "sha256": "0989a6485ada5a815461bfe6e9713c24f10d6129fa338af7fe5e10744a337787"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              940,
+              430
+            ],
+            "origin": [
+              405.8,
+              269.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              159.48224,
+              302.78272000000004
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              14.1875,
+              122.03125,
+              973,
+              585
+            ],
+            "origin": [
+              422.8475,
+              391.13125
+            ],
+            "ppm": 143.208,
+            "start": [
+              87.74078000000003,
+              436.00309000000004
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              87.74078000000003,
+              436.00309000000004
+            ],
+            "end": [
+              87.74078000000003,
+              288.02149000000003
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-400-pollen-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 200178,
+              "sha256": "3eb18459f0c8914f9e592718f2f78f947427bd29736cfc4c792ddee47a9dce1e"
+            },
+            {
+              "name": "md-400-pollen-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 154986,
+              "sha256": "54b65e1001a8f32470f912a6e9548dbe30370efb8944043ef1eb01dfe328abe5"
+            },
+            {
+              "name": "md-400-pollen-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 155664,
+              "sha256": "14a00997d7f0827922f264b0942b2abb379df0a01496378e80c84f47c36a04b0"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              940,
+              430
+            ],
+            "origin": [
+              405.8,
+              269.8
+            ],
+            "ppm": 105.26400000000001,
+            "start": [
+              159.48224,
+              302.78272000000004
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              14.1875,
+              122.03125,
+              973,
+              585
+            ],
+            "origin": [
+              422.8475,
+              391.13125
+            ],
+            "ppm": 143.208,
+            "start": [
+              87.74078000000003,
+              436.00309000000004
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              87.74078000000003,
+              436.00309000000004
+            ],
+            "end": [
+              87.74078000000003,
+              288.02149000000003
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        }
+      ],
+      "zip": "sha256:6f16b2fc59e3d9880f1580a3ed100d93cca7d5e86fd5e8c950fd8813b311a42d",
+      "receipt": "3288526d939e7ebd17ac24478f9bd200ebc55a4dd2ac83eb2400a222ed3bcc27"
+    },
+    "16617999917": {
+      "product": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+      "runner": "4ae4810c1a7cb59262b8708aa26c50c978dc6875",
+      "width": 1920,
+      "height": 1080,
+      "base": "bbafcda47d7629e64985a1973f9416efb06a3a35b77118313d7f5ced997866d4",
+      "rows": [
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 269787,
+              "sha256": "2555db479b709ec30cd1edef81789a50ef3a567770181d58627ba1cb6e99fd8d"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 236072,
+              "sha256": "3991a488742aa443ad81996864a7548efd37e456f21a8903e86330b374d89e55"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 236820,
+              "sha256": "73fcc47b0080d4d411003755550d52f83cde8f49f3724a967b921f66b8a065ac"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1580,
+              763
+            ],
+            "origin": [
+              674.6,
+              422.98
+            ],
+            "ppm": 186.7824,
+            "start": [
+              237.52918400000004,
+              481.505152
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              20.796875,
+              170.109375,
+              1499,
+              891
+            ],
+            "origin": [
+              650.376875,
+              579.969375
+            ],
+            "ppm": 218.1168,
+            "start": [
+              139.98356300000006,
+              648.312639
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              139.98356300000006,
+              648.312639
+            ],
+            "end": [
+              139.98356300000006,
+              422.925279
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "kinetic-md-300-maxwell",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 268170,
+              "sha256": "bb49a10db259afd14c5585e318fe8adf0f7d3912f5b22e32f81071eb928f3664"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 234326,
+              "sha256": "6faa7dbe4db31a152cfd0d4732ec1eab8e49511b0f23fd0c85bc916c1d964502"
+            },
+            {
+              "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 235047,
+              "sha256": "70a0758a8f448496574a881317f79341e42a7f0651e76c378c2ec1a33c164117"
+            }
+          ],
+          "errors": [],
+          "file": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1580,
+              763
+            ],
+            "origin": [
+              674.6,
+              422.98
+            ],
+            "ppm": 186.7824,
+            "start": [
+              237.52918400000004,
+              481.505152
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              20.796875,
+              170.109375,
+              1499,
+              891
+            ],
+            "origin": [
+              650.376875,
+              579.969375
+            ],
+            "ppm": 218.1168,
+            "start": [
+              139.98356300000006,
+              648.312639
+            ],
+            "hit": true,
+            "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+            "n": 300,
+            "energy": 2272.032653071082,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              139.98356300000006,
+              648.312639
+            ],
+            "end": [
+              139.98356300000006,
+              422.925279
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 300
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-fast-sample-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 245758,
+              "sha256": "437193bfe69c307c7b2250ed9b2f4835e1a7d47746ed1b258c524e9d969d0be2"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 211785,
+              "sha256": "3b747403774d73379909fd2c7de923a203b06602dd59b1fd5297dbcd5488fac6"
+            },
+            {
+              "name": "md-fast-sample-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 211404,
+              "sha256": "ecd50c4e86a8f0bd58a16d883f245eb9ea45720ba423e72eafe1e96498942684"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1580,
+              763
+            ],
+            "origin": [
+              674.6,
+              422.98
+            ],
+            "ppm": 186.7824,
+            "start": [
+              237.52918400000004,
+              288.49667200000005
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              20.796875,
+              170.109375,
+              1499,
+              891
+            ],
+            "origin": [
+              650.376875,
+              579.969375
+            ],
+            "ppm": 218.1168,
+            "start": [
+              139.98356300000006,
+              422.92527900000005
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              139.98356300000006,
+              422.92527900000005
+            ],
+            "end": [
+              139.98356300000006,
+              535.618959
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-fast-sample",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-fast-sample-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 245164,
+              "sha256": "0c6d04fc2838836219b0e0725a672e1e767d11afb4db4380f10bea172e9b76cc"
+            },
+            {
+              "name": "md-fast-sample-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 210377,
+              "sha256": "4904f148189a807b95eee92283e8c9ac0033079cd046f39ed20d1efd3dc3b754"
+            },
+            {
+              "name": "md-fast-sample-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 210170,
+              "sha256": "def34542d535f5dea5987205279c06a4abbc587e1f8a85b1e949c50ea91bd509"
+            }
+          ],
+          "errors": [],
+          "file": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1580,
+              763
+            ],
+            "origin": [
+              674.6,
+              422.98
+            ],
+            "ppm": 186.7824,
+            "start": [
+              237.52918400000004,
+              288.49667200000005
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "large": {
+            "box": [
+              20.796875,
+              170.109375,
+              1499,
+              891
+            ],
+            "origin": [
+              650.376875,
+              579.969375
+            ],
+            "ppm": 218.1168,
+            "start": [
+              139.98356300000006,
+              422.92527900000005
+            ],
+            "hit": true,
+            "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+            "n": 200,
+            "energy": 5706.879887879835,
+            "tracer": false,
+            "speed": 2
+          },
+          "drag": {
+            "from": [
+              139.98356300000006,
+              422.92527900000005
+            ],
+            "end": [
+              139.98356300000006,
+              535.618959
+            ],
+            "target": 1.5,
+            "ratio": 0.5625,
+            "gas": 200
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "chalkboard",
+          "images": [
+            {
+              "name": "md-400-pollen-file-chalkboard-studio.png",
+              "role": "studio",
+              "bytes": 285799,
+              "sha256": "545591493fb6768759d4af94bcd9c0af234199780f6bda26c3de764d741e0332"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-projected.png",
+              "role": "projected",
+              "bytes": 258334,
+              "sha256": "357ce9e14f3339462baca84429158789ed27036e485b26f2f420196b1d46bbcf"
+            },
+            {
+              "name": "md-400-pollen-file-chalkboard-drag.png",
+              "role": "drag",
+              "bytes": 258535,
+              "sha256": "39cf4554c91b9cbab573e5161969b0174653ef8df87c20815fe5fc92b6559580"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1580,
+              763
+            ],
+            "origin": [
+              674.6,
+              422.98
+            ],
+            "ppm": 186.7824,
+            "start": [
+              237.52918400000004,
+              481.505152
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              20.796875,
+              170.109375,
+              1499,
+              891
+            ],
+            "origin": [
+              650.376875,
+              579.969375
+            ],
+            "ppm": 218.1168,
+            "start": [
+              139.98356300000006,
+              648.312639
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              139.98356300000006,
+              648.312639
+            ],
+            "end": [
+              139.98356300000006,
+              422.925279
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        },
+        {
+          "host": "file",
+          "key": "md-400-pollen",
+          "theme": "projector",
+          "images": [
+            {
+              "name": "md-400-pollen-file-projector-studio.png",
+              "role": "studio",
+              "bytes": 282451,
+              "sha256": "4e04eaa760605a62effdfc68e01b26443fdee599b21a6c83f34697ef0a254fe9"
+            },
+            {
+              "name": "md-400-pollen-file-projector-projected.png",
+              "role": "projected",
+              "bytes": 254257,
+              "sha256": "f53be7febad9bb74dfc2cc985e5655f7e3a4fb28e06927381053eccf710a4b6b"
+            },
+            {
+              "name": "md-400-pollen-file-projector-drag.png",
+              "role": "drag",
+              "bytes": 254503,
+              "sha256": "eaed07b5fd2d7fe96e2966f7d3e90d30b70a42bfd38e4a9a319c62591f267b86"
+            }
+          ],
+          "errors": [],
+          "file": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+          "studio": {
+            "box": [
+              11,
+              72,
+              1580,
+              763
+            ],
+            "origin": [
+              674.6,
+              422.98
+            ],
+            "ppm": 186.7824,
+            "start": [
+              237.52918400000004,
+              481.505152
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "large": {
+            "box": [
+              20.796875,
+              170.109375,
+              1499,
+              891
+            ],
+            "origin": [
+              650.376875,
+              579.969375
+            ],
+            "ppm": 218.1168,
+            "start": [
+              139.98356300000006,
+              648.312639
+            ],
+            "hit": true,
+            "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+            "n": 400,
+            "energy": 2842.470682138671,
+            "tracer": true,
+            "speed": 1
+          },
+          "drag": {
+            "from": [
+              139.98356300000006,
+              648.312639
+            ],
+            "end": [
+              139.98356300000006,
+              422.925279
+            ],
+            "target": 2,
+            "ratio": 4,
+            "gas": 400
+          },
+          "cold": true,
+          "status": "MEASURED"
+        }
+      ],
+      "zip": "sha256:fc6b7409d9fe3c509afb29cfacf6b67e565487aa98fcc0b12cd0b461582e0698",
+      "receipt": "73cedaa6aa9d8920ccad5b7c9ae9cab2579b484cdf933308346025b8a63d8f43"
+    }
+  },
+  "notes": [
+    "36 real network-disabled launch, projection, owner drag, reload cases. Six widths; both chalkboard and projector. 108 original views opened from archived PNG sheets; also inspected the top edge and sample chip at 1024/1280/1729. The chip is deliberately attached to the box frame; counts, key captions, distribution bins and top row of particles stay readable. Tracer appears on 300 and 400; no tracer in the 200 stock. The population and actual speed distribution are not re-randomized on entering projected view. Widths of the speed bins vary with scale; the pixel spacing of the gas itself, not a CSS viewport, is measured.",
+    "Owner drag changes the actual speed at constant members, 1→2 gives 4× gas kinetic energy; 2→1.5 gives 9/16. Each case tested per-particle scaling and cold return to the original renderer state. Does not substitute for ongoing time evolution, handled in G1D, or native hash transfer to subsequent candidates."
+  ],
+  "ppmRatioRange": [
+    1.0372093023255813,
+    1.3604651162790695
+  ],
+  "formalHistoryEdited": false
+}
