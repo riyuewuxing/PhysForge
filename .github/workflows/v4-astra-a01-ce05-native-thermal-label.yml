@@ -1,0 +1,106 @@
+name: 'A01 CE05 native caption regression | four teaching cycles, three gas trajectories and six measured input sizes'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-ce05-native-thermal-label.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: c01339fa6896f760f6f411cf439459022f59d140
+  PF_UI_PRODUCT: 'c01339fa6896f760f6f411cf439459022f59d140'
+jobs:
+  stage_readout:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix: {width: [1024, 1280, 1729, 1920, 2560, 3840]}
+      max-parallel: 3
+    env:
+      PF_WIDTH: ${{ matrix.width }}
+      PF_HOST: file
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations scripts content docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'a01-ce05-binding-html-*', path: offline, repository: riyuewuxing/PhysForge, run-id: 48960880978, github-token: '${{ github.token }}', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - name: SHA-bound disconnected seven; verify no change beyond one label
+        run: |
+          set -euo pipefail
+          (cd fonts;sha256sum -c SHA256SUMS);install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          cp "$A01/ce05_actual_current_thermal_native.json" offline/21-manifest.json
+          node --input-type=module <<'JS'
+          import fs from'node:fs';import assert from'node:assert/strict';import{createHash}from'node:crypto';
+          const s=x=>createHash('sha256').update(x).digest('hex'),rows=JSON.parse(fs.readFileSync('offline/21-manifest.json')).rows;
+          assert.equal(rows.length,7);
+          for(const a of rows){const v=fs.readFileSync('offline/'+a.file);assert.equal(s(v),a.sha256);assert.equal(v.length,a.bytes);assert.equal(s(v.toString().replace('二维硬盘气体 MD','空间哈希硬球分子 MD + 布朗运动')),a.prior)}
+          JS
+      - name: File-origin presentation, speed controls, cold reload
+        run: |
+          set -euo pipefail
+          node "$A01/ce05_actual_current_gas_native.mjs"
+          mkdir -p collected
+          mv evidence collected/gas
+      - name: Single native file per static cycle or seven dynamic/held rows
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          case "$PF_WIDTH" in
+            1024) export SHARD=0 ;;
+            1280) export SHARD=1 ;;
+            1729) export SHARD=2 ;;
+            1920) export SHARD=3 ;;
+            2560) node "$A01/ce05_actual_current_thermal_timing.mjs" ;;
+          esac
+          if [[ -n "${SHARD:-}" ]];then node "$A01/ce05_actual_current_thermal_cycle.mjs";fi
+          mv evidence collected/paired
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'a01-ce05-current-native-thermal-${{ matrix.width }}'
+          path: |
+            collected
+            evidence
+          if-no-files-found: error
+          retention-days: 30
