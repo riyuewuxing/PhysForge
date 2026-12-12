@@ -1,0 +1,93 @@
+name: 'A01 g26c: all loaded dependencies and symbolic worker proof with duplicate icon notification'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g26c-bindings-and-duplicates.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: '6abab68e1ec1097c286ae7f3dc20a9ce1ddd444b'
+  PF_UI_PRODUCT: '6abab68e1ec1097c286ae7f3dc20a9ce1ddd444b'
+  PF_ARTIFACT_SHA: 6fd24efae6eb697090b086b26d646001cc75fb1a
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Obtain parsers pinned in this exact public lock; never import the examined application
+        run: |
+          set -euo pipefail
+          test "$(git hash-object "$A01/g26c_dups_lexical.mjs")" = "6b1ce7a275787bee1aed5e0ca8a082fd7073b242"
+          test "$(git hash-object "$A01/G26C_CONFIRMED_WORKER_AND_ROUTES.json")" = "226b4e80b7c3452b5f84928e8c87d25024df0bf0"
+          test "$(git hash-object pnpm-lock.yaml)" = "6dddf59a57557fb66e040ae4a11099a5794f7b9b"
+          pnpm fetch --ignore-scripts
+          test -f node_modules/.pnpm/@babel+parser@7.29.15/node_modules/@babel/parser/package.json
+          test -f node_modules/.pnpm/@babel+traverse@7.29.15/node_modules/@babel/traverse/package.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g24d-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48995726691
+          github-token: ${{ github.token }}
+          path: before
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g24d-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48995726691
+          github-token: ${{ github.token }}
+          path: old-cert
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g26c-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 49000855972
+          github-token: ${{ github.token }}
+          path: after
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g26c-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 49000855972
+          github-token: ${{ github.token }}
+          path: new-cert
+      - name: Compare each dependency, binding, property and identifier role, restore only proven local names
+        run: node "$A01/g26c_dups_lexical.mjs"
+      - uses: actions/upload-artifact@v4
+        with: {name: a01-g26c-dups-lexical, path: evidence/, if-no-files-found: error, retention-days: 30}
