@@ -1,0 +1,3119 @@
+{
+ "product": "5adb39b537ffa53d6c87fdb82dae1dcdc4980467",
+ "r": {
+  "run": 48982840248,
+  "source": "81d64cc39d50c169696125ce743a4a53d9e80ffb",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "exact_new_eight_routes (pages)",
+    150659488945,
+    "success"
+   ],
+   [
+    "actual (system, root)",
+    150659489114,
+    "success"
+   ],
+   [
+    "classroom (web)",
+    150659489127,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 0)",
+    150659489148,
+    "success"
+   ],
+   [
+    "actual (vault-synthetic, pages)",
+    150659489154,
+    "success"
+   ],
+   [
+    "classroom (direct9)",
+    150659489190,
+    "success"
+   ],
+   [
+    "teacher_files (root, 0)",
+    150659489193,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 1)",
+    150659489196,
+    "success"
+   ],
+   [
+    "classroom (touch)",
+    150659489197,
+    "success"
+   ],
+   [
+    "exact_new_eight_routes (root)",
+    150659489222,
+    "success"
+   ],
+   [
+    "teacher_files (root, 1)",
+    150659489232,
+    "success"
+   ],
+   [
+    "teacher_files (root, 2)",
+    150659489274,
+    "success"
+   ],
+   [
+    "actual (system, pages)",
+    150659489289,
+    "success"
+   ],
+   [
+    "classroom (file)",
+    150659489298,
+    "success"
+   ],
+   [
+    "actual (export, pages)",
+    150659489309,
+    "success"
+   ],
+   [
+    "actual (export, root)",
+    150659489321,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 2)",
+    150659489338,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16620801288,
+    "name": "a01-g14-strict-rebind-platform-pages-vault-synthetic",
+    "bytes": 2490461,
+    "zip": "sha256:dfb87c62ac68245db8d0b98a963a6ef131af8b91c2a8b7e4d02706f1f7837420",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620801288",
+    "expiresAt": "2027-01-11T14:01:25Z"
+   },
+   {
+    "id": 16620715986,
+    "name": "a01-g14-e01-touch",
+    "bytes": 11912952,
+    "zip": "sha256:336bf8468c0c96894f4c7c47bdaf99ee5cde5bf7a2cee89ff5a1175fa352c6f2",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620715986",
+    "expiresAt": "2027-01-11T14:01:31Z"
+   },
+   {
+    "id": 16620707136,
+    "name": "a01-g14-e01-six-pages-0",
+    "bytes": 8045125,
+    "zip": "sha256:7fc735a780777c239983b99d0c7e43c1ca61ef4956e10b7ff5871d1b003b1d80",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620707136",
+    "expiresAt": "2027-01-11T14:02:21Z"
+   },
+   {
+    "id": 16620686825,
+    "name": "a01-g14-native-route-8-pages",
+    "bytes": 48259,
+    "zip": "sha256:c2bfd4ba475094ca9e5424fdda81d9789f8cf94dd980fd204964726297f0f8d5",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620686825",
+    "expiresAt": "2027-01-11T14:01:00Z"
+   },
+   {
+    "id": 16620652034,
+    "name": "a01-g14-e01-six-root-0",
+    "bytes": 8056787,
+    "zip": "sha256:c69a560b84a86d5daeec979b9a4a4136efec2006f79a2813a81a1d8a0b61a85d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620652034",
+    "expiresAt": "2027-01-11T14:01:26Z"
+   },
+   {
+    "id": 16620631187,
+    "name": "a01-g14-strict-rebind-platform-root-system",
+    "bytes": 1554814,
+    "zip": "sha256:8b1a951c004e9850ba8c0ed466f7adc1664e2701b963854dbdc285c1fc7d01c3",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620631187",
+    "expiresAt": "2027-01-11T14:01:09Z"
+   },
+   {
+    "id": 16620551486,
+    "name": "a01-g14-strict-rebind-platform-pages-export",
+    "bytes": 4682972,
+    "zip": "sha256:b8330c93bd4ca20da72766b029f00b1f282fc87d4284be0416c373dbcf749328",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620551486",
+    "expiresAt": "2027-01-11T14:01:21Z"
+   },
+   {
+    "id": 16620208079,
+    "name": "a01-g14-native-route-8-root",
+    "bytes": 48209,
+    "zip": "sha256:02121b01d33712e887263bb10c8b47e6dd32e980cdbba21c5eccf6b6304a2748",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620208079",
+    "expiresAt": "2027-01-11T14:00:49Z"
+   },
+   {
+    "id": 16620203239,
+    "name": "a01-g14-e01-six-root-1",
+    "bytes": 6080463,
+    "zip": "sha256:53382f77e6c0bd00f54935fb50dbcd23428a62869f75e7d24ee918ac49dd3008",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620203239",
+    "expiresAt": "2027-01-11T14:01:23Z"
+   },
+   {
+    "id": 16620153518,
+    "name": "a01-g14-e01-six-pages-1",
+    "bytes": 6024069,
+    "zip": "sha256:fe701b010eb617a2b47f3ababe96e42e56abccbbd929e980c64f40c6e8a3c8d5",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620153518",
+    "expiresAt": "2027-01-11T14:02:47Z"
+   },
+   {
+    "id": 16620062255,
+    "name": "a01-g14-e01-six-root-2",
+    "bytes": 5281070,
+    "zip": "sha256:ae0841b771b483a1b0ca7c081b9a22ba61890308443314bc7e4d57c01817b801",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16620062255",
+    "expiresAt": "2027-01-11T14:01:07Z"
+   },
+   {
+    "id": 16619882491,
+    "name": "a01-g14-e01-direct9",
+    "bytes": 26735829,
+    "zip": "sha256:cb4a6dbd5038bd135433847f1ba789514643ae9eb4870bc5e439a3e3346413bd",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16619882491",
+    "expiresAt": "2027-01-11T14:01:11Z"
+   },
+   {
+    "id": 16619843802,
+    "name": "a01-g14-e01-six-pages-2",
+    "bytes": 5123410,
+    "zip": "sha256:59ae71f07fc9ae1299d67c7179ad1cc42dd9e2ecf519cfff0dc02566e95fcfd9",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16619843802",
+    "expiresAt": "2027-01-11T14:02:43Z"
+   },
+   {
+    "id": 16619799044,
+    "name": "a01-g14-strict-rebind-platform-root-export",
+    "bytes": 4729954,
+    "zip": "sha256:0125c1d1658eb0cb8ce5f0273e1ca94d8b32860083be5cde7a25054a4857b97c",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16619799044",
+    "expiresAt": "2027-01-11T14:01:24Z"
+   },
+   {
+    "id": 16619714286,
+    "name": "a01-g14-e01-web",
+    "bytes": 12532049,
+    "zip": "sha256:ea1f1c30d033fa00c846d74583a02f101b229b9c9eba7fec23b769dd89c95b19",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16619714286",
+    "expiresAt": "2027-01-11T14:01:09Z"
+   },
+   {
+    "id": 16619659426,
+    "name": "a01-g14-e01-file",
+    "bytes": 4387751,
+    "zip": "sha256:45f66338f4ace9fae88ce692c4ec8a74c72db6edb62d6d3c1f6a8ad6defeb4f3",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16619659426",
+    "expiresAt": "2027-01-11T14:00:56Z"
+   },
+   {
+    "id": 16619639607,
+    "name": "a01-g14-strict-rebind-platform-pages-system",
+    "bytes": 1553799,
+    "zip": "sha256:d3a3b566e11c81f42226a469ccaf1b340400c4b5ec34ff5d992133a22fe717b3",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982840248/artifacts/16619639607",
+    "expiresAt": "2027-01-11T14:01:02Z"
+   }
+  ]
+ },
+ "counts": {
+  "jobs": 17,
+  "media": 108,
+  "mediaRows": 18,
+  "FFmpeg": 387,
+  "browser": 254,
+  "frames": 763,
+  "scienceCases": 18,
+  "changes": 30,
+  "geometry": 4,
+  "direct": 18,
+  "touch": 4,
+  "images": 190
+ },
+ "media": [
+  {
+   "id": "dipole-opposite-charges",
+   "host": "pages",
+   "archive": 16620707136,
+   "files": {
+    "svg": "1b4ffc966a5ac1e4ec26f0c29a576c523111a5ca4d0407d9e34355b8de0679d9",
+    "print6x": "8398f2b13fcebcf84b596e779a97b44b24d178a4825b3f21fe87262b18243fa9",
+    "tikz": "a6ca3eb1c055e6fe719efbab91e144c7f4aef041c97845cd9ced3db28d4eb9a9",
+    "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+    "strobe": "ae883a282d7c1782c169012fd80a2370b49d773edbbf54c601374b66cf884878",
+    "webm": "3cfe23e795ca68bb78465b269cbd459160beccef22208bb3ba5f6e62ea33b8c7"
+   },
+   "decoded": 15,
+   "presented": 9,
+   "changed": [
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "host": "pages",
+   "archive": 16620707136,
+   "files": {
+    "svg": "07f61e47fda4220afe45d65f8f6f9bd77e6a30595738f508fb5a6a5f7a10d5d2",
+    "print6x": "44281f2dc61f884b7067c98a985743d3b357224454569325b9f6246941e8017c",
+    "tikz": "cce8da643f71ed16d23a3d24457e23a011600046980a97a00d09776c6eed1b4a",
+    "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+    "strobe": "2071c0d6f0566129dadf4836a281348420df568575a074e76aba5ae8d00c2124",
+    "webm": "f6effb8859a750af97e884a72515bc7cf8191115c690eaf9207347ff746e1fd4"
+   },
+   "decoded": 14,
+   "presented": 9,
+   "changed": [
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "host": "pages",
+   "archive": 16620707136,
+   "files": {
+    "svg": "e71297de35b9ffa389b520d6e505eeace35c960ba792ec4921a175c302d7fd36",
+    "print6x": "c3987ed54b8608e3b2510dc5f643bd9c7609c976373492df63e8819d678cf5af",
+    "tikz": "b0d710c024a7bae45866c3f6f473b402be2cd9b45bbea42ec7c935654bb167f6",
+    "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+    "strobe": "c3483fcc02adaee2a1325d268a7f8fe27abaa4bd57a7ca085670dab0574efed1",
+    "webm": "f0b891b767c0e4092fcddcf2708a596b6f20fd2005e6c257fd7f5593cb0867d4"
+   },
+   "decoded": 14,
+   "presented": 9,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "dipole-opposite-charges",
+   "host": "root",
+   "archive": 16620652034,
+   "files": {
+    "svg": "97aabfa796bb8fa25e99f3c8e475fd89a7024bc79a539708aafc171506dbe2e6",
+    "print6x": "5bc01e9e5864a57a902332bcbfd3d4a03cae8c060f6ea9a05c45d74214b9ecfc",
+    "tikz": "3a7e3f6557c8e608754c7c3ad6ef3d84282f0a55552e87fe7632c602b111e0ea",
+    "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+    "strobe": "69f0e1a0beba9ff2d40d651ac3c063cc9f37e784439f00c4326a4f3a68214b67",
+    "webm": "a0ed60a57b45d591a823d553fd60cd28e32eb725a55e9bc9cad323465af87689"
+   },
+   "decoded": 15,
+   "presented": 9,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "host": "root",
+   "archive": 16620652034,
+   "files": {
+    "svg": "47fe7525f6398f42732cc38ec8fd08cdd360997056400303cb43b24464d94899",
+    "print6x": "af94847dc686d32a164ef071477b8951e6383766df5e2cd50b8c79b5fce5d8d3",
+    "tikz": "bb219adab098871a2f3e1ad6625d80e8741de58edf09239630e8925c896f3ef5",
+    "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+    "strobe": "6af19722c7b9db265e9def6c898d21f6a2feb08309987608c28c87ea9cd777af",
+    "webm": "9ec0147047c3f55d52e181abce445e4c22cc4091b9c0a2dc976b2833ec5d68e5"
+   },
+   "decoded": 13,
+   "presented": 10,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "host": "root",
+   "archive": 16620652034,
+   "files": {
+    "svg": "ec968ab4901d98c8a468a2e5a546645b8eb14094c66f05bfa2d6cf19b458bbd6",
+    "print6x": "a1234d450a3abbba0e01a620ef04c1a5d66ef0e00d2a6046f18c3a846cd30e7d",
+    "tikz": "6e9942afa9cfe6420bf35f9f327a0cfc84117df8b826c2f973971e916a2cfd12",
+    "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+    "strobe": "e94e4624d109df9f258d8bff1226fcc4aa0c9f99443c28531bfb2c035f95bd78",
+    "webm": "f0e29dc177d3c34c8c0e321762a84c5e800f0465100c96656e2c8586592b3ad3"
+   },
+   "decoded": 15,
+   "presented": 9,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "uniform-reordered-potential",
+   "host": "root",
+   "archive": 16620203239,
+   "files": {
+    "svg": "8d0c9fddafd2c8efe6912a1a83f636bd590aec4b8e454c5235613eae80abb700",
+    "print6x": "d2f4abf09accbcae584cdb2c8b98cfd0c9ca2bc49a64d1684b4db27b6fd6538c",
+    "tikz": "ebe65f2d9a32e3bb80c1dccad499cc3bb2e5d0b8d1f1329cb031bfddbbfe1be0",
+    "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+    "strobe": "59e388ed76e29c013792fa318cbe22220e946c58e87bdf2dc45240961bf55aff",
+    "webm": "1c770a2cdd3fe3d2dd5516993ed2a31da53eab24c04c80557db035557989deeb"
+   },
+   "decoded": 15,
+   "presented": 7,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "uniform-equal-potential",
+   "host": "root",
+   "archive": 16620203239,
+   "files": {
+    "svg": "a1f4b240d76f8311da73fa4539ca17dfaad259a0a8385dc2eb3585732127b67b",
+    "print6x": "843380d2739779178e210735b18133c199bb39125193d5233d2d1896895afa93",
+    "tikz": "0b4f34f8cefd4d57b6dc223dac4aa2f7d63990d5c3f840163595728054c7607c",
+    "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+    "strobe": "29712053a365075f25860dd240de92f26f27291bc6ddd15e03d398ee14bf1b9e",
+    "webm": "d42d051513e593fc5533c4c805a8c0ade9c1f4ebf68080a8127dbb4fb15f0d8a"
+   },
+   "decoded": 16,
+   "presented": 10,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "deflection-capacitor-tube",
+   "host": "root",
+   "archive": 16620203239,
+   "files": {
+    "svg": "9dc07a2ea91e6ec4e2a5b1e84ebd76c5d756dc567071404efaba66f9f1fbf49e",
+    "print6x": "c46f9515477eadd4d2492fa037ffedda402b39a3009b3b6b266859b65e840505",
+    "tikz": "2aa05e7fbac9e99179b2ef7dbf09061a2a98748f4772490e0ff6f656126cdaa5",
+    "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+    "strobe": "fe3fa8a328bb3ccbbb9339560de79c55eab49efc9d2ca0268cc07860ce937ef1",
+    "webm": "5ef2bb7ca3bc3c901c1827c18aad1338f1270ea77da2a889386d9e223808abda"
+   },
+   "decoded": 17,
+   "presented": 11,
+   "changed": [
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "uniform-reordered-potential",
+   "host": "pages",
+   "archive": 16620153518,
+   "files": {
+    "svg": "6257096a922ec7fa5d64f383b8c2c3696eabd0539f05e7289684083e860c8bf8",
+    "print6x": "eac18550374fecbd88826831d50e23b4ec12c9f6df3a8da7cba0ea9e580e8f59",
+    "tikz": "5d0a4b63fb1183e73a8ff6e47d887c585974207374f7bbba5c3a6fc3b3eb11a2",
+    "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+    "strobe": "e46eaf146bc146f9ef864cb64336790455fc5fece7de7fbecc76b1c2a5662bc5",
+    "webm": "b09153f6b53347655f5c1e0b18add3fef278e246b6b09cbff19b22eeab29ffc0"
+   },
+   "decoded": 18,
+   "presented": 11,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "uniform-equal-potential",
+   "host": "pages",
+   "archive": 16620153518,
+   "files": {
+    "svg": "49c8941d25cc8ce6eeb8f4ee20c6bd0878eeb61dfedc2a8b9d365fa2cf645e6f",
+    "print6x": "8a5fd802056d60bb09d48188fe7e1a6fd6e6f705a760c45d0b645ddd59f624a6",
+    "tikz": "f1cff4bb7596822c05d2e9cba02e631786153dd5268534a614997ba71e140d61",
+    "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+    "strobe": "34700641514a85963df4b86a9d60b3cf9140f539e4151123251a5d7a4b42abc3",
+    "webm": "0e78dd90fcec00f37fe0275379fb1d3f7e8e3477184260062fb061d853701d12"
+   },
+   "decoded": 16,
+   "presented": 10,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "deflection-capacitor-tube",
+   "host": "pages",
+   "archive": 16620153518,
+   "files": {
+    "svg": "5ea8684dfb4b81f6606489c4a4a8eeeaec2ba1a5d3ba175224056dd314c2aa56",
+    "print6x": "752998e1f6ae912aca93af23e92e6f833f24cddb7b2d3d3d748c89a1c4bb507d",
+    "tikz": "a5746a6be73f5b50ff012b66a76488bf2ee52beb357ecabdf8399211b6c1d804",
+    "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+    "strobe": "316f0587d0fee164621625745c37d19914cc5c66869fa91c9f7315b48d302dd5",
+    "webm": "9cd21121a9455c3ef9b4f487a1896fac9b5876649275e67eebc26e575d51d19c"
+   },
+   "decoded": 11,
+   "presented": 8,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "deflection-plate-contact",
+   "host": "root",
+   "archive": 16620062255,
+   "files": {
+    "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+    "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+    "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+    "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+    "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+    "webm": "e3018a7138c7b351557d3be8d1e9216cfc8062594c4618017b7e5290a735d967"
+   },
+   "decoded": 74,
+   "presented": 53,
+   "changed": [
+    "svg",
+    "webm"
+   ]
+  },
+  {
+   "id": "deflection-negative-charge",
+   "host": "root",
+   "archive": 16620062255,
+   "files": {
+    "svg": "0f85e2da3f7073d29361d1e08604134aa1cb4e2605a73a22aaf253f3b7671c0a",
+    "print6x": "0ac775871f430aa3e947002d682d89d7933bd47100a22eba0f7827937e8a1a10",
+    "tikz": "e9812ac67761cbdf211ad4f8cc46e96b252c3703b7a4efa625b64d0d3803363c",
+    "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+    "strobe": "ce81194d2289d30bc2403dda8dcc638fce4a31a8e83195b115797410904b42da",
+    "webm": "b4f77460e312b6d59ba6565f95409459e7eb0283d234a05cca3e3a1a6a187718"
+   },
+   "decoded": 20,
+   "presented": 13,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "deflection-neutral",
+   "host": "root",
+   "archive": 16620062255,
+   "files": {
+    "svg": "8d95502bf35ecd187546eea4428279897f66e516496488ca23f3d5f19f881a12",
+    "print6x": "f027b46f5f478324547809c0f976d1958f9dab9925d9a8b280beedfd853d235a",
+    "tikz": "0eb3c2626fc5f9209adbbc57301c3a9bc34c9e143a6c814f80466f383bb3de57",
+    "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+    "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+    "webm": "8ad3b004d63bf048a0c498fc6b6187e9acfd45f79326d9545129734b661e8b7e"
+   },
+   "decoded": 16,
+   "presented": 9,
+   "changed": [
+    "tikz",
+    "webm"
+   ]
+  },
+  {
+   "id": "deflection-plate-contact",
+   "host": "pages",
+   "archive": 16619843802,
+   "files": {
+    "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+    "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+    "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+    "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+    "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+    "webm": "d8a09104abdb2820c27be31c192baf3fc5b35e89c7c9b78384368c565a62de7a"
+   },
+   "decoded": 70,
+   "presented": 49,
+   "changed": [
+    "webm"
+   ]
+  },
+  {
+   "id": "deflection-negative-charge",
+   "host": "pages",
+   "archive": 16619843802,
+   "files": {
+    "svg": "0f85e2da3f7073d29361d1e08604134aa1cb4e2605a73a22aaf253f3b7671c0a",
+    "print6x": "0ac775871f430aa3e947002d682d89d7933bd47100a22eba0f7827937e8a1a10",
+    "tikz": "978b6033accc0d09f3a6961e72a2e9795bd055d30ce8156082362d0af8a6f910",
+    "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+    "strobe": "594aeab0b7bcfff05fad28658177dad1a199a48e08428bfbfd9b63bf33e04313",
+    "webm": "bbe42fb77dd964007417f762f2460e3048ccb65cfae0563093490f96564257de"
+   },
+   "decoded": 15,
+   "presented": 10,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "strobe",
+    "webm"
+   ]
+  },
+  {
+   "id": "deflection-neutral",
+   "host": "pages",
+   "archive": 16619843802,
+   "files": {
+    "svg": "5632525b2565ddc47893f46c9b9e0225b3f416891e0ece023be51c4d8a388d58",
+    "print6x": "fb37085db8d289e9087a38ff695a91d2cd98d5df6fbdde2fc1bab6c9c5af9501",
+    "tikz": "c9610ce735d4385116b9492b503971b8ad298d20a034b854c4609f0ec1aba0b3",
+    "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+    "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+    "webm": "474f566bc4c4cbc3f44819f8cb8fa42397e3f5bd35825fc33912bf30e605c98e"
+   },
+   "decoded": 13,
+   "presented": 8,
+   "changed": [
+    "svg",
+    "print6x",
+    "tikz",
+    "webm"
+   ]
+  }
+ ],
+ "science": [
+  {
+   "id": "dipole-opposite-charges",
+   "host": "web",
+   "frames": 53,
+   "final": 1.0124999999999977
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "host": "web",
+   "frames": 45,
+   "final": 1.0624999999999976
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "host": "web",
+   "frames": 44,
+   "final": 0.7499999999999986
+  },
+  {
+   "id": "uniform-reordered-potential",
+   "host": "web",
+   "frames": 46,
+   "final": 0.7791666666666651
+  },
+  {
+   "id": "uniform-equal-potential",
+   "host": "web",
+   "frames": 43,
+   "final": 0.6958333333333321
+  },
+  {
+   "id": "deflection-capacitor-tube",
+   "host": "web",
+   "frames": 44,
+   "final": 0.7291666666666653
+  },
+  {
+   "id": "deflection-negative-charge",
+   "host": "web",
+   "frames": 44,
+   "final": 0.7166666666666653
+  },
+  {
+   "id": "deflection-plate-contact",
+   "host": "web",
+   "frames": 29,
+   "final": 0.45355339059330274
+  },
+  {
+   "id": "deflection-neutral",
+   "host": "web",
+   "frames": 46,
+   "final": 0.7458333333333319
+  },
+  {
+   "id": "dipole-opposite-charges",
+   "host": "file",
+   "frames": 42,
+   "final": 0.912499999999998
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "host": "file",
+   "frames": 48,
+   "final": 0.8958333333333314
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "host": "file",
+   "frames": 41,
+   "final": 0.7458333333333319
+  },
+  {
+   "id": "uniform-reordered-potential",
+   "host": "file",
+   "frames": 42,
+   "final": 0.7499999999999986
+  },
+  {
+   "id": "uniform-equal-potential",
+   "host": "file",
+   "frames": 43,
+   "final": 0.6958333333333321
+  },
+  {
+   "id": "deflection-capacitor-tube",
+   "host": "file",
+   "frames": 44,
+   "final": 0.7291666666666653
+  },
+  {
+   "id": "deflection-negative-charge",
+   "host": "file",
+   "frames": 40,
+   "final": 0.7166666666666653
+  },
+  {
+   "id": "deflection-plate-contact",
+   "host": "file",
+   "frames": 25,
+   "final": 0.45355339059330274
+  },
+  {
+   "id": "deflection-neutral",
+   "host": "file",
+   "frames": 44,
+   "final": 0.7499999999999986
+  }
+ ],
+ "direct": [
+  {
+   "id": "dipole-opposite-charges",
+   "host": "web",
+   "edit": [
+    {
+     "group": "test-charge-ratio",
+     "key": "testChargeRatio",
+     "rejected": 2.2,
+     "accepted": -0.4,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.2000000000000002,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "dipole-opposite-charges",
+   "host": "file",
+   "edit": [
+    {
+     "group": "test-charge-ratio",
+     "key": "testChargeRatio",
+     "rejected": 2.2,
+     "accepted": -0.4,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.15000000000000005,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "host": "web",
+   "edit": [
+    {
+     "group": "test-charge-ratio",
+     "key": "testChargeRatio",
+     "rejected": 2.2,
+     "accepted": 0.4,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": true,
+   "at": 0.23333333333333364,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "host": "file",
+   "edit": [
+    {
+     "group": "test-charge-ratio",
+     "key": "testChargeRatio",
+     "rejected": 2.2,
+     "accepted": 0.4,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": true,
+   "at": 0.15000000000000005,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "host": "web",
+   "edit": [
+    {
+     "group": "uniform-potential-a",
+     "key": "phiA",
+     "rejected": 11,
+     "accepted": 1,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "uniform-potential-b",
+     "key": "phiB",
+     "rejected": 13,
+     "accepted": 5,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "uniform-potential-c",
+     "key": "phiC",
+     "rejected": 21,
+     "accepted": 9,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": true,
+   "at": 0.12916666666666665,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "host": "file",
+   "edit": [
+    {
+     "group": "uniform-potential-a",
+     "key": "phiA",
+     "rejected": 11,
+     "accepted": 1,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "uniform-potential-b",
+     "key": "phiB",
+     "rejected": 13,
+     "accepted": 5,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "uniform-potential-c",
+     "key": "phiC",
+     "rejected": 21,
+     "accepted": 9,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": true,
+   "at": 0.13333333333333333,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "uniform-reordered-potential",
+   "host": "web",
+   "edit": [
+    {
+     "group": "uniform-potential-a",
+     "key": "phiA",
+     "rejected": 11,
+     "accepted": 3,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.13333333333333333,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "uniform-reordered-potential",
+   "host": "file",
+   "edit": [
+    {
+     "group": "uniform-potential-a",
+     "key": "phiA",
+     "rejected": 11,
+     "accepted": 3,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.15000000000000005,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "uniform-equal-potential",
+   "host": "web",
+   "edit": [
+    {
+     "group": "uniform-potential-b",
+     "key": "phiB",
+     "rejected": 13,
+     "accepted": 5,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.13333333333333333,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "uniform-equal-potential",
+   "host": "file",
+   "edit": [
+    {
+     "group": "uniform-potential-b",
+     "key": "phiB",
+     "rejected": 13,
+     "accepted": 5,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.15000000000000005,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "deflection-capacitor-tube",
+   "host": "web",
+   "edit": [
+    {
+     "group": "tube-entry-inputs",
+     "key": "testChargeRatio",
+     "rejected": 2.2,
+     "accepted": 1.2,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "tube-entry-inputs",
+     "key": "uAccelV",
+     "rejected": 34,
+     "accepted": 18,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "tube-deflection-voltage",
+     "key": "uDeflectV",
+     "rejected": 17,
+     "accepted": 10,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.15000000000000005,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "deflection-capacitor-tube",
+   "host": "file",
+   "edit": [
+    {
+     "group": "tube-entry-inputs",
+     "key": "testChargeRatio",
+     "rejected": 2.2,
+     "accepted": 1.2,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "tube-entry-inputs",
+     "key": "uAccelV",
+     "rejected": 34,
+     "accepted": 18,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "tube-deflection-voltage",
+     "key": "uDeflectV",
+     "rejected": 17,
+     "accepted": 10,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.13333333333333333,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "deflection-plate-contact",
+   "host": "web",
+   "edit": [
+    {
+     "group": "tube-deflection-voltage",
+     "key": "uDeflectV",
+     "rejected": 17,
+     "accepted": 14,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.47796447300925093,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "deflection-plate-contact",
+   "host": "file",
+   "edit": [
+    {
+     "group": "tube-deflection-voltage",
+     "key": "uDeflectV",
+     "rejected": 17,
+     "accepted": 14,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.47796447300925093,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "deflection-negative-charge",
+   "host": "web",
+   "edit": [
+    {
+     "group": "tube-entry-inputs",
+     "key": "testChargeRatio",
+     "rejected": -2.2,
+     "accepted": -0.8,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "tube-deflection-voltage",
+     "key": "uDeflectV",
+     "rejected": 17,
+     "accepted": 10,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.13333333333333333,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "deflection-negative-charge",
+   "host": "file",
+   "edit": [
+    {
+     "group": "tube-entry-inputs",
+     "key": "testChargeRatio",
+     "rejected": -2.2,
+     "accepted": -0.8,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "tube-deflection-voltage",
+     "key": "uDeflectV",
+     "rejected": 17,
+     "accepted": 10,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.13333333333333333,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "deflection-neutral",
+   "host": "web",
+   "edit": [
+    {
+     "group": "tube-entry-inputs",
+     "key": "uAccelV",
+     "rejected": 34,
+     "accepted": 20,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "tube-deflection-voltage",
+     "key": "uDeflectV",
+     "rejected": 17,
+     "accepted": 10,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.12916666666666665,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  },
+  {
+   "id": "deflection-neutral",
+   "host": "file",
+   "edit": [
+    {
+     "group": "tube-entry-inputs",
+     "key": "uAccelV",
+     "rejected": 34,
+     "accepted": 20,
+     "stayedAtInitial": true
+    },
+    {
+     "group": "tube-deflection-voltage",
+     "key": "uDeflectV",
+     "rejected": 17,
+     "accepted": 10,
+     "stayedAtInitial": true
+    }
+   ],
+   "geometry": false,
+   "at": 0.13333333333333333,
+   "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+  }
+ ],
+ "touch": [
+  {
+   "id": "equal-same-sign-charges",
+   "host": "web",
+   "control": "x1",
+   "delta": 0.29999999999999993,
+   "cdp": "Input.dispatchTouchEvent"
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "host": "file",
+   "control": "x1",
+   "delta": 0.29999999999999993,
+   "cdp": "Input.dispatchTouchEvent"
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "host": "web",
+   "control": "startY",
+   "delta": 0.30000000000000004,
+   "cdp": "Input.dispatchTouchEvent"
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "host": "file",
+   "control": "startY",
+   "delta": 0.30000000000000004,
+   "cdp": "Input.dispatchTouchEvent"
+  }
+ ],
+ "results": {
+  "16620801288": {
+   "zip": "sha256:dfb87c62ac68245db8d0b98a963a6ef131af8b91c2a8b7e4d02706f1f7837420",
+   "reports": {
+    "byok-audit/report.json": "58ae52e37842a0184c4eb26906f9f9b7463057707361c6565fd9973038a070ba",
+    "byok-audit/vault-report.json": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9"
+   },
+   "summaries": {
+    "byok-audit/report.json": [
+     "deployment",
+     "cors",
+     "fixtureEndToEnd",
+     "realAuthenticatedProvider"
+    ],
+    "byok-audit/vault-report.json": [
+     "offlineTool",
+     "importUnlockSwitch",
+     "refreshAndForget",
+     "cloudCiphertextFixture"
+    ]
+   },
+   "extras": {},
+   "n": 14,
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5"
+  },
+  "16620715986": {
+   "zip": "sha256:336bf8468c0c96894f4c7c47bdaf99ee5cde5bf7a2cee89ff5a1175fa352c6f2",
+   "reports": [
+    {
+     "path": "artifacts/dot-direct-e01-native-touch/report.json",
+     "hash": "7ead0a549e37f527fd3dc058e1aab1839215378913b6b541f3f95f0b2cd9d957",
+     "rows": [
+      {
+       "id": "equal-same-sign-charges",
+       "host": "web",
+       "control": "x1",
+       "delta": 0.29999999999999993,
+       "cdp": "Input.dispatchTouchEvent"
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "host": "file",
+       "control": "x1",
+       "delta": 0.29999999999999993,
+       "cdp": "Input.dispatchTouchEvent"
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "host": "web",
+       "control": "startY",
+       "delta": 0.30000000000000004,
+       "cdp": "Input.dispatchTouchEvent"
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "host": "file",
+       "control": "startY",
+       "delta": 0.30000000000000004,
+       "cdp": "Input.dispatchTouchEvent"
+      }
+     ],
+     "kind": "touch"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5",
+   "identity": "aec43b282a22f995e78ef18be6b366f9a82ac0a8a6c875732d31e1c459429660",
+   "screens": 12
+  },
+  "16620707136": {
+   "zip": "sha256:7fc735a780777c239983b99d0c7e43c1ca61ef4956e10b7ff5871d1b003b1d80",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-0/report.json",
+     "hash": "8f738ead2ea6d941684eceac4e8dc2450c137377083b837134cf501b0cdb3f27",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 15,
+       "native": 9,
+       "physicalTimes": [
+        3.129166666666717,
+        3.5791666666667394
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 0.8035714285714286
+       },
+       "output": {
+        "svg": "1b4ffc966a5ac1e4ec26f0c29a576c523111a5ca4d0407d9e34355b8de0679d9",
+        "print6x": "8398f2b13fcebcf84b596e779a97b44b24d178a4825b3f21fe87262b18243fa9",
+        "tikz": "a6ca3eb1c055e6fe719efbab91e144c7f4aef041c97845cd9ced3db28d4eb9a9",
+        "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+        "strobe": "ae883a282d7c1782c169012fd80a2370b49d773edbbf54c601374b66cf884878",
+        "webm": "3cfe23e795ca68bb78465b269cbd459160beccef22208bb3ba5f6e62ea33b8c7"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 14,
+       "native": 9,
+       "physicalTimes": [
+        2.8125000000000346,
+        3.2125000000000545
+       ],
+       "metrics": {
+        "frames": 14,
+        "decodedUnique": 14,
+        "firstLastRGBmeanDelta": 0.8392237103174603
+       },
+       "output": {
+        "svg": "07f61e47fda4220afe45d65f8f6f9bd77e6a30595738f508fb5a6a5f7a10d5d2",
+        "print6x": "44281f2dc61f884b7067c98a985743d3b357224454569325b9f6246941e8017c",
+        "tikz": "cce8da643f71ed16d23a3d24457e23a011600046980a97a00d09776c6eed1b4a",
+        "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+        "strobe": "2071c0d6f0566129dadf4836a281348420df568575a074e76aba5ae8d00c2124",
+        "webm": "f6effb8859a750af97e884a72515bc7cf8191115c690eaf9207347ff746e1fd4"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 14,
+       "native": 9,
+       "physicalTimes": [
+        2.4500000000000166,
+        2.900000000000039
+       ],
+       "metrics": {
+        "frames": 14,
+        "decodedUnique": 14,
+        "firstLastRGBmeanDelta": 1.0259796626984128
+       },
+       "output": {
+        "svg": "e71297de35b9ffa389b520d6e505eeace35c960ba792ec4921a175c302d7fd36",
+        "print6x": "c3987ed54b8608e3b2510dc5f643bd9c7609c976373492df63e8819d678cf5af",
+        "tikz": "b0d710c024a7bae45866c3f6f473b402be2cd9b45bbea42ec7c935654bb167f6",
+        "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+        "strobe": "c3483fcc02adaee2a1325d268a7f8fe27abaa4bd57a7ca085670dab0574efed1",
+        "webm": "f0b891b767c0e4092fcddcf2708a596b6f20fd2005e6c257fd7f5593cb0867d4"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "953ba0ede48cf3f9d76750b176e08add4ba8c6cb414354f5aab9e1365b564f2f"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5",
+   "identity": "aec43b282a22f995e78ef18be6b366f9a82ac0a8a6c875732d31e1c459429660",
+   "screens": 12
+  },
+  "16620686825": {
+   "zip": "sha256:c2bfd4ba475094ca9e5424fdda81d9789f8cf94dd980fd204964726297f0f8d5",
+   "reports": {
+    "recovery-pages/report.json": "de1c17cf6016358c9ca4f7bf53d58e389ccb186c12809f7df69e5343abb09563"
+   },
+   "summaries": {
+    "recovery-pages/report.json": [
+     "default",
+     "wave-valid",
+     "model-only",
+     "missing-preset",
+     "legacy-canonical",
+     "missing-model",
+     "failed-positive-chunk",
+     "presenter-precedence"
+    ]
+   },
+   "extras": {},
+   "n": 5,
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5"
+  },
+  "16620652034": {
+   "zip": "sha256:c69a560b84a86d5daeec979b9a4a4136efec2006f79a2813a81a1d8a0b61a85d",
+   "reports": [
+    {
+     "path": "evidence/exports-root-0/report.json",
+     "hash": "51282b54fe77132281008b2ab5e8834456a91fd722381c7a229d848915e5414b",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 15,
+       "native": 9,
+       "physicalTimes": [
+        3.095833333333382,
+        3.5458333333334044
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 0.8035714285714286
+       },
+       "output": {
+        "svg": "97aabfa796bb8fa25e99f3c8e475fd89a7024bc79a539708aafc171506dbe2e6",
+        "print6x": "5bc01e9e5864a57a902332bcbfd3d4a03cae8c060f6ea9a05c45d74214b9ecfc",
+        "tikz": "3a7e3f6557c8e608754c7c3ad6ef3d84282f0a55552e87fe7632c602b111e0ea",
+        "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+        "strobe": "69f0e1a0beba9ff2d40d651ac3c063cc9f37e784439f00c4326a4f3a68214b67",
+        "webm": "a0ed60a57b45d591a823d553fd60cd28e32eb725a55e9bc9cad323465af87689"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 13,
+       "native": 10,
+       "physicalTimes": [
+        2.7791666666666996,
+        3.229166666666722
+       ],
+       "metrics": {
+        "frames": 13,
+        "decodedUnique": 13,
+        "firstLastRGBmeanDelta": 0.8488963293650794
+       },
+       "output": {
+        "svg": "47fe7525f6398f42732cc38ec8fd08cdd360997056400303cb43b24464d94899",
+        "print6x": "af94847dc686d32a164ef071477b8951e6383766df5e2cd50b8c79b5fce5d8d3",
+        "tikz": "bb219adab098871a2f3e1ad6625d80e8741de58edf09239630e8925c896f3ef5",
+        "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+        "strobe": "6af19722c7b9db265e9def6c898d21f6a2feb08309987608c28c87ea9cd777af",
+        "webm": "9ec0147047c3f55d52e181abce445e4c22cc4091b9c0a2dc976b2833ec5d68e5"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 15,
+       "native": 9,
+       "physicalTimes": [
+        2.833333333333369,
+        3.333333333333394
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 0.8781001984126984
+       },
+       "output": {
+        "svg": "ec968ab4901d98c8a468a2e5a546645b8eb14094c66f05bfa2d6cf19b458bbd6",
+        "print6x": "a1234d450a3abbba0e01a620ef04c1a5d66ef0e00d2a6046f18c3a846cd30e7d",
+        "tikz": "6e9942afa9cfe6420bf35f9f327a0cfc84117df8b826c2f973971e916a2cfd12",
+        "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+        "strobe": "e94e4624d109df9f258d8bff1226fcc4aa0c9f99443c28531bfb2c035f95bd78",
+        "webm": "f0e29dc177d3c34c8c0e321762a84c5e800f0465100c96656e2c8586592b3ad3"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "b219efdb65b4d2ef7263dd7f0cf6489424553b29bf960705a4aed78209e533e0"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "b246d017de438e41755880e512ba24c5e8f2d4608eeb54b7a838dd4807485ab9",
+   "identity": "630bebbd1912707b11bf6da46e1ffba7d0fcdafb2a7d663c1bd483cbeafc80e4",
+   "screens": 12
+  },
+  "16620631187": {
+   "zip": "sha256:8b1a951c004e9850ba8c0ed466f7adc1664e2701b963854dbdc285c1fc7d01c3",
+   "reports": {
+    "p03-benign-presenter-root/report.json": "13a2a09282b1097070a00a58a64393a85ce6c41353cc4cfbbabe9bc9d9280ad7",
+    "pwa-vault/report.json": "633d0f79f842640b5a6a0c8500d3dbca86c620694fd11a110caf8075562e2f69"
+   },
+   "summaries": {
+    "p03-benign-presenter-root/report.json": {
+     "checks": [
+      "actual base and JS entry confirmed",
+      "real isolated presenter window contains no second simulation",
+      "approved actual E04 classroom notes from primary",
+      "actual playing time published by primary to second window",
+      "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+      "actual previous beat resets and pauses via approved authored deck",
+      "closed primary leaves stale snapshot without active presenter controls",
+      "zero page/HTTP/external errors"
+     ]
+    },
+    "pwa-vault/report.json": {
+     "checks": [
+      "real service worker controls route and precache",
+      "real UI saves one IndexedDB record",
+      "offline reload still controlled",
+      "IndexedDB exact persisted record after offline reload",
+      "actual offline UI ZIP download",
+      "offline lazy model switch and new real record",
+      "fresh context actual ZIP import restores exact user record",
+      "import persisted after fresh reload",
+      "zero page/console/external/HTTP errors"
+     ]
+    }
+   },
+   "extras": {},
+   "n": 12,
+   "manifest": "b246d017de438e41755880e512ba24c5e8f2d4608eeb54b7a838dd4807485ab9"
+  },
+  "16620551486": {
+   "zip": "sha256:b8330c93bd4ca20da72766b029f00b1f282fc87d4284be0416c373dbcf749328",
+   "reports": {
+    "p03-safe-export/report.json": "b33913a7a8687420bcf7d1d79263ca09437c6e4a38448dcee93895bb6fcaf2f6"
+   },
+   "summaries": {
+    "p03-safe-export/report.json": {
+     "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+     "basePrefix": "/PhysForge/",
+     "perf": {
+      "samples": 120,
+      "spanMs": 1983.1999999999998,
+      "medianDtMs": 16.699999999999818,
+      "p95DtMs": 16.800000000000182,
+      "maxDtMs": 16.800000000000182,
+      "environment": "headless public runner, not physical GPU/iPad/projector"
+     },
+     "objects": [
+      {
+       "key": "strobe",
+       "name": "strobe-em-induction-double-rod-strobe.png",
+       "bytes": 118471,
+       "sha256": "f7fab898f39041ec40d1668f69ac38c2f8beed49b02c5cb7016760c63f4a33d6"
+      },
+      {
+       "key": "recording",
+       "name": "recording-em-induction-double-rod-recording.webm",
+       "bytes": 58771,
+       "sha256": "93a65cd9d7c0c1f392e02511cb36dfb9778b4ef1cdc81ecfadf97bdc0c23ad63"
+      },
+      {
+       "key": "diagram",
+       "name": "diagram-em-induction-double-rod-diagram.svg",
+       "bytes": 12058,
+       "sha256": "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca"
+      },
+      {
+       "key": "typeset",
+       "name": "typeset-em-induction-double-rod.tex",
+       "bytes": 2895,
+       "sha256": "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004"
+      },
+      {
+       "key": "annotation",
+       "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+       "bytes": 704480,
+       "sha256": "d6c2efa96dadb1d515caf1d487b0d5f98b57e5ecd26bb344e5e45b8caec5bb41"
+      }
+     ]
+    }
+   },
+   "extras": {
+    "p03-safe-export/E04_3d-to-flat-hybrid.json": [
+     1196,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E04_flat-to-3d-hybrid.json": [
+     1084,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E10_3d-to-flat-hybrid.json": [
+     622,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E10_flat-to-3d-hybrid.json": [
+     624,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ]
+   },
+   "n": 20,
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5"
+  },
+  "16620208079": {
+   "zip": "sha256:02121b01d33712e887263bb10c8b47e6dd32e980cdbba21c5eccf6b6304a2748",
+   "reports": {
+    "recovery-root/report.json": "d2156c925641bbd4b4ef1ff1d6e22071b0196c711209e088cccaa4399c8b94e4"
+   },
+   "summaries": {
+    "recovery-root/report.json": [
+     "default",
+     "wave-valid",
+     "model-only",
+     "missing-preset",
+     "legacy-canonical",
+     "missing-model",
+     "failed-positive-chunk",
+     "presenter-precedence"
+    ]
+   },
+   "extras": {},
+   "n": 5,
+   "manifest": "b246d017de438e41755880e512ba24c5e8f2d4608eeb54b7a838dd4807485ab9"
+  },
+  "16620203239": {
+   "zip": "sha256:53382f77e6c0bd00f54935fb50dbcd23428a62869f75e7d24ee918ac49dd3008",
+   "reports": [
+    {
+     "path": "evidence/exports-root-1/report.json",
+     "hash": "0c29bf58d60602e8e99b8fe43087cad469f3a9fd44f283f5d7ffa2d4b55951ad",
+     "rows": [
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 15,
+       "native": 7,
+       "physicalTimes": [
+        5.295833333333353,
+        5.9124999999999845
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 1.1057167658730158
+       },
+       "output": {
+        "svg": "8d0c9fddafd2c8efe6912a1a83f636bd590aec4b8e454c5235613eae80abb700",
+        "print6x": "d2f4abf09accbcae584cdb2c8b98cfd0c9ca2bc49a64d1684b4db27b6fd6538c",
+        "tikz": "ebe65f2d9a32e3bb80c1dccad499cc3bb2e5d0b8d1f1329cb031bfddbbfe1be0",
+        "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+        "strobe": "59e388ed76e29c013792fa318cbe22220e946c58e87bdf2dc45240961bf55aff",
+        "webm": "1c770a2cdd3fe3d2dd5516993ed2a31da53eab24c04c80557db035557989deeb"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 16,
+       "native": 10,
+       "physicalTimes": [
+        5.9124999999999845,
+        6.529166666666616
+       ],
+       "metrics": {
+        "frames": 16,
+        "decodedUnique": 16,
+        "firstLastRGBmeanDelta": 1.7759176587301588
+       },
+       "output": {
+        "svg": "a1f4b240d76f8311da73fa4539ca17dfaad259a0a8385dc2eb3585732127b67b",
+        "print6x": "843380d2739779178e210735b18133c199bb39125193d5233d2d1896895afa93",
+        "tikz": "0b4f34f8cefd4d57b6dc223dac4aa2f7d63990d5c3f840163595728054c7607c",
+        "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+        "strobe": "29712053a365075f25860dd240de92f26f27291bc6ddd15e03d398ee14bf1b9e",
+        "webm": "d42d051513e593fc5533c4c805a8c0ade9c1f4ebf68080a8127dbb4fb15f0d8a"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 17,
+       "native": 11,
+       "physicalTimes": [
+        3.129166666666717,
+        3.795833333333417
+       ],
+       "metrics": {
+        "frames": 17,
+        "decodedUnique": 17,
+        "firstLastRGBmeanDelta": 1.3461681547619047
+       },
+       "output": {
+        "svg": "9dc07a2ea91e6ec4e2a5b1e84ebd76c5d756dc567071404efaba66f9f1fbf49e",
+        "print6x": "c46f9515477eadd4d2492fa037ffedda402b39a3009b3b6b266859b65e840505",
+        "tikz": "2aa05e7fbac9e99179b2ef7dbf09061a2a98748f4772490e0ff6f656126cdaa5",
+        "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+        "strobe": "fe3fa8a328bb3ccbbb9339560de79c55eab49efc9d2ca0268cc07860ce937ef1",
+        "webm": "5ef2bb7ca3bc3c901c1827c18aad1338f1270ea77da2a889386d9e223808abda"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "c53fc3840879dcf9d5b71519e2a3f77db571cd6708e61f6d891f7237bf107466"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "b246d017de438e41755880e512ba24c5e8f2d4608eeb54b7a838dd4807485ab9",
+   "identity": "630bebbd1912707b11bf6da46e1ffba7d0fcdafb2a7d663c1bd483cbeafc80e4",
+   "screens": 12
+  },
+  "16620153518": {
+   "zip": "sha256:fe701b010eb617a2b47f3ababe96e42e56abccbbd929e980c64f40c6e8a3c8d5",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-1/report.json",
+     "hash": "3201900e2f082d2a658b2f281dae3a92087793753efdbc66ed68b650b8f2dbde",
+     "rows": [
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 18,
+       "native": 11,
+       "physicalTimes": [
+        6.7458333333332705,
+        7.295833333333239
+       ],
+       "metrics": {
+        "frames": 18,
+        "decodedUnique": 18,
+        "firstLastRGBmeanDelta": 1.1067088293650793
+       },
+       "output": {
+        "svg": "6257096a922ec7fa5d64f383b8c2c3696eabd0539f05e7289684083e860c8bf8",
+        "print6x": "eac18550374fecbd88826831d50e23b4ec12c9f6df3a8da7cba0ea9e580e8f59",
+        "tikz": "5d0a4b63fb1183e73a8ff6e47d887c585974207374f7bbba5c3a6fc3b3eb11a2",
+        "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+        "strobe": "e46eaf146bc146f9ef864cb64336790455fc5fece7de7fbecc76b1c2a5662bc5",
+        "webm": "b09153f6b53347655f5c1e0b18add3fef278e246b6b09cbff19b22eeab29ffc0"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 16,
+       "native": 10,
+       "physicalTimes": [
+        5.6791666666666645,
+        6.229166666666633
+       ],
+       "metrics": {
+        "frames": 16,
+        "decodedUnique": 16,
+        "firstLastRGBmeanDelta": 1.7197420634920635
+       },
+       "output": {
+        "svg": "49c8941d25cc8ce6eeb8f4ee20c6bd0878eeb61dfedc2a8b9d365fa2cf645e6f",
+        "print6x": "8a5fd802056d60bb09d48188fe7e1a6fd6e6f705a760c45d0b645ddd59f624a6",
+        "tikz": "f1cff4bb7596822c05d2e9cba02e631786153dd5268534a614997ba71e140d61",
+        "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+        "strobe": "34700641514a85963df4b86a9d60b3cf9140f539e4151123251a5d7a4b42abc3",
+        "webm": "0e78dd90fcec00f37fe0275379fb1d3f7e8e3477184260062fb061d853701d12"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 11,
+       "native": 8,
+       "physicalTimes": [
+        5.933333333333317,
+        6.383333333333291
+       ],
+       "metrics": {
+        "frames": 11,
+        "decodedUnique": 11,
+        "firstLastRGBmeanDelta": 1.0245535714285714
+       },
+       "output": {
+        "svg": "5ea8684dfb4b81f6606489c4a4a8eeeaec2ba1a5d3ba175224056dd314c2aa56",
+        "print6x": "752998e1f6ae912aca93af23e92e6f833f24cddb7b2d3d3d748c89a1c4bb507d",
+        "tikz": "a5746a6be73f5b50ff012b66a76488bf2ee52beb357ecabdf8399211b6c1d804",
+        "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+        "strobe": "316f0587d0fee164621625745c37d19914cc5c66869fa91c9f7315b48d302dd5",
+        "webm": "9cd21121a9455c3ef9b4f487a1896fac9b5876649275e67eebc26e575d51d19c"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "64cb381f524b25381d084088ca72a2a1a4de3e1bafd01e9e194f2f9ea08cd1e9"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5",
+   "identity": "aec43b282a22f995e78ef18be6b366f9a82ac0a8a6c875732d31e1c459429660",
+   "screens": 12
+  },
+  "16620062255": {
+   "zip": "sha256:ae0841b771b483a1b0ca7c081b9a22ba61890308443314bc7e4d57c01817b801",
+   "reports": [
+    {
+     "path": "evidence/exports-root-2/report.json",
+     "hash": "05df7bd05817a4c1479b79892d4af92dcb3c00e8f44624984810aec1977067b7",
+     "rows": [
+      {
+       "id": "deflection-plate-contact",
+       "frames": 74,
+       "native": 53,
+       "physicalTimes": [
+        0.45355339059330274,
+        0.45355339059330274
+       ],
+       "metrics": {
+        "frames": 74,
+        "decodedUnique": 31,
+        "firstLastRGBmeanDelta": 1.0107886904761905,
+        "uncorrectedDecoderWorst": 14.369109623015873,
+        "declaredRange": "pc",
+        "declaredMatrix": "bt709",
+        "actualSourceRGBWorstMeanDelta": 1.1402529761904763
+       },
+       "output": {
+        "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+        "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+        "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+        "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+        "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+        "webm": "e3018a7138c7b351557d3be8d1e9216cfc8062594c4618017b7e5290a735d967"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 20,
+       "native": 13,
+       "physicalTimes": [
+        2.966666666666709,
+        3.666666666666744
+       ],
+       "metrics": {
+        "frames": 20,
+        "decodedUnique": 20,
+        "firstLastRGBmeanDelta": 1.2702132936507937
+       },
+       "output": {
+        "svg": "0f85e2da3f7073d29361d1e08604134aa1cb4e2605a73a22aaf253f3b7671c0a",
+        "print6x": "0ac775871f430aa3e947002d682d89d7933bd47100a22eba0f7827937e8a1a10",
+        "tikz": "e9812ac67761cbdf211ad4f8cc46e96b252c3703b7a4efa625b64d0d3803363c",
+        "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+        "strobe": "ce81194d2289d30bc2403dda8dcc638fce4a31a8e83195b115797410904b42da",
+        "webm": "b4f77460e312b6d59ba6565f95409459e7eb0283d234a05cca3e3a1a6a187718"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 16,
+       "native": 9,
+       "physicalTimes": [
+        2.3791666666666798,
+        3.0458333333333796
+       ],
+       "metrics": {
+        "frames": 16,
+        "decodedUnique": 16,
+        "firstLastRGBmeanDelta": 0.8905009920634921
+       },
+       "output": {
+        "svg": "8d95502bf35ecd187546eea4428279897f66e516496488ca23f3d5f19f881a12",
+        "print6x": "f027b46f5f478324547809c0f976d1958f9dab9925d9a8b280beedfd853d235a",
+        "tikz": "0eb3c2626fc5f9209adbbc57301c3a9bc34c9e143a6c814f80466f383bb3de57",
+        "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+        "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+        "webm": "8ad3b004d63bf048a0c498fc6b6187e9acfd45f79326d9545129734b661e8b7e"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "ce72f97d365c4639c7d1b56beb206a5f2194199ff9eb4775467f6b540cccb881"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "b246d017de438e41755880e512ba24c5e8f2d4608eeb54b7a838dd4807485ab9",
+   "identity": "630bebbd1912707b11bf6da46e1ffba7d0fcdafb2a7d663c1bd483cbeafc80e4",
+   "screens": 12
+  },
+  "16619882491": {
+   "zip": "sha256:cb4a6dbd5038bd135433847f1ba789514643ae9eb4870bc5e439a3e3346413bd",
+   "reports": [
+    {
+     "path": "artifacts/dot-direct-e01-stock/report.json",
+     "hash": "4ad405566d496ad0dc015ca5b7a70acb7ff5f77b6b4de796c4b2b4b2bbbd28d0",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "host": "web",
+       "edit": [
+        {
+         "group": "test-charge-ratio",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": -0.4,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.2000000000000002,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "dipole-opposite-charges",
+       "host": "file",
+       "edit": [
+        {
+         "group": "test-charge-ratio",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": -0.4,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.15000000000000005,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "host": "web",
+       "edit": [
+        {
+         "group": "test-charge-ratio",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": 0.4,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": true,
+       "at": 0.23333333333333364,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "host": "file",
+       "edit": [
+        {
+         "group": "test-charge-ratio",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": 0.4,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": true,
+       "at": 0.15000000000000005,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "host": "web",
+       "edit": [
+        {
+         "group": "uniform-potential-a",
+         "key": "phiA",
+         "rejected": 11,
+         "accepted": 1,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "uniform-potential-b",
+         "key": "phiB",
+         "rejected": 13,
+         "accepted": 5,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "uniform-potential-c",
+         "key": "phiC",
+         "rejected": 21,
+         "accepted": 9,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": true,
+       "at": 0.12916666666666665,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "host": "file",
+       "edit": [
+        {
+         "group": "uniform-potential-a",
+         "key": "phiA",
+         "rejected": 11,
+         "accepted": 1,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "uniform-potential-b",
+         "key": "phiB",
+         "rejected": 13,
+         "accepted": 5,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "uniform-potential-c",
+         "key": "phiC",
+         "rejected": 21,
+         "accepted": 9,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": true,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "host": "web",
+       "edit": [
+        {
+         "group": "uniform-potential-a",
+         "key": "phiA",
+         "rejected": 11,
+         "accepted": 3,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "host": "file",
+       "edit": [
+        {
+         "group": "uniform-potential-a",
+         "key": "phiA",
+         "rejected": 11,
+         "accepted": 3,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.15000000000000005,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-equal-potential",
+       "host": "web",
+       "edit": [
+        {
+         "group": "uniform-potential-b",
+         "key": "phiB",
+         "rejected": 13,
+         "accepted": 5,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-equal-potential",
+       "host": "file",
+       "edit": [
+        {
+         "group": "uniform-potential-b",
+         "key": "phiB",
+         "rejected": 13,
+         "accepted": 5,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.15000000000000005,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "host": "web",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": 1.2,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-entry-inputs",
+         "key": "uAccelV",
+         "rejected": 34,
+         "accepted": 18,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.15000000000000005,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "host": "file",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": 1.2,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-entry-inputs",
+         "key": "uAccelV",
+         "rejected": 34,
+         "accepted": 18,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-plate-contact",
+       "host": "web",
+       "edit": [
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 14,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.47796447300925093,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-plate-contact",
+       "host": "file",
+       "edit": [
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 14,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.47796447300925093,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-negative-charge",
+       "host": "web",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "testChargeRatio",
+         "rejected": -2.2,
+         "accepted": -0.8,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-negative-charge",
+       "host": "file",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "testChargeRatio",
+         "rejected": -2.2,
+         "accepted": -0.8,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-neutral",
+       "host": "web",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "uAccelV",
+         "rejected": 34,
+         "accepted": 20,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.12916666666666665,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-neutral",
+       "host": "file",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "uAccelV",
+         "rejected": 34,
+         "accepted": 20,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      }
+     ],
+     "kind": "direct"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5",
+   "identity": "aec43b282a22f995e78ef18be6b366f9a82ac0a8a6c875732d31e1c459429660",
+   "screens": 52
+  },
+  "16619843802": {
+   "zip": "sha256:59ae71f07fc9ae1299d67c7179ad1cc42dd9e2ecf519cfff0dc02566e95fcfd9",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-2/report.json",
+     "hash": "ea63800026011d7de6dbd71e0c710e871f12bbfc5ea0ea84f24c68d1e04e0885",
+     "rows": [
+      {
+       "id": "deflection-plate-contact",
+       "frames": 70,
+       "native": 49,
+       "physicalTimes": [
+        0.45355339059330274,
+        0.45355339059330274
+       ],
+       "metrics": {
+        "frames": 70,
+        "decodedUnique": 40,
+        "firstLastRGBmeanDelta": 1.0149429563492063,
+        "uncorrectedDecoderWorst": 14.361483134920634,
+        "declaredRange": "pc",
+        "declaredMatrix": "bt709",
+        "actualSourceRGBWorstMeanDelta": 1.1171875
+       },
+       "output": {
+        "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+        "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+        "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+        "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+        "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+        "webm": "d8a09104abdb2820c27be31c192baf3fc5b35e89c7c9b78384368c565a62de7a"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 15,
+       "native": 10,
+       "physicalTimes": [
+        5.57916666666667,
+        6.079166666666642
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 1.0285218253968254
+       },
+       "output": {
+        "svg": "0f85e2da3f7073d29361d1e08604134aa1cb4e2605a73a22aaf253f3b7671c0a",
+        "print6x": "0ac775871f430aa3e947002d682d89d7933bd47100a22eba0f7827937e8a1a10",
+        "tikz": "978b6033accc0d09f3a6961e72a2e9795bd055d30ce8156082362d0af8a6f910",
+        "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+        "strobe": "594aeab0b7bcfff05fad28658177dad1a199a48e08428bfbfd9b63bf33e04313",
+        "webm": "bbe42fb77dd964007417f762f2460e3048ccb65cfae0563093490f96564257de"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 13,
+       "native": 8,
+       "physicalTimes": [
+        2.3500000000000116,
+        2.7500000000000315
+       ],
+       "metrics": {
+        "frames": 13,
+        "decodedUnique": 13,
+        "firstLastRGBmeanDelta": 0.8888268849206349
+       },
+       "output": {
+        "svg": "5632525b2565ddc47893f46c9b9e0225b3f416891e0ece023be51c4d8a388d58",
+        "print6x": "fb37085db8d289e9087a38ff695a91d2cd98d5df6fbdde2fc1bab6c9c5af9501",
+        "tikz": "c9610ce735d4385116b9492b503971b8ad298d20a034b854c4609f0ec1aba0b3",
+        "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+        "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+        "webm": "474f566bc4c4cbc3f44819f8cb8fa42397e3f5bd35825fc33912bf30e605c98e"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "5ec903db8246f7c0cc5c0ca44a0cbb8daf6eed6cd023305c74ad6c04cb6f55fe"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5",
+   "identity": "aec43b282a22f995e78ef18be6b366f9a82ac0a8a6c875732d31e1c459429660",
+   "screens": 12
+  },
+  "16619799044": {
+   "zip": "sha256:0125c1d1658eb0cb8ce5f0273e1ca94d8b32860083be5cde7a25054a4857b97c",
+   "reports": {
+    "p03-safe-export/report.json": "7c4de7530e3b5d9e6eb5a29a12a98c424064b5bc48edcee6e50dc2df8b2c3279"
+   },
+   "summaries": {
+    "p03-safe-export/report.json": {
+     "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+     "basePrefix": "/",
+     "perf": {
+      "samples": 120,
+      "spanMs": 1983.2000000000003,
+      "medianDtMs": 16.699999999999818,
+      "p95DtMs": 16.799999999999727,
+      "maxDtMs": 16.800000000000182,
+      "environment": "headless public runner, not physical GPU/iPad/projector"
+     },
+     "objects": [
+      {
+       "key": "strobe",
+       "name": "strobe-em-induction-double-rod-strobe.png",
+       "bytes": 118696,
+       "sha256": "ae87519ea02a634fbcf1e5b5fd99828839ba4ea0994ebde8b345e8245c38d3bb"
+      },
+      {
+       "key": "recording",
+       "name": "recording-em-induction-double-rod-recording.webm",
+       "bytes": 102142,
+       "sha256": "51188745a8b988a711c18780233bdef86ba911524c6dc835c8e2875c71ab8153"
+      },
+      {
+       "key": "diagram",
+       "name": "diagram-em-induction-double-rod-diagram.svg",
+       "bytes": 12058,
+       "sha256": "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca"
+      },
+      {
+       "key": "typeset",
+       "name": "typeset-em-induction-double-rod.tex",
+       "bytes": 2895,
+       "sha256": "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004"
+      },
+      {
+       "key": "annotation",
+       "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+       "bytes": 704757,
+       "sha256": "7ca6f5d9dc217035d11692761a827ef4c064edaeac876e003d13ede912e04d58"
+      }
+     ]
+    }
+   },
+   "extras": {
+    "p03-safe-export/E04_3d-to-flat-hybrid.json": [
+     1694,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E04_flat-to-3d-hybrid.json": [
+     1589,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E10_3d-to-flat-hybrid.json": [
+     747,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E10_flat-to-3d-hybrid.json": [
+     873,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ]
+   },
+   "n": 20,
+   "manifest": "b246d017de438e41755880e512ba24c5e8f2d4608eeb54b7a838dd4807485ab9"
+  },
+  "16619714286": {
+   "zip": "sha256:ea1f1c30d033fa00c846d74583a02f101b229b9c9eba7fec23b769dd89c95b19",
+   "reports": [
+    {
+     "path": "artifacts/a01-e01-field-web/report.json",
+     "hash": "6a18ef2faf2b9da42af83e6dc428f3fbf9a53fd5b2261ee52ffffca0363ae0c4",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 53,
+       "final": 1.0124999999999977,
+       "phase": [],
+       "mode": "dipole-point-charges",
+       "last": {
+        "t": 1.0124999999999977,
+        "mode": "dipole-point-charges",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0.4,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.024674384846734995,
+        "py": 1.4797801294152804,
+        "vx": 2.2952374026915074,
+        "vy": 0.83235518116179,
+        "Ex": 1.040850892111347,
+        "Ey": 0.03141682213381847,
+        "eMag": 1.0413249235094564,
+        "phi": 0.025686736112547015,
+        "ek": 2.980464941160467,
+        "totalEnergy": 2.9907396356054856,
+        "energyResidual": 7.105427357601002e-15
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 45,
+       "final": 1.0624999999999976,
+       "phase": [],
+       "mode": "dipole-point-charges",
+       "last": {
+        "t": 1.0624999999999976,
+        "mode": "dipole-point-charges",
+        "q1MicroC": 3,
+        "q2MicroC": 3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": -0.4,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": 0.01851382833230001,
+        "py": -0.008862324684320667,
+        "vx": 1.8381365775822212,
+        "vy": -1.5289694662539948,
+        "Ex": -0.12858161206689545,
+        "Ey": -0.03081019206490366,
+        "eMag": 0.1322214010544354,
+        "phi": 5.000880047941954,
+        "ek": 2.8582468532913534,
+        "totalEnergy": 0.8578948341145716,
+        "energyResidual": 6.483702463810914e-14
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 44,
+       "final": 0.7499999999999986,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.7499999999999986,
+        "mode": "uniform-three-point",
+        "q1MicroC": 2,
+        "q2MicroC": -2,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0.3,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.807208029197078,
+        "py": 0.6170164233576637,
+        "vx": 0.0474452554744585,
+        "vy": 0.3120437956204366,
+        "Ex": -4.233576642335767,
+        "Ey": 1.3868613138686132,
+        "eMag": 4.454947305012301,
+        "phi": 0.4057388512973623,
+        "ek": 0.049811191326122724,
+        "constructionDefined": 1,
+        "constructionStartX": 0.2,
+        "constructionStartY": 1.1,
+        "constructionEndX": -0.43333333333333335,
+        "constructionEndY": -0.8333333333333334,
+        "constructionFraction": 0.3333333333333333,
+        "constructionPhi": 4,
+        "totalEnergy": 0.17153284671533142,
+        "energyResidual": 2.9976021664879227e-15
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 46,
+       "final": 0.7791666666666651,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.7791666666666651,
+        "mode": "uniform-three-point",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 4,
+        "phiB": 12,
+        "phiC": 0,
+        "testChargeRatio": 0.3,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -0.26130322384428684,
+        "py": 0.008115495742094622,
+        "vx": 1.409489051094892,
+        "vy": -1.2625912408759106,
+        "Ex": 1.7518248175182485,
+        "Ey": -5.401459854014599,
+        "eMag": 5.678438055117292,
+        "phi": 6.910352120961889,
+        "ek": 1.7903980133464756,
+        "constructionDefined": 1,
+        "constructionStartX": -1.4,
+        "constructionStartY": -0.9,
+        "constructionEndX": 1.0666666666666667,
+        "constructionEndY": -0.09999999999999998,
+        "constructionFraction": 0.3333333333333333,
+        "constructionPhi": 4,
+        "totalEnergy": 3.8635036496350423,
+        "energyResidual": 6.217248937900877e-15
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 43,
+       "final": 0.6958333333333321,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.6958333333333321,
+        "mode": "uniform-three-point",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 4,
+        "phiB": 4,
+        "phiC": 4,
+        "testChargeRatio": 0.3,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -0.5041666666666691,
+        "py": 0.5,
+        "vx": 1,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 4,
+        "ek": 0.5,
+        "constructionDefined": 0,
+        "totalEnergy": 1.7,
+        "energyResidual": 0
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 44,
+       "final": 0.7291666666666653,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.08333333333333333
+        ],
+        [
+         1,
+         2,
+         0.41249999999999976,
+         0.42916666666666636
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7291666666666653,
+        "mode": "deflection-tube",
+        "q1MicroC": 0,
+        "q2MicroC": 0,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 1,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": 2.724789556921632,
+        "py": 0.681197389230407,
+        "vx": 5.656854249492381,
+        "vy": 1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 17,
+        "tubeWork": 0.9999999999999962,
+        "energyResidual": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": 0.24999999999999906
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 44,
+       "final": 0.7166666666666653,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.08333333333333333
+        ],
+        [
+         1,
+         2,
+         0.4166666666666664,
+         0.433333333333333
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7166666666666653,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": -1,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": 2.6540788788029777,
+        "py": -0.6635197197007434,
+        "vx": 5.656854249492381,
+        "vy": -1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 17,
+        "tubeWork": 0.9999999999999962,
+        "energyResidual": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": -0.24999999999999906
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "frames": 29,
+       "final": 0.45355339059330274,
+       "phase": [
+        [
+         0,
+         1,
+         0.07916666666666666,
+         0.09999999999999999
+        ],
+        [
+         1,
+         3,
+         0.44583333333333297,
+         0.45355339059330274
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.45355339059330274,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 2,
+        "uAccelV": 4,
+        "uDeflectV": 16,
+        "px": 0.41421356237321394,
+        "py": 1,
+        "vx": 4,
+        "vy": 5.6568542494928495,
+        "Ex": 0,
+        "Ey": 8,
+        "eMag": 8,
+        "phi": -8,
+        "ek": 24.000000000002654,
+        "tubeWork": 16,
+        "energyResidual": 2.653877118063974e-12,
+        "tubePhase": 3,
+        "terminal": 1
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 46,
+       "final": 0.7458333333333319,
+       "phase": [],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7458333333333319,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -1.4,
+        "py": 0,
+        "vx": 0,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 0,
+        "tubeWork": 0,
+        "energyResidual": 0,
+        "tubePhase": 0,
+        "terminal": 0
+       }
+      }
+     ],
+     "kind": "science",
+     "host": "web"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5",
+   "identity": "aec43b282a22f995e78ef18be6b366f9a82ac0a8a6c875732d31e1c459429660",
+   "screens": 27
+  },
+  "16619659426": {
+   "zip": "sha256:45f66338f4ace9fae88ce692c4ec8a74c72db6edb62d6d3c1f6a8ad6defeb4f3",
+   "reports": [
+    {
+     "path": "artifacts/a01-e01-field-file/report.json",
+     "hash": "48be5cf8fd5b0eacdb40c88b8daabce50c85be09c39ee4f81b2823ebc66ce09b",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 42,
+       "final": 0.912499999999998,
+       "phase": [],
+       "mode": "dipole-point-charges",
+       "last": {
+        "t": 0.912499999999998,
+        "mode": "dipole-point-charges",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0.4,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.2520549912998198,
+        "py": 1.3968149751556218,
+        "vx": 2.2518215657034193,
+        "vy": 0.8247667379996214,
+        "Ex": 1.1236947116571243,
+        "Ey": 0.3587423662025805,
+        "eMag": 1.1795702142368696,
+        "phi": 0.2881734191668004,
+        "ek": 2.875470267938767,
+        "totalEnergy": 2.9907396356054874,
+        "energyResidual": 5.329070518200751e-15
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 48,
+       "final": 0.8958333333333314,
+       "phase": [],
+       "mode": "dipole-point-charges",
+       "last": {
+        "t": 0.8958333333333314,
+        "mode": "dipole-point-charges",
+        "q1MicroC": 3,
+        "q2MicroC": 3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": -0.4,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.2910563229342896,
+        "py": 0.24438138882348182,
+        "vx": 1.9001271697768174,
+        "vy": -1.4978002706553233,
+        "Ex": 1.9730033428317422,
+        "Ey": 1.0916248393325838,
+        "eMag": 2.254858527862251,
+        "phi": 5.172624054837625,
+        "ek": 2.926944456049609,
+        "totalEnergy": 0.8578948341145587,
+        "energyResidual": 5.1958437552457326e-14
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 41,
+       "final": 0.7458333333333319,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.7458333333333319,
+        "mode": "uniform-three-point",
+        "q1MicroC": 2,
+        "q2MicroC": -2,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0.3,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.8074167427007277,
+        "py": 0.6157198524939168,
+        "vx": 0.05273722627737819,
+        "vy": 0.31031021897810085,
+        "Ex": -4.233576642335767,
+        "Ey": 1.3868613138686132,
+        "eMag": 4.454947305012301,
+        "phi": 0.40665341065499083,
+        "ek": 0.04953682351883414,
+        "constructionDefined": 1,
+        "constructionStartX": 0.2,
+        "constructionStartY": 1.1,
+        "constructionEndX": -0.43333333333333335,
+        "constructionEndY": -0.8333333333333334,
+        "constructionFraction": 0.3333333333333333,
+        "constructionPhi": 4,
+        "totalEnergy": 0.1715328467153314,
+        "energyResidual": 2.9698465908722937e-15
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 42,
+       "final": 0.7499999999999986,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.7499999999999986,
+        "mode": "uniform-three-point",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 4,
+        "phiB": 12,
+        "phiC": 0,
+        "testChargeRatio": 0.3,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -0.3021897810219023,
+        "py": 0.04425182481752024,
+        "vx": 1.3941605839416074,
+        "vy": -1.215328467153283,
+        "Ex": 1.7518248175182485,
+        "Ey": -5.401459854014599,
+        "eMag": 5.678438055117292,
+        "phi": 7.177167137300888,
+        "ek": 1.710353508444776,
+        "constructionDefined": 1,
+        "constructionStartX": -1.4,
+        "constructionStartY": -0.9,
+        "constructionEndX": 1.0666666666666667,
+        "constructionEndY": -0.09999999999999998,
+        "constructionFraction": 0.3333333333333333,
+        "constructionPhi": 4,
+        "totalEnergy": 3.8635036496350423,
+        "energyResidual": 6.217248937900877e-15
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 43,
+       "final": 0.6958333333333321,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.6958333333333321,
+        "mode": "uniform-three-point",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 4,
+        "phiB": 4,
+        "phiC": 4,
+        "testChargeRatio": 0.3,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -0.5041666666666691,
+        "py": 0.5,
+        "vx": 1,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 4,
+        "ek": 0.5,
+        "constructionDefined": 0,
+        "totalEnergy": 1.7,
+        "energyResidual": 0
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 44,
+       "final": 0.7291666666666653,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.09999999999999999
+        ],
+        [
+         1,
+         2,
+         0.41249999999999976,
+         0.42916666666666636
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7291666666666653,
+        "mode": "deflection-tube",
+        "q1MicroC": 0,
+        "q2MicroC": 0,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 1,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": 2.724789556921632,
+        "py": 0.681197389230407,
+        "vx": 5.656854249492381,
+        "vy": 1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 17,
+        "tubeWork": 0.9999999999999962,
+        "energyResidual": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": 0.24999999999999906
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 40,
+       "final": 0.7166666666666653,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.09999999999999999
+        ],
+        [
+         1,
+         2,
+         0.4166666666666664,
+         0.433333333333333
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7166666666666653,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": -1,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": 2.6540788788029777,
+        "py": -0.6635197197007434,
+        "vx": 5.656854249492381,
+        "vy": -1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 17,
+        "tubeWork": 0.9999999999999962,
+        "energyResidual": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": -0.24999999999999906
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "frames": 25,
+       "final": 0.45355339059330274,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.09999999999999999
+        ],
+        [
+         1,
+         3,
+         0.44583333333333297,
+         0.45355339059330274
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.45355339059330274,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 2,
+        "uAccelV": 4,
+        "uDeflectV": 16,
+        "px": 0.41421356237321394,
+        "py": 1,
+        "vx": 4,
+        "vy": 5.6568542494928495,
+        "Ex": 0,
+        "Ey": 8,
+        "eMag": 8,
+        "phi": -8,
+        "ek": 24.000000000002654,
+        "tubeWork": 16,
+        "energyResidual": 2.653877118063974e-12,
+        "tubePhase": 3,
+        "terminal": 1
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 44,
+       "final": 0.7499999999999986,
+       "phase": [],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7499999999999986,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -1.4,
+        "py": 0,
+        "vx": 0,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 0,
+        "tubeWork": 0,
+        "energyResidual": 0,
+        "tubePhase": 0,
+        "terminal": 0
+       }
+      }
+     ],
+     "kind": "science",
+     "host": "file"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5",
+   "identity": "aec43b282a22f995e78ef18be6b366f9a82ac0a8a6c875732d31e1c459429660",
+   "screens": 27
+  },
+  "16619639607": {
+   "zip": "sha256:d3a3b566e11c81f42226a469ccaf1b340400c4b5ec34ff5d992133a22fe717b3",
+   "reports": {
+    "p03-benign-presenter-pages/report.json": "1cc8bcaf2f504af6c9e7b8a687b28bde1dc76741941abd8805a795d25d700c4a",
+    "pwa-vault/report.json": "1582121a553efcb2acbf5f32d06357e29f2d958478bc59b71bc549da95cc887f"
+   },
+   "summaries": {
+    "p03-benign-presenter-pages/report.json": {
+     "checks": [
+      "actual base and JS entry confirmed",
+      "real isolated presenter window contains no second simulation",
+      "approved actual E04 classroom notes from primary",
+      "actual playing time published by primary to second window",
+      "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+      "actual previous beat resets and pauses via approved authored deck",
+      "closed primary leaves stale snapshot without active presenter controls",
+      "zero page/HTTP/external errors"
+     ]
+    },
+    "pwa-vault/report.json": {
+     "checks": [
+      "real service worker controls route and precache",
+      "real UI saves one IndexedDB record",
+      "offline reload still controlled",
+      "IndexedDB exact persisted record after offline reload",
+      "actual offline UI ZIP download",
+      "offline lazy model switch and new real record",
+      "fresh context actual ZIP import restores exact user record",
+      "import persisted after fresh reload",
+      "zero page/console/external/HTTP errors"
+     ]
+    }
+   },
+   "extras": {},
+   "n": 12,
+   "manifest": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5"
+  }
+ },
+ "scope": "Per-file receipts/actions, not a blanket pass; comparison fields changed reflect distinct freeze times, not independent defects. Inspected 54 classroom images in two host triptych sets plus all 9 Pages strobe and print outputs. The neutral-at-rest preset has q/m=0 and v0=0; monotonic time, physically stationary charge is correct. Plate case stops exactly at contact, both hosts at 0.45355339059330274 s. Independently decoded video and telemetry retained with hashes. New hold at long strobe extent below.",
+ "holds": [
+  {
+   "archive": 16620153518,
+   "path": "evidence/exports-pages-1/",
+   "keys": [
+    "uniform-reordered-potential",
+    "deflection-capacitor-tube"
+   ],
+   "finding": "The complete track is fit into 960×560 by shrinking the original classroom. The three-point triangle is squeezed to about 57px and its field lines intersect the point legends in the original; the two teaching plates span only ~58px. Keep all real samples in one coordinate map, grow the output paper when necessary, test long and short physical spans separately and ensure no penalty to unrelated exports. Check the negative-charge reflection and both three-point orderings too. Do not award blanket E01 closure."
+  }
+ ]
+}
