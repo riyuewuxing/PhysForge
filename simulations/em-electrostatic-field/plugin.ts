@@ -556,6 +556,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     // floating chrome. Never use guessed breakpoint panel widths.
     const hostId=ctx.canvas?.dataset?.testid;
     const nativeHost=hostId==='simulation-canvas'||(uniformCaptions&&hostId==='sf-canvas');
+    const fieldBoard=uniformCaptions&&nativeHost;
     // The signed pair also has an inset on the teacher canvas. Preserve the
     // old caption route but measure the current host chrome for both insets.
     const measuredHost = (stockCaptions||uniformCaptions) && nativeHost ? (() => {
@@ -682,12 +683,39 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         ctx.closePath();
         ctx.stroke();
 
+        // On both boards a number must stay off the actual triangle,
+        // construction and velocity segments, not merely the point marks.
+        if(fieldBoard){reserveUniformSegment(a,b,1);reserveUniformSegment(b,c,1);reserveUniformSegment(c,a,1);}
         if(sol.construction){
           const start=m.toScreen(sol.construction.start.x,sol.construction.start.y),end=m.toScreen(sol.construction.end.x,sol.construction.end.y);
           ctx.strokeStyle=gold;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);ctx.stroke();
           ctx.fillStyle=gold;ctx.beginPath();ctx.arc(end.x,end.y,3,0,Math.PI*2);ctx.fill();
           reserveUniformPoint(end.x,end.y,3);
-          if(sol.construction.fraction>0&&sol.construction.fraction<1)labels.push({id:'equal-constructed',x:end.x,y:end.y+uniformFont+7,text:'D ('+sol.construction.start.phi+'V)',color:gold,font:uniformFont+'px sans-serif',height:uniformFont+6});
+          if(fieldBoard)reserveUniformSegment(start,end,2);
+          if(sol.construction.fraction>0&&sol.construction.fraction<1){
+            const {start:vertex}=sol.construction;
+            const text='D ('+vertex.phi+'V)',font=uniformFont+'px sans-serif';
+            let x=end.x,y=end.y+uniformFont+7;
+            if(fieldBoard){
+              // D is on the side opposite the equal-voltage vertex. Put
+              // its label *outside that side*, away from the construction.
+              // A fixed downward offset can put D directly under C instead.
+              const edge=pts.filter(p=>p.x!==vertex.x||p.y!==vertex.y).map(p=>m.toScreen(p.x,p.y));
+              const u=edge[0],v=edge[1];
+              if(edge.length===2&&u&&v){
+                const dx=v.y-u.y,dy=u.x-v.x,norm=Math.hypot(dx,dy);
+                if(norm>0){
+                  const dir=Math.sign(dx*(end.x-start.x)+dy*(end.y-start.y));
+                  const nx=dir*dx/norm,ny=dir*dy/norm;
+                  ctx.save();ctx.font=font;
+                  const gap=8+Math.abs(nx)*(ctx.measureText(text).width+12)/2+Math.abs(ny)*(uniformFont+6)/2;
+                  ctx.restore();
+                  x=end.x+gap*nx;y=end.y+gap*ny;
+                }
+              }
+            }
+            labels.push({id:'equal-constructed',x,y,text,color:gold,font,height:uniformFont+6});
+          }
         }
         const eMag=Math.hypot(sol.Ex,sol.Ey);
         if(eMag>0){
@@ -705,7 +733,13 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           ctx.arc(point.x, point.y, Math.max(3,m.len(0.025)), 0, Math.PI * 2);
           ctx.fill();
           reserveUniformPoint(point.x,point.y,Math.max(3,m.len(.025)));
-          labels.push({ id: `uniform-point-${pt.name[0]}`, x: point.x, y: point.y - Math.max(m.len(.1),uniformFont+6), text: pt.name, color: ink, font: uniformFont+'px sans-serif',height:uniformFont+6 });
+          // When A is the equal-voltage vertex, D and C share side BC.
+          // C is the lower endpoint: use its lower half-plane, rather
+          // than letting its readout jump up beside D on a compact board.
+          const origin=sol.construction?.start;
+          const below=fieldBoard&&pt.x===sol.C.x&&pt.y===sol.C.y&&origin?.x===sol.A.x&&origin.y===sol.A.y;
+          const y=below?point.y+Math.max(m.len(.1),uniformFont+14):point.y-Math.max(m.len(.1),uniformFont+6);
+          labels.push({ id: `uniform-point-${pt.name[0]}`, x: point.x, y, text: pt.name, color: ink, font: uniformFont+'px sans-serif',height:uniformFont+6 });
         }
       } else {
         // Parallel plates
@@ -765,6 +799,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         ctx.strokeStyle=green;ctx.fillStyle=green;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
         ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-head*Math.cos(angle-Math.PI/6),b.y-head*Math.sin(angle-Math.PI/6));
         ctx.lineTo(b.x-head*Math.cos(angle+Math.PI/6),b.y-head*Math.sin(angle+Math.PI/6));ctx.closePath();ctx.fill();
+        if(fieldBoard){reserveUniformSegment(a,b,2);reserveUniformPoint(b.x,b.y,8);}
         labels.push({id:'initial-v0',x:b.x+7,y:b.y-5,text:'v₀ (0.18 s scale)',color:green,font:'12px sans-serif'});
       }
       if (state.trail.length > 1) {
@@ -773,9 +808,16 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         ctx.beginPath();
         const first = m.toScreen(state.trail[0]!.x, state.trail[0]!.y);
         ctx.moveTo(first.x, first.y);
+        let prior=first;
         for (let i = 1; i < state.trail.length; i++) {
           const point = m.toScreen(state.trail[i]!.x, state.trail[i]!.y);
           ctx.lineTo(point.x, point.y);
+          if(fieldBoard&&Math.max(point.x,prior.x)>=0&&Math.min(point.x,prior.x)<=viewport.width&&
+             Math.max(point.y,prior.y)>=0&&Math.min(point.y,prior.y)<=viewport.height){
+            if(Math.hypot(point.x-prior.x,point.y-prior.y)<5)reserveUniformPoint(point.x,point.y,2);
+            else reserveUniformSegment(prior,point,2);
+          }
+          prior=point;
         }
         ctx.stroke();
       }
@@ -978,7 +1020,14 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         resolveAndDrawLabels(ctx,[tag],viewport.width,viewport.height,[...captionObstacles,...reserved]);
     } else if (!(uniformCaptions && state.t<=1e-12 && activeLayers.has('particle') &&
       drawCompactUniformFieldReadout(ctx,labels,viewport,uniformObstacles))) {
-      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);
+      // A contour follows the voltage of its marked vertex; at classroom
+      // scale several level spacings are shorter than one complete label.
+      // Keep that label at its owner and interrupt the dashed backdrop only
+      // underneath its typeset plate. Structural strokes are reserved above.
+      const legend=fieldBoard&&activeLayers.has('equipotentials')&&
+        (params.phiA!==params.phiB||params.phiB!==params.phiC)
+        ? labels.map(t=>({...t,bgColor:paper?'#ffffff':'#0c1728'})):labels;
+      resolveAndDrawLabels(ctx, legend, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);
     }
     ctx.restore();
   },

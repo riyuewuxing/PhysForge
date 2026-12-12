@@ -1,0 +1,10613 @@
+{
+ "product": "trial:e0cba5ea3c678fff46b40deba79922c3d5355a62:7dc5ba17ecf50560baf50ab6fb542ebf4facfd34",
+ "appliedTo": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+ "trial": {
+  "run": 48987558451,
+  "source": "19bb4cb5d3d6da3f98505a7a303ce0db1ee4b763",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987558451",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "only_this_proposal",
+    150674438145,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16621853514,
+    "name": "a01-g21-proposed-bases",
+    "bytes": 41782801,
+    "zip": "sha256:7bcd180de099323fa8530aa4012fa717e2dfcb476786758d3900af73809f943a",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987558451/artifacts/16621853514",
+    "expiresAt": "2026-12-26T14:50:12Z"
+   },
+   {
+    "id": 16621549335,
+    "name": "a01-g21-proposed-cert",
+    "bytes": 3651758,
+    "zip": "sha256:3cb1f673c51b16fbfc05a7cd09a8832a474f956574902040b2b9137ef463ce9c",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987558451/artifacts/16621549335",
+    "expiresAt": "2027-01-11T14:50:11Z"
+   }
+  ]
+ },
+ "build": {
+  "bases": {
+   "root": {
+    "source": "19bb4cb5d3d6da3f98505a7a303ce0db1ee4b763",
+    "product": "trial:e0cba5ea3c678fff46b40deba79922c3d5355a62:7dc5ba17ecf50560baf50ab6fb542ebf4facfd34",
+    "base": "/",
+    "entry": "/assets/index-CySwW3fA.js",
+    "gzip": 349935,
+    "count": 648,
+    "manifestSha256": "29bf92b50f536259ca7a779f5b2eb5a87d787dfb5981a7464e70464085ed318f"
+   },
+   "pages": {
+    "source": "19bb4cb5d3d6da3f98505a7a303ce0db1ee4b763",
+    "product": "trial:e0cba5ea3c678fff46b40deba79922c3d5355a62:7dc5ba17ecf50560baf50ab6fb542ebf4facfd34",
+    "base": "/PhysForge/",
+    "entry": "/PhysForge/assets/index-DRO4rN06.js",
+    "gzip": 349941,
+    "count": 648,
+    "manifestSha256": "3b193526de761df2edb5c3027305d5594be62b1d3e194150b1aa94d296d1bbbc"
+   }
+  },
+  "proposal": "5b77d296231e0ff1cb179f2639d7c630a42b107031c72e076aac4bad6e8ef864",
+  "isolation": "9a087dfa5904360f568b59eda66e0591e55b1d6a04f2210e27e7340cf0c1778f",
+  "tests": "317f6610b8df57bf2ce211876ec6507fc98121bb9360e6880ef9e6682a8125c3",
+  "native": {
+   "em-electrostatic-field--uniform-equal-potential.html": [
+    2212879,
+    "901bd0c2fc5af21195b85215712a03b677e6ab9aa4ed96efcd3fe67beeb638fd"
+   ],
+   "em-electrostatic-field--uniform-reordered-potential.html": [
+    2212883,
+    "ab07a98fefeb5faa935d08428113e65cf183bea1e945590da6ac84056c5ace6b"
+   ],
+   "em-electrostatic-field--uniform-three-point-trisection.html": [
+    2212886,
+    "c2c2b4ef5447f1041e317e1022b673b5a4f287c29e88adcf845488cfde49e258"
+   ]
+  },
+  "ownerTests": "aa64db9c7a8273f223a273a1d577d02d3e4fbf7f988295d98f9125e975f88d5f",
+  "physicalSuite": {
+   "direct-manipulation.test.ts": 5,
+   "engine.test.ts": 13,
+   "live-equipotential.test.ts": 5,
+   "native-worksheet.test.ts": 9,
+   "oppositeDipolePresentation.test.ts": 9,
+   "potentialProfile.test.ts": 3
+  }
+ },
+ "proposed": {
+  "simulations/em-electrostatic-field/plugin.ts": [
+   "ef9962a7333f44f785a2780bbb05a09a84d53a3c",
+   "2b64353b7d378a407f3473ba19fea819b03fa5f1"
+  ]
+ },
+ "replay": {
+  "run": 48987786617,
+  "source": "1eb4e34ba18f9bdf7c6875894acb7e1b45ac8fd9",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987786617",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "glyphs (1024x571)",
+    150675150612,
+    "success"
+   ],
+   [
+    "glyphs (1280x720)",
+    150675150858,
+    "success"
+   ],
+   [
+    "glyphs (1024x768)",
+    150675150898,
+    "success"
+   ],
+   [
+    "glyphs (1920x1080)",
+    150675150905,
+    "success"
+   ],
+   [
+    "glyphs (2560x1440)",
+    150675150916,
+    "success"
+   ],
+   [
+    "glyphs (1729x863)",
+    150675150943,
+    "success"
+   ],
+   [
+    "glyphs (3840x2160)",
+    150675151078,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16622701108,
+    "name": "a01-g21-verified-paint-1280x720",
+    "bytes": 5856563,
+    "zip": "sha256:1dcd562a5893ad4b83e227397a4d0d649d71e885e39fc2bd1a8fe8f22b2de17a",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987786617/artifacts/16622701108",
+    "expiresAt": "2027-01-11T14:51:29Z"
+   },
+   {
+    "id": 16622676231,
+    "name": "a01-g21-verified-paint-1024x571",
+    "bytes": 4563879,
+    "zip": "sha256:2f453c566c76ce73845d4c1586aaac24d83a32619c320d15309768862b9e0af0",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987786617/artifacts/16622676231",
+    "expiresAt": "2027-01-11T14:51:29Z"
+   },
+   {
+    "id": 16622586298,
+    "name": "a01-g21-verified-paint-1024x768",
+    "bytes": 5420781,
+    "zip": "sha256:7a0f0728d0a876a46613c92d723aabd45650b0d67919d73e88a1276a73872562",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987786617/artifacts/16622586298",
+    "expiresAt": "2027-01-11T14:51:23Z"
+   },
+   {
+    "id": 16622486592,
+    "name": "a01-g21-verified-paint-2560x1440",
+    "bytes": 12999897,
+    "zip": "sha256:d15a8c671173e3d96bb65f28657214b7725228f68abc07ce5a729ff8541ccdcb",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987786617/artifacts/16622486592",
+    "expiresAt": "2027-01-11T14:51:44Z"
+   },
+   {
+    "id": 16622188339,
+    "name": "a01-g21-verified-paint-3840x2160",
+    "bytes": 20338250,
+    "zip": "sha256:53ef71e096b2fed8f51b57dfc2a4b34312e3fea0b972faf6433b7f1186b3b51e",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987786617/artifacts/16622188339",
+    "expiresAt": "2027-01-11T14:51:50Z"
+   },
+   {
+    "id": 16622114350,
+    "name": "a01-g21-verified-paint-1729x863",
+    "bytes": 7593701,
+    "zip": "sha256:be90f05dfb9641ed2e14759bd8bcc6348db3d5515a0b0aa8eecdbb3433f97caf",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987786617/artifacts/16622114350",
+    "expiresAt": "2027-01-11T14:51:33Z"
+   },
+   {
+    "id": 16621564440,
+    "name": "a01-g21-verified-paint-1920x1080",
+    "bytes": 9434913,
+    "zip": "sha256:eda14b52cfbc91dff86365a8ab37009f405af09bc879440c38f1c93dc8b7bbb0",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987786617/artifacts/16621564440",
+    "expiresAt": "2027-01-11T14:51:38Z"
+   }
+  ]
+ },
+ "calibration": "DPR one. Real 2D draw calls, measured foreground glyph mask versus prior ink. Dashes, velocity, triangle, field, grid and plate distinct. A D/E tag belongs to an equipotential, not to an ID inferred from colour alone. Full JSON+PNG in each logged ZIP; original viewport kept. Each record is the keyed stock on studio at t=0, large at t=0, and a real advanced/paused large frame, not three different approvals. Geometry reader uses actual screenshot pixels from three distinct connected components for A,B,C; finds a single translation and positive isotropic scale. D projected from physical vertex with equal voltage, not from its caption. Numeric audit evaluates the two independent edge potential differences (B-A,C-A), then motion from (-1.2,0.5), (1,0), q/m=0.3 and the energy identity. In the initial comparison the first draw belonged to each stock. The six historical wrong assignments are not silently accepted.",
+ "numeric": {
+  "samples": 252,
+  "moving": 84,
+  "crossed": 0,
+  "controlOverlap": 0,
+  "glyphs": 1344,
+  "glyphIntersections": 0,
+  "ink": 0,
+  "maxInk": 0,
+  "actualPhysicalResidual": 7.105427357601002e-15,
+  "counts": {
+   "uniform-three-point-trisection": {
+    "samples": 84,
+    "crossed": 0,
+    "controlOverlap": 0,
+    "marks": {
+     "D ": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "E = ": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "A(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "B(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "C(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "v₀ ": {
+      "n": 56,
+      "over": 0,
+      "totalInk": 0
+     }
+    }
+   },
+   "uniform-reordered-potential": {
+    "samples": 84,
+    "crossed": 0,
+    "controlOverlap": 0,
+    "marks": {
+     "D ": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "E = ": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "A(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "B(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "C(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "v₀ ": {
+      "n": 56,
+      "over": 0,
+      "totalInk": 0
+     }
+    }
+   },
+   "uniform-equal-potential": {
+    "samples": 84,
+    "crossed": 0,
+    "controlOverlap": 0,
+    "marks": {
+     "E = ": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "A(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "B(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "C(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "v₀ ": {
+      "n": 56,
+      "over": 0,
+      "totalInk": 0
+     }
+    }
+   }
+  },
+  "arc": []
+ },
+ "records": {
+  "16622701108": {
+   "W": 1280,
+   "H": 720,
+   "raw": "0e2fe80191049bca41210c33b4e4a4752cffb100c6a89580e5a608f5540aa108",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "c89af364f1709ec558104089d1637544d3400e13457a72427d8283cf269d46a1",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      130.835,
+      0.11233701103310523,
+      [
+       564.2498328318288,
+       335.8608324974925
+      ],
+      {
+       "A": [
+        30.435,
+        "A",
+        30.435
+       ],
+       "B": [
+        42.942,
+        "B",
+        42.942
+       ],
+       "C": [
+        48.76,
+        "C",
+        48.76
+       ],
+       "D": [
+        19.165,
+        "D",
+        19.165
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "466b513bf29fab245fbde000be538321413efec744c2023104bcd7c3006ea2b9",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        41.604,
+        "B",
+        41.604
+       ],
+       "C": [
+        48.24,
+        "C",
+        48.24
+       ],
+       "D": [
+        20.783,
+        "D",
+        20.783
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "e6815686c501dc5ca5147c1c74e9b2b44d07f0ca460c0343543a62f0a4ff4e62",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        17.614,
+        "B",
+        17.614
+       ],
+       "C": [
+        48.24,
+        "C",
+        48.24
+       ],
+       "D": [
+        20.783,
+        "D",
+        20.783
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "ada2f5cc5388c25c13adddd5f5fc00d2e16145514f1f8ac06c2cb2e062b79875",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      130.9303,
+      0.1705115346038042,
+      [
+       564.2403042460716,
+       335.6782848545637
+      ],
+      {
+       "A": [
+        30.263,
+        "A",
+        30.263
+       ],
+       "B": [
+        42.655,
+        "B",
+        42.655
+       ],
+       "C": [
+        48.593,
+        "C",
+        48.593
+       ],
+       "D": [
+        19.271,
+        "D",
+        19.271
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "d75b0d679581ba8d670a4d55175bf8d6b01a770e2492eaacabdc72b63aa7896f",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        41.604,
+        "B",
+        41.604
+       ],
+       "C": [
+        48.24,
+        "C",
+        48.24
+       ],
+       "D": [
+        20.783,
+        "D",
+        20.783
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "9cb922f8914f7ce8410fb34c1e61369141826a900d9b491bae432c67157f218e",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        17.614,
+        "B",
+        17.614
+       ],
+       "C": [
+        48.24,
+        "C",
+        48.24
+       ],
+       "D": [
+        20.783,
+        "D",
+        20.783
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "a7692fe466697c8fe2fe1d616b05a5e7040b0682f8caaa4f8d4f73121e7b7dfb",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      82.1815,
+      0.40020060180540895,
+      [
+       396.2818455366098,
+       233.13640922768306
+      ],
+      {
+       "A": [
+        29.946,
+        "A",
+        29.946
+       ],
+       "B": [
+        42.238,
+        "B",
+        42.238
+       ],
+       "C": [
+        48.489,
+        "C",
+        48.489
+       ],
+       "D": [
+        19.963,
+        "D",
+        19.963
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "6a26a26b7a152545d4b7b86bb3487088198e8024dfde87ad2d897c0288a84a2d",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        42.103,
+        "B",
+        42.103
+       ],
+       "C": [
+        48.629,
+        "C",
+        48.629
+       ],
+       "D": [
+        20.201,
+        "D",
+        20.201
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "a6503220616384196fcd3d3959d26c9ada77f48d053ce829c15c9ff9a56f61a5",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        18.112,
+        "B",
+        18.112
+       ],
+       "C": [
+        48.629,
+        "C",
+        48.629
+       ],
+       "D": [
+        20.201,
+        "D",
+        20.201
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "95a5c64c413a41ae6a950a43db040f64ddc6e827c93029c20c78c10a8cf86e19",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      82.1815,
+      0.40020060180540895,
+      [
+       396.2818455366098,
+       233.13640922768306
+      ],
+      {
+       "A": [
+        29.946,
+        "A",
+        29.946
+       ],
+       "B": [
+        42.238,
+        "B",
+        42.238
+       ],
+       "C": [
+        48.489,
+        "C",
+        48.489
+       ],
+       "D": [
+        19.963,
+        "D",
+        19.963
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "6dee59e68fc172444c6a787ea3460750ca59713660ae3a0a516b1ad479d00f3c",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        42.103,
+        "B",
+        42.103
+       ],
+       "C": [
+        48.629,
+        "C",
+        48.629
+       ],
+       "D": [
+        20.201,
+        "D",
+        20.201
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "34474c5cd58c86ff41b4127d0ee9fd077c4c193957c37173bb251976fa22d1a3",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        18.112,
+        "B",
+        18.112
+       ],
+       "C": [
+        48.629,
+        "C",
+        48.629
+       ],
+       "D": [
+        20.201,
+        "D",
+        20.201
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "fe0c8970b56b1926aeb5cca4df1e8bab381a97218e98fdaa4ebe83b0096acfc4",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      130.9303,
+      0.1705115346038042,
+      [
+       564.2403042460716,
+       335.6782848545637
+      ],
+      {
+       "A": [
+        30.263,
+        "A",
+        30.263
+       ],
+       "B": [
+        42.655,
+        "B",
+        42.655
+       ],
+       "C": [
+        51.671,
+        "C",
+        51.671
+       ],
+       "D": [
+        32.557,
+        "D",
+        32.557
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "a6cffa19916b4e26631a1ed9fe2544188365fb28e30e8e88589d5e911e401765",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        41.598,
+        "B",
+        41.598
+       ],
+       "C": [
+        52.36,
+        "C",
+        52.36
+       ],
+       "D": [
+        32.747,
+        "D",
+        32.747
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "2303d4618c656c6975813cc3afb74929d0b422d31edd330e31e0d8f2c3261524",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        17.599,
+        "B",
+        17.599
+       ],
+       "C": [
+        28.361,
+        "C",
+        28.361
+       ],
+       "D": [
+        32.747,
+        "D",
+        32.747
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "dd65da8b2de37f41119806d2b37ccd8b6d4826623e5991bda9459c38d0797d6f",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      130.9303,
+      0.1705115346038042,
+      [
+       564.2403042460716,
+       335.6782848545637
+      ],
+      {
+       "A": [
+        30.263,
+        "A",
+        30.263
+       ],
+       "B": [
+        42.655,
+        "B",
+        42.655
+       ],
+       "C": [
+        51.671,
+        "C",
+        51.671
+       ],
+       "D": [
+        32.557,
+        "D",
+        32.557
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "bdd108872c3613dca02fe15be56cc104e872b51860b780f9649dd44b8780ff4d",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        41.598,
+        "B",
+        41.598
+       ],
+       "C": [
+        52.36,
+        "C",
+        52.36
+       ],
+       "D": [
+        32.747,
+        "D",
+        32.747
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "899c472e72255d63a637517d2d1e26a80b58c2f5c7af6356a8619b6cc10882d5",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        17.599,
+        "B",
+        17.599
+       ],
+       "C": [
+        28.361,
+        "C",
+        28.361
+       ],
+       "D": [
+        32.747,
+        "D",
+        32.747
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "b1c1245873aabef94d68361b57d936c2b5b9752d7b09f6ffa4d02bb2442ab899",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      82.1815,
+      0.40020060180540895,
+      [
+       396.2818455366098,
+       233.13640922768306
+      ],
+      {
+       "A": [
+        29.946,
+        "A",
+        29.946
+       ],
+       "B": [
+        42.244,
+        "B",
+        42.244
+       ],
+       "C": [
+        51.837,
+        "C",
+        51.837
+       ],
+       "D": [
+        32.002,
+        "D",
+        32.002
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "4f89439c6a38977db89bbe75b21cc70a58388622c368f07fb19535360307223f",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        42.115,
+        "B",
+        42.115
+       ],
+       "C": [
+        52.035,
+        "C",
+        52.035
+       ],
+       "D": [
+        33.301,
+        "D",
+        33.301
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "7a9b6154f80fdcf4e0823f38f29fc74d54813ddc956a50eeb68e842b871b2184",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        18.139,
+        "B",
+        18.139
+       ],
+       "C": [
+        28.038,
+        "C",
+        28.038
+       ],
+       "D": [
+        33.301,
+        "D",
+        33.301
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "dd7bbd6f8eb00b9e4ab1c1c601cf7ad3b64bcef635c8fd23f2bdb4704fb59e54",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      82.1815,
+      0.40020060180540895,
+      [
+       396.2818455366098,
+       233.13640922768306
+      ],
+      {
+       "A": [
+        29.946,
+        "A",
+        29.946
+       ],
+       "B": [
+        42.244,
+        "B",
+        42.244
+       ],
+       "C": [
+        51.837,
+        "C",
+        51.837
+       ],
+       "D": [
+        32.002,
+        "D",
+        32.002
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "304589cc34c059e6ce94eb788c3893892b7d2403213218517727c7c6ad1f149b",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        42.115,
+        "B",
+        42.115
+       ],
+       "C": [
+        52.035,
+        "C",
+        52.035
+       ],
+       "D": [
+        33.301,
+        "D",
+        33.301
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "6e3f6544426791072cc4fca95f4606ed7af97986ee6a86ce6f7c21a122229caa",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        18.139,
+        "B",
+        18.139
+       ],
+       "C": [
+        28.038,
+        "C",
+        28.038
+       ],
+       "D": [
+        33.301,
+        "D",
+        33.301
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "ccdec7d5374bebebb0efe76eb0a7e468167c11273d486acfc01067f88308e31e",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      130.9303,
+      0.1705115346038042,
+      [
+       564.2403042460716,
+       335.6782848545637
+      ],
+      {
+       "A": [
+        30.263,
+        "A",
+        30.263
+       ],
+       "B": [
+        30.339,
+        "B",
+        30.339
+       ],
+       "C": [
+        48.593,
+        "C",
+        48.593
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "7a10807fcd177ff86cf70b7df0b1e7dd11729bb0cf2f75bca310227939f715ae",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        29.138,
+        "B",
+        29.138
+       ],
+       "C": [
+        48.24,
+        "C",
+        48.24
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "8f29d6d672fdd44fcd0cc3136ebac2a5d661fa25a24d4dc2534262efdc1d88a8",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        17.614,
+        "B",
+        17.614
+       ],
+       "C": [
+        30.072,
+        "C",
+        30.072
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "1215f85ba44ef683c260ea36b751aa4fe97c0493e055125adaa90f7b2c092aa4",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      130.9303,
+      0.1705115346038042,
+      [
+       564.2403042460716,
+       335.6782848545637
+      ],
+      {
+       "A": [
+        30.263,
+        "A",
+        30.263
+       ],
+       "B": [
+        30.339,
+        "B",
+        30.339
+       ],
+       "C": [
+        48.593,
+        "C",
+        48.593
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "9ccd9443d38a9932097173d71096d10bde6976eb4a29c7950d247e68278236f3",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        29.138,
+        "B",
+        29.138
+       ],
+       "C": [
+        48.24,
+        "C",
+        48.24
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "ab4d6d371e01467422d011542bc318c903f3ce35ee2df12b2884b343501224f8",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      117.2467,
+      0.27532597793378955,
+      [
+       484.7753259779338,
+       360.4588766298897
+      ],
+      {
+       "A": [
+        29.162,
+        "A",
+        29.162
+       ],
+       "B": [
+        17.614,
+        "B",
+        17.614
+       ],
+       "C": [
+        30.072,
+        "C",
+        30.072
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "8f85fb267c017123075d1b5c6758ffc6bc9065a0f2a00ff3d3fe3932b486ded9",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      82.1815,
+      0.40020060180540895,
+      [
+       396.2818455366098,
+       233.13640922768306
+      ],
+      {
+       "A": [
+        29.946,
+        "A",
+        29.946
+       ],
+       "B": [
+        52.237,
+        "B",
+        52.237
+       ],
+       "C": [
+        48.489,
+        "C",
+        48.489
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "46d23ce6eaf58d042575682ca3eeb2280846143fb4eeb7d0fbf91c9d492ed29c",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        29.462,
+        "B",
+        29.462
+       ],
+       "C": [
+        48.629,
+        "C",
+        48.629
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "eac656d1f9c2b96e8793324f916630456507295175c52cac9f2e05ddcfcc8ec9",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        18.112,
+        "B",
+        18.112
+       ],
+       "C": [
+        30.435,
+        "C",
+        30.435
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "32cf6b507f214e3599626f27486348b71ef263f5207fe4e93a26252a47a7b6b6",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      82.1815,
+      0.40020060180540895,
+      [
+       396.2818455366098,
+       233.13640922768306
+      ],
+      {
+       "A": [
+        29.946,
+        "A",
+        29.946
+       ],
+       "B": [
+        52.237,
+        "B",
+        52.237
+       ],
+       "C": [
+        48.489,
+        "C",
+        48.489
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "0339d42ce902daf00fc8ac793e30ffda3d286898671604b3c16db5ff67e20892",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        29.462,
+        "B",
+        29.462
+       ],
+       "C": [
+        48.629,
+        "C",
+        48.629
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "55782dd1ba68a615dcef39dd4c2e33db2b5c907c8d031c81e7c05ba0e5a3704a",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      119.3731,
+      0.12738214643931656,
+      [
+       412.56268806419257,
+       355.93781344032095
+      ],
+      {
+       "A": [
+        29.309,
+        "A",
+        29.309
+       ],
+       "B": [
+        18.112,
+        "B",
+        18.112
+       ],
+       "C": [
+        30.435,
+        "C",
+        30.435
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "16622676231": {
+   "W": 1024,
+   "H": 571,
+   "raw": "1227ff0b156325d819f45bf19f5ef18c8bf0ef4e3027cd7dba10a985d9f475d9",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "0cbcbe322f826c4d2cd2f7625c6f58a1c4c93d8153386c1ee02fa5b8acd11ee9",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      103.7964,
+      0.1419257773320055,
+      [
+       451.78702774991643,
+       266.7006018054162
+      ],
+      {
+       "A": [
+        30.758,
+        "A",
+        30.758
+       ],
+       "B": [
+        42.04,
+        "B",
+        42.04
+       ],
+       "C": [
+        48.026,
+        "C",
+        48.026
+       ],
+       "D": [
+        20.357,
+        "D",
+        20.357
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "bb3e25140029dc5732a03f18df3579927f5369412d1cbf0e6ea47dcba00ec237",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        42.513,
+        "B",
+        42.513
+       ],
+       "C": [
+        48.65,
+        "C",
+        48.65
+       ],
+       "D": [
+        19.563,
+        "D",
+        19.563
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "5b992d476a87b854cb8266b6f3fb4cc26be5674c30b69a28752e66f1d63422c7",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        18.513,
+        "B",
+        18.513
+       ],
+       "C": [
+        48.65,
+        "C",
+        48.65
+       ],
+       "D": [
+        19.563,
+        "D",
+        19.563
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "e17a706d9793e14683c1783616004528397cbc01cea5ecf5c7b06c27788a614f",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      103.7964,
+      0.1419257773320055,
+      [
+       451.78702774991643,
+       266.7006018054162
+      ],
+      {
+       "A": [
+        30.758,
+        "A",
+        30.758
+       ],
+       "B": [
+        42.04,
+        "B",
+        42.04
+       ],
+       "C": [
+        48.026,
+        "C",
+        48.026
+       ],
+       "D": [
+        20.357,
+        "D",
+        20.357
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "993b26ac2b419a6c463625bb800c79fe88dd396fde47683b1298aafa150ae016",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        42.513,
+        "B",
+        42.513
+       ],
+       "C": [
+        48.65,
+        "C",
+        48.65
+       ],
+       "D": [
+        19.563,
+        "D",
+        19.563
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "f5a1f890efdf2b8b6f46c1b4ebc9977d6f97b2d76bfe0e70da9d81f8f350a1e3",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        18.513,
+        "B",
+        18.513
+       ],
+       "C": [
+        48.65,
+        "C",
+        48.65
+       ],
+       "D": [
+        19.563,
+        "D",
+        19.563
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "7a3c32b5d73d9191905b0e351f333e6a1457bbf20f236366623d06be2127093a",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      69.3731,
+      0.12738214643928814,
+      [
+       291.56268806419257,
+       259.93781344032095
+      ],
+      {
+       "A": [
+        30.279,
+        "A",
+        30.279
+       ],
+       "B": [
+        41.127,
+        "B",
+        41.127
+       ],
+       "C": [
+        48.067,
+        "C",
+        48.067
+       ],
+       "D": [
+        43.777,
+        "D",
+        43.777
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "8594345e918ababe1d4d4a4d5fcac6060fc4d0b0b692a98af7e3360684e22208",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        42.125,
+        "B",
+        42.125
+       ],
+       "C": [
+        48.045,
+        "C",
+        48.045
+       ],
+       "D": [
+        19.971,
+        "D",
+        19.971
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "5ce84f910df3406cccee20e276548e16c669fc27b7e036fd485bb7ef3bf2d4ab",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        18.126,
+        "B",
+        18.126
+       ],
+       "C": [
+        48.045,
+        "C",
+        48.045
+       ],
+       "D": [
+        19.971,
+        "D",
+        19.971
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "f595a971fdd72c66acc2885b129b24294d6540bd69a6d369dd410a1cc4926267",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      69.3731,
+      0.12738214643928814,
+      [
+       291.56268806419257,
+       259.93781344032095
+      ],
+      {
+       "A": [
+        30.279,
+        "A",
+        30.279
+       ],
+       "B": [
+        41.127,
+        "B",
+        41.127
+       ],
+       "C": [
+        48.067,
+        "C",
+        48.067
+       ],
+       "D": [
+        43.777,
+        "D",
+        43.777
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "9e1b528ba0c84ad2a493dd6b7b620977020bc94f122a8b7a1d07bcdd44e1fba2",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        42.125,
+        "B",
+        42.125
+       ],
+       "C": [
+        48.045,
+        "C",
+        48.045
+       ],
+       "D": [
+        19.971,
+        "D",
+        19.971
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "72f3e0cdf82a2fc653bc297585e574a1724154296e10552f4b509639e75fb1c6",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        18.126,
+        "B",
+        18.126
+       ],
+       "C": [
+        48.045,
+        "C",
+        48.045
+       ],
+       "D": [
+        19.971,
+        "D",
+        19.971
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "682d31f65b91a8c21ddf18df0eedad2dfae4c00c219375809987e5e50a8dcf70",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      103.7964,
+      0.1419257773320055,
+      [
+       451.78702774991643,
+       266.7006018054162
+      ],
+      {
+       "A": [
+        30.758,
+        "A",
+        30.758
+       ],
+       "B": [
+        42.04,
+        "B",
+        42.04
+       ],
+       "C": [
+        52.129,
+        "C",
+        52.129
+       ],
+       "D": [
+        32.782,
+        "D",
+        32.782
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "6c2e5eec21b955680d59ba91a05803351791fc135471bac939bda5ba7fb348d0",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        42.513,
+        "B",
+        42.513
+       ],
+       "C": [
+        51.61,
+        "C",
+        51.61
+       ],
+       "D": [
+        33.147,
+        "D",
+        33.147
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "6b6567d009bb6a948049dc4490845571238ebb09fddb4149092b2f6c896f114f",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        18.513,
+        "B",
+        18.513
+       ],
+       "C": [
+        27.611,
+        "C",
+        27.611
+       ],
+       "D": [
+        33.147,
+        "D",
+        33.147
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "9fd17c0c14a8be7510b06070afabdeb094ec5c2e3f6f8f0754b2ada166654ec3",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      103.7964,
+      0.1419257773320055,
+      [
+       451.78702774991643,
+       266.7006018054162
+      ],
+      {
+       "A": [
+        30.758,
+        "A",
+        30.758
+       ],
+       "B": [
+        42.04,
+        "B",
+        42.04
+       ],
+       "C": [
+        52.129,
+        "C",
+        52.129
+       ],
+       "D": [
+        32.782,
+        "D",
+        32.782
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "b959d94971806ecf7a8c6e211c6661bbbcfd94818798fb36f7fd99c419e75e93",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        42.513,
+        "B",
+        42.513
+       ],
+       "C": [
+        51.61,
+        "C",
+        51.61
+       ],
+       "D": [
+        33.147,
+        "D",
+        33.147
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "570a403033e370d8113fdfcd4713bde8df487cd857a8f39bb7c128b90a76d74a",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        18.513,
+        "B",
+        18.513
+       ],
+       "C": [
+        27.611,
+        "C",
+        27.611
+       ],
+       "D": [
+        33.147,
+        "D",
+        33.147
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "9871fde5cae8d9dcdee9a94f8c988bfb4a711ea46385dbad15ec93f2d95206fc",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      69.3731,
+      0.12738214643928814,
+      [
+       291.56268806419257,
+       259.93781344032095
+      ],
+      {
+       "A": [
+        30.279,
+        "A",
+        30.279
+       ],
+       "B": [
+        41.127,
+        "B",
+        41.127
+       ],
+       "C": [
+        52.005,
+        "C",
+        52.005
+       ],
+       "D": [
+        32.609,
+        "D",
+        32.609
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "96be158849289cbff7171d23038f7157a5d2e87b138151a9787332631a2221ac",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        42.125,
+        "B",
+        42.125
+       ],
+       "C": [
+        52.086,
+        "C",
+        52.086
+       ],
+       "D": [
+        32.144,
+        "D",
+        32.144
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "861786b95d7aee8659e7b832cdc0af1fb137338d9e769e4b517b0dcf926e9eac",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        18.127,
+        "B",
+        18.127
+       ],
+       "C": [
+        28.088,
+        "C",
+        28.088
+       ],
+       "D": [
+        32.144,
+        "D",
+        32.144
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "d816a8effd85ecff4043521acb5d881c48435bab882e94e2c3f850fc0cc66d4a",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      69.3731,
+      0.12738214643928814,
+      [
+       291.56268806419257,
+       259.93781344032095
+      ],
+      {
+       "A": [
+        30.279,
+        "A",
+        30.279
+       ],
+       "B": [
+        41.127,
+        "B",
+        41.127
+       ],
+       "C": [
+        52.005,
+        "C",
+        52.005
+       ],
+       "D": [
+        32.609,
+        "D",
+        32.609
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "6a57b329a74310fc063336f37463796c0e89ef6159e4c2c68bb28b908c2f1562",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        42.125,
+        "B",
+        42.125
+       ],
+       "C": [
+        52.086,
+        "C",
+        52.086
+       ],
+       "D": [
+        32.144,
+        "D",
+        32.144
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "17cde49556f0694482190eaa1ce7e5566bf62726c12d0c84ee925be0e5942e55",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        18.127,
+        "B",
+        18.127
+       ],
+       "C": [
+        28.088,
+        "C",
+        28.088
+       ],
+       "D": [
+        32.144,
+        "D",
+        32.144
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "facaed4bc19b73d9317ae742a109ede6b61f316e3e1a783c9f44c41f6e6bfb9b",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      103.7964,
+      0.1419257773320055,
+      [
+       451.78702774991643,
+       266.7006018054162
+      ],
+      {
+       "A": [
+        30.758,
+        "A",
+        30.758
+       ],
+       "B": [
+        30.061,
+        "B",
+        30.061
+       ],
+       "C": [
+        48.026,
+        "C",
+        48.026
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "f4b665d38bd05469d87792b2ad3727ff2119780cfcdd6d25b80a4158cf951cb7",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        66.512,
+        "B",
+        66.512
+       ],
+       "C": [
+        48.65,
+        "C",
+        48.65
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "8d6d3e123c4d933973fbc13af31b558099e82fbf023a7ac88d7358cd367a4bb0",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        66.512,
+        "B",
+        66.512
+       ],
+       "C": [
+        30.135,
+        "C",
+        30.135
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "d573c6c7f584c79c12ce6a67e3455c015d8b6c9036cc07746e6c54b8d2424f07",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      103.7964,
+      0.1419257773320055,
+      [
+       451.78702774991643,
+       266.7006018054162
+      ],
+      {
+       "A": [
+        30.758,
+        "A",
+        30.758
+       ],
+       "B": [
+        30.061,
+        "B",
+        30.061
+       ],
+       "C": [
+        48.026,
+        "C",
+        48.026
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "add3709de80c5cc5f9a0930f6d71f70a9dded759377cc24da36999e9714163c3",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        66.512,
+        "B",
+        66.512
+       ],
+       "C": [
+        48.65,
+        "C",
+        48.65
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "e6794ec8c481907fb7121822fe9b7fbf2c39517bdd10eea82f2196ade09115f9",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      91.0431,
+      0.2290203945168514,
+      [
+       388.0623537278502,
+       288.6594784353059
+      ],
+      {
+       "A": [
+        30.841,
+        "A",
+        30.841
+       ],
+       "B": [
+        66.512,
+        "B",
+        66.512
+       ],
+       "C": [
+        30.135,
+        "C",
+        30.135
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "9c987588aa16c2bccfb1e03eee4e71bb53ff80a332d4ccbd42ef026070d24e2f",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      69.3731,
+      0.12738214643928814,
+      [
+       291.56268806419257,
+       259.93781344032095
+      ],
+      {
+       "A": [
+        30.279,
+        "A",
+        30.279
+       ],
+       "B": [
+        53.873,
+        "B",
+        53.873
+       ],
+       "C": [
+        48.067,
+        "C",
+        48.067
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "272b073de7e62b557897e98a9b0af7d3ea38f78c71dab9afcecbf0e995104cef",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        60.125,
+        "B",
+        60.125
+       ],
+       "C": [
+        48.045,
+        "C",
+        48.045
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "aaf8a09e6ea594bfac1f086ce53c9c84bd2bfc6e1f303a28bc308da999dc6908",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        60.125,
+        "B",
+        60.125
+       ],
+       "C": [
+        29.536,
+        "C",
+        29.536
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "7bba4b22c6f56b8cde070066a01ee70b6b5d86cc6e642d9cfdc9cda141da534d",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      69.3731,
+      0.12738214643928814,
+      [
+       291.56268806419257,
+       259.93781344032095
+      ],
+      {
+       "A": [
+        30.279,
+        "A",
+        30.279
+       ],
+       "B": [
+        53.873,
+        "B",
+        53.873
+       ],
+       "C": [
+        48.067,
+        "C",
+        48.067
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "06f7471dd58b029d03df613d765668b3631ddb6549dda6ae3a5580223e47b23a",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        60.125,
+        "B",
+        60.125
+       ],
+       "C": [
+        48.045,
+        "C",
+        48.045
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "5918655aadc2fe923a16e662256bb783c9f412e120bb063c8ee7bdaae4a841c4",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      90.9955,
+      0.19759277833503575,
+      [
+       330.90045135406217,
+       292.50075225677034
+      ],
+      {
+       "A": [
+        30.576,
+        "A",
+        30.576
+       ],
+       "B": [
+        60.125,
+        "B",
+        60.125
+       ],
+       "C": [
+        29.536,
+        "C",
+        29.536
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "16622586298": {
+   "W": 1024,
+   "H": 768,
+   "raw": "863bc02213070ef9554a9709d2bddf780aa269b8c0df68e46330a44075f1da16",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "27e00a22f90625bb6e590016723fdc0c4630c187413ac3bce8f91c10a9ab4f40",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      143.9569,
+      0.2290203945168514,
+      [
+       451.4376462721498,
+       345.3405215646941
+      ],
+      {
+       "A": [
+        30.162,
+        "A",
+        30.162
+       ],
+       "B": [
+        42.489,
+        "B",
+        42.489
+       ],
+       "C": [
+        48.099,
+        "C",
+        48.099
+       ],
+       "D": [
+        20.247,
+        "D",
+        20.247
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "00a82575b3d4e3e01c46b4c48422f58f48392a3bf641791a3aae2ebed432a617",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      129.6866,
+      0.06369107321964407,
+      [
+       388.0313440320963,
+       387.2189067201605
+      ],
+      {
+       "A": [
+        30.942,
+        "A",
+        30.942
+       ],
+       "B": [
+        42.564,
+        "B",
+        42.564
+       ],
+       "C": [
+        48.973,
+        "C",
+        48.973
+       ],
+       "D": [
+        19.779,
+        "D",
+        19.779
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "42a973419bfc071acc7760cdd31294b44620f4455d35edfd184fbb15d0cd5dc9",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      129.6866,
+      0.06369107321964407,
+      [
+       388.0313440320963,
+       387.2189067201605
+      ],
+      {
+       "A": [
+        30.942,
+        "A",
+        30.942
+       ],
+       "B": [
+        18.564,
+        "B",
+        18.564
+       ],
+       "C": [
+        48.973,
+        "C",
+        48.973
+       ],
+       "D": [
+        19.779,
+        "D",
+        19.779
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "b5fc0504ecb46affe756de3cbd09c263a6f55c363b4dddff301461eda43f6f84",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      143.9569,
+      0.2290203945168514,
+      [
+       451.4376462721498,
+       345.3405215646941
+      ],
+      {
+       "A": [
+        30.162,
+        "A",
+        30.162
+       ],
+       "B": [
+        42.489,
+        "B",
+        42.489
+       ],
+       "C": [
+        48.099,
+        "C",
+        48.099
+       ],
+       "D": [
+        20.247,
+        "D",
+        20.247
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "3e60a50f1c531a39bab884e4591cbafc629edf9040cf1796517825be6ab633a5",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      129.6314,
+      0.2296890672016616,
+      [
+       388.03686058174526,
+       387.06143430290876
+      ],
+      {
+       "A": [
+        30.881,
+        "A",
+        30.881
+       ],
+       "B": [
+        42.467,
+        "B",
+        42.467
+       ],
+       "C": [
+        48.838,
+        "C",
+        48.838
+       ],
+       "D": [
+        19.98,
+        "D",
+        19.98
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "b803d5574a0790af56c340f4850608ce1c4e1a2a7309f606fbe021d291145675",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      129.6314,
+      0.2296890672016616,
+      [
+       388.03686058174526,
+       387.06143430290876
+      ],
+      {
+       "A": [
+        30.881,
+        "A",
+        30.881
+       ],
+       "B": [
+        18.467,
+        "B",
+        18.467
+       ],
+       "C": [
+        48.838,
+        "C",
+        48.838
+       ],
+       "D": [
+        19.98,
+        "D",
+        19.98
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "11b4c8d942555c486019d2426f991cf5b8a6d0374409468c66150f9c6114a4af",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      81.2538,
+      0.2547642928786047,
+      [
+       291.37462387161486,
+       283.6243731193581
+      ],
+      {
+       "A": [
+        30.648,
+        "A",
+        30.648
+       ],
+       "B": [
+        41.747,
+        "B",
+        41.747
+       ],
+       "C": [
+        48.497,
+        "C",
+        48.497
+       ],
+       "D": [
+        20.208,
+        "D",
+        20.208
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "97a3b344d33dd402946ee34c5f1621f43a131d53029b38d3dc6f2fcb30f82a70",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        42.694,
+        "B",
+        42.694
+       ],
+       "C": [
+        49.053,
+        "C",
+        49.053
+       ],
+       "D": [
+        19.704,
+        "D",
+        19.704
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "f6b6c7f7a539e99183ca3b4502ad41d07cc7dd7fe77ccbd1f8fa3bef17e33f07",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        18.694,
+        "B",
+        18.694
+       ],
+       "C": [
+        49.053,
+        "C",
+        49.053
+       ],
+       "D": [
+        19.704,
+        "D",
+        19.704
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "910a4971a337a69b58c4ca519a34d769dc26addceb36a03407d2aa57391c0667",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      81.349,
+      0.15596790371114366,
+      [
+       291.3650952858576,
+       283.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        41.459,
+        "B",
+        41.459
+       ],
+       "C": [
+        48.33,
+        "C",
+        48.33
+       ],
+       "D": [
+        20.315,
+        "D",
+        20.315
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "07a50c96a42e98767955434fe7830d90c234d3e2d114470f3d2a73e430baca86",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        42.694,
+        "B",
+        42.694
+       ],
+       "C": [
+        49.053,
+        "C",
+        49.053
+       ],
+       "D": [
+        19.704,
+        "D",
+        19.704
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "d45c33f70c5d43e677d7e163dffc0f3677b1ecf549dc23fdaeebac863a98abb4",
+     0.3999999999999998,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        18.694,
+        "B",
+        18.694
+       ],
+       "C": [
+        49.053,
+        "C",
+        49.053
+       ],
+       "D": [
+        19.704,
+        "D",
+        19.704
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "b108376e69da23429a29ec57586b2ed145e4a49d823532be065be77ed2dc503a",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      143.9569,
+      0.2290203945168514,
+      [
+       451.4376462721498,
+       345.3405215646941
+      ],
+      {
+       "A": [
+        30.162,
+        "A",
+        30.162
+       ],
+       "B": [
+        42.489,
+        "B",
+        42.489
+       ],
+       "C": [
+        52.39,
+        "C",
+        52.39
+       ],
+       "D": [
+        32.589,
+        "D",
+        32.589
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "ef177254ad016bf8ea8164aeba23793ac87a8d235e5a7d88af299442d4b4b535",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      129.6866,
+      0.06369107321964407,
+      [
+       388.0313440320963,
+       387.2189067201605
+      ],
+      {
+       "A": [
+        30.942,
+        "A",
+        30.942
+       ],
+       "B": [
+        42.567,
+        "B",
+        42.567
+       ],
+       "C": [
+        51.004,
+        "C",
+        51.004
+       ],
+       "D": [
+        33.235,
+        "D",
+        33.235
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "6ac19661001f14351eea1ab79ebc55cd330bd9d0f3318640982767beed41749c",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      129.6866,
+      0.06369107321964407,
+      [
+       388.0313440320963,
+       387.2189067201605
+      ],
+      {
+       "A": [
+        30.942,
+        "A",
+        30.942
+       ],
+       "B": [
+        18.571,
+        "B",
+        18.571
+       ],
+       "C": [
+        27.006,
+        "C",
+        27.006
+       ],
+       "D": [
+        33.235,
+        "D",
+        33.235
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "cdc98325873a83534f765a0caffe79c914968baf63b027c5be26ae7f978c255c",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      143.9569,
+      0.2290203945168514,
+      [
+       451.4376462721498,
+       345.3405215646941
+      ],
+      {
+       "A": [
+        30.162,
+        "A",
+        30.162
+       ],
+       "B": [
+        42.489,
+        "B",
+        42.489
+       ],
+       "C": [
+        52.39,
+        "C",
+        52.39
+       ],
+       "D": [
+        32.589,
+        "D",
+        32.589
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "ba4589ba5215b140c2233946ac3c80def09c3f9c5a752a89638cc99dd2c97663",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      129.6314,
+      0.2296890672016616,
+      [
+       388.03686058174526,
+       387.06143430290876
+      ],
+      {
+       "A": [
+        30.881,
+        "A",
+        30.881
+       ],
+       "B": [
+        42.47,
+        "B",
+        42.47
+       ],
+       "C": [
+        51.199,
+        "C",
+        51.199
+       ],
+       "D": [
+        33.185,
+        "D",
+        33.185
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "2772cd69d14fd0142a9a0a12c334e62b79e5fc8a527aa66b14fb6a670a5f1889",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      129.6314,
+      0.2296890672016616,
+      [
+       388.03686058174526,
+       387.06143430290876
+      ],
+      {
+       "A": [
+        30.881,
+        "A",
+        30.881
+       ],
+       "B": [
+        18.475,
+        "B",
+        18.475
+       ],
+       "C": [
+        27.201,
+        "C",
+        27.201
+       ],
+       "D": [
+        33.185,
+        "D",
+        33.185
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "ef24c31158bafccf7a82d7700b1cf6011bc6427c70d280f33582ccd2fa4a175d",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      81.349,
+      0.15596790371114366,
+      [
+       291.3650952858576,
+       283.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        41.459,
+        "B",
+        41.459
+       ],
+       "C": [
+        52.114,
+        "C",
+        52.114
+       ],
+       "D": [
+        32.795,
+        "D",
+        32.795
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "72ad89fa8f720b95074dc971594c27788dd8921c2b34fef0584a48c567eb70b1",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        42.696,
+        "B",
+        42.696
+       ],
+       "C": [
+        51.14,
+        "C",
+        51.14
+       ],
+       "D": [
+        32.288,
+        "D",
+        32.288
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "dda9b456104320f9d333c17244b081489264b3824634b1eb66ae5afb9dc257af",
+     0.3833333333333332,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        18.699,
+        "B",
+        18.699
+       ],
+       "C": [
+        27.14,
+        "C",
+        27.14
+       ],
+       "D": [
+        32.288,
+        "D",
+        32.288
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "6b50cc9d06c8b9649d5ee5fa9950b3deee7177ec7fdd35763732aa87c0c9421d",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      81.349,
+      0.15596790371114366,
+      [
+       291.3650952858576,
+       283.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        41.459,
+        "B",
+        41.459
+       ],
+       "C": [
+        52.114,
+        "C",
+        52.114
+       ],
+       "D": [
+        32.795,
+        "D",
+        32.795
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "5fb25bd24e69b749cdef28d58770422a49621572893f50fed5c418d61460184c",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        42.696,
+        "B",
+        42.696
+       ],
+       "C": [
+        51.14,
+        "C",
+        51.14
+       ],
+       "D": [
+        32.288,
+        "D",
+        32.288
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "15952fafbcbcbf53bb8379e15adbae70a2937f243851ecd8bc2d27616fb64e42",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        18.699,
+        "B",
+        18.699
+       ],
+       "C": [
+        27.14,
+        "C",
+        27.14
+       ],
+       "D": [
+        32.288,
+        "D",
+        32.288
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "747783860432fb8e21e920f5b88fc1ffbbe8ab256304b9674f98656fb1991120",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      143.9569,
+      0.2290203945168514,
+      [
+       451.4376462721498,
+       345.3405215646941
+      ],
+      {
+       "A": [
+        30.162,
+        "A",
+        30.162
+       ],
+       "B": [
+        30.081,
+        "B",
+        30.081
+       ],
+       "C": [
+        48.099,
+        "C",
+        48.099
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "5072256851ed9676662d7928f7e8929a6049f7166d64367a1dcbcc3ba7462616",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      129.6866,
+      0.06369107321964407,
+      [
+       388.0313440320963,
+       387.2189067201605
+      ],
+      {
+       "A": [
+        30.942,
+        "A",
+        30.942
+       ],
+       "B": [
+        30.317,
+        "B",
+        30.317
+       ],
+       "C": [
+        48.973,
+        "C",
+        48.973
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "8e61feca626896e2290dafd2fbf95388b3af4615a0d1a9cfcdac03313852a383",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      129.6866,
+      0.06369107321964407,
+      [
+       388.0313440320963,
+       387.2189067201605
+      ],
+      {
+       "A": [
+        30.942,
+        "A",
+        30.942
+       ],
+       "B": [
+        18.564,
+        "B",
+        18.564
+       ],
+       "C": [
+        30.172,
+        "C",
+        30.172
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "fd54125c7461f902013e1de079ff8d5ebe43b495b3512622899730d80bdd2ade",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      143.9569,
+      0.2290203945168514,
+      [
+       451.4376462721498,
+       345.3405215646941
+      ],
+      {
+       "A": [
+        30.162,
+        "A",
+        30.162
+       ],
+       "B": [
+        30.081,
+        "B",
+        30.081
+       ],
+       "C": [
+        48.099,
+        "C",
+        48.099
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "455861ef44246d864c7349287f9fbaf77a8455cb83f93ea0279b9fc525da7795",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      129.6314,
+      0.2296890672016616,
+      [
+       388.03686058174526,
+       387.06143430290876
+      ],
+      {
+       "A": [
+        30.881,
+        "A",
+        30.881
+       ],
+       "B": [
+        30.253,
+        "B",
+        30.253
+       ],
+       "C": [
+        48.838,
+        "C",
+        48.838
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "319612625d197ac3ed0cc8d6c7204f6c895e4c2f1def684af119f067feecbf3e",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      129.6314,
+      0.2296890672016616,
+      [
+       388.03686058174526,
+       387.06143430290876
+      ],
+      {
+       "A": [
+        30.881,
+        "A",
+        30.881
+       ],
+       "B": [
+        18.467,
+        "B",
+        18.467
+       ],
+       "C": [
+        30.109,
+        "C",
+        30.109
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "68557524e7f5536f107e968a84a571643d233eb99efa1350be9de60e7213f4d6",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      81.349,
+      0.15596790371114366,
+      [
+       291.3650952858576,
+       283.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        51.459,
+        "B",
+        51.459
+       ],
+       "C": [
+        48.33,
+        "C",
+        48.33
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "c450e8fe55058cc4df8cbddf5c8f5d730d36c67eeab8b5b56d694377755efb52",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        30.484,
+        "B",
+        30.484
+       ],
+       "C": [
+        49.053,
+        "C",
+        49.053
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "b101d18af2cd036cadcf20fe320c5eb7092d9316eb5b6083a9cb74c2a2ad9849",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        18.694,
+        "B",
+        18.694
+       ],
+       "C": [
+        30.412,
+        "C",
+        30.412
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "501b0d421ac8f4912b0ae3ac74f448a6e7d64832b552e5754b175bacae52cf52",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      81.349,
+      0.15596790371114366,
+      [
+       291.3650952858576,
+       283.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        51.459,
+        "B",
+        51.459
+       ],
+       "C": [
+        48.33,
+        "C",
+        48.33
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "b0545843aa84a34619438a8a3c153c9fe87ffcf03e16661fab2eca203102a5a0",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        30.484,
+        "B",
+        30.484
+       ],
+       "C": [
+        49.053,
+        "C",
+        49.053
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "b2dd8f48a357f8a8d24d6d8ad51b2940c9f73e4084e077cc76aaad9cc0870951",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      131.2036,
+      0.1419257773320055,
+      [
+       330.71297225008357,
+       371.2993981945838
+      ],
+      {
+       "A": [
+        30.183,
+        "A",
+        30.183
+       ],
+       "B": [
+        18.694,
+        "B",
+        18.694
+       ],
+       "C": [
+        30.412,
+        "C",
+        30.412
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "16622486592": {
+   "W": 2560,
+   "H": 1440,
+   "raw": "b5058400e8dc76d5721ae4309aa13751a6bc5c11400f62f6916876ae79f3a30a",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "ba788d55b279787225fe5d2bc2c560a5d139dcb2e5a00cb806651273a9f66661",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      262.1916,
+      0.28084252758276307,
+      [
+       1127.2808425275828,
+       670.301404212638
+      ],
+      {
+       "A": [
+        49.774,
+        "A",
+        49.774
+       ],
+       "B": [
+        49.391,
+        "B",
+        49.391
+       ],
+       "C": [
+        54.834,
+        "C",
+        54.834
+       ],
+       "D": [
+        19.791,
+        "D",
+        19.791
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "a2c2c35df8d53f8afcfd46659542b2e5b326d72780fa0f62d187202b61778368",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        47.173,
+        "B",
+        47.173
+       ],
+       "C": [
+        53.205,
+        "C",
+        53.205
+       ],
+       "D": [
+        19.245,
+        "D",
+        19.245
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "cac3e41e6c4508a1738714e2bc3b5cdac842fcad72d2985dabfb1c3bc88b66e3",
+     0.42916666666666636,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        23.177,
+        "B",
+        23.177
+       ],
+       "C": [
+        33.565,
+        "C",
+        33.565
+       ],
+       "D": [
+        19.245,
+        "D",
+        19.245
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "2c020c27fea5f2f87c09c2ef6601b41ce2debc848cdfff3d15c181877a4f7b0a",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      262.1916,
+      0.28084252758276307,
+      [
+       1127.2808425275828,
+       670.301404212638
+      ],
+      {
+       "A": [
+        49.774,
+        "A",
+        49.774
+       ],
+       "B": [
+        49.391,
+        "B",
+        49.391
+       ],
+       "C": [
+        54.834,
+        "C",
+        54.834
+       ],
+       "D": [
+        19.791,
+        "D",
+        19.791
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "a46a5b3b526ed5ea63a21ecba27a1a994f223eadcf370b6bc56c6c166910492e",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        47.173,
+        "B",
+        47.173
+       ],
+       "C": [
+        53.205,
+        "C",
+        53.205
+       ],
+       "D": [
+        19.245,
+        "D",
+        19.245
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "450780a7b124f5d49f9496fa7918f1ec343cec7c37590dc8d39818478237a82c",
+     0.3999999999999998,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        23.177,
+        "B",
+        23.177
+       ],
+       "C": [
+        33.565,
+        "C",
+        33.565
+       ],
+       "D": [
+        19.245,
+        "D",
+        19.245
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "f947dd4b97d8c9b2ae39f5b1b5ab7748328c2b5f8402de1402d58063b54ce0fc",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      229.165,
+      0.11233701103299154,
+      [
+       921.2501671681712,
+       521.1391675025076
+      ],
+      {
+       "A": [
+        32.793,
+        "A",
+        32.793
+       ],
+       "B": [
+        45.56,
+        "B",
+        45.56
+       ],
+       "C": [
+        51.705,
+        "C",
+        51.705
+       ],
+       "D": [
+        20.449,
+        "D",
+        20.449
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "30ba147b981e6cc72e4f513c44684a3f73e4bfc4c7d6a5c4b9cf099d0c36bff9",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        49.745,
+        "B",
+        49.745
+       ],
+       "C": [
+        54.96,
+        "C",
+        54.96
+       ],
+       "D": [
+        20.193,
+        "D",
+        20.193
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "87a46a3b61c22f6684e855a460107ba8a38dce4c370f30382463f41f989a936d",
+     0.3833333333333332,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        25.747,
+        "B",
+        25.747
+       ],
+       "C": [
+        34.953,
+        "C",
+        34.953
+       ],
+       "D": [
+        20.193,
+        "D",
+        20.193
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "e5bc79d7fb488b45715f5a2bf2df4c41e473083bafa39a892e32cdda82d8c426",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      229.165,
+      0.11233701103299154,
+      [
+       921.2501671681712,
+       521.1391675025076
+      ],
+      {
+       "A": [
+        32.793,
+        "A",
+        32.793
+       ],
+       "B": [
+        45.56,
+        "B",
+        45.56
+       ],
+       "C": [
+        51.705,
+        "C",
+        51.705
+       ],
+       "D": [
+        20.449,
+        "D",
+        20.449
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "0e6d3bb0f9122bf6c520d841af252c9977b40810cf1dd36665bc22aaa21b01a4",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        49.745,
+        "B",
+        49.745
+       ],
+       "C": [
+        54.96,
+        "C",
+        54.96
+       ],
+       "D": [
+        20.193,
+        "D",
+        20.193
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "d3e9c5512dc570f46aa6f6394a75a0fb86ae16b46b935df28853432a6d14f4d1",
+     0.3833333333333332,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        25.747,
+        "B",
+        25.747
+       ],
+       "C": [
+        34.953,
+        "C",
+        34.953
+       ],
+       "D": [
+        20.193,
+        "D",
+        20.193
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "95e20cbda198dc7833ef85228875ef66fc0216eeb42b205feb3b90736ddf53c9",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      262.1916,
+      0.28084252758276307,
+      [
+       1127.2808425275828,
+       670.301404212638
+      ],
+      {
+       "A": [
+        49.774,
+        "A",
+        49.774
+       ],
+       "B": [
+        49.391,
+        "B",
+        49.391
+       ],
+       "C": [
+        51.665,
+        "C",
+        51.665
+       ],
+       "D": [
+        32.659,
+        "D",
+        32.659
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "2ebce0f5d6adf14f3ede8e67f94e143b247d151ec49899afa3206ab338189ba3",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        47.17,
+        "B",
+        47.17
+       ],
+       "C": [
+        51.497,
+        "C",
+        51.497
+       ],
+       "D": [
+        33.054,
+        "D",
+        33.054
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "c4537a417d9e1f4730838fd4bd39cea8c7be817762d337de01e59e778eb75573",
+     0.39583333333333315,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        23.17,
+        "B",
+        23.17
+       ],
+       "C": [
+        27.497,
+        "C",
+        27.497
+       ],
+       "D": [
+        33.054,
+        "D",
+        33.054
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "f692d2ea2fc6fddcbfe7e4eae362f011a679b350c2dbdb4264f9f3d2b6b7e4e2",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      262.1916,
+      0.28084252758276307,
+      [
+       1127.2808425275828,
+       670.301404212638
+      ],
+      {
+       "A": [
+        49.774,
+        "A",
+        49.774
+       ],
+       "B": [
+        49.391,
+        "B",
+        49.391
+       ],
+       "C": [
+        51.665,
+        "C",
+        51.665
+       ],
+       "D": [
+        32.659,
+        "D",
+        32.659
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "0512143a8cb71b0285b0b6a7a6a99cf478f1f0b3f5a34d6eadaa65cb48a003ed",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        47.17,
+        "B",
+        47.17
+       ],
+       "C": [
+        51.497,
+        "C",
+        51.497
+       ],
+       "D": [
+        33.054,
+        "D",
+        33.054
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "9d9cb2ccf6be48eb35f996606d157e3b24ecee4aaa5412ae5e3cd385e99e36f6",
+     0.4624999999999996,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        23.17,
+        "B",
+        23.17
+       ],
+       "C": [
+        27.497,
+        "C",
+        27.497
+       ],
+       "D": [
+        33.054,
+        "D",
+        33.054
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "71c1fbefdfd3e4ae55d0b73406e4b0e439b46b5ad84913dc82d35b43c51b8788",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      229.165,
+      0.11233701103299154,
+      [
+       921.2501671681712,
+       521.1391675025076
+      ],
+      {
+       "A": [
+        32.793,
+        "A",
+        32.793
+       ],
+       "B": [
+        45.56,
+        "B",
+        45.56
+       ],
+       "C": [
+        51.948,
+        "C",
+        51.948
+       ],
+       "D": [
+        32.603,
+        "D",
+        32.603
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "a8abf5acfd8026e57c96807cd49538bd936122e68561bd6400722ce8c0e6c6de",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        49.745,
+        "B",
+        49.745
+       ],
+       "C": [
+        52.522,
+        "C",
+        52.522
+       ],
+       "D": [
+        32.116,
+        "D",
+        32.116
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "5a631258b1030ef0ae35781762f637a2864aafeb37ad7a8ec642717c140272e7",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        25.747,
+        "B",
+        25.747
+       ],
+       "C": [
+        28.522,
+        "C",
+        28.522
+       ],
+       "D": [
+        32.116,
+        "D",
+        32.116
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "21ae9ad91dd4adab95aee1017658ea2543ad8633ebc468517983d014f17b6f4a",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      229.165,
+      0.11233701103299154,
+      [
+       921.2501671681712,
+       521.1391675025076
+      ],
+      {
+       "A": [
+        32.793,
+        "A",
+        32.793
+       ],
+       "B": [
+        45.56,
+        "B",
+        45.56
+       ],
+       "C": [
+        51.948,
+        "C",
+        51.948
+       ],
+       "D": [
+        32.603,
+        "D",
+        32.603
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "0f66af3043a3785c644dd065ccddc0f7a71588190fcf9487d69170736e91b3a7",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        49.745,
+        "B",
+        49.745
+       ],
+       "C": [
+        52.522,
+        "C",
+        52.522
+       ],
+       "D": [
+        32.116,
+        "D",
+        32.116
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "828e4f8526b1d33ce215f352e6840e30d0a51c0b010129fdc1d203e412c4e694",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        25.747,
+        "B",
+        25.747
+       ],
+       "C": [
+        28.522,
+        "C",
+        28.522
+       ],
+       "D": [
+        32.116,
+        "D",
+        32.116
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "1734a45b712b41a62ade7d5d80292fead7402df97e6c546c88713c75ff7c746f",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      262.1916,
+      0.28084252758276307,
+      [
+       1127.2808425275828,
+       670.301404212638
+      ],
+      {
+       "A": [
+        49.774,
+        "A",
+        49.774
+       ],
+       "B": [
+        49.391,
+        "B",
+        49.391
+       ],
+       "C": [
+        49.336,
+        "C",
+        49.336
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "8e1aac081e0359ebdbbe0a214dbfa6ddc0927f5fe69389beea58b08e86fd9756",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        47.173,
+        "B",
+        47.173
+       ],
+       "C": [
+        53.205,
+        "C",
+        53.205
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "4cd53f2cba94084f9e61a5c8c88f84b85dd1a8cf4522e23551736e86a533b2ba",
+     0.42916666666666636,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        23.177,
+        "B",
+        23.177
+       ],
+       "C": [
+        33.565,
+        "C",
+        33.565
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "5e1d0aa278e2a3df3b880947cabe3ac6fe398f7246e054d8259d503d797f4230",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      262.1916,
+      0.28084252758276307,
+      [
+       1127.2808425275828,
+       670.301404212638
+      ],
+      {
+       "A": [
+        49.774,
+        "A",
+        49.774
+       ],
+       "B": [
+        49.391,
+        "B",
+        49.391
+       ],
+       "C": [
+        49.336,
+        "C",
+        49.336
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "871b4929f1cdba38a536f085e6d1e7506343aa1f69738a93c27a736b7b26dcff",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        47.173,
+        "B",
+        47.173
+       ],
+       "C": [
+        53.205,
+        "C",
+        53.205
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "08c2d381ee18c16d69960c49c6b76b87cac4e6bb2b6f6fcbffc657bf8b24c9c9",
+     0.4166666666666664,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      242.4072,
+      0.283851554664011,
+      [
+       968.9259445001671,
+       712.0987963891675
+      ],
+      {
+       "A": [
+        47.986,
+        "A",
+        47.986
+       ],
+       "B": [
+        23.177,
+        "B",
+        23.177
+       ],
+       "C": [
+        33.565,
+        "C",
+        33.565
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "c795ced56cd14d42a8d90f29b697d66e86b45c9d778d587d028236b974cbddbd",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      229.165,
+      0.11233701103299154,
+      [
+       921.2501671681712,
+       521.1391675025076
+      ],
+      {
+       "A": [
+        32.793,
+        "A",
+        32.793
+       ],
+       "B": [
+        45.56,
+        "B",
+        45.56
+       ],
+       "C": [
+        51.705,
+        "C",
+        51.705
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "1f110b68475bfe677fe4ec5e3f441a9269dca28ad39d2e05d205697f460c8964",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        49.745,
+        "B",
+        49.745
+       ],
+       "C": [
+        49.478,
+        "C",
+        49.478
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "0de98614e6773f4bbdb9ffedc46fad5c93d6dce7ac584f52d547e89230fc1da6",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        25.747,
+        "B",
+        25.747
+       ],
+       "C": [
+        49.478,
+        "C",
+        49.478
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "bb27ecbf127683ca79ed66e9ce304dad5425a5241d868758904a6a9bc31108cc",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      229.165,
+      0.11233701103299154,
+      [
+       921.2501671681712,
+       521.1391675025076
+      ],
+      {
+       "A": [
+        32.793,
+        "A",
+        32.793
+       ],
+       "B": [
+        45.56,
+        "B",
+        45.56
+       ],
+       "C": [
+        51.705,
+        "C",
+        51.705
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "4bdbffd9eddc9a4e975ef9260a418fa6f5383be26c38808560e308e3c2ea75d4",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        49.745,
+        "B",
+        49.745
+       ],
+       "C": [
+        49.478,
+        "C",
+        49.478
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "152db03435d86d772fb505ec6b5efa9f181f488f721769749cdc3db9566c3ee0",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      265.4087,
+      0.14894684052154616,
+      [
+       897.9591273821464,
+       640.0985456369108
+      ],
+      {
+       "A": [
+        49.562,
+        "A",
+        49.562
+       ],
+       "B": [
+        25.747,
+        "B",
+        25.747
+       ],
+       "C": [
+        49.478,
+        "C",
+        49.478
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "16622188339": {
+   "W": 3840,
+   "H": 2160,
+   "raw": "8f0169c138057148ded5a3bfaee0c9534e6963a26fdceb52d9e1fdce9d6d58d8",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "a6eca3f540dc06bfb2692991f63ab275ad0010292c106b19fdc937e38fe55472",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      393.0742,
+      0.08776328986959925,
+      [
+       1690.3592443998664,
+       1004.8209628886659
+      ],
+      {
+       "A": [
+        70.096,
+        "A",
+        70.096
+       ],
+       "B": [
+        38.939,
+        "B",
+        38.939
+       ],
+       "C": [
+        49.427,
+        "C",
+        49.427
+       ],
+       "D": [
+        24.198,
+        "D",
+        24.198
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "a1e633d9c7e40e0f7cff06602ec3a3b66ae5dfaeab005dac568573893a456c75",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        46.852,
+        "C",
+        46.852
+       ],
+       "D": [
+        24.481,
+        "D",
+        24.481
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "8d073934934a2254c8c7ca927a62ab4f71a27ec81b0ed6ff60dd94c2d7c052f8",
+     0.42916666666666636,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        46.852,
+        "C",
+        46.852
+       ],
+       "D": [
+        24.481,
+        "D",
+        24.481
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "b6cd7ec76be8d69ea3bdeec2f9546dd7e314539531a7431587c670224f379163",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      393.0742,
+      0.08776328986959925,
+      [
+       1690.3592443998664,
+       1004.8209628886659
+      ],
+      {
+       "A": [
+        70.096,
+        "A",
+        70.096
+       ],
+       "B": [
+        38.939,
+        "B",
+        38.939
+       ],
+       "C": [
+        49.427,
+        "C",
+        49.427
+       ],
+       "D": [
+        24.198,
+        "D",
+        24.198
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "cf9e272c65fd9ed556d6ef1814dccbb6f7f251191661f43ff3c9030a7a026283",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        46.852,
+        "C",
+        46.852
+       ],
+       "D": [
+        24.481,
+        "D",
+        24.481
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "6273dd8bbf533b9b23a5bf1a73abbbf10b9e2e53dfbac66e1a191a61cefa5759",
+     0.46666666666666623,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        46.852,
+        "C",
+        46.852
+       ],
+       "D": [
+        24.481,
+        "D",
+        24.481
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "4f4a0118fa6af20e7fb6efaa9820b166ca93b15f42214f4d00da38f6e8472709",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      375.9228,
+      0.2589434971582705,
+      [
+       1446.0743898361752,
+       809.1795386158476
+      ],
+      {
+       "A": [
+        67.515,
+        "A",
+        67.515
+       ],
+       "B": [
+        36.665,
+        "B",
+        36.665
+       ],
+       "C": [
+        47.459,
+        "C",
+        47.459
+       ],
+       "D": [
+        24.619,
+        "D",
+        24.619
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "c44b4c76b533e3e3183a8bfe16120138b5203eee7769abfcb1971372e5353842",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        71.125,
+        "C",
+        71.125
+       ],
+       "D": [
+        23.981,
+        "D",
+        23.981
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "f253bea2097e3facef1219b89079b81effd02a63caff3c4a41fae168b1215596",
+     0.3833333333333332,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        71.125,
+        "C",
+        71.125
+       ],
+       "D": [
+        23.981,
+        "D",
+        23.981
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "71af555f10d3d535af64f1e1f30bd8ced2753fe2be5bb676981bb4c5f97309f5",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      375.9228,
+      0.2589434971582705,
+      [
+       1446.0743898361752,
+       809.1795386158476
+      ],
+      {
+       "A": [
+        67.515,
+        "A",
+        67.515
+       ],
+       "B": [
+        36.665,
+        "B",
+        36.665
+       ],
+       "C": [
+        47.459,
+        "C",
+        47.459
+       ],
+       "D": [
+        24.619,
+        "D",
+        24.619
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "c81f36c76f5db329743833d20bb7cf9c2f963f917e20f9f09b4c9ab4027d0adc",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        71.125,
+        "C",
+        71.125
+       ],
+       "D": [
+        23.981,
+        "D",
+        23.981
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "17c307f273a5578847229f9ffd04bd481df79c67196e82848045173d5b599776",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        71.125,
+        "C",
+        71.125
+       ],
+       "D": [
+        23.981,
+        "D",
+        23.981
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "c6bc57b17a7377c8348dbfd7dadb13e55bfddc8c8ee7dd1343bbfff903b99840",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      393.0742,
+      0.08776328986959925,
+      [
+       1690.3592443998664,
+       1004.8209628886659
+      ],
+      {
+       "A": [
+        70.096,
+        "A",
+        70.096
+       ],
+       "B": [
+        38.939,
+        "B",
+        38.939
+       ],
+       "C": [
+        39.53,
+        "C",
+        39.53
+       ],
+       "D": [
+        42.684,
+        "D",
+        42.684
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "091c01dfdec4ed5c7ff716ab55e23eb9eac4df70205bb686c414b73af5126098",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        38.404,
+        "C",
+        38.404
+       ],
+       "D": [
+        42.256,
+        "D",
+        42.256
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "c585323a0446e066cea6df19bab2e92a455a5351eb589a8bcf6b0c4473e9723f",
+     0.46666666666666623,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        38.404,
+        "C",
+        38.404
+       ],
+       "D": [
+        42.256,
+        "D",
+        42.256
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "35dad9cbdfda781b300307591c166aa1f8d29dcd3ee6b9e0b7f5a67146d45bef",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      393.0742,
+      0.08776328986959925,
+      [
+       1690.3592443998664,
+       1004.8209628886659
+      ],
+      {
+       "A": [
+        70.096,
+        "A",
+        70.096
+       ],
+       "B": [
+        38.939,
+        "B",
+        38.939
+       ],
+       "C": [
+        39.53,
+        "C",
+        39.53
+       ],
+       "D": [
+        42.684,
+        "D",
+        42.684
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "f268ced1c05fa50422a5c133a53461d3fab5595a876fb6bd4977bedff303eea2",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        38.404,
+        "C",
+        38.404
+       ],
+       "D": [
+        42.256,
+        "D",
+        42.256
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "4fa2edf357b98256f87c5e4a682a5789a116d6a81aea8ad0c080318d60b54d76",
+     0.46666666666666623,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        38.404,
+        "C",
+        38.404
+       ],
+       "D": [
+        42.256,
+        "D",
+        42.256
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "02024630d167a301e6f12a6af3cbf3a66ca5f324d72c7baeb33af970f7c36120",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      375.9228,
+      0.2589434971582705,
+      [
+       1446.0743898361752,
+       809.1795386158476
+      ],
+      {
+       "A": [
+        67.515,
+        "A",
+        67.515
+       ],
+       "B": [
+        36.665,
+        "B",
+        36.665
+       ],
+       "C": [
+        38.677,
+        "C",
+        38.677
+       ],
+       "D": [
+        41.849,
+        "D",
+        41.849
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "60819c9bf03e836a482506e9f528a1e254a2ed2dcc0390d85697bcc623d1b61d",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        41.88,
+        "C",
+        41.88
+       ],
+       "D": [
+        41.896,
+        "D",
+        41.896
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "216a041ca790d048b1b361cf96c203cbf612c4b418d00c85e152aff442ede821",
+     0.39583333333333315,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        41.88,
+        "C",
+        41.88
+       ],
+       "D": [
+        41.896,
+        "D",
+        41.896
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "70a863d86b94a04d4a403606705d27d9b407f5f293bb395a230ccc6e2a3ce763",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      375.9228,
+      0.2589434971582705,
+      [
+       1446.0743898361752,
+       809.1795386158476
+      ],
+      {
+       "A": [
+        67.515,
+        "A",
+        67.515
+       ],
+       "B": [
+        36.665,
+        "B",
+        36.665
+       ],
+       "C": [
+        38.677,
+        "C",
+        38.677
+       ],
+       "D": [
+        41.849,
+        "D",
+        41.849
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "babed843bb538a828797ecc354329adcc9dde06393ccd798ead94f3a25d695bc",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        41.88,
+        "C",
+        41.88
+       ],
+       "D": [
+        41.896,
+        "D",
+        41.896
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "58b856f6274c5ad4f6efcfbd1afaf9e4a907a8272d12a6140dec2c3123d6172f",
+     0.39583333333333315,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        41.88,
+        "C",
+        41.88
+       ],
+       "D": [
+        41.896,
+        "D",
+        41.896
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "0d1a302a4e0f0580c92bdfcf4688f56bbc68dfdb8a6e44d0cc4b912ba0de0a49",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      393.0742,
+      0.08776328986959925,
+      [
+       1690.3592443998664,
+       1004.8209628886659
+      ],
+      {
+       "A": [
+        70.096,
+        "A",
+        70.096
+       ],
+       "B": [
+        38.939,
+        "B",
+        38.939
+       ],
+       "C": [
+        69.475,
+        "C",
+        69.475
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "3850713ac136f7efd54db79d71966f8b52b187786a6eb46d06099d7a0a476425",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        66.596,
+        "C",
+        66.596
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "80923b060c6c827bdf4e273b413d71ebacdc36133e389abc404a87d2cbfb834b",
+     0.46666666666666623,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        66.596,
+        "C",
+        66.596
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "c84a5252b632da2f34547d5ec7338314bae5dbbf8deaf03a5e45b8c7328a1c09",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      393.0742,
+      0.08776328986959925,
+      [
+       1690.3592443998664,
+       1004.8209628886659
+      ],
+      {
+       "A": [
+        70.096,
+        "A",
+        70.096
+       ],
+       "B": [
+        38.939,
+        "B",
+        38.939
+       ],
+       "C": [
+        69.475,
+        "C",
+        69.475
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "d86a1a95fad5499253cfb522aa46465b252dbcc6c44ed28b2ad451f14673008e",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        66.596,
+        "C",
+        66.596
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "a19703f3dc8c5b21aa295162f2eb9f801c418ffdff02f65dce18962a2dc49b76",
+     0.46666666666666623,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      367.4072,
+      0.2838515546641247,
+      [
+       1453.4259445001671,
+       1062.5987963891675
+      ],
+      {
+       "A": [
+        66.086,
+        "A",
+        66.086
+       ],
+       "B": [
+        35.263,
+        "B",
+        35.263
+       ],
+       "C": [
+        66.596,
+        "C",
+        66.596
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "15b165aee019d5cd350986ec25825af4b4940ce41c3a25b9973f458b97ad8d82",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      375.9228,
+      0.2589434971582705,
+      [
+       1446.0743898361752,
+       809.1795386158476
+      ],
+      {
+       "A": [
+        67.515,
+        "A",
+        67.515
+       ],
+       "B": [
+        36.665,
+        "B",
+        36.665
+       ],
+       "C": [
+        67.327,
+        "C",
+        67.327
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "2d70ad4c1b71032306e2bbfb01df74f6fffb06edc6e6cad937ff2c75a626e025",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        71.128,
+        "C",
+        71.128
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "525308ade436f99a1f6dd2635fdfe94deb404132498d0fb7c68194ba66e6db86",
+     0.3999999999999998,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        71.128,
+        "C",
+        71.128
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "16cc052b8f1b64e87d704ea275cf811bbab3cad097fd8e0b54e62e3659e8273c",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      375.9228,
+      0.2589434971582705,
+      [
+       1446.0743898361752,
+       809.1795386158476
+      ],
+      {
+       "A": [
+        67.515,
+        "A",
+        67.515
+       ],
+       "B": [
+        36.665,
+        "B",
+        36.665
+       ],
+       "C": [
+        67.327,
+        "C",
+        67.327
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "ea7595b23b398a98cd463639ff68ca5b8651610aa4f3455e2ea81c53ea2085ce",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        71.128,
+        "C",
+        71.128
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "0175e6e1be0814243eb46afd840dec2b3112edfa5d5e1bbd9659f510a67f137d",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      412.2467,
+      0.27532597793378955,
+      [
+       1422.7753259779338,
+       928.4588766298897
+      ],
+      {
+       "A": [
+        71.584,
+        "A",
+        71.584
+       ],
+       "B": [
+        40.082,
+        "B",
+        40.082
+       ],
+       "C": [
+        71.128,
+        "C",
+        71.128
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "16622114350": {
+   "W": 1729,
+   "H": 863,
+   "raw": "3d6ea3728f6def665b7e035fc426b87e52826969781aa917ab6b0e13125c3856",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "919b985d2748485a4f7f426f4773ab29b4e18537a8b8d8f96e7ac2ff2cf571ec",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      156.7753,
+      0.30190571715138503,
+      [
+       762.15580073554,
+       402.704112337011
+      ],
+      {
+       "A": [
+        31.058,
+        "A",
+        31.058
+       ],
+       "B": [
+        43.049,
+        "B",
+        43.049
+       ],
+       "C": [
+        48.33,
+        "C",
+        48.33
+       ],
+       "D": [
+        19.882,
+        "D",
+        19.882
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "d744eefdb6782a02b0c5e1799d111bcf9793ad9252760b791c0f1fa6c103751c",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        42.444,
+        "B",
+        42.444
+       ],
+       "C": [
+        48.752,
+        "C",
+        48.752
+       ],
+       "D": [
+        19.585,
+        "D",
+        19.585
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "c56ec0eb403ca7bb3e5aa78bf4672729ccadefd938403d34a670fd2f1ae016ae",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        18.444,
+        "B",
+        18.444
+       ],
+       "C": [
+        48.752,
+        "C",
+        48.752
+       ],
+       "D": [
+        19.585,
+        "D",
+        19.585
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "5aff8b4fd34299c5a479577b7b8b07b50f3f56339da80db803f18e17b6c288b0",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      156.8706,
+      0.20511534603815562,
+      [
+       762.1462721497827,
+       402.52156469408226
+      ],
+      {
+       "A": [
+        30.886,
+        "A",
+        30.886
+       ],
+       "B": [
+        42.761,
+        "B",
+        42.761
+       ],
+       "C": [
+        48.164,
+        "C",
+        48.164
+       ],
+       "D": [
+        19.988,
+        "D",
+        19.988
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "312f18a17c56ed80244bf72b279e76151af7002b7668a7af86c19bc555b81eef",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      141.655,
+      0.4988298228017811,
+      [
+       675.167836843865,
+       430.72417251755263
+      ],
+      {
+       "A": [
+        30.709,
+        "A",
+        30.709
+       ],
+       "B": [
+        42.732,
+        "B",
+        42.732
+       ],
+       "C": [
+        48.918,
+        "C",
+        48.918
+       ],
+       "D": [
+        19.478,
+        "D",
+        19.478
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "f20314427292d5352723ce7225c6b4478b405a3f1ef196e3c954bbd00da55aaf",
+     0.41249999999999976,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      141.655,
+      0.4988298228017811,
+      [
+       675.167836843865,
+       430.72417251755263
+      ],
+      {
+       "A": [
+        30.709,
+        "A",
+        30.709
+       ],
+       "B": [
+        18.732,
+        "B",
+        18.732
+       ],
+       "C": [
+        48.918,
+        "C",
+        48.918
+       ],
+       "D": [
+        19.478,
+        "D",
+        19.478
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "e71e56dc583a8a5b23b453a322e2258880d73804b5d042e441c111a51d594cab",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      111.2538,
+      0.2547642928786331,
+      [
+       580.3746238716149,
+       290.6243731193581
+      ],
+      {
+       "A": [
+        30.648,
+        "A",
+        30.648
+       ],
+       "B": [
+        42.747,
+        "B",
+        42.747
+       ],
+       "C": [
+        48.497,
+        "C",
+        48.497
+       ],
+       "D": [
+        20.208,
+        "D",
+        20.208
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "76c6686da977974c80a7ad1a2eed6aab6cdfa2b48db554cb9c5b7e619a40776d",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        41.833,
+        "B",
+        41.833
+       ],
+       "C": [
+        47.463,
+        "C",
+        47.463
+       ],
+       "D": [
+        20.603,
+        "D",
+        20.603
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "dc7a3d10fc1330c7c4d1e580c1e9cdbb74f57cc162b1f91d432b1f645a2393ff",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        17.833,
+        "B",
+        17.833
+       ],
+       "C": [
+        47.463,
+        "C",
+        47.463
+       ],
+       "D": [
+        20.603,
+        "D",
+        20.603
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "efaa5a2bfb8f71cce0b7049e8920ae22c80fb4297e55a9ef1c4687df703e6e0f",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      111.349,
+      0.15596790371114366,
+      [
+       580.3650952858576,
+       290.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        42.459,
+        "B",
+        42.459
+       ],
+       "C": [
+        48.33,
+        "C",
+        48.33
+       ],
+       "D": [
+        20.315,
+        "D",
+        20.315
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "4f0d2f47bf9f92736a1792792a2fa5716bc86ef39f851cf138bb247fac032a65",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        41.833,
+        "B",
+        41.833
+       ],
+       "C": [
+        47.463,
+        "C",
+        47.463
+       ],
+       "D": [
+        20.603,
+        "D",
+        20.603
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "3877d255aed706c108696a79c5ecededa3c2ae115a40617a6e7aa7d7af0c9876",
+     0.3833333333333332,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        17.833,
+        "B",
+        17.833
+       ],
+       "C": [
+        47.463,
+        "C",
+        47.463
+       ],
+       "D": [
+        20.603,
+        "D",
+        20.603
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "30c392e1aa5abed735bcb68c1396e604b45cb739aae1e30bad4635e03543854d",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      156.8706,
+      0.20511534603815562,
+      [
+       762.1462721497827,
+       402.52156469408226
+      ],
+      {
+       "A": [
+        30.886,
+        "A",
+        30.886
+       ],
+       "B": [
+        42.761,
+        "B",
+        42.761
+       ],
+       "C": [
+        51.876,
+        "C",
+        51.876
+       ],
+       "D": [
+        31.891,
+        "D",
+        31.891
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "670cee2093c7596a1a32ae3c69090d1ab6a6b42c65944f8e6206ced00777520c",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        42.444,
+        "B",
+        42.444
+       ],
+       "C": [
+        51.406,
+        "C",
+        51.406
+       ],
+       "D": [
+        32.872,
+        "D",
+        32.872
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "34358f04c223a62f5ac81ff0ccf6462da8c6b88271350eb10df8f11411cd8b61",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        18.444,
+        "B",
+        18.444
+       ],
+       "C": [
+        27.407,
+        "C",
+        27.407
+       ],
+       "D": [
+        32.872,
+        "D",
+        32.872
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "6fd02a4af193df0a8e4a100a7a6ea7d5b0bcd5cb61fe80b79ac6ba164ff00908",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      156.8706,
+      0.20511534603815562,
+      [
+       762.1462721497827,
+       402.52156469408226
+      ],
+      {
+       "A": [
+        30.886,
+        "A",
+        30.886
+       ],
+       "B": [
+        42.761,
+        "B",
+        42.761
+       ],
+       "C": [
+        51.876,
+        "C",
+        51.876
+       ],
+       "D": [
+        31.891,
+        "D",
+        31.891
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "1bf5b737aca71a49de51c97ccb31938afbf75acabadeeba09ef59f30dfc9bf5c",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        42.444,
+        "B",
+        42.444
+       ],
+       "C": [
+        51.406,
+        "C",
+        51.406
+       ],
+       "D": [
+        32.872,
+        "D",
+        32.872
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "40519f7d1a4ab78c3b81f5089c1b71bc8d3f7a585d9d7eb260fb1e844be338aa",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        18.444,
+        "B",
+        18.444
+       ],
+       "C": [
+        27.407,
+        "C",
+        27.407
+       ],
+       "D": [
+        32.872,
+        "D",
+        32.872
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "1e51932ecd53e1df8dd99c2211bb25a28c9d4df453f3c5864a7c964f877bf3d9",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      111.349,
+      0.15596790371114366,
+      [
+       580.3650952858576,
+       290.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        42.459,
+        "B",
+        42.459
+       ],
+       "C": [
+        52.114,
+        "C",
+        52.114
+       ],
+       "D": [
+        32.795,
+        "D",
+        32.795
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "054fb7d86284100c1916a2e8799b5c4353afc01534e48f4763b6306daaccc1c9",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        41.833,
+        "B",
+        41.833
+       ],
+       "C": [
+        52.668,
+        "C",
+        52.668
+       ],
+       "D": [
+        31.684,
+        "D",
+        31.684
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "3197198ab77a15a0993b08916a36ad11c3ea0aadea9a8f2a6f5c386f2e319810",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        17.833,
+        "B",
+        17.833
+       ],
+       "C": [
+        28.672,
+        "C",
+        28.672
+       ],
+       "D": [
+        31.684,
+        "D",
+        31.684
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "92abaaf78232c431bca3ab39b0be56cbae8464418b8ecf70cb2fe29a4f99debb",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      111.349,
+      0.15596790371114366,
+      [
+       580.3650952858576,
+       290.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        42.459,
+        "B",
+        42.459
+       ],
+       "C": [
+        52.114,
+        "C",
+        52.114
+       ],
+       "D": [
+        32.795,
+        "D",
+        32.795
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "43cff0b2ebc2622a0dbde8b3e993900af9852d7d2d6f0cc09069c65a4dd178b7",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        41.833,
+        "B",
+        41.833
+       ],
+       "C": [
+        52.668,
+        "C",
+        52.668
+       ],
+       "D": [
+        31.684,
+        "D",
+        31.684
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "ef089ad9de0c151db9fa61bcc02d63b619df9e4f83b07009bbb4b50d59ee0239",
+     0.3833333333333332,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        17.833,
+        "B",
+        17.833
+       ],
+       "C": [
+        28.672,
+        "C",
+        28.672
+       ],
+       "D": [
+        31.684,
+        "D",
+        31.684
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "63bd972369b944fc0e679aa5ee686b6d2b0529cbc2738a89560a7874b5c945f2",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      156.8706,
+      0.20511534603815562,
+      [
+       762.1462721497827,
+       402.52156469408226
+      ],
+      {
+       "A": [
+        30.886,
+        "A",
+        30.886
+       ],
+       "B": [
+        42.761,
+        "B",
+        42.761
+       ],
+       "C": [
+        48.164,
+        "C",
+        48.164
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "5d0be80f3412bc590798ed9adcca3f0b6ecad1398e71ae6be06d9f7fcc390e33",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        30.275,
+        "B",
+        30.275
+       ],
+       "C": [
+        48.752,
+        "C",
+        48.752
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "2adf494d0d87d1a273dd914bda3e5e73e83e9b4b46d2ce254a97cfd85fa3ab38",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        18.444,
+        "B",
+        18.444
+       ],
+       "C": [
+        30.137,
+        "C",
+        30.137
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "85d954e31191fd0b996955b75ff1f95c5c8c83063d02d136621e91b73e4ccd9a",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      156.8706,
+      0.20511534603815562,
+      [
+       762.1462721497827,
+       402.52156469408226
+      ],
+      {
+       "A": [
+        30.886,
+        "A",
+        30.886
+       ],
+       "B": [
+        42.761,
+        "B",
+        42.761
+       ],
+       "C": [
+        48.164,
+        "C",
+        48.164
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "b0bc7e905a4e53554ef2e188acefc5f20b98f7ebeac34bdf9eaeedd702a5073f",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        30.275,
+        "B",
+        30.275
+       ],
+       "C": [
+        48.752,
+        "C",
+        48.752
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "486503dc9ee4b03df77287ef7f2bcd88e5ff871fbd9dd106d204c56a5cdd6165",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      141.7503,
+      0.5083584085590473,
+      [
+       675.1583082581077,
+       430.5416248746239
+      ],
+      {
+       "A": [
+        30.537,
+        "A",
+        30.537
+       ],
+       "B": [
+        18.444,
+        "B",
+        18.444
+       ],
+       "C": [
+        30.137,
+        "C",
+        30.137
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "2a78ee7d766d466a1faf4a51a18fcd3dcc665460a9bd295d94bbae00465eb969",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      111.349,
+      0.15596790371114366,
+      [
+       580.3650952858576,
+       290.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        29.988,
+        "B",
+        29.988
+       ],
+       "C": [
+        48.33,
+        "C",
+        48.33
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "2ae3e12f0cd462e19740f635eda4c52b2ff305db693cc9fd44d3f63f9313ef9d",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        29.971,
+        "B",
+        29.971
+       ],
+       "C": [
+        47.463,
+        "C",
+        47.463
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "95302d200b6232718de03273aecce5d05d61b02952d64efd3b7501fd1e03dbac",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        17.833,
+        "B",
+        17.833
+       ],
+       "C": [
+        29.062,
+        "C",
+        29.062
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "3062bea4b02efb48f073c6165ad67f4266bf653a9541b00ae094ee3b408a4bcf",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      111.349,
+      0.15596790371114366,
+      [
+       580.3650952858576,
+       290.4418254764293
+      ],
+      {
+       "A": [
+        30.475,
+        "A",
+        30.475
+       ],
+       "B": [
+        29.988,
+        "B",
+        29.988
+       ],
+       "C": [
+        48.33,
+        "C",
+        48.33
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "9043f8e5f86464107dd530dfabb1e5fac614c3d5dfe179be437f5f388ab73245",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        29.971,
+        "B",
+        29.971
+       ],
+       "C": [
+        47.463,
+        "C",
+        47.463
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "42f3131fc55cda8a5b7d0b1135080721aac9eb93d70a3e7ec57374fb07a2ed67",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      150.835,
+      0.11233701103310523,
+      [
+       558.2498328318288,
+       402.3608324974925
+      ],
+      {
+       "A": [
+        29.909,
+        "A",
+        29.909
+       ],
+       "B": [
+        17.833,
+        "B",
+        17.833
+       ],
+       "C": [
+        29.062,
+        "C",
+        29.062
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "16621564440": {
+   "W": 1920,
+   "H": 1080,
+   "raw": "42246e7df95412fa4a20515dc7f8942765e461366111e89e61fdef0915f5f5c5",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "3258957ace8a27d46b804f37dca23d92d256a237d6d5efaad04749e17a828c6e",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      196.4117,
+      0.19215981277170613,
+      [
+       846.025493146105,
+       502.09804413239726
+      ],
+      {
+       "A": [
+        30.511,
+        "A",
+        30.511
+       ],
+       "B": [
+        42.296,
+        "B",
+        42.296
+       ],
+       "C": [
+        47.915,
+        "C",
+        47.915
+       ],
+       "D": [
+        20.005,
+        "D",
+        20.005
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "0297728fe8c8a1734a9bda8e77e77dc3a606a85a3df13ba60744119f70032eaa",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        42.63,
+        "B",
+        42.63
+       ],
+       "C": [
+        48.498,
+        "C",
+        48.498
+       ],
+       "D": [
+        19.999,
+        "D",
+        19.999
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "36bee1204e23db450bb750e111838e0fa9bbd6e2cf240eb994df2c20c8aad31d",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        18.631,
+        "B",
+        18.631
+       ],
+       "C": [
+        48.498,
+        "C",
+        48.498
+       ],
+       "D": [
+        19.999,
+        "D",
+        19.999
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "8e429ad40c1ea16fd5e359b46dd3f9f0fa1574f862271e2ebf68d6a4f49d5ed8",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      196.4117,
+      0.19215981277170613,
+      [
+       846.025493146105,
+       502.09804413239726
+      ],
+      {
+       "A": [
+        30.511,
+        "A",
+        30.511
+       ],
+       "B": [
+        42.296,
+        "B",
+        42.296
+       ],
+       "C": [
+        47.915,
+        "C",
+        47.915
+       ],
+       "D": [
+        20.005,
+        "D",
+        20.005
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "0249e53026a568715acc9290e1c82f5fa9c4b4470d2c41514f0ab57c65a9dbe4",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        42.63,
+        "B",
+        42.63
+       ],
+       "C": [
+        48.498,
+        "C",
+        48.498
+       ],
+       "D": [
+        19.999,
+        "D",
+        19.999
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "9b8166ca5fe916ae47709813d556652ec59126196d8de6dcfcdb8000dc5e8d35",
+     0.4166666666666664,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        18.631,
+        "B",
+        18.631
+       ],
+       "C": [
+        48.498,
+        "C",
+        48.498
+       ],
+       "D": [
+        19.999,
+        "D",
+        19.999
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "11e91176a1661afde227fb2ba861734ca7e87cb04b89b1b75825d42d68f600e2",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      155.835,
+      0.11233701103310523,
+      [
+       658.7498328318288,
+       377.3608324974925
+      ],
+      {
+       "A": [
+        29.734,
+        "A",
+        29.734
+       ],
+       "B": [
+        42.442,
+        "B",
+        42.442
+       ],
+       "C": [
+        48.079,
+        "C",
+        48.079
+       ],
+       "D": [
+        19.319,
+        "D",
+        19.319
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "87d97ed38bc70622f279fb09dbfdbd768fa9b291e7dd0218195832c4b0ed99ce",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        42.186,
+        "B",
+        42.186
+       ],
+       "C": [
+        48.135,
+        "C",
+        48.135
+       ],
+       "D": [
+        19.57,
+        "D",
+        19.57
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "ab10f8c511c3403987c7fd0b7df19251de849d9c5a8448f75508c9166c459ef3",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        18.188,
+        "B",
+        18.188
+       ],
+       "C": [
+        48.135,
+        "C",
+        48.135
+       ],
+       "D": [
+        19.57,
+        "D",
+        19.57
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "17518a0b91fd6eb560d91ca163bfa841cd6a4b5232064f669660fd51da6f9d1a",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      155.835,
+      0.11233701103310523,
+      [
+       658.7498328318288,
+       377.3608324974925
+      ],
+      {
+       "A": [
+        29.734,
+        "A",
+        29.734
+       ],
+       "B": [
+        42.442,
+        "B",
+        42.442
+       ],
+       "C": [
+        48.079,
+        "C",
+        48.079
+       ],
+       "D": [
+        19.319,
+        "D",
+        19.319
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "ee88524ca7a45743ba90101c02db77f8e3a9f98998d8385d9c89c00a89c9e405",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        42.186,
+        "B",
+        42.186
+       ],
+       "C": [
+        48.135,
+        "C",
+        48.135
+       ],
+       "D": [
+        19.57,
+        "D",
+        19.57
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "3a107bf29d82bfa48dcf4177b7c44bfec25a2f7bf93131f579103506f2eb54b6",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        18.188,
+        "B",
+        18.188
+       ],
+       "C": [
+        48.135,
+        "C",
+        48.135
+       ],
+       "D": [
+        19.57,
+        "D",
+        19.57
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "a5b8d2c3f7e7adf17f414e2521ffef26a93e115541683c1fb10de5c7d9907413",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      196.4117,
+      0.19215981277170613,
+      [
+       846.025493146105,
+       502.09804413239726
+      ],
+      {
+       "A": [
+        30.511,
+        "A",
+        30.511
+       ],
+       "B": [
+        42.296,
+        "B",
+        42.296
+       ],
+       "C": [
+        52.168,
+        "C",
+        52.168
+       ],
+       "D": [
+        32.003,
+        "D",
+        32.003
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "8bd58dc0bd08ace0601e79fdf46724e43b07f0a05dfef96f5049110a8efa1214",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        42.636,
+        "B",
+        42.636
+       ],
+       "C": [
+        51.903,
+        "C",
+        51.903
+       ],
+       "D": [
+        32.564,
+        "D",
+        32.564
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "c78c86867c26fb7fd9a43a608b1d80909900bbc2dad6ce21a9f48392cbdbcdc8",
+     0.36249999999999993,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        18.643,
+        "B",
+        18.643
+       ],
+       "C": [
+        27.903,
+        "C",
+        27.903
+       ],
+       "D": [
+        32.564,
+        "D",
+        32.564
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "ad3cdedabcd6d134919dfc696a9f0bacced9980065e41144a3e0b031e9d1b8e7",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      196.4117,
+      0.19215981277170613,
+      [
+       846.025493146105,
+       502.09804413239726
+      ],
+      {
+       "A": [
+        30.511,
+        "A",
+        30.511
+       ],
+       "B": [
+        42.296,
+        "B",
+        42.296
+       ],
+       "C": [
+        52.168,
+        "C",
+        52.168
+       ],
+       "D": [
+        32.003,
+        "D",
+        32.003
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "f109ebf61a11767a0b54bd23799edc88eb85a309b62dc284ca2bebb6f8a79de0",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        42.636,
+        "B",
+        42.636
+       ],
+       "C": [
+        51.903,
+        "C",
+        51.903
+       ],
+       "D": [
+        32.564,
+        "D",
+        32.564
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "84480016c2d4a37179332139714b9e4a2aa1d6d750f1ef52e9f9ee2e0a06f4f3",
+     0.4166666666666664,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        18.643,
+        "B",
+        18.643
+       ],
+       "C": [
+        27.903,
+        "C",
+        27.903
+       ],
+       "D": [
+        32.564,
+        "D",
+        32.564
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "20000e9d60fe5c41339c432c3f5678a4d21bded0a0a0f25828c266ddf92035e0",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      155.835,
+      0.11233701103310523,
+      [
+       658.7498328318288,
+       377.3608324974925
+      ],
+      {
+       "A": [
+        29.734,
+        "A",
+        29.734
+       ],
+       "B": [
+        42.446,
+        "B",
+        42.446
+       ],
+       "C": [
+        52.057,
+        "C",
+        52.057
+       ],
+       "D": [
+        32.308,
+        "D",
+        32.308
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "dda3590384aea539905c769c42b54d9a390897167224ead39b02e193e39d5d1f",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        42.186,
+        "B",
+        42.186
+       ],
+       "C": [
+        52.148,
+        "C",
+        52.148
+       ],
+       "D": [
+        32.798,
+        "D",
+        32.798
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "8f7c87d1f71ef4c2dfbac561f84c08ae0bca0e9c698db455026df9a35b326691",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        18.188,
+        "B",
+        18.188
+       ],
+       "C": [
+        28.148,
+        "C",
+        28.148
+       ],
+       "D": [
+        32.798,
+        "D",
+        32.798
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "9e86f86fa01e252dd9f52ccbf556ad105b61a638fcf2e68c021c0ec77f70504e",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      155.835,
+      0.11233701103310523,
+      [
+       658.7498328318288,
+       377.3608324974925
+      ],
+      {
+       "A": [
+        29.734,
+        "A",
+        29.734
+       ],
+       "B": [
+        42.446,
+        "B",
+        42.446
+       ],
+       "C": [
+        52.057,
+        "C",
+        52.057
+       ],
+       "D": [
+        32.308,
+        "D",
+        32.308
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "c20451969a45568b2756222bb6d9046c2db924474c88e165d9d8ce4331fdfc9f",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        42.186,
+        "B",
+        42.186
+       ],
+       "C": [
+        52.148,
+        "C",
+        52.148
+       ],
+       "D": [
+        32.798,
+        "D",
+        32.798
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "a1649dbac725768a97ef6d9e4636c925f58b8a1e81c42d3875a9daf12561a118",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        18.188,
+        "B",
+        18.188
+       ],
+       "C": [
+        28.148,
+        "C",
+        28.148
+       ],
+       "D": [
+        32.798,
+        "D",
+        32.798
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "264ae6e421c4c4652f5d4041f75ded103cde0967bde03f51c3082e62aca05dd1",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      196.4117,
+      0.19215981277170613,
+      [
+       846.025493146105,
+       502.09804413239726
+      ],
+      {
+       "A": [
+        30.511,
+        "A",
+        30.511
+       ],
+       "B": [
+        42.296,
+        "B",
+        42.296
+       ],
+       "C": [
+        47.915,
+        "C",
+        47.915
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "6211aea7a0cfe951da5067c66b31258d30b64a92ac6b541568ca07b12be71ccd",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        42.63,
+        "B",
+        42.63
+       ],
+       "C": [
+        48.498,
+        "C",
+        48.498
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "cc2e9f756c8877c39ad216d4b6186e368a42fc655b1cdfc43da0845aadee9ea9",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        18.631,
+        "B",
+        18.631
+       ],
+       "C": [
+        30.123,
+        "C",
+        30.123
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "a2d8f7b2f04e8a5fffb03f7ba7a7d40547f79668f7b13e4800a9deba4e7d69bc",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      196.4117,
+      0.19215981277170613,
+      [
+       846.025493146105,
+       502.09804413239726
+      ],
+      {
+       "A": [
+        30.511,
+        "A",
+        30.511
+       ],
+       "B": [
+        42.296,
+        "B",
+        42.296
+       ],
+       "C": [
+        47.915,
+        "C",
+        47.915
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "1818cf5920359cc133166a1d03a0a4f7abc04ef7882f4dfd0843eef76c760ded",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        42.63,
+        "B",
+        42.63
+       ],
+       "C": [
+        48.498,
+        "C",
+        48.498
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "6f1dc490a0d037ecf1aba4a768b824e041a73b8eeb02ea674b3778519aaee605",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      179.7041,
+      0.29187562688059643,
+      [
+       726.8629220996322,
+       536.3826479438316
+      ],
+      {
+       "A": [
+        30.245,
+        "A",
+        30.245
+       ],
+       "B": [
+        18.631,
+        "B",
+        18.631
+       ],
+       "C": [
+        30.123,
+        "C",
+        30.123
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "9a2f5c899d82e18747cc9212d5602fc918d564bbf62c0a7533d30093050cba9a",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      155.835,
+      0.11233701103310523,
+      [
+       658.7498328318288,
+       377.3608324974925
+      ],
+      {
+       "A": [
+        29.734,
+        "A",
+        29.734
+       ],
+       "B": [
+        30.202,
+        "B",
+        30.202
+       ],
+       "C": [
+        48.079,
+        "C",
+        48.079
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "1e37e941aa5003ddb557deaff967363e6ab289316f900ec98c8a15410fcbc0f3",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        42.186,
+        "B",
+        42.186
+       ],
+       "C": [
+        48.135,
+        "C",
+        48.135
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "28032aa79121662311e3ffbc2f38093f46846af94f93e6caf2557c35ae8dd54b",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        18.188,
+        "B",
+        18.188
+       ],
+       "C": [
+        29.733,
+        "C",
+        29.733
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "4ce22da1eea98ccc37f3d6061659cfc42b69bf814743f406849ad7fd8be83d0c",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      155.835,
+      0.11233701103310523,
+      [
+       658.7498328318288,
+       377.3608324974925
+      ],
+      {
+       "A": [
+        29.734,
+        "A",
+        29.734
+       ],
+       "B": [
+        30.202,
+        "B",
+        30.202
+       ],
+       "C": [
+        48.079,
+        "C",
+        48.079
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "4de6524d2e4cb85ba5c028655701bcbaf6976df72b7cb8a07abcce8ad67d800a",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        42.186,
+        "B",
+        42.186
+       ],
+       "C": [
+        48.135,
+        "C",
+        48.135
+       ]
+      }
+     ]
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "4cd1653bfbd661ed831c8e14a4fe78106f89a22ab88635e50b32e9ac9a1663ea",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     [
+      192.0386,
+      0.12947174857913524,
+      [
+       635.4628050819124,
+       495.6602306920762
+      ],
+      {
+       "A": [
+        30.807,
+        "A",
+        30.807
+       ],
+       "B": [
+        18.188,
+        "B",
+        18.188
+       ],
+       "C": [
+        29.733,
+        "C",
+        29.733
+       ]
+      }
+     ]
+    ]
+   ]
+  }
+ },
+ "badAnchors": [],
+ "maxFitError": 0.5083584085590473,
+ "verdict": "Accepted for production rebuild. On the ordinary Web board and the exact offline lesson, 252 real states in total across both styles and hosts, 84 genuinely moved, 1344 glyph runs clear of prior ink including structural strokes; the geometry is reserved and a local high-contrast typographic plate interrupts the dashed backdrop only when nonzero. Equal-potential needs no plate. No measured control boxes over glyphs. The independent vertex fit on real screenshots resolves 924 A/B/C/D associations with zero wrong nearest; worst projection residual 0.509 px and smallest own-versus-other margin 27.471 px (small disconnected reordered board). The C label now stays below its own endpoint while D remains exterior to BC. Reviewed the rejected G19, G20 and final small-file views at working scale. The adjacent editable φ controls can cover a short stretch of guide when visible, not vertex centres or lettering; paused and played marks remain observable. The projector, dark, compact disconnected board and 3840 candidates use the same three physical affine vertices. Numeric residual against two independent potential differences, acceleration, endpoint potential and energy ≤7.11e−15. The exports have another compositor, not assumed to copy this board."
+}

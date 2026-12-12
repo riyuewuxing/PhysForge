@@ -1,0 +1,67 @@
+{
+ "source": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+ "baseline": {
+  "id": 16621403498,
+  "name": "a01-g18-production-build",
+  "bytes": 22255552,
+  "zip": "sha256:ffab01b48d7e8f14d8ac8a15ab6f7dbd722ac7dbe67c9a85169c546f70bf4e50",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986207782/artifacts/16621403498",
+  "expiresAt": "2027-01-11T14:36:37Z"
+ },
+ "variant": {
+  "id": 16621549335,
+  "name": "a01-g21-proposed-cert",
+  "bytes": 3651758,
+  "zip": "sha256:3cb1f673c51b16fbfc05a7cd09a8832a474f956574902040b2b9137ef463ce9c",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48987558451/artifacts/16621549335",
+  "expiresAt": "2027-01-11T14:50:11Z"
+ },
+ "data": {
+  "deflection-capacitor-tube": [
+   "f8ddf64069077d15722eb61acb3f418520433893d77a812db69155445c44f6da",
+   "1ac89fe3f934dc2ebb75635e95a488833b9eafec1441cebdcac66df497e4711f",
+   2212881
+  ],
+  "deflection-negative-charge": [
+   "a40752c762955aa9d4cb865653cdef090ae3f275eca92d13f78ed5b53632610d",
+   "239f59e21f7e96342c335d3765e80e46379478347a89f7619ffbd282b0d66020",
+   2212882
+  ],
+  "deflection-neutral": [
+   "1702daae8d327e189c69fb98e08a9bc9722e445ff056c8e63275a08d6216c1f6",
+   "0401b2404311af198c1ed7130d536e23588c1158c6ae96bc4fd0cc7a5451d2b9",
+   2212874
+  ],
+  "deflection-plate-contact": [
+   "98f45f5e60f3292ba6640f1b5959e0d14effd0c31e32c8cd7945370ea5365e82",
+   "d0d768bbbed55af55d97cba3480717a9f348226020366a4c22cd90ee013b2032",
+   2212880
+  ],
+  "dipole-opposite-charges": [
+   "4cc7ed2bbf8433cc8994c046c2e0ce6d391c4b308b01f4928469cdf42ee67fe3",
+   "a459350be4f6dd59b001333a0431cbbf588763c981cfc4a260da98a4f94dcea1",
+   2212879
+  ],
+  "equal-same-sign-charges": [
+   "11d2395e31705e28a90d20f3156312926b6e85a2b0c0f4733d5d05d0a1f38076",
+   "e62f861175f03a1e5ce31d36993b286d0e789f60d51a8a6f7c5456c3a8d78132",
+   2212879
+  ],
+  "uniform-reordered-potential": [
+   "901f72c44714a018f2291ebfff67ad6794f2bae03cae94a60cbf99a564e9207e",
+   "ab07a98fefeb5faa935d08428113e65cf183bea1e945590da6ac84056c5ace6b",
+   2212883
+  ],
+  "uniform-three-point-trisection": [
+   "ff59dfdefd5f2948006b98740b735f3905920b1954971f98ba6fec42420a88dd",
+   "c2c2b4ef5447f1041e317e1022b673b5a4f287c29e88adcf845488cfde49e258",
+   2212886
+  ],
+  "uniform-equal-potential": [
+   "ece71f7f68a713158e516a0b310c21c30160838047b15726f5162deb3425e764",
+   "901bd0c2fc5af21195b85215712a03b677e6ab9aa4ed96efcd3fe67beeb638fd",
+   2212879
+  ]
+ },
+ "derivation": "For the three uniform sources and the nine known disconnected G18 files, all differing bytes are the encoded owner selector. The other six new digests here are predictions not accepted measurements; the production rebuild must emit the actual nine named files and verify each exact byte."
+}
