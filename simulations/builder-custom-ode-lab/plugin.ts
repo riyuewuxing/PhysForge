@@ -309,15 +309,19 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
     const m = createWorldMapper(viewport);
     const ordinateScale=b5ChartOrdinateScale(params);
     const paper = viewport.theme === 'projector';
-    const mark = classroomMarkScale(viewport.width, viewport.height);
+    // In a UHD projection the text already tracks the teaching viewport.
+    // Keep the axes and physical trace in proportion to it: a 1 px grid
+    // under 40 px numerals virtually disappears from the back of the room.
+    // Leave compact screens, the print viewport and the world mapping alone.
+    const gridInk = Math.max(1, Math.min(viewport.width / 1600, viewport.height / 900));
+    const mark = Math.max(classroomMarkScale(viewport.width, viewport.height), Math.min(viewport.width / 1200, viewport.height / 675));
     const toScr = (wx: number, wy: number) => {
       const point = m.toScreen(wx, wy/ordinateScale);
       return { sx: point.x, sy: point.y };
     };
     const bounds = b5DisplayBounds(params,state);
     const labels: CanvasLabel[] = [];
-    // Typography follows available classroom CSS pixels, not the capped
-    // physical marker/line scale. Preserve the reference and compact layout.
+    // Preserve the existing classroom typography and physical labels.
     const textScale = Math.max(mark, Math.min(viewport.width / 1024, viewport.height / 571));
     const axisFontPx = Math.round(12 * textScale);
     const tickFontPx = Math.round(10.5 * textScale);
@@ -331,14 +335,24 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
 
     if (activeLayers.has('axes')) {
       ctx.save();
-      const xStep = niceTickStep(bounds.maxX - bounds.minX);
-      const yStep = niceTickStep(bounds.maxY - bounds.minY);
+      // On large boards the old ±1 / ±5-only grid left a whole initial
+      // turning point between the last tick and the axis arrow. Add readable
+      // divisions in physical units only when both label lanes have space.
+      const divisions = gridInk >= 1.5 ? 2 : 1;
+      const xStep = niceTickStep((bounds.maxX - bounds.minX) / divisions);
+      const yStep = niceTickStep((bounds.maxY - bounds.minY) / divisions);
       const xStart = Math.ceil(bounds.minX / xStep) * xStep;
       const yStart = Math.ceil(bounds.minY / yStep) * yStep;
 
       // Subtle reference grid lines inside phase/orbit bounds
-      ctx.strokeStyle = gridColor;
-      ctx.lineWidth = 1;
+      // In a large projection distinguish position and velocity
+      // graduations just as the two recorder channels do. Signs, values
+      // and units remain explicit; colour is never the only cue.
+      const xInk = paper ? '#075985' : '#7dd3fc';
+      const yInk = paper ? '#9d174d' : '#f9a8d4';
+      const wide = divisions > 1;
+      ctx.strokeStyle = wide ? (paper ? 'rgba(2, 132, 199, .21)' : 'rgba(56, 189, 248, .18)') : gridColor;
+      ctx.lineWidth = wide ? textScale : gridInk;
       ctx.beginPath();
       for (let gx = xStart; gx <= bounds.maxX + 1e-6; gx += xStep) {
         if (Math.abs(gx) < 1e-6) continue;
@@ -346,6 +360,11 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
         const pBot = toScr(gx, bounds.minY);
         ctx.moveTo(pTop.sx, pTop.sy);
         ctx.lineTo(pBot.sx, pBot.sy);
+      }
+      if (wide) {
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.strokeStyle = paper ? 'rgba(190, 24, 93, .19)' : 'rgba(244, 114, 182, .16)';
       }
       for (let gy = yStart; gy <= bounds.maxY + 1e-6; gy += yStep) {
         if (Math.abs(gy) < 1e-6) continue;
@@ -355,6 +374,34 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
         ctx.lineTo(pRight.sx, pRight.sy);
       }
       ctx.stroke();
+
+      // Preserve minor divisions on wide plotting paper. Use 4 intervals
+      // for a 2× decade, 5 for 1× and 5×: the small divisions therefore
+      // remain decimal physical units (e.g. 0.1 m vs 0.5 m/s here).
+      if (wide) {
+        ctx.save();
+        ctx.strokeStyle = paper ? 'rgba(71, 85, 105, .13)' : 'rgba(203, 213, 225, .11)';
+        ctx.lineWidth = .65 * textScale;
+        ctx.beginPath();
+        function minor(horizontal: boolean, step: number, min: number, max: number) {
+          const n = Math.round(step / 10 ** Math.floor(Math.log10(step))) === 2 ? 4 : 5;
+          const dx = step / n;
+          if (m.len(horizontal ? dx : dx / ordinateScale) < 12 * textScale) return;
+          const first = Math.ceil(min / dx), last = Math.floor(max / dx);
+          if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last) || last - first > 64) return;
+          for (let i = first; i <= last; i++) {
+            if (i % n === 0) continue;
+            const a = horizontal ? toScr(i * dx, bounds.minY) : toScr(bounds.minX, i * dx);
+            const b = horizontal ? toScr(i * dx, bounds.maxY) : toScr(bounds.maxX, i * dx);
+            ctx.moveTo(a.sx, a.sy);
+            ctx.lineTo(b.sx, b.sy);
+          }
+        }
+        minor(true, xStep, bounds.minX, bounds.maxX);
+        minor(false, yStep, bounds.minY, bounds.maxY);
+        ctx.stroke();
+        ctx.restore();
+      }
 
       // Primary coordinate axes with arrowheads
       const left = toScr(bounds.minX, 0);
@@ -401,7 +448,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
           x: pt.sx,
           y: pt.sy + 12 * textScale,
           text: fmtTick(gx),
-          color: mutedColor,
+          color: wide ? xInk : mutedColor,
           font: tickFont
         });
       }
@@ -418,7 +465,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
           x: pt.sx - 16 * textScale,
           y: pt.sy,
           text: fmtTick(gy),
-          color: mutedColor,
+          color: wide ? yInk : mutedColor,
           font: tickFont
         });
       }
@@ -430,7 +477,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
           x: right.sx - 18 * textScale,
           y: right.sy - 14 * textScale,
           text: xl,
-          color: inkColor,
+          color: wide ? xInk : inkColor,
           font: axisFont,
           bgColor: labelBg
         },
@@ -439,7 +486,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
           x: top.sx + 28 * textScale,
           y: top.sy + 12 * textScale,
           text: params.template==='kepler-2d'?yl:yl+' · 独立刻度',
-          color: inkColor,
+          color: wide ? yInk : inkColor,
           font: axisFont,
           bgColor: labelBg
         }

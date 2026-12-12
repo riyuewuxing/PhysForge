@@ -1,0 +1,64 @@
+{
+  "release": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+  "check": {
+    "run": 48995545660,
+    "source": "6ba0b68280ec429a891451938af135fcac0e1261",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48995545660",
+    "conclusion": "failure",
+    "label": "Historical checker, predecessor accounting and physical reader succeeded. Current accounting had no unattributed positives. Intentional terminal process exit 2 while 199 eligible keys or other executable gates remain.",
+    "jobs": [
+      [
+        "ledger",
+        150699739386,
+        "failure"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16625653352,
+        "name": "a01-G23-exact-IDs-only",
+        "bytes": 14100,
+        "zip": "sha256:99850fcca0e573987d2635102e606b7890791ebf4ae1777e3a5a796408f072db",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48995545660/artifacts/16625653352",
+        "expiresAt": "2027-01-11T16:07:31Z"
+      }
+    ]
+  },
+  "proof": {
+    "zip": "sha256:99850fcca0e573987d2635102e606b7890791ebf4ae1777e3a5a796408f072db",
+    "raw": {
+      "accounting.json": "bff21088492b4100c0268d2854907a22ca79c36c4346722c3b98fcd1fb6a7dcb",
+      "independent.txt": "30ce9951d7c63030b116fc57b01d2563d7a05a3290456480a7d771e1d4b960d8",
+      "cf3a-history.json": "fe861b825ccd76c596baba8dddb39c2c33f3536f423cf02d8fd638b53f241b4a",
+      "prior-accounting.json": "3731df53d09e3d7d2dad9fdf11758c789148a780540d5e148659ccbb202111a0",
+      "terminal.json": "bff21088492b4100c0268d2854907a22ca79c36c4346722c3b98fcd1fb6a7dcb"
+    },
+    "verified": 26,
+    "open": 199,
+    "remainingLegacy": 194,
+    "missing": [],
+    "globalOpenGates": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "T02-R",
+      "T03",
+      "T04–T07",
+      "T08",
+      "L3.unit",
+      "L3.pack",
+      "L3.web",
+      "L3.file",
+      "L3.platform",
+      "L3.gold",
+      "L3.performance"
+    ],
+    "terminal": false,
+    "text": "G23: 10 whole / 10 individually named binaries, 200 two-state pairs, 120 exports, 255 modal samples, direct original PNG 121 NO FORMAL SIGNOFF\n"
+  },
+  "position": "26/225 technical; historic 176/258 unchanged, four flagships 0/4. No candidate is a release or a signature."
+}
