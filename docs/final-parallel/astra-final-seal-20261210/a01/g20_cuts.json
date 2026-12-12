@@ -1,0 +1,45 @@
+{
+ "pins": {
+  "simulations/em-electrostatic-field/plugin.ts": [
+   "ef9962a7333f44f785a2780bbb05a09a84d53a3c",
+   "449d307320e05328257e756beb9c385dcf216cd5"
+  ]
+ },
+ "cuts": [
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "    const nativeHost=hostId==='simulation-canvas'||(uniformCaptions&&hostId==='sf-canvas');",
+   "replace": "    const nativeHost=hostId==='simulation-canvas'||(uniformCaptions&&hostId==='sf-canvas');\n    const fieldBoard=uniformCaptions&&nativeHost;"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "        ctx.lineTo(c.x, c.y);\n        ctx.closePath();\n        ctx.stroke();\n\n        if(sol.construction){",
+   "replace": "        ctx.lineTo(c.x, c.y);\n        ctx.closePath();\n        ctx.stroke();\n\n        // On both boards a number must stay off the actual triangle,\n        // construction and velocity segments, not merely the point marks.\n        if(fieldBoard){reserveUniformSegment(a,b,1);reserveUniformSegment(b,c,1);reserveUniformSegment(c,a,1);}\n        if(sol.construction){"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "          reserveUniformPoint(end.x,end.y,3);",
+   "replace": "          reserveUniformPoint(end.x,end.y,3);\n          if(fieldBoard)reserveUniformSegment(start,end,2);"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "        labels.push({id:'initial-v0'",
+   "replace": "        if(fieldBoard){reserveUniformSegment(a,b,2);reserveUniformPoint(b.x,b.y,8);}\n        labels.push({id:'initial-v0'"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "        ctx.moveTo(first.x, first.y);\n        for (let i = 1; i < state.trail.length; i++) {\n          const point = m.toScreen(state.trail[i]!.x, state.trail[i]!.y);\n          ctx.lineTo(point.x, point.y);",
+   "replace": "        ctx.moveTo(first.x, first.y);\n        let prior=first;\n        for (let i = 1; i < state.trail.length; i++) {\n          const point = m.toScreen(state.trail[i]!.x, state.trail[i]!.y);\n          ctx.lineTo(point.x, point.y);\n          if(fieldBoard&&Math.max(point.x,prior.x)>=0&&Math.min(point.x,prior.x)<=viewport.width&&\n             Math.max(point.y,prior.y)>=0&&Math.min(point.y,prior.y)<=viewport.height){\n            if(Math.hypot(point.x-prior.x,point.y-prior.y)<5)reserveUniformPoint(point.x,point.y,2);\n            else reserveUniformSegment(prior,point,2);\n          }\n          prior=point;"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);",
+   "replace": "      // A contour follows the voltage of its marked vertex; at classroom\n      // scale several level spacings are shorter than one complete label.\n      // Keep that label at its owner and interrupt the dashed backdrop only\n      // underneath its typeset plate. Structural strokes are reserved above.\n      const legend=fieldBoard&&activeLayers.has('equipotentials')&&\n        (params.phiA!==params.phiB||params.phiB!==params.phiC)\n        ? labels.map(t=>({...t,bgColor:paper?'#ffffff':'#0c1728'})):labels;\n      resolveAndDrawLabels(ctx, legend, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "          if(sol.construction.fraction>0&&sol.construction.fraction<1)labels.push({id:'equal-constructed',x:end.x,y:end.y+uniformFont+7,text:'D ('+sol.construction.start.phi+'V)',color:gold,font:uniformFont+'px sans-serif',height:uniformFont+6});",
+   "replace": "          if(sol.construction.fraction>0&&sol.construction.fraction<1){\n            const {start:vertex}=sol.construction;\n            const text='D ('+vertex.phi+'V)',font=uniformFont+'px sans-serif';\n            let x=end.x,y=end.y+uniformFont+7;\n            if(fieldBoard){\n              // D is on the side opposite the equal-voltage vertex. Put\n              // its label *outside that side*, away from the construction.\n              // A fixed downward offset can put D directly under C instead.\n              const edge=pts.filter(p=>p.x!==vertex.x||p.y!==vertex.y).map(p=>m.toScreen(p.x,p.y));\n              const u=edge[0],v=edge[1];\n              if(edge.length===2&&u&&v){\n                const dx=v.y-u.y,dy=u.x-v.x,norm=Math.hypot(dx,dy);\n                if(norm>0){\n                  const dir=Math.sign(dx*(end.x-start.x)+dy*(end.y-start.y));\n                  const nx=dir*dx/norm,ny=dir*dy/norm;\n                  ctx.save();ctx.font=font;\n                  const gap=8+Math.abs(nx)*(ctx.measureText(text).width+12)/2+Math.abs(ny)*(uniformFont+6)/2;\n                  ctx.restore();\n                  x=end.x+gap*nx;y=end.y+gap*ny;\n                }\n              }\n            }\n            labels.push({id:'equal-constructed',x,y,text,color:gold,font,height:uniformFont+6});\n          }"
+  }
+ ]
+}
