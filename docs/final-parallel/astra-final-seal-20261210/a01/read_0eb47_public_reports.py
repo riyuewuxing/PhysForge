@@ -1,0 +1,50 @@
+# Public evidence reader. Use only a downloaded GitHub ZIP and the digest in the accompanying per-ID receipt.
+import sys,json,zipfile,hashlib,io,re,collections
+from PIL import Image
+H=lambda b:hashlib.sha256(b).hexdigest()
+a=open(sys.argv[1],'rb').read()
+assert 'sha256:'+H(a)==sys.argv[2]
+digest="sha256:"+H(a)
+z=zipfile.ZipFile(io.BytesIO(a));names=z.namelist()
+P='0eb479957df868b758d7f2fada68e2aea06ba22a';S='453d0c00adcc378eaf346624f2338e1a2e246184';out={'zip':digest,'reports':{},'summaries':{}}
+def get(f):
+ b=z.read(f);x=json.loads(b);out['reports'][f]=H(b)
+ if 'product' in x: assert x['product']==P
+ if 'source' in x: assert x['source']==S
+ if 'runner' in x: assert x['runner']==S
+ return x
+for f in names:
+ if f.endswith('unit-discovery.json'):
+  g=get(f);l=g['rows'];assert len(l)==g['files']==g['found']==209 and len(set(r['file']for r in l))==209 and sum(r['passing']for r in l)==g['passes']==1224 and all(r['discovery']==1 and r['passing']==r['assertions']>0 and r['status']=='passed'for r in l);v=z.read('p03-closure-static/vitest.json');assert H(v)==g['rawSha256'] and json.loads(v)['numPassedTests']==1224 and json.loads(v)['success'];out['summaries']['static']={k:v for k,v in g.items()if k!='rows'};out['summaries']['historical']=get('p03-closure-static/canonical-status.json');out['summaries']['allowed']=get('p03-closure-static/allowed-status.json')
+ elif f.endswith('separate-original-and-current-B4-gates.json'):
+  g=get(f);b=g['currentCompanion'];A=b['sameTwo']+b['additionalFour'];assert len(A)==6 and g['immutableHistoricalCanonical']['exit']==1
+  for t in A:
+   data=z.read(t['file'].removeprefix('artifacts/'));assert len(data)==t['bytes']<2500000 and H(data)==t['sha256']
+  out['summaries']['B4']=g
+  for k in ['root','pages']:
+   d=get('p03-closure-build/'+k+'.json');h=H(z.read('p03-closure-build/'+k+'.SHA256SUMS'));assert h==d['manifestSha256'] and d['gzip']<350000 and d['count']==648;out['summaries'][k]=d
+ elif f=='gold/result.json':
+  g=get(f);assert len(g['rows'])==4 and set(r['id']for r in g['rows'])=={'E04','E10','B2','B3'}
+  out['summaries']['gold']=g;out['pictures']={k:H(z.read(k))for k in names if k.endswith('.png')}
+ elif f=='report.json':
+  g=get(f);assert len(g['images'])==28 and len(g['rows'])==14
+  for t in g['images']:assert H(z.read(t['name']))==t['sha256']
+  assert all(x['before']==x['returned'] and x['tested']['candidateClean'] and not x['tested']['anyHorizontalScroll'] and not x['errors']for x in g['rows'])
+  out['summaries']['rail']={'W':g['W'],'images':g['images'],'base':g['base'],'rows':[dict(key=t['key'],theme=t['theme'],status=t['status'],tested=t['tested'])for t in g['rows']]}
+ elif f.endswith('/report.json')or f.endswith('/vault-report.json')or f.endswith('/second-decode.json'):
+  g=get(f)
+  if f.startswith(('pwa-vault/','p03-benign-presenter')):
+   assert len(g['checks'])==(9 if f.startswith('pwa')else 8)and all(t['ok'] for t in g['checks']) and not g['errors']
+   out['summaries'][f]={'checks':[t['label']for t in g['checks']]}
+  elif f.startswith('recovery-'):
+   assert len(g['rows'])==8;out['summaries'][f]=[t['test'] for t in g['rows']]
+  elif f.startswith('p03-safe-export/'):
+   assert g['status'].startswith('PASS');out['summaries'][f]={k:g[k] for k in ['status','basePrefix','perf','objects']}
+  elif f.startswith('byok-audit/'):
+   out['summaries'][f]=list(g['checks'])
+  elif f.startswith('exports-'):
+   assert len(g['rows'])==4
+   out['summaries'][f]=[{k:x[k] for k in ['key','held','decoded','unique','status'] if k in x}for x in g['rows']]
+   if f.endswith('second-decode.json'):assert all(t['held'] and t['decoded']>0 for t in g['rows'])
+assert out['summaries']
+print(json.dumps(out))
