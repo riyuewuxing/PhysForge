@@ -254,11 +254,33 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
     const original = strobeViewport(plugin, params, latestState);
     const exposures = chargeExposures(plugin.meta.id, params, sampled, layerSet, original);
     const vp = exposures?.paper ?? original;
+    // Only particle positions belong to earlier MD exposures. Reprinting
+    // twelve different fitted CDFs, bin scales and tail values on top of
+    // each other gives neither a snapshot nor a meaningful time average.
+    // The final physical drawing still owns the wall, trail and statistics.
+    const md = plugin.meta.id === 'thermo-cycles-kinetic-md' && params.mode === 'kinetic-md-box';
+    const box = md ? diagramIr.primitives[0] : undefined;
+    if (md && box?.kind !== 'rect') throw new Error('找不到 MD 气体盒的实际几何范围');
+    const gasMap = md ? createWorldMapper(vp) : undefined;
     const blob = await renderStrobeCompositePng(
       vp.width,
       vp.height,
       sampled,
       (ctx, frame, _alpha, index) => {
+        if (gasMap && box?.kind === 'rect' && index < sampled.length - 1) {
+          if (!layerSet.has('mainView')) return;
+          type Gas = import('../../../../simulations/thermo-cycles-kinetic-md/engine.js').ThermoCycleMdState;
+          const { particles, boxSize } = frame.state as Gas;
+          const ratio = box.width / boxSize;
+          for (const q of particles) {
+            const point = gasMap.toScreen(box.x + q.x * ratio, box.y + q.y * ratio);
+            ctx.fillStyle = q.mass > 2 ? '#a16207' : '#075985';
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, gasMap.len(q.radius * ratio), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          return;
+        }
         if (exposures && index < sampled.length - 1) {
           const dot = exposures.dots[index]!;
           ctx.fillStyle = exposures.color;
@@ -272,7 +294,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
       '#ffffff'
     );
     downloadBlob(blob, `${plugin.meta.id}-strobe.png`);
-    setStatusText(`已合成 ${sampled.length} 帧频闪长图 PNG（${(blob.size / 1024).toFixed(1)} KB）${exposures ? '；圆点为各次位置，标注与矢量为末帧' : ''}`);
+    setStatusText(`已合成 ${sampled.length} 帧频闪长图 PNG（${(blob.size / 1024).toFixed(1)} KB）${exposures ? '；圆点为各次位置，标注与矢量为末帧' : md ? (layerSet.has('mainView') ? '；圆盘为各次位置，统计与刻度取末帧' : '；气体盒未显示，仅呈现末帧可见图层') : ''}`);
   };
 
   const handleToggleRecord = async () => {

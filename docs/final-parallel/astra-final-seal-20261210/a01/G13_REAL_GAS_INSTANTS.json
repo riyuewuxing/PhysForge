@@ -1,0 +1,923 @@
+{
+  "parentProduct": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+  "id": "trial:aa1aed1da134d3dbff4593e2ff74a89614293f93:0111806e8abbadffc152a1301fa911a5bcf7edcb",
+  "pins": {
+    "apps/web/src/components/ExportStudioDrawer.tsx": [
+      "5b7b5448941bbf85040bbec3441bc0bd32b6b6fe",
+      "d5b5462fccb9b88aa138c899d75a26218dea64f7"
+    ]
+  },
+  "trialReceipt": {
+    "run": 48980330692,
+    "source": "64c5b0b154175c2a6aeaad76ab5cd537543b48b6",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980330692",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "only_this_proposal",
+        150651436285,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16619605290,
+        "name": "a01-g13-proposed-bases",
+        "bytes": 41775731,
+        "zip": "sha256:2eab1b4e4f246747700dfdd64002cba5fddbeb0489ae2b17adbd55b64662227d",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980330692/artifacts/16619605290",
+        "expiresAt": "2026-12-26T13:34:52Z"
+      },
+      {
+        "id": 16618759673,
+        "name": "a01-g13-proposed-cert",
+        "bytes": 99407,
+        "zip": "sha256:8ab373c2987f5e3a23d878b16761914c10f2ab503d340ac211da3d10136a7cee",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980330692/artifacts/16618759673",
+        "expiresAt": "2027-01-11T13:34:51Z"
+      }
+    ]
+  },
+  "trial": {
+    "bases": {
+      "root": {
+        "source": "64c5b0b154175c2a6aeaad76ab5cd537543b48b6",
+        "product": "trial:aa1aed1da134d3dbff4593e2ff74a89614293f93:0111806e8abbadffc152a1301fa911a5bcf7edcb",
+        "base": "/",
+        "entry": "/assets/index-DV9Zl1si.js",
+        "gzip": 349938,
+        "count": 648,
+        "manifestSha256": "d5ec9b856af93e6561bc79c7673a98e58fbf48b74b2d7fa4f8b47073d6e77737"
+      },
+      "pages": {
+        "source": "64c5b0b154175c2a6aeaad76ab5cd537543b48b6",
+        "product": "trial:aa1aed1da134d3dbff4593e2ff74a89614293f93:0111806e8abbadffc152a1301fa911a5bcf7edcb",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-W-WQ_xrj.js",
+        "gzip": 349957,
+        "count": 648,
+        "manifestSha256": "db81a5460be331a664e9243722bf86ae0349521fc407acdba6106069d7a3dded"
+      }
+    },
+    "proposal": "05c8dad9353356ba141598924e16971df6bb6641d8ebc395e60de8333aeb578a",
+    "isolation": "9a087dfa5904360f568b59eda66e0591e55b1d6a04f2210e27e7340cf0c1778f",
+    "tests": "74918c53ea53abb67b02b45fb67b009da1e0cf864c9144228089a5e288032bc2",
+    "native": {},
+    "ownerTests": "c064391b356bcf176c04621f5a8fb2833dc36f4b257c5f7306a7f9c8689c2cf3",
+    "physicalSuite": {
+      "classroomLabels.test.ts": 8,
+      "directManipulation.test.ts": 4,
+      "engine.test.ts": 18,
+      "native-grid.test.ts": 3,
+      "q04-final-visual.test.ts": 17
+    }
+  },
+  "probeReceipt": {
+    "run": 48980511974,
+    "source": "bfef6edb030a289fb9ea04c032044cbcc78d63d6",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980511974",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "reproduced (pages)",
+        150652021754,
+        "success"
+      ],
+      [
+        "corrected (root)",
+        150652022147,
+        "success"
+      ],
+      [
+        "corrected (pages)",
+        150652022185,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16619581306,
+        "name": "a01-g13-before-pages",
+        "bytes": 845028,
+        "zip": "sha256:50d9f6682d225065dff219b3b429861f0ea194d41893f30a88edcc02752228a9",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980511974/artifacts/16619581306",
+        "expiresAt": "2027-01-11T13:36:11Z"
+      },
+      {
+        "id": 16618524869,
+        "name": "a01-g13-corrected-root",
+        "bytes": 10923795,
+        "zip": "sha256:e31ed4081e897a5222b9b55d3143936e02e74ea4d53d7a432ab1f5c69d755637",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980511974/artifacts/16618524869",
+        "expiresAt": "2027-01-11T13:36:46Z"
+      },
+      {
+        "id": 16618399190,
+        "name": "a01-g13-corrected-pages",
+        "bytes": 11022694,
+        "zip": "sha256:53fc1e88c29f29634ca82ea4c17411b9b370d528454989deea05141967ef87b6",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980511974/artifacts/16618399190",
+        "expiresAt": "2027-01-11T13:36:30Z"
+      }
+    ]
+  },
+  "probes": {
+    "16619581306": {
+      "zip": "sha256:50d9f6682d225065dff219b3b429861f0ea194d41893f30a88edcc02752228a9",
+      "report": "04bea9e629aec3b286af0f9874f4d772d8341e2238fa4a34c7df7cb643ce1a09",
+      "manifest": "4f5364c32be6813f350e9b24d4c85ad83a44d53a9a82465393097e5554845971",
+      "base": {
+        "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+        "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-CWRkBmG_.js",
+        "gzip": 349951,
+        "count": 648,
+        "manifestSha256": "4f5364c32be6813f350e9b24d4c85ad83a44d53a9a82465393097e5554845971"
+      },
+      "before": true,
+      "rows": [
+        {
+          "key": "kinetic-md-300-maxwell",
+          "t": 1.3624999999999965,
+          "n": 300,
+          "tracer": 1,
+          "dots": 3612,
+          "states": 12,
+          "fitLabels": [
+            "D=0.052 · 理论尾部 0.012%",
+            "D=0.030 · 理论尾部 0.012%",
+            "D=0.035 · 理论尾部 0.012%",
+            "D=0.038 · 理论尾部 0.012%",
+            "D=0.028 · 理论尾部 0.012%",
+            "D=0.035 · 理论尾部 0.012%",
+            "D=0.053 · 理论尾部 0.012%",
+            "D=0.030 · 理论尾部 0.012%",
+            "D=0.046 · 理论尾部 0.012%",
+            "D=0.044 · 理论尾部 0.012%",
+            "D=0.035 · 理论尾部 0.012%",
+            "D=0.030 · 理论尾部 0.012%"
+          ],
+          "D": 0.029823168176883685,
+          "tailPercent": 0.012340980408667957,
+          "textDraws": 240,
+          "output": {
+            "file": "kinetic-md-300-maxwell-moving.png",
+            "hash": "c810401993044418e509c9c465d4e8128bbe87c5571d1dbe5da6786e4f6fc74c",
+            "bytes": 196079
+          }
+        },
+        {
+          "key": "md-400-pollen",
+          "t": 1.3958333333333297,
+          "n": 400,
+          "tracer": 1,
+          "dots": 4812,
+          "states": 12,
+          "fitLabels": [
+            "D=0.054 · 理论尾部 0.012%",
+            "D=0.035 · 理论尾部 0.012%",
+            "D=0.034 · 理论尾部 0.012%",
+            "D=0.054 · 理论尾部 0.012%",
+            "D=0.042 · 理论尾部 0.001%",
+            "D=0.033 · 理论尾部 0.012%",
+            "D=0.024 · 理论尾部 0.008%",
+            "D=0.044 · 理论尾部 0.007%",
+            "D=0.041 · 理论尾部 0.012%",
+            "D=0.044 · 理论尾部 0.012%",
+            "D=0.037 · 理论尾部 0.012%",
+            "D=0.038 · 理论尾部 0.012%"
+          ],
+          "D": 0.03762685114778286,
+          "tailPercent": 0.012340980408667978,
+          "textDraws": 240,
+          "output": {
+            "file": "md-400-pollen-moving.png",
+            "hash": "6153fb7e38920c97b867258cd511769f675c8b32b9c21936349b7a6714ed9bb8",
+            "bytes": 196634
+          }
+        },
+        {
+          "key": "md-fast-sample",
+          "t": 1.29583333333333,
+          "n": 200,
+          "tracer": 0,
+          "dots": 2400,
+          "states": 12,
+          "fitLabels": [
+            "D=0.070 · 理论尾部 0.012%",
+            "D=0.049 · 理论尾部 0.012%",
+            "D=0.062 · 理论尾部 0.012%",
+            "D=0.058 · 理论尾部 0.012%",
+            "D=0.065 · 理论尾部 0.012%",
+            "D=0.042 · 理论尾部 0.012%",
+            "D=0.032 · 理论尾部 0.012%",
+            "D=0.044 · 理论尾部 0.012%",
+            "D=0.060 · 理论尾部 0.012%",
+            "D=0.050 · 理论尾部 0.012%",
+            "D=0.044 · 理论尾部 0.012%",
+            "D=0.080 · 理论尾部 0.012%"
+          ],
+          "D": 0.07980754193452988,
+          "tailPercent": 0.012340980408667932,
+          "textDraws": 240,
+          "output": {
+            "file": "md-fast-sample-moving.png",
+            "hash": "b052f12c2c98effbc8a8cce5d67058f25481bd1ce9a62611e07d48c0be6dbd3a",
+            "bytes": 190153
+          }
+        }
+      ]
+    },
+    "16618524869": {
+      "zip": "sha256:e31ed4081e897a5222b9b55d3143936e02e74ea4d53d7a432ab1f5c69d755637",
+      "report": "81a547fc0932335868f519de2b2627afe846c32dd6cd4e0f656d6b4a13d662c1",
+      "manifest": "d5ec9b856af93e6561bc79c7673a98e58fbf48b74b2d7fa4f8b47073d6e77737",
+      "base": {
+        "source": "64c5b0b154175c2a6aeaad76ab5cd537543b48b6",
+        "product": "trial:aa1aed1da134d3dbff4593e2ff74a89614293f93:0111806e8abbadffc152a1301fa911a5bcf7edcb",
+        "base": "/",
+        "entry": "/assets/index-DV9Zl1si.js",
+        "gzip": 349938,
+        "count": 648,
+        "manifestSha256": "d5ec9b856af93e6561bc79c7673a98e58fbf48b74b2d7fa4f8b47073d6e77737"
+      },
+      "before": false,
+      "rows": [
+        {
+          "key": "kinetic-md-300-maxwell",
+          "t": 1.429166666666663,
+          "n": 300,
+          "tracer": 1,
+          "dots": 3612,
+          "states": 12,
+          "fitLabels": [
+            "D=0.028 · 理论尾部 0.012%"
+          ],
+          "D": 0.027985902495549997,
+          "tailPercent": 0.012340980408667957,
+          "textDraws": 20,
+          "output": {
+            "file": "kinetic-md-300-maxwell-moving.png",
+            "hash": "1b631e412d53d938215c301cccda51a9972e4e20cd663421a9f32bddffe8af4e",
+            "bytes": 232817
+          }
+        },
+        {
+          "key": "md-400-pollen",
+          "t": 1.4958333333333294,
+          "n": 400,
+          "tracer": 1,
+          "dots": 4812,
+          "states": 12,
+          "fitLabels": [
+            "D=0.030 · 理论尾部 0.001%"
+          ],
+          "D": 0.03047842034736803,
+          "tailPercent": 0.001441535989114729,
+          "textDraws": 20,
+          "output": {
+            "file": "md-400-pollen-moving.png",
+            "hash": "8f73668bb6063f2bfa5f0a9ed1f66a48b5858735aa97dc268c240d57f91b9925",
+            "bytes": 225898
+          }
+        },
+        {
+          "key": "md-fast-sample",
+          "t": 1.379166666666663,
+          "n": 200,
+          "tracer": 0,
+          "dots": 2400,
+          "states": 12,
+          "fitLabels": [
+            "D=0.064 · 理论尾部 0.012%"
+          ],
+          "D": 0.06350322603825553,
+          "tailPercent": 0.012340980408667932,
+          "textDraws": 20,
+          "output": {
+            "file": "md-fast-sample-moving.png",
+            "hash": "13d5716d0ff411882ffc618ce6744bf7f2363dff74ce6926cb494d7d97563c10",
+            "bytes": 224181
+          }
+        }
+      ],
+      "film": {
+        "zip": "sha256:e31ed4081e897a5222b9b55d3143936e02e74ea4d53d7a432ab1f5c69d755637",
+        "rows": [
+          {
+            "key": "kinetic-md-300-maxwell",
+            "frames": 9,
+            "actual": [
+              0.207,
+              1.875
+            ],
+            "decoded": 14,
+            "unique": 14,
+            "clock": [
+              3.2125000000000545,
+              3.6125000000000744
+            ],
+            "starts": {
+              "file": "kinetic-md-300-maxwell-first-source.png",
+              "sha256": "7aa1a4fb9c435a9d0df5420073fbfd2cbbafc3c09be7435dd614592d72961041",
+              "width": 1366,
+              "height": 812,
+              "t": 3.2125000000000545
+            },
+            "ends": {
+              "file": "kinetic-md-300-maxwell-last-source.png",
+              "sha256": "903fd7233e945156bb6bfc93d4321015699b4f6a264fc215486974fa5c24a47c",
+              "width": 1366,
+              "height": 812,
+              "t": 3.6125000000000744
+            },
+            "objects": [
+              {
+                "format": "svg",
+                "file": "kinetic-md-300-maxwell-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "bytes": 41307,
+                "sha256": "1373ead260ea4a52f4b0b7fd801adedbaf4963b59e7673e72ace3c3bee76aee7"
+              },
+              {
+                "format": "print6x",
+                "file": "kinetic-md-300-maxwell-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "bytes": 1612906,
+                "sha256": "211c3443122aec3737d4ef8c435954d787f57499776a26089da3cee6fcb1cdfb"
+              },
+              {
+                "format": "tikz",
+                "file": "kinetic-md-300-maxwell-tikz-thermo-cycles-kinetic-md.tex",
+                "bytes": 23559,
+                "sha256": "fe605655c0d7593f327b2f8eb94bafe3fbf18417d5c1d86483339e1dc9ecd119"
+              },
+              {
+                "format": "scene",
+                "file": "kinetic-md-300-maxwell-scene-thermo-cycles-kinetic-md-preset.json",
+                "bytes": 470,
+                "sha256": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7"
+              },
+              {
+                "format": "strobe",
+                "file": "kinetic-md-300-maxwell-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "bytes": 234040,
+                "sha256": "9757db7602a2a6991a4faae3d294b8d5a3af226341a38ad29c1a9c0dfc6aa5f1"
+              },
+              {
+                "format": "webm",
+                "file": "kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+                "bytes": 460990,
+                "sha256": "ac8825eee2c8a42df414aafc9d35c46b38ec602875f8d3276c07e8cb51877d64"
+              }
+            ],
+            "ffmpeg": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-md/kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          {
+            "key": "md-400-pollen",
+            "frames": 9,
+            "actual": [
+              0.247,
+              1.99
+            ],
+            "decoded": 12,
+            "unique": 12,
+            "clock": [
+              3.095833333333382,
+              3.495833333333402
+            ],
+            "starts": {
+              "file": "md-400-pollen-first-source.png",
+              "sha256": "2236a7fdcdd1f74a13377c5ff23be5120ca1ed2c4a1a76be5ef3281c0ede89c4",
+              "width": 1366,
+              "height": 812,
+              "t": 3.095833333333382
+            },
+            "ends": {
+              "file": "md-400-pollen-last-source.png",
+              "sha256": "c79b7206305da29b1e22e5b989415ed0693ae8de99256f574e67ce4b106481cd",
+              "width": 1366,
+              "height": 812,
+              "t": 3.495833333333402
+            },
+            "objects": [
+              {
+                "format": "svg",
+                "file": "md-400-pollen-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "bytes": 51745,
+                "sha256": "a30a5871061c4abb6e354964ad15514e6b762c4cd1b7fd744d911ae90438cbef"
+              },
+              {
+                "format": "print6x",
+                "file": "md-400-pollen-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "bytes": 1836548,
+                "sha256": "55de0dd2f724bce7cee171688da7a8d3507bded2f06d5dca986856c34f945efd"
+              },
+              {
+                "format": "tikz",
+                "file": "md-400-pollen-tikz-thermo-cycles-kinetic-md.tex",
+                "bytes": 28657,
+                "sha256": "cb4ca37c523f6d96684d71979428bb8540f4c6b550b4d13a9a481117f4619c47"
+              },
+              {
+                "format": "scene",
+                "file": "md-400-pollen-scene-thermo-cycles-kinetic-md-preset.json",
+                "bytes": 470,
+                "sha256": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413"
+              },
+              {
+                "format": "strobe",
+                "file": "md-400-pollen-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "bytes": 226779,
+                "sha256": "2ba557f6ebd3942e1b5baa6e172252462bd57db9d4d8f574a632a6ceb422295c"
+              },
+              {
+                "format": "webm",
+                "file": "md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+                "bytes": 438629,
+                "sha256": "5fe5bb944fca6d517dacff20276bf51c1830600a4e90e22e2b0be224bb91cc04"
+              }
+            ],
+            "ffmpeg": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-md/md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          {
+            "key": "md-fast-sample",
+            "frames": 8,
+            "actual": [
+              0.273,
+              1.791
+            ],
+            "decoded": 14,
+            "unique": 14,
+            "clock": [
+              3.195833333333387,
+              3.695833333333412
+            ],
+            "starts": {
+              "file": "md-fast-sample-first-source.png",
+              "sha256": "70d111de0d2ad4dc63121db5d93584916f45d2c2a02978d5dbf4bafc48ca4cf0",
+              "width": 1366,
+              "height": 812,
+              "t": 3.195833333333387
+            },
+            "ends": {
+              "file": "md-fast-sample-last-source.png",
+              "sha256": "5e208f24c7cb0d0e1baf1a29764dee3c69b5abc70408f3807e9f2c1b2166e7a8",
+              "width": 1366,
+              "height": 812,
+              "t": 3.695833333333412
+            },
+            "objects": [
+              {
+                "format": "svg",
+                "file": "md-fast-sample-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "bytes": 27989,
+                "sha256": "aade128695ac370dcc1f2e57eee913272d34122018cfe34b544d9b4c00fabd94"
+              },
+              {
+                "format": "print6x",
+                "file": "md-fast-sample-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "bytes": 1357437,
+                "sha256": "2fc754c250b21beb64c1501afcab3aee4f99e06970a7c9b3a5eb1730cc22e4b2"
+              },
+              {
+                "format": "tikz",
+                "file": "md-fast-sample-tikz-thermo-cycles-kinetic-md.tex",
+                "bytes": 13581,
+                "sha256": "57a543e40144bbeb8395fa620d6e160ad4697019716dd5449fb28b3afa09bce9"
+              },
+              {
+                "format": "scene",
+                "file": "md-fast-sample-scene-thermo-cycles-kinetic-md-preset.json",
+                "bytes": 471,
+                "sha256": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363"
+              },
+              {
+                "format": "strobe",
+                "file": "md-fast-sample-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "bytes": 225328,
+                "sha256": "56d82706fd6500add76d87697298f8f530090b4e013e2fe23baa57f65ff0f9a2"
+              },
+              {
+                "format": "webm",
+                "file": "md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+                "bytes": 395901,
+                "sha256": "aba64c87afd5b4de8700f9055a5c75b7bcc47c169e811c48f9a49f0e5d55cd38"
+              }
+            ],
+            "ffmpeg": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-root-md/md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          }
+        ],
+        "kind": "media",
+        "report": "caed4c1a4320e6eb9e138627eae28e2ae32107d1af83ff123269c00f4d995d9b",
+        "extra": "a032cf62b956227dfe6f449c55cff609a0e61c2cdb0d389985dca54ef8af3637",
+        "base": "root",
+        "product": "trial:aa1aed1da134d3dbff4593e2ff74a89614293f93:0111806e8abbadffc152a1301fa911a5bcf7edcb",
+        "runner": "bfef6edb030a289fb9ea04c032044cbcc78d63d6"
+      }
+    },
+    "16618399190": {
+      "zip": "sha256:53fc1e88c29f29634ca82ea4c17411b9b370d528454989deea05141967ef87b6",
+      "report": "1b25582818c7a577eb0fe6ea3fdc7a190156a130021d49130496263eed1dde39",
+      "manifest": "db81a5460be331a664e9243722bf86ae0349521fc407acdba6106069d7a3dded",
+      "base": {
+        "source": "64c5b0b154175c2a6aeaad76ab5cd537543b48b6",
+        "product": "trial:aa1aed1da134d3dbff4593e2ff74a89614293f93:0111806e8abbadffc152a1301fa911a5bcf7edcb",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-W-WQ_xrj.js",
+        "gzip": 349957,
+        "count": 648,
+        "manifestSha256": "db81a5460be331a664e9243722bf86ae0349521fc407acdba6106069d7a3dded"
+      },
+      "before": false,
+      "rows": [
+        {
+          "key": "kinetic-md-300-maxwell",
+          "t": 1.429166666666663,
+          "n": 300,
+          "tracer": 1,
+          "dots": 3612,
+          "states": 12,
+          "fitLabels": [
+            "D=0.028 · 理论尾部 0.012%"
+          ],
+          "D": 0.027985902495549997,
+          "tailPercent": 0.012340980408667957,
+          "textDraws": 20,
+          "output": {
+            "file": "kinetic-md-300-maxwell-moving.png",
+            "hash": "1b631e412d53d938215c301cccda51a9972e4e20cd663421a9f32bddffe8af4e",
+            "bytes": 232817
+          }
+        },
+        {
+          "key": "md-400-pollen",
+          "t": 1.5624999999999958,
+          "n": 400,
+          "tracer": 1,
+          "dots": 4812,
+          "states": 12,
+          "fitLabels": [
+            "D=0.029 · 理论尾部 0.012%"
+          ],
+          "D": 0.0293354036114557,
+          "tailPercent": 0.012340980408667957,
+          "textDraws": 20,
+          "output": {
+            "file": "md-400-pollen-moving.png",
+            "hash": "f6943367292412812ffa998d19953708beaa781dbe1a7a12ee752a315e59f3bf",
+            "bytes": 225584
+          }
+        },
+        {
+          "key": "md-fast-sample",
+          "t": 1.429166666666663,
+          "n": 200,
+          "tracer": 0,
+          "dots": 2400,
+          "states": 12,
+          "fitLabels": [
+            "D=0.061 · 理论尾部 0.012%"
+          ],
+          "D": 0.06070206819934232,
+          "tailPercent": 0.012340980408667932,
+          "textDraws": 20,
+          "output": {
+            "file": "md-fast-sample-moving.png",
+            "hash": "fae08e830d7b0ba00d1ae6f60803956cc769107a3228bbe0640d1814f7fc70b2",
+            "bytes": 223263
+          }
+        }
+      ],
+      "film": {
+        "zip": "sha256:53fc1e88c29f29634ca82ea4c17411b9b370d528454989deea05141967ef87b6",
+        "rows": [
+          {
+            "key": "kinetic-md-300-maxwell",
+            "frames": 9,
+            "actual": [
+              0.353,
+              1.881
+            ],
+            "decoded": 15,
+            "unique": 15,
+            "clock": [
+              2.995833333333377,
+              3.495833333333402
+            ],
+            "starts": {
+              "file": "kinetic-md-300-maxwell-first-source.png",
+              "sha256": "295f5ae33ee12ed7eb3ee11e50080f841d1230cd9b7ed7203d76985f93255b9f",
+              "width": 1366,
+              "height": 812,
+              "t": 2.995833333333377
+            },
+            "ends": {
+              "file": "kinetic-md-300-maxwell-last-source.png",
+              "sha256": "6edf1df9671f4d28d1047058b817b5cea3f7f2e8f48852262b89b9317fe00077",
+              "width": 1366,
+              "height": 812,
+              "t": 3.495833333333402
+            },
+            "objects": [
+              {
+                "format": "svg",
+                "file": "kinetic-md-300-maxwell-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "bytes": 41240,
+                "sha256": "a6cead204f3bbfdcd4e0f7552ebaeafd1205e2ebba6084e870cc83ee05aea4cd"
+              },
+              {
+                "format": "print6x",
+                "file": "kinetic-md-300-maxwell-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "bytes": 1609984,
+                "sha256": "fabdbf9372af9f99ab61761b7ae44b4aeaeb86d9c8fb3e3e8db0e51de39cdf80"
+              },
+              {
+                "format": "tikz",
+                "file": "kinetic-md-300-maxwell-tikz-thermo-cycles-kinetic-md.tex",
+                "bytes": 23556,
+                "sha256": "4fcf321ae89ba554ac8b1d2e3f8dc28a4d71243bb4e5e7c19b72bac01f5f73af"
+              },
+              {
+                "format": "scene",
+                "file": "kinetic-md-300-maxwell-scene-thermo-cycles-kinetic-md-preset.json",
+                "bytes": 470,
+                "sha256": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7"
+              },
+              {
+                "format": "strobe",
+                "file": "kinetic-md-300-maxwell-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "bytes": 234172,
+                "sha256": "6be4e4f8e1fcd15ec0da0892e8d2b48e8af79f2b37eeedfe9567f1fad58e8db0"
+              },
+              {
+                "format": "webm",
+                "file": "kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+                "bytes": 501883,
+                "sha256": "428915ca6c600d39ae98e619547ce2b712fd562931369bb38701e7dfe0991424"
+              }
+            ],
+            "ffmpeg": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-md/kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          {
+            "key": "md-400-pollen",
+            "frames": 9,
+            "actual": [
+              0.457,
+              2.065
+            ],
+            "decoded": 15,
+            "unique": 15,
+            "clock": [
+              3.233333333333389,
+              3.6833333333334113
+            ],
+            "starts": {
+              "file": "md-400-pollen-first-source.png",
+              "sha256": "99466adcb95b8f3fe0e351c255192049e66e078be7c910fcf36ed0162f6f3f5b",
+              "width": 1366,
+              "height": 812,
+              "t": 3.233333333333389
+            },
+            "ends": {
+              "file": "md-400-pollen-last-source.png",
+              "sha256": "caa6ee88c1882c71478ca21543d830c5e0a2ab85f336704f0d60f420becb4ffe",
+              "width": 1366,
+              "height": 812,
+              "t": 3.6833333333334113
+            },
+            "objects": [
+              {
+                "format": "svg",
+                "file": "md-400-pollen-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "bytes": 51487,
+                "sha256": "2dfc4d9f42725189d16fa360fe57dc1929cf6ad3ef2242c933a7b8fca79f59fd"
+              },
+              {
+                "format": "print6x",
+                "file": "md-400-pollen-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "bytes": 1842547,
+                "sha256": "968217bd6ce569649142f3019162a284ef3189a888457446f82df5052ec619f8"
+              },
+              {
+                "format": "tikz",
+                "file": "md-400-pollen-tikz-thermo-cycles-kinetic-md.tex",
+                "bytes": 28657,
+                "sha256": "cb4ca37c523f6d96684d71979428bb8540f4c6b550b4d13a9a481117f4619c47"
+              },
+              {
+                "format": "scene",
+                "file": "md-400-pollen-scene-thermo-cycles-kinetic-md-preset.json",
+                "bytes": 470,
+                "sha256": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413"
+              },
+              {
+                "format": "strobe",
+                "file": "md-400-pollen-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "bytes": 226804,
+                "sha256": "7bcca7977a4c7ef2dac33870d7f80a99d6c12257fc24dfec15e8e106c73bdc6f"
+              },
+              {
+                "format": "webm",
+                "file": "md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+                "bytes": 571693,
+                "sha256": "c1a6c151623b9e75db3d674c3bdeb232d9374dfafbd79c4940d8b74aa50bb943"
+              }
+            ],
+            "ffmpeg": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-md/md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          },
+          {
+            "key": "md-fast-sample",
+            "frames": 8,
+            "actual": [
+              0.214,
+              1.791
+            ],
+            "decoded": 12,
+            "unique": 12,
+            "clock": [
+              2.729166666666697,
+              3.1791666666667195
+            ],
+            "starts": {
+              "file": "md-fast-sample-first-source.png",
+              "sha256": "222c8c8707dd0860a12693e7de3eda75f984fd0486623d7625588f76a51ee41c",
+              "width": 1366,
+              "height": 812,
+              "t": 2.729166666666697
+            },
+            "ends": {
+              "file": "md-fast-sample-last-source.png",
+              "sha256": "c68a77a8603bdc6435ee171dda06e7f3aba9d1700cc3797188b7027c4f7e4394",
+              "width": 1366,
+              "height": 812,
+              "t": 3.1791666666667195
+            },
+            "objects": [
+              {
+                "format": "svg",
+                "file": "md-fast-sample-svg-thermo-cycles-kinetic-md-diagram.svg",
+                "bytes": 28001,
+                "sha256": "893fae8321f13ea98f19e291af9dfae1d3903238ce244fca3b420d74c411761b"
+              },
+              {
+                "format": "print6x",
+                "file": "md-fast-sample-print6x-thermo-cycles-kinetic-md-600dpi.png",
+                "bytes": 1352223,
+                "sha256": "30138009c6d45575971c7194547249822fa604f0e2af9f9adb408dc91b88d987"
+              },
+              {
+                "format": "tikz",
+                "file": "md-fast-sample-tikz-thermo-cycles-kinetic-md.tex",
+                "bytes": 13554,
+                "sha256": "7a87679f664769c1adb612a192c7abe8c71df91add437e23b26f108425a59526"
+              },
+              {
+                "format": "scene",
+                "file": "md-fast-sample-scene-thermo-cycles-kinetic-md-preset.json",
+                "bytes": 471,
+                "sha256": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363"
+              },
+              {
+                "format": "strobe",
+                "file": "md-fast-sample-strobe-thermo-cycles-kinetic-md-strobe.png",
+                "bytes": 223982,
+                "sha256": "6f1552e3f4fccaf5c93da05ef49a6e49c754642813b1d0af0f2ed516dbcf04ba"
+              },
+              {
+                "format": "webm",
+                "file": "md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+                "bytes": 325390,
+                "sha256": "50d36a3f9aa76e7c9da1820bc86a20d8721c42217d5fb169996df6db247fcae1"
+              }
+            ],
+            "ffmpeg": [
+              "ffmpeg",
+              "-v",
+              "error",
+              "-threads",
+              "1",
+              "-i",
+              "evidence/exports-pages-md/md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+              "-map",
+              "0:v:0",
+              "-vf",
+              "scale=96:56",
+              "-fps_mode",
+              "passthrough",
+              "-pix_fmt",
+              "rgb24",
+              "-f",
+              "rawvideo",
+              "-"
+            ]
+          }
+        ],
+        "kind": "media",
+        "report": "f1d86346ed430492274dbdef8c6fa98033484c01b4689e739cfce6ac07de091e",
+        "extra": "03bb91e666d37f4c70adf9500e6e431424d9ae970f3449112f4fe2423619a6e7",
+        "base": "pages",
+        "product": "trial:aa1aed1da134d3dbff4593e2ff74a89614293f93:0111806e8abbadffc152a1301fa911a5bcf7edcb",
+        "runner": "bfef6edb030a289fb9ea04c032044cbcc78d63d6"
+      }
+    }
+  },
+  "promotion": "Apply the exact tested ExportStudioDrawer blob. No change to core physics, numerical integrator, any sampling time, measured radius, standalone file, three static domains (including both rectangles), number of disks, or 12-sample count. Release ancestry to be verified after promotion. No formal admission.",
+  "defect": "A printed dynamic 400+tracer strobe had unreadable final D, tail and scale; all twelve time bins and every label were overwritten. Further reproduction on three actual G11 molecular gas keys gave 8,11,11 distinct labels within the same position. A mixture of twelve plotted distribution fits at potentially incompatible bin scales is not a physical fit.",
+  "correction": "The actual terminal IR box, its origin and dimensions, per-sample positions, radii, mass classes and teacher viewport determine the earlier particle exposures. Keep the full terminal rendering (including selected layers). One histogram and one current measured fit, not a time average. Paused real classroom, two paths: inside-circle counts 3612,4812,2400 per route (12×301,12×401,12×200); each group has all distinct states. Six fitted D/tail checks against observed sorted gas-only speeds independently recomputed from DBL. Six recordings, 52 real browser frames and 82 FFmpeg decoded, 36 actual downloads, all digests recorded.",
+  "visual": "Read both full route sheets and enlarged original crops (432,158)–(782,396) and (432,408)–(782,493): histogram bars, fitted dashes and axes now distinct. D/tail legible and match each final sample, with gold tracer present only as configured. Molecular overlaps in strobe represent real positions, not synthetic motion. No blanket visual signoff."
+}
