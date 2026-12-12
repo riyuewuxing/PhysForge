@@ -1,0 +1,211 @@
+name: 'A01 G23: real inputs, calibrated clocks and circuits against signed files and live board'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g23-ten-owners-and-physics.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: cff262d6ba498463ff69aa107bc732a9e197fd2e
+  PF_UI_PRODUCT: 'cff262d6ba498463ff69aa107bc732a9e197fd2e'
+  PF_ARTIFACT_SHA: 4b156e52e6b5e30e240e27aeba4ec6e69c0306b9
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      matrix: {lane: [c01-qualified,c01-events,c01-remaining,c02-physics,oscillators,x02-physics,x02-native,x02-remaining-scalars,x02-final-gate,x02-precision-touch]}
+      max-parallel: 4
+    env:
+      PF_BASE: pages
+      LANE: ${{ matrix.lane }}
+      P01_VERIFIED_BUILD_SHA: cff262d6ba498463ff69aa107bc732a9e197fd2e
+      P01_X02_PRODUCT: cff262d6ba498463ff69aa107bc732a9e197fd2e
+      PHYSFORGE_BUILD_SHA: cff262d6ba498463ff69aa107bc732a9e197fd2e
+      VITE_BASE_PATH: /PhysForge/
+      PF_E2E_BASE_PATH: /PhysForge/
+      PF_DIRECT: 6bf4701a847a9b77528c6f4e644eec85777011bd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /scripts/audit-dot-direct-c01-qualification.mjs
+            /scripts/audit-dot-direct-c01-complete.mjs
+            /scripts/audit-dot-direct-c01-remaining-inputs.mjs
+            /scripts/audit-dot-direct-c02-double-pendulum.mjs
+            /scripts/audit-dot-direct-x02-final-gate.mjs
+            /scripts/audit-dot-direct-x02-precision-touch.mjs
+            /scripts/audit-dot-direct-x02-remaining-scalars.mjs
+            /scripts/audit-dot-direct-x02-native-touch.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g23-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48991730308
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g23-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48991730308
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Require every byte of the promoted product for the requested Web base before entering the browser
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          test "$(jq -er .product proof/p03-closure-build/$PF_BASE.json)" = "$PF_PRODUCT"
+          test "$(jq -er .source proof/p03-closure-build/$PF_BASE.json)" = "$PF_ARTIFACT_SHA"
+
+          test "$(git hash-object "$A01/unsigned_classroom_21.json")" = "4c1dddda46e5910e312d58543d35482efca3f4e4"
+          test "$(git hash-object "$A01/g23_fourteen_studio.mjs")" = "77c08e4349921fab489a50d96fc09d1939adde63"
+          test "$(sha256sum evidence/bound-files.txt|cut -d ' ' -f1)" = "998b083c300d3f26b52f93c33283883dbbbaed8c3d1bf6cf2605b40914f2f75d"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a01-g23-direct-pupil-*
+          repository: riyuewuxing/PhysForge
+          run-id: 48991965049
+          github-token: ${{ github.token }}
+          path: offline
+          merge-multiple: true
+      - name: Original named builds from the frozen product only, no recompilation
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/premerge artifacts/direct-offline-html artifacts/p01-x02 artifacts/a01-oscillators joint
+          echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >>"$GITHUB_ENV"
+          cp evidence/bound-files.txt artifacts/premerge/pages.SHA256SUMS
+          python3 - <<'PY'
+          import os,hashlib,json,pathlib
+          P=pathlib.Path
+          refs={"builder-custom-ode-lab/harmonic-undamped":"6178aedc6738f3786158e82f4e7763adc73c6dedfda3f922c16a4eee00f77d97","builder-custom-ode-lab/nonlinear-duffing-expr":"155fbc4ebe1dcd29c2bb3df2aace3a716bb2af2fbd20647296e4fe4ec49d5775","builder-custom-ode-lab/kepler-elliptical-orbit":"ce356314a52f116550ec8016931056b60b24dde7cad9d6bce93fbf93c51e0b72","builder-custom-ode-lab/lagrangian-driven-pendulum":"d882c93f8aaeeb2db971851e82514923a4c3088bfe6a98e4ea052000a493d84b","comp-chaos-normal-coriolis/chaos-double-pendulum":"a4554a04ddf448c2a9e3567b1ae698239c354f7160cbd97184f8fd4b7dcec470","comp-chaos-normal-coriolis/coupled-normal-modes-beat":"3be8380c016a8dc4d58727646b026323675b5d8783be0aabeed4d176b2edf846","comp-chaos-normal-coriolis/coriolis-rotating-disk":"9574e1a73b4f3c4c2036418a76542ff73cdbb7415d6604871039b900e516031c","comp-rigid-rolling-slip/solid-sphere-slip-to-roll":"16cfe1c836b1fc6c458b5e38362f160a8eea41e5b625a00f66ac876cc89e65bd","comp-rigid-rolling-slip/bowling-backspin-return":"b87bbce26cb9d74c3d888a10e8b2cf7bc3118c502dcb93d185c7afe47fc6b184","comp-rigid-rolling-slip/four-rigid-bodies-incline-race":"174da73e90e3cebda4661f07948355cfa4f2cb2d5600c6bc35db84d208b4a9d5","exp-electrical-error-lab/emf-voltmeter-across-source":"ff5723893cb87700243492da449545fd7449a5ff5939a04991bd536e168a1c19","exp-electrical-error-lab/half-bias-rg-bias":"6ccb171da7e8e26ac6ae2d8b2f99af3dbbee799766c85fce397a16d593e593b5","exp-electrical-error-lab/bulb-divider-vs-limit":"dfb5a515b2fdb00951c906993ed5b2b94804ac44d66792e668ae773a088b8afe","exp-electrical-error-lab/caliper-micrometer-drill":"b65204074f90c0f08b57baee20d475f50abbc944f2612f7dd0efc044cf3219df"}
+          manifest=dict(product=os.environ['PF_PRODUCT'],rows=[])
+          for g in ('c01','c02','b5','x02a'):
+            ident=json.loads(P('offline/identity-'+g+'.json').read_text())
+            assert ident['product']==manifest['product'] and ident['source']==os.environ['PF_DIRECT']
+            for r in ident['rows']:
+              m,k=r['id'].split('/');b=(P('offline')/r['file']).read_bytes()
+              assert len(b)==r['bytes']<2500000 and hashlib.sha256(b).hexdigest()==r['sha256']==refs.pop(r['id'])
+              L=os.environ['LANE']
+              if L.startswith('x02')and g=='x02a':dst=('artifacts/p01-x02/' if L=='x02-physics'else 'joint/')+k+'.html'
+              elif L=='oscillators'and k in ('harmonic-undamped','coupled-normal-modes-beat'):dst='artifacts/a01-oscillators/'+k+'.html'
+              elif L.startswith(g+'-'):dst='artifacts/direct-offline-html/'+m+'-'+k+'.html'
+              else:dst=None
+              if dst:P(dst).write_bytes(b)
+              manifest['rows'].append(dict(key=k,model=m,file=r['file'],bytes=len(b),sha256=r['sha256']))
+          assert not refs
+          P('offline/21-manifest.json').write_text(json.dumps(manifest))
+          P('artifacts/premerge/exact-two-host-binding.json').write_text(json.dumps(manifest))
+          PY
+      - name: Verify positive classroom inventory and scoped runtime; store companion manifest outside served distribution
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+          const dist='apps/web/dist',hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const f=path.join(p,e.name);return e.isDirectory()?walk(f):[[path.relative(dist,f),hash(fs.readFileSync(f))]];});
+          const list=walk(dist);assert.equal(list.length,648);
+          const r={source:process.env.PF_PRODUCT,distSha256:hash(JSON.stringify(list)),indexSha256:hash(fs.readFileSync(dist+'/index.html'))};
+          fs.writeFileSync('artifacts/premerge/exact-selected-build.json',JSON.stringify(r,null,2));
+          const by={'comp-rigid-rolling-slip':['solid-sphere-slip-to-roll','bowling-backspin-return','four-rigid-bodies-incline-race'],'comp-chaos-normal-coriolis':['chaos-double-pendulum','coupled-normal-modes-beat','coriolis-rotating-disk'],'builder-custom-ode-lab':['harmonic-undamped','nonlinear-duffing-expr','kepler-elliptical-orbit','lagrangian-driven-pendulum']};
+          const ledger=JSON.parse(fs.readFileSync(process.env.A01+'/FINAL_CLOSURE_LEDGER.json'));for(const [model,ids] of Object.entries(by)){const rows=ledger.rows.filter(x=>x.model===model);assert.deepEqual(rows.map(x=>x.preset).sort(),ids.slice().sort());assert.ok(rows.every(x=>!x.formalSigned&&x.authorization==='AUTHORIZED_ORIGINAL_CLASSROOM_STOCK'&&x.technicalStatus!=='BLOCKED_SCOPE'));}
+          JS
+          export PHYSFORGE_PRODUCT_SHA="$PF_PRODUCT"
+          mkdir -p artifacts/direct-offline-html
+          makehtml () { local file="artifacts/direct-offline-html/$1-$2.html"; test -s "$file"; test "$(stat -c %s "$file")" -lt 2500000; sha256sum "$file" >>artifacts/premerge/chosen.sha256; }
+          case "$LANE" in
+            c01-*)
+              model=comp-rigid-rolling-slip
+              case "$LANE" in
+                c01-qualified) driver=qualification;set -- solid-sphere-slip-to-roll ;;
+                c01-events) driver=complete;set -- bowling-backspin-return four-rigid-bodies-incline-race ;;
+                c01-remaining) driver=remaining-inputs;set -- bowling-backspin-return four-rigid-bodies-incline-race ;;
+                c01-stockviews) driver=stock-view-gates;set -- bowling-backspin-return four-rigid-bodies-incline-race ;;
+              esac
+              for preset in "$@";do makehtml "$model" "$preset";done
+              # Run both hosts even if one fails; preserve both actual exit codes; the combined job fails if either does.
+              set +e; timeout 700 node "scripts/audit-dot-direct-c01-$driver.mjs" web; x=$?; timeout 700 node "scripts/audit-dot-direct-c01-$driver.mjs" offline; y=$?; set -e
+              printf 'web=%s file=%s\n' "$x" "$y" | tee artifacts/premerge/native-exits.txt; test "$x" = 0 && test "$y" = 0 ;;
+            c02-physics)
+              model=comp-chaos-normal-coriolis
+              for pair in 'double-pendulum chaos-double-pendulum' 'coriolis coriolis-rotating-disk';do
+                read -r ds preset <<<"$pair"; makehtml "$model" "$preset"; export PF_C02_OFFLINE_HTML="$(realpath artifacts/direct-offline-html/$model-$preset.html)"
+                if [ "$ds" = coriolis ];then f="$A01/g23_audit-dot-direct-c02-coriolis_current.mjs";else f="scripts/audit-dot-direct-c02-double-pendulum.mjs";fi
+                set +e;timeout 450 node "$f";x=$?;timeout 450 node "$f" --offline;y=$?;set -e
+                printf '%s web=%s file=%s\n' "$preset" "$x" "$y" >>artifacts/premerge/native-exits.txt
+              done
+              set +e;timeout 400 node "$A01/g23_audit-dot-direct-c02-signed-vectors_current.mjs";zz=$?;set -e
+              cat artifacts/premerge/native-exits.txt; test "$zz" = 0 && test "$(grep -c 'web=0 file=0' artifacts/premerge/native-exits.txt)" -eq 2 ;;
+            oscillators)
+              rc=0; node "$A01/g23_oscillators.mjs" || rc=1
+              for host in file web;do PF_HOST=$host node "$A01/cf3a_two_oscillator_native_changes.mjs" || rc=1;done
+              exit "$rc";;
+            x02-physics) node "$A01/g23_static_four.mjs";;
+            x02-*)
+              DIR="$(realpath joint)"
+              export PF_X02_NATIVE_TOUCH_HTML="$DIR/bulb-divider-vs-limit.html"
+          export PF_X02_FINAL_GATE_HTML="$DIR/emf-voltmeter-across-source.html" PF_X02_REMAINING_SCALARS_HTML="$DIR/bulb-divider-vs-limit.html" PF_X02_PRECISION_HTML="$DIR/caliper-micrometer-drill.html"
+              if [ "$LANE" = x02-native ];then node "$A01/x02_non_navigating_network_calibration.mjs" both;else node "scripts/audit-dot-direct-$LANE.mjs" both;fi;;
+            *) exit 3;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g23-real-ten-${{ matrix.lane }}
+          path: |
+            artifacts
+            evidence
+          retention-days: 30
+          if-no-files-found: error
