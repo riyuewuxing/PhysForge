@@ -1,0 +1,242 @@
+name: 'A01 G7: place magnetic vector, wave and spectral labels, test actual sheets before selection'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g7-owner-label-trial.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 'trial:fe44eb8ee3e2479220dafddb950ab4ca7adc1afc:c2a33c094b99d10e1f0f575fa59ff01fe8ad1d3d'
+  PF_UI_PRODUCT: 'fe44eb8ee3e2479220dafddb950ab4ca7adc1afc'
+jobs:
+  only_this_proposal:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 48
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Trial fitted sheet against the four unmodified export suites and original camera suite and both distributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          test "$(git hash-object 'docs/final-parallel/astra-final-seal-20261210/a01/G7_paper_cuts.json')" = 'c2a33c094b99d10e1f0f575fa59ff01fe8ad1d3d'
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const rows=JSON.parse(fs.readFileSync('docs/final-parallel/astra-final-seal-20261210/a01/G7_paper_cuts.json'));
+          assert.deepEqual(rows.map(t=>t.path),["simulations/wave-vibration-coupling/diagram.ts","simulations/em-3d-magnetic-fields/plugin.ts","simulations/modern-rutherford-bohr/sceneGeometry.ts"]);
+          const hash=path=>execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim();
+          for(const row of rows){
+            assert.equal(hash(row.path),row.base);const original=fs.readFileSync(row.path,'utf8');
+            assert.equal(original.split(row.find).length,2);
+            fs.writeFileSync(row.path,original.replace(row.find,row.replace));
+            assert.equal(hash(row.path),row.after);
+          }
+          JS
+          git diff --check
+          test "$(git diff --name-only|paste -sd , -)" = "simulations/catalog.ts,simulations/em-3d-magnetic-fields/plugin.ts,simulations/modern-rutherford-bohr/sceneGeometry.ts,simulations/registry.ts,simulations/wave-vibration-coupling/diagram.ts"
+          git diff --unified=0 -- simulations/wave-vibration-coupling/diagram.ts simulations/em-3d-magnetic-fields/plugin.ts simulations/modern-rutherford-bohr/sceneGeometry.ts > artifacts/premerge/exact-trial.diff
+          d=artifacts/p03-closure-build
+          mkdir -p "$d"
+          pnpm exec vitest run simulations/em-3d-magnetic-fields/native-initial-grid.test.ts simulations/modern-rutherford-bohr/bohr-owner-context.test.ts simulations/wave-vibration-coupling/controls.test.ts simulations/wave-vibration-coupling/diagram.slopePresentation.test.ts simulations/wave-vibration-coupling/diagram.slopePrint.test.ts simulations/wave-vibration-coupling/diagram.test.ts simulations/wave-vibration-coupling/direct-manipulation.test.ts simulations/wave-vibration-coupling/engine.test.ts --reporter=json --outputFile="$PWD/$d/owners.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';const r=JSON.parse(fs.readFileSync('artifacts/p03-closure-build/owners.json'));assert.ok(r.success);
+          assert.equal(r.testResults.length,8);assert.equal(r.numPassedTests,45);
+          for(const [file,n] of [["simulations/em-3d-magnetic-fields/native-initial-grid.test.ts",2],["simulations/modern-rutherford-bohr/bohr-owner-context.test.ts",2],["simulations/wave-vibration-coupling/controls.test.ts",4],["simulations/wave-vibration-coupling/diagram.slopePresentation.test.ts",4],["simulations/wave-vibration-coupling/diagram.slopePrint.test.ts",3],["simulations/wave-vibration-coupling/diagram.test.ts",6],["simulations/wave-vibration-coupling/direct-manipulation.test.ts",3],["simulations/wave-vibration-coupling/engine.test.ts",21]]){
+            const rows=r.testResults.filter(t=>t.name.endsWith('/'+file));assert.equal(rows.length,1);
+            assert.equal(rows[0].assertionResults.length,n);assert.ok(rows[0].assertionResults.every(x=>x.status==='passed'));
+          }
+          JS
+          pnpm exec vitest run packages/sim-sdk/src/visualKit.test.ts packages/export-studio/src/export.test.ts packages/export-studio/src/mediaRecorder.test.ts packages/export-studio/src/recovery-native-contract.test.ts packages/export-studio/src/tikzRotatedBlock.test.ts --reporter=json --outputFile="$PWD/$d/export.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';const r=JSON.parse(fs.readFileSync('artifacts/p03-closure-build/export.json'));assert.ok(r.success&&r.testResults.length===5&&r.testResults.every(t=>t.assertionResults.length>0&&t.assertionResults.every(x=>x.status==='passed')));assert.equal(r.numPassedTests,19);
+          JS
+          pnpm --filter @physforge/web typecheck > "$d/web-ts.log" 2>&1
+          VITE_BASE_PATH=/ pnpm --filter @physforge/web build > "$d/root.log" 2>&1
+          mv apps/web/dist artifacts/root-dist
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build > "$d/pages.log" 2>&1
+          mv apps/web/dist artifacts/pages-dist
+          for o in root pages;do (cd "artifacts/$o-dist";find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/$o.SHA256SUMS";done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          import {createHash} from 'node:crypto';
+          for(const [o,base] of [['root','/'],['pages','/PhysForge/']]){
+            const d='artifacts/'+o+'-dist/', orig='artifacts/p03-closure-build/';
+            const entry=fs.readFileSync(d+'index.html','utf8').match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];
+            assert.ok(entry?.startsWith(base+'assets/index-'),entry);
+            const gzip=gzipSync(fs.readFileSync(d+entry.slice(base.length))).length;
+            const manifest=fs.readFileSync(orig+o+'.SHA256SUMS'),count=manifest.toString().trim().split('\n').length;
+            const proof={source:process.env.GITHUB_SHA,product:process.env.PF_PRODUCT,base,entry,gzip,count,manifestSha256:createHash('sha256').update(manifest).digest('hex')};
+            fs.writeFileSync(orig+o+'.json',JSON.stringify(proof,null,2)+'\n');
+            console.log(proof);
+            assert.ok(gzip<350000,'strict entry limit: '+gzip);
+            assert.equal(count,648);
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g7-proposed-cert
+          path: |
+            artifacts/p03-closure-build
+            artifacts/premerge
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a01-g7-proposed-bases
+          path: |
+            artifacts/root-dist
+            artifacts/pages-dist
+          if-no-files-found: error
+          retention-days: 14
+  teacher:
+    needs: only_this_proposal
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      matrix: {group: [0,1]}
+      max-parallel: 4
+    env:
+      PF_BASE: pages
+      PF_GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g7-proposed-bases
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g7-proposed-cert
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Require every byte of the tested proposal for the requested Web base before entering the browser
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          test "$(jq -er .product proof/p03-closure-build/$PF_BASE.json)" = "$PF_PRODUCT"
+          test "$(jq -er .source proof/p03-closure-build/$PF_BASE.json)" = "$GITHUB_SHA"
+          if [ "$PF_BASE" = pages ];then echo 'PF_E2E_BASE_PATH=/PhysForge/' >> "$GITHUB_ENV";else echo 'PF_E2E_BASE_PATH=/' >> "$GITHUB_ENV";fi
+      - name: Capture real positive-list strobe at paused stock, no edits or playback
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          node "$A01/g7_teacher_paper.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g7-paper-local-${{ matrix.group }}
+          path: |
+            evidence
+            artifacts
+          retention-days: 30
+          if-no-files-found: error

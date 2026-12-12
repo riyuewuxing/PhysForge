@@ -1,0 +1,23 @@
+[
+ {
+  "path": "simulations/wave-vibration-coupling/diagram.ts",
+  "find": "      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope||stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide?{height:Math.ceil(px)+3}:{})};",
+  "replace": "      // Keep the annotations outside the plotted envelope when the lower\n      // gutter fits. In particular the last x tick must not be displaced by\n      // the unit onto a physical node, or confused with the measured probe.\n      const ruler=!lanes&&tone==='muted'&&(p.mode==='standing'||(p.mode==='transverse'&&p.causalFront))\n        &&q.y===-.24&&q.x>=-4&&q.x<=4&&Number.isInteger(q.x)&&q.text===String(q.x);\n      if(ruler&&m.len(.20)>=px*.68+3){\n        y=m.toScreen(q.x,-extent(p)-.205).y;\n        if(q.x===0)x+=w/2+scaled(7);\n      }\n      // The instantaneous field and phase curves behind these three\n      // captions vary with time. Give only their text a legible backplate.\n      const overField=p.mode==='interference'&&(tone==='source'||tone==='probe'||q.text.startsWith('实线：'));\n      const label={id:'w01-'+i,x,y,text:q.text,color,font,\n        ...(slope||stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide||ruler||overField?{height:Math.ceil(px)+3}:{}),\n        ...(overField?{bgColor:paper?'rgba(255,255,255,.94)':'rgba(15,23,42,.94)'}:{})};",
+  "base": "9024df17b1bb9dc9a2c86d78736004df8c0c397c",
+  "after": "e3f1186be3f072c7360307626d758606fc626986"
+ },
+ {
+  "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+  "find": "        }else label(end.x,end.y+.12*R,name,tone);",
+  "replace": "        }else if(tone==='field'&&Math.abs(end.y-pos.y)>Math.abs(end.x-pos.x)){\n          // On a vertical projection, an upward-only inset can put the\n          // letter B back on its own arrowhead. Offset along its normal.\n          const dx=end.x-pos.x,dy=end.y-pos.y,len=Math.hypot(dx,dy);\n          label(end.x-.21*R*dy/len,end.y+.21*R*dx/len,name,tone);\n        }else label(end.x,end.y+.12*R,name,tone);",
+  "base": "fba22de3cff6c43e309a10522678695b4c6ef192",
+  "after": "44d17e7bfbd3d0c2079c8a3e28c96c9f892b4696"
+ },
+ {
+  "path": "simulations/modern-rutherford-bohr/sceneGeometry.ts",
+  "find": "  line(lx,y1,rx,y1,'grid',true);text(lx+.08,y1+.18,'E=0 连续态','ink','start');",
+  "replace": "  // Label the continuum from the axis margin. In a compact projection\n  // the subtitle would otherwise push the label across high-n transitions.\n  line(lx,y1,rx,y1,'grid',true);text(lx-.24,y1+.39,'E=0 连续态','ink','end');",
+  "base": "c8ce65915553539ea1f5c938cb3b5ddb8274bef5",
+  "after": "277508e4e1d618760b4c28f23e3cefe07c4c6e1f"
+ }
+]
