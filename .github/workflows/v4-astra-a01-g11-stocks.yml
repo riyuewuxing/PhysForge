@@ -1,0 +1,220 @@
+name: 'A01 G11: exact paper exposure and seven native thermal build equivalences'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g11-stocks.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: aa1aed1da134d3dbff4593e2ff74a89614293f93
+  PF_UI_PRODUCT: aa1aed1da134d3dbff4593e2ff74a89614293f93
+  PF_ARTIFACT_SHA: d092a35f12cbf2c7c062b12096f8fef2305b4a40
+jobs:
+  named_projection:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {host: web, kind: E01}
+          - {host: web, kind: E10}
+    env:
+      PF_KIND: ${{ matrix.kind }}
+      PF_HOST: ${{ matrix.host }}
+      PF_BASE: pages
+      PF_CLASSROOM: t02b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml apps packages simulations content scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g11-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48978821856
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g11-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48978821856
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Recheck positive owners only, real classroom launch from file with network disabled or exact Pages, real resizing, presentation and probes
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          export PF_E2E_BASE_PATH=/PhysForge/
+          export PHYSFORGE_BUILD_SHA="$PF_PRODUCT"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          case "$PF_KIND" in
+            E01|E10) timeout 900 node "$A01/g11_detached_dots.mjs" ;;
+            *) exit 2 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g11-real-${{ matrix.host }}-${{ matrix.kind }}
+          path: evidence
+          retention-days: 30
+          if-no-files-found: error
+
+  engineering:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [owner-files]
+    env:
+      PF_GATE: '${{ matrix.gate }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 80
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with: {name: a01-2feb-joint-static, path: receipt-static, repository: riyuewuxing/PhysForge, run-id: 48780932719, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: a01-2feb-joint-physics-contracts, path: receipt-content, repository: riyuewuxing/PhysForge, run-id: 48780932719, github-token: '${{ github.token }}'}
+      - name: Assert exact source and run the selected gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          mkdir -p artifacts/p03-closure-build artifacts/p03-closure-static
+          case "$PF_GATE" in
+            owner-files)
+              d=artifacts/authorized-owners
+              mkdir -p "$d"
+              node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';
+          const expected=[["thermo-cycles-kinetic-md/kinetic-md-300-maxwell",2190121,"da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e"],["thermo-cycles-kinetic-md/carnot-crossed-reservoirs",2190124,"9aacb827a3b14ec7411c5cf929763c363b6fc4799faaa923bef37091110bc4da"],["thermo-cycles-kinetic-md/rect-pv-wide",2190111,"fd0c7fe0bda9fcef0acc8a8b5b96933429f02ae8d29dc8a797f0f816cda6b519"],["thermo-cycles-kinetic-md/md-fast-sample",2190113,"5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc"],["thermo-cycles-kinetic-md/rect-pv-thermo-cycle",2190119,"a39fb9eba560696e322b508236f08d3c5d687364dd19901bf6a56f0499c81412"],["thermo-cycles-kinetic-md/md-400-pollen",2190112,"516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d"],["thermo-cycles-kinetic-md/carnot-ideal-cycle",2190117,"b2cf0f832b3dcc291ae6ce1583ad7b0b0a5f78d7b20f37961da47d11ec4ff477"]],list=expected.map(t=>t[0].split('/'));
+          const source=process.env.GITHUB_SHA,product=process.env.PF_PRODUCT;
+          const d='artifacts/authorized-owners/',rows=[],fn=d+'receipt.json';
+          const stable=JSON.parse(fs.readFileSync(process.env.A01+'/FINAL_CLOSURE_LEDGER.json')).rows;
+          for(const [model,key]of list){
+            assert.equal(model,'thermo-cycles-kinetic-md');
+            const gate=stable.find(r=>r.id===model+'/'+key);assert.ok(gate&&!gate.authorization.includes('BLOCKED'));
+            const file=model+'--'+key+'.html';
+            execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',key,'--out',d+file],{encoding:'utf8',maxBuffer:4e6});
+            const b=fs.readFileSync(d+file);assert.ok(b.length>100000&&b.length<2500000);
+            rows.push({model,key,file,sha256:createHash('sha256').update(b).digest('hex'),bytes:b.length});
+            fs.writeFileSync(fn,JSON.stringify({product,source,rows},null,2)+'\n');
+          }
+          assert.equal(new Set(rows.map(r=>r.file)).size,7);
+          assert.deepEqual(rows.map(t=>[t.model+'/'+t.key,t.bytes,t.sha256]),expected);
+          JS
+              ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g11-seven-thermal
+          path: artifacts/authorized-owners
+          if-no-files-found: error
+          retention-days: 30
