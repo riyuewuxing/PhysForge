@@ -93,12 +93,21 @@ export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<Coll
   getTelemetryChannels:p=>p.mode==='boat-recoil'?[relPos,relSpeed,cm,px,vx1,vx2,ek]:p.mode==='bullet-block'?[depth,heat,relSpeed,px,ek,vx1,vx2]:[px,py,ek,heat,vx1,vx2,cm],
   getForceVectors:collisionForceVectors,
   referenceFrames:[{id:'cm',label:'质心平移参考系',description:'真实二维质心平移；动量矢量图仍标明地面惯性系。',getOrigin:(s,p)=>({x:(p.mass1*s.x1+p.mass2*s.x2)/(p.mass1+p.mass2),y:(p.mass1*s.y1+p.mass2*s.y2)/(p.mass1+p.mass2)}),getVelocity:(s,p)=>({x:s.pInitX/(p.mass1+p.mass2),y:s.pInitY/(p.mass1+p.mass2)})}],
-  getDirectScalarGroups:p=>{
+  getDirectScalarGroups:(p,viewport)=>{
     if(p.mode!=='boat-recoil'||![p.mass1,p.mass2,p.v10,p.blockLength].every(Number.isFinite))return [];
     const initial=createInitialState(p);
     if(!Number.isFinite(initial.x2)||!Number.isFinite(initial.y2))return [];
+    // The boat's label belongs on the hull. Dock the menu beyond the bow,
+    // not on the printed mass or the centre-of-mass construction line.
+    const map=viewport?createWorldMapper(viewport):undefined;
+    const bow=initial.x2+p.blockLength/2;
+    const position=map&&viewport&&map.ppm>0
+      ? map.toX(bow)+108<viewport.width
+        ? {x:bow+4/map.ppm,y:initial.y2-.12}
+        : {x:initial.x2,y:initial.y2+.55+14/map.ppm}
+      : {x:initial.x2,y:initial.y2-.16};
     return [{id:'m08-boat-initial',label:'人船初始条件',keys:['mass1','mass2','v10','blockLength'],
-      position:{x:initial.x2,y:initial.y2-.16},requiredLayer:'bodies'}];
+      position,requiredLayer:'bodies'}];
   },
   getControlHandles:(s,p):ControlHandle[]=>{
     if(s.t!==0)return [];
@@ -188,7 +197,105 @@ export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<Coll
       }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:fontPx+'px sans-serif'});}
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height,vp.hostLabelObstacles??[]);
+    // Classroom-only label layout. The marker centres, scale, timing, SVG
+    // and all hit coordinates stay in their original coordinate systems.
+    const visible=labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height);
+    if(p.mode==='collision-1d'||p.mode==='collision-2d-oblique'||p.mode==='boat-recoil'){
+      const space=[...(vp.hostLabelObstacles??[])];
+      const keepDisk=(x:number,y:number,r:number)=>{
+        const c=m.toScreen(x,y),w=2*(m.len(r)+3);
+        space.push({x:c.x,y:c.y,width:w,height:w});
+      };
+      // Protect the straight teaching tracks as well as the two bodies.
+      // Only reserve local horizontal runs, never a whole diagonal bounding box.
+      for(const {primitive:q,layer,role} of d.items){
+        if(layer!=='always'&&!layers.has(layer))continue;
+        if(q.kind!=='line'&&q.kind!=='arrow')continue;
+        if(layer!=='momentumTriangle'&&role!=='track'&&role!=='guide'&&role!=='directInput')continue;
+        if(q.y1!==q.y2)continue;
+        const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
+        space.push({x:(a.x+b.x)/2,y:a.y,width:Math.abs(b.x-a.x)+4,height:3});
+      }
+      if(p.mode==='boat-recoil'){
+        keepDisk(s.x1,.42,.075);
+        for(const l of visible)if(l.text==='船 m₂'){
+          l.x+=Math.min(24*mark,m.len(p.blockLength*.17));
+          if(m.len(.40)<25)l.y=m.toScreen(s.x2,.13).y-16;
+        }
+      }else{
+        keepDisk(s.x1,s.y1,p.radius1);
+        keepDisk(s.x2,s.y2,p.radius2);
+        const a=m.toScreen(s.x1,s.y1),b=m.toScreen(s.x2,s.y2);
+        const rail=s.t===0?collisionDirectControlGeometry(s,p):undefined;
+        if(rail){
+          const lo=m.toScreen(rail.restitutionStart.x,rail.restitutionStart.y);
+          const hi=m.toScreen(rail.restitutionEnd.x,rail.restitutionEnd.y);
+          space.push({x:(lo.x+hi.x)/2,y:lo.y,width:Math.abs(hi.x-lo.x)+7,height:8});
+        }
+        for(const l of visible){
+          if(l.text.startsWith('b=')){
+            ctx.save();ctx.font=l.font;const half=ctx.measureText(l.text).width/2;ctx.restore();
+            l.x=Math.max(l.x,b.x+m.len(p.radius2+.52)+half+4);
+          }
+          if(l.text==='m₁')l.y=Math.min(l.y,a.y-m.len(p.radius1)-16);
+          if(l.text==='m₂')l.y=Math.min(l.y,b.y-m.len(p.radius2)-16);
+          if(l.text==='e=0'||l.text==='e=1'){
+            l.x+=(l.text==='e=0'?-1:1)*Math.max(0,20-m.len(.4));
+            if(rail)l.y=Math.min(l.y,m.toScreen(rail.restitutionStart.x,rail.restitutionStart.y).y-17);
+          }
+        }
+      }
+      // Never detach a rail endpoint legend from the corresponding end.
+      // Name each collinear vector on its own row even when 14 px above it
+      // would sit closer to the other vector.
+      if(s.t===0&&(p.mode==='collision-1d'||p.mode==='collision-2d-oblique')){
+        const rail=collisionDirectControlGeometry(s,p);
+        if(rail){
+          const lo=m.toScreen(rail.restitutionStart.x,rail.restitutionStart.y);
+          const hi=m.toScreen(rail.restitutionEnd.x,rail.restitutionEnd.y);
+          const spread=Math.max(0,(42*mark-(hi.x-lo.x))*.5);
+          for(const l of visible)if(l.text==='e=0'||l.text==='e=1'){
+            l.x=l.text==='e=0'?lo.x-spread:hi.x+spread;
+            l.y=lo.y-17*mark;
+          }
+        }
+        if(m.ppm<52){
+          for(const l of visible)if(l.text==='m₂'){
+            const b=m.toScreen(s.x2,s.y2);
+            l.x=b.x+(p.mode==='collision-1d'?m.len(p.radius2)+26:0);
+            l.y=b.y+m.len(p.radius2)+16;
+          }
+        }
+        for(const item of d.items){
+          const q=item.primitive;
+          if(item.layer!=='momentumTriangle'||q.kind!=='arrow'||(q.label!=='p₁'&&q.label!=='p总'))continue;
+          const markLabel=visible.find(z=>z.text===q.label);
+          if(markLabel&&Math.abs(q.y1-q.y2)<1e-10&&m.ppm<82){
+            const lateral=m.toScreen(q.x1,q.y1);
+            markLabel.x=lateral.x-24;markLabel.y=lateral.y+(q.label==='p总'?-2:2);
+          }
+        }
+      }
+      if(vp.width>=620&&vp.height<=265){
+        // On a very shallow studio the empty side bands are more legible
+        // than a crowded stack on top of the momentum and control arrows.
+        for(const l of visible){
+          const put=(x:number,y:number)=>{l.x=x;l.y=y;};
+          if(l.text.startsWith('动量矢量'))put(113,28);
+          else if(l.text.startsWith('共线矢量')||l.text.startsWith('p₁+p₂'))put(113,56);
+          else if(l.text.startsWith('v₁₀ input'))put(113,vp.height-24);
+          else if(l.text.startsWith('v₂₀ signed'))put(vp.width-101,vp.height-24);
+          else if(/^(光滑球体|未命中|擦边|瞬时冲量|内部驱动|零步行速度)/.test(l.text))put(vp.width-113,37);
+        }
+      }
+      // First place the short, object-specific labels before the longer legend.
+      const fixed=(s:string)=>['m₁','m₂','人 m₁','船 m₂','CM','e=0','e=1'].includes(s)||s.startsWith('b=');
+      const priority=(l:string)=>l==='e=0'||l==='e=1'?3:l==='p₁'||l==='p总'?2:fixed(l)?1:0;
+      visible.sort((a,b)=>priority(b.text)-priority(a.text));
+      resolveAndDrawLabels(ctx,visible,vp.width,vp.height,space);
+    }else{
+      resolveAndDrawLabels(ctx,visible,vp.width,vp.height,vp.hostLabelObstacles??[]);
+    }
   }
 }),{fitCollisionViewport,collisionBoundsFit});
 export default mechCollisionRecoilPlugin;

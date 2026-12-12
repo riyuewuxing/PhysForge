@@ -71,7 +71,10 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
   // tube. Keep its native editor close to the cathode but outside the real
   // wavelength/shutter text; only the two visible classroom wavelengths qualify.
   const visibleLesson=p.mode==='photoelectric'&&((p.cathodeMetal==='Na'&&p.wavelengthNm===405)||(p.cathodeMetal==='Zn'&&p.wavelengthNm===650));
-  if(visibleLesson&&v.width>=640&&v.width<=1000&&v.height>=410&&v.height<=535){
+  // The offline presentation now uses its full frame (1017×464 at 1024).
+  // Vertical clearance scales with the shorter axis here, not the width;
+  // a wider short canvas still needs the same wavelength-label gutter.
+  if(visibleLesson&&v.width>=640&&v.height>=410&&v.height<=535){
     const m=createWorldMapper(v),cathode=groups[1]!,sx=m.toX(cathode.position.x);
     if(Number.isFinite(m.ppm)&&m.ppm>0&&sx>=122){
       return visibleGroups.map(g=>g.id==='n01-photo-cathode'?{...g,position:{x:g.position.x-106/m.ppm,y:g.position.y}}:g);
