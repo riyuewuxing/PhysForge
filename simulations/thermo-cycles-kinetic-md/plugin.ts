@@ -65,7 +65,10 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     if(p.mode==='kinetic-md-box')return [{
       id:'md-ensemble-inputs',label:'分子盒初始样本',
       keys:['particleCountN','brownianPollen'],
-      position:{x:-2.18,y:.98},requiredLayer:'mainView',...mdOwnerLane
+      // Keep the initial-sample control on the same upper rim but to the
+      // right of the speed caption at 2.00×. The compact owner lane still
+      // takes precedence; neither physical rail nor inverse map changes.
+      position:{x:-1.24,y:.98},requiredLayer:'mainView',...mdOwnerLane
     }];
     if(p.mode==='cycle-carnot')return [{
       id:'carnot-cycle-scalars',label:'卡诺循环输入',
@@ -146,7 +149,7 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
       // explicit instead of allowing a running gas to be silently restarted.
       if(s.t>0)return [];
       return [{
-        id:'md-speed-scale',label:'初始速率倍率 '+p.mdSpeedScale.toFixed(2)+'×',
+        id:'md-speed-scale',label:'初速倍率 '+p.mdSpeedScale.toFixed(2)+'×',
         position:{x:MD_SPEED_RAIL.x,y:mdSpeedRailY(p.mdSpeedScale)},
         handleKind:'point',color:'#fbbf24',requiredLayer:'mainView',
         onDrag:wp=>{

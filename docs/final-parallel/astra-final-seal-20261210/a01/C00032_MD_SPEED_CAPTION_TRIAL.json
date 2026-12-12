@@ -1,0 +1,583 @@
+{
+  "scope": "F02 / three gas presets; pointer-caption clearance and non-destructive control cycle only. Trial overlay, not a new formal acceptance. Program identity rebind required before adoption.",
+  "before": {
+    "product": "c000322dac8fcc63cab42a9fd6049c3f890b8d66",
+    "source": "8560e1b8c7ef5238a1a73a13c9b6349b3adc8e3f",
+    "archive": 16612735659,
+    "zip": "sha256:bd0ec0c808b4d4d66b59df05e3362c44b046d1f6f6ab7e939f7590ee5fef03f2",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48964049102/artifacts/16612735659",
+    "negative": [
+      [
+        "gas/kinetic-md-300-maxwell-web-projector-drag.png",
+        154583,
+        "6dc83a228eb5d0ae9a82d3ba8efb22793946dc9443c017a094b2f53c1ef2a9c5"
+      ],
+      [
+        "gas/md-400-pollen-web-projector-drag.png",
+        159682,
+        "c5a0683629c176af247c46935b0146bdf5d0985ed6dfa11bb3dbc9b2a175ae8f"
+      ]
+    ],
+    "negativeControl": [
+      [
+        "gas/md-fast-sample-web-projector-drag.png",
+        144722,
+        "bc553bc48881b1d78a426e5c6d66d6099754809fc00ffe2092c0f424aecc4ded"
+      ]
+    ],
+    "observed": "1024 Web projector, drag to 2.00× on 300 and 400. DOM chip overlaps the painted speed tooltip, concealing part of the value. The fast 1.50× screenshot is a comparison, not a third confirmed failure."
+  },
+  "diff": "554937dc90215e4b7391c9fed260b23acfa8ee2c6ce8f680e316eb42112c026f",
+  "build": {
+    "run": 48965318577,
+    "source": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965318577",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "only_this_proposal",
+        150603653158,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16612449490,
+        "name": "a01-gap1-cert",
+        "bytes": 3625452,
+        "zip": "sha256:2c9ee916c543719514af00eab6aaaafdb6cb828028ff53a5a9cb379ab34f89b4",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965318577/artifacts/16612449490",
+        "expiresAt": "2027-01-11T10:52:34Z"
+      },
+      {
+        "id": 16612319820,
+        "name": "a01-gap1-bases",
+        "bytes": 41769265,
+        "zip": "sha256:f84029c21837994e26c86f363dd7f3567365a8eccb861268e7f029cf4769c814",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965318577/artifacts/16612319820",
+        "expiresAt": "2026-12-26T10:52:36Z"
+      }
+    ]
+  },
+  "native": {
+    "kinetic-md-300-maxwell": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+    "md-400-pollen": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+    "md-fast-sample": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc"
+  },
+  "manifests": {
+    "root": {
+      "source": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "base": "/",
+      "entry": "/assets/index-CcTHaYND.js",
+      "gzip": 349948,
+      "count": 648,
+      "manifestSha256": "d2219a9734d3503122cb6882b5694daebb8858be69b8fcf4ac690e286723ffac"
+    },
+    "pages": {
+      "source": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-B-be9PEV.js",
+      "gzip": 349967,
+      "count": 648,
+      "manifestSha256": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428"
+    }
+  },
+  "tests": [
+    [
+      "classroomLabels.test.ts",
+      8
+    ],
+    [
+      "directManipulation.test.ts",
+      4
+    ],
+    [
+      "engine.test.ts",
+      18
+    ],
+    [
+      "native-grid.test.ts",
+      3
+    ],
+    [
+      "q04-final-visual.test.ts",
+      17
+    ]
+  ],
+  "experience": {
+    "run": 48965539393,
+    "source": "9b0fd6e1e2127287c1b1c8c479b7d5412718bc60",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965539393",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "legacy_bad_sizes (1729)",
+        150604354413,
+        "success"
+      ],
+      [
+        "legacy_bad_sizes (1024)",
+        150604354574,
+        "success"
+      ],
+      [
+        "remaining_sizes (3840)",
+        150604706512,
+        "success"
+      ],
+      [
+        "remaining_sizes (1280)",
+        150604706532,
+        "success"
+      ],
+      [
+        "remaining_sizes (1920)",
+        150604706546,
+        "success"
+      ],
+      [
+        "remaining_sizes (2560)",
+        150604706574,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16613326975,
+        "name": "a01-gap1-gesture-1920",
+        "bytes": 26075707,
+        "zip": "sha256:ff6ae25d67e1c26ac35e57466299cdd02c35a8546c233e30e538861d99b9cf07",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965539393/artifacts/16613326975",
+        "expiresAt": "2027-01-11T10:55:42Z"
+      },
+      {
+        "id": 16612908701,
+        "name": "a01-gap1-gesture-1729",
+        "bytes": 20514279,
+        "zip": "sha256:08be26603d10ee2a1f2b07536dd7fa4f4952bd0cfcedcd72275db9859911b13d",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965539393/artifacts/16612908701",
+        "expiresAt": "2027-01-11T10:54:19Z"
+      },
+      {
+        "id": 16612764408,
+        "name": "a01-gap1-gesture-2560",
+        "bytes": 35322509,
+        "zip": "sha256:f9e68adfb62d69558ae3e5b5cfa781fee77c59c4345570ec317df9a49a18711d",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965539393/artifacts/16612764408",
+        "expiresAt": "2027-01-11T10:55:51Z"
+      },
+      {
+        "id": 16612569072,
+        "name": "a01-gap1-gesture-1024",
+        "bytes": 12662339,
+        "zip": "sha256:8bf5226e50c7d754e7a0d6ecf05fe1e8290ce887b525294bcb443fb897062e8f",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965539393/artifacts/16612569072",
+        "expiresAt": "2027-01-11T10:54:11Z"
+      },
+      {
+        "id": 16612543251,
+        "name": "a01-gap1-gesture-1280",
+        "bytes": 16031198,
+        "zip": "sha256:8ccc5ad72e075276bf59e3632e3b426614f303f067f16670648d17f1fd94e27c",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965539393/artifacts/16612543251",
+        "expiresAt": "2027-01-11T10:55:39Z"
+      },
+      {
+        "id": 16612513682,
+        "name": "a01-gap1-gesture-3840",
+        "bytes": 53247004,
+        "zip": "sha256:0682843ea87bd5723e6c5f6eb08667057d81a1bced0b395c58e6fe67fbadce32",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48965539393/artifacts/16612513682",
+        "expiresAt": "2027-01-11T10:57:06Z"
+      }
+    ]
+  },
+  "reports": [
+    {
+      "id": 16612569072,
+      "runner": "9b0fd6e1e2127287c1b1c8c479b7d5412718bc60",
+      "trial": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "width": 1024,
+      "height": 571,
+      "base": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+      "zip": "sha256:8bf5226e50c7d754e7a0d6ecf05fe1e8290ce887b525294bcb443fb897062e8f",
+      "reportSHA256": "ee682f83b4f7e9b028d89e10a7e5bb103207f699458d7b43a9a7df72ef893d0d",
+      "poses": 48,
+      "hoverRange": [
+        14.25,
+        127.671875
+      ],
+      "smallestDiff": 2378,
+      "gapTightest": [
+        14.25,
+        2378,
+        "studio",
+        "file",
+        "md-400-pollen",
+        "chalkboard",
+        2
+      ],
+      "nShots": 72,
+      "offline": {
+        "kinetic-md-300-maxwell": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+        "md-400-pollen": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+        "md-fast-sample": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc"
+      },
+      "spans": [
+        [
+          "studio",
+          "web",
+          15.265625
+        ],
+        [
+          "studio",
+          "file",
+          14.25
+        ],
+        [
+          "large",
+          "web",
+          44.546875
+        ],
+        [
+          "large",
+          "file",
+          17.609375
+        ]
+      ],
+      "states": [
+        "237b5be86a2c6e03e6d6770127efc479f0ca056fdc81eab74f8679b13d79fb65",
+        "2fc0f9906af2c68b0c9b764f8ad7987a9ecbfc4cae25758f10ee86276cd279eb",
+        "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+        "75c58a3fb1283cb413f350e628173bb64885a9cfe36ffaf5c34a1300afd7d6dc",
+        "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+        "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5"
+      ]
+    },
+    {
+      "id": 16612543251,
+      "runner": "9b0fd6e1e2127287c1b1c8c479b7d5412718bc60",
+      "trial": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "width": 1280,
+      "height": 720,
+      "base": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+      "zip": "sha256:8ccc5ad72e075276bf59e3632e3b426614f303f067f16670648d17f1fd94e27c",
+      "reportSHA256": "69a916037a3fa6ddf56dcc7f205337881b6741e7bb490f52e957d53a60854f04",
+      "poses": 48,
+      "hoverRange": [
+        13.765625,
+        178.921875
+      ],
+      "smallestDiff": 2390,
+      "gapTightest": [
+        13.765625,
+        2394,
+        "studio",
+        "file",
+        "md-400-pollen",
+        "chalkboard",
+        2
+      ],
+      "nShots": 72,
+      "offline": {
+        "kinetic-md-300-maxwell": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+        "md-400-pollen": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+        "md-fast-sample": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc"
+      },
+      "spans": [
+        [
+          "studio",
+          "web",
+          46.625
+        ],
+        [
+          "studio",
+          "file",
+          13.765625
+        ],
+        [
+          "large",
+          "web",
+          87.84375
+        ],
+        [
+          "large",
+          "file",
+          55.578125
+        ]
+      ],
+      "states": [
+        "237b5be86a2c6e03e6d6770127efc479f0ca056fdc81eab74f8679b13d79fb65",
+        "2fc0f9906af2c68b0c9b764f8ad7987a9ecbfc4cae25758f10ee86276cd279eb",
+        "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+        "75c58a3fb1283cb413f350e628173bb64885a9cfe36ffaf5c34a1300afd7d6dc",
+        "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+        "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5"
+      ]
+    },
+    {
+      "id": 16612908701,
+      "runner": "9b0fd6e1e2127287c1b1c8c479b7d5412718bc60",
+      "trial": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "width": 1729,
+      "height": 863,
+      "base": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+      "zip": "sha256:08be26603d10ee2a1f2b07536dd7fa4f4952bd0cfcedcd72275db9859911b13d",
+      "reportSHA256": "db01631b31de1884339c934ba7dfafe120777cce9b1b23450725e556a9855916",
+      "poses": 48,
+      "hoverRange": [
+        45.125,
+        225.671875
+      ],
+      "smallestDiff": 2391,
+      "gapTightest": [
+        45.125,
+        2391,
+        "studio",
+        "file",
+        "md-400-pollen",
+        "chalkboard",
+        2
+      ],
+      "nShots": 72,
+      "offline": {
+        "kinetic-md-300-maxwell": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+        "md-400-pollen": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+        "md-fast-sample": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc"
+      },
+      "spans": [
+        [
+          "studio",
+          "web",
+          76.25
+        ],
+        [
+          "studio",
+          "file",
+          45.125
+        ],
+        [
+          "large",
+          "web",
+          127.265625
+        ],
+        [
+          "large",
+          "file",
+          56.734375
+        ]
+      ],
+      "states": [
+        "237b5be86a2c6e03e6d6770127efc479f0ca056fdc81eab74f8679b13d79fb65",
+        "2fc0f9906af2c68b0c9b764f8ad7987a9ecbfc4cae25758f10ee86276cd279eb",
+        "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+        "75c58a3fb1283cb413f350e628173bb64885a9cfe36ffaf5c34a1300afd7d6dc",
+        "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+        "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5"
+      ]
+    },
+    {
+      "id": 16613326975,
+      "runner": "9b0fd6e1e2127287c1b1c8c479b7d5412718bc60",
+      "trial": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "width": 1920,
+      "height": 1080,
+      "base": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+      "zip": "sha256:ff6ae25d67e1c26ac35e57466299cdd02c35a8546c233e30e538861d99b9cf07",
+      "reportSHA256": "de6600c1129c1ba860853e665c8e77194280bac7702ac73b56869f983db21b40",
+      "poses": 48,
+      "hoverRange": [
+        65.484375,
+        297.1875
+      ],
+      "smallestDiff": 2586,
+      "gapTightest": [
+        65.484375,
+        4363,
+        "studio",
+        "file",
+        "kinetic-md-300-maxwell",
+        "chalkboard",
+        2
+      ],
+      "nShots": 72,
+      "offline": {
+        "kinetic-md-300-maxwell": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+        "md-400-pollen": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+        "md-fast-sample": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc"
+      },
+      "spans": [
+        [
+          "studio",
+          "web",
+          122.375
+        ],
+        [
+          "studio",
+          "file",
+          65.484375
+        ],
+        [
+          "large",
+          "web",
+          188.15625
+        ],
+        [
+          "large",
+          "file",
+          80.609375
+        ]
+      ],
+      "states": [
+        "237b5be86a2c6e03e6d6770127efc479f0ca056fdc81eab74f8679b13d79fb65",
+        "2fc0f9906af2c68b0c9b764f8ad7987a9ecbfc4cae25758f10ee86276cd279eb",
+        "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+        "75c58a3fb1283cb413f350e628173bb64885a9cfe36ffaf5c34a1300afd7d6dc",
+        "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+        "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5"
+      ]
+    },
+    {
+      "id": 16612764408,
+      "runner": "9b0fd6e1e2127287c1b1c8c479b7d5412718bc60",
+      "trial": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "width": 2560,
+      "height": 1440,
+      "base": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+      "zip": "sha256:f9e68adfb62d69558ae3e5b5cfa781fee77c59c4345570ec317df9a49a18711d",
+      "reportSHA256": "c318991e417cb1d1ef1cfeecb5b5fa79afde582a97e33c0c092cd43b83507a26",
+      "poses": 48,
+      "hoverRange": [
+        87,
+        416.28125
+      ],
+      "smallestDiff": 2556,
+      "gapTightest": [
+        87,
+        9687,
+        "studio",
+        "file",
+        "md-400-pollen",
+        "chalkboard",
+        2
+      ],
+      "nShots": 72,
+      "offline": {
+        "kinetic-md-300-maxwell": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+        "md-400-pollen": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+        "md-fast-sample": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc"
+      },
+      "spans": [
+        [
+          "studio",
+          "web",
+          197.125
+        ],
+        [
+          "studio",
+          "file",
+          87
+        ],
+        [
+          "large",
+          "web",
+          289.09375
+        ],
+        [
+          "large",
+          "file",
+          115.953125
+        ]
+      ],
+      "states": [
+        "237b5be86a2c6e03e6d6770127efc479f0ca056fdc81eab74f8679b13d79fb65",
+        "2fc0f9906af2c68b0c9b764f8ad7987a9ecbfc4cae25758f10ee86276cd279eb",
+        "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+        "75c58a3fb1283cb413f350e628173bb64885a9cfe36ffaf5c34a1300afd7d6dc",
+        "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+        "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5"
+      ]
+    },
+    {
+      "id": 16612513682,
+      "runner": "9b0fd6e1e2127287c1b1c8c479b7d5412718bc60",
+      "trial": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "width": 3840,
+      "height": 2160,
+      "base": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+      "zip": "sha256:0682843ea87bd5723e6c5f6eb08667057d81a1bced0b395c58e6fe67fbadce32",
+      "reportSHA256": "45ad8bd5d090d12407e95256cd430c0a1274e33b8717c1a8aea917d2c2ee1ee5",
+      "poses": 48,
+      "hoverRange": [
+        223.046875,
+        653.640625
+      ],
+      "smallestDiff": 2517,
+      "gapTightest": [
+        223.046875,
+        15277,
+        "studio",
+        "file",
+        "md-400-pollen",
+        "chalkboard",
+        2
+      ],
+      "nShots": 72,
+      "offline": {
+        "kinetic-md-300-maxwell": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+        "md-400-pollen": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+        "md-fast-sample": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc"
+      },
+      "spans": [
+        [
+          "studio",
+          "web",
+          346.59375
+        ],
+        [
+          "studio",
+          "file",
+          223.046875
+        ],
+        [
+          "large",
+          "web",
+          491.828125
+        ],
+        [
+          "large",
+          "file",
+          271
+        ]
+      ],
+      "states": [
+        "237b5be86a2c6e03e6d6770127efc479f0ca056fdc81eab74f8679b13d79fb65",
+        "2fc0f9906af2c68b0c9b764f8ad7987a9ecbfc4cae25758f10ee86276cd279eb",
+        "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+        "75c58a3fb1283cb413f350e628173bb64885a9cfe36ffaf5c34a1300afd7d6dc",
+        "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+        "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5"
+      ]
+    }
+  ],
+  "after": {
+    "presets": 3,
+    "realPages": 72,
+    "reversibleCycles": 144,
+    "paintedSamples": 288,
+    "editorOpenClose": 144,
+    "overlap": 0,
+    "minGapCSS": 13.765625,
+    "screens": 432,
+    "analysis": "The same top edge moves only the sample-chip anchor right; short tooltip 初速倍率 keeps the × and value; long form on the numeric field remains. Hover off/on real Canvas diffs with DOM bounding intersection at parked time, chip hit testing, drag-out/reverse repeated in studio and presentation, S=1→2 for 300+400 or 2→1.5 for fast; v_i scales as S, K scales as S². Reload matches snapshot, offline context navigator offline and no HTTP. No setter-driven input or CSS injection. Distinct screen size of the compact 971×705 owner exemption is not newly certified here.",
+    "review": "I inspected the original 1024 crops across all combinations and paired at-max 1280/1729/1920/2560/3840 samples with both app and file, chalkboard and projector. DOM text and yellow value separately legible; 1024 compact header and histogram labels remain visible, button does not ride on rail. The transient tooltip can obscure some particles during hover and clears on leave. Not a whole-frame manual review of every captured state. No formal approval."
+  }
+}
