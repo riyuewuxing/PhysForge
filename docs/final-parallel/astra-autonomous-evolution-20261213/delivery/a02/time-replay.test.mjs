@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { resolvePluginParams } from '../packages/sim-sdk/src/index.ts';
 import { advancePhysicalTime, budgetFrame, retainSample, withDisplayTail } from '../packages/sim-sdk/src/physicalTimeline.ts';
+import { lessonCanAdvanceTime } from '../apps/web/src/lessons/lessonPlaybackCapabilities.ts';
 import { ensureRapierLoaded } from '../simulations/mech-free-sandbox/rapierLoader.ts';
 const imports = import.meta.glob('../simulations/*/plugin.ts');
 const units = [
@@ -392,7 +393,42 @@ const write = () => writeFileSync(dir+'/time.json',JSON.stringify(result));
 const H = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const values = x => Object.fromEntries(Object.entries(x).filter(([,v])=>typeof v==='number'||typeof v==='boolean'||typeof v==='string'&&v.length<64));
 const different = (x,y)=>[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!Object.is(x[k],y[k])).map(k=>[k,x[k],y[k]]);
-const h=1/240, record=1/60;
+const h=1/240;
+const staticRows=new Set([
+  ...units.find(u=>u.model==='em-transformer-grid').keys,...units.find(u=>u.model==='optics-wave-interference').keys,
+  'carnot-ideal-cycle','rect-pv-thermo-cycle','carnot-crossed-reservoirs','rect-pv-wide',
+  'mercury-tube-inverted-spill','mercury-spill-conserved','mercury-horizontal-reference',
+  'vacuum-pump-boyle-strokes','pump-injection-stages','pump-zero-stroke'
+]);
+const longSeconds={'chaos-double-pendulum':30,'ideal-spring-oscillator':20,
+  'small-angle-pendulum-reference':6,'large-angle-nonisochronous':6,'brake-safe-margin':12,
+  'catchup-acceleration':12,'both-braking-lock':12,'cylinder-cooling-hit-pin':5};
+function fieldAudit(initial){
+  const sx=178,cx=200,cy=150,dx=.05;let n=0,count=0,worst=0,start=0;
+  const power=Array(cy).fill(0);
+  return {
+    step(s,r){
+      if(r.stepsRun===s.stepsRun)return;
+      law(r.stepsRun===s.stepsRun+1&&s.nx===cx&&s.ny===cy,'unexpected grid or dt',r.stepsRun);
+      for(const x of [48,120,148,176])for(const y of [41,64,75,98,120]){
+        const j=y*cx+x,F=s.fieldSnapshot;
+        const k=(s.speedSnapshot[j]*h/dx)**2;
+        const pred=(2-4*k)*F[j]-s.fdtdRef.uPrev[j]+k*(F[j+1]+F[j-1]+F[j+cx]+F[j-cx]);
+        worst=Math.max(worst,Math.abs(r.fieldSnapshot[j]-pred));n++;
+      }
+      if(r.fieldTime>=initial.averageStartTime){
+        if(!count)start=r.fieldTime;
+        for(let y=0;y<cy;y++)power[y]+=r.fieldSnapshot[y*cx+sx]**2;
+        count++;
+      }
+    },
+    end(s){
+      const observed=[...s.screenIntensity],avg=power.map(x=>count?x/count:0);
+      const distance=Math.max(...avg.map((v,y)=>Math.abs(v-observed[y])));
+      return {n,count,start,worst,distance,observed,avg};
+    }
+  };
+}
 const clock=[[200,50,5,33,11,120,0,240],[9,6,28,4,41,15,88,13,7,0]];
 function law(test, label, data) {
   if(!test) throw Error(label+' '+JSON.stringify(data)?.slice(0,420));
@@ -411,11 +447,19 @@ function trace(plugin, preset, row) {
   const initial=take(direct,0), same=take(batched,0);
   row.samples.push({q:0,t:0,obs:initial,state:values(direct)});
   law(isDeepStrictEqual(initial,same),'different at creation',different(initial,same));
-  const target=semantic==='static-analytic'?0:plugin.meta.id==='wave-2d-ripple-fdtd'?300:720;
-  let count=0,events=[],all=[],durable=[],dt=0,reason=null,old=[];
+  const isField=plugin.meta.id==='wave-2d-ripple-fdtd',audit=isField?fieldAudit(direct):null;
+  const record=isField?1/20:1/60, period=isField?12:4;
+  row.canPlay=lessonCanAdvanceTime(plugin,params);
+  law(row.canPlay===!staticRows.has(preset.id),'host clock contract',[plugin.meta.id,preset.id,row.canPlay]);
+  // Also deliberately exercise the raw SDK on static lessons to expose bypasses:
+  // a synthetic transport clock here must NEVER be interpreted as lesson time.
+  const target=isField?4440:240*(longSeconds[preset.id]??3);row.quantumTarget=target;
+  row.actualHostMode=row.canPlay?'timed':'static / raw SDK negative control';
+  let count=0,events=[],all=[],durable=[],dt=0,reason=null,old=new Map(),expected=[];
   try{
     for(let i=0;i<target;i++){
       const step=engine.step(direct,params,h);
+      audit?.step(direct,step.nextState);
       direct=step.nextState;
       const advanced=step.advancedTime??h;
       law(Number.isFinite(advanced)&&advanced>=0&&advanced<=h+1e-12,'invalid direct quantum',advanced);
@@ -425,13 +469,22 @@ function trace(plugin, preset, row) {
       count++;
       const obs=take(direct,count);
       all.push({t:dt,obs});
-      if(step.events.length||count===1||count%60===0||reason||count===target) {
-        if(row.samples.length<64)row.samples.push({q:count,t:dt,obs,state:values(direct),events:step.events});
+      if(count%period===0||reason)expected.push(all.at(-1));
+      if(step.events.length||count===1||count%(target>3600?180:60)===0||reason||count===target) {
+        if(row.samples.length<160)row.samples.push({q:count,t:dt,obs,state:values(direct),events:step.events});
       }
       if(reason)break;
     }
     row.quanta=count;row.advanced=dt;row.reason=reason;row.events=events.slice(0,20);
     row.directDigest=H(all);
+    if(audit){
+      row.field=audit.end(direct);
+      const {n,count:means,worst,distance}=row.field;
+      if(initial.geometryValid){
+        law(n===target*20&&worst<5e-7,'interior field stencil',[n,worst]);
+        law(means===direct.screenAverageSamples&&means>0&&distance<5e-6,'independent mean-square profile',[means,direct.screenAverageSamples,distance]);
+      }else law(n===0&&means===0,'invalid field advanced',[n,means]);
+    }
     let N=0,T=0,last=0,pause=null,runs=0, total=0,carry=0,wall=0,observedEvents=[], observedCount=0;
     const every=clock[units.findIndex(x=>x.model===plugin.meta.id)%2];
     while(N<target&&!pause){
@@ -442,10 +495,10 @@ function trace(plugin, preset, row) {
       const res=advancePhysicalTime({engine,params,state:batched,time:T,lastRecorded:last,
         quanta:Math.min(target-N,budget.quanta),interval:record,
         emit:sample=>{
-          const d=all[observedCount*4+3]??all.at(-1);
+          const d=expected[observedCount];
           law(d&&Math.abs(sample.t-d.t)<=1e-10&&isDeepStrictEqual(d.obs,sample.observables),'archive not on same step',[observedCount,sample.t,d?.t,d&&different(sample.observables,d.obs)]);
-          observedCount++;retainSample(durable,sample,256);
-          old.push(H(sample.observables));
+          observedCount++;retainSample(durable,sample,isField?480:2400);
+          old.set(sample.t,H(sample.observables));
         }
       });
       T=res.time;batched=res.state;last=res.lastRecorded;pause=res.reason;N+=res.steps;
@@ -457,14 +510,19 @@ function trace(plugin, preset, row) {
     }
     law(count===N&&reason===pause&&isDeepStrictEqual(events,observedEvents),'terminal/event mismatch',[N,count,reason,pause]);
     row.batches=runs;row.archive=durable.length;row.displayClock=T;
+    row.emissions=observedCount;row.replacements=observedCount-old.size;
+    law(observedCount===expected.length && old.size===durable.length,'missing emission or wrong replacement count',{observedCount,expected:expected.length,stored:durable.length,unique:old.size});
+    if(reason==='terminal')law(durable.at(-1).t===dt&&isDeepStrictEqual(durable.at(-1).observables,all.at(-1).obs),'lost terminal at equal time',dt);
     row.stale=[];
     for(const [i,sample]of durable.entries()) {
       const v=take(sample.state,'replay');
-      if(H(sample.observables)!==old[i]||!isDeepStrictEqual(v,sample.observables))row.stale.push([i,sample.t,different(sample.observables,v).slice(0,4)]);
+      if(H(sample.observables)!==old.get(sample.t)||!isDeepStrictEqual(v,sample.observables))row.stale.push([i,sample.t,different(sample.observables,v).slice(0,4)]);
     }
     law(!row.stale.length,'state snapshot mutation',row.stale[0]);
     law(!row.nonfinite,'nonfinite or missing observable',row.nonfinite);
-    row.verdict=target===0?'STATIC_INITIAL_EQUAL':'DIRECT_AND_BATCH_EQUAL';
+    row.verdict=row.canPlay?'DIRECT_AND_BATCH_EQUAL':'STATIC_HOST_CONTRACT';
+    row.clockMismatch = {solver:direct.t??null,transport:T};
+    if(row.canPlay && Number.isFinite(direct.t))law(Math.abs(direct.t-T)<1e-8,'active physical and solver clocks diverge',row.clockMismatch);
   }finally{
     engine.disposeState?.(direct);engine.disposeState?.(batched);
   }

@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/pf-a02-time-replay.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_SUBJECT: 'a562799f0fc45b9cadc6cc30948f6327af8e4d92'
+  PF_SUBJECT: '5787487e507b4d90eee69584da9e314785fd68c2'
   KIT: docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02
 jobs:
   solver:
@@ -20,6 +20,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/time-replay.test.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/observation-laws.py
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.PF_SUBJECT }}
@@ -31,6 +32,7 @@ jobs:
             /pnpm-lock.yaml
             /pnpm-workspace.yaml
             /tsconfig.base.json
+            /apps/web/src/lessons/lessonPlaybackCapabilities.ts
             /packages/physics-core/
             /packages/sim-sdk/
             /packages/analysis-lab/
@@ -89,7 +91,7 @@ jobs:
           cd subject
           python3 - <<'PY'
           import pathlib as p,subprocess as sp
-          allow=["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/packages/physics-core/","/packages/sim-sdk/","/packages/analysis-lab/","/simulations/package.json","/simulations/tsconfig.json","/simulations/circuit-dc-capacitor-mna/","/simulations/builder-custom-ode-lab/","/simulations/mech-free-sandbox/","/simulations/optics-ray-studio/","/simulations/comp-chaos-normal-coriolis/","/simulations/comp-rigid-rolling-slip/","/simulations/em-ac-generator-rms/","/simulations/em-capacitor-millikan/","/simulations/em-electrostatic-field/","/simulations/em-induction-double-rod/","/simulations/em-lc-rlc-oscillation/","/simulations/em-transformer-grid/","/simulations/em-wireframe-rotation/","/simulations/exp-electrical-error-lab/","/simulations/exp-mechanics-error-lab/","/simulations/mech-block-conveyor/","/simulations/mech-conical-turntable/","/simulations/mech-constrained-velocity/","/simulations/mech-dynamic-equilibrium/","/simulations/mech-kinematics-chase/","/simulations/mech-shm-resonance/","/simulations/mech-spring-separation/","/simulations/mech-vertical-circular/","/simulations/optics-wave-interference/","/simulations/thermo-cycles-kinetic-md/","/simulations/thermo-piston-gas-laws/","/simulations/wave-2d-ripple-fdtd/","/simulations/wave-vibration-coupling/","/simulations/em-3d-magnetic-fields/","/simulations/em-eddy-vortex-field/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/simulations/**/*.test.ts","!/packages/**/*.test.ts"]
+          allow=["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/apps/web/src/lessons/lessonPlaybackCapabilities.ts","/packages/physics-core/","/packages/sim-sdk/","/packages/analysis-lab/","/simulations/package.json","/simulations/tsconfig.json","/simulations/circuit-dc-capacitor-mna/","/simulations/builder-custom-ode-lab/","/simulations/mech-free-sandbox/","/simulations/optics-ray-studio/","/simulations/comp-chaos-normal-coriolis/","/simulations/comp-rigid-rolling-slip/","/simulations/em-ac-generator-rms/","/simulations/em-capacitor-millikan/","/simulations/em-electrostatic-field/","/simulations/em-induction-double-rod/","/simulations/em-lc-rlc-oscillation/","/simulations/em-transformer-grid/","/simulations/em-wireframe-rotation/","/simulations/exp-electrical-error-lab/","/simulations/exp-mechanics-error-lab/","/simulations/mech-block-conveyor/","/simulations/mech-conical-turntable/","/simulations/mech-constrained-velocity/","/simulations/mech-dynamic-equilibrium/","/simulations/mech-kinematics-chase/","/simulations/mech-shm-resonance/","/simulations/mech-spring-separation/","/simulations/mech-vertical-circular/","/simulations/optics-wave-interference/","/simulations/thermo-cycles-kinetic-md/","/simulations/thermo-piston-gas-laws/","/simulations/wave-2d-ripple-fdtd/","/simulations/wave-vibration-coupling/","/simulations/em-3d-magnetic-fields/","/simulations/em-eddy-vortex-field/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/simulations/**/*.test.ts","!/packages/**/*.test.ts"]
           assert sp.check_output(['git','sparse-checkout','list'],text=True).splitlines()==allow
           assert sorted(i.parent.name for i in p.Path('simulations').glob('*/plugin.ts'))==["builder-custom-ode-lab","circuit-dc-capacitor-mna","comp-chaos-normal-coriolis","comp-rigid-rolling-slip","em-3d-magnetic-fields","em-ac-generator-rms","em-capacitor-millikan","em-eddy-vortex-field","em-electrostatic-field","em-induction-double-rod","em-lc-rlc-oscillation","em-transformer-grid","em-wireframe-rotation","exp-electrical-error-lab","exp-mechanics-error-lab","mech-block-conveyor","mech-conical-turntable","mech-constrained-velocity","mech-dynamic-equilibrium","mech-free-sandbox","mech-kinematics-chase","mech-shm-resonance","mech-spring-separation","mech-vertical-circular","optics-ray-studio","optics-wave-interference","thermo-cycles-kinetic-md","thermo-piston-gas-laws","wave-2d-ripple-fdtd","wave-vibration-coupling"]
           assert not list(p.Path('simulations').rglob('*.test.ts'))
@@ -115,6 +117,13 @@ jobs:
           assert.equal(r.testResults[0].assertionResults.length,195);
           assert.ok(r.testResults[0].assertionResults.every(a=>a.status==='passed'));
           JS
+      - name: Independent measurement laws on the same observations, including retained failures
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(jq -r .source subject/evidence/time.json)" = "$GITHUB_SHA"
+          test "$(jq -r .candidate subject/evidence/time.json)" = "$PF_SUBJECT"
+          python3 "$KIT/observation-laws.py" subject/evidence/time.json subject/evidence/laws.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
