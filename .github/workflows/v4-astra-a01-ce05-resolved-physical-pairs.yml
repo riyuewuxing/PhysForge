@@ -1,0 +1,213 @@
+name: 'A01 CE05 E02: genuine dual scalar and spatial edit, event, native plot and exact readout receipts'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-ce05-resolved-physical-pairs.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: c01339fa6896f760f6f411cf439459022f59d140
+  PF_UI_PRODUCT: 'c01339fa6896f760f6f411cf439459022f59d140'
+jobs:
+  stage_readout:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix: {suite: [direct, motion, manual, events, sensors, controls]}
+      max-parallel: 3
+    env:
+      PF_BASE: pages
+      SUITE: ${{ matrix.suite }}
+      PF_E2E_BASE_PATH: /PhysForge/
+      E02_BASE: c01339fa6896f760f6f411cf439459022f59d140
+      PHYSFORGE_PRODUCT_SHA: f1a3477f5ec784dbd6dcf31d51ffe55f7fead66f
+      PHYSFORGE_BUILD_SHA: f1a3477f5ec784dbd6dcf31d51ffe55f7fead66f
+      PF_SHELL_EXPECTED_ENTRY: /PhysForge/assets/index-Cu-zMC1P.js
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/requalification-e02-capacitor-events.mjs
+            /scripts/audit-v4-sol-p03-e02-manual-native.mjs
+            /scripts/audit-dot-direct-e02-capacitor-stock-delta.mjs
+            /scripts/audit-dot-direct-capacitor.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations scripts content docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with: {name: a01-ce05-strict-rebind-bases, path: both, repository: riyuewuxing/PhysForge, run-id: 48960880978, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: a01-ce05-strict-rebind-build, path: confirmed, repository: riyuewuxing/PhysForge, run-id: 48960880978, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'a01-ce05-binding-html-*', path: pupils, repository: riyuewuxing/PhysForge, run-id: 48960880978, github-token: '${{ github.token }}', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - name: Exact immutable manifest and native classroom bindings before playback
+        run: |
+          set -euo pipefail
+          (cd fonts;sha256sum -c SHA256SUMS);install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          test ! -e apps/web/dist
+          mkdir -p apps/web proof
+          mv both/pages-dist apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>proof/pages.txt
+          echo "17687891871ce8d1a59508b4ab31c8e77ed05e15961b910621fd18bd00a8ef15  proof/pages.txt"|sha256sum --check
+          cmp proof/pages.txt confirmed/p03-closure-build/pages.SHA256SUMS
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';import fs from 'node:fs';import{createHash}from'node:crypto';import path from'node:path';
+          const D=JSON.parse(fs.readFileSync('confirmed/p03-closure-build/pages.json')),A=JSON.parse(fs.readFileSync(process.env.A01+'/ce05_bound_33.json')),digest=b=>createHash('sha256').update(b).digest('hex');
+          assert.equal(D.source,process.env.PHYSFORGE_BUILD_SHA);assert.equal(A.product,D.product);assert.equal(A.product,process.env.PF_PRODUCT);assert.equal(D.entry,process.env.PF_SHELL_EXPECTED_ENTRY);
+          const tt=A.rows.filter(r=>r.id.startsWith("em-capacitor-millikan/"));assert.equal(tt.length,8);for(const t of tt){const b=fs.readFileSync('pupils/'+t.id.replace('/','--')+'.html');assert.equal(b.length,t.bytes);assert.equal(digest(b),t.sha256);}
+          fs.writeFileSync('proof/native.json',JSON.stringify({source:D,files:tt,consumer:process.env.GITHUB_SHA}));
+          if(process.env.SUITE==='events'){
+           const dist='apps/web/dist',walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const f=path.join(p,e.name);return e.isDirectory()?walk(f):[[path.relative(dist,f),digest(fs.readFileSync(f))]]});
+           const files=walk(dist);assert.equal(files.length,648);assert.ok(!fs.existsSync(dist+'/t02-build-provenance.json'));
+           const P={...D,indexSha256:digest(fs.readFileSync(dist+'/index.html')),distSha256:digest(JSON.stringify(files)),createdBy:process.env.GITHUB_SHA,reason:"Independently bind the authenticated public build for the original event validator. No page, CSS, JS or native file altered."};
+           fs.writeFileSync(dist+'/t02-build-provenance.json',JSON.stringify(P));
+          }
+          JS
+      - name: Run the original and companion cases with their own noninterchangeable scopes
+        run: |
+          set -euo pipefail
+          case "$SUITE" in
+            direct|motion) node "$A01/ce05_real_edits_and_events.mjs" ;;
+            manual)
+              mkdir -p artifacts/e02-manual-fixture
+              cp pupils/em-capacitor-millikan--closed-switch-const-u.html artifacts/e02-manual-fixture/e02.html
+              node scripts/audit-v4-sol-p03-e02-manual-native.mjs ;;
+            events) node scripts/requalification-e02-capacitor-events.mjs ;;
+            sensors)
+              mkdir -p artifacts/direct-offline-html
+              cp pupils/em-capacitor-millikan--millikan-oil-drop-balance.html artifacts/direct-offline-html/capacitor.html
+              node scripts/audit-dot-direct-capacitor.mjs
+              node scripts/audit-dot-direct-capacitor.mjs offline ;;
+            controls)
+              node scripts/audit-dot-direct-e02-capacitor-stock-delta.mjs --offline-html="$PWD/pupils/em-capacitor-millikan--closed-switch-const-u.html" --out=artifacts/e02-stock-roles ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-ce05-native-physics-${{ matrix.suite }}
+          path: |
+            artifacts/
+            proof/
+          if-no-files-found: error
+          retention-days: 30
+  units_outside_prior_selection:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 48
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Seven other exact classroom suites, not counted as the separate 209
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content scripts pnpm-lock.yaml;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          mkdir -p proof
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts)" = 138fb1694208ffc38ed838ca59b0877c8ce7db1b
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/direct-manipulation.test.ts)" = 16855a30b5a462bedd5ad6ac43e11f5b41158b82
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/distance-study-presentation.test.ts)" = 373e7dfa142ea63a90d799bbf108b01978e9e7ca
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/engine.test.ts)" = 4d0f149f9cb39d935406ebf399adbf7e2b5f6a01
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/native-worksheet.test.ts)" = 188c5f98d9c2718ff768d3bf9ef4c1a5817ca24c
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/parallel-luna-formulas.test.ts)" = fd1402b59976d8ba205ed2be8410427faf091136
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/portrait-layout.test.ts)" = afb7ff79d7ee2cdac005df9ae1a3bbe88192bab2
+          pnpm exec vitest run simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts simulations/em-capacitor-millikan/direct-manipulation.test.ts simulations/em-capacitor-millikan/distance-study-presentation.test.ts simulations/em-capacitor-millikan/engine.test.ts simulations/em-capacitor-millikan/native-worksheet.test.ts simulations/em-capacitor-millikan/parallel-luna-formulas.test.ts simulations/em-capacitor-millikan/portrait-layout.test.ts --reporter=json --outputFile=proof/extra.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const q=JSON.parse(fs.readFileSync('proof/extra.json')),need=["simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts","simulations/em-capacitor-millikan/direct-manipulation.test.ts","simulations/em-capacitor-millikan/distance-study-presentation.test.ts","simulations/em-capacitor-millikan/engine.test.ts","simulations/em-capacitor-millikan/native-worksheet.test.ts","simulations/em-capacitor-millikan/parallel-luna-formulas.test.ts","simulations/em-capacitor-millikan/portrait-layout.test.ts"];
+          const rows=q.testResults.map(g=>[g.name.replace(process.cwd()+'/',''),g.assertionResults.length]);
+          assert.deepEqual(rows.map(z=>z[0]).sort(),need.sort());assert.ok(q.testResults.every(x=>x.assertionResults.length&&x.assertionResults.every(t=>t.status==='passed')));
+          fs.writeFileSync('proof/extra-counts.json',JSON.stringify({product:process.env.PF_PRODUCT,runner:process.env.GITHUB_SHA,rows}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: a01-ce05-seven-capacitor-suites, path: proof/, retention-days: 30, if-no-files-found: error}
