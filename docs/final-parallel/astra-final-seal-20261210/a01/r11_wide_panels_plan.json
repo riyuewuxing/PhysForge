@@ -1,0 +1,246 @@
+{
+  "product": "8ea40b12c380f986d7c4a0977d77398fe233e096",
+  "oldAdapterGit": "df0a96a98a93ecdbdb45d1594c1305129bd28edc",
+  "oldTrial": "be8e3a8b336c10e0e7011092e36f109a76c9e77d45889a3bcdd45871ef9f9604",
+  "candidate": "b09d61ac6e120c0c6b3bd05c9b7a45e360f8cd9389313241b4a59637a60d55b4",
+  "css": "cb57e1199bcc4fbbdbc5e32bce595ff1e2f5acea8b443331cc811226e9c56b85",
+  "styles": {
+    "licensedCompactLab": "29ef16532c1378862e121e4e0b2bc3ac6d67a0e78f7937c330964b4482f60aa8",
+    "licensedSpectrumTrace": "09b8c13e75dfc06f5be97b8d8e59ecbfa517d8656ca0db990b3c3fe6cebe6711",
+    "licensedPanelTrace": "3673ed8e201e3fc45018927a5d581fd383c6cdf43b2837d34add56c1fa5bb49c"
+  },
+  "scope": "Named obstacles and same-family controls, current hash-pinned adapter and individually signed true originals, replay full unmodified raster, world, visible trace, owner output, actual native step and cold-reload requirements for every candidate.",
+  "rows": [
+    {
+      "id": "em-capacitor-millikan/capacitor-reference-double-gap",
+      "model": "em-capacitor-millikan",
+      "key": "capacitor-reference-double-gap",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 19,
+      "style": "licensedPanelTrace",
+      "negative": 0,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16607140204,
+        "digest": "sha256:65e3b6a996998134c454ec09e2e02f0eed3b7c0e895c2788f29958317a7e0051",
+        "report": "b5b2f68bab04c1ee1a5c5441181ed743dd060c01227c5745325cf4735ace6402",
+        "images": {
+          "id": 16607065417,
+          "zip": "sha256:c83c561a10a1e88ee9f62131adeb653001d2d8a3f92410dd624dbef5e5b91da9"
+        }
+      }
+    },
+    {
+      "id": "em-capacitor-millikan/capacitor-reversed-polarity",
+      "model": "em-capacitor-millikan",
+      "key": "capacitor-reversed-polarity",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 20,
+      "style": "licensedPanelTrace",
+      "negative": 1,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606821009,
+        "digest": "sha256:24de99b47fd95ac6ca15e831ee62f63f2565c44ef8a263ed27160da018436bf6",
+        "report": "66e1fa8d042f90fe37fc0a91c8806a7a629a0c5e8817acd9a2b86063a7318118",
+        "images": {
+          "id": 16606815977,
+          "zip": "sha256:2ebec7bc0542ccb5782298a86900551c61932a5914d243706527b09d2730062d"
+        }
+      }
+    },
+    {
+      "id": "em-capacitor-millikan/closed-switch-const-u",
+      "model": "em-capacitor-millikan",
+      "key": "closed-switch-const-u",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 21,
+      "style": "licensedPanelTrace",
+      "negative": 0,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16607125980,
+        "digest": "sha256:a1ff3fc4413814ee8d954a34b4629454963a9f0956800f7c8e79e6cbe955638d",
+        "report": "eeeede144dc54cd09795ebc9813e8b17d0c056490646bbae37d93ed35b56b29a",
+        "images": {
+          "id": 16606357798,
+          "zip": "sha256:aad9b85e65e145d4e11a8e6c2ef3c5e04e196280b82dded25639a079a7bcadc6"
+        }
+      }
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-free-fall",
+      "model": "em-capacitor-millikan",
+      "key": "millikan-free-fall",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 22,
+      "style": "licensedPanelTrace",
+      "negative": 0,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606144053,
+        "digest": "sha256:57017ad572dd04d95dd75ccaf5ff94c8bb10ea6f17eec1ec6b3f39ea82efb3a6",
+        "report": "53eaed347bedc8bab66d04f4eb304176f2ee53645c1ac9ae50211d6a9c7da9fa",
+        "images": {
+          "id": 16606084184,
+          "zip": "sha256:86c7cd93d2c045a420093b73eb6fc1c02f5f450f7719f47b3ce6527db4ba5631"
+        }
+      }
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-oil-drop-balance",
+      "model": "em-capacitor-millikan",
+      "key": "millikan-oil-drop-balance",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 23,
+      "style": "licensedPanelTrace",
+      "negative": 0,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606945870,
+        "digest": "sha256:cbb7969121054cfc06f6b41788ed77a62b0f3f1781779257a7929b9177af4935",
+        "report": "c1ab88e8e27d4d773076ca731a03a479a66e65dd98a40ce8ba602a9e7f7697c2",
+        "images": {
+          "id": 16606506804,
+          "zip": "sha256:f5816e43b1c4d471160ff4d4b52a3b943b8f0d8aaba44e8b93ce94d495ef4ac8"
+        }
+      }
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-rise-contact",
+      "model": "em-capacitor-millikan",
+      "key": "millikan-rise-contact",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 0,
+      "style": "licensedPanelTrace",
+      "negative": 0,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606147267,
+        "digest": "sha256:4e3f6027a4b9b8a707accf3c837ee70ef2ea68adc7250a27c95b20612039ff50",
+        "report": "bc3964e7b3b73655efdf3f2bdba8ddf5166d90cd4ccc79f970a92ccf5c689acd",
+        "images": {
+          "id": 16606197263,
+          "zip": "sha256:92b1a6eca805b3debe5e8424ca76bfacdef5bef2f87766e74a3c561ca73588b0"
+        }
+      }
+    },
+    {
+      "id": "em-capacitor-millikan/open-switch-distance-invariant",
+      "model": "em-capacitor-millikan",
+      "key": "open-switch-distance-invariant",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 1,
+      "style": "licensedPanelTrace",
+      "negative": 0,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605889436,
+        "digest": "sha256:5ad7757d126359d128a4a37cd08f5123553f6668eb3cb218b708b6dd550908ff",
+        "report": "60784c52fc29c79957d4ec3ba6187f8b0ad2adebf45f928a328928b4ebfdbfd3",
+        "images": {
+          "id": 16606476089,
+          "zip": "sha256:ede9177a7ed62cea0870d4305a5b666eb47627556f793896efddf99091ecca5a"
+        }
+      }
+    },
+    {
+      "id": "em-capacitor-millikan/top-plate-grounded-potential",
+      "model": "em-capacitor-millikan",
+      "key": "top-plate-grounded-potential",
+      "adapterModel": "em-capacitor-millikan",
+      "shard": 2,
+      "style": "licensedPanelTrace",
+      "negative": 0,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606266592,
+        "digest": "sha256:0547847a61c008ed204b55efd35c48b59db797dfda59501961eb6f22beb00c97",
+        "report": "d374f39a2b21550261c027d34ee2470666c9797f2296386a295fc99fe670a89a",
+        "images": {
+          "id": 16605889498,
+          "zip": "sha256:cc3383a311916722c9e4165d9036cbc651c907890eb7acaa639fbce3e6efbebf"
+        }
+      }
+    },
+    {
+      "id": "mech-kinematics-chase/both-braking-lock",
+      "model": "mech-kinematics-chase",
+      "key": "both-braking-lock",
+      "adapterModel": "mech-kinematics-chase",
+      "shard": 1,
+      "style": "licensedSpectrumTrace",
+      "negative": 8,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605889436,
+        "digest": "sha256:5ad7757d126359d128a4a37cd08f5123553f6668eb3cb218b708b6dd550908ff",
+        "report": "60784c52fc29c79957d4ec3ba6187f8b0ad2adebf45f928a328928b4ebfdbfd3",
+        "images": {
+          "id": 16606476089,
+          "zip": "sha256:ede9177a7ed62cea0870d4305a5b666eb47627556f793896efddf99091ecca5a"
+        }
+      }
+    },
+    {
+      "id": "mech-kinematics-chase/brake-safe-margin",
+      "model": "mech-kinematics-chase",
+      "key": "brake-safe-margin",
+      "adapterModel": "mech-kinematics-chase",
+      "shard": 2,
+      "style": "licensedSpectrumTrace",
+      "negative": 8,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606266592,
+        "digest": "sha256:0547847a61c008ed204b55efd35c48b59db797dfda59501961eb6f22beb00c97",
+        "report": "d374f39a2b21550261c027d34ee2470666c9797f2296386a295fc99fe670a89a",
+        "images": {
+          "id": 16605889498,
+          "zip": "sha256:cc3383a311916722c9e4165d9036cbc651c907890eb7acaa639fbce3e6efbebf"
+        }
+      }
+    },
+    {
+      "id": "mech-kinematics-chase/catchup-acceleration",
+      "model": "mech-kinematics-chase",
+      "key": "catchup-acceleration",
+      "adapterModel": "mech-kinematics-chase",
+      "shard": 3,
+      "style": "licensedSpectrumTrace",
+      "negative": 8,
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606416198,
+        "digest": "sha256:817887706fbb85098b01b2cdbee6e768ce5a90449e25bb89b63ebcc364eddc39",
+        "report": "f6421a7664ff9bfbdac5afb1dae22028b0f7380d4f68ea4e7c1d2532adacfd81",
+        "images": {
+          "id": 16606855205,
+          "zip": "sha256:2292bf9d3fedb055e6b8e2b89c8ff627ee6b4a2b824cc713cb19d5b4ec1611ad"
+        }
+      }
+    }
+  ],
+  "control": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+  "overlay": "f0427d000463667f1947dcc5dbb547fae7c850a10b211922a5f15072fb199367",
+  "fromSources": {
+    "apps/singlefile-exporter/licensed-pupil-projection.mjs": "df0a96a98a93ecdbdb45d1594c1305129bd28edc",
+    "apps/singlefile-exporter/src/licensedPupilViewportBudget.css": "af300305a11e568865e9965289d1db9320a49d67",
+    "apps/singlefile-exporter/src/licensedMotionTrace.css": "b901592fa6e58bd29ee1452050ec4b1fca8d144b",
+    "apps/singlefile-exporter/src/licensedThermoHeading.css": "f328cf8d76e53ae14aa6a50e856db8c06fd0aa20",
+    "apps/web/src/index.css": "af90fc850ea8ccf8c2cfa37f49e7302c39ef1fa3",
+    "apps/singlefile-exporter/src/licensedInductionInk.ts": "2c7b1c048301dfde6bfd2283f924d76b9e8ea0d6",
+    "apps/singlefile-exporter/src/licensedInductionAxes.css": "cf20197d0f269774ba06fe5020e1bcd51fdae027"
+  }
+}
