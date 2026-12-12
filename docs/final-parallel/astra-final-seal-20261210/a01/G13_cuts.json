@@ -1,0 +1,25 @@
+{
+ "pins": {
+  "apps/web/src/components/ExportStudioDrawer.tsx": [
+   "5b7b5448941bbf85040bbec3441bc0bd32b6b6fe",
+   "d5b5462fccb9b88aa138c899d75a26218dea64f7"
+  ]
+ },
+ "cuts": [
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "    const vp = exposures?.paper ?? original;",
+   "replace": "    const vp = exposures?.paper ?? original;\n    // Only particle positions belong to earlier MD exposures. Reprinting\n    // twelve different fitted CDFs, bin scales and tail values on top of\n    // each other gives neither a snapshot nor a meaningful time average.\n    // The final physical drawing still owns the wall, trail and statistics.\n    const md = plugin.meta.id === 'thermo-cycles-kinetic-md' && params.mode === 'kinetic-md-box';\n    const box = md ? diagramIr.primitives[0] : undefined;\n    if (md && box?.kind !== 'rect') throw new Error('找不到 MD 气体盒的实际几何范围');\n    const gasMap = md ? createWorldMapper(vp) : undefined;"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "        if (exposures && index < sampled.length - 1) {",
+   "replace": "        if (gasMap && box?.kind === 'rect' && index < sampled.length - 1) {\n          if (!layerSet.has('mainView')) return;\n          type Gas = import('../../../../simulations/thermo-cycles-kinetic-md/engine.js').ThermoCycleMdState;\n          const { particles, boxSize } = frame.state as Gas;\n          const ratio = box.width / boxSize;\n          for (const q of particles) {\n            const point = gasMap.toScreen(box.x + q.x * ratio, box.y + q.y * ratio);\n            ctx.fillStyle = q.mass > 2 ? '#a16207' : '#075985';\n            ctx.beginPath();\n            ctx.arc(point.x, point.y, gasMap.len(q.radius * ratio), 0, Math.PI * 2);\n            ctx.fill();\n          }\n          return;\n        }\n        if (exposures && index < sampled.length - 1) {"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "'；圆点为各次位置，标注与矢量为末帧' : ''",
+   "replace": "'；圆点为各次位置，标注与矢量为末帧' : md ? (layerSet.has('mainView') ? '；圆盘为各次位置，统计与刻度取末帧' : '；气体盒未显示，仅呈现末帧可见图层') : ''"
+  }
+ ]
+}
