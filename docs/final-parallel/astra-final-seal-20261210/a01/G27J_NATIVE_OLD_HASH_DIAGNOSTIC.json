@@ -1,0 +1,92 @@
+{
+ "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+ "run": {
+  "run": 49010058108,
+  "source": "a071dfbec882d98c29ee670f32876effb1bf33fb",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010058108",
+  "conclusion": "failure",
+  "label": "Production static and pack/Vault subset passed, but school.expected retained pre-product g27f pins; did not reach original B4 diagnostic or distribution upload. No product revision between the two tests.",
+  "jobs": [
+   [
+    "engineering (build)",
+    150746777637,
+    "failure"
+   ],
+   [
+    "engineering (static)",
+    150746777924,
+    "success"
+   ],
+   [
+    "engineering (physics-contracts)",
+    150746777955,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16632491121,
+    "name": "a01-g27j-production-build",
+    "bytes": 28417116,
+    "zip": "sha256:874d33158bcd6d0335fdb576f73c2bb5dc286346f3f88f4d63dc7c7dd34bbb60",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010058108/artifacts/16632491121",
+    "expiresAt": "2027-01-11T18:30:46Z"
+   },
+   {
+    "id": 16632157023,
+    "name": "a01-g27j-production-static",
+    "bytes": 89320,
+    "zip": "sha256:fa251a74305183fc5edfc76cb456c6360d3cc1ab6fd369fe86098b1f5b1cffca",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010058108/artifacts/16632157023",
+    "expiresAt": "2027-01-11T18:28:27Z"
+   },
+   {
+    "id": 16631732939,
+    "name": "a01-g27j-production-physics-contracts",
+    "bytes": 9327,
+    "zip": "sha256:04051cf96ee6f7031dfae9ebe9890a0cb184a34af77b5f67fc8a70706c32e83d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010058108/artifacts/16631732939",
+    "expiresAt": "2027-01-11T18:28:18Z"
+   }
+  ]
+ },
+ "raw": {
+  "zip": "sha256:874d33158bcd6d0335fdb576f73c2bb5dc286346f3f88f4d63dc7c7dd34bbb60",
+  "changed": {
+   "bohr-balmer-ensemble-vs-single.html": [
+    "5eb62df001d13e2b131ae27c8bf010055d530c1a5432b5c9fa5b573d9e0ef75e",
+    "db57699087ef2e06d89dedfee78c3a1faff1f8aedd75f96c44d34b5cd024d9e8"
+   ],
+   "bohr-photon-vs-electron-excitation.html": [
+    "92f426f0ee240fa25c880dc7f9c63a0a623cefacf24b4d2072caa6b45110b856",
+    "b386cbac2e3f717d8a8a9b7612d13ded2a40dfb0422f6725ccc5844301519313"
+   ],
+   "flowmeter-open-circuit.html": [
+    "cd109edce7ac14d0d879d79f778b341ca9043f12e8c70c270d62fbd39a551dd2",
+    "b6a53381acad64dd68e798b536e35bbfaaf76f90ad4cad3269fe869ada44ed2f"
+   ],
+   "half-life-mc-ensemble.html": [
+    "02478e24b258b88681883c578c1ff10e463a8ee4cd3e1781468a42bea851df1a",
+    "aef4700ac42feb34de09952b4e01eb134a16f807d225e5c00727320f121f19b0"
+   ],
+   "hall-electron-vs-hole.html": [
+    "95856b3deaf527281bfc6e6176996ae78b70880e678bd5366d6add2132f18cd7",
+    "b4e634c72462cd63e0da9dece44dd1e4721f128fc4ca0f776a9c8c267dc71588"
+   ],
+   "minkowski-lorentz-twins.html": [
+    "7f040819f25a73599372fa2f28e4180e5d4ba30ca2e877c83972ecae5cc2f33b",
+    "ed07810424333470a94a0769d7341152eb1d530ee68dee48d290a1b6804dc6ce"
+   ]
+  },
+  "preserved": [
+   "crt-no-acceleration.html",
+   "crt-plate-contact.html",
+   "crt-screen-miss.html",
+   "mirror-trapped-bounce.html",
+   "misconception-lorentz-work.html"
+  ]
+ },
+ "exit": 1,
+ "error": "school.SHA256SUMS artifacts/p03-closure-build/school.expected differ: byte 1, line 1",
+ "response": "Use exact six hashes from G27J pre-product prototype, same five control HTMLs, program commit unchanged. Re-run build matrix member only, not successful static/engineering."
+}
