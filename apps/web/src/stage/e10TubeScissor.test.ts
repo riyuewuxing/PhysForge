@@ -1,0 +1,75 @@
+import {describe,it,expect} from 'vitest';
+import * as THREE from 'three';
+import {E10TubeScissor} from './e10TubeScissor.js';
+
+function fixture() {
+  const camera = new THREE.PerspectiveCamera(50, 4/3, .1, 40);
+  camera.position.set(0,0,6);
+  camera.updateMatrixWorld(true);
+  const tube = new THREE.TubeGeometry(new THREE.LineCurve3(
+    new THREE.Vector3(-2,0,0), new THREE.Vector3(2,0,0)), 80,.1,10,false);
+  const mesh = new THREE.Mesh(tube,new THREE.MeshBasicMaterial({transparent:true}));
+  const group = new THREE.Group(); group.add(mesh); group.updateMatrixWorld(true);
+  return {group,mesh,tube,camera,scissor:new E10TubeScissor()};
+}
+const clip = {x:350,y:270,width:100,height:60};
+
+describe('E10 restored index intervals on preserved scissored renders',()=>{
+  it('keeps every potentially visible indexed triangle over both projections and noninteger scales',()=>{
+    const {tube,camera,mesh,group,scissor} = fixture();
+    const ortho = new THREE.OrthographicCamera(-3,3,2.25,-2.25,.01,50);
+    ortho.position.copy(camera.position); ortho.updateMatrixWorld(true);
+    const index=tube.index!,position=tube.getAttribute('position');
+    let narrowed=0, seen=0, missed=0;
+    for (const view of [camera,ortho]) for (const dpr of [.75,1,1.25,2]) for (const angle of [0,.4,1.05]) {
+      mesh.rotation.y=angle;mesh.rotation.z=.36*angle;group.updateMatrixWorld(true);
+      for (const x of [120,246,368,479,660]) {
+        const box={...clip,x};
+        scissor.render(group,view,box,800,600,dpr,()=>{
+          const {start,count}=tube.drawRange;
+          if(count<index.count)narrowed++;
+          for(let i=0;i<index.count;i+=3){
+            const pts=[0,1,2].map(k=>new THREE.Vector3().fromBufferAttribute(position,index.getX(i+k))
+              .applyMatrix4(mesh.matrixWorld).project(view));
+            const xx=pts.map(p=>(p.x+1)*400), yy=pts.map(p=>(1-p.y)*300);
+            if(Math.max(...xx)<x-2||Math.min(...xx)>x+box.width+2||
+               Math.max(...yy)<box.y-2||Math.min(...yy)>box.y+box.height+2)continue;
+            seen++;
+            if(start>i||start+count<i+3)missed++;
+          }
+        });
+        expect(tube.drawRange).toEqual({start:0,count:Infinity});
+      }
+    }
+    expect(seen).toBeGreaterThan(1000);expect(narrowed).toBeGreaterThan(60);expect(missed).toBe(0);
+  });
+  it('refreshes projected ranges on camera and vertex changes; restores picking after an exception',()=>{
+    const {tube,camera,group,scissor} = fixture();
+    const range=()=>{let value=NaN;scissor.render(group,camera,clip,800,600,1,()=>{value=tube.drawRange.count;});return value;};
+    expect(range()).toBeGreaterThan(0);
+    camera.position.x=3;camera.updateMatrixWorld(true);expect(range()).toBe(0);
+    tube.translate(3,0,0);expect(range()).toBeGreaterThan(0);
+    expect(()=>scissor.render(group,camera,clip,800,600,1,()=>{throw new Error('lost');})).toThrow('lost');
+    expect(tube.drawRange).toEqual({start:0,count:Infinity});
+  });
+  it('uses the original interval on near plane crossing, NaN and explicit partial draws',()=>{
+    const {tube,camera,group,scissor} = fixture();
+    const read=()=>{let result=NaN;scissor.render(group,camera,clip,800,600,1,()=>{result=tube.drawRange.count;});return result;};
+    tube.translate(0,0,5.9);expect(read()).toBe(Infinity);
+    tube.translate(0,0,-5.9);
+    const pos=tube.getAttribute('position');pos.setX(0,NaN);pos.needsUpdate=true;
+    expect(read()).toBe(Infinity);tube.setDrawRange(30,60);expect(read()).toBe(60);
+    expect(tube.drawRange).toEqual({start:30,count:60});
+  });
+  it('does not alter the actual index, vertex bytes, primitive ordering or non-tube meshes',()=>{
+    const {tube,group,scissor,camera}=fixture(),index=tube.index!,pos=tube.getAttribute('position');
+    const indices=Array.from(index.array),vertices=Array.from(pos.array);
+    const cone=new THREE.Mesh(new THREE.ConeGeometry());group.add(cone);group.updateMatrixWorld(true);
+    scissor.render(group,camera,clip,800,600,1,()=>{
+      expect(tube.drawRange.count).toBeLessThan(index.count);
+      expect(cone.geometry.drawRange.count).toBe(Infinity);
+      expect(tube.index).toBe(index);
+      expect(Array.from(index.array)).toEqual(indices);expect(Array.from(pos.array)).toEqual(vertices);
+    });
+  });
+});
