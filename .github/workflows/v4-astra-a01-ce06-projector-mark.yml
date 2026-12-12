@@ -1,0 +1,60 @@
+name: 'CE06 measure native projector pigment on the original two trajectories, no recapture'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-ce06-projector-mark.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 'trial:c01339fa6896f760f6f411cf439459022f59d140:0f83775109ddb296554bd526a8e81a7a22a1cec0'
+  TRIAL_SHA: d2b690a50c17a4c8c0ae3e64e1739bcfe958eac1
+  PF_BASE: pages
+jobs:
+
+  preserved_projector:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/astra-final-seal-20261210/a01/ce06_projector_movie_read.py
+      - name: Positive evidence-only isolation
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/$A01/ce06_projector_movie_read.py"
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce06-r2-plate-worksheets-pages
+          repository: riyuewuxing/PhysForge
+          run-id: 48963232378
+          github-token: ${{ github.token }}
+          path: evidence/
+      - name: Preserve original projector VP8 and extract the actual darker pigment
+        run: |
+          set -euo pipefail
+          echo '7a706e800a1e0d7c381d9910c550f6b30b516ed8d97c1fdec66790430e64e4f0  evidence/teaching-recorder-pages/report.json' | sha256sum -c -
+          echo '776c8fd03ac4644f51f71c00d2f972cdb2202fc0ced766d42d1dafd467065807  evidence/bound-files.txt' | sha256sum -c -
+          if ! command -v ffmpeg; then sudo apt-get -qq update && sudo apt-get -y -qq install --no-install-recommends ffmpeg; fi
+          mv evidence/teaching-recorder-pages/decoded.json evidence/teaching-recorder-pages/first3.json
+          python3 "$A01/ce06_projector_movie_read.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-ce06-r2-projector-decoded
+          path: |
+            evidence/teaching-recorder-pages/decoded.json
+            evidence/teaching-recorder-pages/*.ppm
+          retention-days: 30
+          if-no-files-found: error
