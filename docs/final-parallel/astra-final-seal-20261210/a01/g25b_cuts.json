@@ -1,0 +1,24 @@
+{
+  "pins": {
+    "simulations/modern-photoelectric-compton/plugin.ts": [
+      "0854b56d9600143e7e2f468e861a7ffa024d4a3c",
+      "74bbd5de8f6c0f5a13eb0f3ff40437e06dced4c6"
+    ],
+    "simulations/modern-photoelectric-compton/visible-owner-ink.test.ts": [
+      "a1b5944accf30f50b2419b0f584df298c5ddbaeb",
+      "7c70138b1b441eb631dcdcf91226c125dd078b69"
+    ]
+  },
+  "cuts": [
+    {
+      "path": "simulations/modern-photoelectric-compton/plugin.ts",
+      "find": "  if(visibleLesson&&v.width>=640&&v.width<=1000&&v.height>=410&&v.height<=535){",
+      "replace": "  // The offline presentation now uses its full frame (1017×464 at 1024).\n  // Vertical clearance scales with the shorter axis here, not the width;\n  // a wider short canvas still needs the same wavelength-label gutter.\n  if(visibleLesson&&v.width>=640&&v.height>=410&&v.height<=535){"
+    },
+    {
+      "path": "simulations/modern-photoelectric-compton/visible-owner-ink.test.ts",
+      "find": "const states=[[684,438],[774,447],[972,509]] as const;",
+      "replace": "const states=[[684,438],[774,447],[972,509],[1017,464],[1080,499],[1360,535],[1600,456]] as const;"
+    }
+  ]
+}
