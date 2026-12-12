@@ -1,0 +1,398 @@
+{
+  "product": "f4797bb1451716cf037844370381b6e796971999",
+  "bases": {
+    "root": {
+      "source": "7547c02536a22e76e5ad6beb9012be5574e97212",
+      "product": "f4797bb1451716cf037844370381b6e796971999",
+      "base": "/",
+      "entry": "/assets/index-h8lCa98Y.js",
+      "gzip": 349956,
+      "count": 648,
+      "manifestSha256": "6c19e19c2abf4a89bef27d75cfd5b3b0e5f651ede02cee6efe59eb5b7fd3105c"
+    },
+    "pages": {
+      "source": "7547c02536a22e76e5ad6beb9012be5574e97212",
+      "product": "f4797bb1451716cf037844370381b6e796971999",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-Dyheq5Xe.js",
+      "gzip": 349959,
+      "count": 648,
+      "manifestSha256": "2c44c8da49df76292b013d4b98a594b659aeb00392f0b0e3fac50c66f5e782c6"
+    }
+  },
+  "rebindFrom": "7547c02536a22e76e5ad6beb9012be5574e97212",
+  "rows": [
+    {
+      "id": "builder-custom-ode-lab/harmonic-undamped",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16520088499,
+        "digest": "sha256:0158019bc1c75afe5a96a54ba69ca0a0a7818f01019fd74ca4be7a3be209ebc9",
+        "run": 48778606248,
+        "file": "pupils/harmonic-undamped.html",
+        "sha256": "6178aedc6738f3786158e82f4e7763adc73c6dedfda3f922c16a4eee00f77d97",
+        "bytes": 2190097
+      }
+    },
+    {
+      "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16519458761,
+        "digest": "sha256:649477f4eeb59eb1d7f6723434e3163d9bd79e77120f7cea8f3aed6eaeea02f8",
+        "run": 48778606248,
+        "file": "pupils/nonlinear-duffing-expr.html",
+        "sha256": "155fbc4ebe1dcd29c2bb3df2aace3a716bb2af2fbd20647296e4fe4ec49d5775",
+        "bytes": 2190102
+      }
+    },
+    {
+      "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16518189542,
+        "digest": "sha256:ce1a2dfd42fd366b060c3455c3ae73c27fd342b1976753d12291b15daf7af991",
+        "run": 48778606248,
+        "file": "pupils/kepler-elliptical-orbit.html",
+        "sha256": "ce356314a52f116550ec8016931056b60b24dde7cad9d6bce93fbf93c51e0b72",
+        "bytes": 2190103
+      }
+    },
+    {
+      "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/lagrangian-driven-pendulum.html",
+        "sha256": "d882c93f8aaeeb2db971851e82514923a4c3088bfe6a98e4ea052000a493d84b",
+        "bytes": 2190106
+      }
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16519348985,
+        "digest": "sha256:767488f2e06dce13b755f95b1d523285a101c84232b6a4edf0d939d24649df5d",
+        "run": 48778606248,
+        "file": "pupils/chaos-double-pendulum.html",
+        "sha256": "a4554a04ddf448c2a9e3567b1ae698239c354f7160cbd97184f8fd4b7dcec470",
+        "bytes": 2193354
+      }
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16519694903,
+        "digest": "sha256:a74d9d0d37a01460adbbb72d35b592558b177bbf2d69db830e5b261dffdeda2c",
+        "run": 48778606248,
+        "file": "pupils/coupled-normal-modes-beat.html",
+        "sha256": "3be8380c016a8dc4d58727646b026323675b5d8783be0aabeed4d176b2edf846",
+        "bytes": 2193358
+      }
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16520465046,
+        "digest": "sha256:13d0b2ebb07d0941c5ce79b03becb59424411ff161c35f4cccbdb921714e38b0",
+        "run": 48778606248,
+        "file": "pupils/coriolis-rotating-disk.html",
+        "sha256": "9574e1a73b4f3c4c2036418a76542ff73cdbb7415d6604871039b900e516031c",
+        "bytes": 2193355
+      }
+    },
+    {
+      "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/solid-sphere-slip-to-roll.html",
+        "sha256": "16cfe1c836b1fc6c458b5e38362f160a8eea41e5b625a00f66ac876cc89e65bd",
+        "bytes": 2186696
+      }
+    },
+    {
+      "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16518239298,
+        "digest": "sha256:4e81c957467a4b2d4dd84279397c21e8d910dfe3dca1b98f7b23bc53ac5eefce",
+        "run": 48778606248,
+        "file": "pupils/bowling-backspin-return.html",
+        "sha256": "b87bbce26cb9d74c3d888a10e8b2cf7bc3118c502dcb93d185c7afe47fc6b184",
+        "bytes": 2186694
+      }
+    },
+    {
+      "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16518239298,
+        "digest": "sha256:4e81c957467a4b2d4dd84279397c21e8d910dfe3dca1b98f7b23bc53ac5eefce",
+        "run": 48778606248,
+        "file": "pupils/four-rigid-bodies-incline-race.html",
+        "sha256": "174da73e90e3cebda4661f07948355cfa4f2cb2d5600c6bc35db84d208b4a9d5",
+        "bytes": 2186701
+      }
+    },
+    {
+      "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+      "group": "lab",
+      "reference": {
+        "artifact": 16519694903,
+        "digest": "sha256:a74d9d0d37a01460adbbb72d35b592558b177bbf2d69db830e5b261dffdeda2c",
+        "run": 48778606248,
+        "file": "pupils/emf-voltmeter-across-source.html",
+        "sha256": "ff5723893cb87700243492da449545fd7449a5ff5939a04991bd536e168a1c19",
+        "bytes": 2196948
+      }
+    },
+    {
+      "id": "exp-electrical-error-lab/half-bias-rg-bias",
+      "group": "lab",
+      "reference": {
+        "artifact": 16518239298,
+        "digest": "sha256:4e81c957467a4b2d4dd84279397c21e8d910dfe3dca1b98f7b23bc53ac5eefce",
+        "run": 48778606248,
+        "file": "pupils/half-bias-rg-bias.html",
+        "sha256": "6ccb171da7e8e26ac6ae2d8b2f99af3dbbee799766c85fce397a16d593e593b5",
+        "bytes": 2196938
+      }
+    },
+    {
+      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/bulb-divider-vs-limit.html",
+        "sha256": "dfb5a515b2fdb00951c906993ed5b2b94804ac44d66792e668ae773a088b8afe",
+        "bytes": 2196942
+      }
+    },
+    {
+      "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520088499,
+        "digest": "sha256:0158019bc1c75afe5a96a54ba69ca0a0a7818f01019fd74ca4be7a3be209ebc9",
+        "run": 48778606248,
+        "file": "pupils/caliper-micrometer-drill.html",
+        "sha256": "b65204074f90c0f08b57baee20d475f50abbc944f2612f7dd0efc044cf3219df",
+        "bytes": 2196945
+      }
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/photoelectric-sodium-violet.html",
+        "sha256": "e22e084219d64a0e547c3aa39f4ae9bd837dc07e1e2fae669835b03127b3548d",
+        "bytes": 2190867
+      }
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520088499,
+        "digest": "sha256:0158019bc1c75afe5a96a54ba69ca0a0a7818f01019fd74ca4be7a3be209ebc9",
+        "run": 48778606248,
+        "file": "pupils/photoelectric-red-below-cutoff.html",
+        "sha256": "8a99f01d09f072ec8dabed07f4fe1937c51af85294649f7f6abe9f765466147e",
+        "bytes": 2190870
+      }
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/photoelectric-shutter-closed.html",
+        "sha256": "1f9dba51372f1b5a012dda00153d642b40866f47c5411dfba4bd69331e957340",
+        "bytes": 2190868
+      }
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+      "group": "lab",
+      "reference": {
+        "artifact": 16519458761,
+        "digest": "sha256:649477f4eeb59eb1d7f6723434e3163d9bd79e77120f7cea8f3aed6eaeea02f8",
+        "run": 48778606248,
+        "file": "pupils/photoelectric-same-frequency-bright.html",
+        "sha256": "2572c62024049c83d99773a51a3ecd9d941276c45111084b865b5419b399f646",
+        "bytes": 2190875
+      }
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+      "group": "heat",
+      "reference": {
+        "artifact": 16612529464,
+        "digest": "sha256:ebb47c935caa416d24df7df8d38efdf3629a3acd0102fd62b86aa38f78cdc149",
+        "run": 48966366874,
+        "file": "p03-closure-build/offline/thermo-cycles-kinetic-md--kinetic-md-300-maxwell.html",
+        "sha256": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+        "bytes": 2190121
+      }
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "group": "heat",
+      "reference": {
+        "artifact": 16612529464,
+        "digest": "sha256:ebb47c935caa416d24df7df8d38efdf3629a3acd0102fd62b86aa38f78cdc149",
+        "run": 48966366874,
+        "file": "p03-closure-build/offline/thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+        "sha256": "9aacb827a3b14ec7411c5cf929763c363b6fc4799faaa923bef37091110bc4da",
+        "bytes": 2190124
+      }
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+      "group": "heat",
+      "reference": {
+        "artifact": 16612529464,
+        "digest": "sha256:ebb47c935caa416d24df7df8d38efdf3629a3acd0102fd62b86aa38f78cdc149",
+        "run": 48966366874,
+        "file": "p03-closure-build/offline/thermo-cycles-kinetic-md--rect-pv-wide.html",
+        "sha256": "fd0c7fe0bda9fcef0acc8a8b5b96933429f02ae8d29dc8a797f0f816cda6b519",
+        "bytes": 2190111
+      }
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-fast-sample",
+      "group": "heat",
+      "reference": {
+        "artifact": 16612529464,
+        "digest": "sha256:ebb47c935caa416d24df7df8d38efdf3629a3acd0102fd62b86aa38f78cdc149",
+        "run": 48966366874,
+        "file": "p03-closure-build/offline/thermo-cycles-kinetic-md--md-fast-sample.html",
+        "sha256": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+        "bytes": 2190113
+      }
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "group": "heat",
+      "reference": {
+        "artifact": 16612529464,
+        "digest": "sha256:ebb47c935caa416d24df7df8d38efdf3629a3acd0102fd62b86aa38f78cdc149",
+        "run": 48966366874,
+        "file": "p03-closure-build/offline/thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+        "sha256": "a39fb9eba560696e322b508236f08d3c5d687364dd19901bf6a56f0499c81412",
+        "bytes": 2190119
+      }
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-400-pollen",
+      "group": "heat",
+      "reference": {
+        "artifact": 16612529464,
+        "digest": "sha256:ebb47c935caa416d24df7df8d38efdf3629a3acd0102fd62b86aa38f78cdc149",
+        "run": 48966366874,
+        "file": "p03-closure-build/offline/thermo-cycles-kinetic-md--md-400-pollen.html",
+        "sha256": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+        "bytes": 2190112
+      }
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "group": "heat",
+      "reference": {
+        "artifact": 16612529464,
+        "digest": "sha256:ebb47c935caa416d24df7df8d38efdf3629a3acd0102fd62b86aa38f78cdc149",
+        "run": 48966366874,
+        "file": "p03-closure-build/offline/thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+        "sha256": "b2cf0f832b3dcc291ae6ce1583ad7b0b0a5f78d7b20f37961da47d11ec4ff477",
+        "bytes": 2190117
+      }
+    },
+    {
+      "id": "mech-collision-recoil/oblique-grazing",
+      "group": "spheres",
+      "reference": {
+        "artifact": 16520465046,
+        "digest": "sha256:13d0b2ebb07d0941c5ce79b03becb59424411ff161c35f4cccbdb921714e38b0",
+        "run": 48778606248,
+        "file": "pupils/oblique-grazing.html",
+        "sha256": "7eb7a320cc406c1fe304e78b033418e4a8ce73d72026a3da9dec3d7c5c406c46",
+        "bytes": 2198427
+      }
+    },
+    {
+      "id": "mech-collision-recoil/oblique-equal-mass-elastic",
+      "group": "spheres",
+      "reference": {
+        "artifact": 16519694903,
+        "digest": "sha256:a74d9d0d37a01460adbbb72d35b592558b177bbf2d69db830e5b261dffdeda2c",
+        "run": 48778606248,
+        "file": "pupils/oblique-equal-mass-elastic.html",
+        "sha256": "5fde41ad4d17b913d06f04464acc3b61ea3d9433b93a0614ef3d2cd52b1a54e3",
+        "bytes": 2198438
+      }
+    },
+    {
+      "id": "mech-collision-recoil/elastic-1d-heavy-hits-light",
+      "group": "spheres",
+      "reference": {
+        "artifact": 16519348985,
+        "digest": "sha256:767488f2e06dce13b755f95b1d523285a101c84232b6a4edf0d939d24649df5d",
+        "run": 48778606248,
+        "file": "pupils/elastic-1d-heavy-hits-light.html",
+        "sha256": "7d6ef823f305edfecf6de68f29fc9534d3b68c4a92307380e9f881bd2d5652a6",
+        "bytes": 2198439
+      }
+    },
+    {
+      "id": "mech-collision-recoil/oblique-miss",
+      "group": "spheres",
+      "reference": {
+        "artifact": 16518239298,
+        "digest": "sha256:4e81c957467a4b2d4dd84279397c21e8d910dfe3dca1b98f7b23bc53ac5eefce",
+        "run": 48778606248,
+        "file": "pupils/oblique-miss.html",
+        "sha256": "100376f4b78609600b8c604b3d2e27984fa1e66ad4233fe33fb32a242cf4beec",
+        "bytes": 2198424
+      }
+    },
+    {
+      "id": "mech-collision-recoil/boat-person-recoil",
+      "group": "spheres",
+      "reference": {
+        "artifact": 16518189542,
+        "digest": "sha256:ce1a2dfd42fd366b060c3455c3ae73c27fd342b1976753d12291b15daf7af991",
+        "run": 48778606248,
+        "file": "pupils/boat-person-recoil.html",
+        "sha256": "541b5d5c941761643586998c8dc71f527f31729d1755fb2aa27758355df8db42",
+        "bytes": 2198430
+      }
+    },
+    {
+      "id": "mech-collision-recoil/boat-zero-speed",
+      "group": "spheres",
+      "reference": {
+        "artifact": 16518189542,
+        "digest": "sha256:ce1a2dfd42fd366b060c3455c3ae73c27fd342b1976753d12291b15daf7af991",
+        "run": 48778606248,
+        "file": "pupils/boat-zero-speed.html",
+        "sha256": "b9fda40f59b7093154eadc7e5860d5a0b51030c50fc33aa79ca65d00b3556c9f",
+        "bytes": 2198427
+      }
+    }
+  ]
+}
