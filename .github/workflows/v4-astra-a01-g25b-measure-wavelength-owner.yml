@@ -1,0 +1,152 @@
+name: 'G25b: verify actual 405 and 650 nm ink and trusted editors with full pupil stage'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g25b-measure-wavelength-owner.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 'trial:88e8e8e4561ab45252dbb1faf61d5ae768a40c1d:77fa3fe8df64b4b4ae941782b44c96dce57a771a'
+  PF_UI_PRODUCT: '88e8e8e4561ab45252dbb1faf61d5ae768a40c1d'
+  PF_ARTIFACT_SHA: 11ec3d92de8542e50c724900b4a5c88ccb8bbd84
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      matrix: {host: [file, web], width: [1024,1280,1920,2560,3840]}
+      max-parallel: 4
+    env:
+      PF_BASE: pages
+      PF_WIDTH: ${{ matrix.width }}
+      PF_HOST: ${{ matrix.host }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g25b-proposed-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48998565499
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g25b-proposed-cert
+          repository: riyuewuxing/PhysForge
+          run-id: 48998565499
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Require every byte of the promoted product for the requested Web base before entering the browser
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          test "$(jq -er .product proof/p03-closure-build/$PF_BASE.json)" = "$PF_PRODUCT"
+          test "$(jq -er .source proof/p03-closure-build/$PF_BASE.json)" = "$PF_ARTIFACT_SHA"
+
+          test "$(sha256sum evidence/bound-files.txt|cut -d ' ' -f1)" = "e843a8d854683d47bda9894f92d118863ae25bc1f59004f085d1e41471135cd2"
+          test "$(git hash-object "$A01/visible_four_stocks.json")" = "41f5d05b4e5763793b9b1667a7fe9a5d6a8d085c"
+          test "$(git hash-object "$A01/fb55_visible_ink_and_static_selector.mjs")" = "3630044e6fee6e2f2d496cb9c994fa92ddfea4b0"
+          test "$(git hash-object "$A01/cf3a_visible_four_short.mjs")" = "e00e38adcce7dd296a19a12587cf3fc514d8c010"
+          test "$(git hash-object "$A01/visible_four_matrix.mjs")" = "33666602dddde2e1b4b590225178d00deb53b38a"
+          test "$(git hash-object "$A01/visible_four_physics.mjs")" = "69262828ef4b4d4664f3a3e0ad136309cf307093"
+          mkdir -p offline
+          cp -r proof/p03-closure-build/native offline/units
+          (cd offline/units; sha256sum -c ../../proof/p03-closure-build/native.SHA256SUMS)
+          python3 - <<'PY'
+          from pathlib import Path as P
+          import os,json,hashlib
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          pins={"photoelectric-red-below-cutoff.html":"110dec72f96f861f1369b16e97b04c9c21fcc710aa8be2ca8d27cb7c8d68b9cb","photoelectric-same-frequency-bright.html":"371fb01551744b8a63b56218f7a4a1521e9d0ef411ea26a530c52d5dd81df1c0","photoelectric-shutter-closed.html":"608a13e731fbaf8e2cc5ca1aa4d0466bd5ba3da1673218574833623e4b2203ea","photoelectric-sodium-violet.html":"b27a44e2e057cc10f66f90c61c338f00263a28654f6891c997150e84f15e2582"}
+          model='modern-photoelectric-compton'
+          keys=json.loads((P(os.environ['A01'])/'visible_four_stocks.json').read_text())
+          assert {k['key']+'.html'for k in keys}==set(pins)
+          rows=[]
+          for key in keys:
+              assert key['model']==model
+              name=key['key']+'.html'
+              b=(P('offline/units')/name).read_bytes()
+              assert H(b)==pins[name]and 0<len(b)<2500000
+              rows.append(dict(key=key['key'],model=model,bytes=len(b),sha256=H(b),file='units/'+name))
+          m={'product':os.environ['PF_PRODUCT'],'source':os.environ['PF_ARTIFACT_SHA'],'rows':rows}
+          for f in ['offline/visible_four_manifest.json','offline/21-manifest.json','evidence/bindings.json']:P(f).write_text(json.dumps(m))
+          # Historical reader concatenates two lists. The second list contributes ONLY other models so it must be empty here.
+          P('offline/nineteen.json').write_text(json.dumps(dict(m,rows=[])))
+          PY
+      - name: Inspect in-application and native presentation; open every original compact cathode control
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          export PHYSFORGE_BUILD_SHA="$PF_PRODUCT"
+          export PF_E2E_BASE_PATH=/PhysForge/
+          rc=0
+          lens=visible_four_matrix
+          if [ "$PF_WIDTH" -le 1280 ];then
+            lens=cf3a_visible_four_short
+            PF_GROUP=visible node "$A01/fb55_visible_ink_and_static_selector.mjs" || rc=1
+          fi
+          for t in projector chalkboard;do
+            PF_THEME=$t node "$A01/$lens.mjs" || rc=1
+          done
+          if [ "$PF_WIDTH" = 1280 ] && [ "$PF_HOST" = web ];then node "$A01/visible_four_physics.mjs" || rc=1;fi
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g25b-visible-${{ matrix.host }}-${{ matrix.width }}
+          path: evidence
+          retention-days: 30
+          if-no-files-found: error
