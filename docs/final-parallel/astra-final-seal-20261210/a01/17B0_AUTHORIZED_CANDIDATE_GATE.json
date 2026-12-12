@@ -1,0 +1,419 @@
+{
+ "product": "17b0c09c1610bca7b16f235eda2d0328c482bc82",
+ "type": "authorized candidate, not formal approval",
+ "prior": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+ "jobs": [
+  {
+   "run": 48951345586,
+   "source": "43769fe2268f44bef2486831d997322b6d823e1e",
+   "product": "17b0c09c1610bca7b16f235eda2d0328c482bc82",
+   "purpose": "engineering + old binding red after CSS: 296db933 vs be92385d",
+   "jobs": [
+    [
+     "engineering (build)",
+     150559079384,
+     "failure",
+     [
+      "Require the exact both-base binaries from the previously tested eight-scenario recovery, not just similar byte counts"
+     ]
+    ],
+    [
+     "engineering (static)",
+     150559079488,
+     "success",
+     []
+    ],
+    [
+     "engineering (physics-contracts)",
+     150559079584,
+     "success",
+     []
+    ],
+    [
+     "gold",
+     150559609063,
+     "skipped",
+     []
+    ],
+    [
+     "actual",
+     150559609074,
+     "skipped",
+     []
+    ],
+    [
+     "four_thermal_export",
+     150559609217,
+     "skipped",
+     []
+    ]
+   ],
+   "artifacts": [
+    {
+     "id": 16607127853,
+     "zip": "sha256:86432938e64947cebce31ef652dbbd2c797fec650add2eb884b701d291bd76f7",
+     "name": "a01-17b0-honest-current-physics-contracts"
+    },
+    {
+     "id": 16606643954,
+     "zip": "sha256:2b2ab273d1dec673fdb3e93d85ac58c8d8376b85fc38642e41e839c21bc08e91",
+     "name": "a01-17b0-honest-current-static"
+    },
+    {
+     "id": 16606609148,
+     "zip": "sha256:a833377b3aa25b1fafac698cc9625b5689d1b982298220f94a2fd3a03a5364c7",
+     "name": "a01-17b0-honest-current-build"
+    }
+   ]
+  },
+  {
+   "run": 48951630906,
+   "source": "346c1cea7d6863ea0dcca8292affd9ad39b99d0b",
+   "product": "17b0c09c1610bca7b16f235eda2d0328c482bc82",
+   "purpose": "new entry repeat + both genuine URL recovery suites",
+   "jobs": [
+    [
+     "engineering (build)",
+     150560009108,
+     "success",
+     []
+    ],
+    [
+     "gold",
+     150560562601,
+     "success",
+     []
+    ],
+    [
+     "exact_new_eight_routes (pages)",
+     150560562635,
+     "success",
+     []
+    ],
+    [
+     "actual (system, root)",
+     150560562642,
+     "success",
+     []
+    ],
+    [
+     "four_thermal_export (root)",
+     150560562643,
+     "success",
+     []
+    ],
+    [
+     "four_thermal_export (pages)",
+     150560562661,
+     "success",
+     []
+    ],
+    [
+     "actual (export, root)",
+     150560562668,
+     "success",
+     []
+    ],
+    [
+     "actual (system, pages)",
+     150560562669,
+     "success",
+     []
+    ],
+    [
+     "actual (export, pages)",
+     150560562671,
+     "success",
+     []
+    ],
+    [
+     "exact_new_eight_routes (root)",
+     150560562683,
+     "success",
+     []
+    ],
+    [
+     "stage_readout (1729)",
+     150560562685,
+     "success",
+     []
+    ],
+    [
+     "stage_readout (1024)",
+     150560562704,
+     "success",
+     []
+    ],
+    [
+     "actual (vault-synthetic, pages)",
+     150560562733,
+     "success",
+     []
+    ],
+    [
+     "stage_readout (2560)",
+     150560562736,
+     "success",
+     []
+    ],
+    [
+     "stage_readout (1280)",
+     150560562744,
+     "success",
+     []
+    ],
+    [
+     "stage_readout (3840)",
+     150560562764,
+     "success",
+     []
+    ],
+    [
+     "stage_readout (1920)",
+     150560562765,
+     "success",
+     []
+    ]
+   ],
+   "artifacts": [
+    {
+     "id": 16607600906,
+     "zip": "sha256:ecaab9e5d57b700f1a0894891633a7e9894143d4d0327fc66bc597bd629a368b",
+     "name": "a01-17b0-f02-reading-rail-1920"
+    },
+    {
+     "id": 16607531447,
+     "zip": "sha256:bd3d1b2ad78a8ae18f43c209f604c6e25255deaefb033e1686d1adfd23c00941",
+     "name": "a01-17b0-f02-reading-rail-2560"
+    },
+    {
+     "id": 16607471434,
+     "zip": "sha256:3924af117ed34f10304373574c0f9a4b11a3325cf94de25fd8f394eee2a5c247",
+     "name": "a01-17b0-honest-current-platform-pages-export"
+    },
+    {
+     "id": 16607451500,
+     "zip": "sha256:d9d56963cd714f1bd068e92e1bc1622966fe938a927a27369542f16f9cdbc627",
+     "name": "a01-17b0-native-route-8-pages"
+    },
+    {
+     "id": 16607386739,
+     "zip": "sha256:519c2e011f7d1de6799074f4f38f4b2bb1fd41e01e025b8585043db9445feea1",
+     "name": "a01-17b0-f02-reading-rail-1024"
+    },
+    {
+     "id": 16607361650,
+     "zip": "sha256:bca4ab7157f95b6476e782efbc1d57c471d9d4abaabc47c0e4b43b14550a333f",
+     "name": "a01-17b0-honest-current-four-flagships"
+    },
+    {
+     "id": 16607302042,
+     "zip": "sha256:a32409368d34c4c9a00010909c10f0ed2d91cc9ed9b4e611929b9da62132075f",
+     "name": "a01-17b0-four-native-thermal-exports-pages"
+    },
+    {
+     "id": 16607158525,
+     "zip": "sha256:fcaa19f0ad1ab61ea454e69e68a23dd7338cfcdadf88b09a878b4b9da488fc4d",
+     "name": "a01-17b0-native-route-8-root"
+    },
+    {
+     "id": 16607142497,
+     "zip": "sha256:ffde220a67a53e75ab4e6a2a64b4dd2c0711d3de9e65633e729c7dc7388ddbee",
+     "name": "a01-17b0-honest-current-platform-pages-vault-synthetic"
+    },
+    {
+     "id": 16607079042,
+     "zip": "sha256:3a96a0e23eaa1560ed1370599af53042d0853b25f104a17db451ff182fc5f30d",
+     "name": "a01-17b0-four-native-thermal-exports-root"
+    },
+    {
+     "id": 16607044023,
+     "zip": "sha256:cad6df530ba236886c5957b67ddf015fe136c1bd39ba33b638ccdbd29ee89225",
+     "name": "a01-17b0-honest-current-build"
+    },
+    {
+     "id": 16607007915,
+     "zip": "sha256:a97d0034a8ef5db5eb645cc1e510ba3bf5c2979bc729efbcc3c5ca9d7d3556bb",
+     "name": "a01-17b0-honest-current-platform-root-export"
+    },
+    {
+     "id": 16606849589,
+     "zip": "sha256:ee177b8a88dd3830c585516d74b1834af3c4130af2a9cd261f690bf20391f541",
+     "name": "a01-17b0-honest-current-platform-pages-system"
+    },
+    {
+     "id": 16606558808,
+     "zip": "sha256:b76339de03cbc2aec02f10cbb290f257c8deebd4b226dc2428d8bfc0e57d7cf2",
+     "name": "a01-17b0-f02-reading-rail-3840"
+    },
+    {
+     "id": 16606484888,
+     "zip": "sha256:8903a5ea7a9bae789f6deee9fe64e40be09df637401ebfde2ccf3fb8fd1b6edb",
+     "name": "a01-17b0-honest-current-bases"
+    },
+    {
+     "id": 16606394099,
+     "zip": "sha256:55c08b089ad39b3463b20a57c9e1b40b102c7f1e1937fdf12d986816b7241103",
+     "name": "a01-17b0-f02-reading-rail-1280"
+    },
+    {
+     "id": 16606374079,
+     "zip": "sha256:dba7bc801f1f8d09d7fc827a1644ffb653cb4e90f006753929d9ed431c03265a",
+     "name": "a01-17b0-f02-reading-rail-1729"
+    },
+    {
+     "id": 16606319259,
+     "zip": "sha256:3f087e829f2ccd3778c2db657a0b2199f4c633eda284d915154448d301aa039c",
+     "name": "a01-17b0-honest-current-platform-root-system"
+    }
+   ]
+  },
+  {
+   "run": 48952295919,
+   "source": "6fe8b79b51c1bbb48abc56933b2e29f2664fe836",
+   "product": "17b0c09c1610bca7b16f235eda2d0328c482bc82",
+   "purpose": "prototype only; stricter placement and activation, not merged",
+   "jobs": [
+    [
+     "singles (8, 48949224462)",
+     150562140294,
+     "success",
+     []
+    ],
+    [
+     "singles (6, 48949224462)",
+     150562140516,
+     "success",
+     []
+    ],
+    [
+     "singles (3, 48949224462)",
+     150562140561,
+     "success",
+     []
+    ],
+    [
+     "singles (7, 48949224462)",
+     150562140578,
+     "success",
+     []
+    ],
+    [
+     "singles (4, 48949224462)",
+     150562140590,
+     "success",
+     []
+    ],
+    [
+     "singles (5, 48949224462)",
+     150562140599,
+     "success",
+     []
+    ]
+   ],
+   "artifacts": [
+    {
+     "id": 16607905042,
+     "zip": "sha256:1f5e820286c1a742db1fac7d0c376666d3fe0067c4e3c3aa5a3c232e8bf2b3d3",
+     "name": "a01-r7_field-real-gates-3"
+    },
+    {
+     "id": 16607875169,
+     "zip": "sha256:1199700333bf394014015e88aad4a7078447fed1efc485c6757e7c8b2f2a2878",
+     "name": "a01-r7_field-real-gates-6"
+    },
+    {
+     "id": 16607646282,
+     "zip": "sha256:443cced51e94d4280e5e47f02ad3e3960c55af3860bc3b39f59c36949f464bfe",
+     "name": "a01-r7_field-real-html-4"
+    },
+    {
+     "id": 16607547357,
+     "zip": "sha256:121769f638271d1267040c3c3080c06fbb81dfb706ff5eb1347367ea63061e93",
+     "name": "a01-r7_field-real-gates-8"
+    },
+    {
+     "id": 16607502495,
+     "zip": "sha256:77f2dedeb4b3df60984feb41ce25d3d6236b33b5cede8a3e2343b16694d80c21",
+     "name": "a01-r7_field-real-html-8"
+    },
+    {
+     "id": 16607487416,
+     "zip": "sha256:28f155cf2986cb8d109bd7745ca79373dafe6b87092d71ed8e1a58efa4ef1683",
+     "name": "a01-r7_field-real-gates-5"
+    },
+    {
+     "id": 16607402605,
+     "zip": "sha256:82c60c9f764b237410083e7db25319eaa94d267003a8628a0e0f73d188553e72",
+     "name": "a01-r7_field-real-html-5"
+    },
+    {
+     "id": 16607233492,
+     "zip": "sha256:1ed259079a2bf428ede92c64356452c997091bef1850d503c7d371f83138949f",
+     "name": "a01-r7_field-real-gates-4"
+    },
+    {
+     "id": 16607224420,
+     "zip": "sha256:36a9932a5b4846e87bc3b0517a34541c273288e20dbf494a4a9acb40a5076ca5",
+     "name": "a01-r7_field-real-html-3"
+    },
+    {
+     "id": 16607169708,
+     "zip": "sha256:bc342c2ac83a18e7bc8cf3066f87f4706581d0ee24ee0d6d87db58006b12bb93",
+     "name": "a01-r7_field-real-html-6"
+    },
+    {
+     "id": 16606913774,
+     "zip": "sha256:101ef8feb52fe9649ce504a9f266f4ad3e14f08485af64a0dd5d2d301ce352e9",
+     "name": "a01-r7_field-real-html-7"
+    },
+    {
+     "id": 16606729374,
+     "zip": "sha256:57d688db68e40d641da4948d7e1e02834f15d2c41767b49eb61e228cc829574b",
+     "name": "a01-r7_field-real-gates-7"
+    }
+   ]
+  }
+ ],
+ "static": [
+  {
+   "file": "apps/web/src/components/compactFormulaLayout.test.ts",
+   "gitBlob": "f7591887531c12a5e59e369353dc5cb0fb67a7fb",
+   "discovery": 1,
+   "status": "passed",
+   "assertions": 6,
+   "passing": 6
+  },
+  209,
+  1224,
+  1,
+  "2b0dbcb21a0e6c75fcd2ed2f58e7c94f785e16ca4bb378e02d298b6bf94896ab",
+  "d1b98696e0b45e68c4694010ef74d0eb705157c7390ac4b7eea74c91a4f463c5"
+ ],
+ "entries": {
+  "root": {
+   "source": "43769fe2268f44bef2486831d997322b6d823e1e",
+   "product": "17b0c09c1610bca7b16f235eda2d0328c482bc82",
+   "base": "/",
+   "entry": "/assets/index-BdpqRBS3.js",
+   "gzip": 349930,
+   "count": 648,
+   "manifestSha256": "759683c099d07cd92be45775867d3f042e4a15c731506b23674af5b84dc237e6",
+   "entrySHA": "be92385df0f492a91320f4abc7b15d17b5f04526c15461dd98a24462cd93ee3e"
+  },
+  "pages": {
+   "source": "43769fe2268f44bef2486831d997322b6d823e1e",
+   "product": "17b0c09c1610bca7b16f235eda2d0328c482bc82",
+   "base": "/PhysForge/",
+   "entry": "/PhysForge/assets/index-BuFvOM3F.js",
+   "gzip": 349945,
+   "count": 648,
+   "manifestSha256": "490ab9cfdeba0f664c43f59bf8ab205461407ea1a663e19f376e45c1be850a42",
+   "entrySHA": "c2ea81f0eacaa2f4c7aba6478b3074182df30188b30d5a2dc28555e5fb7ed384"
+  }
+ },
+ "webManifestEvidence": "17B0_GRAPH_OLD_AND_NEW.json",
+ "graphMethod": "Compared both genuine archives to 389e. 473 path+content untouched in each root, 173 exact after literal old asset basenames replaced by verified new basenames (one-to-one). No unmatched modules. Two remaining differences each are built index CSS and SW. SW not inferred equivalent: retested both genuine roots. Does not constitute entire visual acceptance.",
+ "bound114": "17B0_NATIVE_ARTIFACT_BINDINGS.json",
+ "thermal": "17B0_ACTUAL_CYCLES_EXPORTS_AND_RAIL.json"
+}
