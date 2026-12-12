@@ -287,7 +287,7 @@ const layoutByClassroom={
 };
 export function licensedPupilProjectionPlugin(model,authored,embedded) {
   const layout=layoutByClassroom[model+"/"+authored];
-  const inline=["licensedCompactLab","licensedSpectrumTrace","licensedPanelTrace"].includes(layout);
+  const sideBySideChannels=["licensedCompactLab","licensedSpectrumTrace","licensedPanelTrace"].includes(layout);
   const additional=!!added[model]?.includes(authored),keys=additional?added[model]:cases[model]; if(!keys||embedded||!keys.includes(authored))return [];
   const edits=[
     ["  const [parameterPanelOpen,setParameterPanelOpen]=useState(()=>!window.matchMedia('(max-width: 600px)').matches);",
@@ -317,6 +317,6 @@ export function licensedPupilProjectionPlugin(model,authored,embedded) {
     if(!id.replace(/\\/g,'/').endsWith('/src/SingleFileApp.tsx'))return null;
     if(additional){const dep=edits.find(r=>r[0]==='waveNodeSpan,zeroExcitationScope]);');if(!dep)this.error('licensed chart effect contract changed');dep[1]=dep[1].replace(',licensedProjection,',",licensedProjection && matchMedia('(min-width:900px)').matches,");}
     for(const [from,to]of edits){if(code.split(from).length!==2)this.error('Pupil native adapter requires source review: '+from.slice(0,45));code=code.replace(from,()=>to);}
-    return {code:(induction?"import {createPortal} from 'react-dom'; import {reserveInductionInk} from './licensedInductionInk.js';\n":"")+(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './"+(inline?'licensedInlineTrace':'licensedPupilProjection')+".js';\n"+code,map:null};
+    return {code:(induction?"import {createPortal} from 'react-dom'; import {reserveInductionInk} from './licensedInductionInk.js';\n":"")+(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './"+(sideBySideChannels?'licensedInlineTrace':'licensedPupilProjection')+".js';\n"+code,map:null};
   }}];
 }
