@@ -7,6 +7,7 @@ import { b4AtwoodTypography, b4SpringNaturalCamera, b4StockCollisionVelocityPx, 
 import {
   checkInvariants,
   computeObservables,
+  cradleReadings,
   createInitialState,
   disposeSandbox,
   stepSandbox,
@@ -25,7 +26,7 @@ const paramSchema: readonly ParamFieldSpec<SandboxParams>[] = [
       { label: '一维刚体弹性/非弹性碰撞', value: 'elastic-collision' },
       { label: '斜面滑块下滑碰撞', value: 'incline-slide' },
       { label: '气垫导轨轻弹簧振子', value: 'spring-oscillator' },
-      { label: '牛顿摆多球动量传递', value: 'newtons-cradle' },
+      { label: '水平导轨四球动量传递', value: 'newtons-cradle' },
       { label: '阿特伍德机解析约束 (Udwadia-Kalaba)', value: 'atwood-constrained' }
     ],
     defaultValue: 'elastic-collision'
@@ -303,7 +304,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     {
       id: 'newtons-cradle-chain',
       name: '4. 多球连锁动量传递（牛顿摆原型）',
-      description: '四球弹性链式正碰，清晰演示动量与能量如何依次跨过中间静止球直达末球。',
+      description: '有限水平导轨，无摆绳。先观察弹性碰撞传递，再比较末球越过轨端后的水平、竖直速度。势能零面在轨面，动能增加不等于机械能增加。',
       params: {
         scenario: 'newtons-cradle',
         restitution: 1.0,
@@ -369,13 +370,26 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
       ];
     }
     const obs = computeObservables(state, params);
+    const rail = params.scenario==='newtons-cradle' ? cradleReadings(state) : null;
     return [
       {
         id: 'sandbox-momentum',
         label: `碰撞动量与能量监测（${state.terminal==='engine-unavailable'?'加载失败，请复位重试':state.rapierActive ? 'Rapier2D WASM 已接管' : '正在按需加载 WASM，物理时间暂停'}）`,
         latex: '\\begin{gathered}p_x = \\sum m_i v_{ix}\\\\E_k = \\sum (\\frac{1}{2}m_i v_i^2+\\frac{1}{2}I_i\\omega_i^2)\\end{gathered}',
         substitutedLatex: `p_x = ${(obs.totalMomentumX ?? 0).toFixed(2)}\\text{ kg}\\cdot\\text{m/s},\\; E_k = ${(obs.kineticEnergy ?? 0).toFixed(2)}\\text{ J}`
-      }
+      },
+      ...(rail ? [
+        {
+          id: 'cradle-components', label: '末球速度（右、上为正）',
+          latex: '\\boldsymbol{v}_4=(v_{4x},v_{4y})',
+          substitutedLatex: '('+rail.lastBallVx.toFixed(2)+','+rail.lastBallVy.toFixed(2)+')\\ \\mathrm{m/s}'
+        },
+        {
+          id: 'cradle-energy', label: '全系统机械能（轨面零势）',
+          latex: 'E=E_k+\\sum_i m_i g(y_i-y_{\\rm rail})',
+          substitutedLatex: 'E='+obs.mechanicalEnergyJ!.toFixed(3)+'\\ \\mathrm J'
+        }
+      ] : [])
     ];
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
@@ -565,7 +579,9 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     const statusFamily = viewport.b4StatusFontFamily;
     const statusFontStack = statusFamily ? `${JSON.stringify(statusFamily)}, system-ui, sans-serif` : 'system-ui, sans-serif';
     ctx.font = `bold ${teachingType?.statusPx ?? 13}px ${statusFontStack}`;
+    const rail = params.scenario==='newtons-cradle' && state.rapierActive ? cradleReadings(state) : null;
     ctx.fillText(
+      rail && rail.railOffsetM>0 ? (rail.railClearanceM>0 ? '末球已越轨端' : '末球球心已过轨端')+' · vᵧ='+rail.lastBallVy.toFixed(2)+' m/s' :
       `引擎状态：${params.scenario==='spring-oscillator'?'理想简谐运动解析流':params.scenario==='atwood-constrained'?(state.terminal==='pulley-contact'?'首次接触滑轮 · 碰撞前一瞬':'Udwadia-Kalaba 轻绳约束'):state.terminal==='engine-unavailable'?'刚体引擎加载失败 · 请复位重试':state.rapierActive?'Rapier2D WASM 刚体内核运行中':'等待 Rapier2D WASM · 物理时间暂停'}`,
       18,
       teachingType?.statusBaseline ?? 26
