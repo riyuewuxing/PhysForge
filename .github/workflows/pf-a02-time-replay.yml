@@ -1,4 +1,4 @@
-name: 'A02: independent physical clocks, observations and interval fidelity'
+name: 'A02: preserve every trace; augment six rigid histories and challenge all 194 laws'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a02-20261213']
@@ -6,6 +6,7 @@ on:
 permissions: {contents: read, actions: read}
 env:
   PF_SUBJECT: '5787487e507b4d90eee69584da9e314785fd68c2'
+  PF_RIGID_SUPPLEMENT: 'yes'
   KIT: docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02
 jobs:
   solver:
@@ -21,6 +22,7 @@ jobs:
           sparse-checkout: |
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/time-replay.test.mjs
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/observation-laws.py
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/merge-rigid.py
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.PF_SUBJECT }}
@@ -98,6 +100,13 @@ jobs:
           PY
           git ls-files -t -z | sed -z -n 's/^H //p' | xargs -0 sha256sum > evidence/inputs.txt
           sha256sum scripts/time-replay.test.mjs >> evidence/inputs.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: a02-time-replay
+          repository: riyuewuxing/PhysForge
+          run-id: 49016078287
+          github-token: ${{ github.token }}
+          path: old
       - uses: pnpm/action-setup@v4
         with: {version: '10'}
       - uses: actions/setup-node@v4
@@ -114,7 +123,7 @@ jobs:
           const r=JSON.parse(fs.readFileSync('evidence/vitest.json'));
           assert.equal(r.testResults.length,1);
           assert.ok(r.testResults[0].name.endsWith('/scripts/time-replay.test.mjs'));
-          assert.equal(r.testResults[0].assertionResults.length,195);
+          assert.equal(r.testResults[0].assertionResults.length,7);
           assert.ok(r.testResults[0].assertionResults.every(a=>a.status==='passed'));
           JS
       - name: Independent measurement laws on the same observations, including retained failures
@@ -123,11 +132,12 @@ jobs:
           set -euo pipefail
           test "$(jq -r .source subject/evidence/time.json)" = "$GITHUB_SHA"
           test "$(jq -r .candidate subject/evidence/time.json)" = "$PF_SUBJECT"
-          python3 "$KIT/observation-laws.py" subject/evidence/time.json subject/evidence/laws.json
+          python3 "$KIT/merge-rigid.py"
+          python3 "$KIT/observation-laws.py" subject/evidence/joined.json subject/evidence/laws.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a02-time-replay
+          name: a02-rigid-law-supplement
           path: subject/evidence/
           retention-days: 30
           if-no-files-found: error

@@ -386,6 +386,8 @@ const units = [
   ]
  }
 ];
+const supplement=process.env.PF_RIGID_SUPPLEMENT==='yes';
+const selected=supplement?units.filter(x=>x.model==='builder-mechanics-lab'):units;
 const dir = 'evidence';
 mkdirSync(dir,{recursive:true});
 const result = {source:process.env.GITHUB_SHA, candidate:process.env.PF_SUBJECT, phase:'interval equivalence not physical signoff', rows:[]};
@@ -445,7 +447,9 @@ function trace(plugin, preset, row) {
   };
   let direct=engine.createInitialState(params), batched=engine.createInitialState(params);
   const initial=take(direct,0), same=take(batched,0);
-  row.samples.push({q:0,t:0,obs:initial,state:values(direct)});
+  const capture=state=>state?.bodies && plugin.meta.id==='builder-mechanics-lab' ?
+    {...values(state),bodies:state.bodies.filter(b=>b.dynamic).map(b=>values(b))}:values(state);
+  row.samples.push({q:0,t:0,obs:initial,state:capture(direct)});
   law(isDeepStrictEqual(initial,same),'different at creation',different(initial,same));
   const isField=plugin.meta.id==='wave-2d-ripple-fdtd',audit=isField?fieldAudit(direct):null;
   const record=isField?1/20:1/60, period=isField?12:4;
@@ -471,7 +475,7 @@ function trace(plugin, preset, row) {
       all.push({t:dt,obs});
       if(count%period===0||reason)expected.push(all.at(-1));
       if(step.events.length||count===1||count%(target>3600?180:60)===0||reason||count===target) {
-        if(row.samples.length<160)row.samples.push({q:count,t:dt,obs,state:values(direct),events:step.events});
+        if(row.samples.length<160)row.samples.push({q:count,t:dt,obs,state:capture(direct),events:step.events});
       }
       if(reason)break;
     }
@@ -540,7 +544,7 @@ describe('A02 same-state observation contract',()=>{
       expect(Math.abs(w*.24*speed-n)).toBeLessThan(1+1e-9);
     }
   });
-  for(const u of units)for(const key of u.keys)it(u.model+'/'+key,async()=>{
+  for(const u of selected)for(const key of u.keys)it(u.model+'/'+key,async()=>{
     const row={id:u.model+'/'+key,verdict:'UNPROVEN'};
     result.rows.push(row);
     try{
@@ -559,4 +563,4 @@ describe('A02 same-state observation contract',()=>{
     }
   },120000);
 });
-afterAll(()=>{write();expect(result.rows.length).toBe(194);expect(new Set(result.rows.map(x=>x.id)).size).toBe(194);});
+afterAll(()=>{write();expect(result.rows.length).toBe(supplement?6:194);expect(new Set(result.rows.map(x=>x.id)).size).toBe(supplement?6:194);});

@@ -449,6 +449,22 @@ def monitor(row):
                     val('primaryVx',u*(1-e*ratio)/(1+ratio),1e-4)
                     val('secondaryVx',u*(1+e)/(1+ratio),1e-4)
                 if t>.75:val('kineticEnergy',.5*u*u*(1-ratio*(1-e*e)/(1+ratio)),1e-4)
+            # Crucially includes samples outside the free, pre-wall, pre-impact windows.
+            # Check raw snapshots rather than extrapolating conserved momentum beyond a wall.
+            if not s.bodies:raise ValueError('missing rigid assembly')
+            P=E=U0=0
+            for raw in s.bodies:
+                j=NS(**raw)
+                P+=j.mass*j.vx
+                I=j.mass*(.5*j.halfW**2 if j.shape=='ball' else (j.halfW**2+j.halfH**2)/3)
+                E+=.5*(j.mass*(j.vx*j.vx+j.vy*j.vy)+I*raw.get('angularVelocity',0)**2)
+                U0+=j.mass*g*(j.y+1.2)
+            close('primary snapshot velocity',o.primaryVx,s.bodies[0]['vx'],1e-10)
+            close('snapshots Px',o.totalMomentumX,P,1e-9)
+            close('snapshots K',o.kineticEnergy,E,1e-9)
+            close('snapshots U',o.potentialEnergy,U0+getattr(o,'springPotentialEnergy',0),1e-9)
+            if p.scenario=='elastic-collision':
+                close('horizontal impulse accounting',o.totalMomentumX,o.primaryVx+ratio*o.secondaryVx,1e-7)
         elif n==3:
             a=p.n1;b=p.n2;i=rad(o.incidentAngleDeg)
             def reflectance(a,b,theta,r):
