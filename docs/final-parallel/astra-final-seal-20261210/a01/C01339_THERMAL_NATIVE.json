@@ -1,0 +1,6241 @@
+{
+ "product": "c01339fa6896f760f6f411cf439459022f59d140",
+ "runner": {
+  "run": 48962931241,
+  "source": "795b624cd795037512f54ac1abd72e3ca4789829",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962931241",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "stage_readout (2560)",
+    150596077325,
+    "success"
+   ],
+   [
+    "stage_readout (3840)",
+    150596077586,
+    "success"
+   ],
+   [
+    "stage_readout (1280)",
+    150596077594,
+    "success"
+   ],
+   [
+    "stage_readout (1024)",
+    150596077602,
+    "success"
+   ],
+   [
+    "stage_readout (1920)",
+    150596077638,
+    "success"
+   ],
+   [
+    "stage_readout (1729)",
+    150596077690,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16612013071,
+    "name": "a01-ce05-current-native-thermal-1024",
+    "bytes": 7841715,
+    "zip": "sha256:eda948e75fa9ee9c65ce279307013f97e40221eaa3751ec71aee407dfe087288",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962931241/artifacts/16612013071",
+    "expiresAt": "2027-01-11T10:25:16Z"
+   },
+   {
+    "id": 16611982948,
+    "name": "a01-ce05-current-native-thermal-1280",
+    "bytes": 6505393,
+    "zip": "sha256:865fae2818c9cea220f896c90ac09b13af035c2c04b47fa5fa12412840d117ee",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962931241/artifacts/16611982948",
+    "expiresAt": "2027-01-11T10:24:49Z"
+   },
+   {
+    "id": 16611903374,
+    "name": "a01-ce05-current-native-thermal-3840",
+    "bytes": 6725966,
+    "zip": "sha256:1a93234eca3f9482f6d514db3fc2b4972315ed9ad121969b9a09db2581d0202e",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962931241/artifacts/16611903374",
+    "expiresAt": "2027-01-11T10:25:56Z"
+   },
+   {
+    "id": 16611888242,
+    "name": "a01-ce05-current-native-thermal-2560",
+    "bytes": 7916675,
+    "zip": "sha256:56ac4094ee32b05b9c962a8a5dc07e4601b4546bd466f151975acabcf9bfe29f",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962931241/artifacts/16611888242",
+    "expiresAt": "2027-01-11T10:25:33Z"
+   },
+   {
+    "id": 16611544861,
+    "name": "a01-ce05-current-native-thermal-1729",
+    "bytes": 9144363,
+    "zip": "sha256:94f77d00ad5c8725591f00e774ec5a1ba47e59596da6348678c3e17df9d05c7b",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962931241/artifacts/16611544861",
+    "expiresAt": "2027-01-11T10:24:53Z"
+   },
+   {
+    "id": 16611089360,
+    "name": "a01-ce05-current-native-thermal-1920",
+    "bytes": 10053665,
+    "zip": "sha256:94b18ac950b1d03be7ac1a001ba1157f1f34559073f15f2506a97de5e1592ccc",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962931241/artifacts/16611089360",
+    "expiresAt": "2027-01-11T10:25:34Z"
+   }
+  ]
+ },
+ "reader": "read_C01339_thermal_cartridges.py",
+ "prior": "8EA4_MD_THREE_DYNAMIC_RECEIPTS.json, 8EA4_FOUR_PHYSICAL_CYCLES.json",
+ "physicalInput": "C01339_PRODUCTION_REBIND.json / ce05_actual_current_thermal_native.json. These are actual C01339 teaching files; for each of seven, the measured single-file change from the prior reviewed binary is exactly the text correction to 二维硬盘气体 MD. No branch change of the gas solver, physical units or fixed-step integration.",
+ "rechecked": "6 widths and 2 themes, 36 gas reload/speed drags. Four cycle files × 2 themes × 7 widths: 56 records, 160/160 historical PNG byte matches, 144 unobstructed stage probes, 32 owner edits. 3 gas files played, manually paused and reset. Independent reader verifies 199 distinct ordered physical samples, energy, temperature, impulse and particle counts. t=0 pressure undefined, not zero.",
+ "comparator": {
+  "source": "Prior native image indices in the named records, 8EA4_MD_THREE_DYNAMIC_RECEIPTS and current archive hashes. Compare RGB and raw bytes; no substituted or synthesized captures.",
+  "equal": 84,
+  "delta": 24,
+  "inspected": "Inspected the actual selector crops for all 24 changed views at 1729, 1920, 2560 and 3840, both palettes and all three presets. Text 二维硬盘气体 MD is complete, correct for both with/without tracer and clear of the chevron. Identical projections and post-drag files. Outside the label patch, 3 chalkboard frames had tiny single-column differences on the left edge of the sidebar as tabulated (7/7/25 pixels, max 26/255), not an exact pixel match. No label, body, chart, handle, or scientific difference there.",
+  "pixels": {
+   "16611888242": [
+    {
+     "width": 2560,
+     "file": "md-fast-sample-file-chalkboard-studio.png",
+     "bbox": [
+      2266,
+      828,
+      2452,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 2560,
+     "file": "md-fast-sample-file-projector-studio.png",
+     "bbox": [
+      2266,
+      828,
+      2451,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    },
+    {
+     "width": 2560,
+     "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+     "bbox": [
+      2266,
+      828,
+      2452,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 2560,
+     "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+     "bbox": [
+      2266,
+      828,
+      2451,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    },
+    {
+     "width": 2560,
+     "file": "md-400-pollen-file-chalkboard-studio.png",
+     "bbox": [
+      2266,
+      828,
+      2452,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 2560,
+     "file": "md-400-pollen-file-projector-studio.png",
+     "bbox": [
+      2266,
+      828,
+      2451,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    }
+   ],
+   "16611903374": [
+    {
+     "width": 3840,
+     "file": "md-fast-sample-file-chalkboard-studio.png",
+     "bbox": [
+      3546,
+      828,
+      3732,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 3840,
+     "file": "md-fast-sample-file-projector-studio.png",
+     "bbox": [
+      3546,
+      828,
+      3731,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    },
+    {
+     "width": 3840,
+     "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+     "bbox": [
+      3546,
+      828,
+      3732,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 3840,
+     "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+     "bbox": [
+      3546,
+      828,
+      3731,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    },
+    {
+     "width": 3840,
+     "file": "md-400-pollen-file-chalkboard-studio.png",
+     "bbox": [
+      3546,
+      828,
+      3732,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 3840,
+     "file": "md-400-pollen-file-projector-studio.png",
+     "bbox": [
+      3546,
+      828,
+      3731,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    }
+   ],
+   "16611089360": [
+    {
+     "width": 1920,
+     "file": "md-fast-sample-file-chalkboard-studio.png",
+     "bbox": [
+      1612,
+      781,
+      1812,
+      1049
+     ],
+     "pixels": 1656,
+     "peak": 217
+    },
+    {
+     "width": 1920,
+     "file": "md-fast-sample-file-projector-studio.png",
+     "bbox": [
+      1626,
+      828,
+      1811,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    },
+    {
+     "width": 1920,
+     "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+     "bbox": [
+      1626,
+      828,
+      1812,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 1920,
+     "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+     "bbox": [
+      1626,
+      828,
+      1811,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    },
+    {
+     "width": 1920,
+     "file": "md-400-pollen-file-chalkboard-studio.png",
+     "bbox": [
+      1626,
+      828,
+      1812,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 1920,
+     "file": "md-400-pollen-file-projector-studio.png",
+     "bbox": [
+      1626,
+      828,
+      1811,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    }
+   ],
+   "16611544861": [
+    {
+     "width": 1729,
+     "file": "md-fast-sample-file-chalkboard-studio.png",
+     "bbox": [
+      1421,
+      781,
+      1621,
+      840
+     ],
+     "pixels": 1638,
+     "peak": 217
+    },
+    {
+     "width": 1729,
+     "file": "md-fast-sample-file-projector-studio.png",
+     "bbox": [
+      1435,
+      828,
+      1620,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    },
+    {
+     "width": 1729,
+     "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+     "bbox": [
+      1435,
+      828,
+      1621,
+      840
+     ],
+     "pixels": 1631,
+     "peak": 217
+    },
+    {
+     "width": 1729,
+     "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+     "bbox": [
+      1435,
+      828,
+      1620,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    },
+    {
+     "width": 1729,
+     "file": "md-400-pollen-file-chalkboard-studio.png",
+     "bbox": [
+      1421,
+      781,
+      1621,
+      840
+     ],
+     "pixels": 1638,
+     "peak": 217
+    },
+    {
+     "width": 1729,
+     "file": "md-400-pollen-file-projector-studio.png",
+     "bbox": [
+      1435,
+      828,
+      1620,
+      840
+     ],
+     "pixels": 1589,
+     "peak": 211
+    }
+   ]
+  },
+  "outsideLabelExceptions": {
+   "1729": [
+    {
+     "width": 1729,
+     "file": "md-fast-sample-file-chalkboard-studio.png",
+     "bbox": [
+      1421,
+      781,
+      1422,
+      813
+     ],
+     "pixels": 7,
+     "peak": 26
+    },
+    {
+     "width": 1729,
+     "file": "md-400-pollen-file-chalkboard-studio.png",
+     "bbox": [
+      1421,
+      781,
+      1422,
+      813
+     ],
+     "pixels": 7,
+     "peak": 26
+    }
+   ],
+   "1920": [
+    {
+     "width": 1920,
+     "file": "md-fast-sample-file-chalkboard-studio.png",
+     "bbox": [
+      1612,
+      781,
+      1613,
+      1049
+     ],
+     "pixels": 25,
+     "peak": 26
+    }
+   ]
+  },
+  "images": [
+   {
+    "id": "md-fast-sample",
+    "width": 1280,
+    "after": "1635e318a5fca0a7a9aa119c4ec7248a5472c72195112dff481b0919686ca35c",
+    "before": "1635e318a5fca0a7a9aa119c4ec7248a5472c72195112dff481b0919686ca35c",
+    "file": "md-fast-sample-file-chalkboard-studio.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1280,
+    "after": "bd8a2975e82dae780d7f0612aa36870bf1a815451f516ecda33eb114efc9bb65",
+    "before": "bd8a2975e82dae780d7f0612aa36870bf1a815451f516ecda33eb114efc9bb65",
+    "file": "md-fast-sample-file-chalkboard-projected.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1280,
+    "after": "a7632031661f43512ae83d7b430e9528b4891246717bf0e837f65941a5f5f686",
+    "before": "a7632031661f43512ae83d7b430e9528b4891246717bf0e837f65941a5f5f686",
+    "file": "md-fast-sample-file-chalkboard-drag.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1280,
+    "after": "15c2923a964575b553ca2d526890e1e38bef92ec565a723a3aeb57f4d483969b",
+    "before": "15c2923a964575b553ca2d526890e1e38bef92ec565a723a3aeb57f4d483969b",
+    "file": "md-fast-sample-file-projector-studio.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1280,
+    "after": "81e607841f9c151e1637ad125e60419391fcd36f2f59a42b5327b7b914f41be8",
+    "before": "81e607841f9c151e1637ad125e60419391fcd36f2f59a42b5327b7b914f41be8",
+    "file": "md-fast-sample-file-projector-projected.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1280,
+    "after": "af48f7cb2cfa508dd1c374756da3f837e5cff06679f871210241e488d344e626",
+    "before": "af48f7cb2cfa508dd1c374756da3f837e5cff06679f871210241e488d344e626",
+    "file": "md-fast-sample-file-projector-drag.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1280,
+    "after": "b20ea4339e00132267e1d43f93b3f3d13ef1bcd36eb02fc6cff1ad0dc4d3d731",
+    "before": "b20ea4339e00132267e1d43f93b3f3d13ef1bcd36eb02fc6cff1ad0dc4d3d731",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1280,
+    "after": "78d10b2f25c684c8c18179007521b5a50d8a7c5676e0d07445a435cc9e7149dd",
+    "before": "78d10b2f25c684c8c18179007521b5a50d8a7c5676e0d07445a435cc9e7149dd",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1280,
+    "after": "2144ffeea3ee8fd95503703bf9f14842395333fe13443dd16ce88067fabada00",
+    "before": "2144ffeea3ee8fd95503703bf9f14842395333fe13443dd16ce88067fabada00",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1280,
+    "after": "77a57ec073ee63451edf9316656a56038638a2a29c6b6d8a6dbde57da4136722",
+    "before": "77a57ec073ee63451edf9316656a56038638a2a29c6b6d8a6dbde57da4136722",
+    "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1280,
+    "after": "f3800b777340bde6765655af5aaad2fe44c8a4f139655eac99dbc6c52cdb9aa4",
+    "before": "f3800b777340bde6765655af5aaad2fe44c8a4f139655eac99dbc6c52cdb9aa4",
+    "file": "kinetic-md-300-maxwell-file-projector-projected.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1280,
+    "after": "2f7b8f80996b6a164c6b33e9bb239fb9edb26496583113c79fe3accf9ab3d165",
+    "before": "2f7b8f80996b6a164c6b33e9bb239fb9edb26496583113c79fe3accf9ab3d165",
+    "file": "kinetic-md-300-maxwell-file-projector-drag.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1280,
+    "after": "24fcff1c0ca76765d7c655667d4dc92c5bc6309c3a7e476d185406b7b008f564",
+    "before": "24fcff1c0ca76765d7c655667d4dc92c5bc6309c3a7e476d185406b7b008f564",
+    "file": "md-400-pollen-file-chalkboard-studio.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1280,
+    "after": "5c00b274df26870232c373a5a49f78d7c9bbe6685a44277657a8fa23fdb49801",
+    "before": "5c00b274df26870232c373a5a49f78d7c9bbe6685a44277657a8fa23fdb49801",
+    "file": "md-400-pollen-file-chalkboard-projected.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1280,
+    "after": "eea9c123e3f1ffe1b33146b7483373cc6329502d307f63037eb1847b7a5f4508",
+    "before": "eea9c123e3f1ffe1b33146b7483373cc6329502d307f63037eb1847b7a5f4508",
+    "file": "md-400-pollen-file-chalkboard-drag.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1280,
+    "after": "186355ea6ced4a02b663381010e22c6d2bc5fb20c81f31239396f0199336dbaa",
+    "before": "186355ea6ced4a02b663381010e22c6d2bc5fb20c81f31239396f0199336dbaa",
+    "file": "md-400-pollen-file-projector-studio.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1280,
+    "after": "4331f9a458a66e75dd693a7e9b145cf80c6000f155a2a6a00be5c24c3a9ce162",
+    "before": "4331f9a458a66e75dd693a7e9b145cf80c6000f155a2a6a00be5c24c3a9ce162",
+    "file": "md-400-pollen-file-projector-projected.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1280,
+    "after": "1c0eaa16b6b71a9d5e563866ff3e8ee8ad2e9b8b064f1d08b662becaecda639c",
+    "before": "1c0eaa16b6b71a9d5e563866ff3e8ee8ad2e9b8b064f1d08b662becaecda639c",
+    "file": "md-400-pollen-file-projector-drag.png",
+    "oldArchive": 16609006083,
+    "currentArchive": 16611982948,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 3840,
+    "after": "79512202c9ba30862d872247cae070cf6c76b52d847dddb6f13dbcbad049bec9",
+    "before": "fbc1b7c7f4d38a8991b9518b978968357ef16afbac688ab321a6c3d0d117426c",
+    "file": "md-fast-sample-file-chalkboard-studio.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": false
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 3840,
+    "after": "05b0927286366cc3f8cb0afb63074330729fbe54f380a85621cb5a35c94a442b",
+    "before": "05b0927286366cc3f8cb0afb63074330729fbe54f380a85621cb5a35c94a442b",
+    "file": "md-fast-sample-file-chalkboard-projected.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 3840,
+    "after": "c4be947a7b450ed9d620ff1d34a4c9b204472c29039c82807ef65ad6b564cd5c",
+    "before": "c4be947a7b450ed9d620ff1d34a4c9b204472c29039c82807ef65ad6b564cd5c",
+    "file": "md-fast-sample-file-chalkboard-drag.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 3840,
+    "after": "8c00aee5c713b58cab8086417b612c63085981b177ff7a8254b571a66e415c41",
+    "before": "70ed9c7025b92a14787a92dac28afacab22724f45d021fc651ebb3583b23fd82",
+    "file": "md-fast-sample-file-projector-studio.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": false
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 3840,
+    "after": "0b76755362b529eb905ccf7f4060447f05315234c7725891cd8085392a9fc50f",
+    "before": "0b76755362b529eb905ccf7f4060447f05315234c7725891cd8085392a9fc50f",
+    "file": "md-fast-sample-file-projector-projected.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 3840,
+    "after": "0972143b13b01e5c8d4532c432b23d88e231e6d928c5fae746924e7c5e10da36",
+    "before": "0972143b13b01e5c8d4532c432b23d88e231e6d928c5fae746924e7c5e10da36",
+    "file": "md-fast-sample-file-projector-drag.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 3840,
+    "after": "6dc506b5b0b506b8c8147c80328d9eed31ed9123ae196dbd37c8e38573267e53",
+    "before": "28ca3c1916304ccf9c65297feffb88533d540a693c00a98edcfcec05b4c114a0",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": false
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 3840,
+    "after": "f0b4d3c4882f167c74ce7b444147e0951425a8819a72c3c2a0d217be9414fbff",
+    "before": "f0b4d3c4882f167c74ce7b444147e0951425a8819a72c3c2a0d217be9414fbff",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 3840,
+    "after": "844bdf512d7300b29b3526e5a8a88811c668fa1501be8d0ee503330b43ad4c04",
+    "before": "844bdf512d7300b29b3526e5a8a88811c668fa1501be8d0ee503330b43ad4c04",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 3840,
+    "after": "b113801e819851d6f25905024a35780fc9f32e72f56795c9dc7c58a031ff18a8",
+    "before": "6ae3382bb8a71ad7d7ed0890dde6526c0db72b02a6f416b6dc46506524550482",
+    "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": false
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 3840,
+    "after": "6888aba5d23c08a4aa0104009dfa210223962d1eeaaf6973f36bbd8343e3f732",
+    "before": "6888aba5d23c08a4aa0104009dfa210223962d1eeaaf6973f36bbd8343e3f732",
+    "file": "kinetic-md-300-maxwell-file-projector-projected.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 3840,
+    "after": "529036e9dd042f6a3c4d8b2528d12ba9c1484b48827b81ff5b6cb05b42277cd4",
+    "before": "529036e9dd042f6a3c4d8b2528d12ba9c1484b48827b81ff5b6cb05b42277cd4",
+    "file": "kinetic-md-300-maxwell-file-projector-drag.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 3840,
+    "after": "6869aa14516a4b838d2de99c56c6bce75dc09af4135bf030a19935433240b9a7",
+    "before": "0f9beb66c481478d28b0e5fcf772a59f2522c28f40609757fde063c5becf5a56",
+    "file": "md-400-pollen-file-chalkboard-studio.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": false
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 3840,
+    "after": "3b570868d571f367f64c8deb3dcebdd1fcf97ee630c6456a440c27cae6409a66",
+    "before": "3b570868d571f367f64c8deb3dcebdd1fcf97ee630c6456a440c27cae6409a66",
+    "file": "md-400-pollen-file-chalkboard-projected.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 3840,
+    "after": "c22d013ae929e44d67049adcccff01e5cd9ecbc7ec0a939e2366c018581c7c69",
+    "before": "c22d013ae929e44d67049adcccff01e5cd9ecbc7ec0a939e2366c018581c7c69",
+    "file": "md-400-pollen-file-chalkboard-drag.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 3840,
+    "after": "d6682f452bdd4e4d9a90e9624c1abccd99f1c60645d63760a3ead3e29aca3443",
+    "before": "5041bcc00ff4dbc3eca7d7405be19874801abceef1e2efc72c1afc9fa6d2507e",
+    "file": "md-400-pollen-file-projector-studio.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": false
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 3840,
+    "after": "61254d5b19a8e573e98a6ab1b3d61f7818620f2236dda92a4e3e344ca0015827",
+    "before": "61254d5b19a8e573e98a6ab1b3d61f7818620f2236dda92a4e3e344ca0015827",
+    "file": "md-400-pollen-file-projector-projected.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 3840,
+    "after": "4cd34293c722971df2352daf12602326377d0abbb65e004d21233886cdec0061",
+    "before": "4cd34293c722971df2352daf12602326377d0abbb65e004d21233886cdec0061",
+    "file": "md-400-pollen-file-projector-drag.png",
+    "oldArchive": 16608663740,
+    "currentArchive": 16611903374,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1024,
+    "after": "d9e947a8047d2082597409e0a14ffdaa731cbed91a9e91e1338de5792991a302",
+    "before": "d9e947a8047d2082597409e0a14ffdaa731cbed91a9e91e1338de5792991a302",
+    "file": "md-fast-sample-file-chalkboard-studio.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1024,
+    "after": "03a8a8318880e7d2d97e74c511412086266ac51b1403a60041def7b7544fda27",
+    "before": "03a8a8318880e7d2d97e74c511412086266ac51b1403a60041def7b7544fda27",
+    "file": "md-fast-sample-file-chalkboard-projected.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1024,
+    "after": "eb5db8fb9649aefc8cfff422d6ecbfc3711b070dbb57ca71da76e0b45dc8eaeb",
+    "before": "eb5db8fb9649aefc8cfff422d6ecbfc3711b070dbb57ca71da76e0b45dc8eaeb",
+    "file": "md-fast-sample-file-chalkboard-drag.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1024,
+    "after": "85e772e89ee553b77bc8f1526983fd3d418617257083c290d5764061218ba3c3",
+    "before": "85e772e89ee553b77bc8f1526983fd3d418617257083c290d5764061218ba3c3",
+    "file": "md-fast-sample-file-projector-studio.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1024,
+    "after": "f6ba0e3d7dec3a824ce6e9bf83ad95624b05d3281976b54391681ce15414beb6",
+    "before": "f6ba0e3d7dec3a824ce6e9bf83ad95624b05d3281976b54391681ce15414beb6",
+    "file": "md-fast-sample-file-projector-projected.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1024,
+    "after": "7ecf660ed487799f56485902aef93c2d0b00edb6451bdcf99b6deb8c79f6e814",
+    "before": "7ecf660ed487799f56485902aef93c2d0b00edb6451bdcf99b6deb8c79f6e814",
+    "file": "md-fast-sample-file-projector-drag.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1024,
+    "after": "327e8063e89fc4397da4690b895f896a1c9630ca5886311d31f7fb5866b442ca",
+    "before": "327e8063e89fc4397da4690b895f896a1c9630ca5886311d31f7fb5866b442ca",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1024,
+    "after": "9060ce598aad8ae408ae94b8157b9221eb86394550f6fbb46963b24f80a482bf",
+    "before": "9060ce598aad8ae408ae94b8157b9221eb86394550f6fbb46963b24f80a482bf",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1024,
+    "after": "777e90a1b9617ec481ff5a940980fa77731e781152554f19baee0186470e0a3a",
+    "before": "777e90a1b9617ec481ff5a940980fa77731e781152554f19baee0186470e0a3a",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1024,
+    "after": "c81492d6598acb91148005d44e2bfe44f61cdec7f00287af625333bce187e7b2",
+    "before": "c81492d6598acb91148005d44e2bfe44f61cdec7f00287af625333bce187e7b2",
+    "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1024,
+    "after": "9cef446feb709c33d71709032cbb7a3978c0abdc36194b4a241c6a92fc0c079f",
+    "before": "9cef446feb709c33d71709032cbb7a3978c0abdc36194b4a241c6a92fc0c079f",
+    "file": "kinetic-md-300-maxwell-file-projector-projected.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1024,
+    "after": "5daef54667f039b40bd9800c8055e48415bd0e87608b50873f5976474f4c6098",
+    "before": "5daef54667f039b40bd9800c8055e48415bd0e87608b50873f5976474f4c6098",
+    "file": "kinetic-md-300-maxwell-file-projector-drag.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1024,
+    "after": "c05fbc9c179ec48a9a61e000047405640db87077b6e9c4bb1a91edce60b7fb0d",
+    "before": "c05fbc9c179ec48a9a61e000047405640db87077b6e9c4bb1a91edce60b7fb0d",
+    "file": "md-400-pollen-file-chalkboard-studio.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1024,
+    "after": "abc12a110d30cb3a09355a780294930dd23dfcf5940e115d091e3db316cf3073",
+    "before": "abc12a110d30cb3a09355a780294930dd23dfcf5940e115d091e3db316cf3073",
+    "file": "md-400-pollen-file-chalkboard-projected.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1024,
+    "after": "dba253cb729bc13f6699a3a8f69eed752961138de20a024075930977324c7f06",
+    "before": "dba253cb729bc13f6699a3a8f69eed752961138de20a024075930977324c7f06",
+    "file": "md-400-pollen-file-chalkboard-drag.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1024,
+    "after": "d7265b983adcad603be534cd32a7ea7a27884c13f8085e2f1c7a9dbb02e83c5d",
+    "before": "d7265b983adcad603be534cd32a7ea7a27884c13f8085e2f1c7a9dbb02e83c5d",
+    "file": "md-400-pollen-file-projector-studio.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1024,
+    "after": "161087d395e89457f1f5bccc3b787889cf82b1acbe7f3778745c7f6694fb13e3",
+    "before": "161087d395e89457f1f5bccc3b787889cf82b1acbe7f3778745c7f6694fb13e3",
+    "file": "md-400-pollen-file-projector-projected.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1024,
+    "after": "d57dbc673ff071f9cf400399ca4b98ab6f5c7da3ddc92ce66d8420108719877a",
+    "before": "d57dbc673ff071f9cf400399ca4b98ab6f5c7da3ddc92ce66d8420108719877a",
+    "file": "md-400-pollen-file-projector-drag.png",
+    "oldArchive": 16608723337,
+    "currentArchive": 16612013071,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 2560,
+    "after": "ac15ca0bdd3f2dc855099dae4f96e109ca7a10bab6e75d02516dabd1e832e6f8",
+    "before": "568ee7298ef7ca9fd9680fde799cc22d1bf027ee093315b6003f7c63be19d710",
+    "file": "md-fast-sample-file-chalkboard-studio.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": false
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 2560,
+    "after": "6924d2f76b793bd24f5339c82e50b931be931c7af7c9843518230e0bbf62ea3c",
+    "before": "6924d2f76b793bd24f5339c82e50b931be931c7af7c9843518230e0bbf62ea3c",
+    "file": "md-fast-sample-file-chalkboard-projected.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 2560,
+    "after": "c6b340ba79bed44137272ccf42dfae2b95552fdc54efbc1b74c4a39f5e2ee7f6",
+    "before": "c6b340ba79bed44137272ccf42dfae2b95552fdc54efbc1b74c4a39f5e2ee7f6",
+    "file": "md-fast-sample-file-chalkboard-drag.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 2560,
+    "after": "498d5c7edfcc719e92ae8b61dc21747c0d297e1c14e06e80c63ddd3cb99b92c7",
+    "before": "8b094bd79bea0e0cd0644ec1eb1ce31afe215d123a3a8374ce720e1cb8fc8fae",
+    "file": "md-fast-sample-file-projector-studio.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": false
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 2560,
+    "after": "98d0bc374647249d4daba245fea913dda4140f75a0e6e74204bb22cd688058ad",
+    "before": "98d0bc374647249d4daba245fea913dda4140f75a0e6e74204bb22cd688058ad",
+    "file": "md-fast-sample-file-projector-projected.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 2560,
+    "after": "7dfde7934dc86211f0e5bb9c9755ad8d992f407875c67485cf147901aab8d621",
+    "before": "7dfde7934dc86211f0e5bb9c9755ad8d992f407875c67485cf147901aab8d621",
+    "file": "md-fast-sample-file-projector-drag.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 2560,
+    "after": "2a1f886024bff4919183da93c65aafd91942eccea1326274a9920b11ce587dcb",
+    "before": "a9db554e2b432bd294523541fade547c39b67dee4da2041691af94d11a4b5788",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": false
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 2560,
+    "after": "2bfd474bce00bba11fa01b252ec4f5d3001a76d1b983c7b82e36dcbb1faba2b6",
+    "before": "2bfd474bce00bba11fa01b252ec4f5d3001a76d1b983c7b82e36dcbb1faba2b6",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 2560,
+    "after": "46cc80e3e26822266360d0a8c2afec2865a6a11ee4739decba1d7304259a00dc",
+    "before": "46cc80e3e26822266360d0a8c2afec2865a6a11ee4739decba1d7304259a00dc",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 2560,
+    "after": "7c146e1e91b254830f5a66a3c4e152720ea08a0e13a633087f7cd3a3bd57fd9e",
+    "before": "0147f21991bd825789d2fb5fc1eefb20ffc89e4ad5084d8d2205cc45793a6690",
+    "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": false
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 2560,
+    "after": "b6850b4333469e3d4824cd20ac051bb17349f9f4ea22835986d8f98cbe04b81b",
+    "before": "b6850b4333469e3d4824cd20ac051bb17349f9f4ea22835986d8f98cbe04b81b",
+    "file": "kinetic-md-300-maxwell-file-projector-projected.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 2560,
+    "after": "a850e3b47f96d964c633d1537270969de41fcadea8e2339b07c0d873bea67285",
+    "before": "a850e3b47f96d964c633d1537270969de41fcadea8e2339b07c0d873bea67285",
+    "file": "kinetic-md-300-maxwell-file-projector-drag.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 2560,
+    "after": "4156cc8ff293838e721d2c977d2c95ec51d56f7d3c65a0a89a385835f0c7a889",
+    "before": "67aa89edc74bc75074c9e91f3aff33efb070c557de2c5f8f87e4f464c6d81364",
+    "file": "md-400-pollen-file-chalkboard-studio.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": false
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 2560,
+    "after": "d77ab305cd0595ab1617ec1d748d26c58ca96c00607ae173019d78cbb8296e2e",
+    "before": "d77ab305cd0595ab1617ec1d748d26c58ca96c00607ae173019d78cbb8296e2e",
+    "file": "md-400-pollen-file-chalkboard-projected.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 2560,
+    "after": "43ec5da970fc684edf012c7f9ef19739cdfef3e0da5266dd43881d0983b3af5b",
+    "before": "43ec5da970fc684edf012c7f9ef19739cdfef3e0da5266dd43881d0983b3af5b",
+    "file": "md-400-pollen-file-chalkboard-drag.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 2560,
+    "after": "429c03291c5952f9c703f9926f703a4da1e3f09d0e835411a4f0bf38b0c713ab",
+    "before": "e6f54396a0d3ab8c8bc047a4759816a9d80a9980da5edf3cbb2f57041f17e8be",
+    "file": "md-400-pollen-file-projector-studio.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": false
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 2560,
+    "after": "b0547937cab64456b732effc9c72bbfbc1f86849d1ea7abf9efc38029f2162a2",
+    "before": "b0547937cab64456b732effc9c72bbfbc1f86849d1ea7abf9efc38029f2162a2",
+    "file": "md-400-pollen-file-projector-projected.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 2560,
+    "after": "363169b384c355ef475baef9af92b53d2e97f59a5ac8314e512e5a646d24bb42",
+    "before": "363169b384c355ef475baef9af92b53d2e97f59a5ac8314e512e5a646d24bb42",
+    "file": "md-400-pollen-file-projector-drag.png",
+    "oldArchive": 16608743328,
+    "currentArchive": 16611888242,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1729,
+    "after": "17a3febdd2f2234b35468a3378b44a56e61623dec4f6c52139d488317dfd7e39",
+    "before": "fd439ef339f841710c7e735866dbe3206771f712c5dfaaddf7c79e12573327f5",
+    "file": "md-fast-sample-file-chalkboard-studio.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": false
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1729,
+    "after": "79b49cde46b032b519b1c97e48b3a3bc25dd00751448869c1f95e4934d0c4af1",
+    "before": "79b49cde46b032b519b1c97e48b3a3bc25dd00751448869c1f95e4934d0c4af1",
+    "file": "md-fast-sample-file-chalkboard-projected.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1729,
+    "after": "6633ef71661570a3ff2cf8014e28c1e3a1c6812284f866ba74966a9586858897",
+    "before": "6633ef71661570a3ff2cf8014e28c1e3a1c6812284f866ba74966a9586858897",
+    "file": "md-fast-sample-file-chalkboard-drag.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1729,
+    "after": "eca002207db96cf1feb5b8f0599ead4ec9bf143f1e33b9492ddf2e2016063ace",
+    "before": "4b31ec3e57a4a3624b42b2c1f3635b837f8cb022790621c8c7f2681ed1455d22",
+    "file": "md-fast-sample-file-projector-studio.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": false
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1729,
+    "after": "384d568e1e4ba441ef86e9b79c88fe64c9c9be6ddbec089bc4fdc3b046ba1e0c",
+    "before": "384d568e1e4ba441ef86e9b79c88fe64c9c9be6ddbec089bc4fdc3b046ba1e0c",
+    "file": "md-fast-sample-file-projector-projected.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1729,
+    "after": "f4fbc76fc46a2afb951cc17c074802c6366f8485f852a309982e14fd0cf877c8",
+    "before": "f4fbc76fc46a2afb951cc17c074802c6366f8485f852a309982e14fd0cf877c8",
+    "file": "md-fast-sample-file-projector-drag.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1729,
+    "after": "a9fd3df4326220a4a003012d0ba01450247f5a9cea7d56f13f997748a59ece04",
+    "before": "8223075d2df1500a935055ac66218e93241f22719ff1f79c01877d4fa8fa62ff",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": false
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1729,
+    "after": "5cf77da5cee6e4644813f50e8c544da17d8d9a2819efc5f604c456968fa11ef8",
+    "before": "5cf77da5cee6e4644813f50e8c544da17d8d9a2819efc5f604c456968fa11ef8",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1729,
+    "after": "07fafdd383bae2db2457776a1f936af4446cd84b0f096f283b51f25eb99ffd39",
+    "before": "07fafdd383bae2db2457776a1f936af4446cd84b0f096f283b51f25eb99ffd39",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1729,
+    "after": "4ce9400cfd3cfcd60e48734e31a0fb6694070d710d57f69958f72649f91b454d",
+    "before": "3098cdfef7633351db4021dedd9d2d80280e9c3770f93938a692068c0365464a",
+    "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": false
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1729,
+    "after": "a68c0581d6220ba29a0bd9e92cafb8c4d20a278428bbc047c28d38507a0b5a13",
+    "before": "a68c0581d6220ba29a0bd9e92cafb8c4d20a278428bbc047c28d38507a0b5a13",
+    "file": "kinetic-md-300-maxwell-file-projector-projected.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1729,
+    "after": "a8492d7ea5f190d56775b1ef79234427d46a42e3c8b10a3f198d5ec7fbf51246",
+    "before": "a8492d7ea5f190d56775b1ef79234427d46a42e3c8b10a3f198d5ec7fbf51246",
+    "file": "kinetic-md-300-maxwell-file-projector-drag.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1729,
+    "after": "39eb52b78ee1ce455c7a6282f8ae65cf5fd9cc0dd72679197c4ea9c63d12056a",
+    "before": "5da457d285137a925e69930cb9dc32417f5e7c6dc7e6b0de72f2c7c17aa66302",
+    "file": "md-400-pollen-file-chalkboard-studio.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": false
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1729,
+    "after": "ec8d75c9b5ca41ad663be97aac06e1338b65c81e858303f91002964f0b6156de",
+    "before": "ec8d75c9b5ca41ad663be97aac06e1338b65c81e858303f91002964f0b6156de",
+    "file": "md-400-pollen-file-chalkboard-projected.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1729,
+    "after": "9d279fd6b60e244afbc3cee978facb0badb8c94e750c6e30895c0512bd7e9154",
+    "before": "9d279fd6b60e244afbc3cee978facb0badb8c94e750c6e30895c0512bd7e9154",
+    "file": "md-400-pollen-file-chalkboard-drag.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1729,
+    "after": "c6d759de3edfacd362c6c0309bd63b464bc969c1f31a03424756571641d65655",
+    "before": "02e7787754d8c9b9ccb24d93da6daf89192b2692c094fd96c87eb87248111ac5",
+    "file": "md-400-pollen-file-projector-studio.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": false
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1729,
+    "after": "0e6714a4acbb8bc63ab4ad4cae20842ec330f569672ec25f1c5eec65d7db6b15",
+    "before": "0e6714a4acbb8bc63ab4ad4cae20842ec330f569672ec25f1c5eec65d7db6b15",
+    "file": "md-400-pollen-file-projector-projected.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1729,
+    "after": "a13801b6972aa0261a704d0723eb765b8c6976544bc158498725e9d6d9a130e5",
+    "before": "a13801b6972aa0261a704d0723eb765b8c6976544bc158498725e9d6d9a130e5",
+    "file": "md-400-pollen-file-projector-drag.png",
+    "oldArchive": 16609036164,
+    "currentArchive": 16611544861,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1920,
+    "after": "dc77415286871eb818c92671ecf5803da7a21ddfd32c208fa2cc1070dd267d02",
+    "before": "7d39bbf12701e37620f8431af75591c4c6627e8989b06e2b7993f1c1086b3b61",
+    "file": "md-fast-sample-file-chalkboard-studio.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": false
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1920,
+    "after": "d6fb7119579cbd72f010913bd90b8921ee0a846906c7577bb9bb9a589b1eba4b",
+    "before": "d6fb7119579cbd72f010913bd90b8921ee0a846906c7577bb9bb9a589b1eba4b",
+    "file": "md-fast-sample-file-chalkboard-projected.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1920,
+    "after": "557c72de6d5b5a6b67990e49160468ecf3d113230c9ad9e19cfbc140c4969621",
+    "before": "557c72de6d5b5a6b67990e49160468ecf3d113230c9ad9e19cfbc140c4969621",
+    "file": "md-fast-sample-file-chalkboard-drag.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1920,
+    "after": "5e12905548b924b1d3dab94b6e52ce5c53c74438185da8ad819fc09c6b6005b1",
+    "before": "ae395f81b6be4ab2ea69eeb5aba8bd6481c36306a018506c7f89372522a2f93d",
+    "file": "md-fast-sample-file-projector-studio.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": false
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1920,
+    "after": "b13606ea3739f606e7c6a094f86d726d1fff4a51515a5252b49975558be2204d",
+    "before": "b13606ea3739f606e7c6a094f86d726d1fff4a51515a5252b49975558be2204d",
+    "file": "md-fast-sample-file-projector-projected.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "md-fast-sample",
+    "width": 1920,
+    "after": "d8f80912b6f4e40ae61f9232eeed4972e4075b461534f4ec9e7883d9ff9d6833",
+    "before": "d8f80912b6f4e40ae61f9232eeed4972e4075b461534f4ec9e7883d9ff9d6833",
+    "file": "md-fast-sample-file-projector-drag.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1920,
+    "after": "cc3fb48676aa67f917a206da2bb67f80281076d4fb9994c8196da86b9e4d7b61",
+    "before": "4329bb9dd6244a92b7269d43139731cfe650e0c39d1bd9d38f75d92b32104e74",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": false
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1920,
+    "after": "95e84754c36040ad9bccd896e9e6859ee296d23eee8c39828dfb5dadad654092",
+    "before": "95e84754c36040ad9bccd896e9e6859ee296d23eee8c39828dfb5dadad654092",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1920,
+    "after": "5aa2971d5b916c624226843ce5908daa8297b9bbf240774075dd45133758d5cd",
+    "before": "5aa2971d5b916c624226843ce5908daa8297b9bbf240774075dd45133758d5cd",
+    "file": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1920,
+    "after": "b1b0e3b09ff11531bcfcbbef8f8644c941840c15ca3bbde5fd4ee1f0ce5927b4",
+    "before": "a803bf1ec2fc654443a383120e4f7c225686389e291440890b1d09f9b326faf9",
+    "file": "kinetic-md-300-maxwell-file-projector-studio.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": false
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1920,
+    "after": "7a90ada3415db5a98be9f7294b619cbe3f69c18f31b24a4e143fe3911eb15d8d",
+    "before": "7a90ada3415db5a98be9f7294b619cbe3f69c18f31b24a4e143fe3911eb15d8d",
+    "file": "kinetic-md-300-maxwell-file-projector-projected.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "kinetic-md-300-maxwell",
+    "width": 1920,
+    "after": "29b30b6c6c8f119a42b1677f8e1e425193099cda2dc9eade8904a3ffe805e2bb",
+    "before": "29b30b6c6c8f119a42b1677f8e1e425193099cda2dc9eade8904a3ffe805e2bb",
+    "file": "kinetic-md-300-maxwell-file-projector-drag.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1920,
+    "after": "530f7d2434737eb79954a7d44a09618f1981bac5ce38a4beb11c678d661e297a",
+    "before": "c66450dc55b05fb3d0cc655f0c4b2c0de3abf13200334afb3ae151c7865312f6",
+    "file": "md-400-pollen-file-chalkboard-studio.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": false
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1920,
+    "after": "5eba2dfb3e3e380fb5cc37be491d76ddbf327e96d77196b20f90c9dcfec319ab",
+    "before": "5eba2dfb3e3e380fb5cc37be491d76ddbf327e96d77196b20f90c9dcfec319ab",
+    "file": "md-400-pollen-file-chalkboard-projected.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1920,
+    "after": "13456f649b8c88b14faf32aedf98d9fc28b82163ed1922a64ab37633e98cc02f",
+    "before": "13456f649b8c88b14faf32aedf98d9fc28b82163ed1922a64ab37633e98cc02f",
+    "file": "md-400-pollen-file-chalkboard-drag.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1920,
+    "after": "12983e5a73a164bb6d0ce6fbbd11704c42ff9170f79bb95a4f479d9b4df89ea0",
+    "before": "ad7f980b8b686941a69fbccbf99e637c08a4a41e89a1724add1a2ac7df97e51d",
+    "file": "md-400-pollen-file-projector-studio.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": false
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1920,
+    "after": "a72db87e1ca0c65041a614383567e2d92173688a3b66562d73ddf062a51567d7",
+    "before": "a72db87e1ca0c65041a614383567e2d92173688a3b66562d73ddf062a51567d7",
+    "file": "md-400-pollen-file-projector-projected.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   },
+   {
+    "id": "md-400-pollen",
+    "width": 1920,
+    "after": "0dde80433b1845fb2ea7d210aa3463f82218a7bf3a7d33a814aea2f89471fef6",
+    "before": "0dde80433b1845fb2ea7d210aa3463f82218a7bf3a7d33a814aea2f89471fef6",
+    "file": "md-400-pollen-file-projector-drag.png",
+    "oldArchive": 16608428972,
+    "currentArchive": 16611089360,
+    "exact": true
+   }
+  ]
+ },
+ "observations": {
+  "16611982948": {
+   "zip": "sha256:865fae2818c9cea220f896c90ac09b13af035c2c04b47fa5fa12412840d117ee",
+   "gas": {
+    "zip": "sha256:865fae2818c9cea220f896c90ac09b13af035c2c04b47fa5fa12412840d117ee",
+    "rows": [
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-fast-sample-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 179581,
+        "sha256": "1635e318a5fca0a7a9aa119c4ec7248a5472c72195112dff481b0919686ca35c"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 131897,
+        "sha256": "bd8a2975e82dae780d7f0612aa36870bf1a815451f516ecda33eb114efc9bb65"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 131914,
+        "sha256": "a7632031661f43512ae83d7b430e9528b4891246717bf0e837f65941a5f5f686"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        940,
+        430
+       ],
+       "origin": [
+        405.8,
+        269.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        159.48224,
+        194.00992000000002
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        14.1875,
+        122.03125,
+        973,
+        585
+       ],
+       "origin": [
+        422.8475,
+        391.13125
+       ],
+       "ppm": 143.208,
+       "start": [
+        87.74078000000003,
+        288.02149000000003
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        87.74078000000003,
+        288.02149000000003
+       ],
+       "end": [
+        87.74078000000003,
+        362.01229
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-fast-sample-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 180461,
+        "sha256": "15c2923a964575b553ca2d526890e1e38bef92ec565a723a3aeb57f4d483969b"
+       },
+       {
+        "name": "md-fast-sample-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 131377,
+        "sha256": "81e607841f9c151e1637ad125e60419391fcd36f2f59a42b5327b7b914f41be8"
+       },
+       {
+        "name": "md-fast-sample-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 131376,
+        "sha256": "af48f7cb2cfa508dd1c374756da3f837e5cff06679f871210241e488d344e626"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        940,
+        430
+       ],
+       "origin": [
+        405.8,
+        269.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        159.48224,
+        194.00992000000002
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        14.1875,
+        122.03125,
+        973,
+        585
+       ],
+       "origin": [
+        422.8475,
+        391.13125
+       ],
+       "ppm": 143.208,
+       "start": [
+        87.74078000000003,
+        288.02149000000003
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        87.74078000000003,
+        288.02149000000003
+       ],
+       "end": [
+        87.74078000000003,
+        362.01229
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 192631,
+        "sha256": "b20ea4339e00132267e1d43f93b3f3d13ef1bcd36eb02fc6cff1ad0dc4d3d731"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 144962,
+        "sha256": "78d10b2f25c684c8c18179007521b5a50d8a7c5676e0d07445a435cc9e7149dd"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 145655,
+        "sha256": "2144ffeea3ee8fd95503703bf9f14842395333fe13443dd16ce88067fabada00"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        940,
+        430
+       ],
+       "origin": [
+        405.8,
+        269.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        159.48224,
+        302.78272000000004
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        14.1875,
+        122.03125,
+        973,
+        585
+       ],
+       "origin": [
+        422.8475,
+        391.13125
+       ],
+       "ppm": 143.208,
+       "start": [
+        87.74078000000003,
+        436.00309000000004
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        87.74078000000003,
+        436.00309000000004
+       ],
+       "end": [
+        87.74078000000003,
+        288.02149000000003
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 193201,
+        "sha256": "77a57ec073ee63451edf9316656a56038638a2a29c6b6d8a6dbde57da4136722"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 144766,
+        "sha256": "f3800b777340bde6765655af5aaad2fe44c8a4f139655eac99dbc6c52cdb9aa4"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 145208,
+        "sha256": "2f7b8f80996b6a164c6b33e9bb239fb9edb26496583113c79fe3accf9ab3d165"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        940,
+        430
+       ],
+       "origin": [
+        405.8,
+        269.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        159.48224,
+        302.78272000000004
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        14.1875,
+        122.03125,
+        973,
+        585
+       ],
+       "origin": [
+        422.8475,
+        391.13125
+       ],
+       "ppm": 143.208,
+       "start": [
+        87.74078000000003,
+        436.00309000000004
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        87.74078000000003,
+        436.00309000000004
+       ],
+       "end": [
+        87.74078000000003,
+        288.02149000000003
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-400-pollen-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 199929,
+        "sha256": "24fcff1c0ca76765d7c655667d4dc92c5bc6309c3a7e476d185406b7b008f564"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 156117,
+        "sha256": "5c00b274df26870232c373a5a49f78d7c9bbe6685a44277657a8fa23fdb49801"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 156853,
+        "sha256": "eea9c123e3f1ffe1b33146b7483373cc6329502d307f63037eb1847b7a5f4508"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        940,
+        430
+       ],
+       "origin": [
+        405.8,
+        269.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        159.48224,
+        302.78272000000004
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        14.1875,
+        122.03125,
+        973,
+        585
+       ],
+       "origin": [
+        422.8475,
+        391.13125
+       ],
+       "ppm": 143.208,
+       "start": [
+        87.74078000000003,
+        436.00309000000004
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        87.74078000000003,
+        436.00309000000004
+       ],
+       "end": [
+        87.74078000000003,
+        288.02149000000003
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-400-pollen-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 200174,
+        "sha256": "186355ea6ced4a02b663381010e22c6d2bc5fb20c81f31239396f0199336dbaa"
+       },
+       {
+        "name": "md-400-pollen-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 155007,
+        "sha256": "4331f9a458a66e75dd693a7e9b145cf80c6000f155a2a6a00be5c24c3a9ce162"
+       },
+       {
+        "name": "md-400-pollen-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 155682,
+        "sha256": "1c0eaa16b6b71a9d5e563866ff3e8ee8ad2e9b8b064f1d08b662becaecda639c"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        940,
+        430
+       ],
+       "origin": [
+        405.8,
+        269.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        159.48224,
+        302.78272000000004
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        14.1875,
+        122.03125,
+        973,
+        585
+       ],
+       "origin": [
+        422.8475,
+        391.13125
+       ],
+       "ppm": 143.208,
+       "start": [
+        87.74078000000003,
+        436.00309000000004
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        87.74078000000003,
+        436.00309000000004
+       ],
+       "end": [
+        87.74078000000003,
+        288.02149000000003
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     }
+    ],
+    "kind": "gesture",
+    "report": "b88126a21a36364c5225e09e1300b94782d7d5a2b24ac8dbf5e4cc785d795b6a",
+    "width": 1280,
+    "base": "6c1d1e05cc9933a7f62d765fdb6fe0321900488f3cdb07d93909eb2fed746b16",
+    "product": "c01339fa6896f760f6f411cf439459022f59d140",
+    "runner": "795b624cd795037512f54ac1abd72e3ca4789829"
+   },
+   "static": {
+    "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+    "report": "94200cbcc30dacdb22d0e82f285a234ab3e43566b9ee11da600b90087091ff1e",
+    "native": {
+     "file": "offline/thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+     "bytes": 2190130,
+     "sha256": "77e4b3efc1d24d8861956f23187bc383eabe435c43b1f60f9e1649af357d5129"
+    },
+    "source": "795b624cd795037512f54ac1abd72e3ca4789829",
+    "rows": [
+     {
+      "W": 390,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       16
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "f5af82e0ecf8217a9718ced6709ec44f7240953eac37dfc8f0d3c78fc52c1558",
+       "068f6fd6655c4ab0474c6b1248278d5c0fd64ce316ffe4704f615d4042b99680",
+       "e637d5486c0456867e8c063b85983e83b7f0d39d8de29e5cb726a874c8223579"
+      ],
+      "target": 500,
+      "after": {
+       "n": 1,
+       "eta": 9.999999999999998,
+       "W": 380.92325187639676,
+       "maxAbs": 2.327362145391573e-12
+      }
+     },
+     {
+      "W": 390,
+      "theme": "projector",
+      "title": [
+       16,
+       16
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "5ad6515f96a98e1f67273fcbccd74a0e7a488187f4ec390f503c4f7f960770d8",
+       "537d7d44ac7cc2ee872de29b5a3e69d647406aa45cf3b83063e8c7a87459f1fc",
+       "56ae1ef3deb605a68882878455195c320a1a404ffaa3340d78672d02656c4d71"
+      ],
+      "target": 500,
+      "after": {
+       "n": 1,
+       "eta": 9.999999999999998,
+       "W": 380.92325187639676,
+       "maxAbs": 2.327362145391573e-12
+      }
+     },
+     {
+      "W": 1024,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       19
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "c119756019d3acd636beb0fe26d8f66a7cc0e09eeb012dd9354d0907ae4ab660",
+       "d31e05d78d490ce24950d88c176e33331b6205ca51773914b3010fd70f669b9a",
+       "d5f9e1b57981eea37abd6a6ea14c1dc50f0241d8a0cd3311bfbabef3753aeb2c"
+      ],
+      "target": 500,
+      "after": {
+       "n": 1,
+       "eta": 9.999999999999998,
+       "W": 380.92325187639676,
+       "maxAbs": 2.327362145391573e-12
+      }
+     },
+     {
+      "W": 1024,
+      "theme": "projector",
+      "title": [
+       16,
+       19
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "78ad59069476994f2f9aa80cad978d87faa3f20d2ffe9203124ad0e86d2a21a6",
+       "c2b8c421ca3fe2e428cc4af0005fc761d6a04f74d2c120d4ff0529aed19dca7d",
+       "4c933eded340a851f90f903858dbf2714fc8f7aa98843de83b9f55a0618b6626"
+      ],
+      "target": 500,
+      "after": {
+       "n": 1,
+       "eta": 9.999999999999998,
+       "W": 380.92325187639676,
+       "maxAbs": 2.327362145391573e-12
+      }
+     },
+     {
+      "W": 1280,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       21.12
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "782b2adfa999c1e68dcf53ea8bd9b1b829fb914baf093d8f93f2ec4b4702e4b1",
+       "c4c96dad49f7b17a5ad0da4e3fa71fb95d5df2f1169b61ef037bb8841b979c77"
+      ]
+     },
+     {
+      "W": 1280,
+      "theme": "projector",
+      "title": [
+       16,
+       21.12
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "77c6ecf7ac8319fd964714085a26bba38eb0f075796311bc688d3f89fadb0581",
+       "e547a9ce6d8dc809b0797a54d1421f2bdfae5f38c00d959fe258e30046ff3dab"
+      ]
+     },
+     {
+      "W": 1729,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       28.5285
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "fd6f0a38471e7987d17b102e460c81b0bb971fa3800f4afbf42604540782053a",
+       "2381e11acaaa8f6e0af962440a500744b706cb017ebb3c51c9422900eef821ac",
+       "95ffbe9015ec9117b3a66c579de79862954852a36912afc1fef8f5e148943c7b"
+      ],
+      "target": 500,
+      "after": {
+       "n": 1,
+       "eta": 9.999999999999998,
+       "W": 380.92325187639676,
+       "maxAbs": 2.327362145391573e-12
+      }
+     },
+     {
+      "W": 1729,
+      "theme": "projector",
+      "title": [
+       16,
+       28.5285
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "c807bd1f5a8e35338b60328f894c786e598bfa58a162bbbcdd255802ed12c808",
+       "cf129d1d9fabd86c05a0eb9f2e6b53a1928b877fed6df7bc3f0045e4fcbfb56f",
+       "a95cea7ff5eaf1c5d3f2ff8f49f3f27dff833c505a6afbb4f73452f28728e323"
+      ],
+      "target": 500,
+      "after": {
+       "n": 1,
+       "eta": 9.999999999999998,
+       "W": 380.92325187639676,
+       "maxAbs": 2.327362145391573e-12
+      }
+     },
+     {
+      "W": 1920,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       31.68
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "e4a062611383af36d88bb9fbc6248b96cf559f2714d61c9a4ee25be2321f3958",
+       "5f4a0855f7e6108779b82ea3da45d85b3971720f574e14d29364d64524450f97"
+      ]
+     },
+     {
+      "W": 1920,
+      "theme": "projector",
+      "title": [
+       16,
+       31.68
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "71fe639ede885eb2221e226c869b785e95261a48657c8406dac73159a3a4b41c",
+       "2c183dcbcc64dbc7905fefb4a6f017ad07915020193ed20ac74666023149d2f5"
+      ]
+     },
+     {
+      "W": 2560,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "cde7d5fd0f5a145a5bf139e6fe41a98ca377c25e278678ed3dafaa6b3be10601",
+       "9b9f8d915ed65881d8b0b9a38f57d2a694444a238456920c4de4de0f3cbccb30"
+      ]
+     },
+     {
+      "W": 2560,
+      "theme": "projector",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "ee05d871d5abb95cd5eb8cc664853e58b14b6758c54a41bee5bc5954a0c9bfe1",
+       "b35f2e885d711c5694afb0a66c55d456ba69089cf7870d1727cc966bb75918b1"
+      ]
+     },
+     {
+      "W": 3840,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "98da3d5d3237402ba9e33d66afb9af360fbf6463f1a0738d67595e17a33b3fc1",
+       "8ad50c6b6839568ca5ff17c3328944f060c76105857f12913671d7f16f137387",
+       "eb4830aaaa970ac8780f5a5720c9dd549fbfe56cb59a6bdbb5f156ce83d30518"
+      ],
+      "target": 500,
+      "after": {
+       "n": 1,
+       "eta": 9.999999999999998,
+       "W": 380.92325187639676,
+       "maxAbs": 2.327362145391573e-12
+      }
+     },
+     {
+      "W": 3840,
+      "theme": "projector",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "valid": false
+      },
+      "images": [
+       "aafe0bbbaf0cf0e1b5921d03be3596f9766f5ca59ea458357029cacaf94a9968",
+       "fc17b7ecb3d54c2e2d8859317499ffc6eca54fff7460d0af5dc40b605850103b",
+       "f4f382e43bc97fe3a063f06c7c177e9b4d2a61c5c3e9b33bd6ae6b4417856a82"
+      ],
+      "target": 500,
+      "after": {
+       "n": 1,
+       "eta": 9.999999999999998,
+       "W": 380.92325187639676,
+       "maxAbs": 2.327362145391573e-12
+      }
+     }
+    ],
+    "compared": 36,
+    "equal": 36,
+    "stage": 36
+   }
+  },
+  "16611903374": {
+   "zip": "sha256:1a93234eca3f9482f6d514db3fc2b4972315ed9ad121969b9a09db2581d0202e",
+   "gas": {
+    "zip": "sha256:1a93234eca3f9482f6d514db3fc2b4972315ed9ad121969b9a09db2581d0202e",
+    "rows": [
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-fast-sample-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 381325,
+        "sha256": "79512202c9ba30862d872247cae070cf6c76b52d847dddb6f13dbcbad049bec9"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 338534,
+        "sha256": "05b0927286366cc3f8cb0afb63074330729fbe54f380a85621cb5a35c94a442b"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 337992,
+        "sha256": "c4be947a7b450ed9d620ff1d34a4c9b204472c29039c82807ef65ad6b564cd5c"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        3500,
+        1843
+       ],
+       "origin": [
+        1481,
+        919.78
+       ],
+       "ppm": 451.1664,
+       "start": [
+        425.270624,
+        594.940192
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        3419,
+        2021
+       ],
+       "origin": [
+        1456.98,
+        1049.56625
+       ],
+       "ppm": 494.7408,
+       "start": [
+        299.2865280000001,
+        693.352874
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        299.2865280000001,
+        693.352874
+       ],
+       "end": [
+        299.2865280000001,
+        948.9689540000002
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-fast-sample-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 379396,
+        "sha256": "8c00aee5c713b58cab8086417b612c63085981b177ff7a8254b571a66e415c41"
+       },
+       {
+        "name": "md-fast-sample-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 336359,
+        "sha256": "0b76755362b529eb905ccf7f4060447f05315234c7725891cd8085392a9fc50f"
+       },
+       {
+        "name": "md-fast-sample-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 335930,
+        "sha256": "0972143b13b01e5c8d4532c432b23d88e231e6d928c5fae746924e7c5e10da36"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        3500,
+        1843
+       ],
+       "origin": [
+        1481,
+        919.78
+       ],
+       "ppm": 451.1664,
+       "start": [
+        425.270624,
+        594.940192
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        3419,
+        2021
+       ],
+       "origin": [
+        1456.98,
+        1049.56625
+       ],
+       "ppm": 494.7408,
+       "start": [
+        299.2865280000001,
+        693.352874
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        299.2865280000001,
+        693.352874
+       ],
+       "end": [
+        299.2865280000001,
+        948.9689540000002
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 439224,
+        "sha256": "6dc506b5b0b506b8c8147c80328d9eed31ed9123ae196dbd37c8e38573267e53"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 394421,
+        "sha256": "f0b4d3c4882f167c74ce7b444147e0951425a8819a72c3c2a0d217be9414fbff"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 395206,
+        "sha256": "844bdf512d7300b29b3526e5a8a88811c668fa1501be8d0ee503330b43ad4c04"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        3500,
+        1843
+       ],
+       "origin": [
+        1481,
+        919.78
+       ],
+       "ppm": 451.1664,
+       "start": [
+        425.270624,
+        1061.145472
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        3419,
+        2021
+       ],
+       "origin": [
+        1456.98,
+        1049.56625
+       ],
+       "ppm": 494.7408,
+       "start": [
+        299.2865280000001,
+        1204.585034
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        299.2865280000001,
+        1204.585034
+       ],
+       "end": [
+        299.2865280000001,
+        693.352874
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 435341,
+        "sha256": "b113801e819851d6f25905024a35780fc9f32e72f56795c9dc7c58a031ff18a8"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 391566,
+        "sha256": "6888aba5d23c08a4aa0104009dfa210223962d1eeaaf6973f36bbd8343e3f732"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 392609,
+        "sha256": "529036e9dd042f6a3c4d8b2528d12ba9c1484b48827b81ff5b6cb05b42277cd4"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        3500,
+        1843
+       ],
+       "origin": [
+        1481,
+        919.78
+       ],
+       "ppm": 451.1664,
+       "start": [
+        425.270624,
+        1061.145472
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        3419,
+        2021
+       ],
+       "origin": [
+        1456.98,
+        1049.56625
+       ],
+       "ppm": 494.7408,
+       "start": [
+        299.2865280000001,
+        1204.585034
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        299.2865280000001,
+        1204.585034
+       ],
+       "end": [
+        299.2865280000001,
+        693.352874
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-400-pollen-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 479630,
+        "sha256": "6869aa14516a4b838d2de99c56c6bce75dc09af4135bf030a19935433240b9a7"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 444307,
+        "sha256": "3b570868d571f367f64c8deb3dcebdd1fcf97ee630c6456a440c27cae6409a66"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 446974,
+        "sha256": "c22d013ae929e44d67049adcccff01e5cd9ecbc7ec0a939e2366c018581c7c69"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        3500,
+        1843
+       ],
+       "origin": [
+        1481,
+        919.78
+       ],
+       "ppm": 451.1664,
+       "start": [
+        425.270624,
+        1061.145472
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        3419,
+        2021
+       ],
+       "origin": [
+        1456.98,
+        1049.56625
+       ],
+       "ppm": 494.7408,
+       "start": [
+        299.2865280000001,
+        1204.585034
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        299.2865280000001,
+        1204.585034
+       ],
+       "end": [
+        299.2865280000001,
+        693.352874
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-400-pollen-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 476334,
+        "sha256": "d6682f452bdd4e4d9a90e9624c1abccd99f1c60645d63760a3ead3e29aca3443"
+       },
+       {
+        "name": "md-400-pollen-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 440275,
+        "sha256": "61254d5b19a8e573e98a6ab1b3d61f7818620f2236dda92a4e3e344ca0015827"
+       },
+       {
+        "name": "md-400-pollen-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 442834,
+        "sha256": "4cd34293c722971df2352daf12602326377d0abbb65e004d21233886cdec0061"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        3500,
+        1843
+       ],
+       "origin": [
+        1481,
+        919.78
+       ],
+       "ppm": 451.1664,
+       "start": [
+        425.270624,
+        1061.145472
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        3419,
+        2021
+       ],
+       "origin": [
+        1456.98,
+        1049.56625
+       ],
+       "ppm": 494.7408,
+       "start": [
+        299.2865280000001,
+        1204.585034
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        299.2865280000001,
+        1204.585034
+       ],
+       "end": [
+        299.2865280000001,
+        693.352874
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     }
+    ],
+    "kind": "gesture",
+    "report": "c55c3f5773bd3bfdaab91c6987f62fb4afdf42d414c6ae7618027c719fe51920",
+    "width": 3840,
+    "base": "6c1d1e05cc9933a7f62d765fdb6fe0321900488f3cdb07d93909eb2fed746b16",
+    "product": "c01339fa6896f760f6f411cf439459022f59d140",
+    "runner": "795b624cd795037512f54ac1abd72e3ca4789829"
+   }
+  },
+  "16612013071": {
+   "zip": "sha256:eda948e75fa9ee9c65ce279307013f97e40221eaa3751ec71aee407dfe087288",
+   "gas": {
+    "zip": "sha256:eda948e75fa9ee9c65ce279307013f97e40221eaa3751ec71aee407dfe087288",
+    "rows": [
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-fast-sample-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 150308,
+        "sha256": "d9e947a8047d2082597409e0a14ffdaa731cbed91a9e91e1338de5792991a302"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 112932,
+        "sha256": "03a8a8318880e7d2d97e74c511412086266ac51b1403a60041def7b7544fda27"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 112683,
+        "sha256": "eb5db8fb9649aefc8cfff422d6ecbfc3711b070dbb57ca71da76e0b45dc8eaeb"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        124,
+        684,
+        430
+       ],
+       "origin": [
+        298.28000000000003,
+        321.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        51.96224000000001,
+        246.00992000000002
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        12.875,
+        113.78125,
+        775,
+        446
+       ],
+       "origin": [
+        338.375,
+        318.94125
+       ],
+       "ppm": 109.18079999999999,
+       "start": [
+        82.89192800000004,
+        240.331074
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        82.89192800000004,
+        240.331074
+       ],
+       "end": [
+        82.89192800000004,
+        296.74115400000005
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-fast-sample-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 151481,
+        "sha256": "85e772e89ee553b77bc8f1526983fd3d418617257083c290d5764061218ba3c3"
+       },
+       {
+        "name": "md-fast-sample-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 113110,
+        "sha256": "f6ba0e3d7dec3a824ce6e9bf83ad95624b05d3281976b54391681ce15414beb6"
+       },
+       {
+        "name": "md-fast-sample-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 112869,
+        "sha256": "7ecf660ed487799f56485902aef93c2d0b00edb6451bdcf99b6deb8c79f6e814"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        124,
+        684,
+        430
+       ],
+       "origin": [
+        298.28000000000003,
+        321.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        51.96224000000001,
+        246.00992000000002
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        12.875,
+        113.78125,
+        775,
+        446
+       ],
+       "origin": [
+        338.375,
+        318.94125
+       ],
+       "ppm": 109.18079999999999,
+       "start": [
+        82.89192800000004,
+        240.331074
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        82.89192800000004,
+        240.331074
+       ],
+       "end": [
+        82.89192800000004,
+        296.74115400000005
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 163256,
+        "sha256": "327e8063e89fc4397da4690b895f896a1c9630ca5886311d31f7fb5866b442ca"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 123450,
+        "sha256": "9060ce598aad8ae408ae94b8157b9221eb86394550f6fbb46963b24f80a482bf"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 124004,
+        "sha256": "777e90a1b9617ec481ff5a940980fa77731e781152554f19baee0186470e0a3a"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        124,
+        684,
+        430
+       ],
+       "origin": [
+        298.28000000000003,
+        321.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        51.96224000000001,
+        354.78272000000004
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        12.875,
+        113.78125,
+        775,
+        446
+       ],
+       "origin": [
+        338.375,
+        318.94125
+       ],
+       "ppm": 109.18079999999999,
+       "start": [
+        82.89192800000004,
+        353.151234
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        82.89192800000004,
+        353.151234
+       ],
+       "end": [
+        82.89192800000004,
+        240.33107400000003
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 164275,
+        "sha256": "c81492d6598acb91148005d44e2bfe44f61cdec7f00287af625333bce187e7b2"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 123246,
+        "sha256": "9cef446feb709c33d71709032cbb7a3978c0abdc36194b4a241c6a92fc0c079f"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 123823,
+        "sha256": "5daef54667f039b40bd9800c8055e48415bd0e87608b50873f5976474f4c6098"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        124,
+        684,
+        430
+       ],
+       "origin": [
+        298.28000000000003,
+        321.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        51.96224000000001,
+        354.78272000000004
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        12.875,
+        113.78125,
+        775,
+        446
+       ],
+       "origin": [
+        338.375,
+        318.94125
+       ],
+       "ppm": 109.18079999999999,
+       "start": [
+        82.89192800000004,
+        353.151234
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        82.89192800000004,
+        353.151234
+       ],
+       "end": [
+        82.89192800000004,
+        240.33107400000003
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-400-pollen-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 167888,
+        "sha256": "c05fbc9c179ec48a9a61e000047405640db87077b6e9c4bb1a91edce60b7fb0d"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 128956,
+        "sha256": "abc12a110d30cb3a09355a780294930dd23dfcf5940e115d091e3db316cf3073"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 129215,
+        "sha256": "dba253cb729bc13f6699a3a8f69eed752961138de20a024075930977324c7f06"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        124,
+        684,
+        430
+       ],
+       "origin": [
+        298.28000000000003,
+        321.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        51.96224000000001,
+        354.78272000000004
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        12.875,
+        113.78125,
+        775,
+        446
+       ],
+       "origin": [
+        338.375,
+        318.94125
+       ],
+       "ppm": 109.18079999999999,
+       "start": [
+        82.89192800000004,
+        353.151234
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        82.89192800000004,
+        353.151234
+       ],
+       "end": [
+        82.89192800000004,
+        240.33107400000003
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-400-pollen-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 168659,
+        "sha256": "d7265b983adcad603be534cd32a7ea7a27884c13f8085e2f1c7a9dbb02e83c5d"
+       },
+       {
+        "name": "md-400-pollen-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 128503,
+        "sha256": "161087d395e89457f1f5bccc3b787889cf82b1acbe7f3778745c7f6694fb13e3"
+       },
+       {
+        "name": "md-400-pollen-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 128737,
+        "sha256": "d57dbc673ff071f9cf400399ca4b98ab6f5c7da3ddc92ce66d8420108719877a"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        124,
+        684,
+        430
+       ],
+       "origin": [
+        298.28000000000003,
+        321.8
+       ],
+       "ppm": 105.26400000000001,
+       "start": [
+        51.96224000000001,
+        354.78272000000004
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        12.875,
+        113.78125,
+        775,
+        446
+       ],
+       "origin": [
+        338.375,
+        318.94125
+       ],
+       "ppm": 109.18079999999999,
+       "start": [
+        82.89192800000004,
+        353.151234
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        82.89192800000004,
+        353.151234
+       ],
+       "end": [
+        82.89192800000004,
+        240.33107400000003
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     }
+    ],
+    "kind": "gesture",
+    "report": "dcc0cb8f6c0acd0d2a217b89f78384e3e04aabceddfbd3233ef189855c850826",
+    "width": 1024,
+    "base": "6c1d1e05cc9933a7f62d765fdb6fe0321900488f3cdb07d93909eb2fed746b16",
+    "product": "c01339fa6896f760f6f411cf439459022f59d140",
+    "runner": "795b624cd795037512f54ac1abd72e3ca4789829"
+   },
+   "static": {
+    "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+    "report": "61eeeb9cb6cb8950182568947487520f52f683f73f47a4c244299dc0f6f2bbcd",
+    "native": {
+     "file": "offline/thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+     "bytes": 2190123,
+     "sha256": "7c1492874239b00a43ea164640d0f363b2433b584e26148fc86ffbc48d432453"
+    },
+    "source": "795b624cd795037512f54ac1abd72e3ca4789829",
+    "rows": [
+     {
+      "W": 390,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       16
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "c6f8d7ef42ef5cbc29c683e89f34dd8da1f14d982847d0d87c71535849c983e5",
+       "ab02f241017330c0d03b97f6c571986848db4de2d57191fe9851ce79bdc0f067",
+       "b2ae416f896a220f1b1e2ab4e3ef613c252ad81de35e538ea63c1f0ac9b0a595"
+      ],
+      "target": 700,
+      "after": {
+       "n": 1,
+       "eta": 57.14285714285714,
+       "W": 3047.386015011174,
+       "maxAbs": 9.094947017729282e-13
+      }
+     },
+     {
+      "W": 390,
+      "theme": "projector",
+      "title": [
+       16,
+       16
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "420fda4e226555f728bcd2e6d64918b69a506c38ec34438af713b5d70b2bd28d",
+       "47be326c2b53ca633dddcef0b4de5d1a29c7e7dc3275ff657409c9cef03bd450",
+       "24d12c20201b0918ab6c014ce8785bb81a84a78c04ff377efba329454948cc5f"
+      ],
+      "target": 700,
+      "after": {
+       "n": 1,
+       "eta": 57.14285714285714,
+       "W": 3047.386015011174,
+       "maxAbs": 9.094947017729282e-13
+      }
+     },
+     {
+      "W": 1024,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       19
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "9dbfff97cf9f311ac83249de320fd4cb6fc6f07a39ce524a70e0ce866c32bc04",
+       "41cd8d11681ca3d864e8f4a02213465fb2cdec055c84c25e3726f4fd48f6c145",
+       "bbfe015dcbe9a4582d92234c407bbcda562d6c05f7da04e64b9f2e0007bac24a"
+      ],
+      "target": 700,
+      "after": {
+       "n": 1,
+       "eta": 57.14285714285714,
+       "W": 3047.386015011174,
+       "maxAbs": 9.094947017729282e-13
+      }
+     },
+     {
+      "W": 1024,
+      "theme": "projector",
+      "title": [
+       16,
+       19
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "d48fc58fdf6c9103d77a237348c0ef38f56f7660e38e4e0ad4f86968cdf67934",
+       "6bdc8488d98ee92093927ba8b79f65a1fcbb87ba7df358ebdb1ae462745486e5",
+       "2ac6dcd20a853ade2b3477e22d72800aafe6b1b65f645a0f0b7db5ffd3addbcb"
+      ],
+      "target": 700,
+      "after": {
+       "n": 1,
+       "eta": 57.14285714285714,
+       "W": 3047.386015011174,
+       "maxAbs": 9.094947017729282e-13
+      }
+     },
+     {
+      "W": 1280,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       21.12
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "03d348b4f77256090e936a1b2531119e5e79de1657e0b11d1f92c5e0c713b0f6",
+       "38e367295ab07f206e9cff1910f539413d5b08a8ca69cc0adbeb8146f301bccd"
+      ]
+     },
+     {
+      "W": 1280,
+      "theme": "projector",
+      "title": [
+       16,
+       21.12
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "89b8a420c6097766637640d7a6f34d2a845b7a0cad3367e15c999131d36ac580",
+       "09bff6d263a4c539c6f816c083873146fa8c194fb59874d88cd6f06a6ed78f83"
+      ]
+     },
+     {
+      "W": 1729,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       28.5285
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "079307caea9e9eaeff7597e96828585d92bc0eae15f29572c8cd9168b1733fab",
+       "954801e0f7f84d9bc2295a125689aa77e6082856d66fe97e294bbe0dc8268d04",
+       "14ffd0b87ea7e9bb32ffe6f76e3caaa455bd6315ce01c85f44214961f03a6b33"
+      ],
+      "target": 700,
+      "after": {
+       "n": 1,
+       "eta": 57.14285714285714,
+       "W": 3047.386015011174,
+       "maxAbs": 9.094947017729282e-13
+      }
+     },
+     {
+      "W": 1729,
+      "theme": "projector",
+      "title": [
+       16,
+       28.5285
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "2915c3c5cf8bfdf12b9c3ebe14b20ada25631f898a346082c2fa32fe0f92a757",
+       "2807e20a6ca1824af26dfd3aece390ba7c1bac297f442d9591dfba03a519e6b0",
+       "314d06ce87372a71df955c03c57a0ac6ff5e44cf84cd9704e4abf029fefaf4cc"
+      ],
+      "target": 700,
+      "after": {
+       "n": 1,
+       "eta": 57.14285714285714,
+       "W": 3047.386015011174,
+       "maxAbs": 9.094947017729282e-13
+      }
+     },
+     {
+      "W": 1920,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       31.68
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "ede073d06cfc211f62bd2a512146f50e04efbdf97257bda983734722a88c4c4f",
+       "b966b4576f66a945c69898fad6d7203ee3fd367d805758c877f46d9352a413ba"
+      ]
+     },
+     {
+      "W": 1920,
+      "theme": "projector",
+      "title": [
+       16,
+       31.68
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "66293e2af5cb783e9e5061e04a232039f3c27752dbb6a924bc2b1401fc39a38c",
+       "49fbef7ba56e314a28a9da972356d64c183dc6267f7a24c07083eedd37b77e5a"
+      ]
+     },
+     {
+      "W": 2560,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "b6877a0e1264ce82fafac97784f57b03a051aeae8c834d65dacf9b7f11278b18",
+       "54032fcfb8c51aae031d90f0c6c459fb52e017f936569c39a82dbec6f77e2dcd"
+      ]
+     },
+     {
+      "W": 2560,
+      "theme": "projector",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "05f31eebb3bbee796e6be709e85a21910d20e8629ca01fdd65c251a495e02e81",
+       "9467ef4a0a3a76e788ea2b3a7bde27496efdb71d471479bd29619ae96dec7ca1"
+      ]
+     },
+     {
+      "W": 3840,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "d7551793dd6638704a3cb4f98a7fefb3edb5a6ee8457ee7e42990d543d37522e",
+       "ee0369f3a434075b53616c10b2575529d3a939e0beb5f6549624921b42979879",
+       "9539e5506d576edb5a2be3393079c038776e5024201628650ead0942595999df"
+      ],
+      "target": 700,
+      "after": {
+       "n": 1,
+       "eta": 57.14285714285714,
+       "W": 3047.386015011174,
+       "maxAbs": 9.094947017729282e-13
+      }
+     },
+     {
+      "W": 3840,
+      "theme": "projector",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 50,
+       "W": 2285.539511258381,
+       "maxAbs": 2.2737367544323206e-12
+      },
+      "images": [
+       "19871440c0a47d7b49a6c17d703731da50f85ff794ba1c2126a6d68bdbf65456",
+       "cd705bb3c9821cf2d661d10b6ed12b959996c7b42871f0001b1fa8ca663fa92d",
+       "c72e8477f479b105f494f98faf4fe9cc679949891dd1b15c6b8d32a79801225b"
+      ],
+      "target": 700,
+      "after": {
+       "n": 1,
+       "eta": 57.14285714285714,
+       "W": 3047.386015011174,
+       "maxAbs": 9.094947017729282e-13
+      }
+     }
+    ],
+    "compared": 36,
+    "equal": 36,
+    "stage": 36
+   }
+  },
+  "16611888242": {
+   "zip": "sha256:56ac4094ee32b05b9c962a8a5dc07e4601b4546bd466f151975acabcf9bfe29f",
+   "gas": {
+    "zip": "sha256:56ac4094ee32b05b9c962a8a5dc07e4601b4546bd466f151975acabcf9bfe29f",
+    "rows": [
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-fast-sample-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 300290,
+        "sha256": "ac15ca0bdd3f2dc855099dae4f96e109ca7a10bab6e75d02516dabd1e832e6f8"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 267294,
+        "sha256": "6924d2f76b793bd24f5339c82e50b931be931c7af7c9843518230e0bbf62ea3c"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 267201,
+        "sha256": "c6b340ba79bed44137272ccf42dfae2b95552fdc54efbc1b74c4a39f5e2ee7f6"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        2220,
+        1123
+       ],
+       "origin": [
+        943.4,
+        588.58
+       ],
+       "ppm": 274.9104,
+       "start": [
+        300.10966400000007,
+        390.6445120000001
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        2139,
+        1301
+       ],
+       "origin": [
+        919.3800000000001,
+        718.36625
+       ],
+       "ppm": 318.4848,
+       "start": [
+        174.12556800000016,
+        489.0571940000001
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        174.12556800000016,
+        489.0571940000001
+       ],
+       "end": [
+        174.12556800000016,
+        653.6076740000001
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-fast-sample-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 299774,
+        "sha256": "498d5c7edfcc719e92ae8b61dc21747c0d297e1c14e06e80c63ddd3cb99b92c7"
+       },
+       {
+        "name": "md-fast-sample-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 265249,
+        "sha256": "98d0bc374647249d4daba245fea913dda4140f75a0e6e74204bb22cd688058ad"
+       },
+       {
+        "name": "md-fast-sample-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 265322,
+        "sha256": "7dfde7934dc86211f0e5bb9c9755ad8d992f407875c67485cf147901aab8d621"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        2220,
+        1123
+       ],
+       "origin": [
+        943.4,
+        588.58
+       ],
+       "ppm": 274.9104,
+       "start": [
+        300.10966400000007,
+        390.6445120000001
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        2139,
+        1301
+       ],
+       "origin": [
+        919.3800000000001,
+        718.36625
+       ],
+       "ppm": 318.4848,
+       "start": [
+        174.12556800000016,
+        489.0571940000001
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        174.12556800000016,
+        489.0571940000001
+       ],
+       "end": [
+        174.12556800000016,
+        653.6076740000001
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 332231,
+        "sha256": "2a1f886024bff4919183da93c65aafd91942eccea1326274a9920b11ce587dcb"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 299777,
+        "sha256": "2bfd474bce00bba11fa01b252ec4f5d3001a76d1b983c7b82e36dcbb1faba2b6"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 301208,
+        "sha256": "46cc80e3e26822266360d0a8c2afec2865a6a11ee4739decba1d7304259a00dc"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        2220,
+        1123
+       ],
+       "origin": [
+        943.4,
+        588.58
+       ],
+       "ppm": 274.9104,
+       "start": [
+        300.10966400000007,
+        674.7185920000001
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        2139,
+        1301
+       ],
+       "origin": [
+        919.3800000000001,
+        718.36625
+       ],
+       "ppm": 318.4848,
+       "start": [
+        174.12556800000016,
+        818.1581540000001
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        174.12556800000016,
+        818.1581540000001
+       ],
+       "end": [
+        174.12556800000016,
+        489.057194
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 330783,
+        "sha256": "7c146e1e91b254830f5a66a3c4e152720ea08a0e13a633087f7cd3a3bd57fd9e"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 296763,
+        "sha256": "b6850b4333469e3d4824cd20ac051bb17349f9f4ea22835986d8f98cbe04b81b"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 298495,
+        "sha256": "a850e3b47f96d964c633d1537270969de41fcadea8e2339b07c0d873bea67285"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        2220,
+        1123
+       ],
+       "origin": [
+        943.4,
+        588.58
+       ],
+       "ppm": 274.9104,
+       "start": [
+        300.10966400000007,
+        674.7185920000001
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        2139,
+        1301
+       ],
+       "origin": [
+        919.3800000000001,
+        718.36625
+       ],
+       "ppm": 318.4848,
+       "start": [
+        174.12556800000016,
+        818.1581540000001
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        174.12556800000016,
+        818.1581540000001
+       ],
+       "end": [
+        174.12556800000016,
+        489.057194
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-400-pollen-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 356683,
+        "sha256": "4156cc8ff293838e721d2c977d2c95ec51d56f7d3c65a0a89a385835f0c7a889"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 325769,
+        "sha256": "d77ab305cd0595ab1617ec1d748d26c58ca96c00607ae173019d78cbb8296e2e"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 325866,
+        "sha256": "43ec5da970fc684edf012c7f9ef19739cdfef3e0da5266dd43881d0983b3af5b"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        2220,
+        1123
+       ],
+       "origin": [
+        943.4,
+        588.58
+       ],
+       "ppm": 274.9104,
+       "start": [
+        300.10966400000007,
+        674.7185920000001
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        2139,
+        1301
+       ],
+       "origin": [
+        919.3800000000001,
+        718.36625
+       ],
+       "ppm": 318.4848,
+       "start": [
+        174.12556800000016,
+        818.1581540000001
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        174.12556800000016,
+        818.1581540000001
+       ],
+       "end": [
+        174.12556800000016,
+        489.057194
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-400-pollen-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 352932,
+        "sha256": "429c03291c5952f9c703f9926f703a4da1e3f09d0e835411a4f0bf38b0c713ab"
+       },
+       {
+        "name": "md-400-pollen-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 323041,
+        "sha256": "b0547937cab64456b732effc9c72bbfbc1f86849d1ea7abf9efc38029f2162a2"
+       },
+       {
+        "name": "md-400-pollen-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 323390,
+        "sha256": "363169b384c355ef475baef9af92b53d2e97f59a5ac8314e512e5a646d24bb42"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        2220,
+        1123
+       ],
+       "origin": [
+        943.4,
+        588.58
+       ],
+       "ppm": 274.9104,
+       "start": [
+        300.10966400000007,
+        674.7185920000001
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        21,
+        119.90625,
+        2139,
+        1301
+       ],
+       "origin": [
+        919.3800000000001,
+        718.36625
+       ],
+       "ppm": 318.4848,
+       "start": [
+        174.12556800000016,
+        818.1581540000001
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        174.12556800000016,
+        818.1581540000001
+       ],
+       "end": [
+        174.12556800000016,
+        489.057194
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     }
+    ],
+    "kind": "gesture",
+    "report": "c2ca15fa4ce19e79472b9471fd0c314ca66f404d8c0118d130c01c3c5fd20241",
+    "width": 2560,
+    "base": "6c1d1e05cc9933a7f62d765fdb6fe0321900488f3cdb07d93909eb2fed746b16",
+    "product": "c01339fa6896f760f6f411cf439459022f59d140",
+    "runner": "795b624cd795037512f54ac1abd72e3ca4789829"
+   },
+   "live": {
+    "zip": "sha256:56ac4094ee32b05b9c962a8a5dc07e4601b4546bd466f151975acabcf9bfe29f",
+    "rows": [
+     {
+      "key": "kinetic-md-300-maxwell",
+      "host": "file",
+      "kind": "md",
+      "status": "PASS",
+      "errors": [],
+      "images": [
+       {
+        "file": "kinetic-md-300-maxwell-initial.png",
+        "sha256": "02a96f1d1a15dd0b8fae5e4f8ec4ee6c62fdbd994b842ac3ad18bcc550e2b8eb",
+        "bytes": 225881
+       },
+       {
+        "file": "kinetic-md-300-maxwell-actually-paused.png",
+        "sha256": "3c029916b47fb64ace862ba40ce4c00c2038dbf542438b5b08ab6503cea7fec4",
+        "bytes": 239399
+       },
+       {
+        "file": "kinetic-md-300-maxwell-reset.png",
+        "sha256": "6e6ecbb57338891f0bb6c7ad6db576facaf7e3dd933f494f31e9dafa74935c3f",
+        "bytes": 225860
+       }
+      ],
+      "html": {
+       "bytes": 2190127,
+       "sha256": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb"
+      },
+      "initialHandles": [
+       "md-speed-scale"
+      ],
+      "analytic": {
+       "N": 300,
+       "pollen": true,
+       "speed": 1,
+       "E0": 2272.032653071082,
+       "maxRelE": 8.006000270670177e-16,
+       "maxPressureError": 4.547473508864641e-13,
+       "maxPollenEnergy": 18.608926920448994,
+       "maxCollision": 2367,
+       "impulse": 2025.3787334699527
+      },
+      "frameCount": 76,
+      "lastRealTime": 1.3958333333333297,
+      "raw": {
+       "name": "kinetic-md-300-maxwell-native-frames.json",
+       "sha256": "0f261776793312e89d43978045b337b6ee6556a8873d6496d0ac6afe0e950c3c"
+      },
+      "pausedOwner": {
+       "count": 1,
+       "visible": false
+      }
+     },
+     {
+      "key": "md-400-pollen",
+      "host": "file",
+      "kind": "md",
+      "status": "PASS",
+      "errors": [],
+      "images": [
+       {
+        "file": "md-400-pollen-initial.png",
+        "sha256": "41dce333f1a1ab54a38da8cc155844f33081f4e51bbf274ab3bd72c54ed2191d",
+        "bytes": 235632
+       },
+       {
+        "file": "md-400-pollen-actually-paused.png",
+        "sha256": "94aaaa02221c2d16a3451157fcbc780bdf8c39a900d71156e5727174edbfba5c",
+        "bytes": 248864
+       },
+       {
+        "file": "md-400-pollen-reset.png",
+        "sha256": "c82efe2317428eaa9b103e6f4991a982c019ee83c3855c317a198fd170a37424",
+        "bytes": 235618
+       }
+      ],
+      "html": {
+       "bytes": 2190118,
+       "sha256": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4"
+      },
+      "initialHandles": [
+       "md-speed-scale"
+      ],
+      "analytic": {
+       "N": 400,
+       "pollen": true,
+       "speed": 1,
+       "E0": 2842.470682138671,
+       "maxRelE": 2.5597300474912924e-15,
+       "maxPressureError": 4.547473508864641e-13,
+       "maxPollenEnergy": 9.10190577432195,
+       "maxCollision": 4820,
+       "impulse": 2992.3353365172507
+      },
+      "frameCount": 58,
+      "lastRealTime": 1.3958333333333297,
+      "raw": {
+       "name": "md-400-pollen-native-frames.json",
+       "sha256": "597ae27300c219aa85bb54141aaddcbda68784c0c86c60db0fd6e20a5034f9a4"
+      },
+      "pausedOwner": {
+       "count": 1,
+       "visible": false
+      }
+     },
+     {
+      "key": "md-fast-sample",
+      "host": "file",
+      "kind": "md",
+      "status": "PASS",
+      "errors": [],
+      "images": [
+       {
+        "file": "md-fast-sample-initial.png",
+        "sha256": "acf78f81aac9b99af10b98911364c76e56384f77ba01b4a2779c774096863416",
+        "bytes": 208054
+       },
+       {
+        "file": "md-fast-sample-actually-paused.png",
+        "sha256": "400776f3f155711a467b5fa5d73868eab0ec8acc93c8828ca1817cba3e6febe5",
+        "bytes": 218461
+       },
+       {
+        "file": "md-fast-sample-reset.png",
+        "sha256": "afab3458137eacf74aaaf8e6d06df3135325dad93f87e0fb13647e649dea2785",
+        "bytes": 208043
+       }
+      ],
+      "html": {
+       "bytes": 2190119,
+       "sha256": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea"
+      },
+      "initialHandles": [
+       "md-speed-scale"
+      ],
+      "analytic": {
+       "N": 200,
+       "pollen": false,
+       "speed": 2,
+       "E0": 5706.879887879835,
+       "maxRelE": 1.1155768191181792e-15,
+       "maxPressureError": 9.094947017729282e-13,
+       "maxPollenEnergy": 1.8189894035458565e-12,
+       "maxCollision": 1760,
+       "impulse": 4241.59903885679
+      },
+      "frameCount": 65,
+      "lastRealTime": 1.3458333333333299,
+      "raw": {
+       "name": "md-fast-sample-native-frames.json",
+       "sha256": "7cd5f9023a97fc24c489625fe396b615bfb5d7180e728f6870813922c54509f6"
+      },
+      "pausedOwner": {
+       "count": 1,
+       "visible": false
+      }
+     }
+    ],
+    "report": "e43d4c48a58152e70a6362f9bcf8926669f7b5e9e1ea585a1b6077b160c9b526",
+    "kind": "file",
+    "product": "c01339fa6896f760f6f411cf439459022f59d140",
+    "runner": "795b624cd795037512f54ac1abd72e3ca4789829"
+   }
+  },
+  "16611544861": {
+   "zip": "sha256:94f77d00ad5c8725591f00e774ec5a1ba47e59596da6348678c3e17df9d05c7b",
+   "gas": {
+    "zip": "sha256:94f77d00ad5c8725591f00e774ec5a1ba47e59596da6348678c3e17df9d05c7b",
+    "rows": [
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-fast-sample-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 199440,
+        "sha256": "17a3febdd2f2234b35468a3378b44a56e61623dec4f6c52139d488317dfd7e39"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 171913,
+        "sha256": "79b49cde46b032b519b1c97e48b3a3bc25dd00751448869c1f95e4934d0c4af1"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 171674,
+        "sha256": "6633ef71661570a3ff2cf8014e28c1e3a1c6812284f866ba74966a9586858897"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "origin": [
+        594.3800000000001,
+        323.16
+       ],
+       "ppm": 133.6608,
+       "start": [
+        281.61372800000015,
+        226.92422400000004
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        18.828125,
+        153.578125,
+        1315,
+        692
+       ],
+       "origin": [
+        571.128125,
+        471.898125
+       ],
+       "ppm": 169.40159999999997,
+       "start": [
+        174.728381,
+        349.92897300000004
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        174.728381,
+        349.92897300000004
+       ],
+       "end": [
+        174.728381,
+        437.45313300000004
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-fast-sample-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 200069,
+        "sha256": "eca002207db96cf1feb5b8f0599ead4ec9bf143f1e33b9492ddf2e2016063ace"
+       },
+       {
+        "name": "md-fast-sample-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 171484,
+        "sha256": "384d568e1e4ba441ef86e9b79c88fe64c9c9be6ddbec089bc4fdc3b046ba1e0c"
+       },
+       {
+        "name": "md-fast-sample-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 171244,
+        "sha256": "f4fbc76fc46a2afb951cc17c074802c6366f8485f852a309982e14fd0cf877c8"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "origin": [
+        594.3800000000001,
+        323.16
+       ],
+       "ppm": 133.6608,
+       "start": [
+        281.61372800000015,
+        226.92422400000004
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        18.828125,
+        153.578125,
+        1315,
+        692
+       ],
+       "origin": [
+        571.128125,
+        471.898125
+       ],
+       "ppm": 169.40159999999997,
+       "start": [
+        174.728381,
+        349.92897300000004
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        174.728381,
+        349.92897300000004
+       ],
+       "end": [
+        174.728381,
+        437.45313300000004
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 216523,
+        "sha256": "a9fd3df4326220a4a003012d0ba01450247f5a9cea7d56f13f997748a59ece04"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 190471,
+        "sha256": "5cf77da5cee6e4644813f50e8c544da17d8d9a2819efc5f604c456968fa11ef8"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 191045,
+        "sha256": "07fafdd383bae2db2457776a1f936af4446cd84b0f096f283b51f25eb99ffd39"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "origin": [
+        594.3800000000001,
+        323.16
+       ],
+       "ppm": 133.6608,
+       "start": [
+        281.61372800000015,
+        365.040384
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        18.828125,
+        153.578125,
+        1315,
+        692
+       ],
+       "origin": [
+        571.128125,
+        471.898125
+       ],
+       "ppm": 169.40159999999997,
+       "start": [
+        174.728381,
+        524.9772929999999
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        174.728381,
+        524.9772929999999
+       ],
+       "end": [
+        174.728381,
+        349.928973
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 216282,
+        "sha256": "4ce9400cfd3cfcd60e48734e31a0fb6694070d710d57f69958f72649f91b454d"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 189120,
+        "sha256": "a68c0581d6220ba29a0bd9e92cafb8c4d20a278428bbc047c28d38507a0b5a13"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 189721,
+        "sha256": "a8492d7ea5f190d56775b1ef79234427d46a42e3c8b10a3f198d5ec7fbf51246"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "origin": [
+        594.3800000000001,
+        323.16
+       ],
+       "ppm": 133.6608,
+       "start": [
+        281.61372800000015,
+        365.040384
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        18.828125,
+        153.578125,
+        1315,
+        692
+       ],
+       "origin": [
+        571.128125,
+        471.898125
+       ],
+       "ppm": 169.40159999999997,
+       "start": [
+        174.728381,
+        524.9772929999999
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        174.728381,
+        524.9772929999999
+       ],
+       "end": [
+        174.728381,
+        349.928973
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-400-pollen-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 226535,
+        "sha256": "39eb52b78ee1ce455c7a6282f8ae65cf5fd9cc0dd72679197c4ea9c63d12056a"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 204896,
+        "sha256": "ec8d75c9b5ca41ad663be97aac06e1338b65c81e858303f91002964f0b6156de"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 204419,
+        "sha256": "9d279fd6b60e244afbc3cee978facb0badb8c94e750c6e30895c0512bd7e9154"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "origin": [
+        594.3800000000001,
+        323.16
+       ],
+       "ppm": 133.6608,
+       "start": [
+        281.61372800000015,
+        365.040384
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        18.828125,
+        153.578125,
+        1315,
+        692
+       ],
+       "origin": [
+        571.128125,
+        471.898125
+       ],
+       "ppm": 169.40159999999997,
+       "start": [
+        174.728381,
+        524.9772929999999
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        174.728381,
+        524.9772929999999
+       ],
+       "end": [
+        174.728381,
+        349.928973
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-400-pollen-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 226228,
+        "sha256": "c6d759de3edfacd362c6c0309bd63b464bc969c1f31a03424756571641d65655"
+       },
+       {
+        "name": "md-400-pollen-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 203478,
+        "sha256": "0e6714a4acbb8bc63ab4ad4cae20842ec330f569672ec25f1c5eec65d7db6b15"
+       },
+       {
+        "name": "md-400-pollen-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 203056,
+        "sha256": "a13801b6972aa0261a704d0723eb765b8c6976544bc158498725e9d6d9a130e5"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1389,
+        546
+       ],
+       "origin": [
+        594.3800000000001,
+        323.16
+       ],
+       "ppm": 133.6608,
+       "start": [
+        281.61372800000015,
+        365.040384
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        18.828125,
+        153.578125,
+        1315,
+        692
+       ],
+       "origin": [
+        571.128125,
+        471.898125
+       ],
+       "ppm": 169.40159999999997,
+       "start": [
+        174.728381,
+        524.9772929999999
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        174.728381,
+        524.9772929999999
+       ],
+       "end": [
+        174.728381,
+        349.928973
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     }
+    ],
+    "kind": "gesture",
+    "report": "2ba034aa67b2d5304d76897d77077bee5db06b9064ee32753da131e71a8095f5",
+    "width": 1729,
+    "base": "6c1d1e05cc9933a7f62d765fdb6fe0321900488f3cdb07d93909eb2fed746b16",
+    "product": "c01339fa6896f760f6f411cf439459022f59d140",
+    "runner": "795b624cd795037512f54ac1abd72e3ca4789829"
+   },
+   "static": {
+    "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+    "report": "df554a0a90fc2595c66bbfd38414fbc477bd5e9c8762168cdab1de157535bd26",
+    "native": {
+     "file": "offline/thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+     "bytes": 2190125,
+     "sha256": "03b515ac4aef089b52c632e870d08c8c9214d55687be4ad8c0e13e7e66e562b3"
+    },
+    "source": "795b624cd795037512f54ac1abd72e3ca4789829",
+    "rows": [
+     {
+      "W": 390,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       16
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "09f0925894e2b6b36f3c640266281efd6d02de2ee8aabe612951ae744449bd54",
+       "284bcb09331a61b411fc6f07aeb099efcef41fdd4e7e3ec43fed2869e0612f28",
+       "3227d851e9a4ef61ceefb481eb83e12547d70abcea0c88e442908e40c4baaa1c",
+       "583df19bd271a00ac7d8790631d994b12980a8859c85ad4be59c74cedf228fb3"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 16,
+       "W": 4489.80981380275,
+       "maxAbs": 1.8189894035458565e-12
+      }
+     },
+     {
+      "W": 390,
+      "theme": "projector",
+      "title": [
+       16,
+       16
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "014aaf67308b76d50d68638e7b10c2c729c5896efc4cef21f60a2cde51f304f1",
+       "e531c0bd91582a94f99972708a97b27008e6fec4e3906a22bfd43accf1db2bd5",
+       "dccfa2f6555c03ff271db8559fa636e8738b96af2142015ed53b1e24453834e7",
+       "edd2fc69858d7dd1162a5daf2ff2a666117d5698fa79ee2ab4e52b3ade45848b"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 16,
+       "W": 4489.80981380275,
+       "maxAbs": 1.8189894035458565e-12
+      }
+     },
+     {
+      "W": 1024,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       19
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "f13c1960e5629dd76dab1a11be8f4de603a32556a3333ecc830631ad5c1c6d18",
+       "7b89a2db1fc4b8c0ecdc280be7cd1f6541798810d24beac5330b99976b390f2d",
+       "7feb418bff14c8b5a89e74fcaf9ce7731bddddb577f0cde0aea59990265483f3",
+       "731ef2b95f2179574cacb1bfd5001a30d867b8bcdd5764c31bf75b86f052d287"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 16,
+       "W": 4489.80981380275,
+       "maxAbs": 1.8189894035458565e-12
+      }
+     },
+     {
+      "W": 1024,
+      "theme": "projector",
+      "title": [
+       16,
+       19
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "b8ff2e673456dcc00327402fefad495c54168a53419743f618cd4b90b115a335",
+       "a89bd63975346ab608f85d36facf61cacb724cea77cf583d2a302384a2fa4585",
+       "095aba2fcdeeb9dfa3269653c8980bf85a9dcab7a410ad10070947f61ae80a21",
+       "df68ab4bb12876bd0d3334e7fb49f3dfb604a1692c75e87a3daa338c0889c2e5"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 16,
+       "W": 4489.80981380275,
+       "maxAbs": 1.8189894035458565e-12
+      }
+     },
+     {
+      "W": 1280,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       21.12
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "e0ec46190ed4a906b2a579069cae450c4427ea09e307edc2b56c3a05b4799882",
+       "f046166facfe74305d04638d24883194cd2fdfc1700a1abd4173cb0b97daae51"
+      ]
+     },
+     {
+      "W": 1280,
+      "theme": "projector",
+      "title": [
+       16,
+       21.12
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "cbc70ad5baf084678c273d2ca1d6305c21a035fbcb9f54a22d1fd3ae5075e19f",
+       "0ce59a7e56677e8d976dbb610f15ab366309c99fe0baf2edca2e06e4aa81a852"
+      ]
+     },
+     {
+      "W": 1729,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       28.5285
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "c124698def66abbb94893f31c5665b39a81c7c6eeb9c36db2baadb4f391ec163",
+       "952eb46e7a2edee211384e46f3cda888078dd172286ef7b7bee1c10bc38a1088",
+       "9d73b07910b9444c9d1cd08b88cbc64d87a4649b86255a0dbd75efdf38e11f79",
+       "552ff9b1b4ef8c5ac4a0ccaec3a3079cdef4370f0ae8bda4d0985fee85b01f42"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 16,
+       "W": 4489.80981380275,
+       "maxAbs": 1.8189894035458565e-12
+      }
+     },
+     {
+      "W": 1729,
+      "theme": "projector",
+      "title": [
+       16,
+       28.5285
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "057820c4291025c13c4758a365fa10453081f039a24d0151ac59911ed0d9c977",
+       "e24d713e944a4dfea5786284648b9ed08f5211f1fce8f38c07f2c25f1d387a8c",
+       "b271abd1e6e1f7d98324344e32b59ce394d34f0e2d5a3d4756239281777c53d0",
+       "8bf163d4eddd146b4af82ba32b9fd797c0c00015703c65ec3ae6ccc08003f5a0"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 16,
+       "W": 4489.80981380275,
+       "maxAbs": 1.8189894035458565e-12
+      }
+     },
+     {
+      "W": 1920,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       31.68
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "8132b5a1c0c4b79be6b9b1bddcfdd857fae80f066ea4b2e7ba84b5e0f15000ab",
+       "f82fa6993c49df0039adf2b6b89c54b5f79cb751e98c72583c4c33c1f0309f1d"
+      ]
+     },
+     {
+      "W": 1920,
+      "theme": "projector",
+      "title": [
+       16,
+       31.68
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "dddf58eafe26ebeb613609f2d7aaaff732be064b5566a987d08fad33e8de100d",
+       "7a8e7cd9c8ec68f7d2e8bdb30e6e665df90e1d8a59403e80fdb14c412cbd31ce"
+      ]
+     },
+     {
+      "W": 2560,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "0f40b929ebd2871a215406d046395fa619b903e7a2e29acb2903aad953397f04",
+       "0a7ef069665be28d6836a9dd5c17b999d91d7877d63265a42ea6b78a1468e9df"
+      ]
+     },
+     {
+      "W": 2560,
+      "theme": "projector",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "7dd007b7e0686b4966d43c83641ab1795d6d159f092dc11409c0275374c333bc",
+       "04356c82d7ee915ae04813c7e42b88349a473758e45c47f2eba1d208186d360b"
+      ]
+     },
+     {
+      "W": 3840,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "72449cb7f099ad2921d9b69defbbc2aab191bf21d38354c81ff57f613f32f4f2",
+       "08fc8b83d07837f30b9c1e3c60877d6b8ec531da0b2f737ba2a2df675cc66da1",
+       "74e0c8f9abae6ed115d05a3335ec849852aeb586b2e6068f594b539fb4d2a72e",
+       "4c8e3fa94bb2f2e45b95a339a875876213284ec9ec13ade1bc229b801bcac6d6"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 16,
+       "W": 4489.80981380275,
+       "maxAbs": 1.8189894035458565e-12
+      }
+     },
+     {
+      "W": 3840,
+      "theme": "projector",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 16,
+       "W": 2993.206542535167,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "5ba7088258c6c244af0f64125b97cba45c6e97ce7af914fe0b10243d8145ece1",
+       "c6fc848bf974c29ec7a4ebc3f243171b981e077e53664ed66bd8e610ff75a154",
+       "8b8bc956086bf221f20d38c1a9aaad012b2653802ce0152cd55f78c020386ece",
+       "af785ec14ca24c83e50bec70f223f2c0cff3c745c0fb2162689b4b9a6549674f"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 16,
+       "W": 4489.80981380275,
+       "maxAbs": 1.8189894035458565e-12
+      }
+     }
+    ],
+    "compared": 44,
+    "equal": 44,
+    "stage": 36
+   }
+  },
+  "16611089360": {
+   "zip": "sha256:94b18ac950b1d03be7ac1a001ba1157f1f34559073f15f2506a97de5e1592ccc",
+   "gas": {
+    "zip": "sha256:94b18ac950b1d03be7ac1a001ba1157f1f34559073f15f2506a97de5e1592ccc",
+    "rows": [
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-fast-sample-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 245776,
+        "sha256": "dc77415286871eb818c92671ecf5803da7a21ddfd32c208fa2cc1070dd267d02"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 211781,
+        "sha256": "d6fb7119579cbd72f010913bd90b8921ee0a846906c7577bb9bb9a589b1eba4b"
+       },
+       {
+        "name": "md-fast-sample-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 211399,
+        "sha256": "557c72de6d5b5a6b67990e49160468ecf3d113230c9ad9e19cfbc140c4969621"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1580,
+        763
+       ],
+       "origin": [
+        674.6,
+        422.98
+       ],
+       "ppm": 186.7824,
+       "start": [
+        237.52918400000004,
+        288.49667200000005
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        20.796875,
+        170.109375,
+        1499,
+        891
+       ],
+       "origin": [
+        650.376875,
+        579.969375
+       ],
+       "ppm": 218.1168,
+       "start": [
+        139.98356300000006,
+        422.92527900000005
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        139.98356300000006,
+        422.92527900000005
+       ],
+       "end": [
+        139.98356300000006,
+        535.618959
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-fast-sample",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-fast-sample-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 245148,
+        "sha256": "5e12905548b924b1d3dab94b6e52ce5c53c74438185da8ad819fc09c6b6005b1"
+       },
+       {
+        "name": "md-fast-sample-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 210371,
+        "sha256": "b13606ea3739f606e7c6a094f86d726d1fff4a51515a5252b49975558be2204d"
+       },
+       {
+        "name": "md-fast-sample-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 210163,
+        "sha256": "d8f80912b6f4e40ae61f9232eeed4972e4075b461534f4ec9e7883d9ff9d6833"
+       }
+      ],
+      "errors": [],
+      "file": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1580,
+        763
+       ],
+       "origin": [
+        674.6,
+        422.98
+       ],
+       "ppm": 186.7824,
+       "start": [
+        237.52918400000004,
+        288.49667200000005
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "large": {
+       "box": [
+        20.796875,
+        170.109375,
+        1499,
+        891
+       ],
+       "origin": [
+        650.376875,
+        579.969375
+       ],
+       "ppm": 218.1168,
+       "start": [
+        139.98356300000006,
+        422.92527900000005
+       ],
+       "hit": true,
+       "hash": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+       "n": 200,
+       "energy": 5706.879887879835,
+       "tracer": false,
+       "speed": 2
+      },
+      "drag": {
+       "from": [
+        139.98356300000006,
+        422.92527900000005
+       ],
+       "end": [
+        139.98356300000006,
+        535.618959
+       ],
+       "target": 1.5,
+       "ratio": 0.5625,
+       "gas": 200
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 269723,
+        "sha256": "cc3fb48676aa67f917a206da2bb67f80281076d4fb9994c8196da86b9e4d7b61"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 236065,
+        "sha256": "95e84754c36040ad9bccd896e9e6859ee296d23eee8c39828dfb5dadad654092"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 236812,
+        "sha256": "5aa2971d5b916c624226843ce5908daa8297b9bbf240774075dd45133758d5cd"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1580,
+        763
+       ],
+       "origin": [
+        674.6,
+        422.98
+       ],
+       "ppm": 186.7824,
+       "start": [
+        237.52918400000004,
+        481.505152
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        20.796875,
+        170.109375,
+        1499,
+        891
+       ],
+       "origin": [
+        650.376875,
+        579.969375
+       ],
+       "ppm": 218.1168,
+       "start": [
+        139.98356300000006,
+        648.312639
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        139.98356300000006,
+        648.312639
+       ],
+       "end": [
+        139.98356300000006,
+        422.925279
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "kinetic-md-300-maxwell",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 268153,
+        "sha256": "b1b0e3b09ff11531bcfcbbef8f8644c941840c15ca3bbde5fd4ee1f0ce5927b4"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 234317,
+        "sha256": "7a90ada3415db5a98be9f7294b619cbe3f69c18f31b24a4e143fe3911eb15d8d"
+       },
+       {
+        "name": "kinetic-md-300-maxwell-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 235040,
+        "sha256": "29b30b6c6c8f119a42b1677f8e1e425193099cda2dc9eade8904a3ffe805e2bb"
+       }
+      ],
+      "errors": [],
+      "file": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1580,
+        763
+       ],
+       "origin": [
+        674.6,
+        422.98
+       ],
+       "ppm": 186.7824,
+       "start": [
+        237.52918400000004,
+        481.505152
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        20.796875,
+        170.109375,
+        1499,
+        891
+       ],
+       "origin": [
+        650.376875,
+        579.969375
+       ],
+       "ppm": 218.1168,
+       "start": [
+        139.98356300000006,
+        648.312639
+       ],
+       "hit": true,
+       "hash": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+       "n": 300,
+       "energy": 2272.032653071082,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        139.98356300000006,
+        648.312639
+       ],
+       "end": [
+        139.98356300000006,
+        422.925279
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 300
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "chalkboard",
+      "images": [
+       {
+        "name": "md-400-pollen-file-chalkboard-studio.png",
+        "role": "studio",
+        "bytes": 285729,
+        "sha256": "530f7d2434737eb79954a7d44a09618f1981bac5ce38a4beb11c678d661e297a"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-projected.png",
+        "role": "projected",
+        "bytes": 258322,
+        "sha256": "5eba2dfb3e3e380fb5cc37be491d76ddbf327e96d77196b20f90c9dcfec319ab"
+       },
+       {
+        "name": "md-400-pollen-file-chalkboard-drag.png",
+        "role": "drag",
+        "bytes": 258530,
+        "sha256": "13456f649b8c88b14faf32aedf98d9fc28b82163ed1922a64ab37633e98cc02f"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1580,
+        763
+       ],
+       "origin": [
+        674.6,
+        422.98
+       ],
+       "ppm": 186.7824,
+       "start": [
+        237.52918400000004,
+        481.505152
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        20.796875,
+        170.109375,
+        1499,
+        891
+       ],
+       "origin": [
+        650.376875,
+        579.969375
+       ],
+       "ppm": 218.1168,
+       "start": [
+        139.98356300000006,
+        648.312639
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        139.98356300000006,
+        648.312639
+       ],
+       "end": [
+        139.98356300000006,
+        422.925279
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     },
+     {
+      "host": "file",
+      "key": "md-400-pollen",
+      "theme": "projector",
+      "images": [
+       {
+        "name": "md-400-pollen-file-projector-studio.png",
+        "role": "studio",
+        "bytes": 282436,
+        "sha256": "12983e5a73a164bb6d0ce6fbbd11704c42ff9170f79bb95a4f479d9b4df89ea0"
+       },
+       {
+        "name": "md-400-pollen-file-projector-projected.png",
+        "role": "projected",
+        "bytes": 254261,
+        "sha256": "a72db87e1ca0c65041a614383567e2d92173688a3b66562d73ddf062a51567d7"
+       },
+       {
+        "name": "md-400-pollen-file-projector-drag.png",
+        "role": "drag",
+        "bytes": 254510,
+        "sha256": "0dde80433b1845fb2ea7d210aa3463f82218a7bf3a7d33a814aea2f89471fef6"
+       }
+      ],
+      "errors": [],
+      "file": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4",
+      "studio": {
+       "box": [
+        11,
+        72,
+        1580,
+        763
+       ],
+       "origin": [
+        674.6,
+        422.98
+       ],
+       "ppm": 186.7824,
+       "start": [
+        237.52918400000004,
+        481.505152
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "large": {
+       "box": [
+        20.796875,
+        170.109375,
+        1499,
+        891
+       ],
+       "origin": [
+        650.376875,
+        579.969375
+       ],
+       "ppm": 218.1168,
+       "start": [
+        139.98356300000006,
+        648.312639
+       ],
+       "hit": true,
+       "hash": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+       "n": 400,
+       "energy": 2842.470682138671,
+       "tracer": true,
+       "speed": 1
+      },
+      "drag": {
+       "from": [
+        139.98356300000006,
+        648.312639
+       ],
+       "end": [
+        139.98356300000006,
+        422.925279
+       ],
+       "target": 2,
+       "ratio": 4,
+       "gas": 400
+      },
+      "cold": true,
+      "status": "MEASURED"
+     }
+    ],
+    "kind": "gesture",
+    "report": "8b44b44043f8d1380b2ed194da5d9b4afe844bb5b0d74d39e645c93e5e63dd6e",
+    "width": 1920,
+    "base": "6c1d1e05cc9933a7f62d765fdb6fe0321900488f3cdb07d93909eb2fed746b16",
+    "product": "c01339fa6896f760f6f411cf439459022f59d140",
+    "runner": "795b624cd795037512f54ac1abd72e3ca4789829"
+   },
+   "static": {
+    "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+    "report": "60cbaf0a820630ff7656bae743945a428230333b8d39e75fe4b208c79e2a3a6e",
+    "native": {
+     "file": "offline/thermo-cycles-kinetic-md--rect-pv-wide.html",
+     "bytes": 2190117,
+     "sha256": "10ef5db4635be6d7784e113e05fa6a3045e0dcd6bf15b469f8e829a02a309bc7"
+    },
+    "source": "795b624cd795037512f54ac1abd72e3ca4789829",
+    "rows": [
+     {
+      "W": 390,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       16
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "0876ec770e331c2c8d7dd19cd1c6e6aa3ef430cf0a0086ac4396ffc4ebda7265",
+       "546fd94eeaa30215fc449b9f49e41ba60c5880da0111d0fb4d77e80112d5db0b",
+       "0f0a8c9dc24c2324afaa2f1af74ab503918781f454852ac095f27ec5b9e18c78",
+       "5245c58b99e694fef2ebcdee7a857f4222b67409d5ae8548d764a8c4a7998c6f"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 23.529411764705884,
+       "W": 22449.049069013745,
+       "maxAbs": 1.4551915228366852e-11
+      }
+     },
+     {
+      "W": 390,
+      "theme": "projector",
+      "title": [
+       16,
+       16
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "8cc135ad8e208188fff97142d3b518e8a7dd71dbcaf473869dfdcdb1ecae4ff4",
+       "aae7e40285e03d079c64c2c76cc8b9e020fc528a1f53b97bbc172348b0c898bd",
+       "bc2daa5403aa2d9728d76455ee08bc9aae145b7e95da8f617add37cdad8e0633",
+       "e901ffd40bb6826fbea8c0f349a55094b35362bdf27a3dda67d4e581bdbc5523"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 23.529411764705884,
+       "W": 22449.049069013745,
+       "maxAbs": 1.4551915228366852e-11
+      }
+     },
+     {
+      "W": 1024,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       19
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "7c39578cede47f2cc14f5640d458fc09e138287761ba66c73579a9b1013238f7",
+       "a8adedb6d7c71bfbcc9634ff73060baaf8b931170630401e8469c37a6b1037b9",
+       "bec0879a16e65a8f799d3b5db7f0bfbcae0f774dd5a633d1e003356eb84e4947",
+       "faee8b6a8195b7ef290424901da27bbe5eea98c39e00b1250c9af93d7d4ae5ea"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 23.529411764705884,
+       "W": 22449.049069013745,
+       "maxAbs": 1.4551915228366852e-11
+      }
+     },
+     {
+      "W": 1024,
+      "theme": "projector",
+      "title": [
+       16,
+       19
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "09b76b813610226c81d5228bd9216a8739b3fcee7ddd834c27e892c7f5182a85",
+       "b45ba54f5ca9e9e37db1260810ce80c30f6437d677b91eb4ec1b130e68f0e4ed",
+       "5c659da2bc1289c33925b037fa0e59f52aa630d99c803f7742689ce29f2bf267",
+       "839ef80c1fb27dd093abe4d9ab2cfc78b5643c0075a3bf763c140bcfe6353fe7"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 23.529411764705884,
+       "W": 22449.049069013745,
+       "maxAbs": 1.4551915228366852e-11
+      }
+     },
+     {
+      "W": 1280,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       21.12
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "28aa8d8ee149553db9b9c0fb097f29ee155414173ab1eda10fb8bdd93065d295",
+       "e7860cca441f6111d4b8764a648104b7e8ad4487caf47722e2e12efb2bd6acbc"
+      ]
+     },
+     {
+      "W": 1280,
+      "theme": "projector",
+      "title": [
+       16,
+       21.12
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "35b4acf2aab2d25471377bada99428d927353e8863706b215d8d42ec5ad2c534",
+       "ad7e3f8169ad5ec3fa5530d1f43ca45dc03efd09e061ef354b006972191b1f24"
+      ]
+     },
+     {
+      "W": 1729,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       28.5285
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "06574e3d207a812c93f1f80318be76c59e45327b928f9da2823e0ea2031ac647",
+       "9931814b56cd37855d780256c77469758214546b7007255504146aee9b449641",
+       "df729ac27f7c028436350db0b6ae83e92c61527c691960ca2aafbdd83b4734a2",
+       "ac08180ed121947291af537e80508adfbf6fd7bae79f7580b775228e85b9269a"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 23.529411764705884,
+       "W": 22449.049069013745,
+       "maxAbs": 1.4551915228366852e-11
+      }
+     },
+     {
+      "W": 1729,
+      "theme": "projector",
+      "title": [
+       16,
+       28.5285
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "0e1f011272832d9f9627b3c9517d4d406138549a902c727d37650788b6487bb7",
+       "033c350cd6057eec0c3e92125a762820f7c5623ed7b3b888f5d12cf7aadea97c",
+       "940479213a1da7d30b8c10f7bae341bdfa2a920d12f7fbafb7db35cfac52d038",
+       "f25d233c8febe8a238144ce2e3039ba8b06235a36d0b94a0078ee7908ca8f2fc"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 23.529411764705884,
+       "W": 22449.049069013745,
+       "maxAbs": 1.4551915228366852e-11
+      }
+     },
+     {
+      "W": 1920,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       31.68
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "dad970d78da9a8472ff036f1c0db018e8f1c87b40e310886b3d17354f352004d",
+       "f5a4b40a2709fa2e756cc49f0d6f1a11f731788cab4ec39d8671e2895d67c491"
+      ]
+     },
+     {
+      "W": 1920,
+      "theme": "projector",
+      "title": [
+       16,
+       31.68
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "73ffb35e37bdd5f96c9ddf89d08f7dbb5808fa7366113097ee320eaa6c75a5e7",
+       "31ff5e6c7b827d68d9ccaacec36cd840201266e5310fb964765603036c078237"
+      ]
+     },
+     {
+      "W": 2560,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "54de307b081ba673254d8f182e2e481de8c324423c71351cc94390fc67a55301",
+       "04926faada758f61a4828ff9c041b3465fcbd6265723c3947588df1adea30c7b"
+      ]
+     },
+     {
+      "W": 2560,
+      "theme": "projector",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "1a6f9c0ff794f8601dffccb6b91b46c7a51d8166d8e304c04c4ce5ead06998e9",
+       "7d0e8a005dad92eef9d7c8a5532d20c70c80ca1501c9f4d4e7281040d2cb9f82"
+      ]
+     },
+     {
+      "W": 3840,
+      "theme": "chalkboard",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "eb34165fd9cd3f26d12a28ae78b6007567d25fe6c1aab8ae48747d1f6e0fcd37",
+       "a7d4919c1b77e7d7b1b6fac1528996884335b43098a1b8ba3000107003e19e2f",
+       "fd8b74580672d727999c69a8d8fef236f59263ba52ce2250e0befc400c2166c9",
+       "1adf96252e49c788724ff633f6b0967d0a78add434aa2cdecdcb82457526dc14"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 23.529411764705884,
+       "W": 22449.049069013745,
+       "maxAbs": 1.4551915228366852e-11
+      }
+     },
+     {
+      "W": 3840,
+      "theme": "projector",
+      "title": [
+       16,
+       32
+      ],
+      "start": {
+       "n": 1,
+       "eta": 23.529411764705884,
+       "W": 14966.032712675831,
+       "maxAbs": 1.8189894035458565e-12
+      },
+      "images": [
+       "96882a61230a75d999c2d189240ec58aa9f2c623664785f3d50a656c691a128b",
+       "45eeed02c040dee03043965761d24f0c0350ab2918f9844deef77782441db182",
+       "23fa98aac5e0db743d760c5c48ed763206e8f6c3aa9aee792c7ccef94585a483",
+       "b8847f3fa1af947b0131d973fb17024db01f2b81a00c5bae91a9d42ea71c1872"
+      ],
+      "target": 1.5,
+      "after": {
+       "n": 1.5,
+       "eta": 23.529411764705884,
+       "W": 22449.049069013745,
+       "maxAbs": 1.4551915228366852e-11
+      }
+     }
+    ],
+    "compared": 44,
+    "equal": 44,
+    "stage": 36
+   }
+  }
+ },
+ "scope": "Thermal pupil hardware and authorized science only; actual private service, hardware throughput and formal approval NOT established."
+}
