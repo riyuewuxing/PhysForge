@@ -1,3 +1,6 @@
+import { usePresentationSurface } from '../../web/src/presentation/usePresentationSurface.js';
+import { IntervalLens } from '../../web/src/components/IntervalLens.js';
+import type { ReadingContext } from '@physforge/sim-sdk';
 import { advancePhysicalTime, budgetFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
 import { isDirectObservationPatch } from '../../web/src/stage/directObservation.js';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
@@ -71,7 +74,10 @@ import {
   type Viewport
 } from '@physforge/sim-sdk';
 
+declare const __PF_INTERVAL_LENS__: boolean;
+
 interface SnapshotFrame {
+  context?: ReadingContext;
   t: number;
   state: unknown;
   observables: Record<string, number>;
@@ -320,7 +326,8 @@ export const SingleFileApp: React.FC = () => {
   );
   const measuredScope=baseMeasuredScope||(regenSlice&&params.mode==='regen-brake');
   const mechanicsTapeStatic=mechanicsErrorSlice&&params.scenario==='synthetic-tape';
-  const thermoStaticSlice=mechanicsTapeStatic||(thermoSlice&&params.mode!=='stop-pin-cylinder')||(thermalCycleSlice&&params.mode!=='kinetic-md-box')||quantumSlice||(atomicSlice&&params.mode==='bohr')||(nuclearSlice&&params.mode!=='half-life-mc')||(relativitySlice&&params.mode==='minkowski-relativity');
+  const thermoStaticSliceFor=(params:ParamRecord)=>(mechanicsErrorSlice&&params.scenario==='synthetic-tape')||(thermoSlice&&params.mode!=='stop-pin-cylinder')||(thermalCycleSlice&&params.mode!=='kinetic-md-box')||quantumSlice||(atomicSlice&&params.mode==='bohr')||(nuclearSlice&&params.mode!=='half-life-mc')||(relativitySlice&&params.mode==='minkowski-relativity');
+  const thermoStaticSlice=thermoStaticSliceFor(params);
   const [activeLayers, setActiveLayers] = useState<string[]>(() =>
     __INITIAL_PRESET_DATA__?.visibleLayers?.length
       ? [...__INITIAL_PRESET_DATA__.visibleLayers]
@@ -335,6 +342,13 @@ export const SingleFileApp: React.FC = () => {
   const [poeMasked, setPoeMasked] = useState(false);
   const [theme, setTheme] = useState<'chalkboard' | 'projector'>('chalkboard');
   const [bigScreen, setBigScreen] = useState(false);
+  const surface=usePresentationSurface(bigScreen,()=>setBigScreen(false));
+  useEffect(()=>{
+    if (!bigScreen) return;
+    const escape=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!e.defaultPrevented)setBigScreen(false);};
+    document.addEventListener('keydown',escape);
+    return ()=>document.removeEventListener('keydown',escape);
+  },[bigScreen]);
   const [compactLayout,setCompactLayout]=useState(()=>window.matchMedia('(max-width: 600px)').matches);
   const thermalPanelStack=thermalCycleSlice&&compactLayout;
   const [parameterPanelOpen,setParameterPanelOpen]=useState(()=>!window.matchMedia('(max-width: 600px)').matches);
@@ -415,6 +429,19 @@ export const SingleFileApp: React.FC = () => {
   const initialStateRef = useRef<unknown>(null);
   const eventsRef = useRef<PhysicsEvent[]>([]);
   const snapshotsRef = useRef<SnapshotFrame[]>([]);
+  const [lensOpen,setLensOpen]=useState(false);
+  const lensSource = useRef<{ owner:ParamRecord; context:ReadingContext }|null>(null);
+  function record(frame:SnapshotFrame, owner:ParamRecord):SnapshotFrame {
+    if (!__PF_INTERVAL_LENS__) return frame;
+    if (lensSource.current?.owner!==owner) {
+      lensSource.current = {owner,context:{
+        modelId:targetPlugin.meta.id,modelVersion:targetPlugin.meta.version,params:{...owner},
+        units:Object.fromEntries(channelsFor(owner).map(ch=>[ch.key,ch.unit??null]))
+      }};
+    }
+    frame.context=lensSource.current.context;
+    return frame;
+  }
   // Match the studio's live/scrub distinction. A high-refresh or slow-motion
   // paint between two archived samples is a measurement, not a held pose.
   const liveSample = (): SnapshotFrame | null => {
@@ -903,7 +930,8 @@ export const SingleFileApp: React.FC = () => {
     simulationTimeRef.current = 0;
     initialStateRef.current = init;
     eventsRef.current = [];
-    snapshotsRef.current = [{ t: 0, state: init, observables: obs0 }];
+    snapshotsRef.current = [record({ t: 0, state: init, observables: obs0 },params)];
+    if (__PF_INTERVAL_LENS__) setLensOpen(false);
     lastSnapTRef.current = 0;
     accRef.current = 0;
     lastFrameMsRef.current = null;
@@ -940,7 +968,7 @@ export const SingleFileApp: React.FC = () => {
     const state = simStateRef.current;
     const t = simulationTimeRef.current;
     if (state !== null && t > lastSnapTRef.current) {
-      snapshotsRef.current.push({ t, state, observables: targetPlugin.engine.computeObservables(state, latestRef.current.params) });
+      snapshotsRef.current.push(record({ t, state, observables: targetPlugin.engine.computeObservables(state, latestRef.current.params) },latestRef.current.params));
       if (snapshotsRef.current.length > (rippleSlice?480:MAX_SNAPSHOTS)) snapshotsRef.current.shift();
       lastSnapTRef.current = t;
     }
@@ -951,12 +979,12 @@ export const SingleFileApp: React.FC = () => {
 
   const integrate = (quanta: number, recordEnd: boolean) => {
     const state = simStateRef.current;
-    if (state === null || !quanta) return null;
+    if (state === null || !quanta || transformerSlice || waveOpticsSlice || thermoStaticSliceFor(latestRef.current.params)) return null;
     const result = advancePhysicalTime({
       engine: targetPlugin.engine, params: latestRef.current.params, state,
       time: simulationTimeRef.current, quanta, lastRecorded: lastSnapTRef.current,
       interval: rippleSlice ? 1 / 20 : SNAPSHOT_INTERVAL, recordEnd,
-      emit: sample => retainSample(snapshotsRef.current, sample, rippleSlice ? 480 : MAX_SNAPSHOTS)
+      emit: sample => retainSample(snapshotsRef.current, record(sample,latestRef.current.params), rippleSlice ? 480 : MAX_SNAPSHOTS)
     });
     simStateRef.current = result.state;
     simulationTimeRef.current = result.time;
@@ -965,7 +993,7 @@ export const SingleFileApp: React.FC = () => {
     if (result.reason) {
       accRef.current = 0;
       lastFrameMsRef.current = null;
-      if (result.reason === 'terminal') { latestRef.current.isPlaying = false; setIsPlaying(false); }
+      if (result.reason === 'terminal' || result.reason === 'no-advance') { latestRef.current.isPlaying = false; setIsPlaying(false); }
     }
     return result;
   };
@@ -1162,7 +1190,7 @@ export const SingleFileApp: React.FC = () => {
 
   return (
     <div
-      data-testid="singlefile-shell"
+      data-testid="singlefile-shell" data-presentation-surface={surface.mode}
       data-model-id={targetPlugin.meta.id}
       className={`h-screen w-screen flex flex-col overflow-hidden ${bigScreen ? 'big-screen-mode' : ''}`}
       style={{ backgroundColor: 'var(--pf-bg)', color: 'var(--pf-text)' }}
@@ -1269,6 +1297,8 @@ export const SingleFileApp: React.FC = () => {
           </button>
           <button
             type="button"
+            onClickCapture={surface.request} data-testid="sf-presentation"
+            title={surface.mode==='window'?'当前为窗口演说 · 退出演说':bigScreen?'退出全屏':'全屏演说'}
             onClick={() => setBigScreen((b) => !b)}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{ borderColor: bigScreen ? 'var(--pf-accent)' : 'var(--pf-border)' }}
@@ -1705,6 +1735,23 @@ export const SingleFileApp: React.FC = () => {
               </div>
             );
           })}
+          {__PF_INTERVAL_LENS__ && !isPlaying && !poeMasked &&
+            <details data-testid="sf-interval-panel" open={lensOpen}
+              onToggle={e=>setLensOpen(e.currentTarget.open)}>
+              <summary className="cursor-pointer py-3 text-sm font-bold" style={{color:'var(--pf-accent)'}}>两点测量 · 仿真样本</summary>
+              {lensOpen && <IntervalLens key={resetNonce+':'+snapshotsRef.current.length}
+                frames={snapshotsRef.current} channels={channels} params={params} modelId={targetPlugin.meta.id}
+                version={targetPlugin.meta.version} masked={poeMasked}
+                onLocate={i=>{
+                  const f=snapshotsRef.current[i];
+                  if(!f||latestRef.current.isPlaying||latestRef.current.poeMasked) return false;
+                  setScrubTime(f.t);
+                  if(compactLayout)setParameterPanelOpen(false);
+                  return true;
+                }} />}
+              {scrubTime!==null && <button type="button" data-testid="sf-back-to-live"
+                className="pf-touch-target p-2 text-sm" onClick={()=>setScrubTime(null)}>返回最新时刻</button>}
+            </details>}
         </aside>
       </main>
     </div>

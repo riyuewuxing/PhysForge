@@ -1,3 +1,4 @@
+import { IntervalLens } from './IntervalLens.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, FileSpreadsheet, Play, SlidersHorizontal, X } from 'lucide-react';
 import {
@@ -28,7 +29,27 @@ import type { RecordedTelemetryFrame } from './SimulationStage.js';
 import { FitResidualPanel } from './FitResidualPanel.js';
 import '../secondary-reference.css';
 
+// Seconds only. Reduced time, synthetic tapes, static comparisons and
+// demonstration clocks do not own this instrument.
+const secondsOwners = new Set([
+  "em-induction-double-rod",
+  "mech-shm-resonance",
+  "mech-kinematics-chase",
+  "mech-block-conveyor",
+  "mech-conical-turntable",
+  "mech-spring-separation",
+  "mech-vertical-circular",
+  "comp-rigid-rolling-slip",
+  "em-ac-generator-rms",
+  "em-lc-rlc-oscillation",
+  "em-wireframe-rotation",
+  "wave-vibration-coupling"
+]);
+
 interface AnalysisLabDrawerProps {
+  readonly captureInterval?: () => readonly RecordedTelemetryFrame[];
+  readonly locateInterval?: (frame:RecordedTelemetryFrame) => boolean;
+  readonly poeMasked?: boolean;
   readonly plugin: AnySimulationPlugin;
   readonly params: ParamRecord;
   readonly frames: readonly RecordedTelemetryFrame[];
@@ -40,7 +61,7 @@ interface AnalysisLabDrawerProps {
   readonly onClose: () => void;
 }
 
-type LabTab = 'phase' | 'csv' | 'fft' | 'sweep' | 'saved';
+type LabTab = 'interval' | 'phase' | 'csv' | 'fft' | 'sweep' | 'saved';
 type FitKind = 'linear' | 'polynomial' | 'exponential' | 'damped-harmonic';
 
 function downloadExperiment(record: unknown, filename: string) {
@@ -66,9 +87,11 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   frames,
   theme,
   onScrubTime,
-  initialExperimentId,intentBaseline,onOpenIntentSource,
+  initialExperimentId,intentBaseline,onOpenIntentSource,captureInterval,locateInterval,poeMasked,
   onClose
 }) => {
+  const [intervalFrames,setIntervalFrames]=useState<readonly RecordedTelemetryFrame[]>([]);
+  const measurable = secondsOwners.has(plugin.meta.id) && !!captureInterval && !!locateInterval;
   const [tab, setTab] = useState<LabTab>(initialExperimentId?'saved':intentBaseline?'sweep':'phase');
   const channels = plugin.getTelemetryChannels?.(params) ?? plugin.telemetryChannels;
   const [phaseXKey, setPhaseXKey] = useState<string>(channels[0]?.key ?? 't');
@@ -339,6 +362,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   },[initialExperimentId]);
   const selectTab=(next:LabTab)=>{
     if(assetBusy)return;
+    if (next==='interval' && measurable && !poeMasked) setIntervalFrames(captureInterval());
     setTab(next);
     if(next==='saved')void refreshAssets();
   };
@@ -371,13 +395,14 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
         <div className="pf-sec-toolbar">
           {(
             [
+              { id: 'interval', label: '两点测量' },
               { id: 'phase', label: 'X-Y 相图与环路面积' },
               { id: 'csv', label: 'Phyphox / Tracker CSV 拟合' },
               { id: 'fft', label: 'Radix-2 FFT 频谱分析' },
               { id: 'sweep', label: 'Web Worker 多参数扫描' },
               { id: 'saved', label: '实验资产库' }
             ] as const
-          ).map((t) => (
+          ).filter(t=>t.id!=='interval'||measurable).map((t) => (
             <button
               key={t.id}
               type="button"
@@ -392,6 +417,12 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
         </div>
 
         <div className="p-4 overflow-y-auto flex-1 space-y-4">
+          {tab==='interval' && measurable && <IntervalLens
+            frames={intervalFrames}
+            channels={plugin.meta.id==='em-induction-double-rod'&&params.rodMode==='single'
+              ? channels.filter(c=>c.key!=='v2') : channels}
+            modelId={plugin.meta.id} version={plugin.meta.version} params={params}
+            masked={!!poeMasked} onLocate={i=>!!intervalFrames[i]&&locateInterval(intervalFrames[i])} />}
           <div className="space-y-1.5 text-xs">
             {intentBaseline&&<div data-testid="lab-intent-baseline" className="pf-sec-recessed p-2 text-xs break-words">{intentBaselineMatches?'来自当前独立验证的场景初态':'当前模型或参数已变化，不能继续使用原验证初态扫描。'} · {intentBaseline.modelId} v{intentBaseline.modelVersion}。未导入旧采样；扫参结果是新的仿真实验，不继承 AI 验证结论。</div>}
             {assetBusy&&<div role="status" style={{ color: 'var(--pf-ref-cyan)' }}>正在读取或保存本地实验证据…</div>}

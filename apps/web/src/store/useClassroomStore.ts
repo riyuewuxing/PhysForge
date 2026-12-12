@@ -1,3 +1,4 @@
+import { fixedClock } from '../stage/clockPolicy.js';
 import { isDirectObservationPatch } from '../stage/directObservation.js';
 import { create } from 'zustand';
 import type { LessonDocumentV1 } from '@physforge/workspace-vault';
@@ -560,11 +561,11 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
         : [...s.activeLayers, layerId]
     })),
 
-  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario==='synthetic-tape')||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:playing, scrubTime: playing ? null : s.scrubTime,
+  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params))?false:playing, scrubTime: playing ? null : s.scrubTime,
     autoFreezeBadge: playing ? null : s.autoFreezeBadge })),
   togglePlaying: () =>
     set((s) => ({
-      isPlaying: (s.isLessonTransitioning||s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario==='synthetic-tape')||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:!s.isPlaying,
+      isPlaying: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params))?false:!s.isPlaying,
       scrubTime: !s.isPlaying ? null : s.scrubTime,
       autoFreezeBadge: !s.isPlaying ? null : s.autoFreezeBadge
     })),
@@ -692,7 +693,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       isPlaying: false,
       scrubTime: null,
-      stepOnceNonce: (s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario==='synthetic-tape')||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?s.stepOnceNonce:s.stepOnceNonce + 1
+      stepOnceNonce: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params))?s.stepOnceNonce:s.stepOnceNonce + 1
     })),
   setScrubTime: (t) => set({ scrubTime: t }),
   setTelemetry: (telemetry) => set({ telemetry })

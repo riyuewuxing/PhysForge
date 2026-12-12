@@ -9,6 +9,9 @@ export function useLicensedProjection(stock:string|null,allowed:readonly string[
   const origin=useRef<string|null>(null),saved=useRef<boolean|null>(null);
   if(stock!==null)origin.current=stock;
   const eligible=origin.current!==null&&allowed.includes(origin.current);
+  useEffect(()=>{
+    if(!active && saved.current!==null) {setPanel(saved.current);saved.current=null;}
+  },[active,setPanel]);
   useEffect(()=>{if(!eligible&&saved.current!==null){setPanel(saved.current);saved.current=null;setActive(false);}},[eligible,setPanel,setActive]);
   const toggle=()=>{if(eligible&&!active&&matchMedia('(min-width:900px)').matches){saved.current=panel;setPanel(false);}
     else if(active&&saved.current!==null){setPanel(saved.current);saved.current=null;}setActive(!active);};

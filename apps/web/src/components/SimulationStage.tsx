@@ -1,3 +1,4 @@
+import { fixedClock } from '../stage/clockPolicy.js';
 import { advancePhysicalTime, budgetFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';
 import { isStockS02Story } from '../presentation/storyCamera.js';
@@ -4104,7 +4105,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           storyDirtyRef.current = true;
         },
         controlSimulation: (action) => {
-          const playing = action === 'play' || action === 'reset-play';
+          const current=latestRef.current;
+          const playing = (action === 'play' || action === 'reset-play') &&
+            !fixedClock(current.plugin.meta.id,current.params);
           latestRef.current.isPlaying = playing;
           latestRef.current.scrubTime = null;
           storyCallbacksRef.current.onStoryPlaying?.(playing);
@@ -4275,6 +4278,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const { plugin: owner, params: pm } = current;
     const state = simStateRef.current;
     if (state === null || quanta === 0) return null;
+    if (fixedClock(owner.meta.id,pm)) {
+      if (current.isPlaying) {
+        current.isPlaying = false;
+        lastFrameMsRef.current = null; accumulatorRef.current = 0;
+        storyCallbacksRef.current.onStoryPlaying?.(false);
+      }
+      return null;
+    }
     const result = advancePhysicalTime({
       engine: owner.engine, params: pm, state, time: simulationTimeRef.current, quanta,
       lastRecorded: lastSnapshotTRef.current, interval: snapshotInterval(owner.meta.id), recordEnd,
@@ -4289,7 +4300,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if (result.reason) {
       accumulatorRef.current = 0;
       lastFrameMsRef.current = null;
-      if (result.reason === 'terminal' && current.isPlaying) {
+      if ((result.reason === 'terminal' || result.reason === 'no-advance') && current.isPlaying) {
         current.isPlaying = false;
         storyCallbacksRef.current.onStoryPlaying?.(false);
       }

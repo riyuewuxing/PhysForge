@@ -1,0 +1,19 @@
+import type { ParamRecord } from '@physforge/sim-sdk';
+
+/** A hidden oscilloscope does not imply a frozen clock (an optical sweep can
+ * still run). Only genuinely fixed comparison modes reject play AND step.
+ * Re-evaluate against the live parameters, including imperative story edits. */
+export function fixedClock(id:string, params:ParamRecord):boolean {
+  switch(id) {
+    case 'em-transformer-grid':
+    case 'optics-wave-interference':
+    case 'modern-photoelectric-compton': return true;
+    case 'exp-mechanics-error-lab': return params.scenario==='synthetic-tape';
+    case 'thermo-piston-gas-laws': return params.mode!=='stop-pin-cylinder';
+    case 'thermo-cycles-kinetic-md': return params.mode!=='kinetic-md-box';
+    case 'modern-rutherford-bohr': return params.mode==='bohr';
+    case 'modern-nuclear-recoil-decay': return params.mode!=='half-life-mc';
+    case 'comp-relativity-quantum-tunneling': return params.mode==='minkowski-relativity';
+    default: return false;
+  }
+}

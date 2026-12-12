@@ -171,6 +171,8 @@ async function main() {
     },
     define: {
       __PF_NATIVE_FAMILY__: JSON.stringify(nativeFamily(pluginDirName)),
+      // Only these engines use verified seconds-based channels in the interval tool.
+      __PF_INTERVAL_LENS__: JSON.stringify(["em-induction-double-rod","mech-shm-resonance","mech-kinematics-chase","mech-block-conveyor","mech-conical-turntable","mech-spring-separation","mech-vertical-circular","comp-rigid-rolling-slip","em-ac-generator-rms","em-lc-rlc-oscillation","em-wireframe-rotation","wave-vibration-coupling"].includes(pluginDirName)),
       __INITIAL_PRESET_ID__: JSON.stringify(preset),
       __INITIAL_PRESET_DATA__: JSON.stringify(presetData),
       // Do not add E02 host measurement code to unrelated offline HTMLs, especially B4's capped outputs.

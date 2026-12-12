@@ -1,3 +1,5 @@
+import { usePresentationSurface } from './presentation/usePresentationSurface.js';
+import { fixedClock } from './stage/clockPolicy.js';
 import { useShallow } from 'zustand/react/shallow';
 import type { TelemetrySummary } from './store/useClassroomStore.js';
 import { isStockS02Story } from './presentation/storyCamera.js';
@@ -98,6 +100,7 @@ function Instrument({ children }: { children: (sample: TelemetrySummary) => Reac
 
 const ClassroomApp: React.FC = () => {
   const store = useClassroomStore(useShallow(({ telemetry: _sample, ...controls }) => controls));
+  const surface=usePresentationSurface(store.fullscreenPresentation,()=>store.setAppMode('studio'));
   const simCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const snapshotsGetterRef = useRef<() => readonly RecordedTelemetryFrame[]>(() => []);
   const [teachingPackOpen, setTeachingPackOpen] = useState(false);
@@ -186,6 +189,7 @@ const ClassroomApp: React.FC = () => {
   const projectileHalted = useClassroomStore(state =>
     state.loadedPlugin.meta.id === 'mech-projectile-coupling' && Boolean(state.telemetry.observables.terminal));
   const projectileLocked=()=>plugin.meta.id==='mech-projectile-coupling'&&Boolean(useClassroomStore.getState().telemetry.observables.terminal);
+  const clockLocked=fixedClock(plugin.meta.id,store.params);
   const thermoStatic=mechanicsTapeStatic||(plugin.meta.id==='thermo-piston-gas-laws'&&store.params.mode!=='stop-pin-cylinder')||(thermalCycle&&store.params.mode!=='kinetic-md-box')||quantumStatic||atomicStatic||nuclearStatic||relativityStatic;
   const v2Plugin = plugin as SimulationPluginV2<ParamRecord, unknown>;
   const liveFormulas = selectLiveFormulas(isSimulationPluginV3(plugin) ? plugin.liveFormulas : undefined, store.params);
@@ -382,12 +386,12 @@ const ClassroomApp: React.FC = () => {
       if (store.annotationOpen || commandPaletteOpen || teachingPackOpen || analysisLabOpen || exportStudioOpen || aiCopilotOpen) return;
       if (!e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && e.key === 'F5') {
         e.preventDefault();
-        if (!e.repeat) store.setAppMode('story', decks[0]?.id);
+        if (!e.repeat) { surface.request(); store.setAppMode('story', decks[0]?.id); }
         return;
       }
       if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key === 'F11') {
         e.preventDefault();
-        if (!e.repeat) store.setAppMode(store.appMode === 'studio' ? 'stage' : 'studio');
+        if (!e.repeat) { surface.request(); store.setAppMode(store.appMode === 'studio' ? 'stage' : 'studio'); }
         return;
       }
       if (store.appMode !== 'studio' && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -426,7 +430,7 @@ const ClassroomApp: React.FC = () => {
       if (store.appMode !== 'studio') return;
 
       if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        store.toggleFullscreenPresentation();
+        if (!e.repeat) { surface.request(); store.toggleFullscreenPresentation(); }
         return;
       }
 
@@ -467,7 +471,7 @@ const ClassroomApp: React.FC = () => {
 
   return (
     <div
-      data-testid="app-shell"
+      data-testid="app-shell" data-presentation-surface={surface.mode}
       data-model-id={plugin.meta.id}
       data-app-mode={store.appMode}
       data-e10-compact-hero={e10CompactHero ? 'true' : undefined}
@@ -506,15 +510,15 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="btn-play-pause"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying}
+            disabled={clockLocked||projectileHalted} onClick={store.togglePlaying}
             aria-label={store.isPlaying ? '暂停' : '运行'}
-            className={plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted?"grid h-7 w-7 place-items-center rounded-full text-slate-400 opacity-40 cursor-not-allowed":"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer"}
+            className={clockLocked||projectileHalted?"grid h-7 w-7 place-items-center rounded-full text-slate-400 opacity-40 cursor-not-allowed":"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer"}
           >
             {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
           </button>
-          <button type="button" data-testid="btn-step" disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">前移</button>
+          <button type="button" data-testid="btn-step" disabled={clockLocked||projectileHalted} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">前移</button>
           <button type="button" data-testid="btn-reset" onClick={store.triggerReset} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">重置</button>
-          <select aria-label="播放倍速" disabled={plugin.meta.id==='optics-wave-interference'||thermoStatic} value={store.playbackSpeed} onChange={(e) => store.setPlaybackSpeed(Number(e.target.value))} className="h-7 rounded-full bg-transparent px-1.5 font-mono text-[11px] text-slate-300 outline-none cursor-pointer">
+          <select aria-label="播放倍速" disabled={clockLocked} value={store.playbackSpeed} onChange={(e) => store.setPlaybackSpeed(Number(e.target.value))} className="h-7 rounded-full bg-transparent px-1.5 font-mono text-[11px] text-slate-300 outline-none cursor-pointer">
             {SPEED_OPTIONS.map((speed) => <option key={speed} value={speed}>{speed.toFixed(1)}x</option>)}
           </select>
         </div>
@@ -526,7 +530,7 @@ const ClassroomApp: React.FC = () => {
           <button type="button" data-testid="btn-export-studio" aria-label="导出" onClick={() => setExportStudioOpen(true)} className="pf-top-pill">
             <ImageIcon className="h-4 w-4" /> <span>导出</span>
           </button>
-          <button type="button" data-testid="btn-fullscreen-speech" aria-label="全屏演说" onClick={store.toggleFullscreenPresentation} className="pf-top-pill pf-top-pill-primary">
+          <button type="button" data-testid="btn-fullscreen-speech" aria-label="全屏演说" onClick={()=>{surface.request();store.toggleFullscreenPresentation();}} className="pf-top-pill pf-top-pill-primary">
             <Maximize2 className="h-4 w-4" /> <span>全屏演说</span>
           </button>
         </div>
@@ -538,8 +542,8 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="menu-btn-play-pause"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying}
-            className={plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted?"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border opacity-40 cursor-not-allowed":"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition cursor-pointer"}
+            disabled={clockLocked||projectileHalted} onClick={store.togglePlaying}
+            className={clockLocked||projectileHalted?"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border opacity-40 cursor-not-allowed":"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition cursor-pointer"}
           >
             {store.isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             <span>{store.isPlaying ? '暂停' : '运行'}</span>
@@ -548,7 +552,7 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="menu-btn-step"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.triggerStepOnce}
+            disabled={clockLocked||projectileHalted} onClick={store.triggerStepOnce}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{ borderColor: 'var(--pf-border)' }}
           >
@@ -568,7 +572,7 @@ const ClassroomApp: React.FC = () => {
           </button>
 
           <select
-            aria-label="工具菜单播放倍速" disabled={plugin.meta.id==='optics-wave-interference'||thermoStatic}
+            aria-label="工具菜单播放倍速" disabled={clockLocked}
             value={store.playbackSpeed}
             onChange={(e) => store.setPlaybackSpeed(Number(e.target.value))}
             className="pf-touch-target rounded-xl border px-2.5 py-1.5 text-sm cursor-pointer"
@@ -588,7 +592,7 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="btn-strobe"
-            disabled={plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.toggleStrobe}
+            disabled={clockLocked} onClick={store.toggleStrobe}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{
               borderColor: store.strobeEnabled ? 'var(--pf-accent)' : 'var(--pf-border)',
@@ -1009,7 +1013,7 @@ const ClassroomApp: React.FC = () => {
                   onUnblackout={store.toggleBlackout} />
               </Suspense>
               <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${dockPresentationControls ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} ${portraitDockedControls?'[&>button]:whitespace-nowrap [&>button]:shrink-0 max-sm:[&>button]:px-2 max-sm:gap-1 max-sm:p-1.5':''}` }>
-                <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
+                <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||clockLocked||projectileHalted} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>
                 <button type="button" data-testid="btn-reset" disabled={store.isLessonTransitioning} onClick={resetPresentation} className="grid h-9 w-9 place-items-center rounded-full text-slate-200 hover:bg-white/10" aria-label="复位" title="复位"><RotateCcw className="h-4 w-4" /></button>
@@ -1047,7 +1051,7 @@ const ClassroomApp: React.FC = () => {
                     </details>
                   ) : secondaryActions;
                 })()}
-                <button type="button" data-testid="btn-exit-fullscreen-speech" aria-label="退出全屏" title="退出全屏" onClick={store.toggleFullscreenPresentation} className="rounded-full border border-white/10 px-3 py-2 text-xs hover:bg-white/10">{e10CompactHero ? <Minimize2 aria-hidden="true" /> : '退出全屏'}</button>
+                <button type="button" data-testid="btn-exit-fullscreen-speech" aria-label="退出全屏" title={surface.mode==='window'?'当前为窗口演说 · 退出演说':'退出全屏'} onClick={store.toggleFullscreenPresentation} className="rounded-full border border-white/10 px-3 py-2 text-xs hover:bg-white/10">{e10CompactHero ? <Minimize2 aria-hidden="true" /> : surface.mode==='window'?'退出演说':'退出全屏'}</button>
               </div>
           </>}
         </section>
@@ -1096,6 +1100,19 @@ const ClassroomApp: React.FC = () => {
             plugin={plugin}
             params={store.params}
             frames={labFrames}
+            poeMasked={store.poeMasked}
+            captureInterval={()=>{
+              store.setPlaying(false);
+              return snapshotsGetterRef.current();
+            }}
+            locateInterval={f=>{
+              const current=useClassroomStore.getState();
+              if(current.isPlaying||current.poeMasked||current.isLessonTransitioning||
+                !snapshotsGetterRef.current().some(r=>r.t===f.t&&r.state===f.state&&r.context===f.context)) return false;
+              current.setScrubTime(f.t);
+              setAnalysisLabOpen(false);setLabExperimentId(null);setLabIntentBaseline(null);
+              return true;
+            }}
             theme={store.theme}
             onScrubTime={store.setScrubTime}
             initialExperimentId={labExperimentId}

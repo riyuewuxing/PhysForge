@@ -1,10 +1,13 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import type uPlot from 'uplot';
 import './wavePupilProjection.css';
 
 /** Only the two classroom wave exporters compile this component extension. */
 export function useWaveProjection(active: boolean, panel: boolean, setActive: (v:boolean)=>void, setPanel:(v:boolean)=>void) {
   const saved = useRef<boolean | null>(null);
+  useEffect(()=>{
+    if(!active && saved.current!==null) {setPanel(saved.current);saved.current=null;}
+  },[active,setPanel]);
   return () => {
     if (!active && window.matchMedia('(min-width: 900px)').matches) { saved.current = panel; setPanel(false); }
     else if (active && saved.current !== null) { setPanel(saved.current); saved.current = null; }

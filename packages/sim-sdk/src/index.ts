@@ -570,3 +570,4 @@ export * from './controlHandles.js';
 export * from './v3Types.js';
 export * from './storyRunner.js';
 export * from './physicalTimeline.js';
+export * from './intervalMeasure.js';
