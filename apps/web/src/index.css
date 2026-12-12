@@ -499,6 +499,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-theme="projector"] [data-testid="right-control-panel"] > div > div:first-child,
 [data-theme="projector"] [data-testid="right-control-panel"] details,
 [data-theme="projector"] [data-testid="right-control-panel"] details select,
+[data-theme="projector"] [data-testid="right-control-panel"] select[id^="param-"],
 [data-theme="projector"] [data-testid="right-control-panel"] details label,
 [data-theme="projector"] [data-testid="formula-card"] { background: #f1f5f9; border-color: var(--pf-border); }
 [data-theme="projector"] [data-testid="right-control-panel"] option { background: #fff; color: #0f172a; }

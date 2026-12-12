@@ -216,6 +216,33 @@ const added = {
     "single-rod-capacitor",
     "single-rod-ideal-cap-constant-force",
     "unequal-double-rod-momentum"
+  ],
+  "em-capacitor-millikan": [
+    "capacitor-reference-double-gap",
+    "capacitor-reversed-polarity",
+    "closed-switch-const-u",
+    "millikan-free-fall",
+    "millikan-oil-drop-balance",
+    "millikan-rise-contact",
+    "open-switch-distance-invariant",
+    "top-plate-grounded-potential"
+  ],
+  "mech-conical-turntable": [
+    "conical-pendulum-rest",
+    "conical-pendulum-steady",
+    "turntable-a-dominant",
+    "turntable-balanced",
+    "turntable-breakout",
+    "turntable-friction-flip"
+  ],
+  "mech-kinematics-chase": [
+    "both-braking-lock",
+    "brake-safe-margin",
+    "catchup-acceleration"
+  ],
+  "mech-spring-separation": [
+    "external-pull-early-sep",
+    "horizontal-natural-length-sep"
   ]
 };
 const layoutByClassroom={
@@ -237,10 +264,30 @@ const layoutByClassroom={
   "em-induction-double-rod/single-rod-battery-drive": "licensedInductionAxes",
   "em-induction-double-rod/single-rod-capacitor": "licensedInductionAxes",
   "em-induction-double-rod/single-rod-ideal-cap-constant-force": "licensedInductionAxes",
-  "em-induction-double-rod/unequal-double-rod-momentum": "licensedInductionAxes"
+  "em-induction-double-rod/unequal-double-rod-momentum": "licensedInductionAxes",
+  "em-capacitor-millikan/capacitor-reference-double-gap": "licensedPanelTrace",
+  "em-capacitor-millikan/capacitor-reversed-polarity": "licensedPanelTrace",
+  "em-capacitor-millikan/closed-switch-const-u": "licensedPanelTrace",
+  "em-capacitor-millikan/millikan-free-fall": "licensedPanelTrace",
+  "em-capacitor-millikan/millikan-oil-drop-balance": "licensedPanelTrace",
+  "em-capacitor-millikan/millikan-rise-contact": "licensedPanelTrace",
+  "em-capacitor-millikan/open-switch-distance-invariant": "licensedPanelTrace",
+  "em-capacitor-millikan/top-plate-grounded-potential": "licensedPanelTrace",
+  "mech-conical-turntable/conical-pendulum-rest": "licensedCompactLab",
+  "mech-conical-turntable/conical-pendulum-steady": "licensedCompactLab",
+  "mech-conical-turntable/turntable-a-dominant": "licensedCompactLab",
+  "mech-conical-turntable/turntable-balanced": "licensedCompactLab",
+  "mech-conical-turntable/turntable-breakout": "licensedCompactLab",
+  "mech-conical-turntable/turntable-friction-flip": "licensedCompactLab",
+  "mech-kinematics-chase/both-braking-lock": "licensedSpectrumTrace",
+  "mech-kinematics-chase/brake-safe-margin": "licensedSpectrumTrace",
+  "mech-kinematics-chase/catchup-acceleration": "licensedSpectrumTrace",
+  "mech-spring-separation/external-pull-early-sep": "licensedCompactLab",
+  "mech-spring-separation/horizontal-natural-length-sep": "licensedCompactLab"
 };
 export function licensedPupilProjectionPlugin(model,authored,embedded) {
   const layout=layoutByClassroom[model+"/"+authored];
+  const inline=["licensedCompactLab","licensedSpectrumTrace","licensedPanelTrace"].includes(layout);
   const additional=!!added[model]?.includes(authored),keys=additional?added[model]:cases[model]; if(!keys||embedded||!keys.includes(authored))return [];
   const edits=[
     ["  const [parameterPanelOpen,setParameterPanelOpen]=useState(()=>!window.matchMedia('(max-width: 600px)').matches);",
@@ -270,6 +317,6 @@ export function licensedPupilProjectionPlugin(model,authored,embedded) {
     if(!id.replace(/\\/g,'/').endsWith('/src/SingleFileApp.tsx'))return null;
     if(additional){const dep=edits.find(r=>r[0]==='waveNodeSpan,zeroExcitationScope]);');if(!dep)this.error('licensed chart effect contract changed');dep[1]=dep[1].replace(',licensedProjection,',",licensedProjection && matchMedia('(min-width:900px)').matches,");}
     for(const [from,to]of edits){if(code.split(from).length!==2)this.error('Pupil native adapter requires source review: '+from.slice(0,45));code=code.replace(from,()=>to);}
-    return {code:(induction?"import {createPortal} from 'react-dom'; import {reserveInductionInk} from './licensedInductionInk.js';\n":"")+(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './licensedPupilProjection.js';\n"+code,map:null};
+    return {code:(induction?"import {createPortal} from 'react-dom'; import {reserveInductionInk} from './licensedInductionInk.js';\n":"")+(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './"+(inline?'licensedInlineTrace':'licensedPupilProjection')+".js';\n"+code,map:null};
   }}];
 }

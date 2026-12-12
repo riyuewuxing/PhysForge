@@ -1,0 +1,19 @@
+/* A moving observer on a long track must not lose pixels per metre when the
+ * readout rail gives way to the trace. The old 365px track and gutters were
+ * 32px wider than the entire inspector. Keep the actual two channel controls. */
+@media(min-width:900px) {
+ [data-model-id][data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section:has(>div:not([hidden]) [data-testid="sf-uplot"]){
+   grid-template-columns:minmax(0,1fr) clamp(222px,22vw,314px); padding-block:2px;
+ }
+}
+
+@media(min-width:1200px) and (max-width:1535px) and (min-height:690px){
+body [data-licensed-pupil-projection="yes"] header { flex-wrap:nowrap; gap:.15rem .3rem; padding:.18rem .42rem;}
+body [data-licensed-pupil-projection="yes"] header>div:first-child {flex:1 1 0; min-width:0;gap:.15rem;}
+body [data-licensed-pupil-projection="yes"] header>div:last-child {flex:0 0 auto;flex-wrap:nowrap;}
+body [data-licensed-pupil-projection="yes"] header .font-bold {line-height:1.1;}
+body [data-licensed-pupil-projection="yes"] header [data-testid="sf-summary-clock"]{font-size:clamp(13px,.86vw,18px);line-height:1.12;}
+body [data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section:has(>div:not([hidden]) [data-testid="sf-uplot"]){display:flex;flex-direction:column;padding:4px 10px;gap:4px;}
+body [data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section>div:has([data-testid="sf-uplot"]){align-self:stretch;flex:0 0 auto;padding:3px 6px;}
+body [data-licensed-pupil-projection="yes"] main:has(>aside[hidden]) :has(>[data-testid="sf-scope-channel-a"]){grid-template-columns:1fr 1fr;gap:.2rem;}
+}
