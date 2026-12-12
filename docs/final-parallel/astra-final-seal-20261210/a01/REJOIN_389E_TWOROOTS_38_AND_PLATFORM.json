@@ -1,0 +1,2311 @@
+{
+ "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+ "source": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+ "scope": "Proof by concrete payload, not a new release approval. Same named assets only. The original mixed suite was not run. This checkpoint has separate qualifications for the later thermal export tools, and a real independent fullscreen negative.",
+ "platformRun": 48788912690,
+ "jobs": [
+  [
+   149996429847,
+   "engineering (static)",
+   "success"
+  ],
+  [
+   149996430231,
+   "engineering (build)",
+   "success"
+  ],
+  [
+   149996430313,
+   "engineering (physics-contracts)",
+   "success"
+  ],
+  [
+   149997414356,
+   "gold",
+   "success"
+  ],
+  [
+   149997414425,
+   "four_thermal_export (pages)",
+   "failure"
+  ],
+  [
+   149997414440,
+   "actual (system, pages)",
+   "success"
+  ],
+  [
+   149997414465,
+   "actual (export, root)",
+   "success"
+  ],
+  [
+   149997414530,
+   "actual (vault-synthetic, pages)",
+   "success"
+  ],
+  [
+   149997414555,
+   "four_thermal_export (root)",
+   "failure"
+  ],
+  [
+   149997414564,
+   "actual (system, root)",
+   "success"
+  ],
+  [
+   149997414630,
+   "actual (export, pages)",
+   "success"
+  ]
+ ],
+ "fallback": [
+  {
+   "run": 48948793338,
+   "reason": "ffmpeg installed, narrow source list next lacked scripts/presentation-renderer-audit.mjs. Neither attempt counted."
+  },
+  {
+   "run": 48948894882,
+   "source": "1972f2030953ad8da62b6d444248c86807d763f7",
+   "reason": "Second toolchain, original viewer distributions bound at both roots. Four actual static classes; not an animation proof."
+  }
+ ],
+ "tests": {
+  "named": 209,
+  "rawSHA": "2e72becb9904b62fca2ab6c00db39962ca5a382c5adf5412383492efe0e031cc",
+  "check": "c7a61b873a54e1d2c2af1eaca5acc85d05eaf651fba77216118588969d2e7633",
+  "exit": 0,
+  "passed": 1224,
+  "pending": 0,
+  "todo": 0,
+  "failed": 0,
+  "minimum": 1
+ },
+ "manifests": [
+  {
+   "product": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+   "run": 48767341602,
+   "runner": "ea018835dcb59303aa7afc63dcbfd12bc6ba6003",
+   "id": 16513668697,
+   "archive": "sha256:63c7c3ac86c46fa31ceda5c70eb1f24f420ea147559662935b65e36c2d936280",
+   "root": {
+    "files": 648,
+    "sha256": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+    "size": 33867079,
+    "indexHtml": "edd3da4fae81d90af97808bd2dabc33e31ce4f703af4fa6f646b4897e13ad506",
+    "sw": "cad8c262f6d54276d98f9bd1d9b2f766806097cd445fc87efb4df8c144835d76"
+   },
+   "pages": {
+    "files": 648,
+    "sha256": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+    "size": 33867879,
+    "indexHtml": "b18a39869567a5b9edf57d5337e26393e98a66eef2138008d63832ccd3fb18d3",
+    "sw": "2b6bb250eb52f50b822784afab17332de74d77ed09a1a1a8d851405cadb431ba"
+   }
+  },
+  {
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "run": 48788912690,
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "id": 16523229786,
+   "archive": "sha256:6980c202c83a58d2514b34341a721420bef216cab428f4752358322f2f42e3d5",
+   "root": {
+    "files": 648,
+    "sha256": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+    "size": 33867079,
+    "indexHtml": "edd3da4fae81d90af97808bd2dabc33e31ce4f703af4fa6f646b4897e13ad506",
+    "sw": "cad8c262f6d54276d98f9bd1d9b2f766806097cd445fc87efb4df8c144835d76"
+   },
+   "pages": {
+    "files": 648,
+    "sha256": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+    "size": 33867879,
+    "indexHtml": "b18a39869567a5b9edf57d5337e26393e98a66eef2138008d63832ccd3fb18d3",
+    "sw": "2b6bb250eb52f50b822784afab17332de74d77ed09a1a1a8d851405cadb431ba"
+   }
+  }
+ ],
+ "inputTrees": [
+  {
+   "s": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+   "app": {
+    "singlefile-exporter": "d12690bd796e0d28eea48435d10765a43e64cc36",
+    "web": "f15ba0d6d8cf1816af33198c0e8ce266ad901983"
+   },
+   "source": {
+    ".gitattributes": "468f3ac8c2797a9b355867d9de9a67c139e0f879",
+    ".gitignore": "efce4496f3bc8bf8b4aca6990c1685207a68624b",
+    "AGENTS.md": "cfd2c004040b43912083fa8cba7821ec5b0942c4",
+    "CHAT_SESSION_HANDOFF.md": "beeb16209ccac3b94563f76baeac0813b1796002",
+    "CONTRIBUTING.md": "c0d062d1b6929436a726129c9f38e7df6d175920",
+    "LICENSE": "3f52305f0b020cc917a4a67f17830749276ec2e8",
+    "README.md": "3dab63079f2b01efc7fa04a4b2d5421b4b2d896a",
+    "THIRD_PARTY_NOTICES.md": "fa04525cf807fff617d23be22f6af9a698e4f681",
+    "apps": "6301a2842b549ce0859263744cb875028643be32",
+    "content": "b63de9b06d75bc87d5c6964ccbccbe28339e216d",
+    "package.json": "5a081f64af07ef1e07b9082db3aae743daece39e",
+    "packages": "836092b64e862bfe0822686018b1b95d53c86877",
+    "physforge_ai.md": "e93881f6265d031384a53849caea52327fb214bb",
+    "pnpm-lock.yaml": "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+    "pnpm-workspace.yaml": "95979bd6743ecdc5de2dfc7b442eeb1dcf456741",
+    "scripts": "617555135623a1b9fd4afb0c9060e17e772254a6",
+    "simulations": "b145a84c29cca16e41f59d418830a2f40af23ba6",
+    "tests": "6a5ae8ffb946ab34a44ec968ad7b7de6e7494992",
+    "tsconfig.base.json": "9fc8e1bdb386dc9568e21e1bec85fa9384b1fa5e",
+    "vitest.config.ts": "16c68a6f407e09446874d4d552a7d953a9e174b9"
+   }
+  },
+  {
+   "s": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "app": {
+    "singlefile-exporter": "c25dffdcbb1f70b51130b142fa8b39c7b5c0d47e",
+    "web": "f15ba0d6d8cf1816af33198c0e8ce266ad901983"
+   },
+   "source": {
+    ".gitattributes": "468f3ac8c2797a9b355867d9de9a67c139e0f879",
+    ".gitignore": "efce4496f3bc8bf8b4aca6990c1685207a68624b",
+    "AGENTS.md": "cfd2c004040b43912083fa8cba7821ec5b0942c4",
+    "CHAT_SESSION_HANDOFF.md": "beeb16209ccac3b94563f76baeac0813b1796002",
+    "CONTRIBUTING.md": "c0d062d1b6929436a726129c9f38e7df6d175920",
+    "LICENSE": "3f52305f0b020cc917a4a67f17830749276ec2e8",
+    "README.md": "3dab63079f2b01efc7fa04a4b2d5421b4b2d896a",
+    "THIRD_PARTY_NOTICES.md": "fa04525cf807fff617d23be22f6af9a698e4f681",
+    "apps": "e61069d997f27b0b2185322fbe67e6e7c70a50d6",
+    "content": "b63de9b06d75bc87d5c6964ccbccbe28339e216d",
+    "package.json": "5a081f64af07ef1e07b9082db3aae743daece39e",
+    "packages": "836092b64e862bfe0822686018b1b95d53c86877",
+    "physforge_ai.md": "e93881f6265d031384a53849caea52327fb214bb",
+    "pnpm-lock.yaml": "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+    "pnpm-workspace.yaml": "95979bd6743ecdc5de2dfc7b442eeb1dcf456741",
+    "scripts": "617555135623a1b9fd4afb0c9060e17e772254a6",
+    "simulations": "b145a84c29cca16e41f59d418830a2f40af23ba6",
+    "tests": "6a5ae8ffb946ab34a44ec968ad7b7de6e7494992",
+    "tsconfig.base.json": "9fc8e1bdb386dc9568e21e1bec85fa9384b1fa5e",
+    "vitest.config.ts": "16c68a6f407e09446874d4d552a7d953a9e174b9"
+   }
+  }
+ ],
+ "actualCompiledPupils": [
+  {
+   "id": 16525225244,
+   "archive": "sha256:b5fe3f87e5e25d9b9642ef2b08ed4a939fb63ade9b57ee0ffd31b7377e8cdc16",
+   "checkedHash": "65c0063d3cf3db57a0c336e500c1afd3690c394baba052059b7bf46387fb27da",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "branch": "cloud/v4-astra-final-seal-a01-20261210",
+   "shard": 6,
+   "rows": [
+    {
+     "id": "em-transformer-grid/primary-resistor-parallel-users",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523162541,
+      "digest": "sha256:d8f81ddddea542f9f7e7c3291fc613ceb309b37d75e034f44d28e26947ce735d",
+      "path": "proposed/em-transformer-grid--primary-resistor-parallel-users.html"
+     },
+     "measuredBytes": 2189943,
+     "sha256": "49dc12f4b1576fbd8f4becbc64ed0f5940f3aac4d9d22aedbb48b5e7712bc37b",
+     "matches": true,
+     "file": "offline/em-transformer-grid--primary-resistor-parallel-users.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "exp-mechanics-error-lab/af-heavy-hanger-bend",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523859981,
+      "digest": "sha256:9147e3e695174474c1c9dd12be24176826d4436d575cf71e376dcbc4a20623b3",
+      "path": "proposed/exp-mechanics-error-lab--af-heavy-hanger-bend.html"
+     },
+     "measuredBytes": 2195190,
+     "sha256": "07711d88f55112dbfa8822313638aa1e5be9a760f9d190865ab1269c134d3d4f",
+     "matches": true,
+     "file": "offline/exp-mechanics-error-lab--af-heavy-hanger-bend.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+     "kind": "thermal",
+     "prior": {
+      "artifact": 16522608592,
+      "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+      "path": "rect-pv-wide.html"
+     },
+     "measuredBytes": 2190138,
+     "sha256": "d1c8fbeab987ec31f7e1c2e1aeec89313086b323ef2adfc3c45b4cb99c7af720",
+     "matches": true,
+     "file": "offline/thermo-cycles-kinetic-md--rect-pv-wide.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "builder-mechanics-lab/incline-slide-impact",
+     "kind": "B4",
+     "prior": {
+      "artifact": 16522583545,
+      "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+      "path": "incline-slide-impact.html"
+     },
+     "measuredBytes": 2481436,
+     "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+     "matches": true,
+     "file": "offline/builder-mechanics-lab--incline-slide-impact.html",
+     "priorRun": 48787279029
+    }
+   ]
+  },
+  {
+   "id": 16525045036,
+   "archive": "sha256:087858db674f398c7038a4eecbedcf2e4775961b5b98ffd71cb0c7ae62786ea0",
+   "checkedHash": "a92b7cbf8f04bb81bf74af6cf4a6aea72a32561357a7b4cdeaa7ca1138836962",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "branch": "cloud/v4-astra-final-seal-a01-20261210",
+   "shard": 7,
+   "rows": [
+    {
+     "id": "mech-spring-separation/incline-spring-sep",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523162541,
+      "digest": "sha256:d8f81ddddea542f9f7e7c3291fc613ceb309b37d75e034f44d28e26947ce735d",
+      "path": "proposed/mech-spring-separation--incline-spring-sep.html"
+     },
+     "measuredBytes": 2193825,
+     "sha256": "8411938d74314f61a9e8f05207a3cdd95e9161578dc62f7c6c4e25f0a7e7f88c",
+     "matches": true,
+     "file": "offline/mech-spring-separation--incline-spring-sep.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "mech-spring-separation/spring-initial-release",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523644520,
+      "digest": "sha256:c26fa8b923646cb97a7bdb8381523e849f75bbac54510c64641e2c2164937c2f",
+      "path": "proposed/mech-spring-separation--spring-initial-release.html"
+     },
+     "measuredBytes": 2193829,
+     "sha256": "85b8117e449806c727c7506e973dc8d63d770ab6fad5e20e594a3b3c5a21813b",
+     "matches": true,
+     "file": "offline/mech-spring-separation--spring-initial-release.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+     "kind": "thermal",
+     "prior": {
+      "artifact": 16522608592,
+      "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+      "path": "carnot-ideal-cycle.html"
+     },
+     "measuredBytes": 2190144,
+     "sha256": "6e944094b893f18d8dd2496424d39950abef44e718f4010f9bb7e797b7bd1823",
+     "matches": true,
+     "file": "offline/thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "builder-mechanics-lab/newtons-cradle-chain",
+     "kind": "B4",
+     "prior": {
+      "artifact": 16522583545,
+      "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+      "path": "newtons-cradle-chain.html"
+     },
+     "measuredBytes": 2481436,
+     "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+     "matches": true,
+     "file": "offline/builder-mechanics-lab--newtons-cradle-chain.html",
+     "priorRun": 48787279029
+    }
+   ]
+  },
+  {
+   "id": 16524697754,
+   "archive": "sha256:016b5a281e88c5c168a2f1940da6a3facb569d34a67014522bc5405be2435632",
+   "checkedHash": "a702166928995fb4284c43026b7ae079e535f72961ae10da48ef22001f4978d3",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "branch": "cloud/v4-astra-final-seal-a01-20261210",
+   "shard": 1,
+   "rows": [
+    {
+     "id": "em-transformer-grid/multi-tap-open-load",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523037155,
+      "digest": "sha256:293fb1c7d9a28966b9f8ed7badf872f1baf5543b936cbad95118b7fe8875b43a",
+      "path": "proposed/em-transformer-grid--multi-tap-open-load.html"
+     },
+     "measuredBytes": 2189931,
+     "sha256": "426b1600c71c4c11e5d64f5afeffe783528210f675870efa1bffedfa98a72f8b",
+     "matches": true,
+     "file": "offline/em-transformer-grid--multi-tap-open-load.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "em-ac-generator-rms/duty-square-wave-rms",
+     "kind": "19",
+     "prior": {
+      "artifact": 16524246276,
+      "digest": "sha256:592c358d2e072c4cea625e5b0f1e607a2e1bd1e26010da392a4fd3b4fb437237",
+      "path": "proposed/em-ac-generator-rms--duty-square-wave-rms.html"
+     },
+     "measuredBytes": 2184003,
+     "sha256": "ef80d0b1b6b6d55327a82ab6bef05d032cb9b3be82836aa34f738c5c86a79dd1",
+     "matches": true,
+     "file": "offline/em-ac-generator-rms--duty-square-wave-rms.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "mech-spring-separation/spring-recontact",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523719445,
+      "digest": "sha256:58c58eeefd5f78811b40da331aa867335f84287447d461bb9f68ce6614532749",
+      "path": "proposed/mech-spring-separation--spring-recontact.html"
+     },
+     "measuredBytes": 2193823,
+     "sha256": "201f6af6346ad15a7cc793f16e9279a5a4ac90bfbabc7bd59ecc9c9ffe7f9737",
+     "matches": true,
+     "file": "offline/mech-spring-separation--spring-recontact.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+     "kind": "thermal",
+     "prior": {
+      "artifact": 16522608592,
+      "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+      "path": "rect-pv-thermo-cycle.html"
+     },
+     "measuredBytes": 2190146,
+     "sha256": "2c99844fb50067582ed84bb31ef7aa7d7f119505b76da21a6c27b190d8ffebdf",
+     "matches": true,
+     "file": "offline/thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "em-capacitor-millikan/closed-switch-const-u",
+     "kind": "outside",
+     "prior": {
+      "artifact": 16524382795,
+      "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+      "path": "closed-switch-const-u.html"
+     },
+     "measuredBytes": 2195524,
+     "sha256": "e7fea056d21c23b377805c479948ec7f47505aa6ac7d5be2b7fb3169d21e715b",
+     "matches": true,
+     "file": "offline/em-capacitor-millikan--closed-switch-const-u.html",
+     "priorRun": 48787279029
+    }
+   ]
+  },
+  {
+   "id": 16524142892,
+   "archive": "sha256:567c11057944f84424ea6576880477aa6d894b1ba0e3fe821f3b74999b764963",
+   "checkedHash": "425b3534d209d28331d70707e31d59602a69a5d477dec24b21e88bdfd26d49bc",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "branch": "cloud/v4-astra-final-seal-a01-20261210",
+   "shard": 0,
+   "rows": [
+    {
+     "id": "exp-mechanics-error-lab/af-over-compensated-a-intercept",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523842239,
+      "digest": "sha256:c13f51e4ccef201371b1349616a3f676ad1953300403b8a98a3edef8290db725",
+      "path": "proposed/exp-mechanics-error-lab--af-over-compensated-a-intercept.html"
+     },
+     "measuredBytes": 2195201,
+     "sha256": "63935294209a613bcece1497d3a30d5d8285f745fe9fc9cefcafb229c8a4764e",
+     "matches": true,
+     "file": "offline/exp-mechanics-error-lab--af-over-compensated-a-intercept.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "mech-vertical-circular/light-rod-full-loop",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523846727,
+      "digest": "sha256:d9a9c873c11671e3f01985dccd606960d48b399d63b289f88bb26768926d751f",
+      "path": "proposed/mech-vertical-circular--light-rod-full-loop.html"
+     },
+     "measuredBytes": 2194907,
+     "sha256": "ad243f50ba935d5ae250c91392e705b1515595180aff02a1283f5d9a6fc4bed3",
+     "matches": true,
+     "file": "offline/mech-vertical-circular--light-rod-full-loop.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "em-transformer-grid/multi-tap-dual-secondary",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523719445,
+      "digest": "sha256:58c58eeefd5f78811b40da331aa867335f84287447d461bb9f68ce6614532749",
+      "path": "proposed/em-transformer-grid--multi-tap-dual-secondary.html"
+     },
+     "measuredBytes": 2189936,
+     "sha256": "695a5663e22b770daef53b5413e6af99e78f3620ab36f4f883ac4e9895d97160",
+     "matches": true,
+     "file": "offline/em-transformer-grid--multi-tap-dual-secondary.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+     "kind": "thermal",
+     "prior": {
+      "artifact": 16522608592,
+      "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+      "path": "carnot-crossed-reservoirs.html"
+     },
+     "measuredBytes": 2190151,
+     "sha256": "dca3b56239c500e37a0bf82ef79e875fefb899050268a4ba4232aca8ab711e7a",
+     "matches": true,
+     "file": "offline/thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "mech-conical-turntable/conical-pendulum-steady",
+     "kind": "outside",
+     "prior": {
+      "artifact": 16524382795,
+      "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+      "path": "conical-pendulum-steady.html"
+     },
+     "measuredBytes": 2197648,
+     "sha256": "a62f91713c7d6c6dd248c121d10450ad62bca59c8c726e90a83090e2c6f15445",
+     "matches": true,
+     "file": "offline/mech-conical-turntable--conical-pendulum-steady.html",
+     "priorRun": 48787279029
+    }
+   ]
+  },
+  {
+   "id": 16523608539,
+   "archive": "sha256:3cc87fddd77299664d95cb79d48284936d59cedef822ea51f000af9d6a28293f",
+   "checkedHash": "507a56c214554c9135ed7cc6636382fcda2342524628fa860ce8529bddcde48f",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "branch": "cloud/v4-astra-final-seal-a01-20261210",
+   "shard": 5,
+   "rows": [
+    {
+     "id": "mech-vertical-circular/smooth-dome-derail",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523272028,
+      "digest": "sha256:75932c9db8cafe5f2bb3b353551560cb68d6f2e3fb73e21b0c009cb7a099c1c2",
+      "path": "proposed/mech-vertical-circular--smooth-dome-derail.html"
+     },
+     "measuredBytes": 2194906,
+     "sha256": "7d6c04c3c3c7575b69e81ab5fa96a50eaaf01d3aa0cb839d42b7625cae796716",
+     "matches": true,
+     "file": "offline/mech-vertical-circular--smooth-dome-derail.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "em-ac-generator-rms/sawtooth-wave-rms",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523859981,
+      "digest": "sha256:9147e3e695174474c1c9dd12be24176826d4436d575cf71e376dcbc4a20623b3",
+      "path": "proposed/em-ac-generator-rms--sawtooth-wave-rms.html"
+     },
+     "measuredBytes": 2184000,
+     "sha256": "f94cbcaba5a06777958a4001341b6706c1e2ff82c9720ea0d1c0bf8dea9ce1a3",
+     "matches": true,
+     "file": "offline/em-ac-generator-rms--sawtooth-wave-rms.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "thermo-cycles-kinetic-md/md-fast-sample",
+     "kind": "thermal",
+     "prior": {
+      "artifact": 16522608592,
+      "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+      "path": "md-fast-sample.html"
+     },
+     "measuredBytes": 2190140,
+     "sha256": "c7e5f8d30513405f976ffbf4750f88f9eaa6749c458171229b9db883070e2d1c",
+     "matches": true,
+     "file": "offline/thermo-cycles-kinetic-md--md-fast-sample.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "builder-mechanics-lab/inelastic-collision",
+     "kind": "B4",
+     "prior": {
+      "artifact": 16522583545,
+      "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+      "path": "inelastic-collision.html"
+     },
+     "measuredBytes": 2481435,
+     "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+     "matches": true,
+     "file": "offline/builder-mechanics-lab--inelastic-collision.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "mech-block-conveyor/plank-smooth-ground-momentum",
+     "kind": "outside",
+     "prior": {
+      "artifact": 16524382795,
+      "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+      "path": "plank-smooth-ground-momentum.html"
+     },
+     "measuredBytes": 2185304,
+     "sha256": "343f4cd6df0b1d5b5943a09c952175b844e55f313f9945761748e38a6bbfb3ce",
+     "matches": true,
+     "file": "offline/mech-block-conveyor--plank-smooth-ground-momentum.html",
+     "priorRun": 48787279029
+    }
+   ]
+  },
+  {
+   "id": 16523014635,
+   "archive": "sha256:31f0cef54599ccad1bef4e4945777f586d8b5f1ca1f512121f6aa1fe82d0a0a6",
+   "checkedHash": "c7f4ff49268f1d28bb5946d50a2de784caa7f195a89e107e0e3dc1c11db616f9",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "branch": "cloud/v4-astra-final-seal-a01-20261210",
+   "shard": 3,
+   "rows": [
+    {
+     "id": "mech-dynamic-equilibrium/dead-knot-triangle",
+     "kind": "19",
+     "prior": {
+      "artifact": 16524243113,
+      "digest": "sha256:33a5514fcf00afb4db39cd66a5f155e90dec379112dac783666aaad7b3c19ef3",
+      "path": "proposed/mech-dynamic-equilibrium--dead-knot-triangle.html"
+     },
+     "measuredBytes": 2193193,
+     "sha256": "1da9ef34de010124978bb73aaf0bf987bd1a90bd538000df69432f6601fe9adc",
+     "matches": true,
+     "file": "offline/mech-dynamic-equilibrium--dead-knot-triangle.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "optics-wave-interference/air-wedge-flat-fringes",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523529917,
+      "digest": "sha256:05749fa5b572255b069e8afa06dca931973e6fadb82ff3dc129cbe9f87b268c6",
+      "path": "proposed/optics-wave-interference--air-wedge-flat-fringes.html"
+     },
+     "measuredBytes": 2200364,
+     "sha256": "fac70de2259311de76d91707b8f03faeeeb95112d29c9684638e9a2d22e0096b",
+     "matches": true,
+     "file": "offline/optics-wave-interference--air-wedge-flat-fringes.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "thermo-cycles-kinetic-md/md-400-pollen",
+     "kind": "thermal",
+     "prior": {
+      "artifact": 16522608592,
+      "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+      "path": "md-400-pollen.html"
+     },
+     "measuredBytes": 2190139,
+     "sha256": "90a487efe3ca9344d2f61f5a62cac82cac6d3a752d4f066520e29e6aad4d7e06",
+     "matches": true,
+     "file": "offline/thermo-cycles-kinetic-md--md-400-pollen.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+     "kind": "B4",
+     "prior": {
+      "artifact": 16522583545,
+      "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+      "path": "atwood-udwadia-analytical.html"
+     },
+     "measuredBytes": 2481441,
+     "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+     "matches": true,
+     "file": "offline/builder-mechanics-lab--atwood-udwadia-analytical.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "em-transformer-grid/high-voltage-10x-vs-20x",
+     "kind": "outside",
+     "prior": {
+      "artifact": 16524382795,
+      "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+      "path": "high-voltage-10x-vs-20x.html"
+     },
+     "measuredBytes": 2186461,
+     "sha256": "dc143c8a2893d70b1d04e7e8065aebc9f841d6f622d4fa3d45fa8d0dfcc7a8c1",
+     "matches": true,
+     "file": "offline/em-transformer-grid--high-voltage-10x-vs-20x.html",
+     "priorRun": 48787279029
+    }
+   ]
+  },
+  {
+   "id": 16522994448,
+   "archive": "sha256:7d40d88519ff043c67485cc4cd711012103abaae73e4cae1387a6452d6844945",
+   "checkedHash": "d218b891be300b053eadb5274abc3083d1b092eaf060f42381b267f8d776123d",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "branch": "cloud/v4-astra-final-seal-a01-20261210",
+   "shard": 2,
+   "rows": [
+    {
+     "id": "mech-spring-separation/spring-zero-tangent",
+     "kind": "19",
+     "prior": {
+      "artifact": 16524302277,
+      "digest": "sha256:e1885b33fb2a1dd2ff96e99252cf41b3e9775c3c39426039ee1bd5c5891f6a73",
+      "path": "proposed/mech-spring-separation--spring-zero-tangent.html"
+     },
+     "measuredBytes": 2193826,
+     "sha256": "bbf9cdd2c9311ee3cc2a58084540ec6ac9afa09257121ca8d09e751392285bc2",
+     "matches": true,
+     "file": "offline/mech-spring-separation--spring-zero-tangent.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "mech-block-conveyor/conveyor-inclined-downward-break",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523237374,
+      "digest": "sha256:28be56c058831a369a6b6cdea0c1d1603ce73c53e055cb645d7f0747f4432aa2",
+      "path": "proposed/mech-block-conveyor--conveyor-inclined-downward-break.html"
+     },
+     "measuredBytes": 2188743,
+     "sha256": "a77a4858338224c625ee22415ffc7b311d9f2bda079726fc4fe728ac399a5d0b",
+     "matches": true,
+     "file": "offline/mech-block-conveyor--conveyor-inclined-downward-break.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "optics-wave-interference/wedge-convex-defect",
+     "kind": "19",
+     "prior": {
+      "artifact": 16524302725,
+      "digest": "sha256:38614b2da4131400ad23e25a455e40f8696dbaaf6e7fcba573eda124db8f4879",
+      "path": "proposed/optics-wave-interference--wedge-convex-defect.html"
+     },
+     "measuredBytes": 2200361,
+     "sha256": "a8d3cdde7ab5952b6026063a36471b5d4f5f6b6ac3015b6ba5490e52159c3bdc",
+     "matches": true,
+     "file": "offline/optics-wave-interference--wedge-convex-defect.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "builder-mechanics-lab/elastic-equal-mass",
+     "kind": "B4",
+     "prior": {
+      "artifact": 16522583545,
+      "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+      "path": "elastic-equal-mass.html"
+     },
+     "measuredBytes": 2481434,
+     "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+     "matches": true,
+     "file": "offline/builder-mechanics-lab--elastic-equal-mass.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "builder-circuit-mna/divider-lamp-measurement",
+     "kind": "outside",
+     "prior": {
+      "artifact": 16524382795,
+      "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+      "path": "divider-lamp-measurement.html"
+     },
+     "measuredBytes": 2208386,
+     "sha256": "4882539613bc9c6c8f062381e48b88b68a520e280037ebf3235297138e7f68ac",
+     "matches": true,
+     "file": "offline/builder-circuit-mna--divider-lamp-measurement.html",
+     "priorRun": 48787279029
+    }
+   ]
+  },
+  {
+   "id": 16522784200,
+   "archive": "sha256:a0f083912708d3611a27c96653459328c47ec8d72ec2506e1acb087ca08294fd",
+   "checkedHash": "94d802a141bfaca1b03def72aca9b587856803fe6875ae25dcd1378d21acbc39",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+   "branch": "cloud/v4-astra-final-seal-a01-20261210",
+   "shard": 4,
+   "rows": [
+    {
+     "id": "mech-vertical-circular/outer-launch-release",
+     "kind": "19",
+     "prior": {
+      "artifact": 16524243113,
+      "digest": "sha256:33a5514fcf00afb4db39cd66a5f155e90dec379112dac783666aaad7b3c19ef3",
+      "path": "proposed/mech-vertical-circular--outer-launch-release.html"
+     },
+     "measuredBytes": 2194908,
+     "sha256": "a24fffef3a018dc1a5062d2494bc2e38cb16733d500db955fa45f085d218cd11",
+     "matches": true,
+     "file": "offline/mech-vertical-circular--outer-launch-release.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "exp-mechanics-error-lab/af-under-compensated-f-intercept",
+     "kind": "19",
+     "prior": {
+      "artifact": 16523167596,
+      "digest": "sha256:a1f3d7c51332a445abf0691ea371ade21bc4c4d07b1d61101155a34959d0dfda",
+      "path": "proposed/exp-mechanics-error-lab--af-under-compensated-f-intercept.html"
+     },
+     "measuredBytes": 2195202,
+     "sha256": "eb7ac12ca844db87bcf5d9f9f08fb22e12ddd7c42467ab9189f62b58ff0bf170",
+     "matches": true,
+     "file": "offline/exp-mechanics-error-lab--af-under-compensated-f-intercept.html",
+     "priorRun": 48786861691
+    },
+    {
+     "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+     "kind": "thermal",
+     "prior": {
+      "artifact": 16522608592,
+      "digest": "sha256:b7f726cbb04a0292557a2184cac1c237c23e70ac2e87221dd0fbe1103d10367c",
+      "path": "kinetic-md-300-maxwell.html"
+     },
+     "measuredBytes": 2190148,
+     "sha256": "2f4dae3f6b457775505f81e864f4c33173f7e0d89ce91a52a1e85ac7c31f62ca",
+     "matches": true,
+     "file": "offline/thermo-cycles-kinetic-md--kinetic-md-300-maxwell.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "builder-mechanics-lab/ideal-spring-oscillator",
+     "kind": "B4",
+     "prior": {
+      "artifact": 16522583545,
+      "digest": "sha256:18fc85c094d029ea73e99ef6021c673e4c32c21d96d51cc39289da0e1bf5cced",
+      "path": "ideal-spring-oscillator.html"
+     },
+     "measuredBytes": 2481439,
+     "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+     "matches": true,
+     "file": "offline/builder-mechanics-lab--ideal-spring-oscillator.html",
+     "priorRun": 48787279029
+    },
+    {
+     "id": "mech-spring-separation/external-pull-early-sep",
+     "kind": "outside",
+     "prior": {
+      "artifact": 16524382795,
+      "digest": "sha256:29444cd1173ffbe577599a474620a5a6891af7b272c0ad8559dc3715bd3c12f1",
+      "path": "external-pull-early-sep.html"
+     },
+     "measuredBytes": 2190341,
+     "sha256": "7be8af359a85df4673e2c6b0e95b3fd823aa7cf489e30f03f47600b84485d448",
+     "matches": true,
+     "file": "offline/mech-spring-separation--external-pull-early-sep.html",
+     "priorRun": 48787279029
+    }
+   ]
+  }
+ ],
+ "thermalExports": [
+  {
+   "id": 16606146047,
+   "base": "pages",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runSource": "1972f2030953ad8da62b6d444248c86807d763f7",
+   "zipDigest": "sha256:eb1905d5a993fe33c432fb3ec5921518e3f6ccd32967fc2b7c4bc2c811228139",
+   "report": "ba4f9910c7ebb0fe9027005f355a6e2fbbe18930baf3ba8902324006d1f3665c",
+   "secondDecode": "cccf0dd1efa17e698faf8828e1f7edefe7cf79058e4e528e87acb1686998f316",
+   "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+   "manifest": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2",
+   "files": 648,
+   "scope": "Real teacher workbench export controls; offline pupil host has no authoring Export Studio. Deliberately authoring a held classroom asset, never sends Play. Pupil file is a viewer; active molecular dynamics, analytic cycles and circuit solving are independently tested, not inferred from holding an initial source for recording.",
+   "rows": [
+    {
+     "key": "carnot-ideal-cycle",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "carnot-ideal-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 14365,
+       "sha256": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6"
+      },
+      {
+       "format": "print6x",
+       "file": "carnot-ideal-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 919197,
+       "sha256": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523"
+      },
+      {
+       "format": "tikz",
+       "file": "carnot-ideal-cycle-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 8603,
+       "sha256": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469"
+      },
+      {
+       "format": "scene",
+       "file": "carnot-ideal-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 469,
+       "sha256": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586"
+      },
+      {
+       "format": "strobe",
+       "file": "carnot-ideal-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 52896,
+       "sha256": "bd90adaab017da57c26ea127de4c01c7f33f40d194b5aacdad5f6dd0d1bd58e6"
+      },
+      {
+       "format": "webm",
+       "file": "carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 348987,
+       "sha256": "66c4332133f72b50a97ad2378acc198ab89a163aeb7288a8d449caf4d1f73943"
+      }
+     ],
+     "clock": [
+      0,
+      0
+     ],
+     "observedFrames": 37,
+     "first": 0,
+     "last": 1.207,
+     "maxRGBToInput": 0.9944816468253969,
+     "decoded": 57,
+     "codec": "vp8",
+     "maxMeanDiff": 0.3168402777777778,
+     "worksheet": [
+      "卡诺循环 · 解析 P–V 路径",
+      "P / kPa",
+      "0.0",
+      "0.0",
+      "12.5",
+      "500.0",
+      "25.0",
+      "1000",
+      "37.5",
+      "1500",
+      "50.0",
+      "2000",
+      "V / L  ·  顺时针净功为正",
+      "T_H = 600.0 K",
+      "A",
+      "B",
+      "C",
+      "D",
+      "逐段热量、功、内能（J）",
+      "Q>0 吸热 · W>0 对外做功",
+      "段",
+      "Q",
+      "W",
+      "ΔU",
+      "A→B",
+      "+4571",
+      "+4571",
+      "0.0",
+      "B→C",
+      "0.0",
+      "+3742",
+      "-3742",
+      "C→D",
+      "-2286",
+      "-2286",
+      "0.0",
+      "D→A",
+      "0.0",
+      "-3742",
+      "+3742",
+      "合计",
+      "+2286",
+      "+2286",
+      "0.0",
+      "吸热 4571 J · 放热 2286 J",
+      "η = 50.00% · 上限 50.00%",
+      "实际温区 300.0–600.0 K"
+     ],
+     "params": {
+      "mode": "cycle-carnot",
+      "molesN": 1,
+      "tHotK": 600,
+      "tColdK": 300,
+      "compressionRatioV2OverV1": 2.5,
+      "rectPressureRatio": 2,
+      "particleCountN": 200,
+      "seed": 20261122,
+      "brownianPollen": false,
+      "mdSpeedScale": 1
+     }
+    },
+    {
+     "key": "rect-pv-thermo-cycle",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "rect-pv-thermo-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 10052,
+       "sha256": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5"
+      },
+      {
+       "format": "print6x",
+       "file": "rect-pv-thermo-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 868979,
+       "sha256": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e"
+      },
+      {
+       "format": "tikz",
+       "file": "rect-pv-thermo-cycle-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 3469,
+       "sha256": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5"
+      },
+      {
+       "format": "scene",
+       "file": "rect-pv-thermo-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 470,
+       "sha256": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9"
+      },
+      {
+       "format": "strobe",
+       "file": "rect-pv-thermo-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 47412,
+       "sha256": "b5caf93737e10e20281adc3e8d031e34d2585e36d8c31d03b150f53cd4eaac3f"
+      },
+      {
+       "format": "webm",
+       "file": "rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 353227,
+       "sha256": "7afe6939509910bc6a378e98baeac9d55466813855258dba9c1fc24363264b33"
+      }
+     ],
+     "clock": [
+      0,
+      0
+     ],
+     "observedFrames": 38,
+     "first": 0.131,
+     "last": 1.207,
+     "maxRGBToInput": 0.9500868055555556,
+     "decoded": 59,
+     "codec": "vp8",
+     "maxMeanDiff": 0.3013392857142857,
+     "worksheet": [
+      "矩形循环 · 解析 P–V 路径",
+      "P / kPa",
+      "0.0",
+      "0.0",
+      "5.0",
+      "500.0",
+      "10.0",
+      "1000",
+      "15.0",
+      "1500",
+      "20.0",
+      "2000",
+      "V / L  ·  顺时针净功为正",
+      "A",
+      "B",
+      "C",
+      "D",
+      "逐段热量、功、内能（J）",
+      "Q>0 吸热 · W>0 对外做功",
+      "段",
+      "Q",
+      "W",
+      "ΔU",
+      "A→B",
+      "+3742",
+      "0.0",
+      "+3742",
+      "B→C",
+      "+14966",
+      "+5986",
+      "+8980",
+      "C→D",
+      "-8231",
+      "0.0",
+      "-8231",
+      "D→A",
+      "-7483",
+      "-2993",
+      "-4490",
+      "合计",
+      "+2993",
+      "+2993",
+      "+0.0",
+      "吸热 18708 J · 放热 15714 J",
+      "η = 16.00% · 上限 77.27%",
+      "实际温区 300.0–1320 K"
+     ],
+     "params": {
+      "mode": "cycle-rect-pv",
+      "molesN": 1,
+      "tHotK": 600,
+      "tColdK": 300,
+      "compressionRatioV2OverV1": 2.2,
+      "rectPressureRatio": 2,
+      "particleCountN": 200,
+      "seed": 20261122,
+      "brownianPollen": false,
+      "mdSpeedScale": 1
+     }
+    },
+    {
+     "key": "carnot-crossed-reservoirs",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "carnot-crossed-reservoirs-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 3192,
+       "sha256": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f"
+      },
+      {
+       "format": "print6x",
+       "file": "carnot-crossed-reservoirs-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 679825,
+       "sha256": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184"
+      },
+      {
+       "format": "tikz",
+       "file": "carnot-crossed-reservoirs-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 1093,
+       "sha256": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67"
+      },
+      {
+       "format": "scene",
+       "file": "carnot-crossed-reservoirs-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 468,
+       "sha256": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd"
+      },
+      {
+       "format": "strobe",
+       "file": "carnot-crossed-reservoirs-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 31919,
+       "sha256": "eee226f29ce31717cc80feb089a4ed4ef73e39bb0f85e21bd93b6e7ae3ce6b0c"
+      },
+      {
+       "format": "webm",
+       "file": "carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 293872,
+       "sha256": "92e88795a4b9d2c9d27b4aff14c4320a6cd961ade52f0fac17623a1b36b02f73"
+      }
+     ],
+     "clock": [
+      0,
+      0
+     ],
+     "observedFrames": 44,
+     "first": 0.058,
+     "last": 1.19,
+     "maxRGBToInput": 0.9506448412698413,
+     "decoded": 60,
+     "codec": "vp8",
+     "maxMeanDiff": 0.16145833333333334,
+     "worksheet": [
+      "当前参数无有效热机循环",
+      "卡诺要求 T_H > T_C > 0；体积比 > 1",
+      "0.0",
+      "250.0",
+      "500.0",
+      "750.0",
+      "1000",
+      "请求温度 / K",
+      "T_H = 400.0 K",
+      "T_C = 450.0 K",
+      "保留请求参数 · 不生成 P–V 路径或效率"
+     ],
+     "params": {
+      "mode": "cycle-carnot",
+      "molesN": 1,
+      "tHotK": 400,
+      "tColdK": 450,
+      "compressionRatioV2OverV1": 2.5,
+      "rectPressureRatio": 2,
+      "particleCountN": 300,
+      "seed": 20261122,
+      "brownianPollen": true,
+      "mdSpeedScale": 1
+     }
+    },
+    {
+     "key": "rect-pv-wide",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "rect-pv-wide-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 10071,
+       "sha256": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251"
+      },
+      {
+       "format": "print6x",
+       "file": "rect-pv-wide-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 877318,
+       "sha256": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a"
+      },
+      {
+       "format": "tikz",
+       "file": "rect-pv-wide-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 3473,
+       "sha256": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b"
+      },
+      {
+       "format": "scene",
+       "file": "rect-pv-wide-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 467,
+       "sha256": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f"
+      },
+      {
+       "format": "strobe",
+       "file": "rect-pv-wide-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 48937,
+       "sha256": "a71bdb13139cebfa71d5e6b0f9330892cff7b0b466a71f0c38b5b51b50ca2e16"
+      },
+      {
+       "format": "webm",
+       "file": "rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 351773,
+       "sha256": "8a6185721e844e170d866b54ae02a4e1b42f3ad25fe55a7fefc9f0f92fa1dbf3"
+      }
+     ],
+     "clock": [
+      0,
+      0
+     ],
+     "observedFrames": 43,
+     "first": 0.065,
+     "last": 1.211,
+     "maxRGBToInput": 0.9347718253968254,
+     "decoded": 59,
+     "codec": "vp8",
+     "maxMeanDiff": 0.267547123015873,
+     "worksheet": [
+      "矩形循环 · 解析 P–V 路径",
+      "P / kPa",
+      "0.0",
+      "0.0",
+      "12.5",
+      "500.0",
+      "25.0",
+      "1000",
+      "37.5",
+      "1500",
+      "50.0",
+      "2000",
+      "V / L  ·  顺时针净功为正",
+      "A",
+      "B",
+      "C",
+      "D",
+      "逐段热量、功、内能（J）",
+      "Q>0 吸热 · W>0 对外做功",
+      "段",
+      "Q",
+      "W",
+      "ΔU",
+      "A→B",
+      "+7483",
+      "0.0",
+      "+7483",
+      "B→C",
+      "+56123",
+      "+22449",
+      "+33674",
+      "C→D",
+      "-29932",
+      "0.0",
+      "-29932",
+      "D→A",
+      "-18708",
+      "-7483",
+      "-11225",
+      "合计",
+      "+14966",
+      "+14966",
+      "+0.0",
+      "吸热 63606 J · 放热 48640 J",
+      "η = 23.53% · 上限 91.67%",
+      "实际温区 300.0–3600 K"
+     ],
+     "params": {
+      "mode": "cycle-rect-pv",
+      "molesN": 1,
+      "tHotK": 600,
+      "tColdK": 300,
+      "compressionRatioV2OverV1": 4,
+      "rectPressureRatio": 3,
+      "particleCountN": 300,
+      "seed": 20261122,
+      "brownianPollen": true,
+      "mdSpeedScale": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": 16605957560,
+   "base": "root",
+   "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+   "runSource": "1972f2030953ad8da62b6d444248c86807d763f7",
+   "zipDigest": "sha256:32c0f66b9633d1a67f1d01349e42b72caebf3bb8938f850bbd7c95f6a7df7c39",
+   "report": "57f74ebd7c345be2e976313ffe5127c2b87deefd411c44dbf2be1c7fc32367ce",
+   "secondDecode": "ac66be0cdbe1a50b3cb6aad5508e70d38be5196bfc1a98a5a769452c0654fbbb",
+   "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+   "manifest": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4",
+   "files": 648,
+   "scope": "Real teacher workbench export controls; offline pupil host has no authoring Export Studio. Deliberately authoring a held classroom asset, never sends Play. Pupil file is a viewer; active molecular dynamics, analytic cycles and circuit solving are independently tested, not inferred from holding an initial source for recording.",
+   "rows": [
+    {
+     "key": "carnot-ideal-cycle",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "carnot-ideal-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 14365,
+       "sha256": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6"
+      },
+      {
+       "format": "print6x",
+       "file": "carnot-ideal-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 919197,
+       "sha256": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523"
+      },
+      {
+       "format": "tikz",
+       "file": "carnot-ideal-cycle-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 8603,
+       "sha256": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469"
+      },
+      {
+       "format": "scene",
+       "file": "carnot-ideal-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 469,
+       "sha256": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586"
+      },
+      {
+       "format": "strobe",
+       "file": "carnot-ideal-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 52896,
+       "sha256": "bd90adaab017da57c26ea127de4c01c7f33f40d194b5aacdad5f6dd0d1bd58e6"
+      },
+      {
+       "format": "webm",
+       "file": "carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 361278,
+       "sha256": "3163a1c9f506020af61167b96b14e6e3e27e0c531cd182953c7f99dd87d906c6"
+      }
+     ],
+     "clock": [
+      0,
+      0
+     ],
+     "observedFrames": 40,
+     "first": 0.111,
+     "last": 1.21,
+     "maxRGBToInput": 0.9836309523809523,
+     "decoded": 61,
+     "codec": "vp8",
+     "maxMeanDiff": 0.31237599206349204,
+     "worksheet": [
+      "卡诺循环 · 解析 P–V 路径",
+      "P / kPa",
+      "0.0",
+      "0.0",
+      "12.5",
+      "500.0",
+      "25.0",
+      "1000",
+      "37.5",
+      "1500",
+      "50.0",
+      "2000",
+      "V / L  ·  顺时针净功为正",
+      "T_H = 600.0 K",
+      "A",
+      "B",
+      "C",
+      "D",
+      "逐段热量、功、内能（J）",
+      "Q>0 吸热 · W>0 对外做功",
+      "段",
+      "Q",
+      "W",
+      "ΔU",
+      "A→B",
+      "+4571",
+      "+4571",
+      "0.0",
+      "B→C",
+      "0.0",
+      "+3742",
+      "-3742",
+      "C→D",
+      "-2286",
+      "-2286",
+      "0.0",
+      "D→A",
+      "0.0",
+      "-3742",
+      "+3742",
+      "合计",
+      "+2286",
+      "+2286",
+      "0.0",
+      "吸热 4571 J · 放热 2286 J",
+      "η = 50.00% · 上限 50.00%",
+      "实际温区 300.0–600.0 K"
+     ],
+     "params": {
+      "mode": "cycle-carnot",
+      "molesN": 1,
+      "tHotK": 600,
+      "tColdK": 300,
+      "compressionRatioV2OverV1": 2.5,
+      "rectPressureRatio": 2,
+      "particleCountN": 200,
+      "seed": 20261122,
+      "brownianPollen": false,
+      "mdSpeedScale": 1
+     }
+    },
+    {
+     "key": "rect-pv-thermo-cycle",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "rect-pv-thermo-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 10052,
+       "sha256": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5"
+      },
+      {
+       "format": "print6x",
+       "file": "rect-pv-thermo-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 868979,
+       "sha256": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e"
+      },
+      {
+       "format": "tikz",
+       "file": "rect-pv-thermo-cycle-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 3469,
+       "sha256": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5"
+      },
+      {
+       "format": "scene",
+       "file": "rect-pv-thermo-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 470,
+       "sha256": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9"
+      },
+      {
+       "format": "strobe",
+       "file": "rect-pv-thermo-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 47412,
+       "sha256": "b5caf93737e10e20281adc3e8d031e34d2585e36d8c31d03b150f53cd4eaac3f"
+      },
+      {
+       "format": "webm",
+       "file": "rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 351138,
+       "sha256": "44aa25d2ca25ebdb6050fdf3497bf68a758a36f4810b17b32a363e72ce310470"
+      }
+     ],
+     "clock": [
+      0,
+      0
+     ],
+     "observedFrames": 39,
+     "first": 0.184,
+     "last": 1.207,
+     "maxRGBToInput": 0.9320436507936508,
+     "decoded": 60,
+     "codec": "vp8",
+     "maxMeanDiff": 0.2953249007936508,
+     "worksheet": [
+      "矩形循环 · 解析 P–V 路径",
+      "P / kPa",
+      "0.0",
+      "0.0",
+      "5.0",
+      "500.0",
+      "10.0",
+      "1000",
+      "15.0",
+      "1500",
+      "20.0",
+      "2000",
+      "V / L  ·  顺时针净功为正",
+      "A",
+      "B",
+      "C",
+      "D",
+      "逐段热量、功、内能（J）",
+      "Q>0 吸热 · W>0 对外做功",
+      "段",
+      "Q",
+      "W",
+      "ΔU",
+      "A→B",
+      "+3742",
+      "0.0",
+      "+3742",
+      "B→C",
+      "+14966",
+      "+5986",
+      "+8980",
+      "C→D",
+      "-8231",
+      "0.0",
+      "-8231",
+      "D→A",
+      "-7483",
+      "-2993",
+      "-4490",
+      "合计",
+      "+2993",
+      "+2993",
+      "+0.0",
+      "吸热 18708 J · 放热 15714 J",
+      "η = 16.00% · 上限 77.27%",
+      "实际温区 300.0–1320 K"
+     ],
+     "params": {
+      "mode": "cycle-rect-pv",
+      "molesN": 1,
+      "tHotK": 600,
+      "tColdK": 300,
+      "compressionRatioV2OverV1": 2.2,
+      "rectPressureRatio": 2,
+      "particleCountN": 200,
+      "seed": 20261122,
+      "brownianPollen": false,
+      "mdSpeedScale": 1
+     }
+    },
+    {
+     "key": "carnot-crossed-reservoirs",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "carnot-crossed-reservoirs-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 3192,
+       "sha256": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f"
+      },
+      {
+       "format": "print6x",
+       "file": "carnot-crossed-reservoirs-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 679825,
+       "sha256": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184"
+      },
+      {
+       "format": "tikz",
+       "file": "carnot-crossed-reservoirs-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 1093,
+       "sha256": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67"
+      },
+      {
+       "format": "scene",
+       "file": "carnot-crossed-reservoirs-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 468,
+       "sha256": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd"
+      },
+      {
+       "format": "strobe",
+       "file": "carnot-crossed-reservoirs-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 31919,
+       "sha256": "eee226f29ce31717cc80feb089a4ed4ef73e39bb0f85e21bd93b6e7ae3ce6b0c"
+      },
+      {
+       "format": "webm",
+       "file": "carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 294470,
+       "sha256": "b8e8f417826f646f43919b400df6a6b0796bb3318472bfaeb23c9491fd39eba1"
+      }
+     ],
+     "clock": [
+      0,
+      0
+     ],
+     "observedFrames": 44,
+     "first": 0.12,
+     "last": 1.193,
+     "maxRGBToInput": 0.9873511904761905,
+     "decoded": 61,
+     "codec": "vp8",
+     "maxMeanDiff": 0.16139632936507936,
+     "worksheet": [
+      "当前参数无有效热机循环",
+      "卡诺要求 T_H > T_C > 0；体积比 > 1",
+      "0.0",
+      "250.0",
+      "500.0",
+      "750.0",
+      "1000",
+      "请求温度 / K",
+      "T_H = 400.0 K",
+      "T_C = 450.0 K",
+      "保留请求参数 · 不生成 P–V 路径或效率"
+     ],
+     "params": {
+      "mode": "cycle-carnot",
+      "molesN": 1,
+      "tHotK": 400,
+      "tColdK": 450,
+      "compressionRatioV2OverV1": 2.5,
+      "rectPressureRatio": 2,
+      "particleCountN": 300,
+      "seed": 20261122,
+      "brownianPollen": true,
+      "mdSpeedScale": 1
+     }
+    },
+    {
+     "key": "rect-pv-wide",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "rect-pv-wide-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 10071,
+       "sha256": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251"
+      },
+      {
+       "format": "print6x",
+       "file": "rect-pv-wide-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 877318,
+       "sha256": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a"
+      },
+      {
+       "format": "tikz",
+       "file": "rect-pv-wide-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 3473,
+       "sha256": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b"
+      },
+      {
+       "format": "scene",
+       "file": "rect-pv-wide-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 467,
+       "sha256": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f"
+      },
+      {
+       "format": "strobe",
+       "file": "rect-pv-wide-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 48937,
+       "sha256": "a71bdb13139cebfa71d5e6b0f9330892cff7b0b466a71f0c38b5b51b50ca2e16"
+      },
+      {
+       "format": "webm",
+       "file": "rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 368566,
+       "sha256": "8e0db5342c6bf52c4956c4d0c7155c862a46d10d06aea212c5272e3e5895f7ab"
+      }
+     ],
+     "clock": [
+      0,
+      0
+     ],
+     "observedFrames": 41,
+     "first": 0.054,
+     "last": 1.22,
+     "maxRGBToInput": 0.9347718253968254,
+     "decoded": 63,
+     "codec": "vp8",
+     "maxMeanDiff": 0.2757936507936508,
+     "worksheet": [
+      "矩形循环 · 解析 P–V 路径",
+      "P / kPa",
+      "0.0",
+      "0.0",
+      "12.5",
+      "500.0",
+      "25.0",
+      "1000",
+      "37.5",
+      "1500",
+      "50.0",
+      "2000",
+      "V / L  ·  顺时针净功为正",
+      "A",
+      "B",
+      "C",
+      "D",
+      "逐段热量、功、内能（J）",
+      "Q>0 吸热 · W>0 对外做功",
+      "段",
+      "Q",
+      "W",
+      "ΔU",
+      "A→B",
+      "+7483",
+      "0.0",
+      "+7483",
+      "B→C",
+      "+56123",
+      "+22449",
+      "+33674",
+      "C→D",
+      "-29932",
+      "0.0",
+      "-29932",
+      "D→A",
+      "-18708",
+      "-7483",
+      "-11225",
+      "合计",
+      "+14966",
+      "+14966",
+      "+0.0",
+      "吸热 63606 J · 放热 48640 J",
+      "η = 23.53% · 上限 91.67%",
+      "实际温区 300.0–3600 K"
+     ],
+     "params": {
+      "mode": "cycle-rect-pv",
+      "molesN": 1,
+      "tHotK": 600,
+      "tColdK": 300,
+      "compressionRatioV2OverV1": 4,
+      "rectPressureRatio": 3,
+      "particleCountN": 300,
+      "seed": 20261122,
+      "brownianPollen": true,
+      "mdSpeedScale": 1
+     }
+    }
+   ]
+  }
+ ],
+ "reports": [
+  {
+   "id": 16525280706,
+   "zip": "sha256:4f29b9caa8efc53e7fc4df7248d4bbaff5adb54a971428f47200f9aa5ce518a8",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16525280706",
+   "name": "a01-389e-honest-current-platform-root-export",
+   "reports": [
+    {
+     "name": "p03-safe-export/E04_3d-to-flat-hybrid.json",
+     "hash": "f7c75d5005faa0872b1f66c5430a8ce338f6cf0b9b2767a4f9349b034ba3b0c0",
+     "result": null
+    },
+    {
+     "name": "p03-safe-export/E04_flat-to-3d-hybrid.json",
+     "hash": "d0d683986dc43f1522e45714a2b836f371ef0399d08512ca2c084dd31ba0bb98",
+     "result": null
+    },
+    {
+     "name": "p03-safe-export/E10_3d-to-flat-hybrid.json",
+     "hash": "2ea7bf4bc78a02d9f673b100c4d013d9de918dedd90074b0ba885b7d133695dc",
+     "result": null
+    },
+    {
+     "name": "p03-safe-export/E10_flat-to-3d-hybrid.json",
+     "hash": "ec16ab4af1f4b291f81c713aea9b5dfad4c0b0014284c599f3df301e1c8de3c7",
+     "result": null
+    },
+    {
+     "name": "p03-safe-export/report.json",
+     "hash": "e0508f0f0e1ceddd6b17aedd780c788f9b063973e4d394d42438c8446b444292",
+     "result": {
+      "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+      "objects": [
+       [
+        "strobe",
+        127047,
+        "104a0566c9d97c064f75da5f3609c7929a570eb9a1d6a62b0cfa1f25ea97bd03"
+       ],
+       [
+        "recording",
+        49901,
+        "af3d6fede1978beff2264cf2ef587dcc90c003c640a88f78b22131f42f54cc8c"
+       ],
+       [
+        "diagram",
+        12058,
+        "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca"
+       ],
+       [
+        "typeset",
+        2895,
+        "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004"
+       ],
+       [
+        "annotation",
+        704273,
+        "795bc6d6323010842e04ddbcbdfc02e95ea2aade20df3f8d27788eec3bdce560"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": 16525210690,
+   "zip": "sha256:5a82d36863b33a674f0c78971282eac118980900887ec0a1e7c61cd0ae70f085",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16525210690",
+   "name": "a01-389e-honest-current-platform-pages-export",
+   "reports": [
+    {
+     "name": "p03-safe-export/E04_3d-to-flat-hybrid.json",
+     "hash": "7522a8b0d58dbe1c9b03e2856e4e4b5e20fb934b547fd0fc36260aa3dfc2748a",
+     "result": null
+    },
+    {
+     "name": "p03-safe-export/E04_flat-to-3d-hybrid.json",
+     "hash": "03ca27480c69eb5c37dd93a1e5edcb2b3a6fa86fa27a4eaa43b68122f91a485e",
+     "result": null
+    },
+    {
+     "name": "p03-safe-export/E10_3d-to-flat-hybrid.json",
+     "hash": "66ca85b19a735d29f166984e2105b92d1a5ddb962ee46846971b8240f96704b4",
+     "result": null
+    },
+    {
+     "name": "p03-safe-export/E10_flat-to-3d-hybrid.json",
+     "hash": "322244014238f5b5205087d5b64fd38387f7877e7d3beed251da47935d7ac78c",
+     "result": null
+    },
+    {
+     "name": "p03-safe-export/report.json",
+     "hash": "d9b35cbce27567a85b3213990d9c50da22d026b9acd54340e6ba3cd00b816d04",
+     "result": {
+      "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+      "objects": [
+       [
+        "strobe",
+        126531,
+        "2c1e8192ad9e76d6d81d5d2eaa83ad716dea7bea313b05e7c7d3f11a55afc4a7"
+       ],
+       [
+        "recording",
+        49214,
+        "86a8b5eb964d36c8f1c266f3f67801cf017e0d6bc7baea3660a139fa3dd105be"
+       ],
+       [
+        "diagram",
+        12058,
+        "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca"
+       ],
+       [
+        "typeset",
+        2895,
+        "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004"
+       ],
+       [
+        "annotation",
+        704343,
+        "ab1fe742ada092e2f7d1bef8cfc0e2edc0c5341fbee4e2b376613789ad4a6e64"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": 16525015968,
+   "zip": "sha256:8842d8f71652e7d58decda7120112d1b8114d85d4ca8eeb6f89992d7f1af77d1",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16525015968",
+   "name": "a01-389e-honest-current-four-flagships",
+   "reports": [
+    {
+     "name": "gold/result.json",
+     "hash": "cbf5cf9623847f49f7604c52ee547f8319da6c17d96799ca3252e9dbcc495901",
+     "result": {
+      "formal": 0,
+      "dpr": 1,
+      "viewport": [
+       1024,
+       571
+      ],
+      "shots": [
+       [
+        "E04",
+        true
+       ],
+       [
+        "B3",
+        true
+       ],
+       [
+        "B2",
+        true
+       ],
+       [
+        "E10",
+        true
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": 16524753015,
+   "zip": "sha256:b6531fd48d99ea03c5c67d72c7b1ed73e28ea78b15585741870df51f817d1d2e",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16524753015",
+   "name": "a01-389e-honest-current-platform-pages-system",
+   "reports": [
+    {
+     "name": "p03-benign-presenter-pages/report.json",
+     "hash": "6f2afcf99a246d56b4a6f6881dfb9dc54d099604e190cd9d366cae5d035deaf3",
+     "result": {
+      "checks": [
+       "actual base and JS entry confirmed",
+       "real isolated presenter window contains no second simulation",
+       "approved actual E04 classroom notes from primary",
+       "actual playing time published by primary to second window",
+       "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+       "actual previous beat resets and pauses via approved authored deck",
+       "closed primary leaves stale snapshot without active presenter controls",
+       "zero page/HTTP/external errors"
+      ],
+      "errors": 0,
+      "external": 0
+     }
+    },
+    {
+     "name": "pwa-vault/report.json",
+     "hash": "67adfa83258a35825e108186996f130b58a1ef1a2982b3e16379e66ee5bdfef1",
+     "result": {
+      "checks": [
+       "real service worker controls route and precache",
+       "real UI saves one IndexedDB record",
+       "offline reload still controlled",
+       "IndexedDB exact persisted record after offline reload",
+       "actual offline UI ZIP download",
+       "offline lazy model switch and new real record",
+       "fresh context actual ZIP import restores exact user record",
+       "import persisted after fresh reload",
+       "zero page/console/external/HTTP errors"
+      ],
+      "errors": 0,
+      "external": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 16524702923,
+   "zip": "sha256:0f0043f924697e060d9b5355a769819d09a6935e28c2bd928641e5ddf7d784dd",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16524702923",
+   "name": "a01-389e-honest-current-static",
+   "reports": [
+    {
+     "name": "p03-closure-static/allowed-status.json",
+     "hash": "29b7c051e93b550eb638f2cd207ce441f853d92f903b29fdd8bd3c458bc14a83",
+     "result": {
+      "allowedTypecheck": "PASS",
+      "canonicalSeparate": true,
+      "excludedMixedTest": "stse-em-devices-suite/p06-controls.test.ts"
+     }
+    },
+    {
+     "name": "p03-closure-static/canonical-status.json",
+     "hash": "f31f0bdca02844416a15f493c9951ff2b102eb3e1803b725bbeb435391448a1d",
+     "result": {
+      "status": "NOT_RERUN__PROTECTED_FIXTURE_ABSENT",
+      "priorExit": 1,
+      "priorRun": 48539119545,
+      "priorArtifact": 16403257740,
+      "priorDiagnostics": 3
+     }
+    },
+    {
+     "name": "p03-closure-static/ledger.json",
+     "hash": "fe861b825ccd76c596baba8dddb39c2c33f3536f423cf02d8fd638b53f241b4a",
+     "result": null
+    },
+    {
+     "name": "p03-closure-static/unit-discovery.json",
+     "hash": "c7a61b873a54e1d2c2af1eaca5acc85d05eaf651fba77216118588969d2e7633",
+     "result": {
+      "named": 209,
+      "exit": 0,
+      "status": "PASS_EXACT_AUTHORIZED_SELECTION"
+     }
+    }
+   ]
+  },
+  {
+   "id": 16524687931,
+   "zip": "sha256:f295e71501d14b9822412c2e10338df73ccb7197954efec62221579b8d07646a",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16524687931",
+   "name": "a01-389e-honest-current-build",
+   "reports": [
+    {
+     "name": "p03-closure-build/all-six-b4-size-native.json",
+     "hash": "629e4ddda9c86fa4fe8f4beae3c77fdfd9ea1f56f08a8191e6d6a031b548ad0e",
+     "result": {
+      "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+      "runner": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+      "branch": "cloud/v4-astra-final-seal-a01-20261210",
+      "source": "post-product-commit build, actual six separate HTML files byte-bound to previous native file/render/physics/CSS/font samples",
+      "rows": [
+       {
+        "id": "builder-mechanics-lab/elastic-equal-mass",
+        "file": "artifacts/p03-closure-build/all-six-b4/elastic-equal-mass.html",
+        "bytes": 2481434,
+        "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+        "headroom": 18566
+       },
+       {
+        "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+        "file": "artifacts/p03-closure-build/all-six-b4/atwood-udwadia-analytical.html",
+        "bytes": 2481441,
+        "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+        "headroom": 18559
+       },
+       {
+        "id": "builder-mechanics-lab/ideal-spring-oscillator",
+        "file": "artifacts/p03-closure-build/all-six-b4/ideal-spring-oscillator.html",
+        "bytes": 2481439,
+        "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+        "headroom": 18561
+       },
+       {
+        "id": "builder-mechanics-lab/inelastic-collision",
+        "file": "artifacts/p03-closure-build/all-six-b4/inelastic-collision.html",
+        "bytes": 2481435,
+        "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+        "headroom": 18565
+       },
+       {
+        "id": "builder-mechanics-lab/incline-slide-impact",
+        "file": "artifacts/p03-closure-build/all-six-b4/incline-slide-impact.html",
+        "bytes": 2481436,
+        "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+        "headroom": 18564
+       },
+       {
+        "id": "builder-mechanics-lab/newtons-cradle-chain",
+        "file": "artifacts/p03-closure-build/all-six-b4/newtons-cradle-chain.html",
+        "bytes": 2481436,
+        "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+        "headroom": 18564
+       }
+      ]
+     }
+    },
+    {
+     "name": "p03-closure-build/pages.json",
+     "hash": "673aa91296adf19bc44e70e7396bdd2b8bc49749a372dbb69874508ec5cda508",
+     "result": {
+      "source": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+      "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-iUjhK71N.js",
+      "gzip": 349944,
+      "count": 648,
+      "manifestSha256": "fc38db71955a14a1417d9aaf95256fedcdd2f5d38d53fcb0460df21b80407ff2"
+     }
+    },
+    {
+     "name": "p03-closure-build/root.json",
+     "hash": "a8b30278e00877d34708edd52d9a8724ef716ae7150e48cf3512cafb8de9bf65",
+     "result": {
+      "source": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+      "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+      "base": "/",
+      "entry": "/assets/index-x3sVGyIv.js",
+      "gzip": 349922,
+      "count": 648,
+      "manifestSha256": "72ecf9be3650b9276a8c58aa7dd3f06e85ee1462d63bea5b12bebde3a9ef46f4"
+     }
+    },
+    {
+     "name": "p03-closure-build/separate-original-and-current-B4-gates.json",
+     "hash": "12a000f951260f1a9f7ca9881f2c78edc246bf9fd6fc412bd5b4500241157044",
+     "result": {
+      "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+      "source": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+      "immutableHistoricalCanonical": {
+       "status": "EXPECTED_RED__ORIGINAL_FROZEN_SOURCE_FINGERPRINT_CHANGED__NOT_A_CURRENT_PASS",
+       "exit": 1,
+       "diagnostic": "canonical-B4-diagnostic.txt",
+       "originalSource": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+       "oldReviewed": [
+        [
+         "elastic-equal-mass",
+         2499920,
+         "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+        ],
+        [
+         "inelastic-collision",
+         2499921,
+         "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+        ]
+       ]
+      },
+      "currentCompanion": {
+       "sameTwo": [
+        {
+         "id": "builder-mechanics-lab/elastic-equal-mass",
+         "file": "artifacts/p03-closure-build/all-six-b4/elastic-equal-mass.html",
+         "bytes": 2481434,
+         "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+         "headroom": 18566
+        },
+        {
+         "id": "builder-mechanics-lab/inelastic-collision",
+         "file": "artifacts/p03-closure-build/all-six-b4/inelastic-collision.html",
+         "bytes": 2481435,
+         "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+         "headroom": 18565
+        }
+       ],
+       "additionalFour": [
+        {
+         "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+         "file": "artifacts/p03-closure-build/all-six-b4/atwood-udwadia-analytical.html",
+         "bytes": 2481441,
+         "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+         "headroom": 18559
+        },
+        {
+         "id": "builder-mechanics-lab/ideal-spring-oscillator",
+         "file": "artifacts/p03-closure-build/all-six-b4/ideal-spring-oscillator.html",
+         "bytes": 2481439,
+         "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+         "headroom": 18561
+        },
+        {
+         "id": "builder-mechanics-lab/incline-slide-impact",
+         "file": "artifacts/p03-closure-build/all-six-b4/incline-slide-impact.html",
+         "bytes": 2481436,
+         "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+         "headroom": 18564
+        },
+        {
+         "id": "builder-mechanics-lab/newtons-cradle-chain",
+         "file": "artifacts/p03-closure-build/all-six-b4/newtons-cradle-chain.html",
+         "bytes": 2481436,
+         "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+         "headroom": 18564
+        }
+       ],
+       "hardLimitExclusive": 2500000,
+       "negativeControlsRejected": 4,
+       "originalSourceDigestsNeverRewritten": true
+      },
+      "distinctEarlierProductStaticAndPhysics_NOT_CURRENT": {
+       "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+       "run": 48780932719,
+       "source": "11feda73db85e5b4b3611d4129122b8b1a3507df",
+       "files": 209,
+       "assertions": 1224,
+       "individualNonzeroDiscovery": true,
+       "sceneCount": 7,
+       "packCount": 5
+      },
+      "formalChanged": false
+     }
+    }
+   ]
+  },
+  {
+   "id": 16524268138,
+   "zip": "sha256:c1b7c9012e06d28400103df3f430098e791bfb683b1f530228cb6ba484145ed0",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16524268138",
+   "name": "a01-389e-honest-current-platform-pages-vault-synthetic",
+   "reports": [
+    {
+     "name": "byok-audit/report.json",
+     "hash": "c12edb277f29d66df1ed17289d66d3011f994d7e72326105733bbe57d5d577e8",
+     "result": {
+      "sha": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+      "headSha": null,
+      "checks": {
+       "deployment": "NOT_RUN",
+       "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+       "fixtureEndToEnd": "PASS",
+       "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+      },
+      "cors": []
+     }
+    },
+    {
+     "name": "byok-audit/vault-report.json",
+     "hash": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9",
+     "result": {
+      "result": "PASS",
+      "checks": {
+       "offlineTool": "PASS",
+       "importUnlockSwitch": "PASS",
+       "refreshAndForget": "PASS",
+       "cloudCiphertextFixture": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 16523448821,
+   "zip": "sha256:b21def869e28bccaf009b168418ffbe1495f9e8b75937f78fb4d4f3f165c944f",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16523448821",
+   "name": "a01-389e-honest-current-platform-root-system",
+   "reports": [
+    {
+     "name": "p03-benign-presenter-root/report.json",
+     "hash": "10caab5792ae603df6b34f042dea24953a39f70f2c65068f9a2a310b3a923d27",
+     "result": {
+      "checks": [
+       "actual base and JS entry confirmed",
+       "real isolated presenter window contains no second simulation",
+       "approved actual E04 classroom notes from primary",
+       "actual playing time published by primary to second window",
+       "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+       "actual previous beat resets and pauses via approved authored deck",
+       "closed primary leaves stale snapshot without active presenter controls",
+       "zero page/HTTP/external errors"
+      ],
+      "errors": 0,
+      "external": 0
+     }
+    },
+    {
+     "name": "pwa-vault/report.json",
+     "hash": "3046096f742af851cb90d4ca26138b7ad504052a4e274081582aa4a2abfea6e9",
+     "result": {
+      "checks": [
+       "real service worker controls route and precache",
+       "real UI saves one IndexedDB record",
+       "offline reload still controlled",
+       "IndexedDB exact persisted record after offline reload",
+       "actual offline UI ZIP download",
+       "offline lazy model switch and new real record",
+       "fresh context actual ZIP import restores exact user record",
+       "import persisted after fresh reload",
+       "zero page/console/external/HTTP errors"
+      ],
+      "errors": 0,
+      "external": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 16523203974,
+   "zip": "sha256:e8496213a788c006a5ae153273e4a658d16ca732ac1d12b001bece35fc62eec5",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48788912690/artifacts/16523203974",
+   "name": "a01-389e-honest-current-physics-contracts",
+   "reports": [
+    {
+     "name": "p03-engineering/report.json",
+     "hash": "5b06ede997384138d6519e4a97e8bc7c18e12b3f14981c646f50b6ee91848bdd",
+     "result": {
+      "source": "4c5c17c7fe2db5a1d5d342c107c6f9c5686ff79c",
+      "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+      "scenes": [
+       "gaokao-n01-photoelectric-stopping-voltage.json",
+       "gaokao-b2-nonlinear-bulb.json",
+       "gaokao-e04-rod-capacitor.json",
+       "gaokao-m06-vertical-derail.json",
+       "gaokao-o01-newton-rings.json",
+       "gaokao-x02-half-deflection.json",
+       "mech-block-conveyor.inclined.json"
+      ],
+      "packs": [
+       "circuit-dc-capacitor-mna.json",
+       "em-induction-double-rod.json",
+       "mech-block-conveyor.json",
+       "optics-ray-studio.json",
+       "wave-vibration-coupling.json"
+      ],
+      "commands": [
+       {
+        "key": "scene-gaokao-n01-photoelectric-stopping-voltage.json",
+        "args": [
+         "scripts/run-verify-scenes.mjs",
+         "--file=content/presets/gaokao-n01-photoelectric-stopping-voltage.json"
+        ],
+        "exit": 0,
+        "sha": "3422f89e90e9c999f69bc7fa383a3e43a03af374a62309847e432b7d5fd778d5"
+       },
+       {
+        "key": "scene-gaokao-b2-nonlinear-bulb.json",
+        "args": [
+         "scripts/run-verify-scenes.mjs",
+         "--file=content/presets/gaokao-b2-nonlinear-bulb.json"
+        ],
+        "exit": 0,
+        "sha": "367c7aaba5306360f33eae932a9839669776e675ccd8c53a6ee2addc946a91a3"
+       },
+       {
+        "key": "scene-gaokao-e04-rod-capacitor.json",
+        "args": [
+         "scripts/run-verify-scenes.mjs",
+         "--file=content/presets/gaokao-e04-rod-capacitor.json"
+        ],
+        "exit": 0,
+        "sha": "49027ffc7b7b989b3ee919391b6024f5dbb7e0374a158f2245acb76ae0b6b191"
+       },
+       {
+        "key": "scene-gaokao-m06-vertical-derail.json",
+        "args": [
+         "scripts/run-verify-scenes.mjs",
+         "--file=content/presets/gaokao-m06-vertical-derail.json"
+        ],
+        "exit": 0,
+        "sha": "6e85b325646b1e4f0926c9f25e2ac98e791420fc09385ed94b2b4f46ff87f98c"
+       },
+       {
+        "key": "scene-gaokao-o01-newton-rings.json",
+        "args": [
+         "scripts/run-verify-scenes.mjs",
+         "--file=content/presets/gaokao-o01-newton-rings.json"
+        ],
+        "exit": 0,
+        "sha": "695c5d1b2d896f0153b8f22c26598210a7f6de41cec952ffe0c6465cf970c401"
+       },
+       {
+        "key": "scene-gaokao-x02-half-deflection.json",
+        "args": [
+         "scripts/run-verify-scenes.mjs",
+         "--file=content/presets/gaokao-x02-half-deflection.json"
+        ],
+        "exit": 0,
+        "sha": "b8c51c2d38d52f7ff9f627002760e935dd3660b336284643ee9a8bb4d524fce5"
+       },
+       {
+        "key": "scene-mech-block-conveyor.inclined.json",
+        "args": [
+         "scripts/run-verify-scenes.mjs",
+         "--file=content/presets/mech-block-conveyor.inclined.json"
+        ],
+        "exit": 0,
+        "sha": "c3b44a21baecafc5040c6d18f7d1641bddb3cf883a57b89ec9357f83e890a8d5"
+       },
+       {
+        "key": "original-pack-verifier-five-authorized-inputs",
+        "args": [
+         "scripts/run-verify-packs.mjs"
+        ],
+        "exit": 0,
+        "sha": "3894ac20bd695aaffa8f774b792a1f4af19d9b37d4bcdf09b89ee296bf21d0ba"
+       },
+       {
+        "key": "canonical-vault-original-43",
+        "args": [
+         "scripts/run-verify-vault.mjs"
+        ],
+        "exit": 1,
+        "sha": "4363e33911e3686528d4e04b46c5651cf8f47d44ede4c14c6f5a1145cc32d48c"
+       }
+      ],
+      "scopedVault": {
+       "inventory": 42,
+       "assets": [
+        "gaokao-sodium-photoelectric-stopping-voltage",
+        "gaokao-nonlinear-diode-workpoint",
+        "gaokao-single-rod-capacitor-drive",
+        "gaokao-inner-loop-derail-threshold",
+        "gaokao-sodium-newton-rings",
+        "gaokao-ammeter-half-deflection",
+        "conveyor-inclined-downward-break"
+       ],
+       "merged": 7,
+       "restored": 7,
+       "searchHits": 1,
+       "archiveBytes": 3605,
+       "archiveSHA256": "0f2c14cc70471027b5b9279f560a64d222d645f57d417e6d3ad16b67b15dd7d8",
+       "canonicalOriginal43": "RED__REQUIRED_ISOLATION__NOT_A_43_PASS"
+      },
+      "formal": false
+     }
+    }
+   ]
+  }
+ ]
+}
