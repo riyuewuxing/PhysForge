@@ -1,0 +1,3643 @@
+{
+ "product": "5adb39b537ffa53d6c87fdb82dae1dcdc4980467",
+ "appliedTo": "Same E01 educational module and live board as G18; cold /PhysForge/ classroom owner and its own disconnected HTML. See G18_RELEASE_AND_MODULE_LINKS.json for the sole changed lazy drawer.",
+ "trial": null,
+ "build": null,
+ "proposed": null,
+ "replay": {
+  "run": 48986028259,
+  "source": "aacae9d08e8c7fffc359efbe4ddb73b9b70b3871",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986028259",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "glyphs (1024x571)",
+    150669575694,
+    "success"
+   ],
+   [
+    "glyphs (2560x1440)",
+    150669575933,
+    "success"
+   ],
+   [
+    "glyphs (3840x2160)",
+    150669575982,
+    "success"
+   ],
+   [
+    "glyphs (1280x720)",
+    150669576002,
+    "success"
+   ],
+   [
+    "glyphs (1729x863)",
+    150669576010,
+    "success"
+   ],
+   [
+    "glyphs (1920x1080)",
+    150669576027,
+    "success"
+   ],
+   [
+    "glyphs (1024x768)",
+    150669576075,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16621980925,
+    "name": "a01-g19-observed-host-1920x1080",
+    "bytes": 9434031,
+    "zip": "sha256:4ff9da37a40793f2f2be8d09c0befa7d1e6238f23e483f72bc22667ad98ba63d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986028259/artifacts/16621980925",
+    "expiresAt": "2027-01-11T14:33:29Z"
+   },
+   {
+    "id": 16621741455,
+    "name": "a01-g19-observed-host-2560x1440",
+    "bytes": 12940369,
+    "zip": "sha256:d5cb9ea6dd67e98dd4ca209199baed04b38a98457e18f9c9b4d6f14cbd2b4ce6",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986028259/artifacts/16621741455",
+    "expiresAt": "2027-01-11T14:33:20Z"
+   },
+   {
+    "id": 16621686742,
+    "name": "a01-g19-observed-host-3840x2160",
+    "bytes": 20349713,
+    "zip": "sha256:e82cebc30bf5b14e84246a188a55e66b6a29f06380d1be280074247f846417a5",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986028259/artifacts/16621686742",
+    "expiresAt": "2027-01-11T14:33:57Z"
+   },
+   {
+    "id": 16621672769,
+    "name": "a01-g19-observed-host-1024x768",
+    "bytes": 5419114,
+    "zip": "sha256:1e56ff5a2513e2c6b116b3edf92e2a019a407da07dc592c88ace1540b0e9d105",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986028259/artifacts/16621672769",
+    "expiresAt": "2027-01-11T14:33:37Z"
+   },
+   {
+    "id": 16621618002,
+    "name": "a01-g19-observed-host-1729x863",
+    "bytes": 7590618,
+    "zip": "sha256:c968bb9ed7e4b3b93f458f33faced142c05d991d14693c95e6d65f1db04d99b6",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986028259/artifacts/16621618002",
+    "expiresAt": "2027-01-11T14:33:42Z"
+   },
+   {
+    "id": 16621512056,
+    "name": "a01-g19-observed-host-1280x720",
+    "bytes": 5856787,
+    "zip": "sha256:29089e18e38be42045305d93bbe4474da84ae5031b7626f89baa996bd3f4aaea",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986028259/artifacts/16621512056",
+    "expiresAt": "2027-01-11T14:33:26Z"
+   },
+   {
+    "id": 16621039322,
+    "name": "a01-g19-observed-host-1024x571",
+    "bytes": 4562187,
+    "zip": "sha256:54f5c28601e355484d80c01adee1e21b1e4b63b26cd363f88f010f9470900f0c",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986028259/artifacts/16621039322",
+    "expiresAt": "2027-01-11T14:33:29Z"
+   }
+  ]
+ },
+ "calibration": "DPR one. Real 2D draw calls, measured foreground glyph mask versus prior ink. Dashes, velocity, triangle, field, grid and plate distinct. A D/E tag belongs to an equipotential, not to an ID inferred from colour alone. Full JSON+PNG in each logged ZIP; original viewport kept. Each record is the keyed stock on studio at t=0, large at t=0, and a real advanced/paused large frame, not three different approvals. Geometry reader uses actual screenshot pixels from three distinct connected components for A,B,C; finds a single translation and positive isotropic scale. D projected from physical vertex with equal voltage, not from its caption. Numeric audit evaluates the two independent edge potential differences (B-A,C-A), then motion from (-1.2,0.5), (1,0), q/m=0.3 and the energy identity. In the initial comparison the first draw belonged to each stock. The six historical wrong assignments are not silently accepted.",
+ "numeric": {
+  "samples": 252,
+  "moving": 84,
+  "crossed": 223,
+  "controlOverlap": 0,
+  "glyphs": 1344,
+  "glyphIntersections": 734,
+  "ink": 7110,
+  "maxInk": 31,
+  "actualPhysicalResidual": 7.105427357601002e-15,
+  "counts": {
+   "uniform-three-point-trisection": {
+    "samples": 84,
+    "crossed": 84,
+    "controlOverlap": 0,
+    "marks": {
+     "D ": {
+      "n": 84,
+      "over": 56,
+      "totalInk": 336
+     },
+     "E = ": {
+      "n": 84,
+      "over": 71,
+      "totalInk": 767
+     },
+     "A(": {
+      "n": 84,
+      "over": 80,
+      "totalInk": 632
+     },
+     "B(": {
+      "n": 84,
+      "over": 27,
+      "totalInk": 153
+     },
+     "C(": {
+      "n": 84,
+      "over": 84,
+      "totalInk": 855
+     },
+     "v₀ ": {
+      "n": 56,
+      "over": 51,
+      "totalInk": 395
+     }
+    }
+   },
+   "uniform-reordered-potential": {
+    "samples": 84,
+    "crossed": 84,
+    "controlOverlap": 0,
+    "marks": {
+     "D ": {
+      "n": 84,
+      "over": 84,
+      "totalInk": 1304
+     },
+     "E = ": {
+      "n": 84,
+      "over": 30,
+      "totalInk": 140
+     },
+     "A(": {
+      "n": 84,
+      "over": 56,
+      "totalInk": 762
+     },
+     "B(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "C(": {
+      "n": 84,
+      "over": 57,
+      "totalInk": 456
+     },
+     "v₀ ": {
+      "n": 56,
+      "over": 54,
+      "totalInk": 692
+     }
+    }
+   },
+   "uniform-equal-potential": {
+    "samples": 84,
+    "crossed": 55,
+    "controlOverlap": 0,
+    "marks": {
+     "E = ": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "A(": {
+      "n": 84,
+      "over": 27,
+      "totalInk": 139
+     },
+     "B(": {
+      "n": 84,
+      "over": 0,
+      "totalInk": 0
+     },
+     "C(": {
+      "n": 84,
+      "over": 25,
+      "totalInk": 214
+     },
+     "v₀ ": {
+      "n": 56,
+      "over": 32,
+      "totalInk": 265
+     }
+    }
+   }
+  },
+  "arc": []
+ },
+ "records": {
+  "16621980925": {
+   "W": 1920,
+   "H": 1080,
+   "raw": "fb698c4ebe6645aef92642b610daa109446d14512bf2311e5510b747e0098031",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "101494caa547adca39065301b8520e4dd018c29417e80c7704aeb65390004300",
+     0,
+     {
+      "D ": 8,
+      "E = ": 1,
+      "A(": 7,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "cb3311106639448c9b8bea15bd3d4e7393c5b19c40025ba42bcf72030a4103f8",
+     0,
+     {
+      "D ": 2,
+      "E = ": 10,
+      "A(": 8,
+      "B(": 0,
+      "C(": 9,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "124be6235075ce6b056d29ee95b64c4f461f7e6a85da9ab1038b38aba0f7b4b1",
+     0.3666666666666666,
+     {
+      "D ": 2,
+      "E = ": 8,
+      "A(": 10,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "2e7cc183869ce09e5366d2fa21258d1963755dde31a27dfbeaa59ff2b21c07ac",
+     0,
+     {
+      "D ": 8,
+      "E = ": 1,
+      "A(": 9,
+      "B(": 0,
+      "C(": 6,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "7dc723cdae143ada8a7257f4130a25577a958cbf798d6943c468dd27ff478b4f",
+     0,
+     {
+      "D ": 2,
+      "E = ": 10,
+      "A(": 8,
+      "B(": 0,
+      "C(": 10,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "b4fde676a14c6ef8d09882a8e641df78525b747af13c3bcc9707a4e1210b7dd8",
+     0.46666666666666623,
+     {
+      "D ": 2,
+      "E = ": 0,
+      "A(": 11,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "72e3da596ce7e99d2333fd549b80f69fbaed237a9c9e30364537006f62e4ab65",
+     0,
+     {
+      "D ": 11,
+      "E = ": 19,
+      "A(": 6,
+      "B(": 0,
+      "C(": 6,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "18f2b9c765caebb243d3fece7458d9d5bb64a744cf29871fa40525b5654b6e21",
+     0,
+     {
+      "D ": 8,
+      "E = ": 2,
+      "A(": 8,
+      "B(": 0,
+      "C(": 6,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "a87bfa29f0f7b8d204ca1e954f5854ef555c3f9d83fed8fbbe7a3fefb348d388",
+     0.37916666666666654,
+     {
+      "D ": 8,
+      "E = ": 3,
+      "A(": 12,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "78b6e19375cebb43e0755864c0cf4456676f7f08cfd9fcbaf15b7caa89997638",
+     0,
+     {
+      "D ": 10,
+      "E = ": 19,
+      "A(": 5,
+      "B(": 0,
+      "C(": 6,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "0357b798f8e2adcca198da9a705c4c56e1b1c7a5931e51ba0cc29cd8b5f5952a",
+     0,
+     {
+      "D ": 8,
+      "E = ": 2,
+      "A(": 8,
+      "B(": 0,
+      "C(": 7,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "7261ac991d623d05acda29857e7b36fb034e269b0f56075f9256a051d2a9d4c9",
+     0.3666666666666666,
+     {
+      "D ": 8,
+      "E = ": 3,
+      "A(": 11,
+      "B(": 0,
+      "C(": 15
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "ecd3c9d51643306bd7e18cef9ba59b3e24b5e6b4fa19bdbb1ec074f523d6789c",
+     0,
+     {
+      "D ": 10,
+      "E = ": 2,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 17
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "09b99f423d508b7625583093408ff4858b9aac53503f1a8d512b56fbe33817c3",
+     0,
+     {
+      "D ": 7,
+      "E = ": 1,
+      "A(": 0,
+      "B(": 0,
+      "C(": 9,
+      "v₀ ": 20
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "fd5329a598f8159c7e5212dcbfca4c3e38c1ac1e59ecf1b19ebbcb0747cea2ed",
+     0.36249999999999993,
+     {
+      "D ": 7,
+      "E = ": 1,
+      "A(": 18,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "b3af37bd49802deef74cbcb6ac2d51ab3e84e38bf58b6b3191d67ffde0d8eae5",
+     0,
+     {
+      "D ": 8,
+      "E = ": 2,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 17
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "e1a3813a5fb09aad9e418dfb3f3c4f0be60257df2cf41a2d2dfcd7a91ff52479",
+     0,
+     {
+      "D ": 9,
+      "E = ": 1,
+      "A(": 0,
+      "B(": 0,
+      "C(": 10,
+      "v₀ ": 18
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "44417782f622bf8836916c668f824a327d29e1fe3c059b47ad35488634f0c057",
+     0.41249999999999976,
+     {
+      "D ": 9,
+      "E = ": 1,
+      "A(": 18,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "d2a80b3ae7ec9b6104f540e0a0c3345704599bf1f3fea0387e73cdb20349a809",
+     0,
+     {
+      "D ": 12,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 13,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "bb16f78a95d219d816e2996d17627f9207e0a1fb51e448068ea1fde27a70a50e",
+     0,
+     {
+      "D ": 9,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 25
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "ec1eff2b8ea821dd343480973a293685ee02c2ee6b18da7c9de22ae349d009aa",
+     0.37916666666666654,
+     {
+      "D ": 9,
+      "E = ": 0,
+      "A(": 21,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "7b82fb215a2d2862f608ada76c6621091769daf2fc7bbd605722c7fc4db02167",
+     0,
+     {
+      "D ": 13,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 15,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "61c9b86c553cd246c227b431d8166e1e083aef7f2a6f513938b450e7273dd21b",
+     0,
+     {
+      "D ": 9,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 23
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "817296060a8790209142be60d7349acf4cb645e4eb97984250a53f05a5a8d633",
+     0.37916666666666654,
+     {
+      "D ": 9,
+      "E = ": 0,
+      "A(": 18,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "9d5feea633e3198249afc835b950073c53a01e75cbc2e38d33d1e5d25cde4b16",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "54790d3803e21913a6a99a18ee3cf2271cd5e475eb962bbff3cb5133795fe3ee",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "a5180aa55220e92d68c5673cef88faa6a74ca0cb29dfc15e3ddaca786d7a3762",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "186262eeb5f83b6baa68ad00153b00ef112c6ecd71aa8c6e948b2be868edbef4",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "0b4ac995f11b6c0819f0490b0178d984614c1b25cebfcd061abc367c7479f27d",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "554701f30b8b580348a629771a4c6725f48ebb9031e36985f402cddd3570af19",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 8,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "d0d3cc1e0606112e5f4302fb1ec257d74e186fc1ec1581dbee0282c546598660",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "3f3bc24acfa9e69d674e0881596a81d11828bf48568b5353a38dfb7117673b6d",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "42c3b62dea0b93585c5db98880119e2ac064998be0d4166bb939962c5fdbbd85",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "6bc8f6d281baa7e11ccef5208ecaf4a91bc1a8934972b1064daa1b5f666c0bae",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "82876ed41c372fa87b79edb0865e1aeb18d7ff51e3f2aee3c8227ca6f6686481",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "b23f5bb8288c47bbe826befa349daab95a52a5c60d3169f45dbea62793d09158",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ]
+   ]
+  },
+  "16621741455": {
+   "W": 2560,
+   "H": 1440,
+   "raw": "f0676ea5f081e01c58ea5cf562150bdf585c6b0bb16b522c5527a21d40dc3fd2",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "dd176b7a587b85d8d265b38151d4ed7b39190dd745216b49082c28eb7a4ba0f5",
+     0,
+     {
+      "D ": 0,
+      "E = ": 7,
+      "A(": 0,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 13
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "3c2abbcf1d26b164281259299d97c7f69b2de3d4004b604ad580f557d98b2c95",
+     0,
+     {
+      "D ": 0,
+      "E = ": 4,
+      "A(": 3,
+      "B(": 0,
+      "C(": 3,
+      "v₀ ": 10
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "3cfc09b6c84ad0add2cf6f2d0c09d338fbcbe2f2a5f5cc2f0085eafcdbbd6b17",
+     0.3833333333333332,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "5b98d93c07577d6728bb7003a3a6ccad5db9651c1e878f506c8820a0391776f8",
+     0,
+     {
+      "D ": 0,
+      "E = ": 7,
+      "A(": 0,
+      "B(": 0,
+      "C(": 4,
+      "v₀ ": 13
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "997ba04b7a366c7dcd8766b6388e27e082c87e0ee8f99187f8e784cfc589812a",
+     0,
+     {
+      "D ": 0,
+      "E = ": 4,
+      "A(": 4,
+      "B(": 0,
+      "C(": 2,
+      "v₀ ": 9
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "8d36535e733b779d4310914dd42e8e24b38bf269d64994ba85fe261908e8efd6",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 8,
+      "B(": 0,
+      "C(": 12
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "2b9e70ee8099325a9b5b380a6175b14061d4a6ce8dfd4e97eb0dd63be7f848fd",
+     0,
+     {
+      "D ": 0,
+      "E = ": 3,
+      "A(": 1,
+      "B(": 0,
+      "C(": 4,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "e82daecccfb885822eb49f944ae36b985b5d2cc5accd32717141c802c06b6444",
+     0,
+     {
+      "D ": 0,
+      "E = ": 8,
+      "A(": 0,
+      "B(": 0,
+      "C(": 1,
+      "v₀ ": 14
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "0a632db439a816cd602b551d8c90797584fb506592732aa9c185059023ce475c",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 6,
+      "A(": 9,
+      "B(": 0,
+      "C(": 14
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "03fa2264117597a131780f5f3587055886830062cb90e557b9e24f4ee108ac4c",
+     0,
+     {
+      "D ": 0,
+      "E = ": 3,
+      "A(": 1,
+      "B(": 0,
+      "C(": 3,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "5894d9499511d3c5ee29b3a1665152e9d8e80e0844b49d0dabb3b3f88f58def0",
+     0,
+     {
+      "D ": 0,
+      "E = ": 8,
+      "A(": 0,
+      "B(": 0,
+      "C(": 1,
+      "v₀ ": 13
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "38436554f84768088240c6831ba1d3c2c27e53a5294b8bcd4b58091e57f2b54c",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 6,
+      "A(": 8,
+      "B(": 0,
+      "C(": 15
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "b514676e7254679c011585c5710a18b32fa7b8b9ffe59cd2b51e1c55b07b9f3c",
+     0,
+     {
+      "D ": 10,
+      "E = ": 4,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 12
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "aa8c545ec7e87cab22727738d97df2148fd84080ea6dcb9c69da6961eea64939",
+     0,
+     {
+      "D ": 9,
+      "E = ": 7,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 19
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "6bf1527ff5fdcaf5091de707cbe6cfed547258ea0208d26870a0b8f90a8c9222",
+     0.3999999999999998,
+     {
+      "D ": 9,
+      "E = ": 7,
+      "A(": 17,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "3072432b3b94383dc9c1fc65cd327d9e05f2f87aa223b01c038937d4ee059667",
+     0,
+     {
+      "D ": 11,
+      "E = ": 4,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 11
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "20da749eeb1b2b627653aab55cb576bad292d5e9965b5ec2bfb6ec48857cbae8",
+     0,
+     {
+      "D ": 10,
+      "E = ": 7,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 18
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "21a7bd830b14e7d14e2e50d86f6f6212640b5a9e38883c9a3f600b76ce5b43a5",
+     0.3833333333333332,
+     {
+      "D ": 10,
+      "E = ": 7,
+      "A(": 18,
+      "B(": 0,
+      "C(": 1
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "30f225314071be50010bbacc5ebaefbac83ca1f6f10f3b308aa8df375fbc4d6d",
+     0,
+     {
+      "D ": 9,
+      "E = ": 3,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 18
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "e82d985ce4dbb74ff37cd914a6a2153cc7956c426702daab85fcb20b2ba60e68",
+     0,
+     {
+      "D ": 10,
+      "E = ": 4,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 15
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "34481a4b7e93c3178f36566278d0a5e4a0b5193081b237a21b4248fb7f6766aa",
+     0.3833333333333332,
+     {
+      "D ": 10,
+      "E = ": 4,
+      "A(": 14,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "a09afc82f6b530bad0483140d7dbd861d4570aff681eed81aeac249a24aaf1de",
+     0,
+     {
+      "D ": 10,
+      "E = ": 3,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 16
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "cc653d8221ba22f10de5d91e50b0a8214974e5c64bfb77c6f9f9384d132b43d9",
+     0,
+     {
+      "D ": 11,
+      "E = ": 4,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 14
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "17cbb1038e6a98576593e14fdf81eccb412a36856b4a869764af00b23f1245a7",
+     0.37916666666666654,
+     {
+      "D ": 11,
+      "E = ": 4,
+      "A(": 15,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "ced2ddc5851ff2a1b3d05d14ac880bab16d320e9dac505c0cac845f253ec838e",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "000b0822f42473ec55e27de5ba9c175f28c3fe89e2a8fe3bf69f3745153dfc27",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "e074027ef618540c501f4ea7ffa3dfcc0a8406727dae2c879e4dad8f139f7e83",
+     0.39583333333333315,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "ac9ab67087eceddf62abfdd842daa0d6d6a7efcae2b35737403cc18a4de15c32",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "9fb3f4a8416aef9a1f89bf3803b40aa9c53469aeaad47ff833a2621b434c7099",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "be3ef74d1109f5f6fd3ab13f1ecf6fb2a130c120bac2670462f6495b761264be",
+     0.39583333333333315,
+     {
+      "E = ": 0,
+      "A(": 1,
+      "B(": 0,
+      "C(": 1
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "1b52e2441b343405490dd5e23c3e0a4e54dc9b8e582df0a43d35487f1d0176d9",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "8f173dfb65351c47a7448382e64015af2fa6306ac2a1ed20893d06a6f1d82fb5",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "774effac7509e54bb3d8c9493cb521bd635233951c2a4c8640a6af911e0822fd",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "6e2f9dcb7368968b61d7ca837464142d833d4eab00af32c3489c9d41398627ab",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "aa30bebc7a8b6fcd98c091fe164e843739fbf8268a51d4bc1c0a79d12168a495",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "bff24ad512b83cee64090157ccbcf6e22da5d1168a1d0ce2fe9871aa4742b05e",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ]
+   ]
+  },
+  "16621686742": {
+   "W": 3840,
+   "H": 2160,
+   "raw": "5fd31527f74b44955f5deb2bffb5c9c5dab182efce16ee848ff33d5c20e69457",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "564e591e7988adab5d2d22ccefd43c651d2849afdb009042407bf63e7e973d4d",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 20,
+      "v₀ ": 18
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "ec88ebfd83138a62a51cb73708156f92a66b21d34c6231603c9d0aa92b2deae0",
+     0,
+     {
+      "D ": 0,
+      "E = ": 5,
+      "A(": 5,
+      "B(": 0,
+      "C(": 21,
+      "v₀ ": 23
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "0bbc8a1cfa147a02eb258f58c708be0d9335248aad78e145e1b38578f1c952c1",
+     0.4624999999999996,
+     {
+      "D ": 0,
+      "E = ": 7,
+      "A(": 5,
+      "B(": 0,
+      "C(": 21
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "2cd62373abeed6e2b9d5dc522900ef9133596a4400db399a59b05f48995dcb09",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 8,
+      "B(": 0,
+      "C(": 19,
+      "v₀ ": 17
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "4550dfb7e3bd354c167ea54c54e2cdc529cac0811cf17dc6085633f06c3242da",
+     0,
+     {
+      "D ": 0,
+      "E = ": 4,
+      "A(": 5,
+      "B(": 0,
+      "C(": 19,
+      "v₀ ": 22
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "915119dae1deedbed59780593727a6b1cbbb0d331e84699c203bb61b0ebcb932",
+     0.46666666666666623,
+     {
+      "D ": 0,
+      "E = ": 7,
+      "A(": 5,
+      "B(": 0,
+      "C(": 19
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "6675eb60b4359a65175e89fee27b9ec02c6a413e87f8580f95fe24c6a8c300ef",
+     0,
+     {
+      "D ": 0,
+      "E = ": 9,
+      "A(": 5,
+      "B(": 0,
+      "C(": 19,
+      "v₀ ": 7
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "b01fc743f22b3f5292fb3e151b984c6f090ab386848c77cee191307c0344bb99",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 13,
+      "B(": 0,
+      "C(": 18,
+      "v₀ ": 26
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "ff09b4406adb72caf12f4e71ef6aa59f8874e63da43cd799993b5fb6453a4ef6",
+     0.3666666666666666,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 13,
+      "B(": 0,
+      "C(": 18
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "3785e217ac235de7293c496801ca97574e3decc325602a59d7abd1065f3cba2e",
+     0,
+     {
+      "D ": 0,
+      "E = ": 8,
+      "A(": 5,
+      "B(": 0,
+      "C(": 20,
+      "v₀ ": 7
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "5412d0fe6ad9a12e304e3ea6d7648c3eb64bc87b6c4b82e599f6e081588371da",
+     0,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 12,
+      "B(": 0,
+      "C(": 19,
+      "v₀ ": 23
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "a31373161124e3af1f408de4d25a7da9af769f7bd510083eba4b3cb2c3f7cfde",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 0,
+      "A(": 12,
+      "B(": 0,
+      "C(": 19
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "2c2ea9aed2a474525f6086a0284fdda46a63ff4dc1b59e83370a933ca59d682b",
+     0,
+     {
+      "D ": 11,
+      "E = ": 6,
+      "A(": 19,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 12
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "1100a95b72f133d09fb95bc9f110e0fc652a692ddd8deceace360a7fa561a425",
+     0,
+     {
+      "D ": 10,
+      "E = ": 3,
+      "A(": 23,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 19
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "1188d2317aaf368301aef759905ff63f4561ab784eeece9fdc3f08b879f1d258",
+     0.4624999999999996,
+     {
+      "D ": 10,
+      "E = ": 3,
+      "A(": 23,
+      "B(": 0,
+      "C(": 5
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "62853b65bbe5b15737b06617108ed6cff85ac658953abd03a16d38d1dfb40863",
+     0,
+     {
+      "D ": 13,
+      "E = ": 4,
+      "A(": 18,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 12
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "b4dd80fc280afeca95f4e4e649191e01f91b27a03fed02fdbbcfa8390899e58f",
+     0,
+     {
+      "D ": 12,
+      "E = ": 3,
+      "A(": 24,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 18
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "ca020d320f61d25fa625ff1ccc106c47969a6cb41a48f521f69f414b582673fb",
+     0.44583333333333297,
+     {
+      "D ": 12,
+      "E = ": 3,
+      "A(": 24,
+      "B(": 0,
+      "C(": 5
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "60a71ca14be3b5cf2c79b5e6ca20c4915a516f3fc45dea556c42b7d6c6bdfea6",
+     0,
+     {
+      "D ": 13,
+      "E = ": 5,
+      "A(": 26,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "7ca6f0d413981c68aedc5e52da92dee041d920ec53b3d30eda221cdd52c2f7a1",
+     0,
+     {
+      "D ": 10,
+      "E = ": 11,
+      "A(": 21,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 17
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "848351a61b7228b2ddb8e817fdb9ce5cc1b475eae0241c3a0fd44e131dd1b69a",
+     0.3833333333333332,
+     {
+      "D ": 10,
+      "E = ": 11,
+      "A(": 21,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "c9aad31d47b04c9ce915ad8f606c54e19c8f531da2312d570106018f2fc099c0",
+     0,
+     {
+      "D ": 12,
+      "E = ": 5,
+      "A(": 23,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "0f119dbda6693e703b20e0bf29acc61f5927447f8ebe971b063234279b6a63c3",
+     0,
+     {
+      "D ": 11,
+      "E = ": 10,
+      "A(": 23,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 16
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "99a394cbe5fd6b93d627f993a5b5a2450b7fb4eea7e75b02d5ccecfd028bdd24",
+     0.39583333333333315,
+     {
+      "D ": 11,
+      "E = ": 10,
+      "A(": 23,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "f44223ffa8cc84186d16d58feee2c360c01b1590729f492830a5c16900caff8d",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 12
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "87e67f42b4e713a02abd03fef77b09958d607cd30368bf91528cbab7a759bd88",
+     0,
+     {
+      "E = ": 0,
+      "A(": 2,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 19
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "25331515fdafe60afb1d2ae7207584e388c465789e293e8024e877040a30323a",
+     0.4624999999999996,
+     {
+      "E = ": 0,
+      "A(": 2,
+      "B(": 0,
+      "C(": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "256a3a148fcacf4d93bb65abc207236ca4b8a46764b3b8f7fab9f871abe85ab0",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 12
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "7665422a3a93836a97033a00a11f5254f4c23d9753670c844d2944b5aae0f327",
+     0,
+     {
+      "E = ": 0,
+      "A(": 2,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 18
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "303b5a5690128413afa072afb1a8d4b75ca82282b9f2e626a285b9ae6411385d",
+     0.4624999999999996,
+     {
+      "E = ": 0,
+      "A(": 2,
+      "B(": 0,
+      "C(": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "ac27033ceafcf9cf95f5fcac33eb3b7d490c9ac96877bfe3a435009d364b24cd",
+     0,
+     {
+      "E = ": 0,
+      "A(": 1,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "3571273049edbf3aabf390b0e907194a50d7189bdf0beaef40ec1aa555cfbee0",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 17
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "07ee7f48f90f2f6c1aeb86f0b323ee9cc85cd0eb3fcfbb971cbbfdd6683c6e95",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "85a88a25f1b2ec73ef0219564af3eba47d280d4b2fab9bbc45ad52c22e448d0d",
+     0,
+     {
+      "E = ": 0,
+      "A(": 1,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "7fca3a3ad6c4150db9f42d11b58640c9b76ef46d9bd83d6e5bc9378e3685440b",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 16
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "2c275cc5489cd555eed11c6a9ec41df6147d2db11892b05a0d99fecbd06007ae",
+     0.3833333333333332,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0
+     },
+     null
+    ]
+   ]
+  },
+  "16621672769": {
+   "W": 1024,
+   "H": 768,
+   "raw": "7133e31d0be8ec40fc947b385368aacfa7e4fde1fab818d2e3749665729113df",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "b5c6947a5f2767668dd3cc0352dfae55567cbce5fed2338671a008b36f1e0d3f",
+     0,
+     {
+      "D ": 10,
+      "E = ": 13,
+      "A(": 6,
+      "B(": 0,
+      "C(": 4,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "b43fe0ba39e54ecbdfbab6a9ca342d7653905bee617cac5389e0551888c1f866",
+     0,
+     {
+      "D ": 6,
+      "E = ": 12,
+      "A(": 8,
+      "B(": 2,
+      "C(": 7,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "42282226de2b65244c3ecd93b79ddc8031ba4d4351a010f877287cbc9e9126d6",
+     0.3666666666666666,
+     {
+      "D ": 6,
+      "E = ": 9,
+      "A(": 7,
+      "B(": 0,
+      "C(": 15
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "dc8d644ce182883c2847cd1dd5daa5c4136590a58f678139f4b2b438c447600c",
+     0,
+     {
+      "D ": 10,
+      "E = ": 13,
+      "A(": 7,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "8a31fa40ad5e6b9e0c92a389c77b5dfd219d7a1287e27d002a06c865614ad245",
+     0,
+     {
+      "D ": 5,
+      "E = ": 10,
+      "A(": 8,
+      "B(": 2,
+      "C(": 7,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "3c3bdb59e718076b7c21d37ecdc511302a04aa083feb1b293388d38b6f10d7ef",
+     0.36249999999999993,
+     {
+      "D ": 5,
+      "E = ": 9,
+      "A(": 7,
+      "B(": 0,
+      "C(": 16
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "54178b5804fe10185788b8200715fd517812ce2c0c5d405d856d7e21f45aa837",
+     0,
+     {
+      "D ": 6,
+      "E = ": 19,
+      "A(": 8,
+      "B(": 10,
+      "C(": 5,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "0ea277eebe209eb7827828f2b370e68f706d96b79abeef0befbab2dad89cd195",
+     0,
+     {
+      "D ": 4,
+      "E = ": 13,
+      "A(": 6,
+      "B(": 1,
+      "C(": 7,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "f8e4aa5e93f41fb296dcadf2945d97dc5f9bd1568449041b4f4294c1b222b640",
+     0.37916666666666654,
+     {
+      "D ": 4,
+      "E = ": 11,
+      "A(": 11,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "259e7a7b1f3f60216dde50e0ca8c343380f0679515c2f0cb9a65c481915ee6c9",
+     0,
+     {
+      "D ": 5,
+      "E = ": 16,
+      "A(": 8,
+      "B(": 8,
+      "C(": 6,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "0a194ac73730e388da6ecdc8504f9acdfac3897df100311751c739c4317c75cf",
+     0,
+     {
+      "D ": 3,
+      "E = ": 12,
+      "A(": 7,
+      "B(": 0,
+      "C(": 7,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "cd042702bad033c76757d2d19ec0dd18172d3e96cd8ee8a3038c323fbcfb747a",
+     0.37916666666666654,
+     {
+      "D ": 3,
+      "E = ": 11,
+      "A(": 11,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "0c9b739f725194bc3903ca5c7b0246a74d41a8a8c5e2cc36deab32b2a859d548",
+     0,
+     {
+      "D ": 17,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 13,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "69d2fa677bf1c3094db8158deb7079e18a9d59883e6a902a5076460590423b1a",
+     0,
+     {
+      "D ": 21,
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 4,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "b5f20c2130e69e27e46adb1df964b15dca32056463bd41f57f31398e5e3751c0",
+     0.3666666666666666,
+     {
+      "D ": 21,
+      "E = ": 0,
+      "A(": 10,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "280307ddfd2296793f4fc6452b5dcf6855e7b7b6caeef8f92cbb7acef948ebd6",
+     0,
+     {
+      "D ": 17,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 13,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "508cfc52414f5d37a6662f0c2ca6cbf6ae3f61f8d5d4f4f84c84c9e38147d9ae",
+     0,
+     {
+      "D ": 19,
+      "E = ": 0,
+      "A(": 4,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "2b4c7f25acc27b0f81d6734d31647228a7d96da4e413aa9b00ae7ed9c7e4990e",
+     0.39583333333333315,
+     {
+      "D ": 19,
+      "E = ": 0,
+      "A(": 10,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "7656d91a2557f34399defd17f9e28699cb406904f6b60e7aca48a84bba2777e6",
+     0,
+     {
+      "D ": 20,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 27
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "43c2f83b5987cb383e21d06c6d821a1a0d9d853afa5d3cf21d91bf36fa514b7a",
+     0,
+     {
+      "D ": 16,
+      "E = ": 0,
+      "A(": 10,
+      "B(": 0,
+      "C(": 2,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "0716e21f81c697eded4021825b6cd390557d618014f4b7b9aa927d995aeacf04",
+     0.37916666666666654,
+     {
+      "D ": 16,
+      "E = ": 0,
+      "A(": 9,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "224a4338b02a1e072e38efc3f7bb3866cf326844be351f0c09bc410ec7a39a82",
+     0,
+     {
+      "D ": 21,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 1,
+      "v₀ ": 22
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "c9db82ccdd1563443da4b67bc483ccc1640a42d163db76b41aa374082faa2530",
+     0,
+     {
+      "D ": 17,
+      "E = ": 0,
+      "A(": 10,
+      "B(": 0,
+      "C(": 3,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "7b703e7774335fd4f44e2423a6389525221ceddea792c7f2f45d6cda917b136c",
+     0.37916666666666654,
+     {
+      "D ": 17,
+      "E = ": 0,
+      "A(": 9,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "0d5c116051607b223525efda9e57f3361dd04ac2257a985932a11c1ae6e6b619",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "bc4c8fe51aa2ed01b25075ce715db979240486ad742c875cd79ae2b3432c3e01",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "622f2c18bf43b08ee6fb2a5e0d8bba0251216beb13c3da48da2202a98ff9577e",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 5,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "21197c538fa801b5cd73f74c6658b2d304838a6eb8e92d2b46670450e88865e8",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "a638a663945a8c3cb49963d138fe3623838069c58daaa311f1fa1c04523a33d3",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "31a9bc101387814c436dae65cbc27bb0dbd1af9d6fc8631e9ad5975e06ec54c9",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 5,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "9ffbc3fcacc9b3ecdc440b170f3b08aabdbc8fcc28a25c05127b55ebf8c5f9ad",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 12
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "6ed83f8cd8ea486507a88c68407193495e1deee1b2eea7df21f5aae45c4092fe",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "b34012a41594dd8b7e1783515d27f0039ef216dd0731f64f7ee6e7bf8fdd0f28",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "2f9b9433b0925cddf66d66e51c02506f8690de9fc35c99d8fde2411aec6823e1",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 11
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "9ec76c278786e35927dc6035be3a1ae2364e6eee88037ec6df1cb48cb731ffd0",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "b11debe9aecadf6ca28cd2b601671c6f3833216433b9c2d25a463f43c4daf43f",
+     0.3833333333333332,
+     {
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ]
+   ]
+  },
+  "16621618002": {
+   "W": 1729,
+   "H": 863,
+   "raw": "b7337b567e7455774cf58be7df4c3b17fe5d2a1fcfc07af1fb598ee367bdbf65",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "72f5d9081325dd7b07ebb6c76fdb45cbe2d8b3013af00deb6f130e7b83597fbd",
+     0,
+     {
+      "D ": 9,
+      "E = ": 14,
+      "A(": 7,
+      "B(": 0,
+      "C(": 6,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "12ac1dff5437202eb18ed14930f37f4c234b7d8455ef08b3662dfaa2c525968e",
+     0,
+     {
+      "D ": 7,
+      "E = ": 9,
+      "A(": 7,
+      "B(": 0,
+      "C(": 8,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "31f6288b1e8e1ae4b7ff57178ebdc18004bf0155b32e72d02f0cc5dcf338cdcc",
+     0.36249999999999993,
+     {
+      "D ": 7,
+      "E = ": 15,
+      "A(": 9,
+      "B(": 0,
+      "C(": 13
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "f681102395fbb52656f5c807cf98d4d77d327bc1912fab4e3020e226d3a6d1cb",
+     0,
+     {
+      "D ": 8,
+      "E = ": 14,
+      "A(": 7,
+      "B(": 0,
+      "C(": 8,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "5910954e8506afcb0f88a5a9c641fef73eee10990d96b6da6f5d91335740e5a6",
+     0,
+     {
+      "D ": 7,
+      "E = ": 8,
+      "A(": 7,
+      "B(": 0,
+      "C(": 8,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "7177af7a3ba5d05b3eb91adeab61f8a4500e2a4925f0ad367da0c00854f857c2",
+     0.3666666666666666,
+     {
+      "D ": 7,
+      "E = ": 14,
+      "A(": 9,
+      "B(": 0,
+      "C(": 14
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "f1abdd28ef0eba525ed1477c60a427a368559cbe21c4a5a8e39654fc8e0ef41b",
+     0,
+     {
+      "D ": 3,
+      "E = ": 16,
+      "A(": 7,
+      "B(": 5,
+      "C(": 9,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "de2b65039ce9787c8e246a12d54e8b5fe0c6659844c3331685f377a5ba413293",
+     0,
+     {
+      "D ": 11,
+      "E = ": 8,
+      "A(": 7,
+      "B(": 0,
+      "C(": 8,
+      "v₀ ": 1
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "69dfde0e5c9cafaae79ced79bbb60ae16d9fc1d92fa58cca20d4d1eb7393c1be",
+     0.37916666666666654,
+     {
+      "D ": 11,
+      "E = ": 7,
+      "A(": 11,
+      "B(": 0,
+      "C(": 12
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "6bf5d8756e343e28209ce55ee92369b3753bcfbf50a8bf457e23fbc4ffc57146",
+     0,
+     {
+      "D ": 3,
+      "E = ": 15,
+      "A(": 7,
+      "B(": 5,
+      "C(": 9,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "14fb83f66ec2569b1fead39530d54ed3877f8cd3eff1ff713d4a25e99cd46033",
+     0,
+     {
+      "D ": 12,
+      "E = ": 7,
+      "A(": 7,
+      "B(": 0,
+      "C(": 8,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "6e8db1d5be39616b1bc0db81a553e5d1bcd490f22df85a542c468a32e39f240e",
+     0.37916666666666654,
+     {
+      "D ": 12,
+      "E = ": 7,
+      "A(": 11,
+      "B(": 0,
+      "C(": 13
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "39061b93ae2d07b50d14e3f6e89039f35340992cd761dd6dd195802772f339fb",
+     0,
+     {
+      "D ": 12,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 18,
+      "v₀ ": 7
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "293eda7157dbbb7781d3ebf2f486baded520ebbab26434b37375444ea5c5cc1a",
+     0,
+     {
+      "D ": 20,
+      "E = ": 0,
+      "A(": 2,
+      "B(": 0,
+      "C(": 14,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "fd547e32cff27c8232bdbf9c863e30ba5c45c6860442900d55f418262c84930d",
+     0.36249999999999993,
+     {
+      "D ": 20,
+      "E = ": 0,
+      "A(": 9,
+      "B(": 0,
+      "C(": 8
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "0f64ecf4ac3d89b48db5d60936c6a3f7d72578c9142f7d25b87c3171a4c7a46e",
+     0,
+     {
+      "D ": 12,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 17,
+      "v₀ ": 7
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "fc34bb8d46646d22c1a24243bf5c681c98b220183478151bf6a266c3f7e727a1",
+     0,
+     {
+      "D ": 22,
+      "E = ": 0,
+      "A(": 1,
+      "B(": 0,
+      "C(": 13,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "0eeb4437d11a8cd233adeeb663206ac65008cb171347fa263a69bddf0c24343e",
+     0.3666666666666666,
+     {
+      "D ": 22,
+      "E = ": 0,
+      "A(": 10,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "34ca5b1498e370e2068d153bd06aa85c891cd253fb22c37638cbb7ddc0f9ff71",
+     0,
+     {
+      "D ": 23,
+      "E = ": 0,
+      "A(": 16,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "92e1764faba803fde3cda27f841cf504b484cd98bd918fae459606c4c4700ec9",
+     0,
+     {
+      "D ": 16,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 21,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "02749d4df5184a5e22bc9fd78608bdd5be5fec257c4718f63a06036b411da6ff",
+     0.37916666666666654,
+     {
+      "D ": 16,
+      "E = ": 0,
+      "A(": 13,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "87eee81d23c37c06cea7b286a1a0db76df2679100fbec24575984f83cf6926e8",
+     0,
+     {
+      "D ": 23,
+      "E = ": 0,
+      "A(": 16,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "4b249051f1faa27db6ce0226982c3bfcb3774add06d7c1d262a7d24d54c0597c",
+     0,
+     {
+      "D ": 16,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 22,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "b3ebef9f8d654e4bbe321b7756277599a040af0b9d32475ba3bcd6d458839fff",
+     0.37916666666666654,
+     {
+      "D ": 16,
+      "E = ": 0,
+      "A(": 14,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "b434c4466fa11f4c8a7f9ddda594544d21603fe87d78b75aa8f9abf0ecdd6164",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "8eb89e81fd3a8dc917d56dd2010dd8ef1fb935d151fcdc737c478df594853675",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "e9eb2639e511bc2d1954dcb0b725bb45c0513f072ba132f3847d7ebde87ec4bc",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 8
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "313d6dab2a0419289a7afdb68c2c2d23e347628de702199205d6e3b9ea7fca00",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "16a52ba4b2df0e0f445ff0b41cdbb04e2c2b7908d7f3073403862785f908c387",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "7907b5f1d005942481d94c4f5072915e972e99aa8e79c5bb3a3151e8887d78ab",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "6b706e48e3031538f5b7879f296059d8fb42fa469788545373caec1ecb521e74",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "45c02ca4c4078f59b7ff96f19857d0b5367cd6392976ec9cd66b3c510a193b21",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "28dc4a78345e780b46086787a2cbebd6aa17b0a028c91682a627dcff4c417f52",
+     0.3833333333333332,
+     {
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "cabc7598dbc0b13413139bb458d3b3a3a40a62b1edf9509857b8774928d4602f",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "2690b1e969c7ab3f168ce9d9e155fc48ceb62090fd65d051245915172765b91b",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "2a762af1d92c2edcbc767416e53419fb270858b1c71dbd1f38400f5edca5ea75",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ]
+   ]
+  },
+  "16621512056": {
+   "W": 1280,
+   "H": 720,
+   "raw": "e813691db15cd68b9d5c1e7c06f6e696d1cee6d20fd57254c4e4e0bc722b8a46",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "d4679e8aa29f1f1ec1107d44c5ba9a6caf056bc1369bf8c87efe8c112b5c8361",
+     0,
+     {
+      "D ": 5,
+      "E = ": 14,
+      "A(": 7,
+      "B(": 1,
+      "C(": 5,
+      "v₀ ": 9
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "c4adf275f69ec27e8800e7536eb7e61549ba96298d3b1afe65aedce6b106abee",
+     0,
+     {
+      "D ": 3,
+      "E = ": 13,
+      "A(": 6,
+      "B(": 4,
+      "C(": 7,
+      "v₀ ": 8
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "58ce0c3360255ae22f38882f0578353da429cf07b6ab0706f42bc0f109cea878",
+     0.3666666666666666,
+     {
+      "D ": 3,
+      "E = ": 6,
+      "A(": 11,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "9e30cdcfdb6fe6bbfa3723c6bef9c959310fcabeb93516595e0fb61028136695",
+     0,
+     {
+      "D ": 5,
+      "E = ": 13,
+      "A(": 7,
+      "B(": 1,
+      "C(": 5,
+      "v₀ ": 8
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "db0a9fbe961337365d569f51ca2eca9408c44d98760436f18f95b25e4abcbeb2",
+     0,
+     {
+      "D ": 3,
+      "E = ": 12,
+      "A(": 6,
+      "B(": 4,
+      "C(": 8,
+      "v₀ ": 7
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "0ac723856cbfed5267a381800a33a78de345f9880ae4a50f8518665e919e2e7a",
+     0.3666666666666666,
+     {
+      "D ": 3,
+      "E = ": 4,
+      "A(": 10,
+      "B(": 0,
+      "C(": 15
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "aceb32766507d9c39154cfb9ca06e51ea5b582f03b3424e902cf9c10e4da382c",
+     0,
+     {
+      "D ": 6,
+      "E = ": 22,
+      "A(": 8,
+      "B(": 10,
+      "C(": 6,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "ed8389571605a93020e694042955dafda9db608c249338c4b77acfb2e22b37a5",
+     0,
+     {
+      "D ": 0,
+      "E = ": 13,
+      "A(": 9,
+      "B(": 7,
+      "C(": 3,
+      "v₀ ": 7
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "92b90f7651a76ec224ce0d2e26cd0f26542ab37432418b215abb4d59de094653",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 7,
+      "A(": 12,
+      "B(": 0,
+      "C(": 8
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "1c39b0228c5e1b7f4dff20a0e5ba3123a32a0954ddec9e7fef5e445dab1042fe",
+     0,
+     {
+      "D ": 5,
+      "E = ": 22,
+      "A(": 8,
+      "B(": 9,
+      "C(": 7,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "26535a04f2d282f98b817b040e946198ee3890f1d9c02bf4e787644e8933e3cf",
+     0,
+     {
+      "D ": 0,
+      "E = ": 13,
+      "A(": 10,
+      "B(": 7,
+      "C(": 4,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "c3a999aea1f6b964ec66010d145313f2fc45a4cb7b2859c07aec38c599449f37",
+     0.37916666666666654,
+     {
+      "D ": 0,
+      "E = ": 6,
+      "A(": 13,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "4cbdfcece82b5778691d84c3f45dc2bbc818796a77c05619be655bb9e1834f0f",
+     0,
+     {
+      "D ": 20,
+      "E = ": 0,
+      "A(": 9,
+      "B(": 0,
+      "C(": 3,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "815aa2cb2b6cf4bc1118d5d8928b745dbef690130790982cf950376b7ab633ec",
+     0,
+     {
+      "D ": 25,
+      "E = ": 0,
+      "A(": 18,
+      "B(": 0,
+      "C(": 1,
+      "v₀ ": 1
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "6d734dcaa60f8f90af7b440effd734e1e8581ac191543675b0f7e80c6593448a",
+     0.3666666666666666,
+     {
+      "D ": 25,
+      "E = ": 0,
+      "A(": 10,
+      "B(": 0,
+      "C(": 8
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "3c79084464896ac308381bdf598e10cd781ef1d4679801168c3603c2cf85d9ac",
+     0,
+     {
+      "D ": 20,
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 2,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "07d9fc35b1be7d23438195d981e5c1274f78a706b9cfbc8217b4af013b8edce2",
+     0,
+     {
+      "D ": 22,
+      "E = ": 0,
+      "A(": 16,
+      "B(": 0,
+      "C(": 1,
+      "v₀ ": 1
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "0dd03c5c64bb7121f09d8815ea51502120f5e6fb9259407e73471562bc18dad3",
+     0.3666666666666666,
+     {
+      "D ": 22,
+      "E = ": 0,
+      "A(": 8,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "90e1bc1d2dc1d15bd99a309d88654ced2373e1b4d128825f16182a9b33dda1b7",
+     0,
+     {
+      "D ": 16,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 24
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "250a0b0fda284017b9f8aca0be9f9681cde8b29291975aad6714ea7eb7c6d4b8",
+     0,
+     {
+      "D ": 23,
+      "E = ": 0,
+      "A(": 21,
+      "B(": 0,
+      "C(": 4,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "eef7ce6e3b54cacf891e03fd926c4139af55335e53ea85e63d2deadfb402150e",
+     0.3666666666666666,
+     {
+      "D ": 23,
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "d6c8ba25551a87bf5f9709cf80fe5f404012cb260a1be98dc8df393385a382be",
+     0,
+     {
+      "D ": 18,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 1,
+      "v₀ ": 23
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "6f6ba48a9461e9dea6576420bb75cb49bdc2bfe02ac6d47108a2c612500e8faf",
+     0,
+     {
+      "D ": 23,
+      "E = ": 0,
+      "A(": 22,
+      "B(": 0,
+      "C(": 3,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "0885be00a639b1759380b8148fe87d81874621a4228aa8322943d0db896350b6",
+     0.37916666666666654,
+     {
+      "D ": 23,
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "1e2c31f47dcf3fa98e0bd31e756fb04672d65d90b4168ea80ebe517936a392fb",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "e9c90cd56a4930ce09f27655638c7fa147ea4a57110d1010e6f46dce6d96cc0b",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "acd2b133bbac6bbdbfd2025e4d66c03136fa364a3c02b0330fbfc001c0d57a72",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 8,
+      "B(": 0,
+      "C(": 8
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "e5485b61a0364be9eb4c45448e0042c8191fee1e5d5990fdf97fc804fe7712ea",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "03f6687ef32dee841c8df176a8701a10c408e1556915b47b88411e17b4ad8509",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "440a07755de726700a721fab3b724419043a31af487725ee6ba4eaded002e8cb",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "46cf2881b9a3b93e0090da64a8447a7067c3ad4ea3343871fde044cf2f4e1b7d",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 12
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "7cdd9ac6424645bd4fbf448956d42ce3da88fd6c02825b30606bd850cadf28df",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "4fa4816c398c794b6e0c9c516e8b6bd283a6290527ef366d659fe6f8ddc6a787",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "b406322650d76ac62c4d9b59d1147610fef46ecced979c6c2ef77009177b10f1",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 13
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "9705b1710c6ecd1b54f38dc2e5dbb0538989c80094ab599b9f78755113a9d120",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "3ea760dd1e1a0658d5e64eaea69dc93638692692f7cc88902bdec0987e32874f",
+     0.37916666666666654,
+     {
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ]
+   ]
+  },
+  "16621039322": {
+   "W": 1024,
+   "H": 571,
+   "raw": "7e58b9a4f67ef52943dc0d64b96ecbd9e94cca99e567119d9ec8904a14488e70",
+   "entries": [
+    [
+     "uniform-three-point-trisection-projector-web-studio-initial.png",
+     "0f4064ed9f7339154e4662b1f28768f78a1cb8bc7428ff4b5cc21ad2acb37df9",
+     0,
+     {
+      "D ": 3,
+      "E = ": 19,
+      "A(": 7,
+      "B(": 3,
+      "C(": 6,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-initial.png",
+     "cdde90d230bce93643606665882383b1c272110be7381b1d9c97c82447e7284e",
+     0,
+     {
+      "D ": 7,
+      "E = ": 20,
+      "A(": 8,
+      "B(": 6,
+      "C(": 14,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-web-large-moved.png",
+     "98711375bf214ce8747c3a8e7d67336d6091453767e502717dde2600f117625f",
+     0.36249999999999993,
+     {
+      "D ": 7,
+      "E = ": 0,
+      "A(": 9,
+      "B(": 8,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-studio-initial.png",
+     "090eb6deb9f1848401b873f25e009297e5d39a95cd86a02a05f41650e048bd77",
+     0,
+     {
+      "D ": 3,
+      "E = ": 17,
+      "A(": 7,
+      "B(": 5,
+      "C(": 5,
+      "v₀ ": 2
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-initial.png",
+     "e4ca0fe2fea55ddedd6033cfedbd770d03a6d710ea03704e35be4cb03bc91ef8",
+     0,
+     {
+      "D ": 6,
+      "E = ": 21,
+      "A(": 7,
+      "B(": 8,
+      "C(": 15,
+      "v₀ ": 4
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-web-large-moved.png",
+     "1c278599cd4cf00eb5e7b98512fbf1b011a59668b06615976bed36c005297ca4",
+     0.36249999999999993,
+     {
+      "D ": 6,
+      "E = ": 0,
+      "A(": 9,
+      "B(": 7,
+      "C(": 13
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-studio-initial.png",
+     "397b00d7f5896723b9787e6d3dfb34daf2f731a69aaf6b43547b0740b561b7d6",
+     0,
+     {
+      "D ": 3,
+      "E = ": 27,
+      "A(": 8,
+      "B(": 6,
+      "C(": 13,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-initial.png",
+     "163916ed0d4f5d537d60c93a388134534aeb77af0b804fdf3706ef709a6512a8",
+     0,
+     {
+      "D ": 7,
+      "E = ": 18,
+      "A(": 7,
+      "B(": 6,
+      "C(": 13,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-projector-file-large-moved.png",
+     "df9194623104f06ab539f84bc6eb84e8c1af76cb324b7ad420a73ea8449fd70c",
+     0.3666666666666666,
+     {
+      "D ": 7,
+      "E = ": 0,
+      "A(": 10,
+      "B(": 8,
+      "C(": 13
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-studio-initial.png",
+     "91d5e184ccb34466a0122a0544a1dbf6b28ccfcd0020d1f002c2d68831c191d6",
+     0,
+     {
+      "D ": 1,
+      "E = ": 26,
+      "A(": 7,
+      "B(": 6,
+      "C(": 11,
+      "v₀ ": 3
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-initial.png",
+     "6e566779d56f113695bdc4336eeb80da51c51b9c423f99bb94fdd2b15cdde9c5",
+     0,
+     {
+      "D ": 6,
+      "E = ": 18,
+      "A(": 7,
+      "B(": 6,
+      "C(": 14,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-three-point-trisection-chalkboard-file-large-moved.png",
+     "92d1281691e3ca99ba4d095cbaaf028bb1ab2885c0ce8b1e44de13bf9d55845e",
+     0.37916666666666654,
+     {
+      "D ": 6,
+      "E = ": 0,
+      "A(": 10,
+      "B(": 8,
+      "C(": 14
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-studio-initial.png",
+     "1274eaf428632424b4731e3f80a60cdb2c12eb928350d15c23080edd458548c8",
+     0,
+     {
+      "D ": 28,
+      "E = ": 0,
+      "A(": 11,
+      "B(": 0,
+      "C(": 16,
+      "v₀ ": 17
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-initial.png",
+     "2e23f5830d84064c75106abfb742f454ca22f64e45cf00515d11b91aa4e78637",
+     0,
+     {
+      "D ": 21,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 3,
+      "v₀ ": 20
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-web-large-moved.png",
+     "ba0846b3d950b1b4f10cb6b26535514f1e8c1f88d0e99c2dcd3b5330475543c1",
+     0.3666666666666666,
+     {
+      "D ": 21,
+      "E = ": 0,
+      "A(": 6,
+      "B(": 0,
+      "C(": 1
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-studio-initial.png",
+     "4444d206ed4ca286650672895fd0d593a5e9b9be63ff17ecb1dc9436d8ae4121",
+     0,
+     {
+      "D ": 29,
+      "E = ": 0,
+      "A(": 11,
+      "B(": 0,
+      "C(": 16,
+      "v₀ ": 16
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-initial.png",
+     "f30011c640d6441832a6bf051e8f628f17c466db0a03ab64955a9d3ee671aaf7",
+     0,
+     {
+      "D ": 20,
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 4,
+      "v₀ ": 21
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-web-large-moved.png",
+     "e3a9c08aeab7ad02906d5b610a43f6797945c42f4796d81f0558345ce5816b2d",
+     0.36249999999999993,
+     {
+      "D ": 20,
+      "E = ": 0,
+      "A(": 5,
+      "B(": 0,
+      "C(": 1
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-studio-initial.png",
+     "c471a9a4003ab7910791efa752eab17d2fcd96958e80d621178c8315874f5dbb",
+     0,
+     {
+      "D ": 14,
+      "E = ": 0,
+      "A(": 14,
+      "B(": 0,
+      "C(": 10,
+      "v₀ ": 31
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-initial.png",
+     "541eddbd544eff4dfe7a72a3ffa37eea0e0f073ef71f6844260868f6aca31f71",
+     0,
+     {
+      "D ": 18,
+      "E = ": 0,
+      "A(": 2,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 21
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-projector-file-large-moved.png",
+     "8c48db4ad26ceb5b968b6cd81880db5847dc53844b878909ac38c5daa8da2d49",
+     0.37916666666666654,
+     {
+      "D ": 18,
+      "E = ": 0,
+      "A(": 8,
+      "B(": 0,
+      "C(": 2
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-studio-initial.png",
+     "3e4eda278610c96e7d3ba8a395528293850054700f29bfd23813ae9212bd515f",
+     0,
+     {
+      "D ": 14,
+      "E = ": 0,
+      "A(": 15,
+      "B(": 0,
+      "C(": 10,
+      "v₀ ": 26
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-initial.png",
+     "6a6202c9c92e397d3df03695ec28b62e8fc4da68e6885b830679778850619f73",
+     0,
+     {
+      "D ": 18,
+      "E = ": 0,
+      "A(": 2,
+      "B(": 0,
+      "C(": 5,
+      "v₀ ": 19
+     },
+     null
+    ],
+    [
+     "uniform-reordered-potential-chalkboard-file-large-moved.png",
+     "29878904914e9b8651371ea7274f28a09374cabc24f3ff408f22a6ddf39ef3b4",
+     0.37916666666666654,
+     {
+      "D ": 18,
+      "E = ": 0,
+      "A(": 8,
+      "B(": 0,
+      "C(": 2
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-studio-initial.png",
+     "8d9f4853d47085d0413495ae28afd5847c9bd1b42bd10cda29fcc4d7f074844f",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-initial.png",
+     "5d3fda82b8c6e6fbefd3f35deeabdf28499c8eabed11040d4a53158c1a73f92b",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 7
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-web-large-moved.png",
+     "be89ef14a8c50f14d6fd3f83f02146c0b97eb7be6f339f336df50eb6e6f6a1da",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 5,
+      "B(": 0,
+      "C(": 9
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-studio-initial.png",
+     "2104fbce3f263f1c49726f85b672725004b0a6a5f092184c233dd1b56f1e49f6",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 0
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-initial.png",
+     "b23de7f0c8e63c568c184a6ebf372a764e010dab066f6c885d060ea32561c48f",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 8
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-web-large-moved.png",
+     "ec53675e9ef9d1c305227e39089108ce9f42d1b2272ea3732ac8d334d5e00dc2",
+     0.36249999999999993,
+     {
+      "E = ": 0,
+      "A(": 5,
+      "B(": 0,
+      "C(": 10
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-studio-initial.png",
+     "4c3ead2610727c55779b255675fb153265ec09e87bd698e02754cafcaeef1461",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 15
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-initial.png",
+     "5ba3caa6a8b9aa3de5ba857e33186ccfdfc046319eec568f2f9f87a2d281b0c5",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 6
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-projector-file-large-moved.png",
+     "ac7e48ea310ad1e9caa84dce2eb89ed1455e188b4b4f77de4fd559b76ed63fac",
+     0.3833333333333332,
+     {
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-studio-initial.png",
+     "3fc7a9a8c5aa1625787b8dddcc7d07a34c2d823023cfaffab627cbabc6947c00",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 13
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-initial.png",
+     "0b92fa18c2d14efcf5f7e2c8728161724eba7ee43a8f2a475f87e66f6f87c7e7",
+     0,
+     {
+      "E = ": 0,
+      "A(": 0,
+      "B(": 0,
+      "C(": 0,
+      "v₀ ": 5
+     },
+     null
+    ],
+    [
+     "uniform-equal-potential-chalkboard-file-large-moved.png",
+     "b087c06dc36ecb426c99aa42cc8c9b78025c97be5ae6431fbfbcf16a9f3f0266",
+     0.3666666666666666,
+     {
+      "E = ": 0,
+      "A(": 7,
+      "B(": 0,
+      "C(": 11
+     },
+     null
+    ]
+   ]
+  }
+ },
+ "badAnchors": [],
+ "maxFitError": 0,
+ "verdict": "Observed. 734/1344 glyph runs show underlying ink in 223/252 actual frames, including a real triangle-side intersection when all three potentials coincide. No editor/button overlaps in these samples; 84 advanced large drawings are movement checks, not evidence for all times."
+}
