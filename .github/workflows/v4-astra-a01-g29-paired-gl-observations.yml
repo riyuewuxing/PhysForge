@@ -1,0 +1,169 @@
+name: 'A01 g29: E10 parity and matched software-compositor ABBA before any adoption'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g29-paired-gl-observations.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 'a4ba13aa0e565b46b6ed5fdc942627d85a3de003'
+  PF_UI_PRODUCT: 'a4ba13aa0e565b46b6ed5fdc942627d85a3de003'
+  PF_ARTIFACT_SHA: 8e67c3ec47c280fdf1ca4967519672b258e78149
+  PF_TRIAL: 'ee2bcf297aa34eb413cd7e00635d0e8edb137a33'
+  PF_TRIAL_SIG: 'trial:a4ba13aa0e565b46b6ed5fdc942627d85a3de003:4ce9924da25acdd485bc97186ce0d19c80d76366'
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      matrix: {width: [1280,1920]}
+      max-parallel: 2
+    env:
+      PF_BASE: pages
+      PF_SIZE: ${{ matrix.width }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g27k-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 49010505616
+          github-token: ${{ github.token }}
+          path: base-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g27k-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 49010505616
+          github-token: ${{ github.token }}
+          path: base-proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g29-proposed-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 49010696883
+          github-token: ${{ github.token }}
+          path: proposal-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g29-proposed-cert
+          repository: riyuewuxing/PhysForge
+          run-id: 49010696883
+          github-token: ${{ github.token }}
+          path: proposal-proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Verify roots, bind trial to typed patch and production to own revision
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web artifacts
+          (cd fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          node --version
+          for arm in base proposal;do
+            manifest="$arm-proof/p03-closure-build/pages"
+            web="$arm-build/pages-dist"
+            (cd "$web";find . -type f -print0|sort -z|xargs -0 sha256sum)>"artifacts/$arm.txt"
+            cmp "artifacts/$arm.txt" "$manifest.SHA256SUMS"
+            test "$(wc -l <"artifacts/$arm.txt")" = 648
+            if [ "$arm" = base ]; then
+              test "$(sha256sum "artifacts/$arm.txt"|cut -d ' ' -f1)" = "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4"
+              test "$(jq -er .product "$manifest.json")" = "$PF_PRODUCT"
+              test "$(jq -er .source "$manifest.json")" = "$PF_ARTIFACT_SHA"
+            else
+              test "$(sha256sum "artifacts/$arm.txt"|cut -d ' ' -f1)" = "d133826f5e3a18e6633bf78f6c5d258349adae83d3bec1c5cc488031d6ac849c"
+              test "$(jq -er .product "$manifest.json")" = "$PF_TRIAL_SIG"
+              test "$(jq -er .source "$manifest.json")" = "$PF_TRIAL"
+            fi
+            cp "$manifest.json" "artifacts/$arm.json"
+          done
+          test "$(git hash-object "docs/final-parallel/astra-final-seal-20261210/a01/g29_browser.mjs")" = "51390cab7d3b5e0bee6185d32e1651ce28db0718"
+          test "$(git hash-object "docs/final-parallel/astra-final-seal-20261210/a01/g29_cadence.mjs")" = "ec2d960bf90699ec38996e3f42035890fe79f179"
+          test "$(git hash-object "docs/final-parallel/astra-final-seal-20261210/a01/g29_parity.mjs")" = "a17fece3bc4b4124b1dcdae7aaca406ea7efa8f4"
+          test "$(git hash-object "docs/final-parallel/astra-final-seal-20261210/a01/g29_judge.mjs")" = "f8e61cc656939bc6d358a9da7103afc62a19edaf"
+      - name: Controlled ABBA on same software compositor, fixed resolution, no skipped frames; full repaint reference vs real candidate
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          export PF_E2E_BASE_PATH=/PhysForge/
+          function enter_arm(){
+            export PF_MM_PHASE="$1"
+            if [ "$1" = baseline ];then
+              book=base;export PF_UI_PRODUCT="$PF_PRODUCT"
+            else
+              book=proposal;export PF_UI_PRODUCT="$PF_TRIAL"
+            fi
+            export PF_SHELL_EXPECTED_ENTRY=$(jq -er .entry "artifacts/$book.json")
+            test ! -e apps/web/dist
+            mv "$book-build/pages-dist" apps/web/dist
+          }
+          function leave_arm(){
+            mv apps/web/dist "$book-build/pages-dist"
+          }
+          for pair in baseline:A candidate:B candidate:C baseline:D;do
+            enter_arm "${pair%:*}"
+            export PF_MM_ARM="${pair#*:}"
+            node "$A01/g29_cadence.mjs"
+            leave_arm
+          done
+          for phase in baseline candidate; do
+            enter_arm "$phase"
+            node "$A01/g29_parity.mjs"
+            leave_arm
+          done
+          node "$A01/g29_judge.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g29-comparison-${{ matrix.width }}
+          path: artifacts
+          retention-days: 30
+          if-no-files-found: error
