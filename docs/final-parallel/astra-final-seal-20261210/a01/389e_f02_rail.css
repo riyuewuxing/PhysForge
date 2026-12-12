@@ -1,0 +1,5 @@
+/* F02 already owns a scrollable stage dock. Never clip the live temperature
+   range halfway through a digit with a second, nested 24vh viewport. */
+@media (min-width:900px) and (orientation:landscape) {
+  [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] { max-height:none; }
+}
