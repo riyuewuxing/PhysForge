@@ -1,0 +1,469 @@
+{
+ "prior": "G14_F02_SEVEN_GATE_BINDING.json",
+ "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+ "previous": "5adb39b537ffa53d6c87fdb82dae1dcdc4980467",
+ "inputs": [
+  "G18_RELEASE_AND_MODULE_LINKS.json",
+  "G18_TEACHER_AND_COLD_ROUTES.json",
+  "G14_F02_SEVEN_GATE_BINDING.json"
+ ],
+ "formalEdited": false,
+ "derivation": "Scope seven F02 only. Every earlier named history and A–G test remains linked into the prior row. The product delta reaches only the manual teacher strobe branch of E01. The map and video recorder for thermal classes are unchanged. Byte evidence from the compiled URLs in each root, owner tests against source and renewed 84 real file downloads on this exact revision are attached; both native thermal paths are independent of all apps/web code. No other owner or global result inferred.",
+ "rows": [
+  {
+   "key": "kinetic-md-300-maxwell",
+   "prior": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+   "media": [
+    {
+     "id": "kinetic-md-300-maxwell",
+     "lesson": "F02gas",
+     "host": "root",
+     "archive": 16622305403,
+     "files": {
+      "svg": "8eb436f7f6f3dd2d7cef41728b6f04d333d301097003e776fe788ade0844e27c",
+      "print6x": "509e09477d70945d7e2eba0774b52c1a1026a5e84b25e427ec66ea635bc9796c",
+      "tikz": "7ef1b48bb7044369d70eb3d40133b892928dbad5563c0f9a9f03281647e55d32",
+      "scene": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7",
+      "strobe": "2498d0576d5e146b3b0982ff7c4f970c441f8346a98b1a9612d5082f5c7d702f",
+      "webm": "462b98467701dab8f6c8450c8373a6eb7b38c5fa16eb30c3244ecbd09171f30d"
+     },
+     "decoded": 17,
+     "presented": 10,
+     "physicalTimes": [
+      3.366666666666729,
+      3.8166666666667513
+     ],
+     "archiveReceipt": {
+      "id": 16622305403,
+      "name": "a01-g18-moving-gas-root",
+      "bytes": 10088115,
+      "zip": "sha256:c2dfcb19ba609b78223e0e6344862f9a02b8acf1d5a000c6d10a22a03a1a90aa",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622305403",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    },
+    {
+     "id": "kinetic-md-300-maxwell",
+     "lesson": "F02gas",
+     "host": "pages",
+     "archive": 16621737205,
+     "files": {
+      "svg": "833a7d20edfbe53e917411fb69d9f6f8eaa6adc90378629aa26de229e8a1cfcf",
+      "print6x": "0880b780d00c6152b954311ca6268aa059a69d96209314d01477acb57ef309f4",
+      "tikz": "5f670dbd6a3259ccb030b6fd158b34ec3cbb2580ce31480a25e6dac8b523cd9b",
+      "scene": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7",
+      "strobe": "098634bf6580aa4ae458965947dddd9145a69b62554d912c5517faf31a383cdb",
+      "webm": "4de57d016e1b272165e9c49573186046b20b49c158dbe5971f60a763e00ea83a"
+     },
+     "decoded": 13,
+     "presented": 8,
+     "physicalTimes": [
+      3.429166666666732,
+      4.079166666666755
+     ],
+     "archiveReceipt": {
+      "id": 16621737205,
+      "name": "a01-g18-moving-gas-pages",
+      "bytes": 10105011,
+      "zip": "sha256:2c03dfce311fc4810bb870d06a4cb0249597bedf77807b28f1ba48976eb3fa57",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621737205",
+      "expiresAt": "2027-01-11T14:38:03Z"
+     }
+    }
+   ],
+   "formalApproval": false,
+   "status": "VERIFIED_EQUIVALENT",
+   "currentEvidence": "Two newly executed teacher paths on the product above; old physical, classroom and direct proofs retained for unchanged source and emitted classroom owners only."
+  },
+  {
+   "key": "carnot-crossed-reservoirs",
+   "prior": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+   "media": [
+    {
+     "id": "carnot-crossed-reservoirs",
+     "lesson": "F02cycle",
+     "host": "pages",
+     "archive": 16621413798,
+     "files": {
+      "svg": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f",
+      "print6x": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184",
+      "tikz": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67",
+      "scene": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd",
+      "strobe": "85896f30a0f89db0feacbbc4fcefca624c2f1c9e986428f0eee1fb1eab7b0e4f",
+      "webm": "973986c5943e8a5083b712b385cd8461c6fb402b582370bb1b656c628b9ea181"
+     },
+     "decoded": 73,
+     "presented": 55,
+     "physicalTimes": [
+      0,
+      0
+     ],
+     "archiveReceipt": {
+      "id": 16621413798,
+      "name": "a01-g18-held-cycle-pages",
+      "bytes": 8187777,
+      "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    },
+    {
+     "id": "carnot-crossed-reservoirs",
+     "lesson": "F02cycle",
+     "host": "root",
+     "archive": 16621349094,
+     "files": {
+      "svg": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f",
+      "print6x": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184",
+      "tikz": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67",
+      "scene": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd",
+      "strobe": "85896f30a0f89db0feacbbc4fcefca624c2f1c9e986428f0eee1fb1eab7b0e4f",
+      "webm": "a0cd011fce89e6b02e71ab60da98f2591285db04a9fb3e07ba08641a6f4b9ebb"
+     },
+     "decoded": 69,
+     "presented": 47,
+     "physicalTimes": [
+      0,
+      0
+     ],
+     "archiveReceipt": {
+      "id": 16621349094,
+      "name": "a01-g18-held-cycle-root",
+      "bytes": 8142740,
+      "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    }
+   ],
+   "formalApproval": false,
+   "status": "VERIFIED_EQUIVALENT",
+   "currentEvidence": "Two newly executed teacher paths on the product above; old physical, classroom and direct proofs retained for unchanged source and emitted classroom owners only."
+  },
+  {
+   "key": "rect-pv-wide",
+   "prior": "thermo-cycles-kinetic-md/rect-pv-wide",
+   "media": [
+    {
+     "id": "rect-pv-wide",
+     "lesson": "F02cycle",
+     "host": "pages",
+     "archive": 16621413798,
+     "files": {
+      "svg": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251",
+      "print6x": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a",
+      "tikz": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b",
+      "scene": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f",
+      "strobe": "240c95a0e7365d15262c451d080527dfb3fd211456762268856b031689b65ff7",
+      "webm": "81a053f8e6d86c97db72020de2b1e8679e0390889e3199a059dd160341dd2597"
+     },
+     "decoded": 73,
+     "presented": 52,
+     "physicalTimes": [
+      0,
+      0
+     ],
+     "archiveReceipt": {
+      "id": 16621413798,
+      "name": "a01-g18-held-cycle-pages",
+      "bytes": 8187777,
+      "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    },
+    {
+     "id": "rect-pv-wide",
+     "lesson": "F02cycle",
+     "host": "root",
+     "archive": 16621349094,
+     "files": {
+      "svg": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251",
+      "print6x": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a",
+      "tikz": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b",
+      "scene": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f",
+      "strobe": "240c95a0e7365d15262c451d080527dfb3fd211456762268856b031689b65ff7",
+      "webm": "417d98d0d51b5a12c05d4148d392ba49751d86b5ae9488df6a8fbae6ffbeb009"
+     },
+     "decoded": 67,
+     "presented": 43,
+     "physicalTimes": [
+      0,
+      0
+     ],
+     "archiveReceipt": {
+      "id": 16621349094,
+      "name": "a01-g18-held-cycle-root",
+      "bytes": 8142740,
+      "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    }
+   ],
+   "formalApproval": false,
+   "status": "VERIFIED_EQUIVALENT",
+   "currentEvidence": "Two newly executed teacher paths on the product above; old physical, classroom and direct proofs retained for unchanged source and emitted classroom owners only."
+  },
+  {
+   "key": "md-fast-sample",
+   "prior": "thermo-cycles-kinetic-md/md-fast-sample",
+   "media": [
+    {
+     "id": "md-fast-sample",
+     "lesson": "F02gas",
+     "host": "root",
+     "archive": 16622305403,
+     "files": {
+      "svg": "9cbe2ae8bb0955ca895dc4171568232c00c4316b81ed2d4812e9cb85209dc466",
+      "print6x": "13d439cd034e79623521da03e12e063d97c90da0d7b0e9eb9f02d7c251969ccd",
+      "tikz": "10f06db8ef125dd737382a39d5a5118813c01c0b93c9e7dfe557ad825808f6e8",
+      "scene": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363",
+      "strobe": "4519c1f1309632aedb90bb613b8c755bc20f8c2d751c26de7cf6db82aef625cb",
+      "webm": "bc5d6817c2978f3233f2cc16cc0f2d91a2c4b81670334a55f264cd22daa56f1d"
+     },
+     "decoded": 12,
+     "presented": 9,
+     "physicalTimes": [
+      2.866666666666704,
+      3.266666666666724
+     ],
+     "archiveReceipt": {
+      "id": 16622305403,
+      "name": "a01-g18-moving-gas-root",
+      "bytes": 10088115,
+      "zip": "sha256:c2dfcb19ba609b78223e0e6344862f9a02b8acf1d5a000c6d10a22a03a1a90aa",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622305403",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    },
+    {
+     "id": "md-fast-sample",
+     "lesson": "F02gas",
+     "host": "pages",
+     "archive": 16621737205,
+     "files": {
+      "svg": "0b847121b297f27e4ef4adcba1d30710b10a10a9ae06ee3397746310139f7455",
+      "print6x": "7e4e9310e9e93aaeb1f0b2eef3ff67010bf5041c96ab9ef46a010f174e02907f",
+      "tikz": "c7c8b03f777baf9327dc47ca1d5ecf6722b3422f9819c91f0a064cc73d28f753",
+      "scene": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363",
+      "strobe": "1d3bc15b22ba147b56a140165897b26bd17a32a3d15ac6675af353056fd06ec5",
+      "webm": "edf9ea1fb5a9adeb15a7bbec26b05a7b0b96ced114ee1f68c88baebaab6fe284"
+     },
+     "decoded": 15,
+     "presented": 13,
+     "physicalTimes": [
+      3.0833333333333814,
+      3.5833333333334063
+     ],
+     "archiveReceipt": {
+      "id": 16621737205,
+      "name": "a01-g18-moving-gas-pages",
+      "bytes": 10105011,
+      "zip": "sha256:2c03dfce311fc4810bb870d06a4cb0249597bedf77807b28f1ba48976eb3fa57",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621737205",
+      "expiresAt": "2027-01-11T14:38:03Z"
+     }
+    }
+   ],
+   "formalApproval": false,
+   "status": "VERIFIED_EQUIVALENT",
+   "currentEvidence": "Two newly executed teacher paths on the product above; old physical, classroom and direct proofs retained for unchanged source and emitted classroom owners only."
+  },
+  {
+   "key": "rect-pv-thermo-cycle",
+   "prior": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+   "media": [
+    {
+     "id": "rect-pv-thermo-cycle",
+     "lesson": "F02cycle",
+     "host": "pages",
+     "archive": 16621413798,
+     "files": {
+      "svg": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5",
+      "print6x": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e",
+      "tikz": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5",
+      "scene": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9",
+      "strobe": "76b70d8ff24816b790c81b750e4cb3e96d8b21e53361edfc07ca179a91858fa8",
+      "webm": "0d12f333bd68a69f00af9ab0071589840cf80d59af579589e4addad3324cf3fc"
+     },
+     "decoded": 72,
+     "presented": 52,
+     "physicalTimes": [
+      0,
+      0
+     ],
+     "archiveReceipt": {
+      "id": 16621413798,
+      "name": "a01-g18-held-cycle-pages",
+      "bytes": 8187777,
+      "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    },
+    {
+     "id": "rect-pv-thermo-cycle",
+     "lesson": "F02cycle",
+     "host": "root",
+     "archive": 16621349094,
+     "files": {
+      "svg": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5",
+      "print6x": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e",
+      "tikz": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5",
+      "scene": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9",
+      "strobe": "76b70d8ff24816b790c81b750e4cb3e96d8b21e53361edfc07ca179a91858fa8",
+      "webm": "8f31b093794c6ef60a2077fd219d103705e36bff12cb6c4ee307cde237ef4b7c"
+     },
+     "decoded": 67,
+     "presented": 44,
+     "physicalTimes": [
+      0,
+      0
+     ],
+     "archiveReceipt": {
+      "id": 16621349094,
+      "name": "a01-g18-held-cycle-root",
+      "bytes": 8142740,
+      "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    }
+   ],
+   "formalApproval": false,
+   "status": "VERIFIED_EQUIVALENT",
+   "currentEvidence": "Two newly executed teacher paths on the product above; old physical, classroom and direct proofs retained for unchanged source and emitted classroom owners only."
+  },
+  {
+   "key": "md-400-pollen",
+   "prior": "thermo-cycles-kinetic-md/md-400-pollen",
+   "media": [
+    {
+     "id": "md-400-pollen",
+     "lesson": "F02gas",
+     "host": "root",
+     "archive": 16622305403,
+     "files": {
+      "svg": "1677601cce026d39a9b44e0fe45807f031e15cfd5471f7e063e00a9e22cbfe6b",
+      "print6x": "c2535275f8c98b4ce60068ecc0ddc1de0be5ac970fc1f0a71bb8a59a68f0c946",
+      "tikz": "398659a23608e7a4578b418c72937f23f1738cbb33c2f00c7ef0eb2709b562bd",
+      "scene": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413",
+      "strobe": "8a348134f8db112f2ad5e4b24dfad7bd3ec75fe2807dae166e4d6fdc0e977868",
+      "webm": "58ecbb146276ff392df2cb6e6448e9d5a3acb415b9332e6605dca6d1349cd16a"
+     },
+     "decoded": 13,
+     "presented": 11,
+     "physicalTimes": [
+      3.2125000000000545,
+      3.562500000000072
+     ],
+     "archiveReceipt": {
+      "id": 16622305403,
+      "name": "a01-g18-moving-gas-root",
+      "bytes": 10088115,
+      "zip": "sha256:c2dfcb19ba609b78223e0e6344862f9a02b8acf1d5a000c6d10a22a03a1a90aa",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622305403",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    },
+    {
+     "id": "md-400-pollen",
+     "lesson": "F02gas",
+     "host": "pages",
+     "archive": 16621737205,
+     "files": {
+      "svg": "adcd29acf9d63491fa4706cf54199b94dcaccdac74cba73e5f911faa325f4036",
+      "print6x": "cdbb099055ae4048a2350cfd16aecf538b630270a04b213cac4a59298ec31072",
+      "tikz": "7fcb97008791bef967f02c07db8aba45f71fabc5a79d81fecd096cdf96e8e750",
+      "scene": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413",
+      "strobe": "22ddf6cc2d6289981e85b05a50cfb50afc3f14a941a4a9d9cceec38e3a692465",
+      "webm": "55c0cc687bf6f1bedf64debfb7b707646f6d0b64bae7de40b2d87a3dfc508995"
+     },
+     "decoded": 14,
+     "presented": 9,
+     "physicalTimes": [
+      3.100000000000049,
+      3.7500000000000813
+     ],
+     "archiveReceipt": {
+      "id": 16621737205,
+      "name": "a01-g18-moving-gas-pages",
+      "bytes": 10105011,
+      "zip": "sha256:2c03dfce311fc4810bb870d06a4cb0249597bedf77807b28f1ba48976eb3fa57",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621737205",
+      "expiresAt": "2027-01-11T14:38:03Z"
+     }
+    }
+   ],
+   "formalApproval": false,
+   "status": "VERIFIED_EQUIVALENT",
+   "currentEvidence": "Two newly executed teacher paths on the product above; old physical, classroom and direct proofs retained for unchanged source and emitted classroom owners only."
+  },
+  {
+   "key": "carnot-ideal-cycle",
+   "prior": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+   "media": [
+    {
+     "id": "carnot-ideal-cycle",
+     "lesson": "F02cycle",
+     "host": "pages",
+     "archive": 16621413798,
+     "files": {
+      "svg": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6",
+      "print6x": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523",
+      "tikz": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469",
+      "scene": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586",
+      "strobe": "877f7f971e7ee70d62093fa3493f231ed07634265f9b880d37725011021bd0fd",
+      "webm": "98c8b0262eb34f46d89319643698122426d6ba725517480b0ef0a78886fce0d0"
+     },
+     "decoded": 78,
+     "presented": 57,
+     "physicalTimes": [
+      0,
+      0
+     ],
+     "archiveReceipt": {
+      "id": 16621413798,
+      "name": "a01-g18-held-cycle-pages",
+      "bytes": 8187777,
+      "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    },
+    {
+     "id": "carnot-ideal-cycle",
+     "lesson": "F02cycle",
+     "host": "root",
+     "archive": 16621349094,
+     "files": {
+      "svg": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6",
+      "print6x": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523",
+      "tikz": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469",
+      "scene": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586",
+      "strobe": "877f7f971e7ee70d62093fa3493f231ed07634265f9b880d37725011021bd0fd",
+      "webm": "5dd9285414f37883e6f87b3a39b1f56b124b006300dce0598918e48f10bc573e"
+     },
+     "decoded": 75,
+     "presented": 53,
+     "physicalTimes": [
+      0,
+      0
+     ],
+     "archiveReceipt": {
+      "id": 16621349094,
+      "name": "a01-g18-held-cycle-root",
+      "bytes": 8142740,
+      "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+      "expiresAt": "2027-01-11T14:38:23Z"
+     }
+    }
+   ],
+   "formalApproval": false,
+   "status": "VERIFIED_EQUIVALENT",
+   "currentEvidence": "Two newly executed teacher paths on the product above; old physical, classroom and direct proofs retained for unchanged source and emitted classroom owners only."
+  }
+ ]
+}

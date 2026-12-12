@@ -1,0 +1,4297 @@
+{
+ "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+ "previous": "5adb39b537ffa53d6c87fdb82dae1dcdc4980467",
+ "directSourceChanges": {
+  "apps/web/src/components/ExportStudioDrawer.tsx": [
+   "d5b5462fccb9b88aa138c899d75a26218dea64f7",
+   "76f3481435935a236a999d6317bfa902f7ea89cb"
+  ]
+ },
+ "r": {
+  "run": 48986207782,
+  "source": "b82e276dee9c738fafe35feb0d995780a909c5a7",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986207782",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "engineering (static)",
+    150670158465,
+    "success"
+   ],
+   [
+    "engineering (build)",
+    150670158621,
+    "success"
+   ],
+   [
+    "engineering (physics-contracts)",
+    150670158631,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16622305079,
+    "name": "a01-g18-production-bases",
+    "bytes": 41779727,
+    "zip": "sha256:b1bf80f967b6c621783c42d94589031fc32c806fb5f925ae270629f1b2974a83",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986207782/artifacts/16622305079",
+    "expiresAt": "2027-01-02T14:36:39Z"
+   },
+   {
+    "id": 16621911431,
+    "name": "a01-g18-production-static",
+    "bytes": 89346,
+    "zip": "sha256:eff7f026fdb99e5885e58184ce6b6988b6c07e27788c37fcb46a091af748e5bf",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986207782/artifacts/16621911431",
+    "expiresAt": "2027-01-11T14:35:34Z"
+   },
+   {
+    "id": 16621747936,
+    "name": "a01-g18-production-physics-contracts",
+    "bytes": 9325,
+    "zip": "sha256:aff6e49019a3dddfbe63f3992d99f2a513911ed8d7ae05a8685fc7fd6308671e",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986207782/artifacts/16621747936",
+    "expiresAt": "2027-01-11T14:35:10Z"
+   },
+   {
+    "id": 16621403498,
+    "name": "a01-g18-production-build",
+    "bytes": 22255552,
+    "zip": "sha256:ffab01b48d7e8f14d8ac8a15ab6f7dbd722ac7dbe67c9a85169c546f70bf4e50",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986207782/artifacts/16621403498",
+    "expiresAt": "2027-01-11T14:36:37Z"
+   }
+  ]
+ },
+ "trial": {
+  "run": 48985719354,
+  "source": "fe96363d4be810a0fa85eddaf7d0003955322b1b",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48985719354",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "only_this_proposal",
+    150668612887,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16621766142,
+    "name": "a01-g18-proposed-bases",
+    "bytes": 41779727,
+    "zip": "sha256:233588a42764825134f633edfc21e1fecfa8388e78801c1376cf3b0040e502b2",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48985719354/artifacts/16621766142",
+    "expiresAt": "2026-12-26T14:31:13Z"
+   },
+   {
+    "id": 16621591533,
+    "name": "a01-g18-proposed-cert",
+    "bytes": 102181,
+    "zip": "sha256:cd2a41a03491dac9001e3d5bd71c399371e38ed06c450cc5315382b3704e0085",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48985719354/artifacts/16621591533",
+    "expiresAt": "2027-01-11T14:31:12Z"
+   }
+  ]
+ },
+ "predecessor": {
+  "run": 48982595499,
+  "source": "c207bb7519453eafcab1db581be1882d5c1ea795",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982595499",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "engineering (build)",
+    150658705807,
+    "success"
+   ],
+   [
+    "engineering (static)",
+    150658706028,
+    "success"
+   ],
+   [
+    "engineering (physics-contracts)",
+    150658706075,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16620706429,
+    "name": "a01-g14-production-static",
+    "bytes": 89384,
+    "zip": "sha256:4220605170244b1b077f15fcbe3049ed1429446fc339a50895cc70c35a496dd9",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982595499/artifacts/16620706429",
+    "expiresAt": "2027-01-11T13:58:50Z"
+   },
+   {
+    "id": 16620422497,
+    "name": "a01-g14-production-build",
+    "bytes": 22255600,
+    "zip": "sha256:eaff2fc597ad201c20e9b3c1afe3bb3a1ac407560128039e483f41ec6935e39c",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982595499/artifacts/16620422497",
+    "expiresAt": "2027-01-11T13:59:50Z"
+   },
+   {
+    "id": 16620092585,
+    "name": "a01-g14-production-physics-contracts",
+    "bytes": 9326,
+    "zip": "sha256:43cc8067ce1fa6fdcb69fe49cc5e9d4bc74f67598617c518c0fa7ac47462b843",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982595499/artifacts/16620092585",
+    "expiresAt": "2027-01-11T13:58:22Z"
+   },
+   {
+    "id": 16619768797,
+    "name": "a01-g14-production-bases",
+    "bytes": 41778904,
+    "zip": "sha256:d0a69a93abb8b4c3eb24478d54a31917c054b27e897540c7525eb729a83373d1",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48982595499/artifacts/16619768797",
+    "expiresAt": "2027-01-02T13:59:53Z"
+   }
+  ]
+ },
+ "priorFormal": "176/258 unchanged. Not release approval.",
+ "equivalence": "Both production manifests match the trial with no extra bytes. Compare the production bases ZIP against G14. For every nonidentical emitted object, translate exact linked asset names and compare the bytes; verify all content revisions, worker shell, ordered cache changes and URL multiset. The only material module in either host is the lazy studio drawer. Dynamics, direct input, fonts, CSS and both owners are unaffected. Live board snapshots measured independently against G14 apply to this path, but teacher files are physically re-downloaded at this SHA. E01 pupil outputs are required to match the 9 pinned originals. No use of a mixed restricted package, no hardware extrapolation.",
+ "static": {
+  "zip": "sha256:eff7f026fdb99e5885e58184ce6b6988b6c07e27788c37fcb46a091af748e5bf",
+  "static": {
+   "source": "b82e276dee9c738fafe35feb0d995780a909c5a7",
+   "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+   "scope": "All earlier exactly executed P03 50/11 plus explicit classroom-only stand-alone test files; no S03 or mixed restricted suites. Stable fixture sources retained; not unrestricted canonical. plus 3 A01 files, including four named visible-only source controls; record each original assertion, not a canonical unrestricted green",
+   "files": 209,
+   "found": 209,
+   "exit": 0,
+   "result": "PASS_EXACT_AUTHORIZED_SELECTION",
+   "passes": 1224,
+   "rawSha256": "df7c9bdc98c96cb3a70574441665d27589d3a7a1ac09e42e7ec4015ae5ac209c",
+   "rows": [
+    {
+     "file": "apps/web/src/components/compactFormulaLayout.test.ts",
+     "gitBlob": "f7591887531c12a5e59e369353dc5cb0fb67a7fb",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 6,
+     "passing": 6
+    },
+    {
+     "file": "apps/web/src/lessons/lessonBeatSettings.test.ts",
+     "gitBlob": "6c41ee07a259f502ebbe561a6cf60f4f876c37e7",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "apps/web/src/lessons/lessonDemos.test.ts",
+     "gitBlob": "e83b5492c14d15f3a1778622a8484ab3cc2574c7",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/lessons/lessonEditing.test.ts",
+     "gitBlob": "3d5d49f4f7faf29b72f6c1811cef2c2c9986c8af",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "apps/web/src/presentation/liveFormulaEngine.test.ts",
+     "gitBlob": "356a6a2a8cedd9f33bde7d34713bda2d6cdfe5dc",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "apps/web/src/presentation/presenterSync.test.ts",
+     "gitBlob": "080b4a8f94bb46f1e5aad9ddf7c1c2146dd2a890",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "apps/web/src/presentation/triMode.test.ts",
+     "gitBlob": "36cd80a0797ac651f16b11e1f07c4cf0998ca677",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "apps/web/src/security/aiVault.test.ts",
+     "gitBlob": "7141cbdd38b064f0e4ea65d878b4ac78d0aeb36d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/stage/RulerToolboxOverlay.test.ts",
+     "gitBlob": "314514ad436308f8fac300c7534c18a0cacc0af1",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "apps/web/src/stage/atomicCamera.test.ts",
+     "gitBlob": "42e98b1d3144efc6b5e2ecdbf105cb5f2bfd1e5d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/stage/autoFbdLabelAvoidance.test.ts",
+     "gitBlob": "f07d6063e16d1af0ca40a8695921a9fa261b8382",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "apps/web/src/stage/b4AtwoodStoryCamera.test.ts",
+     "gitBlob": "f3591d117a5f2624d50fefa99bffbf67fbbb556a",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "apps/web/src/stage/b4ClassroomHan.test.ts",
+     "gitBlob": "711efb1563bcfcaf7bc84048788b00b2698999b7",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "apps/web/src/stage/b4CollisionCamera.test.ts",
+     "gitBlob": "d82796f8c8845dfa23b99097cbec9adca3d41212",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/stage/b5HandleCaption.test.ts",
+     "gitBlob": "0989fa4e7a742d8cc66c8d2381acab1699bb6b75",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/stage/cameraMorphController.test.ts",
+     "gitBlob": "35eee92da67b7af772db30e35b2eadbcfb8e8bcf",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 12,
+     "passing": 12
+    },
+    {
+     "file": "apps/web/src/stage/cradleCamera.test.ts",
+     "gitBlob": "6e95abab354fd46b0ac17d996035636c1d125a0f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "apps/web/src/stage/directObservation.test.ts",
+     "gitBlob": "30f5e0dd349a439f6e9e725b5ced6635d0980347",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "apps/web/src/stage/displayFrame.test.ts",
+     "gitBlob": "a58aaf81554bfd041d5e4b37b987743ec9c287a3",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "apps/web/src/stage/dynamicTubeTrail.test.ts",
+     "gitBlob": "5342d2b7d1c1b583b0a249cdd7a94b343584f803",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 1,
+     "passing": 1
+    },
+    {
+     "file": "apps/web/src/stage/e10FrameDamage.test.ts",
+     "gitBlob": "58ecfe793de5c6daafe0526f3c8fa6d13a63adc0",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "apps/web/src/stage/e10SceneFocus.test.ts",
+     "gitBlob": "566cc9dc16b39aea2330e22b531d459a069b1a51",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 6,
+     "passing": 6
+    },
+    {
+     "file": "apps/web/src/stage/inductionSpatialFrame.test.ts",
+     "gitBlob": "08d9f56381118bef8a8531f9e7c47eb19af455fa",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/stage/measuredDiagramLane.test.ts",
+     "gitBlob": "1b1577ba24fc1821c8c8545aa9aa886ebc351fc8",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 6,
+     "passing": 6
+    },
+    {
+     "file": "apps/web/src/stage/o01NewtonPresentation.test.ts",
+     "gitBlob": "4565ec628ab32c30c0091d316c06f553b2a10121",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/stage/pendulumPresentation.test.ts",
+     "gitBlob": "e20cfbb59199b66c67613057117f2d0766e5b72f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "apps/web/src/stage/spatialMaterials.test.ts",
+     "gitBlob": "666ed25dcaeb3aee6e2898e56e99459da42d759a",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 15,
+     "passing": 15
+    },
+    {
+     "file": "apps/web/src/stage/stage.test.ts",
+     "gitBlob": "f14462be671c4ba5923202d93cf9f196af289ca3",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "apps/web/src/stage/thermalReferenceFit.test.ts",
+     "gitBlob": "ffc51aa6b11c6f792a188ec6b4425140c1107931",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "apps/web/src/stage/turntableHandleLayout.test.ts",
+     "gitBlob": "a9477342c643488c477f456f57549bf07828b49f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/stage/w01SlopeLineage.test.ts",
+     "gitBlob": "d4548ea4572cf5ac6e8d4255732c853790d0d74e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "apps/web/src/workers/aiAuditTask.test.ts",
+     "gitBlob": "c927f842a6314a588d5649ffeb22599c116032a1",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "apps/web/src/workers/sweepTask.test.ts",
+     "gitBlob": "bd4fc6cc689811022afab6b3d6900c9aa029d329",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "packages/ai-copilot/src/byokClient.test.ts",
+     "gitBlob": "9fc42136d1aba0f5a38f9e423f77c28719c40aac",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 15,
+     "passing": 15
+    },
+    {
+     "file": "packages/ai-copilot/src/providerCheck.test.ts",
+     "gitBlob": "6407ff835a3338c961da2e349e9c6837c194519d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "packages/ai-copilot/src/uniqueJson.test.ts",
+     "gitBlob": "87d8be2af3afdb0729591b1f5713a1c42ef1e0d8",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "packages/analysis-lab/src/analysis-lab.test.ts",
+     "gitBlob": "cad9d9993e3e5ae7e3bac49c185820acda175aab",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 15,
+     "passing": 15
+    },
+    {
+     "file": "packages/analysis-lab/src/experimentReport.test.ts",
+     "gitBlob": "692af470c0291c35d18b8125141b66c4931c59e6",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "packages/export-studio/src/export.test.ts",
+     "gitBlob": "a9b781178169a2b458d352b665fcf5f08f18c172",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "packages/export-studio/src/mediaRecorder.test.ts",
+     "gitBlob": "a2db75219933c95e79f5ccb1d36c3c74438d8fcb",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "packages/export-studio/src/recovery-native-contract.test.ts",
+     "gitBlob": "32008ec41d198801056b0cee9a3117fe09ffe9ef",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "packages/export-studio/src/tikzRotatedBlock.test.ts",
+     "gitBlob": "110a08a4b0c8ae309fdd9e38f1d721340d45e8e1",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "packages/pedagogy-schema/src/index.test.ts",
+     "gitBlob": "7724e4fe5a716d8bf03f071c18c8748705a1df95",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "packages/physics-core/src/physics-core.test.ts",
+     "gitBlob": "fd243458b833cee93cbf99332a31e4ea2e2e2129",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 12,
+     "passing": 12
+    },
+    {
+     "file": "packages/physics-core/src/v2-modules.test.ts",
+     "gitBlob": "b9af8f312df0057dfba6416ccf4fb7ac8321a5bc",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "packages/sim-sdk/src/controlHandles-nearest-anchor.test.ts",
+     "gitBlob": "a7cd3f376a9dbf235405075ac5aff0a356a437cf",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "packages/sim-sdk/src/index.test.ts",
+     "gitBlob": "0a761c3ceaafe846f03ddf8a9bfd145a188181f5",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 1,
+     "passing": 1
+    },
+    {
+     "file": "packages/sim-sdk/src/storyRunner.test.ts",
+     "gitBlob": "0957ac74fc5a73cb695c8384a46cec6f2af725ed",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 12,
+     "passing": 12
+    },
+    {
+     "file": "packages/sim-sdk/src/visualKit.test.ts",
+     "gitBlob": "7f440305256fd1cff95451c9f646dfb6e5861865",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 7,
+     "passing": 7
+    },
+    {
+     "file": "packages/workspace-vault/src/experimentDocument.test.ts",
+     "gitBlob": "0eb4bec9806aeb73b54693aa0b942fd79de6bc52",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 7,
+     "passing": 7
+    },
+    {
+     "file": "packages/workspace-vault/src/intentEvidenceDocument.test.ts",
+     "gitBlob": "9467b4f65ff45219b45dc731d01d6e44d2a08308",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "packages/workspace-vault/src/lessonDocument.test.ts",
+     "gitBlob": "cc7d2f7cc99d4757e5d32abb5f30e4af4b6219ca",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 8,
+     "passing": 8
+    },
+    {
+     "file": "packages/workspace-vault/src/lessonExchange.test.ts",
+     "gitBlob": "5317c8f2e51a67fcde903e8acf4847283fd0d29e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "packages/workspace-vault/src/vault.test.ts",
+     "gitBlob": "c8f50380668c0e6dd1a6489e95b649026b0ce6e1",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "scripts/b4-compression.test.ts",
+     "gitBlob": "ffd981a4d12e83e228b371ac2ae76ac3abf01c5e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/builder-custom-ode-lab/controlGrid.test.ts",
+     "gitBlob": "97cc493f919d5c10d269a80040e1c66a08757983",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 1,
+     "passing": 1
+    },
+    {
+     "file": "simulations/builder-custom-ode-lab/direct-manipulation.test.ts",
+     "gitBlob": "bedb6df386a3b1e50b5e7e25cb2b711b7ca39b71",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/builder-custom-ode-lab/engine.test.ts",
+     "gitBlob": "6e241ede03294fcf4e9bc18db85c73867c122f4f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 13,
+     "passing": 13
+    },
+    {
+     "file": "simulations/builder-custom-ode-lab/framing.test.ts",
+     "gitBlob": "652a3b958fdcb13087346a5023f0b30989d94379",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/builder-custom-ode-lab/q04-final-visual.test.ts",
+     "gitBlob": "51a93278679717909f6916b305a5c20bda264d7d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/circuit-dc-capacitor-mna/direct-scalar-anchors.test.ts",
+     "gitBlob": "76ab802771a836cebf81c54f23109b4069fd1280",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/circuit-dc-capacitor-mna/engine.test.ts",
+     "gitBlob": "b0a706238672d2dfd268bf737eb222ea2c18b2c8",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 15,
+     "passing": 15
+    },
+    {
+     "file": "simulations/circuit-dc-capacitor-mna/parallel-luna-reference.test.ts",
+     "gitBlob": "8ca29ff80e692fb93466ebc0a53ea0782bd13c4f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/circuit-dc-capacitor-mna/plugin.test.ts",
+     "gitBlob": "0e0efd47fa28fcb9e7b3ffc4a4153c58990a8cea",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 16,
+     "passing": 16
+    },
+    {
+     "file": "simulations/circuit-dc-capacitor-mna/v2-builder.test.ts",
+     "gitBlob": "e0cff8b439f3c70cb1e1cd0fe72c3d836d4b253c",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/circuit-dc-capacitor-mna/visualStyle.test.ts",
+     "gitBlob": "fe38dd5d98f172e1d8d32ae22bc2bae9febf9c88",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 7,
+     "passing": 7
+    },
+    {
+     "file": "simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts",
+     "gitBlob": "5b7a693903e9f166aa434e5a6d20b227fdbf8a66",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 7,
+     "passing": 7
+    },
+    {
+     "file": "simulations/comp-rigid-rolling-slip/engine.test.ts",
+     "gitBlob": "f45ec69be77110832e4d288a8ef55aa50a0d25f2",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 22,
+     "passing": 22
+    },
+    {
+     "file": "simulations/comp-rigid-rolling-slip/geometry.test.ts",
+     "gitBlob": "5d16c357ee5a54b2fc8e2c72e070769136317c19",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/em-3d-magnetic-fields/native-initial-grid.test.ts",
+     "gitBlob": "7dbba99706931cb1c3dc681d9001b9fe1c8b500a",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/em-ac-generator-rms/direct-manipulation.test.ts",
+     "gitBlob": "867bff3aad1b7e856617233a72cc20e9028c5229",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/em-ac-generator-rms/engine.test.ts",
+     "gitBlob": "40276ccea30116e7ef24e41e80ccf98981622a71",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 11,
+     "passing": 11
+    },
+    {
+     "file": "simulations/em-ac-generator-rms/full-wave-classroom.test.ts",
+     "gitBlob": "7fd01e0ebdad7b54f5d17de7b207883916760bca",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/em-ac-generator-rms/half-wave-classroom.test.ts",
+     "gitBlob": "054e894cc46311b5f19ba4581ea2ecc8de291da3",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts",
+     "gitBlob": "9710f12795809999241dfba2182c5bfcb0761063",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts",
+     "gitBlob": "397bf53d60951261eb6621f2cd09e3cafd8e1abe",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/em-capacitor-millikan/manual-owner-clip.test.ts",
+     "gitBlob": "a85e0aaf6110132ec1dc16536c46a757a8666154",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/em-induction-double-rod/batteryWorksheet.test.ts",
+     "gitBlob": "a4c34def20f45e3b3968fa51c76076b7b4c642e7",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/em-induction-double-rod/direct-manipulation.test.ts",
+     "gitBlob": "9cc3aa31a66579402334d94e7229f4280327ed92",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/em-induction-double-rod/labelLayout.test.ts",
+     "gitBlob": "9002371076f52dd2110f09bbb4b81b226478e349",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts",
+     "gitBlob": "cd39f6518b76141467ff715eac6c03e18b0d4e17",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts",
+     "gitBlob": "2ae4b76fa91a5983fd8831582bae4abe867a4450",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 8,
+     "passing": 8
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts",
+     "gitBlob": "234423be5881c636fbd8decd2c18410b49e2d018",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 11,
+     "passing": 11
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts",
+     "gitBlob": "24719746fdcc6b86fac761796955519dd6f6e33b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 7,
+     "passing": 7
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/engine.test.ts",
+     "gitBlob": "4b225343d7e9763e4b416cbe4d2d482724a8d382",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 16,
+     "passing": 16
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/exact-natural-frequency-input.test.ts",
+     "gitBlob": "c278a1b72e925462c47920f5ae48735e3f7e8da0",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.test.ts",
+     "gitBlob": "79d5aa15d4eda054f2b19af113a5f14970d00ed8",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.test.ts",
+     "gitBlob": "232a4ab34deea91af59120508cf23a15f7652aa1",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts",
+     "gitBlob": "7118f746b912f8df894b16a1a63375e3c55b4c11",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 8,
+     "passing": 8
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.test.ts",
+     "gitBlob": "45848d37676687544921b11e8b77383cd2ed8d1d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts",
+     "gitBlob": "b82d02fa10fb23871c58d3508a7620d5f063017b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 11,
+     "passing": 11
+    },
+    {
+     "file": "simulations/exp-electrical-error-lab/direct-manipulation.test.ts",
+     "gitBlob": "faa3d8bd699e5bf16a536e249d8c10a1f5a8f4ba",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 13,
+     "passing": 13
+    },
+    {
+     "file": "simulations/exp-electrical-error-lab/emf-axis-ink.test.ts",
+     "gitBlob": "acea0803341ba4efcc23193556692e174239f498",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 10,
+     "passing": 10
+    },
+    {
+     "file": "simulations/exp-electrical-error-lab/engine.test.ts",
+     "gitBlob": "b3092c87248d0ce0b51166d48834692eb6c72c88",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 19,
+     "passing": 19
+    },
+    {
+     "file": "simulations/exp-electrical-error-lab/graduation-rational.test.ts",
+     "gitBlob": "1258e29e91516f0d91dc4be6b055bcfe1187237f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/exp-electrical-error-lab/instrument-presentation.test.ts",
+     "gitBlob": "1ed614eed42b724804ecd7820cba54c7aee5fee3",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/exp-electrical-error-lab/native-worksheet.test.ts",
+     "gitBlob": "ce9316d4e71be25c061a66d49d7162e3bdc8f4c0",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts",
+     "gitBlob": "657df97a416a820c6e0e1a6fc75406864c81f422",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts",
+     "gitBlob": "e33ddb61611c8bb49a19e1f8989ac1f83f926fbd",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/direct-manipulation.test.ts",
+     "gitBlob": "c0a7332fb07d1fc98bdd9ef1549c96fb4c89d711",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/engine.test.ts",
+     "gitBlob": "677a10bf540e8ae58dc0c0047764c01b34427543",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 18,
+     "passing": 18
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/heavyHangerLesson.test.ts",
+     "gitBlob": "59fcf7037764fdca5944e37514d6f6ac55265f38",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/idealCompensatedLesson.test.ts",
+     "gitBlob": "d7e8dc4175e8f2740c8f1400ace83925b9debd66",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/overCompensatedLesson.test.ts",
+     "gitBlob": "ef4e026db9a8ae79338a9438952031691713c09c",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/parallel-luna-csv-reference.test.ts",
+     "gitBlob": "04a6f53266dc46ac9038d17c1fb4bef49cb92ac7",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/parallel-luna-reference.test.ts",
+     "gitBlob": "2a419928f1a35ad0029178eb13c08e005c3deccf",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/tinyTapeHandle.test.ts",
+     "gitBlob": "1f4f7066d79c0f234155112b4054045e40042e7a",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/exp-mechanics-error-lab/underCompensatedLesson.test.ts",
+     "gitBlob": "adedf272bf7b746ba97f453582e233ddfb6f87f6",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-block-conveyor/direct-manipulation.test.ts",
+     "gitBlob": "6c6ba0f8611e9b94f524f94825715062179de822",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-block-conveyor/engine.test.ts",
+     "gitBlob": "1851ee1df9dff5210300176b4a75218f5f2c353c",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 26,
+     "passing": 26
+    },
+    {
+     "file": "simulations/mech-conical-turntable/direct-manipulation.test.ts",
+     "gitBlob": "ac3ae4baabae23a6c7faadfbad9ad7e98a11877c",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-conical-turntable/engine.test.ts",
+     "gitBlob": "141b6c7a57ac021aa67b1330658dc54906b9aed3",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 25,
+     "passing": 25
+    },
+    {
+     "file": "simulations/mech-conical-turntable/scopeStyle.test.ts",
+     "gitBlob": "1ef09d9489120be767783c98557137d706397e14",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-constrained-velocity/direct-manipulation.test.ts",
+     "gitBlob": "7fa84a92ec9e7f22f7784eab13d4b955235f768f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 1,
+     "passing": 1
+    },
+    {
+     "file": "simulations/mech-constrained-velocity/engine.test.ts",
+     "gitBlob": "0b6ad5580fb188c22d5953fcb052cea93d04b1da",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 15,
+     "passing": 15
+    },
+    {
+     "file": "simulations/mech-constrained-velocity/wedge-diagram-export.test.ts",
+     "gitBlob": "6f7d314e979a546f9daef64f95f3624654521010",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 1,
+     "passing": 1
+    },
+    {
+     "file": "simulations/mech-constrained-velocity/wedge-print-label.test.ts",
+     "gitBlob": "4af0881a6d111aebe8680c394dee9ecff76bedbb",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "simulations/mech-dynamic-equilibrium/activePulleyTriangleLayout.test.ts",
+     "gitBlob": "fcc5c983522afed38aea4bcdba3afc2a69ac5d3d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-dynamic-equilibrium/activePulleyWorksheet.test.ts",
+     "gitBlob": "20787c6f638cface90d6d8d789f2bff4ef80012f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-dynamic-equilibrium/direct-manipulation.test.ts",
+     "gitBlob": "0bc3ecf8dac724b91de48974c5fcb09683a01327",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-dynamic-equilibrium/engine.test.ts",
+     "gitBlob": "5809d52f67b5ddcedeae9f1d7dbcdd2650f6a93d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 21,
+     "passing": 21
+    },
+    {
+     "file": "simulations/mech-dynamic-equilibrium/hemisphereClassroomRange.test.ts",
+     "gitBlob": "b4a2923179760ce160962dd9bfe8f6a6cf75211f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/mech-dynamic-equilibrium/hingedRodWorksheet.test.ts",
+     "gitBlob": "60b4777b7a40662e2017cf1b8461325cb751df4d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-dynamic-equilibrium/similarTriangleClassroom.test.ts",
+     "gitBlob": "90c933ea725e2c0c4840d9010625171f5e74d5dc",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts",
+     "gitBlob": "78633dea014023f89efbd85bfa06ae1a4c150f74",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-free-sandbox/b4CollisionTypography.test.ts",
+     "gitBlob": "6c39dc6aacf54fab1cf5ff7cba6b86436b6e8de1",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts",
+     "gitBlob": "269ab299644dffbd008024f55ae6208ee4ce8bb4",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/mech-free-sandbox/b4InclineReadout.test.ts",
+     "gitBlob": "851d9beb84a4dfcdf5ebc9aab3df8e2c7922f240",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-free-sandbox/b4StandaloneSubjectFont.test.ts",
+     "gitBlob": "6f27617622c09492b547565bd8365ecc57ca923e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 7,
+     "passing": 7
+    },
+    {
+     "file": "simulations/mech-free-sandbox/classroomView.test.ts",
+     "gitBlob": "9b70012b7da3622649013dc11c7659be5db3716b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 7,
+     "passing": 7
+    },
+    {
+     "file": "simulations/mech-free-sandbox/cradleLabelLayout.test.ts",
+     "gitBlob": "1e92403ca49a5246ef8b44a2888da84931c58ef7",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 8,
+     "passing": 8
+    },
+    {
+     "file": "simulations/mech-free-sandbox/direct-manipulation.test.ts",
+     "gitBlob": "2916093553822f763ce2f8f9ee8d23668531330b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-free-sandbox/engine.test.ts",
+     "gitBlob": "c8d173f2cc37a17dc87d3f2618041c5d28277b26",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "simulations/mech-free-sandbox/loading.test.ts",
+     "gitBlob": "4a693f38b456d61d22809841d9ef065b6c2c891b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-free-sandbox/v2-builder.test.ts",
+     "gitBlob": "d98ec5265db1d06b4b2202e5a6bd0043a4ac73e8",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/mech-kinematics-chase/directManipulation.test.ts",
+     "gitBlob": "76c452c7e35a458c1035f339d4f1b14d8a23c1d6",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-kinematics-chase/engine.test.ts",
+     "gitBlob": "e3a7d4f56951bc41d4b005ad48863b5108dfe839",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 19,
+     "passing": 19
+    },
+    {
+     "file": "simulations/mech-kinematics-chase/stockBothBrakingWorksheet.test.ts",
+     "gitBlob": "0f1bce22aaad49bd6bdce0d646e85bc7f309969b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-kinematics-chase/stockBrakeWorksheet.test.ts",
+     "gitBlob": "41d3bc510d87a729288108d866c1937d9aac0176",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-kinematics-chase/stockCatchupWorksheet.test.ts",
+     "gitBlob": "752e6e1c9a3843589577ea9587a7f64b8e23a7ab",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-shm-resonance/bobStudioFit.test.ts",
+     "gitBlob": "57da9656e0feb4f06dce155b4625f950c6060eb6",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/mech-shm-resonance/dampedPrint.test.ts",
+     "gitBlob": "b65173adeeb569aaa4562ba56e5553b8cea5fc4a",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-shm-resonance/directManipulation.test.ts",
+     "gitBlob": "68b755ae52a5d40ab3d72c3260ac8fc1c5794658",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-shm-resonance/engine.test.ts",
+     "gitBlob": "a5e3ac7af636aa95d9eec824cb8f283600212e6a",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 11,
+     "passing": 11
+    },
+    {
+     "file": "simulations/mech-shm-resonance/followCardLayout.test.ts",
+     "gitBlob": "418ad67e4276fb1cdffb31318f3498972a33bea3",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-shm-resonance/forcedPeakPrint.test.ts",
+     "gitBlob": "0c92ba3e3c261e91509f330da4e345a3c223c19e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-shm-resonance/forcedStandaloneCard.test.ts",
+     "gitBlob": "58f93b288ff808c3e47e14da9241fd3125944cbd",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-shm-resonance/nearZeroReferenceCard.test.ts",
+     "gitBlob": "bd21df75f188ac5e30704c2f96d867d81a447063",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-shm-resonance/parallel-luna-reference.test.ts",
+     "gitBlob": "7a000a8438bdd3a893280c6f32331ada42ffd84c",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-shm-resonance/undampedPrint.test.ts",
+     "gitBlob": "b1dc528e11522cfeb77274d9ab0c1b7eeb4a5ecb",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-shm-resonance/zeroPrint.test.ts",
+     "gitBlob": "c018fa35c7fec7ca8d539cd6a8936defebc60c29",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-spring-separation/classroomHandle.test.ts",
+     "gitBlob": "54a83ca221b55b97b00852878f9eea1f8331f2df",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/mech-spring-separation/direct-manipulation.test.ts",
+     "gitBlob": "619e8ff5d5cecf5f842dcdea70d6a849cbaa9988",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-spring-separation/earlyPullStockLayout.test.ts",
+     "gitBlob": "42385841d66c8a19cfd1a29023f718c0aa6adb03",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/mech-spring-separation/engine.test.ts",
+     "gitBlob": "ede6fec93885edd51821584f32b2ee5ab94a5278",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 16,
+     "passing": 16
+    },
+    {
+     "file": "simulations/mech-spring-separation/horizontalStockPrintFormula.test.ts",
+     "gitBlob": "2c2516eb174eeb511c7d4ccd7fc6c823b86ab01e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-spring-separation/inclineStockPrint.test.ts",
+     "gitBlob": "eea7d16fb5c3e048d7948132416b4a70e99186aa",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-spring-separation/native-return.test.ts",
+     "gitBlob": "360de6409be2993ad573caa44a00b77fa76ca3b3",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/mech-spring-separation/springInitialReleaseStockLayout.test.ts",
+     "gitBlob": "1769207367507de3ce4f669407ec6654bdd580b3",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/mech-spring-separation/springRecontactStockLayout.test.ts",
+     "gitBlob": "d5feb08221fc7dd75e0b95e032235ac06cca1633",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/mech-spring-separation/zeroTangentStockLayout.test.ts",
+     "gitBlob": "cc55ea3dbf4e0cdfabb372d41e47dce25afc2fd7",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/mech-vertical-circular/direct-manipulation.test.ts",
+     "gitBlob": "4769f57032c0104d0e84741ce91d3eaf94ac1b4b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/mech-vertical-circular/engine.test.ts",
+     "gitBlob": "b4e7c54e446863574183e2feae11275cfda45025",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 17,
+     "passing": 17
+    },
+    {
+     "file": "simulations/mech-vertical-circular/flightContext.test.ts",
+     "gitBlob": "f200bcf4ba0a6e436ec85515403e6735c0766f5b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/mech-vertical-circular/releaseInset.test.ts",
+     "gitBlob": "66012251fd527b63e10f81a2012efde9bdb4babb",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/mech-vertical-circular/velocityGlyph.test.ts",
+     "gitBlob": "00b024eab52d02e6d3674b5f226de472e3eacae0",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/modern-nuclear-recoil-decay/portraitLayout.test.ts",
+     "gitBlob": "8f90f992623a7c19ddab4b4a82fb2a88b6fc42fe",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/modern-rutherford-bohr/bohr-owner-context.test.ts",
+     "gitBlob": "a4d4e138ce15383838bbee3a4b32979bce9897f9",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/optics-ray-studio/controls.test.ts",
+     "gitBlob": "33736c916daec8bc5d0717be7651eb0fd0cdd859",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/optics-ray-studio/directScalarGroups.test.ts",
+     "gitBlob": "059dcf0e4229fb95ef183393f7fee14783a9d34a",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/optics-ray-studio/engine.test.ts",
+     "gitBlob": "2c9dc3fcab1813b8fb5e6e1dab8270822503637c",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 13,
+     "passing": 13
+    },
+    {
+     "file": "simulations/optics-ray-studio/v2-builder.test.ts",
+     "gitBlob": "bb0dc1858ba1da62effd6d0ebebc02e57339126d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/optics-ray-studio/visualStyle.test.ts",
+     "gitBlob": "3ae74cd68ff6edc6ffe7a87d6db86892e00dad10",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 9,
+     "passing": 9
+    },
+    {
+     "file": "simulations/optics-wave-interference/directManipulation.test.ts",
+     "gitBlob": "483938c77ae6bcbd214ecb451ecb667d0248505e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/optics-wave-interference/engine.test.ts",
+     "gitBlob": "079d2cae435e8ab1c59bcf0612915b8269ff9c77",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 25,
+     "passing": 25
+    },
+    {
+     "file": "simulations/optics-wave-interference/flatContactCaptions.test.ts",
+     "gitBlob": "05d9c7d45c474b99f082a505beed64aeebaca602",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/optics-wave-interference/flatContactFormula.test.ts",
+     "gitBlob": "0c87f478f4650f8a9e7ef242d4bcc3e260d3d284",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/optics-wave-interference/flatContactStoryRail.test.ts",
+     "gitBlob": "b1d60bf21fd36f848d9c222b997dbc363c9455fb",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/optics-wave-interference/flatContactWideFont.test.ts",
+     "gitBlob": "eb216bb63bc321c8553e4221ee72e0d666680410",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/optics-wave-interference/gratingClassroomLayout.test.ts",
+     "gitBlob": "7795a8f13b170551ee2610074b12d425b0986383",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 8,
+     "passing": 8
+    },
+    {
+     "file": "simulations/optics-wave-interference/newtonPresentationLabels.test.ts",
+     "gitBlob": "fef25dc796ee55c1660a1ad679deb60089c89e14",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/optics-wave-interference/parallel-luna-reference.test.ts",
+     "gitBlob": "55b1b4cf5dcf1392238a4fc4b2a63fc5aa6e745a",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/optics-wave-interference/sceneGeometry.zeroContact.test.ts",
+     "gitBlob": "e79a8a52c118f2ed2bc9ff8a5c1a977d4bca86b5",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 6,
+     "passing": 6
+    },
+    {
+     "file": "simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts",
+     "gitBlob": "c7475aac7c0f1f99054d9f3b04ceea8e6cd89386",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 8,
+     "passing": 8
+    },
+    {
+     "file": "simulations/thermo-cycles-kinetic-md/directManipulation.test.ts",
+     "gitBlob": "78c5f4f00b7f05d5390b5aa2641f40eac1a6f7f8",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/thermo-cycles-kinetic-md/engine.test.ts",
+     "gitBlob": "1a60c6c54474014b51cc111b422408711a3507f2",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 18,
+     "passing": 18
+    },
+    {
+     "file": "simulations/thermo-cycles-kinetic-md/native-grid.test.ts",
+     "gitBlob": "5ef817509d95a2f7c9c2bb0e0f06a7fe8089c484",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts",
+     "gitBlob": "bfbc4d76dd40a41301f55d6ab536a6e184e13e0b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 17,
+     "passing": 17
+    },
+    {
+     "file": "simulations/thermo-piston-gas-laws/directManipulation.test.ts",
+     "gitBlob": "5a237633f1a5e2cabad0dda104608e80773e8dce",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/thermo-piston-gas-laws/engine.test.ts",
+     "gitBlob": "826fe5ba3fb5f87550560886cac8caec8697558e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 19,
+     "passing": 19
+    },
+    {
+     "file": "simulations/thermo-piston-gas-laws/native-length.test.ts",
+     "gitBlob": "21d01f079a450853cb015c783e3ae134306fd5f2",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/apertureEquality.test.ts",
+     "gitBlob": "793cf56e1e58d42e6347a6f3a6b4ac2721c558ba",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/diagram.test.ts",
+     "gitBlob": "75ccb42f7c51002cf42438918fe86b9e5522ce0d",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 6,
+     "passing": 6
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/directManipulation.test.ts",
+     "gitBlob": "41f49a96ccab92c580db75d9f9b2b13e3b5cabc1",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 5,
+     "passing": 5
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/engine.test.ts",
+     "gitBlob": "9bb82cce1124184e37e7f1f279519d746dc636ef",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 15,
+     "passing": 15
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/parallel-luna-reference.test.ts",
+     "gitBlob": "ee11a810a38743d2ef46a774410bce018b8551af",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/presentation.test.ts",
+     "gitBlob": "868d46a659eeddfae995fbdb230fb686a0d5152f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/singleSlitGridCaption.test.ts",
+     "gitBlob": "6c58d1a35fb2e0d477a717347657da9bfec7545b",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/singleSlitStockMeaning.test.ts",
+     "gitBlob": "06ec3a83899f325ed950e7471dac0ed4c8ea7664",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 1,
+     "passing": 1
+    },
+    {
+     "file": "simulations/wave-2d-ripple-fdtd/singleSlitWideInk.test.ts",
+     "gitBlob": "54581746a5a20bab57d9e30b714bdfc64e6255fb",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 2,
+     "passing": 2
+    },
+    {
+     "file": "simulations/wave-vibration-coupling/controls.test.ts",
+     "gitBlob": "d002d70ad61be3af48c8cd92db2df4c43f4dae6e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/wave-vibration-coupling/diagram.slopePresentation.test.ts",
+     "gitBlob": "bbe72e2946174afcb517aae4932f577735f1502f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 4,
+     "passing": 4
+    },
+    {
+     "file": "simulations/wave-vibration-coupling/diagram.slopePrint.test.ts",
+     "gitBlob": "8a082194149cf2c5911612030970e76911c1a57f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/wave-vibration-coupling/diagram.test.ts",
+     "gitBlob": "45c279ed1e40b5845e76b3c11c6600194a7fa500",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 6,
+     "passing": 6
+    },
+    {
+     "file": "simulations/wave-vibration-coupling/direct-manipulation.test.ts",
+     "gitBlob": "d7ed92046a08e7d80e61d62b642377ec425ab54e",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/wave-vibration-coupling/engine.test.ts",
+     "gitBlob": "8b90bae8a55ea8781f1c748d9023aacfaef5e892",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 21,
+     "passing": 21
+    },
+    {
+     "file": "apps/web/src/stage/e10ComponentDamage.test.ts",
+     "gitBlob": "1992adef902fed7d98f356667d139d3934e46e7f",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/circuit-dc-capacitor-mna/dividerIvAnchor.test.ts",
+     "gitBlob": "88f4f22c139ea7049beb439f3b27f1e298903d18",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 3,
+     "passing": 3
+    },
+    {
+     "file": "simulations/modern-photoelectric-compton/visible-owner-ink.test.ts",
+     "gitBlob": "a1b5944accf30f50b2419b0f584df298c5ddbaeb",
+     "discovery": 1,
+     "status": "passed",
+     "assertions": 1,
+     "passing": 1
+    }
+   ]
+  },
+  "canonical": {
+   "status": "NOT_RERUN__PROTECTED_FIXTURE_ABSENT",
+   "priorExit": 1,
+   "priorRun": 48539119545,
+   "priorArtifact": 16403257740,
+   "priorDiagnostics": 3
+  }
+ },
+ "contracts": {
+  "zip": "sha256:aff6e49019a3dddfbe63f3992d99f2a513911ed8d7ae05a8685fc7fd6308671e",
+  "contracts": {
+   "source": "b82e276dee9c738fafe35feb0d995780a909c5a7",
+   "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+   "scenes": [
+    "gaokao-n01-photoelectric-stopping-voltage.json",
+    "gaokao-b2-nonlinear-bulb.json",
+    "gaokao-e04-rod-capacitor.json",
+    "gaokao-m06-vertical-derail.json",
+    "gaokao-o01-newton-rings.json",
+    "gaokao-x02-half-deflection.json",
+    "mech-block-conveyor.inclined.json"
+   ],
+   "packs": [
+    "circuit-dc-capacitor-mna.json",
+    "em-induction-double-rod.json",
+    "mech-block-conveyor.json",
+    "optics-ray-studio.json",
+    "wave-vibration-coupling.json"
+   ],
+   "commands": [
+    {
+     "key": "scene-gaokao-n01-photoelectric-stopping-voltage.json",
+     "args": [
+      "scripts/run-verify-scenes.mjs",
+      "--file=content/presets/gaokao-n01-photoelectric-stopping-voltage.json"
+     ],
+     "exit": 0,
+     "sha": "3422f89e90e9c999f69bc7fa383a3e43a03af374a62309847e432b7d5fd778d5"
+    },
+    {
+     "key": "scene-gaokao-b2-nonlinear-bulb.json",
+     "args": [
+      "scripts/run-verify-scenes.mjs",
+      "--file=content/presets/gaokao-b2-nonlinear-bulb.json"
+     ],
+     "exit": 0,
+     "sha": "367c7aaba5306360f33eae932a9839669776e675ccd8c53a6ee2addc946a91a3"
+    },
+    {
+     "key": "scene-gaokao-e04-rod-capacitor.json",
+     "args": [
+      "scripts/run-verify-scenes.mjs",
+      "--file=content/presets/gaokao-e04-rod-capacitor.json"
+     ],
+     "exit": 0,
+     "sha": "49027ffc7b7b989b3ee919391b6024f5dbb7e0374a158f2245acb76ae0b6b191"
+    },
+    {
+     "key": "scene-gaokao-m06-vertical-derail.json",
+     "args": [
+      "scripts/run-verify-scenes.mjs",
+      "--file=content/presets/gaokao-m06-vertical-derail.json"
+     ],
+     "exit": 0,
+     "sha": "6e85b325646b1e4f0926c9f25e2ac98e791420fc09385ed94b2b4f46ff87f98c"
+    },
+    {
+     "key": "scene-gaokao-o01-newton-rings.json",
+     "args": [
+      "scripts/run-verify-scenes.mjs",
+      "--file=content/presets/gaokao-o01-newton-rings.json"
+     ],
+     "exit": 0,
+     "sha": "695c5d1b2d896f0153b8f22c26598210a7f6de41cec952ffe0c6465cf970c401"
+    },
+    {
+     "key": "scene-gaokao-x02-half-deflection.json",
+     "args": [
+      "scripts/run-verify-scenes.mjs",
+      "--file=content/presets/gaokao-x02-half-deflection.json"
+     ],
+     "exit": 0,
+     "sha": "b8c51c2d38d52f7ff9f627002760e935dd3660b336284643ee9a8bb4d524fce5"
+    },
+    {
+     "key": "scene-mech-block-conveyor.inclined.json",
+     "args": [
+      "scripts/run-verify-scenes.mjs",
+      "--file=content/presets/mech-block-conveyor.inclined.json"
+     ],
+     "exit": 0,
+     "sha": "c3b44a21baecafc5040c6d18f7d1641bddb3cf883a57b89ec9357f83e890a8d5"
+    },
+    {
+     "key": "original-pack-verifier-five-authorized-inputs",
+     "args": [
+      "scripts/run-verify-packs.mjs"
+     ],
+     "exit": 0,
+     "sha": "3894ac20bd695aaffa8f774b792a1f4af19d9b37d4bcdf09b89ee296bf21d0ba"
+    },
+    {
+     "key": "canonical-vault-original-43",
+     "args": [
+      "scripts/run-verify-vault.mjs"
+     ],
+     "exit": 1,
+     "sha": "bc89be1905c475e7f011c682e2f7043432f1c6f3f164814595e73df653ccc406"
+    }
+   ],
+   "scopedVault": {
+    "inventory": 42,
+    "assets": [
+     "gaokao-sodium-photoelectric-stopping-voltage",
+     "gaokao-nonlinear-diode-workpoint",
+     "gaokao-single-rod-capacitor-drive",
+     "gaokao-inner-loop-derail-threshold",
+     "gaokao-sodium-newton-rings",
+     "gaokao-ammeter-half-deflection",
+     "conveyor-inclined-downward-break"
+    ],
+    "merged": 7,
+    "restored": 7,
+    "searchHits": 1,
+    "archiveBytes": 3604,
+    "archiveSHA256": "ce726888b3ac268c7c11d7e52be62f58d5d1e488b4828d56e01478150073d5cb",
+    "canonicalOriginal43": "RED__REQUIRED_ISOLATION__NOT_A_43_PASS"
+   },
+   "formal": false
+  }
+ },
+ "build": {
+  "native": {
+   "deflection-capacitor-tube": "f8ddf64069077d15722eb61acb3f418520433893d77a812db69155445c44f6da",
+   "deflection-negative-charge": "a40752c762955aa9d4cb865653cdef090ae3f275eca92d13f78ed5b53632610d",
+   "deflection-neutral": "1702daae8d327e189c69fb98e08a9bc9722e445ff056c8e63275a08d6216c1f6",
+   "deflection-plate-contact": "98f45f5e60f3292ba6640f1b5959e0d14effd0c31e32c8cd7945370ea5365e82",
+   "dipole-opposite-charges": "4cc7ed2bbf8433cc8994c046c2e0ce6d391c4b308b01f4928469cdf42ee67fe3",
+   "equal-same-sign-charges": "11d2395e31705e28a90d20f3156312926b6e85a2b0c0f4733d5d05d0a1f38076",
+   "uniform-equal-potential": "ece71f7f68a713158e516a0b310c21c30160838047b15726f5162deb3425e764",
+   "uniform-reordered-potential": "901f72c44714a018f2291ebfff67ad6794f2bae03cae94a60cbf99a564e9207e",
+   "uniform-three-point-trisection": "ff59dfdefd5f2948006b98740b735f3905920b1954971f98ba6fec42420a88dd"
+  },
+  "controls": {
+   "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+   "source": "b82e276dee9c738fafe35feb0d995780a909c5a7",
+   "immutableHistoricalCanonical": {
+    "status": "EXPECTED_RED__ORIGINAL_FROZEN_SOURCE_FINGERPRINT_CHANGED__NOT_A_CURRENT_PASS",
+    "exit": 1,
+    "diagnostic": "canonical-B4-diagnostic.txt",
+    "originalSource": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+    "oldReviewed": [
+     [
+      "elastic-equal-mass",
+      2499920,
+      "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+     ],
+     [
+      "inelastic-collision",
+      2499921,
+      "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+     ]
+    ]
+   },
+   "currentCompanion": {
+    "sameTwo": [
+     {
+      "id": "builder-mechanics-lab/elastic-equal-mass",
+      "file": "artifacts/p03-closure-build/all-six-b4/elastic-equal-mass.html",
+      "bytes": 2481434,
+      "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+      "headroom": 18566
+     },
+     {
+      "id": "builder-mechanics-lab/inelastic-collision",
+      "file": "artifacts/p03-closure-build/all-six-b4/inelastic-collision.html",
+      "bytes": 2481435,
+      "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+      "headroom": 18565
+     }
+    ],
+    "additionalFour": [
+     {
+      "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+      "file": "artifacts/p03-closure-build/all-six-b4/atwood-udwadia-analytical.html",
+      "bytes": 2481441,
+      "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+      "headroom": 18559
+     },
+     {
+      "id": "builder-mechanics-lab/ideal-spring-oscillator",
+      "file": "artifacts/p03-closure-build/all-six-b4/ideal-spring-oscillator.html",
+      "bytes": 2481439,
+      "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+      "headroom": 18561
+     },
+     {
+      "id": "builder-mechanics-lab/incline-slide-impact",
+      "file": "artifacts/p03-closure-build/all-six-b4/incline-slide-impact.html",
+      "bytes": 2481436,
+      "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+      "headroom": 18564
+     },
+     {
+      "id": "builder-mechanics-lab/newtons-cradle-chain",
+      "file": "artifacts/p03-closure-build/all-six-b4/newtons-cradle-chain.html",
+      "bytes": 2481436,
+      "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+      "headroom": 18564
+     }
+    ],
+    "hardLimitExclusive": 2500000,
+    "negativeControlsRejected": 4,
+    "originalSourceDigestsNeverRewritten": true
+   },
+   "distinctEarlierProductStaticAndPhysics_NOT_CURRENT": {
+    "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+    "run": 48780932719,
+    "source": "11feda73db85e5b4b3611d4129122b8b1a3507df",
+    "files": 209,
+    "assertions": 1224,
+    "individualNonzeroDiscovery": true,
+    "sceneCount": 7,
+    "packCount": 5
+   },
+   "formalChanged": false
+  },
+  "anchors": "fca5fa629fa2b4529edde5414a2698f9960d1e5b40a48ac195c6eccf69c58336  b2-divider-candidate.html\na3c172f3618c67ea0324307b35898563456dd1c4da45c6d20aa2e3d8dccf210a  em-3d-magnetic-fields--finite-solenoid-3d.html\n",
+  "manifests": {
+   "root": {
+    "source": "b82e276dee9c738fafe35feb0d995780a909c5a7",
+    "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+    "base": "/",
+    "entry": "/assets/index-Cf-TRfVX.js",
+    "gzip": 349937,
+    "count": 648,
+    "manifestSha256": "caeebf9c239111a06774b863f9b23d37a3a5ebe8912dc6a5445fae81a134f4e8"
+   },
+   "pages": {
+    "source": "b82e276dee9c738fafe35feb0d995780a909c5a7",
+    "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+    "base": "/PhysForge/",
+    "entry": "/PhysForge/assets/index-3scl0nre.js",
+    "gzip": 349949,
+    "count": 648,
+    "manifestSha256": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad"
+   }
+  },
+  "tests": [
+   [
+    "direct-manipulation.test.ts",
+    5
+   ],
+   [
+    "engine.test.ts",
+    13
+   ],
+   [
+    "live-equipotential.test.ts",
+    5
+   ],
+   [
+    "native-worksheet.test.ts",
+    9
+   ],
+   [
+    "oppositeDipolePresentation.test.ts",
+    9
+   ],
+   [
+    "potentialProfile.test.ts",
+    3
+   ]
+  ],
+  "diff": "9a087dfa5904360f568b59eda66e0591e55b1d6a04f2210e27e7340cf0c1778f",
+  "zip": "sha256:ffab01b48d7e8f14d8ac8a15ab6f7dbd722ac7dbe67c9a85169c546f70bf4e50"
+ },
+ "graph": {
+  "root-dist/": {
+   "same": 474,
+   "renamed": [
+    [
+     "assets/AiCopilotDrawer-Blowiw25.js",
+     "assets/AiCopilotDrawer-Cfru8215.js",
+     "87346109fcf6391f2f96a5b0eaa944302dd3d343510af4e904fa14b9ad08f411",
+     "a5d2762dbb89fc19c62898be628da90112083991d6482fcc34985812c7af5f4a"
+    ],
+    [
+     "assets/AnalysisLabDrawer-qm_PmZZy.js",
+     "assets/AnalysisLabDrawer-DndhtU7a.js",
+     "1851ba3782b41ae6daebf43b9dff623a4a1c10015a3e5b70ed234a03dbcc0a66",
+     "05c6c34cbe78d9cf3fe6d3fc17227e576d6fac07046f61f419a94dbbe85cd945"
+    ],
+    [
+     "assets/CommandPalette-C0gjj1xN.js",
+     "assets/CommandPalette-B4Ji-zrY.js",
+     "b29255096a05e4a57d8a4f59da5bae14dee0af59e3609a383b4cd03741504bba",
+     "fb9f129992117681d07ccdcfe85ad4a551eb20c566c39be61641e5e6f752c6aa"
+    ],
+    [
+     "assets/LiveFormulaCard-DEpIplP8.js",
+     "assets/LiveFormulaCard-DxQOoDlL.js",
+     "6c29a799379d8aafe799786c78d8f7aa44ec36a95712da1edf676b5cd3e8895f",
+     "7d3c46954808e24c9e82979adc08b805c10dd1afb7396ca32b5f5e2455c50df0"
+    ],
+    [
+     "assets/PresenterView-B4p4GvlH.js",
+     "assets/PresenterView-B9KkIu3x.js",
+     "374ada5a30b80bf6b97b82912b81ae2d7970a16e6e4a8318d032fcc0ce94db74",
+     "da5f39ee6c9667f22f6dd5873a83e16b1bf6e5f73e2c1ce5c7f2b037ff9ceba3"
+    ],
+    [
+     "assets/StoryStageHud-BADG3Esc.js",
+     "assets/StoryStageHud-BfiS1qcX.js",
+     "210c0764c8ddd59dc04b66af0d380f1c00c3810a915faa820b4247631849f246",
+     "a2d861bfb25cb44ce19da8696af3825bfcdb7005bb9c767be7fdf539741812f7"
+    ],
+    [
+     "assets/TeachingPackDrawer-Clzl-ZKI.js",
+     "assets/TeachingPackDrawer-aKHVI0Kk.js",
+     "ba529dafcccfc46d05ebafd1cee823cf743b463ee045aecc4627e854782f0a72",
+     "be6582d50098cfe4e475d423164cc6b021a152a52f30e5782fba1822862eda2a"
+    ],
+    [
+     "assets/ThreeStage-DUaK3EHy.js",
+     "assets/ThreeStage-ByeKduEs.js",
+     "38cda2eb31442ed010206c299a2c5f7212eb442c5affe30f5082f2b98bdb3d86",
+     "857b73ac089914ce271e143b77652709ec92dc2409b61876d7f1621ac0e812ad"
+    ],
+    [
+     "assets/abnfDiagram-VCTEODGH-BsTrJN9Q.js",
+     "assets/abnfDiagram-VCTEODGH-BJJLQXic.js",
+     "76e9eea17974c29acc21cf1e22f0249c90e133a45a49fc3898a5c7fc14818c06",
+     "49bb794a45607b4577c2a0dcc13379d4b6c0bf98a6e2f8ebf89846811db0bd5d"
+    ],
+    [
+     "assets/ar-SA-G6X2FPQ2-DTTqWWQH.js",
+     "assets/ar-SA-G6X2FPQ2-DrO-MWe2.js",
+     "d49ff6ea132e0680970333caf1e2d0ac6537cadbfd836f38e7754fcc5eff199c",
+     "494b55850913db51031f86a0f2aef2acabd7deb4a2f0520fbd1410f243fc2b75"
+    ],
+    [
+     "assets/architectureDiagram-5GKGNRK7-DSTPcnBE.js",
+     "assets/architectureDiagram-5GKGNRK7-DJQc94Oy.js",
+     "492165f8af1800bbc9012cc43b61724b6b38a1cd84ff9ed3ed30ad2e9abe8542",
+     "1ac748eff586d77fbbc4093df2e7105a6b77cb87aa91c881bd3d3d6e918878f2"
+    ],
+    [
+     "assets/az-AZ-76LH7QW2-WBIhG-sK.js",
+     "assets/az-AZ-76LH7QW2-Bhy6z_sg.js",
+     "e645341c631075f5666710b5b09299c30bce54e3e75b28535365507b024c0c09",
+     "36631231c9ed3a1f48da8a521e7f8067f2ed9e0697daee52fa92c408d00403b9"
+    ],
+    [
+     "assets/bg-BG-XCXSNQG7-BfessEB1.js",
+     "assets/bg-BG-XCXSNQG7-B63lQ14c.js",
+     "b13788d2be9d693e6169011c105618eed63b5b01d407a107c91db2d2c86c198f",
+     "e68e14970343fb7b08f62c5e027a26ec1aa160817f969bd1a63ba98991b71508"
+    ],
+    [
+     "assets/blockDiagram-I7D4REHJ-DpYh2zDZ.js",
+     "assets/blockDiagram-I7D4REHJ-BAXtNQBE.js",
+     "628edf264f741d589d6221d880b81fe6aa174baca13912847557c62eca2515dc",
+     "01bcef08702604f6875edf8a2e160e30efbbed5c10a97953c84e6b30516c2729"
+    ],
+    [
+     "assets/bn-BD-2XOGV67Q-CfgnRXo-.js",
+     "assets/bn-BD-2XOGV67Q-hXIigxLK.js",
+     "370f262ea751e8c45af8e45f3e4b2ccdbdf4d715d82820149eb6bc6cfe061fb6",
+     "06f9eb4ffda62b04fbd5a0149cf9bbe25e0e14292b1463cb43e4375632f3acc8"
+    ],
+    [
+     "assets/c4Diagram-7LVT6UL2-w6W7EDd1.js",
+     "assets/c4Diagram-7LVT6UL2-CXyE9zvw.js",
+     "224cadbf71b7e2a58bca90543e91b1319a2c5519c51299e267c86cf3615bf300",
+     "61fe2518f4a96d1de757b3c2e85fafc9f0bef0093e1546a6ced6b0830967e7c7"
+    ],
+    [
+     "assets/ca-ES-6MX7JW3Y-BN5u27gH.js",
+     "assets/ca-ES-6MX7JW3Y-B7jhcNPC.js",
+     "edf5d8f008e6e14f67284f5dd8f8ea91ff41398f4daa4fcc7b202aeeec571781",
+     "f0e5968d801b30837ca4004e85da4a20669e68edae6559c6bf7e348fd056ece1"
+    ],
+    [
+     "assets/channel-B4K4-wRf.js",
+     "assets/channel-CithrMpE.js",
+     "b76c5b759bdcad2816715300b4f1bbd92df1317019b02bea6fa348855f3d244f",
+     "4d5ebff695857625492823d4b34e420d1b65135ccf6d800d385cb8e3d50b1ae4"
+    ],
+    [
+     "assets/chunk-2Q5K7J3B-CELeuwsb.js",
+     "assets/chunk-2Q5K7J3B-ODJtBmow.js",
+     "6a28b380a249bc283782741f62121b7864752edb612566064b51d16f00a7604f",
+     "136569438c92db88832b5b54d2751d4180dabe3aaaed47f66b7fa2f59b246e05"
+    ],
+    [
+     "assets/chunk-5VM5RSS4-BE51MDzj.js",
+     "assets/chunk-5VM5RSS4-C_0DXvOf.js",
+     "ba3bc71144375f5704cd03492f52cd4623b8a080968fdf870ab78737094d35c3",
+     "4b385f0c7fb5b6e73e789eb08b98a87274b56a1bb966e0fec200af31b37a338f"
+    ],
+    [
+     "assets/chunk-F27PBJKO-_8qDtIWw.js",
+     "assets/chunk-F27PBJKO-DwPFfLcU.js",
+     "64f841a0a01bf07153efff7fd44b588f0a1f6e8e4167ce3970274fe9460ff44f",
+     "26094da7a4cb990e79e8c75db36546a1e69b2ccdc2e4030f6f241b7d23fd8ae5"
+    ],
+    [
+     "assets/chunk-IMKFNOWR-C-j7C-Ls.js",
+     "assets/chunk-IMKFNOWR-DQ_eWKeV.js",
+     "95cdba585a13025fcf953056d208171dc563f3955ed8eaedf75f6554c000cb10",
+     "f92a241ba153b6d21c2af53d305367adbaa82a208fd871c89c84bf0ea7818a8e"
+    ],
+    [
+     "assets/chunk-JWPE2WC7-D3Q-VpFT.js",
+     "assets/chunk-JWPE2WC7-DYEmkyy8.js",
+     "b1d68586ed8e942fe139c2c84c08866cfcdd20a4d603f11225396d027a2e2c80",
+     "d60500e4fa2ee2304f5fcc8f3e65fe5d8b7bc9835f2841dffc56baef88f00d35"
+    ],
+    [
+     "assets/chunk-POPQ4Y6H-CTOXLVYH.js",
+     "assets/chunk-POPQ4Y6H-BLt25ApC.js",
+     "16ba42f57a743bc351c83ceb90fa9e45b25ab9cc15fc36e7c10a7817141f7792",
+     "ab73c374b3d3d3227256664c85a4cc87d3bca84bcf00f84ad59570a2168c0303"
+    ],
+    [
+     "assets/chunk-SVP7TREG-C-OQZVOS.js",
+     "assets/chunk-SVP7TREG-aXBaHTwM.js",
+     "97ae42a2b1ff0101a46cea0c05a9e832e48cd7c00eacdb22fdeb87ea8b12ed2f",
+     "2c586b6ad2b58d9c937348bba6ab5594ef27a2226d928f183cef8e111bdd495e"
+    ],
+    [
+     "assets/chunk-TICWLB2K-DE7IN8PY.js",
+     "assets/chunk-TICWLB2K-B3LGJqy4.js",
+     "d8c1eff5778e16f8444362e07db4265933ec3483ca5d687496e9739eb2f21f5c",
+     "ce968579d1eca2eee86ad1c14e55f806781d858e22a89b48b3c54c0ba30297bd"
+    ],
+    [
+     "assets/chunk-XXDRQBXY-2oAoSvBU.js",
+     "assets/chunk-XXDRQBXY-EXOp2__s.js",
+     "8580646673aefe4d425c0f369dd5a88cf95f1afe209754e30aac0ff4a4cab51a",
+     "ea3db17bdecbd0394382d2386f7863718726611e6522f630530ef56db409fb36"
+    ],
+    [
+     "assets/circle-check-DE3pJNHm.js",
+     "assets/circle-check-D-ByQB_I.js",
+     "58d1b78b3ed8fed19137fc844c14dfa3d9238085c0db6603bbc70c5d481857ae",
+     "66ea27387793f27330e5ac24aceb832f18cd652658447dd838ae899e91cb7a45"
+    ],
+    [
+     "assets/classDiagram-ZZMXUADV-DUVdE96A.js",
+     "assets/classDiagram-ZZMXUADV-BtJxll0K.js",
+     "b64cdf6fa9770edc398e855e59a64ec2b67d7f16387a42917e1355b825889019",
+     "7b216acf94a67a7e30ef023c5845550041b089161a8f0da8cf27eeff6f09b0ad"
+    ],
+    [
+     "assets/classDiagram-v2-VYDZK3BY-DUVdE96A.js",
+     "assets/classDiagram-v2-VYDZK3BY-BtJxll0K.js",
+     "b64cdf6fa9770edc398e855e59a64ec2b67d7f16387a42917e1355b825889019",
+     "7b216acf94a67a7e30ef023c5845550041b089161a8f0da8cf27eeff6f09b0ad"
+    ],
+    [
+     "assets/cose-bilkent-JH36ORCC-i-fxAU4g.js",
+     "assets/cose-bilkent-JH36ORCC-GP_Y0JZQ.js",
+     "929dace7a3a1bd6ecf3d2c1abe5e3f0232f50c9331973cf1548794485e68389a",
+     "3773748187bbf9880f3aec61dd5b87977fec01bc1830020ebe45defb778cabad"
+    ],
+    [
+     "assets/cs-CZ-2BRQDIVT-B3cf-rI3.js",
+     "assets/cs-CZ-2BRQDIVT-Cmy3P2Rm.js",
+     "8787016b50c25bc95220b0181ea077ec002898edfd64f7e6ef9f53ed91f612c5",
+     "a6027aac2c66df8da0bf11927331b32d0d468ff5234d2f674b91112843a7879d"
+    ],
+    [
+     "assets/cynefin-OW5HDTMX-D1DCf_5o.js",
+     "assets/cynefin-OW5HDTMX-Br0EjjQC.js",
+     "65ca2d78fc3122ff7df611ec14988ca4c746fd87efa29c6a7c28d2cfc38171e1",
+     "eb870d80c10d1816cb3ccf3ec82454238a08ff12087728996cf430a0ad18de7b"
+    ],
+    [
+     "assets/cynefinDiagram-5FMLGOSQ-NOCEP4p2.js",
+     "assets/cynefinDiagram-5FMLGOSQ-Ctpqz1PQ.js",
+     "fd4257ce78a26d32151984d0c0aa7152d605749f8560c0c4ac062a0789bf9df8",
+     "554e8d7282eca3162dfa0a8f88a43e02693685420288a00865f3c6e376c072a8"
+    ],
+    [
+     "assets/da-DK-5WZEPLOC-BdRzUR4X.js",
+     "assets/da-DK-5WZEPLOC-r6a9ePBg.js",
+     "1464a99a133b3806c034da068b61d02fe267e5c1ddd315fd0783caa063d239ef",
+     "7da24cf2ca272912bc3155704ea0524eff947358c7147e57b19ac2ad38001f9c"
+    ],
+    [
+     "assets/dagre-GXQ25YYZ-ChHjNVfv.js",
+     "assets/dagre-GXQ25YYZ-DGutlGpb.js",
+     "0a35c6476376de4537021e898851e8582fa7683d6ab3abbe16ca3998c537999b",
+     "4c9a204266f8f3f5b211f4bced765032d6c1df93687098a2933972c2a98c0acd"
+    ],
+    [
+     "assets/de-DE-XR44H4JA-BHmsGAHK.js",
+     "assets/de-DE-XR44H4JA-Dosm6SFJ.js",
+     "01803a8f84cc1ea816fe6f165d6d9686156e2fd82acdf0442f5ce5bb060d32eb",
+     "477f64074916c7cf407ae39e32ec521722d499113ee66bc5f9e57a0144ef50a3"
+    ],
+    [
+     "assets/deviceGeometry-BRwdsFaL.js",
+     "assets/deviceGeometry-B-OWnPal.js",
+     "c0526b65241cab2b522fb6a671b42980bb37f528c561605d3e7dc3a2ab6f942b",
+     "8ee8bf36eaf5784a05ebdbe5c963dbfdf51fb1c098d4ed843a6c9faaacb57054"
+    ],
+    [
+     "assets/diagram-S7CK7UJ4-Dvn8jD7i.js",
+     "assets/diagram-S7CK7UJ4-PyjTMZrm.js",
+     "c1ce5db02ec6672d176c8fcd7469a6867fa78b339ea7474efbc5628363ef293c",
+     "6055270922559c5ed5490f47dce9503e66bcdf03dacde458258e19ee312db953"
+    ],
+    [
+     "assets/diagram-UQ7AKVKN-CZqouHX0.js",
+     "assets/diagram-UQ7AKVKN-KpHAboMK.js",
+     "af1de6df63f3b3ae8c4fb0e7ba23193674f31e2bfafa3d44c33cb5c8b3b4faf6",
+     "89502e08ef6d07cfee1bb871b9dfb6cd811778158d849184191643f6fdb88f9f"
+    ],
+    [
+     "assets/diagram-VSXAHHWV-CshcZC_U.js",
+     "assets/diagram-VSXAHHWV-DneU9eDu.js",
+     "1642d77e7f2a49c31002836e72d82fba1d4caa1900b79504d9a693dde1a7cacc",
+     "9c5f661a6c17fe6aa2b8f33c525102eb4f32ef7f027a34c7d2677a764f1cd9b9"
+    ],
+    [
+     "assets/diagram-VX7I27RA-BaTzp6vD.js",
+     "assets/diagram-VX7I27RA-B6iHRv4J.js",
+     "53ef631cb985915445c5f8fa299cc2d65e0d6078a93ee41961e80773d08e0153",
+     "9281534c831dfcce2c599ed875d0e22d42fc315f51e45791b14f383005ec97b8"
+    ],
+    [
+     "assets/diagram-Z3DM3KII-BMo-HiQt.js",
+     "assets/diagram-Z3DM3KII-BONYhklC.js",
+     "84a603f63221617f40210191edc37808493e726f3fe7596202ca23c40d10043a",
+     "031e576afc9134d9536e2229387ba1fd6a7b990429f654ba442ccf1b04dd0a69"
+    ],
+    [
+     "assets/download-Bv5I1lI2.js",
+     "assets/download-BHsZArFa.js",
+     "f3b497f1148a1067445524c06d5d48310f5d97c7e2e9ec68aa09f8315fd21407",
+     "ebdd890a32faf2fc7504a2281c21d6df38bfaab9ed1869e11076593677e64fbd"
+    ],
+    [
+     "assets/ebnfDiagram-PWID7BFC-BGdfj8oq.js",
+     "assets/ebnfDiagram-PWID7BFC-w4zLMIDO.js",
+     "71b074abc95086682578d67ed26a07eca9ea00095c7612be89a5b1f3fadffc10",
+     "046566c6e754808aca4e5e95398e7516a2fd3588796931dd70568032b3fb4873"
+    ],
+    [
+     "assets/el-GR-BZB4AONW-Bqft_Uce.js",
+     "assets/el-GR-BZB4AONW-DnKxDQjo.js",
+     "b928fb5976d4eb6a239f55a1633a0cf373fa7fd92666abbb3d85ea12632e6bcf",
+     "60c6840b4077c8139ae6a9f9c787a5e43eebf85752916ada78f5754c9c56aa8e"
+    ],
+    [
+     "assets/engine-DVmmC3vu.js",
+     "assets/engine-JaZYGK2r.js",
+     "71b160528cb3b0bdbd8e7b7f439284e5c2b71112ea4592fb8eece655def1e84d",
+     "c8967de0d5490e2029d9cd2139430b0c20568cc7c65b3384be8844a44a1af27b"
+    ],
+    [
+     "assets/erDiagram-RLTQ6QDP--Y3-xdoX.js",
+     "assets/erDiagram-RLTQ6QDP-DyNMTjE0.js",
+     "b15a6f8b366a4d84f120aabb3b7c06394ebc352bf647631ac48192f8b60277bd",
+     "53e44ec6d8a5c883853b4b8e364a6c10419d17181b9ae151b443cc650af58dfd"
+    ],
+    [
+     "assets/es-ES-U4NZUMDT-BgqpKXmP.js",
+     "assets/es-ES-U4NZUMDT-BWN37OPt.js",
+     "0ed1c60efd424939a549ed7c3997d79b9bf43c64f6d867249c7ff20e94db9dc1",
+     "8728c32b3e1f862fa0bcbdba7d04796ea9dbd95f8b9c2a1b8cd86f50667000d4"
+    ],
+    [
+     "assets/eu-ES-A7QVB2H4-rr0-Jwcv.js",
+     "assets/eu-ES-A7QVB2H4-DieDvwLk.js",
+     "b3d610623fb7317f49444ce4da093290a92922a3d555db8ba1711c20666e9619",
+     "26bc720ea65555ce6dca955364a3931fcb934ca10291db9dd0c2f5e5d93eb415"
+    ],
+    [
+     "assets/fa-IR-HGAKTJCU-B2qs_iSi.js",
+     "assets/fa-IR-HGAKTJCU-BwNkxgLe.js",
+     "c38a7a12ac4e7558727bb5d7ab86e9a582a654c6a877fcbe1a1a9353fd11670f",
+     "3c1b9167ba73073924781fd03555d7cab630cf8524042d0f2e6ec278a8efc756"
+    ],
+    [
+     "assets/fi-FI-Z5N7JZ37-Bz5BZcbX.js",
+     "assets/fi-FI-Z5N7JZ37-IHOb0Oa6.js",
+     "b77a511295cc127ab7117c71831eacd1652884e8c2c86abf976b0352b419d151",
+     "a2956e7e06f668c60942e0c87516c3d5c6c2b5bcf643280fd4fe79eadf88b60c"
+    ],
+    [
+     "assets/flowDiagram-HODETNUW-zqa3NN4H.js",
+     "assets/flowDiagram-HODETNUW-DKriKPAT.js",
+     "c80eafdcc162479aafede193df1ca0be2f4ea560ec1b355358c386dec2f4e842",
+     "e3015c56ec85bb78defaaabbd83dbcfc54d3f69d6780c2c4b9151f8845146641"
+    ],
+    [
+     "assets/fr-FR-RHASNOE6-6Yg1Urhg.js",
+     "assets/fr-FR-RHASNOE6-ByteHxXV.js",
+     "56a97c544f0a4fbe39dfa4b00da22263b9f10ed61a8d02b80b235ce4a46ab1ec",
+     "00ffb8b342b2be066d0d283c97cd66165ac1495755dda244e75fad11a12d61e8"
+    ],
+    [
+     "assets/ganttDiagram-EL5Y4UJY-C5vvVqrk.js",
+     "assets/ganttDiagram-EL5Y4UJY-D1xEziLK.js",
+     "712339ae66afc9a63a7e25723deab87fd485f2e8555f4397a00ad6aabb70bf06",
+     "1477884bdd25111948063697cddf12fcbf9194c9e66d90be74460ea772574d28"
+    ],
+    [
+     "assets/gitGraphDiagram-WWUBYQGX-f7XQgbve.js",
+     "assets/gitGraphDiagram-WWUBYQGX-EDX31cgm.js",
+     "cce76611629733ad2fdf2f7c6d2a4b6ea8687fc5cd063d36e61a33c78169f89e",
+     "7360eafdf0fe6ee4487026d0a8dfc4d1bc8d4488cebd70fac4c5353722864523"
+    ],
+    [
+     "assets/gl-ES-HMX3MZ6V-BszKYzaz.js",
+     "assets/gl-ES-HMX3MZ6V-Cd920Oa1.js",
+     "c01297fc2a4a8235907ef60396243b7f5fb34232cf254f847c14e1d2bf7ff55f",
+     "3f471abd0143e7091fa55636a140056f23914c80801abec6836eb9b3f3f0199c"
+    ],
+    [
+     "assets/he-IL-6SHJWFNN-CK0QEpqg.js",
+     "assets/he-IL-6SHJWFNN-HrBg9My6.js",
+     "243930c35182c8999422ddf93873d69c8b1918cf4488faa9bf09a6053e5b3003",
+     "62a33418fdc38b7fb0a2dec25b5818a9e73b90dbdd7023bac6717cd5f78c04f3"
+    ],
+    [
+     "assets/hi-IN-IWLTKZ5I-BWmBLCuR.js",
+     "assets/hi-IN-IWLTKZ5I-DmaIoO6H.js",
+     "8d40ced2dc91c8e09fb2445c75a4b5e7df6040f5a232ad48e3ba6fb56de6d6b9",
+     "d6adc6876f87563ee574183a31ac6f8772a303d44d30deec8366f8db788e4a3b"
+    ],
+    [
+     "assets/hu-HU-A5ZG7DT2-CYcCI_hV.js",
+     "assets/hu-HU-A5ZG7DT2-X1dwL5PU.js",
+     "3dc94880215cc2eb836689494b07aeb45069277f4b25cd2d71635690c739cf6e",
+     "e2b70c69df1f2100ac9651c5fa0d117a547d04a83cb0ec9d4590e27d4f3e771f"
+    ],
+    [
+     "assets/id-ID-SAP4L64H-BzCE-6fy.js",
+     "assets/id-ID-SAP4L64H-DxAC36Aj.js",
+     "077711c3a30c0c27bfb84c2a7eb83ba6367def8003998a4d49d44d8df2fc58c2",
+     "81e0256fd7eb618b0db0a74c58c637c17a697d03f2bbe2d23a6c2fe1db2c8743"
+    ],
+    [
+     "assets/index-RcrVRFoM.js",
+     "assets/index-D1ONMPb5.js",
+     "c845ae0e0473134fbc2a254f3442c84122be0bf0f8ecbd016ff9be9f1e32936f",
+     "f6850e6ce820bb875d163d09803196b9f455954714636592d67ae545f073825a"
+    ],
+    [
+     "assets/index-ape56mst.js",
+     "assets/index-Cf-TRfVX.js",
+     "2bb3b873d205ba5e216839c8d0b47bda2de9a6f3ef318a618099370b498aa716",
+     "6ab41e81d7fb32e9227bcc15dd7f92ccac6a1329fd460160e1944fe1a9355f85"
+    ],
+    [
+     "assets/infoDiagram-27XIBGKW-Rz_kMbsc.js",
+     "assets/infoDiagram-27XIBGKW-CqyLXgv3.js",
+     "c5f85970a5ec98f80e828f4873189c1d1e2f8a17cfc610e39a110ac6515c50e8",
+     "c7d69298e256201c61a5ce28b644b45e4094aff11abfd76ace1f3af137a048ac"
+    ],
+    [
+     "assets/ishikawaDiagram-5VMMS53U-C4Qm7IUO.js",
+     "assets/ishikawaDiagram-5VMMS53U-Bw1yVLbq.js",
+     "800f20e0eb2fb591701ab4717822934a214d001d45409040830579fce5d39f2b",
+     "3088b48ceacab895f483d66118fc1fcaf9a3acca683b53055267f448f5f4bf06"
+    ],
+    [
+     "assets/ja-JP-DBVTYXUO-CwQEzDI8.js",
+     "assets/ja-JP-DBVTYXUO-dv2T9D6Y.js",
+     "2ef968b69a0edcf46fffd370b284eb8a989cc06de828dbf66fba3bd1c8c3e9dd",
+     "fe220b1426638ce3a6cc4e39906fdd19c9a1562f36a6a2184c5f22e4d6de6923"
+    ],
+    [
+     "assets/journeyDiagram-3NMN7TZE-BDn3g_1E.js",
+     "assets/journeyDiagram-3NMN7TZE-DRL8DMxc.js",
+     "a220180d26bdc924cd7626b1c68a176247f6aeea0aac00177a94356e7d53289f",
+     "02d63cefcc66d6376a14d199913be23539a0c9a5e6b2eed4acf4e0858fc670a0"
+    ],
+    [
+     "assets/it-IT-JPQ66NNP-TaWxVbVN.js",
+     "assets/it-IT-JPQ66NNP-Bj18698q.js",
+     "dc79069cebd52b874386b5af15b584ac60b0f40a8f34c2f89bcdc988b40fdcfe",
+     "50c2171741182e23f89d06b437953480a14eaab4f06134260d5d05c5581d776d"
+    ],
+    [
+     "assets/kaa-6HZHGXH3-DM3JhSX_.js",
+     "assets/kaa-6HZHGXH3-CEK4wgON.js",
+     "22f8c1f4d414bf4627158842dfcc2654f8159152f853e9ea461379eec7192265",
+     "a93aa7d41488cdfdb7c096b7a95cece539f7d34666a9a80a3295c712ba63fc92"
+    ],
+    [
+     "assets/kab-KAB-ZGHBKWFO-Dtbnwxfl.js",
+     "assets/kab-KAB-ZGHBKWFO-CYjE6DA6.js",
+     "e460aba6fea7a9cbf4db29e5bc7c784898e311513b37a3b3079b7a9f29efdbbc",
+     "4576f34af211f019c846375bd243ef74cf9ff8e9776def12f2d629405c877b6a"
+    ],
+    [
+     "assets/kanban-definition-UXKFOSKX-clYr8BGp.js",
+     "assets/kanban-definition-UXKFOSKX-Cgiv5UMF.js",
+     "91eb963f527cf98a5f2164e37be03c132abfa820fee8108cadedbbc55114eac9",
+     "06715b6144a4e36c701b108cdb3f57b97037cefc08d26d73d581e8ee9905b8f3"
+    ],
+    [
+     "assets/kk-KZ-P5N5QNE5-6L1llvgc.js",
+     "assets/kk-KZ-P5N5QNE5-BYLlqdN_.js",
+     "f56a869a79d31168d63b09da8f195ddfca9001e39cffa649649b1755373c3181",
+     "a30ed1dfadae2e1e8dba4dabcd81b88fa59133a87313f3fc26ca07fba1a89c9c"
+    ],
+    [
+     "assets/km-KH-HSX4SM5Z-iArFQsJe.js",
+     "assets/km-KH-HSX4SM5Z-DHB_FPcl.js",
+     "fbf78dd1df4e1fd486c9daa8ed547e6d402b3dcd5d69e453a4329d4074e43fdb",
+     "310fc500522f50e8ff0b7d0cbb2c4a9eb403d5ed8b2784cf54652f9e39e22e2d"
+    ],
+    [
+     "assets/ko-KR-MTYHY66A-CuC3fbLh.js",
+     "assets/ko-KR-MTYHY66A-C66JTo0f.js",
+     "f7680a22a5d62713434cb4c4cb4fdc43b09b4c0e1407bd3e2ce514374f41a5a8",
+     "224359fd56e71d9d684bca9a81d89083e67779c56abe2a0cf2e620d1a911a988"
+    ],
+    [
+     "assets/ku-TR-6OUDTVRD-B4HV7Gwq.js",
+     "assets/ku-TR-6OUDTVRD-D5awtjUe.js",
+     "0a5c4b8cedcefc8a6e6c67871ce6a61ba34fe3b2cc4de14f9ac4f3f815b62d9e",
+     "96463814f1e3b4ab8ca581d42a650f79b2585887db94c8b274a999d7b10c7890"
+    ],
+    [
+     "assets/layout-BZxYNLcO.js",
+     "assets/layout-Dwiz1FZ8.js",
+     "03747f80513149a479a58e7154172150ad82f9367532ca074e3914ec9893d4ba",
+     "7f2b1d2b7471940ce6cf912499cf5af9171cae56e7a9fda787b094b961ab444e"
+    ],
+    [
+     "assets/lessonDocument-CtaqLH9p.js",
+     "assets/lessonDocument-GK4bKg31.js",
+     "1fbb4f62cee72cdd6fc52f652f993fb44330d559ae76a300e956aca2a1a1c79d",
+     "7ecba5230c511a63188ced15d4e2e22a14983d7cb4b5b8a911e9083212a7b1a5"
+    ],
+    [
+     "assets/lessonEditing-C9GvdvqD.js",
+     "assets/lessonEditing-D6axgCwW.js",
+     "6e65820ae1fa5d5d96ac85e62aeb860c9171ad4a9d4bd2c4fc2834d20b913063",
+     "14f892b484b7a32affa1ceb2026c0547835af7968fd2c7383976e50163d07832"
+    ],
+    [
+     "assets/lessonValidation-DTxwRSj0.js",
+     "assets/lessonValidation-Cjab98bR.js",
+     "3a4d27a5a5c73c16ab71e98e25f85a70a21ba306d4161e7405bb1f445e5b49c8",
+     "08d6d6172078432c128ce751c73aa83969d8701fddfb5aad380516350de58795"
+    ],
+    [
+     "assets/lt-LT-XHIRWOB4-gFdw0pNA.js",
+     "assets/lt-LT-XHIRWOB4-I9RXqADJ.js",
+     "75786183fcf12104e1619dd23ef05803c4123aec0c7c5643cc91068032cc052f",
+     "56e8bdd8888b586ac5f2895fa96e1f5faa77a7484f9b7c3511e3ef8dfb05c466"
+    ],
+    [
+     "assets/lv-LV-5QDEKY6T-Cw4UFz0j.js",
+     "assets/lv-LV-5QDEKY6T-CxKijN-D.js",
+     "0f9bc4a1a0c5285429a002a971a216dc951e92277524733f0c7d951c68e816ef",
+     "f0c97f7e3842dc14d964d92d1dead53af39e0e1484f70e99d4e179ddc1e2b5cf"
+    ],
+    [
+     "assets/mindmap-definition-YA3MSWOX-LLCNC0C9.js",
+     "assets/mindmap-definition-YA3MSWOX-CSMC2PKE.js",
+     "34c4587d4a44c30354e968b8d2766c7bffd76ae2d986490ef8653e2254d53fc6",
+     "3178f9667c7e202e858698ef264cf59c2740de519c19dfeee0e9a54da7781715"
+    ],
+    [
+     "assets/mr-IN-CRQNXWMA-BOrfDw9y.js",
+     "assets/mr-IN-CRQNXWMA-Bfn0zHYm.js",
+     "c0713ece6e31d9efe59e19b47bb9d956e0cd53f47bad7a60029bf9fe9077107a",
+     "9818b8beac102f8fcebb119c1e496890d34eed5ed4919011d02bea50ba52a5cc"
+    ],
+    [
+     "assets/my-MM-5M5IBNSE-8p6S7uJa.js",
+     "assets/my-MM-5M5IBNSE-BTOquj0e.js",
+     "64c0dbee0f29a8818a4419cbb63c8932316c2660ca71eacc0551e6f2d028200c",
+     "43d9f0814eb35c93798e8851977935cff93a3cd51dbc34e43188f3ec7bdcb594"
+    ],
+    [
+     "assets/nb-NO-T6EIAALU-1-7AS-Ge.js",
+     "assets/nb-NO-T6EIAALU-BBn6qCDK.js",
+     "9050a0df45a21a11df3958984c1ea2f2219a6b51c54f28b5e55b4b64bceddd94",
+     "575590c40dadd5668d871a1f85fb030750f193d419286a53fabbb4a101e2b403"
+    ],
+    [
+     "assets/nl-NL-IS3SIHDZ-h7buNK1F.js",
+     "assets/nl-NL-IS3SIHDZ-XW-BPrMZ.js",
+     "344e13eef4ca031c19e2cff3969f031c8cd659498adfcc285038ed2846403d66",
+     "0820c26e8dde463bfd347bc05627fa2f41df86de6d7555b6dbf9f27eb68891e6"
+    ],
+    [
+     "assets/nn-NO-6E72VCQL-BoEikHSI.js",
+     "assets/nn-NO-6E72VCQL-B7dnLnVa.js",
+     "6757b9104a13fc7f9a447f10a55fd9ee00773f0f430a0240bf95579723f08f3c",
+     "dd2826bea1e384f8e32b116e7aa33b618af8af63e75161645e89c3ed0129190f"
+    ],
+    [
+     "assets/oc-FR-POXYY2M6-kb9hwvsk.js",
+     "assets/oc-FR-POXYY2M6-BZ7B5KDg.js",
+     "a1fb64c2a763f11e55b86d11f6046d98a85f7bdb309d187d61e3413a5519e8ef",
+     "6842c7223522df4de1de3b98e1e0efcdc9c0851d23468c4901909f887f529355"
+    ],
+    [
+     "assets/pegDiagram-XKGWAZYB-DRCv_D39.js",
+     "assets/pegDiagram-XKGWAZYB-C9ARQkWa.js",
+     "541a3cc26810b465805e7363870745d6d1292780826d4b16a603c5cbaba501d0",
+     "0c816e1eee0407a6b7bc5ff00050bc2666530acd7d2f7711178c52041b157353"
+    ],
+    [
+     "assets/pa-IN-N4M65BXN-CbtFrv7f.js",
+     "assets/pa-IN-N4M65BXN-DSSDpe6U.js",
+     "d42fbc711076a18a888e89d065e9bbd988cf09f6a226f595f98538980a3b8a3e",
+     "628a683ea4f7595f97fd1851964c44671a26c1c65a6167d733db3bf86da9b5e9"
+    ],
+    [
+     "assets/percentages-BXMCSKIN-ClDo4i1i.js",
+     "assets/percentages-BXMCSKIN-GhbJL_1A.js",
+     "8f78ca00daf98d2174ca63ab36f30a103005232adbf33cacab456a8262a2e41c",
+     "c831730e4deae517a795a86e85355b8a4b71883d2389046e688af73ec688ced8"
+    ],
+    [
+     "assets/pica-CIzW4FfI.js",
+     "assets/pica-C_IB7Ib9.js",
+     "c47b43a544858d65457ca248abaa2aef458d26633cbad041759ba0fbfb80a437",
+     "44823915745e90c2fe17ce77965bcad451247b5252eebcdaa965041134893e8e"
+    ],
+    [
+     "assets/pieDiagram-E7YTZNPT-R-wcFsXt.js",
+     "assets/pieDiagram-E7YTZNPT-D5otcx4T.js",
+     "cd0eafd8ff4a851f63be691ab858c0c0299b03519c3fa532b7633557899eaba0",
+     "44c81ad3bc27c9ec69ae7a8b48ef9b56ccaeb80467d300f02eec9a147d1b086d"
+    ],
+    [
+     "assets/pl-PL-T2D74RX3-qwLJ9WGM.js",
+     "assets/pl-PL-T2D74RX3-DmKCsDqR.js",
+     "194d60504983575c028fa000e3f47551a632f41c1c38a59fdd99339ceee9278a",
+     "6965484c4bbf8e995ec074eaad14c1f42af4a4d05daf02cc1f56ec29efd2d2e9"
+    ],
+    [
+     "assets/plugin-27KN4vM1.js",
+     "assets/plugin-BNJXQaJV.js",
+     "f0d9ce6d9eb2767f1235787e146eec2d326485b50e2bcd01972fee3bc7578b3d",
+     "f023b6b14357a1f8527069bcabe1291a2433113005fb9142ca952c8bbb98e8d4"
+    ],
+    [
+     "assets/plugin-B5Rpr86o.js",
+     "assets/plugin-_sJ9_K38.js",
+     "1503833dad9aefbe446bbeabf9e9af8fc1d252dfe8996690273dc99ddc22a250",
+     "9e954b56cfbbb7c819864d3251573bd954fef6b2c1e040d09991c09a19d55f3e"
+    ],
+    [
+     "assets/plugin-BAjEF9Zz.js",
+     "assets/plugin-PumnjK6d.js",
+     "f9ffccb2b90a52f19eeac260bb63c98227545690846800271866c10b8a86e4c0",
+     "6b4ae412b4d89a1ddbb6fd0d81174c9c99a48b978d16d1e20b0d2e9fddd018e5"
+    ],
+    [
+     "assets/plugin-BCNAE7lz.js",
+     "assets/plugin-DFdW6Wdo.js",
+     "327542b6a6233a106c2129ab1134108cffec64747b3b3632eb5056480e7d68ef",
+     "828626d1a43ed74841e6afb0216d1ebc5b7a21817ef47ce4c80ecc9473b61e9b"
+    ],
+    [
+     "assets/plugin-BQ58ST9N.js",
+     "assets/plugin-BNqrTvsk.js",
+     "f0e1aad6eecfb01f62e6a85ee8b09df936afb5b2fd35ed958e6209bc34a3c897",
+     "7ca0d27fbb8490c8a10e8ee7106d36d311382dd7cb39b6326fde74de173bfd95"
+    ],
+    [
+     "assets/plugin-BQzRL-LM.js",
+     "assets/plugin-B322u8is.js",
+     "3cae08c604927aa79c8e547bfcb8c6b3a82fabf1c627b15e434119159dbb876e",
+     "10ce7007dfe8f8cf84fc8ce2888078feac4e656c0dd6ae37a7fd4f8bae989d98"
+    ],
+    [
+     "assets/plugin-BS-FQv-1.js",
+     "assets/plugin-CSjeEGSJ.js",
+     "fcbb09715535fa249da08427445d8fd863e26d9bbe40a9f6ae094fb18f0e18af",
+     "3cc6eb2c7e79ab29be252fa02a19b1032edbd2460fe876a70a6a70bb5f884874"
+    ],
+    [
+     "assets/plugin-BThae6zq.js",
+     "assets/plugin-Daqb9yHk.js",
+     "10baf77b713e95cf56b7f965c5516fd8302eaa92bfb2ba9530733cfad8c300fc",
+     "d37bf34aa0fdf8ceefb8dff91be02dd9a940ecc768cc81926a137cabdf861ec7"
+    ],
+    [
+     "assets/plugin-BWPceNld.js",
+     "assets/plugin-CJ2_8swm.js",
+     "65a79a85b8103a7ae96b6dcb8915bd93fa2214574b7bdca93a5608cb8ebe9c73",
+     "32eee6428f2c0148098b6547c3a481768c5ab6d83a86fb8d2b2affd29311d578"
+    ],
+    [
+     "assets/plugin-BXJVWTl2.js",
+     "assets/plugin-Bz4pdUUm.js",
+     "e93e434d0fbe1b8c3bd6290183a0baf435bd25c540ce0234d313e742b47cb8b7",
+     "8530bf68861f9cc1bc4f420e9c4c0482fbe4cec7b8e7fe1c7408d095d2903d28"
+    ],
+    [
+     "assets/plugin-BZTL5BB7.js",
+     "assets/plugin-DFN_ZDu2.js",
+     "e08ce3b8d942cf24acdffae09afb1c5086d235bc0c6346a9e2782db23c51918e",
+     "d39f1cbda592dae86f245e95e88b79499737b5afaa30b227aeaffd6dcc6ac9fc"
+    ],
+    [
+     "assets/plugin-BZd5uzoP.js",
+     "assets/plugin-CMZwYyyU.js",
+     "13d03eb705491ab9c318b04f1f1ff8f63e424ad71afe1eb60e3387d7c9ce96b2",
+     "adb4e98a1a4186233b91c593b9101e01c1d2e2d008fe98e4158309be38268004"
+    ],
+    [
+     "assets/plugin-Bd1y_q07.js",
+     "assets/plugin-C3qpGbZ_.js",
+     "a774dd57345128f643b8d51f1ed5b68ea0c5fbd09e24221f4ca38a7049dd124b",
+     "206a34a6a3876b976ba5e7313fe3568a0d604a83167ea55d2788980334ab40fc"
+    ],
+    [
+     "assets/plugin-BhrrZ6Fl.js",
+     "assets/plugin-mcFfQWXe.js",
+     "cc67da30c83f5700eca9d7bf5be3ca87dd52105e9874902dbdefc484766b3bbf",
+     "eb55b5f3816b4cbf96d8e6ee87c7848eb88925310790fb4e709b6ba35440637c"
+    ],
+    [
+     "assets/plugin-BjKxjn-d.js",
+     "assets/plugin-BWAh2xJv.js",
+     "87eec062773d0158620a49b0926924afe3fe885a358cce277573de8fb1bf037c",
+     "86cdb569f82c629c95ff1b15018dcf8016db90fd2733ac1024e085f0400c1ef9"
+    ],
+    [
+     "assets/plugin-C-c3G-O2.js",
+     "assets/plugin-CpgVkYaz.js",
+     "cb726ece6db31ef74bcb7d025e7c4f2ab5bad3d49c0eedcde2cacff851952c1e",
+     "3e96a371b772db34944791283636f1ae644d2b94595d84164243519aeb732f4c"
+    ],
+    [
+     "assets/plugin-C2c2rMq-.js",
+     "assets/plugin-C-2YcohT.js",
+     "cbfab938fbded472462cc5c5beb0b268dbf9ad3eac0a409cdae4bc7c79c6e15f",
+     "c96dc7e1be6054cf515aa87a39a3d8cb78f9692369743d2e48dd7074ed04143e"
+    ],
+    [
+     "assets/plugin-C5s3F5KT.js",
+     "assets/plugin-gK4ri1tn.js",
+     "6dfd92527ad0da4b39f0f37e079dc465dfe82e487a986f49a40a51acc040d886",
+     "b58319437eccdbdaca70b870c331fba486c6178e94745a2284739dd129b186b0"
+    ],
+    [
+     "assets/plugin-CBvzpRVR.js",
+     "assets/plugin-CWlDYRIh.js",
+     "5122dfe0f8dabadd00f54ce34621a43987f2dea16a01cfd758ab04c256a69901",
+     "34832988eb22a6faa24e4970584839129610b601f21246fe9b1cfb3db8e3796d"
+    ],
+    [
+     "assets/plugin-CFfssaVe.js",
+     "assets/plugin-DHOBopqv.js",
+     "d7720a74fcf04e89875c4c7b697c403d8cf37058b807908c176d4a70970ce2e7",
+     "0b52d6aa46402a1a5fb98b2aec14823c28ab0d08dbc8eabafa6a0766d2951506"
+    ],
+    [
+     "assets/plugin-CIeobMQd.js",
+     "assets/plugin-k6L_w9-5.js",
+     "33588d3ab6cf65a886701bc584f6ac7c993d50ef8be7da7100755cca6ddb681a",
+     "6ec042cb4649827d7240fef6d2d9cc664f9f655ae5d69a445a5882df71582790"
+    ],
+    [
+     "assets/plugin-CMlTZl05.js",
+     "assets/plugin-Dr_rMzCS.js",
+     "cff51aae6959078087f270472a4e8a62473d1472268e3f24b704acd8178c43dd",
+     "79815fe0cd25f537bbb0c7674bc038edb1d9f31724af3cf0125b5eabcd79ba21"
+    ],
+    [
+     "assets/plugin-CV1lylA8.js",
+     "assets/plugin-BoJTrx7u.js",
+     "cf6b261e700f59e649fd91d1527b1921e947f0a5da8faf6bebb424360b267369",
+     "87155930b5bdb131d52638f129a35930bbec6fa0b1874ce9fa6bda8442004020"
+    ],
+    [
+     "assets/plugin-CVhFc6Uv.js",
+     "assets/plugin-j1pxFm2p.js",
+     "09ebf2cf52270d84e9cc052447d714f9c7f9fa2ce5f154be61126aa677c131c6",
+     "964d1f868f64534a62cfa4ce94761468b245177be5fb94794524a2f201add393"
+    ],
+    [
+     "assets/plugin-Cjr5xC77.js",
+     "assets/plugin-BQMgH-HJ.js",
+     "d8207041abc805b76bc7fc1e41c2a5ebbf15cf8f46bbf677c114ff84b984222d",
+     "a17e13f8d2bcb14ebd663e6ce8f30ffa13b75c8322786f037b78fa859150937d"
+    ],
+    [
+     "assets/plugin-Cl4dLP0s.js",
+     "assets/plugin-DHxCqKyX.js",
+     "1e9a7878821db538244820bda5d6feb050d1026d18da7a6e2a51c9cacbf3932f",
+     "2c570788063915b7b4524cb6fe9c7ea4503b33c4ee27ef25342f708dc7174e9b"
+    ],
+    [
+     "assets/plugin-CtEe46gh.js",
+     "assets/plugin-CYe0Kuwg.js",
+     "350e78caa636b16c8c0af9aafaed35f4189447024b1fb45c63d5592c3ba0925c",
+     "b8b1d53e06c95a3b6e5f3521d564941af3743a1b75f20c19b02b5c90585bd5fd"
+    ],
+    [
+     "assets/plugin-DBJqNwfh.js",
+     "assets/plugin-DsZMPUks.js",
+     "d523ca72408655093f23ed437ccad35b4ebfbe64a28fa3498f8ace0cbde49c61",
+     "07aca58bbb0c4020b29617a482a240fa7f2dd1f5c1efb64667a258d1206ed2e6"
+    ],
+    [
+     "assets/plugin-DJ3NTG9A.js",
+     "assets/plugin-CohOJF9H.js",
+     "7d204fd44240255ad4f61226ae14827e1a4f1212a8015eb8c69dacc3eaecd0c8",
+     "08304dbd78406ac76cbdafd9154bd07e4bc5e60d04c20562051fb62906b3f0bd"
+    ],
+    [
+     "assets/plugin-DOh0wJdp.js",
+     "assets/plugin-cJ8FKdqY.js",
+     "b10cb54321c616fd6e2291bcc714dac50e3981d10b91fdf11cd5549481f77c8d",
+     "5710e7b8a98402d0b036acaee3789bf2dfbed7c8788ea2a19fdc158b8e74f219"
+    ],
+    [
+     "assets/plugin-DVgXtm9f.js",
+     "assets/plugin-UB__LT_N.js",
+     "2f240d8b5bcece43e09dd61180795b84921aadd26b5e4ace030d24a43aec6313",
+     "f0eec7d9de4070e112bda9adbd3b18575b0c803cbf74082a294737042f646b41"
+    ],
+    [
+     "assets/plugin-DWVXR9i1.js",
+     "assets/plugin-flfBL4Zt.js",
+     "b496706e8fa86eef4faf654a3924fdd7aef112dc292dc5ea0799ad4021531352",
+     "45cb197446af71bf07110c343a86888ad36c4941620232240eb7ca0c79043f23"
+    ],
+    [
+     "assets/plugin-Ddrp5Ae9.js",
+     "assets/plugin-CwjFXEN8.js",
+     "e9dedd67d8de5ef8e98b974af7a1a1553f8a89ab6ae8ea2747856e8798cc01e7",
+     "45cc2170e70da03e69a30e81493443ff0fd0a4e41c7afc07b8e18a1997c0e36b"
+    ],
+    [
+     "assets/plugin-DkfskZTC.js",
+     "assets/plugin-yKZCFhOC.js",
+     "92fdef9a3b65a019bd83727b39e42b5bcd88c2b2407fb421e321a4b9edc1fa5b",
+     "c66ae4b6e289eddd9d67111be699a338bca8ca910ed891646e6e753a056ee72a"
+    ],
+    [
+     "assets/plugin-Dlj3Qs63.js",
+     "assets/plugin-Byd-z6q3.js",
+     "5eb4e04c010182ab4ba4fe94dbd8777a722865f603a6f5d6082dbedb3b8e35d8",
+     "624b09679baa2e7a1a4d60b06f8427135d5189ce025bd29f2fa3de3b7b2efa5f"
+    ],
+    [
+     "assets/plugin-HmQDUs-s.js",
+     "assets/plugin-B-_5_1Mr.js",
+     "0161f520bceb97f49ee1e1d213bae0af3c7bcd310a9c1dc7a5ff9cdea25f9c7c",
+     "75d453b2fcd9200b7085acf688af0ac2fc67796bdc1a3171c3fb513e281a3816"
+    ],
+    [
+     "assets/plugin-M6oA_PwX.js",
+     "assets/plugin-ifXg-2-y.js",
+     "89a8ab76b3b67c7df6b0ad0c66f8c673484b37fbde562b12a02b47a22624ae94",
+     "d644dac5237f6b0763daf3317c9bf69757342b9bb40e8f4c4cf1094a962476bc"
+    ],
+    [
+     "assets/plugin-YgwkChXt.js",
+     "assets/plugin-bQfBZm37.js",
+     "a9d553a7687f4558fac405b1787bd47659c8457ff0045bb904babeb6d3c20829",
+     "15d2d51e06365eaf1460f4cb75c38c26035b5f80b44fa17095f1292ca901f377"
+    ],
+    [
+     "assets/plugin-_3rmHyBt.js",
+     "assets/plugin-CltOx8-K.js",
+     "65a6ca2adcb4ced3047e99c14a723592436c9765c7e9a99bc921cc72b941dd37",
+     "15a8d9c07aa99227027297738b0b885d779e3244a993b640b99357ac89949094"
+    ],
+    [
+     "assets/plugin-bMRFYaiW.js",
+     "assets/plugin-BRRRRlBG.js",
+     "2e6c479ee3a97ca0eb8744e3c97518ab7d7ff53813b1e0d19d24a399e9317979",
+     "d336bc5213aeb4cbe8d48942519e81f209d8d7fd04abe0343d25ccf7843388fe"
+    ],
+    [
+     "assets/plugin-i6jhK5Ff.js",
+     "assets/plugin-Bm-2LOYe.js",
+     "5053b006a8f77f9e455751dcab38939600ccbcd0dd5682512b1cfb35f4d51b3c",
+     "9e0aea9664b975571ca60495267c2e2554e6f840ed5f22e52bfcd2fc38e21c86"
+    ],
+    [
+     "assets/providerCheck-DLlNXADi.js",
+     "assets/providerCheck-dRr3ZcGE.js",
+     "63c2fc9a9bb214c9f1fdbbc0a804bca67aad2d5936bb7bb8e62c67ceb8e08a71",
+     "6750a87573090b00c8b5cce7761355f0609fff7837b60c8af1fa9e9e1c2f7c93"
+    ],
+    [
+     "assets/pt-BR-5N22H2LF-ohqW1wQj.js",
+     "assets/pt-BR-5N22H2LF-xBpStkCh.js",
+     "c44270bb24b26fc731ec91015727b80e89dc434119a2233bee771b563878e8e1",
+     "6ae38b26acb18784ea2fc44ec15b6f282217eed692778adcce0d866015c2ac01"
+    ],
+    [
+     "assets/pt-PT-UZXXM6DQ-CK396Vi2.js",
+     "assets/pt-PT-UZXXM6DQ-DV-uRYNV.js",
+     "08729177bbcc95570b2983e10697637ef5f0a30b4eb9cf4478b7cc084c8d7331",
+     "30de3df5a420801332c595e1cb2d75981207f50fbda2e926cf3ceba069242000"
+    ],
+    [
+     "assets/quadrantDiagram-AXDQQJYC-DDbMRjLl.js",
+     "assets/quadrantDiagram-AXDQQJYC-yiUeuX4B.js",
+     "0529561e2bbeb33678bc9c1fafe7fca0481e1c5aa6caf68046bca142bb7de581",
+     "b2c5e88bb9969589b758c32d50516b29f899cbd2fd57f260e86f8567789433e6"
+    ],
+    [
+     "assets/railroadDiagram-O6MQD6OU-CKTrk1dg.js",
+     "assets/railroadDiagram-O6MQD6OU-BxuVFOlQ.js",
+     "8b8ad6938055e0cd6a8427990b97c57c4a943e95b6ca25e8bc05ad8f56be60de",
+     "e1bf91931f7212fa292da875e1c30da75498ab8b0bbaba2744c318ffd3f37f1e"
+    ],
+    [
+     "assets/refiner-BJ6A80ol.js",
+     "assets/refiner-CXbPbA2Z.js",
+     "73a6546800304b2f15e6e54b53330c6fc6764744b0c733b030f58bb684b43d57",
+     "766bb8e8233b492fe2666148cd13bc2f57b658ec9e600674f2c053aa2d4404c1"
+    ],
+    [
+     "assets/requirementDiagram-BXWQKSXE-D_Y0pDng.js",
+     "assets/requirementDiagram-BXWQKSXE-BIJGyO-p.js",
+     "d8b5a476a1658057b45c40cd4f0acb4724c4ac0b8b28a58c2bc0958e29f4c3e2",
+     "6f2dc4a48cf13c1b3af029dcfb2efeff20b12b4516dad26105969175acddf635"
+    ],
+    [
+     "assets/ro-RO-JPDTUUEW-Ta6zN7Qn.js",
+     "assets/ro-RO-JPDTUUEW-Cc5yXXtj.js",
+     "b795a2752b9b602537059c778c963c2f039135d3ae03075a5b72e0c628ee779c",
+     "5a39ba375c828ed3237257b8a029748e85b6b57ac69aac343c1762b796c64d84"
+    ],
+    [
+     "assets/ru-RU-B4JR7IUQ-67wn39vR.js",
+     "assets/ru-RU-B4JR7IUQ-BcXqNEL2.js",
+     "fec13cb831268f5a65d5cdfc7c4fd67135657786b1603b058a4f113baf56c0f5",
+     "95bb9ce90396f81ea3e2cf1c3a6ec1cbc465633ac6297fa7080e051ed5f85a4e"
+    ],
+    [
+     "assets/sankeyDiagram-P5KCCOFB-BEIRxyUj.js",
+     "assets/sankeyDiagram-P5KCCOFB-DacUdho1.js",
+     "91c2025a1c8140d24ec2d7c33e74407533dac00911e46534eb0b83a7c972a3d1",
+     "83fc82c8270213b7468bee532f4d01f2c1b3d6e720a0158eae524a3b9ee07bc5"
+    ],
+    [
+     "assets/sequenceDiagram-WJ2MYXX4-EvvX-uUt.js",
+     "assets/sequenceDiagram-WJ2MYXX4-pKxIFAVO.js",
+     "af40ef94ece5c31be66400538fdecbe1ad3e3b1cf3cf1f87083f2064bf34f801",
+     "7e9ca898abb46122dc67fbace02126d078ed18fd8f0a83edec13143297102d97"
+    ],
+    [
+     "assets/si-LK-N5RQ5JYF-DS_6K5WS.js",
+     "assets/si-LK-N5RQ5JYF-DZnTUNlZ.js",
+     "48c4c1abd925c62d425ebb9e1b598c45e76ae50b2864b2131216a321735a37ab",
+     "c49696d2d72cc227af23f5e7fb030e65ce8e2fccb52e7e507889807b1a316468"
+    ],
+    [
+     "assets/sizeCapture-INFHLROL-BSPzJU1P.js",
+     "assets/sizeCapture-INFHLROL-BF5K4fYs.js",
+     "0b3ca270378f75a28dba67166665e16fcdf3fccab184e7f62cb00984f866a6b5",
+     "52138ff37079cfc2b15dae3ffc17c4a2c11d18ceb2757f7aebf2f0968cf7c5ff"
+    ],
+    [
+     "assets/sk-SK-C5VTKIMK-BXlQO3jH.js",
+     "assets/sk-SK-C5VTKIMK-BtYCt8zZ.js",
+     "fd2b4904c9af0c607ab8d51651d28c5f342d06dc3bafe7d5aa115c7212e06e1a",
+     "9982369309d49ba3476d0eb0cc22634bf0d17165690fd8582954b49464014426"
+    ],
+    [
+     "assets/sl-SI-NN7IZMDC-DnNvng1j.js",
+     "assets/sl-SI-NN7IZMDC-CBC_EtPB.js",
+     "d776615bc174aa86a4d6a22790f32bca087f5fe1a8907d50a82a1214df9e8758",
+     "b1971791c1da0609cc00f73697ca7d840d25355decba285e8e74e43807dba306"
+    ],
+    [
+     "assets/src-BfHIJern.js",
+     "assets/src-DkzPsxHy.js",
+     "26daae4298a0c992cfd8d3f44d5fae901ade4bfcb8d08cd0796a148ff29dcf3f",
+     "7b6661ba2f10632319a3620f8c767c4bdb72a16677aa105a51c0ee31366a3c24"
+    ],
+    [
+     "assets/stateDiagram-D77RDMKH-Dl-aHRz_.js",
+     "assets/stateDiagram-D77RDMKH-IstPLT_S.js",
+     "cdea30e07b3d58b28db951d1ac5aad6a04440d362f33f74b9d0c301073128cd2",
+     "2515d6e9da64e6936d11d7179797d91ff02e385ae6bf65f6b81d87024197a124"
+    ],
+    [
+     "assets/stateDiagram-v2-MP3YSRHH-D3y2uBV5.js",
+     "assets/stateDiagram-v2-MP3YSRHH-DPHWjNBZ.js",
+     "9bffac9e99711378011670882255fc22f2e8759a187c2d83ff5fabd77934ac1a",
+     "dfb4c5659f427b6ae52d340fda9c80b9cdcf1d160967473c438c0494cf047765"
+    ],
+    [
+     "assets/subset-shared.chunk-DMUuIMRC.js",
+     "assets/subset-shared.chunk-hXYUivkM.js",
+     "80d23ae1799625e9bc536747a1e96453ca038ba6544081d499a147d772e116a4",
+     "452104482644b48b39dc0b88f8c11b5fe410ae94b9265dd10315361ff2c5e76a"
+    ],
+    [
+     "assets/subset-worker.chunk-CFa_P1m0.js",
+     "assets/subset-worker.chunk-0LyPMBMo.js",
+     "38ded88324fe857ce2ec16c5746b7f1a8b9c457be4c66215e21f2713bd88c2e9",
+     "c0235cc165712cd12dd0aaa72ab3376695d0af1b2d0357fe9c87fb464747d7f1"
+    ],
+    [
+     "assets/sv-SE-XGPEYMSR-M6XcjXNU.js",
+     "assets/sv-SE-XGPEYMSR-C6WJOiJr.js",
+     "df61fc3f7e171b2aaff54de1fb8e173ad808848277ac02e718ac80761b94786f",
+     "e3520b8f649e1ac3852ba2303014c993e5792463023b3ac787bb9eac4c9ed237"
+    ],
+    [
+     "assets/swimlanes-42K2YHIH-BjJnPi5i.js",
+     "assets/swimlanes-42K2YHIH-CUrKgiI3.js",
+     "185c02757349d0e3fb9ab66bba82e7d55fb1f58076c4bde77b4f67e6927f0dd7",
+     "43324781ebc8aafa7d70710c2eeeb6a24e6e8c83783e7e0733fef770b912ee83"
+    ],
+    [
+     "assets/swimlanesDiagram-VR7AAH4N-y6vyyon7.js",
+     "assets/swimlanesDiagram-VR7AAH4N-E5sRC__c.js",
+     "a314a8a7089dbfa4e1e73ed41b752ae2c8dc41ffb8e957b04a9e4fc312862de7",
+     "cc8e3c6f21abf9c0574a9560fee0a35586d2fb2a434dbd4cafa1b170503bc605"
+    ],
+    [
+     "assets/ta-IN-2NMHFXQM-BdP2hfW-.js",
+     "assets/ta-IN-2NMHFXQM-XyQcKDXZ.js",
+     "aa31dc0020b84ff825251b99a835b576c556799170f166de52aa48e9d7d98709",
+     "ce4baffba0b2d388cb839ebb814bf08d2ddfdd51eda9945e7c4bcb83f3d4b82f"
+    ],
+    [
+     "assets/th-TH-HPSO5L25-BiSaa7Yx.js",
+     "assets/th-TH-HPSO5L25-ClGgebdu.js",
+     "6af93f5a55a72d219e29a83b92b80c222e8fe5cb39069b98346c16bd3c830ed9",
+     "e3f4e18f0bbcb228949b3514c2df6e43363997ec66e2e4dbe680eb0229e871d1"
+    ],
+    [
+     "assets/timeline-definition-24CTP7MA-DXCy64Sb.js",
+     "assets/timeline-definition-24CTP7MA-PzXuosbZ.js",
+     "9593962e9e020e7e2e99158c6ef464b7b2d5dffc8ec225e0a0a116272c8631b7",
+     "626ef021d1ec9e44b7a9cdb08298ed5e8ff18460242699f1f5c173cba448f56b"
+    ],
+    [
+     "assets/tr-TR-DEFEU3FU-CbD-9uuD.js",
+     "assets/tr-TR-DEFEU3FU-Dzwh2dnW.js",
+     "d34aa0514e9d43bda6955e7f77ac7d5ebf4070bef7edee83bcd6942b158dd4e5",
+     "88b51f81defd0638bc6c498107baf8629ec368d2751429f7c9b0d5ebb692685f"
+    ],
+    [
+     "assets/uk-UA-QMV73CPH-BGEQhb5C.js",
+     "assets/uk-UA-QMV73CPH-BSnUEEez.js",
+     "9edd681c245cdbe71e50b1d385ec58382a60df095f55057832374dc3c9e1e2f1",
+     "08746f0d2cefbf0d6d5df7c4b1c792fdf758abc7e2bff3780fcab6e57e0c1dfc"
+    ],
+    [
+     "assets/vennDiagram-4TSXK5OY-BaYW_hZm.js",
+     "assets/vennDiagram-4TSXK5OY-fk6PQk2y.js",
+     "61b065bb090745cb273daad9de3a437c5dd92751dc09e1a2611112fd1116e068",
+     "c9a4a47032d6eefc416480ec4097191e0b8bbcf290a4dd00606da8653cf6dc06"
+    ],
+    [
+     "assets/vi-VN-M7AON7JQ-RRjyV8oF.js",
+     "assets/vi-VN-M7AON7JQ-CSdKoJY0.js",
+     "debd2297012b1635f6219096c3abfcffcea04ca3ab11ebec04a7d0be0d951ef6",
+     "5943bbf6bf747d82a7fe21b1e6ba277680b06ef6193d44cbeab527c4ab041ec1"
+    ],
+    [
+     "assets/wardleyDiagram-VM6X3IG4-lMbUXzHp.js",
+     "assets/wardleyDiagram-VM6X3IG4-YgP8GobI.js",
+     "229f52194c22db64a1bcc6418890d7b5cfec0fb7471abdd1258724f78fec0f98",
+     "b91c3aa980b50dcc61f16671bf118b8e1bf82e4a1f4cb39b1f17833bc67fca11"
+    ],
+    [
+     "assets/workspaceVault-BSX-sZQR.js",
+     "assets/workspaceVault-Da3BxwLZ.js",
+     "5abc0c4c24b13358d06fd530b56d3cb3c23c5e89f5ebf666fc845a2ac46b0897",
+     "1b5fcdb20080b28fc572a030ce29957bab0491c7fa864ebe29030d43fb94503d"
+    ],
+    [
+     "assets/xychartDiagram-S5SC5T6Z-vJ6Ng_dY.js",
+     "assets/xychartDiagram-S5SC5T6Z-Cm21xEAi.js",
+     "039fdbd02edb57ae96ecf391f0781f74d33d68675ba0283b5f3f2e854735a116",
+     "cf6e494cf20921c50470e42d60a3c692e676a4718c715f762784a075c47d456c"
+    ],
+    [
+     "assets/zh-HK-E62DVLB3-BEivfHWA.js",
+     "assets/zh-HK-E62DVLB3-BbMaYrQf.js",
+     "a69e34f49eb7fea80034d3abd4cac26c3641e1f06fbbe014aac2e5901189e0c5",
+     "28db630795eab23b3e2271e2be8a5cd9c063531f1a88488dafbc7903a8dfc2bf"
+    ],
+    [
+     "assets/zh-CN-LNUGB5OW-BXisVXru.js",
+     "assets/zh-CN-LNUGB5OW-D9CHuz7g.js",
+     "1ab8de4991c6bfac7311ba3881397c2bec07ba0a82f75f642c1b02ed1f76922a",
+     "ecfc62740c4f5f9cd5282e5263e877deb72b458f9bb082a6a9410745f758785a"
+    ],
+    [
+     "assets/zh-TW-RAJ6MFWO-p4xBfKCG.js",
+     "assets/zh-TW-RAJ6MFWO-D_FACpT0.js",
+     "7c71019f23b58b194c17c0facb9ac089870f5ec2d22f7baa7009f77bbd3c9ca7",
+     "2d48406a5a47b677fb7d920d329f0e1b07fd9ed2c08738302e63bbe93be28386"
+    ],
+    [
+     "index.html",
+     "index.html",
+     "a0920d531be9eeec9b4412751bd98481496d887923d0742197d2ee06a500f646",
+     "1527d8029378a722a528e66aaec4c7389c9bbea57aec777e154bf4b50f7b7211"
+    ]
+   ],
+   "changed": [
+    [
+     "assets/ExportStudioDrawer-Cv5bokyB.js",
+     "assets/ExportStudioDrawer-Cbf6vq9I.js",
+     "e6e497067a709e98f52a4cffa0f2868009fa37c2e8d237ccbd03e8df4da73d22",
+     "7c4aee177a9120706ee4292ffcaf2298a572efc6b4081e66e172ec54883de03b"
+    ],
+    [
+     "sw.js",
+     "sw.js",
+     "af533dc1d40811c91ca3010493de377db4b54b45c43fe5445d0587c7d56ad4c9",
+     "5cf49aab3995975b86d71249d4f6c29033e0c501beaa5ff69b31a258ea6c0c5f"
+    ]
+   ],
+   "others": [
+    [
+     "sw.js",
+     "sw.js",
+     55836,
+     55836,
+     777,
+     "dex.html\",revision:\"1c3a70e5421247affb82c620e7d743",
+     "dex.html\",revision:\"83d3e4ae477c9aa57751ff1981335b"
+    ]
+   ],
+   "material": [
+    [
+     "assets/ExportStudioDrawer-Cv5bokyB.js",
+     "assets/ExportStudioDrawer-Cbf6vq9I.js",
+     33924,
+     35028,
+     [],
+     []
+    ]
+   ],
+   "precache": {
+    "entries": 607,
+    "unique": 606,
+    "changedPositions": 123,
+    "md5VerifiedOld": 295,
+    "md5VerifiedNew": 295,
+    "samePostUrlMultiset": true,
+    "sameWorkerShell": true
+   },
+   "verifiedSW": {
+    "index.html": [
+     "1c3a70e5421247affb82c620e7d74360",
+     "83d3e4ae477c9aa57751ff1981335b53"
+    ]
+   }
+  },
+  "pages-dist/": {
+   "same": 474,
+   "renamed": [
+    [
+     "assets/AiCopilotDrawer-Cs89IUET.js",
+     "assets/AiCopilotDrawer-Ch7U3U5c.js",
+     "c189eb6a6c0516d61b71fef861f586817897462874ada8cb22e4b9546e914f05",
+     "f1f8df7564b38448a696e723825ffe237b99d02159b3707510389d732c0f53ed"
+    ],
+    [
+     "assets/AnalysisLabDrawer-C-pbzvlO.js",
+     "assets/AnalysisLabDrawer-DcR1QPiq.js",
+     "a52270ba6ac02befc4827632cc16ab669093cbcfefe800d84c5ef800a84fdf91",
+     "314a7e9eb29cb0c27d76230bebf6eef8fa20b11bb5fcf80b1a7eaef7ef5b76e1"
+    ],
+    [
+     "assets/CommandPalette-Coamr8UQ.js",
+     "assets/CommandPalette-SBh1C37O.js",
+     "bc0db067e60697d4b832f5f3cd8b972dbd78f05a50dfba9539205f1f3e60c15d",
+     "ae977bc939d77235ba8c39b58e5a3b08593654fc376effad46b80a3ab8102744"
+    ],
+    [
+     "assets/LiveFormulaCard-CglxPYIh.js",
+     "assets/LiveFormulaCard-DfXSBOxf.js",
+     "06a6a3248066dd2a0fa5c30bc78719c37fae2fa7dca07ebf9b025ef3072e1a6a",
+     "05f2f75424025a7abaa155cffbbbddc1b7c0f63b8a43c3481a5810d0d3e69ea0"
+    ],
+    [
+     "assets/PresenterView--jKbuG1o.js",
+     "assets/PresenterView-5r5fXDIY.js",
+     "4b8187cd4dd9ee7d77238b7047077e39199551dafd4ac3e3867bcea91b1b4e0b",
+     "fd422164d7822a729f399477205db472a8535324d02344aab9ab7a0ba5e11d4f"
+    ],
+    [
+     "assets/StoryStageHud-CryJl5AA.js",
+     "assets/StoryStageHud-DAuu8vJu.js",
+     "2d19eed5dcb2d733a9d223a9c73c9f27e9ee62328a596767cfd364fc3f0257c1",
+     "d19b9283d4d759533f79814862e5c364e23c5f062109c84d33ac061113d81587"
+    ],
+    [
+     "assets/TeachingPackDrawer-Cc9vsB_g.js",
+     "assets/TeachingPackDrawer-_00Z1mZj.js",
+     "1669ca2b727ca4b83d0e13ddc7136ca243847d6770ad7a84f2e82d6f80da05c3",
+     "7baed549c287e0c677c404f0fa97c7286f592eea4567dc6c5519ef294db75f5e"
+    ],
+    [
+     "assets/ThreeStage-DjI6Y8Wo.js",
+     "assets/ThreeStage-CzCnyGUz.js",
+     "8661f49f6b3d02832903ce6587dc99ee094134788dd7536f41debc3aa9c5934e",
+     "f4ac310acfd292fb3619409458992436555790d98ebe02072cee960a37437181"
+    ],
+    [
+     "assets/abnfDiagram-VCTEODGH-BGuZEf2q.js",
+     "assets/abnfDiagram-VCTEODGH-CWvCxuSr.js",
+     "3832a66c3e4acdcf3810305b7efcc44b430e4c26d620470105f8994d7af9412a",
+     "3ed9a4749dd116df14ebb874859e3af57c90f28ffd03ecdbfe341dbbdf37899c"
+    ],
+    [
+     "assets/ar-SA-G6X2FPQ2-CBpvs-ID.js",
+     "assets/ar-SA-G6X2FPQ2-B6kjKhA4.js",
+     "9336bdff40f694829545fa620499e552d1060955e8e7c2586e9fbfdd05f40e66",
+     "8c8a133690d4cb9b9b044e93951c5e8dddfd31192896f5b242c2d142160044ad"
+    ],
+    [
+     "assets/az-AZ-76LH7QW2-CtjJ_j3z.js",
+     "assets/az-AZ-76LH7QW2-DAJ8cyNi.js",
+     "3cb7478ff4822255a4e523362af7cbf2bbfd60e2649691b81d628a775718e5d5",
+     "6dadd56992c31a36c570c55971662966e0da01d5b41cd1f609331c345700c005"
+    ],
+    [
+     "assets/architectureDiagram-5GKGNRK7-Bz1VCGMx.js",
+     "assets/architectureDiagram-5GKGNRK7-DNUvol24.js",
+     "1d7060c138132329185353031ebbeb0283ff496590e13e3499070739851af07d",
+     "9ac453c80776f408b37ead264da5cf3d826f09c180754b622ed0fec70cbf1338"
+    ],
+    [
+     "assets/bg-BG-XCXSNQG7-gB9E7OZD.js",
+     "assets/bg-BG-XCXSNQG7-BES9nkg6.js",
+     "56d1719c8533b34068bf15a961b12d219f24cb5043f778f4ddd9963835f5a985",
+     "c0f053a878ed19661fc3c85deff10cbd06c3c1d2dba5445bd2f23d16cc4795d1"
+    ],
+    [
+     "assets/blockDiagram-I7D4REHJ-BnDdwuBm.js",
+     "assets/blockDiagram-I7D4REHJ-BeWJ524v.js",
+     "60683861c70b454fa23be6d699812cac90da4c2ded7bd1d79645a6acf7949c41",
+     "784f3ae8bd3dbe295565488e32c787fcc82e4ee6e3519c28b6e7e7684a5b0f8d"
+    ],
+    [
+     "assets/bn-BD-2XOGV67Q-DKLuQXA4.js",
+     "assets/bn-BD-2XOGV67Q-DlMKYqOX.js",
+     "67c11ee7f7030c404a62c980ca4a0a4850727208b5d4ec91de0bd8f889977f63",
+     "3d051f795932126b8cbf1fbaa1e10b993685b68eb80b2cb1709ff78af5adfbf6"
+    ],
+    [
+     "assets/c4Diagram-7LVT6UL2-D75qCspT.js",
+     "assets/c4Diagram-7LVT6UL2-CVYFDcEZ.js",
+     "8467b47b9da3c38c7affcbab815163a7b4a1e978859cb8ad1366eac3fe45dd5a",
+     "6ae35b11a6f68857549c3232c147ed382a07b9fc408d87e0bd7cbf850c665e50"
+    ],
+    [
+     "assets/ca-ES-6MX7JW3Y-BxHUEXKK.js",
+     "assets/ca-ES-6MX7JW3Y-C71Lvx-t.js",
+     "71b64a71e971f118f0b60074e335a5c621341ddc6607580a5ec1d527b031d67a",
+     "5c62c7896153d9a1158272851f3f8a48e0e16a96b5f0bbea9ed87212639764aa"
+    ],
+    [
+     "assets/channel-BbQKYtJJ.js",
+     "assets/channel-BQfJGbZL.js",
+     "87d4dd233b93dbcd410f722349c58a13e5ecc33373b905e24eb1956c9830d47d",
+     "8817beca61e85bcd93e83bcb8f7bc013755148c23c5705e9fcfcd71a80de933f"
+    ],
+    [
+     "assets/chunk-2Q5K7J3B-D8V95Ice.js",
+     "assets/chunk-2Q5K7J3B-OUkEIFcl.js",
+     "5dc36b2c8df72acdcac6f918efba46a6a1576ec7626210a6d3bc5091f1f8fc57",
+     "02471aeed951fe13c107175493da82421d9ad27faadcf22e98a7ae0024cfc46b"
+    ],
+    [
+     "assets/chunk-5VM5RSS4-BsWLcAZ-.js",
+     "assets/chunk-5VM5RSS4-2iQOIXjD.js",
+     "8a050e3526975910637019ef8805ed03b81f2950045a458d67661fad09ed03ad",
+     "b486b17bb4af4a4481248dd4317d8053150ba8dfe9a9cdab9672ba675541d140"
+    ],
+    [
+     "assets/chunk-F27PBJKO-B7X0ZoHu.js",
+     "assets/chunk-F27PBJKO-z7mdIhkv.js",
+     "d45e3c564c2eb882d03cc5ce8cc7ccbed29c2f8f691c80e24f930a72f5fcc9f9",
+     "e388313cdb2d3fe98517921b89da280219f1b1c1a4a18fab5b0dcac12241bca6"
+    ],
+    [
+     "assets/chunk-IMKFNOWR-Cr02zGpZ.js",
+     "assets/chunk-IMKFNOWR-BAj4MQ8Q.js",
+     "4d40385179f771295d0c53e9f32d641efd2e67476596b902e59f6e3fcfd51389",
+     "c8f9829682630f82ee21e25ffee9126e9ffe14a6eecbeb3e3a609c4714fda314"
+    ],
+    [
+     "assets/chunk-JWPE2WC7-DSBMiSNk.js",
+     "assets/chunk-JWPE2WC7-C0z5ywCU.js",
+     "238f3345b69bde33dd7e0781762f2e83d405330e8a26cd7137e9ecee7087363c",
+     "8f89ed5b82fc6b63df68552c769dd973a88c1a8e8a793b4803ac2ca4ee9b0dc3"
+    ],
+    [
+     "assets/chunk-POPQ4Y6H-DGPAXbpz.js",
+     "assets/chunk-POPQ4Y6H-CN1nVjmU.js",
+     "4adf97b0526f7443ff5727879e030055588097035e77b5f1fbb778daf4565c02",
+     "8ebdb9cd90e7d6dc2bce6ed3e196a4ef517d29568521c46adbc27a02628a7638"
+    ],
+    [
+     "assets/chunk-SVP7TREG-DtjJkIfw.js",
+     "assets/chunk-SVP7TREG-DvJd6ikg.js",
+     "8601b6fc0f37c9d63a0a3e43766c779465432aef2749eb63f39ced2780cd536c",
+     "621f91e9c52bde11195709e873895a78ea9e2e576ff48c80331b51b155970672"
+    ],
+    [
+     "assets/chunk-TICWLB2K-7YGuiNQT.js",
+     "assets/chunk-TICWLB2K--5klpMXm.js",
+     "dad4afba9b7ef5085ddd5d1a74d725196e611f97d2dbe7fcb20732a3f45992a6",
+     "52d799f807f1cb2a39a4b79b462f96aa9dc4cfef7985e0b3a3ea9366614838c6"
+    ],
+    [
+     "assets/chunk-XXDRQBXY-BxM1BPDB.js",
+     "assets/chunk-XXDRQBXY-Bj6Pgp9F.js",
+     "7f5d6cb65656e5b37fec7669a11a565fd2de90160194117f94a57d1792631a5e",
+     "ccb7ce03ace0ed8532ba215eadac841b5d29afc9df5496af8f08c96adfd91cc3"
+    ],
+    [
+     "assets/circle-check-q2hk7cMm.js",
+     "assets/circle-check-cJHNZH2a.js",
+     "98a28982d9131205639710f5a9933e5aeff6cc626ed314cf880f6ee046f5e333",
+     "a5ca5436542668cbed924cc19bc51c5e9e633693dfa3236a40beeeaa77d8c621"
+    ],
+    [
+     "assets/classDiagram-ZZMXUADV-SW_6hrnr.js",
+     "assets/classDiagram-ZZMXUADV-CRbO5DPi.js",
+     "59c6f54c7eaf58069bd20863bf6a501769228e32138303c6be1aa8062f19cb5f",
+     "126f282a225dd7e6e4c8b3b67a2421c8d42bebba13855aa92269aa01cd10b834"
+    ],
+    [
+     "assets/classDiagram-v2-VYDZK3BY-SW_6hrnr.js",
+     "assets/classDiagram-v2-VYDZK3BY-CRbO5DPi.js",
+     "59c6f54c7eaf58069bd20863bf6a501769228e32138303c6be1aa8062f19cb5f",
+     "126f282a225dd7e6e4c8b3b67a2421c8d42bebba13855aa92269aa01cd10b834"
+    ],
+    [
+     "assets/cose-bilkent-JH36ORCC-BNQBOF2E.js",
+     "assets/cose-bilkent-JH36ORCC-CSSIudVx.js",
+     "fa73c0630ae5144fb4b8fdfdf1d74b3cfd39e37d778e299741f21bd2de488148",
+     "54ee322692a7fd7046670d24981711213e05133dc2eb69e05aeb4ac385454c29"
+    ],
+    [
+     "assets/cs-CZ-2BRQDIVT-ByULbT7A.js",
+     "assets/cs-CZ-2BRQDIVT-Bwty6ED9.js",
+     "6ed8e4ca957aa1f74af2d527bcf45c1a99d4444aca7d1817410d9e00019486d1",
+     "ce7bbe4ac3d7638658cb6bbf7d3f842fe5e46def023d65d53bbe5909fb37949b"
+    ],
+    [
+     "assets/cynefin-OW5HDTMX-Cjba3ya_.js",
+     "assets/cynefin-OW5HDTMX-BqtPzl45.js",
+     "f8e1737c6bb907417bfae4daa1254feace435bfb0946a544012388c9c7bdd5bd",
+     "c3b410626664b2e0ca16bcf6f4d865ef384a45aa972bfdc5d5346b7a68a409c0"
+    ],
+    [
+     "assets/cynefinDiagram-5FMLGOSQ-BrqYzKwM.js",
+     "assets/cynefinDiagram-5FMLGOSQ-BMmJEgvL.js",
+     "8337dbe643dbfe2abf3f9b316cceb628e873b22ca1e2f4418aef2392000416a5",
+     "5a21641e92abe444da3760cfdaa89cd7204bed0e902e62d94edc33f17ee21bae"
+    ],
+    [
+     "assets/da-DK-5WZEPLOC-8vsdZMti.js",
+     "assets/da-DK-5WZEPLOC-scofRdIE.js",
+     "1654d1bbf88e824f2822410398e2eeb13bd1fe3ccfe219ce7a109ed3f02bf7d6",
+     "1f9bca3b12c02a34ed0276a5eea2cd7c8c3c299c0dc0704d4f27e2c3e0f4dbf0"
+    ],
+    [
+     "assets/dagre-GXQ25YYZ-CrPkz-9H.js",
+     "assets/dagre-GXQ25YYZ-Bl1qFjtq.js",
+     "f3fd6950a894df6097884dff5683b91ab7190fa351db3d8d2cd543541111e815",
+     "d489a40685d2db873a7ffee7a3babc03d570e3502955517d292c873c229a7f91"
+    ],
+    [
+     "assets/de-DE-XR44H4JA-8iMk6Ed6.js",
+     "assets/de-DE-XR44H4JA-DeTo9bJu.js",
+     "1dbc12c997a6f8fecaf52ff1c3768dcbe9dbaa750ab3a6a3edaf62a79c9dc8f2",
+     "9a6c0b2f118bd2152d1337ccddb17bc31a52f857005975302c1005920dcf072a"
+    ],
+    [
+     "assets/deviceGeometry-CYkV_fPc.js",
+     "assets/deviceGeometry-i_eKRSYu.js",
+     "ab58e278664992f334891a4ad2f8bceac2a4bd948e313ed3f58584a8e52b017a",
+     "580932a2d75b720d5ef402d66c7c69614c3720a31a5a2d247b3200381ce4ca25"
+    ],
+    [
+     "assets/diagram-S7CK7UJ4-Dq4F7w0j.js",
+     "assets/diagram-S7CK7UJ4-cysT7Uqb.js",
+     "156ccde7cd111a56ec80cabcbbe8bc636226f54b5daa200c42f5d44f8e809167",
+     "9393d01df330811e041c5035bc9e3eaebbe4a50ae5b365a28b70759657407941"
+    ],
+    [
+     "assets/diagram-UQ7AKVKN-DB-aza5b.js",
+     "assets/diagram-UQ7AKVKN-DsBdmT_E.js",
+     "b9bb98cf3f037a1061ae142d3f310a2e0905cb4e99e4fec9bd68c1ef422abfa1",
+     "1af690c90e39cb81332a42d13e67fbf7098b6b733194575a40ff8dc08475cf27"
+    ],
+    [
+     "assets/diagram-VSXAHHWV-BosuWw9k.js",
+     "assets/diagram-VSXAHHWV-NaYhTtl2.js",
+     "b545f3f14f189eec0d1995268faed6dfbb5eb48eb115877eed7b46ed5060102e",
+     "4f1e03dcdb97e1b4175be6d00b4fceb9f434c7834d84329544ccf408b2e5e298"
+    ],
+    [
+     "assets/diagram-VX7I27RA-D5pCvqve.js",
+     "assets/diagram-VX7I27RA-8yvxtNJ8.js",
+     "edb2bfa7630d688938bd6702c577379a7c04570bbd8dd4ed36e911d7046224de",
+     "1e5dcdfe2a9930e8f59aa592752826b357cb71b482d68da6850d47aaa6a4aaf4"
+    ],
+    [
+     "assets/diagram-Z3DM3KII-DpJR__7z.js",
+     "assets/diagram-Z3DM3KII-Bq3Jz2PW.js",
+     "2b883068529106beca8208b7dd6b210570b398f67ed44e7921e3be7a2a125d6d",
+     "2c7c6d48f6cd2d34d7ffd8a91e239ab591ea8f261aca862d5d95f57016b98123"
+    ],
+    [
+     "assets/download-COPpex7m.js",
+     "assets/download-DshVaK30.js",
+     "29a03d1ea40772e11c87e8db5bf546049f7cd22f396a1eaaa09a5f099ec9a078",
+     "d79c41c690ce60fa2cb3178f76f6a84fa35ba19f56a7df2093cad01544e7fe04"
+    ],
+    [
+     "assets/ebnfDiagram-PWID7BFC-B4V1LnGd.js",
+     "assets/ebnfDiagram-PWID7BFC-CJeaZbRT.js",
+     "487e64ec3a57f5d2f6669600b029ed0f366c77eb8c997e2bdae50e43963d4ccb",
+     "fa8d5fc861192f88b667679fe46d47f05dcde992aef03f07b2825998c76f3f96"
+    ],
+    [
+     "assets/el-GR-BZB4AONW-PAg4lg6F.js",
+     "assets/el-GR-BZB4AONW-C19nUfQr.js",
+     "0e0a3b9e7b281bb27b44435161645a8eed29214519a24dfbf278ed91aaa4f444",
+     "3f035a159c121160de823115a7c4efa2fe372e962c9c712c525e85278c28f1f3"
+    ],
+    [
+     "assets/engine-zGK8SEb1.js",
+     "assets/engine-r3jLmPm_.js",
+     "b7bc933f718213ce38f8efc917668a9287e245f830b9b1c2400064cac4b5e6bc",
+     "abe3b0813afda79d2e843072db57290f77c6d96cbb938f896ec747e6ed8b2495"
+    ],
+    [
+     "assets/erDiagram-RLTQ6QDP-FBzBsBaO.js",
+     "assets/erDiagram-RLTQ6QDP-DPTX2AzV.js",
+     "aca3209d1e04ba2b078ae547e5726b2d1fec1451ab51f31c60b793058eb8de35",
+     "2b7bdbb5daea7003e0493215aed47d8b292f27260baf4677d7b72567ac6994bd"
+    ],
+    [
+     "assets/es-ES-U4NZUMDT-Dfdqnqe0.js",
+     "assets/es-ES-U4NZUMDT-CrO8tWgu.js",
+     "1660f4516e6481fabffa890859fb10825eed9363df3ae904dba7f65ec9bdacbe",
+     "a8c41349a049b1f1178c5656079a5bc2506656a2f4520850aa078b30d28302ca"
+    ],
+    [
+     "assets/eu-ES-A7QVB2H4-CvSiyTeL.js",
+     "assets/eu-ES-A7QVB2H4-Ccv7TxDL.js",
+     "d4414ee59cff57cd71a48073023edf65576ea02d65cd5c561f032576dddac312",
+     "272dc0715a909424ad68480554979e4082303f6a9b65835f057354a4a2cd2dd2"
+    ],
+    [
+     "assets/fa-IR-HGAKTJCU-BI1VM2h4.js",
+     "assets/fa-IR-HGAKTJCU-Dg7et3JD.js",
+     "f1812b33ef813ab37e65b32b2b532d47bc35447cf389c6846c2230b8e84ecc7c",
+     "e1d21c67b2a33be5c5a9af7a424843f87e92d5bae0be8ea502bc166ad0ba1ea2"
+    ],
+    [
+     "assets/fi-FI-Z5N7JZ37-RG74R0M5.js",
+     "assets/fi-FI-Z5N7JZ37-DQWEXGTg.js",
+     "bee74379169f98abe99c0586c0d57802163c00028b272f8d7f39e2d131f507af",
+     "909651f719395383a619729a449823710f8a1cbca563ec80952addbd50c2e02d"
+    ],
+    [
+     "assets/flowDiagram-HODETNUW-QHQtqtH-.js",
+     "assets/flowDiagram-HODETNUW-Bmo4Uzao.js",
+     "919faba973b2b94542e5a58130edcab35d226ced43ea37bb961d9f7cd0f0fd03",
+     "76b14f08ecc8e83a2dd2ef5f9dcc6a3d6e33c260933b508ddcbd841a8095f683"
+    ],
+    [
+     "assets/fr-FR-RHASNOE6-BNAdWo_8.js",
+     "assets/fr-FR-RHASNOE6-CuVxYgw0.js",
+     "f92141354661c2570e35c02a8bfc35d52b0daf4d8d36856dc06bb0cf3c1cd753",
+     "032479c15d8349e3a76ff30c09f2edb588426e6ce748485cd58822b13e88ffd8"
+    ],
+    [
+     "assets/ganttDiagram-EL5Y4UJY-Blhd71QZ.js",
+     "assets/ganttDiagram-EL5Y4UJY-5If24tzc.js",
+     "0347108d6eece0a6fc65eb7c2b1731ea96ecc9ab682dc2262ae9198557125081",
+     "549966823f3c2798e4816e64382f2c37f6300ea85af18238fda5880e40e4fc00"
+    ],
+    [
+     "assets/gitGraphDiagram-WWUBYQGX-Dqwz85s9.js",
+     "assets/gitGraphDiagram-WWUBYQGX-D5Q8MYgO.js",
+     "73bb9436e1876a60ff7b40227434726c27b38cb95dbd79556010d8e3d8b093da",
+     "cf9114be897f8ceffd2347aea143e1265d33d9c03809c757b39f513c006e454b"
+    ],
+    [
+     "assets/gl-ES-HMX3MZ6V-DQIiJlcP.js",
+     "assets/gl-ES-HMX3MZ6V-CGFCh5eo.js",
+     "d4dd8bc447ae13287bbd15dc9fa96d38bf2f6245c0d4f02b94affbf05dfcd920",
+     "86fb8c5efd11a92c15039eefadac6b4664dabd32e9c5c83779e5a360e64f0512"
+    ],
+    [
+     "assets/he-IL-6SHJWFNN-DzLJCmWy.js",
+     "assets/he-IL-6SHJWFNN-Ds4b343X.js",
+     "1b2e385cc07af35382df7c64bbd07ab086a8c99dedbab927c00274bb16ab1fbd",
+     "67f085de24c9bc722a9665669a1c2e47beb902212d8001353e88ef79c40df5b3"
+    ],
+    [
+     "assets/hi-IN-IWLTKZ5I-CL_0tQBX.js",
+     "assets/hi-IN-IWLTKZ5I-CYp1OdzS.js",
+     "fe698a905cd910bd292990533aadd6094c9ac2d81b14db6349d74420e547a3a2",
+     "2ea54a55836010da946b5e4124ad7437760c705bca45cd743df3bafa03f1097d"
+    ],
+    [
+     "assets/hu-HU-A5ZG7DT2-DbM7pR3o.js",
+     "assets/hu-HU-A5ZG7DT2-BmmIfjD5.js",
+     "486f2d5840b26965f8229811b4a2f3a32e8d205fa3eb72d444ba043e8d32bc26",
+     "d6dfb77803ab44338a004d849e69e3444d2334d53359992e2718c2a51c6222ad"
+    ],
+    [
+     "assets/id-ID-SAP4L64H-BGrgn9va.js",
+     "assets/id-ID-SAP4L64H-Bi7IyKC3.js",
+     "1d4a220dd5816dde0baba8b90432d249f9a337694f69f374980da0d6470511f8",
+     "06c3d313bbaafa1e3c5dd04717700017200db7dc0032fb4d2e0f498175d8c23b"
+    ],
+    [
+     "assets/index-DOPDtR_9.js",
+     "assets/index-DAtspmeN.js",
+     "1122cb4295b09cfe77f391c5bebcf42cf224e46fb6acd8e0d20cea6788e67646",
+     "3dfa2398bdfa856b389b1c6c877fcc0e4d721c38cf2f9f079d7c6de932b87d85"
+    ],
+    [
+     "assets/index-lLrX5zd7.js",
+     "assets/index-3scl0nre.js",
+     "68e14a9cc007a7f095038b994303d668d859878539abb82503290556ea153911",
+     "ee574667bf4ae0aa26c9f7edf0dc3ea2c30c235c0815a12b3095042cd3108d85"
+    ],
+    [
+     "assets/infoDiagram-27XIBGKW-CCCeFwP4.js",
+     "assets/infoDiagram-27XIBGKW-Bb-7r-Jm.js",
+     "d808a8ddaa8ae1b7d0ebb2aa082f12f5e0b78e2f25b30032b1ad422dc23f4bb0",
+     "2a5456e6bbc4467742f809beaf67d54cd34e92da44cb86591c6c7c8275c8613f"
+    ],
+    [
+     "assets/ishikawaDiagram-5VMMS53U-Mf0j-DUB.js",
+     "assets/ishikawaDiagram-5VMMS53U-CfGcBv4i.js",
+     "8d29bd0906411ad316f02ef6497deee886554790583d8c0e1a55c134466ddef2",
+     "05879e083220cb3330d422b8b58ea8459129014d1f2dce1cf3b52a95f1bfbbd1"
+    ],
+    [
+     "assets/it-IT-JPQ66NNP-C3QyFZQ6.js",
+     "assets/it-IT-JPQ66NNP-By5Cieie.js",
+     "aeb043b807ba4491db76fbba4a8cead2d0a0832637c7d2e6076cf1ca225d5472",
+     "9861178517c85e72e24de99892501f2ca2b30d4970dc8075f4748ec8fe698f01"
+    ],
+    [
+     "assets/ja-JP-DBVTYXUO-zCLxt-Ku.js",
+     "assets/ja-JP-DBVTYXUO-B-cNi-_w.js",
+     "718f7390637d1bda4b088857be53981723cf0914b08ff166baa784ee690ab370",
+     "747daae0933c831a23f0c8fe1de48a538261e1abd082d17581bb2c6b3f953df6"
+    ],
+    [
+     "assets/journeyDiagram-3NMN7TZE-3O8Topc4.js",
+     "assets/journeyDiagram-3NMN7TZE-YBXrdNXt.js",
+     "4dd92775e55a870149934c20e1f3f670eb3d4d95b69251a7c70adb2b315c5f85",
+     "b58892660861e0aac6aa81ec367d0b344d4ceb5f3c82eddb2ae302a12823cce2"
+    ],
+    [
+     "assets/kaa-6HZHGXH3-D7cHzelM.js",
+     "assets/kaa-6HZHGXH3-DTrDhSGl.js",
+     "3a1239ba8c739148855ed49fb0b683e35d0c1df5ec6aefcaf74a5751997f4cf7",
+     "e20adf6a2ac29d29bbc5fd7e54a9b5655a99e73f5934c8276daf066fcbce1ed6"
+    ],
+    [
+     "assets/kab-KAB-ZGHBKWFO-BJJwZXcZ.js",
+     "assets/kab-KAB-ZGHBKWFO-eytpNgvp.js",
+     "93251c19dc840ed7f1b0af91f150d1a73ee84e774fd165b7bbb39932e178ae33",
+     "609764916710c75e4bdbb0066c85508d195db3b3fc6e3249fd234a06c6d43fee"
+    ],
+    [
+     "assets/kanban-definition-UXKFOSKX-B3gQkZdL.js",
+     "assets/kanban-definition-UXKFOSKX-RCPfdpaT.js",
+     "ecf1f9067b5b1aba3651b1edaa839e549bcdb20c53917aef6807030d7fbd189f",
+     "8265baeac8998722e7d3d837ec68a6a30b8e15773b4c2713d89cd954f76f8f65"
+    ],
+    [
+     "assets/kk-KZ-P5N5QNE5-B_koK1kS.js",
+     "assets/kk-KZ-P5N5QNE5-D5YfDcD0.js",
+     "67ae36ea78cf9fb025d1330b335ca0c6e16d545870e54bc497e5d1396fcb8afb",
+     "7e6ea012ff6534870cecfb968ecb38624852b6ff8d2fd72cd51a69094f805ef4"
+    ],
+    [
+     "assets/km-KH-HSX4SM5Z-GLMHEArx.js",
+     "assets/km-KH-HSX4SM5Z-DZhC7bzA.js",
+     "bde413c289f1d7f98b9dcbf67dea51df213faf3e6887520d1675047056148135",
+     "68bad9b1c0ceae9c9ce353e4d1e7e822258b57dca83a656dcf29ab570e30e011"
+    ],
+    [
+     "assets/ko-KR-MTYHY66A-o9y78K1S.js",
+     "assets/ko-KR-MTYHY66A-tK40f0Zi.js",
+     "85ced3c542dd565df37d613c9a86a99313c65d035c7804152687cbf8597a356b",
+     "603d541bf0ba968d77664b2df53e897784dad33c0045f8add196ffc03abe12d2"
+    ],
+    [
+     "assets/layout-DMcHlWGM.js",
+     "assets/layout-CcLgBRzv.js",
+     "573fd2cfe30e5d4f47f98292750ccf613be2d180210313f8feff13a09bf07b26",
+     "6b70eae3a9d7681fb50785c9d548d428fb1c73761d162d0a42abff72fcde6270"
+    ],
+    [
+     "assets/ku-TR-6OUDTVRD-Bbp_Q0Wo.js",
+     "assets/ku-TR-6OUDTVRD-CiWXRIRg.js",
+     "a9cde9f153b65e807db42615a9ccc8f883f4bdacc2f13cbfc4ac6f235ebbe38d",
+     "9a008a3b769d439dd50e05ea35a2424c7da6fa238619225fd3f03d3c15092e82"
+    ],
+    [
+     "assets/lessonDocument-ByvLzygh.js",
+     "assets/lessonDocument-Bg7VjYOO.js",
+     "1a09e9c52acab1e73e15b3e4557a70cc66b38ec7ee1bc3033867ba99f17d7a34",
+     "3196db99b4f3cac04cda3776fa92837dc93ac52ec005dba61987c28c190a3910"
+    ],
+    [
+     "assets/lessonEditing-Cq6Tq65m.js",
+     "assets/lessonEditing-MBDtpQKl.js",
+     "c345944549589dc9d58fd7baec5c471e022c0ffd7c045f49519d1cc98d51c05a",
+     "c80fa00d2867758722d27dcd785c95fdf434a487a97d38a7b0dae2926701cdb2"
+    ],
+    [
+     "assets/lessonValidation-ijywSMyz.js",
+     "assets/lessonValidation-CmIjFkSt.js",
+     "d9e46791e202fa159648057924ec9715aaed2e78fc39b6bebe7967b7b5f9f017",
+     "71e762842d1bb11ba6823c9551d267fbc957a148b8482614ccadfeed72b5fc46"
+    ],
+    [
+     "assets/lt-LT-XHIRWOB4-CZ07-mF2.js",
+     "assets/lt-LT-XHIRWOB4-DGZtXfsK.js",
+     "9bb6b4729d99a6302d57de0bc4ca5be4390efb94b921789c730e7831a50a12fe",
+     "4ff90d706a6c6234732f12ceb6bf1f4bec115d83ed4140630e19af76528b00be"
+    ],
+    [
+     "assets/lv-LV-5QDEKY6T-D8PHiAqm.js",
+     "assets/lv-LV-5QDEKY6T-C2_LFtYl.js",
+     "c330b0bd98a4992897d96ed1d4849ca0ae0b24527cf88ff38a3e98fce4eba242",
+     "208e38e9b63c93adf047cd728f2c61f8305859dcc50e7d62b3cbb620b8dbc09c"
+    ],
+    [
+     "assets/mindmap-definition-YA3MSWOX-DEVSHASE.js",
+     "assets/mindmap-definition-YA3MSWOX-BNUdA7LE.js",
+     "96ed7434f50f190edc07b6ec0e34f63a5dbdbfc3d85146a175d03e7b2dd1a9cd",
+     "85d5d7da6cd2f24e4f212f22e5ef875528d250d4d29b65c62309f3912e6f37f3"
+    ],
+    [
+     "assets/mr-IN-CRQNXWMA-BCjKSWiR.js",
+     "assets/mr-IN-CRQNXWMA-BWLZt6mH.js",
+     "a2142aea546df3be0a189f27733c8256ed6281894b9e63a2b4d2e41af65a0c95",
+     "e27347b554080a1cefa0c48b0dc73f8352c27800650d445db3860d87e6c6636d"
+    ],
+    [
+     "assets/my-MM-5M5IBNSE-YnTBnD54.js",
+     "assets/my-MM-5M5IBNSE-CoNCvbiz.js",
+     "19ca81c105dac1976e9e169650f6a260d040c1ef15ab552b67fddbb4806e62b0",
+     "d86a0e7959247f83d2f7c2acc453bd54bb044ed745b613f47d8872a49b4d9031"
+    ],
+    [
+     "assets/nb-NO-T6EIAALU-Z3cpZO1R.js",
+     "assets/nb-NO-T6EIAALU-Dwye9XhR.js",
+     "5dc79e6a910b62ed232660c3a26a0f498ed5e0115cb24d4f89fca7439b693af7",
+     "729e423d59428f91e7a3138481db178da84c661b0a160f90ef23339a222d8dbd"
+    ],
+    [
+     "assets/nl-NL-IS3SIHDZ-Box1JmTj.js",
+     "assets/nl-NL-IS3SIHDZ-CcOTkKwf.js",
+     "09d7cba6de04e004c990bca2c2a05fa8b9b79a95d7bbb2a70e0136db9c11c202",
+     "2eddb8a5f0e2980b04eefdc3e970e06348292713d0f9336222d72d404e23f329"
+    ],
+    [
+     "assets/nn-NO-6E72VCQL-BqeFRABR.js",
+     "assets/nn-NO-6E72VCQL-DIwLS_O_.js",
+     "193918d288414626a7ecf4ea1afe28d33cb1c42c5a52781688ce0415e7fbdd5d",
+     "354d422613e5f2d5174a0cdc6ca568130eef5aea73d57bcb4d850fddc99c625d"
+    ],
+    [
+     "assets/oc-FR-POXYY2M6-ix5zDVyd.js",
+     "assets/oc-FR-POXYY2M6-CRGiJJin.js",
+     "b0efeab5d680e8e5d386ca4732326c188c52104354c1c5153ae6ab33c0c2afa6",
+     "baaab8f4dd786006e7a62a888dc3fefbdb2a3216a327e7ffbda63e905191997f"
+    ],
+    [
+     "assets/pa-IN-N4M65BXN-C4szWNPH.js",
+     "assets/pa-IN-N4M65BXN-DnI06Foe.js",
+     "22e3e1f5ee897a707c25b148a20b0613c4bfd83631e7eed35de0ab816f7952bb",
+     "b061af99e320d3cd3950917046a33b6224de10c90fe30dc4ef5fe5f216935b50"
+    ],
+    [
+     "assets/pegDiagram-XKGWAZYB-Bu7uftlN.js",
+     "assets/pegDiagram-XKGWAZYB-BctnvSsC.js",
+     "f75e6d47729bac8c93f5abf354d6a1beef6165022da0d870445b3222be668ade",
+     "ddf749ee6b3e1ac28a93af772540b5a846576e0752c035d66d5f7bdd0192e658"
+    ],
+    [
+     "assets/percentages-BXMCSKIN-CzA2epWQ.js",
+     "assets/percentages-BXMCSKIN-DmdC1m-M.js",
+     "e4292b031dc3aa254e50f41d0f6fb8534ddf883e9161aa8c29b8745f133ac05a",
+     "9df28507739b5152dd3e5696dc132ceeeaf608e431b81c4a274b63e322859318"
+    ],
+    [
+     "assets/pieDiagram-E7YTZNPT-CWhhyql5.js",
+     "assets/pieDiagram-E7YTZNPT-DfcRldtI.js",
+     "85371874b578192b984bab7ad077f2f1ecedd336c2bca3457b7d2d92aa93392a",
+     "4c10a9930e0e18ba0f57b1299c04de9fe94a1904e90fc6a601c8e9406781a115"
+    ],
+    [
+     "assets/pica-pi6mCbz8.js",
+     "assets/pica-CBW_c2v5.js",
+     "f11d8edec9394cd6478e6386ba983cc6c2a4a7bd4499ed608bc519597c5b4d4c",
+     "a18c9ebd8822c8f2cd80290f788017524073f3ee98a3f5efe6fbfa6ff65ff9da"
+    ],
+    [
+     "assets/pl-PL-T2D74RX3-ChDTXBU5.js",
+     "assets/pl-PL-T2D74RX3-B4P4DNWt.js",
+     "6ea6c268f19fb8aecd4f41c1e76c16c44186974b64aa3212e4bbb9cfd6c93a6c",
+     "0c1240b40cf52c3ff957bc1cb802b961c54feb79c5561b6aadd795bfe101e16a"
+    ],
+    [
+     "assets/plugin-5Y3YlgzX.js",
+     "assets/plugin-C933KOqy.js",
+     "693ec26502d65ecafc36a5a4e9567bf52486d8080327efb3175a7ca41e2369dd",
+     "390c03fbc7b32e8949eb30a420b30f89901f111940e83cd7912677bb224553c8"
+    ],
+    [
+     "assets/plugin-8K8X7sJf.js",
+     "assets/plugin-BzFWuhyb.js",
+     "2edcfbc1790d7517564bac6e7a52359dceec78f0c0097d65fc0d2fdbe4ff3e25",
+     "79174105c8687fa151632beb788f836c41e14bcd6741988f28a67b2ff1f7da41"
+    ],
+    [
+     "assets/plugin-8MzLSOtk.js",
+     "assets/plugin-BfGtHwoE.js",
+     "5ae7692402ee7ccdd36ef7d888037be49134cbd41cdfe9ef2fbd4c70ae12cd2a",
+     "e387c7ef04df133caffcc3dd89060ab948aeb4001f7b43522879aee005c748da"
+    ],
+    [
+     "assets/plugin-9llCjBdh.js",
+     "assets/plugin-BxgxviZi.js",
+     "b65432febef383ac5ebd40477e19bd2809801c94bda3777173fa0f18ee886b24",
+     "147c81cf78bcf1d25b86da9b2e363bb26cb889b66a6958bcf117d3b7d79dd70e"
+    ],
+    [
+     "assets/plugin-B7Jd5LgR.js",
+     "assets/plugin-CDMJXXlG.js",
+     "0ecf0d90f261bd66adde7a78d066fdb213852a314ad1d70299d8506ac80e2e17",
+     "a58d6b1d4c6a6fab7c58eea2bd5c1ecdbb3b51a6ddd0fe1e3dd39abbccc6e8d5"
+    ],
+    [
+     "assets/plugin-B9lJyHqK.js",
+     "assets/plugin-BzsJbbe9.js",
+     "4fe277f134f40a4289d876e79a7600b60d2788bdecc57eec07de4573b6d4aaa8",
+     "f91c81c6b53e1479a4a881dce1294dfd4ad96ec128ff58e8d877f7cf022273e7"
+    ],
+    [
+     "assets/plugin-BCgV1vUl.js",
+     "assets/plugin-BL88Y4_g.js",
+     "41e1fa5e34a4ba2e976208d50f7f0e78c447ad57dba3006ec18ca0da8a1a99cc",
+     "db6872d3782a2e602029cc0e62cba050b8fd1df502dc04d272465036b3be4a5c"
+    ],
+    [
+     "assets/plugin-BQ8fRqRq.js",
+     "assets/plugin-Bi1ZCZvr.js",
+     "5ba42e49918efcdcd7626a1f99e6e7ef3a55fe5fc1dc2cfa851c74ff02c692a7",
+     "a519034038a6b6852fff22bc1ffb293737ff3955f5f8f0fe05b6a62a71fae7a6"
+    ],
+    [
+     "assets/plugin-BRVA5-Ij.js",
+     "assets/plugin-CtPb4l_A.js",
+     "46c510e520c1757848948dac79ee7a03e1837d3e829c6bcffc26d70f373b6b8c",
+     "1bfe2c770432db6a35390ee8c63b3556f1be0c7adcd7ab954acf569296a23f71"
+    ],
+    [
+     "assets/plugin-BYHqAQ6n.js",
+     "assets/plugin-CuSur9sS.js",
+     "cbcb4ab8ee45a116e21f43c8f34ffce2911b6bd3bf5d6118024990aad6b902f2",
+     "4c345088645fb518eb0f0fbaf3b7b06c1c1aa7219567a61af0a5761d0cb979b0"
+    ],
+    [
+     "assets/plugin-BYvDQ5DQ.js",
+     "assets/plugin-BTryrlun.js",
+     "46aefc013ca101e488ed2768748f99e69e692c2bdfc7beb867d8314cc94ba985",
+     "a8430c21794e3321039bd91588b9cd1e295245f8b80081b4a419ede6a240345d"
+    ],
+    [
+     "assets/plugin-BZClR6Wo.js",
+     "assets/plugin-D42LHiGz.js",
+     "3ef319f9225c0756584cd5e680ffb1d8db8690e46078bdff1383c14efa374241",
+     "d90913754bd83f6992915a21833c218b6231aa132100a6798b0613aa12692c9c"
+    ],
+    [
+     "assets/plugin-BkLHU_-c.js",
+     "assets/plugin-DfDOrBGx.js",
+     "245ac76deca3e9a82ee0ff8a097abe93446f1eeb4dccd8cd3a750d167dfccf05",
+     "ed9afc8fb8964093cc8127d4aa798f0aa24b01aa8bbdaa9a3f05f0fedef50c6a"
+    ],
+    [
+     "assets/plugin-BkaVLEb9.js",
+     "assets/plugin-DXqaSnrS.js",
+     "f78aa3f65b4eb64afc28f2764741f4baaa7f57ec44f0444f2045529a0797ceca",
+     "ea67d8081dda644eb92b430f170bf18476a982f6af16c36f0f3d1b018d3ad190"
+    ],
+    [
+     "assets/plugin-Bn4M3Wo1.js",
+     "assets/plugin-DUMiDyY1.js",
+     "acc053980e36ebb96e28cd38893f0c25bb712a052f0188eb2f6827a9f97f2e41",
+     "c3d4ce6001cb1452843064037b19fa1b44103f11a4d512d9aec1dfa1f1b8e3b0"
+    ],
+    [
+     "assets/plugin-BnohIHxB.js",
+     "assets/plugin-DSYT9YnM.js",
+     "84e26c79e1679ebb9fb1fca6ca8488c70968ba927934f710f52a3a49468d3f07",
+     "2d026b8d52df60109b4c16701e00ad29eff76a2e5858cf4917e68a7869774c1f"
+    ],
+    [
+     "assets/plugin-BvlkCXWf.js",
+     "assets/plugin-Cms0ez7g.js",
+     "6f26602d5ff20550c3c191775455ef332c8b5dd1499938c369f28261c865854e",
+     "e90d34ab00a92422e9beed88da5da163dc0d2fbe8b2803da3e70b0c9fb2660de"
+    ],
+    [
+     "assets/plugin-C00agiNU.js",
+     "assets/plugin-nQ1Xnj53.js",
+     "f749903186c8f0943fc1278c54fe5a799a1ddb59da4dc36f4bb32af92ef29c36",
+     "45f71530ec494905c53160cfc55d8de729a4ecc2c93e283c435a17086e3c8d50"
+    ],
+    [
+     "assets/plugin-C6-g5eSw.js",
+     "assets/plugin-CI1GKQ3k.js",
+     "d222433c9202743cb6199f35b18bda1c2096992ed216ea71c858e046374736b3",
+     "fb218ce14417e13f9cde20d6afcc63bacbc54e1629c549c6524fafa9bd723398"
+    ],
+    [
+     "assets/plugin-CD_nmYD8.js",
+     "assets/plugin-DDclBK1F.js",
+     "64cacdad59e50d7e02096fdee5d16e5eececdf09e729845c2200b6b3ef2a6b41",
+     "4fc01ca6374a596ad6cf8f8d9dbe30293134af70c58aeb3c4245b99e60a02993"
+    ],
+    [
+     "assets/plugin-CSd1swUV.js",
+     "assets/plugin-BtEbYH22.js",
+     "c74587109007c3f92d8e30b78aa9b15a45a79cae4805c46acfbf16ceb7802c6e",
+     "df659fd51253112f90e711ac364a4dface4f63958bfdde2da05d60c564d58e50"
+    ],
+    [
+     "assets/plugin-CUCtgfrG.js",
+     "assets/plugin-DsKecqVv.js",
+     "f89af9b07204bbe99270290a976a6fb676115b245e10576f9ec2436a9f9ec131",
+     "d31baddf17f14e8b4f0b07e63c2f378dca5b664e85b68bc26b9f346c7990b776"
+    ],
+    [
+     "assets/plugin-CZoqsrR2.js",
+     "assets/plugin-fZsTqGBQ.js",
+     "095e7c789cf7fff1f28f3b34b088a084923bc86c958af708a3754133c2f1ad2a",
+     "845d122dc6c81ba5ae8d7d927484b02ec62ac1a3837d549325ce9e13fa9ee47f"
+    ],
+    [
+     "assets/plugin-CeO26Wet.js",
+     "assets/plugin-IBykEe7u.js",
+     "200797b3c1263a3ead3e0f3e9d04008ef4b721bd37cf5cec946acc780a0ad5ff",
+     "9819dcb78f870340e6cee6b1f5b9a19feeaac4ec8920a2f429bfae823323a039"
+    ],
+    [
+     "assets/plugin-Cxyj9SCg.js",
+     "assets/plugin-Cm2B2yVg.js",
+     "edc256e68ef225383d3040b929a4e2da493283754d30ce3cb46eea8d057caead",
+     "d97d2b21eb818003bee56167845f08f4d041decab7c46e0003b14917bafa43e6"
+    ],
+    [
+     "assets/plugin-D92PF-XN.js",
+     "assets/plugin-BjY4VRcB.js",
+     "3b251df360e259baed3cffb3932be7e9adadb3ebc5079c8845234cd734b6ce5d",
+     "3f9ba0333eadcb82f10dad7c753dbae59d1ee6e85eff1dd8f7cd28f625c03e35"
+    ],
+    [
+     "assets/plugin-DJwtsrEo.js",
+     "assets/plugin-uJMKYaQV.js",
+     "58c6a2e84c9af7e0dadc8b4691b9c251bdef363a1649cd7a97e7c21ad0a1d58f",
+     "a12c47a7995159376cfdde0b5c26d7dcb3f6e9f82ac9bb2c702e138f31df8d1f"
+    ],
+    [
+     "assets/plugin-DLmgUutZ.js",
+     "assets/plugin-BPBnyAHV.js",
+     "ae6816c31409b24a8e0b3f73441aee8d76b158cddbbf6f42682fad44f784b3f3",
+     "d8513fad505206ab45e474086dd8cbce9c6b8545d1dc137d67abec34d509d38e"
+    ],
+    [
+     "assets/plugin-DPQ1Wk_D.js",
+     "assets/plugin-Bv12V2cW.js",
+     "eda4d3c1572a39a64a3cd1524036b73556d210bb161cadd7a493641e152d14a7",
+     "1df662fd641a65582c970e9e3f3ab15902a4d1fdfb108c2eea4505b17280cbd5"
+    ],
+    [
+     "assets/plugin-DWQl64lT.js",
+     "assets/plugin-CYVfqaB5.js",
+     "cebc23513a493dcf3ae9b8581430e9ea4ecf297270bfe01844b26c890114c366",
+     "f1193f05b85df29fa755a2cc268e0dd76c9dc466278e97d63db7b73f0314151d"
+    ],
+    [
+     "assets/plugin-DbeBn7Aw.js",
+     "assets/plugin-BGr3TudG.js",
+     "31efbb40d8e239c75e908767ef749d60b0619ec78b7f0ae0e4bd0b5df84f6155",
+     "47a653e8052d79868f70297d4840f8d87e2c3cc9cb2e6387f887f4e017b89640"
+    ],
+    [
+     "assets/plugin-DeL5XBCt.js",
+     "assets/plugin-eCh8USuL.js",
+     "a8f862bd11ce8866ec047bc539575da32621f60c5ad94f6db7809bfa5f3112e6",
+     "c046a007b5359a5fb7c785d264b1137511fc968603a167039f80569a04266b2f"
+    ],
+    [
+     "assets/plugin-DiG1maLu.js",
+     "assets/plugin-BcUdVID2.js",
+     "47a525248d2463280e8f746728a2d0220e91e035b00c29b0095eb9f2259f7e73",
+     "424b648568904f974e580553f87c9331865f9cc9cd1e6ea23979d89f9861adb9"
+    ],
+    [
+     "assets/plugin-DwNbSwmg.js",
+     "assets/plugin-zLppoX-5.js",
+     "a6a085af5acc527dfe145eed44d8ce7d8bfe9b1fe1e4d2ca6c07f8ad968d0d08",
+     "4136301d49172f3c0f0846912cbd08c1a5583c8207f4073a2fd735009f29f70d"
+    ],
+    [
+     "assets/plugin-DyAVq6ge.js",
+     "assets/plugin-Q6morOh2.js",
+     "99bcec42d1b4345c9eee6d4ab1631a4e6169c2fd58786897932c11e2ec40bc6e",
+     "3af24064fc7842c37ee5cabc342090646e6c498ab0b77da5af7335ec192dfd39"
+    ],
+    [
+     "assets/plugin-NyavCxf3.js",
+     "assets/plugin-B5AGtavq.js",
+     "6c82085558774a88b3cad435bc2a6b521d942e9cf3310630417fbc775e5907ca",
+     "57a7bbc1f3e5e111c944e4775c26a668538400330d5434c9eca87fe8a82076b5"
+    ],
+    [
+     "assets/plugin-V0KTq5Dp.js",
+     "assets/plugin-Dc4UK3n3.js",
+     "4c48eb86dacf811f0e4e53b23920a1ce814eaf5776e5114986365cc085921045",
+     "e0bc50bb1fd662a4ef1cfa6837994a113ec7a0ffcb6e922536dab9b461ac25ee"
+    ],
+    [
+     "assets/plugin-gWTaqRGK.js",
+     "assets/plugin-Dx6i3V-z.js",
+     "eabf8f797496abba6a258964bba2e60d363e38492ebbf69993e43319042925bf",
+     "3e9dd750f5d2fb021b828afdc5f8da730c44612d39d1f7bb7a2a9933d984f618"
+    ],
+    [
+     "assets/plugin-inm_m5Hl.js",
+     "assets/plugin-C1pZ1DwL.js",
+     "273f0d3ce750a430dac6b157a362d44e97128cbbb1f3ff21a3d4faac7fbc2742",
+     "324d474ad2478a219b97b056c312a900f302f7506c7a26420c0c7c7194f358ca"
+    ],
+    [
+     "assets/plugin-kurSoBjo.js",
+     "assets/plugin-D9QGfZRF.js",
+     "a0652f2b6b83305ce75bfa1277ca8b06518ad57e11c442468c215704de8e816d",
+     "f95a2e879e62350e3320f4085bf49b7d25628020a22e6e23446d2f5b6aa722dc"
+    ],
+    [
+     "assets/plugin-x98ZrNiy.js",
+     "assets/plugin-BoDKEtqw.js",
+     "a36d5703d0ee7e0892318a9009e4e1ef0ab327e9469884c598126940f1a3364f",
+     "c9e1d647ed2ee27bee797cfb377b89912718cc182a3f06261874638b80fca0e4"
+    ],
+    [
+     "assets/providerCheck-CECPD0sl.js",
+     "assets/providerCheck-gcBun1ll.js",
+     "ee0c141c5bf930fe92526f9b645e181f3aaa356e6321c03858eaa37dec2b1ecd",
+     "855dbc8cf447ff0b240e0c4e24ea1c8088ee571cdbd1bdb037340f5058068c39"
+    ],
+    [
+     "assets/pt-BR-5N22H2LF-BzlWPo71.js",
+     "assets/pt-BR-5N22H2LF-C5AxH1ko.js",
+     "b284926af3c74da175d7dfcba07eea600150dc651b61f0b8c424d926c70ebe61",
+     "5d444f74e0e26819e52b7b78f5463da1ac6eea0ef548d6a36730e86de18f8f3a"
+    ],
+    [
+     "assets/pt-PT-UZXXM6DQ-DS4d8TI-.js",
+     "assets/pt-PT-UZXXM6DQ-CsFmLRes.js",
+     "41af529b1c948e84437ade51802f9f91e98da706a4e5c8ae220d061bb2e27743",
+     "e9b2cce0fdd2237b156c116b17145606d9927b30e23cc73faffd7780e8573be7"
+    ],
+    [
+     "assets/quadrantDiagram-AXDQQJYC-Gx9JvmuF.js",
+     "assets/quadrantDiagram-AXDQQJYC-SERTKcIw.js",
+     "23eb374db7a112075dc43b3471e2fb3a6a7507f9ed9ec3be328852cf5fd52fd3",
+     "580fe45f442829b7946cc8638f19fdaf77d90988c5c5ee25be8a42895b8eb377"
+    ],
+    [
+     "assets/railroadDiagram-O6MQD6OU-DVAqDD7c.js",
+     "assets/railroadDiagram-O6MQD6OU-DD7B9T1B.js",
+     "7cc62e3f11ead18356ac4d6f162adf1d7f35174e0942eefb325004c702823ec7",
+     "89a8e9d5a0832485c1ee8f3067da2d57d5d3f612b14f092c1f22a40ded79cedc"
+    ],
+    [
+     "assets/refiner-Dhb6ix2d.js",
+     "assets/refiner-CyMzbZNx.js",
+     "eec341d345e769486dad0c3d830824105013df4d89d24de73da673e0f71f5ce1",
+     "475d4c1ab589b117947e6631acd39276c0d80d46d1668fca39296933f1edf3b4"
+    ],
+    [
+     "assets/requirementDiagram-BXWQKSXE-B0JuxBxw.js",
+     "assets/requirementDiagram-BXWQKSXE-2i6K7Nvn.js",
+     "390c3b7c7117c8b22b5254fbacdecce6a1b6c09c826bd6feb15d7308cf46a8ea",
+     "e539f2442674406ea843f40e70ae9cbac5ee6064ce9585b8aeba99b1e6bd6019"
+    ],
+    [
+     "assets/ro-RO-JPDTUUEW-Cb3wW40w.js",
+     "assets/ro-RO-JPDTUUEW-DxaHVJgG.js",
+     "066356c748940c6cb87275da70e72232058cc1394854b9ad6acfc2171c465ce8",
+     "6c7b05f41f5746f451b1906da80f5b6ed07f013f91d2d3fcd22a92d3edab2080"
+    ],
+    [
+     "assets/ru-RU-B4JR7IUQ-DTrIOgMQ.js",
+     "assets/ru-RU-B4JR7IUQ-D_Vpt96_.js",
+     "7c01a7ea1ac1160504ef21c0f18b6bac515fb6719a8d5106c76303d9c2eacb8a",
+     "684cee458fcf70a1d305ada4f97ead94c20d0e46b2c89044348b4afeb54d9016"
+    ],
+    [
+     "assets/sankeyDiagram-P5KCCOFB-C_deh0oZ.js",
+     "assets/sankeyDiagram-P5KCCOFB-CxFk7wLp.js",
+     "604274bb5bb760cce19b6b848eb54fc872faa902a2ef97780eb2a5f64c80607c",
+     "098610ad715db0dcadfb17c762823c0043daba48e98433337651e28fb45b9834"
+    ],
+    [
+     "assets/sequenceDiagram-WJ2MYXX4-Bq8vPmmD.js",
+     "assets/sequenceDiagram-WJ2MYXX4-DClOo1Qn.js",
+     "aae10c1aacad825e3de2778d1a529e16f4a921b3330094809658c7581d4e1dc3",
+     "d763b826f58ed42dc1eac07ef8093a9f651b4188372bd10b55c41d0274b3c921"
+    ],
+    [
+     "assets/si-LK-N5RQ5JYF-BG1AeTA0.js",
+     "assets/si-LK-N5RQ5JYF-D_netCK-.js",
+     "2aad36ded2ddcb72768ffd57994b2dfa9dd77b7c3569908a38b61a9ace4f395a",
+     "5bdb17d11fd5cf6f4ef443279a1442bd780f5caa0d3e29b0e5c653af6954225e"
+    ],
+    [
+     "assets/sizeCapture-INFHLROL-CPBsvt9P.js",
+     "assets/sizeCapture-INFHLROL-SHUpb6j9.js",
+     "9002447d10c0775b46376af95716d3e7caab07b3db5bc8ceae03c48d15cca77b",
+     "4ded9438ec0c20c8ff600752731353a15f19d984138d66ec202359cced8285c2"
+    ],
+    [
+     "assets/sk-SK-C5VTKIMK-qW0GJwiT.js",
+     "assets/sk-SK-C5VTKIMK-iTxwaADr.js",
+     "2e7988270675d161d6790d5a099ee6e80b8e734b821be4fcdf4af3f13b785546",
+     "ac6a4634b6a390466f592f7b9f69741b1a91e2c7cb7249893fee62c4f50e06bf"
+    ],
+    [
+     "assets/sl-SI-NN7IZMDC-CsX4OeUA.js",
+     "assets/sl-SI-NN7IZMDC-DRsmoQ0C.js",
+     "f64da9876d56280eb2e05da2c42c4242ac40494fc4c25eb69e0cdbf0442be238",
+     "510d0e603331ea64b54e0166be4f2e527a68da7581315448d694276d85817eb0"
+    ],
+    [
+     "assets/src-_wwSQtPB.js",
+     "assets/src-DHvolctj.js",
+     "b4f7df2a1663b6983a0acd661f2bf40a70e9571a8ebac9948268830287a6f129",
+     "2523d59da4c9244f1df0df0f28c0b8b784bf6d3f493fc138f2d0dc30bd53943c"
+    ],
+    [
+     "assets/stateDiagram-D77RDMKH-B78FpvkL.js",
+     "assets/stateDiagram-D77RDMKH-Bt9KQPhq.js",
+     "f6f2e53ed91ce56d44443e588fce148737564b4251d9811cccfdeee1cb6b91ac",
+     "3f1740bed52d01b3404646156a129b4173f20b4c26a6fede110b2310b8ad7808"
+    ],
+    [
+     "assets/stateDiagram-v2-MP3YSRHH-BPsUbKdU.js",
+     "assets/stateDiagram-v2-MP3YSRHH-DCmLe8D4.js",
+     "4b5bd2ccf020280207ca341220d3e6d551886e9215863fa7c9aa308638016dd0",
+     "a4d9f053d4d1f6e0b6ab2fa85da09677279cc4f6b112d185c43c8535992e5ecc"
+    ],
+    [
+     "assets/subset-shared.chunk-C7gfmgXS.js",
+     "assets/subset-shared.chunk-CEazFC6p.js",
+     "0e9e8b32fdf4e7de45c4c00f24c88d2bb7e83c089ab747f6c37dda479d6778f8",
+     "b0f7d55f86f7470b0eeea4ebd9b3b3dd8e772001fbfbc8d7c763b8a42ece0a59"
+    ],
+    [
+     "assets/subset-worker.chunk-Bsa9zEa0.js",
+     "assets/subset-worker.chunk-CJkf6rSO.js",
+     "9e3385e7fbf5eb78b53b9e4998f0df2ac465a3f0a25eb238b257bf35a10b7423",
+     "edc29ec1a57060ecf104359fdaa6c82aa07ed854757fc1d8418db881d7b577cf"
+    ],
+    [
+     "assets/sv-SE-XGPEYMSR-c4zEy27U.js",
+     "assets/sv-SE-XGPEYMSR-Basf72ff.js",
+     "810e5af4eadddf04b13a58d338bdb5f5f647fd4586f21e123d0a73b234174e21",
+     "3b69480f1042ea2021f603826f0bc6aebbfdeaf5be928629223b7a91934c4790"
+    ],
+    [
+     "assets/swimlanes-42K2YHIH-D63-Alr1.js",
+     "assets/swimlanes-42K2YHIH-BTYqoMt1.js",
+     "913308b7592739674e4d364f6bcc94394691198f97ccb6ef1d8bc0c159791124",
+     "111813f2e3e709d69534d4ed1687be1544660af7d20110ce66228ab64c0a0a2b"
+    ],
+    [
+     "assets/swimlanesDiagram-VR7AAH4N-j3OE3O5W.js",
+     "assets/swimlanesDiagram-VR7AAH4N-qDBBh-6j.js",
+     "352956a51f8d5a50188a5de48ac246c5dfbed9537a15168414b01687fcf8855b",
+     "3610db0fa178f3c4074ee44b93a6a206253b043e1b2c8b9a55442fa8146455db"
+    ],
+    [
+     "assets/ta-IN-2NMHFXQM-iU2klugG.js",
+     "assets/ta-IN-2NMHFXQM-CD0qe0GJ.js",
+     "f837be2248c29fed4270f929f169a91b3322f4f6fc63bb0342d1c03e808ef665",
+     "ec2447bea7aa1d5738f9fc36a7f88f00e0499b3961ec5d3468ae37e22a421b7c"
+    ],
+    [
+     "assets/th-TH-HPSO5L25-fcVek_je.js",
+     "assets/th-TH-HPSO5L25-D5-g4QtX.js",
+     "74fd62900203a7e40e5306738d4775d3f166a427b29c3b26ec1cadb8af5d56cb",
+     "3656ca03bd8d989f357124420981f528d03c2b628f7087a27104e712d09912dd"
+    ],
+    [
+     "assets/timeline-definition-24CTP7MA-0QPmIhZS.js",
+     "assets/timeline-definition-24CTP7MA-dC_QetlD.js",
+     "362cf8c44d9797c910a0736e64becec2b3d1cb66dbc9f565e4a3e45dcd1a4cfa",
+     "b395f8209c4d175f47150ce9b187c68cabcc67bd8c507542c7021a466d9c66ea"
+    ],
+    [
+     "assets/tr-TR-DEFEU3FU-BpJrCB3M.js",
+     "assets/tr-TR-DEFEU3FU-BQVPRjEc.js",
+     "b5f3d47fd16650437cac4d11b144992d3aa1a1a0798c1bdc95c2dc89255fd4f0",
+     "55a6017edb8b2847e7c10b69487a7f2e8032eed1982525f423fc5a31bf8851cb"
+    ],
+    [
+     "assets/uk-UA-QMV73CPH-Bm_gDs8u.js",
+     "assets/uk-UA-QMV73CPH-DYn1jEOb.js",
+     "912ce614f90d09a23057acc4ce9f7d6d0ec77e06169904e4d5b14c70e3f17e61",
+     "982f8f5012416509dc5458b2550518f03803f0dbd62fc19caa178a64caea970e"
+    ],
+    [
+     "assets/vennDiagram-4TSXK5OY-CrQSj4w_.js",
+     "assets/vennDiagram-4TSXK5OY-DDp_lHVH.js",
+     "0a53ab891a0bbbd829aa418e0738e2dbec0a45102acb36d94361bee6ab5c1c51",
+     "35138030b1465e06dd3c2ff1b3ae706a92a7db07cd8d43f11848c5050668da9f"
+    ],
+    [
+     "assets/vi-VN-M7AON7JQ-BZJ80giK.js",
+     "assets/vi-VN-M7AON7JQ-DbphuC9C.js",
+     "221abba0a64b1458731f937582e76588731be7ef3a77b28e8a53bf582bcbbd34",
+     "06f00e50c281cbb1ecaf98508c07e29307f67f5d15acff550ede568c85091e60"
+    ],
+    [
+     "assets/wardleyDiagram-VM6X3IG4-D56HOGzT.js",
+     "assets/wardleyDiagram-VM6X3IG4-DFMRHAoC.js",
+     "d156e99519af6dd9bfae5abff9da8b0757ccc36e27a6822eea54e9822fdf4568",
+     "e05d62d693c209f4da4e27644a8c85f3e82050d93aebb519249d6634d86694fe"
+    ],
+    [
+     "assets/workspaceVault-X1F488OL.js",
+     "assets/workspaceVault-PfCOB14a.js",
+     "69398c3d56029806142200ed55a5805210f00d6ae9a50ea662848094d74c4e5c",
+     "18d1b7ed30ee9d7a6a469a67c62566939405a48376f1998d7703cdb20c78d0a3"
+    ],
+    [
+     "assets/xychartDiagram-S5SC5T6Z-CKKXrzNv.js",
+     "assets/xychartDiagram-S5SC5T6Z-BSDnSVET.js",
+     "eaeb5a46fcb00030bffa0364255999011970b58ca435a09ddeaf9ee15f82511b",
+     "315120e8efecac286714b95feded50be5adfa39bc096b83d6d988b6dd4d74795"
+    ],
+    [
+     "assets/zh-CN-LNUGB5OW-DFmA43p1.js",
+     "assets/zh-CN-LNUGB5OW-D-W6j7cZ.js",
+     "8867b2a3e1b42ea7860c8f203a20c375d06c2111ac36739d1319e9dc754ee081",
+     "430834e66266d579bdc806a03ce0f87f785515df57705ca68950815117f10bdd"
+    ],
+    [
+     "assets/zh-HK-E62DVLB3-BvvWaC44.js",
+     "assets/zh-HK-E62DVLB3-ByqNO99J.js",
+     "93866e34ef07c516dc95580673fca4e87858fc697a2f929383724e9286538cfc",
+     "e112db98e0c7dd79018ea859ab849914d618e6edbf0a97c50b9c340fef0eccc1"
+    ],
+    [
+     "assets/zh-TW-RAJ6MFWO-DMtSxM7G.js",
+     "assets/zh-TW-RAJ6MFWO-D_0YZw35.js",
+     "d8950387840ee50113a75872db95183e7721d24f0ce4256138a88d09b33dcd32",
+     "930201af69f188879c0cdfba513bcb4931e81ff812a58058cf4e20577b9578f2"
+    ],
+    [
+     "index.html",
+     "index.html",
+     "ec9d8fdf467c672be090c6f85c170ee6f3af282b59ea32cd46945a972f72848f",
+     "da9c68626b2c3709bf511bc2d52cf3e18451331e799f5a7dbea6e060753ca6c1"
+    ]
+   ],
+   "changed": [
+    [
+     "assets/ExportStudioDrawer-CpSG9Eb5.js",
+     "assets/ExportStudioDrawer-e_W2dguN.js",
+     "c140d92a2c6f244b9c3342d6603735db3ff74dc0fbed967067e21289cd2cc631",
+     "7860001ac148f535815a05be672be3a2f1ee5fbe7b191900096806a0d13e90ed"
+    ],
+    [
+     "sw.js",
+     "sw.js",
+     "823398766487e8be7fab91a7020f188a14ea15fc6a861417b46748324a80863b",
+     "093d05b7f69753f2950baa400efa9dab34d076ae17491efb0d4a3f45e8e26104"
+    ]
+   ],
+   "others": [
+    [
+     "sw.js",
+     "sw.js",
+     55836,
+     55836,
+     777,
+     "dex.html\",revision:\"ff11198b52f150b525d9975e7bdc9a",
+     "dex.html\",revision:\"e7c1437df558a30358982d7e8587eb"
+    ]
+   ],
+   "material": [
+    [
+     "assets/ExportStudioDrawer-CpSG9Eb5.js",
+     "assets/ExportStudioDrawer-e_W2dguN.js",
+     33924,
+     35028,
+     [],
+     []
+    ]
+   ],
+   "precache": {
+    "entries": 607,
+    "unique": 606,
+    "changedPositions": 107,
+    "md5VerifiedOld": 295,
+    "md5VerifiedNew": 295,
+    "samePostUrlMultiset": true,
+    "sameWorkerShell": true
+   },
+   "verifiedSW": {
+    "index.html": [
+     "ff11198b52f150b525d9975e7bdc9ad3",
+     "e7c1437df558a30358982d7e8587eb88"
+    ]
+   }
+  }
+ }
+}

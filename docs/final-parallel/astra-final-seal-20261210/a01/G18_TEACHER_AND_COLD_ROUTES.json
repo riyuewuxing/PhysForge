@@ -1,0 +1,3975 @@
+{
+ "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+ "r": {
+  "run": 48986446177,
+  "source": "66c6dbf5b98d6dee6399657effe4c04230db85e4",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "teacher (pages)",
+    150670918352,
+    "success"
+   ],
+   [
+    "teacher (root)",
+    150670918553,
+    "success"
+   ],
+   [
+    "exact_new_eight_routes (pages)",
+    150670918567,
+    "success"
+   ],
+   [
+    "actual (export, pages)",
+    150670918573,
+    "success"
+   ],
+   [
+    "actual (export, root)",
+    150670918582,
+    "success"
+   ],
+   [
+    "actual (system, pages)",
+    150670918634,
+    "success"
+   ],
+   [
+    "gases (pages)",
+    150670918648,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 2)",
+    150670918671,
+    "success"
+   ],
+   [
+    "gases (root)",
+    150670918682,
+    "success"
+   ],
+   [
+    "actual (system, root)",
+    150670918688,
+    "success"
+   ],
+   [
+    "teacher_files (root, 1)",
+    150670918692,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 0)",
+    150670918716,
+    "success"
+   ],
+   [
+    "teacher_files (root, 2)",
+    150670918767,
+    "success"
+   ],
+   [
+    "actual (vault-synthetic, pages)",
+    150670918810,
+    "success"
+   ],
+   [
+    "teacher_files (root, 0)",
+    150670918816,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 1)",
+    150670918826,
+    "success"
+   ],
+   [
+    "exact_new_eight_routes (root)",
+    150670918929,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16622305403,
+    "name": "a01-g18-moving-gas-root",
+    "bytes": 10088115,
+    "zip": "sha256:c2dfcb19ba609b78223e0e6344862f9a02b8acf1d5a000c6d10a22a03a1a90aa",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622305403",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   },
+   {
+    "id": 16622250939,
+    "name": "a01-g18-e01-six-root-2",
+    "bytes": 5167748,
+    "zip": "sha256:94f7848418c62def0730e1c5006f868c5433d4c7ed4a66e21fad567f1144c286",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622250939",
+    "expiresAt": "2027-01-11T14:37:50Z"
+   },
+   {
+    "id": 16622136651,
+    "name": "a01-g18-e01-six-root-1",
+    "bytes": 6294537,
+    "zip": "sha256:6def068efb3da37a80c0c503333a26aa1f237536fa9605862acbfdaad6ab1eb8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622136651",
+    "expiresAt": "2027-01-11T14:38:46Z"
+   },
+   {
+    "id": 16621946630,
+    "name": "a01-g18-strict-rebind-platform-pages-export",
+    "bytes": 4713542,
+    "zip": "sha256:65c56552cd7c53b6950dc32d31133a5c0f285d7c3d767fb138640e91a515a441",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621946630",
+    "expiresAt": "2027-01-11T14:38:06Z"
+   },
+   {
+    "id": 16621788079,
+    "name": "a01-g18-native-route-8-root",
+    "bytes": 48222,
+    "zip": "sha256:d881a99acef1255a926d3f93a5b193f2cba8ff3d4b98978df84e2cce99462ad4",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621788079",
+    "expiresAt": "2027-01-11T14:37:22Z"
+   },
+   {
+    "id": 16621737205,
+    "name": "a01-g18-moving-gas-pages",
+    "bytes": 10105011,
+    "zip": "sha256:2c03dfce311fc4810bb870d06a4cb0249597bedf77807b28f1ba48976eb3fa57",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621737205",
+    "expiresAt": "2027-01-11T14:38:03Z"
+   },
+   {
+    "id": 16621582596,
+    "name": "a01-g18-e01-six-root-0",
+    "bytes": 8207075,
+    "zip": "sha256:b483350627a6e76c27508915c44147398e528d999f20e71c120860dde632cda4",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621582596",
+    "expiresAt": "2027-01-11T14:38:19Z"
+   },
+   {
+    "id": 16621454517,
+    "name": "a01-g18-e01-six-pages-2",
+    "bytes": 5198647,
+    "zip": "sha256:9aae13409883dc85c5a564f950e04a42c2f49352b6cffcfe1fadd2a99364a77d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621454517",
+    "expiresAt": "2027-01-11T14:39:51Z"
+   },
+   {
+    "id": 16621444377,
+    "name": "a01-g18-strict-rebind-platform-root-export",
+    "bytes": 4748145,
+    "zip": "sha256:38e893885689c84683944f63d0e32fc154de61c8eccdcdfbf876b34f0eef5543",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621444377",
+    "expiresAt": "2027-01-11T14:38:02Z"
+   },
+   {
+    "id": 16621444291,
+    "name": "a01-g18-strict-rebind-platform-pages-system",
+    "bytes": 1554520,
+    "zip": "sha256:7972be29ba1b0c1b5c3736006778240214213df194d46b41991984e5f28e44ee",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621444291",
+    "expiresAt": "2027-01-11T14:37:39Z"
+   },
+   {
+    "id": 16621413798,
+    "name": "a01-g18-held-cycle-pages",
+    "bytes": 8187777,
+    "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   },
+   {
+    "id": 16621349094,
+    "name": "a01-g18-held-cycle-root",
+    "bytes": 8142740,
+    "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   },
+   {
+    "id": 16621329008,
+    "name": "a01-g18-strict-rebind-platform-pages-vault-synthetic",
+    "bytes": 2490454,
+    "zip": "sha256:668d446463cea7d799d7e843c0d5ac8f4d6074439b8dee97e8ad2a9928bb6bf1",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621329008",
+    "expiresAt": "2027-01-11T14:37:49Z"
+   },
+   {
+    "id": 16621319357,
+    "name": "a01-g18-e01-six-pages-1",
+    "bytes": 6314364,
+    "zip": "sha256:37dc450acb1c469a789b6838ab519a549d04eab7c86623ec24295c3a4d814066",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621319357",
+    "expiresAt": "2027-01-11T14:39:21Z"
+   },
+   {
+    "id": 16621308997,
+    "name": "a01-g18-strict-rebind-platform-root-system",
+    "bytes": 1554852,
+    "zip": "sha256:e239bb621050b7e52981263a9004bba9663d92eeeb4d39d30d32782b0ef04bd2",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621308997",
+    "expiresAt": "2027-01-11T14:37:39Z"
+   },
+   {
+    "id": 16621259386,
+    "name": "a01-g18-e01-six-pages-0",
+    "bytes": 8118892,
+    "zip": "sha256:86b8dac8553d00c65aa82dc59a9ebd694b01c58e86bedee8c59ac9ff3388d307",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621259386",
+    "expiresAt": "2027-01-11T14:39:16Z"
+   },
+   {
+    "id": 16621214263,
+    "name": "a01-g18-native-route-8-pages",
+    "bytes": 48286,
+    "zip": "sha256:74ad4b2262a8742217b95622407533329d8c199bbe06f5639dceb4d4ba0385f2",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621214263",
+    "expiresAt": "2027-01-11T14:37:34Z"
+   }
+  ]
+ },
+ "media": [
+  {
+   "id": "kinetic-md-300-maxwell",
+   "lesson": "F02gas",
+   "host": "root",
+   "archive": 16622305403,
+   "files": {
+    "svg": "8eb436f7f6f3dd2d7cef41728b6f04d333d301097003e776fe788ade0844e27c",
+    "print6x": "509e09477d70945d7e2eba0774b52c1a1026a5e84b25e427ec66ea635bc9796c",
+    "tikz": "7ef1b48bb7044369d70eb3d40133b892928dbad5563c0f9a9f03281647e55d32",
+    "scene": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7",
+    "strobe": "2498d0576d5e146b3b0982ff7c4f970c441f8346a98b1a9612d5082f5c7d702f",
+    "webm": "462b98467701dab8f6c8450c8373a6eb7b38c5fa16eb30c3244ecbd09171f30d"
+   },
+   "decoded": 17,
+   "presented": 10,
+   "physicalTimes": [
+    3.366666666666729,
+    3.8166666666667513
+   ],
+   "archiveReceipt": {
+    "id": 16622305403,
+    "name": "a01-g18-moving-gas-root",
+    "bytes": 10088115,
+    "zip": "sha256:c2dfcb19ba609b78223e0e6344862f9a02b8acf1d5a000c6d10a22a03a1a90aa",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622305403",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "md-400-pollen",
+   "lesson": "F02gas",
+   "host": "root",
+   "archive": 16622305403,
+   "files": {
+    "svg": "1677601cce026d39a9b44e0fe45807f031e15cfd5471f7e063e00a9e22cbfe6b",
+    "print6x": "c2535275f8c98b4ce60068ecc0ddc1de0be5ac970fc1f0a71bb8a59a68f0c946",
+    "tikz": "398659a23608e7a4578b418c72937f23f1738cbb33c2f00c7ef0eb2709b562bd",
+    "scene": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413",
+    "strobe": "8a348134f8db112f2ad5e4b24dfad7bd3ec75fe2807dae166e4d6fdc0e977868",
+    "webm": "58ecbb146276ff392df2cb6e6448e9d5a3acb415b9332e6605dca6d1349cd16a"
+   },
+   "decoded": 13,
+   "presented": 11,
+   "physicalTimes": [
+    3.2125000000000545,
+    3.562500000000072
+   ],
+   "archiveReceipt": {
+    "id": 16622305403,
+    "name": "a01-g18-moving-gas-root",
+    "bytes": 10088115,
+    "zip": "sha256:c2dfcb19ba609b78223e0e6344862f9a02b8acf1d5a000c6d10a22a03a1a90aa",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622305403",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "md-fast-sample",
+   "lesson": "F02gas",
+   "host": "root",
+   "archive": 16622305403,
+   "files": {
+    "svg": "9cbe2ae8bb0955ca895dc4171568232c00c4316b81ed2d4812e9cb85209dc466",
+    "print6x": "13d439cd034e79623521da03e12e063d97c90da0d7b0e9eb9f02d7c251969ccd",
+    "tikz": "10f06db8ef125dd737382a39d5a5118813c01c0b93c9e7dfe557ad825808f6e8",
+    "scene": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363",
+    "strobe": "4519c1f1309632aedb90bb613b8c755bc20f8c2d751c26de7cf6db82aef625cb",
+    "webm": "bc5d6817c2978f3233f2cc16cc0f2d91a2c4b81670334a55f264cd22daa56f1d"
+   },
+   "decoded": 12,
+   "presented": 9,
+   "physicalTimes": [
+    2.866666666666704,
+    3.266666666666724
+   ],
+   "archiveReceipt": {
+    "id": 16622305403,
+    "name": "a01-g18-moving-gas-root",
+    "bytes": 10088115,
+    "zip": "sha256:c2dfcb19ba609b78223e0e6344862f9a02b8acf1d5a000c6d10a22a03a1a90aa",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622305403",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "deflection-plate-contact",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16622250939,
+   "files": {
+    "svg": "85e4b552c2f0b860ea218ff35539b652087429f09c43442182c8c663b0a57eef",
+    "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+    "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+    "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+    "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+    "webm": "0bc1592a4fb652a3fc5a0fa252058403b68d418d85f0ef10bb7dde106bf00d43"
+   },
+   "decoded": 72,
+   "presented": 44,
+   "physicalTimes": [
+    0.45355339059330274,
+    0.45355339059330274
+   ],
+   "archiveReceipt": {
+    "id": 16622250939,
+    "name": "a01-g18-e01-six-root-2",
+    "bytes": 5167748,
+    "zip": "sha256:94f7848418c62def0730e1c5006f868c5433d4c7ed4a66e21fad567f1144c286",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622250939",
+    "expiresAt": "2027-01-11T14:37:50Z"
+   }
+  },
+  {
+   "id": "deflection-negative-charge",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16622250939,
+   "files": {
+    "svg": "fae1f370856936a8d19173ec6f55a805eb353a70b8290443e6790bd55e74966b",
+    "print6x": "09c9c0f82e369804f4d83e24ba452dc4d381ad4bb2046c2ae7cbd18972851e34",
+    "tikz": "184989474afdb63374c47a9cc3b9cf8917addfea91f4a238c94275113512cdb7",
+    "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+    "strobe": "358026dc2078d6f17daeca8b009bdb4f93c59532049000370aa60d13a49f88af",
+    "webm": "01eca655c44419a8481cdd630334a06b3e2ff26eb1fc9c1a5cee3d8ff9367167"
+   },
+   "decoded": 10,
+   "presented": 3,
+   "physicalTimes": [
+    3.8125000000000844,
+    4.379166666666738
+   ],
+   "archiveReceipt": {
+    "id": 16622250939,
+    "name": "a01-g18-e01-six-root-2",
+    "bytes": 5167748,
+    "zip": "sha256:94f7848418c62def0730e1c5006f868c5433d4c7ed4a66e21fad567f1144c286",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622250939",
+    "expiresAt": "2027-01-11T14:37:50Z"
+   }
+  },
+  {
+   "id": "deflection-neutral",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16622250939,
+   "files": {
+    "svg": "86621a4fb54ad8c9fc0863c7adb0a588bb8178f3c057591c949b91ce713cf482",
+    "print6x": "7802f95271eabd154457bbe1e75c394e65ebffc89b08804fa20e2b96b3edb4cd",
+    "tikz": "5d00e6ffc0a5ffb3200833f3d4b003b7c8d28e38e7b5d8b0c0aace34ce763625",
+    "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+    "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+    "webm": "5fccd7ae719eab7d110a3111c287e0d71a79b46a17ef726b6294300d88037a32"
+   },
+   "decoded": 20,
+   "presented": 11,
+   "physicalTimes": [
+    3.3791666666667295,
+    4.129166666666753
+   ],
+   "archiveReceipt": {
+    "id": 16622250939,
+    "name": "a01-g18-e01-six-root-2",
+    "bytes": 5167748,
+    "zip": "sha256:94f7848418c62def0730e1c5006f868c5433d4c7ed4a66e21fad567f1144c286",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622250939",
+    "expiresAt": "2027-01-11T14:37:50Z"
+   }
+  },
+  {
+   "id": "uniform-reordered-potential",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16622136651,
+   "files": {
+    "svg": "8d0c9fddafd2c8efe6912a1a83f636bd590aec4b8e454c5235613eae80abb700",
+    "print6x": "d2f4abf09accbcae584cdb2c8b98cfd0c9ca2bc49a64d1684b4db27b6fd6538c",
+    "tikz": "4d85f14333158537c77e71b77c5df111ac6582c6dc80923df8f22bdf0f37c522",
+    "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+    "strobe": "c41062add6b79a716a6ef6b22d402dc3f1ceeb10090f2566509e93902d8e5171",
+    "webm": "76acf07dd333e645418e37fa8bdb1c78ee078e75a3b858acd6964e700fc8a5bc"
+   },
+   "decoded": 13,
+   "presented": 9,
+   "physicalTimes": [
+    7.879166666666539,
+    8.5791666666665
+   ],
+   "archiveReceipt": {
+    "id": 16622136651,
+    "name": "a01-g18-e01-six-root-1",
+    "bytes": 6294537,
+    "zip": "sha256:6def068efb3da37a80c0c503333a26aa1f237536fa9605862acbfdaad6ab1eb8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622136651",
+    "expiresAt": "2027-01-11T14:38:46Z"
+   }
+  },
+  {
+   "id": "uniform-equal-potential",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16622136651,
+   "files": {
+    "svg": "49c8941d25cc8ce6eeb8f4ee20c6bd0878eeb61dfedc2a8b9d365fa2cf645e6f",
+    "print6x": "8a5fd802056d60bb09d48188fe7e1a6fd6e6f705a760c45d0b645ddd59f624a6",
+    "tikz": "a90713dd6bb5473a04a37fe66e270a49c4709851065f10227e09c49f321be645",
+    "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+    "strobe": "39690e8eb3c9a9eb510cefbc36ab772a64b78f3dc203d3f75b04939f421ca783",
+    "webm": "2ea0956fe4311eb237f5e4631adf25072c94a09698f6fb97da8e56476d34e93c"
+   },
+   "decoded": 15,
+   "presented": 7,
+   "physicalTimes": [
+    7.329166666666571,
+    8.095833333333195
+   ],
+   "archiveReceipt": {
+    "id": 16622136651,
+    "name": "a01-g18-e01-six-root-1",
+    "bytes": 6294537,
+    "zip": "sha256:6def068efb3da37a80c0c503333a26aa1f237536fa9605862acbfdaad6ab1eb8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622136651",
+    "expiresAt": "2027-01-11T14:38:46Z"
+   }
+  },
+  {
+   "id": "deflection-capacitor-tube",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16622136651,
+   "files": {
+    "svg": "83dab8c0406f1e2f1ed16062fb94c174b65269dcf31ca489f7b32333651bf257",
+    "print6x": "c724e5159f3a8a0cc9dc1b29f8f77b530327f8bb5e30599b5c9e142658650088",
+    "tikz": "3ed0db0babe05a978c95485f5200b5429a4a500b0e486adf10d806d7780d23cc",
+    "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+    "strobe": "55dd1def0df9ce8b9ff94532a8112703e74f0eccb589bc135fdbbdd83b0a36eb",
+    "webm": "1cd897dd48cc877a2a7d555996c55ea0bf7ee2e0ea072df99ceb083485762a8e"
+   },
+   "decoded": 16,
+   "presented": 11,
+   "physicalTimes": [
+    6.2124999999999675,
+    6.879166666666596
+   ],
+   "archiveReceipt": {
+    "id": 16622136651,
+    "name": "a01-g18-e01-six-root-1",
+    "bytes": 6294537,
+    "zip": "sha256:6def068efb3da37a80c0c503333a26aa1f237536fa9605862acbfdaad6ab1eb8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16622136651",
+    "expiresAt": "2027-01-11T14:38:46Z"
+   }
+  },
+  {
+   "id": "kinetic-md-300-maxwell",
+   "lesson": "F02gas",
+   "host": "pages",
+   "archive": 16621737205,
+   "files": {
+    "svg": "833a7d20edfbe53e917411fb69d9f6f8eaa6adc90378629aa26de229e8a1cfcf",
+    "print6x": "0880b780d00c6152b954311ca6268aa059a69d96209314d01477acb57ef309f4",
+    "tikz": "5f670dbd6a3259ccb030b6fd158b34ec3cbb2580ce31480a25e6dac8b523cd9b",
+    "scene": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7",
+    "strobe": "098634bf6580aa4ae458965947dddd9145a69b62554d912c5517faf31a383cdb",
+    "webm": "4de57d016e1b272165e9c49573186046b20b49c158dbe5971f60a763e00ea83a"
+   },
+   "decoded": 13,
+   "presented": 8,
+   "physicalTimes": [
+    3.429166666666732,
+    4.079166666666755
+   ],
+   "archiveReceipt": {
+    "id": 16621737205,
+    "name": "a01-g18-moving-gas-pages",
+    "bytes": 10105011,
+    "zip": "sha256:2c03dfce311fc4810bb870d06a4cb0249597bedf77807b28f1ba48976eb3fa57",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621737205",
+    "expiresAt": "2027-01-11T14:38:03Z"
+   }
+  },
+  {
+   "id": "md-400-pollen",
+   "lesson": "F02gas",
+   "host": "pages",
+   "archive": 16621737205,
+   "files": {
+    "svg": "adcd29acf9d63491fa4706cf54199b94dcaccdac74cba73e5f911faa325f4036",
+    "print6x": "cdbb099055ae4048a2350cfd16aecf538b630270a04b213cac4a59298ec31072",
+    "tikz": "7fcb97008791bef967f02c07db8aba45f71fabc5a79d81fecd096cdf96e8e750",
+    "scene": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413",
+    "strobe": "22ddf6cc2d6289981e85b05a50cfb50afc3f14a941a4a9d9cceec38e3a692465",
+    "webm": "55c0cc687bf6f1bedf64debfb7b707646f6d0b64bae7de40b2d87a3dfc508995"
+   },
+   "decoded": 14,
+   "presented": 9,
+   "physicalTimes": [
+    3.100000000000049,
+    3.7500000000000813
+   ],
+   "archiveReceipt": {
+    "id": 16621737205,
+    "name": "a01-g18-moving-gas-pages",
+    "bytes": 10105011,
+    "zip": "sha256:2c03dfce311fc4810bb870d06a4cb0249597bedf77807b28f1ba48976eb3fa57",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621737205",
+    "expiresAt": "2027-01-11T14:38:03Z"
+   }
+  },
+  {
+   "id": "md-fast-sample",
+   "lesson": "F02gas",
+   "host": "pages",
+   "archive": 16621737205,
+   "files": {
+    "svg": "0b847121b297f27e4ef4adcba1d30710b10a10a9ae06ee3397746310139f7455",
+    "print6x": "7e4e9310e9e93aaeb1f0b2eef3ff67010bf5041c96ab9ef46a010f174e02907f",
+    "tikz": "c7c8b03f777baf9327dc47ca1d5ecf6722b3422f9819c91f0a064cc73d28f753",
+    "scene": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363",
+    "strobe": "1d3bc15b22ba147b56a140165897b26bd17a32a3d15ac6675af353056fd06ec5",
+    "webm": "edf9ea1fb5a9adeb15a7bbec26b05a7b0b96ced114ee1f68c88baebaab6fe284"
+   },
+   "decoded": 15,
+   "presented": 13,
+   "physicalTimes": [
+    3.0833333333333814,
+    3.5833333333334063
+   ],
+   "archiveReceipt": {
+    "id": 16621737205,
+    "name": "a01-g18-moving-gas-pages",
+    "bytes": 10105011,
+    "zip": "sha256:2c03dfce311fc4810bb870d06a4cb0249597bedf77807b28f1ba48976eb3fa57",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621737205",
+    "expiresAt": "2027-01-11T14:38:03Z"
+   }
+  },
+  {
+   "id": "dipole-opposite-charges",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16621582596,
+   "files": {
+    "svg": "63c80132d604764820916ede84692755d9a26ef2635df2fc4d297d0b4662fec2",
+    "print6x": "167bcf88d69735e12162196d933982786f3a8e6bb9a8f7706135e4315ae4974e",
+    "tikz": "ab08ebeb2a4373af188c62d66dadc9f390c6ee622f53b7b93b586f45f4d9709c",
+    "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+    "strobe": "b5f37ff2eb641b681438f4d91a08abdfed75beb167f74e52a947c9ab92f5e322",
+    "webm": "7ee932d15a2362208d516215b8ff56e671e88f7bb249187f1670d0c06b3cc398"
+   },
+   "decoded": 15,
+   "presented": 9,
+   "physicalTimes": [
+    2.762500000000032,
+    3.262500000000057
+   ],
+   "archiveReceipt": {
+    "id": 16621582596,
+    "name": "a01-g18-e01-six-root-0",
+    "bytes": 8207075,
+    "zip": "sha256:b483350627a6e76c27508915c44147398e528d999f20e71c120860dde632cda4",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621582596",
+    "expiresAt": "2027-01-11T14:38:19Z"
+   }
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16621582596,
+   "files": {
+    "svg": "6f5f03dcaa9a8334ea665308d5ba066675b51d04def48c6d1b6cde8b2052afe8",
+    "print6x": "b0434757da5c1fb37d4711fc7eb5c97e82a17e7341c1621c79aea538a9b1ac11",
+    "tikz": "8b86b7f5c4755744e2c37135e91fbc94b841004907195641b32b835fa40991a1",
+    "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+    "strobe": "bd96a4af7d9bd58d70afe318db25ede3a33188ff01d667657a054a25c67ec749",
+    "webm": "ac113b2a3d437379947a2ff296cbd1d21b2266f72c2c34180cbeb080bde6725a"
+   },
+   "decoded": 14,
+   "presented": 10,
+   "physicalTimes": [
+    2.7458333333333647,
+    3.195833333333387
+   ],
+   "archiveReceipt": {
+    "id": 16621582596,
+    "name": "a01-g18-e01-six-root-0",
+    "bytes": 8207075,
+    "zip": "sha256:b483350627a6e76c27508915c44147398e528d999f20e71c120860dde632cda4",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621582596",
+    "expiresAt": "2027-01-11T14:38:19Z"
+   }
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "lesson": "E01",
+   "host": "root",
+   "archive": 16621582596,
+   "files": {
+    "svg": "6fb12f4086f6c92307b0e45cfd1a3025033ba93faa15254cafb4536dbf7718d4",
+    "print6x": "6057d46d6a95229ac88be72ac998cb4b545b04dca07a0840cb545bae090a03d5",
+    "tikz": "c2c3da23e6a332cdeb64108fb2d70200f3afc1c54f67672d69716fc9656e1090",
+    "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+    "strobe": "0732cfe3311100dd2edb824b2da2461f61a2bb2974a0c1fd26789e152f2aa288",
+    "webm": "256db9c1b3c8197872b7db1ec6260783dbf2b74e8f07484ed9e3dc1b412fea13"
+   },
+   "decoded": 15,
+   "presented": 9,
+   "physicalTimes": [
+    9.27916666666646,
+    9.729166666666435
+   ],
+   "archiveReceipt": {
+    "id": 16621582596,
+    "name": "a01-g18-e01-six-root-0",
+    "bytes": 8207075,
+    "zip": "sha256:b483350627a6e76c27508915c44147398e528d999f20e71c120860dde632cda4",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621582596",
+    "expiresAt": "2027-01-11T14:38:19Z"
+   }
+  },
+  {
+   "id": "deflection-plate-contact",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621454517,
+   "files": {
+    "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+    "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+    "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+    "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+    "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+    "webm": "6eb9695903d2f6b7f9bcda308c180e9559f321e6934bcebe92a8502726dc014a"
+   },
+   "decoded": 65,
+   "presented": 43,
+   "physicalTimes": [
+    0.45355339059330274,
+    0.45355339059330274
+   ],
+   "archiveReceipt": {
+    "id": 16621454517,
+    "name": "a01-g18-e01-six-pages-2",
+    "bytes": 5198647,
+    "zip": "sha256:9aae13409883dc85c5a564f950e04a42c2f49352b6cffcfe1fadd2a99364a77d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621454517",
+    "expiresAt": "2027-01-11T14:39:51Z"
+   }
+  },
+  {
+   "id": "deflection-negative-charge",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621454517,
+   "files": {
+    "svg": "b494836452c422a0e97aebe6677a582232d653d9d1fe179f1b8679373cd5601c",
+    "print6x": "0521332cad895737b670453aa3c7fde87aae52627c222d9b04fafb3026f0fa35",
+    "tikz": "c20012730cd9f0f19e301790688f478488a3b5c3cb8e8b9094a3ec6cec54ce1d",
+    "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+    "strobe": "ba5d38c8d37fd7ac5df570f22263307da988f8ad442a4b2f9d02fcffb36d474b",
+    "webm": "446227925662b6436706661443765d82d57979131d7d71eb01be0a9596cbd5ab"
+   },
+   "decoded": 14,
+   "presented": 10,
+   "physicalTimes": [
+    4.550000000000062,
+    5.000000000000036
+   ],
+   "archiveReceipt": {
+    "id": 16621454517,
+    "name": "a01-g18-e01-six-pages-2",
+    "bytes": 5198647,
+    "zip": "sha256:9aae13409883dc85c5a564f950e04a42c2f49352b6cffcfe1fadd2a99364a77d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621454517",
+    "expiresAt": "2027-01-11T14:39:51Z"
+   }
+  },
+  {
+   "id": "deflection-neutral",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621454517,
+   "files": {
+    "svg": "07b4641a96224ae023a71da54fe858379e620575d440383dcc83d9141f1b9b35",
+    "print6x": "38ef7ad977594144825f54ce962e82fbd042deff089d10464bb498f084ef30ed",
+    "tikz": "445ca8d573dcf80df0db679085cc029083d8b0cd1d3fcbf7fa6a7905820b51eb",
+    "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+    "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+    "webm": "165eb6dda0513ecb035d19e73eeb4b1f2b76017f8c1af13688ff5ba1168fa9cc"
+   },
+   "decoded": 16,
+   "presented": 10,
+   "physicalTimes": [
+    2.1291666666666673,
+    2.629166666666692
+   ],
+   "archiveReceipt": {
+    "id": 16621454517,
+    "name": "a01-g18-e01-six-pages-2",
+    "bytes": 5198647,
+    "zip": "sha256:9aae13409883dc85c5a564f950e04a42c2f49352b6cffcfe1fadd2a99364a77d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621454517",
+    "expiresAt": "2027-01-11T14:39:51Z"
+   }
+  },
+  {
+   "id": "carnot-ideal-cycle",
+   "lesson": "F02cycle",
+   "host": "pages",
+   "archive": 16621413798,
+   "files": {
+    "svg": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6",
+    "print6x": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523",
+    "tikz": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469",
+    "scene": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586",
+    "strobe": "877f7f971e7ee70d62093fa3493f231ed07634265f9b880d37725011021bd0fd",
+    "webm": "98c8b0262eb34f46d89319643698122426d6ba725517480b0ef0a78886fce0d0"
+   },
+   "decoded": 78,
+   "presented": 57,
+   "physicalTimes": [
+    0,
+    0
+   ],
+   "archiveReceipt": {
+    "id": 16621413798,
+    "name": "a01-g18-held-cycle-pages",
+    "bytes": 8187777,
+    "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "rect-pv-thermo-cycle",
+   "lesson": "F02cycle",
+   "host": "pages",
+   "archive": 16621413798,
+   "files": {
+    "svg": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5",
+    "print6x": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e",
+    "tikz": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5",
+    "scene": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9",
+    "strobe": "76b70d8ff24816b790c81b750e4cb3e96d8b21e53361edfc07ca179a91858fa8",
+    "webm": "0d12f333bd68a69f00af9ab0071589840cf80d59af579589e4addad3324cf3fc"
+   },
+   "decoded": 72,
+   "presented": 52,
+   "physicalTimes": [
+    0,
+    0
+   ],
+   "archiveReceipt": {
+    "id": 16621413798,
+    "name": "a01-g18-held-cycle-pages",
+    "bytes": 8187777,
+    "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "carnot-crossed-reservoirs",
+   "lesson": "F02cycle",
+   "host": "pages",
+   "archive": 16621413798,
+   "files": {
+    "svg": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f",
+    "print6x": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184",
+    "tikz": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67",
+    "scene": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd",
+    "strobe": "85896f30a0f89db0feacbbc4fcefca624c2f1c9e986428f0eee1fb1eab7b0e4f",
+    "webm": "973986c5943e8a5083b712b385cd8461c6fb402b582370bb1b656c628b9ea181"
+   },
+   "decoded": 73,
+   "presented": 55,
+   "physicalTimes": [
+    0,
+    0
+   ],
+   "archiveReceipt": {
+    "id": 16621413798,
+    "name": "a01-g18-held-cycle-pages",
+    "bytes": 8187777,
+    "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "rect-pv-wide",
+   "lesson": "F02cycle",
+   "host": "pages",
+   "archive": 16621413798,
+   "files": {
+    "svg": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251",
+    "print6x": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a",
+    "tikz": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b",
+    "scene": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f",
+    "strobe": "240c95a0e7365d15262c451d080527dfb3fd211456762268856b031689b65ff7",
+    "webm": "81a053f8e6d86c97db72020de2b1e8679e0390889e3199a059dd160341dd2597"
+   },
+   "decoded": 73,
+   "presented": 52,
+   "physicalTimes": [
+    0,
+    0
+   ],
+   "archiveReceipt": {
+    "id": 16621413798,
+    "name": "a01-g18-held-cycle-pages",
+    "bytes": 8187777,
+    "zip": "sha256:8176fec3222f734fe3bea5c9b6abba8623a44f25ece0991892032c5583ff1e01",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621413798",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "carnot-ideal-cycle",
+   "lesson": "F02cycle",
+   "host": "root",
+   "archive": 16621349094,
+   "files": {
+    "svg": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6",
+    "print6x": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523",
+    "tikz": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469",
+    "scene": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586",
+    "strobe": "877f7f971e7ee70d62093fa3493f231ed07634265f9b880d37725011021bd0fd",
+    "webm": "5dd9285414f37883e6f87b3a39b1f56b124b006300dce0598918e48f10bc573e"
+   },
+   "decoded": 75,
+   "presented": 53,
+   "physicalTimes": [
+    0,
+    0
+   ],
+   "archiveReceipt": {
+    "id": 16621349094,
+    "name": "a01-g18-held-cycle-root",
+    "bytes": 8142740,
+    "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "rect-pv-thermo-cycle",
+   "lesson": "F02cycle",
+   "host": "root",
+   "archive": 16621349094,
+   "files": {
+    "svg": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5",
+    "print6x": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e",
+    "tikz": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5",
+    "scene": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9",
+    "strobe": "76b70d8ff24816b790c81b750e4cb3e96d8b21e53361edfc07ca179a91858fa8",
+    "webm": "8f31b093794c6ef60a2077fd219d103705e36bff12cb6c4ee307cde237ef4b7c"
+   },
+   "decoded": 67,
+   "presented": 44,
+   "physicalTimes": [
+    0,
+    0
+   ],
+   "archiveReceipt": {
+    "id": 16621349094,
+    "name": "a01-g18-held-cycle-root",
+    "bytes": 8142740,
+    "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "carnot-crossed-reservoirs",
+   "lesson": "F02cycle",
+   "host": "root",
+   "archive": 16621349094,
+   "files": {
+    "svg": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f",
+    "print6x": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184",
+    "tikz": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67",
+    "scene": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd",
+    "strobe": "85896f30a0f89db0feacbbc4fcefca624c2f1c9e986428f0eee1fb1eab7b0e4f",
+    "webm": "a0cd011fce89e6b02e71ab60da98f2591285db04a9fb3e07ba08641a6f4b9ebb"
+   },
+   "decoded": 69,
+   "presented": 47,
+   "physicalTimes": [
+    0,
+    0
+   ],
+   "archiveReceipt": {
+    "id": 16621349094,
+    "name": "a01-g18-held-cycle-root",
+    "bytes": 8142740,
+    "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "rect-pv-wide",
+   "lesson": "F02cycle",
+   "host": "root",
+   "archive": 16621349094,
+   "files": {
+    "svg": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251",
+    "print6x": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a",
+    "tikz": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b",
+    "scene": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f",
+    "strobe": "240c95a0e7365d15262c451d080527dfb3fd211456762268856b031689b65ff7",
+    "webm": "417d98d0d51b5a12c05d4148d392ba49751d86b5ae9488df6a8fbae6ffbeb009"
+   },
+   "decoded": 67,
+   "presented": 43,
+   "physicalTimes": [
+    0,
+    0
+   ],
+   "archiveReceipt": {
+    "id": 16621349094,
+    "name": "a01-g18-held-cycle-root",
+    "bytes": 8142740,
+    "zip": "sha256:ad462d12f497f4243c18dc247d412465d42502523e0d7358e93eaefe9fd06734",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621349094",
+    "expiresAt": "2027-01-11T14:38:23Z"
+   }
+  },
+  {
+   "id": "uniform-reordered-potential",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621319357,
+   "files": {
+    "svg": "f1df919087c8903bb1367c7772a4acdfbf849d83eac31716b692f7c1ef30b16d",
+    "print6x": "2bfb5b3ce53cfc10f7febd6dfa96321f1b1217a7ef613917242abc8efb1d2cfe",
+    "tikz": "636fa14f67e180878c9ea60ef2aa277d71914608bf866d7368d9164ec8cf5193",
+    "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+    "strobe": "df8ba86d37619433657c6b7a3555be2bf51757b646f8b54543ba6b7754303fbc",
+    "webm": "1888d7e5a8f46eae16eb8ccdb25ece1fe9992a8b731563b686d358b584221dbc"
+   },
+   "decoded": 12,
+   "presented": 10,
+   "physicalTimes": [
+    7.345833333333236,
+    7.945833333333202
+   ],
+   "archiveReceipt": {
+    "id": 16621319357,
+    "name": "a01-g18-e01-six-pages-1",
+    "bytes": 6314364,
+    "zip": "sha256:37dc450acb1c469a789b6838ab519a549d04eab7c86623ec24295c3a4d814066",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621319357",
+    "expiresAt": "2027-01-11T14:39:21Z"
+   }
+  },
+  {
+   "id": "uniform-equal-potential",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621319357,
+   "files": {
+    "svg": "d1493e7f2f1a0ea102721b4d061db2fdff3cd8aaa108c8f0d42470dd41036cd1",
+    "print6x": "3f8cbe431d3f863d660ab6dda3acc5d530210b612bddc97c79e6ac377a036195",
+    "tikz": "d804328b612e0cc256a17a82232e1c022af848bb2236d60d49ef0d7fd4ef7fd9",
+    "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+    "strobe": "336c94952d50150a052ad1f0e3078747c7b507de0ea105cc8ef77bb9d85e4bd7",
+    "webm": "d03a07a82995a8aefa09027ba0a895199fffe01f32091aceda8467f816c567d9"
+   },
+   "decoded": 15,
+   "presented": 8,
+   "physicalTimes": [
+    3.8125000000000844,
+    4.512500000000064
+   ],
+   "archiveReceipt": {
+    "id": 16621319357,
+    "name": "a01-g18-e01-six-pages-1",
+    "bytes": 6314364,
+    "zip": "sha256:37dc450acb1c469a789b6838ab519a549d04eab7c86623ec24295c3a4d814066",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621319357",
+    "expiresAt": "2027-01-11T14:39:21Z"
+   }
+  },
+  {
+   "id": "deflection-capacitor-tube",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621319357,
+   "files": {
+    "svg": "3881758ad2195e7afffe3a9c7f08812abe03f025e5871bffd9b26d02dd6833c1",
+    "print6x": "6c1e8eb6a023acedd4ff0eaf8e72e6b0c82c3ba09d1831a677dd892fd17d9edf",
+    "tikz": "613397c63923c7e29073f721ea2adf4c6d9adac241f2f6b54f876140bcd9a08a",
+    "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+    "strobe": "8f6ab946d753ea498501b553927d85c9461fd5c9234d3a3d75dd8d0db2897075",
+    "webm": "d36f85ea632693a6bf484d3cbd1d71668734fa6d0897dbefe3a8a3d6b1599973"
+   },
+   "decoded": 16,
+   "presented": 9,
+   "physicalTimes": [
+    3.729166666666747,
+    4.445833333333401
+   ],
+   "archiveReceipt": {
+    "id": 16621319357,
+    "name": "a01-g18-e01-six-pages-1",
+    "bytes": 6314364,
+    "zip": "sha256:37dc450acb1c469a789b6838ab519a549d04eab7c86623ec24295c3a4d814066",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621319357",
+    "expiresAt": "2027-01-11T14:39:21Z"
+   }
+  },
+  {
+   "id": "dipole-opposite-charges",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621259386,
+   "files": {
+    "svg": "508394cabbdb82f90f0744883000ca99f9bb37246ed4ec7dca44cf7972e7a075",
+    "print6x": "9dec99fdb1392b9a5f2e329cbe2f0f07cddf6f17e9f2459ba229ad03ffbdbb63",
+    "tikz": "ab55b74e900815b0a9b113157b2a1396b27b8738147f7f749b2d08d72c6229a6",
+    "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+    "strobe": "30c3556396133a7a591acf5358241e56ff8633a805c21e07d9b0815879c88cbf",
+    "webm": "e576953149f035ddc77e794803562add72b6f175c6f6cd10e4c81146aae6989e"
+   },
+   "decoded": 15,
+   "presented": 9,
+   "physicalTimes": [
+    3.1166666666667164,
+    3.7166666666667463
+   ],
+   "archiveReceipt": {
+    "id": 16621259386,
+    "name": "a01-g18-e01-six-pages-0",
+    "bytes": 8118892,
+    "zip": "sha256:86b8dac8553d00c65aa82dc59a9ebd694b01c58e86bedee8c59ac9ff3388d307",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621259386",
+    "expiresAt": "2027-01-11T14:39:16Z"
+   }
+  },
+  {
+   "id": "equal-same-sign-charges",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621259386,
+   "files": {
+    "svg": "47fe7525f6398f42732cc38ec8fd08cdd360997056400303cb43b24464d94899",
+    "print6x": "af94847dc686d32a164ef071477b8951e6383766df5e2cd50b8c79b5fce5d8d3",
+    "tikz": "5462abbf2e2b5bf822e96854194595cc677a87ddf1a83afd4b24c02651dd5f7b",
+    "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+    "strobe": "80bba54c61d90118dd55c2ae17f5eedf4b0e52945da5fa5dbce763889b55294a",
+    "webm": "98ed8c74411a3d03102d375deb7b1497881834c64d5f548132ee059589f5030c"
+   },
+   "decoded": 11,
+   "presented": 8,
+   "physicalTimes": [
+    2.9791666666667096,
+    3.4791666666667345
+   ],
+   "archiveReceipt": {
+    "id": 16621259386,
+    "name": "a01-g18-e01-six-pages-0",
+    "bytes": 8118892,
+    "zip": "sha256:86b8dac8553d00c65aa82dc59a9ebd694b01c58e86bedee8c59ac9ff3388d307",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621259386",
+    "expiresAt": "2027-01-11T14:39:16Z"
+   }
+  },
+  {
+   "id": "uniform-three-point-trisection",
+   "lesson": "E01",
+   "host": "pages",
+   "archive": 16621259386,
+   "files": {
+    "svg": "fdc5de4dba6d8360223a6a2cb7bd7c815eda8f941fbc38d58dec71f9975d6ce6",
+    "print6x": "0133c68595cbbfcf47cf5c0b8a8b1f003de211e5424ed75a7e734249ad0a8193",
+    "tikz": "c8c0e90fd0411ffe16a7e4c8736e02abafaa96446eadca2233074197e036a61a",
+    "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+    "strobe": "70133837acb335ec02f0b9a5a0edc258b492fe128cfc5e5f58a8b785296d60fd",
+    "webm": "d8c59b4476226c696ec6ca7663b1d06e1027c13c6247612de74c0425a21c8fd8"
+   },
+   "decoded": 17,
+   "presented": 10,
+   "physicalTimes": [
+    8.666666666666496,
+    9.266666666666461
+   ],
+   "archiveReceipt": {
+    "id": 16621259386,
+    "name": "a01-g18-e01-six-pages-0",
+    "bytes": 8118892,
+    "zip": "sha256:86b8dac8553d00c65aa82dc59a9ebd694b01c58e86bedee8c59ac9ff3388d307",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48986446177/artifacts/16621259386",
+    "expiresAt": "2027-01-11T14:39:16Z"
+   }
+  }
+ ],
+ "results": {
+  "16622305403": {
+   "zip": "sha256:c2dfcb19ba609b78223e0e6344862f9a02b8acf1d5a000c6d10a22a03a1a90aa",
+   "rows": [
+    {
+     "key": "kinetic-md-300-maxwell",
+     "frames": 10,
+     "actual": [
+      0.312,
+      2.452
+     ],
+     "decoded": 17,
+     "unique": 17,
+     "clock": [
+      3.366666666666729,
+      3.8166666666667513
+     ],
+     "starts": {
+      "file": "kinetic-md-300-maxwell-first-source.png",
+      "sha256": "6a293d257c9862dec6ce27126934177f890400460356c1bb380fce3532ae2fa8",
+      "width": 1366,
+      "height": 812,
+      "t": 3.366666666666729
+     },
+     "ends": {
+      "file": "kinetic-md-300-maxwell-last-source.png",
+      "sha256": "20c92090158d48c4c40a0f77ba9aa27819744c8317886a40fe894851071bd719",
+      "width": 1366,
+      "height": 812,
+      "t": 3.8166666666667513
+     },
+     "objects": [
+      {
+       "format": "svg",
+       "file": "kinetic-md-300-maxwell-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 41354,
+       "sha256": "8eb436f7f6f3dd2d7cef41728b6f04d333d301097003e776fe788ade0844e27c"
+      },
+      {
+       "format": "print6x",
+       "file": "kinetic-md-300-maxwell-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 1616803,
+       "sha256": "509e09477d70945d7e2eba0774b52c1a1026a5e84b25e427ec66ea635bc9796c"
+      },
+      {
+       "format": "tikz",
+       "file": "kinetic-md-300-maxwell-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 23544,
+       "sha256": "7ef1b48bb7044369d70eb3d40133b892928dbad5563c0f9a9f03281647e55d32"
+      },
+      {
+       "format": "scene",
+       "file": "kinetic-md-300-maxwell-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 470,
+       "sha256": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7"
+      },
+      {
+       "format": "strobe",
+       "file": "kinetic-md-300-maxwell-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 233182,
+       "sha256": "2498d0576d5e146b3b0982ff7c4f970c441f8346a98b1a9612d5082f5c7d702f"
+      },
+      {
+       "format": "webm",
+       "file": "kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 562436,
+       "sha256": "462b98467701dab8f6c8450c8373a6eb7b38c5fa16eb30c3244ecbd09171f30d"
+      }
+     ],
+     "ffmpeg": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-root-md/kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ]
+    },
+    {
+     "key": "md-400-pollen",
+     "frames": 11,
+     "actual": [
+      0.391,
+      2.356
+     ],
+     "decoded": 13,
+     "unique": 13,
+     "clock": [
+      3.2125000000000545,
+      3.562500000000072
+     ],
+     "starts": {
+      "file": "md-400-pollen-first-source.png",
+      "sha256": "32c1d8dc0117ca85a6034a1dc0d5453e7828045a3c46e9a5394aea8b56f4df65",
+      "width": 1366,
+      "height": 812,
+      "t": 3.2125000000000545
+     },
+     "ends": {
+      "file": "md-400-pollen-last-source.png",
+      "sha256": "2caa8f0fd2f0ee23e1b659ce07e77f5a1b65bfde7520281bdc9be4068c11974a",
+      "width": 1366,
+      "height": 812,
+      "t": 3.562500000000072
+     },
+     "objects": [
+      {
+       "format": "svg",
+       "file": "md-400-pollen-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 51732,
+       "sha256": "1677601cce026d39a9b44e0fe45807f031e15cfd5471f7e063e00a9e22cbfe6b"
+      },
+      {
+       "format": "print6x",
+       "file": "md-400-pollen-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 1839830,
+       "sha256": "c2535275f8c98b4ce60068ecc0ddc1de0be5ac970fc1f0a71bb8a59a68f0c946"
+      },
+      {
+       "format": "tikz",
+       "file": "md-400-pollen-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 28674,
+       "sha256": "398659a23608e7a4578b418c72937f23f1738cbb33c2f00c7ef0eb2709b562bd"
+      },
+      {
+       "format": "scene",
+       "file": "md-400-pollen-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 470,
+       "sha256": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413"
+      },
+      {
+       "format": "strobe",
+       "file": "md-400-pollen-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 227138,
+       "sha256": "8a348134f8db112f2ad5e4b24dfad7bd3ec75fe2807dae166e4d6fdc0e977868"
+      },
+      {
+       "format": "webm",
+       "file": "md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 479148,
+       "sha256": "58ecbb146276ff392df2cb6e6448e9d5a3acb415b9332e6605dca6d1349cd16a"
+      }
+     ],
+     "ffmpeg": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-root-md/md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ]
+    },
+    {
+     "key": "md-fast-sample",
+     "frames": 9,
+     "actual": [
+      0.214,
+      1.771
+     ],
+     "decoded": 12,
+     "unique": 12,
+     "clock": [
+      2.866666666666704,
+      3.266666666666724
+     ],
+     "starts": {
+      "file": "md-fast-sample-first-source.png",
+      "sha256": "b38c18ecbd36e768ca0fb10b26cbdd761d5ee40c967e66b84ebf168c09a74001",
+      "width": 1366,
+      "height": 812,
+      "t": 2.866666666666704
+     },
+     "ends": {
+      "file": "md-fast-sample-last-source.png",
+      "sha256": "12ecede07d3542ab3c08a3fc12fa169ebf65756ccc668409d4cc1d8423450a05",
+      "width": 1366,
+      "height": 812,
+      "t": 3.266666666666724
+     },
+     "objects": [
+      {
+       "format": "svg",
+       "file": "md-fast-sample-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 27992,
+       "sha256": "9cbe2ae8bb0955ca895dc4171568232c00c4316b81ed2d4812e9cb85209dc466"
+      },
+      {
+       "format": "print6x",
+       "file": "md-fast-sample-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 1354222,
+       "sha256": "13d439cd034e79623521da03e12e063d97c90da0d7b0e9eb9f02d7c251969ccd"
+      },
+      {
+       "format": "tikz",
+       "file": "md-fast-sample-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 13573,
+       "sha256": "10f06db8ef125dd737382a39d5a5118813c01c0b93c9e7dfe557ad825808f6e8"
+      },
+      {
+       "format": "scene",
+       "file": "md-fast-sample-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 471,
+       "sha256": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363"
+      },
+      {
+       "format": "strobe",
+       "file": "md-fast-sample-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 224808,
+       "sha256": "4519c1f1309632aedb90bb613b8c755bc20f8c2d751c26de7cf6db82aef625cb"
+      },
+      {
+       "format": "webm",
+       "file": "md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 320360,
+       "sha256": "bc5d6817c2978f3233f2cc16cc0f2d91a2c4b81670334a55f264cd22daa56f1d"
+      }
+     ],
+     "ffmpeg": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-root-md/md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ]
+    }
+   ],
+   "kind": "media",
+   "report": "c74ad9d0a9348bd550b7c0f1d472edbdc6d9862254ea6bfd117f2a5eb3e0ca7c",
+   "extra": "cfad6d6d84430d2ce978f6ab59024a817c2b051d8a1d448ae731d298f29b5fcf",
+   "base": "root",
+   "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+   "runner": "66c6dbf5b98d6dee6399657effe4c04230db85e4"
+  },
+  "16622250939": {
+   "zip": "sha256:94f7848418c62def0730e1c5006f868c5433d4c7ed4a66e21fad567f1144c286",
+   "reports": [
+    {
+     "path": "evidence/exports-root-2/report.json",
+     "hash": "5fc4b484e567611d878e0477fe1f12f46a2e7ca2af6edb64cb71cbf6c0a1bb72",
+     "rows": [
+      {
+       "id": "deflection-plate-contact",
+       "frames": 72,
+       "native": 44,
+       "physicalTimes": [
+        0.45355339059330274,
+        0.45355339059330274
+       ],
+       "metrics": {
+        "frames": 72,
+        "decodedUnique": 33,
+        "firstLastRGBmeanDelta": 1.0169270833333333,
+        "uncorrectedDecoderWorst": 14.366753472222221,
+        "declaredRange": "pc",
+        "declaredMatrix": "bt709",
+        "actualSourceRGBWorstMeanDelta": 1.1218998015873016
+       },
+       "output": {
+        "svg": "85e4b552c2f0b860ea218ff35539b652087429f09c43442182c8c663b0a57eef",
+        "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+        "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+        "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+        "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+        "webm": "0bc1592a4fb652a3fc5a0fa252058403b68d418d85f0ef10bb7dde106bf00d43"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 10,
+       "native": 3,
+       "physicalTimes": [
+        3.8125000000000844,
+        4.379166666666738
+       ],
+       "metrics": {
+        "frames": 10,
+        "decodedUnique": 10,
+        "firstLastRGBmeanDelta": 1.0321800595238095
+       },
+       "output": {
+        "svg": "fae1f370856936a8d19173ec6f55a805eb353a70b8290443e6790bd55e74966b",
+        "print6x": "09c9c0f82e369804f4d83e24ba452dc4d381ad4bb2046c2ae7cbd18972851e34",
+        "tikz": "184989474afdb63374c47a9cc3b9cf8917addfea91f4a238c94275113512cdb7",
+        "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+        "strobe": "358026dc2078d6f17daeca8b009bdb4f93c59532049000370aa60d13a49f88af",
+        "webm": "01eca655c44419a8481cdd630334a06b3e2ff26eb1fc9c1a5cee3d8ff9367167"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 20,
+       "native": 11,
+       "physicalTimes": [
+        3.3791666666667295,
+        4.129166666666753
+       ],
+       "metrics": {
+        "frames": 20,
+        "decodedUnique": 19,
+        "firstLastRGBmeanDelta": 0.8908730158730159
+       },
+       "output": {
+        "svg": "86621a4fb54ad8c9fc0863c7adb0a588bb8178f3c057591c949b91ce713cf482",
+        "print6x": "7802f95271eabd154457bbe1e75c394e65ebffc89b08804fa20e2b96b3edb4cd",
+        "tikz": "5d00e6ffc0a5ffb3200833f3d4b003b7c8d28e38e7b5d8b0c0aace34ce763625",
+        "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+        "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+        "webm": "5fccd7ae719eab7d110a3111c287e0d71a79b46a17ef726b6294300d88037a32"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "2a48883fe5052d8856f157f4788cc91fb3720f9d095289383186c5fffc4960c2"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "caeebf9c239111a06774b863f9b23d37a3a5ebe8912dc6a5445fae81a134f4e8",
+   "identity": "94c322cbc50a2520981114c51d8d6aa8678e604bc6c6ef431a2d2ba11df241c4",
+   "screens": 12
+  },
+  "16622136651": {
+   "zip": "sha256:6def068efb3da37a80c0c503333a26aa1f237536fa9605862acbfdaad6ab1eb8",
+   "reports": [
+    {
+     "path": "evidence/exports-root-1/report.json",
+     "hash": "554071ab3d8b6e47d83b7a98fcfc49f81ee6610eb01f2693cad647c977b526b1",
+     "rows": [
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 13,
+       "native": 9,
+       "physicalTimes": [
+        7.879166666666539,
+        8.5791666666665
+       ],
+       "metrics": {
+        "frames": 13,
+        "decodedUnique": 13,
+        "firstLastRGBmeanDelta": 1.1091269841269842
+       },
+       "output": {
+        "svg": "8d0c9fddafd2c8efe6912a1a83f636bd590aec4b8e454c5235613eae80abb700",
+        "print6x": "d2f4abf09accbcae584cdb2c8b98cfd0c9ca2bc49a64d1684b4db27b6fd6538c",
+        "tikz": "4d85f14333158537c77e71b77c5df111ac6582c6dc80923df8f22bdf0f37c522",
+        "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+        "strobe": "c41062add6b79a716a6ef6b22d402dc3f1ceeb10090f2566509e93902d8e5171",
+        "webm": "76acf07dd333e645418e37fa8bdb1c78ee078e75a3b858acd6964e700fc8a5bc"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 15,
+       "native": 7,
+       "physicalTimes": [
+        7.329166666666571,
+        8.095833333333195
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 1.7501860119047619
+       },
+       "output": {
+        "svg": "49c8941d25cc8ce6eeb8f4ee20c6bd0878eeb61dfedc2a8b9d365fa2cf645e6f",
+        "print6x": "8a5fd802056d60bb09d48188fe7e1a6fd6e6f705a760c45d0b645ddd59f624a6",
+        "tikz": "a90713dd6bb5473a04a37fe66e270a49c4709851065f10227e09c49f321be645",
+        "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+        "strobe": "39690e8eb3c9a9eb510cefbc36ab772a64b78f3dc203d3f75b04939f421ca783",
+        "webm": "2ea0956fe4311eb237f5e4631adf25072c94a09698f6fb97da8e56476d34e93c"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 16,
+       "native": 11,
+       "physicalTimes": [
+        6.2124999999999675,
+        6.879166666666596
+       ],
+       "metrics": {
+        "frames": 16,
+        "decodedUnique": 16,
+        "firstLastRGBmeanDelta": 1.0275917658730158
+       },
+       "output": {
+        "svg": "83dab8c0406f1e2f1ed16062fb94c174b65269dcf31ca489f7b32333651bf257",
+        "print6x": "c724e5159f3a8a0cc9dc1b29f8f77b530327f8bb5e30599b5c9e142658650088",
+        "tikz": "3ed0db0babe05a978c95485f5200b5429a4a500b0e486adf10d806d7780d23cc",
+        "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+        "strobe": "55dd1def0df9ce8b9ff94532a8112703e74f0eccb589bc135fdbbdd83b0a36eb",
+        "webm": "1cd897dd48cc877a2a7d555996c55ea0bf7ee2e0ea072df99ceb083485762a8e"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "bee568fd68f7eccf8e1f61a2f4c51a6c79aa438496a736fba672ddcc385c3576"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "caeebf9c239111a06774b863f9b23d37a3a5ebe8912dc6a5445fae81a134f4e8",
+   "identity": "94c322cbc50a2520981114c51d8d6aa8678e604bc6c6ef431a2d2ba11df241c4",
+   "screens": 12
+  },
+  "16621946630": {
+   "zip": "sha256:65c56552cd7c53b6950dc32d31133a5c0f285d7c3d767fb138640e91a515a441",
+   "reports": {
+    "p03-safe-export/report.json": "235df9493000aaa876d50cba79a85e5e1a05f1c969c2f2bbba74eeb54bda33f9"
+   },
+   "summaries": {
+    "p03-safe-export/report.json": {
+     "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+     "basePrefix": "/PhysForge/",
+     "perf": {
+      "samples": 120,
+      "spanMs": 1983.2000000000003,
+      "medianDtMs": 16.699999999999818,
+      "p95DtMs": 16.700000000000273,
+      "maxDtMs": 16.800000000000182,
+      "environment": "headless public runner, not physical GPU/iPad/projector"
+     },
+     "objects": [
+      {
+       "key": "strobe",
+       "name": "strobe-em-induction-double-rod-strobe.png",
+       "bytes": 118796,
+       "sha256": "36563e6eedb1d138119f2a4aa6f631253df458841fa92f221de9b40fa519c4c3"
+      },
+      {
+       "key": "recording",
+       "name": "recording-em-induction-double-rod-recording.webm",
+       "bytes": 75258,
+       "sha256": "fa2be6a2c5ad3cce1d3f7c0277ca70e27a645feb8c346b4c90ee332632c31505"
+      },
+      {
+       "key": "diagram",
+       "name": "diagram-em-induction-double-rod-diagram.svg",
+       "bytes": 12058,
+       "sha256": "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca"
+      },
+      {
+       "key": "typeset",
+       "name": "typeset-em-induction-double-rod.tex",
+       "bytes": 2895,
+       "sha256": "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004"
+      },
+      {
+       "key": "annotation",
+       "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+       "bytes": 704150,
+       "sha256": "9ca063a594244295643373de63721940be79bcff9f04344ce40bad966c14d625"
+      }
+     ]
+    }
+   },
+   "extras": {
+    "p03-safe-export/E04_3d-to-flat-hybrid.json": [
+     1334,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E04_flat-to-3d-hybrid.json": [
+     1219,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E10_3d-to-flat-hybrid.json": [
+     736,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E10_flat-to-3d-hybrid.json": [
+     733,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ]
+   },
+   "n": 20,
+   "manifest": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad"
+  },
+  "16621788079": {
+   "zip": "sha256:d881a99acef1255a926d3f93a5b193f2cba8ff3d4b98978df84e2cce99462ad4",
+   "reports": {
+    "recovery-root/report.json": "aa8fddc4d96384b55db916b367392d9b495ae2f56bc538a429789475cf3e5e29"
+   },
+   "summaries": {
+    "recovery-root/report.json": [
+     "default",
+     "wave-valid",
+     "model-only",
+     "missing-preset",
+     "legacy-canonical",
+     "missing-model",
+     "failed-positive-chunk",
+     "presenter-precedence"
+    ]
+   },
+   "extras": {},
+   "n": 5,
+   "manifest": "caeebf9c239111a06774b863f9b23d37a3a5ebe8912dc6a5445fae81a134f4e8"
+  },
+  "16621737205": {
+   "zip": "sha256:2c03dfce311fc4810bb870d06a4cb0249597bedf77807b28f1ba48976eb3fa57",
+   "rows": [
+    {
+     "key": "kinetic-md-300-maxwell",
+     "frames": 8,
+     "actual": [
+      0.251,
+      1.184
+     ],
+     "decoded": 13,
+     "unique": 13,
+     "clock": [
+      3.429166666666732,
+      4.079166666666755
+     ],
+     "starts": {
+      "file": "kinetic-md-300-maxwell-first-source.png",
+      "sha256": "3aabd83f397deb2d29750da48e438bda9d66ddbe6211ae8beaa482e06a8d1511",
+      "width": 1366,
+      "height": 812,
+      "t": 3.429166666666732
+     },
+     "ends": {
+      "file": "kinetic-md-300-maxwell-last-source.png",
+      "sha256": "4629426433106f3ebe200eccaf36df77cc4b3739599fd8fe3b553755969857f3",
+      "width": 1366,
+      "height": 812,
+      "t": 4.079166666666755
+     },
+     "objects": [
+      {
+       "format": "svg",
+       "file": "kinetic-md-300-maxwell-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 40226,
+       "sha256": "833a7d20edfbe53e917411fb69d9f6f8eaa6adc90378629aa26de229e8a1cfcf"
+      },
+      {
+       "format": "print6x",
+       "file": "kinetic-md-300-maxwell-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 1616337,
+       "sha256": "0880b780d00c6152b954311ca6268aa059a69d96209314d01477acb57ef309f4"
+      },
+      {
+       "format": "tikz",
+       "file": "kinetic-md-300-maxwell-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 23566,
+       "sha256": "5f670dbd6a3259ccb030b6fd158b34ec3cbb2580ce31480a25e6dac8b523cd9b"
+      },
+      {
+       "format": "scene",
+       "file": "kinetic-md-300-maxwell-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 470,
+       "sha256": "53e77e936e13ed579576f17b2b5a922aac97a5290424d6a7ccd0b339fef300e7"
+      },
+      {
+       "format": "strobe",
+       "file": "kinetic-md-300-maxwell-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 234042,
+       "sha256": "098634bf6580aa4ae458965947dddd9145a69b62554d912c5517faf31a383cdb"
+      },
+      {
+       "format": "webm",
+       "file": "kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 423692,
+       "sha256": "4de57d016e1b272165e9c49573186046b20b49c158dbe5971f60a763e00ea83a"
+      }
+     ],
+     "ffmpeg": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-pages-md/kinetic-md-300-maxwell-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ]
+    },
+    {
+     "key": "md-400-pollen",
+     "frames": 9,
+     "actual": [
+      0.199,
+      1.439
+     ],
+     "decoded": 14,
+     "unique": 14,
+     "clock": [
+      3.100000000000049,
+      3.7500000000000813
+     ],
+     "starts": {
+      "file": "md-400-pollen-first-source.png",
+      "sha256": "7544f35e7891ef61914e40807b085c01e873c22c1a7b86c98add2d9885373b82",
+      "width": 1366,
+      "height": 812,
+      "t": 3.100000000000049
+     },
+     "ends": {
+      "file": "md-400-pollen-last-source.png",
+      "sha256": "9cf07de021e4b2c6858028a54195e055ce87f402e9e00b476ed5a9346805e8b7",
+      "width": 1366,
+      "height": 812,
+      "t": 3.7500000000000813
+     },
+     "objects": [
+      {
+       "format": "svg",
+       "file": "md-400-pollen-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 50035,
+       "sha256": "adcd29acf9d63491fa4706cf54199b94dcaccdac74cba73e5f911faa325f4036"
+      },
+      {
+       "format": "print6x",
+       "file": "md-400-pollen-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 1842367,
+       "sha256": "cdbb099055ae4048a2350cfd16aecf538b630270a04b213cac4a59298ec31072"
+      },
+      {
+       "format": "tikz",
+       "file": "md-400-pollen-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 28665,
+       "sha256": "7fcb97008791bef967f02c07db8aba45f71fabc5a79d81fecd096cdf96e8e750"
+      },
+      {
+       "format": "scene",
+       "file": "md-400-pollen-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 470,
+       "sha256": "9bbaa17701142d506a1b0186f6e745085006cb0aded34f83e5db098cd5864413"
+      },
+      {
+       "format": "strobe",
+       "file": "md-400-pollen-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 226906,
+       "sha256": "22ddf6cc2d6289981e85b05a50cfb50afc3f14a941a4a9d9cceec38e3a692465"
+      },
+      {
+       "format": "webm",
+       "file": "md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 526598,
+       "sha256": "55c0cc687bf6f1bedf64debfb7b707646f6d0b64bae7de40b2d87a3dfc508995"
+      }
+     ],
+     "ffmpeg": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-pages-md/md-400-pollen-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ]
+    },
+    {
+     "key": "md-fast-sample",
+     "frames": 13,
+     "actual": [
+      0.198,
+      1.862
+     ],
+     "decoded": 15,
+     "unique": 15,
+     "clock": [
+      3.0833333333333814,
+      3.5833333333334063
+     ],
+     "starts": {
+      "file": "md-fast-sample-first-source.png",
+      "sha256": "5e7a8c4226f7833c560fe3cbb3c870cf33b74c41cb9af2a0cca84de0a7c2ef03",
+      "width": 1366,
+      "height": 812,
+      "t": 3.0833333333333814
+     },
+     "ends": {
+      "file": "md-fast-sample-last-source.png",
+      "sha256": "2b41cdea17953e2fad9041ff299d91d6b017abbdbbdb75a2592493649048185b",
+      "width": 1366,
+      "height": 812,
+      "t": 3.5833333333334063
+     },
+     "objects": [
+      {
+       "format": "svg",
+       "file": "md-fast-sample-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 28007,
+       "sha256": "0b847121b297f27e4ef4adcba1d30710b10a10a9ae06ee3397746310139f7455"
+      },
+      {
+       "format": "print6x",
+       "file": "md-fast-sample-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 1350002,
+       "sha256": "7e4e9310e9e93aaeb1f0b2eef3ff67010bf5041c96ab9ef46a010f174e02907f"
+      },
+      {
+       "format": "tikz",
+       "file": "md-fast-sample-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 13562,
+       "sha256": "c7c8b03f777baf9327dc47ca1d5ecf6722b3422f9819c91f0a064cc73d28f753"
+      },
+      {
+       "format": "scene",
+       "file": "md-fast-sample-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 471,
+       "sha256": "95261b6be17b52898614466f51fe5d1d87434ef6c87f7423c0dd8aee1296f363"
+      },
+      {
+       "format": "strobe",
+       "file": "md-fast-sample-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 225234,
+       "sha256": "1d3bc15b22ba147b56a140165897b26bd17a32a3d15ac6675af353056fd06ec5"
+      },
+      {
+       "format": "webm",
+       "file": "md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 435239,
+       "sha256": "edf9ea1fb5a9adeb15a7bbec26b05a7b0b96ced114ee1f68c88baebaab6fe284"
+      }
+     ],
+     "ffmpeg": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-pages-md/md-fast-sample-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ]
+    }
+   ],
+   "kind": "media",
+   "report": "4a2859c1cc5c31b8080c84e6f73045f597de71867669a33d72f8211265837c92",
+   "extra": "a6dae5e99a1b653f04783e0e8d70007134f2d67e3c726ad6107fb0c3682dac6c",
+   "base": "pages",
+   "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+   "runner": "66c6dbf5b98d6dee6399657effe4c04230db85e4"
+  },
+  "16621582596": {
+   "zip": "sha256:b483350627a6e76c27508915c44147398e528d999f20e71c120860dde632cda4",
+   "reports": [
+    {
+     "path": "evidence/exports-root-0/report.json",
+     "hash": "e5edd6e2725fdeb441834b6f6bd42e9154116ffcbdef2b68ecbbfbf11f500a0c",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 15,
+       "native": 9,
+       "physicalTimes": [
+        2.762500000000032,
+        3.262500000000057
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 0.8035714285714286
+       },
+       "output": {
+        "svg": "63c80132d604764820916ede84692755d9a26ef2635df2fc4d297d0b4662fec2",
+        "print6x": "167bcf88d69735e12162196d933982786f3a8e6bb9a8f7706135e4315ae4974e",
+        "tikz": "ab08ebeb2a4373af188c62d66dadc9f390c6ee622f53b7b93b586f45f4d9709c",
+        "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+        "strobe": "b5f37ff2eb641b681438f4d91a08abdfed75beb167f74e52a947c9ab92f5e322",
+        "webm": "7ee932d15a2362208d516215b8ff56e671e88f7bb249187f1670d0c06b3cc398"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 14,
+       "native": 10,
+       "physicalTimes": [
+        2.7458333333333647,
+        3.195833333333387
+       ],
+       "metrics": {
+        "frames": 14,
+        "decodedUnique": 14,
+        "firstLastRGBmeanDelta": 0.8384796626984127
+       },
+       "output": {
+        "svg": "6f5f03dcaa9a8334ea665308d5ba066675b51d04def48c6d1b6cde8b2052afe8",
+        "print6x": "b0434757da5c1fb37d4711fc7eb5c97e82a17e7341c1621c79aea538a9b1ac11",
+        "tikz": "8b86b7f5c4755744e2c37135e91fbc94b841004907195641b32b835fa40991a1",
+        "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+        "strobe": "bd96a4af7d9bd58d70afe318db25ede3a33188ff01d667657a054a25c67ec749",
+        "webm": "ac113b2a3d437379947a2ff296cbd1d21b2266f72c2c34180cbeb080bde6725a"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 15,
+       "native": 9,
+       "physicalTimes": [
+        9.27916666666646,
+        9.729166666666435
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 1.0192212301587302
+       },
+       "output": {
+        "svg": "6fb12f4086f6c92307b0e45cfd1a3025033ba93faa15254cafb4536dbf7718d4",
+        "print6x": "6057d46d6a95229ac88be72ac998cb4b545b04dca07a0840cb545bae090a03d5",
+        "tikz": "c2c3da23e6a332cdeb64108fb2d70200f3afc1c54f67672d69716fc9656e1090",
+        "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+        "strobe": "0732cfe3311100dd2edb824b2da2461f61a2bb2974a0c1fd26789e152f2aa288",
+        "webm": "256db9c1b3c8197872b7db1ec6260783dbf2b74e8f07484ed9e3dc1b412fea13"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "e9fa432a4e3e86bac5a3a8e78b12a635a2ee2a9e043e02f914e9f2e496a045f3"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "caeebf9c239111a06774b863f9b23d37a3a5ebe8912dc6a5445fae81a134f4e8",
+   "identity": "94c322cbc50a2520981114c51d8d6aa8678e604bc6c6ef431a2d2ba11df241c4",
+   "screens": 12
+  },
+  "16621454517": {
+   "zip": "sha256:9aae13409883dc85c5a564f950e04a42c2f49352b6cffcfe1fadd2a99364a77d",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-2/report.json",
+     "hash": "86589a0a40318c552887abdc0e07cc28160fb981ad95183a6cf217c50248a12f",
+     "rows": [
+      {
+       "id": "deflection-plate-contact",
+       "frames": 65,
+       "native": 43,
+       "physicalTimes": [
+        0.45355339059330274,
+        0.45355339059330274
+       ],
+       "metrics": {
+        "frames": 65,
+        "decodedUnique": 36,
+        "firstLastRGBmeanDelta": 1.0182291666666667,
+        "uncorrectedDecoderWorst": 14.355964781746032,
+        "declaredRange": "pc",
+        "declaredMatrix": "bt709",
+        "actualSourceRGBWorstMeanDelta": 1.08984375
+       },
+       "output": {
+        "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+        "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+        "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+        "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+        "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+        "webm": "6eb9695903d2f6b7f9bcda308c180e9559f321e6934bcebe92a8502726dc014a"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 14,
+       "native": 10,
+       "physicalTimes": [
+        4.550000000000062,
+        5.000000000000036
+       ],
+       "metrics": {
+        "frames": 14,
+        "decodedUnique": 14,
+        "firstLastRGBmeanDelta": 1.027467757936508
+       },
+       "output": {
+        "svg": "b494836452c422a0e97aebe6677a582232d653d9d1fe179f1b8679373cd5601c",
+        "print6x": "0521332cad895737b670453aa3c7fde87aae52627c222d9b04fafb3026f0fa35",
+        "tikz": "c20012730cd9f0f19e301790688f478488a3b5c3cb8e8b9094a3ec6cec54ce1d",
+        "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+        "strobe": "ba5d38c8d37fd7ac5df570f22263307da988f8ad442a4b2f9d02fcffb36d474b",
+        "webm": "446227925662b6436706661443765d82d57979131d7d71eb01be0a9596cbd5ab"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 16,
+       "native": 10,
+       "physicalTimes": [
+        2.1291666666666673,
+        2.629166666666692
+       ],
+       "metrics": {
+        "frames": 16,
+        "decodedUnique": 16,
+        "firstLastRGBmeanDelta": 0.8905009920634921
+       },
+       "output": {
+        "svg": "07b4641a96224ae023a71da54fe858379e620575d440383dcc83d9141f1b9b35",
+        "print6x": "38ef7ad977594144825f54ce962e82fbd042deff089d10464bb498f084ef30ed",
+        "tikz": "445ca8d573dcf80df0db679085cc029083d8b0cd1d3fcbf7fa6a7905820b51eb",
+        "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+        "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+        "webm": "165eb6dda0513ecb035d19e73eeb4b1f2b76017f8c1af13688ff5ba1168fa9cc"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "c25c8377f71a867934e2531f9cfcead64f0ceb6967e5d6af8f52f8e590829036"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad",
+   "identity": "8478357efc12a4a9027cd208a099bcbcaf412d012eee461333600db092eb0f3f",
+   "screens": 12
+  },
+  "16621444377": {
+   "zip": "sha256:38e893885689c84683944f63d0e32fc154de61c8eccdcdfbf876b34f0eef5543",
+   "reports": {
+    "p03-safe-export/report.json": "e4bdcd2d9d9cdd5ba6d8c703f1afaecce438d0a776985060f60dd77b203f0cf4"
+   },
+   "summaries": {
+    "p03-safe-export/report.json": {
+     "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+     "basePrefix": "/",
+     "perf": {
+      "samples": 120,
+      "spanMs": 1983.3,
+      "medianDtMs": 16.699999999999818,
+      "p95DtMs": 16.799999999999727,
+      "maxDtMs": 16.800000000000182,
+      "environment": "headless public runner, not physical GPU/iPad/projector"
+     },
+     "objects": [
+      {
+       "key": "strobe",
+       "name": "strobe-em-induction-double-rod-strobe.png",
+       "bytes": 119259,
+       "sha256": "db8fb66e69bd90515c999ccf0847578ca4f8bd60d409063efb5388e2c62993ea"
+      },
+      {
+       "key": "recording",
+       "name": "recording-em-induction-double-rod-recording.webm",
+       "bytes": 89897,
+       "sha256": "3560137c5955244b01532c2fd4d008a804e0db9cf46d8aa9519ee78eeea5ce28"
+      },
+      {
+       "key": "diagram",
+       "name": "diagram-em-induction-double-rod-diagram.svg",
+       "bytes": 12058,
+       "sha256": "5b35b11e9b93bb72cb700f8d66e426014506848110758a16da9cbf2222f096ca"
+      },
+      {
+       "key": "typeset",
+       "name": "typeset-em-induction-double-rod.tex",
+       "bytes": 2895,
+       "sha256": "a86a296e27b215dfe61654486d4f4c2851b6cf47a5099f322239edeb8c65d004"
+      },
+      {
+       "key": "annotation",
+       "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+       "bytes": 705136,
+       "sha256": "11098ec0f2b8b0d9933afa8291a4dbe4199c5984dcfcae39978d5f108a1a662d"
+      }
+     ]
+    }
+   },
+   "extras": {
+    "p03-safe-export/E04_3d-to-flat-hybrid.json": [
+     1339,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E04_flat-to-3d-hybrid.json": [
+     1206,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E10_3d-to-flat-hybrid.json": [
+     747,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ],
+    "p03-safe-export/E10_flat-to-3d-hybrid.json": [
+     727,
+     [
+      "states",
+      "interior",
+      "actualFrame"
+     ]
+    ]
+   },
+   "n": 20,
+   "manifest": "caeebf9c239111a06774b863f9b23d37a3a5ebe8912dc6a5445fae81a134f4e8"
+  },
+  "16621444291": {
+   "zip": "sha256:7972be29ba1b0c1b5c3736006778240214213df194d46b41991984e5f28e44ee",
+   "reports": {
+    "p03-benign-presenter-pages/report.json": "86d730aff0e2acc324a7ce5842d9477c98d3505dde199e296fafbcb7d67d55c4",
+    "pwa-vault/report.json": "7745217780b0eab9b8ea27fbab600ccf33e32eae984aece78faf333ead532c96"
+   },
+   "summaries": {
+    "p03-benign-presenter-pages/report.json": {
+     "checks": [
+      "actual base and JS entry confirmed",
+      "real isolated presenter window contains no second simulation",
+      "approved actual E04 classroom notes from primary",
+      "actual playing time published by primary to second window",
+      "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+      "actual previous beat resets and pauses via approved authored deck",
+      "closed primary leaves stale snapshot without active presenter controls",
+      "zero page/HTTP/external errors"
+     ]
+    },
+    "pwa-vault/report.json": {
+     "checks": [
+      "real service worker controls route and precache",
+      "real UI saves one IndexedDB record",
+      "offline reload still controlled",
+      "IndexedDB exact persisted record after offline reload",
+      "actual offline UI ZIP download",
+      "offline lazy model switch and new real record",
+      "fresh context actual ZIP import restores exact user record",
+      "import persisted after fresh reload",
+      "zero page/console/external/HTTP errors"
+     ]
+    }
+   },
+   "extras": {},
+   "n": 12,
+   "manifest": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad"
+  },
+  "16621413798": {
+   "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+   "source": "66c6dbf5b98d6dee6399657effe4c04230db85e4",
+   "nativeReport": "ba044404c9905c2d29aef56b0bceb4a0b7fc8fed9ce3f58af6a5a3045e1a4871",
+   "base": "pages",
+   "pack": "t02b",
+   "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+   "rows": [
+    {
+     "key": "carnot-ideal-cycle",
+     "held": true,
+     "rawWebM": {
+      "format": "webm",
+      "file": "carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+      "bytes": 410291,
+      "sha256": "98c8b0262eb34f46d89319643698122426d6ba725517480b0ef0a78886fce0d0"
+     },
+     "inputClock": [
+      0,
+      0
+     ],
+     "codec": "vp8",
+     "decoded": 78,
+     "unique": 33,
+     "maxMeanDiff": 0.3077256944444444,
+     "frameSha256": [
+      "a4fd87145609db88833d2537e9c38d9a058c18c711b49eb0d06d948e45a12cca",
+      "53eeb9b393398216cb3d40bb6cd5d635bf94c388d02b340de554b8c6677b82a3",
+      "ceabc70f471d8fd95550992a66a9ef40394798f2cada8900535c427e1c971bf5",
+      "2f4ad4ec09c8d01ea1d8643c7d7a97267269b816bb8f4a4976cd5628f086c07b",
+      "6de6bd94408cf69d71757973b518daefbc1cc0165f04d65459189d10edd7a565",
+      "7b0056d2512af32092461edb322c642324665eb9040ed04fbaca64d38361148d",
+      "f4da5f1d4d927c780d507eed5a3c1b10a116df305c175586c40955382a2568c0",
+      "7a0ed1a1b7b4e17d4661b14a8b5c2f55dbb2897ec365b2aeab982a2be73e5250",
+      "25f75e58ce86057da95303dac85f28f1c14080fe19482ec892997ec8cd1bf6fb",
+      "e8a00585948f4f94afcad3bd35a7894437e24cf03940252483942bcff8b1a8ad",
+      "0ab752cd71602333aef35af8935093f02c34887238c2a19a286f06e934315cf0",
+      "4f86bbd61d888b81bcabf85ef3ab0f9bb6384bd715ec1bfd6de2533451354321",
+      "f2ac2d9f30b9c5aa97dd1d3237b0c36822007f41d2715a598b89d047e690ba1f",
+      "ff9519a2d0a6507594017282b9e0897d0ba7f2af46a55eaf72ad1208dd13cf4c",
+      "269bcfc8e6893684eeb0d55a0eb446ef2bdb91e1b030400881193e2d04570a84",
+      "f6ff78304772ad99960601eeb652cf707e52e6d5417e5ca9299f879b2f6e0f27",
+      "f6ff78304772ad99960601eeb652cf707e52e6d5417e5ca9299f879b2f6e0f27",
+      "f8f962e1615c4fb1e1e3a6cf45bd5b1a561bd2692b9b872c847d32aa83e196b2",
+      "1dd2cbbfab0dbc4b8a024c982e409236bf12629f322d414d33be19b000e542b5",
+      "ceee741804d21caeaff26751c208b40e77154a9cb034a87cd167e3594ee1980a",
+      "b961bbc7b2d132fb948cc7a205bf3559ef9a540d32f0b3169da351b007a729f0",
+      "b65c6c8dead5e20b5028aef1700e983ebf27fcec6ddbd79b47e8c30d35b53b50",
+      "2ce6ea783660771de771f0d7cefb80ecd77ee120667fb85f69c34ce5d4e5a797",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "cfc316fab48e8e5484e526ca95f86774ab91faeba12bbe6578319c57a0bda766",
+      "e6c2a0bbdcd7dc461e6d2e7afbe39c55f3e8063f6d7c1e82b0976a89b4978662",
+      "f4ba2efcaa733ac5ad865faeb49aa4c01dde34a1503d2c3f870a14e44f6722fe",
+      "db9505ac601f607883162f1af15eb20096bf35b5db1375ca8d2792a82eee2ab9",
+      "f4ba2efcaa733ac5ad865faeb49aa4c01dde34a1503d2c3f870a14e44f6722fe",
+      "db9505ac601f607883162f1af15eb20096bf35b5db1375ca8d2792a82eee2ab9",
+      "f4ba2efcaa733ac5ad865faeb49aa4c01dde34a1503d2c3f870a14e44f6722fe",
+      "db9505ac601f607883162f1af15eb20096bf35b5db1375ca8d2792a82eee2ab9",
+      "f4ba2efcaa733ac5ad865faeb49aa4c01dde34a1503d2c3f870a14e44f6722fe",
+      "db9505ac601f607883162f1af15eb20096bf35b5db1375ca8d2792a82eee2ab9",
+      "f4ba2efcaa733ac5ad865faeb49aa4c01dde34a1503d2c3f870a14e44f6722fe",
+      "db9505ac601f607883162f1af15eb20096bf35b5db1375ca8d2792a82eee2ab9",
+      "f4ba2efcaa733ac5ad865faeb49aa4c01dde34a1503d2c3f870a14e44f6722fe",
+      "9ee473a4d8cc7f4e2ad31c3916f6496c78b51926feb34b8a5844947d11d440d0",
+      "3d8a65edba7a867f74f18743ab35618cf87bde1df9b63bb4d2cc1dd1cb357ce7",
+      "96d557b2c0446948a0e11876c518d01ebd34f544c9154d09a2712d5e9ca4e276",
+      "3d8a65edba7a867f74f18743ab35618cf87bde1df9b63bb4d2cc1dd1cb357ce7",
+      "96d557b2c0446948a0e11876c518d01ebd34f544c9154d09a2712d5e9ca4e276",
+      "3d8a65edba7a867f74f18743ab35618cf87bde1df9b63bb4d2cc1dd1cb357ce7",
+      "96d557b2c0446948a0e11876c518d01ebd34f544c9154d09a2712d5e9ca4e276",
+      "3d8a65edba7a867f74f18743ab35618cf87bde1df9b63bb4d2cc1dd1cb357ce7",
+      "96d557b2c0446948a0e11876c518d01ebd34f544c9154d09a2712d5e9ca4e276",
+      "3d8a65edba7a867f74f18743ab35618cf87bde1df9b63bb4d2cc1dd1cb357ce7",
+      "96d557b2c0446948a0e11876c518d01ebd34f544c9154d09a2712d5e9ca4e276",
+      "3d516af5cd5669fedfe053cc14a0a9783af5aaadd14c83d1950fdb1d05717f0c",
+      "29ffab089466875aa11796eecd0957eb3bea9962cb9d69a4108c9ed188135286",
+      "7b31bb54c6da5d0dcf6e4936f0dea965b36715b100b2ad8fdc7b3005a1fd78b3",
+      "c14611fc5e535e5239373195e16c2a5ebca4585e8de30016532688636ef4608c",
+      "7b31bb54c6da5d0dcf6e4936f0dea965b36715b100b2ad8fdc7b3005a1fd78b3",
+      "c14611fc5e535e5239373195e16c2a5ebca4585e8de30016532688636ef4608c",
+      "7b31bb54c6da5d0dcf6e4936f0dea965b36715b100b2ad8fdc7b3005a1fd78b3",
+      "c14611fc5e535e5239373195e16c2a5ebca4585e8de30016532688636ef4608c",
+      "7b31bb54c6da5d0dcf6e4936f0dea965b36715b100b2ad8fdc7b3005a1fd78b3"
+     ],
+     "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-pages-t02b/carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ],
+     "downloads": [
+      {
+       "format": "svg",
+       "file": "carnot-ideal-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 14365,
+       "sha256": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6"
+      },
+      {
+       "format": "print6x",
+       "file": "carnot-ideal-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 919197,
+       "sha256": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523"
+      },
+      {
+       "format": "tikz",
+       "file": "carnot-ideal-cycle-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 8603,
+       "sha256": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469"
+      },
+      {
+       "format": "scene",
+       "file": "carnot-ideal-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 469,
+       "sha256": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586"
+      },
+      {
+       "format": "strobe",
+       "file": "carnot-ideal-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 60480,
+       "sha256": "877f7f971e7ee70d62093fa3493f231ed07634265f9b880d37725011021bd0fd"
+      },
+      {
+       "format": "webm",
+       "file": "carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 410291,
+       "sha256": "98c8b0262eb34f46d89319643698122426d6ba725517480b0ef0a78886fce0d0"
+      }
+     ],
+     "sourceFrames": [
+      {
+       "file": "carnot-ideal-cycle-first-source.png",
+       "sha256": "ea06f2d93cc830005e586a687cd959b0309fdf92da7f11b8ab989cb90abe2e6f",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      },
+      {
+       "file": "carnot-ideal-cycle-last-source.png",
+       "sha256": "ea06f2d93cc830005e586a687cd959b0309fdf92da7f11b8ab989cb90abe2e6f",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      }
+     ],
+     "presentationSeconds": 1.538,
+     "nativePresented": 57,
+     "sourceDelta": 0.9944816468253969,
+     "firstDelta": 1.144655257936508,
+     "printPixels": [
+      6360,
+      4080
+     ],
+     "strobePixels": [
+      960,
+      560
+     ]
+    },
+    {
+     "key": "rect-pv-thermo-cycle",
+     "held": true,
+     "rawWebM": {
+      "format": "webm",
+      "file": "rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+      "bytes": 407431,
+      "sha256": "0d12f333bd68a69f00af9ab0071589840cf80d59af579589e4addad3324cf3fc"
+     },
+     "inputClock": [
+      0,
+      0
+     ],
+     "codec": "vp8",
+     "decoded": 72,
+     "unique": 38,
+     "maxMeanDiff": 0.3017733134920635,
+     "frameSha256": [
+      "d02bba4b0dd346fe42d2a35109babb8d6f985c0e1704aa1cf9685adf12d0411a",
+      "87b00acdde00fcc59528366f5df2b20cbbbfe4afe8ea3c448c9b23f85d2ec8f0",
+      "7a8a5bf38b7d6bee9ad1681b11be3d4a986cec6e3e877aa188cf6ccc31e7b2bf",
+      "d60cac09d8277066bcaf168862199afaf038caf875c04f472dba836a2bb1fc0d",
+      "04f7beed92309a3464317d71c2a489058421cf346ca6d9c463ca302a67d12303",
+      "6a0d514ad43f3c1639d62e2ec2c6abd9053df9ee9013ac66043630918641a93a",
+      "4e7f66a3fe3cc4316f03cea2ebb3c5b514e26b69a52d39b24408bc2211b8baa2",
+      "6666e8ca2d4b051cbc47c7afb57f82b064de848bec0ae901845fb1cc423b5af7",
+      "15bc05a19b33f5ccfe6ad39be4a215f49e8cbc9d8e5319a92003bcccef81494a",
+      "dca210dc9e526b69cc1fbe246c7f2ec66e373b2bfbd969fcd88a68fd22059728",
+      "f6899494522f0f470de0867138ef5dd413af0653d19e207590daf290a3f7b8d2",
+      "c5e6250ac05269df3ef471ff520b987d3a2986caf39936523d75f0fbf6efdf50",
+      "b3a854a2b6d3e04083397b1358decbdc0890007088753bc513fe619925b95e1e",
+      "5f0261d74333d563c875ba7351293bcaf6a0b44cdf0a37ce3919b1f8301572f5",
+      "11d2a351d9b60291ccede62aaffe70fef41b32a15ff4c3c2ac02d164031961ee",
+      "7a159f697ae8990a55e906947552ddbad14e9490626e6c5587ca3e07a37e12b7",
+      "bcf1143ceb592e71146fedbc39c6b30de2952d35a507aed5f326765a624bd39f",
+      "2b7e809528f8f759544b2abc23d1b3b6348db8b630c2cb63df1b1737b10c4085",
+      "ad14b3111eae32059d6010f891d9a399eb5dfdd1ee3cc599b4b99710be8c34b0",
+      "faa920e00d678442c283b97081ddb963efc169629d1375c972329a0be68d306c",
+      "17464da5191a98086aaa4fd36e4ee9551ebf34542c7abfa77e615714a07f2bb8",
+      "0c64fd7be0b596415e2b8fa835e585540bba6792ad71fa97c4a685160f0cd2b1",
+      "861edaf5807d98a7e6436434ab215f40b897ecc942b32421ed59ac0c7f80db93",
+      "b80263904c7d4af7de8c0a13ac9e3932b112dc3ddbfe96a1d2230ba5271ef742",
+      "0400b4aa6a5494a32b434f25cdacfb4d60922a7fbe01f232eb42417a5c1f72bc",
+      "5ae8410bbb272ea0637a74b030fe53eff7ad7b358c6bbe9cd00e48d48356d376",
+      "77afd1a1dfeb32efb2c4e77c771cf399406bdbd145e51a6754fd44294ff5fc9c",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "25f1b812f1bf9c9eb44bc8bb6290dc22aa36e829a64d530dfc5cc370197b2a5a",
+      "c639489a0eb7d531691c3e3ce47282e722ace342d79cdda71e19dcd385a8dd2b",
+      "419124c62dd4d63660446293dff390fad8080ffab5d2f63f854ed0f864f63e24",
+      "ae00afc62885ec1024ba44f553da7a5f2a09f687824795ddb5a46828e7ed34c1",
+      "47d16725f69df377f658fe133d472ff673089be1bf0674edefaea1027f502cc3",
+      "ae00afc62885ec1024ba44f553da7a5f2a09f687824795ddb5a46828e7ed34c1",
+      "47d16725f69df377f658fe133d472ff673089be1bf0674edefaea1027f502cc3",
+      "ae00afc62885ec1024ba44f553da7a5f2a09f687824795ddb5a46828e7ed34c1",
+      "47d16725f69df377f658fe133d472ff673089be1bf0674edefaea1027f502cc3",
+      "ae00afc62885ec1024ba44f553da7a5f2a09f687824795ddb5a46828e7ed34c1",
+      "47d16725f69df377f658fe133d472ff673089be1bf0674edefaea1027f502cc3",
+      "ae00afc62885ec1024ba44f553da7a5f2a09f687824795ddb5a46828e7ed34c1",
+      "47d16725f69df377f658fe133d472ff673089be1bf0674edefaea1027f502cc3",
+      "16b6c55a6420e656a89506fd21e8d1f2bf72e4a26476b460f8fcb47e495baba4",
+      "add9e82417f38f69f129845ba233956c13b71684d6afcb122d025015b1ef5772",
+      "fb0380dbc8f562ab753a694c1722fbbcc3da1ab0d429d118790abd9bca66d408",
+      "add9e82417f38f69f129845ba233956c13b71684d6afcb122d025015b1ef5772",
+      "fb0380dbc8f562ab753a694c1722fbbcc3da1ab0d429d118790abd9bca66d408",
+      "add9e82417f38f69f129845ba233956c13b71684d6afcb122d025015b1ef5772",
+      "fb0380dbc8f562ab753a694c1722fbbcc3da1ab0d429d118790abd9bca66d408",
+      "add9e82417f38f69f129845ba233956c13b71684d6afcb122d025015b1ef5772",
+      "fb0380dbc8f562ab753a694c1722fbbcc3da1ab0d429d118790abd9bca66d408",
+      "add9e82417f38f69f129845ba233956c13b71684d6afcb122d025015b1ef5772",
+      "fb0380dbc8f562ab753a694c1722fbbcc3da1ab0d429d118790abd9bca66d408",
+      "93bd344abad1689fe516c1be0ac0682e7821493230063f361592da0c16ccde78",
+      "a4607d0d7c71cb507068ca83fab6acfa497091fa0df076d08dba82e91def70cd",
+      "df1d6d647d08092a0199612a151f7b4f7fdcf517711c7f95a4e79618964cf3c3",
+      "a4607d0d7c71cb507068ca83fab6acfa497091fa0df076d08dba82e91def70cd"
+     ],
+     "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-pages-t02b/rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ],
+     "downloads": [
+      {
+       "format": "svg",
+       "file": "rect-pv-thermo-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 10052,
+       "sha256": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5"
+      },
+      {
+       "format": "print6x",
+       "file": "rect-pv-thermo-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 868979,
+       "sha256": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e"
+      },
+      {
+       "format": "tikz",
+       "file": "rect-pv-thermo-cycle-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 3469,
+       "sha256": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5"
+      },
+      {
+       "format": "scene",
+       "file": "rect-pv-thermo-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 470,
+       "sha256": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9"
+      },
+      {
+       "format": "strobe",
+       "file": "rect-pv-thermo-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 55670,
+       "sha256": "76b70d8ff24816b790c81b750e4cb3e96d8b21e53361edfc07ca179a91858fa8"
+      },
+      {
+       "format": "webm",
+       "file": "rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 407431,
+       "sha256": "0d12f333bd68a69f00af9ab0071589840cf80d59af579589e4addad3324cf3fc"
+      }
+     ],
+     "sourceFrames": [
+      {
+       "file": "rect-pv-thermo-cycle-first-source.png",
+       "sha256": "1bd6ba35298225fa80073ae7b10cbe4e69ab02051ac55663e323b111629bdc6f",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      },
+      {
+       "file": "rect-pv-thermo-cycle-last-source.png",
+       "sha256": "1bd6ba35298225fa80073ae7b10cbe4e69ab02051ac55663e323b111629bdc6f",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      }
+     ],
+     "presentationSeconds": 1.3050000000000002,
+     "nativePresented": 52,
+     "sourceDelta": 0.9320436507936508,
+     "firstDelta": 0.9681919642857143,
+     "printPixels": [
+      6360,
+      4080
+     ],
+     "strobePixels": [
+      960,
+      560
+     ]
+    },
+    {
+     "key": "carnot-crossed-reservoirs",
+     "held": true,
+     "rawWebM": {
+      "format": "webm",
+      "file": "carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+      "bytes": 328826,
+      "sha256": "973986c5943e8a5083b712b385cd8461c6fb402b582370bb1b656c628b9ea181"
+     },
+     "inputClock": [
+      0,
+      0
+     ],
+     "codec": "vp8",
+     "decoded": 73,
+     "unique": 33,
+     "maxMeanDiff": 0.16400049603174602,
+     "frameSha256": [
+      "03045419a418e551c041bb3a44d0b069232d1c26de9da387861b211f10959121",
+      "e8a6c953b796ac18a1d8c244514415f0ae5b3d39090954b1a128d164f26abd73",
+      "03b8bc5900e923e5d57b12e2778a82a4b53d96b326bc2ee359d2970a6b67cbb8",
+      "b008409fe34c93e61c0c141ae122a1acaf219f333845dd0301af750ebe9d9cc4",
+      "22bc3aa8e9b98a773958c5abc830c1c80324998afde84d59e3d51fd9d73ecaf9",
+      "93a08fa4d26616fe71b74da33b1f40f4fc6bd16239ba7d0d53a4f6fa2fd2c2f1",
+      "a1de8ac7c5dd33146faf7b72aaecd610cc4047f21559f6f3e9787f63dca4dcbd",
+      "789df3f4f58b4e0764e5bb868de403707e629b5e7505f4d1fcdaca27181218a3",
+      "8a0ec2b4bf33a6402e667f77b87851b2c9c959e3f2373c8c9c2f830dd5c33472",
+      "90cfa860f3eeaa58555be4e423899a75ef0c2ef38d46a8db4b90add4374084a1",
+      "d865d76621175486667cfb0832c4cd54e20670a19b9860313bbced06257cd488",
+      "cd20318c6afafed8716caa2644fea125872ca13a01d36c1adf7ec38150a593e6",
+      "50d09bc5bbe540bc9076e4746cfd5e4a4f35dddf8454a8bc052ba3ac9406f0cc",
+      "76b8888bea999c29a218c05d9141578bcf49bd79c10a7e87d14d35a3658b1d10",
+      "a2f38fa8f7799716e1d30228fe7aaf9e7d6159bc86ea5423dd164f317c5e074a",
+      "0f174adb7750baea37d1ceef4dfb135cb7054e8005826e901145d0820283c66a",
+      "d177744773852e9a285cbdc77b8decf5e09f5757aade8dd8a45757de109f6f83",
+      "4d0eb4dca17a81d89ccf75d6821116f0fd6d0b454e2b07d0fbe02932143eef0d",
+      "5514c20f2c6a27e10134fd5db9f39059072ec43f7e0cd6b67bbe0c4ea93ea8a8",
+      "29e12c2bb586022e17d9a67df3dd2ebf7095ba4b83004ee44e7572cda62ee12c",
+      "66f0f024ae9e5b90327f7ad4181c580b1cd8377cc9a26fa318b6ecddf104ba7c",
+      "0b1ec80ae6df833a7ba0cc8ab1af713d74fd1bb00402ab7ffa9e7e06df7ac6b4",
+      "432122438444da7bb79e48b93950982cc4f319a4985c40b56dcd027f50dd5a2c",
+      "84cb2d9337dfbcace84070791fe641698ab24fdffa1868e97dc24b9aa8e8abae",
+      "e9fdfe965adf0df49bed010305047dd518afa950f62d3d22d133c0c74961b081",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "bdd1dbd218788f2fe3f66afa5d7ebdde92b423718e4de262d04fb009b887c4cc",
+      "6068797b843cdf146c1c6082eca839fe9bab15b55157f3f2a36e26f53e9b542a",
+      "69d3c5d0ca55ded8cbffca7d69e7b7fb64fb20d6470de0f55fe38755b8fd689f",
+      "852a5326d2e38ebde3c46f67a87d36e436e3488c6f1cf986de5f17c7de0c119a",
+      "9366a0cdbefb3023bc553891bb3f8242a394e0c6b84e3d202fc0c80c8e90acd1",
+      "852a5326d2e38ebde3c46f67a87d36e436e3488c6f1cf986de5f17c7de0c119a",
+      "9366a0cdbefb3023bc553891bb3f8242a394e0c6b84e3d202fc0c80c8e90acd1",
+      "852a5326d2e38ebde3c46f67a87d36e436e3488c6f1cf986de5f17c7de0c119a",
+      "9366a0cdbefb3023bc553891bb3f8242a394e0c6b84e3d202fc0c80c8e90acd1",
+      "852a5326d2e38ebde3c46f67a87d36e436e3488c6f1cf986de5f17c7de0c119a",
+      "9366a0cdbefb3023bc553891bb3f8242a394e0c6b84e3d202fc0c80c8e90acd1",
+      "852a5326d2e38ebde3c46f67a87d36e436e3488c6f1cf986de5f17c7de0c119a",
+      "9366a0cdbefb3023bc553891bb3f8242a394e0c6b84e3d202fc0c80c8e90acd1",
+      "26e0e5cb8f760ff5e96826d4a3d031cfc3a3d822d03967142da33c0fe58db287",
+      "78e9a71058a24fe1ff36cb89337b82248590f0faf8a18087b50e50fdab22d8aa",
+      "17babb2c1ed9e69048919cb705f20b10dfdeb035dd52ebdefaaeb94f73e755ca",
+      "78e9a71058a24fe1ff36cb89337b82248590f0faf8a18087b50e50fdab22d8aa",
+      "17babb2c1ed9e69048919cb705f20b10dfdeb035dd52ebdefaaeb94f73e755ca",
+      "78e9a71058a24fe1ff36cb89337b82248590f0faf8a18087b50e50fdab22d8aa",
+      "17babb2c1ed9e69048919cb705f20b10dfdeb035dd52ebdefaaeb94f73e755ca",
+      "78e9a71058a24fe1ff36cb89337b82248590f0faf8a18087b50e50fdab22d8aa"
+     ],
+     "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-pages-t02b/carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ],
+     "downloads": [
+      {
+       "format": "svg",
+       "file": "carnot-crossed-reservoirs-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 3192,
+       "sha256": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f"
+      },
+      {
+       "format": "print6x",
+       "file": "carnot-crossed-reservoirs-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 679825,
+       "sha256": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184"
+      },
+      {
+       "format": "tikz",
+       "file": "carnot-crossed-reservoirs-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 1093,
+       "sha256": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67"
+      },
+      {
+       "format": "scene",
+       "file": "carnot-crossed-reservoirs-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 468,
+       "sha256": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd"
+      },
+      {
+       "format": "strobe",
+       "file": "carnot-crossed-reservoirs-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 33563,
+       "sha256": "85896f30a0f89db0feacbbc4fcefca624c2f1c9e986428f0eee1fb1eab7b0e4f"
+      },
+      {
+       "format": "webm",
+       "file": "carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 328826,
+       "sha256": "973986c5943e8a5083b712b385cd8461c6fb402b582370bb1b656c628b9ea181"
+      }
+     ],
+     "sourceFrames": [
+      {
+       "file": "carnot-crossed-reservoirs-first-source.png",
+       "sha256": "b87a755490759a1b7868bdbe75b3f4d74becb3e148c2ecdb7abd8057cfad3e3e",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      },
+      {
+       "file": "carnot-crossed-reservoirs-last-source.png",
+       "sha256": "b87a755490759a1b7868bdbe75b3f4d74becb3e148c2ecdb7abd8057cfad3e3e",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      }
+     ],
+     "presentationSeconds": 1.371,
+     "nativePresented": 55,
+     "sourceDelta": 0.9370039682539683,
+     "firstDelta": 1.0882936507936507,
+     "printPixels": [
+      6360,
+      4080
+     ],
+     "strobePixels": [
+      960,
+      560
+     ]
+    },
+    {
+     "key": "rect-pv-wide",
+     "held": true,
+     "rawWebM": {
+      "format": "webm",
+      "file": "rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+      "bytes": 395711,
+      "sha256": "81a053f8e6d86c97db72020de2b1e8679e0390889e3199a059dd160341dd2597"
+     },
+     "inputClock": [
+      0,
+      0
+     ],
+     "codec": "vp8",
+     "decoded": 73,
+     "unique": 31,
+     "maxMeanDiff": 0.2748015873015873,
+     "frameSha256": [
+      "08ebb7bbbfd0b84632145b7ec3340ba7cd94cca1c6251c7b5ede3d5af17cb17d",
+      "28af4ab9a3bf22a9287aeeef3b309b6fbe3d52d46038dc9f296a04c584d2265f",
+      "f090ae29b2c2c095a01da9ac2e69c8e319f9b84bc8e597f8859705e8dfe4b10a",
+      "b6428ea1d6d98a05f98a7f4e214875eea3e6fc685edc10b4836433d5d833b345",
+      "b1cf3e83cb066eb3b5917880a8a670f2590799318bb31a3264cd55c8b35ec156",
+      "8b3082b5b260387f503ed483f7be522f8ea380c8db5c2bcab6d4bee12db847e0",
+      "f10032840d8b734824de0ac16d2a9c1b6b2663d884a7295d0ce88e11d8025f5b",
+      "f38cb2bb75e3f45f018aa7b00b9dbb6122d3f316ec2e8cde6dc069840e7e9577",
+      "a9e61e1dd4deab04e7e71a77102545430fb1e1ad2b4a34f2b7c6f54f280f7e7b",
+      "7d87641604375196a50011683df459d7b08eccb8efe5b95027a578d2e16190e0",
+      "11c5d88a2fc33f0ea6bbedd0882f7495cb0fedad55c44ddb214d61360f2ed93c",
+      "7894b660c470ff53e1dd9530523993d0ada1c6618b61715889037a58f61788a0",
+      "dce7d41163212486dc43b52f59d3cf55d4bfb7f98a91081493c41398877eb773",
+      "ede5382327f407dd8b16c7350eeb658d9ccf47a37da57c113c67700d8220ffeb",
+      "dd260b37e5be89ddb113511d03a15188437493cf35aca334fa6ce4ea10611bc4",
+      "0eb60a1c9d6f0abe07052a8807b794c998ab0f81a46b12c2702ca8aa9bf9fec3",
+      "0eb60a1c9d6f0abe07052a8807b794c998ab0f81a46b12c2702ca8aa9bf9fec3",
+      "9846384b1ab7a5184b1a911f577a219947a8c26c56c8ff56c37dbdf58f149bc1",
+      "ee50f70ad94c9653af9fff349e79f8a3b962edfd2a5e627f42b1786548be3f6b",
+      "76468863c563edfc070bdea7413f2cec449a88ec0b09954403580a989dee146a",
+      "971593121d9d6b907165d446294ac366061d4e85cbb4e768b6c4e97c6f207c8d",
+      "b4e5eaf6af9a5672cee9e7650836d07bdc170d45dbf943208f63863e7511844a",
+      "b939a94c36f7e9ef85c57f14ce343904579759ebeec723db9aaf36e5044903a0",
+      "614344654d292e87580facb8071dc31461ec4fb0538dba65ff5d4cb109ea4a91",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "1db2672902a5208d4558fde0706e24ebfeb8753c617ecb8f77c03f18db1bfb5c",
+      "627e9ac1b20b29768256590344f41dcb4ad27dae3a4d48921d59e560582ddbe2",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "e51b2242a3b1fbeedf2531bb1e160821338b4a3009cf485bf16edec635712177",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b6b1b6a371cb625539ae18b443daaa6dd43b79441a63170b64d5184203a32c16",
+      "e8dc1b44474df41dcb7bf518c897411c0c40a49db9b52b89f27ab4c596ba6a05",
+      "b0c51e229f43eb913a2d0bb62607e9ccc3c23d6b1be8b9a5fa8f1c2e49b52675",
+      "bf2e6a4974f31cd94d3b203973ad88cde45544b1cd068a54eb00df9d53f0a963",
+      "6724506cc0bdc3b1ab285578461f5fb19557357598248525e0dbbf65827b4ded",
+      "bf2e6a4974f31cd94d3b203973ad88cde45544b1cd068a54eb00df9d53f0a963",
+      "6724506cc0bdc3b1ab285578461f5fb19557357598248525e0dbbf65827b4ded"
+     ],
+     "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-pages-t02b/rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ],
+     "downloads": [
+      {
+       "format": "svg",
+       "file": "rect-pv-wide-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 10071,
+       "sha256": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251"
+      },
+      {
+       "format": "print6x",
+       "file": "rect-pv-wide-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 877318,
+       "sha256": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a"
+      },
+      {
+       "format": "tikz",
+       "file": "rect-pv-wide-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 3473,
+       "sha256": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b"
+      },
+      {
+       "format": "scene",
+       "file": "rect-pv-wide-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 467,
+       "sha256": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f"
+      },
+      {
+       "format": "strobe",
+       "file": "rect-pv-wide-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 57299,
+       "sha256": "240c95a0e7365d15262c451d080527dfb3fd211456762268856b031689b65ff7"
+      },
+      {
+       "format": "webm",
+       "file": "rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 395711,
+       "sha256": "81a053f8e6d86c97db72020de2b1e8679e0390889e3199a059dd160341dd2597"
+      }
+     ],
+     "sourceFrames": [
+      {
+       "file": "rect-pv-wide-first-source.png",
+       "sha256": "8334d0749eb4ea95894f5ebd1e5f3c6a35d41e50fbe4d3fad56b4dc7cf9d8a8e",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      },
+      {
+       "file": "rect-pv-wide-last-source.png",
+       "sha256": "8334d0749eb4ea95894f5ebd1e5f3c6a35d41e50fbe4d3fad56b4dc7cf9d8a8e",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      }
+     ],
+     "presentationSeconds": 1.3479999999999999,
+     "nativePresented": 52,
+     "sourceDelta": 0.8667534722222222,
+     "firstDelta": 0.8459821428571429,
+     "printPixels": [
+      6360,
+      4080
+     ],
+     "strobePixels": [
+      960,
+      560
+     ]
+    }
+   ],
+   "dSha": "e8969974e01e32a021466be67c814e17e91ff0521fa14f5a840d09c6b29e0996",
+   "bound": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad",
+   "basePath": "evidence/exports-pages-t02b/"
+  },
+  "16621349094": {
+   "product": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+   "source": "66c6dbf5b98d6dee6399657effe4c04230db85e4",
+   "nativeReport": "1cb888510b5589510755821f86f2d4677c7de8ec1bfae21bb0c46c50b671e42b",
+   "base": "root",
+   "pack": "t02b",
+   "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+   "rows": [
+    {
+     "key": "carnot-ideal-cycle",
+     "held": true,
+     "rawWebM": {
+      "format": "webm",
+      "file": "carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+      "bytes": 413949,
+      "sha256": "5dd9285414f37883e6f87b3a39b1f56b124b006300dce0598918e48f10bc573e"
+     },
+     "inputClock": [
+      0,
+      0
+     ],
+     "codec": "vp8",
+     "decoded": 75,
+     "unique": 32,
+     "maxMeanDiff": 0.31473214285714285,
+     "frameSha256": [
+      "a4fd87145609db88833d2537e9c38d9a058c18c711b49eb0d06d948e45a12cca",
+      "dd78c5454e0988186e60658af941db5de8018f38c90f6a59bed83408889c7b06",
+      "c845b661b023a4a2cf782a6e685539079670d47f1f81a744a48d43c9af65f3b7",
+      "9117d95322f12ad961f15992ea46de1a0c85368481d7e18a9dcb66a97ac68be6",
+      "2019ffbe7fede1babd83ec9d578aff742fb0f5fc344f03de8490c55a7dbd5269",
+      "addf9441a2a7160f7534d989883c93bd8730945b0d4e83c4b2cb5cf9cf820cd7",
+      "d93f64672f409111714b90486e0a4c4fba0799b1d78554c2bd68a9a863c7f572",
+      "b61d554c675039cdec571bc12352b59aede49d5acfd12a78a94fea93a07fbfce",
+      "55843a193f94b996a561dd4f281aa4e7c05669b84c4fe9490030bf1661595075",
+      "52f97380ecb577e03a5f02eeebcf50ea6ead21b35cfba6e0fa92bff51a9601bf",
+      "09cc87d560d47116533a57a461a93c1f29cc1f6a8820f35b09d130f547ab0624",
+      "531a024634a0b17860492bb04139133d694c89ab3a4e4cb59513ec970198efc9",
+      "ffee67ec9637412b003e83355ed296aee69dd7ffd463205735d5a23eafa5e2ed",
+      "54ecabcd72b31904e6c321bee168b586497ba95c20ac3c68cb78ce6f7d78d044",
+      "86c7e5bf24e3a166e97187527091e2a2fb403692ca69595bb04ea18a2d386b4e",
+      "86c7e5bf24e3a166e97187527091e2a2fb403692ca69595bb04ea18a2d386b4e",
+      "2073ec0725dfc433c9545fe993d43de39108b268ab533d808eadb83d093f41d3",
+      "8f8ea7db3dfff507ad2af9c9c94b82cfdc54211f5b82f67161fafd9fda614305",
+      "44340a05f7ab3feb6ab95b2db7d6e98e44546d81aa639b899d8e941d901ced06",
+      "f6a07e11df02d38bc2f2c687719bf71e6ea8b0bcf2f14767425b10508bee1ca2",
+      "14d5a4df3b0e02d28e469c605e194f1f7ec3b41d5618f2089722cc978a04f401",
+      "19405c2f788336a388f9eb02d990ca461fcc454bf3bcd13d4357dd323b077138",
+      "6a26afa74a99041f5e8b1879b3154160d874897491089d0876e586c8f98a4e59",
+      "6a26afa74a99041f5e8b1879b3154160d874897491089d0876e586c8f98a4e59",
+      "f58dd4d154fbe645aa14a70430b7790db130a56bbca1f5edb1f2d53cdc551158",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "e2972b839bd592638a7a549bf7ece2e79ce4e9bf7f2aaf87ce1cfe851caddb08",
+      "924c0ae6c398902d7202335abe0ad68e297813edc58a47fa530d3b8437657b37",
+      "a8fcd2ad4cd2d79a90a8bc981ac94ea1b0e878f037c4167364bf618ec31dc5ec",
+      "6eac8c20e1e18425a67bc61c5187cc8c971ac65d091ddb11f378fba05c7be5a3",
+      "6d94e017a108ed220d7bdb65aa4971c4209e735bb5c0649888be3d239ff3d21d",
+      "6eac8c20e1e18425a67bc61c5187cc8c971ac65d091ddb11f378fba05c7be5a3",
+      "6d94e017a108ed220d7bdb65aa4971c4209e735bb5c0649888be3d239ff3d21d",
+      "6eac8c20e1e18425a67bc61c5187cc8c971ac65d091ddb11f378fba05c7be5a3",
+      "6d94e017a108ed220d7bdb65aa4971c4209e735bb5c0649888be3d239ff3d21d",
+      "6eac8c20e1e18425a67bc61c5187cc8c971ac65d091ddb11f378fba05c7be5a3",
+      "6d94e017a108ed220d7bdb65aa4971c4209e735bb5c0649888be3d239ff3d21d",
+      "90129448ac30bcb807c27f5b9308b65b133d51c0fe27ab1cce708ea4253547d5",
+      "53533c0f53fa404d6db3cbaba0312e299da5b36cc1dcb555e1a971833b9661b9",
+      "1e875e4e2d97d41cf6cc5ea422a7ece7c6ce8beab0f8869c1620f57da2fff085",
+      "d2498cf19f206a3f839468eeb0ee0d7ccaaac09e77eb40bcd7d089cedd7a739c",
+      "1e875e4e2d97d41cf6cc5ea422a7ece7c6ce8beab0f8869c1620f57da2fff085",
+      "d2498cf19f206a3f839468eeb0ee0d7ccaaac09e77eb40bcd7d089cedd7a739c",
+      "1e875e4e2d97d41cf6cc5ea422a7ece7c6ce8beab0f8869c1620f57da2fff085",
+      "d2498cf19f206a3f839468eeb0ee0d7ccaaac09e77eb40bcd7d089cedd7a739c"
+     ],
+     "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-root-t02b/carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ],
+     "downloads": [
+      {
+       "format": "svg",
+       "file": "carnot-ideal-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 14365,
+       "sha256": "cd1f72f19517f85bfbebddcfbdd02f42e4fa7fadab4864023ea572c2a258edb6"
+      },
+      {
+       "format": "print6x",
+       "file": "carnot-ideal-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 919197,
+       "sha256": "23aa70ae46ab8fb9f44c5785fcf83fe7f035c0dbff63f0c07238456ed925b523"
+      },
+      {
+       "format": "tikz",
+       "file": "carnot-ideal-cycle-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 8603,
+       "sha256": "5d92f9ac4d20919be56fa056fe6ec5007a4f6329512663332af1a6a7b2879469"
+      },
+      {
+       "format": "scene",
+       "file": "carnot-ideal-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 469,
+       "sha256": "5af2a3d538b8f80d47745f66e4886d6f4ad75492f4f02befe81ecc17974eb586"
+      },
+      {
+       "format": "strobe",
+       "file": "carnot-ideal-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 60480,
+       "sha256": "877f7f971e7ee70d62093fa3493f231ed07634265f9b880d37725011021bd0fd"
+      },
+      {
+       "format": "webm",
+       "file": "carnot-ideal-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 413949,
+       "sha256": "5dd9285414f37883e6f87b3a39b1f56b124b006300dce0598918e48f10bc573e"
+      }
+     ],
+     "sourceFrames": [
+      {
+       "file": "carnot-ideal-cycle-first-source.png",
+       "sha256": "ea06f2d93cc830005e586a687cd959b0309fdf92da7f11b8ab989cb90abe2e6f",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      },
+      {
+       "file": "carnot-ideal-cycle-last-source.png",
+       "sha256": "ea06f2d93cc830005e586a687cd959b0309fdf92da7f11b8ab989cb90abe2e6f",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      }
+     ],
+     "presentationSeconds": 1.711,
+     "nativePresented": 53,
+     "sourceDelta": 0.9951016865079365,
+     "firstDelta": 1.1042906746031746,
+     "printPixels": [
+      6360,
+      4080
+     ],
+     "strobePixels": [
+      960,
+      560
+     ]
+    },
+    {
+     "key": "rect-pv-thermo-cycle",
+     "held": true,
+     "rawWebM": {
+      "format": "webm",
+      "file": "rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+      "bytes": 393996,
+      "sha256": "8f31b093794c6ef60a2077fd219d103705e36bff12cb6c4ee307cde237ef4b7c"
+     },
+     "inputClock": [
+      0,
+      0
+     ],
+     "codec": "vp8",
+     "decoded": 67,
+     "unique": 33,
+     "maxMeanDiff": 0.29929315476190477,
+     "frameSha256": [
+      "d02bba4b0dd346fe42d2a35109babb8d6f985c0e1704aa1cf9685adf12d0411a",
+      "87b00acdde00fcc59528366f5df2b20cbbbfe4afe8ea3c448c9b23f85d2ec8f0",
+      "7a8a5bf38b7d6bee9ad1681b11be3d4a986cec6e3e877aa188cf6ccc31e7b2bf",
+      "d60cac09d8277066bcaf168862199afaf038caf875c04f472dba836a2bb1fc0d",
+      "04f7beed92309a3464317d71c2a489058421cf346ca6d9c463ca302a67d12303",
+      "a7d092a644293995a3a9866e36eec739ee4123ade373d0e3ecbf8feebac1efb8",
+      "9cda9c5fdb66fe0a8b4e8f14309c6f9513f0976fe78984d87e0917f1fb3f96dc",
+      "6236b6f02531a51f9933aa29f5aa259ba041aa1b0bd8ada2b6a5572c380626cd",
+      "74cc76e5c94f06bde6af5b94ee1bc01b5fd070e45b439ee94ed79e2c82797113",
+      "b1f15d068347229279bff0309045ca91eda953f3811d365d599a1adc8ccde195",
+      "52ecc0d7729b68d54bb492d8979b9cd3beee4f4f1c9dcb6c13fcb254598b8a57",
+      "a6be33b6a9abe1512e40c8482ef1366a9251b6edd9b9d55d7258d0130085af11",
+      "3452379ff6e7646e8b898f51a384a882b3fbb972c60002762b1f970e7f2db7d6",
+      "64e3976c56a858e4316457bdc0c230bf1123862c7af58f4d74832a54b50dfe7a",
+      "392ecb96f4844176a381c62e15197a9d2646b378f36f7075993ee79c280bb078",
+      "825f8dc6ab925c182ec089657e431f184cd01a1b9d6fd9386d662567258c169c",
+      "779844c000d105cf26a9dc5485cc00c467452f437ee80f95d277c861a448ca3f",
+      "e4de69acb89b6847f78297454c3da1b34f3533068c4a29765ba10b45926afd27",
+      "b142acd7bb48920490d3d00045db1d7f61cde4b66d3492a2a102cdd1fefd301b",
+      "417254ea54650ad0dd3524f977fbb198710c0a05bd42d827d6fa9cab6ff1c074",
+      "cead7e2ff9b767149a45bd351c65549548913fcea618cf79aa563f81f1481a2b",
+      "af38a8b0b50e2064df45d6e7907f66ade7dd5d8cff9b516fbe5574740211ecce",
+      "8527e98bc016ea0e1319dea67ffad4b83adfd6b5dc9a73dad99c8e57d0c10770",
+      "5d0e2a566939130cdc4a661da834ea38e6c4f3fe8961a80ef5f8b813609f0663",
+      "cd9a7917842f71418248678a5229bd16fe68782114d702ebb4d4efc316a9bb33",
+      "8dc3e3f5044ab02b41c4ebbefbfeec80ec586b8bde8dc712be6ff7db7195d4af",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "076ab61f9fa8cfac9931f8c9881eea412ed6fae4ff792fe2ec97524cef038837",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "580a1075d5cf73b0485a599417a8fa7d70fd7046b161b87236877a6116daa6dc",
+      "09693ebd71e3e65ee154ef196e76512625892183e0a48336ad4023116d6047d9",
+      "47efeaded9ac9f1d064cd531f078291d8f655451c6e4a78c774a9a77f7335bd3",
+      "e622ac2a0ab001576a3b1c7b0370884bf4d84db3e55ac90ce2518de4f3c5b167",
+      "c44677e88a0e225592ea59851e250f93969d8dc988e7ad4c1ce66693cf0e3691",
+      "e622ac2a0ab001576a3b1c7b0370884bf4d84db3e55ac90ce2518de4f3c5b167",
+      "c44677e88a0e225592ea59851e250f93969d8dc988e7ad4c1ce66693cf0e3691",
+      "e622ac2a0ab001576a3b1c7b0370884bf4d84db3e55ac90ce2518de4f3c5b167",
+      "c44677e88a0e225592ea59851e250f93969d8dc988e7ad4c1ce66693cf0e3691",
+      "e622ac2a0ab001576a3b1c7b0370884bf4d84db3e55ac90ce2518de4f3c5b167",
+      "c44677e88a0e225592ea59851e250f93969d8dc988e7ad4c1ce66693cf0e3691",
+      "e622ac2a0ab001576a3b1c7b0370884bf4d84db3e55ac90ce2518de4f3c5b167",
+      "c44677e88a0e225592ea59851e250f93969d8dc988e7ad4c1ce66693cf0e3691",
+      "0ebe4b7c709a41746d9e5a0ad318d2a9e37415cae545476096ba48f11d5abbae"
+     ],
+     "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-root-t02b/rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ],
+     "downloads": [
+      {
+       "format": "svg",
+       "file": "rect-pv-thermo-cycle-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 10052,
+       "sha256": "ac043bf85cba369187f5794b418c390685b8d3cdae7712b8afa96168e07b15e5"
+      },
+      {
+       "format": "print6x",
+       "file": "rect-pv-thermo-cycle-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 868979,
+       "sha256": "f6b12d50742c4932441dcabb128f8d61d2e36c235d588fb1598cb890e7164a7e"
+      },
+      {
+       "format": "tikz",
+       "file": "rect-pv-thermo-cycle-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 3469,
+       "sha256": "77eacb11b46e4b7a71343dbbab8b2639e0a25e5375777f8cf5a3b3f9c0d5bde5"
+      },
+      {
+       "format": "scene",
+       "file": "rect-pv-thermo-cycle-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 470,
+       "sha256": "22d701666c5e06df6616c2fab9fe42dfa4e21287c3921ef0f586c01e2e18d2b9"
+      },
+      {
+       "format": "strobe",
+       "file": "rect-pv-thermo-cycle-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 55670,
+       "sha256": "76b70d8ff24816b790c81b750e4cb3e96d8b21e53361edfc07ca179a91858fa8"
+      },
+      {
+       "format": "webm",
+       "file": "rect-pv-thermo-cycle-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 393996,
+       "sha256": "8f31b093794c6ef60a2077fd219d103705e36bff12cb6c4ee307cde237ef4b7c"
+      }
+     ],
+     "sourceFrames": [
+      {
+       "file": "rect-pv-thermo-cycle-first-source.png",
+       "sha256": "1bd6ba35298225fa80073ae7b10cbe4e69ab02051ac55663e323b111629bdc6f",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      },
+      {
+       "file": "rect-pv-thermo-cycle-last-source.png",
+       "sha256": "1bd6ba35298225fa80073ae7b10cbe4e69ab02051ac55663e323b111629bdc6f",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      }
+     ],
+     "presentationSeconds": 1.357,
+     "nativePresented": 44,
+     "sourceDelta": 0.9500868055555556,
+     "firstDelta": 0.9463665674603174,
+     "printPixels": [
+      6360,
+      4080
+     ],
+     "strobePixels": [
+      960,
+      560
+     ]
+    },
+    {
+     "key": "carnot-crossed-reservoirs",
+     "held": true,
+     "rawWebM": {
+      "format": "webm",
+      "file": "carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+      "bytes": 318048,
+      "sha256": "a0cd011fce89e6b02e71ab60da98f2591285db04a9fb3e07ba08641a6f4b9ebb"
+     },
+     "inputClock": [
+      0,
+      0
+     ],
+     "codec": "vp8",
+     "decoded": 69,
+     "unique": 35,
+     "maxMeanDiff": 0.16381448412698413,
+     "frameSha256": [
+      "03045419a418e551c041bb3a44d0b069232d1c26de9da387861b211f10959121",
+      "e8a6c953b796ac18a1d8c244514415f0ae5b3d39090954b1a128d164f26abd73",
+      "03b8bc5900e923e5d57b12e2778a82a4b53d96b326bc2ee359d2970a6b67cbb8",
+      "da9e84c251ce7e4fa72eab3ee75522931a8d1331879be6868e461190bf0c011a",
+      "3694715001da1e0a1f8f2cb3840c06a0ef863951cf61099a9095f1d742597789",
+      "0588758b08b32172b245efdd26a90c46d3b1cecf5b7bf8c88d017e77c4aea758",
+      "6355f70addaab3dc5a1caf0f3b0d92c3ea5872b4710ad88ebbaf9a98eb6d7476",
+      "d2a50a053abeab96b71b699f6c70de5d0f26254d7b121ebd81013dffa8fc2faa",
+      "601439db5af3da5be37f6c7912fa9e1060851d2abd90d522ba6352d6e153ddea",
+      "613484052f7a29d10ff3e0e4ebcdbafab116034346a95618be21f412578b2231",
+      "d8d94455bb447e063bb0d00cff95f51c6bb29fd097778e35e00c0a771f5f3e74",
+      "506f91515ee01ba5a26b6f63770d973c87494a3e56d8cfdc081f0ad82bc883a9",
+      "ea44621f45043817b45d9e59a387e021c240f652a7cc0432dd9e7b94c8fb71a5",
+      "73363c532ddc682f352ce596321add3d269646d721d49d3ae7f145937f7f8de7",
+      "33a13dcd3cfc6b4ff67138af9495564f87cabf1c007bd8c09a0cd110de0d84bc",
+      "a9d8e30c2ea9129113bbb4a90e2d4c1a88c4ed0e5c1921124de3a43f54c4dc1c",
+      "7d0791970e72fc2e50ea8467d84f991eda6b5182bee4aa768dae6bef0ce0ada0",
+      "fc244d024ebbd24f43db2da59da8090936a1b4fbbce6e8d1b383f3c342de058a",
+      "0f5a281da384884139e0d888d3d738f4d67d44f8dbe3b265529a4bc34fbcba13",
+      "20c83b3d979c1c98f2eb1c46b58770c2b2440f570e3c826356f9b81b5216d486",
+      "a1205d23a71e25e77b262814e9e05de2cb655313828ddf88894b677a435715d9",
+      "a1f0e22cdd923bb21056723dac197e9277d85d85cac65f1581e95c94a8fcdee7",
+      "f6cd860ec70585de93abfec54328d4e3cb8b58add0785c0d4b4c15e91f089eee",
+      "934cdc9caa751c1a895c791755c1c1d4d42f8a3cbfae91e00012d5f3d111e9ce",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "942dd9587c0657a7a136f8a3d777b67baf3c2a6699408d47c27062431b42f434",
+      "b03d09ffb293c4b4702f27edeb2cbae4c13e5e2446807e69a54188a6c144f024",
+      "4b6d48354865008e71de074cfb5497414d18496777d6855f88b3374a3b4fd788",
+      "fea1c0e80bc2eec607aa3c52ed2d3efd7921a22ed68c47ad7b80faf94fefced3",
+      "4b6d48354865008e71de074cfb5497414d18496777d6855f88b3374a3b4fd788",
+      "fea1c0e80bc2eec607aa3c52ed2d3efd7921a22ed68c47ad7b80faf94fefced3",
+      "4b6d48354865008e71de074cfb5497414d18496777d6855f88b3374a3b4fd788",
+      "fea1c0e80bc2eec607aa3c52ed2d3efd7921a22ed68c47ad7b80faf94fefced3",
+      "4b6d48354865008e71de074cfb5497414d18496777d6855f88b3374a3b4fd788",
+      "fea1c0e80bc2eec607aa3c52ed2d3efd7921a22ed68c47ad7b80faf94fefced3",
+      "4b6d48354865008e71de074cfb5497414d18496777d6855f88b3374a3b4fd788",
+      "fea1c0e80bc2eec607aa3c52ed2d3efd7921a22ed68c47ad7b80faf94fefced3",
+      "4b6d48354865008e71de074cfb5497414d18496777d6855f88b3374a3b4fd788",
+      "3880be59b50f203ee8bb8a531bf5d8c86b83b6400c68d22f50de68ede10d8b1c",
+      "4f7c21dee0ab1904bf4ff9ae7baab045c6a3c6e08b64c1217a9fa5165e55ac56",
+      "f8b2cc471f6d1d02dbb93999f48c988bf30b052c48f7036b371d2ec400958896",
+      "4f7c21dee0ab1904bf4ff9ae7baab045c6a3c6e08b64c1217a9fa5165e55ac56",
+      "f8b2cc471f6d1d02dbb93999f48c988bf30b052c48f7036b371d2ec400958896",
+      "4f7c21dee0ab1904bf4ff9ae7baab045c6a3c6e08b64c1217a9fa5165e55ac56",
+      "f8b2cc471f6d1d02dbb93999f48c988bf30b052c48f7036b371d2ec400958896",
+      "4f7c21dee0ab1904bf4ff9ae7baab045c6a3c6e08b64c1217a9fa5165e55ac56",
+      "f8b2cc471f6d1d02dbb93999f48c988bf30b052c48f7036b371d2ec400958896",
+      "4f7c21dee0ab1904bf4ff9ae7baab045c6a3c6e08b64c1217a9fa5165e55ac56",
+      "f8b2cc471f6d1d02dbb93999f48c988bf30b052c48f7036b371d2ec400958896",
+      "94b4c449cf64fedcb9b07156596a495bada8fb9d06220401469591d58b0ba82e",
+      "dca67ceef6ebdb490aaab959cd1c0ab1b68bdec4b3cc954ec4a8511e7cb35995",
+      "2dcecc6e74e22290b5c69313f2dd0fc3008338b3734f4a3aee475240049c992e",
+      "58406012283e961ca4915a4663f21a51ae76e696eb7b8617d5181f6ad278d289"
+     ],
+     "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-root-t02b/carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ],
+     "downloads": [
+      {
+       "format": "svg",
+       "file": "carnot-crossed-reservoirs-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 3192,
+       "sha256": "c10ad2577d8388a332f96452ca891dec238adce485747cc2a5d310605897a45f"
+      },
+      {
+       "format": "print6x",
+       "file": "carnot-crossed-reservoirs-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 679825,
+       "sha256": "d1b25d73c07728679c73f4dda6744feea16ed7cb05ffce88069ad3a1b3c11184"
+      },
+      {
+       "format": "tikz",
+       "file": "carnot-crossed-reservoirs-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 1093,
+       "sha256": "11aca68dcb3d3156ae498365b1da68f32316b2ee960bc3ae28eb207f082fad67"
+      },
+      {
+       "format": "scene",
+       "file": "carnot-crossed-reservoirs-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 468,
+       "sha256": "68081028a4d28e915f31a4564b5bb7b565c2e6cc62593150b6c095f56a58f0dd"
+      },
+      {
+       "format": "strobe",
+       "file": "carnot-crossed-reservoirs-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 33563,
+       "sha256": "85896f30a0f89db0feacbbc4fcefca624c2f1c9e986428f0eee1fb1eab7b0e4f"
+      },
+      {
+       "format": "webm",
+       "file": "carnot-crossed-reservoirs-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 318048,
+       "sha256": "a0cd011fce89e6b02e71ab60da98f2591285db04a9fb3e07ba08641a6f4b9ebb"
+      }
+     ],
+     "sourceFrames": [
+      {
+       "file": "carnot-crossed-reservoirs-first-source.png",
+       "sha256": "b87a755490759a1b7868bdbe75b3f4d74becb3e148c2ecdb7abd8057cfad3e3e",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      },
+      {
+       "file": "carnot-crossed-reservoirs-last-source.png",
+       "sha256": "b87a755490759a1b7868bdbe75b3f4d74becb3e148c2ecdb7abd8057cfad3e3e",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      }
+     ],
+     "presentationSeconds": 1.343,
+     "nativePresented": 47,
+     "sourceDelta": 0.9819568452380952,
+     "firstDelta": 0.9631076388888888,
+     "printPixels": [
+      6360,
+      4080
+     ],
+     "strobePixels": [
+      960,
+      560
+     ]
+    },
+    {
+     "key": "rect-pv-wide",
+     "held": true,
+     "rawWebM": {
+      "format": "webm",
+      "file": "rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+      "bytes": 384588,
+      "sha256": "417d98d0d51b5a12c05d4148d392ba49751d86b5ae9488df6a8fbae6ffbeb009"
+     },
+     "inputClock": [
+      0,
+      0
+     ],
+     "codec": "vp8",
+     "decoded": 67,
+     "unique": 30,
+     "maxMeanDiff": 0.28112599206349204,
+     "frameSha256": [
+      "08ebb7bbbfd0b84632145b7ec3340ba7cd94cca1c6251c7b5ede3d5af17cb17d",
+      "28af4ab9a3bf22a9287aeeef3b309b6fbe3d52d46038dc9f296a04c584d2265f",
+      "f090ae29b2c2c095a01da9ac2e69c8e319f9b84bc8e597f8859705e8dfe4b10a",
+      "b6428ea1d6d98a05f98a7f4e214875eea3e6fc685edc10b4836433d5d833b345",
+      "7bc98bdb8b08be868bc633f996730fe3dabb0f33305d3a469ab47b0d56b803bf",
+      "5f05dbf6fea26f30297f0f6bcd2d9ea62145aaed95356b5a2d9b4264b710c925",
+      "2f36b2911aa499f88d9facc60c509e2e776757000e0911f4c7f9d582b096fb14",
+      "dafa8fdf61e409b1b64e3dc15570e8bdc6bf666eda9198b71fb6d0e99abdf0c6",
+      "0ac18a12ffbadc6ca852c39403ad2f19c669757a5d05812bf9c60c8fa0c61a95",
+      "5619bc836e9414e261cb6f8ba547bcd4d3d9bfd46651b4f23a307c59be2dd3af",
+      "eb1e9aabb66f025a7a7ac43229eb9bba725a2706263e30707a0983d07a656fbc",
+      "a41545129fe30acced67476154814b6b100d9ecb058bae7f01df47b0ec90417e",
+      "3f67b36fdce4db5a4f1cf1f732930f29624747ff4e70af6186e147d7afd8071b",
+      "bcc19e90ed23cc503b79f321f91501f0ceaefeb852cabb78a53b2d06c723cf1f",
+      "6e4947fa38f7a4205674f50e6c650b677efc9c622ccaf42f4d41618455d936b6",
+      "59a98e589ea7180d6afa83f520f95dcf98c1047549c6548fd4570676d26a06a2",
+      "f9024cbd1accb862d6e6de146aa9b7a04c046fc788d9fdbbbf82321a5ac375bd",
+      "324d8011457e33e4d8ca5b1388ff7c5ce10c06219b1b64a0896b9823fc31fe3d",
+      "63b9f85b3e87fdf598f06bea1a19c1c99b0409b67d0e45f35ce1f5528fbf31a0",
+      "632d9056d3cbfa77772a1de5e9c921787eae6f10dc3318fea7f6c4d522475d5b",
+      "c20a0d8f04d5b50ae60ecc154c6c62fd051dac4d12d99f2b41fee1a3c6fd4aee",
+      "c71d05d16168da6170811a365435f0a8439c6a8fbd74485e30c61ed5813b7594",
+      "27aa490102ab04e8f47cf71dc79a09f612d89b5baf5a47bfaadc841c41fc236e",
+      "2fb9d6d5e430439f230c02dcdc56269a85dcbdbc74587b9a0b776a56d67eb006",
+      "2a0b188ebabe3123e07fdd6541d43613dd4c4459cdf0c1a6e706d4664914d565",
+      "aa445d73e2a9becea989f727c298b35d1441713353b993919662d21604eda1d6",
+      "4c58226dd9efbeac786edcf3d9ecaa0655b10d3944b28b9f9ebda36301ee0894",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "d4f98417b4ffae74e7c7503324eea57a254f031795e08847e6695a25112fd11f",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400",
+      "085b1c2f3a71b32ae849bb539baad328ac033014d01d098c0a228ca93fd873db",
+      "258d6adb18ba8bde19896218680002297230e937e3d9a164c65309300553c400"
+     ],
+     "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-threads",
+      "1",
+      "-i",
+      "evidence/exports-root-t02b/rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=96:56",
+      "-fps_mode",
+      "passthrough",
+      "-pix_fmt",
+      "rgb24",
+      "-f",
+      "rawvideo",
+      "-"
+     ],
+     "downloads": [
+      {
+       "format": "svg",
+       "file": "rect-pv-wide-svg-thermo-cycles-kinetic-md-diagram.svg",
+       "bytes": 10071,
+       "sha256": "4fba988076be0a05e3c674f8f6ff882dccac6b30954c5b5bd688309178858251"
+      },
+      {
+       "format": "print6x",
+       "file": "rect-pv-wide-print6x-thermo-cycles-kinetic-md-600dpi.png",
+       "bytes": 877318,
+       "sha256": "2da3b29da60181898dc961b9585ac590b94559af3b2947c7716321893c704f0a"
+      },
+      {
+       "format": "tikz",
+       "file": "rect-pv-wide-tikz-thermo-cycles-kinetic-md.tex",
+       "bytes": 3473,
+       "sha256": "59e17efcf6aefe542359036b123b884f7534f90060a2a2b7c9a92eb98663619b"
+      },
+      {
+       "format": "scene",
+       "file": "rect-pv-wide-scene-thermo-cycles-kinetic-md-preset.json",
+       "bytes": 467,
+       "sha256": "dd0417f449cecb157ff1756f65c3d0b1b0a1fafe523a479ac5ea9b94359e493f"
+      },
+      {
+       "format": "strobe",
+       "file": "rect-pv-wide-strobe-thermo-cycles-kinetic-md-strobe.png",
+       "bytes": 57299,
+       "sha256": "240c95a0e7365d15262c451d080527dfb3fd211456762268856b031689b65ff7"
+      },
+      {
+       "format": "webm",
+       "file": "rect-pv-wide-webm-thermo-cycles-kinetic-md-recording.webm",
+       "bytes": 384588,
+       "sha256": "417d98d0d51b5a12c05d4148d392ba49751d86b5ae9488df6a8fbae6ffbeb009"
+      }
+     ],
+     "sourceFrames": [
+      {
+       "file": "rect-pv-wide-first-source.png",
+       "sha256": "8334d0749eb4ea95894f5ebd1e5f3c6a35d41e50fbe4d3fad56b4dc7cf9d8a8e",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      },
+      {
+       "file": "rect-pv-wide-last-source.png",
+       "sha256": "8334d0749eb4ea95894f5ebd1e5f3c6a35d41e50fbe4d3fad56b4dc7cf9d8a8e",
+       "width": 1366,
+       "height": 812,
+       "t": 0
+      }
+     ],
+     "presentationSeconds": 1.357,
+     "nativePresented": 43,
+     "sourceDelta": 0.8678075396825397,
+     "firstDelta": 0.8469742063492064,
+     "printPixels": [
+      6360,
+      4080
+     ],
+     "strobePixels": [
+      960,
+      560
+     ]
+    }
+   ],
+   "dSha": "b46e1c216236efe535617d214fda8bbe5cb14fbca88beb3ede0e3e25f5b7a96c",
+   "bound": "caeebf9c239111a06774b863f9b23d37a3a5ebe8912dc6a5445fae81a134f4e8",
+   "basePath": "evidence/exports-root-t02b/"
+  },
+  "16621329008": {
+   "zip": "sha256:668d446463cea7d799d7e843c0d5ac8f4d6074439b8dee97e8ad2a9928bb6bf1",
+   "reports": {
+    "byok-audit/report.json": "433fc95f9774c7023deb0358ef87aac84a66d09d1cf33ec571e1e925885771ed",
+    "byok-audit/vault-report.json": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9"
+   },
+   "summaries": {
+    "byok-audit/report.json": [
+     "deployment",
+     "cors",
+     "fixtureEndToEnd",
+     "realAuthenticatedProvider"
+    ],
+    "byok-audit/vault-report.json": [
+     "offlineTool",
+     "importUnlockSwitch",
+     "refreshAndForget",
+     "cloudCiphertextFixture"
+    ]
+   },
+   "extras": {},
+   "n": 14,
+   "manifest": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad"
+  },
+  "16621319357": {
+   "zip": "sha256:37dc450acb1c469a789b6838ab519a549d04eab7c86623ec24295c3a4d814066",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-1/report.json",
+     "hash": "98a9a7ca1d51131d02cb5a329beedf3760309d17879a171e052e9ccd5fb07fab",
+     "rows": [
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 12,
+       "native": 10,
+       "physicalTimes": [
+        7.345833333333236,
+        7.945833333333202
+       ],
+       "metrics": {
+        "frames": 12,
+        "decodedUnique": 12,
+        "firstLastRGBmeanDelta": 1.1393229166666667
+       },
+       "output": {
+        "svg": "f1df919087c8903bb1367c7772a4acdfbf849d83eac31716b692f7c1ef30b16d",
+        "print6x": "2bfb5b3ce53cfc10f7febd6dfa96321f1b1217a7ef613917242abc8efb1d2cfe",
+        "tikz": "636fa14f67e180878c9ea60ef2aa277d71914608bf866d7368d9164ec8cf5193",
+        "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+        "strobe": "df8ba86d37619433657c6b7a3555be2bf51757b646f8b54543ba6b7754303fbc",
+        "webm": "1888d7e5a8f46eae16eb8ccdb25ece1fe9992a8b731563b686d358b584221dbc"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 15,
+       "native": 8,
+       "physicalTimes": [
+        3.8125000000000844,
+        4.512500000000064
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 1.5075024801587302
+       },
+       "output": {
+        "svg": "d1493e7f2f1a0ea102721b4d061db2fdff3cd8aaa108c8f0d42470dd41036cd1",
+        "print6x": "3f8cbe431d3f863d660ab6dda3acc5d530210b612bddc97c79e6ac377a036195",
+        "tikz": "d804328b612e0cc256a17a82232e1c022af848bb2236d60d49ef0d7fd4ef7fd9",
+        "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+        "strobe": "336c94952d50150a052ad1f0e3078747c7b507de0ea105cc8ef77bb9d85e4bd7",
+        "webm": "d03a07a82995a8aefa09027ba0a895199fffe01f32091aceda8467f816c567d9"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 16,
+       "native": 9,
+       "physicalTimes": [
+        3.729166666666747,
+        4.445833333333401
+       ],
+       "metrics": {
+        "frames": 16,
+        "decodedUnique": 16,
+        "firstLastRGBmeanDelta": 1.0275917658730158
+       },
+       "output": {
+        "svg": "3881758ad2195e7afffe3a9c7f08812abe03f025e5871bffd9b26d02dd6833c1",
+        "print6x": "6c1e8eb6a023acedd4ff0eaf8e72e6b0c82c3ba09d1831a677dd892fd17d9edf",
+        "tikz": "613397c63923c7e29073f721ea2adf4c6d9adac241f2f6b54f876140bcd9a08a",
+        "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+        "strobe": "8f6ab946d753ea498501b553927d85c9461fd5c9234d3a3d75dd8d0db2897075",
+        "webm": "d36f85ea632693a6bf484d3cbd1d71668734fa6d0897dbefe3a8a3d6b1599973"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "348a9d3923eadaa6f23f9d65ff435d2708081b30d37695e47e867226d2f1bd57"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad",
+   "identity": "8478357efc12a4a9027cd208a099bcbcaf412d012eee461333600db092eb0f3f",
+   "screens": 12
+  },
+  "16621308997": {
+   "zip": "sha256:e239bb621050b7e52981263a9004bba9663d92eeeb4d39d30d32782b0ef04bd2",
+   "reports": {
+    "p03-benign-presenter-root/report.json": "ffe46f48ef2adfbfc8c47274d2ca842fbeff19755016c7412e143560be9b827b",
+    "pwa-vault/report.json": "73bedb386f28900902386f6e5d4ddc1797f7a00b38dfe9d37d0ede0fa00496aa"
+   },
+   "summaries": {
+    "p03-benign-presenter-root/report.json": {
+     "checks": [
+      "actual base and JS entry confirmed",
+      "real isolated presenter window contains no second simulation",
+      "approved actual E04 classroom notes from primary",
+      "actual playing time published by primary to second window",
+      "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+      "actual previous beat resets and pauses via approved authored deck",
+      "closed primary leaves stale snapshot without active presenter controls",
+      "zero page/HTTP/external errors"
+     ]
+    },
+    "pwa-vault/report.json": {
+     "checks": [
+      "real service worker controls route and precache",
+      "real UI saves one IndexedDB record",
+      "offline reload still controlled",
+      "IndexedDB exact persisted record after offline reload",
+      "actual offline UI ZIP download",
+      "offline lazy model switch and new real record",
+      "fresh context actual ZIP import restores exact user record",
+      "import persisted after fresh reload",
+      "zero page/console/external/HTTP errors"
+     ]
+    }
+   },
+   "extras": {},
+   "n": 12,
+   "manifest": "caeebf9c239111a06774b863f9b23d37a3a5ebe8912dc6a5445fae81a134f4e8"
+  },
+  "16621259386": {
+   "zip": "sha256:86b8dac8553d00c65aa82dc59a9ebd694b01c58e86bedee8c59ac9ff3388d307",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-0/report.json",
+     "hash": "a0845dacfe87d24ceb47e16d1c7189cd38a134456f7404022c17e7ee02122939",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 15,
+       "native": 9,
+       "physicalTimes": [
+        3.1166666666667164,
+        3.7166666666667463
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 0.8035714285714286
+       },
+       "output": {
+        "svg": "508394cabbdb82f90f0744883000ca99f9bb37246ed4ec7dca44cf7972e7a075",
+        "print6x": "9dec99fdb1392b9a5f2e329cbe2f0f07cddf6f17e9f2459ba229ad03ffbdbb63",
+        "tikz": "ab55b74e900815b0a9b113157b2a1396b27b8738147f7f749b2d08d72c6229a6",
+        "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+        "strobe": "30c3556396133a7a591acf5358241e56ff8633a805c21e07d9b0815879c88cbf",
+        "webm": "e576953149f035ddc77e794803562add72b6f175c6f6cd10e4c81146aae6989e"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 11,
+       "native": 8,
+       "physicalTimes": [
+        2.9791666666667096,
+        3.4791666666667345
+       ],
+       "metrics": {
+        "frames": 11,
+        "decodedUnique": 11,
+        "firstLastRGBmeanDelta": 0.8485243055555556
+       },
+       "output": {
+        "svg": "47fe7525f6398f42732cc38ec8fd08cdd360997056400303cb43b24464d94899",
+        "print6x": "af94847dc686d32a164ef071477b8951e6383766df5e2cd50b8c79b5fce5d8d3",
+        "tikz": "5462abbf2e2b5bf822e96854194595cc677a87ddf1a83afd4b24c02651dd5f7b",
+        "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+        "strobe": "80bba54c61d90118dd55c2ae17f5eedf4b0e52945da5fa5dbce763889b55294a",
+        "webm": "98ed8c74411a3d03102d375deb7b1497881834c64d5f548132ee059589f5030c"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 17,
+       "native": 10,
+       "physicalTimes": [
+        8.666666666666496,
+        9.266666666666461
+       ],
+       "metrics": {
+        "frames": 17,
+        "decodedUnique": 17,
+        "firstLastRGBmeanDelta": 1.019407242063492
+       },
+       "output": {
+        "svg": "fdc5de4dba6d8360223a6a2cb7bd7c815eda8f941fbc38d58dec71f9975d6ce6",
+        "print6x": "0133c68595cbbfcf47cf5c0b8a8b1f003de211e5424ed75a7e734249ad0a8193",
+        "tikz": "c8c0e90fd0411ffe16a7e4c8736e02abafaa96446eadca2233074197e036a61a",
+        "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+        "strobe": "70133837acb335ec02f0b9a5a0edc258b492fe128cfc5e5f58a8b785296d60fd",
+        "webm": "d8c59b4476226c696ec6ca7663b1d06e1027c13c6247612de74c0425a21c8fd8"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "74df7a635a1de600774e7c0ffdf00002971558b79d973ac8e1603793c5dee0be"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad",
+   "identity": "8478357efc12a4a9027cd208a099bcbcaf412d012eee461333600db092eb0f3f",
+   "screens": 12
+  },
+  "16621214263": {
+   "zip": "sha256:74ad4b2262a8742217b95622407533329d8c199bbe06f5639dceb4d4ba0385f2",
+   "reports": {
+    "recovery-pages/report.json": "3c356398f7d2790c6fe457ab767f0d72a6960ab4f8e8ffe9127dc2bf793bd3d1"
+   },
+   "summaries": {
+    "recovery-pages/report.json": [
+     "default",
+     "wave-valid",
+     "model-only",
+     "missing-preset",
+     "legacy-canonical",
+     "missing-model",
+     "failed-positive-chunk",
+     "presenter-precedence"
+    ]
+   },
+   "extras": {},
+   "n": 5,
+   "manifest": "159d779f7792bc8c852b8d0ac490815fdfd8230b461425ed52e67f281d3169ad"
+  }
+ },
+ "counts": {
+  "E01": {
+   "downloads": 108,
+   "movies": 18,
+   "decoded": 371,
+   "presented": 230
+  },
+  "F02gas": {
+   "downloads": 36,
+   "movies": 6,
+   "decoded": 84,
+   "presented": 60
+  },
+  "F02cycle": {
+   "downloads": 48,
+   "movies": 8,
+   "decoded": 574,
+   "presented": 403
+  },
+  "all": {
+   "downloads": 192,
+   "movies": 32,
+   "decoded": 1029,
+   "presented": 693
+  }
+ },
+ "reading": "Browser playback + independent FFmpeg. Four static cycles per site intentionally held (video compression deltas are not physical motion). Three MD times advance. Neutral η=0 stays at rest; contact stops on a plate: neither is classified as spontaneous transport. Two 3×2 paper series checked for each six-file stock pack including strobe and print; a long shot keeps the final particle in view at the expense of thumb-sized previews. Use the actual downloadable originals. These are classroom tests on root and Pages paths, not the hardware/approval gates."
+}
