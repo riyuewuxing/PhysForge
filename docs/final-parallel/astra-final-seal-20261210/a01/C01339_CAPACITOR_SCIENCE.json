@@ -1,0 +1,1986 @@
+{
+ "product": "c01339fa6896f760f6f411cf439459022f59d140",
+ "source": {
+  "run": 48961120519,
+  "source": "9ee9112f84bf332ce8927e5819e55265fc4e57a5",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961120519",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "units_outside_prior_selection",
+    150590322139,
+    "success"
+   ],
+   [
+    "stage_readout (controls)",
+    150590322241,
+    "success"
+   ],
+   [
+    "stage_readout (sensors)",
+    150590322344,
+    "success"
+   ],
+   [
+    "stage_readout (direct)",
+    150590322373,
+    "success"
+   ],
+   [
+    "stage_readout (manual)",
+    150590322390,
+    "success"
+   ],
+   [
+    "stage_readout (motion)",
+    150590322410,
+    "success"
+   ],
+   [
+    "stage_readout (events)",
+    150590322462,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16611810222,
+    "name": "a01-ce05-native-physics-controls",
+    "bytes": 7603528,
+    "zip": "sha256:4f4836b8108d81f73533b8971f3e63b3b57938b30949b069bf79a3ca2aa8b6df",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961120519/artifacts/16611810222",
+    "expiresAt": "2027-01-11T10:06:36Z"
+   },
+   {
+    "id": 16611745299,
+    "name": "a01-ce05-native-physics-sensors",
+    "bytes": 2014509,
+    "zip": "sha256:a3929540b241a16e737abe31c41ca268272d3ec9aa9d94efb92158da7ba78b2b",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961120519/artifacts/16611745299",
+    "expiresAt": "2027-01-11T10:05:56Z"
+   },
+   {
+    "id": 16611412109,
+    "name": "a01-ce05-native-physics-direct",
+    "bytes": 12954290,
+    "zip": "sha256:b33a3ffc1d1723707b74c9a4df2a5bc161897e019489c3dd74a14c9940a17720",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961120519/artifacts/16611412109",
+    "expiresAt": "2027-01-11T10:06:14Z"
+   },
+   {
+    "id": 16611402135,
+    "name": "a01-ce05-native-physics-events",
+    "bytes": 17192799,
+    "zip": "sha256:5554b3e1e6827468cc1e6048059349e4de266a14ec90df0fd77d2ce1d21a4b9d",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961120519/artifacts/16611402135",
+    "expiresAt": "2027-01-11T10:05:51Z"
+   },
+   {
+    "id": 16611336364,
+    "name": "a01-ce05-native-physics-motion",
+    "bytes": 5156172,
+    "zip": "sha256:89c55f6025af4375bacbc0d14639079a2abab686e81e01b14113f0ffff450c77",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961120519/artifacts/16611336364",
+    "expiresAt": "2027-01-11T10:05:30Z"
+   },
+   {
+    "id": 16611251987,
+    "name": "a01-ce05-native-physics-manual",
+    "bytes": 2245306,
+    "zip": "sha256:b0ff29e87b6ed15cfadc591dbff501c6064fd355bea55f126a3d329e9db27294",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961120519/artifacts/16611251987",
+    "expiresAt": "2027-01-11T10:04:53Z"
+   },
+   {
+    "id": 16610659707,
+    "name": "a01-ce05-seven-capacitor-suites",
+    "bytes": 3357,
+    "zip": "sha256:e36bcc1444f4474c0768c919da130b3c7eb3d12cbeb8beba7c8cb867de451d51",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961120519/artifacts/16610659707",
+    "expiresAt": "2027-01-11T10:04:43Z"
+   }
+  ]
+ },
+ "ms": "Physics uses seconds. RK4 step below 0.1 ms. Origin is bottom plate; positive upwards. Terminal retains pre-contact speed. Not experimental instrumentation or an approval.",
+ "reference": "simulations/em-capacitor-millikan/PHYSICS_SPEC.md and presets.ts on this product",
+ "physics": "Runner uses Gauss law / analytic drag and bisection. Independent ZIP reader uses capacitance and potential differences and integrates the ODE with RK4, testing the terminal displacement residual divided by speed. The sub-picosecond residual is numerical agreement, not wall-clock precision. Actual preterminal rendered samples sat on 1/240 s lattice. 0.1× is physical demonstration speed.",
+ "observations": 128,
+ "reportedTimes": 204,
+ "contacts": 10,
+ "maximumAbsTimeResidualSeconds": 4.379182311900112e-13,
+ "playbackChanges": 6,
+ "otherAppliedAndDragged": 98,
+ "nativeFiles": [
+  [
+   "em-capacitor-millikan/top-plate-grounded-potential",
+   "c18a6ce33552575b14b9c639b59e7fd0c8881c70760cc39b6bbb53663e58b403",
+   2204296
+  ],
+  [
+   "em-capacitor-millikan/capacitor-reversed-polarity",
+   "cee37a3298ea39bc9087413f819c4fab4204c11563dd81f75f93978844f9e877",
+   2204295
+  ],
+  [
+   "em-capacitor-millikan/millikan-free-fall",
+   "982f567eced219cdfaffc13e109786f73759fc7624ce4296bedde49a50d65035",
+   2204286
+  ],
+  [
+   "em-capacitor-millikan/capacitor-reference-double-gap",
+   "ed5da7033481352771ea998636f578b0273050b11cc54ad1a6bee10938f12f87",
+   2204298
+  ],
+  [
+   "em-capacitor-millikan/millikan-oil-drop-balance",
+   "a308f0bd6f1dcfd2d285eea79051e7042b1447c3dccd2dfa3c7abcfca00c5e0d",
+   2204293
+  ],
+  [
+   "em-capacitor-millikan/millikan-rise-contact",
+   "cdf228e017620818c779821a67838626beef577c084efa96787832aad2b1dfc9",
+   2204289
+  ],
+  [
+   "em-capacitor-millikan/closed-switch-const-u",
+   "93485f2cd78b943c9932c0e37ea71c567aeaf8e8ecc71b4676009b7f0b9b2f47",
+   2204289
+  ],
+  [
+   "em-capacitor-millikan/open-switch-distance-invariant",
+   "37112ae0e7bd97d6219287e401e7572d4f7520d534c22730038f5cce9b69b1cc",
+   2204298
+  ]
+ ],
+ "motion": {
+  "zip": "sha256:89c55f6025af4375bacbc0d14639079a2abab686e81e01b14113f0ffff450c77",
+  "report": "6f426eca98123140992554dbf16a16195e889735aae547e8c03c516b8923f3d5",
+  "natives": [
+   [
+    "em-capacitor-millikan/top-plate-grounded-potential",
+    "c18a6ce33552575b14b9c639b59e7fd0c8881c70760cc39b6bbb53663e58b403",
+    2204296
+   ],
+   [
+    "em-capacitor-millikan/capacitor-reversed-polarity",
+    "cee37a3298ea39bc9087413f819c4fab4204c11563dd81f75f93978844f9e877",
+    2204295
+   ],
+   [
+    "em-capacitor-millikan/millikan-free-fall",
+    "982f567eced219cdfaffc13e109786f73759fc7624ce4296bedde49a50d65035",
+    2204286
+   ],
+   [
+    "em-capacitor-millikan/capacitor-reference-double-gap",
+    "ed5da7033481352771ea998636f578b0273050b11cc54ad1a6bee10938f12f87",
+    2204298
+   ],
+   [
+    "em-capacitor-millikan/millikan-oil-drop-balance",
+    "a308f0bd6f1dcfd2d285eea79051e7042b1447c3dccd2dfa3c7abcfca00c5e0d",
+    2204293
+   ],
+   [
+    "em-capacitor-millikan/millikan-rise-contact",
+    "cdf228e017620818c779821a67838626beef577c084efa96787832aad2b1dfc9",
+    2204289
+   ],
+   [
+    "em-capacitor-millikan/closed-switch-const-u",
+    "93485f2cd78b943c9932c0e37ea71c567aeaf8e8ecc71b4676009b7f0b9b2f47",
+    2204289
+   ],
+   [
+    "em-capacitor-millikan/open-switch-distance-invariant",
+    "37112ae0e7bd97d6219287e401e7572d4f7520d534c22730038f5cce9b69b1cc",
+    2204298
+   ]
+  ],
+  "rows": [
+   {
+    "key": "millikan-free-fall",
+    "host": "web",
+    "mode": "movie",
+    "commands": [],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "stock terminal or pause",
+      "hash": "89b6a2e7dd836c89c4b5c8d1be4c3f0c3b15eb64a506b33dba64ff44b175e1fd"
+     }
+    ],
+    "samples": 12,
+    "seconds": 0.04517539514490636,
+    "contact": -1,
+    "contactTimeResidualSeconds": 3.56153680017105e-13,
+    "physicalHeightMm": 0,
+    "physicalSpeedMmS": -442.71887242008233
+   },
+   {
+    "key": "millikan-free-fall",
+    "host": "web",
+    "mode": "viscous",
+    "commands": [
+     [
+      "stokesDrag",
+      7
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "damped terminal or pause",
+      "hash": "4723397f1eedeafe020a43b96e5d764629cc8a304ab6f16173290d0920bf34c2"
+     }
+    ],
+    "samples": 13,
+    "seconds": 0.047687220690325674,
+    "contact": -1,
+    "contactTimeResidualSeconds": 2.322265380675013e-13,
+    "physicalHeightMm": 0,
+    "physicalSpeedMmS": -397.3347627645465
+   },
+   {
+    "key": "millikan-free-fall",
+    "host": "file",
+    "mode": "movie",
+    "commands": [],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "stock terminal or pause",
+      "hash": "ffcee58b4ca131f88920426c4707bf64babb7866414f79e8913959f3701bda85"
+     }
+    ],
+    "samples": 4,
+    "seconds": 0.04517539514490636,
+    "contact": -1,
+    "contactTimeResidualSeconds": 3.56153680017105e-13,
+    "physicalHeightMm": 0,
+    "physicalSpeedMmS": -442.71887242008233
+   },
+   {
+    "key": "millikan-free-fall",
+    "host": "file",
+    "mode": "viscous",
+    "commands": [
+     [
+      "stokesDrag",
+      7
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "damped terminal or pause",
+      "hash": "3667beed4745c9c9d3846ba4afbd910ebd3e30f93e27fb28c09c05abc2978008"
+     }
+    ],
+    "samples": 4,
+    "seconds": 0.047687220690325674,
+    "contact": -1,
+    "contactTimeResidualSeconds": 2.322265380675013e-13,
+    "physicalHeightMm": 0,
+    "physicalSpeedMmS": -397.3347627645465
+   },
+   {
+    "key": "millikan-oil-drop-balance",
+    "host": "web",
+    "mode": "movie",
+    "commands": [],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "stock terminal or pause",
+      "hash": "8021bba620f14f353c1bfefe80d3b5bbeb99d13eca88a6f4cbc1f05e4e1478da"
+     }
+    ],
+    "samples": 67,
+    "seconds": 0.27500000000000024,
+    "contact": 0,
+    "contactTimeResidualSeconds": null,
+    "physicalHeightMm": 10,
+    "physicalSpeedMmS": 0
+   },
+   {
+    "key": "millikan-oil-drop-balance",
+    "host": "web",
+    "mode": "viscous",
+    "commands": [
+     [
+      "sourceVoltageU0",
+      180
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "damped terminal or pause",
+      "hash": "f69e562a069939de94a91fca4792330572eb6d1d309ee039dcead191e8ece4ed"
+     }
+    ],
+    "samples": 41,
+    "seconds": 0.16652623115951437,
+    "contact": -1,
+    "contactTimeResidualSeconds": 4.379182311900112e-13,
+    "physicalHeightMm": 0,
+    "physicalSpeedMmS": -103.19570653605271
+   },
+   {
+    "key": "millikan-oil-drop-balance",
+    "host": "file",
+    "mode": "movie",
+    "commands": [],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "stock terminal or pause",
+      "hash": "590a5bf1ead4416cad7cc1d7af16405a65e8dc71a47d60647c15796a7495de71"
+     }
+    ],
+    "samples": 19,
+    "seconds": 0.2875000000000002,
+    "contact": 0,
+    "contactTimeResidualSeconds": null,
+    "physicalHeightMm": 10,
+    "physicalSpeedMmS": 0
+   },
+   {
+    "key": "millikan-oil-drop-balance",
+    "host": "file",
+    "mode": "viscous",
+    "commands": [
+     [
+      "sourceVoltageU0",
+      180
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "damped terminal or pause",
+      "hash": "fcf81f172874300f51610a6c2ffa90a1f4641486827a9b1a860c8bfa3de3db18"
+     }
+    ],
+    "samples": 11,
+    "seconds": 0.16652623115951437,
+    "contact": -1,
+    "contactTimeResidualSeconds": 4.379182311900112e-13,
+    "physicalHeightMm": 0,
+    "physicalSpeedMmS": -103.19570653605271
+   },
+   {
+    "key": "millikan-rise-contact",
+    "host": "web",
+    "mode": "movie",
+    "commands": [],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "stock terminal or pause",
+      "hash": "7791dc7b1b934b6ab7cf3b46e744d06a131c851cae299e89da8b688e38f6c56c"
+     }
+    ],
+    "samples": 12,
+    "seconds": 0.04517539514490636,
+    "contact": 1,
+    "contactTimeResidualSeconds": 3.56153680017105e-13,
+    "physicalHeightMm": 20,
+    "physicalSpeedMmS": 442.71887242008233
+   },
+   {
+    "key": "millikan-rise-contact",
+    "host": "web",
+    "mode": "viscous",
+    "commands": [
+     [
+      "stokesDrag",
+      7
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "damped terminal or pause",
+      "hash": "c6e76dc6b068505062fd5c6b5c782d105e29c0ff08edec530c2f799bb4f78249"
+     }
+    ],
+    "samples": 13,
+    "seconds": 0.047687220690325674,
+    "contact": 1,
+    "contactTimeResidualSeconds": 2.322221721684194e-13,
+    "physicalHeightMm": 20,
+    "physicalSpeedMmS": 397.3347627645465
+   },
+   {
+    "key": "millikan-rise-contact",
+    "host": "file",
+    "mode": "movie",
+    "commands": [],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "stock terminal or pause",
+      "hash": "c4487594cb5f6044503c04a91f82799397b038d1b46d34f0c341a600c2b8f1e0"
+     }
+    ],
+    "samples": 4,
+    "seconds": 0.04517539514490636,
+    "contact": 1,
+    "contactTimeResidualSeconds": 3.56153680017105e-13,
+    "physicalHeightMm": 20,
+    "physicalSpeedMmS": 442.71887242008233
+   },
+   {
+    "key": "millikan-rise-contact",
+    "host": "file",
+    "mode": "viscous",
+    "commands": [
+     [
+      "stokesDrag",
+      7
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "damped terminal or pause",
+      "hash": "05426d75e497d95cb8e4f35f2c744a41156ec033963a904f6beac704e47ba84c"
+     }
+    ],
+    "samples": 4,
+    "seconds": 0.047687220690325674,
+    "contact": 1,
+    "contactTimeResidualSeconds": 2.322221721684194e-13,
+    "physicalHeightMm": 20,
+    "physicalSpeedMmS": 397.3347627645465
+   }
+  ]
+ },
+ "direct": {
+  "zip": "sha256:b33a3ffc1d1723707b74c9a4df2a5bc161897e019489c3dd74a14c9940a17720",
+  "report": "43607068cca29995d8057cf090b6d720038c560765dacb6567d365b676226329",
+  "natives": [
+   [
+    "em-capacitor-millikan/top-plate-grounded-potential",
+    "c18a6ce33552575b14b9c639b59e7fd0c8881c70760cc39b6bbb53663e58b403",
+    2204296
+   ],
+   [
+    "em-capacitor-millikan/capacitor-reversed-polarity",
+    "cee37a3298ea39bc9087413f819c4fab4204c11563dd81f75f93978844f9e877",
+    2204295
+   ],
+   [
+    "em-capacitor-millikan/millikan-free-fall",
+    "982f567eced219cdfaffc13e109786f73759fc7624ce4296bedde49a50d65035",
+    2204286
+   ],
+   [
+    "em-capacitor-millikan/capacitor-reference-double-gap",
+    "ed5da7033481352771ea998636f578b0273050b11cc54ad1a6bee10938f12f87",
+    2204298
+   ],
+   [
+    "em-capacitor-millikan/millikan-oil-drop-balance",
+    "a308f0bd6f1dcfd2d285eea79051e7042b1447c3dccd2dfa3c7abcfca00c5e0d",
+    2204293
+   ],
+   [
+    "em-capacitor-millikan/millikan-rise-contact",
+    "cdf228e017620818c779821a67838626beef577c084efa96787832aad2b1dfc9",
+    2204289
+   ],
+   [
+    "em-capacitor-millikan/closed-switch-const-u",
+    "93485f2cd78b943c9932c0e37ea71c567aeaf8e8ecc71b4676009b7f0b9b2f47",
+    2204289
+   ],
+   [
+    "em-capacitor-millikan/open-switch-distance-invariant",
+    "37112ae0e7bd97d6219287e401e7572d4f7520d534c22730038f5cce9b69b1cc",
+    2204298
+   ]
+  ],
+  "rows": [
+   {
+    "key": "top-plate-grounded-potential",
+    "host": "web",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "7c57b0340a56a612b7aac6021651e1aef0d6ea44c5f3e25efff71f9f13c1df98"
+     }
+    ]
+   },
+   {
+    "key": "top-plate-grounded-potential",
+    "host": "web",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.45
+     ],
+     [
+      "distanceMm",
+      30
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "ed78eadc3fb4ea391b53eebb90b4f602d5f8023d3d576961a113f3f678a06c41"
+     }
+    ]
+   },
+   {
+    "key": "top-plate-grounded-potential",
+    "host": "file",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "028f49130366dbab1c8b096abc6fd730502ccdf0faaa035c0c9e9d80b88d18f3"
+     }
+    ]
+   },
+   {
+    "key": "top-plate-grounded-potential",
+    "host": "file",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.45
+     ],
+     [
+      "distanceMm",
+      30
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "787c72645fba99f21bd1d223842db51f72cd801410dbd624d48fe413cd7e2795"
+     }
+    ]
+   },
+   {
+    "key": "capacitor-reversed-polarity",
+    "host": "web",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      2.5
+     ],
+     [
+      "sourceVoltageU0",
+      -180
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "0b06d85e62d2f4fff610e6880449047ef829fa3a58604d2c88780d7a793525f5"
+     }
+    ]
+   },
+   {
+    "key": "capacitor-reversed-polarity",
+    "host": "web",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.55
+     ],
+     [
+      "distanceMm",
+      26
+     ],
+     [
+      "areaRatioS",
+      0.4
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "40ce397a698b6f6d3c58f0ceac92135c3bc6111c6568a8b84d7b2aa669f148f8"
+     }
+    ]
+   },
+   {
+    "key": "capacitor-reversed-polarity",
+    "host": "file",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      2.5
+     ],
+     [
+      "sourceVoltageU0",
+      -180
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "55218bd7930732365e8784a17268a2c08f1108cfaaee4735f7eb87612c557fb0"
+     }
+    ]
+   },
+   {
+    "key": "capacitor-reversed-polarity",
+    "host": "file",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.55
+     ],
+     [
+      "distanceMm",
+      26
+     ],
+     [
+      "areaRatioS",
+      0.4
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "33b5f83d1a2ed1c74d6c820bdb6840e24167fac5a525bdf9d59e4b2d73509c59"
+     }
+    ]
+   },
+   {
+    "key": "millikan-free-fall",
+    "host": "web",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ],
+     [
+      "sourceVoltageU0",
+      20
+     ],
+     [
+      "dropChargeSteps",
+      3
+     ],
+     [
+      "dropMassScale",
+      1.2
+     ],
+     [
+      "stokesDrag",
+      7
+     ]
+    ],
+    "readings": 7,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "693f731a620348b0fde2922898547efc5e0988f4c92c1ee3e217ab51002dc2ea"
+     }
+    ]
+   },
+   {
+    "key": "millikan-free-fall",
+    "host": "web",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.55
+     ],
+     [
+      "dropStartFrac",
+      0.65
+     ],
+     [
+      "distanceMm",
+      26
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "bd3faf2d76bb7c687779f4c9b98cb1ad822c135b870f5270d7d9a4c635f1a968"
+     }
+    ]
+   },
+   {
+    "key": "millikan-free-fall",
+    "host": "file",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ],
+     [
+      "sourceVoltageU0",
+      20
+     ],
+     [
+      "dropChargeSteps",
+      3
+     ],
+     [
+      "dropMassScale",
+      1.2
+     ],
+     [
+      "stokesDrag",
+      7
+     ]
+    ],
+    "readings": 7,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "e6057a3b65969a205b15ccfb45946f43fb29381abe163519e45746c63555aa65"
+     }
+    ]
+   },
+   {
+    "key": "millikan-free-fall",
+    "host": "file",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.55
+     ],
+     [
+      "dropStartFrac",
+      0.65
+     ],
+     [
+      "distanceMm",
+      26
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "c45bc8ac41751b3fe0f206fba4762ef5c995529442f941a0f58588ab2e588c0e"
+     }
+    ]
+   },
+   {
+    "key": "capacitor-reference-double-gap",
+    "host": "web",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "aa152ea763d617f18a9fd8a30d106db9ec75cb6cdd5f075e8a16840b522a4b94"
+     }
+    ]
+   },
+   {
+    "key": "capacitor-reference-double-gap",
+    "host": "web",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.4
+     ],
+     [
+      "distanceMm",
+      32
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "9bf4fbc767c64970016b30c8033481424c5cc63c6773e93e7c6e7c71aa9e5300"
+     }
+    ]
+   },
+   {
+    "key": "capacitor-reference-double-gap",
+    "host": "file",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "db98cbfff081f0ca91a60974cab4346f8b36df3b16f8d311268c2d52ea98c1e4"
+     }
+    ]
+   },
+   {
+    "key": "capacitor-reference-double-gap",
+    "host": "file",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.4
+     ],
+     [
+      "distanceMm",
+      32
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "c24983ad8e4679c3a878e63bc9a605498a935feaffabcaed26a208fb817d2c7e"
+     }
+    ]
+   },
+   {
+    "key": "millikan-oil-drop-balance",
+    "host": "web",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ],
+     [
+      "sourceVoltageU0",
+      220
+     ],
+     [
+      "dropChargeSteps",
+      3
+     ],
+     [
+      "dropMassScale",
+      1.2
+     ],
+     [
+      "stokesDrag",
+      4
+     ]
+    ],
+    "readings": 7,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "c52a460a5a1603f72e85c0a3065aa8ee565c80026866a7a65bf5becc14424765"
+     }
+    ]
+   },
+   {
+    "key": "millikan-oil-drop-balance",
+    "host": "web",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.65
+     ],
+     [
+      "dropStartFrac",
+      0.65
+     ],
+     [
+      "distanceMm",
+      26
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "5208243b8cd4db3c208f75167b10ccf08a6be3a36119ffe7a1eb831b3d4f36f0"
+     }
+    ]
+   },
+   {
+    "key": "millikan-oil-drop-balance",
+    "host": "file",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ],
+     [
+      "sourceVoltageU0",
+      220
+     ],
+     [
+      "dropChargeSteps",
+      3
+     ],
+     [
+      "dropMassScale",
+      1.2
+     ],
+     [
+      "stokesDrag",
+      4
+     ]
+    ],
+    "readings": 7,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "27a12203caa9a9be5ecf1c565e122a3c728ac8d2baffbad9c0703379af7365a3"
+     }
+    ]
+   },
+   {
+    "key": "millikan-oil-drop-balance",
+    "host": "file",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.65
+     ],
+     [
+      "dropStartFrac",
+      0.65
+     ],
+     [
+      "distanceMm",
+      26
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "497198b1337aea69cbc773992bba4298dcfd045e1891872cd3dde88471fc6fe9"
+     }
+    ]
+   },
+   {
+    "key": "millikan-rise-contact",
+    "host": "web",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ],
+     [
+      "sourceVoltageU0",
+      380
+     ],
+     [
+      "dropChargeSteps",
+      3
+     ],
+     [
+      "dropMassScale",
+      1.2
+     ],
+     [
+      "stokesDrag",
+      7
+     ]
+    ],
+    "readings": 7,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "33913b12784a2568765ba491769f2bf585d30052fa4b0c4eabc9c72e740b10fa"
+     }
+    ]
+   },
+   {
+    "key": "millikan-rise-contact",
+    "host": "web",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.55
+     ],
+     [
+      "dropStartFrac",
+      0.65
+     ],
+     [
+      "distanceMm",
+      26
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "3c46d48da48f09307cfab67812deace5e206c1ba357c256702b31833cbcfdd0f"
+     }
+    ]
+   },
+   {
+    "key": "millikan-rise-contact",
+    "host": "file",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ],
+     [
+      "sourceVoltageU0",
+      380
+     ],
+     [
+      "dropChargeSteps",
+      3
+     ],
+     [
+      "dropMassScale",
+      1.2
+     ],
+     [
+      "stokesDrag",
+      7
+     ]
+    ],
+    "readings": 7,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "61237547cc01f05ede477898a739417d63f56e58a2ad41c496c9e0a4d467bf53"
+     }
+    ]
+   },
+   {
+    "key": "millikan-rise-contact",
+    "host": "file",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.55
+     ],
+     [
+      "dropStartFrac",
+      0.65
+     ],
+     [
+      "distanceMm",
+      26
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "0c88dff357ac21f55bfacd200d54c35d9d1cca8d5d30626db9d5ba9de5c756dc"
+     }
+    ]
+   },
+   {
+    "key": "closed-switch-const-u",
+    "host": "web",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      3
+     ],
+     [
+      "sourceVoltageU0",
+      220
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "fb67ebc0d93daf480ba91cd50c29a9243154d98005e67a73c6cc76e8ece89a39"
+     }
+    ]
+   },
+   {
+    "key": "closed-switch-const-u",
+    "host": "web",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.65
+     ],
+     [
+      "distanceMm",
+      22
+     ],
+     [
+      "areaRatioS",
+      0.75
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "6547849f8f0561cab8ff367f6fa0dff4e8c9bad80d7e6202ef3e6a031d0a5834"
+     }
+    ]
+   },
+   {
+    "key": "closed-switch-const-u",
+    "host": "file",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      3
+     ],
+     [
+      "sourceVoltageU0",
+      220
+     ]
+    ],
+    "readings": 3,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "dfe3f22017095fc7eb6a39262c85a70287b67efb7f879b3fa8d05fdd9aaa6e07"
+     }
+    ]
+   },
+   {
+    "key": "closed-switch-const-u",
+    "host": "file",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.65
+     ],
+     [
+      "distanceMm",
+      22
+     ],
+     [
+      "areaRatioS",
+      0.75
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "66052be4b8eafee2f2faba8ac5b3ed2141fa45ac8281f7f25de6d9ace404844b"
+     }
+    ]
+   },
+   {
+    "key": "open-switch-distance-invariant",
+    "host": "web",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "8c86cc5419e80248d4757972cc8b51cf3975728e36adb21305397b063fe9f285"
+     }
+    ]
+   },
+   {
+    "key": "open-switch-distance-invariant",
+    "host": "web",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.55
+     ],
+     [
+      "distanceMm",
+      34
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "31ec89b8ce30b9534d1c4375237851e4cc1d43f5b45b9824e893a47254da143a"
+     }
+    ]
+   },
+   {
+    "key": "open-switch-distance-invariant",
+    "host": "file",
+    "mode": "apply",
+    "commands": [
+     [
+      "dielectricEr",
+      1.5
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "applied local fields",
+      "hash": "a9e2561d6da5e8d11970702983a1b7c57996db4dc404ca8e56c95b14e6a61ac1"
+     }
+    ]
+   },
+   {
+    "key": "open-switch-distance-invariant",
+    "host": "file",
+    "mode": "spatial",
+    "commands": [
+     [
+      "probeFracP",
+      0.55
+     ],
+     [
+      "distanceMm",
+      34
+     ],
+     [
+      "areaRatioS",
+      0.9
+     ]
+    ],
+    "readings": 2,
+    "pictures": [
+     {
+      "tag": "pointer",
+      "hash": "c3c9996e351568d94386ccb1d53eab29ef0ae7ea67f1c67c9c808f424cd81b04"
+     }
+    ]
+   }
+  ]
+ },
+ "archives": {
+  "controls": {
+   "id": 16611810222,
+   "zip": "sha256:4f4836b8108d81f73533b8971f3e63b3b57938b30949b069bf79a3ca2aa8b6df",
+   "files": {
+    "artifacts/e02-stock-roles/file-capacitor-reversed-polarity-stock.png": [
+     167831,
+     "5591345e9eb3212192c177ea759673b1250701b0835d17ca2f715eac2e846994"
+    ],
+    "artifacts/e02-stock-roles/file-capacitor-reversed-polarity-gap-after.png": [
+     172685,
+     "ed8a3e54907717b24e5b04a22e1467e2df6aa3ac7974ee0e3aaefbc278804f19"
+    ],
+    "artifacts/e02-stock-roles/file-closed-switch-const-u-gap-after.png": [
+     247111,
+     "e1d8e76d5065caa50acf6d94c82194bec0cdd08e91175dd4314b948c132cf9db"
+    ],
+    "artifacts/e02-stock-roles/direct-e02-capacitor-stock-delta.json": [
+     173371,
+     "b82c354f6250354fae61fad8b67bd90cff0a8ff4d6cbc99e32056475183ec7c1"
+    ],
+    "artifacts/e02-stock-roles/file-closed-switch-const-u-stock.png": [
+     221037,
+     "36607eda5eedf50d10ab62fd9361240b79e34a901bd024ff5a9ce1ec7453279a"
+    ],
+    "artifacts/e02-stock-roles/file-open-switch-distance-invariant-gap-after.png": [
+     267190,
+     "d3f26a736ab130822f31a7bd60b40f16a1697d14012fccf8dbfd6762c0127000"
+    ],
+    "artifacts/e02-stock-roles/file-open-switch-distance-invariant-stock.png": [
+     250024,
+     "279cdc5d7ddf5654ac80c78bea8448399b4685288ea131a714b65f2883c50876"
+    ],
+    "artifacts/e02-stock-roles/file-open-switch-distance-invariant-layer-gate.png": [
+     249195,
+     "bd0eb2836a8ae2c575a91d548f784f46fcc0abcccfe0b5a8f849d47a0292ce1a"
+    ],
+    "artifacts/e02-stock-roles/file-top-plate-grounded-potential-ground-after.png": [
+     260187,
+     "568dd62e70d0f9aec76bb9e6cede598971bf5daa06f7267758e1bf1a8e20d053"
+    ],
+    "artifacts/e02-stock-roles/file-top-plate-grounded-potential-probe-after.png": [
+     261695,
+     "5a969c9f74c39331954affa18d127afb2abefb3c44c4c5bcd0f5848489e5c399"
+    ],
+    "artifacts/e02-stock-roles/file-top-plate-grounded-potential-stock.png": [
+     262105,
+     "f32f79ca891db37d3c93c3fbd4566651587dfeaf73d5b75c72dfd19e90d01988"
+    ],
+    "artifacts/e02-stock-roles/web-capacitor-reversed-polarity-gap-after.png": [
+     479371,
+     "c51d6dac88a178b2a8a23de79635ed1c5d229f2a2c0ec6d29a376a4ad4ffd725"
+    ],
+    "artifacts/e02-stock-roles/web-capacitor-reversed-polarity-stock.png": [
+     476586,
+     "7d36e9bb3ac49a216c9b15c7614aeb31f5f8611d0a0182736725cefee1bf7609"
+    ],
+    "artifacts/e02-stock-roles/web-closed-switch-const-u-gap-after.png": [
+     552697,
+     "840d9b179f95da73c2348e58c885ade9f215fb1cab940ab82f057db69166f4d9"
+    ],
+    "artifacts/e02-stock-roles/web-closed-switch-const-u-stock.png": [
+     518066,
+     "833834fa499ab72cbe8f81bf74f48a8e64a3f781349cc2479da67f88e82fa8ff"
+    ],
+    "artifacts/e02-stock-roles/web-open-switch-distance-invariant-gap-after.png": [
+     551182,
+     "1d465127778d0c961ce038f15ba23cc71d92083cddb8ab8fe76073bb4601b70b"
+    ],
+    "artifacts/e02-stock-roles/web-open-switch-distance-invariant-layer-gate.png": [
+     536705,
+     "438b8a2833228feafb6bd4806ddb7fe0d582bc5729b69b59822af13b6af75526"
+    ],
+    "artifacts/e02-stock-roles/web-open-switch-distance-invariant-stock.png": [
+     545774,
+     "15b3522a4932e932df433360504b153d577104c63584552ee4611711e77efafd"
+    ],
+    "artifacts/e02-stock-roles/web-top-plate-grounded-potential-ground-after.png": [
+     537134,
+     "5b29bb64f41860056d0e82e7e86cc9d389db107cf7f8aa67e0b5aa55b1f36693"
+    ],
+    "artifacts/e02-stock-roles/web-top-plate-grounded-potential-probe-after.png": [
+     535079,
+     "5bdb5f770462178b4c1b40bc5aa41c794dbec35851193393721246491da6bac8"
+    ],
+    "artifacts/e02-stock-roles/web-top-plate-grounded-potential-stock.png": [
+     535821,
+     "096106ff46d5b915df1a023b4657bbd0dff0defaa3d97809b3b1dd565b2b7f44"
+    ],
+    "proof/native.json": [
+     3310,
+     "2fb7c9ff0db56e9462836d466456fb18678d3488e0749ec9e1a8bafd3c2d1f3a"
+    ],
+    "proof/pages.txt": [
+     78540,
+     "17687891871ce8d1a59508b4ab31c8e77ed05e15961b910621fd18bd00a8ef15"
+    ]
+   }
+  },
+  "sensors": {
+   "id": 16611745299,
+   "zip": "sha256:a3929540b241a16e737abe31c41ca268272d3ec9aa9d94efb92158da7ba78b2b",
+   "files": {
+    "artifacts/direct-offline-html/capacitor.html": [
+     2204293,
+     "a308f0bd6f1dcfd2d285eea79051e7042b1447c3dccd2dfa3c7abcfca00c5e0d"
+    ],
+    "artifacts/dot-direct-capacitor-offline/capacitor-probe-live.png": [
+     262734,
+     "f962def6feba58d8d5ae753edfcaddd311531fb2265d83bdf2dd518b99a56215"
+    ],
+    "artifacts/dot-direct-capacitor-offline/report.json": [
+     510,
+     "f750aedd62eab4f40a979dff4c519331a5df603dc03e07d471bf75f6df08b3dc"
+    ],
+    "artifacts/dot-direct-capacitor-web/capacitor-probe-live.png": [
+     541739,
+     "1ebc11594da826e7b33433ec39e5db30cbb011795d50bae1532568a223418ab5"
+    ],
+    "artifacts/dot-direct-capacitor-web/report.json": [
+     510,
+     "fbacf45e8ec4fa700e574a67286792acfbb1fb10a0638d19a463aa2af6f8fefc"
+    ],
+    "proof/native.json": [
+     3310,
+     "2fb7c9ff0db56e9462836d466456fb18678d3488e0749ec9e1a8bafd3c2d1f3a"
+    ],
+    "proof/pages.txt": [
+     78540,
+     "17687891871ce8d1a59508b4ab31c8e77ed05e15961b910621fd18bd00a8ef15"
+    ]
+   }
+  },
+  "direct": {
+   "id": 16611412109,
+   "zip": "sha256:b33a3ffc1d1723707b74c9a4df2a5bc161897e019489c3dd74a14c9940a17720",
+   "files": {
+    "proof/028f49130366dbab1c8b096abc6fd730502ccdf0faaa035c0c9e9d80b88d18f3.png": [
+     261720,
+     "028f49130366dbab1c8b096abc6fd730502ccdf0faaa035c0c9e9d80b88d18f3"
+    ],
+    "proof/0b06d85e62d2f4fff610e6880449047ef829fa3a58604d2c88780d7a793525f5.png": [
+     520035,
+     "0b06d85e62d2f4fff610e6880449047ef829fa3a58604d2c88780d7a793525f5"
+    ],
+    "proof/0c88dff357ac21f55bfacd200d54c35d9d1cca8d5d30626db9d5ba9de5c756dc.png": [
+     232164,
+     "0c88dff357ac21f55bfacd200d54c35d9d1cca8d5d30626db9d5ba9de5c756dc"
+    ],
+    "proof/27a12203caa9a9be5ecf1c565e122a3c728ac8d2baffbad9c0703379af7365a3.png": [
+     281642,
+     "27a12203caa9a9be5ecf1c565e122a3c728ac8d2baffbad9c0703379af7365a3"
+    ],
+    "proof/31ec89b8ce30b9534d1c4375237851e4cc1d43f5b45b9824e893a47254da143a.png": [
+     547817,
+     "31ec89b8ce30b9534d1c4375237851e4cc1d43f5b45b9824e893a47254da143a"
+    ],
+    "proof/33913b12784a2568765ba491769f2bf585d30052fa4b0c4eabc9c72e740b10fa.png": [
+     627426,
+     "33913b12784a2568765ba491769f2bf585d30052fa4b0c4eabc9c72e740b10fa"
+    ],
+    "proof/33b5f83d1a2ed1c74d6c820bdb6840e24167fac5a525bdf9d59e4b2d73509c59.png": [
+     196849,
+     "33b5f83d1a2ed1c74d6c820bdb6840e24167fac5a525bdf9d59e4b2d73509c59"
+    ],
+    "proof/3c46d48da48f09307cfab67812deace5e206c1ba357c256702b31833cbcfdd0f.png": [
+     564036,
+     "3c46d48da48f09307cfab67812deace5e206c1ba357c256702b31833cbcfdd0f"
+    ],
+    "proof/40ce397a698b6f6d3c58f0ceac92135c3bc6111c6568a8b84d7b2aa669f148f8.png": [
+     543236,
+     "40ce397a698b6f6d3c58f0ceac92135c3bc6111c6568a8b84d7b2aa669f148f8"
+    ],
+    "proof/497198b1337aea69cbc773992bba4298dcfd045e1891872cd3dde88471fc6fe9.png": [
+     232613,
+     "497198b1337aea69cbc773992bba4298dcfd045e1891872cd3dde88471fc6fe9"
+    ],
+    "proof/5208243b8cd4db3c208f75167b10ccf08a6be3a36119ffe7a1eb831b3d4f36f0.png": [
+     566511,
+     "5208243b8cd4db3c208f75167b10ccf08a6be3a36119ffe7a1eb831b3d4f36f0"
+    ],
+    "proof/55218bd7930732365e8784a17268a2c08f1108cfaaee4735f7eb87612c557fb0.png": [
+     181536,
+     "55218bd7930732365e8784a17268a2c08f1108cfaaee4735f7eb87612c557fb0"
+    ],
+    "proof/61237547cc01f05ede477898a739417d63f56e58a2ad41c496c9e0a4d467bf53.png": [
+     281091,
+     "61237547cc01f05ede477898a739417d63f56e58a2ad41c496c9e0a4d467bf53"
+    ],
+    "proof/6547849f8f0561cab8ff367f6fa0dff4e8c9bad80d7e6202ef3e6a031d0a5834.png": [
+     592707,
+     "6547849f8f0561cab8ff367f6fa0dff4e8c9bad80d7e6202ef3e6a031d0a5834"
+    ],
+    "proof/66052be4b8eafee2f2faba8ac5b3ed2141fa45ac8281f7f25de6d9ace404844b.png": [
+     233669,
+     "66052be4b8eafee2f2faba8ac5b3ed2141fa45ac8281f7f25de6d9ace404844b"
+    ],
+    "proof/693f731a620348b0fde2922898547efc5e0988f4c92c1ee3e217ab51002dc2ea.png": [
+     628975,
+     "693f731a620348b0fde2922898547efc5e0988f4c92c1ee3e217ab51002dc2ea"
+    ],
+    "proof/787c72645fba99f21bd1d223842db51f72cd801410dbd624d48fe413cd7e2795.png": [
+     223368,
+     "787c72645fba99f21bd1d223842db51f72cd801410dbd624d48fe413cd7e2795"
+    ],
+    "proof/7c57b0340a56a612b7aac6021651e1aef0d6ea44c5f3e25efff71f9f13c1df98.png": [
+     619827,
+     "7c57b0340a56a612b7aac6021651e1aef0d6ea44c5f3e25efff71f9f13c1df98"
+    ],
+    "proof/8c86cc5419e80248d4757972cc8b51cf3975728e36adb21305397b063fe9f285.png": [
+     604735,
+     "8c86cc5419e80248d4757972cc8b51cf3975728e36adb21305397b063fe9f285"
+    ],
+    "proof/9bf4fbc767c64970016b30c8033481424c5cc63c6773e93e7c6e7c71aa9e5300.png": [
+     551094,
+     "9bf4fbc767c64970016b30c8033481424c5cc63c6773e93e7c6e7c71aa9e5300"
+    ],
+    "proof/a9e2561d6da5e8d11970702983a1b7c57996db4dc404ca8e56c95b14e6a61ac1.png": [
+     248683,
+     "a9e2561d6da5e8d11970702983a1b7c57996db4dc404ca8e56c95b14e6a61ac1"
+    ],
+    "proof/aa152ea763d617f18a9fd8a30d106db9ec75cb6cdd5f075e8a16840b522a4b94.png": [
+     563435,
+     "aa152ea763d617f18a9fd8a30d106db9ec75cb6cdd5f075e8a16840b522a4b94"
+    ],
+    "proof/bd3faf2d76bb7c687779f4c9b98cb1ad822c135b870f5270d7d9a4c635f1a968.png": [
+     554201,
+     "bd3faf2d76bb7c687779f4c9b98cb1ad822c135b870f5270d7d9a4c635f1a968"
+    ],
+    "proof/c24983ad8e4679c3a878e63bc9a605498a935feaffabcaed26a208fb817d2c7e.png": [
+     217335,
+     "c24983ad8e4679c3a878e63bc9a605498a935feaffabcaed26a208fb817d2c7e"
+    ],
+    "proof/c3c9996e351568d94386ccb1d53eab29ef0ae7ea67f1c67c9c808f424cd81b04.png": [
+     212393,
+     "c3c9996e351568d94386ccb1d53eab29ef0ae7ea67f1c67c9c808f424cd81b04"
+    ],
+    "proof/c45bc8ac41751b3fe0f206fba4762ef5c995529442f941a0f58588ab2e588c0e.png": [
+     221748,
+     "c45bc8ac41751b3fe0f206fba4762ef5c995529442f941a0f58588ab2e588c0e"
+    ],
+    "proof/c52a460a5a1603f72e85c0a3065aa8ee565c80026866a7a65bf5becc14424765.png": [
+     628821,
+     "c52a460a5a1603f72e85c0a3065aa8ee565c80026866a7a65bf5becc14424765"
+    ],
+    "proof/db98cbfff081f0ca91a60974cab4346f8b36df3b16f8d311268c2d52ea98c1e4.png": [
+     218291,
+     "db98cbfff081f0ca91a60974cab4346f8b36df3b16f8d311268c2d52ea98c1e4"
+    ],
+    "proof/dfe3f22017095fc7eb6a39262c85a70287b67efb7f879b3fa8d05fdd9aaa6e07.png": [
+     256067,
+     "dfe3f22017095fc7eb6a39262c85a70287b67efb7f879b3fa8d05fdd9aaa6e07"
+    ],
+    "proof/e6057a3b65969a205b15ccfb45946f43fb29381abe163519e45746c63555aa65.png": [
+     280543,
+     "e6057a3b65969a205b15ccfb45946f43fb29381abe163519e45746c63555aa65"
+    ],
+    "proof/ed78eadc3fb4ea391b53eebb90b4f602d5f8023d3d576961a113f3f678a06c41.png": [
+     555723,
+     "ed78eadc3fb4ea391b53eebb90b4f602d5f8023d3d576961a113f3f678a06c41"
+    ],
+    "proof/fb67ebc0d93daf480ba91cd50c29a9243154d98005e67a73c6cc76e8ece89a39.png": [
+     584640,
+     "fb67ebc0d93daf480ba91cd50c29a9243154d98005e67a73c6cc76e8ece89a39"
+    ],
+    "proof/native.json": [
+     3310,
+     "2fb7c9ff0db56e9462836d466456fb18678d3488e0749ec9e1a8bafd3c2d1f3a"
+    ],
+    "proof/pages.txt": [
+     78540,
+     "17687891871ce8d1a59508b4ab31c8e77ed05e15961b910621fd18bd00a8ef15"
+    ],
+    "proof/proof.json": [
+     311840,
+     "43607068cca29995d8057cf090b6d720038c560765dacb6567d365b676226329"
+    ]
+   }
+  },
+  "events": {
+   "id": 16611402135,
+   "zip": "sha256:5554b3e1e6827468cc1e6048059349e4de266a14ec90df0fd77d2ce1d21a4b9d",
+   "files": {
+    "artifacts/requalification-e02-capacitor-events/capacitor-reference-double-gap-adjusted-full.png": [
+     633450,
+     "033dc867ea3b142e3b0a523daac780bf234b6a0406a5cecd386fdcb48c2012a4"
+    ],
+    "artifacts/requalification-e02-capacitor-events/capacitor-reversed-polarity-adjusted-bench.png": [
+     729505,
+     "7ac7f15c429810da6e8da432fb339f9293b44d3c84061b89e72d5dbfa1f9b361"
+    ],
+    "artifacts/requalification-e02-capacitor-events/capacitor-reference-double-gap-adjusted-bench.png": [
+     689785,
+     "c3a3ae1e3dc690b06c82907c1191940a4fed9314fc0bc3963266b1c8e27430c6"
+    ],
+    "artifacts/requalification-e02-capacitor-events/capacitor-reversed-polarity-adjusted-full.png": [
+     651988,
+     "952789279e5eb17930c135ef26cad386bc9451e31830059549e42a92e222ef51"
+    ],
+    "artifacts/requalification-e02-capacitor-events/closed-switch-const-u-adjusted-bench.png": [
+     683995,
+     "d18a46f25f915983160284e2e3a47c611728216c6376cdb44a916a8f991e31b3"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-free-fall-0V-0drag-bench.png": [
+     773146,
+     "f26ff59ac4372ede9ce7f17cdb03a707ed51323909f4188fa0addea1fd95d9db"
+    ],
+    "artifacts/requalification-e02-capacitor-events/closed-switch-const-u-adjusted-full.png": [
+     590466,
+     "18d1793216cc14c75d2d0b8a04fe863f69703e0fa5e4ee7f0ba102d6edad2769"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-free-fall-0V-0drag-full.png": [
+     679949,
+     "0cc187489a7912518252e6efa5b46a70920c3d226c38ea214f1aa4b153139787"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-free-fall-0V-7drag-bench.png": [
+     775059,
+     "a75959c9780b73dd102f442c74317584d6dad1a1b49e01af3d5910955280df1b"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-oil-drop-balance-180V-6drag-bench.png": [
+     795334,
+     "66c99cb2e87e3a69b1762eba2c76eafb0489f1ace0c1ced9bba0d221ccf31241"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-free-fall-0V-7drag-full.png": [
+     679949,
+     "0cc187489a7912518252e6efa5b46a70920c3d226c38ea214f1aa4b153139787"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-oil-drop-balance-180V-6drag-full.png": [
+     701979,
+     "31f28fddf21136a199f45fa0e947f6abd65b99cb91494bdc5e49d52562444e9c"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-oil-drop-balance-200V-6drag-bench.png": [
+     773760,
+     "5bf7e02f6d13c43b7a0b3b81d5288a7ebf3e133dbb9065f19b7c108fa98456ef"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-oil-drop-balance-200V-6drag-full.png": [
+     698258,
+     "09f390f24c28f89ee544160eb655149e020ad5f9281af6e88d65c7c5d5a55714"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-oil-drop-balance-220V-6drag-bench.png": [
+     789044,
+     "7a6dbcb8ec2341029ca675f8242b7e44f9cf5b18ed2a6a88235ef70d6547b4c6"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-oil-drop-balance-220V-6drag-full.png": [
+     701485,
+     "33f38dae00c31e919a0dba0c7be9d67868f5e9f205e9ca93074485937939f8d0"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-rise-contact-400V-0drag-bench.png": [
+     779817,
+     "f13686dc13a20b24e5c43791825350bd6ea097dc256f92a962f75b55642746b7"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-rise-contact-400V-0drag-full.png": [
+     700603,
+     "110f47f3d2ded672ba928eeb5241be9e60bf2627a18f4256cac07931ea7158b4"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-rise-contact-400V-7drag-bench.png": [
+     778584,
+     "289c65d67eff10a579676fa63acb09417a8649319147f50894a5852e28abbcde"
+    ],
+    "artifacts/requalification-e02-capacitor-events/millikan-rise-contact-400V-7drag-full.png": [
+     700603,
+     "110f47f3d2ded672ba928eeb5241be9e60bf2627a18f4256cac07931ea7158b4"
+    ],
+    "artifacts/requalification-e02-capacitor-events/open-switch-distance-invariant-adjusted-bench.png": [
+     782451,
+     "87ef82c997e3c345145820156af4d95a06fb3d402ee7a6d749eeab3208f87979"
+    ],
+    "artifacts/requalification-e02-capacitor-events/open-switch-distance-invariant-adjusted-full.png": [
+     796838,
+     "0f669391b62c030cfe1f24cfea52785c2176119122dabea9da1af91fc33d00b3"
+    ],
+    "artifacts/requalification-e02-capacitor-events/report.json": [
+     122988,
+     "908e1a6903a920bfd71f73b43babf432671ecedf5023d251fc6e61b34b7f8cc5"
+    ],
+    "artifacts/requalification-e02-capacitor-events/top-plate-grounded-potential-adjusted-bench.png": [
+     727532,
+     "aa4dc20b61676ae689049b3b84337e9aff45fdafb582e19eaf5f3c57b1ca6c45"
+    ],
+    "artifacts/requalification-e02-capacitor-events/top-plate-grounded-potential-adjusted-full.png": [
+     686508,
+     "fbac665186bb8cfa9312d802604b0c3d945a365d028bbc2415b339d15f8658d0"
+    ],
+    "proof/native.json": [
+     3310,
+     "2fb7c9ff0db56e9462836d466456fb18678d3488e0749ec9e1a8bafd3c2d1f3a"
+    ],
+    "proof/pages.txt": [
+     78540,
+     "17687891871ce8d1a59508b4ab31c8e77ed05e15961b910621fd18bd00a8ef15"
+    ]
+   }
+  },
+  "motion": {
+   "id": 16611336364,
+   "zip": "sha256:89c55f6025af4375bacbc0d14639079a2abab686e81e01b14113f0ffff450c77",
+   "files": {
+    "proof/05426d75e497d95cb8e4f35f2c744a41156ec033963a904f6beac704e47ba84c.png": [
+     269018,
+     "05426d75e497d95cb8e4f35f2c744a41156ec033963a904f6beac704e47ba84c"
+    ],
+    "proof/3667beed4745c9c9d3846ba4afbd910ebd3e30f93e27fb28c09c05abc2978008.png": [
+     260152,
+     "3667beed4745c9c9d3846ba4afbd910ebd3e30f93e27fb28c09c05abc2978008"
+    ],
+    "proof/4723397f1eedeafe020a43b96e5d764629cc8a304ab6f16173290d0920bf34c2.png": [
+     589173,
+     "4723397f1eedeafe020a43b96e5d764629cc8a304ab6f16173290d0920bf34c2"
+    ],
+    "proof/590a5bf1ead4416cad7cc1d7af16405a65e8dc71a47d60647c15796a7495de71.png": [
+     259019,
+     "590a5bf1ead4416cad7cc1d7af16405a65e8dc71a47d60647c15796a7495de71"
+    ],
+    "proof/7791dc7b1b934b6ab7cf3b46e744d06a131c851cae299e89da8b688e38f6c56c.png": [
+     592747,
+     "7791dc7b1b934b6ab7cf3b46e744d06a131c851cae299e89da8b688e38f6c56c"
+    ],
+    "proof/8021bba620f14f353c1bfefe80d3b5bbeb99d13eca88a6f4cbc1f05e4e1478da.png": [
+     593381,
+     "8021bba620f14f353c1bfefe80d3b5bbeb99d13eca88a6f4cbc1f05e4e1478da"
+    ],
+    "proof/89b6a2e7dd836c89c4b5c8d1be4c3f0c3b15eb64a506b33dba64ff44b175e1fd.png": [
+     587529,
+     "89b6a2e7dd836c89c4b5c8d1be4c3f0c3b15eb64a506b33dba64ff44b175e1fd"
+    ],
+    "proof/c4487594cb5f6044503c04a91f82799397b038d1b46d34f0c341a600c2b8f1e0.png": [
+     268659,
+     "c4487594cb5f6044503c04a91f82799397b038d1b46d34f0c341a600c2b8f1e0"
+    ],
+    "proof/c6e76dc6b068505062fd5c6b5c782d105e29c0ff08edec530c2f799bb4f78249.png": [
+     593792,
+     "c6e76dc6b068505062fd5c6b5c782d105e29c0ff08edec530c2f799bb4f78249"
+    ],
+    "proof/f69e562a069939de94a91fca4792330572eb6d1d309ee039dcead191e8ece4ed.png": [
+     608424,
+     "f69e562a069939de94a91fca4792330572eb6d1d309ee039dcead191e8ece4ed"
+    ],
+    "proof/fcf81f172874300f51610a6c2ffa90a1f4641486827a9b1a860c8bfa3de3db18.png": [
+     274130,
+     "fcf81f172874300f51610a6c2ffa90a1f4641486827a9b1a860c8bfa3de3db18"
+    ],
+    "proof/ffcee58b4ca131f88920426c4707bf64babb7866414f79e8913959f3701bda85.png": [
+     259322,
+     "ffcee58b4ca131f88920426c4707bf64babb7866414f79e8913959f3701bda85"
+    ],
+    "proof/native.json": [
+     3310,
+     "2fb7c9ff0db56e9462836d466456fb18678d3488e0749ec9e1a8bafd3c2d1f3a"
+    ],
+    "proof/pages.txt": [
+     78540,
+     "17687891871ce8d1a59508b4ab31c8e77ed05e15961b910621fd18bd00a8ef15"
+    ],
+    "proof/proof.json": [
+     243408,
+     "6f426eca98123140992554dbf16a16195e889735aae547e8c03c516b8923f3d5"
+    ]
+   }
+  },
+  "manual": {
+   "id": 16611251987,
+   "zip": "sha256:b0ff29e87b6ed15cfadc591dbff501c6064fd355bea55f126a3d329e9db27294",
+   "files": {
+    "artifacts/e02-manual-fixture/e02.html": [
+     2204289,
+     "93485f2cd78b943c9932c0e37ea71c567aeaf8e8ecc71b4676009b7f0b9b2f47"
+    ],
+    "artifacts/e02-manual-owner-native/file-pan-idle.png": [
+     68900,
+     "365d59c064e3b0d52b0c3b912cf06f46dc0c0602eb92d4767289e7d40ba463ea"
+    ],
+    "artifacts/e02-manual-owner-native/file-manual-idle.png": [
+     68884,
+     "43e31a4ef0ddb1a83e0eca605ad7272baf74408379e5795d2aad1e3fb9418afa"
+    ],
+    "artifacts/e02-manual-owner-native/file-restored.png": [
+     68900,
+     "365d59c064e3b0d52b0c3b912cf06f46dc0c0602eb92d4767289e7d40ba463ea"
+    ],
+    "artifacts/e02-manual-owner-native/file-wheel-capacitor-dielectric.png": [
+     72046,
+     "79e26ba85db6058b3d6256ce51fa3d416956e9aa65971a4e195748831061f3ff"
+    ],
+    "artifacts/e02-manual-owner-native/file-wheel-capacitor-source-u0.png": [
+     72037,
+     "4a8f1e3a5012d6f4c707d01413a821f91e6a65d5591917ff50061f3a5d0b53dc"
+    ],
+    "artifacts/e02-manual-owner-native/report.json": [
+     212884,
+     "52d233cf750458ab31b3a200a647ab4847a8391ac2d3809641d4711713312ab9"
+    ],
+    "artifacts/e02-manual-owner-native/web-manual-idle.png": [
+     133642,
+     "e0781d76c6ba1683b8a48655c3a3d1b9c763fdbb970611e00499a5cbe3f1ee0d"
+    ],
+    "artifacts/e02-manual-owner-native/web-pan-idle.png": [
+     133795,
+     "e643511b2ac2e97407f48d8934651c538ecd86426692e59fd00c546127a1fa29"
+    ],
+    "artifacts/e02-manual-owner-native/web-restored.png": [
+     133792,
+     "bd7229275e93cfc4d25b412384f26af1cd299ad3f94a83394661a3f722c79bea"
+    ],
+    "artifacts/e02-manual-owner-native/web-wheel-capacitor-dielectric.png": [
+     135586,
+     "ff7bdeb3d37230666e9169139fbcdd7e7531fa58a28bebe59f71c8326d9736d8"
+    ],
+    "artifacts/e02-manual-owner-native/web-wheel-capacitor-source-u0.png": [
+     135341,
+     "ddced60c76df6131fcf91a5941aed03544e0d05d183ac0a3f558cb62613556fc"
+    ],
+    "proof/native.json": [
+     3310,
+     "2fb7c9ff0db56e9462836d466456fb18678d3488e0749ec9e1a8bafd3c2d1f3a"
+    ],
+    "proof/pages.txt": [
+     78540,
+     "17687891871ce8d1a59508b4ab31c8e77ed05e15961b910621fd18bd00a8ef15"
+    ]
+   }
+  },
+  "suites": {
+   "id": 16610659707,
+   "zip": "sha256:e36bcc1444f4474c0768c919da130b3c7eb3d12cbeb8beba7c8cb867de451d51",
+   "files": {
+    "extra-counts.json": [
+     591,
+     "79a5cbbbdf8ffa62756f096b1425775171c1574754bce8dcc7339360b7e1f4d4"
+    ],
+    "extra.json": [
+     18310,
+     "2b1b613bd3da48124f3ac02c08b6c943f659cf928b376def13a867a68cb477d3"
+    ]
+   }
+  }
+ },
+ "orientingWitnesses": {
+  "stockDelta": "SCOPED_PASS",
+  "probes": [
+   {
+    "key": "probeFracP",
+    "scope": "spatial observation on a paused noninitial state",
+    "time": 0.14583333333333337,
+    "voltage": 200,
+    "fromPhi": 100,
+    "toPhi": 150,
+    "fieldUnchanged": true,
+    "dropUnchanged": true
+   },
+   {
+    "key": "probeFracP",
+    "scope": "spatial observation on a paused noninitial state",
+    "time": 0.16666666666666677,
+    "voltage": 200,
+    "fromPhi": 100,
+    "toPhi": 150,
+    "fieldUnchanged": true,
+    "dropUnchanged": true
+   }
+  ],
+  "manual390": [
+   {
+    "host": "web",
+    "status": "VERIFIED_NATIVE_MANUAL_EVIDENCE",
+    "images": [
+     {
+      "file": "web-manual-idle.png",
+      "sha256": "e0781d76c6ba1683b8a48655c3a3d1b9c763fdbb970611e00499a5cbe3f1ee0d",
+      "bytes": 133642
+     },
+     {
+      "file": "web-wheel-capacitor-dielectric.png",
+      "sha256": "ff7bdeb3d37230666e9169139fbcdd7e7531fa58a28bebe59f71c8326d9736d8",
+      "bytes": 135586
+     },
+     {
+      "file": "web-wheel-capacitor-source-u0.png",
+      "sha256": "ddced60c76df6131fcf91a5941aed03544e0d05d183ac0a3f558cb62613556fc",
+      "bytes": 135341
+     },
+     {
+      "file": "web-pan-idle.png",
+      "sha256": "e643511b2ac2e97407f48d8934651c538ecd86426692e59fd00c546127a1fa29",
+      "bytes": 133795
+     },
+     {
+      "file": "web-restored.png",
+      "sha256": "bd7229275e93cfc4d25b412384f26af1cd299ad3f94a83394661a3f722c79bea",
+      "bytes": 133792
+     }
+    ]
+   },
+   {
+    "host": "file",
+    "status": "VERIFIED_NATIVE_MANUAL_EVIDENCE",
+    "images": [
+     {
+      "file": "file-manual-idle.png",
+      "sha256": "43e31a4ef0ddb1a83e0eca605ad7272baf74408379e5795d2aad1e3fb9418afa",
+      "bytes": 68884
+     },
+     {
+      "file": "file-wheel-capacitor-dielectric.png",
+      "sha256": "79e26ba85db6058b3d6256ce51fa3d416956e9aa65971a4e195748831061f3ff",
+      "bytes": 72046
+     },
+     {
+      "file": "file-wheel-capacitor-source-u0.png",
+      "sha256": "4a8f1e3a5012d6f4c707d01413a821f91e6a65d5591917ff50061f3a5d0b53dc",
+      "bytes": 72037
+     },
+     {
+      "file": "file-pan-idle.png",
+      "sha256": "365d59c064e3b0d52b0c3b912cf06f46dc0c0602eb92d4767289e7d40ba463ea",
+      "bytes": 68900
+     },
+     {
+      "file": "file-restored.png",
+      "sha256": "365d59c064e3b0d52b0c3b912cf06f46dc0c0602eb92d4767289e7d40ba463ea",
+      "bytes": 68900
+     }
+    ]
+   }
+  ],
+  "events": [
+   "open-switch-distance-invariant",
+   "closed-switch-const-u",
+   "top-plate-grounded-potential",
+   "capacitor-reversed-polarity",
+   "capacitor-reference-double-gap",
+   "millikan-oil-drop-balance",
+   "millikan-free-fall",
+   "millikan-rise-contact"
+  ],
+  "eventFrames": 24
+ },
+ "boundaries": "This is a group of scientific and interaction receipts, not full A–G for eight keys. Native exports are a separate unresolved line."
+}

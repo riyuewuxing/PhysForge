@@ -1,0 +1,1476 @@
+{
+ "product": "c01339fa6896f760f6f411cf439459022f59d140",
+ "status": "RED__NATIVE_STUDIO_TRANSPORT_NOT_AVAILABLE_INSIDE_MODAL",
+ "runs": [
+  {
+   "run": 48961867557,
+   "runner": "0ce0c8371fe79ecbe986f09031581e2356d4814c",
+   "archive": 16611198742,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961867557/artifacts/16611198742",
+   "zip": "sha256:c5bbae2ac779033b7fc40319e298c46a27ee8f933673b360a9f043d20df97a6f",
+   "report": "02c97428cc16c74553bc3e5b2703eb44e335aa8fc13a38af0c62c5b5d0e693e7",
+   "files": [
+    {
+     "key": "open-switch-distance-invariant",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "open-switch-distance-invariant-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2143,
+       "sha256": "b39c79805925fd1d708411aeacfec6a32b86e9404d1d40ac44a64de0f5974970"
+      },
+      {
+       "format": "print6x",
+       "file": "open-switch-distance-invariant-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 339985,
+       "sha256": "68dbd31ccd1ebe677d95a3af46e286f57f88cac4f56567febef5769c81856929"
+      },
+      {
+       "format": "tikz",
+       "file": "open-switch-distance-invariant-tikz-em-capacitor-millikan.tex",
+       "bytes": 693,
+       "sha256": "54f9cc7a3860562bea07f5b8c77ad73f9df81745b294b9224a0efe98b8d3add8"
+      },
+      {
+       "format": "scene",
+       "file": "open-switch-distance-invariant-scene-em-capacitor-millikan-preset.json",
+       "bytes": 607,
+       "sha256": "06cd1a277beb741b470e76247dd11192565c097a44e224ac4984ddfeff18af33"
+      },
+      {
+       "format": "strobe",
+       "file": "open-switch-distance-invariant-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 152491,
+       "sha256": "d02764ced43640dc3cc95339f3e16577c8d94344b1bd845141156a883d7af4f5"
+      },
+      {
+       "format": "webm",
+       "file": "open-switch-distance-invariant-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 287059,
+       "sha256": "93d9cc003a3b6602d8c352a0ee74d16b2c23b58ae522c5bbb6f78eeffd342ba5"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "closed-switch-const-u",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "closed-switch-const-u-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2254,
+       "sha256": "2d9d504218efc2552f644cfabed4cb3fa6b1f37b402111cfb8d73d5354191ff0"
+      },
+      {
+       "format": "print6x",
+       "file": "closed-switch-const-u-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 503772,
+       "sha256": "ca698013c98e909674ff422c4fe880352a843d25bd9c1f805d0517105e6be04d"
+      },
+      {
+       "format": "tikz",
+       "file": "closed-switch-const-u-tikz-em-capacitor-millikan.tex",
+       "bytes": 771,
+       "sha256": "4036936750d6e0ba545cd558df2798f87fd95102d62fd0f8faa373fe3a705b39"
+      },
+      {
+       "format": "scene",
+       "file": "closed-switch-const-u-scene-em-capacitor-millikan-preset.json",
+       "bytes": 614,
+       "sha256": "c47cbbb1702beb399fbd0a2ccc3fe54c95aed3ec0270449057d7bccf5d11e37d"
+      },
+      {
+       "format": "strobe",
+       "file": "closed-switch-const-u-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 108034,
+       "sha256": "fefc76dcb35688aeada7b723b564ecf1d4de71e5bd028b85ca7f410fce605cdd"
+      },
+      {
+       "format": "webm",
+       "file": "closed-switch-const-u-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 285877,
+       "sha256": "241bc402bd7193f1c8fbe85634d990cf6a5d541644a7bee0150dcd2633405c71"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "millikan-oil-drop-balance",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-oil-drop-balance-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3370,
+       "sha256": "eac77c192c8203e8fdfca6404267a158b5b577e9f45165ad93343164e4cd9832"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-oil-drop-balance-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 818876,
+       "sha256": "fa8a5e9371ed5db91ba84927534732c0857511153f5bd75bc64c33a9328ef892"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-oil-drop-balance-tikz-em-capacitor-millikan.tex",
+       "bytes": 1309,
+       "sha256": "2fe305caae98602daa77f7dbf6c3fe8e42d1dd44c5f4111c63e037fc03a4c7fd"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-oil-drop-balance-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "43026463587a42f9bd66d59501a998c03c4692f047c515e78ac815b1b590c237"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-oil-drop-balance-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 127015,
+       "sha256": "3a4e37bf69429b20f655ed176df05f99ca806322207122436e83a3fe5eea677c"
+      },
+      {
+       "format": "webm",
+       "file": "millikan-oil-drop-balance-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 270428,
+       "sha256": "829836ad8b3cc262b581f039fcf413abe0f10dfe2fe0af11568b5c313aa56d00"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "top-plate-grounded-potential",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "top-plate-grounded-potential-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3261,
+       "sha256": "df8ffbe1e9533bc7b2824a45dec9f0a1d6f49955d5e89478d028a85552699bd3"
+      },
+      {
+       "format": "print6x",
+       "file": "top-plate-grounded-potential-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 810889,
+       "sha256": "2d31170ab5444dabdbd1eb5cf28c75cc71436372069ded10b8c27143eb65c60b"
+      },
+      {
+       "format": "tikz",
+       "file": "top-plate-grounded-potential-tikz-em-capacitor-millikan.tex",
+       "bytes": 1249,
+       "sha256": "c1434f185c41ba8bec62b645cd7bccd2c8d7bfa80d439e229f23c0c2f1763af6"
+      },
+      {
+       "format": "scene",
+       "file": "top-plate-grounded-potential-scene-em-capacitor-millikan-preset.json",
+       "bytes": 604,
+       "sha256": "52f30b0bd7fe519d7d063ac69afeafb6a45ef794f180834a4e3445172d189ff1"
+      },
+      {
+       "format": "strobe",
+       "file": "top-plate-grounded-potential-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 138190,
+       "sha256": "d1872513802675dd601de50bae323e587f73fee9912c7a7537c2ee52ad77ad34"
+      },
+      {
+       "format": "webm",
+       "file": "top-plate-grounded-potential-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 252401,
+       "sha256": "d1290110310008223f9d3ab056a81d273c83ce50406f9490b3c4a809e8a5d03a"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "millikan-free-fall",
+     "status": "HOLD",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-free-fall-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2769,
+       "sha256": "a3a6b1f6daa9eac8297694405b43a6d17d345b41f159951046b70a89421c0c16"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-free-fall-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 803933,
+       "sha256": "9aa10c216ee75beced74dd1c90b4449ac2643aaad20ded90b9e9549cec977201"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-free-fall-tikz-em-capacitor-millikan.tex",
+       "bytes": 1044,
+       "sha256": "11f71ded03f70def74b1c16abdd19f1ae189ee9ba7db5c3bd6facde8d98a0fbb"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-free-fall-scene-em-capacitor-millikan-preset.json",
+       "bytes": 606,
+       "sha256": "9ea2ff4388f939b49796154806a50fdd104189bd274f97e73fea7ca46c453e6b"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-free-fall-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 117724,
+       "sha256": "9117edab361b9135fd7092a5819425a4a34d58b8c948ff1c65fef2036b98d6b0"
+      }
+     ],
+     "error": "locator.click: Timeout 13000ms exceeded.\nCall log:\n  - waiting for getByTestId('btn-play-pause')\n    - locator resolved to <button type=\"button\" aria-label=\"运行\" data-testid=\"btn-play-pause\" class=\"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"export-studio-drawer\" class=\"pf-sec-backdrop fixed inset-0 z-40 flex items-center justify-center p-4\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"export-studio-drawer\" class=\"pf-sec"
+    },
+    {
+     "key": "millikan-rise-contact",
+     "status": "HOLD",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-rise-contact-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3370,
+       "sha256": "424a86eec29fa4a118cc3a40b52f4991b6e81d1e77a53aebd73c340302c1ef42"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-rise-contact-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 821989,
+       "sha256": "7c5dec015368028cf5384ae558622df62433aa7a38fdff1f97d36a4a1a3137fa"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-rise-contact-tikz-em-capacitor-millikan.tex",
+       "bytes": 1313,
+       "sha256": "0d312c4e95d5c539c1efed9077e357f2186d5ba86400daca950fb287b89c19f4"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-rise-contact-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "ba380d3827bb24519276c4ec9bcd8a55afeb7848a4e84c3245a4e22fd95e940a"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-rise-contact-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 127100,
+       "sha256": "716813d1074ac67f875b86c236aa5e44dc82435c1154bde3df5da1df6d3b63a6"
+      }
+     ],
+     "error": "locator.click: Timeout 13000ms exceeded.\nCall log:\n  - waiting for getByTestId('btn-play-pause')\n    - locator resolved to <button type=\"button\" aria-label=\"运行\" data-testid=\"btn-play-pause\" class=\"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"export-studio-drawer\" class=\"pf-sec-backdrop fixed inset-0 z-40 flex items-center justify-center p-4\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"export-studio-drawer\" class=\"pf-sec"
+    },
+    {
+     "key": "capacitor-reversed-polarity",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "capacitor-reversed-polarity-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3427,
+       "sha256": "e3da551cea2e493ba3df2ada1d683604749f5c3bc8bb2577dd176a14d93aa539"
+      },
+      {
+       "format": "print6x",
+       "file": "capacitor-reversed-polarity-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 870851,
+       "sha256": "e4e2c0fa8b20cfa1243141e22ca069596e94f99b44bc579d32e16900a3475277"
+      },
+      {
+       "format": "tikz",
+       "file": "capacitor-reversed-polarity-tikz-em-capacitor-millikan.tex",
+       "bytes": 1323,
+       "sha256": "30de93a9b45dc76224703e3eb9b07037b2ca8a05d9451032aee36a1ef63ee754"
+      },
+      {
+       "format": "scene",
+       "file": "capacitor-reversed-polarity-scene-em-capacitor-millikan-preset.json",
+       "bytes": 612,
+       "sha256": "f8458c3537dfd222319b3fe9ecc5ae61389918266c8815879674e4a98e32e346"
+      },
+      {
+       "format": "strobe",
+       "file": "capacitor-reversed-polarity-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 63310,
+       "sha256": "be247d3ce2fa0fdb07b792d8c3f893131c0050bedbe5a5ff20b9852965efd64b"
+      },
+      {
+       "format": "webm",
+       "file": "capacitor-reversed-polarity-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 276497,
+       "sha256": "4530455e34a720d962c71b53ddff2f17e2d3e2c263d28ba332202127e79a192e"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "capacitor-reference-double-gap",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "capacitor-reference-double-gap-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3260,
+       "sha256": "9906c1ab6b45cfa91c92796abe161ea6fd266baae0d2235d73b0b69b6acc736f"
+      },
+      {
+       "format": "print6x",
+       "file": "capacitor-reference-double-gap-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 801686,
+       "sha256": "2d767c685a2bb834c584aecc802949d783ae13a7f5427a28014287ee7cf6e3c4"
+      },
+      {
+       "format": "tikz",
+       "file": "capacitor-reference-double-gap-tikz-em-capacitor-millikan.tex",
+       "bytes": 1241,
+       "sha256": "91b65bcb79d8f828c8216237da0ab226aae87b9206058f9d04cc3b965aa50f3a"
+      },
+      {
+       "format": "scene",
+       "file": "capacitor-reference-double-gap-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "93a873e84e2be0e02520c688cbf9dd384a4bbf38342623b8a8f2aef3caa26d24"
+      },
+      {
+       "format": "strobe",
+       "file": "capacitor-reference-double-gap-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 188175,
+       "sha256": "6dc3d2ac8ed1abdb63a1b772f92b64173acba6f001e83fa73240d74c6e9c323f"
+      },
+      {
+       "format": "webm",
+       "file": "capacitor-reference-double-gap-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 257327,
+       "sha256": "a05901d1f9e4e2aa429dcb78fb42610524e4b60ffc4589ce15324961b77a48d0"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    }
+   ],
+   "base": "pages",
+   "successfulDownloads": 46
+  },
+  {
+   "run": 48961867557,
+   "runner": "0ce0c8371fe79ecbe986f09031581e2356d4814c",
+   "archive": 16611112779,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48961867557/artifacts/16611112779",
+   "zip": "sha256:ed85acf67bc8a820cb4c745ecf01ca5037903668757e90fb2be2af015deaa195",
+   "report": "e90aa5d90e715f91fcffc591e5dbaa8dd957b5815d1d6d897ea8276490f7dcdb",
+   "files": [
+    {
+     "key": "open-switch-distance-invariant",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "open-switch-distance-invariant-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2143,
+       "sha256": "b39c79805925fd1d708411aeacfec6a32b86e9404d1d40ac44a64de0f5974970"
+      },
+      {
+       "format": "print6x",
+       "file": "open-switch-distance-invariant-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 339985,
+       "sha256": "68dbd31ccd1ebe677d95a3af46e286f57f88cac4f56567febef5769c81856929"
+      },
+      {
+       "format": "tikz",
+       "file": "open-switch-distance-invariant-tikz-em-capacitor-millikan.tex",
+       "bytes": 693,
+       "sha256": "54f9cc7a3860562bea07f5b8c77ad73f9df81745b294b9224a0efe98b8d3add8"
+      },
+      {
+       "format": "scene",
+       "file": "open-switch-distance-invariant-scene-em-capacitor-millikan-preset.json",
+       "bytes": 607,
+       "sha256": "06cd1a277beb741b470e76247dd11192565c097a44e224ac4984ddfeff18af33"
+      },
+      {
+       "format": "strobe",
+       "file": "open-switch-distance-invariant-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 152491,
+       "sha256": "d02764ced43640dc3cc95339f3e16577c8d94344b1bd845141156a883d7af4f5"
+      },
+      {
+       "format": "webm",
+       "file": "open-switch-distance-invariant-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 329116,
+       "sha256": "73d2656095983cece73df10fa1514e52c7d99fc4a357f2675d4f84fe79e5b4a8"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "closed-switch-const-u",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "closed-switch-const-u-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2254,
+       "sha256": "2d9d504218efc2552f644cfabed4cb3fa6b1f37b402111cfb8d73d5354191ff0"
+      },
+      {
+       "format": "print6x",
+       "file": "closed-switch-const-u-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 503772,
+       "sha256": "ca698013c98e909674ff422c4fe880352a843d25bd9c1f805d0517105e6be04d"
+      },
+      {
+       "format": "tikz",
+       "file": "closed-switch-const-u-tikz-em-capacitor-millikan.tex",
+       "bytes": 771,
+       "sha256": "4036936750d6e0ba545cd558df2798f87fd95102d62fd0f8faa373fe3a705b39"
+      },
+      {
+       "format": "scene",
+       "file": "closed-switch-const-u-scene-em-capacitor-millikan-preset.json",
+       "bytes": 614,
+       "sha256": "c47cbbb1702beb399fbd0a2ccc3fe54c95aed3ec0270449057d7bccf5d11e37d"
+      },
+      {
+       "format": "strobe",
+       "file": "closed-switch-const-u-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 108034,
+       "sha256": "fefc76dcb35688aeada7b723b564ecf1d4de71e5bd028b85ca7f410fce605cdd"
+      },
+      {
+       "format": "webm",
+       "file": "closed-switch-const-u-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 299910,
+       "sha256": "09b15c3695eceb173c9153b0939b1ac18226bbc0d10bebc84be2de6dbd4fe2ee"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "millikan-oil-drop-balance",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-oil-drop-balance-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3370,
+       "sha256": "eac77c192c8203e8fdfca6404267a158b5b577e9f45165ad93343164e4cd9832"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-oil-drop-balance-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 818876,
+       "sha256": "fa8a5e9371ed5db91ba84927534732c0857511153f5bd75bc64c33a9328ef892"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-oil-drop-balance-tikz-em-capacitor-millikan.tex",
+       "bytes": 1309,
+       "sha256": "2fe305caae98602daa77f7dbf6c3fe8e42d1dd44c5f4111c63e037fc03a4c7fd"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-oil-drop-balance-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "43026463587a42f9bd66d59501a998c03c4692f047c515e78ac815b1b590c237"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-oil-drop-balance-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 127015,
+       "sha256": "3a4e37bf69429b20f655ed176df05f99ca806322207122436e83a3fe5eea677c"
+      },
+      {
+       "format": "webm",
+       "file": "millikan-oil-drop-balance-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 285247,
+       "sha256": "ba42d93140b6dfb2678fcac958d75a9e779dd66b0b1b8dece73064178076fee3"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "top-plate-grounded-potential",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "top-plate-grounded-potential-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3261,
+       "sha256": "df8ffbe1e9533bc7b2824a45dec9f0a1d6f49955d5e89478d028a85552699bd3"
+      },
+      {
+       "format": "print6x",
+       "file": "top-plate-grounded-potential-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 810889,
+       "sha256": "2d31170ab5444dabdbd1eb5cf28c75cc71436372069ded10b8c27143eb65c60b"
+      },
+      {
+       "format": "tikz",
+       "file": "top-plate-grounded-potential-tikz-em-capacitor-millikan.tex",
+       "bytes": 1249,
+       "sha256": "c1434f185c41ba8bec62b645cd7bccd2c8d7bfa80d439e229f23c0c2f1763af6"
+      },
+      {
+       "format": "scene",
+       "file": "top-plate-grounded-potential-scene-em-capacitor-millikan-preset.json",
+       "bytes": 604,
+       "sha256": "52f30b0bd7fe519d7d063ac69afeafb6a45ef794f180834a4e3445172d189ff1"
+      },
+      {
+       "format": "strobe",
+       "file": "top-plate-grounded-potential-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 138190,
+       "sha256": "d1872513802675dd601de50bae323e587f73fee9912c7a7537c2ee52ad77ad34"
+      },
+      {
+       "format": "webm",
+       "file": "top-plate-grounded-potential-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 249208,
+       "sha256": "f9df25d529af110c50bec9f9c039815f6b6449cb43877899547e2fed11656fc8"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "millikan-free-fall",
+     "status": "HOLD",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-free-fall-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2769,
+       "sha256": "a3a6b1f6daa9eac8297694405b43a6d17d345b41f159951046b70a89421c0c16"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-free-fall-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 803933,
+       "sha256": "9aa10c216ee75beced74dd1c90b4449ac2643aaad20ded90b9e9549cec977201"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-free-fall-tikz-em-capacitor-millikan.tex",
+       "bytes": 1044,
+       "sha256": "11f71ded03f70def74b1c16abdd19f1ae189ee9ba7db5c3bd6facde8d98a0fbb"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-free-fall-scene-em-capacitor-millikan-preset.json",
+       "bytes": 606,
+       "sha256": "9ea2ff4388f939b49796154806a50fdd104189bd274f97e73fea7ca46c453e6b"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-free-fall-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 117724,
+       "sha256": "9117edab361b9135fd7092a5819425a4a34d58b8c948ff1c65fef2036b98d6b0"
+      }
+     ],
+     "error": "locator.click: Timeout 13000ms exceeded.\nCall log:\n  - waiting for getByTestId('btn-play-pause')\n    - locator resolved to <button type=\"button\" aria-label=\"运行\" data-testid=\"btn-play-pause\" class=\"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"export-studio-drawer\" class=\"pf-sec-backdrop fixed inset-0 z-40 flex items-center justify-center p-4\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"export-studio-drawer\" class=\"pf-sec"
+    },
+    {
+     "key": "millikan-rise-contact",
+     "status": "HOLD",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-rise-contact-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3370,
+       "sha256": "424a86eec29fa4a118cc3a40b52f4991b6e81d1e77a53aebd73c340302c1ef42"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-rise-contact-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 821989,
+       "sha256": "7c5dec015368028cf5384ae558622df62433aa7a38fdff1f97d36a4a1a3137fa"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-rise-contact-tikz-em-capacitor-millikan.tex",
+       "bytes": 1313,
+       "sha256": "0d312c4e95d5c539c1efed9077e357f2186d5ba86400daca950fb287b89c19f4"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-rise-contact-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "ba380d3827bb24519276c4ec9bcd8a55afeb7848a4e84c3245a4e22fd95e940a"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-rise-contact-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 127100,
+       "sha256": "716813d1074ac67f875b86c236aa5e44dc82435c1154bde3df5da1df6d3b63a6"
+      }
+     ],
+     "error": "locator.click: Timeout 13000ms exceeded.\nCall log:\n  - waiting for getByTestId('btn-play-pause')\n    - locator resolved to <button type=\"button\" aria-label=\"运行\" data-testid=\"btn-play-pause\" class=\"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"export-studio-drawer\" class=\"pf-sec-backdrop fixed inset-0 z-40 flex items-center justify-center p-4\">…</div> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div data-testid=\"export-studio-drawer\" class=\"pf-sec"
+    },
+    {
+     "key": "capacitor-reversed-polarity",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "capacitor-reversed-polarity-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3427,
+       "sha256": "e3da551cea2e493ba3df2ada1d683604749f5c3bc8bb2577dd176a14d93aa539"
+      },
+      {
+       "format": "print6x",
+       "file": "capacitor-reversed-polarity-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 870851,
+       "sha256": "e4e2c0fa8b20cfa1243141e22ca069596e94f99b44bc579d32e16900a3475277"
+      },
+      {
+       "format": "tikz",
+       "file": "capacitor-reversed-polarity-tikz-em-capacitor-millikan.tex",
+       "bytes": 1323,
+       "sha256": "30de93a9b45dc76224703e3eb9b07037b2ca8a05d9451032aee36a1ef63ee754"
+      },
+      {
+       "format": "scene",
+       "file": "capacitor-reversed-polarity-scene-em-capacitor-millikan-preset.json",
+       "bytes": 612,
+       "sha256": "f8458c3537dfd222319b3fe9ecc5ae61389918266c8815879674e4a98e32e346"
+      },
+      {
+       "format": "strobe",
+       "file": "capacitor-reversed-polarity-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 63310,
+       "sha256": "be247d3ce2fa0fdb07b792d8c3f893131c0050bedbe5a5ff20b9852965efd64b"
+      },
+      {
+       "format": "webm",
+       "file": "capacitor-reversed-polarity-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 286741,
+       "sha256": "5ad0eb4b4053a956c9a98243475f83c4b76c745ada423011465e4172e25f5769"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "capacitor-reference-double-gap",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "capacitor-reference-double-gap-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3260,
+       "sha256": "9906c1ab6b45cfa91c92796abe161ea6fd266baae0d2235d73b0b69b6acc736f"
+      },
+      {
+       "format": "print6x",
+       "file": "capacitor-reference-double-gap-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 801686,
+       "sha256": "2d767c685a2bb834c584aecc802949d783ae13a7f5427a28014287ee7cf6e3c4"
+      },
+      {
+       "format": "tikz",
+       "file": "capacitor-reference-double-gap-tikz-em-capacitor-millikan.tex",
+       "bytes": 1241,
+       "sha256": "91b65bcb79d8f828c8216237da0ab226aae87b9206058f9d04cc3b965aa50f3a"
+      },
+      {
+       "format": "scene",
+       "file": "capacitor-reference-double-gap-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "93a873e84e2be0e02520c688cbf9dd384a4bbf38342623b8a8f2aef3caa26d24"
+      },
+      {
+       "format": "strobe",
+       "file": "capacitor-reference-double-gap-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 188175,
+       "sha256": "6dc3d2ac8ed1abdb63a1b772f92b64173acba6f001e83fa73240d74c6e9c323f"
+      },
+      {
+       "format": "webm",
+       "file": "capacitor-reference-double-gap-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 280178,
+       "sha256": "260ea809f52bfa0cf99a97edb25c40fc9b895fe335d398c4ae853c3bd92efe7a"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    }
+   ],
+   "base": "root",
+   "successfulDownloads": 46
+  },
+  {
+   "run": 48962180353,
+   "runner": "6b62a85aa31229c7199796a78676d6e5497e9144",
+   "archive": 16611896779,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962180353/artifacts/16611896779",
+   "zip": "sha256:b77f4cf5f2e9326b801cfe0eca94bf4bc5409003d90e61b0ec2f281068e99544",
+   "report": "95d85e2409f3d1d54c66ed9b98f4064fa5619a48163bc059e620d20c0862e1ea",
+   "files": [
+    {
+     "key": "open-switch-distance-invariant",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "open-switch-distance-invariant-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2143,
+       "sha256": "b39c79805925fd1d708411aeacfec6a32b86e9404d1d40ac44a64de0f5974970"
+      },
+      {
+       "format": "print6x",
+       "file": "open-switch-distance-invariant-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 339985,
+       "sha256": "68dbd31ccd1ebe677d95a3af46e286f57f88cac4f56567febef5769c81856929"
+      },
+      {
+       "format": "tikz",
+       "file": "open-switch-distance-invariant-tikz-em-capacitor-millikan.tex",
+       "bytes": 693,
+       "sha256": "54f9cc7a3860562bea07f5b8c77ad73f9df81745b294b9224a0efe98b8d3add8"
+      },
+      {
+       "format": "scene",
+       "file": "open-switch-distance-invariant-scene-em-capacitor-millikan-preset.json",
+       "bytes": 607,
+       "sha256": "06cd1a277beb741b470e76247dd11192565c097a44e224ac4984ddfeff18af33"
+      },
+      {
+       "format": "strobe",
+       "file": "open-switch-distance-invariant-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 152491,
+       "sha256": "d02764ced43640dc3cc95339f3e16577c8d94344b1bd845141156a883d7af4f5"
+      },
+      {
+       "format": "webm",
+       "file": "open-switch-distance-invariant-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 329116,
+       "sha256": "73d2656095983cece73df10fa1514e52c7d99fc4a357f2675d4f84fe79e5b4a8"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "closed-switch-const-u",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "closed-switch-const-u-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2254,
+       "sha256": "2d9d504218efc2552f644cfabed4cb3fa6b1f37b402111cfb8d73d5354191ff0"
+      },
+      {
+       "format": "print6x",
+       "file": "closed-switch-const-u-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 503772,
+       "sha256": "ca698013c98e909674ff422c4fe880352a843d25bd9c1f805d0517105e6be04d"
+      },
+      {
+       "format": "tikz",
+       "file": "closed-switch-const-u-tikz-em-capacitor-millikan.tex",
+       "bytes": 771,
+       "sha256": "4036936750d6e0ba545cd558df2798f87fd95102d62fd0f8faa373fe3a705b39"
+      },
+      {
+       "format": "scene",
+       "file": "closed-switch-const-u-scene-em-capacitor-millikan-preset.json",
+       "bytes": 614,
+       "sha256": "c47cbbb1702beb399fbd0a2ccc3fe54c95aed3ec0270449057d7bccf5d11e37d"
+      },
+      {
+       "format": "strobe",
+       "file": "closed-switch-const-u-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 108034,
+       "sha256": "fefc76dcb35688aeada7b723b564ecf1d4de71e5bd028b85ca7f410fce605cdd"
+      },
+      {
+       "format": "webm",
+       "file": "closed-switch-const-u-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 299910,
+       "sha256": "09b15c3695eceb173c9153b0939b1ac18226bbc0d10bebc84be2de6dbd4fe2ee"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "millikan-oil-drop-balance",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-oil-drop-balance-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3370,
+       "sha256": "eac77c192c8203e8fdfca6404267a158b5b577e9f45165ad93343164e4cd9832"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-oil-drop-balance-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 818876,
+       "sha256": "fa8a5e9371ed5db91ba84927534732c0857511153f5bd75bc64c33a9328ef892"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-oil-drop-balance-tikz-em-capacitor-millikan.tex",
+       "bytes": 1309,
+       "sha256": "2fe305caae98602daa77f7dbf6c3fe8e42d1dd44c5f4111c63e037fc03a4c7fd"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-oil-drop-balance-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "43026463587a42f9bd66d59501a998c03c4692f047c515e78ac815b1b590c237"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-oil-drop-balance-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 127015,
+       "sha256": "3a4e37bf69429b20f655ed176df05f99ca806322207122436e83a3fe5eea677c"
+      },
+      {
+       "format": "webm",
+       "file": "millikan-oil-drop-balance-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 285247,
+       "sha256": "ba42d93140b6dfb2678fcac958d75a9e779dd66b0b1b8dece73064178076fee3"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "top-plate-grounded-potential",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "top-plate-grounded-potential-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3261,
+       "sha256": "df8ffbe1e9533bc7b2824a45dec9f0a1d6f49955d5e89478d028a85552699bd3"
+      },
+      {
+       "format": "print6x",
+       "file": "top-plate-grounded-potential-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 810889,
+       "sha256": "2d31170ab5444dabdbd1eb5cf28c75cc71436372069ded10b8c27143eb65c60b"
+      },
+      {
+       "format": "tikz",
+       "file": "top-plate-grounded-potential-tikz-em-capacitor-millikan.tex",
+       "bytes": 1249,
+       "sha256": "c1434f185c41ba8bec62b645cd7bccd2c8d7bfa80d439e229f23c0c2f1763af6"
+      },
+      {
+       "format": "scene",
+       "file": "top-plate-grounded-potential-scene-em-capacitor-millikan-preset.json",
+       "bytes": 604,
+       "sha256": "52f30b0bd7fe519d7d063ac69afeafb6a45ef794f180834a4e3445172d189ff1"
+      },
+      {
+       "format": "strobe",
+       "file": "top-plate-grounded-potential-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 138190,
+       "sha256": "d1872513802675dd601de50bae323e587f73fee9912c7a7537c2ee52ad77ad34"
+      },
+      {
+       "format": "webm",
+       "file": "top-plate-grounded-potential-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 249208,
+       "sha256": "f9df25d529af110c50bec9f9c039815f6b6449cb43877899547e2fed11656fc8"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "capacitor-reversed-polarity",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "capacitor-reversed-polarity-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3427,
+       "sha256": "e3da551cea2e493ba3df2ada1d683604749f5c3bc8bb2577dd176a14d93aa539"
+      },
+      {
+       "format": "print6x",
+       "file": "capacitor-reversed-polarity-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 870851,
+       "sha256": "e4e2c0fa8b20cfa1243141e22ca069596e94f99b44bc579d32e16900a3475277"
+      },
+      {
+       "format": "tikz",
+       "file": "capacitor-reversed-polarity-tikz-em-capacitor-millikan.tex",
+       "bytes": 1323,
+       "sha256": "30de93a9b45dc76224703e3eb9b07037b2ca8a05d9451032aee36a1ef63ee754"
+      },
+      {
+       "format": "scene",
+       "file": "capacitor-reversed-polarity-scene-em-capacitor-millikan-preset.json",
+       "bytes": 612,
+       "sha256": "f8458c3537dfd222319b3fe9ecc5ae61389918266c8815879674e4a98e32e346"
+      },
+      {
+       "format": "strobe",
+       "file": "capacitor-reversed-polarity-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 63310,
+       "sha256": "be247d3ce2fa0fdb07b792d8c3f893131c0050bedbe5a5ff20b9852965efd64b"
+      },
+      {
+       "format": "webm",
+       "file": "capacitor-reversed-polarity-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 286741,
+       "sha256": "5ad0eb4b4053a956c9a98243475f83c4b76c745ada423011465e4172e25f5769"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "capacitor-reference-double-gap",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "capacitor-reference-double-gap-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3260,
+       "sha256": "9906c1ab6b45cfa91c92796abe161ea6fd266baae0d2235d73b0b69b6acc736f"
+      },
+      {
+       "format": "print6x",
+       "file": "capacitor-reference-double-gap-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 801686,
+       "sha256": "2d767c685a2bb834c584aecc802949d783ae13a7f5427a28014287ee7cf6e3c4"
+      },
+      {
+       "format": "tikz",
+       "file": "capacitor-reference-double-gap-tikz-em-capacitor-millikan.tex",
+       "bytes": 1241,
+       "sha256": "91b65bcb79d8f828c8216237da0ab226aae87b9206058f9d04cc3b965aa50f3a"
+      },
+      {
+       "format": "scene",
+       "file": "capacitor-reference-double-gap-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "93a873e84e2be0e02520c688cbf9dd384a4bbf38342623b8a8f2aef3caa26d24"
+      },
+      {
+       "format": "strobe",
+       "file": "capacitor-reference-double-gap-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 188175,
+       "sha256": "6dc3d2ac8ed1abdb63a1b772f92b64173acba6f001e83fa73240d74c6e9c323f"
+      },
+      {
+       "format": "webm",
+       "file": "capacitor-reference-double-gap-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 280178,
+       "sha256": "260ea809f52bfa0cf99a97edb25c40fc9b895fe335d398c4ae853c3bd92efe7a"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "millikan-free-fall",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-free-fall-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2769,
+       "sha256": "a3a6b1f6daa9eac8297694405b43a6d17d345b41f159951046b70a89421c0c16"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-free-fall-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 803933,
+       "sha256": "9aa10c216ee75beced74dd1c90b4449ac2643aaad20ded90b9e9549cec977201"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-free-fall-tikz-em-capacitor-millikan.tex",
+       "bytes": 1044,
+       "sha256": "11f71ded03f70def74b1c16abdd19f1ae189ee9ba7db5c3bd6facde8d98a0fbb"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-free-fall-scene-em-capacitor-millikan-preset.json",
+       "bytes": 606,
+       "sha256": "9ea2ff4388f939b49796154806a50fdd104189bd274f97e73fea7ca46c453e6b"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-free-fall-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 117724,
+       "sha256": "9117edab361b9135fd7092a5819425a4a34d58b8c948ff1c65fef2036b98d6b0"
+      },
+      {
+       "format": "webm",
+       "file": "millikan-free-fall-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 163014,
+       "sha256": "7c445fea7b8b26eca89db5a9f02fc31b587a2d89f075de4cb39a41ed73098d0b"
+      }
+     ],
+     "window": [
+      0.041666666666666664,
+      0.04517539514490636
+     ]
+    },
+    {
+     "key": "millikan-rise-contact",
+     "status": "HOLD",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-rise-contact-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3370,
+       "sha256": "424a86eec29fa4a118cc3a40b52f4991b6e81d1e77a53aebd73c340302c1ef42"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-rise-contact-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 821989,
+       "sha256": "7c5dec015368028cf5384ae558622df62433aa7a38fdff1f97d36a4a1a3137fa"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-rise-contact-tikz-em-capacitor-millikan.tex",
+       "bytes": 1313,
+       "sha256": "0d312c4e95d5c539c1efed9077e357f2186d5ba86400daca950fb287b89c19f4"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-rise-contact-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "ba380d3827bb24519276c4ec9bcd8a55afeb7848a4e84c3245a4e22fd95e940a"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-rise-contact-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 127100,
+       "sha256": "716813d1074ac67f875b86c236aa5e44dc82435c1154bde3df5da1df6d3b63a6"
+      }
+     ],
+     "error": "AssertionError [ERR_ASSERTION]: physical source must move before the plate\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/ce05_e02_play_before_modal.mjs:31:1027"
+    }
+   ],
+   "base": "root",
+   "successfulDownloads": 47
+  },
+  {
+   "run": 48962180353,
+   "runner": "6b62a85aa31229c7199796a78676d6e5497e9144",
+   "archive": 16611468977,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962180353/artifacts/16611468977",
+   "zip": "sha256:ad095df9e5a48a58d66ecc40278b3f37329987913e078ef6aa117d4f98aa2918",
+   "report": "545c69475874024742a7f8e1c84a99d1f84a6b2f89062cc3c2099087295f8569",
+   "files": [
+    {
+     "key": "open-switch-distance-invariant",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "open-switch-distance-invariant-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2143,
+       "sha256": "b39c79805925fd1d708411aeacfec6a32b86e9404d1d40ac44a64de0f5974970"
+      },
+      {
+       "format": "print6x",
+       "file": "open-switch-distance-invariant-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 339985,
+       "sha256": "68dbd31ccd1ebe677d95a3af46e286f57f88cac4f56567febef5769c81856929"
+      },
+      {
+       "format": "tikz",
+       "file": "open-switch-distance-invariant-tikz-em-capacitor-millikan.tex",
+       "bytes": 693,
+       "sha256": "54f9cc7a3860562bea07f5b8c77ad73f9df81745b294b9224a0efe98b8d3add8"
+      },
+      {
+       "format": "scene",
+       "file": "open-switch-distance-invariant-scene-em-capacitor-millikan-preset.json",
+       "bytes": 607,
+       "sha256": "06cd1a277beb741b470e76247dd11192565c097a44e224ac4984ddfeff18af33"
+      },
+      {
+       "format": "strobe",
+       "file": "open-switch-distance-invariant-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 152491,
+       "sha256": "d02764ced43640dc3cc95339f3e16577c8d94344b1bd845141156a883d7af4f5"
+      },
+      {
+       "format": "webm",
+       "file": "open-switch-distance-invariant-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 287059,
+       "sha256": "93d9cc003a3b6602d8c352a0ee74d16b2c23b58ae522c5bbb6f78eeffd342ba5"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "closed-switch-const-u",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "closed-switch-const-u-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2254,
+       "sha256": "2d9d504218efc2552f644cfabed4cb3fa6b1f37b402111cfb8d73d5354191ff0"
+      },
+      {
+       "format": "print6x",
+       "file": "closed-switch-const-u-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 503772,
+       "sha256": "ca698013c98e909674ff422c4fe880352a843d25bd9c1f805d0517105e6be04d"
+      },
+      {
+       "format": "tikz",
+       "file": "closed-switch-const-u-tikz-em-capacitor-millikan.tex",
+       "bytes": 771,
+       "sha256": "4036936750d6e0ba545cd558df2798f87fd95102d62fd0f8faa373fe3a705b39"
+      },
+      {
+       "format": "scene",
+       "file": "closed-switch-const-u-scene-em-capacitor-millikan-preset.json",
+       "bytes": 614,
+       "sha256": "c47cbbb1702beb399fbd0a2ccc3fe54c95aed3ec0270449057d7bccf5d11e37d"
+      },
+      {
+       "format": "strobe",
+       "file": "closed-switch-const-u-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 108034,
+       "sha256": "fefc76dcb35688aeada7b723b564ecf1d4de71e5bd028b85ca7f410fce605cdd"
+      },
+      {
+       "format": "webm",
+       "file": "closed-switch-const-u-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 285877,
+       "sha256": "241bc402bd7193f1c8fbe85634d990cf6a5d541644a7bee0150dcd2633405c71"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "millikan-oil-drop-balance",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-oil-drop-balance-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3370,
+       "sha256": "eac77c192c8203e8fdfca6404267a158b5b577e9f45165ad93343164e4cd9832"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-oil-drop-balance-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 818876,
+       "sha256": "fa8a5e9371ed5db91ba84927534732c0857511153f5bd75bc64c33a9328ef892"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-oil-drop-balance-tikz-em-capacitor-millikan.tex",
+       "bytes": 1309,
+       "sha256": "2fe305caae98602daa77f7dbf6c3fe8e42d1dd44c5f4111c63e037fc03a4c7fd"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-oil-drop-balance-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "43026463587a42f9bd66d59501a998c03c4692f047c515e78ac815b1b590c237"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-oil-drop-balance-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 127015,
+       "sha256": "3a4e37bf69429b20f655ed176df05f99ca806322207122436e83a3fe5eea677c"
+      },
+      {
+       "format": "webm",
+       "file": "millikan-oil-drop-balance-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 270428,
+       "sha256": "829836ad8b3cc262b581f039fcf413abe0f10dfe2fe0af11568b5c313aa56d00"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "top-plate-grounded-potential",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "top-plate-grounded-potential-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3261,
+       "sha256": "df8ffbe1e9533bc7b2824a45dec9f0a1d6f49955d5e89478d028a85552699bd3"
+      },
+      {
+       "format": "print6x",
+       "file": "top-plate-grounded-potential-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 810889,
+       "sha256": "2d31170ab5444dabdbd1eb5cf28c75cc71436372069ded10b8c27143eb65c60b"
+      },
+      {
+       "format": "tikz",
+       "file": "top-plate-grounded-potential-tikz-em-capacitor-millikan.tex",
+       "bytes": 1249,
+       "sha256": "c1434f185c41ba8bec62b645cd7bccd2c8d7bfa80d439e229f23c0c2f1763af6"
+      },
+      {
+       "format": "scene",
+       "file": "top-plate-grounded-potential-scene-em-capacitor-millikan-preset.json",
+       "bytes": 604,
+       "sha256": "52f30b0bd7fe519d7d063ac69afeafb6a45ef794f180834a4e3445172d189ff1"
+      },
+      {
+       "format": "strobe",
+       "file": "top-plate-grounded-potential-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 138190,
+       "sha256": "d1872513802675dd601de50bae323e587f73fee9912c7a7537c2ee52ad77ad34"
+      },
+      {
+       "format": "webm",
+       "file": "top-plate-grounded-potential-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 252401,
+       "sha256": "d1290110310008223f9d3ab056a81d273c83ce50406f9490b3c4a809e8a5d03a"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "capacitor-reversed-polarity",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "capacitor-reversed-polarity-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3427,
+       "sha256": "e3da551cea2e493ba3df2ada1d683604749f5c3bc8bb2577dd176a14d93aa539"
+      },
+      {
+       "format": "print6x",
+       "file": "capacitor-reversed-polarity-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 870851,
+       "sha256": "e4e2c0fa8b20cfa1243141e22ca069596e94f99b44bc579d32e16900a3475277"
+      },
+      {
+       "format": "tikz",
+       "file": "capacitor-reversed-polarity-tikz-em-capacitor-millikan.tex",
+       "bytes": 1323,
+       "sha256": "30de93a9b45dc76224703e3eb9b07037b2ca8a05d9451032aee36a1ef63ee754"
+      },
+      {
+       "format": "scene",
+       "file": "capacitor-reversed-polarity-scene-em-capacitor-millikan-preset.json",
+       "bytes": 612,
+       "sha256": "f8458c3537dfd222319b3fe9ecc5ae61389918266c8815879674e4a98e32e346"
+      },
+      {
+       "format": "strobe",
+       "file": "capacitor-reversed-polarity-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 63310,
+       "sha256": "be247d3ce2fa0fdb07b792d8c3f893131c0050bedbe5a5ff20b9852965efd64b"
+      },
+      {
+       "format": "webm",
+       "file": "capacitor-reversed-polarity-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 276497,
+       "sha256": "4530455e34a720d962c71b53ddff2f17e2d3e2c263d28ba332202127e79a192e"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "capacitor-reference-double-gap",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "capacitor-reference-double-gap-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3260,
+       "sha256": "9906c1ab6b45cfa91c92796abe161ea6fd266baae0d2235d73b0b69b6acc736f"
+      },
+      {
+       "format": "print6x",
+       "file": "capacitor-reference-double-gap-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 801686,
+       "sha256": "2d767c685a2bb834c584aecc802949d783ae13a7f5427a28014287ee7cf6e3c4"
+      },
+      {
+       "format": "tikz",
+       "file": "capacitor-reference-double-gap-tikz-em-capacitor-millikan.tex",
+       "bytes": 1241,
+       "sha256": "91b65bcb79d8f828c8216237da0ab226aae87b9206058f9d04cc3b965aa50f3a"
+      },
+      {
+       "format": "scene",
+       "file": "capacitor-reference-double-gap-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "93a873e84e2be0e02520c688cbf9dd384a4bbf38342623b8a8f2aef3caa26d24"
+      },
+      {
+       "format": "strobe",
+       "file": "capacitor-reference-double-gap-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 188175,
+       "sha256": "6dc3d2ac8ed1abdb63a1b772f92b64173acba6f001e83fa73240d74c6e9c323f"
+      },
+      {
+       "format": "webm",
+       "file": "capacitor-reference-double-gap-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 257327,
+       "sha256": "a05901d1f9e4e2aa429dcb78fb42610524e4b60ffc4589ce15324961b77a48d0"
+      }
+     ],
+     "window": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "millikan-free-fall",
+     "status": "PASS",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-free-fall-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 2769,
+       "sha256": "a3a6b1f6daa9eac8297694405b43a6d17d345b41f159951046b70a89421c0c16"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-free-fall-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 803933,
+       "sha256": "9aa10c216ee75beced74dd1c90b4449ac2643aaad20ded90b9e9549cec977201"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-free-fall-tikz-em-capacitor-millikan.tex",
+       "bytes": 1044,
+       "sha256": "11f71ded03f70def74b1c16abdd19f1ae189ee9ba7db5c3bd6facde8d98a0fbb"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-free-fall-scene-em-capacitor-millikan-preset.json",
+       "bytes": 606,
+       "sha256": "9ea2ff4388f939b49796154806a50fdd104189bd274f97e73fea7ca46c453e6b"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-free-fall-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 117724,
+       "sha256": "9117edab361b9135fd7092a5819425a4a34d58b8c948ff1c65fef2036b98d6b0"
+      },
+      {
+       "format": "webm",
+       "file": "millikan-free-fall-webm-em-capacitor-millikan-recording.webm",
+       "bytes": 175042,
+       "sha256": "45d1fff2ac0eca449e0f4bf2d65b5892f39cb680bead3da5a9ba097d66933ec3"
+      }
+     ],
+     "window": [
+      0.029166666666666664,
+      0.04517539514490636
+     ]
+    },
+    {
+     "key": "millikan-rise-contact",
+     "status": "HOLD",
+     "objects": [
+      {
+       "format": "svg",
+       "file": "millikan-rise-contact-svg-em-capacitor-millikan-diagram.svg",
+       "bytes": 3370,
+       "sha256": "424a86eec29fa4a118cc3a40b52f4991b6e81d1e77a53aebd73c340302c1ef42"
+      },
+      {
+       "format": "print6x",
+       "file": "millikan-rise-contact-print6x-em-capacitor-millikan-600dpi.png",
+       "bytes": 821989,
+       "sha256": "7c5dec015368028cf5384ae558622df62433aa7a38fdff1f97d36a4a1a3137fa"
+      },
+      {
+       "format": "tikz",
+       "file": "millikan-rise-contact-tikz-em-capacitor-millikan.tex",
+       "bytes": 1313,
+       "sha256": "0d312c4e95d5c539c1efed9077e357f2186d5ba86400daca950fb287b89c19f4"
+      },
+      {
+       "format": "scene",
+       "file": "millikan-rise-contact-scene-em-capacitor-millikan-preset.json",
+       "bytes": 608,
+       "sha256": "ba380d3827bb24519276c4ec9bcd8a55afeb7848a4e84c3245a4e22fd95e940a"
+      },
+      {
+       "format": "strobe",
+       "file": "millikan-rise-contact-strobe-em-capacitor-millikan-strobe.png",
+       "bytes": 127100,
+       "sha256": "716813d1074ac67f875b86c236aa5e44dc82435c1154bde3df5da1df6d3b63a6"
+      }
+     ],
+     "error": "AssertionError [ERR_ASSERTION]: physical source must move before the plate\n    at file:///home/runner/work/PhysForge/PhysForge/docs/final-parallel/astra-final-seal-20261210/a01/ce05_e02_play_before_modal.mjs:31:1027"
+    }
+   ],
+   "base": "pages",
+   "successfulDownloads": 47
+  }
+ ],
+ "notes": [
+  "Both prefixes. On the first experiment native modal intentionally consumed the underlying Play click in all four attempts (46/48 objects each; no claim of full verification). The official shortcut listener also refuses when the modal is open. On the second experiment, true Play at the slow 0.1× lesson speed then open the modal. Both falling clocks captured only the tail and both rising runs had already contacted by the first source capture. 47/48 per path. The previous 46 per path were rehashed, not newly authored. Native browser observation only; independent FFmpeg did not run because the preceding gate was red.",
+  "Do not force-click, inject DOM state, lengthen the real physics, count a held picture as motion or relax a gate. Need a user-accessible authorized way to start the short demonstration after arming the recorder, then exact new-source revalidation."
+ ]
+}
