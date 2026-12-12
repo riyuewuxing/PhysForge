@@ -1,0 +1,31 @@
+{
+ "run": 49009297215,
+ "source": "5fd24e08153a57d0ae842d7a198b6ae4707d9751",
+ "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49009297215",
+ "conclusion": "success",
+ "jobs": [
+  [
+   "only_this_proposal",
+   150744286650,
+   "success"
+  ]
+ ],
+ "archives": [
+  {
+   "id": 16631493990,
+   "name": "a01-g27j-proposed-cert",
+   "bytes": 7172472,
+   "zip": "sha256:c8f523e6d0c095408a24e4238054be688270188fe61406aa394030145cb23e93",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49009297215/artifacts/16631493990",
+   "expiresAt": "2027-01-11T18:22:15Z"
+  },
+  {
+   "id": 16631214438,
+   "name": "a01-g27j-proposed-bases",
+   "bytes": 41801855,
+   "zip": "sha256:753f8ec5f67ee5a4b69afd65c780596ff1d85a1c9a8a28db3fd97b06946721bb",
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49009297215/artifacts/16631214438",
+   "expiresAt": "2026-12-26T18:22:16Z"
+  }
+ ]
+}

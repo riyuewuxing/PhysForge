@@ -1,0 +1,618 @@
+{
+ "product": "a470090f35bae03489b31b2710eb833c3225fd22",
+ "official": 0,
+ "receipt": {
+  "run": 49006499772,
+  "source": "9a3a5af811c463d5032bb5279a510bda57d650d6",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006499772",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "gold",
+    150735229271,
+    "success"
+   ],
+   [
+    "profile (1920)",
+    150735229553,
+    "success"
+   ],
+   [
+    "profile (1280)",
+    150735229656,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16630840736,
+    "name": "a01-g28-e10-profile-1920",
+    "bytes": 6369131,
+    "zip": "sha256:c3946c54f7ce51486a05bb579958b56710c903ddd13270998270891c0a3dc056",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006499772/artifacts/16630840736",
+    "expiresAt": "2027-01-11T17:54:22Z"
+   },
+   {
+    "id": 16629818504,
+    "name": "a01-g28-e10-profile-1280",
+    "bytes": 3510095,
+    "zip": "sha256:a9414ac9a4a538e5d293b7088040cf03ba8ccaafa96d38ab909451cca27ab312",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006499772/artifacts/16629818504",
+    "expiresAt": "2027-01-11T17:54:06Z"
+   },
+   {
+    "id": 16629763669,
+    "name": "a01-g28-four-flagships",
+    "bytes": 6224075,
+    "zip": "sha256:899f6d08b8086157b9fe6d03808db4e57adf6258c5e3a110a41af761f87818e8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006499772/artifacts/16629763669",
+    "expiresAt": "2027-01-11T17:54:49Z"
+   }
+  ]
+ },
+ "acceptedTechnical": false,
+ "raw": {
+  "olderImages": {
+   "gold/B2-matched.png": "167e6508dc9bf26187168071fec76f9c8b7e2b70175273f61f40e325b1b7d6cd",
+   "gold/B2-pair-matched.png": "e13457a46ea73dbfaa322626533948b9921c55dcb8af9b34e512b36e2e54614b",
+   "gold/B2-reference.png": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+   "gold/B3-matched.png": "d27d0004cd282b87ad7c9c68f6f43e459636c36817f0973408e020479b029391",
+   "gold/B3-pair-matched.png": "4577c46bfb21bb48f45795fc3a1531d61e89237cb7165b0c94e13002b2c03255",
+   "gold/B3-reference.png": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+   "gold/E04-matched.png": "2d26e00b361a62f56af3c1d6f42f3611b9c697c738d7e4a676be4ed4aeed8975",
+   "gold/E04-pair-matched.png": "4be6b0d1e8ae371b5f0186a254c0cfd477781058d70bf06aa70c86d09335b9eb",
+   "gold/E04-reference.png": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+   "gold/E10-body.png": "b89fa7fb769a2005b4f7da4b469ec531d23ebc7536e69eebe9e4d0698eea0d00",
+   "gold/E10-pair-body.png": "592e27fed47abcd22afc5cb7206c23f369d785076b874ed6bca19183e7e46564",
+   "gold/E10-reference.png": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387"
+  },
+  "originalsCompared": 12,
+  "zip": "sha256:899f6d08b8086157b9fe6d03808db4e57adf6258c5e3a110a41af761f87818e8",
+  "report": "9debd733fd0cdc19093375487af3861dd1325abdfc2f29e8e28883ab43078f9b",
+  "study": [
+   {
+    "id": "E04",
+    "inputs": [],
+    "boxes": {
+     "topbar": [
+      0,
+      0,
+      1024,
+      61.984375
+     ],
+     "left-catalog-rail": [
+      0,
+      0,
+      52,
+      571
+     ],
+     "right-control-panel": [
+      808.015625,
+      70.96875,
+      200,
+      478.140625
+     ],
+     "formula-card": [
+      815.015625,
+      301.015625,
+      186,
+      110.953125
+     ],
+     "floating-scope-dock": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "simulation-canvas": [
+      53,
+      62.984375,
+      972,
+      509
+     ]
+    },
+    "physical": {
+     "t": 1.4166666666666667,
+     "v": 1.19296800823244,
+     "I": 2.10527399382567,
+     "F": 3.1579109907385052,
+     "K": 3.2021385044986697,
+     "W": 21.473424148183923
+    }
+   },
+   {
+    "id": "B3",
+    "inputs": [
+     {
+      "key": "animateSweep",
+      "start": true,
+      "actual": false,
+      "why": "Reference is fixed at 35 deg with transmitted ray at t=1.42; auto sweep is a different physical state."
+     }
+    ],
+    "boxes": {
+     "topbar": [
+      0,
+      0,
+      1024,
+      61.984375
+     ],
+     "left-catalog-rail": [
+      0,
+      0,
+      52,
+      571
+     ],
+     "right-control-panel": [
+      808.015625,
+      70.96875,
+      200,
+      487.015625
+     ],
+     "formula-card": [
+      815.015625,
+      301.015625,
+      186,
+      187.921875
+     ],
+     "simulation-canvas": [
+      53,
+      62.984375,
+      972,
+      509
+     ]
+    },
+    "physical": {
+     "i": 35,
+     "r": 59.35755096415355,
+     "R": 0.0861379914688122,
+     "critical": 41.810314895778596
+    }
+   },
+   {
+    "id": "B2",
+    "inputs": [
+     {
+      "key": "internalR",
+      "start": 1,
+      "actual": 1.5,
+      "step": 0.1
+     },
+     {
+      "key": "sliderR",
+      "start": 10,
+      "actual": 10.5,
+      "step": 0.5
+     }
+    ],
+    "boxes": {
+     "topbar": [
+      0,
+      0,
+      1024,
+      61.984375
+     ],
+     "left-catalog-rail": [
+      0,
+      0,
+      52,
+      571
+     ],
+     "right-control-panel": [
+      808.015625,
+      70.96875,
+      200,
+      487.015625
+     ],
+     "formula-card": [
+      815.015625,
+      301.015625,
+      186,
+      188.921875
+     ],
+     "simulation-canvas": [
+      53,
+      62.984375,
+      972,
+      509
+     ]
+    },
+    "physical": {
+     "V": 3.0738488685045366,
+     "lampA": 0.5187207733952595,
+     "lowerA": 0.29274751128614634,
+     "supplyA": 0.8114682846814059,
+     "U": 10.782797572977891,
+     "P": 1.5944692623708165
+    }
+   },
+   {
+    "id": "E10",
+    "inputs": [],
+    "boxes": {
+     "fullscreen-formula": [
+      835.984375,
+      15.984375,
+      172.03125,
+      195.984375
+     ],
+     "fullscreen-controls": [
+      384.0078125,
+      497.03125,
+      255.984375,
+      60.984375
+     ],
+     "three-stage-container": [
+      0,
+      0,
+      1024,
+      571
+     ]
+    },
+    "physical": "reference clock unspecified, no state equality"
+   }
+  ]
+ },
+ "old": "0EB47_FOUR_REFERENCES_AND_E10_SCOPE.json",
+ "profiles": [
+  {
+   "reports": {
+    "profile/compositor-proof.json": "9a070301f84d4e754c91172079824cb479977d1e04500b7c782dcf8d599460a8",
+    "profile/paused-samples.json": "81b465f557c8f2bf9671a52e02b4bd8fde55c77271b78b891afdc08c05e8b18c",
+    "profile/playing-samples.json": "1cd4e11d3e44d0ecd373f19091f0aef830d40ee3b329d16d7b44d88e3feb7bf5",
+    "profile/paused.cpuprofile": "47d253ca19db21c22ec41b62a52335c3ee6b2dda17b4a26cd9a3de8b08f18525",
+    "profile/playing.cpuprofile": "fb68826f91b8758afd8ce1af054b79fdd680970cf112f6c0cc8c16f9ba9dc068",
+    "profile/profile.json": "ef484e456287ebaf8e4ef3562ac1a22ee227e93333abc3d0ab79138b46d2cc3b"
+   },
+   "product": "a470090f35bae03489b31b2710eb833c3225fd22",
+   "zip": "sha256:a9414ac9a4a538e5d293b7088040cf03ba8ccaafa96d38ab909451cca27ab312",
+   "arm": [
+    {
+     "arm": "paused",
+     "n": 60,
+     "changed": 0,
+     "changedDrawPerSecond": 0,
+     "steps240": [
+      0
+     ],
+     "p50": 16.699999999999818,
+     "p95": 16.800000000000182,
+     "p99": 16.800000000000182,
+     "window": 983.2999999999993,
+     "timing": {
+      "JSEventListeners": [
+       268,
+       268
+      ],
+      "Nodes": [
+       1103,
+       1103
+      ],
+      "JSHeapUsedSize": [
+       17346828,
+       19015336
+      ],
+      "TaskDuration": [
+       4.447846,
+       4.618233
+      ],
+      "ScriptDuration": [
+       1.078122,
+       1.085975
+      ],
+      "LayoutDuration": [
+       0.121367,
+       0.121367
+      ]
+     },
+     "first": 0,
+     "last": 0,
+     "damage": 1,
+     "measured": {
+      "draws": 0,
+      "triangles": 0,
+      "uploadBytes": 0,
+      "uploadCalls": 0,
+      "glDispatchMs": 0,
+      "commits": 0,
+      "shaders": 0,
+      "programs": 0
+     },
+     "gcMS": [],
+     "gpuTimers": 0
+    },
+    {
+     "arm": "playing",
+     "n": 150,
+     "changed": 149,
+     "changedDrawPerSecond": 9.500915021010414,
+     "steps240": [
+      12
+     ],
+     "p50": 100.09999999999854,
+     "p95": 116.70000000000073,
+     "p99": 133.20000000000073,
+     "window": 15682.699999999999,
+     "timing": {
+      "JSEventListeners": [
+       344,
+       2805
+      ],
+      "Nodes": [
+       1111,
+       1032
+      ],
+      "JSHeapUsedSize": [
+       21031988,
+       20397404
+      ],
+      "TaskDuration": [
+       4.947156,
+       21.06038
+      ],
+      "ScriptDuration": [
+       1.134513,
+       2.458297
+      ],
+      "LayoutDuration": [
+       0.122403,
+       0.181736
+      ]
+     },
+     "first": 0.31666666666666615,
+     "last": 7.766666666666386,
+     "damage": 0.2019867281088609,
+     "measured": {
+      "draws": 21918,
+      "triangles": 15126390,
+      "uploadBytes": 12916512,
+      "uploadCalls": 596,
+      "glDispatchMs": 19.700000000200816,
+      "commits": 138,
+      "shaders": 0,
+      "programs": 0
+     },
+     "gcMS": [
+      35.638
+     ],
+     "gpuTimers": 0
+    }
+   ],
+   "gl": {
+    "canvas": [
+     1213,
+     641
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "extTimerPresent": false,
+    "attributes": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": true,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "bounding": {
+     "x": 66,
+     "y": 78.5,
+     "width": 1213,
+     "height": 641,
+     "top": 78.5,
+     "right": 1279,
+     "bottom": 719.5,
+     "left": 66
+    },
+    "fieldLines": "33",
+    "conductors": "10"
+   },
+   "viewport": [
+    1280,
+    720
+   ],
+   "stage": {
+    "x": 66,
+    "y": 78.5,
+    "width": 1213,
+    "height": 641
+   },
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "composited": {
+    "stageRect": [
+     369,
+     225,
+     951,
+     578
+    ],
+    "note": "Compositor-capture arm only; JPEG/downsample differences audited. Not native presentation rate. Physical and draw timing use a separate arm.",
+    "distinctCropSHA": 24,
+    "substantialTransitions": 23,
+    "frameCount": 25
+   }
+  },
+  {
+   "reports": {
+    "profile/compositor-proof.json": "d551a1e22ccf050910d230c3deccae5899fead2c1999c75fff3ea4c311927161",
+    "profile/paused-samples.json": "e204da3c759a3f8b311df37656451f640c82716590c4e61a6454982553c3b62a",
+    "profile/paused.cpuprofile": "c4fa5ada5146a808ce514a2a4a7ad47cba493002172961d602a90117a8548748",
+    "profile/playing-samples.json": "e5fbaae7b72272b9318a24b13b1ce2f3f8afb666205e8a1243fd73a9efbcb75d",
+    "profile/playing.cpuprofile": "38644768acf5fc52585bfafe51aefda15b5c8f56c643e776744317935b9da116",
+    "profile/profile.json": "732084e23f7144010174ddb4e8a61d793d8337cde6a6757700ec2427ae945bb2"
+   },
+   "product": "a470090f35bae03489b31b2710eb833c3225fd22",
+   "zip": "sha256:c3946c54f7ce51486a05bb579958b56710c903ddd13270998270891c0a3dc056",
+   "arm": [
+    {
+     "arm": "paused",
+     "n": 60,
+     "changed": 0,
+     "changedDrawPerSecond": 0,
+     "steps240": [
+      0
+     ],
+     "p50": 16.699999999999818,
+     "p95": 16.800000000000182,
+     "p99": 16.800000000000182,
+     "window": 983.3000000000002,
+     "timing": {
+      "JSEventListeners": [
+       241,
+       241
+      ],
+      "Nodes": [
+       1030,
+       1030
+      ],
+      "JSHeapUsedSize": [
+       13827848,
+       15478592
+      ],
+      "TaskDuration": [
+       6.094472,
+       6.269287
+      ],
+      "ScriptDuration": [
+       1.400159,
+       1.409092
+      ],
+      "LayoutDuration": [
+       0.127932,
+       0.127932
+      ]
+     },
+     "first": 0,
+     "last": 0,
+     "damage": 1,
+     "measured": {
+      "draws": 0,
+      "triangles": 0,
+      "uploadBytes": 0,
+      "uploadCalls": 0,
+      "glDispatchMs": 0,
+      "commits": 0,
+      "shaders": 0,
+      "programs": 0
+     },
+     "gcMS": [],
+     "gpuTimers": 0
+    },
+    {
+     "arm": "playing",
+     "n": 150,
+     "changed": 149,
+     "changedDrawPerSecond": 6.492629340584163,
+     "steps240": [
+      12
+     ],
+     "p50": 166.59999999999854,
+     "p95": 183.39999999999782,
+     "p99": 183.40000000000146,
+     "window": 22949.1,
+     "timing": {
+      "JSEventListeners": [
+       317,
+       2083
+      ],
+      "Nodes": [
+       1038,
+       1032
+      ],
+      "JSHeapUsedSize": [
+       15652964,
+       24277708
+      ],
+      "TaskDuration": [
+       6.719263,
+       30.383173
+      ],
+      "ScriptDuration": [
+       1.468743,
+       2.880744
+      ],
+      "LayoutDuration": [
+       0.128975,
+       0.185
+      ]
+     },
+     "first": 0.31666666666666615,
+     "last": 7.766666666666386,
+     "damage": 0.21060657159503962,
+     "measured": {
+      "draws": 21866,
+      "triangles": 15120068,
+      "uploadBytes": 12916512,
+      "uploadCalls": 596,
+      "glDispatchMs": 20.39999999999418,
+      "commits": 148,
+      "shaders": 0,
+      "programs": 0
+     },
+     "gcMS": [
+      41.2
+     ],
+     "gpuTimers": 0
+    }
+   ],
+   "gl": {
+    "canvas": [
+     1821,
+     962
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "extTimerPresent": false,
+    "attributes": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": true,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "bounding": {
+     "x": 98.5,
+     "y": 117.25,
+     "width": 1821,
+     "height": 962,
+     "top": 117.25,
+     "right": 1919.5,
+     "bottom": 1079.25,
+     "left": 98.5
+    },
+    "fieldLines": "33",
+    "conductors": "10"
+   },
+   "viewport": [
+    1920,
+    1080
+   ],
+   "stage": {
+    "x": 98.5,
+    "y": 117.25,
+    "width": 1821,
+    "height": 962
+   },
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "composited": {
+    "stageRect": [
+     553,
+     338,
+     1427,
+     867
+    ],
+    "note": "Compositor-capture arm only; JPEG/downsample differences audited. Not native presentation rate. Physical and draw timing use a separate arm.",
+    "distinctCropSHA": 24,
+    "substantialTransitions": 23,
+    "frameCount": 25
+   }
+  }
+ ],
+ "guard": "Each dual panel is decoded byte for byte and compared to both sources. Clock given by earliest three references checked against exactly 85 regular click steps; the other has no reference clock. The electronic and optical controls in the report, not OCR, are used for physical comparisons. Software-only crop summary is independent of draw timing. No physical GPU inference."
+}
