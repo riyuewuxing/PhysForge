@@ -245,7 +245,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
-      - name: Vite scope test: isolated capacitor owner branch must leave original controls byte-identical
+      - name: Vite scope test of isolated capacitor owner branch must leave original controls byte-identical
         run: |
           set -euo pipefail
           for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
