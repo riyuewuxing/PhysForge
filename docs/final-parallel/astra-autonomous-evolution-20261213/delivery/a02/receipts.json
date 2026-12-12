@@ -1,0 +1,2250 @@
+{
+ "inventoryHash": "f716f2b77571b7dbc50613414f06b68e92251f5b635cbd8e77855bdc6e6b82a8",
+ "members": 2011,
+ "originalWrapper": "PhysForge-A02-G27K-G29-originals-20261213.zip",
+ "records": {
+  "16631239779": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 8,
+   "bytes": 1780426,
+   "decoder": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+   "expires": "2027-01-11T18:36:18Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "pages",
+   "inventory": "1d5f4a608fa646e1e53b2874bc59dccc5a01b648e06ac62484ccf6fd28e71f0f",
+   "members": 11,
+   "name": "a01-g27k-static-lightcount-pages",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "browser": null,
+     "path": "evidence/exports-pages-lightcount/report.json",
+     "rows": [
+      {
+       "formats": 6,
+       "frames": 11,
+       "held": false,
+       "key": "half-life-mc-ensemble",
+       "span": 0.733,
+       "unique": 11
+      }
+     ],
+     "sha256": "716cc2f81e1e2aefc164e23b7e9b5bfb8a36b3c5ac53e82afb71e5d499da0b1e"
+    }
+   ],
+   "run": 49010886053,
+   "sha256": "0397158c1badee16abaeec5d64da91d601a6b17185061d0498919d10614e910d",
+   "source": "5ca6a6543196a69b82dad8bbdf4c270dc24bd059"
+  },
+  "16631514478": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 16443735,
+   "expires": "2027-01-11T18:37:50Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "web",
+   "inventory": "5ff685514a41b47383eacde5c202a6b2b92f991ccfe49f933adfc406c3d49d03",
+   "members": 44,
+   "name": "a01-g27k-current-web-1920",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-1920-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "22327c1e9e99e28208cead46b1dbe29fb4ec613d9cc6bc7609c736f731355827",
+     "theme": "chalkboard",
+     "viewport": [
+      1920,
+      1080
+     ]
+    },
+    {
+     "areaGain": [
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-1920-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "c2cec78cea4e6e2c42d4b69e841c637a3aaca88055a9f067119e7de4669cd1b9",
+     "theme": "projector",
+     "viewport": [
+      1920,
+      1080
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-web-1920/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "21ff9da651ced7452fa9e0d6bdbd5b6b0f2ff1012132fa21680bf1f6011a1bba"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "7e553c21ca8d9b98cc211246cf9e7c2e1079d3f2a2914c175d10a5547d4ac5bc",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 1920
+  },
+  "16631714052": {
+   "admission": "historical-only; no transfer",
+   "bytes": 96767,
+   "expires": "2027-01-11T18:35:10Z",
+   "finding": "4 E10 files 15 assertions; only trial",
+   "inventory": "d3fd14b0323a76bcfd8f3eb4e83eb4afeab4c88e417f8779b48bf9b1c2bf23b3",
+   "members": 10,
+   "name": "a01-g29-proposed-cert",
+   "product": "trial:a4ba13aa0e565b46b6ed5fdc942627d85a3de003:4ce9924da25acdd485bc97186ce0d19c80d76366",
+   "run": 49010696883,
+   "sha256": "d3dd5807d1d74f61f97e3b515ee1089e2c2712210925af2d4e448c10aaf0a4c9",
+   "source": "ee2bcf297aa34eb413cd7e00635d0e8edb137a33",
+   "tests": {
+    "e10ComponentDamage.test.ts": 3,
+    "e10FrameDamage.test.ts": 4,
+    "e10LocalCoverage.test.ts": 2,
+    "e10SceneFocus.test.ts": 6
+   }
+  },
+  "16631784376": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 59,
+   "bytes": 8977582,
+   "expires": "2027-01-11T18:36:39Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "file",
+   "inventory": "80635e5dbaea4fb225937e3d31bac4d844a8bcf3e11b5b593b185b2cb30dd070",
+   "members": 67,
+   "name": "a01-g27k-current-file-1729",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.2454939154739744,
+      1.2382007241618473,
+      1.2382007241618473,
+      1.2708152657250336,
+      1.2708152657250336,
+      1.2382007241618473
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-1729-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "c5357cdf2ceff59ee6ac95e4ac7a01a5b71f8436b132cd6014bc9f808a42a04e",
+     "theme": "chalkboard",
+     "viewport": [
+      1729,
+      863
+     ]
+    },
+    {
+     "areaGain": [
+      1.2454939154739744,
+      1.2382007241618473,
+      1.2382007241618473,
+      1.2708152657250336,
+      1.2708152657250336,
+      1.2382007241618473
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-1729-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "7d375908d95ca23251573c8937dbde7044b03cf206b6d9073da65c7b936d1733",
+     "theme": "projector",
+     "viewport": [
+      1729,
+      863
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-file-1729/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "cff42aaa520a98442ece464d9f37d80bdf29ea530967466df4f41a21f3dc0612"
+    },
+    {
+     "browser": "158.0.8127.88",
+     "path": "scoped-file-classroom/report.json",
+     "rows": [
+      [
+       "hall-electron-vs-hole",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       3
+      ]
+     ],
+     "sha256": "2a25b5cdebe7895f833aff99610144b55db50ed20e66b75e1d94c81d6c09f8aa"
+    },
+    {
+     "browser": "158.0.8127.88",
+     "path": "scoped-file-counts/report.json",
+     "rows": [
+      [
+       "half-life-mc-ensemble",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       6
+      ]
+     ],
+     "sha256": "250e64b848deab3742702ab037382ac19a4769a1aae12dbf605fcbce17fc2384"
+    },
+    {
+     "browser": "158.0.8127.88",
+     "path": "scoped-file-optical/report.json",
+     "rows": [
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       3
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       3
+      ]
+     ],
+     "sha256": "cea581c1ad48fb111ec9bac471535948e2b65e3285146bbb2766141423c508f1"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "055f268c10160417cc10b122e50f51f48ea720ae7241948ba5de56d11773b5ad",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 1729
+  },
+  "16631973954": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 8168154,
+   "expires": "2027-01-11T18:37:04Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "file",
+   "inventory": "abeb241bbeb1a1268876c7280733c7aafba8328a4459567af542f5b5e1ca78dc",
+   "members": 44,
+   "name": "a01-g27k-current-file-2560",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.159181698254546,
+      1.1418048502643339,
+      1.1418048502643339,
+      1.159181698254546,
+      1.159181698254546,
+      1.1418048502643339
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-2560-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "9be199591778a6d22de71b4e6e96e24ec402c9c3ff753c9dfd6cd1aa409ca37a",
+     "theme": "chalkboard",
+     "viewport": [
+      2560,
+      1440
+     ]
+    },
+    {
+     "areaGain": [
+      1.159181698254546,
+      1.1418048502643339,
+      1.1418048502643339,
+      1.159181698254546,
+      1.159181698254546,
+      1.1418048502643339
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-2560-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "5ed8aa0cfa739f62f536ec786057a241a8b42e443aebe0945badcdb2391045d7",
+     "theme": "projector",
+     "viewport": [
+      2560,
+      1440
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-file-2560/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "9d5b039edc272e7620bf67ec7e7d988c03e49a86893271e582228a5ddd8c7027"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "3da5c3976769243ba8097a9747c60f23f2d4c200a4384aef3baf92779a462c38",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 2560
+  },
+  "16632044010": {
+   "admission": "historical-only; no transfer",
+   "baselineDrift": 0.16089290886002638,
+   "browser": "158.0.8127.88",
+   "bytes": 21883197,
+   "cadence": [
+    {
+     "area": 0.21448373656042927,
+     "arm": "A",
+     "drawCalls": 26434,
+     "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "hash": "8e76f01128a8747a2a45c7a2be5197911aecfd68858513b942b00629c743d5e0",
+     "hz": 11.514325740275192,
+     "p50": 83.39999999999964,
+     "p95": 116.59999999999854,
+     "phase": "baseline",
+     "physical": 180,
+     "submittedTriangles": 18468828
+    },
+    {
+     "area": 0.2091082898877778,
+     "arm": "B",
+     "drawCalls": 26475,
+     "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "hash": "2babe417a8c557ec12c2a81c408fae9baca0eca072f14e3117e72f7c7f0c09c6",
+     "hz": 12.736329672817842,
+     "p50": 83.29999999999927,
+     "p95": 100,
+     "phase": "candidate",
+     "physical": 180,
+     "submittedTriangles": 18439252
+    },
+    {
+     "area": 0.2092442414513646,
+     "arm": "C",
+     "drawCalls": 26474,
+     "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "hash": "087bb60d0b2d199df744e78bba28597881197c8c20d97e48c7595818e7d0e9b2",
+     "hz": 13.416715737062185,
+     "p50": 66.80000000000109,
+     "p95": 83.40000000000146,
+     "phase": "candidate",
+     "physical": 180,
+     "submittedTriangles": 18438540
+    },
+    {
+     "area": 0.21108847659131183,
+     "arm": "D",
+     "drawCalls": 26474,
+     "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "hash": "b717bfd64b1bcfe8695cade02af21c3963dacbca049b7f374a91b9a324219780",
+     "hz": 13.366899102189944,
+     "p50": 83.20000000000073,
+     "p95": 83.40000000000055,
+     "phase": "baseline",
+     "physical": 180,
+     "submittedTriangles": 18438540
+    }
+   ],
+   "expires": "2027-01-11T18:38:30Z",
+   "finding": "full snapshots identical at sampled states; timing confounded, no 60 Hz",
+   "frames": 9,
+   "host": "pages",
+   "inventory": "b248bf57489301f46cc826bd46f67bece3d4b30568dff148e0f2c8d4dad6f198",
+   "members": 35,
+   "name": "a01-g29-comparison-1920",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "relativeMean": 0.051115673583892685,
+   "run": 49010964590,
+   "sha256": "5fd3fd55aced3a3121aca12e2fcfafe6c34380f672f64daf6ec677a99b703423",
+   "source": "5a13b2200cf63e538582226e027e6d9b7e744a54",
+   "trial": "trial:a4ba13aa0e565b46b6ed5fdc942627d85a3de003:4ce9924da25acdd485bc97186ce0d19c80d76366",
+   "warmDelta": -0.02172354223892925,
+   "width": 1920
+  },
+  "16632078587": {
+   "admission": "historical-only; no transfer",
+   "bound": "7066b4392574042b294ab563e0d2cbaec530413fce3565a29c7a7d19af84ae17",
+   "boundObjects": 16,
+   "bytes": 3606890,
+   "decoder": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+   "expires": "2027-01-11T18:36:45Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "root",
+   "inventory": "24ef39d83fcce0138e2db2f0e9caed49658bff2b257178065fcfde8085d05ed9",
+   "members": 19,
+   "name": "a01-g27k-static-events-root",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "browser": null,
+     "path": "evidence/exports-root-events/report.json",
+     "rows": [
+      {
+       "formats": 6,
+       "frames": 65,
+       "held": true,
+       "key": "hall-electron-vs-hole",
+       "span": 1.618,
+       "unique": 46
+      },
+      {
+       "formats": 6,
+       "frames": 57,
+       "held": true,
+       "key": "flowmeter-open-circuit",
+       "span": 1.4029999999999998,
+       "unique": 31
+      }
+     ],
+     "sha256": "3f29e1d722184781c0242f9a80d1838c0064de083425f56e3189e49d1d714a34"
+    }
+   ],
+   "run": 49010886053,
+   "sha256": "390e20be9a5de744b81464b186926ebf5dc4b0b9fcb6d008d91b56a2440fee9b",
+   "source": "5ca6a6543196a69b82dad8bbdf4c270dc24bd059"
+  },
+  "16632123192": {
+   "admission": "historical-only; no transfer",
+   "bytes": 2222,
+   "expires": "2027-01-11T18:37:17Z",
+   "finding": "lexical trace only; no whole-bundle equivalence",
+   "inventory": "b912eef53ef93be7a36af5b4ddf219df5bf7865740d6e8d55b273e014d2a5df3",
+   "members": 1,
+   "name": "a01-g27k-dups-lexical",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "routes": {
+    "pages-dist/": {
+     "bindings": [
+      3688
+     ],
+     "importsOnly": 252,
+     "unchanged": 388,
+     "urls": 607
+    },
+    "root-dist/": {
+     "bindings": [
+      3688
+     ],
+     "importsOnly": 252,
+     "unchanged": 388,
+     "urls": 607
+    }
+   },
+   "run": 49011012069,
+   "sha256": "a1953cf6a487af313f224399ebd272f8c6020561b2a54a70001fbd708cd4ab00",
+   "source": "7200d1c485b5b904775f983cb1b97acecabf2072"
+  },
+  "16632283885": {
+   "admission": "historical-only; no transfer",
+   "baselineDrift": 0.22383057571178977,
+   "browser": "158.0.8127.88",
+   "bytes": 10942753,
+   "cadence": [
+    {
+     "area": 0.20774959486717154,
+     "arm": "A",
+     "drawCalls": 26494,
+     "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "hash": "a141da8107a799f577f310cfb9dfba3f08da288182b3803b921f72255d89c657",
+     "hz": 9.145179728184935,
+     "p50": 116.60000000000036,
+     "p95": 150,
+     "phase": "baseline",
+     "physical": 180,
+     "submittedTriangles": 18469174
+    },
+    {
+     "area": 0.20281732122108595,
+     "arm": "B",
+     "drawCalls": 26527,
+     "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "hash": "6ef1ac7c577c1e81968dd5e53dd5bbade2114edd1045daca5ea51da95fe63e92",
+     "hz": 11.563664396762173,
+     "p50": 83.39999999999964,
+     "p95": 100.10000000000036,
+     "phase": "candidate",
+     "physical": 180,
+     "submittedTriangles": 18444816
+    },
+    {
+     "area": 0.20297114390120982,
+     "arm": "C",
+     "drawCalls": 26526,
+     "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "hash": "0cd86b596d4a61adcd576dab95bc30714c4768be025658287aaec329a6e49d79",
+     "hz": 11.588380716934488,
+     "p50": 83.39999999999782,
+     "p95": 100.09999999999854,
+     "phase": "candidate",
+     "physical": 180,
+     "submittedTriangles": 18444862
+    },
+    {
+     "area": 0.2037426518991685,
+     "arm": "D",
+     "drawCalls": 26534,
+     "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "hash": "79e9c34a680d21ffe48505fb6a6ea7afba04742f53a9bd32bf5dfb66322ca6bb",
+     "hz": 11.192150571732359,
+     "p50": 83.39999999999964,
+     "p95": 100.10000000000036,
+     "phase": "baseline",
+     "physical": 180,
+     "submittedTriangles": 18438670
+    }
+   ],
+   "expires": "2027-01-11T18:38:59Z",
+   "finding": "full snapshots identical at sampled states; timing confounded, no 60 Hz",
+   "frames": 9,
+   "host": "pages",
+   "inventory": "4a453aa0fa87f8a8841644513d3f0ae396afa5f27c1cc9bc68414699695ae14b",
+   "members": 35,
+   "name": "a01-g29-comparison-1280",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "relativeMean": 0.13840139154305864,
+   "run": 49010964590,
+   "sha256": "f5e0c5d1405a11753be313f8505834d5a6ad4d9564cd68c12bd14271e134388e",
+   "source": "5a13b2200cf63e538582226e027e6d9b7e744a54",
+   "trial": "trial:a4ba13aa0e565b46b6ed5fdc942627d85a3de003:4ce9924da25acdd485bc97186ce0d19c80d76366",
+   "warmDelta": 0.034298322083470056,
+   "width": 1280
+  },
+  "16632327072": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 10351585,
+   "expires": "2027-01-11T18:37:11Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "file",
+   "inventory": "f5ff62a069e48ab5b97e3225366057c063e28927c8c6bf1734a8dd6822f08bf7",
+   "members": 44,
+   "name": "a01-g27k-current-file-3840",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.1008407888407887,
+      1.0865557708704752,
+      1.0865557708704752,
+      1.1008407888407887,
+      1.1008407888407887,
+      1.0865557708704752
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-3840-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "a5245912f42b87f02271a2f6787b13f9033e1fc9bfd2d20930d0dfcf05477f61",
+     "theme": "chalkboard",
+     "viewport": [
+      3840,
+      2160
+     ]
+    },
+    {
+     "areaGain": [
+      1.1008407888407887,
+      1.0865557708704752,
+      1.0865557708704752,
+      1.1008407888407887,
+      1.1008407888407887,
+      1.0865557708704752
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-3840-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "467af51ce37b3946d7e5dbc5502a3d990b5cc9f5abb1e219c8c79b808400b384",
+     "theme": "projector",
+     "viewport": [
+      3840,
+      2160
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-file-3840/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "82fed899c738dc21f9ed1d97a0142735e09325725e46f25e0a2d81804c1aa001"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "9a9182edb15b40b2a16721700248725692aef4727f9dad8986b7c74b92ca33b4",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 3840
+  },
+  "16632343538": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 59,
+   "bytes": 22380976,
+   "expires": "2027-01-11T18:38:23Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "web",
+   "inventory": "a5a3126d62803022d404f9d3b812886bd2ea21ff9f29c6817addc241fcfcd5a9",
+   "members": 67,
+   "name": "a01-g27k-current-web-1729",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-1729-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "88f18c988a6e2a3e23e9c28a3e7d95eaf8e61a7e5187d12c5634c431e9629627",
+     "theme": "chalkboard",
+     "viewport": [
+      1729,
+      863
+     ]
+    },
+    {
+     "areaGain": [
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-1729-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "42606549489b6e1d98836defd5da94d847612fae6e5187b1bbcbb5675a6b8af2",
+     "theme": "projector",
+     "viewport": [
+      1729,
+      863
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-web-1729/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "7eaee0fda92aa5cd25ddcf6a84681eda45791414e6516825696c6b76fa29af15"
+    },
+    {
+     "browser": "158.0.8127.88",
+     "path": "scoped-web-classroom/report.json",
+     "rows": [
+      [
+       "hall-electron-vs-hole",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       3
+      ]
+     ],
+     "sha256": "efbc959bd1b2daf02a26bd1495c036a5f83bb460b1a311869dbc1fbb4e4e27fc"
+    },
+    {
+     "browser": "158.0.8127.88",
+     "path": "scoped-web-counts/report.json",
+     "rows": [
+      [
+       "half-life-mc-ensemble",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       6
+      ]
+     ],
+     "sha256": "a86a611772e2421a23b3b05b7a45ce90f938db82e1034a7a845f5b7ecbd404f9"
+    },
+    {
+     "browser": "158.0.8127.88",
+     "path": "scoped-web-optical/report.json",
+     "rows": [
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       3
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "VERIFIED_NARROW_NATIVE_SCIENCE_AND_UI",
+       3
+      ]
+     ],
+     "sha256": "8534b37c725cd111627bba6a1a56ed329bb0e1e3a7e2104ae00bdcab8ee03f73"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "fc8db8757a06c93573987c8315bc0a7d35eade8f39869036293bd16e01ad53ba",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 1729
+  },
+  "16632348331": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 7104561,
+   "expires": "2027-01-11T18:37:28Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "web",
+   "inventory": "2b901374bcbceb0b92b4785b1cf7e8118cfc299876034b91147ebc438d5331fc",
+   "members": 44,
+   "name": "a01-g27k-current-web-1024",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-1024-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "608e88a8bdfff9d8eaca0931f4ca9687c6248499c73b51acb308cc92cbc06df7",
+     "theme": "chalkboard",
+     "viewport": [
+      1024,
+      571
+     ]
+    },
+    {
+     "areaGain": [
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-1024-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "f0c1c3db3231dd242499050184ce1e068ebe89a64193c7749381ccb9344ce800",
+     "theme": "projector",
+     "viewport": [
+      1024,
+      571
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-web-1024/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "6ba8f0dec1ee9740f9cb9cdb5d84ae4ca86007e57239cc035a2e7f65e7af1210"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "09ce3fcc24987d8f37f71190da69137f7c81ed24ac388a60e8c9c093238dcb1e",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 1024
+  },
+  "16632442613": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 16,
+   "bytes": 3378322,
+   "decoder": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+   "expires": "2027-01-11T18:36:30Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "pages",
+   "inventory": "7c73062ac9758098575f313045ab0fb3471f8d95b49c3b1b30c7b13271ad479a",
+   "members": 19,
+   "name": "a01-g27k-static-events-pages",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "browser": null,
+     "path": "evidence/exports-pages-events/report.json",
+     "rows": [
+      {
+       "formats": 6,
+       "frames": 76,
+       "held": true,
+       "key": "hall-electron-vs-hole",
+       "span": 1.546,
+       "unique": 38
+      },
+      {
+       "formats": 6,
+       "frames": 70,
+       "held": true,
+       "key": "flowmeter-open-circuit",
+       "span": 1.397,
+       "unique": 34
+      }
+     ],
+     "sha256": "1ea47c65ec23f9157a72e0203fd4155fa486ded2cda9c10e2cbb1b702bf47ecf"
+    }
+   ],
+   "run": 49010886053,
+   "sha256": "98ec22c899e36267491efa69a93535e2b3e5b4f33306d45e5d39e843736e67d6",
+   "source": "5ca6a6543196a69b82dad8bbdf4c270dc24bd059"
+  },
+  "16632462517": {
+   "admission": "historical-only; no transfer",
+   "bound": "7066b4392574042b294ab563e0d2cbaec530413fce3565a29c7a7d19af84ae17",
+   "boundObjects": 8,
+   "bytes": 1867261,
+   "decoder": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+   "expires": "2027-01-11T18:36:25Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "root",
+   "inventory": "9acd5afb0de4a607907a84f1c497880e75e133b288688c5551b1a76e046a480e",
+   "members": 11,
+   "name": "a01-g27k-static-lightcount-root",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "browser": null,
+     "path": "evidence/exports-root-lightcount/report.json",
+     "rows": [
+      {
+       "formats": 6,
+       "frames": 17,
+       "held": false,
+       "key": "half-life-mc-ensemble",
+       "span": 1.4529999999999998,
+       "unique": 17
+      }
+     ],
+     "sha256": "4f54cc6c6089caf6564578417e0d274552a5f78a1f1955d4b0620fc2324ad16a"
+    }
+   ],
+   "run": 49010886053,
+   "sha256": "1aa55dd079523678de4259d88049120fd82a0c204ec22a339632087ac5f59d16",
+   "source": "5ca6a6543196a69b82dad8bbdf4c270dc24bd059"
+  },
+  "16632463043": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 23557045,
+   "expires": "2027-01-11T18:38:46Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "web",
+   "inventory": "ccf934443cc0c3ae15044b5e602eea6ff2e9e18707f9024adbef06808e54b306",
+   "members": 44,
+   "name": "a01-g27k-current-web-2560",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-2560-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "56cc783970c6928175e04b4828bc9b0d1e425fc41f12ee90eefc86514e9d8b6a",
+     "theme": "chalkboard",
+     "viewport": [
+      2560,
+      1440
+     ]
+    },
+    {
+     "areaGain": [
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-2560-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "9d7a8c900a3bfe97fae15006f0e446a8a8ff8ae68b08f512ae36df8c69afc7d1",
+     "theme": "projector",
+     "viewport": [
+      2560,
+      1440
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-web-2560/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "bb1dcbde03c0c8dcd084842335257c1a5a2207a029254e8ce32edf5fcc9182da"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "9e58403c28d94df9d5b92b0195d3b3735b2b5e283dc8f3382859893f0a4a5ebf",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 2560
+  },
+  "16632576867": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 6893031,
+   "expires": "2027-01-11T18:36:15Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "file",
+   "inventory": "7181a2783c8dad4458f603d8174db85b6edf1b8fa214f9688c2aa6a00fa266df",
+   "members": 44,
+   "name": "a01-g27k-current-file-1920",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.2033900989597193,
+      1.144108034573718,
+      1.144108034573718,
+      1.2251599700966789,
+      1.2251599700966789,
+      1.144108034573718
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-1920-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "009f2d1b8ecc9103891d6fe2e6a63a6eb686e408a042d84de4ada31af40a0bd3",
+     "theme": "chalkboard",
+     "viewport": [
+      1920,
+      1080
+     ]
+    },
+    {
+     "areaGain": [
+      1.2033900989597193,
+      1.144108034573718,
+      1.144108034573718,
+      1.2251599700966789,
+      1.2251599700966789,
+      1.144108034573718
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-1920-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "5c9342dea77e391660decfb2658c530ab1d5dd9b1ccf2c6e485cc78c2edcffa8",
+     "theme": "projector",
+     "viewport": [
+      1920,
+      1080
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-file-1920/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "fea00b973959568a0bb9fd814adac80cf09c694e2c2af19be12cd7dd20ca176d"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "588afe1f29e81406a9d45e2c70b3ba69f3b25fd2838066bfeed9fd38595d6072",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 1920
+  },
+  "16632581492": {
+   "admission": "historical-only; no transfer",
+   "bases": {
+    "pages": {
+     "base": "/PhysForge/",
+     "count": 648,
+     "entry": "/PhysForge/assets/index-CF-O01v6.js",
+     "gzip": 349961,
+     "manifestSha256": "d133826f5e3a18e6633bf78f6c5d258349adae83d3bec1c5cc488031d6ac849c",
+     "product": "trial:a4ba13aa0e565b46b6ed5fdc942627d85a3de003:4ce9924da25acdd485bc97186ce0d19c80d76366",
+     "source": "ee2bcf297aa34eb413cd7e00635d0e8edb137a33"
+    },
+    "root": {
+     "base": "/",
+     "count": 648,
+     "entry": "/assets/index-CdFrPv9B.js",
+     "gzip": 349937,
+     "manifestSha256": "f8eaf01e5869bad2c664eeb0179a49bf36e9fbf7de3bcd5a73461f8eb4e13913",
+     "product": "trial:a4ba13aa0e565b46b6ed5fdc942627d85a3de003:4ce9924da25acdd485bc97186ce0d19c80d76366",
+     "source": "ee2bcf297aa34eb413cd7e00635d0e8edb137a33"
+    }
+   },
+   "bytes": 41802241,
+   "expires": "2026-12-26T18:35:11Z",
+   "finding": "two complete isolated experimental trees; not production",
+   "inventory": "58c0d7bccc42c5a5f055f483a2a0f74e6547308c54b141a26b2028df7ce1a2a9",
+   "members": 1296,
+   "name": "a01-g29-proposed-bases",
+   "product": "trial:a4ba13aa0e565b46b6ed5fdc942627d85a3de003:4ce9924da25acdd485bc97186ce0d19c80d76366",
+   "run": 49010696883,
+   "sha256": "033e29caece0122361ac871c1ce9d1025a66071a4c40bf3d099c69edbf3aa0b3",
+   "source": "ee2bcf297aa34eb413cd7e00635d0e8edb137a33"
+  },
+  "16632601250": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 9588227,
+   "expires": "2027-01-11T18:37:38Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "web",
+   "inventory": "d472df4561bff4cf33899af5ebb2be314c808f8372e7d16f0097dd9de498345c",
+   "members": 44,
+   "name": "a01-g27k-current-web-1280",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-1280-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "7cb3d251539295a59b2420086a7a9f8bbb0b4c04a50ad2e603d57d690a26f294",
+     "theme": "chalkboard",
+     "viewport": [
+      1280,
+      720
+     ]
+    },
+    {
+     "areaGain": [
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-1280-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "9c129c0ac039e2e9f2a4c79c1e82d9deda0edaec11770545905cac4c2f2f252d",
+     "theme": "projector",
+     "viewport": [
+      1280,
+      720
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-web-1280/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "fe41ae5df399a73ca64b7101725e3431df20bcd60f4b5e1792e842aa1f033915"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "2278cf3f0c56779bc9f1b44c91c9d5f1129ec7c904331d5aa6080cf76e1297a1",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 1280
+  },
+  "16632700059": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 4925871,
+   "expires": "2027-01-11T18:36:28Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "file",
+   "inventory": "03499d68e935d9ddfd77b97896ebe07d4915f3ee601e7afe458237c5ff4383db",
+   "members": 44,
+   "name": "a01-g27k-current-file-1280",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.5180579216354344,
+      1.7695035460992907,
+      1.7695035460992907,
+      1.5180579216354344,
+      1.5180579216354344,
+      1.5411805078929306
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-1280-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "68d2853ad82fcdc1651c3f73a9a0b2e7dff27193a02f2608bafd1291553bbad9",
+     "theme": "chalkboard",
+     "viewport": [
+      1280,
+      720
+     ]
+    },
+    {
+     "areaGain": [
+      1.5180579216354344,
+      1.7695035460992907,
+      1.7695035460992907,
+      1.5180579216354344,
+      1.5180579216354344,
+      1.5411805078929306
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-1280-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "f8d54483b1b40ba86a41aedeeb99249de46819d3c62a60455e2ae12e01d0305d",
+     "theme": "projector",
+     "viewport": [
+      1280,
+      720
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-file-1280/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "5aa589ac3372f3886b73818081ea9d108bdfff98981925da83d58f02928d1e0a"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "3044830e178bdeefed4b92eca8875ae1c17cfa849a0a2afb35bb248ae9bfecdb",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 1280
+  },
+  "16632775098": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 39292740,
+   "expires": "2027-01-11T18:38:58Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "web",
+   "inventory": "d80586b3681fd4a307cb88e5b317850ed3512609cfd8c8089730af8308824321",
+   "members": 44,
+   "name": "a01-g27k-current-web-3840",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-3840-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "246deef58c53474b9466ae95f7a66e065073e64ea0126dbb21b810ae8c77e0a1",
+     "theme": "chalkboard",
+     "viewport": [
+      3840,
+      2160
+     ]
+    },
+    {
+     "areaGain": [
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-web-3840-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "6fd86b8389583fdfcb1b4ee6b42c963d472eff53614a33abee21e5964f9ed415",
+     "theme": "projector",
+     "viewport": [
+      3840,
+      2160
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-web-3840/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "178c0f6e93776b3d457b62a4448668782e22c4f4ee627f64750b7facc8fb6974"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "914b1b1c1d4fd74ed52dd445d72baf081ae10e0e150b8bd7eb9ab6447c68b2fb",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 3840
+  },
+  "16632790586": {
+   "admission": "historical-only; no transfer",
+   "bound": "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4",
+   "boundObjects": 40,
+   "bytes": 4325406,
+   "expires": "2027-01-11T18:36:07Z",
+   "finding": "bytes and narrow behavior only; native fullscreen not inferred from stage growth",
+   "host": "file",
+   "inventory": "03935cab7b0864850e80adbd7c313afdcc71894084a567f61fa80fc83b4b2c58",
+   "members": 44,
+   "name": "a01-g27k-current-file-1024",
+   "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+   "reports": [
+    {
+     "areaGain": [
+      1.5751021389089161,
+      2.3621876661350347,
+      2.3621876661350347,
+      1.5751021389089161,
+      1.5751021389089161,
+      2.3621876661350347
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-1024-chalkboard/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "2d36927eae54ec350adc4b8e94f136682905c3766c32e0bccf6ee1e33eefa105",
+     "theme": "chalkboard",
+     "viewport": [
+      1024,
+      571
+     ]
+    },
+    {
+     "areaGain": [
+      1.5751021389089161,
+      2.3621876661350347,
+      2.3621876661350347,
+      1.5751021389089161,
+      1.5751021389089161,
+      2.3621876661350347
+     ],
+     "browser": "158.0.8127.88",
+     "nativeFullscreen": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "path": "classroom-file-1024-projector/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "hall-electron-vs-hole",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "flowmeter-open-circuit",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ],
+      [
+       "bohr-balmer-ensemble-vs-single",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "bohr-photon-vs-electron-excitation",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       2
+      ],
+      [
+       "half-life-mc-ensemble",
+       "PASS_SCOPED_TRUE_STUDIO_AND_STAGE",
+       4
+      ]
+     ],
+     "sha256": "e3e68ff71a891049a06a1d509c355b5691c89bd5cc3915b299c3e98a8503cce0",
+     "theme": "projector",
+     "viewport": [
+      1024,
+      571
+     ]
+    },
+    {
+     "browser": null,
+     "path": "fixed-file-1024/report.json",
+     "rows": [
+      [
+       "minkowski-lorentz-twins",
+       "VERIFIED_AUTHORIZED_INITIAL_OR_STATIC_EVENT_ONLY",
+       4
+      ]
+     ],
+     "sha256": "ea8e922e76415a6721586cfcd7a3a02258522d2fadf4d1c2d7977a643782f235"
+    }
+   ],
+   "run": 49010877345,
+   "sha256": "746b47d7947b0ee83f0b7b0417dd5ed5e9ae41e4909c0a87f28bff5dce253cd7",
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "width": 1024
+  }
+ },
+ "totalBytes": 247368992,
+ "zipCount": 21
+}
