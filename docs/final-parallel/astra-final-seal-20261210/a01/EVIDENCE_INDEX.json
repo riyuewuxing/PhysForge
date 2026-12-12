@@ -1,5 +1,5 @@
 {
-  "phase": "ONGOING_NEW_CANDIDATE_UNDER_FULL_IRREPLACEABLE_GATE",
+  "phase": "ONGOING_8EA4__4_WHOLE_TECHNICAL__NO_NEW_FORMAL_STATUS",
   "candidate": "f244885358ee08ba98dd5b9b3350cf74ee808bb6",
   "frozenHistorical": "8361aed95767a994fab2b07c71b775249c97bbe8",
   "records": [
@@ -1047,7 +1047,7 @@
       "acceptedWaveCoverage": "Open; wave matrix is not any of the ten."
     }
   },
-  "activeCandidate": "d45b7c0960a5b9f19b63c400ddbf55da35b6b5b8",
+  "activeCandidate": "8ea40b12c380f986d7c4a0977d77398fe233e096",
   "lastFormalStatus": "Frozen 176/258, flagships 0/4, no new admission, deployment or release.",
   "current20b3NativeReceipts": {
     "cdp": "ROUTE_59_COLD_AND_SETTLED_EFFECTIVE_OWNERS.json",
@@ -1077,5 +1077,80 @@
     "SIX_AUTHORIZED_FIXED_OR_STATIC_4693.json",
     "PUPIL_129_ADDITIONAL_NATIVE_NOOP_4693.json",
     "E10_NINE_ACTUAL_2D_MOVIES_AND_EXPORTS_4693.json"
-  ]
+  ],
+  "current8ea4": {
+    "summary": {
+      "represented": 256,
+      "eligible": 225,
+      "originallyScopedOut": 31,
+      "separatelyIsolated": 2,
+      "formalHistory": [
+        176,
+        258
+      ],
+      "formallySignedFlagships": [
+        0,
+        4
+      ],
+      "currentProvenWhole": 4,
+      "needsWork": 221,
+      "wholeHistoricalCF3A": 34,
+      "remainingLegacy": 216,
+      "originallyUnsignedNowTechnicallyCurrent": 4,
+      "newFormal": 0,
+      "projection": {
+        "originalDefectCount": 169,
+        "implemented": 150,
+        "withheld": 19
+      },
+      "authority": "Linked prior active data remain immutable. Original top-level product, summary, sourceStatus, checks and per-row technicalStatus/gateEvidence formalize earlier snapshots, not this candidate. Current status is activeCandidateReview; same stable IDs, no formal status changed."
+    },
+    "blobs": {
+      "8EA4_NATIVE_AND_WEB_REBIND.json": "5989148ba3ff9cd51a704d8385cd2c12afd1b08e",
+      "8EA4_FOUR_PHYSICAL_CYCLES.json": "3bbe95859b2b11093b94e46e31164b2ccc64a609",
+      "read_8ea4_two_web_trees.py": "6ea23c3a4ac2590bc2a0fad911c94cf7dbd06fe9",
+      "read_8ea4_physical_segments_file.py": "0be7ce5443c62442f12315d27d7f3ad6803b5ea0",
+      "read_8ea4_physical_segments_teacher.py": "0270fa63dbfcb7212df6baec93fc18b12e3cb459"
+    },
+    "runs": [
+      {
+        "task": "native",
+        "run": 48952821791,
+        "source": "c9c9cc49c03b59d032849f4d160815e7ca23af5e",
+        "workflow": "https://github.com/riyuewuxing/PhysForge/blob/c9c9cc49c03b59d032849f4d160815e7ca23af5e/.github/workflows/v4-astra-a01-8ea4-owner-compiled-e04.yml",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48952821791"
+      },
+      {
+        "task": "rebind",
+        "run": 48953268302,
+        "source": "f88c5d90eaf1817d3378885e8a150789c46c92be",
+        "workflow": "https://github.com/riyuewuxing/PhysForge/blob/f88c5d90eaf1817d3378885e8a150789c46c92be/.github/workflows/v4-astra-a01-8ea4-freeze.yml",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48953268302"
+      },
+      {
+        "task": "webEntry",
+        "run": 48951630906,
+        "source": "346c1cea7d6863ea0dcca8292affd9ad39b99d0b",
+        "workflow": "https://github.com/riyuewuxing/PhysForge/blob/346c1cea7d6863ea0dcca8292affd9ad39b99d0b/.github/workflows/v4-astra-a01-17b0-new-entry-recovery.yml",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48951630906"
+      },
+      {
+        "task": "webPhysics",
+        "run": 48952527514,
+        "source": "f7e4dd0d4918da864b2a57719752b30c9520a86d",
+        "workflow": "https://github.com/riyuewuxing/PhysForge/blob/f7e4dd0d4918da864b2a57719752b30c9520a86d/.github/workflows/v4-astra-a01-17b0-four-studio-physics.yml",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48952527514"
+      }
+    ],
+    "archive": "https://github.com/riyuewuxing/PhysForge/blob/557b5794bda4ce6640726f067016df101b8e85fd/docs/final-parallel/astra-final-seal-20261210/a01/FINAL_CLOSURE_LEDGER.json",
+    "artifactRoot": "https://github.com/riyuewuxing/PhysForge/actions/runs/",
+    "fileLinks": [
+      "https://github.com/riyuewuxing/PhysForge/blob/557b5794bda4ce6640726f067016df101b8e85fd/docs/final-parallel/astra-final-seal-20261210/a01/8EA4_NATIVE_AND_WEB_REBIND.json",
+      "https://github.com/riyuewuxing/PhysForge/blob/557b5794bda4ce6640726f067016df101b8e85fd/docs/final-parallel/astra-final-seal-20261210/a01/8EA4_FOUR_PHYSICAL_CYCLES.json",
+      "https://github.com/riyuewuxing/PhysForge/blob/557b5794bda4ce6640726f067016df101b8e85fd/docs/final-parallel/astra-final-seal-20261210/a01/read_8ea4_two_web_trees.py",
+      "https://github.com/riyuewuxing/PhysForge/blob/557b5794bda4ce6640726f067016df101b8e85fd/docs/final-parallel/astra-final-seal-20261210/a01/read_8ea4_physical_segments_file.py",
+      "https://github.com/riyuewuxing/PhysForge/blob/557b5794bda4ce6640726f067016df101b8e85fd/docs/final-parallel/astra-final-seal-20261210/a01/read_8ea4_physical_segments_teacher.py"
+    ],
+    "newFormal": false
+  }
 }
