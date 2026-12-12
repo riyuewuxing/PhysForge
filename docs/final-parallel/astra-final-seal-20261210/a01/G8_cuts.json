@@ -1,0 +1,91 @@
+{
+ "pins": {
+  "simulations/wave-vibration-coupling/diagram.ts": [
+   "9024df17b1bb9dc9a2c86d78736004df8c0c397c",
+   "e3f1186be3f072c7360307626d758606fc626986"
+  ],
+  "simulations/em-3d-magnetic-fields/plugin.ts": [
+   "fba22de3cff6c43e309a10522678695b4c6ef192",
+   "1659b5bda6256b5bd921381e2faead5bcd8dc564"
+  ],
+  "simulations/modern-rutherford-bohr/sceneGeometry.ts": [
+   "c8ce65915553539ea1f5c938cb3b5ddb8274bef5",
+   "277508e4e1d618760b4c28f23e3cefe07c4c6e1f"
+  ],
+  "packages/export-studio/src/mediaRecorder.ts": [
+   "3780804117066e6138b45360e6ab3c48992bff47",
+   "23c0be11c6d12a2101050131b393ef6b067d975b"
+  ],
+  "apps/web/src/components/ExportStudioDrawer.tsx": [
+   "576e77c29eed1bb895b0594f8b13ba8d9261dbc7",
+   "cc0fd346f492e224b495b876463efbfd2e997e17"
+  ]
+ },
+ "cuts": [
+  {
+   "path": "simulations/wave-vibration-coupling/diagram.ts",
+   "find": "      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope||stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide?{height:Math.ceil(px)+3}:{})};",
+   "replace": "      // Keep the annotations outside the plotted envelope when the lower\n      // gutter fits. In particular the last x tick must not be displaced by\n      // the unit onto a physical node, or confused with the measured probe.\n      const ruler=!lanes&&tone==='muted'&&(p.mode==='standing'||(p.mode==='transverse'&&p.causalFront))\n        &&q.y===-.24&&q.x>=-4&&q.x<=4&&Number.isInteger(q.x)&&q.text===String(q.x);\n      if(ruler&&m.len(.20)>=px*.68+3){\n        y=m.toScreen(q.x,-extent(p)-.205).y;\n        if(q.x===0)x+=w/2+scaled(7);\n      }\n      // The instantaneous field and phase curves behind these three\n      // captions vary with time. Give only their text a legible backplate.\n      const overField=p.mode==='interference'&&(tone==='source'||tone==='probe'||q.text.startsWith('实线：'));\n      const label={id:'w01-'+i,x,y,text:q.text,color,font,\n        ...(slope||stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide||ruler||overField?{height:Math.ceil(px)+3}:{}),\n        ...(overField?{bgColor:paper?'rgba(255,255,255,.94)':'rgba(15,23,42,.94)'}:{})};"
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "        }else label(end.x,end.y+.12*R,name,tone);",
+   "replace": "        }else if(tone==='field'&&Math.abs(end.y-pos.y)>Math.abs(end.x-pos.x)){\n          // On a vertical projection, an upward-only inset can put the\n          // letter B back on its own arrowhead. Offset along its normal.\n          const dx=end.x-pos.x,dy=end.y-pos.y,len=Math.hypot(dx,dy);\n          label(end.x-.21*R*dy/len,end.y+.21*R*dx/len,name,tone);\n        }else if(tone==='field'&&p.geometryType==='finite-solenoid'){\n          // Parallel v and B need two captions. Reserve the far side of\n          // the tip for B instead of bumping it up into the return lines.\n          label(end.x+Math.sign(end.x-pos.x)*.14*R,end.y+.12*R,name,tone);\n        }else label(end.x,end.y+.12*R,name,tone);"
+  },
+  {
+   "path": "simulations/modern-rutherford-bohr/sceneGeometry.ts",
+   "find": "  line(lx,y1,rx,y1,'grid',true);text(lx+.08,y1+.18,'E=0 连续态','ink','start');",
+   "replace": "  // Label the continuum from the axis margin. In a compact projection\n  // the subtitle would otherwise push the label across high-n transitions.\n  line(lx,y1,rx,y1,'grid',true);text(lx-.24,y1+.39,'E=0 连续态','ink','end');"
+  },
+  {
+   "path": "packages/export-studio/src/mediaRecorder.ts",
+   "find": "  readonly start: () => void;",
+   "replace": "  readonly start: (onLive?: () => void, onError?: () => void) => void;\n  readonly discard: () => void;"
+  },
+  {
+   "path": "packages/export-studio/src/mediaRecorder.ts",
+   "find": "  const recorder = new MediaRecorder(stream, options);\n  const chunks: BlobPart[] = [];",
+   "replace": "  let released = false;\n  const cleanup = (): void => {\n    if (released) return;\n    released = true;\n    stopPaint();\n    for (const track of stream.getTracks()) track.stop();\n  };\n  let recorder: MediaRecorder;\n  try { recorder = new MediaRecorder(stream, options); }\n  catch (error) { cleanup(); throw error; }\n  const chunks: BlobPart[] = [];\n  const discard = (): void => {\n    if (released) return;\n    recorder.onstart = recorder.onerror = recorder.onstop = recorder.ondataavailable = null;\n    chunks.length = 0;\n    try { if (recorder.state !== 'inactive') recorder.stop(); }\n    finally { cleanup(); }\n  };"
+  },
+  {
+   "path": "packages/export-studio/src/mediaRecorder.ts",
+   "find": "    start: () => {\n      chunks.length = 0;\n      recorder.start(100);\n      active = true;\n      present();\n      requestFrame();\n    },\n",
+   "replace": "    discard,\n    start: (onLive, onError) => {\n      chunks.length = 0;\n      // start() schedules native encoding. It is not a completion signal:\n      // the user-facing live state must follow the browser's start event.\n      recorder.onstart = () => { if (!released) onLive?.(); };\n      recorder.onerror = () => { discard(); onError?.(); };\n      try {\n        recorder.start(100);\n        active = true;\n        present();\n        requestFrame();\n      } catch (error) { discard(); throw error; }\n    },\n"
+  },
+  {
+   "path": "packages/export-studio/src/mediaRecorder.ts",
+   "find": "        const cleanup = (): void => { stopPaint(); for (const track of stream.getTracks()) track.stop(); }",
+   "replace": "        recorder.onstart = null;"
+  },
+  {
+   "path": "packages/export-studio/src/mediaRecorder.ts",
+   "find": "        if (recorder.state !== 'inactive') {\n          if (recorder.state === 'recording') {\n            paint();\n            requestFrame();\n            recorder.requestData();\n          }\n          recorder.stop();\n        } else {\n          finish();\n        }",
+   "replace": "        try {\n          if (recorder.state !== 'inactive') {\n            if (recorder.state === 'recording') {\n              paint();\n              requestFrame();\n              recorder.requestData();\n            }\n            recorder.stop();\n          } else {\n            finish();\n          }\n        } catch (error) { cleanup(); reject(error); }"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "  const [recording, setRecording] = useState(false);\n  const recorderRef = useRef<CanvasRecorderController | null>(null);",
+   "replace": "  const [recording, setRecording] = useState(false);\n  const [arming, setArming] = useState(false);\n  const recorderRef = useRef<CanvasRecorderController | null>(null);\n  const armTimeout = useRef<number | undefined>(undefined);\n  React.useEffect(() => () => {\n    window.clearTimeout(armTimeout.current);\n    const rec = recorderRef.current;\n    recorderRef.current = null;\n    rec?.discard();\n  }, []);"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "    if (!recording) {\n      const canvas",
+   "replace": "    if (arming) return;\n    if (!recording) {\n      if (recorderRef.current) return;\n      const canvas"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "        rec.start();\n        setRecording(true);\n        setStatusText(`正在 60fps 录制画布动画 (${rec.mimeType})...`);\n      } catch (err) {\n",
+   "replace": "        setArming(true);\n        setStatusText('正在启动浏览器编码器…');\n        const abort = () => {\n          if (recorderRef.current !== rec) return;\n          window.clearTimeout(armTimeout.current);\n          recorderRef.current = null;\n          rec.discard();\n          setArming(false);\n          setRecording(false);\n          setStatusText('浏览器未能正常录制，没有保存视频。请重试。');\n        };\n        armTimeout.current = window.setTimeout(abort, 8000);\n        rec.start(() => {\n          if (recorderRef.current !== rec) return;\n          window.clearTimeout(armTimeout.current);\n          setArming(false);\n          setRecording(true);\n          setStatusText('正在录制画布动画（目标 60 fps，实际帧率取决于浏览器）');\n        }, abort);\n      } catch (err) {\n        window.clearTimeout(armTimeout.current);\n        recorderRef.current = null;\n        setArming(false);\n"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "      data-testid=\"btn-toggle-webm-record\"",
+   "replace": "      data-testid=\"btn-toggle-webm-record\"\n      disabled={arming}\n      aria-busy={arming}"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "<span>{recording ? '停止并下载 WebM' : '开始录制 WebM'}</span>",
+   "replace": "<span>{arming ? '正在启动录制…' : recording ? '停止并下载 WebM' : '开始录制 WebM'}</span>"
+  }
+ ]
+}
