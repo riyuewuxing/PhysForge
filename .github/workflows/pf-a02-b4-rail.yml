@@ -1,0 +1,95 @@
+name: 'A02: B4 finite rail and post-transfer observations'
+on:
+  push:
+    branches: ['cloud/v4-astra-autonomous-a02-20261213']
+    paths: ['.github/workflows/pf-a02-b4-rail.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PATCH: '92189d99af8329928c3d3af1cb42c3abe98e4765'
+jobs:
+  flight:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PF_PATCH }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /pnpm-workspace.yaml
+            /tsconfig.base.json
+            /packages/physics-core/
+            /packages/sim-sdk/
+            /packages/analysis-lab/
+            /simulations/package.json
+            /simulations/tsconfig.json
+            /simulations/mech-free-sandbox/
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+            !/simulations/**/*.test.ts
+            !/packages/**/*.test.ts
+            /simulations/mech-free-sandbox/engine.test.ts
+            /simulations/mech-free-sandbox/v2-builder.test.ts
+            /simulations/mech-free-sandbox/loading.test.ts
+            /simulations/mech-free-sandbox/b4StandaloneSubjectFont.test.ts
+            /simulations/mech-free-sandbox/b4CollisionTypography.test.ts
+            /simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts
+            /simulations/mech-free-sandbox/b4InclineReadout.test.ts
+            /simulations/mech-free-sandbox/cradleLabelLayout.test.ts
+            /simulations/mech-free-sandbox/direct-manipulation.test.ts
+            /simulations/mech-free-sandbox/cradleFlight.test.ts
+      - name: Verify exact scope before install (not the mixed shared camera)
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-autonomous-a02-20261213
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$(git rev-parse HEAD)" = "$PF_PATCH"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config core.sparseCheckoutCone false
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite
+          test ! -e simulations/catalog.ts
+          test ! -e simulations/registry.ts
+          mkdir evidence
+          python3 - <<'PY'
+          import pathlib as p,subprocess as sp
+          assert sp.check_output(['git','sparse-checkout','list'],text=True).splitlines()==["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/packages/physics-core/","/packages/sim-sdk/","/packages/analysis-lab/","/simulations/package.json","/simulations/tsconfig.json","/simulations/mech-free-sandbox/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/simulations/**/*.test.ts","!/packages/**/*.test.ts","/simulations/mech-free-sandbox/engine.test.ts","/simulations/mech-free-sandbox/v2-builder.test.ts","/simulations/mech-free-sandbox/loading.test.ts","/simulations/mech-free-sandbox/b4StandaloneSubjectFont.test.ts","/simulations/mech-free-sandbox/b4CollisionTypography.test.ts","/simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts","/simulations/mech-free-sandbox/b4InclineReadout.test.ts","/simulations/mech-free-sandbox/cradleLabelLayout.test.ts","/simulations/mech-free-sandbox/direct-manipulation.test.ts","/simulations/mech-free-sandbox/cradleFlight.test.ts"]
+          assert sorted(str(i) for i in p.Path('simulations').rglob('*.test.ts'))==["simulations/mech-free-sandbox/b4CollisionTypography.test.ts","simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts","simulations/mech-free-sandbox/b4InclineReadout.test.ts","simulations/mech-free-sandbox/b4StandaloneSubjectFont.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","simulations/mech-free-sandbox/cradleLabelLayout.test.ts","simulations/mech-free-sandbox/direct-manipulation.test.ts","simulations/mech-free-sandbox/engine.test.ts","simulations/mech-free-sandbox/loading.test.ts","simulations/mech-free-sandbox/v2-builder.test.ts"]
+          for f,sha in [["engine.ts","c3ceb0017af8d859f64ab9b2cb4c9dfd47eaacc0"],["plugin.ts","292f6ad680c78ce7c3f610df03abd04c6258eeec"],["PHYSICS_SPEC.md","f86504cd59ad61cc45a6ebe1ff9d3d64d05405e9"],["cradleFlight.test.ts","a999f4d74b09e2c0fac49d748eb4bc2927ff5853"]]:
+              assert sp.check_output(['git','hash-object','simulations/mech-free-sandbox/'+f],text=True).strip()==sha
+          PY
+          git ls-files -t -z | sed -z -n 's/^H //p' | xargs -0 sha256sum > evidence/inputs.txt
+          printf '%s\n%s\n' "$GITHUB_SHA" "$PF_PATCH" > evidence/pins.txt
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Actual sandbox stepping through transfer and free flight
+        run: |
+          set -euo pipefail
+          pnpm install --ignore-scripts --frozen-lockfile
+          pnpm exec vitest run simulations/mech-free-sandbox/engine.test.ts simulations/mech-free-sandbox/v2-builder.test.ts simulations/mech-free-sandbox/loading.test.ts simulations/mech-free-sandbox/b4StandaloneSubjectFont.test.ts simulations/mech-free-sandbox/b4CollisionTypography.test.ts simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts simulations/mech-free-sandbox/b4InclineReadout.test.ts simulations/mech-free-sandbox/cradleLabelLayout.test.ts simulations/mech-free-sandbox/direct-manipulation.test.ts simulations/mech-free-sandbox/cradleFlight.test.ts --reporter=json --outputFile="$PWD/evidence/tests.json"
+          python3 - <<'PY'
+          import json,pathlib as p
+          d=json.load(open('evidence/tests.json'))
+          assert d['success'] and sorted(str(p.Path(r['name']).relative_to(p.Path.cwd())) for r in d['testResults'])==["simulations/mech-free-sandbox/b4CollisionTypography.test.ts","simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts","simulations/mech-free-sandbox/b4InclineReadout.test.ts","simulations/mech-free-sandbox/b4StandaloneSubjectFont.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","simulations/mech-free-sandbox/cradleLabelLayout.test.ts","simulations/mech-free-sandbox/direct-manipulation.test.ts","simulations/mech-free-sandbox/engine.test.ts","simulations/mech-free-sandbox/loading.test.ts","simulations/mech-free-sandbox/v2-builder.test.ts"]
+          assert all(r['assertionResults'] and all(a['status']=='passed' for a in r['assertionResults']) for r in d['testResults'])
+          print(d['numPassedTests'])
+          PY
+      - name: Strict typecheck for this isolated sandbox
+        if: always()
+        run: |
+          set -euo pipefail
+          pnpm exec tsc -p simulations/tsconfig.json --noEmit | tee evidence/tsc.log
+          echo "exit=0" >> evidence/tsc.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a02-b4-flight
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error
