@@ -1,0 +1,93 @@
+{
+ "pins": {
+  "simulations/modern-rutherford-bohr/sceneGeometry.ts": [
+   "277508e4e1d618760b4c28f23e3cefe07c4c6e1f",
+   "a4504f41ab0a635bc04dfc9b94e99f89ce08d378"
+  ],
+  "simulations/em-3d-magnetic-fields/plugin.ts": [
+   "1659b5bda6256b5bd921381e2faead5bcd8dc564",
+   "76d7e0060efad4b6b0c74ca9a0846bc1516f0ecd"
+  ],
+  "apps/web/src/components/ExportStudioDrawer.tsx": [
+   "cc0fd346f492e224b495b876463efbfd2e997e17",
+   "5b7b5448941bbf85040bbec3441bc0bd32b6b6fe"
+  ]
+ },
+ "cuts": [
+  {
+   "path": "simulations/modern-rutherford-bohr/sceneGeometry.ts",
+   "find": "  text(-1.30,2.94,'能级高度按能量线性标尺');\n  line(lx-.13,y0,lx-.13,y1);text(lx-.13,y1+.05,'E/eV','ink','end');",
+   "replace": "  // The whole portrait axis margin can be narrower than “continuum”.\n  // Explain the physical boundary in the heading. Only zero and its unit\n  // belong on the exact level axis; do not move the high-n spacing.\n  text(1.29,2.86,'线性能标 · 连续态 E≥0');\n  line(lx-.13,y0,lx-.13,y1);text(lx-.24,y1,'0 eV','ink','end');"
+  },
+  {
+   "path": "simulations/modern-rutherford-bohr/sceneGeometry.ts",
+   "find": "  // Label the continuum from the axis margin. In a compact projection\n  // the subtitle would otherwise push the label across high-n transitions.\n  line(lx,y1,rx,y1,'grid',true);text(lx-.24,y1+.39,'E=0 连续态','ink','end');",
+   "replace": "  line(lx,y1,rx,y1,'grid',true);"
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "export function magneticProjectionScene(s:Magnetic3dState,p:Magnetic3dParams,layers:ReadonlySet<string>):Mark[]{",
+   "replace": "export function magneticProjectionScene(s:Magnetic3dState,p:Magnetic3dParams,layers:ReadonlySet<string>,inset?:Point&{ratio:number;gap:number}):Mark[]{"
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "    const center={x:2.45,y:2.0*R},scale=.52,section=",
+   "replace": "    const center=inset??{x:2.45,y:2.0*R},ratio=inset?.ratio??1,gap=inset?.gap??.16*R,scale=.52*ratio,section="
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "    const half=1.1*R,lo=",
+   "replace": "    const half=1.1*R*ratio,lo="
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "label(center.x,hi.y+.16*R,",
+   "replace": "label(center.x,hi.y+gap,"
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "direction(pts,'field',.035*R);",
+   "replace": "direction(pts,'field',.035*R*ratio);"
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "a=section({x,y:0}),r=.08*R;",
+   "replace": "a=section({x,y:0}),r=.08*R*ratio;"
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "label(center.x,lo.y-.16*R,",
+   "replace": "label(center.x,lo.y-gap,"
+  },
+  {
+   "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+   "find": "    for(const [i,{primitive:q,tone,solid}] of magneticProjectionScene(s,p,layers).entries()){",
+   "replace": "    // The transverse x-y section is a detached inset, NOT a particle\n    // position in the main z-y coordinate system. Keep its frame clear of\n    // the top legend and floating right inspector on the teacher surface.\n    // Preserve isotropic scale and separate it from the -2 m field stroke.\n    const wireInset=()=>{\n      const origin=m.toScreen(0,0);\n      const half=Math.max(22,Math.min(v.width*.14,(Math.min(v.height*.65,origin.y)-146)/2));\n      const at=Math.max(half+16,Math.min(v.width*.237,m.toX(-2)-half-24));\n      return {x:(at-origin.x)/m.ppm,y:(origin.y-82-half)/m.ppm,\n        ratio:half/(1.1*Math.max(.2,p.radiusR)*m.ppm),gap:(projectionFont*.6+6)/m.ppm};\n    };\n    const inset=p.geometryType==='straight-wire'&&v.width>=600&&v.height>=440?wireInset():undefined;\n    for(const [i,{primitive:q,tone,solid}] of magneticProjectionScene(s,p,layers,inset).entries()){"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "import { resolveInitialCameraTransform, type ParamRecord",
+   "replace": "import { createWorldMapper, resolveInitialCameraTransform, type ParamRecord"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "interface ExportStudioDrawerProps {",
+   "replace": "// A stroboscope marks the moving charge at the actual sampled times.\n// Repainting the field, the complete path and numerical captions with every\n// exposure made stale arrows/labels as dark as the current ones. Preserve ALL\n// sampled centres and paint the actual final field and vectors once.\nfunction chargeExposures(\n  id: string, params: ParamRecord, sampled: readonly { state: unknown }[], layers: ReadonlySet<string>, vp: Viewport\n) {\n  const magnetic = id === 'em-3d-magnetic-fields';\n  if (sampled.length < 2 || (!magnetic && (id !== 'em-electrostatic-field' || !layers.has('particle')))) return;\n  const points = sampled.map(({state: value}) => {\n    if (!value || typeof value !== 'object') return;\n    if (magnetic && 'position' in value) {\n      const p = value.position;\n      if (p && typeof p === 'object' && 'z' in p && 'y' in p &&\n          typeof p.z === 'number' && typeof p.y === 'number') return { x: p.z, y: p.y };\n    }\n    if (!magnetic && 'px' in value && 'py' in value &&\n        typeof value.px === 'number' && typeof value.py === 'number') return { x: value.px, y: value.py };\n  });\n  if (!points.every(p => p && Number.isFinite(p.x) && Number.isFinite(p.y))) return;\n  // Fit the original frame AND the sampled track once. Keep the old scale\n  // for in-bounds motion. No per-sample zoom or coordinate clamp.\n  const old = createWorldMapper(vp);\n  const pixels = points.map(p => old.toScreen(p!.x, p!.y));\n  const radius = typeof params.radiusR === 'number' ? Math.max(.6, params.radiusR) : 1;\n  const room = magnetic ? old.len(.79 * radius) + 27 : 14;\n  const loX = Math.min(0, ...pixels.map(p => p.x - room));\n  const hiX = Math.max(vp.width, ...pixels.map(p => p.x + room));\n  const loY = Math.min(0, ...pixels.map(p => p.y - room - 16));\n  const hiY = Math.max(vp.height, ...pixels.map(p => p.y + room + 16));\n  const k = Math.min(vp.width / (hiX - loX), vp.height / (hiY - loY));\n  const origin = old.toScreen(0, 0);\n  const paper = k === 1 ? vp : { ...vp, scale: vp.scale * k,\n    offsetX: (origin.x - (loX + hiX) / 2) * k + vp.width * .05,\n    offsetY: (origin.y - (loY + hiY) / 2) * k };\n  const mapper = createWorldMapper(paper);\n  return { paper, dots: points.map(p => mapper.toScreen(p!.x, p!.y)),\n    color: magnetic ? '#b45309' : '#047857', radius: Math.max(3, mapper.len(.04)) };\n}\n\ninterface ExportStudioDrawerProps {"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "    const vp = strobeViewport(plugin, params, latestState);",
+   "replace": "    const original = strobeViewport(plugin, params, latestState);\n    const exposures = chargeExposures(plugin.meta.id, params, sampled, layerSet, original);\n    const vp = exposures?.paper ?? original;"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "      (ctx, frame) => {\n        plugin.renderCanvas(ctx, frame.state, params, vp, layerSet);",
+   "replace": "      (ctx, frame, _alpha, index) => {\n        if (exposures && index < sampled.length - 1) {\n          const dot = exposures.dots[index]!;\n          ctx.fillStyle = exposures.color;\n          ctx.beginPath();\n          ctx.arc(dot.x, dot.y, exposures.radius, 0, Math.PI * 2);\n          ctx.fill();\n          return;\n        }\n        plugin.renderCanvas(ctx, frame.state, params, vp, layerSet);"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": " KB）`);\n  };\n\n  const handleToggleRecord",
+   "replace": " KB）${exposures ? '；圆点为各次位置，标注与矢量为末帧' : ''}`);\n  };\n\n  const handleToggleRecord"
+  }
+ ]
+}
