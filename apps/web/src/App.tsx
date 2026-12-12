@@ -1,3 +1,5 @@
+import { useShallow } from 'zustand/react/shallow';
+import type { TelemetrySummary } from './store/useClassroomStore.js';
 import { isStockS02Story } from './presentation/storyCamera.js';
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -87,8 +89,15 @@ const OPTICS_TITLES: Readonly<Record<string,string>>={
   'double-slit':'波动光学·双缝干涉',
   'thin-lens-imaging':'几何光学·薄凸透镜成像'
 };
+/** Telemetry can change on every physical paint. Subscribe only at the
+ * instruments, never the stage, catalogue, drawers or transport controls. */
+function Instrument({ children }: { children: (sample: TelemetrySummary) => React.ReactNode }) {
+  const sample = useClassroomStore(state => state.telemetry);
+  return children(sample);
+}
+
 const ClassroomApp: React.FC = () => {
-  const store = useClassroomStore();
+  const store = useClassroomStore(useShallow(({ telemetry: _sample, ...controls }) => controls));
   const simCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const snapshotsGetterRef = useRef<() => readonly RecordedTelemetryFrame[]>(() => []);
   const [teachingPackOpen, setTeachingPackOpen] = useState(false);
@@ -174,7 +183,8 @@ const ClassroomApp: React.FC = () => {
   const relativityModel=plugin.meta.id==='comp-relativity-quantum-tunneling',relativityStatic=relativityModel&&store.params.mode==='minkowski-relativity';
   const nuclearStatic=plugin.meta.id==='modern-nuclear-recoil-decay'&&store.params.mode!=='half-life-mc';
   const mechanicsTapeStatic=plugin.meta.id==='exp-mechanics-error-lab'&&store.params.scenario==='synthetic-tape';
-  const projectileHalted=plugin.meta.id==='mech-projectile-coupling'&&Boolean(store.telemetry.observables.terminal);
+  const projectileHalted = useClassroomStore(state =>
+    state.loadedPlugin.meta.id === 'mech-projectile-coupling' && Boolean(state.telemetry.observables.terminal));
   const projectileLocked=()=>plugin.meta.id==='mech-projectile-coupling'&&Boolean(useClassroomStore.getState().telemetry.observables.terminal);
   const thermoStatic=mechanicsTapeStatic||(plugin.meta.id==='thermo-piston-gas-laws'&&store.params.mode!=='stop-pin-cylinder')||(thermalCycle&&store.params.mode!=='kinetic-md-box')||quantumStatic||atomicStatic||nuclearStatic||relativityStatic;
   const v2Plugin = plugin as SimulationPluginV2<ParamRecord, unknown>;
@@ -209,7 +219,8 @@ const ClassroomApp: React.FC = () => {
     if (direction === 'next') storyNavigationRef.current?.next();
     else storyNavigationRef.current?.prev();
   };
-  const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
+  const hasPresentationFormula = useClassroomStore(state =>
+    state.fullscreenPresentation && state.telemetry.formulaItems.length > 0) || liveFormulas.length > 0;
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
   const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium', 'mech-constrained-velocity', 'mech-collision-recoil'].includes(plugin.meta.id);
   // Direct portrait flagship stage: reserve a real formula lane instead of
@@ -266,8 +277,6 @@ const ClassroomApp: React.FC = () => {
       : plugin.meta.id==='stse-tokamak-magnetic-mirror' ? ['magnetic-mirror-mu'] : []
     : [];
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
-  const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
-    ? store.telemetry.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
   const has3dView =
     v2Plugin.renderMode === 'three3d' ||
     v2Plugin.renderMode === 'hybrid' ||
@@ -489,7 +498,7 @@ const ClassroomApp: React.FC = () => {
             {plugin.meta.id==='em-induction-double-rod'&&store.params.rodMode==='double'?'电磁感应·双杆切割':(plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title.replace(/\s*\([A-Z]\d+\)$/, '')}
           </div>
           <div className="font-mono text-[11px] tabular-nums text-slate-400">
-            {thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${store.telemetry.t.toFixed(2)} s`:plugin.meta.id==='astro-orbital-mechanics'?`演示时间 ${store.telemetry.t.toFixed(2)} s · τ = ${(store.telemetry.observables.tNorm??0).toFixed(2)} · 物理 ${Number.isFinite(store.telemetry.observables.tPhysicalS)?(Math.abs(store.telemetry.observables.tPhysicalS!)>=1e4?`${store.telemetry.observables.tPhysicalS!.toExponential(2)} s`:`${store.telemetry.observables.tPhysicalS!.toFixed(1)} s`):'—'}`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${store.telemetry.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':`t = ${store.telemetry.t.toFixed(2)} s`}
+            <Instrument>{sample => thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${sample.t.toFixed(2)} s`:plugin.meta.id==='astro-orbital-mechanics'?`演示时间 ${sample.t.toFixed(2)} s · τ = ${(sample.observables.tNorm??0).toFixed(2)} · 物理 ${Number.isFinite(sample.observables.tPhysicalS)?(Math.abs(sample.observables.tPhysicalS!)>=1e4?`${sample.observables.tPhysicalS!.toExponential(2)} s`:`${sample.observables.tPhysicalS!.toFixed(1)} s`):'—'}`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${sample.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':`t = ${sample.t.toFixed(2)} s`}</Instrument>
           </div>
         </div>
 
@@ -963,28 +972,30 @@ const ClassroomApp: React.FC = () => {
           </div>
               {store.fullscreenPresentation && hasPresentationFormula && (
                 <div data-testid="fullscreen-formula" data-layout={dockPresentationFormula ? "docked" : "overlay"} style={portraitFlagshipDirectLayout ? { marginTop: 4 } : undefined} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 ${compactHohmannPortrait || portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitChaosLayout || portraitHalfLifeLayout || portraitCapacitorLayout ? "py-2" : "py-4"} text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none ${(portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitHalfLifeLayout || portraitCapacitorLayout) ? 'max-sm:max-h-[18vh] portrait:max-h-[18vh]' : 'max-sm:max-h-[25vh] portrait:max-h-[25vh]'} max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:self-stretch` : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
-                  {e10CompactHero && <div data-testid="e10-local-helical-hero"><KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact compactReflow showSubstituted={false} /></div>}
-                  {e10CompactHero ? <details data-testid="e10-formula-detail" className="pf-e10-formula-detail"><summary className="cursor-pointer select-none text-slate-200">定律与实时数值</summary><div className="mt-2">{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}>
+                  <Instrument>{sample => {
+                    const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
+    ? sample.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
+                    const body = <>{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={sample.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}>
                     <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} interactionFields={['builder-circuit-mna','circuit-dc-capacitor-mna','optics-wave-interference'].includes(plugin.meta.id)?plugin.getParamFields?.(store.params):undefined} highlightedId={highlightedFormulaId}
                       showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
-                      paintedSelector={store.telemetry.paintedSelector}
+                      paintedSelector={sample.paintedSelector}
                       onBegin={(key) => store.beginLiveFormula(plugin.meta.id, key, store.paramContextEpoch)}
                       onChange={(key, value) => store.updateLiveFormula(plugin.meta.id, key, value, store.paramContextEpoch)}
                       onEnd={(key) => store.endLiveFormula(plugin.meta.id, key, store.paramContextEpoch)} />
-                    {!e10CompactHero && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
+                    {!e10CompactHero && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={sample.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
                     {highlightedReadOnly.length > 0 && <KatexFormulaCard items={highlightedReadOnly} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} compactReflowIds={stageTailReadoutIds} />}</div></details> : <>{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}>
-                    <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} interactionFields={['builder-circuit-mna','circuit-dc-capacitor-mna','optics-wave-interference'].includes(plugin.meta.id)?plugin.getParamFields?.(store.params):undefined} highlightedId={highlightedFormulaId}
-                      showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
-                      paintedSelector={store.telemetry.paintedSelector}
-                      onBegin={(key) => store.beginLiveFormula(plugin.meta.id, key, store.paramContextEpoch)}
-                      onChange={(key, value) => store.updateLiveFormula(plugin.meta.id, key, value, store.paramContextEpoch)}
-                      onEnd={(key) => store.endLiveFormula(plugin.meta.id, key, store.paramContextEpoch)} />
-                    {!e10CompactHero && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
-                    {highlightedReadOnly.length > 0 && <KatexFormulaCard items={highlightedReadOnly} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} compactReflowIds={stageTailReadoutIds} />}</>}
+                  </Suspense> : <KatexFormulaCard items={sample.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}
+                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={sample.formulaItems} compactReflowIds={stageTailReadoutIds} />}</>;
+                    return e10CompactHero ? <>
+                      <div data-testid="e10-local-helical-hero">
+                        <KatexFormulaCard items={sample.formulaItems.filter(item => item.id === 'local-helical-motion')} compact compactReflow showSubstituted={false} />
+                      </div>
+                      <details data-testid="e10-formula-detail" className="pf-e10-formula-detail">
+                        <summary className="cursor-pointer select-none text-slate-200">定律与实时数值</summary>
+                        <div className="mt-2">{body}</div>
+                      </details>
+                    </> : body;
+                  }}</Instrument>
                 </div>
               )}
           </div>
@@ -1042,17 +1053,17 @@ const ClassroomApp: React.FC = () => {
         </section>
 
         {store.rightSidebarOpen && !store.fullscreenPresentation && (
-          <RightControlPanel
+          <Instrument>{sample => <RightControlPanel
             plugin={plugin}
             activePresetId={store.activePresetId}
             params={store.params}
             activeLayers={store.activeLayers}
-            telemetry={store.telemetry}
+            telemetry={sample}
             onApplyPreset={store.applyPreset}
             onUpdateParam={handleParamUpdate}
             onToggleLayer={store.toggleLayer}
             onClose={() => {store.setRightSidebarOpen(false);toolsHomeRef.current?.focus({preventScroll:true});}}
-          />
+          />}</Instrument>
         )}
       </main>
 

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { nativeFamily } from './nativeFamily.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
@@ -169,6 +170,7 @@ async function main() {
       }
     },
     define: {
+      __PF_NATIVE_FAMILY__: JSON.stringify(nativeFamily(pluginDirName)),
       __INITIAL_PRESET_ID__: JSON.stringify(preset),
       __INITIAL_PRESET_DATA__: JSON.stringify(presetData),
       // Do not add E02 host measurement code to unrelated offline HTMLs, especially B4's capped outputs.

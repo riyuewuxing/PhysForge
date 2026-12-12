@@ -1,0 +1,30 @@
+{
+  "schema": "physforge.evolution.v1",
+  "status": "IN_PROGRESS",
+  "baseline": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+  "mission": "276e115444ce233d9ab921a6291164bb2697935c",
+  "latest_verified_own_product": null,
+  "candidate": null,
+  "formal": {
+    "signed": 176,
+    "total": 258,
+    "flagships": 0,
+    "of": 4
+  },
+  "eligibility": {
+    "source": "docs/final-parallel/astra-final-seal-20261210/a01/FINAL_CLOSURE_LEDGER.json",
+    "eligible": 225,
+    "limited": 31,
+    "count_only": 2
+  },
+  "independent": "PENDING_A02",
+  "global_gates": "NOT_RUN",
+  "device_gpu_ipad_projector_byok": "NOT_RUN",
+  "remaining": [
+    "integrated runner",
+    "comparison instrument",
+    "independent legacy and whole-key assessment",
+    "same candidate gates",
+    "local handoff"
+  ]
+}

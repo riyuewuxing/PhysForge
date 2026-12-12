@@ -12,11 +12,23 @@ interface KatexFormulaCardProps {
   compactReflow?: boolean;
 }
 
+// The symbolic half of a formula usually stays identical across readings.
+// This in-memory cache is bounded both in rows and in markup length. No DOM
+// node or measurement is reused, and a different expression has a new key.
+const typeset = new Map<string, string>();
 function renderLatex(latex: string): string {
-  return katex.renderToString(latex, {
-    throwOnError: false,
-    displayMode: false
-  });
+  const hit = typeset.get(latex);
+  if (hit !== undefined) {
+    typeset.delete(latex);
+    typeset.set(latex, hit);
+    return hit;
+  }
+  const html = katex.renderToString(latex, { throwOnError: false, displayMode: false });
+  if (latex.length <= 2048 && html.length <= 32768) {
+    if (typeset.size >= 96) typeset.delete(typeset.keys().next().value!);
+    typeset.set(latex, html);
+  }
+  return html;
 }
 
 /** Numeric values are a separate subtree. Updating telemetry cannot replace live scrub tokens. */
@@ -62,9 +74,9 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
       items.map((item) => ({
         ...item,
         baseHtml: (compactReflow ? compactFormulaLines(item.latex) : [item.latex]).map(renderLatex),
-        subHtml: item.substitutedLatex ? (compactReflow ? compactFormulaLines(item.substitutedLatex) : [item.substitutedLatex]).map(renderLatex) : null
+        subHtml: showSubstituted && item.substitutedLatex ? (compactReflow ? compactFormulaLines(item.substitutedLatex) : [item.substitutedLatex]).map(renderLatex) : null
       })),
-    [items, compactReflow]
+    [items, compactReflow, showSubstituted]
   );
 
   if (rendered.length === 0) return null;

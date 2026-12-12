@@ -1,3 +1,4 @@
+import { advancePhysicalTime, budgetFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';
 import { isStockS02Story } from '../presentation/storyCamera.js';
 import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-3d-magnetic-fields/engine.js';
@@ -144,7 +145,8 @@ import {
   zoomViewportAtCursor,
   type CameraTransform
 } from '../stage/ViewportController.js';
-import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
+import type { MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
+const RulerToolboxOverlay = React.lazy(() => import('../stage/RulerToolboxOverlay.js').then(m => ({ default: m.RulerToolboxOverlay })));
 import { fitForcedPendulumStory, fitPendulumPresentation, fitPendulumDirect, pendulumDirectBounds, measuredPendulumLane } from '../stage/pendulumPresentation.js';
 import { fitNewtonPresentation, newtonPresentationChrome } from '../stage/o01NewtonPresentation.js';
 import { wideFlatContactCaptionFont } from '../../../../simulations/optics-wave-interference/flatContactCaptions.js';
@@ -380,7 +382,11 @@ interface SimulationStageProps {
   onWebGLFallback?: () => void;
 }
 
-const FIXED_DT = 1 / 240; // 240 Hz 物理固定步长
+const coherentInstruments = new Set([
+  'mech-dynamic-equilibrium', 'wave-vibration-coupling', 'wave-2d-ripple-fdtd',
+  'em-ac-generator-rms', 'em-electrostatic-field', 'mech-spring-separation',
+  'mech-shm-resonance', 'em-lc-rlc-oscillation', 'em-induction-double-rod'
+]);
 const SNAPSHOT_INTERVAL = 1 / 60;
 const MAX_SNAPSHOTS = 2400;
 const snapshotLimit=(id:string)=>id==='wave-2d-ripple-fdtd'?480:MAX_SNAPSHOTS;
@@ -520,6 +526,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const shmCameraKeyRef=useRef('');
   const morphInThisView=Boolean((presentationMode||autoFrameStage)&&spatial);
   const showThree = view3dEnabled || Boolean(morphInThisView && heldThreeId === plugin.meta.id);
+  // A spatial HUD and tracking ruler depend on the displayed frame. Other
+  // 2D surfaces paint directly from refs and must not rebuild React per frame.
+  useClassroomStore(s => showThree || measureTool !== 'none' ? s.telemetry : null);
+  const [rulerMounted, setRulerMounted] = useState(false);
+  useEffect(() => { if (measureTool !== 'none') setRulerMounted(true); }, [measureTool]);
   const showThreeRef = useRef(showThree);
   showThreeRef.current = showThree;
   const storySpatialCommandRef = useRef<StorySpatialCommand | null>(null);
@@ -3938,7 +3949,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if (!force && !liveTail && now - lastPlotSyncMsRef.current < 50) return;
     const recorded = snapshotsRef.current;
     // The display may pin the current render sample without adding it to export/history.
-    const snaps=liveTail && liveTail.t>(recorded.at(-1)?.t??-1)+1e-10 ? [...recorded,liveTail] : recorded;
+    const snaps = withDisplayTail(recorded, liveTail);
     const { channelA: chA, channelB: chB } = latestRef.current;
     const ts: number[] = new Array(snaps.length);
     const circuit=latestRef.current.plugin.meta.id==='builder-circuit-mna';
@@ -4257,35 +4268,42 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
   }, [isPlaying]);
 
-  // 单步精准步进 (16.67 ms = 4 * FIXED_DT)
-  useEffect(() => {
+  // The SDK owns time and critical-event ordering. The workbench supplies
+  // immutable teaching context and storage only; no React state per quantum.
+  const integrate = (quanta: number, recordEnd: boolean, runner: StoryRunner | null = null) => {
+    const current = latestRef.current;
+    const { plugin: owner, params: pm } = current;
+    const state = simStateRef.current;
+    if (state === null || quanta === 0) return null;
+    const result = advancePhysicalTime({
+      engine: owner.engine, params: pm, state, time: simulationTimeRef.current, quanta,
+      lastRecorded: lastSnapshotTRef.current, interval: snapshotInterval(owner.meta.id), recordEnd,
+      emit: sample => retainSample(snapshotsRef.current,
+        { ...sample, context: captureSampleContext(owner, pm) }, snapshotLimit(owner.meta.id)),
+      freeze: runner?.hasArmedFreeze ? obs => runner.checkAutoFreeze(obs) : undefined
+    });
+    if (result.events.length) eventsRef.current = [...eventsRef.current, ...result.events];
+    simStateRef.current = result.state;
+    simulationTimeRef.current = result.time;
+    lastSnapshotTRef.current = result.lastRecorded;
+    if (result.reason) {
+      accumulatorRef.current = 0;
+      lastFrameMsRef.current = null;
+      if (result.reason === 'terminal' && current.isPlaying) {
+        current.isPlaying = false;
+        storyCallbacksRef.current.onStoryPlaying?.(false);
+      }
+    }
+    return result;
+  };
+
+  // Single-step commits the precise end even after a partially advanced event.
+  useLayoutEffect(() => {
     if (stepOnceNonce === 0 || simStateModelIdRef.current !== plugin.meta.id ||
         simStateResetNonceRef.current !== resetNonce) return;
-    let cur = simStateRef.current;
-    if (cur === null) return;
-
-    let stepT = simulationTimeRef.current;
-    for (let i = 0; i < 4; i++) {
-      const res = plugin.engine.step(cur, params, FIXED_DT);
-      cur = res.nextState;
-      stepT += res.advancedTime ?? FIXED_DT;
-      if (res.events.length > 0) {
-        eventsRef.current = [...eventsRef.current, ...res.events];
-      }
-      if(res.halt||res.advancedTime===0)break;
-    }
-    simulationTimeRef.current = stepT;
-    simStateRef.current = cur;
-    const obs = plugin.engine.computeObservables(cur, params);
-    if(stepT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:stepT,state:cur,observables:obs,context:captureSampleContext(plugin,params)};
-    else snapshotsRef.current.push({ t: stepT, state: cur, observables: obs, context:captureSampleContext(plugin,params) });
-    if (snapshotsRef.current.length > snapshotLimit(latestRef.current.plugin.meta.id)) {
-      snapshotsRef.current.shift();
-    }
-    lastSnapshotTRef.current = stepT;
-
+    if (!integrate(SINGLE_STEP_QUANTA, true)) return;
     renderFrameToCanvas();
-    syncUPlotData(latestRef.current.plugin.meta.id==='exp-mechanics-error-lab'||['em-induction-double-rod','comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-kinematics-chase','mech-dynamic-equilibrium','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(latestRef.current.plugin.meta.id));
+    syncUPlotData(true);
     emitTelemetrySummary(true);
   }, [stepOnceNonce]);
 
@@ -4554,6 +4572,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const loop = (nowMs: number) => {
       rafId = requestAnimationFrame(loop);
+      if (document.hidden) { lastFrameMsRef.current = null; return; }
       if (simStateModelIdRef.current !== latestRef.current.plugin.meta.id ||
           simStateResetNonceRef.current !== latestRef.current.resetNonce) return;
       if (advanceStoryCamera2D(nowMs)) renderFrameToCanvas();
@@ -4590,113 +4609,32 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         return;
       }
 
-      const rawDtSec = Math.min((nowMs - lastFrameMsRef.current) / 1000, 0.05);
+      const budget = budgetFrame(lastFrameMsRef.current, nowMs, speed, accumulatorRef.current);
       lastFrameMsRef.current = nowMs;
-      accumulatorRef.current = Math.min(
-        accumulatorRef.current + rawDtSec * speed,
-        FIXED_DT * 16
-      );
+      accumulatorRef.current = budget.carry;
+      const result = integrate(budget.quanta, false, runner);
+      if (!result) return;
+      renderFrameToCanvas();
 
-      let stepped = false;
-      let freezeHit = false;
-      let cur = simStateRef.current;
-      let simT = simulationTimeRef.current;
-
-      while (accumulatorRef.current >= FIXED_DT && cur !== null) {
-        const res = p.engine.step(cur, pm, FIXED_DT);
-        cur = res.nextState;
-        const advanced=res.advancedTime??FIXED_DT;
-        simT += advanced;
-        accumulatorRef.current -= FIXED_DT;
-        stepped = true;
-
-        if (res.events.length > 0) {
-          eventsRef.current = [...eventsRef.current, ...res.events];
-        }
-
-        // Detect at each actual 240 Hz physics sample, never only at the next browser frame.
-        const armedObs = runner?.hasArmedFreeze ? p.engine.computeObservables(cur, pm) : undefined;
-        freezeHit = Boolean(res.halt)||(armedObs !== undefined && runner !== null && runner.checkAutoFreeze(armedObs));
-        if(res.halt){latestRef.current.isPlaying=false;storyCallbacksRef.current.onStoryPlaying?.(false);}
-        if (freezeHit || simT - lastSnapshotTRef.current >= snapshotInterval(p.meta.id)-1e-10) {
-          const obs = armedObs ?? p.engine.computeObservables(cur, pm);
-          if(simT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:simT,state:cur,observables:obs,context:captureSampleContext(p,pm)};
-          else snapshotsRef.current.push({ t: simT, state: cur, observables: obs, context:captureSampleContext(p,pm) });
-          if (snapshotsRef.current.length > snapshotLimit(latestRef.current.plugin.meta.id)) {
-            snapshotsRef.current.shift();
-          }
-          lastSnapshotTRef.current = simT;
-        }
-        if (freezeHit || advanced===0) {
-          accumulatorRef.current = 0;
-          lastFrameMsRef.current = null;
-          break;
-        }
-      }
-
-      if (stepped && cur !== null) {
-        simulationTimeRef.current = simT;
-        simStateRef.current = cur;
-        renderFrameToCanvas();
-        // These two teaching sweeps change the drawn rope geometry and both
-        // tension readouts together. Publish one current display sample, without
-        // changing the solver, durable sample cadence, or paused replay behavior.
-        const alignedKnotSweep=p.meta.id==='mech-dynamic-equilibrium'&&
-          (pm.mode==='active-pulley-knot'||pm.mode==='dead-knot-rotate'||
-            (pm.mode==='hemisphere-similar'&&pm.mass===2&&pm.sweepAngleDeg===30)||
-            (pm.mode==='hemisphere-suspension'&&pm.mass===2&&pm.sweepAngleDeg===35&&pm.radiusM===1&&pm.anchorHeightM===.6)||
-            (pm.mode==='fixed-rod'&&pm.mass===2&&pm.sweepAngleDeg===60&&pm.baseAngleDeg===30&&pm.pullForceN===8&&pm.rodLengthM===1.2))&&
-          pm.autoSweep===true&&latestRef.current.scrubTime==null;
-        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null||stockStandingBeat(pm)!==null||stockDopplerBeat(pm)!==null)&&latestRef.current.scrubTime==null;
-        const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
-          pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
-        const alignedSyntheticGenerator=p.meta.id==='em-ac-generator-rms'&&stockSyntheticGeneratorBeat(pm)!==null&&latestRef.current.scrubTime==null;
-        const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
-          pm.coilAreaS===.2&&pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5&&latestRef.current.scrubTime==null;
-        const alignedStaticDipole=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
-          pm.q1MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&((pm.q2MicroC===-3&&pm.startY===.9)||(pm.q2MicroC===3&&pm.startY===1))&&latestRef.current.scrubTime==null;
-        const alignedSpringRecontact=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
-          pm.inclineDeg===30&&pm.initialComp===1.2&&pm.externalForce===0&&latestRef.current.scrubTime==null;
-        const alignedDampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
-          pm.inductanceH===.25&&pm.capacitanceF===.1&&pm.resistanceR===.8&&pm.initialChargeC===.5&&
-          pm.driveVoltAmpUm===0&&latestRef.current.scrubTime==null;
-        // Free decay mode never applies the hidden drive setting.
-        const alignedOverdampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
-          pm.inductanceH===.25&&pm.capacitanceF===.25&&pm.resistanceR===3&&pm.initialChargeC===.5&&latestRef.current.scrubTime==null;
-        const alignedEarlySeparation=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
-          pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===12&&latestRef.current.scrubTime==null;
-        const alignedSmallAnglePendulum=p.meta.id==='mech-shm-resonance'&&pm.mode==='pendulum-compare'&&
-          pm.lengthL===1&&pm.initialAngleDeg===2&&pm.gravityG===9.8&&pm.massM===1&&
-          pm.dampingGamma===0&&pm.driveAccelAmp===0&&latestRef.current.scrubTime==null;
-        const alignedCriticalOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
-          pm.inductanceH===.25&&pm.capacitanceF===.25&&pm.resistanceR===2&&pm.initialChargeC===.5&&latestRef.current.scrubTime==null;
-        const alignedTangentSpring=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&
-          pm.springK===30&&pm.inclineDeg===30&&pm.initialComp===.98&&pm.externalForce===0&&latestRef.current.scrubTime==null;
-        const alignedDoubleRipple=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='double-slit'&&pm.waveSpeed===1&&
-          pm.wavelengthCells===10&&pm.slitWidthCells===5&&pm.slitSepCells===30&&pm.amplitude===1&&latestRef.current.scrubTime==null;
-        const alignedImmediateRelease=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&
-          pm.springK===30&&pm.inclineDeg===30&&pm.initialComp===.4&&pm.externalForce===30&&latestRef.current.scrubTime==null;
-        const alignedAdditionalRipple=p.meta.id==='wave-2d-ripple-fdtd'&&pm.amplitude===1&&pm.slitWidthCells===5&&
-          ((pm.mode==='double-slit'&&pm.waveSpeed===2&&pm.wavelengthCells===10&&pm.slitSepCells===30)||
-           (pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&pm.wavelengthCells===12&&pm.slitSepCells===28))&&latestRef.current.scrubTime==null;
-        const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
-        const alignedSeriesPeak=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(pm)&&latestRef.current.scrubTime==null;
-        const alignedForcedPendulum=p.meta.id==='mech-shm-resonance'&&(isExactM11Forced(pm)||isExactM11Undamped(pm))&&latestRef.current.scrubTime==null;
-        const alignedDetunedDrive=p.meta.id==='em-lc-rlc-oscillation'&&(isExactE09DetunedDrive(pm)||isExactE09ZeroExcitation(pm)||isExactE09LosslessPeak(pm)||isExactE09LosslessDetunedDrive(pm))&&latestRef.current.scrubTime==null;
-        if(alignedDetunedDrive||alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedSyntheticGenerator||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
-          const previous=snapshotsRef.current.at(-1);
-          const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
-          syncUPlotData(true,sample);
-          flushSync(()=>emitTelemetrySummary(true));
-        }else{
-          syncUPlotData(freezeHit);
-          emitTelemetrySummary(freezeHit);
-        }
+      // Commit each interactive instrument as a single clock domain. The
+      // previous exact-preset value probes lost sync as soon as a pupil made
+      // their own experiment. No coupling to the recorded archive cadence.
+      if (coherentInstruments.has(p.meta.id) && latestRef.current.scrubTime === null) {
+        const sample = result.tail ?? { t: result.time, state: result.state,
+          observables: p.engine.computeObservables(result.state, pm) };
+        syncUPlotData(true, sample);
+        flushSync(() => emitTelemetrySummary(true));
+      } else {
+        const stopped = result.reason !== null;
+        syncUPlotData(stopped);
+        emitTelemetrySummary(stopped);
       }
     };
-
+    // Time spent on a different tab is not part of a classroom experiment.
+    const rebase = () => { lastFrameMsRef.current = null; };
+    document.addEventListener('visibilitychange', rebase);
     rafId = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(rafId);
+    return () => { document.removeEventListener('visibilitychange', rebase); cancelAnimationFrame(rafId); };
   }, []);
 
   // 初始化 uPlot 示波器实例（支持悬停/点击时间轴双向联动回放）
@@ -5182,7 +5120,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         )}
 
         {/* V2 实测工具箱叠加层（虚拟直尺 / 0.1° 量角器 / 三点圆规） */}
-        <RulerToolboxOverlay
+        {(rulerMounted || measureTool !== 'none') && <Suspense fallback={null}><RulerToolboxOverlay
           activeTool={measureTool}
           rulerRecoveryBounds={contactStage?contactSafeRef.current?.safe:verticalStage?verticalSafeRef.current?.safe:orbitCompareStage?orbitCompareSafeRef.current?.safe:
             constrainedScope&&params.mode==='dual-rope-pull'&&!presentationMode ? {
@@ -5193,7 +5131,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           measurementSpace={chaseScope?{kind:'horizontal',factor:1,unit:'m'}:orbitCompareStage?{kind:'metric',factor:1,unit:'LU'}:orbitScope?{kind:'metric',factor:1,unit:params.mode==='binary-lagrange'?'a':'r₁'}:capacitorStage?{kind:'vertical',factor:1000/DISPLAY_LENGTH_PER_M,unit:'mm'}:acStage&&params.mode==='oscilloscope-lissajous'?{kind:'metric',factor:CRT_CM_PER_DRAW_UNIT,unit:'cm'}:acStage&&(params.mode==='ac-square-wave'||params.mode==='ac-sine-wave')?{kind:'horizontal',factor:1,unit:'m'}:undefined}
           viewport={(contactStage||verticalStage)?viewportRef.current:overlayViewport}
           frameOrigin={computeEffectiveViewport((contactStage||verticalStage)?viewportRef.current:overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).projectionOrigin}
-        />
+        /></Suspense>}
 
         {!presentationMode && (atwoodStudio
           ? <div data-b4-atwood-force-hud style={{ '--pf-atwood-force-hud-top':

@@ -1,3 +1,4 @@
+import { advancePhysicalTime, budgetFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
 import { isDirectObservationPatch } from '../../web/src/stage/directObservation.js';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
 import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
@@ -77,7 +78,9 @@ interface SnapshotFrame {
 }
 
 declare const __PHYSFORGE_E02_OWNER_VIEWPORT__: boolean;
-const FIXED_DT = 1 / 240;
+// Vite can remove the 42 unrelated UI paths before emitting this slice.
+// Unknown/future plugins continue to use the legacy schema contracts.
+declare const __PF_NATIVE_FAMILY__: string;
 const FILE_DIRECT_OWNER_LAYOUT_CONTEXT: DirectScalarLayoutContext = { host: 'file-origin' };
 function explicitFileOwnerLayout(mode:unknown,atomic:boolean,binary:boolean):DirectScalarLayoutContext|undefined {
   if(globalThis.location?.protocol!=='file:')return undefined;
@@ -88,8 +91,8 @@ const SNAPSHOT_INTERVAL = 1 / 60;
 const MAX_SNAPSHOTS = 2400;
 // Capability detection avoids embedding an unrelated model ID into every
 // isolated singlefile bundle (the exporter explicitly rejects those IDs).
-const circuitSlice=targetPlugin.paramSchema.some(f=>f.key==='topology'&&f.kind==='select'&&f.options.some(o=>o.value==='divider-lamp'));
-const opticalSlice=targetPlugin.paramSchema.some(f=>f.key==='sceneMode'&&f.kind==='select'&&f.options.some(o=>o.value==='thin-lens-imaging'));
+const circuitSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'circuitSlice' : targetPlugin.paramSchema.some(f=>f.key==='topology'&&f.kind==='select'&&f.options.some(o=>o.value==='divider-lamp'));
+const opticalSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'opticalSlice' : targetPlugin.paramSchema.some(f=>f.key==='sceneMode'&&f.kind==='select'&&f.options.some(o=>o.value==='thin-lens-imaging'));
 function resolveSliceCamera(params:ParamRecord,width:number,height:number){
   if(quantumSlice)return (targetPlugin as unknown as typeof import('../../../simulations/modern-photoelectric-compton/plugin.js').modernPhotoelectricComptonPlugin).resolveQuantumSliceCamera(params.mode,width,height);
   if(circuitSlice)return (targetPlugin as unknown as CircuitSlicePlugin).resolveCircuitSliceCamera(params as CircuitParams,width,height);
@@ -146,49 +149,49 @@ function resolveSliceCamera(params:ParamRecord,width:number,height:number){
   }
   return resolveInitialCameraTransform(targetPlugin as SimulationPluginV2<ParamRecord,unknown>,params,width,height);
 }
-const mechanicsSlice=targetPlugin.paramSchema.some(f=>f.key==='scenario'&&f.kind==='select'&&f.options.some(o=>o.value==='atwood-constrained'));
-const odeSlice=Boolean(targetPlugin.getTelemetryChannels)&&targetPlugin.paramSchema.some(f=>f.key==='template');
-const chaseSlice=targetPlugin.paramSchema.some(f=>f.key==='vA0')&&targetPlugin.paramSchema.some(f=>f.key==='xB0')&&targetPlugin.paramSchema.some(f=>f.key==='reactionTime');
-const equilibriumSlice=targetPlugin.paramSchema.some(f=>f.key==='baseAngleDeg')&&targetPlugin.paramSchema.some(f=>f.key==='sweepAngleDeg')&&targetPlugin.paramSchema.some(f=>f.key==='autoSweep');
-const constrainedSlice=targetPlugin.paramSchema.some(f=>f.key==='secondarySpeedRatio')&&targetPlugin.paramSchema.some(f=>f.key==='driveSpeed')&&targetPlugin.paramSchema.some(f=>f.key==='heightOrLength');
-const projectileSlice=targetPlugin.paramSchema.some(f=>f.key==='troughRadius')&&targetPlugin.paramSchema.some(f=>f.key==='inclineDeg')&&targetPlugin.paramSchema.some(f=>f.key==='launchAngleDeg')&&targetPlugin.paramSchema.some(f=>f.key==='dragCoeff');
-const contactSlice=targetPlugin.paramSchema.some(f=>f.key==='carrierLengthM')&&targetPlugin.paramSchema.some(f=>f.key==='muBlockCarrier');
-const verticalSlice=targetPlugin.paramSchema.some(f=>f.key==='trackMode'&&f.kind==='select'&&f.options.some(o=>o.value==='outer-dome'));
-const turntableSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='turntable-dual'));
-const springSlice=targetPlugin.paramSchema.some(f=>f.key==='initialComp')&&targetPlugin.paramSchema.some(f=>f.key==='externalForce')&&targetPlugin.paramSchema.some(f=>f.key==='springK');
-const collisionSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='collision-2d-oblique'));
-const shmSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='pendulum-compare'));
-const electroSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-three-point'));
-const capacitorSlice=targetPlugin.paramSchema.some(f=>f.key==='switchMode'&&f.kind==='select'&&f.options.some(o=>o.value==='open-const-q'));
-const acSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='ac-square-wave'));
-const wireSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='wireframe-gravity-fall'));
-const eddySlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='betatron-vortex'));
-const generatorSlice=targetPlugin.paramSchema.some(f=>f.key==='waveform'&&f.kind==='select'&&f.options.some(o=>o.value==='duty-square'));
-const orbitCompareSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='gravity-assist')&&f.options.some(o=>o.value==='rendezvous'));
-const regenSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='regen-brake'));
-const nuclearSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='cloud-chamber-recoil')&&f.options.some(o=>o.value==='half-life-mc'));
-const atomicSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='rutherford')&&f.options.some(o=>o.value==='bohr'));
-const quantumSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='photoelectric')&&f.options.some(o=>o.value==='compton'));
-const thermalCycleSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kinetic-md-box'));
-const thermoSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='stop-pin-cylinder'));
-const waveOpticsSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='thin-film-wedge'));
-const transformerSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='multi-tap-transformer'));
-const lcSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='lc-undamped'));
-const magneticSlice=targetPlugin.paramSchema.some(f=>f.key==='geometryType'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-helix'));
-const waveSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='doppler'));
-const rippleSlice=targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
-const mechanicsErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
-const electricalErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
-const rollingSlice=targetPlugin.paramSchema.some(f=>f.key==='omega0Radps')&&targetPlugin.paramSchema.some(f=>f.key==='shape')&&targetPlugin.paramSchema.some(f=>f.key==='muK');
-const relativitySlice=targetPlugin.paramSchema.some(f=>f.key==='lorentzBeta')&&targetPlugin.paramSchema.some(f=>f.key==='waveMomentumK0')&&targetPlugin.paramSchema.some(f=>f.key==='potentialShape');
-const advancedSlice=targetPlugin.paramSchema.some(f=>f.key==='theta1Deg')&&targetPlugin.paramSchema.some(f=>f.key==='normalExcite')&&targetPlugin.paramSchema.some(f=>f.key==='diskOmegaRadps');
+const mechanicsSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'mechanicsSlice' : targetPlugin.paramSchema.some(f=>f.key==='scenario'&&f.kind==='select'&&f.options.some(o=>o.value==='atwood-constrained'));
+const odeSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'odeSlice' : Boolean(targetPlugin.getTelemetryChannels)&&targetPlugin.paramSchema.some(f=>f.key==='template');
+const chaseSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'chaseSlice' : targetPlugin.paramSchema.some(f=>f.key==='vA0')&&targetPlugin.paramSchema.some(f=>f.key==='xB0')&&targetPlugin.paramSchema.some(f=>f.key==='reactionTime');
+const equilibriumSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'equilibriumSlice' : targetPlugin.paramSchema.some(f=>f.key==='baseAngleDeg')&&targetPlugin.paramSchema.some(f=>f.key==='sweepAngleDeg')&&targetPlugin.paramSchema.some(f=>f.key==='autoSweep');
+const constrainedSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'constrainedSlice' : targetPlugin.paramSchema.some(f=>f.key==='secondarySpeedRatio')&&targetPlugin.paramSchema.some(f=>f.key==='driveSpeed')&&targetPlugin.paramSchema.some(f=>f.key==='heightOrLength');
+const projectileSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'projectileSlice' : targetPlugin.paramSchema.some(f=>f.key==='troughRadius')&&targetPlugin.paramSchema.some(f=>f.key==='inclineDeg')&&targetPlugin.paramSchema.some(f=>f.key==='launchAngleDeg')&&targetPlugin.paramSchema.some(f=>f.key==='dragCoeff');
+const contactSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'contactSlice' : targetPlugin.paramSchema.some(f=>f.key==='carrierLengthM')&&targetPlugin.paramSchema.some(f=>f.key==='muBlockCarrier');
+const verticalSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'verticalSlice' : targetPlugin.paramSchema.some(f=>f.key==='trackMode'&&f.kind==='select'&&f.options.some(o=>o.value==='outer-dome'));
+const turntableSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'turntableSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='turntable-dual'));
+const springSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'springSlice' : targetPlugin.paramSchema.some(f=>f.key==='initialComp')&&targetPlugin.paramSchema.some(f=>f.key==='externalForce')&&targetPlugin.paramSchema.some(f=>f.key==='springK');
+const collisionSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'collisionSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='collision-2d-oblique'));
+const shmSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'shmSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='pendulum-compare'));
+const electroSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'electroSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-three-point'));
+const capacitorSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'capacitorSlice' : targetPlugin.paramSchema.some(f=>f.key==='switchMode'&&f.kind==='select'&&f.options.some(o=>o.value==='open-const-q'));
+const acSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'acSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='ac-square-wave'));
+const wireSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'wireSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='wireframe-gravity-fall'));
+const eddySlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'eddySlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='betatron-vortex'));
+const generatorSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'generatorSlice' : targetPlugin.paramSchema.some(f=>f.key==='waveform'&&f.kind==='select'&&f.options.some(o=>o.value==='duty-square'));
+const orbitCompareSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'orbitCompareSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='gravity-assist')&&f.options.some(o=>o.value==='rendezvous'));
+const regenSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'regenSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='regen-brake'));
+const nuclearSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'nuclearSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='cloud-chamber-recoil')&&f.options.some(o=>o.value==='half-life-mc'));
+const atomicSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'atomicSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='rutherford')&&f.options.some(o=>o.value==='bohr'));
+const quantumSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'quantumSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='photoelectric')&&f.options.some(o=>o.value==='compton'));
+const thermalCycleSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'thermalCycleSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kinetic-md-box'));
+const thermoSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'thermoSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='stop-pin-cylinder'));
+const waveOpticsSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'waveOpticsSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='thin-film-wedge'));
+const transformerSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'transformerSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='multi-tap-transformer'));
+const lcSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'lcSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='lc-undamped'));
+const magneticSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'magneticSlice' : targetPlugin.paramSchema.some(f=>f.key==='geometryType'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-helix'));
+const waveSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'waveSlice' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='doppler'));
+const rippleSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'rippleSlice' : targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
+const mechanicsErrorSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'mechanicsErrorSlice' : targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
+const electricalErrorSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'electricalErrorSlice' : targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
+const rollingSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'rollingSlice' : targetPlugin.paramSchema.some(f=>f.key==='omega0Radps')&&targetPlugin.paramSchema.some(f=>f.key==='shape')&&targetPlugin.paramSchema.some(f=>f.key==='muK');
+const relativitySlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'relativitySlice' : targetPlugin.paramSchema.some(f=>f.key==='lorentzBeta')&&targetPlugin.paramSchema.some(f=>f.key==='waveMomentumK0')&&targetPlugin.paramSchema.some(f=>f.key==='potentialShape');
+const advancedSlice=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'advancedSlice' : targetPlugin.paramSchema.some(f=>f.key==='theta1Deg')&&targetPlugin.paramSchema.some(f=>f.key==='normalExcite')&&targetPlugin.paramSchema.some(f=>f.key==='diskOmegaRadps');
 // These five older slices have the same sampled-clock contract as the newer scopes.
 // Detect their schema capabilities rather than shipping unrelated model IDs.
-const boundedFieldScope=targetPlugin.paramSchema.some(f=>f.key==='family')&&targetPlugin.paramSchema.some(f=>f.key==='magneticFieldZ')&&targetPlugin.paramSchema.some(f=>f.key==='fieldScale');
-const inductionScope=targetPlugin.paramSchema.some(f=>f.key==='rodMode')&&targetPlugin.paramSchema.some(f=>f.key==='railWidth')&&targetPlugin.paramSchema.some(f=>f.key==='rodResistance1');
-const deviceScope=targetPlugin.paramSchema.some(f=>f.key==='device'&&f.kind==='select'&&f.options.some(o=>o.value==='hall-sensor')&&f.options.some(o=>o.value==='mass-spectrometer'));
-const mirrorScope=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='magnetic-mirror')&&f.options.some(o=>o.value==='tokamak'));
-const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kepler-ellipse')&&f.options.some(o=>o.value==='binary-lagrange'));
+const boundedFieldScope=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'boundedFieldScope' : targetPlugin.paramSchema.some(f=>f.key==='family')&&targetPlugin.paramSchema.some(f=>f.key==='magneticFieldZ')&&targetPlugin.paramSchema.some(f=>f.key==='fieldScale');
+const inductionScope=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'inductionScope' : targetPlugin.paramSchema.some(f=>f.key==='rodMode')&&targetPlugin.paramSchema.some(f=>f.key==='railWidth')&&targetPlugin.paramSchema.some(f=>f.key==='rodResistance1');
+const deviceScope=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'deviceScope' : targetPlugin.paramSchema.some(f=>f.key==='device'&&f.kind==='select'&&f.options.some(o=>o.value==='hall-sensor')&&f.options.some(o=>o.value==='mass-spectrometer'));
+const mirrorScope=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'mirrorScope' : targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='magnetic-mirror')&&f.options.some(o=>o.value==='tokamak'));
+const astroScope=__PF_NATIVE_FAMILY__ ? __PF_NATIVE_FAMILY__ === 'astroScope' : targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kepler-ellipse')&&f.options.some(o=>o.value==='binary-lagrange'));
 const initialApparatusDrag=eddySlice||advancedSlice||inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||wireSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
 // E01, E02, B2, M11 and W02 use the existing standalone camera-only gesture path.
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
@@ -412,6 +415,15 @@ export const SingleFileApp: React.FC = () => {
   const initialStateRef = useRef<unknown>(null);
   const eventsRef = useRef<PhysicsEvent[]>([]);
   const snapshotsRef = useRef<SnapshotFrame[]>([]);
+  // Match the studio's live/scrub distinction. A high-refresh or slow-motion
+  // paint between two archived samples is a measurement, not a held pose.
+  const liveSample = (): SnapshotFrame | null => {
+    const state = simStateRef.current;
+    if (state === null) return null;
+    const t = simulationTimeRef.current, last = snapshotsRef.current.at(-1);
+    return last && last.t === t && last.state === state ? last :
+      { t, state, observables: targetPlugin.engine.computeObservables(state, latestRef.current.params) };
+  };
   const lastSnapTRef = useRef(0);
   const accRef = useRef(0);
   const lastFrameMsRef = useRef<number | null>(null);
@@ -482,10 +494,7 @@ export const SingleFileApp: React.FC = () => {
 
     const { params: pm, activeLayers: layers, strobeEnabled: strobe, poeMasked: masked, theme: th, scrubTime: scrub } =
       latestRef.current;
-    const frame =
-      scrub !== null
-        ? findClosestSnapshot(snapshotsRef.current, scrub)
-        : snapshotsRef.current[snapshotsRef.current.length - 1] ?? null;
+    const frame = scrub === null ? liveSample() : findClosestSnapshot(snapshotsRef.current, scrub);
     const drawState = frame ? frame.state : simStateRef.current;
     if(chaseSlice&&drawState!==null&&!directDragRef.current&&!rollingManualView.current){
       const model=targetPlugin as unknown as ChaseSlicePlugin,v=viewportRef.current;
@@ -824,7 +833,7 @@ export const SingleFileApp: React.FC = () => {
   const syncPlot = () => {
     const plot = uplotRef.current;
     if (!plot) return;
-    const snaps = snapshotsRef.current;
+    const snaps = withDisplayTail(snapshotsRef.current, liveSample() ?? undefined);
     const { channelA: chA, channelB: chB } = latestRef.current;
     const measuredScope=baseMeasuredScope||(regenSlice&&latestRef.current.params.mode==='regen-brake');
     const sampleValue=(s:SnapshotFrame,ch:string)=>{
@@ -867,7 +876,7 @@ export const SingleFileApp: React.FC = () => {
     const snap =
       latestRef.current.scrubTime !== null
         ? findClosestSnapshot(snaps, latestRef.current.scrubTime)
-        : snaps[snaps.length - 1] ?? null;
+        : liveSample();
     if (!snap || initialStateRef.current === null) return;
     setSummary({
       t: snap.t,
@@ -940,25 +949,29 @@ export const SingleFileApp: React.FC = () => {
     emitSummary(true);
   }, [isPlaying]);
 
-  useLayoutEffect(() => {
-    if (stepOnceNonce === 0) return;
-    let cur = simStateRef.current;
-    if (cur === null) return;
-    let simT = simulationTimeRef.current;
-    for (let i = 0; i < 4; i++) {
-      const res = targetPlugin.engine.step(cur, params, FIXED_DT);
-      cur = res.nextState;
-      simT += res.advancedTime??FIXED_DT;
-      if (res.events.length > 0) eventsRef.current = [...eventsRef.current, ...res.events];
-      if(res.halt||res.advancedTime===0)break;
+  const integrate = (quanta: number, recordEnd: boolean) => {
+    const state = simStateRef.current;
+    if (state === null || !quanta) return null;
+    const result = advancePhysicalTime({
+      engine: targetPlugin.engine, params: latestRef.current.params, state,
+      time: simulationTimeRef.current, quanta, lastRecorded: lastSnapTRef.current,
+      interval: rippleSlice ? 1 / 20 : SNAPSHOT_INTERVAL, recordEnd,
+      emit: sample => retainSample(snapshotsRef.current, sample, rippleSlice ? 480 : MAX_SNAPSHOTS)
+    });
+    simStateRef.current = result.state;
+    simulationTimeRef.current = result.time;
+    lastSnapTRef.current = result.lastRecorded;
+    if (result.events.length) eventsRef.current = [...eventsRef.current, ...result.events];
+    if (result.reason) {
+      accRef.current = 0;
+      lastFrameMsRef.current = null;
+      if (result.reason === 'terminal') { latestRef.current.isPlaying = false; setIsPlaying(false); }
     }
-    simStateRef.current = cur;
-    simulationTimeRef.current = simT;
-    const sample={t:simT,state:cur,observables:targetPlugin.engine.computeObservables(cur,params)};
-    if(simT===lastSnapTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]=sample;
-    else snapshotsRef.current.push(sample);
-    if (snapshotsRef.current.length > (rippleSlice?480:MAX_SNAPSHOTS)) snapshotsRef.current.shift();
-    lastSnapTRef.current = simT;
+    return result;
+  };
+
+  useLayoutEffect(() => {
+    if (stepOnceNonce === 0 || !integrate(SINGLE_STEP_QUANTA, true)) return;
     drawCanvas();
     syncPlot();
     emitSummary(true);
@@ -1029,7 +1042,7 @@ export const SingleFileApp: React.FC = () => {
     let rafId = 0;
     const tick = (nowMs: number) => {
       rafId = requestAnimationFrame(tick);
-      if (!latestRef.current.isPlaying) {
+      if (document.hidden || !latestRef.current.isPlaying) {
         lastFrameMsRef.current = null;
         return;
       }
@@ -1037,43 +1050,19 @@ export const SingleFileApp: React.FC = () => {
         lastFrameMsRef.current = nowMs;
         return;
       }
-      const rawDt = Math.min((nowMs - lastFrameMsRef.current) / 1000, 0.05);
+      const budget = budgetFrame(lastFrameMsRef.current, nowMs, latestRef.current.playbackSpeed, accRef.current);
       lastFrameMsRef.current = nowMs;
-      accRef.current += rawDt * latestRef.current.playbackSpeed;
-
-      let stepped = false;
-      let cur = simStateRef.current;
-      let simT = simulationTimeRef.current;
-
-      while (accRef.current >= FIXED_DT && cur !== null) {
-        const res = targetPlugin.engine.step(cur, latestRef.current.params, FIXED_DT);
-        cur = res.nextState;
-        const advanced=res.advancedTime??FIXED_DT;
-        simT += advanced;
-        accRef.current -= FIXED_DT;
-        stepped = true;
-        if (res.events.length > 0) eventsRef.current = [...eventsRef.current, ...res.events];
-        if (res.halt||simT - lastSnapTRef.current >= (rippleSlice?1/20:SNAPSHOT_INTERVAL)-1e-10) {
-          const sample={t:simT,state:cur,observables:targetPlugin.engine.computeObservables(cur,latestRef.current.params)};
-          if(simT===lastSnapTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]=sample;
-          else snapshotsRef.current.push(sample);
-          if (snapshotsRef.current.length > (rippleSlice?480:MAX_SNAPSHOTS)) snapshotsRef.current.shift();
-          lastSnapTRef.current = simT;
-        }
-        if(res.halt){latestRef.current.isPlaying=false;setIsPlaying(false);}
-        if(res.halt||advanced===0){accRef.current=0;lastFrameMsRef.current=null;break;}
-      }
-
-      if (stepped && cur !== null) {
-        simStateRef.current = cur;
-        simulationTimeRef.current = simT;
-        drawCanvas();
-        syncPlot();
-        emitSummary(false);
-      }
+      accRef.current = budget.carry;
+      const result = integrate(budget.quanta, false);
+      if (!result) return;
+      drawCanvas();
+      syncPlot();
+      emitSummary(result.reason !== null);
     };
+    const rebase = () => { lastFrameMsRef.current = null; };
+    document.addEventListener('visibilitychange', rebase);
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => { document.removeEventListener('visibilitychange', rebase); cancelAnimationFrame(rafId); };
   }, []);
 
   const waveLengthChannels=waveSlice&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
@@ -1213,7 +1202,9 @@ export const SingleFileApp: React.FC = () => {
             type="button"
             disabled={transformerSlice||waveOpticsSlice||thermoStaticSlice}
             onClick={() => {
+              latestRef.current.isPlaying = false;
               setIsPlaying(false);
+              setScrubTime(null);
               setStepOnceNonce((n) => n + 1);
             }}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
