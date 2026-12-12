@@ -140,7 +140,11 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
         ? frames
         : Array.from({ length: 12 }, (_, idx) => frames[Math.floor((idx * (frames.length - 1)) / 11)]!);
     const layerSet = new Set(activeLayers);
-    const vp: Viewport = { width: 960, height: 560, dpr: 1, scale: 1, offsetX: 0, offsetY: 0 };
+    // The detached composite always has a white paper background, even
+    // when the live classroom uses chalk. Ask the renderer for paper ink.
+    const vp: Viewport = {
+      width: 960, height: 560, dpr: 1, scale: 1, offsetX: 0, offsetY: 0, theme: 'projector'
+    };
     const blob = await renderStrobeCompositePng(
       vp.width,
       vp.height,
