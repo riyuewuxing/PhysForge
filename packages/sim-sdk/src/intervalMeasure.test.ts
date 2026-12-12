@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { measuredTrace, measureInterval } from './intervalMeasure.js';
+import { measuredTrace, measureInterval, type Reading } from './intervalMeasure.js';
 const context = { modelId: 'cart', modelVersion:'2', params:{ a:2 }, units:{ v:'m/s' } };
 const samples = [0,.03125,.125,.73,1.15].map(t=>({ t, context, observables:{ v:2*t-1 } }));
 const trace = measuredTrace(samples,'v',context);
@@ -25,7 +25,10 @@ describe('time cursor on authenticated classroom samples', () => {
     expect(()=>measuredTrace(samples,'__proto__',context)).toThrow();
   });
   it('rejects gaps, invalid or duplicate times, non-finite arithmetic and reversed or fractional indices', () => {
-    for(const row of [{t:NaN},{t:0},{t:-1},{observables:{v:Infinity}},{observables:{}},{context:undefined}])
+    const invalid:Partial<Reading>[] = [
+      {t:NaN},{t:0},{t:-1},{observables:{v:Infinity}},{observables:{}},{context:undefined}
+    ];
+    for(const row of invalid)
       expect(()=>measuredTrace([samples[0]!,{...samples[1]!,...row}],'v',context)).toThrow();
     for(const [i,j] of [[0,0],[3,2],[-1,2],[0,5],[1.5,3]] as const)
       expect(()=>measureInterval(trace,i,j)).toThrow();
