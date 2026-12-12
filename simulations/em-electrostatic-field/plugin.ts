@@ -580,9 +580,15 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     // Only retain geometry within the label resolver's search radius. These
     // are obstacles for text placement, not changes to the sampled field.
     const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;
+    // v₀ is anchored at the vector, not at either charge. In particular its
+    // label can lie beyond BOTH charge-centred pruning windows on a projector.
+    // Keep all actual segments for this one t=0 label only, not during play.
+    const velocityInk: LabelObstacle[] | undefined = stockCaptions && state.t<=1e-12 &&
+      activeLayers.has('particle') && Math.hypot(params.v0x,params.v0y)*INITIAL_VELOCITY_ARROW_SECONDS>=.18 ? [] : undefined;
     const avoid = (ax:number,ay:number,bx:number,by:number,pad:number) => {
       if (!captionObstacles) return;
       const x=(ax+bx)/2,y=(ay+by)/2,width=Math.abs(bx-ax)+2*pad,height=Math.abs(by-ay)+2*pad;
+      if (velocityInk) velocityInk.push({x,y,width,height});
       if (captionAnchors.some(a=>Math.abs(x-a.x)<=captionSearch+width/2 && Math.abs(y-a.y)<=captionSearch+height/2)) {
         captionObstacles.push({x,y,width,height});
       }
@@ -847,6 +853,47 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       ctx.fillStyle=ink;ctx.fillText('−2.8',31,106);ctx.textAlign='right';ctx.fillText('2.8 '+profile.axis+'/m',190,106);ctx.restore();
     }
 
+    // Scan available horizontal intervals, nearest to the arrow first. A
+    // discrete set of eight rays may miss an entire gap between two curves.
+    // Do not erase a field line, clip a contour or move any physical marker.
+    const drawScale=(tag:CanvasLabel, fixed:readonly LabelObstacle[])=>{
+      if(!velocityInk)return false;
+      const origin=m.toScreen(-2.2,params.startY);
+      const tip=m.toScreen(-2.2+params.v0x*INITIAL_VELOCITY_ARROW_SECONDS,
+        params.startY+params.v0y*INITIAL_VELOCITY_ARROW_SECONDS);
+      const spans:LabelObstacle[]=[...velocityInk,...fixed,
+        ...measuredHost.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top})),
+        {x:origin.x,y:origin.y,width:hostId?264:28,height:hostId?134:28},
+        {x:(origin.x+tip.x)/2,y:(origin.y+tip.y)/2,width:Math.abs(origin.x-tip.x)+20,height:Math.abs(origin.y-tip.y)+20}];
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font=captionFont+'px sans-serif';ctx.fillStyle=tag.color;
+      const rx=ctx.measureText(tag.text).width/2+4,ry=captionFont*.65+4;
+      const x0=rx+8,x1=viewport.width-x0,y0=ry+8,y1=viewport.height-y0;
+      const bx=Math.max(x0,Math.min(x1,tag.x)),by=Math.max(y0,Math.min(y1,tag.y));
+      let score=Infinity,tx=0,ty=0;
+      for(let dy=0;dy<=y1-y0&&dy<=score;dy+=Math.max(3,captionFont/4)){
+        for(const y of dy===0?[by]:[by-dy,by+dy]){
+          if(y<y0||y>y1)continue;
+          const lanes=spans.filter(o=>Math.abs(y-o.y)<=ry+o.height/2)
+            .map(o=>[o.x-o.width/2-rx,o.x+o.width/2+rx] as const).sort((a,b)=>a[0]-b[0]);
+          let lo=x0;
+          const consider=(hi:number)=>{
+            if(lo>hi)return;
+            const x=Math.max(lo,Math.min(bx,hi)),d=Math.hypot(x-bx,y-by);
+            if(d<score){score=d;tx=x;ty=y;}
+          };
+          for(const [left,right] of lanes){
+            if(left>x1)break;
+            consider(left);lo=Math.max(lo,right);
+            if(lo>x1)break;
+          }
+          consider(x1);
+        }
+      }
+      if(Number.isFinite(score))ctx.fillText(tag.text,tx,ty);
+      ctx.restore();
+      return Number.isFinite(score);
+    };
     if (isEqualStockPair(params) && captionObstacles) {
       // In a dense radial field the generic eight-ray grid may skip the
       // nearby empty sectors. Search fine concentric rings about the actual
@@ -919,7 +966,16 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         fixed.push({x:(start.x+tip.x)/2,y:(start.y+tip.y)/2,
           width:Math.abs(tip.x-start.x)+16,height:Math.abs(tip.y-start.y)+16});
       }
-      resolveAndDrawLabels(ctx,otherCaptions,viewport.width,viewport.height,fixed);
+      const remaining=otherCaptions.filter(t=>t.id!=='initial-v0'||!drawScale(t,fixed));
+      resolveAndDrawLabels(ctx,remaining,viewport.width,viewport.height,fixed);
+    } else if (velocityInk && captionObstacles) {
+      const sources=labels.filter(t=>t.id!=='initial-v0');
+      const tag=labels.find(t=>t.id==='initial-v0');
+      const reserved=resolveLabelBoxes(sources,(s,f)=>{ctx.font=f??'bold 12px sans-serif';return ctx.measureText(s).width;},
+        viewport.width,viewport.height,captionObstacles);
+      resolveAndDrawLabels(ctx,sources,viewport.width,viewport.height,captionObstacles);
+      if(tag&&!drawScale(tag,[...captionObstacles,...reserved]))
+        resolveAndDrawLabels(ctx,[tag],viewport.width,viewport.height,[...captionObstacles,...reserved]);
     } else if (!(uniformCaptions && state.t<=1e-12 && activeLayers.has('particle') &&
       drawCompactUniformFieldReadout(ctx,labels,viewport,uniformObstacles))) {
       resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);

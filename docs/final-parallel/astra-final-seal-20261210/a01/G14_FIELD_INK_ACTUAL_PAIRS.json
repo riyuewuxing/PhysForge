@@ -1,0 +1,7779 @@
+{
+ "scope": "G14 · E01 两个点电荷课堂初始速度比例图注避让；未签收其他项目或其他姿态。原观察 G14_VELOCITY_SCALE_INK_HOLD.json。",
+ "prior": "412a4f596e7de8aaadaca2d46271432be7308037",
+ "sourceBlobs": {
+  "simulations/em-electrostatic-field/plugin.ts": [
+   "cafbc9cffe60dfc8df63a8f6e168a30f0d7d7d3e",
+   "ef9962a7333f44f785a2780bbb05a09a84d53a3c"
+  ]
+ },
+ "trial": {
+  "run": 48981773358,
+  "source": "ff5e841c335d995563cd7f307e3e35cd7a585aed",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981773358",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "only_this_proposal",
+    150656075961,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16620410312,
+    "name": "a01-g14-proposed-bases",
+    "bytes": 41778904,
+    "zip": "sha256:f58508e7cc7b9a9f8551ae537c2a412a6928573e82db25185aa1a29b81c1fbea",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981773358/artifacts/16620410312",
+    "expiresAt": "2026-12-26T13:50:28Z"
+   },
+   {
+    "id": 16619691544,
+    "name": "a01-g14-proposed-cert",
+    "bytes": 2466988,
+    "zip": "sha256:8d2c69053a9c6fe2f0b27fc1db35bc59800378bde0b9f7ff66a9ee70decf8126",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981773358/artifacts/16619691544",
+    "expiresAt": "2027-01-11T13:50:26Z"
+   }
+  ]
+ },
+ "trialBuild": {
+  "bases": {
+   "root": {
+    "source": "ff5e841c335d995563cd7f307e3e35cd7a585aed",
+    "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+    "base": "/",
+    "entry": "/assets/index-ape56mst.js",
+    "gzip": 349924,
+    "count": 648,
+    "manifestSha256": "b246d017de438e41755880e512ba24c5e8f2d4608eeb54b7a838dd4807485ab9"
+   },
+   "pages": {
+    "source": "ff5e841c335d995563cd7f307e3e35cd7a585aed",
+    "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+    "base": "/PhysForge/",
+    "entry": "/PhysForge/assets/index-lLrX5zd7.js",
+    "gzip": 349947,
+    "count": 648,
+    "manifestSha256": "e00f20ee9261a12773c900d143452297f15f67aaf2c43ed2609866ddef8b38a5"
+   }
+  },
+  "proposal": "fbeb6db2bd5a467b6e70d95abbc42ae575ab152b7355dba753602cac8a74b777",
+  "isolation": "9a087dfa5904360f568b59eda66e0591e55b1d6a04f2210e27e7340cf0c1778f",
+  "tests": "e90c75ff32758960d2ca2dc9c25e994c79e99ab1b85e2f5e9cf54a906b750419",
+  "native": {
+   "em-electrostatic-field--dipole-opposite-charges.html": [
+    2211823,
+    "4cc7ed2bbf8433cc8994c046c2e0ce6d391c4b308b01f4928469cdf42ee67fe3"
+   ],
+   "em-electrostatic-field--equal-same-sign-charges.html": [
+    2211823,
+    "11d2395e31705e28a90d20f3156312926b6e85a2b0c0f4733d5d05d0a1f38076"
+   ]
+  },
+  "ownerTests": "8f3e84e180afae9322cb53fed0545a4663b26972c0fa06a59f1f9914981cb559",
+  "physicalSuite": {
+   "direct-manipulation.test.ts": 5,
+   "engine.test.ts": 13,
+   "live-equipotential.test.ts": 5,
+   "native-worksheet.test.ts": 9,
+   "oppositeDipolePresentation.test.ts": 9,
+   "potentialProfile.test.ts": 3
+  }
+ },
+ "replay": {
+  "run": 48981978713,
+  "source": "6b377938465aaf2413e698f9164cca00de04515a",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981978713",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "glyphs (2560x1440)",
+    150656723373,
+    "success"
+   ],
+   [
+    "glyphs (1024x768)",
+    150656723505,
+    "success"
+   ],
+   [
+    "glyphs (1729x863)",
+    150656723532,
+    "success"
+   ],
+   [
+    "glyphs (1280x720)",
+    150656723580,
+    "success"
+   ],
+   [
+    "glyphs (1024x571)",
+    150656723595,
+    "success"
+   ],
+   [
+    "glyphs (1920x1080)",
+    150656723600,
+    "success"
+   ],
+   [
+    "glyphs (3840x2160)",
+    150656723680,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16620545210,
+    "name": "a01-g14-verified-paint-1920x1080",
+    "bytes": 8671986,
+    "zip": "sha256:7e6cf89326a04a6de3e757c1b6f83340df7f06a5179b4a67905e4cf4d1c06296",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981978713/artifacts/16620545210",
+    "expiresAt": "2027-01-11T13:51:50Z"
+   },
+   {
+    "id": 16620470882,
+    "name": "a01-g14-verified-paint-3840x2160",
+    "bytes": 18655076,
+    "zip": "sha256:e39fdc8d32d836c33c2e6eefbaeb380ef307fe93dff6b7ef663ed75fed43b860",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981978713/artifacts/16620470882",
+    "expiresAt": "2027-01-11T13:51:51Z"
+   },
+   {
+    "id": 16620405493,
+    "name": "a01-g14-verified-paint-2560x1440",
+    "bytes": 11838603,
+    "zip": "sha256:1298717fbbefa46508f1637568d9698b1b49e971fe049b94ffb55a6458c338b4",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981978713/artifacts/16620405493",
+    "expiresAt": "2027-01-11T13:51:37Z"
+   },
+   {
+    "id": 16620251085,
+    "name": "a01-g14-verified-paint-1280x720",
+    "bytes": 5341955,
+    "zip": "sha256:41e18f72e0b70211ab89ff8ab2b04e053983c5c73d717dfe6b84a31fb26fd561",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981978713/artifacts/16620251085",
+    "expiresAt": "2027-01-11T13:51:36Z"
+   },
+   {
+    "id": 16619931991,
+    "name": "a01-g14-verified-paint-1024x571",
+    "bytes": 4179654,
+    "zip": "sha256:7c2025dfb06fbffb22e9c65461c64d617b987a39c1dd4840ab0d818583e44299",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981978713/artifacts/16619931991",
+    "expiresAt": "2027-01-11T13:51:47Z"
+   },
+   {
+    "id": 16619598494,
+    "name": "a01-g14-verified-paint-1729x863",
+    "bytes": 6919810,
+    "zip": "sha256:f1a656807dd508aeb36322cff8eed64855be1b245bb649bcd7d487c5227c7cfb",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981978713/artifacts/16619598494",
+    "expiresAt": "2027-01-11T13:51:34Z"
+   },
+   {
+    "id": 16619194987,
+    "name": "a01-g14-verified-paint-1024x768",
+    "bytes": 5022455,
+    "zip": "sha256:25daef8f0de34e517b64d4cca70fcef52ce09eba69d551da582fd3c850cb1119",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981978713/artifacts/16619194987",
+    "expiresAt": "2027-01-11T13:51:49Z"
+   }
+  ]
+ },
+ "counts": {
+  "initial": 112,
+  "moved": 56,
+  "obstructedBefore": 20,
+  "obstructedAfter": 0,
+  "peakBefore": 136,
+  "ownerAndOpenEditorVerified": 112,
+  "profileVertices": 16968,
+  "worstError": 4.263256414560601e-14
+ },
+ "significance": "对照相同画布初始速度图注写入前的实际表面与图注本身覆盖字形的交集；并非将整块标签遮白。读取 112 对原/改局部区域实图，每张检查 Web/独立文件、亮/暗、普通/放大，1024×571 再读四张全景。1280 文件放大、1920 Web、4K 两端等原笔画交线，改后所有实测字形能单读，包括角标；4K 图注按图例放大。每个场景另实开编辑器并收回，真实播放后图例撤除而剖面不跳。只就这处图例评判，不宣称全图所有元素审完。",
+ "productionReplayRequired": true,
+ "expectedOffline": {
+  "basis": "在旧版 9 个真实单文件和本试验 2 个单文件上证明仅默认课堂选择字面值有别，再以试验文件重算 9 个预期值，待正式源码回编比对。数组顺序 旧SHA256、预测SHA256、预测字节。",
+  "priorRun": "https://github.com/riyuewuxing/PhysForge/actions/runs/48980841039",
+  "oldArchive": 16618769980,
+  "oldZip": "sha256:37746f659d855ce0221e3950684714cc45ca5173c574237936627f357ce17f15",
+  "newTrialArchive": 16619691544,
+  "byKey": {
+   "deflection-capacitor-tube": [
+    "b7cfac31b026240ab389195a26f458da483de04f697cd58557f8ebebb4bffbc0",
+    "f8ddf64069077d15722eb61acb3f418520433893d77a812db69155445c44f6da",
+    2211825
+   ],
+   "deflection-negative-charge": [
+    "32ad41519f2ece45a309d33407f8f13048077d28b0a47f9d881b51bc8f9e1650",
+    "a40752c762955aa9d4cb865653cdef090ae3f275eca92d13f78ed5b53632610d",
+    2211826
+   ],
+   "deflection-neutral": [
+    "5c628a703d8d4dc8c3afe652040b5d9ba3a0b6fe24a1223a9ea023f24956315d",
+    "1702daae8d327e189c69fb98e08a9bc9722e445ff056c8e63275a08d6216c1f6",
+    2211818
+   ],
+   "deflection-plate-contact": [
+    "76e92209acea8129f66f7ba329a766cd88858eaf39f99a2a11182e4c6120ce56",
+    "98f45f5e60f3292ba6640f1b5959e0d14effd0c31e32c8cd7945370ea5365e82",
+    2211824
+   ],
+   "dipole-opposite-charges": [
+    "5155c976efd911a50373c50911c8584ee607be0d13c864e9af0f80b1752706e6",
+    "4cc7ed2bbf8433cc8994c046c2e0ce6d391c4b308b01f4928469cdf42ee67fe3",
+    2211823
+   ],
+   "equal-same-sign-charges": [
+    "50e6060c3e208180da2853edb9e7996552457c704eef674e2377ae5420987767",
+    "11d2395e31705e28a90d20f3156312926b6e85a2b0c0f4733d5d05d0a1f38076",
+    2211823
+   ],
+   "uniform-equal-potential": [
+    "55f22bbfa99df604f12e3a681aa0aa255c2f0453572503731f812bec8298e1ab",
+    "ece71f7f68a713158e516a0b310c21c30160838047b15726f5162deb3425e764",
+    2211823
+   ],
+   "uniform-reordered-potential": [
+    "24c1af29b443be0ec0ebf25b7e899cf6c4a72d8a1e4f115c57d6a174fd7b8b1e",
+    "901f72c44714a018f2291ebfff67ad6794f2bae03cae94a60cbf99a564e9207e",
+    2211827
+   ],
+   "uniform-three-point-trisection": [
+    "b45bc1ca64fcfb0a1a57c5e8bf91227737c6e2df989526e0ef5c39a15ca78799",
+    "ff59dfdefd5f2948006b98740b735f3905920b1954971f98ba6fec42420a88dd",
+    2211830
+   ]
+  }
+ },
+ "rows": {
+  "16620545210": {
+   "zip": "sha256:7e6cf89326a04a6de3e757c1b6f83340df7f06a5179b4a67905e4cf4d1c06296",
+   "report": "6582954de508953a03f21d9d7a2562dd32299d440d08790a9e737d62e704f0ec",
+   "source": "6b377938465aaf2413e698f9164cca00de04515a",
+   "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+   "W": 1920,
+   "H": 1080,
+   "rows": [
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-studio-initial.png",
+      "sha256": "fb713ea422c59e20c02bae453962b827977e8377688fefd3c33b408987c6d829",
+      "bytes": 309016
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 714.610107421875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        364,
+        228,
+        415,
+        243
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        860,
+        201,
+        909,
+        216
+       ],
+       "covered": 0,
+       "pixels": 256
+      },
+      "v₀ ": {
+       "box": [
+        408,
+        123,
+        493,
+        137
+       ],
+       "covered": 0,
+       "pixels": 350
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-initial.png",
+      "sha256": "dc154abcb0c14c84ae4d1c58e2cb063d058d3b6296856c991f68f7f75d28acfd",
+      "bytes": 271746
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 746.293701171875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        350,
+        597,
+        401,
+        612
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        917,
+        273,
+        966,
+        288
+       ],
+       "covered": 0,
+       "pixels": 253
+      },
+      "v₀ ": {
+       "box": [
+        387,
+        177,
+        471,
+        191
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-moved.png",
+      "sha256": "4255949a6876e243e56c1fb1080032ea5247707d2b935028b520322d0dff6403",
+      "bytes": 277040
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        350,
+        597,
+        401,
+        612
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        917,
+        273,
+        966,
+        288
+       ],
+       "covered": 0,
+       "pixels": 253
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-studio-initial.png",
+      "sha256": "2e5e36387806f31417215e7a50ccc2fb61ee4a09e560d7f3ae1310b88c639ece",
+      "bytes": 717503
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 714.610107421875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        364,
+        228,
+        415,
+        243
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        860,
+        201,
+        909,
+        216
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        408,
+        123,
+        493,
+        137
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-initial.png",
+      "sha256": "be9e8fd6559a67c2d79e9759c621ae6d0ad5e27d3ec59d745ed1be587ebaea8d",
+      "bytes": 627308
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 746.293701171875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        350,
+        597,
+        401,
+        612
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        917,
+        273,
+        966,
+        288
+       ],
+       "covered": 0,
+       "pixels": 264
+      },
+      "v₀ ": {
+       "box": [
+        387,
+        177,
+        471,
+        191
+       ],
+       "covered": 0,
+       "pixels": 343
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.25000000000000033,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-moved.png",
+      "sha256": "44c464a4d8f5f6aff11ab39b628bd874a47b2d27c8d303b88243ecef5f2069e4",
+      "bytes": 627879
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        350,
+        597,
+        401,
+        612
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        917,
+        273,
+        966,
+        288
+       ],
+       "covered": 0,
+       "pixels": 264
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-studio-initial.png",
+      "sha256": "2537de52ea50910b0cec65aa182dd487c4969788fe57c51e1a6053f1ab76ec01",
+      "bytes": 279266
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1023.03125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        300,
+        188,
+        352,
+        203
+       ],
+       "covered": 0,
+       "pixels": 266
+      },
+      "q₂=": {
+       "box": [
+        810,
+        134,
+        859,
+        149
+       ],
+       "covered": 0,
+       "pixels": 254
+      },
+      "v₀ ": {
+       "box": [
+        340,
+        74,
+        425,
+        88
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-initial.png",
+      "sha256": "8998f29a8acd8faff7a393292572f89f2ceac3726fbede132f2201f111508b4c",
+      "bytes": 268743
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1055.578125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        223,
+        535,
+        275,
+        550
+       ],
+       "covered": 0,
+       "pixels": 270
+      },
+      "q₂=": {
+       "box": [
+        821,
+        238,
+        870,
+        253
+       ],
+       "covered": 0,
+       "pixels": 253
+      },
+      "v₀ ": {
+       "box": [
+        251,
+        99,
+        336,
+        113
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-moved.png",
+      "sha256": "80fdabe9ee697070aa026e7299575e4c26e9ad00f6a25d3287feff1457cc61c9",
+      "bytes": 274914
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        223,
+        535,
+        275,
+        550
+       ],
+       "covered": 0,
+       "pixels": 270
+      },
+      "q₂=": {
+       "box": [
+        821,
+        238,
+        870,
+        253
+       ],
+       "covered": 0,
+       "pixels": 253
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-studio-initial.png",
+      "sha256": "f751e43e2e54a72160a5568d56cd4d8034b76933bddb68b436ad0e123896c4da",
+      "bytes": 281004
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1023.03125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        300,
+        188,
+        352,
+        203
+       ],
+       "covered": 0,
+       "pixels": 277
+      },
+      "q₂=": {
+       "box": [
+        810,
+        134,
+        859,
+        149
+       ],
+       "covered": 0,
+       "pixels": 265
+      },
+      "v₀ ": {
+       "box": [
+        340,
+        74,
+        425,
+        88
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-initial.png",
+      "sha256": "c4892cef0deb3275b87ef5b5ee78eb2c7515508253c4101a8734cbdca1246b68",
+      "bytes": 268403
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1055.578125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        223,
+        535,
+        275,
+        550
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        821,
+        238,
+        870,
+        253
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "v₀ ": {
+       "box": [
+        251,
+        99,
+        336,
+        113
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.21250000000000024,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-moved.png",
+      "sha256": "a77b1ca2b226030a6c3fe95f3540c4e067e49cbdb2e2b8298fc9560cd289bef2",
+      "bytes": 275487
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        223,
+        535,
+        275,
+        550
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        821,
+        238,
+        870,
+        253
+       ],
+       "covered": 0,
+       "pixels": 278
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-studio-initial.png",
+      "sha256": "7af133922612b110914403831261a703bdc411ac716b6851c6da05316b2c5ca1",
+      "bytes": 287569
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 714.610107421875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        641,
+        378,
+        692,
+        393
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        717,
+        302,
+        768,
+        317
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "v₀ ": {
+       "box": [
+        475,
+        98,
+        560,
+        112
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 3
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-initial.png",
+      "sha256": "b867ab3097333c4afb0590a5def0fd78c879e89e43f1ca4b59d5673ae1132841",
+      "bytes": 246565
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 746.293701171875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        379,
+        463,
+        430,
+        478
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        1022,
+        406,
+        1073,
+        421
+       ],
+       "covered": 0,
+       "pixels": 265
+      },
+      "v₀ ": {
+       "box": [
+        458,
+        164,
+        543,
+        178
+       ],
+       "covered": 0,
+       "pixels": 349
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-moved.png",
+      "sha256": "906d6f16e72187df8c8eea26fc4091958d4b48664155d1be0bd6ae7771442d53",
+      "bytes": 250567
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        379,
+        463,
+        430,
+        478
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        1022,
+        406,
+        1073,
+        421
+       ],
+       "covered": 0,
+       "pixels": 265
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-studio-initial.png",
+      "sha256": "7fcb98b4da25a69dd55c59a6c6c10358ee7b818fd4286fed0f38d1a46b51a547",
+      "bytes": 702746
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 714.610107421875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        641,
+        378,
+        692,
+        393
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        717,
+        302,
+        768,
+        317
+       ],
+       "covered": 0,
+       "pixels": 272
+      },
+      "v₀ ": {
+       "box": [
+        475,
+        98,
+        560,
+        112
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 3
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-initial.png",
+      "sha256": "039f18d4715619e8862d1358f6a376045540c55f7b3f9b901f8473c1d99bfd77",
+      "bytes": 611091
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 746.293701171875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        379,
+        463,
+        430,
+        478
+       ],
+       "covered": 0,
+       "pixels": 284
+      },
+      "q₂=": {
+       "box": [
+        1022,
+        406,
+        1073,
+        421
+       ],
+       "covered": 0,
+       "pixels": 283
+      },
+      "v₀ ": {
+       "box": [
+        458,
+        164,
+        543,
+        178
+       ],
+       "covered": 0,
+       "pixels": 345
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.31666666666666676,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-moved.png",
+      "sha256": "9cc82cdbd0e278df81f2c1ea7f4d93b8389539a02a7997797cdfc2defb4711bb",
+      "bytes": 610387
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        379,
+        463,
+        430,
+        478
+       ],
+       "covered": 0,
+       "pixels": 284
+      },
+      "q₂=": {
+       "box": [
+        1022,
+        406,
+        1073,
+        421
+       ],
+       "covered": 0,
+       "pixels": 283
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-studio-initial.png",
+      "sha256": "86beaa2ede04d8be98f99f4c4a57856ac8bdf2e7d38cb15da04bc3b8f085314d",
+      "bytes": 257446
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1023.03125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        578,
+        337,
+        629,
+        352
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        667,
+        261,
+        718,
+        276
+       ],
+       "covered": 0,
+       "pixels": 264
+      },
+      "v₀ ": {
+       "box": [
+        414,
+        57,
+        498,
+        71
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-initial.png",
+      "sha256": "41add581f8193822f43717e4b4b401e3fbf19be1e097b74ea743a40b92da5c3d",
+      "bytes": 239614
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1055.578125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        244,
+        402,
+        295,
+        417
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        934,
+        340,
+        986,
+        355
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "v₀ ": {
+       "box": [
+        220,
+        97,
+        305,
+        111
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-moved.png",
+      "sha256": "dca72a8ebf1c90fae976114f3d6bff8c3d3c3d194ccd261396536681ca1c5dc7",
+      "bytes": 248402
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        244,
+        402,
+        295,
+        417
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        934,
+        340,
+        986,
+        355
+       ],
+       "covered": 0,
+       "pixels": 281
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-studio-initial.png",
+      "sha256": "d7c78270904f8ae84ee339d1d87bccdacac67b3cbfc9c37f9201b3c266e18038",
+      "bytes": 259755
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1023.03125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        578,
+        337,
+        629,
+        352
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        667,
+        261,
+        718,
+        276
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        414,
+        57,
+        498,
+        71
+       ],
+       "covered": 0,
+       "pixels": 343
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-initial.png",
+      "sha256": "7d9967d9fa6a490f8fdd1e8af6d09dd128d377cfb385755e37d901c66f9f17db",
+      "bytes": 240946
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1055.578125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        244,
+        402,
+        295,
+        417
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        934,
+        340,
+        986,
+        355
+       ],
+       "covered": 0,
+       "pixels": 294
+      },
+      "v₀ ": {
+       "box": [
+        220,
+        97,
+        305,
+        111
+       ],
+       "covered": 0,
+       "pixels": 351
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.21250000000000024,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-moved.png",
+      "sha256": "9447e333f37e431e8d9f8f2f1591b9b31b84fa9e0d0af5642a73c7a26c716274",
+      "bytes": 250867
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        244,
+        402,
+        295,
+        417
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        934,
+        340,
+        986,
+        355
+       ],
+       "covered": 0,
+       "pixels": 294
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    }
+   ],
+   "priorArchive": 16620305104
+  },
+  "16620470882": {
+   "zip": "sha256:e39fdc8d32d836c33c2e6eefbaeb380ef307fe93dff6b7ef663ed75fed43b860",
+   "report": "310423b94bc7483ed1510d123a4205f5e09879bd6fad2340729c2231db421b91",
+   "source": "6b377938465aaf2413e698f9164cca00de04515a",
+   "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+   "W": 3840,
+   "H": 2160,
+   "rows": [
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-studio-initial.png",
+      "sha256": "69dc84867753b1b496cd6588b959ffdc114469b517f80ad51b2a6570cf605b0c",
+      "bytes": 635735
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 101.8038740158081,
+     "ink": {
+      "q₁=": {
+       "box": [
+        785,
+        941,
+        874,
+        965
+       ],
+       "covered": 0,
+       "pixels": 681
+      },
+      "q₂=": {
+       "box": [
+        1745,
+        551,
+        1830,
+        575
+       ],
+       "covered": 0,
+       "pixels": 631
+      },
+      "v₀ ": {
+       "box": [
+        864,
+        382,
+        1012,
+        405
+       ],
+       "covered": 0,
+       "pixels": 856
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 136
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-initial.png",
+      "sha256": "88c33c11cbfc2f0d738b0694fa52239fc50bb8c53e6934069303886bfe6b74a6",
+      "bytes": 570409
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 114.29021215438843,
+     "ink": {
+      "q₁=": {
+       "box": [
+        737,
+        1179,
+        822,
+        1202
+       ],
+       "covered": 0,
+       "pixels": 594
+      },
+      "q₂=": {
+       "box": [
+        1853,
+        744,
+        1934,
+        767
+       ],
+       "covered": 0,
+       "pixels": 565
+      },
+      "v₀ ": {
+       "box": [
+        786,
+        517,
+        926,
+        539
+       ],
+       "covered": 0,
+       "pixels": 788
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 18
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.26666666666666694,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-moved.png",
+      "sha256": "e0443e23bbf03a88f5f81576d9ce21d7f3f0aee50bd20ec6a95ba54d002f7cd8",
+      "bytes": 569374
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        737,
+        1179,
+        822,
+        1202
+       ],
+       "covered": 0,
+       "pixels": 594
+      },
+      "q₂=": {
+       "box": [
+        1853,
+        744,
+        1934,
+        767
+       ],
+       "covered": 0,
+       "pixels": 565
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-studio-initial.png",
+      "sha256": "f28b3d2a236508321dd2ffcbe1dca37826cc553c4667c50e477ff50a64591729",
+      "bytes": 1809611
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 101.8038740158081,
+     "ink": {
+      "q₁=": {
+       "box": [
+        785,
+        941,
+        874,
+        965
+       ],
+       "covered": 0,
+       "pixels": 694
+      },
+      "q₂=": {
+       "box": [
+        1745,
+        551,
+        1830,
+        575
+       ],
+       "covered": 0,
+       "pixels": 641
+      },
+      "v₀ ": {
+       "box": [
+        864,
+        382,
+        1012,
+        405
+       ],
+       "covered": 0,
+       "pixels": 849
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 130
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-initial.png",
+      "sha256": "c193b1fa5dc09463243c835aecd5069c61b1e36c51cba83dcdb5748b999781cf",
+      "bytes": 1561946
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 114.29021215438843,
+     "ink": {
+      "q₁=": {
+       "box": [
+        737,
+        1179,
+        822,
+        1202
+       ],
+       "covered": 0,
+       "pixels": 602
+      },
+      "q₂=": {
+       "box": [
+        1853,
+        744,
+        1934,
+        767
+       ],
+       "covered": 0,
+       "pixels": 576
+      },
+      "v₀ ": {
+       "box": [
+        786,
+        517,
+        926,
+        539
+       ],
+       "covered": 0,
+       "pixels": 783
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 16
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.26666666666666694,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-moved.png",
+      "sha256": "7ab1f6c7e9965c5513860836e2447d6ae2c47894e4b7b12117d492d9acb20444",
+      "bytes": 1557939
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        737,
+        1179,
+        822,
+        1202
+       ],
+       "covered": 0,
+       "pixels": 602
+      },
+      "q₂=": {
+       "box": [
+        1853,
+        744,
+        1934,
+        767
+       ],
+       "covered": 0,
+       "pixels": 576
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-studio-initial.png",
+      "sha256": "d2cf15c5fcd7e283db8024eda90eace9d775ce5ee9697ad64522f9367e9928e4",
+      "bytes": 538353
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 2640.53125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        699,
+        1024,
+        789,
+        1048
+       ],
+       "covered": 0,
+       "pixels": 684
+      },
+      "q₂=": {
+       "box": [
+        1844,
+        574,
+        1929,
+        598
+       ],
+       "covered": 0,
+       "pixels": 641
+      },
+      "v₀ ": {
+       "box": [
+        752,
+        344,
+        900,
+        367
+       ],
+       "covered": 0,
+       "pixels": 843
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 17
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-initial.png",
+      "sha256": "d19833a1b0658ad0d3a95cff4804988e00da72434bd07b58995e9cb72725a977",
+      "bytes": 501789
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 2672.640625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        691,
+        861,
+        776,
+        884
+       ],
+       "covered": 0,
+       "pixels": 599
+      },
+      "q₂=": {
+       "box": [
+        1856,
+        629,
+        1937,
+        652
+       ],
+       "covered": 0,
+       "pixels": 565
+      },
+      "v₀ ": {
+       "box": [
+        653,
+        383,
+        793,
+        405
+       ],
+       "covered": 0,
+       "pixels": 788
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 18
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.28333333333333355,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-moved.png",
+      "sha256": "bc14b3fec7ea6a803bd9a1310eb8cc9ffa3c68321bed83dfe0a606e95111b5e2",
+      "bytes": 509848
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        691,
+        861,
+        776,
+        884
+       ],
+       "covered": 0,
+       "pixels": 599
+      },
+      "q₂=": {
+       "box": [
+        1856,
+        629,
+        1937,
+        652
+       ],
+       "covered": 0,
+       "pixels": 565
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-studio-initial.png",
+      "sha256": "6b597e49bb9b18edbc5520a840d0e0fefef6db2bb9d675df867dde05c3e8bf5e",
+      "bytes": 539402
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 2640.53125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        699,
+        1024,
+        789,
+        1048
+       ],
+       "covered": 0,
+       "pixels": 695
+      },
+      "q₂=": {
+       "box": [
+        1844,
+        574,
+        1929,
+        598
+       ],
+       "covered": 0,
+       "pixels": 653
+      },
+      "v₀ ": {
+       "box": [
+        752,
+        344,
+        900,
+        367
+       ],
+       "covered": 0,
+       "pixels": 839
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 15
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-initial.png",
+      "sha256": "37c1cabd1f98ce6a623375194c55247e46f352e55066f1ce5c39795b9ebcd40e",
+      "bytes": 499501
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 2672.640625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        691,
+        861,
+        776,
+        884
+       ],
+       "covered": 0,
+       "pixels": 610
+      },
+      "q₂=": {
+       "box": [
+        1856,
+        629,
+        1937,
+        652
+       ],
+       "covered": 0,
+       "pixels": 576
+      },
+      "v₀ ": {
+       "box": [
+        653,
+        383,
+        793,
+        405
+       ],
+       "covered": 0,
+       "pixels": 783
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 16
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.25000000000000033,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-moved.png",
+      "sha256": "e8129722fd0d6c4aca88a1f5f97fd53d61385d1e98ad966cc4353a4e47e3ea2f",
+      "bytes": 512119
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        691,
+        861,
+        776,
+        884
+       ],
+       "covered": 0,
+       "pixels": 610
+      },
+      "q₂=": {
+       "box": [
+        1856,
+        629,
+        1937,
+        652
+       ],
+       "covered": 0,
+       "pixels": 576
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-studio-initial.png",
+      "sha256": "7b77a6dde9d86c11b9047637d3a10ea78d89464d5bfbdb3af6c23a900587a0cd",
+      "bytes": 593278
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1488.074462890625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        831,
+        728,
+        920,
+        752
+       ],
+       "covered": 0,
+       "pixels": 649
+      },
+      "q₂=": {
+       "box": [
+        1906,
+        641,
+        1996,
+        665
+       ],
+       "covered": 0,
+       "pixels": 707
+      },
+      "v₀ ": {
+       "box": [
+        772,
+        284,
+        920,
+        307
+       ],
+       "covered": 0,
+       "pixels": 863
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-initial.png",
+      "sha256": "a94c2e595f0e280284233301947db7f594034b5c882a5c3087d052b0a3747b58",
+      "bytes": 518240
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1547.8603515625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        807,
+        935,
+        891,
+        958
+       ],
+       "covered": 0,
+       "pixels": 602
+      },
+      "q₂=": {
+       "box": [
+        2014,
+        848,
+        2099,
+        871
+       ],
+       "covered": 0,
+       "pixels": 606
+      },
+      "v₀ ": {
+       "box": [
+        712,
+        438,
+        853,
+        460
+       ],
+       "covered": 0,
+       "pixels": 782
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2625000000000003,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-moved.png",
+      "sha256": "f5fca6159783900df1d19ca8f0123a45be972bd887c84ec8bdd8dc60bef196a9",
+      "bytes": 515189
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        807,
+        935,
+        891,
+        958
+       ],
+       "covered": 0,
+       "pixels": 602
+      },
+      "q₂=": {
+       "box": [
+        2014,
+        848,
+        2099,
+        871
+       ],
+       "covered": 0,
+       "pixels": 606
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-studio-initial.png",
+      "sha256": "d45240400cc76668c9bedc0c2f239d2ef634c718f5e132f5bee49f85523d31f9",
+      "bytes": 1783212
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1488.074462890625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        831,
+        728,
+        920,
+        752
+       ],
+       "covered": 0,
+       "pixels": 667
+      },
+      "q₂=": {
+       "box": [
+        1906,
+        641,
+        1996,
+        665
+       ],
+       "covered": 0,
+       "pixels": 717
+      },
+      "v₀ ": {
+       "box": [
+        772,
+        284,
+        920,
+        307
+       ],
+       "covered": 0,
+       "pixels": 858
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-initial.png",
+      "sha256": "3ee360b094155ee66d44197014604d8da947b2692537f899ec5925cf775abc74",
+      "bytes": 1549321
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1547.8603515625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        807,
+        935,
+        891,
+        958
+       ],
+       "covered": 0,
+       "pixels": 616
+      },
+      "q₂=": {
+       "box": [
+        2014,
+        848,
+        2099,
+        871
+       ],
+       "covered": 0,
+       "pixels": 619
+      },
+      "v₀ ": {
+       "box": [
+        712,
+        438,
+        853,
+        460
+       ],
+       "covered": 0,
+       "pixels": 777
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.26666666666666694,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-moved.png",
+      "sha256": "84d2a13f7fedee49b0a240df9316fe14bf31617a805ef100e378417d3ca8da9c",
+      "bytes": 1546243
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        807,
+        935,
+        891,
+        958
+       ],
+       "covered": 0,
+       "pixels": 616
+      },
+      "q₂=": {
+       "box": [
+        2014,
+        848,
+        2099,
+        871
+       ],
+       "covered": 0,
+       "pixels": 619
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-studio-initial.png",
+      "sha256": "4cefb3a2cff4d1a225fca50ea7f1ec19e8242f2ada27505d6ed69edd68c33b3a",
+      "bytes": 486157
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 2640.53125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        770,
+        773,
+        859,
+        797
+       ],
+       "covered": 0,
+       "pixels": 643
+      },
+      "q₂=": {
+       "box": [
+        2011,
+        682,
+        2101,
+        706
+       ],
+       "covered": 0,
+       "pixels": 701
+      },
+      "v₀ ": {
+       "box": [
+        676,
+        261,
+        824,
+        284
+       ],
+       "covered": 0,
+       "pixels": 848
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-initial.png",
+      "sha256": "51d76e5ce5ebadaef1e65ef6cce6b53554ba5c79e476d807eb595dde1bc37cab",
+      "bytes": 444770
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 2672.640625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        698,
+        844,
+        783,
+        867
+       ],
+       "covered": 0,
+       "pixels": 601
+      },
+      "q₂=": {
+       "box": [
+        2021,
+        755,
+        2106,
+        778
+       ],
+       "covered": 0,
+       "pixels": 607
+      },
+      "v₀ ": {
+       "box": [
+        630,
+        358,
+        770,
+        380
+       ],
+       "covered": 0,
+       "pixels": 762
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.22916666666666696,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-moved.png",
+      "sha256": "11733d3a3a8158a87508190924db8445865e22e3ed3273b099b49fa007b0f047",
+      "bytes": 460112
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        698,
+        844,
+        783,
+        867
+       ],
+       "covered": 0,
+       "pixels": 601
+      },
+      "q₂=": {
+       "box": [
+        2021,
+        755,
+        2106,
+        778
+       ],
+       "covered": 0,
+       "pixels": 607
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-studio-initial.png",
+      "sha256": "6adbdecbc755cb6cffe3e59d83e8c022a3b490e3c8424ae351fa0a0f43397353",
+      "bytes": 486769
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 2640.53125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        770,
+        773,
+        859,
+        797
+       ],
+       "covered": 0,
+       "pixels": 661
+      },
+      "q₂=": {
+       "box": [
+        2011,
+        682,
+        2101,
+        706
+       ],
+       "covered": 0,
+       "pixels": 709
+      },
+      "v₀ ": {
+       "box": [
+        676,
+        261,
+        824,
+        284
+       ],
+       "covered": 0,
+       "pixels": 841
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-initial.png",
+      "sha256": "93ed08a03486f8100a4ad90b1fcba03ba5255dd64f72aab764d173a6ac2b028f",
+      "bytes": 444388
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 2672.640625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        698,
+        844,
+        783,
+        867
+       ],
+       "covered": 0,
+       "pixels": 613
+      },
+      "q₂=": {
+       "box": [
+        2021,
+        755,
+        2106,
+        778
+       ],
+       "covered": 0,
+       "pixels": 618
+      },
+      "v₀ ": {
+       "box": [
+        630,
+        358,
+        770,
+        380
+       ],
+       "covered": 0,
+       "pixels": 754
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.21250000000000024,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-moved.png",
+      "sha256": "27e93a1080c2a4d70516196e23633133e88bb3bc82254478e56b86c159c70059",
+      "bytes": 458919
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        698,
+        844,
+        783,
+        867
+       ],
+       "covered": 0,
+       "pixels": 613
+      },
+      "q₂=": {
+       "box": [
+        2021,
+        755,
+        2106,
+        778
+       ],
+       "covered": 0,
+       "pixels": 618
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    }
+   ],
+   "priorArchive": 16619399776
+  },
+  "16620405493": {
+   "zip": "sha256:1298717fbbefa46508f1637568d9698b1b49e971fe049b94ffb55a6458c338b4",
+   "report": "67bcfa4e0ac29ecb69ff85b26b52e2f64457516f5e8d5b823b0913cfd6d45c02",
+   "source": "6b377938465aaf2413e698f9164cca00de04515a",
+   "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+   "W": 2560,
+   "H": 1440,
+   "rows": [
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-studio-initial.png",
+      "sha256": "96bf81a1f86e1f0cb2f9fd6b10da37a77a0966b8aa253145fcf76161b95872ff",
+      "bytes": 419274
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 972.436767578125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        535,
+        622,
+        587,
+        637
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        1161,
+        271,
+        1210,
+        286
+       ],
+       "covered": 0,
+       "pixels": 258
+      },
+      "v₀ ": {
+       "box": [
+        555,
+        168,
+        639,
+        182
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-initial.png",
+      "sha256": "9de17da5b57edcac664fb1b034c4e8a4f2c4a0ef97901035c807e8d1dbc74f49",
+      "bytes": 366773
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1013.344482421875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        490,
+        786,
+        541,
+        801
+       ],
+       "covered": 0,
+       "pixels": 270
+      },
+      "q₂=": {
+       "box": [
+        1235,
+        489,
+        1283,
+        504
+       ],
+       "covered": 0,
+       "pixels": 249
+      },
+      "v₀ ": {
+       "box": [
+        570,
+        356,
+        655,
+        370
+       ],
+       "covered": 0,
+       "pixels": 351
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.24583333333333368,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-moved.png",
+      "sha256": "db7e151f6bac7674d4c1f4bd029096afcdebbe8822a2185b058542cc8f5395c6",
+      "bytes": 367807
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        490,
+        786,
+        541,
+        801
+       ],
+       "covered": 0,
+       "pixels": 270
+      },
+      "q₂=": {
+       "box": [
+        1235,
+        489,
+        1283,
+        504
+       ],
+       "covered": 0,
+       "pixels": 249
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-studio-initial.png",
+      "sha256": "1fbea440fa213de07722780f216e5f8624de84601cb58b6f491af90fdbf5f8bd",
+      "bytes": 1055186
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 972.436767578125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        535,
+        622,
+        587,
+        637
+       ],
+       "covered": 0,
+       "pixels": 289
+      },
+      "q₂=": {
+       "box": [
+        1161,
+        271,
+        1210,
+        286
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        555,
+        168,
+        639,
+        182
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-initial.png",
+      "sha256": "853729ef90be477399292d9ebbd3982f16e93dea12c01a5a5af3093c91a682e6",
+      "bytes": 909079
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1013.344482421875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        490,
+        786,
+        541,
+        801
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        1235,
+        489,
+        1283,
+        504
+       ],
+       "covered": 0,
+       "pixels": 261
+      },
+      "v₀ ": {
+       "box": [
+        570,
+        356,
+        655,
+        370
+       ],
+       "covered": 0,
+       "pixels": 349
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.33333333333333337,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-moved.png",
+      "sha256": "7cd570622c6d35cdf308c87ab13204d512d3ca4b3429e42da016af17062f67b7",
+      "bytes": 908531
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        490,
+        786,
+        541,
+        801
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        1235,
+        489,
+        1283,
+        504
+       ],
+       "covered": 0,
+       "pixels": 261
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-studio-initial.png",
+      "sha256": "8372d8519114361bb7ade7fa06c9ed46fce4b7e405def1c1b11b0e6f8dd87d1d",
+      "bytes": 369350
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1562.203125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        448,
+        640,
+        499,
+        655
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        1161,
+        289,
+        1210,
+        304
+       ],
+       "covered": 0,
+       "pixels": 256
+      },
+      "v₀ ": {
+       "box": [
+        475,
+        122,
+        559,
+        136
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-initial.png",
+      "sha256": "c34ecad82a542a33e0b16d1d348a3d4dea51db2f1e0ef9aa717b02021f9c5f90",
+      "bytes": 344282
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1594.296875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        344,
+        743,
+        395,
+        758
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        1171,
+        392,
+        1220,
+        407
+       ],
+       "covered": 0,
+       "pixels": 266
+      },
+      "v₀ ": {
+       "box": [
+        429,
+        261,
+        513,
+        275
+       ],
+       "covered": 0,
+       "pixels": 350
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.21666666666666692,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-moved.png",
+      "sha256": "449508e4677d874f42f3c1f1647eab79c73cf16ae264b8141cf60b4b27777c92",
+      "bytes": 349806
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        344,
+        743,
+        395,
+        758
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        1171,
+        392,
+        1220,
+        407
+       ],
+       "covered": 0,
+       "pixels": 266
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-studio-initial.png",
+      "sha256": "8dfccdf5aba73f90f9777cbf5b238c8dc381de20ad52fa34aa558e93c8051bde",
+      "bytes": 371273
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1562.203125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        448,
+        640,
+        499,
+        655
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        1161,
+        289,
+        1210,
+        304
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        475,
+        122,
+        559,
+        136
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-initial.png",
+      "sha256": "de2de672a55d8ece477451238b732015fba6eae2c6e3d523cbfd08028c58e401",
+      "bytes": 344549
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 1594.296875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        344,
+        743,
+        395,
+        758
+       ],
+       "covered": 0,
+       "pixels": 284
+      },
+      "q₂=": {
+       "box": [
+        1171,
+        392,
+        1220,
+        407
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "v₀ ": {
+       "box": [
+        429,
+        261,
+        513,
+        275
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-moved.png",
+      "sha256": "12ee2cc022acb76636074f2d64af071fa061ee9443935ed2ffc27800bc2d84ee",
+      "bytes": 351176
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        344,
+        743,
+        395,
+        758
+       ],
+       "covered": 0,
+       "pixels": 284
+      },
+      "q₂=": {
+       "box": [
+        1171,
+        392,
+        1220,
+        407
+       ],
+       "covered": 0,
+       "pixels": 278
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-studio-initial.png",
+      "sha256": "e9e6e182b4b924cfb1e2bc885861821fafbe49276b418dcd9ad95f1e579a7930",
+      "bytes": 388781
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 972.436767578125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        562,
+        485,
+        614,
+        500
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        1268,
+        427,
+        1319,
+        442
+       ],
+       "covered": 0,
+       "pixels": 274
+      },
+      "v₀ ": {
+       "box": [
+        528,
+        171,
+        612,
+        185
+       ],
+       "covered": 0,
+       "pixels": 346
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-initial.png",
+      "sha256": "a176764ce7d4b3e304a6e6e6dc024a652da6347cdd589da845c03a2e245e5133",
+      "bytes": 332173
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1013.344482421875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        540,
+        618,
+        591,
+        633
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        1345,
+        558,
+        1396,
+        573
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "v₀ ": {
+       "box": [
+        486,
+        267,
+        571,
+        281
+       ],
+       "covered": 0,
+       "pixels": 349
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.22916666666666696,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-moved.png",
+      "sha256": "64aadfbfb92075c6f90f92cf6d193d51d451f6acc1d8d33102c9c38316ad64e2",
+      "bytes": 331832
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        540,
+        618,
+        591,
+        633
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        1345,
+        558,
+        1396,
+        573
+       ],
+       "covered": 0,
+       "pixels": 263
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-studio-initial.png",
+      "sha256": "e99e507dca76bacb8c22cfe96657645fc9c15ece4cdd23554045f1eef8bdc548",
+      "bytes": 1032245
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 972.436767578125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        562,
+        485,
+        614,
+        500
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        1268,
+        427,
+        1319,
+        442
+       ],
+       "covered": 0,
+       "pixels": 282
+      },
+      "v₀ ": {
+       "box": [
+        528,
+        171,
+        612,
+        185
+       ],
+       "covered": 0,
+       "pixels": 340
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-initial.png",
+      "sha256": "6f55831df34a2e831ed14058e1cc487d20246e6a0f6a9de8ababa3283b3a9113",
+      "bytes": 896433
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1013.344482421875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        540,
+        618,
+        591,
+        633
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        1345,
+        558,
+        1396,
+        573
+       ],
+       "covered": 0,
+       "pixels": 272
+      },
+      "v₀ ": {
+       "box": [
+        486,
+        267,
+        571,
+        281
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2958333333333335,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-moved.png",
+      "sha256": "e79a72c13c46046c282c731b5b06ebc142aba44a5b0cb1d50ecf94cb30b34485",
+      "bytes": 893390
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        540,
+        618,
+        591,
+        633
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        1345,
+        558,
+        1396,
+        573
+       ],
+       "covered": 0,
+       "pixels": 272
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-studio-initial.png",
+      "sha256": "550edc2432a02e3b80cf1046143d68f8a39e2526f7c634b5c7c858ba65bd079b",
+      "bytes": 335910
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1562.203125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        499,
+        473,
+        551,
+        488
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        1270,
+        414,
+        1321,
+        429
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "v₀ ": {
+       "box": [
+        453,
+        135,
+        537,
+        149
+       ],
+       "covered": 0,
+       "pixels": 351
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-initial.png",
+      "sha256": "cea02b265e675f25e52311eb21b4faf79f24bafe33aeb347c6db6588db06f295",
+      "bytes": 306028
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1594.296875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        412,
+        547,
+        463,
+        562
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        1291,
+        482,
+        1343,
+        497
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "v₀ ": {
+       "box": [
+        353,
+        168,
+        437,
+        182
+       ],
+       "covered": 0,
+       "pixels": 343
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.21666666666666692,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-moved.png",
+      "sha256": "9ba35565cd15b7c218f41870fd7f5c437ba3608762981247929b95333ec22b26",
+      "bytes": 317043
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        412,
+        547,
+        463,
+        562
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        1291,
+        482,
+        1343,
+        497
+       ],
+       "covered": 0,
+       "pixels": 281
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-studio-initial.png",
+      "sha256": "3f50d1a7984a8c09d3729ef3f3aeadbf2a6be44708161a75389e9e8d9e5f5a1f",
+      "bytes": 339394
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1562.203125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        499,
+        473,
+        551,
+        488
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        1270,
+        414,
+        1321,
+        429
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "v₀ ": {
+       "box": [
+        453,
+        135,
+        537,
+        149
+       ],
+       "covered": 0,
+       "pixels": 345
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-initial.png",
+      "sha256": "8a529812914e3d4b53aa1c95d993c632eedb923c6d0ac0e1c72191668ba8905a",
+      "bytes": 305550
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 1594.296875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        412,
+        547,
+        463,
+        562
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        1291,
+        482,
+        1343,
+        497
+       ],
+       "covered": 0,
+       "pixels": 294
+      },
+      "v₀ ": {
+       "box": [
+        353,
+        168,
+        437,
+        182
+       ],
+       "covered": 0,
+       "pixels": 337
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.21250000000000024,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-moved.png",
+      "sha256": "3fa7c4ec9e9a1c815986dabec183875397e1a0621a61b54f07bcc89534f0cc03",
+      "bytes": 316659
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        412,
+        547,
+        463,
+        562
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        1291,
+        482,
+        1343,
+        497
+       ],
+       "covered": 0,
+       "pixels": 294
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    }
+   ],
+   "priorArchive": 16619454279
+  },
+  "16620251085": {
+   "zip": "sha256:41e18f72e0b70211ab89ff8ab2b04e053983c5c73d717dfe6b84a31fb26fd561",
+   "report": "238a733bc5e5742bc76ff54b6e49d4c8140fe41febc2a3494ef0d363ed2364ee",
+   "source": "6b377938465aaf2413e698f9164cca00de04515a",
+   "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+   "W": 1280,
+   "H": 720,
+   "rows": [
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-studio-initial.png",
+      "sha256": "d70fd629d22ab541c5c1e2282accf3ad06f682c2188a2de601fb1266b736a177",
+      "bytes": 202443
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 463.299072265625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        321,
+        374,
+        372,
+        389
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        687,
+        374,
+        736,
+        389
+       ],
+       "covered": 0,
+       "pixels": 248
+      },
+      "v₀ ": {
+       "box": [
+        262,
+        49,
+        346,
+        63
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-initial.png",
+      "sha256": "656bac60b939903007e5c39ad114ab2f9c818d10f812bde6b3e21be3e368bd38",
+      "bytes": 174085
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 479.3131103515625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        318,
+        461,
+        369,
+        476
+       ],
+       "covered": 0,
+       "pixels": 270
+      },
+      "q₂=": {
+       "box": [
+        600,
+        164,
+        649,
+        179
+       ],
+       "covered": 0,
+       "pixels": 249
+      },
+      "v₀ ": {
+       "box": [
+        246,
+        92,
+        330,
+        106
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-moved.png",
+      "sha256": "bd069bef6c97d755832edd90ce03527eaaad0e6404b2488721636ef67aced67e",
+      "bytes": 179486
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        318,
+        461,
+        369,
+        476
+       ],
+       "covered": 0,
+       "pixels": 270
+      },
+      "q₂=": {
+       "box": [
+        600,
+        164,
+        649,
+        179
+       ],
+       "covered": 0,
+       "pixels": 249
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-studio-initial.png",
+      "sha256": "a192de1accbfeaee92bbef0aa2e5a08b79d2c64722b9a36611624ede7df6c1f0",
+      "bytes": 413020
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 463.299072265625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        321,
+        374,
+        372,
+        389
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        687,
+        374,
+        736,
+        389
+       ],
+       "covered": 0,
+       "pixels": 259
+      },
+      "v₀ ": {
+       "box": [
+        262,
+        49,
+        346,
+        63
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-initial.png",
+      "sha256": "a15acaed3f5154bbe561c137436716ba57d6c844c522072f2176124983e4ba3a",
+      "bytes": 356869
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 479.3131103515625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        318,
+        461,
+        369,
+        476
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "q₂=": {
+       "box": [
+        600,
+        164,
+        649,
+        179
+       ],
+       "covered": 0,
+       "pixels": 261
+      },
+      "v₀ ": {
+       "box": [
+        246,
+        92,
+        330,
+        106
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-moved.png",
+      "sha256": "fb4e6d76131a937d0beab74f4b7718effc3e10acd187f4101011ae906bbb68d8",
+      "bytes": 360468
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        318,
+        461,
+        369,
+        476
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "q₂=": {
+       "box": [
+        600,
+        164,
+        649,
+        179
+       ],
+       "covered": 0,
+       "pixels": 261
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-studio-initial.png",
+      "sha256": "48b08b1ba8134d4dc0611aeb8eb41166c7a3758069e8fafd6d509735dd250873",
+      "bytes": 179831
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 483.859375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        126,
+        33,
+        178,
+        48
+       ],
+       "covered": 0,
+       "pixels": 265
+      },
+      "q₂=": {
+       "box": [
+        622,
+        168,
+        671,
+        183
+       ],
+       "covered": 0,
+       "pixels": 258
+      },
+      "v₀ ": {
+       "box": [
+        72,
+        196,
+        156,
+        210
+       ],
+       "covered": 0,
+       "pixels": 345
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-initial.png",
+      "sha256": "fdec93e5234e44169f78ea800971aaf8d10ad557fcea3b7ff1369ba6dbe18882",
+      "bytes": 170345
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 585.015625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        230,
+        408,
+        282,
+        423
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        518,
+        111,
+        567,
+        126
+       ],
+       "covered": 0,
+       "pixels": 256
+      },
+      "v₀ ": {
+       "box": [
+        159,
+        39,
+        244,
+        53
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-moved.png",
+      "sha256": "085a4b4370bd633e052fd96628b8efe6931e5f9717e27ba4324bdc3a5501ff49",
+      "bytes": 173717
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        230,
+        408,
+        282,
+        423
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        518,
+        111,
+        567,
+        126
+       ],
+       "covered": 0,
+       "pixels": 256
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-studio-initial.png",
+      "sha256": "78c35f691b8a7d4b86a7a2099c048dbeb13193e133571c6fe0f08eb0b55fa3da",
+      "bytes": 180639
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 483.859375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        126,
+        33,
+        178,
+        48
+       ],
+       "covered": 0,
+       "pixels": 275
+      },
+      "q₂=": {
+       "box": [
+        622,
+        168,
+        671,
+        183
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        72,
+        196,
+        156,
+        210
+       ],
+       "covered": 0,
+       "pixels": 342
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-initial.png",
+      "sha256": "c5a7622f0d491a08a4501463eb100a5391796632637c91675c217c961eae1151",
+      "bytes": 171042
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 585.015625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        230,
+        408,
+        282,
+        423
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        518,
+        111,
+        567,
+        126
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        159,
+        39,
+        244,
+        53
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-moved.png",
+      "sha256": "be8fcb7916d54ae239b9def0665ad7f3d2b056d88e1e0b240a5c1e8144f38935",
+      "bytes": 175300
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        230,
+        408,
+        282,
+        423
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        518,
+        111,
+        567,
+        126
+       ],
+       "covered": 0,
+       "pixels": 273
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-studio-initial.png",
+      "sha256": "acf49221ba20ed3bee220dd72dda576144aad7ec4785e3538aeeb0d676a84d0f",
+      "bytes": 185448
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 463.299072265625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        159,
+        401,
+        210,
+        416
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        767,
+        239,
+        819,
+        254
+       ],
+       "covered": 0,
+       "pixels": 269
+      },
+      "v₀ ": {
+       "box": [
+        189,
+        33,
+        274,
+        47
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-initial.png",
+      "sha256": "2f06922fb80c93b5540e6432867732d597949b7e7c948b73927d3ba56024f4a5",
+      "bytes": 164183
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 479.3131103515625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        171,
+        321,
+        223,
+        336
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        746,
+        242,
+        797,
+        257
+       ],
+       "covered": 0,
+       "pixels": 274
+      },
+      "v₀ ": {
+       "box": [
+        179,
+        64,
+        264,
+        78
+       ],
+       "covered": 0,
+       "pixels": 345
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-moved.png",
+      "sha256": "a887fcd8ce014de20678892aca728489d4715f4aeb47ac0cb67f5e9eb44bb0d6",
+      "bytes": 162224
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        171,
+        321,
+        223,
+        336
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        746,
+        242,
+        797,
+        257
+       ],
+       "covered": 0,
+       "pixels": 274
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-studio-initial.png",
+      "sha256": "069fefb6a74349869d1508453671bada9f82d6f6c92f13a9adc55feb4309a352",
+      "bytes": 397500
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 463.299072265625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        159,
+        401,
+        210,
+        416
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        767,
+        239,
+        819,
+        254
+       ],
+       "covered": 0,
+       "pixels": 279
+      },
+      "v₀ ": {
+       "box": [
+        189,
+        33,
+        274,
+        47
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-initial.png",
+      "sha256": "e2ff5d30793e4cbea54b802483cbe3182a5f82a6cebed65cf0578a7bf38c022b",
+      "bytes": 344452
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 479.3131103515625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        171,
+        321,
+        223,
+        336
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        746,
+        242,
+        797,
+        257
+       ],
+       "covered": 0,
+       "pixels": 285
+      },
+      "v₀ ": {
+       "box": [
+        179,
+        64,
+        264,
+        78
+       ],
+       "covered": 0,
+       "pixels": 342
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-moved.png",
+      "sha256": "476ca431aab58a0368c47b2acfb25ace587d84063b058ec21910dc1285d8a5f1",
+      "bytes": 349356
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        171,
+        321,
+        223,
+        336
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        746,
+        242,
+        797,
+        257
+       ],
+       "covered": 0,
+       "pixels": 285
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-studio-initial.png",
+      "sha256": "e3dc5892bf8cd37e550acbf4bb4d739d4d3b538798322f1a89f2c9e6f32b004e",
+      "bytes": 166282
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 483.859375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        126,
+        303,
+        178,
+        318
+       ],
+       "covered": 0,
+       "pixels": 265
+      },
+      "q₂=": {
+       "box": [
+        620,
+        13,
+        672,
+        28
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "v₀ ": {
+       "box": [
+        55,
+        153,
+        140,
+        167
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-initial.png",
+      "sha256": "63c511691f5bfb4214a921e8be8bca30d25d621de97b3a2f204d475b5a0e1806",
+      "bytes": 152935
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 585.015625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        84,
+        267,
+        135,
+        282
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        663,
+        189,
+        715,
+        204
+       ],
+       "covered": 0,
+       "pixels": 283
+      },
+      "v₀ ": {
+       "box": [
+        23,
+        401,
+        108,
+        415
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 6
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.21250000000000024,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-moved.png",
+      "sha256": "d4061caeeb718d420a3bf253366ab1cda51e12f0094341bb795bb7ee8381bcca",
+      "bytes": 156317
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        84,
+        267,
+        135,
+        282
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        663,
+        189,
+        715,
+        204
+       ],
+       "covered": 0,
+       "pixels": 283
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-studio-initial.png",
+      "sha256": "2c2068f01f27366dae27110eee5139596c8f3d1482db692e595b69dbedb66c48",
+      "bytes": 168583
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 483.859375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        126,
+        303,
+        178,
+        318
+       ],
+       "covered": 0,
+       "pixels": 275
+      },
+      "q₂=": {
+       "box": [
+        620,
+        13,
+        672,
+        28
+       ],
+       "covered": 0,
+       "pixels": 282
+      },
+      "v₀ ": {
+       "box": [
+        55,
+        153,
+        140,
+        167
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-initial.png",
+      "sha256": "86ec9d9544844f3dd7f37689cdc9343ed1177a16c461a0364a86a051dff7a3e2",
+      "bytes": 153842
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 585.015625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        84,
+        267,
+        135,
+        282
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        663,
+        189,
+        715,
+        204
+       ],
+       "covered": 0,
+       "pixels": 294
+      },
+      "v₀ ": {
+       "box": [
+        23,
+        401,
+        108,
+        415
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 6
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-moved.png",
+      "sha256": "dbd91c2977b489a8700649639f8117e5103252163809780e22b4eac62fbfb1c9",
+      "bytes": 158514
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        84,
+        267,
+        135,
+        282
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        663,
+        189,
+        715,
+        204
+       ],
+       "covered": 0,
+       "pixels": 294
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    }
+   ],
+   "priorArchive": 16619806118
+  },
+  "16619931991": {
+   "zip": "sha256:7c2025dfb06fbffb22e9c65461c64d617b987a39c1dd4840ab0d818583e44299",
+   "report": "dd69a1a06cd0c2597116988a201a4a021033ec8111be53f20a7bde5f2793ed2c",
+   "source": "6b377938465aaf2413e698f9164cca00de04515a",
+   "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+   "W": 1024,
+   "H": 571,
+   "rows": [
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-studio-initial.png",
+      "sha256": "92b305dd19667793282d8699e4cb64b6ba5b44dec57d9b945bc7090936cd93d7",
+      "bytes": 149000
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 384.85540771484375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        124,
+        68,
+        176,
+        83
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        398,
+        338,
+        447,
+        353
+       ],
+       "covered": 0,
+       "pixels": 251
+      },
+      "v₀ ": {
+       "box": [
+        50,
+        15,
+        135,
+        29
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-initial.png",
+      "sha256": "50cabe769b2f3d1e2f900f67c42322cc78b5c6e835ac552cde37b8006e7e5e4b",
+      "bytes": 145771
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 371.877197265625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        252,
+        366,
+        303,
+        381
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        607,
+        366,
+        656,
+        381
+       ],
+       "covered": 0,
+       "pixels": 254
+      },
+      "v₀ ": {
+       "box": [
+        46,
+        217,
+        131,
+        231
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-moved.png",
+      "sha256": "d62a32e0829cbe184e48897e544e1180dd75ea5bf337cff5ac0dfbe5baa1de70",
+      "bytes": 144053
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        252,
+        366,
+        303,
+        381
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        607,
+        366,
+        656,
+        381
+       ],
+       "covered": 0,
+       "pixels": 254
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-studio-initial.png",
+      "sha256": "0705cba2c61f33b5906c78ac589dc0cb48fae67adfb1c36fa75bab0feaf028b8",
+      "bytes": 293283
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 384.85540771484375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        124,
+        68,
+        176,
+        83
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "q₂=": {
+       "box": [
+        398,
+        338,
+        447,
+        353
+       ],
+       "covered": 0,
+       "pixels": 275
+      },
+      "v₀ ": {
+       "box": [
+        50,
+        15,
+        135,
+        29
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-initial.png",
+      "sha256": "54983cb42eef795c83f05b00818ef458ba14a946fd1a761f1b8213e5ba2d3378",
+      "bytes": 271947
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 371.877197265625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        252,
+        366,
+        303,
+        381
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        607,
+        366,
+        656,
+        381
+       ],
+       "covered": 0,
+       "pixels": 275
+      },
+      "v₀ ": {
+       "box": [
+        46,
+        217,
+        131,
+        231
+       ],
+       "covered": 0,
+       "pixels": 343
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-moved.png",
+      "sha256": "c2243456a6551ee8bfbe9c39c5994055076bd4d6fd4c564952ffbb60c5b10a3f",
+      "bytes": 270471
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        252,
+        366,
+        303,
+        381
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        607,
+        366,
+        656,
+        381
+       ],
+       "covered": 0,
+       "pixels": 275
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-studio-initial.png",
+      "sha256": "a5e33e9de7a1c7559d8187a0b37ecf07c00a070e7567185a6a6127f4df2744ee",
+      "bytes": 145418
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 304.546875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        64,
+        32,
+        115,
+        47
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        339,
+        302,
+        388,
+        317
+       ],
+       "covered": 0,
+       "pixels": 253
+      },
+      "v₀ ": {
+       "box": [
+        77,
+        300,
+        161,
+        314
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-initial.png",
+      "sha256": "81bda8dfd8bed03c3bfb36080e751acd7a19e076769f36ced076773754aa41eb",
+      "bytes": 141141
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 405.8125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        183,
+        321,
+        234,
+        336
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        538,
+        321,
+        587,
+        336
+       ],
+       "covered": 0,
+       "pixels": 249
+      },
+      "v₀ ": {
+       "box": [
+        76,
+        316,
+        160,
+        330
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 10
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-moved.png",
+      "sha256": "3448fde32d6c73ebf8c2faebed89a8588fb7577f790e374b38b1107949fd5686",
+      "bytes": 143177
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        183,
+        321,
+        234,
+        336
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        538,
+        321,
+        587,
+        336
+       ],
+       "covered": 0,
+       "pixels": 249
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-studio-initial.png",
+      "sha256": "e168955b3cf4844fabfe0c033ed344851013322be14c9f992bfc25d520dbff26",
+      "bytes": 146811
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 304.546875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        64,
+        32,
+        115,
+        47
+       ],
+       "covered": 0,
+       "pixels": 277
+      },
+      "q₂=": {
+       "box": [
+        339,
+        302,
+        388,
+        317
+       ],
+       "covered": 0,
+       "pixels": 264
+      },
+      "v₀ ": {
+       "box": [
+        77,
+        300,
+        161,
+        314
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-initial.png",
+      "sha256": "eab3ff08da77967ffbcf861cb155151cb68dbaf78b82f4575ce564c936fed07d",
+      "bytes": 141280
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 405.8125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        183,
+        321,
+        234,
+        336
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        538,
+        321,
+        587,
+        336
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "v₀ ": {
+       "box": [
+        76,
+        316,
+        160,
+        330
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 10
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-moved.png",
+      "sha256": "ec001a35d12bd7104617947ad8237708d27efb0757b6f7c01dc3b252448ec9c0",
+      "bytes": 143693
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        183,
+        321,
+        234,
+        336
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        538,
+        321,
+        587,
+        336
+       ],
+       "covered": 0,
+       "pixels": 262
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-studio-initial.png",
+      "sha256": "8cd1136307b0d37bac3164af6f342abd287951fd606d94ca1d3fe59d1b699182",
+      "bytes": 137962
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 384.85540771484375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        97,
+        311,
+        149,
+        326
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        532,
+        41,
+        583,
+        56
+       ],
+       "covered": 0,
+       "pixels": 264
+      },
+      "v₀ ": {
+       "box": [
+        50,
+        198,
+        135,
+        212
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-initial.png",
+      "sha256": "25dd6dd66079466965a7ad0448f502b443a992b3df30568fe95e1a626e2aee29",
+      "bytes": 130738
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 371.877197265625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        117,
+        366,
+        168,
+        381
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        660,
+        231,
+        711,
+        246
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "v₀ ": {
+       "box": [
+        116,
+        24,
+        201,
+        38
+       ],
+       "covered": 0,
+       "pixels": 346
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.35,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-moved.png",
+      "sha256": "7bf8454146d92f7d910fee818ff70e6fbde53b93510f86e822a5bffd00a02199",
+      "bytes": 129170
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        117,
+        366,
+        168,
+        381
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        660,
+        231,
+        711,
+        246
+       ],
+       "covered": 0,
+       "pixels": 263
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-studio-initial.png",
+      "sha256": "2496d04f1bf6edcae92062486312aca726f5a80aa56bbf5a61a16adee3219dec",
+      "bytes": 283859
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 384.85540771484375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        97,
+        311,
+        149,
+        326
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "q₂=": {
+       "box": [
+        532,
+        41,
+        583,
+        56
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        50,
+        198,
+        135,
+        212
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-initial.png",
+      "sha256": "550f8ded987f189afd5acb99f2b3768860a299289b48ca1d7f15429d2ea023ff",
+      "bytes": 259461
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 371.877197265625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        117,
+        366,
+        168,
+        381
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        660,
+        231,
+        711,
+        246
+       ],
+       "covered": 0,
+       "pixels": 272
+      },
+      "v₀ ": {
+       "box": [
+        116,
+        24,
+        201,
+        38
+       ],
+       "covered": 0,
+       "pixels": 340
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.36249999999999993,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-moved.png",
+      "sha256": "6c6a74ed120d4489b76e9d223a321f204a60a55d48bd39fc6b9c844816bb5022",
+      "bytes": 257970
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        117,
+        366,
+        168,
+        381
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        660,
+        231,
+        711,
+        246
+       ],
+       "covered": 0,
+       "pixels": 272
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-studio-initial.png",
+      "sha256": "210443d25f408707bd3a4e263258e0e04bdaf604bdf2920e53beccc56bd71d4a",
+      "bytes": 133448
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 304.546875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        14,
+        302,
+        65,
+        317
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        500,
+        140,
+        552,
+        155
+       ],
+       "covered": 0,
+       "pixels": 260
+      },
+      "v₀ ": {
+       "box": [
+        29,
+        242,
+        114,
+        256
+       ],
+       "covered": 0,
+       "pixels": 345
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-initial.png",
+      "sha256": "7b421bf9fbc997ba9655b4d9121d184a7471af60990d702f79b167b174b7cf53",
+      "bytes": 125734
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 405.8125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        48,
+        321,
+        99,
+        336
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        590,
+        186,
+        642,
+        201
+       ],
+       "covered": 0,
+       "pixels": 276
+      },
+      "v₀ ": {
+       "box": [
+        89,
+        393,
+        174,
+        407
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 2
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.31666666666666676,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-moved.png",
+      "sha256": "5251522cbafc5350826f4ad139c93821670942ee20c9493dd3f93acc8c5283c9",
+      "bytes": 128883
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        48,
+        321,
+        99,
+        336
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        590,
+        186,
+        642,
+        201
+       ],
+       "covered": 0,
+       "pixels": 276
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-studio-initial.png",
+      "sha256": "299f34f0194a577e43e5ff845e78f2093b56c91fbf31e1c9d1edcd0f37c04900",
+      "bytes": 135771
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 304.546875,
+     "ink": {
+      "q₁=": {
+       "box": [
+        14,
+        302,
+        65,
+        317
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        500,
+        140,
+        552,
+        155
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "v₀ ": {
+       "box": [
+        29,
+        242,
+        114,
+        256
+       ],
+       "covered": 0,
+       "pixels": 343
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-initial.png",
+      "sha256": "48df302811629e6f4fdd17aebfb452c96ec62694f23287776b937e950a638a79",
+      "bytes": 126770
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 405.8125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        48,
+        321,
+        99,
+        336
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        590,
+        186,
+        642,
+        201
+       ],
+       "covered": 0,
+       "pixels": 289
+      },
+      "v₀ ": {
+       "box": [
+        89,
+        393,
+        174,
+        407
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 2
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2958333333333335,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-moved.png",
+      "sha256": "4f6a8825fd8a54a95e4d96f379c7dba8b2ca76e58a87f094ce31bf8a5b347375",
+      "bytes": 130243
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        48,
+        321,
+        99,
+        336
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        590,
+        186,
+        642,
+        201
+       ],
+       "covered": 0,
+       "pixels": 289
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    }
+   ],
+   "priorArchive": 16620250091
+  },
+  "16619598494": {
+   "zip": "sha256:f1a656807dd508aeb36322cff8eed64855be1b245bb649bcd7d487c5227c7cfb",
+   "report": "ebf2a01594c3dc3e854c5167853b8bd907e2e9f09ce8d4e6be9c4141614124f3",
+   "source": "6b377938465aaf2413e698f9164cca00de04515a",
+   "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+   "W": 1729,
+   "H": 863,
+   "rows": [
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-studio-initial.png",
+      "sha256": "2be4b8ffbb7a023eabf76623048cae84f243b7ce7e48f1d3ef7bd4552916dce2",
+      "bytes": 248780
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 632.2845458984375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        469,
+        449,
+        521,
+        464
+       ],
+       "covered": 0,
+       "pixels": 266
+      },
+      "q₂=": {
+       "box": [
+        751,
+        152,
+        800,
+        167
+       ],
+       "covered": 0,
+       "pixels": 251
+      },
+      "v₀ ": {
+       "box": [
+        398,
+        80,
+        482,
+        94
+       ],
+       "covered": 0,
+       "pixels": 346
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-initial.png",
+      "sha256": "f83a0c09568bf2d17568ae6e7ff6fb9d122e10b9d8ad004d1e75a75221bf13b6",
+      "bytes": 214328
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 679.1085205078125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        478,
+        552,
+        530,
+        567
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        820,
+        201,
+        869,
+        216
+       ],
+       "covered": 0,
+       "pixels": 256
+      },
+      "v₀ ": {
+       "box": [
+        394,
+        135,
+        479,
+        149
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.19583333333333353,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-moved.png",
+      "sha256": "d9a7e9527ffa4b13a53c3bafc171c6599f038386f5e0952632ffeef8950ac402",
+      "bytes": 219697
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        478,
+        552,
+        530,
+        567
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        820,
+        201,
+        869,
+        216
+       ],
+       "covered": 0,
+       "pixels": 256
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-studio-initial.png",
+      "sha256": "64869bb9decbafe3c54cb10c9b3ffbb29e7a170b11a79c12ae6ff02ae1b9af99",
+      "bytes": 555884
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 632.2845458984375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        469,
+        449,
+        521,
+        464
+       ],
+       "covered": 0,
+       "pixels": 277
+      },
+      "q₂=": {
+       "box": [
+        751,
+        152,
+        800,
+        167
+       ],
+       "covered": 0,
+       "pixels": 275
+      },
+      "v₀ ": {
+       "box": [
+        398,
+        80,
+        482,
+        94
+       ],
+       "covered": 0,
+       "pixels": 340
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-initial.png",
+      "sha256": "091d879059f44eae98af84af072ef7d43dfac1e5fc8ebfe9bd8ba5b87b3c7cd1",
+      "bytes": 488873
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 679.1085205078125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        478,
+        552,
+        530,
+        567
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        820,
+        201,
+        869,
+        216
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        394,
+        135,
+        479,
+        149
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2791666666666669,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-moved.png",
+      "sha256": "86e24ef9c03fdc09b9938556585ed261c1a929851cbbe30f795fcef4345d7fa7",
+      "bytes": 487842
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        478,
+        552,
+        530,
+        567
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        820,
+        201,
+        869,
+        216
+       ],
+       "covered": 0,
+       "pixels": 273
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-studio-initial.png",
+      "sha256": "2bed62c16ad843be6d6cc58b93b83d5dc6af03fb87d0e47c67ca3984d9dcc4fa",
+      "bytes": 223536
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 812.953125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        410,
+        391,
+        462,
+        406
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        814,
+        364,
+        863,
+        379
+       ],
+       "covered": 0,
+       "pixels": 256
+      },
+      "v₀ ": {
+       "box": [
+        344,
+        28,
+        428,
+        42
+       ],
+       "covered": 0,
+       "pixels": 349
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-initial.png",
+      "sha256": "d7ca79799417310215767c2b76567a19683be2ad3de811f6b4c4618eba466996",
+      "bytes": 220539
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 855.90625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        198,
+        177,
+        249,
+        192
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        696,
+        150,
+        745,
+        165
+       ],
+       "covered": 0,
+       "pixels": 258
+      },
+      "v₀ ": {
+       "box": [
+        241,
+        69,
+        326,
+        83
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.21666666666666692,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-moved.png",
+      "sha256": "4105437240483020fc2be1abcc35cbd5ddfb82653cc2408c4cf4c45e4469432e",
+      "bytes": 225670
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        198,
+        177,
+        249,
+        192
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        696,
+        150,
+        745,
+        165
+       ],
+       "covered": 0,
+       "pixels": 258
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-studio-initial.png",
+      "sha256": "6074f98f87482c0708b81a540b4047e1737e0b344ba0d76b4695483976a4e914",
+      "bytes": 224212
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 812.953125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        410,
+        391,
+        462,
+        406
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        814,
+        364,
+        863,
+        379
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        344,
+        28,
+        428,
+        42
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-initial.png",
+      "sha256": "80e1f6a094e2843928f5278f068874c59147681b10e36e0a341eaa72f96417b2",
+      "bytes": 220078
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 855.90625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        198,
+        177,
+        249,
+        192
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "q₂=": {
+       "box": [
+        696,
+        150,
+        745,
+        165
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        241,
+        69,
+        326,
+        83
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-moved.png",
+      "sha256": "993d8016361bb95041eb35f0c7df74d193408d0be4d57b3d18b747d373621816",
+      "bytes": 227131
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        198,
+        177,
+        249,
+        192
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "q₂=": {
+       "box": [
+        696,
+        150,
+        745,
+        165
+       ],
+       "covered": 0,
+       "pixels": 273
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-studio-initial.png",
+      "sha256": "2ce09c58a2b1e03a55d770bd87f8ae8189f661fa3e98cd9d8f1d77eacdd4d501",
+      "bytes": 230490
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 632.2845458984375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        323,
+        308,
+        374,
+        323
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        896,
+        230,
+        948,
+        245
+       ],
+       "covered": 0,
+       "pixels": 268
+      },
+      "v₀ ": {
+       "box": [
+        331,
+        52,
+        416,
+        66
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-initial.png",
+      "sha256": "e75aa46a8d3b7364f6a3512826f5e13b117c2f49c1a6bea1114e0e0d3be1719b",
+      "bytes": 201574
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 679.1085205078125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        612,
+        377,
+        663,
+        392
+       ],
+       "covered": 0,
+       "pixels": 270
+      },
+      "q₂=": {
+       "box": [
+        685,
+        306,
+        737,
+        321
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "v₀ ": {
+       "box": [
+        318,
+        85,
+        402,
+        99
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 10
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.24583333333333368,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-moved.png",
+      "sha256": "1c9f2afd05afbfd011404d8529de6f8366cfeb1841bc20690da86cc5ddb288b1",
+      "bytes": 200578
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        612,
+        377,
+        663,
+        392
+       ],
+       "covered": 0,
+       "pixels": 270
+      },
+      "q₂=": {
+       "box": [
+        685,
+        306,
+        737,
+        321
+       ],
+       "covered": 0,
+       "pixels": 281
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-studio-initial.png",
+      "sha256": "ae8b21123dad0377936c83d1304bda8e993eeb767d6b02bc4acee3218d49d11a",
+      "bytes": 542012
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 632.2845458984375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        323,
+        308,
+        374,
+        323
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        896,
+        230,
+        948,
+        245
+       ],
+       "covered": 0,
+       "pixels": 279
+      },
+      "v₀ ": {
+       "box": [
+        331,
+        52,
+        416,
+        66
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-initial.png",
+      "sha256": "2ced852ab935d8acb67f07c9940d0f9cfb12ab7d141806249eb3135ecdb4632b",
+      "bytes": 480532
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 679.1085205078125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        612,
+        377,
+        663,
+        392
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        685,
+        306,
+        737,
+        321
+       ],
+       "covered": 0,
+       "pixels": 293
+      },
+      "v₀ ": {
+       "box": [
+        318,
+        85,
+        402,
+        99
+       ],
+       "covered": 0,
+       "pixels": 343
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 9
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.35,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-moved.png",
+      "sha256": "2ba9214afcbf2e1d907a0523961d57839bfbe5cf419436022838e2e37ac4bdd6",
+      "bytes": 478500
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        612,
+        377,
+        663,
+        392
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        685,
+        306,
+        737,
+        321
+       ],
+       "covered": 0,
+       "pixels": 293
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-studio-initial.png",
+      "sha256": "70a6cdc0e6e6551b7b5e64f6ed5eba94a91cf64f467f27b5e51a3a17cd1ae898",
+      "bytes": 204411
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 812.953125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        272,
+        249,
+        324,
+        264
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        816,
+        175,
+        867,
+        190
+       ],
+       "covered": 0,
+       "pixels": 264
+      },
+      "v₀ ": {
+       "box": [
+        155,
+        180,
+        240,
+        194
+       ],
+       "covered": 0,
+       "pixels": 349
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-initial.png",
+      "sha256": "069a84b0b1e6ca2ee1d98d83d637cbbdb2caafee57749c38773bfad599e81fd8",
+      "bytes": 199289
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 855.90625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        475,
+        328,
+        526,
+        343
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        553,
+        252,
+        604,
+        267
+       ],
+       "covered": 0,
+       "pixels": 274
+      },
+      "v₀ ": {
+       "box": [
+        309,
+        46,
+        394,
+        60
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.24583333333333368,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-moved.png",
+      "sha256": "8f085994883ea569e35c4b8213b65adf3bd832cb326c5c2b47c6f37a99bf27a6",
+      "bytes": 201135
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        475,
+        328,
+        526,
+        343
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        553,
+        252,
+        604,
+        267
+       ],
+       "covered": 0,
+       "pixels": 274
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-studio-initial.png",
+      "sha256": "f738dd808af4782ea36b2672ed81d02c789b5f7ebf1a1b6da5e90321f5038a21",
+      "bytes": 206238
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 812.953125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        272,
+        249,
+        324,
+        264
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "q₂=": {
+       "box": [
+        816,
+        175,
+        867,
+        190
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        155,
+        180,
+        240,
+        194
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-initial.png",
+      "sha256": "141b3fed8789bce4f34408ea3386e8d36807626779907555115b37af3dca69ba",
+      "bytes": 199598
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 855.90625,
+     "ink": {
+      "q₁=": {
+       "box": [
+        475,
+        328,
+        526,
+        343
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        553,
+        252,
+        604,
+        267
+       ],
+       "covered": 0,
+       "pixels": 285
+      },
+      "v₀ ": {
+       "box": [
+        309,
+        46,
+        394,
+        60
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-moved.png",
+      "sha256": "06643c0e63733f6eabf358345997c083835065993e7a2012bbb06682caee96a4",
+      "bytes": 206119
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        475,
+        328,
+        526,
+        343
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        553,
+        252,
+        604,
+        267
+       ],
+       "covered": 0,
+       "pixels": 285
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    }
+   ],
+   "priorArchive": 16619915708
+  },
+  "16619194987": {
+   "zip": "sha256:25daef8f0de34e517b64d4cca70fcef52ce09eba69d551da582fd3c850cb1119",
+   "report": "2f758641385536b2b1e3024d04af2e15c3044be76648d386da2605ea3f446442",
+   "source": "6b377938465aaf2413e698f9164cca00de04515a",
+   "product": "trial:412a4f596e7de8aaadaca2d46271432be7308037:004073036b384db2ad949c60ee5c11e9e1eb1ab5",
+   "W": 1024,
+   "H": 768,
+   "rows": [
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-studio-initial.png",
+      "sha256": "5aca38c1c2fa976c55a8a5dac499a4d954cbb1cea10593d91db6fce4576248ee",
+      "bytes": 196226
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 398.17236328125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        192,
+        414,
+        244,
+        429
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        573,
+        414,
+        622,
+        429
+       ],
+       "covered": 0,
+       "pixels": 251
+      },
+      "v₀ ": {
+       "box": [
+        132,
+        89,
+        216,
+        103
+       ],
+       "covered": 0,
+       "pixels": 346
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-initial.png",
+      "sha256": "818774088f9afe351d42a47dc9ef7f5382ec79120991a596a4278684d9182081",
+      "bytes": 168551
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 382.241455078125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        221,
+        496,
+        272,
+        511
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        503,
+        199,
+        552,
+        214
+       ],
+       "covered": 0,
+       "pixels": 254
+      },
+      "v₀ ": {
+       "box": [
+        149,
+        126,
+        234,
+        140
+       ],
+       "covered": 0,
+       "pixels": 346
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-projector-web-large-moved.png",
+      "sha256": "635a186600e8d5c97a663da97acef8b5b4710604b18a4dad84077e8bd1609258",
+      "bytes": 167241
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        221,
+        496,
+        272,
+        511
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        503,
+        199,
+        552,
+        214
+       ],
+       "covered": 0,
+       "pixels": 254
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-studio-initial.png",
+      "sha256": "d18d4b99f6336179ad64e5b4689636da9890bf791381c682406fd8a0c527b9a4",
+      "bytes": 381709
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 398.17236328125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        192,
+        414,
+        244,
+        429
+       ],
+       "covered": 0,
+       "pixels": 281
+      },
+      "q₂=": {
+       "box": [
+        573,
+        414,
+        622,
+        429
+       ],
+       "covered": 0,
+       "pixels": 275
+      },
+      "v₀ ": {
+       "box": [
+        132,
+        89,
+        216,
+        103
+       ],
+       "covered": 0,
+       "pixels": 340
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-initial.png",
+      "sha256": "98224024e567daf265f5041ae7203c24a88a840cf407b20e13629e89b3facf7d",
+      "bytes": 323123
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 382.241455078125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        221,
+        496,
+        272,
+        511
+       ],
+       "covered": 0,
+       "pixels": 279
+      },
+      "q₂=": {
+       "box": [
+        503,
+        199,
+        552,
+        214
+       ],
+       "covered": 0,
+       "pixels": 265
+      },
+      "v₀ ": {
+       "box": [
+        149,
+        126,
+        234,
+        140
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2625000000000003,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-web-large-moved.png",
+      "sha256": "c20876994729a4bb087271cdbe59ed0c8da65501327f7c89cb23c96b9e3c0e4e",
+      "bytes": 321937
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        221,
+        496,
+        272,
+        511
+       ],
+       "covered": 0,
+       "pixels": 279
+      },
+      "q₂=": {
+       "box": [
+        503,
+        199,
+        552,
+        214
+       ],
+       "covered": 0,
+       "pixels": 265
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-studio-initial.png",
+      "sha256": "7ddeb5948fef1fd5f2d00190092cacd4fb9976ce82f8cb3a932d8caf808afedf",
+      "bytes": 176812
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 331.03125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        22,
+        31,
+        74,
+        46
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        354,
+        31,
+        403,
+        46
+       ],
+       "covered": 0,
+       "pixels": 256
+      },
+      "v₀ ": {
+       "box": [
+        54,
+        294,
+        139,
+        308
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 8
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-initial.png",
+      "sha256": "e78355237e581c73401b7e3158132bdb9f2d254954bcaffdf1dbe52b9098e54c",
+      "bytes": 164909
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 494.234375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        135,
+        460,
+        186,
+        475
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        451,
+        109,
+        500,
+        124
+       ],
+       "covered": 0,
+       "pixels": 256
+      },
+      "v₀ ": {
+       "box": [
+        56,
+        51,
+        141,
+        65
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-projector-file-large-moved.png",
+      "sha256": "c66ac5a47904cc4652228ba4ce2814629acb1ab9df60f9fe1a31d33b71eb492b",
+      "bytes": 167999
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        135,
+        460,
+        186,
+        475
+       ],
+       "covered": 0,
+       "pixels": 263
+      },
+      "q₂=": {
+       "box": [
+        451,
+        109,
+        500,
+        124
+       ],
+       "covered": 0,
+       "pixels": 256
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-studio-initial.png",
+      "sha256": "fccfb4622af6694367ef6b83a929743e965f585017caf08ddb39d32a075370ef",
+      "bytes": 178644
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 331.03125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        22,
+        31,
+        74,
+        46
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        354,
+        31,
+        403,
+        46
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        54,
+        294,
+        139,
+        308
+       ],
+       "covered": 0,
+       "pixels": 345
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 8
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-initial.png",
+      "sha256": "bc823482ad9a05b650e6c34456485b52d59fbf3da10de3133aac2a65723fdcf0",
+      "bytes": 165680
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": 494.234375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        135,
+        460,
+        186,
+        475
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        451,
+        109,
+        500,
+        124
+       ],
+       "covered": 0,
+       "pixels": 273
+      },
+      "v₀ ": {
+       "box": [
+        56,
+        51,
+        141,
+        65
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8",
+     "beforePixels": 0
+    },
+    {
+     "key": "dipole-opposite-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "dipole-opposite-charges-chalkboard-file-large-moved.png",
+      "sha256": "8175117cbc7303e25cb4e85ce1e0b9c0f178a02796e92ca99e05613054858924",
+      "bytes": 169727
+     },
+     "profileError": 4.263256414560601e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        135,
+        460,
+        186,
+        475
+       ],
+       "covered": 0,
+       "pixels": 271
+      },
+      "q₂=": {
+       "box": [
+        451,
+        109,
+        500,
+        124
+       ],
+       "covered": 0,
+       "pixels": 273
+      }
+     },
+     "trace": "6dabf84c86b16c0952a06538e9afa0d99da53646cd7d0058c82aeadef18d19b8"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-studio-initial.png",
+      "sha256": "e086e0d4ebec81a422155303e329a0dbb3d86c894af687800fd71e18d40595a3",
+      "bytes": 179478
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 398.17236328125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        63,
+        299,
+        114,
+        314
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        566,
+        229,
+        618,
+        244
+       ],
+       "covered": 0,
+       "pixels": 276
+      },
+      "v₀ ": {
+       "box": [
+        59,
+        70,
+        144,
+        84
+       ],
+       "covered": 0,
+       "pixels": 348
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-initial.png",
+      "sha256": "c45f7eae4cceead3308c0df76357649ae4ef45b4a845fc76696e187e62ddaf41",
+      "bytes": 150873
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 382.241455078125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        74,
+        355,
+        126,
+        370
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        648,
+        277,
+        700,
+        292
+       ],
+       "covered": 0,
+       "pixels": 276
+      },
+      "v₀ ": {
+       "box": [
+        82,
+        98,
+        167,
+        112
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2791666666666669,
+     "file": {
+      "name": "equal-same-sign-charges-projector-web-large-moved.png",
+      "sha256": "d02d4139a6ef1de0547c663c6ee026c87053adb07acc3867c2cd346b0975ab01",
+      "bytes": 148612
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        74,
+        355,
+        126,
+        370
+       ],
+       "covered": 0,
+       "pixels": 267
+      },
+      "q₂=": {
+       "box": [
+        648,
+        277,
+        700,
+        292
+       ],
+       "covered": 0,
+       "pixels": 276
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-studio-initial.png",
+      "sha256": "9fa3810796f3029f39a622e6c24a338ca5f466cb690298c45bb66b7d3f57f9b0",
+      "bytes": 365074
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 398.17236328125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        63,
+        299,
+        114,
+        314
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        566,
+        229,
+        618,
+        244
+       ],
+       "covered": 0,
+       "pixels": 289
+      },
+      "v₀ ": {
+       "box": [
+        59,
+        70,
+        144,
+        84
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-initial.png",
+      "sha256": "03afc053000e674aef3793bccf3a420ebc8ce6362c815c9b856fd2fa23d2e3e6",
+      "bytes": 309797
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 382.241455078125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        74,
+        355,
+        126,
+        370
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        648,
+        277,
+        700,
+        292
+       ],
+       "covered": 0,
+       "pixels": 289
+      },
+      "v₀ ": {
+       "box": [
+        82,
+        98,
+        167,
+        112
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "web",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.31666666666666676,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-web-large-moved.png",
+      "sha256": "d2e0a55b05864bbce45bcb236a61d6fcd912191d8ba5fec9bbdf951cd628f35d",
+      "bytes": 308470
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        74,
+        355,
+        126,
+        370
+       ],
+       "covered": 0,
+       "pixels": 278
+      },
+      "q₂=": {
+       "box": [
+        648,
+        277,
+        700,
+        292
+       ],
+       "covered": 0,
+       "pixels": 289
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-studio-initial.png",
+      "sha256": "e56b99f1cce487f120ee00663996b2e3f4913e7af50fba9f1004cd455c0df10d",
+      "bytes": 163371
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 331.03125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        22,
+        301,
+        74,
+        316
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        542,
+        166,
+        593,
+        181
+       ],
+       "covered": 0,
+       "pixels": 274
+      },
+      "v₀ ": {
+       "box": [
+        66,
+        360,
+        151,
+        374
+       ],
+       "covered": 0,
+       "pixels": 352
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-initial.png",
+      "sha256": "8e29a829a2601292cb051465c382f5122e201b8e19d5df873acd005fc0a75425",
+      "bytes": 145452
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 494.234375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        89,
+        422,
+        140,
+        437
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        611,
+        251,
+        662,
+        266
+       ],
+       "covered": 0,
+       "pixels": 274
+      },
+      "v₀ ": {
+       "box": [
+        30,
+        512,
+        114,
+        526
+       ],
+       "covered": 0,
+       "pixels": 344
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "projector",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "equal-same-sign-charges-projector-file-large-moved.png",
+      "sha256": "6e3b234e61372db1934427a3517ab67884bd22a51a2396db510259e0160ba508",
+      "bytes": 149435
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        89,
+        422,
+        140,
+        437
+       ],
+       "covered": 0,
+       "pixels": 262
+      },
+      "q₂=": {
+       "box": [
+        611,
+        251,
+        662,
+        266
+       ],
+       "covered": 0,
+       "pixels": 274
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "studio",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-studio-initial.png",
+      "sha256": "0b60d5063ee018122de845c53871922df5598b1d38382ad8b682889eb1a2456f",
+      "bytes": 166059
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 331.03125,
+     "ink": {
+      "q₁=": {
+       "box": [
+        22,
+        301,
+        74,
+        316
+       ],
+       "covered": 0,
+       "pixels": 290
+      },
+      "q₂=": {
+       "box": [
+        542,
+        166,
+        593,
+        181
+       ],
+       "covered": 0,
+       "pixels": 282
+      },
+      "v₀ ": {
+       "box": [
+        66,
+        360,
+        151,
+        374
+       ],
+       "covered": 0,
+       "pixels": 347
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-initial.png",
+      "sha256": "423108c1f533884928ecf4307c5b1fcdfdb20d878ae13b2ccb97c57bc30c92b7",
+      "bytes": 147940
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": 494.234375,
+     "ink": {
+      "q₁=": {
+       "box": [
+        89,
+        422,
+        140,
+        437
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        611,
+        251,
+        662,
+        266
+       ],
+       "covered": 0,
+       "pixels": 282
+      },
+      "v₀ ": {
+       "box": [
+        30,
+        512,
+        114,
+        526
+       ],
+       "covered": 0,
+       "pixels": 341
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d",
+     "beforePixels": 0
+    },
+    {
+     "key": "equal-same-sign-charges",
+     "host": "file",
+     "theme": "chalkboard",
+     "layout": "large",
+     "t": 0.2000000000000002,
+     "file": {
+      "name": "equal-same-sign-charges-chalkboard-file-large-moved.png",
+      "sha256": "f600736006a2fcc7ce614a219f0b0b34e95dd9b3048dea7c44614c9920e00199",
+      "bytes": 152187
+     },
+     "profileError": 1.4210854715202004e-14,
+     "ownerGap": null,
+     "ink": {
+      "q₁=": {
+       "box": [
+        89,
+        422,
+        140,
+        437
+       ],
+       "covered": 0,
+       "pixels": 280
+      },
+      "q₂=": {
+       "box": [
+        611,
+        251,
+        662,
+        266
+       ],
+       "covered": 0,
+       "pixels": 282
+      }
+     },
+     "trace": "d268d59918a85ae479ffe49db7dd8149b237c8569a8688aabaf064026e4d063d"
+    }
+   ],
+   "priorArchive": 16618644901
+  }
+ }
+}
