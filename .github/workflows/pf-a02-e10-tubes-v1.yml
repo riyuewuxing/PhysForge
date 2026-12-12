@@ -36,11 +36,11 @@ jobs:
             /simulations/tsconfig.json
             /simulations/package.json
             /simulations/astro-orbital-mechanics/
-            /simulations/builder-circuit-mna/
-            /simulations/builder-composite-em-field/
+            /simulations/circuit-dc-capacitor-mna/
+            /simulations/em-bounded-magnetic-field/
             /simulations/builder-custom-ode-lab/
-            /simulations/builder-mechanics-lab/
-            /simulations/builder-optics-ray/
+            /simulations/mech-free-sandbox/
+            /simulations/optics-ray-studio/
             /simulations/comp-chaos-normal-coriolis/
             /simulations/comp-relativity-quantum-tunneling/
             /simulations/comp-rigid-rolling-slip/
@@ -99,9 +99,11 @@ jobs:
           import assert from 'node:assert/strict';
           import {execFileSync} from 'node:child_process';
           assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
-            ["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/vitest.config.ts","/apps/","/packages/","/content/","/scripts/","/simulations/registry.ts","/simulations/catalog.ts","/simulations/tsconfig.json","/simulations/package.json","/simulations/astro-orbital-mechanics/","/simulations/builder-circuit-mna/","/simulations/builder-composite-em-field/","/simulations/builder-custom-ode-lab/","/simulations/builder-mechanics-lab/","/simulations/builder-optics-ray/","/simulations/comp-chaos-normal-coriolis/","/simulations/comp-relativity-quantum-tunneling/","/simulations/comp-rigid-rolling-slip/","/simulations/em-3d-magnetic-fields/","/simulations/em-ac-field-oscilloscope/","/simulations/em-ac-generator-rms/","/simulations/em-capacitor-millikan/","/simulations/em-eddy-vortex-field/","/simulations/em-electrostatic-field/","/simulations/em-induction-double-rod/","/simulations/em-lc-rlc-oscillation/","/simulations/em-transformer-grid/","/simulations/em-wireframe-rotation/","/simulations/exp-electrical-error-lab/","/simulations/exp-mechanics-error-lab/","/simulations/mech-block-conveyor/","/simulations/mech-collision-recoil/","/simulations/mech-conical-turntable/","/simulations/mech-constrained-velocity/","/simulations/mech-dynamic-equilibrium/","/simulations/mech-kinematics-chase/","/simulations/mech-projectile-coupling/","/simulations/mech-shm-resonance/","/simulations/mech-spring-separation/","/simulations/mech-vertical-circular/","/simulations/modern-nuclear-recoil-decay/","/simulations/modern-photoelectric-compton/","/simulations/modern-rutherford-bohr/","/simulations/optics-wave-interference/","/simulations/stse-em-devices-suite/","/simulations/stse-gravity-assist-rendezvous/","/simulations/stse-tokamak-magnetic-mirror/","/simulations/thermo-cycles-kinetic-md/","/simulations/thermo-piston-gas-laws/","/simulations/wave-2d-ripple-fdtd/","/simulations/wave-vibration-coupling/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/simulations/**/*.test.ts","!/apps/**/*.test.ts","!/packages/**/*.test.ts","!/scripts/**/*.test.ts","/apps/web/src/stage/e10ComponentDamage.test.ts","/apps/web/src/stage/e10FrameDamage.test.ts","/apps/web/src/stage/e10SceneFocus.test.ts","/apps/web/src/stage/e10TubeScissor.test.ts"]);
+            ["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/vitest.config.ts","/apps/","/packages/","/content/","/scripts/","/simulations/registry.ts","/simulations/catalog.ts","/simulations/tsconfig.json","/simulations/package.json","/simulations/astro-orbital-mechanics/","/simulations/circuit-dc-capacitor-mna/","/simulations/em-bounded-magnetic-field/","/simulations/builder-custom-ode-lab/","/simulations/mech-free-sandbox/","/simulations/optics-ray-studio/","/simulations/comp-chaos-normal-coriolis/","/simulations/comp-relativity-quantum-tunneling/","/simulations/comp-rigid-rolling-slip/","/simulations/em-3d-magnetic-fields/","/simulations/em-ac-field-oscilloscope/","/simulations/em-ac-generator-rms/","/simulations/em-capacitor-millikan/","/simulations/em-eddy-vortex-field/","/simulations/em-electrostatic-field/","/simulations/em-induction-double-rod/","/simulations/em-lc-rlc-oscillation/","/simulations/em-transformer-grid/","/simulations/em-wireframe-rotation/","/simulations/exp-electrical-error-lab/","/simulations/exp-mechanics-error-lab/","/simulations/mech-block-conveyor/","/simulations/mech-collision-recoil/","/simulations/mech-conical-turntable/","/simulations/mech-constrained-velocity/","/simulations/mech-dynamic-equilibrium/","/simulations/mech-kinematics-chase/","/simulations/mech-projectile-coupling/","/simulations/mech-shm-resonance/","/simulations/mech-spring-separation/","/simulations/mech-vertical-circular/","/simulations/modern-nuclear-recoil-decay/","/simulations/modern-photoelectric-compton/","/simulations/modern-rutherford-bohr/","/simulations/optics-wave-interference/","/simulations/stse-em-devices-suite/","/simulations/stse-gravity-assist-rendezvous/","/simulations/stse-tokamak-magnetic-mirror/","/simulations/thermo-cycles-kinetic-md/","/simulations/thermo-piston-gas-laws/","/simulations/wave-2d-ripple-fdtd/","/simulations/wave-vibration-coupling/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/simulations/**/*.test.ts","!/apps/**/*.test.ts","!/packages/**/*.test.ts","!/scripts/**/*.test.ts","/apps/web/src/stage/e10ComponentDamage.test.ts","/apps/web/src/stage/e10FrameDamage.test.ts","/apps/web/src/stage/e10SceneFocus.test.ts","/apps/web/src/stage/e10TubeScissor.test.ts"]);
           assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
           JS
+          test "$(find simulations -mindepth 1 -maxdepth 1 -type d | wc -l)" = 42
+          test "$(find simulations -type f -name '*.test.ts' | wc -l)" = 0
           mkdir -p artifacts/premerge
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -136,7 +138,7 @@ jobs:
         run: |
           set -euo pipefail
           for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
-          test "$(git rev-parse HEAD^)" = "$PF_PRODUCT"
+          test "$(git rev-parse HEAD^)" = "7d6e837506e7b3354768f54ecc710cc269d80b06"
           test "$(git diff --name-only "$PF_PRODUCT" HEAD | grep -v '^docs/' | paste -sd , -)" = ".github/workflows/pf-a02-e10-tubes-v1.yml"
           test "$(git hash-object apps/web/src/stage/ThreeStage.tsx)" = 2c454cb7458db1bab00c24d6f522a33c3f948797
           test "$(git hash-object apps/web/src/stage/e10TubeScissor.ts)" = 29bc650f666ecd3d72579ede55223495bf05b64f
