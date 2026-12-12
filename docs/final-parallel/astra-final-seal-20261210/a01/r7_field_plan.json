@@ -1,0 +1,136 @@
+{
+  "product": "17b0c09c1610bca7b16f235eda2d0328c482bc82",
+  "oldAdapterGit": "2e479f61eff022ad50a893cecd5961ee0bbcce3e",
+  "oldTrial": "be8e3a8b336c10e0e7011092e36f109a76c9e77d45889a3bcdd45871ef9f9604",
+  "candidate": "360a05ae76e6042ff0f0e8c80f916ccff5066baee30e9a1783b05dea0bef30e2",
+  "css": "cb57e1199bcc4fbbdbc5e32bce595ff1e2f5acea8b443331cc811226e9c56b85",
+  "styles": {
+    "licensedInductionAxes": "57223969294d48c3895dc127ab9122c25317a8c7f0c42556c14ce5c47e6d414c"
+  },
+  "scope": "Specifically measured negative control, one candidate per authored ID, no authorisation beyond the named classroom. Original mobile presentation, actual returned pixels, no new differences, and all quantitative gates preserved.",
+  "rows": [
+    {
+      "id": "em-induction-double-rod/double-rod-constant-force",
+      "model": "em-induction-double-rod",
+      "key": "double-rod-constant-force",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 3,
+      "style": "licensedInductionAxes",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606416198,
+        "digest": "sha256:817887706fbb85098b01b2cdbee6e768ce5a90449e25bb89b63ebcc364eddc39",
+        "report": "f6421a7664ff9bfbdac5afb1dae22028b0f7380d4f68ea4e7c1d2532adacfd81",
+        "images": {
+          "id": 16606855205,
+          "zip": "sha256:2292bf9d3fedb055e6b8e2b89c8ff627ee6b4a2b824cc713cb19d5b4ec1611ad"
+        }
+      }
+    },
+    {
+      "id": "em-induction-double-rod/double-rod-momentum-conservation",
+      "model": "em-induction-double-rod",
+      "key": "double-rod-momentum-conservation",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 4,
+      "style": "licensedInductionAxes",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605344714,
+        "digest": "sha256:3c3299a617c406e900d50656d324b16384661b77d938c85bcb683d87a5124048",
+        "report": "29b56b9dbc5c37dcc2853ada10a2bb106f62095782a6d9cabad84d43dcfae9ab",
+        "images": {
+          "id": 16606450766,
+          "zip": "sha256:135eade07a7a2e833d6717527e8443c932a37d3acf8db7a2ae90c68b29c93c8e"
+        }
+      }
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-battery-drive",
+      "model": "em-induction-double-rod",
+      "key": "single-rod-battery-drive",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 5,
+      "style": "licensedInductionAxes",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605449422,
+        "digest": "sha256:bd1aa9b14fcbab254f735d3d884dd95325cebe2db0f1224335ae3c4a40ed77ed",
+        "report": "6d57b9c919ae1c99f02a830e7de5463694d23ce2525dda367cbeca2b9f456294",
+        "images": {
+          "id": 16605324822,
+          "zip": "sha256:90846d9d0a570d8e261ea017723750c368c2a74c8cddd7f7cce98dcb4f1f5256"
+        }
+      }
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-capacitor",
+      "model": "em-induction-double-rod",
+      "key": "single-rod-capacitor",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 6,
+      "style": "licensedInductionAxes",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605544497,
+        "digest": "sha256:1ba23473722d196349e877c2b736c0e7e96e005ceee0eb110021baafc93ac16c",
+        "report": "72678825d09b1fdec62e95386b9b049ddf4c613f760a73b3155d402c831a8a92",
+        "images": {
+          "id": 16605499723,
+          "zip": "sha256:2aaba50967b17d077495cdce7e93ae99a35c91ea7bec537991bd84c6e0c340c3"
+        }
+      }
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+      "model": "em-induction-double-rod",
+      "key": "single-rod-ideal-cap-constant-force",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 7,
+      "style": "licensedInductionAxes",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605654528,
+        "digest": "sha256:b4cb28a62781a207a5ebe44ae86b1a73dc2805ca5cebcad63042f2aafbaecd4d",
+        "report": "02a858c86648d269c16d681956c9b2ba7ceb570a5a7f79b5ad84ba0e8714917d",
+        "images": {
+          "id": 16605774104,
+          "zip": "sha256:03e8872d0eb28bff21bc2dc70b9d669eb0635323fcd03a5546be8cbd71d3d81d"
+        }
+      }
+    },
+    {
+      "id": "em-induction-double-rod/unequal-double-rod-momentum",
+      "model": "em-induction-double-rod",
+      "key": "unequal-double-rod-momentum",
+      "adapterModel": "em-induction-double-rod",
+      "shard": 8,
+      "style": "licensedInductionAxes",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16605594861,
+        "digest": "sha256:cc89681636a10985b094f667d0243db08d7f336614575b1b19cf9e1e162d7117",
+        "report": "54a263a8c86fb1f77c81a56f694101b0764c7da6b62f7ae4c6f067cde09e1f42",
+        "images": {
+          "id": 16606521052,
+          "zip": "sha256:87cf16e08b1c4e12a6174b95c71d025abbbba6de01bc8025c993431dacb6b035"
+        }
+      }
+    }
+  ],
+  "control": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+  "mask": "fc55c683bf846a7eaa979333e777f57d70253d0f2f3d3e605f0a96be7811af2d",
+  "fromSources": {
+    "apps/singlefile-exporter/licensed-pupil-projection.mjs": "2e479f61eff022ad50a893cecd5961ee0bbcce3e",
+    "apps/singlefile-exporter/src/licensedPupilViewportBudget.css": "af300305a11e568865e9965289d1db9320a49d67",
+    "apps/singlefile-exporter/src/licensedMotionTrace.css": "b901592fa6e58bd29ee1452050ec4b1fca8d144b",
+    "apps/singlefile-exporter/src/licensedThermoHeading.css": "f328cf8d76e53ae14aa6a50e856db8c06fd0aa20",
+    "apps/web/src/index.css": "af90fc850ea8ccf8c2cfa37f49e7302c39ef1fa3"
+  }
+}
