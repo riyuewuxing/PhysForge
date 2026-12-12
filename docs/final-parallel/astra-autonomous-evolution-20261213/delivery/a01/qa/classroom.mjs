@@ -64,7 +64,12 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.PL
 const report={runner,build,product,host,base,engine:browser.version(),sourceHash:sha(JSON.stringify(manifest)),
   measuredHardware:false,independentAcceptance:false,rows:[]};
 const step=p=>native?p.getByRole('button',{name:'单步',exact:true}):p.getByTestId('btn-step');
-const play=p=>p.getByTestId(native?'sf-play-pause':'btn-play-pause');
+async function verifyStaticControls(p){
+  const buttons=p.getByTestId(native?'sf-play-pause':'btn-play-pause');
+  const states=await buttons.evaluateAll(nodes=>nodes.map(n=>({visible:n.getClientRects().length>0,disabled:n.disabled})));
+  assert.equal(states.filter(t=>t.visible).length,1);
+  assert.ok(states.length>=1 && states.every(t=>t.disabled)); // includes the hidden studio control in stage mode
+}
 const shell=native?'singlefile-shell':'app-shell';
 const enter=p=>p.getByTestId(native?'sf-presentation':'btn-fullscreen-speech');
 const exit=p=>p.getByTestId(native?'sf-presentation':'btn-exit-fullscreen-speech');
@@ -181,7 +186,7 @@ async function presentation(p,r) {
  }
 }
 async function fixed(p,r) {
- assert.ok(await play(p).isDisabled()&&await step(p).isDisabled());
+ await verifyStaticControls(p);assert.ok(await step(p).isDisabled());
  const clock=native?p.getByTestId('sf-summary-clock'):p.locator('header .tabular-nums').first();
  r.before=await clock.innerText();
  await p.keyboard.press('s');await p.keyboard.press('Space');await settle(p);
@@ -189,7 +194,7 @@ async function fixed(p,r) {
  if(native){assert.equal(await clock.getAttribute('data-sample-time'),'0');}
  else{
    await enter(p).click();await exit(p).waitFor();
-   assert.ok(await play(p).isDisabled());await p.keyboard.press('Space');await settle(p);
+   await verifyStaticControls(p);await p.keyboard.press('Space');await settle(p);
    await exit(p).click();await settle(p);assert.equal(await clock.innerText(),r.before);
  }
 }
@@ -268,7 +273,11 @@ async function compareGold(p,r,label) {
  assert.equal(r.layout.dpr,1);assert.equal(r.layout.innerWidth,1024);assert.equal(r.layout.innerHeight,571);
  assert.ok(r.wide.scrollWidth<=1729);
 }
+const phase=process.env.PF_PHASE??'complete';assert.ok(['complete','static'].includes(phase));report.phase=phase;
 try {
+ if(phase==='static'){
+   for(const [i,id] of statics.entries())await inspect('static-'+i,id,fixed);
+ }else{
  for(const [i,id] of lenses.entries())await inspect('measure-'+i,id,measurement);
  for(const [i,id] of statics.entries())await inspect('static-'+i,id,fixed);
  await inspect('real-motion',rod,motion);
@@ -276,8 +285,9 @@ try {
  await inspect('presentation',wave,presentation);
  await inspect('limited',rod,presentation,{deny:true});
  if(host==='root')for(const [id,label] of gold)await inspect(label,id,(p,r)=>compareGold(p,r,label),{width:1024,height:571});
+ }
 }finally{await browser.close();if(server.listening)server.close();save('report',report);}
 const failed=report.rows.filter(r=>!r.ok);
 console.log(JSON.stringify({host,passed:report.rows.length-failed.length,total:report.rows.length,bad:failed.map(r=>r.tag)}));
-assert.equal(report.rows.length,lenses.length+statics.length+4+(host==='root'?4:0));
+assert.equal(report.rows.length,phase==='static'?statics.length:lenses.length+statics.length+4+(host==='root'?4:0));
 assert.equal(failed.length,0);

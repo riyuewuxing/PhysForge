@@ -3,7 +3,7 @@
   "status": "IN_PROGRESS",
   "baseline": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
   "mission": "276e115444ce233d9ab921a6291164bb2697935c",
-  "latest_verified_own_product": null,
+  "latest_verified_own_product": "8f6480257782370569f5bb404a2f344512e5ed2f",
   "candidate": null,
   "formal": {
     "signed": 176,
@@ -18,13 +18,18 @@
     "count_only": 2
   },
   "independent": "PENDING_A02",
-  "global_gates": "NOT_RUN",
+  "global_gates": "PARTIAL",
   "device_gpu_ipad_projector_byok": "NOT_RUN",
   "remaining": [
-    "integrated runner",
-    "comparison instrument",
-    "independent legacy and whole-key assessment",
-    "same candidate gates",
-    "local handoff"
-  ]
+    "browser/visual/instrument evidence and repair",
+    "B4 and further integrations",
+    "sim and platform QA",
+    "independent legacy/whole-key decisions",
+    "same-product final gates",
+    "device handoff"
+  ],
+  "latest_integration": "5787487e507b4d90eee69584da9e314785fd68c2",
+  "latest_verified_scope": "R2 interim web 2 bases, native 29, 209+5 tests; first typecheck failed, typed test repair + typecheck and current tests on b29512fd. Not a whole-product or whole-key status.",
+  "evidence": "INTERIM_BINDINGS.json",
+  "browserRun": 49015704209
 }

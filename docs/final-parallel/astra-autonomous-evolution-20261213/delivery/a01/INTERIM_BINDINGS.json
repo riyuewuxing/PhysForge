@@ -1,0 +1,942 @@
+{
+  "schema": "physforge.a01.checkpoint.v1",
+  "state": "INTERMEDIATE_NOT_FINAL",
+  "mission": "276e115444ce233d9ab921a6291164bb2697935c",
+  "parentProduct": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+  "branch": "cloud/v4-astra-autonomous-a01-20261213",
+  "asOfUTC": "2026-12-12T19:24:17.477Z",
+  "runs": [
+    {
+      "version": 1,
+      "product": "a562799f0fc45b9cadc6cc30948f6327af8e4d92",
+      "workflow": "15a6699e933fb07d29da945156300d81311d0542",
+      "run": 49014210199,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49014210199",
+      "jobs": [
+        {
+          "id": 150760372577,
+          "name": "verify (content)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150760372775,
+          "name": "verify (current)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150760372786,
+          "name": "verify (web)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150760372871,
+          "name": "verify (types)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150760373107,
+          "name": "verify (original)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150760373232,
+          "name": "verify (native)",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16634016333,
+          "name": "a01-r1-native",
+          "size_in_bytes": 19404068,
+          "digest": "sha256:8dbff7219b3a9e36c15d1beaa2df7c294e71207fe8facf88fad57e1fe9ca855f",
+          "expires_at": "2027-01-02T19:09:14Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:18:17.424Z"
+        },
+        {
+          "id": 16633990591,
+          "name": "a01-r1-web",
+          "size_in_bytes": 41918389,
+          "digest": "sha256:ffc9055873ed7d423778936aeb8141bc2df332275871a180ce12c73e2365b8f1",
+          "expires_at": "2027-01-02T19:09:29Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:18:31.934Z"
+        },
+        {
+          "id": 16633721690,
+          "name": "a01-r1-current",
+          "size_in_bytes": 2816,
+          "digest": "sha256:07017a01f3714583c9badbd2e930f9210f4a59a265aa3b2c5198307e11280ab1",
+          "expires_at": "2027-01-02T19:08:23Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:18:03.083Z"
+        },
+        {
+          "id": 16633639047,
+          "name": "a01-r1-original",
+          "size_in_bytes": 84050,
+          "digest": "sha256:3d293f046ffd9831943e1aadad284885a2d1955c4027b8197cd245735ccd8a17",
+          "expires_at": "2027-01-02T19:08:52Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:18:37.466Z"
+        },
+        {
+          "id": 16633484966,
+          "name": "a01-r1-types",
+          "size_in_bytes": 1014,
+          "digest": "sha256:6b8c6a5edf1d727805096a311778e1ad819f6f9a618a254a67b3735293197127",
+          "expires_at": "2027-01-02T19:08:28Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:18:43.587Z"
+        },
+        {
+          "id": 16633008919,
+          "name": "a01-r1-content",
+          "size_in_bytes": 8386,
+          "digest": "sha256:e4551f2feb73f5501f398749f6770d8f7594c8ef41d2d4a23b62088183529c88",
+          "expires_at": "2027-01-02T19:08:38Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:18:54.033Z"
+        }
+      ],
+      "native": {
+        "source": "15a6699e933fb07d29da945156300d81311d0542",
+        "product": "a562799f0fc45b9cadc6cc30948f6327af8e4d92",
+        "rows": [
+          {
+            "model": "builder-circuit-mna",
+            "preset": "divider-lamp-measurement",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "builder-circuit-mna/divider-lamp-measurement.html",
+            "sha256": "32b8c9ad5b4116b6490b38cfcf9a5c7742d2cbb2aff1b4a50ad5ec0c8fe0e428",
+            "bytes": 2125959
+          },
+          {
+            "model": "builder-custom-ode-lab",
+            "preset": "harmonic-undamped",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-custom-ode-lab/harmonic-undamped.html",
+            "sha256": "3b042879e5e212cde3acd23d5ff4d1aa87646c7c04b6c0ff76815cb396198f7a",
+            "bytes": 2103483
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "elastic-equal-mass",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/elastic-equal-mass.html",
+            "sha256": "7010af3c8176b17defb88e433d420b907eb8f2ec79a0b4523a99e3a251309304",
+            "bytes": 2394619
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "inelastic-collision",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/inelastic-collision.html",
+            "sha256": "32ca81478bd7acb4836434f62761ce712c4714cb06fd834c047a1b7ed965a1cd",
+            "bytes": 2394620
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "incline-slide-impact",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/incline-slide-impact.html",
+            "sha256": "5d2eb38b70bf753469a8ae513e3787ebb88a78399c69a32c2192246e6335413c",
+            "bytes": 2394621
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "newtons-cradle-chain",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/newtons-cradle-chain.html",
+            "sha256": "a5f8e7933aa56d84266bf144d6a1d624148e9c25cde02eb3fadc2cb0b2af86b0",
+            "bytes": 2394621
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "atwood-udwadia-analytical",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/atwood-udwadia-analytical.html",
+            "sha256": "66f4c0e4168dcb8ba7a094682f53185961599f28d74d3a0bcc581a9d689daca6",
+            "bytes": 2394626
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "ideal-spring-oscillator",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/ideal-spring-oscillator.html",
+            "sha256": "c8ecfb52eff59b9f3dd6211782e7506a8f52a190d9cc18f16f4cfebba39c8f3b",
+            "bytes": 2394624
+          },
+          {
+            "model": "builder-optics-ray",
+            "preset": "tir-water-air",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "builder-optics-ray/tir-water-air.html",
+            "sha256": "e694c90467ad24fb715f068fb24296c8ccb8d0be3e29fa3b3a5b5f15fe4771bc",
+            "bytes": 2114941
+          },
+          {
+            "model": "em-3d-magnetic-fields",
+            "preset": "finite-solenoid-3d",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-3d-magnetic-fields/finite-solenoid-3d.html",
+            "sha256": "286040661ca506ff711585f35428ff48fbf3af6aa30bb1134a71af86e355210e",
+            "bytes": 2102948
+          },
+          {
+            "model": "em-induction-double-rod",
+            "preset": "single-rod-battery-drive",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-induction-double-rod/single-rod-battery-drive.html",
+            "sha256": "c17b3905f8782c633c5312af389108954aa02c7de135fb2ecb74a347dd75009f",
+            "bytes": 2125867
+          },
+          {
+            "model": "mech-shm-resonance",
+            "preset": "small-angle-pendulum-reference",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "mech-shm-resonance/small-angle-pendulum-reference.html",
+            "sha256": "2a4e32e2f67bb7478b0f6dcfaaa29ec4ea47219a526c7ad8a4cf714601c8b283",
+            "bytes": 2105199
+          },
+          {
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "kinetic-md-300-maxwell",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell.html",
+            "sha256": "87edb3ddcbe813bde32e06e8d74dd2a54f0d2755928dbe17461ce2dd51590d42",
+            "bytes": 2106085
+          },
+          {
+            "model": "wave-2d-ripple-fdtd",
+            "preset": "fdtd-double-slit-interference",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "wave-2d-ripple-fdtd/fdtd-double-slit-interference.html",
+            "sha256": "1761e47f1127aea49eae5f1fb24883fa84e4ba4115468848800f9357f9d09102",
+            "bytes": 2112924
+          },
+          {
+            "model": "wave-vibration-coupling",
+            "preset": "transverse-slope-rule",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "wave-vibration-coupling/transverse-slope-rule.html",
+            "sha256": "e5146492117e10f007158f87ccfe27369254f29c5fc8ef66b32611685b0fed34",
+            "bytes": 2121034
+          }
+        ]
+      },
+      "web": [
+        {
+          "source": "15a6699e933fb07d29da945156300d81311d0542",
+          "product": "a562799f0fc45b9cadc6cc30948f6327af8e4d92",
+          "base": "/",
+          "entry": "/assets/index-DFPnG-4c.js",
+          "gzip": 348016,
+          "count": 649,
+          "manifestSha256": "f7c0e94c9a0bf0f1c6537587e842b7ef6f1acac158cbe18e3bfcd7526da4e919",
+          "ruler": [
+            "assets/RulerToolboxOverlay-D7ZUoh18.js"
+          ],
+          "initialScripts": [
+            "/assets/index-DFPnG-4c.js",
+            "/registerSW.js"
+          ]
+        },
+        {
+          "source": "15a6699e933fb07d29da945156300d81311d0542",
+          "product": "a562799f0fc45b9cadc6cc30948f6327af8e4d92",
+          "base": "/PhysForge/",
+          "entry": "/PhysForge/assets/index-Dzp2xDaz.js",
+          "gzip": 348043,
+          "count": 649,
+          "manifestSha256": "c5bfa3784fd0040b0f852fe26b39e566f8cc2233f2d36c6772ff916f644308ba",
+          "ruler": [
+            "assets/RulerToolboxOverlay-BUMHJBhI.js"
+          ],
+          "initialScripts": [
+            "/PhysForge/assets/index-Dzp2xDaz.js",
+            "/PhysForge/registerSW.js"
+          ]
+        }
+      ],
+      "tests": {
+        "source": "15a6699e933fb07d29da945156300d81311d0542",
+        "product": "a562799f0fc45b9cadc6cc30948f6327af8e4d92",
+        "exit": 0,
+        "rows": [
+          {
+            "test": "apps/singlefile-exporter/src/nativeFamily.test.ts",
+            "blob": "811c8757d1493a3a3f5a570e1c5dd49a472be76b",
+            "found": 1,
+            "assertions": 31,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "packages/sim-sdk/src/physicalTimeline.test.ts",
+            "blob": "29bc63b7a6756546f52f827a69ba4d60a92b9cbc",
+            "found": 1,
+            "assertions": 14,
+            "errors": [],
+            "status": "passed"
+          }
+        ]
+      },
+      "original": {
+        "source": "15a6699e933fb07d29da945156300d81311d0542",
+        "product": "a562799f0fc45b9cadc6cc30948f6327af8e4d92",
+        "scope": "All earlier exactly executed P03 50/11 plus explicit classroom-only stand-alone test files; no S03 or mixed restricted suites. Stable fixture sources retained; not unrestricted canonical. plus 3 A01 files, including four named visible-only source controls; record each original assertion, not a canonical unrestricted green",
+        "files": 209,
+        "found": 209,
+        "exit": 0,
+        "result": "PASS_EXACT_AUTHORIZED_SELECTION",
+        "passes": 1224,
+        "rawSha256": "6dd37ce1c0a029e0a2bb01e41234acd7eeed3b6d3343517667d36733a253ed69",
+        "manifest": "p03-closure-static/unit-discovery.json"
+      },
+      "types": {
+        "scope": "non-cone only",
+        "priorCanonicalExit": 1,
+        "protectedMixedTest": "NOT_RUN",
+        "priorDiagnostics": 3
+      },
+      "content": {
+        "source": "15a6699e933fb07d29da945156300d81311d0542",
+        "product": "a562799f0fc45b9cadc6cc30948f6327af8e4d92",
+        "scenes": [
+          "gaokao-n01-photoelectric-stopping-voltage.json",
+          "gaokao-b2-nonlinear-bulb.json",
+          "gaokao-e04-rod-capacitor.json",
+          "gaokao-m06-vertical-derail.json",
+          "gaokao-o01-newton-rings.json",
+          "gaokao-x02-half-deflection.json",
+          "mech-block-conveyor.inclined.json"
+        ],
+        "packs": [
+          "circuit-dc-capacitor-mna.json",
+          "em-induction-double-rod.json",
+          "mech-block-conveyor.json",
+          "optics-ray-studio.json",
+          "wave-vibration-coupling.json"
+        ],
+        "commands": [
+          {
+            "key": "scene-gaokao-n01-photoelectric-stopping-voltage.json",
+            "args": [
+              "scripts/run-verify-scenes.mjs",
+              "--file=content/presets/gaokao-n01-photoelectric-stopping-voltage.json"
+            ],
+            "exit": 0,
+            "sha": "3422f89e90e9c999f69bc7fa383a3e43a03af374a62309847e432b7d5fd778d5"
+          },
+          {
+            "key": "scene-gaokao-b2-nonlinear-bulb.json",
+            "args": [
+              "scripts/run-verify-scenes.mjs",
+              "--file=content/presets/gaokao-b2-nonlinear-bulb.json"
+            ],
+            "exit": 0,
+            "sha": "367c7aaba5306360f33eae932a9839669776e675ccd8c53a6ee2addc946a91a3"
+          },
+          {
+            "key": "scene-gaokao-e04-rod-capacitor.json",
+            "args": [
+              "scripts/run-verify-scenes.mjs",
+              "--file=content/presets/gaokao-e04-rod-capacitor.json"
+            ],
+            "exit": 0,
+            "sha": "49027ffc7b7b989b3ee919391b6024f5dbb7e0374a158f2245acb76ae0b6b191"
+          },
+          {
+            "key": "scene-gaokao-m06-vertical-derail.json",
+            "args": [
+              "scripts/run-verify-scenes.mjs",
+              "--file=content/presets/gaokao-m06-vertical-derail.json"
+            ],
+            "exit": 0,
+            "sha": "6e85b325646b1e4f0926c9f25e2ac98e791420fc09385ed94b2b4f46ff87f98c"
+          },
+          {
+            "key": "scene-gaokao-o01-newton-rings.json",
+            "args": [
+              "scripts/run-verify-scenes.mjs",
+              "--file=content/presets/gaokao-o01-newton-rings.json"
+            ],
+            "exit": 0,
+            "sha": "695c5d1b2d896f0153b8f22c26598210a7f6de41cec952ffe0c6465cf970c401"
+          },
+          {
+            "key": "scene-gaokao-x02-half-deflection.json",
+            "args": [
+              "scripts/run-verify-scenes.mjs",
+              "--file=content/presets/gaokao-x02-half-deflection.json"
+            ],
+            "exit": 0,
+            "sha": "b8c51c2d38d52f7ff9f627002760e935dd3660b336284643ee9a8bb4d524fce5"
+          },
+          {
+            "key": "scene-mech-block-conveyor.inclined.json",
+            "args": [
+              "scripts/run-verify-scenes.mjs",
+              "--file=content/presets/mech-block-conveyor.inclined.json"
+            ],
+            "exit": 0,
+            "sha": "c3b44a21baecafc5040c6d18f7d1641bddb3cf883a57b89ec9357f83e890a8d5"
+          },
+          {
+            "key": "original-pack-verifier-five-authorized-inputs",
+            "args": [
+              "scripts/run-verify-packs.mjs"
+            ],
+            "exit": 0,
+            "sha": "3894ac20bd695aaffa8f774b792a1f4af19d9b37d4bcdf09b89ee296bf21d0ba"
+          },
+          {
+            "key": "canonical-vault-original-43",
+            "args": [
+              "scripts/run-verify-vault.mjs"
+            ],
+            "exit": 1,
+            "sha": "79a8a879d93ef7e8c2494ed072723aad5f66b14988f78e60f61b1d94e2f76202"
+          }
+        ],
+        "scopedVault": {
+          "inventory": 42,
+          "assets": [
+            "gaokao-sodium-photoelectric-stopping-voltage",
+            "gaokao-nonlinear-diode-workpoint",
+            "gaokao-single-rod-capacitor-drive",
+            "gaokao-inner-loop-derail-threshold",
+            "gaokao-sodium-newton-rings",
+            "gaokao-ammeter-half-deflection",
+            "conveyor-inclined-downward-break"
+          ],
+          "merged": 7,
+          "restored": 7,
+          "searchHits": 1,
+          "archiveBytes": 3604,
+          "archiveSHA256": "dfdcf3d37384431c2a46da0099bc2ce936ed4ed433c4eba59e978585cd245aa7",
+          "canonicalOriginal43": "RED__REQUIRED_ISOLATION__NOT_A_43_PASS"
+        },
+        "formal": false
+      }
+    },
+    {
+      "version": 2,
+      "product": "8f6480257782370569f5bb404a2f344512e5ed2f",
+      "workflow": "841e6121c07eb078be620b9019d803e79f86ff6d",
+      "run": 49015128232,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49015128232",
+      "jobs": [
+        {
+          "id": 150763321936,
+          "name": "verify (current)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150763322187,
+          "name": "verify (web)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150763322240,
+          "name": "verify (types)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 150763322255,
+          "name": "verify (native)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150763322301,
+          "name": "verify (original)",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16634930377,
+          "name": "a01-r2-native",
+          "size_in_bytes": 35620299,
+          "digest": "sha256:afdea578e326b89724b9027fbfd069c7c1c562cbfe9f2c735d0dd1ac90844fd0",
+          "expires_at": "2027-01-02T19:19:14Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:20:13.775Z"
+        },
+        {
+          "id": 16634790136,
+          "name": "a01-r2-current",
+          "size_in_bytes": 3959,
+          "digest": "sha256:3328cef40b19fd339e7717c4e93abf5b6c63f9c25fe54cb48735b315ea8c941b",
+          "expires_at": "2027-01-02T19:17:17Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:20:19.655Z"
+        },
+        {
+          "id": 16634640275,
+          "name": "a01-r2-types",
+          "size_in_bytes": 895,
+          "digest": "sha256:0cf948fe8d62322cc9ba8f3282409da0c8dc1a13d652375c92a612cd71fed858",
+          "expires_at": "2027-01-02T19:17:15Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:20:32.065Z"
+        },
+        {
+          "id": 16634525942,
+          "name": "a01-r2-original",
+          "size_in_bytes": 84121,
+          "digest": "sha256:8a2c98f1bb7b93d4bc5ff8339164d76718e19e3f5f910c3b5be6a6ba75be8acd",
+          "expires_at": "2027-01-02T19:17:47Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:20:38.023Z"
+        },
+        {
+          "id": 16633827772,
+          "name": "a01-r2-web",
+          "size_in_bytes": 41930418,
+          "digest": "sha256:5c047f4cd5988f3e04a2a0327264e2c97abaf0ab5302db12e901bcc0fc4cee83",
+          "expires_at": "2027-01-02T19:18:21Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:20:47.875Z"
+        }
+      ],
+      "native": {
+        "source": "841e6121c07eb078be620b9019d803e79f86ff6d",
+        "product": "8f6480257782370569f5bb404a2f344512e5ed2f",
+        "rows": [
+          {
+            "model": "builder-circuit-mna",
+            "preset": "divider-lamp-measurement",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "builder-circuit-mna/divider-lamp-measurement.html",
+            "sha256": "7e51263d20692a4a2c70abf6c8c05a1bf99b3e0f8e9665bdc6e6e90bebb89e2f",
+            "bytes": 2127767
+          },
+          {
+            "model": "builder-custom-ode-lab",
+            "preset": "harmonic-undamped",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-custom-ode-lab/harmonic-undamped.html",
+            "sha256": "4b3e716dc05685aa68a4d8404b133231f972fc1a08a3e6d2351eb88b4bdf13e7",
+            "bytes": 2105299
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "elastic-equal-mass",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/elastic-equal-mass.html",
+            "sha256": "287b0971b7d6c5c912b754d0063aaba96f1a0a4ab10c8529c896449b08f16ce8",
+            "bytes": 2396393
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "inelastic-collision",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/inelastic-collision.html",
+            "sha256": "1db5e6566dc34b5ffbf6f088f5b0b525814e974a5fb19e66df32cd34af235255",
+            "bytes": 2396394
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "incline-slide-impact",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/incline-slide-impact.html",
+            "sha256": "5d26df28564f7b0290bec192106fb8bda064df1cde98bf95470170d35b7f7296",
+            "bytes": 2396395
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "newtons-cradle-chain",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/newtons-cradle-chain.html",
+            "sha256": "e5fb248ed04a10aa0f2d1e609dab93a76ac59e40e53d714b911cdf5aee04e874",
+            "bytes": 2396395
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "atwood-udwadia-analytical",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/atwood-udwadia-analytical.html",
+            "sha256": "cf657d80970236229738c1f689f764185c6715046bd10e407b0ef3de88b99a5e",
+            "bytes": 2396400
+          },
+          {
+            "model": "builder-mechanics-lab",
+            "preset": "ideal-spring-oscillator",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "builder-mechanics-lab/ideal-spring-oscillator.html",
+            "sha256": "911f73970d0852d4741a67393a7778ec1d899b58baa2c1de8d51ea40329a7f34",
+            "bytes": 2396398
+          },
+          {
+            "model": "builder-optics-ray",
+            "preset": "tir-water-air",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "builder-optics-ray/tir-water-air.html",
+            "sha256": "02c7354280555c1c2e92bd77663a6620e2982a3c91d025c46dccb9e89bfd5c48",
+            "bytes": 2116759
+          },
+          {
+            "model": "comp-rigid-rolling-slip",
+            "preset": "solid-sphere-slip-to-roll",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll.html",
+            "sha256": "d1a46f7b6049038b53f7ce251675df78a4788cf142b826082f8c5712b9f3a6f4",
+            "bytes": 2111310
+          },
+          {
+            "model": "em-3d-magnetic-fields",
+            "preset": "finite-solenoid-3d",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-3d-magnetic-fields/finite-solenoid-3d.html",
+            "sha256": "c76d940dde9c6b51592e787c7581897afc3a9f89d048815a1041843614a3ae0c",
+            "bytes": 2104689
+          },
+          {
+            "model": "em-ac-generator-rms",
+            "preset": "sine-ac-neutral-plane",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-ac-generator-rms/sine-ac-neutral-plane.html",
+            "sha256": "53baa2352ab833c2313736ddb539c882f85015431b936d96911386bdce2dcab6",
+            "bytes": 2109963
+          },
+          {
+            "model": "em-induction-double-rod",
+            "preset": "double-rod-momentum-conservation",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-induction-double-rod/double-rod-momentum-conservation.html",
+            "sha256": "3985971e8950ea5e44359676e26eb0e3c1affd78c24fe9a41ddf20895b729869",
+            "bytes": 2137320
+          },
+          {
+            "model": "em-induction-double-rod",
+            "preset": "single-rod-battery-drive",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-induction-double-rod/single-rod-battery-drive.html",
+            "sha256": "922da98045eea3c17c8806145df821a30a2be70e61d13f44164841161207444f",
+            "bytes": 2137312
+          },
+          {
+            "model": "em-lc-rlc-oscillation",
+            "preset": "lc-free-energy-exchange",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-lc-rlc-oscillation/lc-free-energy-exchange.html",
+            "sha256": "263cd082bd831310223f1b549179f33760dbeda07895833ffc33c741623d554a",
+            "bytes": 2122476
+          },
+          {
+            "model": "em-transformer-grid",
+            "preset": "grid-10x-reference",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-transformer-grid/grid-10x-reference.html",
+            "sha256": "3ada5bb66f23e5a6e489a48e4cfcd2c46e2bb2265abfe8abd28925d1865d610f",
+            "bytes": 2105761
+          },
+          {
+            "model": "em-wireframe-rotation",
+            "preset": "dual-opposite-field-2x-emf",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "em-wireframe-rotation/dual-opposite-field-2x-emf.html",
+            "sha256": "ed0c34124658fc3303dd8a27fa1b337bb812945010a420e86ba0faa176174bee",
+            "bytes": 2121748
+          },
+          {
+            "model": "mech-block-conveyor",
+            "preset": "conveyor-horizontal-startup",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "mech-block-conveyor/conveyor-horizontal-startup.html",
+            "sha256": "e10110b3dc13594809b46eb9786c84bd201aaa976d660c1c31c8ee97a4e1d1fc",
+            "bytes": 2114874
+          },
+          {
+            "model": "mech-conical-turntable",
+            "preset": "turntable-friction-flip",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "mech-conical-turntable/turntable-friction-flip.html",
+            "sha256": "7e10d4a2f790ff5b59ab801da3915e04fcb876c393d89c55a9062c06c23f6ce1",
+            "bytes": 2128985
+          },
+          {
+            "model": "mech-kinematics-chase",
+            "preset": "brake-safe-margin",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "mech-kinematics-chase/brake-safe-margin.html",
+            "sha256": "d3a567c6f3991a5b744648670df976c4d8e5c8d7c414005ba72dff065f18ceaa",
+            "bytes": 2101857
+          },
+          {
+            "model": "mech-shm-resonance",
+            "preset": "small-angle-pendulum-reference",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "mech-shm-resonance/small-angle-pendulum-reference.html",
+            "sha256": "450439b0ed2086e8fc4143b6a3c5a3435666faa5862aeb0a47193eaeae4d5476",
+            "bytes": 2116643
+          },
+          {
+            "model": "mech-spring-separation",
+            "preset": "horizontal-natural-length-sep",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "mech-spring-separation/horizontal-natural-length-sep.html",
+            "sha256": "ba287843297183c7e8f2ad70561116953d6ec0aa8a780635742b2ebddc9d0927",
+            "bytes": 2121268
+          },
+          {
+            "model": "mech-vertical-circular",
+            "preset": "smooth-dome-derail",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "mech-vertical-circular/smooth-dome-derail.html",
+            "sha256": "3f5f3dacff173fbc331c827a46f25243595b3fc1387ba16a0a80aa6f991fe891",
+            "bytes": 2119915
+          },
+          {
+            "model": "optics-wave-interference",
+            "preset": "newtons-rings-standard",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "optics-wave-interference/newtons-rings-standard.html",
+            "sha256": "f3eb51554ab59ea2496e4592105607a7960706e76903bd6cc3e80d0eccdf37f7",
+            "bytes": 2113666
+          },
+          {
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "kinetic-md-300-maxwell",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell.html",
+            "sha256": "e193407c6bc98cb1ffd75e70436b0c31004e729f292a4a1f97d6fe6858bec0b6",
+            "bytes": 2107890
+          },
+          {
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "rect-pv-wide",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "thermo-cycles-kinetic-md/rect-pv-wide.html",
+            "sha256": "2ee191ab27d512e8dd945b331b5c75a6012d1370d7beba7cce1328ab456aabc2",
+            "bytes": 2107880
+          },
+          {
+            "model": "thermo-piston-gas-laws",
+            "preset": "mercury-horizontal-reference",
+            "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+            "file": "thermo-piston-gas-laws/mercury-horizontal-reference.html",
+            "sha256": "2fd0a752b2c7a539cf15998473885cfa28e9c2c8bd8868d4e7ef9283a23e833b",
+            "bytes": 2106721
+          },
+          {
+            "model": "wave-2d-ripple-fdtd",
+            "preset": "fdtd-double-slit-interference",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "wave-2d-ripple-fdtd/fdtd-double-slit-interference.html",
+            "sha256": "ef21d1e007c43f93f0ecd79646f17936f2fed8333ed9b1291d6d354bdf718827",
+            "bytes": 2114738
+          },
+          {
+            "model": "wave-vibration-coupling",
+            "preset": "transverse-slope-rule",
+            "authorization": "MODEL_LOCAL_CLASSROOM",
+            "file": "wave-vibration-coupling/transverse-slope-rule.html",
+            "sha256": "f97d10018eaaa1d660ee14ba56af565022b3acbdea59c93d36663681a2791775",
+            "bytes": 2132448
+          }
+        ]
+      },
+      "tests": {
+        "source": "841e6121c07eb078be620b9019d803e79f86ff6d",
+        "product": "8f6480257782370569f5bb404a2f344512e5ed2f",
+        "exit": 0,
+        "rows": [
+          {
+            "test": "apps/singlefile-exporter/src/nativeFamily.test.ts",
+            "blob": "811c8757d1493a3a3f5a570e1c5dd49a472be76b",
+            "found": 1,
+            "assertions": 31,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "packages/sim-sdk/src/physicalTimeline.test.ts",
+            "blob": "29bc63b7a6756546f52f827a69ba4d60a92b9cbc",
+            "found": 1,
+            "assertions": 14,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "packages/sim-sdk/src/intervalMeasure.test.ts",
+            "blob": "3fe9656551c2a095630a5a5ff183cf5ab37f18bd",
+            "found": 1,
+            "assertions": 4,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "apps/web/src/stage/clockPolicy.test.ts",
+            "blob": "5211563399a5c1958c64145574a6f35ecfce5486",
+            "found": 1,
+            "assertions": 11,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "apps/web/src/stage/e10TubeScissor.test.ts",
+            "blob": "395551127a236412176a6a33f752f77e6b144601",
+            "found": 1,
+            "assertions": 4,
+            "errors": [],
+            "status": "passed"
+          }
+        ]
+      },
+      "types": {
+        "exit": 1,
+        "detail": "new intervalMeasure.test.ts(29,45) TS2322 inferred absent field v?:undefined | number vs Record<string, number>. Runtime negatives passed, type gate did not. Repaired by explicit Partial<Reading>[] in b29512fd; type runner 49015358332."
+      },
+      "original": {
+        "source": "841e6121c07eb078be620b9019d803e79f86ff6d",
+        "product": "8f6480257782370569f5bb404a2f344512e5ed2f",
+        "scope": "All earlier exactly executed P03 50/11 plus explicit classroom-only stand-alone test files; no S03 or mixed restricted suites. Stable fixture sources retained; not unrestricted canonical. plus 3 A01 files, including four named visible-only source controls; record each original assertion, not a canonical unrestricted green",
+        "files": 209,
+        "found": 209,
+        "exit": 0,
+        "result": "PASS_EXACT_AUTHORIZED_SELECTION",
+        "passes": 1224,
+        "rawSha256": "5f72064671a9314ce388b8df9b7bdab44b9bdf44c315be17da980e76dc96f5e8",
+        "manifest": "p03-closure-static/unit-discovery.json"
+      },
+      "web": [
+        {
+          "source": "841e6121c07eb078be620b9019d803e79f86ff6d",
+          "product": "8f6480257782370569f5bb404a2f344512e5ed2f",
+          "base": "/",
+          "entry": "/assets/index-Dz-P8qF3.js",
+          "gzip": 348861,
+          "count": 649,
+          "manifestSha256": "d4d0384326d805b9c1511f40e9248db46eab413698182741cb202bdc4cb7c3d6",
+          "ruler": [
+            "assets/RulerToolboxOverlay-CnmXTVhN.js"
+          ],
+          "initialScripts": [
+            "/assets/index-Dz-P8qF3.js",
+            "/registerSW.js"
+          ]
+        },
+        {
+          "source": "841e6121c07eb078be620b9019d803e79f86ff6d",
+          "product": "8f6480257782370569f5bb404a2f344512e5ed2f",
+          "base": "/PhysForge/",
+          "entry": "/PhysForge/assets/index-DdWmxhNY.js",
+          "gzip": 348870,
+          "count": 649,
+          "manifestSha256": "a81483cbb1f307a1e8d9b17975350660b786c378ab16c729c13fc490617d1a90",
+          "ruler": [
+            "assets/RulerToolboxOverlay-nz_M4e0g.js"
+          ],
+          "initialScripts": [
+            "/PhysForge/assets/index-DdWmxhNY.js",
+            "/PhysForge/registerSW.js"
+          ]
+        }
+      ]
+    },
+    {
+      "version": 21,
+      "product": "b29512fd324422c3f9870a0e142b9544ddfd9ac6",
+      "workflow": "758abaa141d4dc9155ca261a02d2482bca1aa603",
+      "run": 49015358332,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49015358332",
+      "jobs": [
+        {
+          "id": 150764082236,
+          "name": "verify (types)",
+          "conclusion": "success"
+        },
+        {
+          "id": 150764082520,
+          "name": "verify (current)",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16634510999,
+          "name": "a01-r2b-current",
+          "size_in_bytes": 3956,
+          "digest": "sha256:6d405b29d0742682a0edc3bf12c21617efbe3320299f7963ad0fbdf0c8c7b129",
+          "expires_at": "2027-01-02T19:19:35Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:22:52.886Z"
+        },
+        {
+          "id": 16633778095,
+          "name": "a01-r2b-types",
+          "size_in_bytes": 1013,
+          "digest": "sha256:0cf2469ad1c46e1a7d3926fd22aee342e28998384cca152e7229c91afc59f4cc",
+          "expires_at": "2027-01-02T19:19:46Z",
+          "verifiedZipCrcAndGitHubDigestUtc": "2026-12-12T19:22:58.299Z"
+        }
+      ],
+      "tests": {
+        "source": "758abaa141d4dc9155ca261a02d2482bca1aa603",
+        "product": "b29512fd324422c3f9870a0e142b9544ddfd9ac6",
+        "exit": 0,
+        "rows": [
+          {
+            "test": "apps/singlefile-exporter/src/nativeFamily.test.ts",
+            "blob": "811c8757d1493a3a3f5a570e1c5dd49a472be76b",
+            "found": 1,
+            "assertions": 31,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "packages/sim-sdk/src/physicalTimeline.test.ts",
+            "blob": "29bc63b7a6756546f52f827a69ba4d60a92b9cbc",
+            "found": 1,
+            "assertions": 14,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "packages/sim-sdk/src/intervalMeasure.test.ts",
+            "blob": "dfd5d4ecc0b83623dfd0ce7929528bf1fa088011",
+            "found": 1,
+            "assertions": 4,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "apps/web/src/stage/clockPolicy.test.ts",
+            "blob": "5211563399a5c1958c64145574a6f35ecfce5486",
+            "found": 1,
+            "assertions": 11,
+            "errors": [],
+            "status": "passed"
+          },
+          {
+            "test": "apps/web/src/stage/e10TubeScissor.test.ts",
+            "blob": "395551127a236412176a6a33f752f77e6b144601",
+            "found": 1,
+            "assertions": 4,
+            "errors": [],
+            "status": "passed"
+          }
+        ]
+      },
+      "types": {
+        "scope": "non-cone only",
+        "priorCanonicalExit": 1,
+        "protectedMixedTest": "NOT_RUN",
+        "priorDiagnostics": 3
+      }
+    }
+  ],
+  "absorbed": [
+    {
+      "source": "6720126f3a861af2096587f5875c56da4659de06",
+      "landed": "d944e0c9522a5a092b366d36f6e8cd2f11a63cd7",
+      "identicalBlobs": {
+        "apps/web/src/stage/ThreeStage.tsx": "2c454cb7458db1bab00c24d6f522a33c3f948797",
+        "apps/web/src/stage/e10TubeScissor.ts": "29bc650f666ecd3d72579ede55223495bf05b64f",
+        "apps/web/src/stage/e10TubeScissor.test.ts": "395551127a236412176a6a33f752f77e6b144601"
+      }
+    },
+    {
+      "source": "92189d99af8329928c3d3af1cb42c3abe98e4765",
+      "landed": "5787487e507b4d90eee69584da9e314785fd68c2",
+      "identicalBlobs": {
+        "simulations/mech-free-sandbox/engine.ts": "c3ceb0017af8d859f64ab9b2cb4c9dfd47eaacc0",
+        "simulations/mech-free-sandbox/plugin.ts": "292f6ad680c78ce7c3f610df03abd04c6258eeec",
+        "simulations/mech-free-sandbox/PHYSICS_SPEC.md": "f86504cd59ad61cc45a6ebe1ff9d3d64d05405e9",
+        "simulations/mech-free-sandbox/cradleFlight.test.ts": "a999f4d74b09e2c0fac49d748eb4bc2927ff5853"
+      }
+    }
+  ]
+}
