@@ -201,3 +201,12 @@ B442 技术整键 13（9 等价、4 当前）/256；授权待完全核验 212，
 * [48975515277](https://github.com/riyuewuxing/PhysForge/actions/runs/48975515277) 26/26，逐 ZIP 校验并回读[原件](G8_REAL_MEDIA_AND_PLATFORM.json)。F02 七课、E01 九课、E10 九课两路径各实下六格式，总 300 件；50 段视频浏览器实际呈现 808 帧，FFmpeg 实解 1240 帧。E10 Web/断网 HTML 18 组真启动、可信 q/m 编辑和 216 样本独立比对。PWA、教师副窗、错误恢复、平台导出、合成 Vault/BYOK、四旗舰原图保留，非真实密钥/实机。
 * [48975515330](https://github.com/riyuewuxing/PhysForge/actions/runs/48975515330) 6/6；[24 课双端](G8_OWNER_VISUAL_PHYSICS.json) 174 原图分组看图，13 波动课 705 真实时间点检验。对 N02 一次 65 ms 收集窗内 11 个越界提示另查，[48976330374](https://github.com/riyuewuxing/PhysForge/actions/runs/48976330374) 3/3，[精确代际](G8_CANVAS_PAINT_AND_THERMAL.json) 证明 300×150 旧位图记录和终图不能相混；另生成七课热学 HTML 与 G2 七件整文件散列逐一相同。
 * 待修：真看 390px 原图发现玻尔 E=0 位于纵轴与跃迁线上（不属于文字框互撞），文件竖屏收起参数和断网冷起可用。E10 直导线端视小图和教师悬浮面板位置、E10/E01 动态多次曝光字母重叠、W01 较矮图形和外部图表需逐项裁定。仍需 F02/E01 逐键、其余全量回归、旗舰比对、平台复核与整账独立审查。上述远程任务均已完成，无空等、无发布、不触碰隔离范围。下一步：先把真实交叉缺陷变成对照断言再定向改正；实机 GPU/iPad/投影、真实 BYOK 保留 NOT_RUN。
+
+## 2026-12-12T13:29Z · A01 G11 · PARTIAL_OR_BLOCKED（继续施工）
+
+* 记录前 HEAD 2a3ef0c33d093b461635abdb14a918e38b35ad51，当前[产品 aa1aed1d](https://github.com/riyuewuxing/PhysForge/commit/aa1aed1da134d3dbff4593e2ff74a89614293f93)，回退参照 4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14。仅三处定向修改。原 42/256，S03 另 2 仅计数；225 个可继续逐键裁定，31 个保持范围/限定状态。历史正式 176/258、未签 82 与旧 220 交集 54、并集 248；旗舰 0/4，均未代签。本节不新增整键裁决。
+* [实改试装与否决](G10_G11_REAL_TEACHER_CUTOVER.json)：G9 未取，G10 两处文件模式发光原子标题压线（1024/1280）退回；G11 保留 0 eV 真刻度、另放说明，分离 E10 端视说明与动态印刷最终标记。另[气体实测](G11_GAS_FILE_SURFACES.json)含 36 组、108 原图及真实改参，不扩权。
+* [48978821856](https://github.com/riyuewuxing/PhysForge/actions/runs/48978821856) 4/4：[双路径各 648 件](G11_PRODUCT_BINDING.json)，gzip 349934/349951 B，B4 六件均 <2500000 B，授权隔离 209 文件/1224 断言。旧历史 B4 pin、Vault 43 与混合夹具三条 TS2322 分列，不假绿。[产物依赖](G11_LINK_GRAPH.json)逐件区分相同字节、仅指纹更名、代码变化。
+* [48979094384](https://github.com/riyuewuxing/PhysForge/actions/runs/48979094384) 26/26，[回读各 ZIP](G11_MEDIA_AND_PLATFORM.json)。两路径 25 课 6 格式实下 300 件；50 段视频浏览器呈现 802 帧、FFmpeg 解码 1209 帧。E10 18 组 Web/断网真输入、216 点独立数值比对。平台、PWA、教室双窗、合成 Vault/BYOK 不代替真机或实钥。
+* [48979094426](https://github.com/riyuewuxing/PhysForge/actions/runs/48979094426) 4/4，[70 张分组看图](G11_NAMED_AND_TRANSIENTS.json)，旧画布换代告警单列逐图比对；[48979219227](https://github.com/riyuewuxing/PhysForge/actions/runs/48979219227) 3/3，[18 张印刷时序与 7 个热学文件](G11_STOCK_PAPER_AND_HEAT.json)。
+* 以上作业已结束。继续逐键绑定 F02/E01，复核 E10 紧凑视口端视、右图/浮层风险，随后其余逐键回归、旗舰比对、性能及终账独立审查。实体 GPU、iPad、投影和真实 BYOK 仍 NOT_RUN。无发布/合主线。

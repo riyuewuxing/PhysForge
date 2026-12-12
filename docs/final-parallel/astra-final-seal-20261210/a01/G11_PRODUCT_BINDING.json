@@ -1,0 +1,2950 @@
+{
+  "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+  "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+  "changed": {
+    "simulations/modern-rutherford-bohr/sceneGeometry.ts": [
+      "277508e4e1d618760b4c28f23e3cefe07c4c6e1f",
+      "ccb6fe5d639a43e036848f881748f010a56a78b5"
+    ],
+    "simulations/em-3d-magnetic-fields/plugin.ts": [
+      "1659b5bda6256b5bd921381e2faead5bcd8dc564",
+      "76d7e0060efad4b6b0c74ca9a0846bc1516f0ecd"
+    ],
+    "apps/web/src/components/ExportStudioDrawer.tsx": [
+      "cc0fd346f492e224b495b876463efbfd2e997e17",
+      "5b7b5448941bbf85040bbec3441bc0bd32b6b6fe"
+    ]
+  },
+  "receipt": {
+    "run": 48978821856,
+    "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978821856",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "engineering (build)",
+        150646484794,
+        "success"
+      ],
+      [
+        "engineering (owner-files)",
+        150646485011,
+        "success"
+      ],
+      [
+        "engineering (static)",
+        150646485053,
+        "success"
+      ],
+      [
+        "engineering (physics-contracts)",
+        150646485084,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16618960967,
+        "name": "a01-g11-production-bases",
+        "bytes": 41774948,
+        "zip": "sha256:8083dd937be9f19fc6253fe269798b21afd51b40e8a1658ecd3b3f63c8ad6c53",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978821856/artifacts/16618960967",
+        "expiresAt": "2027-01-02T13:19:29Z"
+      },
+      {
+        "id": 16618651535,
+        "name": "a01-g11-production-physics-contracts",
+        "bytes": 9326,
+        "zip": "sha256:6643f03aa5a2659a848651f753a83d8cdca113349eb05d709f101a68e484239a",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978821856/artifacts/16618651535",
+        "expiresAt": "2027-01-11T13:17:56Z"
+      },
+      {
+        "id": 16618536639,
+        "name": "a01-g11-production-build",
+        "bytes": 22250430,
+        "zip": "sha256:7515a19c3c3701f41ba7575d0467b7572f1786cbeb9b6eabf431f158aaed0144",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978821856/artifacts/16618536639",
+        "expiresAt": "2027-01-11T13:19:27Z"
+      },
+      {
+        "id": 16618317191,
+        "name": "a01-g11-production-owner-files",
+        "bytes": 11774752,
+        "zip": "sha256:83fea0717e638b2afffd1dbe987dbb1816013b9874d21d03efd6df91ad654cde",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978821856/artifacts/16618317191",
+        "expiresAt": "2027-01-11T13:18:16Z"
+      },
+      {
+        "id": 16618159842,
+        "name": "a01-g11-production-static",
+        "bytes": 89315,
+        "zip": "sha256:e7d70029cef5a1ca18a5eda1d617b932a64834ec23d2db8bf915afc780fc0cf1",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978821856/artifacts/16618159842",
+        "expiresAt": "2027-01-11T13:18:33Z"
+      }
+    ]
+  },
+  "build": {
+    "native": {
+      "deflection-capacitor-tube": "b7cfac31b026240ab389195a26f458da483de04f697cd58557f8ebebb4bffbc0",
+      "deflection-negative-charge": "32ad41519f2ece45a309d33407f8f13048077d28b0a47f9d881b51bc8f9e1650",
+      "deflection-neutral": "5c628a703d8d4dc8c3afe652040b5d9ba3a0b6fe24a1223a9ea023f24956315d",
+      "deflection-plate-contact": "76e92209acea8129f66f7ba329a766cd88858eaf39f99a2a11182e4c6120ce56",
+      "dipole-opposite-charges": "5155c976efd911a50373c50911c8584ee607be0d13c864e9af0f80b1752706e6",
+      "equal-same-sign-charges": "50e6060c3e208180da2853edb9e7996552457c704eef674e2377ae5420987767",
+      "uniform-equal-potential": "55f22bbfa99df604f12e3a681aa0aa255c2f0453572503731f812bec8298e1ab",
+      "uniform-reordered-potential": "24c1af29b443be0ec0ebf25b7e899cf6c4a72d8a1e4f115c57d6a174fd7b8b1e",
+      "uniform-three-point-trisection": "b45bc1ca64fcfb0a1a57c5e8bf91227737c6e2df989526e0ef5c39a15ca78799"
+    },
+    "controls": {
+      "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+      "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+      "immutableHistoricalCanonical": {
+        "status": "EXPECTED_RED__ORIGINAL_FROZEN_SOURCE_FINGERPRINT_CHANGED__NOT_A_CURRENT_PASS",
+        "exit": 1,
+        "diagnostic": "canonical-B4-diagnostic.txt",
+        "originalSource": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+        "oldReviewed": [
+          [
+            "elastic-equal-mass",
+            2499920,
+            "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+          ],
+          [
+            "inelastic-collision",
+            2499921,
+            "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+          ]
+        ]
+      },
+      "currentCompanion": {
+        "sameTwo": [
+          {
+            "id": "builder-mechanics-lab/elastic-equal-mass",
+            "file": "artifacts/p03-closure-build/all-six-b4/elastic-equal-mass.html",
+            "bytes": 2481434,
+            "sha256": "fe60424e0f786871997cafce6dad0eeda6def0bec68b851e96ba328f329547a0",
+            "headroom": 18566
+          },
+          {
+            "id": "builder-mechanics-lab/inelastic-collision",
+            "file": "artifacts/p03-closure-build/all-six-b4/inelastic-collision.html",
+            "bytes": 2481435,
+            "sha256": "6e0ab7364a4db088c28f84824d2619aed43d0a318dcf2c523217b1705b9c6f85",
+            "headroom": 18565
+          }
+        ],
+        "additionalFour": [
+          {
+            "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+            "file": "artifacts/p03-closure-build/all-six-b4/atwood-udwadia-analytical.html",
+            "bytes": 2481441,
+            "sha256": "9d732ab36cb03fb52186d68c24809e7ccbbfdb91db8a0244d825b1dc5ab25389",
+            "headroom": 18559
+          },
+          {
+            "id": "builder-mechanics-lab/ideal-spring-oscillator",
+            "file": "artifacts/p03-closure-build/all-six-b4/ideal-spring-oscillator.html",
+            "bytes": 2481439,
+            "sha256": "03fab21919198bb0fa198541e9bcf95efce16cfcb939c1eb5c1999959901bc62",
+            "headroom": 18561
+          },
+          {
+            "id": "builder-mechanics-lab/incline-slide-impact",
+            "file": "artifacts/p03-closure-build/all-six-b4/incline-slide-impact.html",
+            "bytes": 2481436,
+            "sha256": "bec0e9a5d74cd02dddf6f3aac595e938572c9173787276f174081070b0a10f70",
+            "headroom": 18564
+          },
+          {
+            "id": "builder-mechanics-lab/newtons-cradle-chain",
+            "file": "artifacts/p03-closure-build/all-six-b4/newtons-cradle-chain.html",
+            "bytes": 2481436,
+            "sha256": "e22994df0dc3ec7a12f6498fae2c00bcede8a0688d5bb5fcb32e6aa16133eae4",
+            "headroom": 18564
+          }
+        ],
+        "hardLimitExclusive": 2500000,
+        "negativeControlsRejected": 4,
+        "originalSourceDigestsNeverRewritten": true
+      },
+      "distinctEarlierProductStaticAndPhysics_NOT_CURRENT": {
+        "product": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+        "run": 48780932719,
+        "source": "11feda73db85e5b4b3611d4129122b8b1a3507df",
+        "files": 209,
+        "assertions": 1224,
+        "individualNonzeroDiscovery": true,
+        "sceneCount": 7,
+        "packCount": 5
+      },
+      "formalChanged": false
+    },
+    "anchors": "fca5fa629fa2b4529edde5414a2698f9960d1e5b40a48ac195c6eccf69c58336  b2-divider-candidate.html\na3c172f3618c67ea0324307b35898563456dd1c4da45c6d20aa2e3d8dccf210a  em-3d-magnetic-fields--finite-solenoid-3d.html\n",
+    "manifests": {
+      "root": {
+        "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+        "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+        "base": "/",
+        "entry": "/assets/index-BNTed6BG.js",
+        "gzip": 349934,
+        "count": 648,
+        "manifestSha256": "6190aa86321d13db3fef56692547606ae01243fa609461f45f89d475c7438b05"
+      },
+      "pages": {
+        "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+        "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-CWRkBmG_.js",
+        "gzip": 349951,
+        "count": 648,
+        "manifestSha256": "4f5364c32be6813f350e9b24d4c85ad83a44d53a9a82465393097e5554845971"
+      }
+    },
+    "tests": [
+      [
+        "direct-manipulation.test.ts",
+        5
+      ],
+      [
+        "engine.test.ts",
+        13
+      ],
+      [
+        "live-equipotential.test.ts",
+        5
+      ],
+      [
+        "native-worksheet.test.ts",
+        9
+      ],
+      [
+        "oppositeDipolePresentation.test.ts",
+        9
+      ],
+      [
+        "potentialProfile.test.ts",
+        3
+      ]
+    ],
+    "diff": "9a087dfa5904360f568b59eda66e0591e55b1d6a04f2210e27e7340cf0c1778f"
+  },
+  "owners": {
+    "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+    "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+    "rows": [
+      {
+        "model": "em-3d-magnetic-fields",
+        "key": "uniform-parallel-only",
+        "file": "em-3d-magnetic-fields--uniform-parallel-only.html",
+        "sha256": "dd7016490dec9a5ab8cb63073491ceb084268923a67d7aaa41b54467a2f2f0b0",
+        "bytes": 2195942
+      },
+      {
+        "model": "em-3d-magnetic-fields",
+        "key": "uniform-3d-helical-pitch",
+        "file": "em-3d-magnetic-fields--uniform-3d-helical-pitch.html",
+        "sha256": "157ebf5b85b1ec0d314682858dc25b76ccbec4c6f34fcc7072c0de7f409f9108",
+        "bytes": 2195945
+      },
+      {
+        "model": "em-3d-magnetic-fields",
+        "key": "finite-wire-reverse",
+        "file": "em-3d-magnetic-fields--finite-wire-reverse.html",
+        "sha256": "e03edaf81303a755cb23b064e56d938295eaedb003adb51a9c786b24242d4616",
+        "bytes": 2195940
+      },
+      {
+        "model": "em-3d-magnetic-fields",
+        "key": "uniform-negative-charge",
+        "file": "em-3d-magnetic-fields--uniform-negative-charge.html",
+        "sha256": "a3530e1915af22f04d4985e3500d56fbcef4bb4f20894e516cc0045b26fb8e05",
+        "bytes": 2195944
+      },
+      {
+        "model": "modern-rutherford-bohr",
+        "key": "bohr-balmer-ensemble-vs-single",
+        "file": "modern-rutherford-bohr--bohr-balmer-ensemble-vs-single.html",
+        "sha256": "8736bec7e879fc61175e48851173abd144b31e833e02851b6117663d2e7fb711",
+        "bytes": 2190830
+      },
+      {
+        "model": "em-3d-magnetic-fields",
+        "key": "helmholtz-uniform-core-3d",
+        "file": "em-3d-magnetic-fields--helmholtz-uniform-core-3d.html",
+        "sha256": "c57ad0c9000c0db0ec60d470cd3c45c9342c97c9f8860d2cc50f71e216088a4e",
+        "bytes": 2195946
+      },
+      {
+        "model": "em-3d-magnetic-fields",
+        "key": "uniform-negative-field",
+        "file": "em-3d-magnetic-fields--uniform-negative-field.html",
+        "sha256": "d456ca4762111119f49928863a036dd84f5fb90980a7b36efa6d12d46be0638f",
+        "bytes": 2195943
+      },
+      {
+        "model": "modern-rutherford-bohr",
+        "key": "bohr-photon-vs-electron-excitation",
+        "file": "modern-rutherford-bohr--bohr-photon-vs-electron-excitation.html",
+        "sha256": "5f1ea9b5c9c90da3f5a5cf4c87bd2d9cb50466c9290b9fac9889e86bde4ab8ff",
+        "bytes": 2190834
+      },
+      {
+        "model": "em-3d-magnetic-fields",
+        "key": "single-loop-biot-savart",
+        "file": "em-3d-magnetic-fields--single-loop-biot-savart.html",
+        "sha256": "bf5e885297e83ae8c3f10b55a115d209e7fa555cf315631c17dea44dbadbf1ed",
+        "bytes": 2195944
+      },
+      {
+        "model": "em-3d-magnetic-fields",
+        "key": "uniform-zero-field",
+        "file": "em-3d-magnetic-fields--uniform-zero-field.html",
+        "sha256": "8b3a73c316390bc4e71cbec01c4ffd1290ee297b0176966c6dd0c24589c0d38a",
+        "bytes": 2195939
+      }
+    ]
+  },
+  "static": {
+    "zip": "sha256:e7d70029cef5a1ca18a5eda1d617b932a64834ec23d2db8bf915afc780fc0cf1",
+    "static": {
+      "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+      "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+      "scope": "All earlier exactly executed P03 50/11 plus explicit classroom-only stand-alone test files; no S03 or mixed restricted suites. Stable fixture sources retained; not unrestricted canonical. plus 3 A01 files, including four named visible-only source controls; record each original assertion, not a canonical unrestricted green",
+      "files": 209,
+      "found": 209,
+      "exit": 0,
+      "result": "PASS_EXACT_AUTHORIZED_SELECTION",
+      "passes": 1224,
+      "rawSha256": "ae09ff92448d5c72be9e39cba0047f25fd0977db449dfff615e1d889f07da047",
+      "rows": [
+        {
+          "file": "apps/web/src/components/compactFormulaLayout.test.ts",
+          "gitBlob": "f7591887531c12a5e59e369353dc5cb0fb67a7fb",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 6,
+          "passing": 6
+        },
+        {
+          "file": "apps/web/src/lessons/lessonBeatSettings.test.ts",
+          "gitBlob": "6c41ee07a259f502ebbe561a6cf60f4f876c37e7",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "apps/web/src/lessons/lessonDemos.test.ts",
+          "gitBlob": "e83b5492c14d15f3a1778622a8484ab3cc2574c7",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/lessons/lessonEditing.test.ts",
+          "gitBlob": "3d5d49f4f7faf29b72f6c1811cef2c2c9986c8af",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "apps/web/src/presentation/liveFormulaEngine.test.ts",
+          "gitBlob": "356a6a2a8cedd9f33bde7d34713bda2d6cdfe5dc",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "apps/web/src/presentation/presenterSync.test.ts",
+          "gitBlob": "080b4a8f94bb46f1e5aad9ddf7c1c2146dd2a890",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "apps/web/src/presentation/triMode.test.ts",
+          "gitBlob": "36cd80a0797ac651f16b11e1f07c4cf0998ca677",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "apps/web/src/security/aiVault.test.ts",
+          "gitBlob": "7141cbdd38b064f0e4ea65d878b4ac78d0aeb36d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/stage/RulerToolboxOverlay.test.ts",
+          "gitBlob": "314514ad436308f8fac300c7534c18a0cacc0af1",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "apps/web/src/stage/atomicCamera.test.ts",
+          "gitBlob": "42e98b1d3144efc6b5e2ecdbf105cb5f2bfd1e5d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/stage/autoFbdLabelAvoidance.test.ts",
+          "gitBlob": "f07d6063e16d1af0ca40a8695921a9fa261b8382",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "apps/web/src/stage/b4AtwoodStoryCamera.test.ts",
+          "gitBlob": "f3591d117a5f2624d50fefa99bffbf67fbbb556a",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "apps/web/src/stage/b4ClassroomHan.test.ts",
+          "gitBlob": "711efb1563bcfcaf7bc84048788b00b2698999b7",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "apps/web/src/stage/b4CollisionCamera.test.ts",
+          "gitBlob": "d82796f8c8845dfa23b99097cbec9adca3d41212",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/stage/b5HandleCaption.test.ts",
+          "gitBlob": "0989fa4e7a742d8cc66c8d2381acab1699bb6b75",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/stage/cameraMorphController.test.ts",
+          "gitBlob": "35eee92da67b7af772db30e35b2eadbcfb8e8bcf",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 12,
+          "passing": 12
+        },
+        {
+          "file": "apps/web/src/stage/cradleCamera.test.ts",
+          "gitBlob": "6e95abab354fd46b0ac17d996035636c1d125a0f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "apps/web/src/stage/directObservation.test.ts",
+          "gitBlob": "30f5e0dd349a439f6e9e725b5ced6635d0980347",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "apps/web/src/stage/displayFrame.test.ts",
+          "gitBlob": "a58aaf81554bfd041d5e4b37b987743ec9c287a3",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "apps/web/src/stage/dynamicTubeTrail.test.ts",
+          "gitBlob": "5342d2b7d1c1b583b0a249cdd7a94b343584f803",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 1,
+          "passing": 1
+        },
+        {
+          "file": "apps/web/src/stage/e10FrameDamage.test.ts",
+          "gitBlob": "58ecfe793de5c6daafe0526f3c8fa6d13a63adc0",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "apps/web/src/stage/e10SceneFocus.test.ts",
+          "gitBlob": "566cc9dc16b39aea2330e22b531d459a069b1a51",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 6,
+          "passing": 6
+        },
+        {
+          "file": "apps/web/src/stage/inductionSpatialFrame.test.ts",
+          "gitBlob": "08d9f56381118bef8a8531f9e7c47eb19af455fa",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/stage/measuredDiagramLane.test.ts",
+          "gitBlob": "1b1577ba24fc1821c8c8545aa9aa886ebc351fc8",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 6,
+          "passing": 6
+        },
+        {
+          "file": "apps/web/src/stage/o01NewtonPresentation.test.ts",
+          "gitBlob": "4565ec628ab32c30c0091d316c06f553b2a10121",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/stage/pendulumPresentation.test.ts",
+          "gitBlob": "e20cfbb59199b66c67613057117f2d0766e5b72f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "apps/web/src/stage/spatialMaterials.test.ts",
+          "gitBlob": "666ed25dcaeb3aee6e2898e56e99459da42d759a",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 15,
+          "passing": 15
+        },
+        {
+          "file": "apps/web/src/stage/stage.test.ts",
+          "gitBlob": "f14462be671c4ba5923202d93cf9f196af289ca3",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "apps/web/src/stage/thermalReferenceFit.test.ts",
+          "gitBlob": "ffc51aa6b11c6f792a188ec6b4425140c1107931",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "apps/web/src/stage/turntableHandleLayout.test.ts",
+          "gitBlob": "a9477342c643488c477f456f57549bf07828b49f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/stage/w01SlopeLineage.test.ts",
+          "gitBlob": "d4548ea4572cf5ac6e8d4255732c853790d0d74e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "apps/web/src/workers/aiAuditTask.test.ts",
+          "gitBlob": "c927f842a6314a588d5649ffeb22599c116032a1",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "apps/web/src/workers/sweepTask.test.ts",
+          "gitBlob": "bd4fc6cc689811022afab6b3d6900c9aa029d329",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "packages/ai-copilot/src/byokClient.test.ts",
+          "gitBlob": "9fc42136d1aba0f5a38f9e423f77c28719c40aac",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 15,
+          "passing": 15
+        },
+        {
+          "file": "packages/ai-copilot/src/providerCheck.test.ts",
+          "gitBlob": "6407ff835a3338c961da2e349e9c6837c194519d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "packages/ai-copilot/src/uniqueJson.test.ts",
+          "gitBlob": "87d8be2af3afdb0729591b1f5713a1c42ef1e0d8",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "packages/analysis-lab/src/analysis-lab.test.ts",
+          "gitBlob": "cad9d9993e3e5ae7e3bac49c185820acda175aab",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 15,
+          "passing": 15
+        },
+        {
+          "file": "packages/analysis-lab/src/experimentReport.test.ts",
+          "gitBlob": "692af470c0291c35d18b8125141b66c4931c59e6",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "packages/export-studio/src/export.test.ts",
+          "gitBlob": "a9b781178169a2b458d352b665fcf5f08f18c172",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "packages/export-studio/src/mediaRecorder.test.ts",
+          "gitBlob": "a2db75219933c95e79f5ccb1d36c3c74438d8fcb",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "packages/export-studio/src/recovery-native-contract.test.ts",
+          "gitBlob": "32008ec41d198801056b0cee9a3117fe09ffe9ef",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "packages/export-studio/src/tikzRotatedBlock.test.ts",
+          "gitBlob": "110a08a4b0c8ae309fdd9e38f1d721340d45e8e1",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "packages/pedagogy-schema/src/index.test.ts",
+          "gitBlob": "7724e4fe5a716d8bf03f071c18c8748705a1df95",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "packages/physics-core/src/physics-core.test.ts",
+          "gitBlob": "fd243458b833cee93cbf99332a31e4ea2e2e2129",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 12,
+          "passing": 12
+        },
+        {
+          "file": "packages/physics-core/src/v2-modules.test.ts",
+          "gitBlob": "b9af8f312df0057dfba6416ccf4fb7ac8321a5bc",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "packages/sim-sdk/src/controlHandles-nearest-anchor.test.ts",
+          "gitBlob": "a7cd3f376a9dbf235405075ac5aff0a356a437cf",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "packages/sim-sdk/src/index.test.ts",
+          "gitBlob": "0a761c3ceaafe846f03ddf8a9bfd145a188181f5",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 1,
+          "passing": 1
+        },
+        {
+          "file": "packages/sim-sdk/src/storyRunner.test.ts",
+          "gitBlob": "0957ac74fc5a73cb695c8384a46cec6f2af725ed",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 12,
+          "passing": 12
+        },
+        {
+          "file": "packages/sim-sdk/src/visualKit.test.ts",
+          "gitBlob": "7f440305256fd1cff95451c9f646dfb6e5861865",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 7,
+          "passing": 7
+        },
+        {
+          "file": "packages/workspace-vault/src/experimentDocument.test.ts",
+          "gitBlob": "0eb4bec9806aeb73b54693aa0b942fd79de6bc52",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 7,
+          "passing": 7
+        },
+        {
+          "file": "packages/workspace-vault/src/intentEvidenceDocument.test.ts",
+          "gitBlob": "9467b4f65ff45219b45dc731d01d6e44d2a08308",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "packages/workspace-vault/src/lessonDocument.test.ts",
+          "gitBlob": "cc7d2f7cc99d4757e5d32abb5f30e4af4b6219ca",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 8,
+          "passing": 8
+        },
+        {
+          "file": "packages/workspace-vault/src/lessonExchange.test.ts",
+          "gitBlob": "5317c8f2e51a67fcde903e8acf4847283fd0d29e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "packages/workspace-vault/src/vault.test.ts",
+          "gitBlob": "c8f50380668c0e6dd1a6489e95b649026b0ce6e1",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "scripts/b4-compression.test.ts",
+          "gitBlob": "ffd981a4d12e83e228b371ac2ae76ac3abf01c5e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/builder-custom-ode-lab/controlGrid.test.ts",
+          "gitBlob": "97cc493f919d5c10d269a80040e1c66a08757983",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 1,
+          "passing": 1
+        },
+        {
+          "file": "simulations/builder-custom-ode-lab/direct-manipulation.test.ts",
+          "gitBlob": "bedb6df386a3b1e50b5e7e25cb2b711b7ca39b71",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/builder-custom-ode-lab/engine.test.ts",
+          "gitBlob": "6e241ede03294fcf4e9bc18db85c73867c122f4f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 13,
+          "passing": 13
+        },
+        {
+          "file": "simulations/builder-custom-ode-lab/framing.test.ts",
+          "gitBlob": "652a3b958fdcb13087346a5023f0b30989d94379",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/builder-custom-ode-lab/q04-final-visual.test.ts",
+          "gitBlob": "51a93278679717909f6916b305a5c20bda264d7d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/circuit-dc-capacitor-mna/direct-scalar-anchors.test.ts",
+          "gitBlob": "76ab802771a836cebf81c54f23109b4069fd1280",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/circuit-dc-capacitor-mna/engine.test.ts",
+          "gitBlob": "b0a706238672d2dfd268bf737eb222ea2c18b2c8",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 15,
+          "passing": 15
+        },
+        {
+          "file": "simulations/circuit-dc-capacitor-mna/parallel-luna-reference.test.ts",
+          "gitBlob": "8ca29ff80e692fb93466ebc0a53ea0782bd13c4f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/circuit-dc-capacitor-mna/plugin.test.ts",
+          "gitBlob": "0e0efd47fa28fcb9e7b3ffc4a4153c58990a8cea",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 16,
+          "passing": 16
+        },
+        {
+          "file": "simulations/circuit-dc-capacitor-mna/v2-builder.test.ts",
+          "gitBlob": "e0cff8b439f3c70cb1e1cd0fe72c3d836d4b253c",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/circuit-dc-capacitor-mna/visualStyle.test.ts",
+          "gitBlob": "fe38dd5d98f172e1d8d32ae22bc2bae9febf9c88",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 7,
+          "passing": 7
+        },
+        {
+          "file": "simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts",
+          "gitBlob": "5b7a693903e9f166aa434e5a6d20b227fdbf8a66",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 7,
+          "passing": 7
+        },
+        {
+          "file": "simulations/comp-rigid-rolling-slip/engine.test.ts",
+          "gitBlob": "f45ec69be77110832e4d288a8ef55aa50a0d25f2",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 22,
+          "passing": 22
+        },
+        {
+          "file": "simulations/comp-rigid-rolling-slip/geometry.test.ts",
+          "gitBlob": "5d16c357ee5a54b2fc8e2c72e070769136317c19",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/em-3d-magnetic-fields/native-initial-grid.test.ts",
+          "gitBlob": "7dbba99706931cb1c3dc681d9001b9fe1c8b500a",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/em-ac-generator-rms/direct-manipulation.test.ts",
+          "gitBlob": "867bff3aad1b7e856617233a72cc20e9028c5229",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/em-ac-generator-rms/engine.test.ts",
+          "gitBlob": "40276ccea30116e7ef24e41e80ccf98981622a71",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 11,
+          "passing": 11
+        },
+        {
+          "file": "simulations/em-ac-generator-rms/full-wave-classroom.test.ts",
+          "gitBlob": "7fd01e0ebdad7b54f5d17de7b207883916760bca",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/em-ac-generator-rms/half-wave-classroom.test.ts",
+          "gitBlob": "054e894cc46311b5f19ba4581ea2ecc8de291da3",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts",
+          "gitBlob": "9710f12795809999241dfba2182c5bfcb0761063",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts",
+          "gitBlob": "397bf53d60951261eb6621f2cd09e3cafd8e1abe",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/em-capacitor-millikan/manual-owner-clip.test.ts",
+          "gitBlob": "a85e0aaf6110132ec1dc16536c46a757a8666154",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/em-induction-double-rod/batteryWorksheet.test.ts",
+          "gitBlob": "a4c34def20f45e3b3968fa51c76076b7b4c642e7",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/em-induction-double-rod/direct-manipulation.test.ts",
+          "gitBlob": "9cc3aa31a66579402334d94e7229f4280327ed92",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/em-induction-double-rod/labelLayout.test.ts",
+          "gitBlob": "9002371076f52dd2110f09bbb4b81b226478e349",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts",
+          "gitBlob": "cd39f6518b76141467ff715eac6c03e18b0d4e17",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts",
+          "gitBlob": "2ae4b76fa91a5983fd8831582bae4abe867a4450",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 8,
+          "passing": 8
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts",
+          "gitBlob": "234423be5881c636fbd8decd2c18410b49e2d018",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 11,
+          "passing": 11
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts",
+          "gitBlob": "24719746fdcc6b86fac761796955519dd6f6e33b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 7,
+          "passing": 7
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/engine.test.ts",
+          "gitBlob": "4b225343d7e9763e4b416cbe4d2d482724a8d382",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 16,
+          "passing": 16
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/exact-natural-frequency-input.test.ts",
+          "gitBlob": "c278a1b72e925462c47920f5ae48735e3f7e8da0",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.test.ts",
+          "gitBlob": "79d5aa15d4eda054f2b19af113a5f14970d00ed8",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.test.ts",
+          "gitBlob": "232a4ab34deea91af59120508cf23a15f7652aa1",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts",
+          "gitBlob": "7118f746b912f8df894b16a1a63375e3c55b4c11",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 8,
+          "passing": 8
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.test.ts",
+          "gitBlob": "45848d37676687544921b11e8b77383cd2ed8d1d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts",
+          "gitBlob": "b82d02fa10fb23871c58d3508a7620d5f063017b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 11,
+          "passing": 11
+        },
+        {
+          "file": "simulations/exp-electrical-error-lab/direct-manipulation.test.ts",
+          "gitBlob": "faa3d8bd699e5bf16a536e249d8c10a1f5a8f4ba",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 13,
+          "passing": 13
+        },
+        {
+          "file": "simulations/exp-electrical-error-lab/emf-axis-ink.test.ts",
+          "gitBlob": "acea0803341ba4efcc23193556692e174239f498",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 10,
+          "passing": 10
+        },
+        {
+          "file": "simulations/exp-electrical-error-lab/engine.test.ts",
+          "gitBlob": "b3092c87248d0ce0b51166d48834692eb6c72c88",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 19,
+          "passing": 19
+        },
+        {
+          "file": "simulations/exp-electrical-error-lab/graduation-rational.test.ts",
+          "gitBlob": "1258e29e91516f0d91dc4be6b055bcfe1187237f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/exp-electrical-error-lab/instrument-presentation.test.ts",
+          "gitBlob": "1ed614eed42b724804ecd7820cba54c7aee5fee3",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/exp-electrical-error-lab/native-worksheet.test.ts",
+          "gitBlob": "ce9316d4e71be25c061a66d49d7162e3bdc8f4c0",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts",
+          "gitBlob": "657df97a416a820c6e0e1a6fc75406864c81f422",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts",
+          "gitBlob": "e33ddb61611c8bb49a19e1f8989ac1f83f926fbd",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/direct-manipulation.test.ts",
+          "gitBlob": "c0a7332fb07d1fc98bdd9ef1549c96fb4c89d711",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/engine.test.ts",
+          "gitBlob": "677a10bf540e8ae58dc0c0047764c01b34427543",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 18,
+          "passing": 18
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/heavyHangerLesson.test.ts",
+          "gitBlob": "59fcf7037764fdca5944e37514d6f6ac55265f38",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/idealCompensatedLesson.test.ts",
+          "gitBlob": "d7e8dc4175e8f2740c8f1400ace83925b9debd66",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/overCompensatedLesson.test.ts",
+          "gitBlob": "ef4e026db9a8ae79338a9438952031691713c09c",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/parallel-luna-csv-reference.test.ts",
+          "gitBlob": "04a6f53266dc46ac9038d17c1fb4bef49cb92ac7",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/parallel-luna-reference.test.ts",
+          "gitBlob": "2a419928f1a35ad0029178eb13c08e005c3deccf",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/tinyTapeHandle.test.ts",
+          "gitBlob": "1f4f7066d79c0f234155112b4054045e40042e7a",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/exp-mechanics-error-lab/underCompensatedLesson.test.ts",
+          "gitBlob": "adedf272bf7b746ba97f453582e233ddfb6f87f6",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-block-conveyor/direct-manipulation.test.ts",
+          "gitBlob": "6c6ba0f8611e9b94f524f94825715062179de822",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-block-conveyor/engine.test.ts",
+          "gitBlob": "1851ee1df9dff5210300176b4a75218f5f2c353c",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 26,
+          "passing": 26
+        },
+        {
+          "file": "simulations/mech-conical-turntable/direct-manipulation.test.ts",
+          "gitBlob": "ac3ae4baabae23a6c7faadfbad9ad7e98a11877c",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-conical-turntable/engine.test.ts",
+          "gitBlob": "141b6c7a57ac021aa67b1330658dc54906b9aed3",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 25,
+          "passing": 25
+        },
+        {
+          "file": "simulations/mech-conical-turntable/scopeStyle.test.ts",
+          "gitBlob": "1ef09d9489120be767783c98557137d706397e14",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-constrained-velocity/direct-manipulation.test.ts",
+          "gitBlob": "7fa84a92ec9e7f22f7784eab13d4b955235f768f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 1,
+          "passing": 1
+        },
+        {
+          "file": "simulations/mech-constrained-velocity/engine.test.ts",
+          "gitBlob": "0b6ad5580fb188c22d5953fcb052cea93d04b1da",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 15,
+          "passing": 15
+        },
+        {
+          "file": "simulations/mech-constrained-velocity/wedge-diagram-export.test.ts",
+          "gitBlob": "6f7d314e979a546f9daef64f95f3624654521010",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 1,
+          "passing": 1
+        },
+        {
+          "file": "simulations/mech-constrained-velocity/wedge-print-label.test.ts",
+          "gitBlob": "4af0881a6d111aebe8680c394dee9ecff76bedbb",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "simulations/mech-dynamic-equilibrium/activePulleyTriangleLayout.test.ts",
+          "gitBlob": "fcc5c983522afed38aea4bcdba3afc2a69ac5d3d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-dynamic-equilibrium/activePulleyWorksheet.test.ts",
+          "gitBlob": "20787c6f638cface90d6d8d789f2bff4ef80012f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-dynamic-equilibrium/direct-manipulation.test.ts",
+          "gitBlob": "0bc3ecf8dac724b91de48974c5fcb09683a01327",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-dynamic-equilibrium/engine.test.ts",
+          "gitBlob": "5809d52f67b5ddcedeae9f1d7dbcdd2650f6a93d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 21,
+          "passing": 21
+        },
+        {
+          "file": "simulations/mech-dynamic-equilibrium/hemisphereClassroomRange.test.ts",
+          "gitBlob": "b4a2923179760ce160962dd9bfe8f6a6cf75211f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/mech-dynamic-equilibrium/hingedRodWorksheet.test.ts",
+          "gitBlob": "60b4777b7a40662e2017cf1b8461325cb751df4d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-dynamic-equilibrium/similarTriangleClassroom.test.ts",
+          "gitBlob": "90c933ea725e2c0c4840d9010625171f5e74d5dc",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts",
+          "gitBlob": "78633dea014023f89efbd85bfa06ae1a4c150f74",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-free-sandbox/b4CollisionTypography.test.ts",
+          "gitBlob": "6c39dc6aacf54fab1cf5ff7cba6b86436b6e8de1",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts",
+          "gitBlob": "269ab299644dffbd008024f55ae6208ee4ce8bb4",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/mech-free-sandbox/b4InclineReadout.test.ts",
+          "gitBlob": "851d9beb84a4dfcdf5ebc9aab3df8e2c7922f240",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-free-sandbox/b4StandaloneSubjectFont.test.ts",
+          "gitBlob": "6f27617622c09492b547565bd8365ecc57ca923e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 7,
+          "passing": 7
+        },
+        {
+          "file": "simulations/mech-free-sandbox/classroomView.test.ts",
+          "gitBlob": "9b70012b7da3622649013dc11c7659be5db3716b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 7,
+          "passing": 7
+        },
+        {
+          "file": "simulations/mech-free-sandbox/cradleLabelLayout.test.ts",
+          "gitBlob": "1e92403ca49a5246ef8b44a2888da84931c58ef7",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 8,
+          "passing": 8
+        },
+        {
+          "file": "simulations/mech-free-sandbox/direct-manipulation.test.ts",
+          "gitBlob": "2916093553822f763ce2f8f9ee8d23668531330b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-free-sandbox/engine.test.ts",
+          "gitBlob": "c8d173f2cc37a17dc87d3f2618041c5d28277b26",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "simulations/mech-free-sandbox/loading.test.ts",
+          "gitBlob": "4a693f38b456d61d22809841d9ef065b6c2c891b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-free-sandbox/v2-builder.test.ts",
+          "gitBlob": "d98ec5265db1d06b4b2202e5a6bd0043a4ac73e8",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/mech-kinematics-chase/directManipulation.test.ts",
+          "gitBlob": "76c452c7e35a458c1035f339d4f1b14d8a23c1d6",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-kinematics-chase/engine.test.ts",
+          "gitBlob": "e3a7d4f56951bc41d4b005ad48863b5108dfe839",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 19,
+          "passing": 19
+        },
+        {
+          "file": "simulations/mech-kinematics-chase/stockBothBrakingWorksheet.test.ts",
+          "gitBlob": "0f1bce22aaad49bd6bdce0d646e85bc7f309969b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-kinematics-chase/stockBrakeWorksheet.test.ts",
+          "gitBlob": "41d3bc510d87a729288108d866c1937d9aac0176",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-kinematics-chase/stockCatchupWorksheet.test.ts",
+          "gitBlob": "752e6e1c9a3843589577ea9587a7f64b8e23a7ab",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-shm-resonance/bobStudioFit.test.ts",
+          "gitBlob": "57da9656e0feb4f06dce155b4625f950c6060eb6",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/mech-shm-resonance/dampedPrint.test.ts",
+          "gitBlob": "b65173adeeb569aaa4562ba56e5553b8cea5fc4a",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-shm-resonance/directManipulation.test.ts",
+          "gitBlob": "68b755ae52a5d40ab3d72c3260ac8fc1c5794658",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-shm-resonance/engine.test.ts",
+          "gitBlob": "a5e3ac7af636aa95d9eec824cb8f283600212e6a",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 11,
+          "passing": 11
+        },
+        {
+          "file": "simulations/mech-shm-resonance/followCardLayout.test.ts",
+          "gitBlob": "418ad67e4276fb1cdffb31318f3498972a33bea3",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-shm-resonance/forcedPeakPrint.test.ts",
+          "gitBlob": "0c92ba3e3c261e91509f330da4e345a3c223c19e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-shm-resonance/forcedStandaloneCard.test.ts",
+          "gitBlob": "58f93b288ff808c3e47e14da9241fd3125944cbd",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-shm-resonance/nearZeroReferenceCard.test.ts",
+          "gitBlob": "bd21df75f188ac5e30704c2f96d867d81a447063",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-shm-resonance/parallel-luna-reference.test.ts",
+          "gitBlob": "7a000a8438bdd3a893280c6f32331ada42ffd84c",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-shm-resonance/undampedPrint.test.ts",
+          "gitBlob": "b1dc528e11522cfeb77274d9ab0c1b7eeb4a5ecb",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-shm-resonance/zeroPrint.test.ts",
+          "gitBlob": "c018fa35c7fec7ca8d539cd6a8936defebc60c29",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-spring-separation/classroomHandle.test.ts",
+          "gitBlob": "54a83ca221b55b97b00852878f9eea1f8331f2df",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/mech-spring-separation/direct-manipulation.test.ts",
+          "gitBlob": "619e8ff5d5cecf5f842dcdea70d6a849cbaa9988",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-spring-separation/earlyPullStockLayout.test.ts",
+          "gitBlob": "42385841d66c8a19cfd1a29023f718c0aa6adb03",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/mech-spring-separation/engine.test.ts",
+          "gitBlob": "ede6fec93885edd51821584f32b2ee5ab94a5278",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 16,
+          "passing": 16
+        },
+        {
+          "file": "simulations/mech-spring-separation/horizontalStockPrintFormula.test.ts",
+          "gitBlob": "2c2516eb174eeb511c7d4ccd7fc6c823b86ab01e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-spring-separation/inclineStockPrint.test.ts",
+          "gitBlob": "eea7d16fb5c3e048d7948132416b4a70e99186aa",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-spring-separation/native-return.test.ts",
+          "gitBlob": "360de6409be2993ad573caa44a00b77fa76ca3b3",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/mech-spring-separation/springInitialReleaseStockLayout.test.ts",
+          "gitBlob": "1769207367507de3ce4f669407ec6654bdd580b3",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/mech-spring-separation/springRecontactStockLayout.test.ts",
+          "gitBlob": "d5feb08221fc7dd75e0b95e032235ac06cca1633",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/mech-spring-separation/zeroTangentStockLayout.test.ts",
+          "gitBlob": "cc55ea3dbf4e0cdfabb372d41e47dce25afc2fd7",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/mech-vertical-circular/direct-manipulation.test.ts",
+          "gitBlob": "4769f57032c0104d0e84741ce91d3eaf94ac1b4b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/mech-vertical-circular/engine.test.ts",
+          "gitBlob": "b4e7c54e446863574183e2feae11275cfda45025",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 17,
+          "passing": 17
+        },
+        {
+          "file": "simulations/mech-vertical-circular/flightContext.test.ts",
+          "gitBlob": "f200bcf4ba0a6e436ec85515403e6735c0766f5b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/mech-vertical-circular/releaseInset.test.ts",
+          "gitBlob": "66012251fd527b63e10f81a2012efde9bdb4babb",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/mech-vertical-circular/velocityGlyph.test.ts",
+          "gitBlob": "00b024eab52d02e6d3674b5f226de472e3eacae0",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/modern-nuclear-recoil-decay/portraitLayout.test.ts",
+          "gitBlob": "8f90f992623a7c19ddab4b4a82fb2a88b6fc42fe",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/modern-rutherford-bohr/bohr-owner-context.test.ts",
+          "gitBlob": "a4d4e138ce15383838bbee3a4b32979bce9897f9",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/optics-ray-studio/controls.test.ts",
+          "gitBlob": "33736c916daec8bc5d0717be7651eb0fd0cdd859",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/optics-ray-studio/directScalarGroups.test.ts",
+          "gitBlob": "059dcf0e4229fb95ef183393f7fee14783a9d34a",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/optics-ray-studio/engine.test.ts",
+          "gitBlob": "2c9dc3fcab1813b8fb5e6e1dab8270822503637c",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 13,
+          "passing": 13
+        },
+        {
+          "file": "simulations/optics-ray-studio/v2-builder.test.ts",
+          "gitBlob": "bb0dc1858ba1da62effd6d0ebebc02e57339126d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/optics-ray-studio/visualStyle.test.ts",
+          "gitBlob": "3ae74cd68ff6edc6ffe7a87d6db86892e00dad10",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 9,
+          "passing": 9
+        },
+        {
+          "file": "simulations/optics-wave-interference/directManipulation.test.ts",
+          "gitBlob": "483938c77ae6bcbd214ecb451ecb667d0248505e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/optics-wave-interference/engine.test.ts",
+          "gitBlob": "079d2cae435e8ab1c59bcf0612915b8269ff9c77",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 25,
+          "passing": 25
+        },
+        {
+          "file": "simulations/optics-wave-interference/flatContactCaptions.test.ts",
+          "gitBlob": "05d9c7d45c474b99f082a505beed64aeebaca602",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/optics-wave-interference/flatContactFormula.test.ts",
+          "gitBlob": "0c87f478f4650f8a9e7ef242d4bcc3e260d3d284",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/optics-wave-interference/flatContactStoryRail.test.ts",
+          "gitBlob": "b1d60bf21fd36f848d9c222b997dbc363c9455fb",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/optics-wave-interference/flatContactWideFont.test.ts",
+          "gitBlob": "eb216bb63bc321c8553e4221ee72e0d666680410",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/optics-wave-interference/gratingClassroomLayout.test.ts",
+          "gitBlob": "7795a8f13b170551ee2610074b12d425b0986383",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 8,
+          "passing": 8
+        },
+        {
+          "file": "simulations/optics-wave-interference/newtonPresentationLabels.test.ts",
+          "gitBlob": "fef25dc796ee55c1660a1ad679deb60089c89e14",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/optics-wave-interference/parallel-luna-reference.test.ts",
+          "gitBlob": "55b1b4cf5dcf1392238a4fc4b2a63fc5aa6e745a",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/optics-wave-interference/sceneGeometry.zeroContact.test.ts",
+          "gitBlob": "e79a8a52c118f2ed2bc9ff8a5c1a977d4bca86b5",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 6,
+          "passing": 6
+        },
+        {
+          "file": "simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts",
+          "gitBlob": "c7475aac7c0f1f99054d9f3b04ceea8e6cd89386",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 8,
+          "passing": 8
+        },
+        {
+          "file": "simulations/thermo-cycles-kinetic-md/directManipulation.test.ts",
+          "gitBlob": "78c5f4f00b7f05d5390b5aa2641f40eac1a6f7f8",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/thermo-cycles-kinetic-md/engine.test.ts",
+          "gitBlob": "1a60c6c54474014b51cc111b422408711a3507f2",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 18,
+          "passing": 18
+        },
+        {
+          "file": "simulations/thermo-cycles-kinetic-md/native-grid.test.ts",
+          "gitBlob": "5ef817509d95a2f7c9c2bb0e0f06a7fe8089c484",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts",
+          "gitBlob": "bfbc4d76dd40a41301f55d6ab536a6e184e13e0b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 17,
+          "passing": 17
+        },
+        {
+          "file": "simulations/thermo-piston-gas-laws/directManipulation.test.ts",
+          "gitBlob": "5a237633f1a5e2cabad0dda104608e80773e8dce",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/thermo-piston-gas-laws/engine.test.ts",
+          "gitBlob": "826fe5ba3fb5f87550560886cac8caec8697558e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 19,
+          "passing": 19
+        },
+        {
+          "file": "simulations/thermo-piston-gas-laws/native-length.test.ts",
+          "gitBlob": "21d01f079a450853cb015c783e3ae134306fd5f2",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/apertureEquality.test.ts",
+          "gitBlob": "793cf56e1e58d42e6347a6f3a6b4ac2721c558ba",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/diagram.test.ts",
+          "gitBlob": "75ccb42f7c51002cf42438918fe86b9e5522ce0d",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 6,
+          "passing": 6
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/directManipulation.test.ts",
+          "gitBlob": "41f49a96ccab92c580db75d9f9b2b13e3b5cabc1",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 5,
+          "passing": 5
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/engine.test.ts",
+          "gitBlob": "9bb82cce1124184e37e7f1f279519d746dc636ef",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 15,
+          "passing": 15
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/parallel-luna-reference.test.ts",
+          "gitBlob": "ee11a810a38743d2ef46a774410bce018b8551af",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/presentation.test.ts",
+          "gitBlob": "868d46a659eeddfae995fbdb230fb686a0d5152f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/singleSlitGridCaption.test.ts",
+          "gitBlob": "6c58d1a35fb2e0d477a717347657da9bfec7545b",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/singleSlitStockMeaning.test.ts",
+          "gitBlob": "06ec3a83899f325ed950e7471dac0ed4c8ea7664",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 1,
+          "passing": 1
+        },
+        {
+          "file": "simulations/wave-2d-ripple-fdtd/singleSlitWideInk.test.ts",
+          "gitBlob": "54581746a5a20bab57d9e30b714bdfc64e6255fb",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 2,
+          "passing": 2
+        },
+        {
+          "file": "simulations/wave-vibration-coupling/controls.test.ts",
+          "gitBlob": "d002d70ad61be3af48c8cd92db2df4c43f4dae6e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/wave-vibration-coupling/diagram.slopePresentation.test.ts",
+          "gitBlob": "bbe72e2946174afcb517aae4932f577735f1502f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 4,
+          "passing": 4
+        },
+        {
+          "file": "simulations/wave-vibration-coupling/diagram.slopePrint.test.ts",
+          "gitBlob": "8a082194149cf2c5911612030970e76911c1a57f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/wave-vibration-coupling/diagram.test.ts",
+          "gitBlob": "45c279ed1e40b5845e76b3c11c6600194a7fa500",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 6,
+          "passing": 6
+        },
+        {
+          "file": "simulations/wave-vibration-coupling/direct-manipulation.test.ts",
+          "gitBlob": "d7ed92046a08e7d80e61d62b642377ec425ab54e",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/wave-vibration-coupling/engine.test.ts",
+          "gitBlob": "8b90bae8a55ea8781f1c748d9023aacfaef5e892",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 21,
+          "passing": 21
+        },
+        {
+          "file": "apps/web/src/stage/e10ComponentDamage.test.ts",
+          "gitBlob": "1992adef902fed7d98f356667d139d3934e46e7f",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/circuit-dc-capacitor-mna/dividerIvAnchor.test.ts",
+          "gitBlob": "88f4f22c139ea7049beb439f3b27f1e298903d18",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 3,
+          "passing": 3
+        },
+        {
+          "file": "simulations/modern-photoelectric-compton/visible-owner-ink.test.ts",
+          "gitBlob": "a1b5944accf30f50b2419b0f584df298c5ddbaeb",
+          "discovery": 1,
+          "status": "passed",
+          "assertions": 1,
+          "passing": 1
+        }
+      ]
+    },
+    "canonical": {
+      "status": "NOT_RERUN__PROTECTED_FIXTURE_ABSENT",
+      "priorExit": 1,
+      "priorRun": 48539119545,
+      "priorArtifact": 16403257740,
+      "priorDiagnostics": 3
+    }
+  },
+  "content": {
+    "zip": "sha256:6643f03aa5a2659a848651f753a83d8cdca113349eb05d709f101a68e484239a",
+    "contracts": {
+      "source": "d092a35f12cbf2c7c062b12096f8fef2305b4a40",
+      "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+      "scenes": [
+        "gaokao-n01-photoelectric-stopping-voltage.json",
+        "gaokao-b2-nonlinear-bulb.json",
+        "gaokao-e04-rod-capacitor.json",
+        "gaokao-m06-vertical-derail.json",
+        "gaokao-o01-newton-rings.json",
+        "gaokao-x02-half-deflection.json",
+        "mech-block-conveyor.inclined.json"
+      ],
+      "packs": [
+        "circuit-dc-capacitor-mna.json",
+        "em-induction-double-rod.json",
+        "mech-block-conveyor.json",
+        "optics-ray-studio.json",
+        "wave-vibration-coupling.json"
+      ],
+      "commands": [
+        {
+          "key": "scene-gaokao-n01-photoelectric-stopping-voltage.json",
+          "args": [
+            "scripts/run-verify-scenes.mjs",
+            "--file=content/presets/gaokao-n01-photoelectric-stopping-voltage.json"
+          ],
+          "exit": 0,
+          "sha": "3422f89e90e9c999f69bc7fa383a3e43a03af374a62309847e432b7d5fd778d5"
+        },
+        {
+          "key": "scene-gaokao-b2-nonlinear-bulb.json",
+          "args": [
+            "scripts/run-verify-scenes.mjs",
+            "--file=content/presets/gaokao-b2-nonlinear-bulb.json"
+          ],
+          "exit": 0,
+          "sha": "367c7aaba5306360f33eae932a9839669776e675ccd8c53a6ee2addc946a91a3"
+        },
+        {
+          "key": "scene-gaokao-e04-rod-capacitor.json",
+          "args": [
+            "scripts/run-verify-scenes.mjs",
+            "--file=content/presets/gaokao-e04-rod-capacitor.json"
+          ],
+          "exit": 0,
+          "sha": "49027ffc7b7b989b3ee919391b6024f5dbb7e0374a158f2245acb76ae0b6b191"
+        },
+        {
+          "key": "scene-gaokao-m06-vertical-derail.json",
+          "args": [
+            "scripts/run-verify-scenes.mjs",
+            "--file=content/presets/gaokao-m06-vertical-derail.json"
+          ],
+          "exit": 0,
+          "sha": "6e85b325646b1e4f0926c9f25e2ac98e791420fc09385ed94b2b4f46ff87f98c"
+        },
+        {
+          "key": "scene-gaokao-o01-newton-rings.json",
+          "args": [
+            "scripts/run-verify-scenes.mjs",
+            "--file=content/presets/gaokao-o01-newton-rings.json"
+          ],
+          "exit": 0,
+          "sha": "695c5d1b2d896f0153b8f22c26598210a7f6de41cec952ffe0c6465cf970c401"
+        },
+        {
+          "key": "scene-gaokao-x02-half-deflection.json",
+          "args": [
+            "scripts/run-verify-scenes.mjs",
+            "--file=content/presets/gaokao-x02-half-deflection.json"
+          ],
+          "exit": 0,
+          "sha": "b8c51c2d38d52f7ff9f627002760e935dd3660b336284643ee9a8bb4d524fce5"
+        },
+        {
+          "key": "scene-mech-block-conveyor.inclined.json",
+          "args": [
+            "scripts/run-verify-scenes.mjs",
+            "--file=content/presets/mech-block-conveyor.inclined.json"
+          ],
+          "exit": 0,
+          "sha": "c3b44a21baecafc5040c6d18f7d1641bddb3cf883a57b89ec9357f83e890a8d5"
+        },
+        {
+          "key": "original-pack-verifier-five-authorized-inputs",
+          "args": [
+            "scripts/run-verify-packs.mjs"
+          ],
+          "exit": 0,
+          "sha": "3894ac20bd695aaffa8f774b792a1f4af19d9b37d4bcdf09b89ee296bf21d0ba"
+        },
+        {
+          "key": "canonical-vault-original-43",
+          "args": [
+            "scripts/run-verify-vault.mjs"
+          ],
+          "exit": 1,
+          "sha": "1261f73ee86b673b1f40f29e5e4e5a8bce4b1af22b4fbb8b04c529e30bc25b62"
+        }
+      ],
+      "scopedVault": {
+        "inventory": 42,
+        "assets": [
+          "gaokao-sodium-photoelectric-stopping-voltage",
+          "gaokao-nonlinear-diode-workpoint",
+          "gaokao-single-rod-capacitor-drive",
+          "gaokao-inner-loop-derail-threshold",
+          "gaokao-sodium-newton-rings",
+          "gaokao-ammeter-half-deflection",
+          "conveyor-inclined-downward-break"
+        ],
+        "merged": 7,
+        "restored": 7,
+        "searchHits": 1,
+        "archiveBytes": 3604,
+        "archiveSHA256": "edc9751cdefa243d0e7d3c8bca3c91bd5e692c665e784c5bd1f59053c67374c9",
+        "canonicalOriginal43": "RED__REQUIRED_ISOLATION__NOT_A_43_PASS"
+      },
+      "formal": false
+    }
+  },
+  "previous": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+  "deltaFromG8": {
+    "baseline": "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+    "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+    "same": [
+      [
+        "apps/singlefile-exporter",
+        "0a79f26cfdfaa29b28f9d26bfdd8d8f1746f1656",
+        "tree"
+      ],
+      [
+        "apps/web/index.html",
+        "7b3baffe7a9627fb1306b9d4cc3b36715e4b061e",
+        "blob"
+      ],
+      [
+        "apps/web/package.json",
+        "d8daa8ee7c97f9e3d3ff27389105b0dc4be76912",
+        "blob"
+      ],
+      [
+        "apps/web/public",
+        "28428a62127fb575cd697e5a2f9a948789b67ab8",
+        "tree"
+      ],
+      [
+        "apps/web/scripts",
+        "4eb69b5f05c8b4bbe4153c73dd0a1e0c4e764e92",
+        "tree"
+      ],
+      [
+        "apps/web/src/App.tsx",
+        "14181cfa22cdaf164e3eeeb64c53081701dcf6c4",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/AiCopilotDrawer.tsx",
+        "1f8c81b91307550fc93bbfb99bfe2da74d1c360e",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/AiVaultPanel.tsx",
+        "0fb447e4198c88b995fd6d845550a0661f1d6240",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/AnalysisLabDrawer.tsx",
+        "05e564b9919d1b88cdfbf3562df3eaa87cbd43b1",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/CommandPalette.tsx",
+        "514a9078460079506592b5910c0093df6106e89f",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/ControlledIntentPanel.tsx",
+        "8566efbc3e25638db905951256a5dd0255c19fd8",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/DirectScalarControls.tsx",
+        "af25732cce6d4209f929bfd2ebb4c951708f4da1",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/EnergyBarChart.tsx",
+        "7dbeb9d13618d46f254530b2479611977e941d79",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/ExcalidrawOverlay.tsx",
+        "72401f058299d82e7416615238df401aea83e5a9",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/FitResidualPanel.tsx",
+        "1fa1e0507a6e0c3322b46b5b3d68e5e4eca0a9ae",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/KatexFormulaCard.tsx",
+        "542c32a70ceb10300e4606b834beef349c880855",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/LeftCatalogSidebar.tsx",
+        "95909ef33872fce810b022639cc4ae67daa74414",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/RightControlPanel.tsx",
+        "d524f55e23e97e8b0c8d89e1e53003efa361d535",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/SimulationStage.tsx",
+        "b0179cf72dc6381f0424fa7209ec74849fd54d65",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/TeachingPackDrawer.tsx",
+        "863108c598bef98d3156148ead9e99dd5677d15f",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/compactFormulaLayout.test.ts",
+        "f7591887531c12a5e59e369353dc5cb0fb67a7fb",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/compactFormulaLayout.ts",
+        "22bec4dac3695aa007fabdd738e5cbc0ea590eb5",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/useReferenceFormulaFit.ts",
+        "3c7486614d4746d8cdd069d9984a249912546c61",
+        "blob"
+      ],
+      [
+        "apps/web/src/fonts",
+        "0a7885fbb5ac9a3bb3408cf247451e4c935f661b",
+        "tree"
+      ],
+      [
+        "apps/web/src/index.css",
+        "3c726e66b40090509a36526dc590c9cdace1801a",
+        "blob"
+      ],
+      [
+        "apps/web/src/lessons",
+        "0c0c5c78098b2794d878c4b9808126e7638ed9f5",
+        "tree"
+      ],
+      [
+        "apps/web/src/main.tsx",
+        "2ced7084077594f0f6b0d9e4fe53c34b221efc79",
+        "blob"
+      ],
+      [
+        "apps/web/src/presentation",
+        "cbec68fa94d8ad53a50da87418dde6315f29dbe1",
+        "tree"
+      ],
+      [
+        "apps/web/src/secondary-reference.css",
+        "84370155017d758304fd1f17287f1b80ba087157",
+        "blob"
+      ],
+      [
+        "apps/web/src/security",
+        "b603272d3d579a8c31dd7998d72db6227640fcda",
+        "tree"
+      ],
+      [
+        "apps/web/src/stage",
+        "9cc14074b2b9c0ea2ed5a491c9be6ae1b9a76852",
+        "tree"
+      ],
+      [
+        "apps/web/src/store",
+        "f7d09dac3654a685a3bb2f5656f9a292111a05e4",
+        "tree"
+      ],
+      [
+        "apps/web/src/workers",
+        "09d3a51ed747404c4504d6e7aa9fc34d8250ac2c",
+        "tree"
+      ],
+      [
+        "apps/web/tsconfig.json",
+        "3253e2c3129dc53bbeb28e49cc838eee937e12cb",
+        "blob"
+      ],
+      [
+        "apps/web/typography",
+        "5fa04cf886cf5253af867ba04e22730fd628a7f2",
+        "tree"
+      ],
+      [
+        "apps/web/vite.config.ts",
+        "8d994d15bbeaf6f2e33174cf14440b1d1319a6ed",
+        "blob"
+      ],
+      [
+        "content",
+        "b63de9b06d75bc87d5c6964ccbccbe28339e216d",
+        "tree"
+      ],
+      [
+        "package.json",
+        "5a081f64af07ef1e07b9082db3aae743daece39e",
+        "blob"
+      ],
+      [
+        "packages",
+        "395309cc4371eb9bd7189ff571e38387c5e12cc2",
+        "tree"
+      ],
+      [
+        "pnpm-lock.yaml",
+        "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+        "blob"
+      ],
+      [
+        "pnpm-workspace.yaml",
+        "95979bd6743ecdc5de2dfc7b442eeb1dcf456741",
+        "blob"
+      ],
+      [
+        "scripts",
+        "617555135623a1b9fd4afb0c9060e17e772254a6",
+        "tree"
+      ],
+      [
+        "simulations/catalog.ts",
+        "58e6085946fc267ab07559ff6f7de0a23daf90e4",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/PHYSICS_SPEC.md",
+        "fb78644fdef08b16a8c05359bca0b55ec225f405",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/direct3dTargets.test.ts",
+        "91888581140b1b9e4ab830c644ab86fdcb293e6b",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/engine.test.ts",
+        "13f36849a291d640480be01c9a72e9ea5d54e65b",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/engine.ts",
+        "63abd781e78423ba7d718c91cabe807105805ed5",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/native-initial-grid.test.ts",
+        "7dbba99706931cb1c3dc681d9001b9fe1c8b500a",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/native-worksheet.test.ts",
+        "6b6193f6c74e441adadc33f6260ec1dd2614a769",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/plugin.test.ts",
+        "9ddbc325ca4c72a59c58dc9d3544fbbf3d3e884e",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/presets.ts",
+        "9a96f1632662e0e3310340f3448e90c4dbc53493",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/storyDecks.ts",
+        "5961eae6de7b0602b960d805697fe774338f382a",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field",
+        "583c5c51a6ec6695b00523bcfe1a959da3514b38",
+        "tree"
+      ],
+      [
+        "simulations/registry.ts",
+        "00f64f7a0fd62fdb4bcd63bc49049765ae568b23",
+        "blob"
+      ],
+      [
+        "simulations/thermo-cycles-kinetic-md",
+        "a6521bad0faef23ba53a4609b08d165ef0f7e376",
+        "tree"
+      ],
+      [
+        "simulations/wave-vibration-coupling",
+        "3370baa39e501e2471d02cb5d429b10321ded737",
+        "tree"
+      ]
+    ],
+    "delta": [
+      [
+        "apps/web/src/components/ExportStudioDrawer.tsx",
+        "cc0fd346f492e224b495b876463efbfd2e997e17",
+        "5b7b5448941bbf85040bbec3441bc0bd32b6b6fe"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/plugin.ts",
+        "1659b5bda6256b5bd921381e2faead5bcd8dc564",
+        "76d7e0060efad4b6b0c74ca9a0846bc1516f0ecd"
+      ],
+      [
+        "simulations/modern-rutherford-bohr/sceneGeometry.ts",
+        "277508e4e1d618760b4c28f23e3cefe07c4c6e1f",
+        "ccb6fe5d639a43e036848f881748f010a56a78b5"
+      ]
+    ],
+    "roots": [
+      [
+        "",
+        "4fc0a6ad00d323cabf0f1c0c4b66803eaccdcf14",
+        "aa1aed1da134d3dbff4593e2ff74a89614293f93"
+      ],
+      [
+        "simulations",
+        "0652d8b4aded13d8d428f1c14a0c7be473e76fae",
+        "9c12156046d9cc63b96bd15b9b4bdb2b3e7c781e"
+      ]
+    ]
+  },
+  "deltaFromG1D": {
+    "baseline": "7456c4ec552156ac704e38d996dffb6d082347da",
+    "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+    "same": [
+      [
+        "apps/singlefile-exporter",
+        "0a79f26cfdfaa29b28f9d26bfdd8d8f1746f1656",
+        "tree"
+      ],
+      [
+        "apps/web/index.html",
+        "7b3baffe7a9627fb1306b9d4cc3b36715e4b061e",
+        "blob"
+      ],
+      [
+        "apps/web/package.json",
+        "d8daa8ee7c97f9e3d3ff27389105b0dc4be76912",
+        "blob"
+      ],
+      [
+        "apps/web/public",
+        "28428a62127fb575cd697e5a2f9a948789b67ab8",
+        "tree"
+      ],
+      [
+        "apps/web/scripts",
+        "4eb69b5f05c8b4bbe4153c73dd0a1e0c4e764e92",
+        "tree"
+      ],
+      [
+        "apps/web/src/App.tsx",
+        "14181cfa22cdaf164e3eeeb64c53081701dcf6c4",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/AiCopilotDrawer.tsx",
+        "1f8c81b91307550fc93bbfb99bfe2da74d1c360e",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/AiVaultPanel.tsx",
+        "0fb447e4198c88b995fd6d845550a0661f1d6240",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/AnalysisLabDrawer.tsx",
+        "05e564b9919d1b88cdfbf3562df3eaa87cbd43b1",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/CommandPalette.tsx",
+        "514a9078460079506592b5910c0093df6106e89f",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/ControlledIntentPanel.tsx",
+        "8566efbc3e25638db905951256a5dd0255c19fd8",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/DirectScalarControls.tsx",
+        "af25732cce6d4209f929bfd2ebb4c951708f4da1",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/EnergyBarChart.tsx",
+        "7dbeb9d13618d46f254530b2479611977e941d79",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/ExcalidrawOverlay.tsx",
+        "72401f058299d82e7416615238df401aea83e5a9",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/FitResidualPanel.tsx",
+        "1fa1e0507a6e0c3322b46b5b3d68e5e4eca0a9ae",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/KatexFormulaCard.tsx",
+        "542c32a70ceb10300e4606b834beef349c880855",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/LeftCatalogSidebar.tsx",
+        "95909ef33872fce810b022639cc4ae67daa74414",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/RightControlPanel.tsx",
+        "d524f55e23e97e8b0c8d89e1e53003efa361d535",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/SimulationStage.tsx",
+        "b0179cf72dc6381f0424fa7209ec74849fd54d65",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/TeachingPackDrawer.tsx",
+        "863108c598bef98d3156148ead9e99dd5677d15f",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/compactFormulaLayout.test.ts",
+        "f7591887531c12a5e59e369353dc5cb0fb67a7fb",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/compactFormulaLayout.ts",
+        "22bec4dac3695aa007fabdd738e5cbc0ea590eb5",
+        "blob"
+      ],
+      [
+        "apps/web/src/components/useReferenceFormulaFit.ts",
+        "3c7486614d4746d8cdd069d9984a249912546c61",
+        "blob"
+      ],
+      [
+        "apps/web/src/fonts",
+        "0a7885fbb5ac9a3bb3408cf247451e4c935f661b",
+        "tree"
+      ],
+      [
+        "apps/web/src/lessons",
+        "0c0c5c78098b2794d878c4b9808126e7638ed9f5",
+        "tree"
+      ],
+      [
+        "apps/web/src/main.tsx",
+        "2ced7084077594f0f6b0d9e4fe53c34b221efc79",
+        "blob"
+      ],
+      [
+        "apps/web/src/presentation",
+        "cbec68fa94d8ad53a50da87418dde6315f29dbe1",
+        "tree"
+      ],
+      [
+        "apps/web/src/secondary-reference.css",
+        "84370155017d758304fd1f17287f1b80ba087157",
+        "blob"
+      ],
+      [
+        "apps/web/src/security",
+        "b603272d3d579a8c31dd7998d72db6227640fcda",
+        "tree"
+      ],
+      [
+        "apps/web/src/stage",
+        "9cc14074b2b9c0ea2ed5a491c9be6ae1b9a76852",
+        "tree"
+      ],
+      [
+        "apps/web/src/store",
+        "f7d09dac3654a685a3bb2f5656f9a292111a05e4",
+        "tree"
+      ],
+      [
+        "apps/web/src/workers",
+        "09d3a51ed747404c4504d6e7aa9fc34d8250ac2c",
+        "tree"
+      ],
+      [
+        "apps/web/tsconfig.json",
+        "3253e2c3129dc53bbeb28e49cc838eee937e12cb",
+        "blob"
+      ],
+      [
+        "apps/web/typography",
+        "5fa04cf886cf5253af867ba04e22730fd628a7f2",
+        "tree"
+      ],
+      [
+        "apps/web/vite.config.ts",
+        "8d994d15bbeaf6f2e33174cf14440b1d1319a6ed",
+        "blob"
+      ],
+      [
+        "content",
+        "b63de9b06d75bc87d5c6964ccbccbe28339e216d",
+        "tree"
+      ],
+      [
+        "package.json",
+        "5a081f64af07ef1e07b9082db3aae743daece39e",
+        "blob"
+      ],
+      [
+        "packages/ai-copilot",
+        "8fa52b53535f152c85ac9928b882b1b6eb46ccb4",
+        "tree"
+      ],
+      [
+        "packages/analysis-lab",
+        "e79a3e06bfe69345d00d3dc7b8eb65074ed07b17",
+        "tree"
+      ],
+      [
+        "packages/export-studio/package.json",
+        "f8e23c6e0de78a3899ed722fdc29ccfc626ba2ff",
+        "blob"
+      ],
+      [
+        "packages/export-studio/src/export.test.ts",
+        "a9b781178169a2b458d352b665fcf5f08f18c172",
+        "blob"
+      ],
+      [
+        "packages/export-studio/src/index.ts",
+        "a46db8ec19d5e8ac6747bee043ca5e5898dd4413",
+        "blob"
+      ],
+      [
+        "packages/export-studio/src/mediaRecorder.test.ts",
+        "a2db75219933c95e79f5ccb1d36c3c74438d8fcb",
+        "blob"
+      ],
+      [
+        "packages/export-studio/src/pngRenderer.ts",
+        "b80a111ac8e47088eeb272416e26048a43cf28ed",
+        "blob"
+      ],
+      [
+        "packages/export-studio/src/recovery-native-contract.test.ts",
+        "32008ec41d198801056b0cee9a3117fe09ffe9ef",
+        "blob"
+      ],
+      [
+        "packages/export-studio/src/svgRenderer.ts",
+        "9457cf2c95a543193bbd80a08e9faf2304a21996",
+        "blob"
+      ],
+      [
+        "packages/export-studio/src/tikzRenderer.ts",
+        "77acfc32469be96dac492311eb6ac899308d6e4b",
+        "blob"
+      ],
+      [
+        "packages/export-studio/src/tikzRotatedBlock.test.ts",
+        "110a08a4b0c8ae309fdd9e38f1d721340d45e8e1",
+        "blob"
+      ],
+      [
+        "packages/export-studio/tsconfig.build.json",
+        "7d7fe1992d7ccc5e32c508cdcdbaa20956539165",
+        "blob"
+      ],
+      [
+        "packages/export-studio/tsconfig.json",
+        "311f096a7a5b5476f789ab265b438652eb7ac57d",
+        "blob"
+      ],
+      [
+        "packages/export-studio/tsconfig.tests.json",
+        "5220a1ac853ec974deb1a5f09f85f54f95a1701f",
+        "blob"
+      ],
+      [
+        "packages/pedagogy-schema",
+        "3d63161c7b2af724f8d8a78c9a9cff4d2dd2f545",
+        "tree"
+      ],
+      [
+        "packages/physics-core",
+        "6ce15cad19ef88480fb0ad68ae046234881a8b4c",
+        "tree"
+      ],
+      [
+        "packages/sim-sdk",
+        "d58a10531b7a47fc66bb744bbe99e046b53ae481",
+        "tree"
+      ],
+      [
+        "packages/workspace-vault",
+        "b1a5f6e2423ee8512a3e5f1131a8aa5fe9960da4",
+        "tree"
+      ],
+      [
+        "pnpm-lock.yaml",
+        "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+        "blob"
+      ],
+      [
+        "pnpm-workspace.yaml",
+        "95979bd6743ecdc5de2dfc7b442eeb1dcf456741",
+        "blob"
+      ],
+      [
+        "scripts",
+        "617555135623a1b9fd4afb0c9060e17e772254a6",
+        "tree"
+      ],
+      [
+        "simulations/catalog.ts",
+        "58e6085946fc267ab07559ff6f7de0a23daf90e4",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/PHYSICS_SPEC.md",
+        "fb78644fdef08b16a8c05359bca0b55ec225f405",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/direct3dTargets.test.ts",
+        "91888581140b1b9e4ab830c644ab86fdcb293e6b",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/engine.test.ts",
+        "13f36849a291d640480be01c9a72e9ea5d54e65b",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/engine.ts",
+        "63abd781e78423ba7d718c91cabe807105805ed5",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/native-initial-grid.test.ts",
+        "7dbba99706931cb1c3dc681d9001b9fe1c8b500a",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/native-worksheet.test.ts",
+        "6b6193f6c74e441adadc33f6260ec1dd2614a769",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/plugin.test.ts",
+        "9ddbc325ca4c72a59c58dc9d3544fbbf3d3e884e",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/presets.ts",
+        "9a96f1632662e0e3310340f3448e90c4dbc53493",
+        "blob"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/storyDecks.ts",
+        "5961eae6de7b0602b960d805697fe774338f382a",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/PHYSICS_SPEC.md",
+        "54d292de79951f0f2d2f4e2bbba1363b1344b8e9",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/direct-manipulation.test.ts",
+        "aeb3696374df70951eea6253c9e7c0d83bf992bc",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/engine.test.ts",
+        "760486b904dfd78e43c90a50918b6eeb56d4f45e",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/engine.ts",
+        "d2d4a74c2aae2d62db132d4ce000d5378991703a",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/live-equipotential.test.ts",
+        "6f0c198429a4a1b049a68059415d4a45747e53e9",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/native-worksheet.test.ts",
+        "4bd609465c72d0bcc0852de88ded8495ef3a14c6",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts",
+        "3c2a84582e48f203e2b04b61940f1424554b64cf",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/potentialProfile.test.ts",
+        "0e3695a9805cc0c1832f5d8c216bef9c688d9748",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/potentialProfile.ts",
+        "131a05f744113556b8b04fc29efd3a83e1617e6b",
+        "blob"
+      ],
+      [
+        "simulations/em-electrostatic-field/presets.ts",
+        "1f142e2e78a46e6769d6f19e447fe8cd5901b0d7",
+        "blob"
+      ],
+      [
+        "simulations/registry.ts",
+        "00f64f7a0fd62fdb4bcd63bc49049765ae568b23",
+        "blob"
+      ],
+      [
+        "simulations/thermo-cycles-kinetic-md",
+        "a6521bad0faef23ba53a4609b08d165ef0f7e376",
+        "tree"
+      ],
+      [
+        "simulations/wave-vibration-coupling/PHYSICS_SPEC.md",
+        "fb548d1a7d24ca2240b9f9d0fa13869c3b763e20",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/V4_W01_STOCK_SLOPE_LUNA_A_RECEIPT.md",
+        "b86f03fef55654614020f35ced0c6ecd80f9b313",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/controls.test.ts",
+        "d002d70ad61be3af48c8cd92db2df4c43f4dae6e",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/diagram.slopePresentation.test.ts",
+        "bbe72e2946174afcb517aae4932f577735f1502f",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/diagram.slopePrint.test.ts",
+        "8a082194149cf2c5911612030970e76911c1a57f",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/diagram.test.ts",
+        "45c279ed1e40b5845e76b3c11c6600194a7fa500",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/direct-manipulation.test.ts",
+        "d7ed92046a08e7d80e61d62b642377ec425ab54e",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/engine.test.ts",
+        "8b90bae8a55ea8781f1c748d9023aacfaef5e892",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/engine.ts",
+        "537f61863b659607af66596db356bd36d2f29bea",
+        "blob"
+      ],
+      [
+        "simulations/wave-vibration-coupling/plugin.ts",
+        "65bcfe91c70c103813042407831f444f70a0a23d",
+        "blob"
+      ]
+    ],
+    "delta": [
+      [
+        "apps/web/src/components/ExportStudioDrawer.tsx",
+        "0f83775109ddb296554bd526a8e81a7a22a1cec0",
+        "5b7b5448941bbf85040bbec3441bc0bd32b6b6fe"
+      ],
+      [
+        "apps/web/src/index.css",
+        "42124337e6f9af390a77403484504d7e1b2ffcc8",
+        "3c726e66b40090509a36526dc590c9cdace1801a"
+      ],
+      [
+        "packages/export-studio/src/mediaRecorder.ts",
+        "3780804117066e6138b45360e6ab3c48992bff47",
+        "23c0be11c6d12a2101050131b393ef6b067d975b"
+      ],
+      [
+        "simulations/em-3d-magnetic-fields/plugin.ts",
+        "fba22de3cff6c43e309a10522678695b4c6ef192",
+        "76d7e0060efad4b6b0c74ca9a0846bc1516f0ecd"
+      ],
+      [
+        "simulations/em-electrostatic-field/plugin.ts",
+        "7e635f57600b7d2195855fa3e1328075f74dc580",
+        "cafbc9cffe60dfc8df63a8f6e168a30f0d7d7d3e"
+      ],
+      [
+        "simulations/wave-vibration-coupling/diagram.ts",
+        "9024df17b1bb9dc9a2c86d78736004df8c0c397c",
+        "e3f1186be3f072c7360307626d758606fc626986"
+      ],
+      [
+        "simulations/modern-rutherford-bohr/sceneGeometry.ts",
+        "c8ce65915553539ea1f5c938cb3b5ddb8274bef5",
+        "ccb6fe5d639a43e036848f881748f010a56a78b5"
+      ]
+    ],
+    "roots": [
+      [
+        "",
+        "7456c4ec552156ac704e38d996dffb6d082347da",
+        "aa1aed1da134d3dbff4593e2ff74a89614293f93"
+      ],
+      [
+        "simulations",
+        "ae98d33529d3d738f4ef4411971007c1abab2706",
+        "9c12156046d9cc63b96bd15b9b4bdb2b3e7c781e"
+      ]
+    ]
+  },
+  "trialAndReject": "G10_G11_REAL_TEACHER_CUTOVER.json",
+  "applies": "Authorized sparse public runner only. Deltas are scoped to the positive roots recorded; not a scan of restricted trees. Workflow source adds evidence code; listed product blobs are the promoted candidate. The two manifest files pin every generated byte independently. Original mixed TS, 43-entry validator, historical B4 pin are not redefined; no formal L3/approval. Run read_G11_build.py with build zip/digest then bases zip/digest; read_G11_owner_html.py with owner-files; read_G11_contracts.py with physics-contracts."
+}

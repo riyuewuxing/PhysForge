@@ -1,0 +1,2230 @@
+{
+  "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+  "receipt": {
+    "run": 48979094426,
+    "source": "fa0a78a27ee7361447229000dcaa0eff167ec7bd",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979094426",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "named_projection (file, levels)",
+        150647345639,
+        "success"
+      ],
+      [
+        "named_projection (web, magnet)",
+        150647345892,
+        "success"
+      ],
+      [
+        "named_projection (file, magnet)",
+        150647345953,
+        "success"
+      ],
+      [
+        "named_projection (web, levels)",
+        150647346023,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16619021678,
+        "name": "a01-g11-glyph-web-levels",
+        "bytes": 2779021,
+        "zip": "sha256:cd98125afc2f6bde00aa03286cf0b83d0e4febda095cf07e0376180d25cc8fd2",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979094426/artifacts/16619021678",
+        "expiresAt": "2027-01-11T13:20:57Z"
+      },
+      {
+        "id": 16618652065,
+        "name": "a01-g11-glyph-web-magnet",
+        "bytes": 10481241,
+        "zip": "sha256:56c0b573254b7602226803bd3f2863cd5c9a37ecd805326abc358bd3318d3b0b",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979094426/artifacts/16618652065",
+        "expiresAt": "2027-01-11T13:21:19Z"
+      },
+      {
+        "id": 16618596519,
+        "name": "a01-g11-glyph-file-magnet",
+        "bytes": 3831018,
+        "zip": "sha256:e6bea42dd3afb7253b78ce7c9c54a21f6ae0abba8b42712adae7418b2626f94e",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979094426/artifacts/16618596519",
+        "expiresAt": "2027-01-11T13:21:16Z"
+      },
+      {
+        "id": 16618476966,
+        "name": "a01-g11-glyph-file-levels",
+        "bytes": 1150020,
+        "zip": "sha256:029f2d9eab3a87829109eb63d72a9948c5baa8805e3ca7db9ac3f8cea7c420be",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48979094426/artifacts/16618476966",
+        "expiresAt": "2027-01-11T13:20:40Z"
+      }
+    ]
+  },
+  "readbacks": {
+    "16619021678": {
+      "source": "fa0a78a27ee7361447229000dcaa0eff167ec7bd",
+      "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+      "host": "web",
+      "kind": "levels",
+      "report": "d6e1ef6865404b4edcf37dd95f606fbf4c4fcbbee6c5a221c78ca75f39a39fd5",
+      "zip": "sha256:cd98125afc2f6bde00aa03286cf0b83d0e4febda095cf07e0376180d25cc8fd2",
+      "observed": [
+        {
+          "key": "bohr-balmer-ensemble-vs-single",
+          "native": {
+            "path": "local/authorized-owners/modern-rutherford-bohr--bohr-balmer-ensemble-vs-single.html",
+            "sha256": "8736bec7e879fc61175e48851173abd144b31e833e02851b6117663d2e7fb711",
+            "bytes": 2190830
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "bohr-balmer-ensemble-vs-single-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "b3d748e40e72114e4ac6b8096b45c7fa240a7733ca1844185772ce1481e8fc46",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 47,
+              "flags": [
+                "探针与发光初态独立",
+                "容差 ±0.005 eV（非线宽）",
+                "吸收 ΔE 12.0889 eV",
+                "激发 n=3",
+                "探针：光子 12.09 eV",
+                "UV/IR 颜色仅示意",
+                "可见 λ / nm（线性）",
+                "λ / nm（对数）",
+                "群体 15 / 单原子 5",
+                "选中 15 条",
+                "群体：允许 n 对（非强度）",
+                "n=2",
+                "n=1"
+              ],
+              "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+            },
+            {
+              "tag": "compact",
+              "file": "bohr-balmer-ensemble-vs-single-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "7ed3c9aa81ee60835eae1d5146fc5be1a82cda4faff8fda7dafcd1686c2d6f95",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 30,
+              "flags": [],
+              "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+            },
+            {
+              "tag": "presentation",
+              "file": "bohr-balmer-ensemble-vs-single-presentation.png",
+              "box": [
+                1,
+                1,
+                1729,
+                863
+              ],
+              "sha": "820c6d1c090f520b6215a5843937cdb8a29b9d42c5efddc69f5dd7dc00a99c42",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 30,
+              "flags": [],
+              "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+            },
+            {
+              "tag": "portrait",
+              "file": "bohr-balmer-ensemble-vs-single-portrait.png",
+              "box": [
+                1,
+                1,
+                390,
+                844
+              ],
+              "sha": "b64f959ed7652f996edbb5fefb24d1cd41ca02fdf9d18e3d878d5e8a9e387652",
+              "view": [
+                390,
+                844
+              ],
+              "marks": 30,
+              "flags": [],
+              "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+            }
+          ]
+        },
+        {
+          "key": "bohr-photon-vs-electron-excitation",
+          "native": {
+            "path": "local/authorized-owners/modern-rutherford-bohr--bohr-photon-vs-electron-excitation.html",
+            "sha256": "5f1ea9b5c9c90da3f5a5cf4c87bd2d9cb50466c9290b9fac9889e86bde4ab8ff",
+            "bytes": 2190834
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "bohr-photon-vs-electron-excitation-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "d9cb392ad0cc5268314d0ae0f1652729b5da29d68c6bf23ada2ef6bdbb741742",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 41,
+              "flags": [
+                "探针与发光初态独立",
+                "激发 n=3",
+                "探针：电子 12.50 eV",
+                "UV/IR 颜色仅示意",
+                "可见 λ / nm（线性）",
+                "λ / nm（对数）",
+                "群体 6 / 单原子 3",
+                "选中 3 条",
+                "单原子：逐级级联示例",
+                "n=2",
+                "n=1"
+              ],
+              "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+            },
+            {
+              "tag": "compact",
+              "file": "bohr-photon-vs-electron-excitation-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "e1c1545f64377cc045d48a7c7ce8910fb7de434897ff9feac4f049fae395fccb",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 28,
+              "flags": [],
+              "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+            },
+            {
+              "tag": "presentation",
+              "file": "bohr-photon-vs-electron-excitation-presentation.png",
+              "box": [
+                1,
+                1,
+                1729,
+                863
+              ],
+              "sha": "f0c141520b6f1229d015ed95f5a7e6c302ba8c080d74d260ead47e08be2e45c5",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 28,
+              "flags": [],
+              "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+            },
+            {
+              "tag": "portrait",
+              "file": "bohr-photon-vs-electron-excitation-portrait.png",
+              "box": [
+                1,
+                1,
+                390,
+                844
+              ],
+              "sha": "804a5b1d9b6384a9c0736301ef0aa07eb142d61e4e9f9247539840bdd22832a6",
+              "view": [
+                390,
+                844
+              ],
+              "marks": 28,
+              "flags": [],
+              "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+            }
+          ]
+        }
+      ]
+    },
+    "16618652065": {
+      "source": "fa0a78a27ee7361447229000dcaa0eff167ec7bd",
+      "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+      "host": "web",
+      "kind": "magnet",
+      "report": "d1f7d9d323559b8df927945aafe7e533f6dd84d1d9f00c239af954ef95fabf8d",
+      "zip": "sha256:56c0b573254b7602226803bd3f2863cd5c9a37ecd805326abc358bd3318d3b0b",
+      "observed": [
+        {
+          "key": "finite-solenoid-3d",
+          "native": {
+            "path": "proof/p03-closure-build/em-3d-magnetic-fields--finite-solenoid-3d.html",
+            "sha256": "a3c172f3618c67ea0324307b35898563456dd1c4da45c6d20aa2e3d8dccf210a",
+            "bytes": 2195939
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "finite-solenoid-3d-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "8d16ae02cfec9aa5b823374d282e6342f84bebb67b8107ffca9eb73ad3f9064d",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "26890f304eff513ef54f60a25d7d15de04317f2b499e2eb0d5f38f3ca3c2758a"
+            },
+            {
+              "tag": "compact",
+              "file": "finite-solenoid-3d-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "f89ed4e34d1f6e47f0faf7d3495014972200bc5c11ef61f3769254942d52ff2a",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "26890f304eff513ef54f60a25d7d15de04317f2b499e2eb0d5f38f3ca3c2758a"
+            },
+            {
+              "tag": "presentation",
+              "file": "finite-solenoid-3d-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "98ab72a101093c9996ebfe8f5b1fa229201b5c064c97aacbc005023c0c23974b",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "26890f304eff513ef54f60a25d7d15de04317f2b499e2eb0d5f38f3ca3c2758a"
+            }
+          ]
+        },
+        {
+          "key": "uniform-parallel-only",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-parallel-only.html",
+            "sha256": "dd7016490dec9a5ab8cb63073491ceb084268923a67d7aaa41b54467a2f2f0b0",
+            "bytes": 2195942
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-parallel-only-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "af1d2216366c0fff011a22d5ea87e58c6d27ca22e92f5ad67624c977629e4b69",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "fa6976ef429d5c4ec5361d3ddfb0799a471a7d1bfc37a8562a2c1c6042dc9803"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-parallel-only-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "167fe8b6b1fde1eec5c38ac9291b227dc9c2d272da48b237e9440a6edf042748",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "fa6976ef429d5c4ec5361d3ddfb0799a471a7d1bfc37a8562a2c1c6042dc9803"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-parallel-only-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "32c2a0442dbaaaa4b4f5b27904b67d4e7b2ac6cd9047ff3b1bab405118a4db21",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "fa6976ef429d5c4ec5361d3ddfb0799a471a7d1bfc37a8562a2c1c6042dc9803"
+            }
+          ]
+        },
+        {
+          "key": "uniform-3d-helical-pitch",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-3d-helical-pitch.html",
+            "sha256": "157ebf5b85b1ec0d314682858dc25b76ccbec4c6f34fcc7072c0de7f409f9108",
+            "bytes": 2195945
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-3d-helical-pitch-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "c3065254b4c08008b391711d0ed620c4ee3e3a02ce4833fcf8e71e4867e8385d",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "ba3d24aba4956b45209c32a314c037f805b0b7840620f01b549cceb567c66bf1"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-3d-helical-pitch-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "95ce042a6730e1a69cd0bffdb35234eacbafa1f1a844bb39b3ff347e3f0b3afd",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "ba3d24aba4956b45209c32a314c037f805b0b7840620f01b549cceb567c66bf1"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-3d-helical-pitch-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "976fd16dcfac8b2078cb7c4f6856cd79270421e7818b6c5f8d4a386f7fa745d8",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "ba3d24aba4956b45209c32a314c037f805b0b7840620f01b549cceb567c66bf1"
+            }
+          ]
+        },
+        {
+          "key": "finite-wire-reverse",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--finite-wire-reverse.html",
+            "sha256": "e03edaf81303a755cb23b064e56d938295eaedb003adb51a9c786b24242d4616",
+            "bytes": 2195940
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "finite-wire-reverse-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "a444931593e8441a7785a27197a6c6bcaa882427610f912389d957abe69dab72",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 6,
+              "flags": [],
+              "stateHash": "f7e9c8609f87bcfd601f89b4b37e040c2c7e2666e939d49f48d2c5288a6d2415"
+            },
+            {
+              "tag": "compact",
+              "file": "finite-wire-reverse-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "2a3990b9f3dcbe75bd3d3a78ed95c20d400ad0e06beece366f1ff6cafe1905d5",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 6,
+              "flags": [],
+              "stateHash": "f7e9c8609f87bcfd601f89b4b37e040c2c7e2666e939d49f48d2c5288a6d2415"
+            },
+            {
+              "tag": "presentation",
+              "file": "finite-wire-reverse-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "da12b0967542c47601459aff333e00eb18f372af58b4a0fd35889e7bb629779f",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 6,
+              "flags": [],
+              "stateHash": "f7e9c8609f87bcfd601f89b4b37e040c2c7e2666e939d49f48d2c5288a6d2415"
+            }
+          ]
+        },
+        {
+          "key": "uniform-negative-charge",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-negative-charge.html",
+            "sha256": "a3530e1915af22f04d4985e3500d56fbcef4bb4f20894e516cc0045b26fb8e05",
+            "bytes": 2195944
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-negative-charge-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "f757278267b2768c90e5d7b0ea1deaff51908aec549da07b2235463ab32e2e8e",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "0ff183d9e66969ee0e313ff2368dbb09dab737be54947fd46a79c8583f38394f"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-negative-charge-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "9996f6b4ce94b8748a5782885c7d25b1dc53c83ae3f242cda8880ecd71c3a049",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "0ff183d9e66969ee0e313ff2368dbb09dab737be54947fd46a79c8583f38394f"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-negative-charge-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "ec0f7d45b86b71711b9dc355064a4d4e91a4a140aa0800a06f8a154654752510",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "0ff183d9e66969ee0e313ff2368dbb09dab737be54947fd46a79c8583f38394f"
+            }
+          ]
+        },
+        {
+          "key": "helmholtz-uniform-core-3d",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--helmholtz-uniform-core-3d.html",
+            "sha256": "c57ad0c9000c0db0ec60d470cd3c45c9342c97c9f8860d2cc50f71e216088a4e",
+            "bytes": 2195946
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "helmholtz-uniform-core-3d-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "8611bb79f8272bc22305a895f81bc5414057d9a9f880f9b73ff023fdb69bdfd6",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "cf6b05f6ee0307e7bcefd5691ce598ee92bfab9a6df963f6bbd67bb738df91be"
+            },
+            {
+              "tag": "compact",
+              "file": "helmholtz-uniform-core-3d-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "03703678206127754a55ff5f8e4e95b5e6fd67e79340231389913a0b1f96e84e",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "cf6b05f6ee0307e7bcefd5691ce598ee92bfab9a6df963f6bbd67bb738df91be"
+            },
+            {
+              "tag": "presentation",
+              "file": "helmholtz-uniform-core-3d-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "41ff5b5718fe6bb25ccafb65f27b16d35db81d3026ba706813d1410abb1996c0",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "cf6b05f6ee0307e7bcefd5691ce598ee92bfab9a6df963f6bbd67bb738df91be"
+            }
+          ]
+        },
+        {
+          "key": "uniform-negative-field",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-negative-field.html",
+            "sha256": "d456ca4762111119f49928863a036dd84f5fb90980a7b36efa6d12d46be0638f",
+            "bytes": 2195943
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-negative-field-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "439140e533a24025bfa22f0225268c3c3a9ff1239071dfb1394470cf84a7cbbd",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "56e777f61162539c83fe594f202ac6e39a97e6feffa0d0dada3e715c46d9a2af"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-negative-field-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "ce90fe3652be1a129578d0a2cbae79fc47178e8edcfd7507194cb4dc7af1ae07",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "56e777f61162539c83fe594f202ac6e39a97e6feffa0d0dada3e715c46d9a2af"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-negative-field-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "5a205050b39f2f163f58da206c1b33e9d6c76d9cb7cb2922c71d0bcea840c3ae",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "56e777f61162539c83fe594f202ac6e39a97e6feffa0d0dada3e715c46d9a2af"
+            }
+          ]
+        },
+        {
+          "key": "single-loop-biot-savart",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--single-loop-biot-savart.html",
+            "sha256": "bf5e885297e83ae8c3f10b55a115d209e7fa555cf315631c17dea44dbadbf1ed",
+            "bytes": 2195944
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "single-loop-biot-savart-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "bf871b0447f49da86830a76ca195971aa66112f55205d8efcedddabc4b9051a8",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "1196d907788f1c588bc168ec85380fa06875663dd9af289aa96993cdecbef97b"
+            },
+            {
+              "tag": "compact",
+              "file": "single-loop-biot-savart-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "2b3c145bc4980bd4856449bbcde6527846c4ee48428105af14e0a9a1111394ff",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "1196d907788f1c588bc168ec85380fa06875663dd9af289aa96993cdecbef97b"
+            },
+            {
+              "tag": "presentation",
+              "file": "single-loop-biot-savart-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "4062b7ace701fe13f4a36189581921925d1f1742f8a1f8c61f9f08e93c18be20",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "1196d907788f1c588bc168ec85380fa06875663dd9af289aa96993cdecbef97b"
+            }
+          ]
+        },
+        {
+          "key": "uniform-zero-field",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-zero-field.html",
+            "sha256": "8b3a73c316390bc4e71cbec01c4ffd1290ee297b0176966c6dd0c24589c0d38a",
+            "bytes": 2195939
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-zero-field-normal.png",
+              "box": [
+                74.125,
+                88.1875,
+                1366,
+                812
+              ],
+              "sha": "b8ceceae27dedc0f666a87219dd91ee7bd73c7709e5f13ad794d3f6b6048783c",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 3,
+              "flags": [],
+              "stateHash": "c4d33cb3cd5df04bb9c4bf62d07d605299fed2ce4a1703afb02bd1d36a6a4517"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-zero-field-compact.png",
+              "box": [
+                53,
+                63,
+                972,
+                578
+              ],
+              "sha": "0c1c86aa888339c251838e48ccf54f666e33d6592f5e4f5b07ea6b52c0b3dd33",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 3,
+              "flags": [],
+              "stateHash": "c4d33cb3cd5df04bb9c4bf62d07d605299fed2ce4a1703afb02bd1d36a6a4517"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-zero-field-presentation.png",
+              "box": [
+                1,
+                1,
+                1402,
+                863
+              ],
+              "sha": "8414a1b800c78fead632ce3e29fc3f395fd8db47aef15d73984236dd581f0729",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 3,
+              "flags": [],
+              "stateHash": "c4d33cb3cd5df04bb9c4bf62d07d605299fed2ce4a1703afb02bd1d36a6a4517"
+            }
+          ]
+        }
+      ]
+    },
+    "16618596519": {
+      "source": "fa0a78a27ee7361447229000dcaa0eff167ec7bd",
+      "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+      "host": "file",
+      "kind": "magnet",
+      "report": "9ba735c2098cd6ad420fea09a417bfc8580f9884aeb7e295dba6b6f63b3eb3a8",
+      "zip": "sha256:e6bea42dd3afb7253b78ce7c9c54a21f6ae0abba8b42712adae7418b2626f94e",
+      "observed": [
+        {
+          "key": "finite-solenoid-3d",
+          "native": {
+            "path": "proof/p03-closure-build/em-3d-magnetic-fields--finite-solenoid-3d.html",
+            "sha256": "a3c172f3618c67ea0324307b35898563456dd1c4da45c6d20aa2e3d8dccf210a",
+            "bytes": 2195939
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "finite-solenoid-3d-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "99880a116059f542921a087f4feb941539e2c3f4eefccbe32fee856cc1f356db",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "117ae71a404a0d723d381464336b350463aae2d7fb988d85066b90ae5996ac99"
+            },
+            {
+              "tag": "compact",
+              "file": "finite-solenoid-3d-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "27aa539d32d025409da5423cf89169ea4f74adfcf37941046ed22761ecb3688a",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "117ae71a404a0d723d381464336b350463aae2d7fb988d85066b90ae5996ac99"
+            },
+            {
+              "tag": "presentation",
+              "file": "finite-solenoid-3d-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "b2f6d902a5e2035c815af2960d04440a4e71364d22edb52fa340e7b15d92e235",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "117ae71a404a0d723d381464336b350463aae2d7fb988d85066b90ae5996ac99"
+            }
+          ]
+        },
+        {
+          "key": "uniform-parallel-only",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-parallel-only.html",
+            "sha256": "dd7016490dec9a5ab8cb63073491ceb084268923a67d7aaa41b54467a2f2f0b0",
+            "bytes": 2195942
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-parallel-only-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "282dbc2764e46e80d6158b5efba312fd8f9727ba3e03a6326a7cfcf2e4b54211",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "8d057bb23ed814c18136da048e1a7e8d0fc4910ebdce00c7357fca794e85cdeb"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-parallel-only-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "474616e92d1c30fba67f827fd770f79fef067ba105610d0ea8a76375a9f30833",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "8d057bb23ed814c18136da048e1a7e8d0fc4910ebdce00c7357fca794e85cdeb"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-parallel-only-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "0ed008125fffbb2074de78e3b2ac89f680f2fbd199732c48eed951848a158439",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "8d057bb23ed814c18136da048e1a7e8d0fc4910ebdce00c7357fca794e85cdeb"
+            }
+          ]
+        },
+        {
+          "key": "uniform-3d-helical-pitch",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-3d-helical-pitch.html",
+            "sha256": "157ebf5b85b1ec0d314682858dc25b76ccbec4c6f34fcc7072c0de7f409f9108",
+            "bytes": 2195945
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-3d-helical-pitch-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "b84a481a6f7ba101113bf3a1e3f51a3f2f83e439a6c2407b204665000be5f116",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "3a7b4f98fb0bf35feaa953ebf3447811442ede77202fe9d13b455ee337eee6fd"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-3d-helical-pitch-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "24b3b1c5d636572ce07f722ee625f55fd07b5f33a8786a3bf3b1135dbc4faa8e",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "3a7b4f98fb0bf35feaa953ebf3447811442ede77202fe9d13b455ee337eee6fd"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-3d-helical-pitch-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "0cdc4722c0644d3722c326e017bda210925103776b21a5f6b320cfa1ee064281",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "3a7b4f98fb0bf35feaa953ebf3447811442ede77202fe9d13b455ee337eee6fd"
+            }
+          ]
+        },
+        {
+          "key": "finite-wire-reverse",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--finite-wire-reverse.html",
+            "sha256": "e03edaf81303a755cb23b064e56d938295eaedb003adb51a9c786b24242d4616",
+            "bytes": 2195940
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "finite-wire-reverse-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "a96bc763f15732068e66947ffed3f414e0d3362292c17f76cc0bf09a79c63890",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 6,
+              "flags": [],
+              "stateHash": "3147ede1aa894ded039f559566d859637cc01dc378f91aee3ddbc9c742dc43dd"
+            },
+            {
+              "tag": "compact",
+              "file": "finite-wire-reverse-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "3299f82a0f7315450e2123d7fb302c62d2244658b7cba3d26a911efda858f658",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 6,
+              "flags": [],
+              "stateHash": "3147ede1aa894ded039f559566d859637cc01dc378f91aee3ddbc9c742dc43dd"
+            },
+            {
+              "tag": "presentation",
+              "file": "finite-wire-reverse-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "b38f55eaacf567a0d5897cb244080e77c59e05c73b4becb2fb09918fd402ad96",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 6,
+              "flags": [],
+              "stateHash": "3147ede1aa894ded039f559566d859637cc01dc378f91aee3ddbc9c742dc43dd"
+            }
+          ]
+        },
+        {
+          "key": "uniform-negative-charge",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-negative-charge.html",
+            "sha256": "a3530e1915af22f04d4985e3500d56fbcef4bb4f20894e516cc0045b26fb8e05",
+            "bytes": 2195944
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-negative-charge-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "3d747b4e43c9292797b66f3752857851fb0c5ce8e73bc529a1ae93afa1dec8e6",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "2785af0f75a78d07d064f932ca7ea04483239a8e3d8e0290c4d871ab6e9fb2c3"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-negative-charge-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "b2794489580acb1cc9c6bf16e79a0bd6c790a23d6da5417bc9efa15a98d16a47",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "2785af0f75a78d07d064f932ca7ea04483239a8e3d8e0290c4d871ab6e9fb2c3"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-negative-charge-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "9349dffac1ae2bd287a3662518b28ec389b740eaf621da89b1d97db566368cd8",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "2785af0f75a78d07d064f932ca7ea04483239a8e3d8e0290c4d871ab6e9fb2c3"
+            }
+          ]
+        },
+        {
+          "key": "helmholtz-uniform-core-3d",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--helmholtz-uniform-core-3d.html",
+            "sha256": "c57ad0c9000c0db0ec60d470cd3c45c9342c97c9f8860d2cc50f71e216088a4e",
+            "bytes": 2195946
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "helmholtz-uniform-core-3d-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "5886ee78afb86b65a6dfdc32ff4a6a0dc1bf567b97e058ed56151a228b453932",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "43dd5d59e148ca04cb0729216c7d8d431096629198ce604481006ecdbe899457"
+            },
+            {
+              "tag": "compact",
+              "file": "helmholtz-uniform-core-3d-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "667654825da4843e79ee3f9172636329e4cf71c2bec836ff8cdca500bb7e0d5e",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "43dd5d59e148ca04cb0729216c7d8d431096629198ce604481006ecdbe899457"
+            },
+            {
+              "tag": "presentation",
+              "file": "helmholtz-uniform-core-3d-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "b6eb6446e87674771a997e16afbe0c56ce0581e4382a537a0ee50091c0c49e30",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "43dd5d59e148ca04cb0729216c7d8d431096629198ce604481006ecdbe899457"
+            }
+          ]
+        },
+        {
+          "key": "uniform-negative-field",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-negative-field.html",
+            "sha256": "d456ca4762111119f49928863a036dd84f5fb90980a7b36efa6d12d46be0638f",
+            "bytes": 2195943
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-negative-field-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "d4f8aa6870480e686903f0872ea446683808b92aa0a78d0c034a9a652eb41a63",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "57b9bceb7dfaa6811ebab1cda49c72eba440238465ba7fe85a842300bf7bd185"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-negative-field-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "234f72e3b88d08666d30368fa66d64df0b969eb54c8c498480c89bf07360292b",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "57b9bceb7dfaa6811ebab1cda49c72eba440238465ba7fe85a842300bf7bd185"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-negative-field-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "8913750263982266284166b414a7037d78b838c244fd8b71e1e20f61237a6650",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "57b9bceb7dfaa6811ebab1cda49c72eba440238465ba7fe85a842300bf7bd185"
+            }
+          ]
+        },
+        {
+          "key": "single-loop-biot-savart",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--single-loop-biot-savart.html",
+            "sha256": "bf5e885297e83ae8c3f10b55a115d209e7fa555cf315631c17dea44dbadbf1ed",
+            "bytes": 2195944
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "single-loop-biot-savart-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "524e8294b7b821efba0c2ced6f941d654ed69015d48a9654792c7bee6645397c",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "88add7cc6c33b7f5268430561ddeb2f1454485af8ab7be1f40e0f059ca80fb1c"
+            },
+            {
+              "tag": "compact",
+              "file": "single-loop-biot-savart-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "d8d12502d052793328017eaaf3b8915e0ee694f69e7eee693852557aedc4fb2b",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "88add7cc6c33b7f5268430561ddeb2f1454485af8ab7be1f40e0f059ca80fb1c"
+            },
+            {
+              "tag": "presentation",
+              "file": "single-loop-biot-savart-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "31b47372a87a6841cfe053f0ae94ec8765a6989eb13949a3d831734124a80bfe",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 4,
+              "flags": [],
+              "stateHash": "88add7cc6c33b7f5268430561ddeb2f1454485af8ab7be1f40e0f059ca80fb1c"
+            }
+          ]
+        },
+        {
+          "key": "uniform-zero-field",
+          "native": {
+            "path": "local/authorized-owners/em-3d-magnetic-fields--uniform-zero-field.html",
+            "sha256": "8b3a73c316390bc4e71cbec01c4ffd1290ee297b0176966c6dd0c24589c0d38a",
+            "bytes": 2195939
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "uniform-zero-field-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                583
+              ],
+              "sha": "1795ae71d6b6d0b045809eb687e7aa49408cace22c693e19cda5313dfa5defa7",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 3,
+              "flags": [],
+              "stateHash": "319c79db90d51b22ae16ab3c3ca2c839002447d3c858e6798fad862822e77359"
+            },
+            {
+              "tag": "compact",
+              "file": "uniform-zero-field-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                271
+              ],
+              "sha": "628f5ebda277487d7eb33db5a2a8bd8d3eeac9c11112e7b57fe0e925216ae51b",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 3,
+              "flags": [],
+              "stateHash": "319c79db90d51b22ae16ab3c3ca2c839002447d3c858e6798fad862822e77359"
+            },
+            {
+              "tag": "presentation",
+              "file": "uniform-zero-field-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                546
+              ],
+              "sha": "176517b57afc6d427211623b02a3c19a71187e5d02b762df6702625aa1264a28",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 3,
+              "flags": [],
+              "stateHash": "319c79db90d51b22ae16ab3c3ca2c839002447d3c858e6798fad862822e77359"
+            }
+          ]
+        }
+      ]
+    },
+    "16618476966": {
+      "source": "fa0a78a27ee7361447229000dcaa0eff167ec7bd",
+      "product": "aa1aed1da134d3dbff4593e2ff74a89614293f93",
+      "host": "file",
+      "kind": "levels",
+      "report": "3a8cb1ffdb91bf140279e987ddc1504a397b7247c2fa24e3a944ad03407c368a",
+      "zip": "sha256:029f2d9eab3a87829109eb63d72a9948c5baa8805e3ca7db9ac3f8cea7c420be",
+      "observed": [
+        {
+          "key": "bohr-balmer-ensemble-vs-single",
+          "native": {
+            "path": "local/authorized-owners/modern-rutherford-bohr--bohr-balmer-ensemble-vs-single.html",
+            "sha256": "8736bec7e879fc61175e48851173abd144b31e833e02851b6117663d2e7fb711",
+            "bytes": 2190830
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "bohr-balmer-ensemble-vs-single-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                819
+              ],
+              "sha": "a791f4f98c10f276f659051c0c478db9378c1e0bca7c89e4f4dbbd06dd6f0feb",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 29,
+              "flags": [],
+              "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+            },
+            {
+              "tag": "compact",
+              "file": "bohr-balmer-ensemble-vs-single-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                507
+              ],
+              "sha": "18fb6cf4bb5a19ea943c2c44471252d35dfa6228fbd419ef3ba0cb056c5889fd",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 29,
+              "flags": [],
+              "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+            },
+            {
+              "tag": "presentation",
+              "file": "bohr-balmer-ensemble-vs-single-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                782
+              ],
+              "sha": "59e4f50611bab73fbd14fb08bff0f626a94066bd0ee350b97c6388a854448d0f",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 29,
+              "flags": [],
+              "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+            },
+            {
+              "tag": "portrait",
+              "file": "bohr-balmer-ensemble-vs-single-portrait.png",
+              "box": [
+                11,
+                236,
+                370,
+                599
+              ],
+              "sha": "2781dd6b90f13c917e40be762ff1bb68ac19679a761da570993e6ee2887fea38",
+              "view": [
+                390,
+                844
+              ],
+              "marks": 29,
+              "flags": [],
+              "stateHash": "84b2be1d7358821e3b9148a944422f0dfea0888b5ea6620df1e56c311da471de"
+            }
+          ]
+        },
+        {
+          "key": "bohr-photon-vs-electron-excitation",
+          "native": {
+            "path": "local/authorized-owners/modern-rutherford-bohr--bohr-photon-vs-electron-excitation.html",
+            "sha256": "5f1ea9b5c9c90da3f5a5cf4c87bd2d9cb50466c9290b9fac9889e86bde4ab8ff",
+            "bytes": 2190834
+          },
+          "shots": [
+            {
+              "tag": "normal",
+              "file": "bohr-photon-vs-electron-excitation-normal.png",
+              "box": [
+                11,
+                72,
+                1100,
+                819
+              ],
+              "sha": "0fb4b2a92b956dee1e72bfee1d7c05ef6b0af971625b7af11a73f6a87c1ec9b4",
+              "view": [
+                1440,
+                900
+              ],
+              "marks": 27,
+              "flags": [],
+              "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+            },
+            {
+              "tag": "compact",
+              "file": "bohr-photon-vs-electron-excitation-compact.png",
+              "box": [
+                11,
+                124,
+                684,
+                507
+              ],
+              "sha": "c8b5e1bbac8d86cd2c3fa8b939e9b2134ae4b1b351bc373c6ce416235997348f",
+              "view": [
+                1024,
+                640
+              ],
+              "marks": 27,
+              "flags": [],
+              "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+            },
+            {
+              "tag": "presentation",
+              "file": "bohr-photon-vs-electron-excitation-presentation.png",
+              "box": [
+                11,
+                72,
+                1389,
+                782
+              ],
+              "sha": "85dceb3990e5de117e4b4845614cd7715514582ed8caf3ee12c13543b6251e56",
+              "view": [
+                1729,
+                863
+              ],
+              "marks": 27,
+              "flags": [],
+              "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+            },
+            {
+              "tag": "portrait",
+              "file": "bohr-photon-vs-electron-excitation-portrait.png",
+              "box": [
+                11,
+                236,
+                370,
+                599
+              ],
+              "sha": "a4c18510a79ce68cef77ff327fda61b0f34a02ce73c23acf30d2d0267f5f5eeb",
+              "view": [
+                390,
+                844
+              ],
+              "marks": 27,
+              "flags": [],
+              "stateHash": "ef44bb6d81748a6ee3d0f29de9d5e8882236e4e766e7c97b809b94294fc082f9"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "preciseProbe": {
+    "run": 48978588998,
+    "source": "397b4f79b5803a7d61b88de7775e9efd7dcfea90",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978588998",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "named_projection (file, levels)",
+        150645741723,
+        "success"
+      ],
+      [
+        "named_projection (web, levels)",
+        150645741886,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16618371575,
+        "name": "a01-g11-check-web-levels",
+        "bytes": 11892880,
+        "zip": "sha256:f76db60e7d0f9f482b9b9bd8eeee33c8d8e16ff5e6fc42a2c288871597d2773f",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978588998/artifacts/16618371575",
+        "expiresAt": "2027-01-11T13:15:58Z"
+      },
+      {
+        "id": 16618094772,
+        "name": "a01-g11-check-file-levels",
+        "bytes": 3546925,
+        "zip": "sha256:fd7a28fef51e6d5e1bbd49709b39ea7036612b6d2ca1eb17beeb1615d2f6dc13",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48978588998/artifacts/16618094772",
+        "expiresAt": "2027-01-11T13:15:36Z"
+      }
+    ]
+  },
+  "priorCapturePair": {
+    "bohr-balmer-ensemble-vs-single": {
+      "a": [
+        74.125,
+        88.1875,
+        1366,
+        812
+      ],
+      "b": [
+        74.125,
+        88.1875,
+        1366,
+        812
+      ],
+      "true": [
+        1366,
+        812
+      ],
+      "epoch": 4,
+      "proof": [],
+      "prior": 45,
+      "candidates": 13,
+      "matched": [],
+      "matches": {
+        "探针与发光初态独立": [
+          [
+            1133.383036940199,
+            1773.5868043343344,
+            1624.7413691545544,
+            1832.7313876676678
+          ],
+          [
+            [
+              1133.383036940199,
+              2107.220589122568,
+              1624.7413691545544,
+              2177.491005789235
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "容差 ±0.005 eV（非线宽）": [
+          [
+            1049.9339763094006,
+            1672.1927950398695,
+            1671.793763118686,
+            1735.8869617065363
+          ],
+          [
+            [
+              1049.9339763094006,
+              1986.7531028530293,
+              1671.793763118686,
+              2062.4289361863625
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "吸收 ΔE 12.0889 eV": [
+          [
+            924.9394571742433,
+            1481.4043745709218,
+            1396.8800738645612,
+            1540.548957904255
+          ],
+          [
+            [
+              924.9394571742433,
+              1760.07500240943,
+              1396.8800738645612,
+              1830.3454190760967
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "激发 n=3": [
+          [
+            1271.4002663033225,
+            1281.5167874353074,
+            1483.7216063937562,
+            1345.210954101974
+          ],
+          [
+            [
+              1271.4002663033225,
+              1522.5860686324977,
+              1483.7216063937562,
+              1598.2619019658312
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "探针：光子 12.09 eV": [
+          [
+            1131.8271010995923,
+            1195.3687836330264,
+            1626.752429939212,
+            1254.5133669663596
+          ],
+          [
+            [
+              1131.8271010995923,
+              1420.232551522232,
+              1626.752429939212,
+              1490.5029681888984
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "UV/IR 颜色仅示意": [
+          [
+            1280.3166471283653,
+            1109.2207798307452,
+            1700.7373422997214,
+            1172.9149464974118
+          ],
+          [
+            [
+              1280.3166471283653,
+              1317.879034411966,
+              1700.7373422997214,
+              1393.5548677452994
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "可见 λ / nm（线性）": [
+          [
+            1347.6138052774486,
+            499.04035048980813,
+            1810.873934150638,
+            558.1849338231415
+          ],
+          [
+            [
+              1347.6138052774486,
+              592.9160607110798,
+              1810.8739341506378,
+              663.1864773777465
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "λ / nm（对数）": [
+          [
+            1408.3239045676607,
+            766.6123598898931,
+            1750.163834860426,
+            830.3065265565598
+          ],
+          [
+            [
+              1408.3239045676607,
+              910.8217002336828,
+              1750.1638348604258,
+              986.4975335670161
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "群体 15 / 单原子 5": [
+          [
+            1271.15375186215,
+            589.2247400124113,
+            1706.897704168262,
+            648.3693233457446
+          ],
+          [
+            [
+              1271.15375186215,
+              700.0652580072363,
+              1706.897704168262,
+              770.3356746739029
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "选中 15 条": [
+          [
+            1254.639471069278,
+            395.08035313028233,
+            1503.4849350254751,
+            458.774519796949
+          ],
+          [
+            [
+              1254.639471069278,
+              469.39989203765475,
+              1503.4849350254751,
+              545.075725370988
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "群体：允许 n 对（非强度）": [
+          [
+            554.0770372095587,
+            1028.7467810981723,
+            1175.9914584500475,
+            1092.440947764839
+          ],
+          [
+            [
+              554.0770372095586,
+              1222.2668734487213,
+              1175.9914584500473,
+              1297.9427067820545
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "n=2": [
+          [
+            1065.8215806179146,
+            850.9555226486586,
+            1156.7227221279243,
+            891.9017726486586
+          ],
+          [
+            [
+              1065.8215806179144,
+              1011.0308632036861,
+              1156.7227221279243,
+              1059.6796132036861
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "n=1": [
+          [
+            1065.8215806179146,
+            956.2475272958911,
+            1152.173138794591,
+            997.1937772958911
+          ],
+          [
+            [
+              1065.8215806179144,
+              1136.1296063384552,
+              1152.1731387945908,
+              1184.7783563384553
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ]
+      },
+      "diff": null,
+      "same": true,
+      "state": true,
+      "pixels": [
+        "f2183b59bdde66aebc7fcd1fa131786d58cf2b3133ac2c5931bce0c4f97d8e85",
+        "f2183b59bdde66aebc7fcd1fa131786d58cf2b3133ac2c5931bce0c4f97d8e85"
+      ]
+    },
+    "bohr-photon-vs-electron-excitation": {
+      "a": [
+        74.125,
+        88.1875,
+        1366,
+        812
+      ],
+      "b": [
+        74.125,
+        88.1875,
+        1366,
+        812
+      ],
+      "true": [
+        1366,
+        812
+      ],
+      "epoch": 4,
+      "proof": [],
+      "prior": 45,
+      "candidates": 11,
+      "matched": [],
+      "matches": {
+        "探针与发光初态独立": [
+          [
+            1133.383036940199,
+            1773.5868043343344,
+            1624.7413691545544,
+            1832.7313876676678
+          ],
+          [
+            [
+              1133.383036940199,
+              2107.220589122568,
+              1624.7413691545544,
+              2177.491005789235
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "激发 n=3": [
+          [
+            1271.4002663033225,
+            1281.5167874353074,
+            1483.7216063937562,
+            1345.210954101974
+          ],
+          [
+            [
+              1271.4002663033225,
+              1522.5860686324977,
+              1483.7216063937562,
+              1598.2619019658312
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "探针：电子 12.50 eV": [
+          [
+            1131.8271010995923,
+            1195.3687836330264,
+            1626.752429939212,
+            1254.5133669663596
+          ],
+          [
+            [
+              1131.8271010995923,
+              1420.232551522232,
+              1626.752429939212,
+              1490.5029681888984
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "UV/IR 颜色仅示意": [
+          [
+            1280.3166471283653,
+            1109.2207798307452,
+            1700.7373422997214,
+            1172.9149464974118
+          ],
+          [
+            [
+              1280.3166471283653,
+              1317.879034411966,
+              1700.7373422997214,
+              1393.5548677452994
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "可见 λ / nm（线性）": [
+          [
+            1129.2338052774487,
+            499.04035048980813,
+            1592.4939341506379,
+            558.1849338231415
+          ],
+          [
+            [
+              1129.2338052774487,
+              592.9160607110798,
+              1592.4939341506379,
+              663.1864773777465
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "λ / nm（对数）": [
+          [
+            1408.3239045676607,
+            766.6123598898931,
+            1750.163834860426,
+            830.3065265565598
+          ],
+          [
+            [
+              1408.3239045676607,
+              910.8217002336828,
+              1750.1638348604258,
+              986.4975335670161
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "群体 6 / 单原子 3": [
+          [
+            1286.3039768243848,
+            589.2247400124113,
+            1687.197895872694,
+            648.3693233457446
+          ],
+          [
+            [
+              1286.3039768243848,
+              700.0652580072363,
+              1687.197895872694,
+              770.3356746739029
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "选中 3 条": [
+          [
+            1269.7896960315127,
+            395.08035313028233,
+            1488.3347100632407,
+            458.774519796949
+          ],
+          [
+            [
+              1269.7896960315127,
+              469.39989203765475,
+              1488.3347100632407,
+              545.075725370988
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "单原子：逐级级联示例": [
+          [
+            610.2557067925615,
+            1033.2963644315055,
+            1156.2094555337114,
+            1092.440947764839
+          ],
+          [
+            [
+              610.2557067925613,
+              1227.6722901153878,
+              1156.2094555337112,
+              1297.9427067820545
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "n=2": [
+          [
+            1065.8215806179146,
+            850.9555226486586,
+            1156.7227221279243,
+            891.9017726486586
+          ],
+          [
+            [
+              1065.8215806179144,
+              1011.0308632036861,
+              1156.7227221279243,
+              1059.6796132036861
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ],
+        "n=1": [
+          [
+            1065.8215806179146,
+            956.2475272958911,
+            1152.173138794591,
+            997.1937772958911
+          ],
+          [
+            [
+              1065.8215806179144,
+              1136.1296063384552,
+              1152.1731387945908,
+              1184.7783563384553
+            ],
+            [
+              300,
+              150
+            ],
+            0
+          ]
+        ]
+      },
+      "diff": [
+        34,
+        714,
+        205,
+        771
+      ],
+      "same": false,
+      "state": true,
+      "pixels": [
+        "bd48c686c3433f6cf8bbd470a2b204c08619a70a92e6d9fb9977f1e1273594b8",
+        "b8129a7f004d0df90ec6ce178ca931a88551652adfc530900e8a98139b3a9b5a"
+      ]
+    }
+  },
+  "realRead": "54 distinct E10 and 16 allowed Bohr captures viewed as contact sheets (web and downloaded file). The old 65 ms recorder's ordinary web tallies include 13+11 labels outside its canvas. Compare the exact same pages manifest, state, canvas bounds and epoch 4. The epoch recorder sees the same strings among 300x150 early output, not necessarily the same coordinates; no such final-epoch off-canvas marks there. Normal Balmer canvas pixel-identical across both tests; photon changed only in lower left toolbar bounds [34,714,205,771], not the level labels. read_G11_transients.py: 16619021678 then 16618371575, with digest after each. Do not clear other warnings by this observation.",
+  "open": [
+    "E10 finite wire cross-section vs lesson header and live settings occlusion need full-host crop decisions, especially 1024/1440.",
+    "E10 right-edge chart and small zero-field subject require independent review.",
+    "No admission of excluded content or visual signoff from run status."
+  ]
+}
