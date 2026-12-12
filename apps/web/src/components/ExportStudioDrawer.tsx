@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Camera, Check, Copy, Download, FileCode2, Film, Image as ImageIcon, Square, X } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
+import { useClassroomStore } from '../store/useClassroomStore.js';
 import '../secondary-reference.css';
 import {
   copyDiagramPngToClipboard,
@@ -30,6 +31,34 @@ function downloadBlob(blob: Blob, filename: string): void {
   a.download = filename;
   a.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// At 0.1×, a stock free drop can reach a plate before the teacher can
+// reopen this modal. Keep recording and transport separate: pressing Record
+// alone must still be capable of capturing a held initial condition.
+function OilRecordingTransport() {
+  const playing = useClassroomStore((s) => s.isPlaying);
+  const contact = useClassroomStore((s) => s.telemetry.observables.terminal === 1);
+  const transitioning = useClassroomStore((s) => s.isLessonTransitioning);
+  const toggle = () => {
+    const s = useClassroomStore.getState();
+    if (s.isLessonTransitioning || s.loadedPlugin.meta.id !== 'em-capacitor-millikan'
+      || s.params.oilDropEnabled !== true || s.telemetry.observables.terminal === 1) return;
+    s.togglePlaying();
+  };
+  return (
+    <button
+      type="button"
+      className="pf-sec-btn px-3 py-1.5 text-sm"
+      style={contact ? { opacity: 1 } : undefined}
+      data-testid="btn-recording-oil-transport"
+      aria-live="polite"
+      disabled={transitioning || contact}
+      onClick={toggle}
+    >
+      {contact ? '油滴已触板' : playing ? '暂停油滴' : '播放油滴'}
+    </button>
+  );
 }
 
 export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
@@ -156,6 +185,20 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
       }
     }
   };
+
+  const recordButton = (
+    <button
+      type="button"
+      data-testid="btn-toggle-webm-record"
+      onClick={() => void handleToggleRecord()}
+      className={`px-3 py-1.5 text-sm ${
+        recording ? 'pf-sec-btn-danger' : 'pf-sec-btn-primary'
+      }`}
+    >
+      {recording ? <Square className="w-4 h-4" /> : <Film className="w-4 h-4" />}
+      <span>{recording ? '停止并下载 WebM' : '开始录制 WebM'}</span>
+    </button>
+  );
 
   return (
     <div
@@ -301,17 +344,12 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--pf-ref-text-muted)' }}>
                   直接录制当前高 DPR 仿真画布输出透明无水印 WebM 视频，适合嵌入 PPT 公开课。
                 </p>
-                <button
-                  type="button"
-                  data-testid="btn-toggle-webm-record"
-                  onClick={() => void handleToggleRecord()}
-                  className={`px-3 py-1.5 text-sm ${
-                    recording ? 'pf-sec-btn-danger' : 'pf-sec-btn-primary'
-                  }`}
-                >
-                  {recording ? <Square className="w-4 h-4" /> : <Film className="w-4 h-4" />}
-                  <span>{recording ? '停止并下载 WebM' : '开始录制 WebM'}</span>
-                </button>
+                {recording && plugin.meta.id === 'em-capacitor-millikan' && params.oilDropEnabled === true ? (
+                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {recordButton}
+                    <OilRecordingTransport />
+                  </div>
+                ) : recordButton}
               </div>
 
               <div className="pf-sec-card p-4 space-y-2.5">

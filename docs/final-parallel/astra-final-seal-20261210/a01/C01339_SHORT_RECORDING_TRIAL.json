@@ -1,0 +1,2862 @@
+{
+  "proposalOnly": true,
+  "previous": "c01339fa6896f760f6f411cf439459022f59d140",
+  "cause": "C01339_OIL_STUDIO_NEGATIVE.json — modal blocks Play after Record, and a 45.175 ms physical fall can be over before a teacher starts recording. No change to event integration or export code paths for non-oil models.",
+  "scope": {
+    "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+    "gitBlobBefore": "3e70c413ed218e3346b4a26053fa975b0b897d9e",
+    "gitBlobAfter": "0f83775109ddb296554bd526a8e81a7a22a1cec0"
+  },
+  "trial1": {
+    "run": 48962708979,
+    "source": "75759a2e1313e4d1e05a3efa1de1364a2579ed4c",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962708979",
+    "conclusion": "success",
+    "jobs": [
+      [
+        "only_this_proposal",
+        150595363347,
+        "success"
+      ],
+      [
+        "real_capacitor_print_and_contact (root)",
+        150595728106,
+        "success"
+      ],
+      [
+        "real_capacitor_print_and_contact (pages)",
+        150595728150,
+        "success"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16611982590,
+        "name": "a01-ce06-r1-bases",
+        "bytes": 41769004,
+        "zip": "sha256:91414d1390a0cdcaf8bece508a34fb1edf533dacae4265da83d9da59466a2b59",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962708979/artifacts/16611982590",
+        "expiresAt": "2026-12-26T10:22:51Z"
+      },
+      {
+        "id": 16611798171,
+        "name": "a01-ce06-r1-cert",
+        "bytes": 94140,
+        "zip": "sha256:26f890e500270b85512a47aefc96fc5756ba18ad5cff6c378fa6c95482fee463",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962708979/artifacts/16611798171",
+        "expiresAt": "2027-01-11T10:22:51Z"
+      },
+      {
+        "id": 16611793466,
+        "name": "a01-ce06-r1-plate-worksheets-pages",
+        "bytes": 18849123,
+        "zip": "sha256:3b90946c20a0551eec059a69927ca1fd3564656824d6cb7f820f3966a2bffe60",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962708979/artifacts/16611793466",
+        "expiresAt": "2027-01-11T10:24:22Z"
+      },
+      {
+        "id": 16611538525,
+        "name": "a01-ce06-r1-plate-worksheets-root",
+        "bytes": 18885242,
+        "zip": "sha256:f154c4d28ffe15812d182701267da4056747488ec839a37368b38ec64b2f0aa4",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48962708979/artifacts/16611538525",
+        "expiresAt": "2027-01-11T10:24:17Z"
+      }
+    ],
+    "purpose": "Classroom Record first, controlled Play next. Six downloads × 8 lessons × 2 roots. Genuine VP8 decode including two t=0 contacts. Sight check caught a 5.14px row alignment error plus low-contrast terminal state, not promoted.",
+    "proof": [
+      {
+        "id": 16611793466,
+        "report": "cf0fa573d0980dfd6b028dbc078488d62c238ba947fc7820fe70b3b84d37a1f9",
+        "base": "pages",
+        "ffmpeg": 8
+      },
+      {
+        "id": 16611538525,
+        "report": "88056160fd9258bad06063957caccfb6cff96613ab307398c19c424b9539c840",
+        "base": "root",
+        "ffmpeg": 8
+      }
+    ]
+  },
+  "trial2": {
+    "source": "d2b690a50c17a4c8c0ae3e64e1739bcfe958eac1",
+    "run": 48963232378,
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48963232378",
+    "jobs": [
+      [
+        "only_this_proposal",
+        150597053984,
+        "success"
+      ],
+      [
+        "real_capacitor_print_and_contact (root)",
+        150597488616,
+        "success"
+      ],
+      [
+        "real_capacitor_print_and_contact (pages)",
+        150597488629,
+        "failure"
+      ]
+    ],
+    "archives": [
+      {
+        "id": 16612350870,
+        "name": "a01-ce06-r2-cert",
+        "bytes": 94569,
+        "zip": "sha256:c04aa9149d2750fd9229c55bed20fd96f6929d3f32e941657b9bcf0ad364e629",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48963232378/artifacts/16612350870"
+      },
+      {
+        "id": 16612266546,
+        "name": "a01-ce06-r2-plate-worksheets-root",
+        "bytes": 11614859,
+        "zip": "sha256:98d41a6bbd924b3e84aef4b701c3e05c5c647bdf4459ee8710aee51541fe77cf",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48963232378/artifacts/16612266546"
+      },
+      {
+        "id": 16612251300,
+        "name": "a01-ce06-r2-bases",
+        "bytes": 41769639,
+        "zip": "sha256:72ac8aac29564bee4d63223b2275dd90417936a8aa7ae6b789828d80d7d3ef22",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48963232378/artifacts/16612251300"
+      },
+      {
+        "id": 16611429384,
+        "name": "a01-ce06-r2-plate-worksheets-pages",
+        "bytes": 6164155,
+        "zip": "sha256:1c5d6956bf05a77e04e02798c03ca3eb4ce72702ebdf59dc355da661492c924f",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48963232378/artifacts/16611429384"
+      }
+    ],
+    "cert": {
+      "p03-closure-build/pages.json": {
+        "source": "d2b690a50c17a4c8c0ae3e64e1739bcfe958eac1",
+        "product": "trial:c01339fa6896f760f6f411cf439459022f59d140:0f83775109ddb296554bd526a8e81a7a22a1cec0",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-CU198bnZ.js",
+        "gzip": 349961,
+        "count": 648,
+        "manifestSha256": "776c8fd03ac4644f51f71c00d2f972cdb2202fc0ced766d42d1dafd467065807"
+      },
+      "p03-closure-build/root.json": {
+        "source": "d2b690a50c17a4c8c0ae3e64e1739bcfe958eac1",
+        "product": "trial:c01339fa6896f760f6f411cf439459022f59d140:0f83775109ddb296554bd526a8e81a7a22a1cec0",
+        "base": "/",
+        "entry": "/assets/index-CMqX7VoM.js",
+        "gzip": 349959,
+        "count": 648,
+        "manifestSha256": "82bfdc95448b6c454c2866e51e9a5f7eb3f851f0b2da686d2867bdb2005adf5c"
+      }
+    },
+    "partialFailure": "Pages browser 9/9 OK. First three videos decoded. Fourth: first reader's chalkboard-only #fbbf24 rule fails line 25 on projector. The renderer paints #92400e for paper. See second reader; no UI rerun, no substituted VP8.",
+    "projectorDecode": {
+      "run": 48963701458,
+      "source": "5a9debf36690ff453ffe348f48eda9228e2ed789",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48963701458",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "preserved_projector",
+          150598547798,
+          "success"
+        ]
+      ],
+      "archives": [
+        {
+          "id": 16611459672,
+          "name": "a01-ce06-r2-projector-decoded",
+          "bytes": 70942,
+          "zip": "sha256:c5de7e60a7539cf5a81d97bcdaa0582f012cf64b490c579f692ec29fc5d1780e",
+          "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48963701458/artifacts/16611459672",
+          "expiresAt": "2027-01-11T10:32:54Z"
+        }
+      ]
+    },
+    "inspected": "38 original control screenshot crops (recording, contact, running and paused), 390–3840, readable, aligned and fully visible with no forced input. 21 projector decoded contact crops include first through true terminal in both directions. No title/record control on non-oil lessons altered by this branch. No hardware claim.",
+    "paths": [
+      {
+        "id": 16612266546,
+        "sha256": "77d3fefa425836a8e9aea49c5be920bcfda098cf1d18ac79cd7ac6a4f6247387",
+        "decodedFrames": 643,
+        "browser": {
+          "product": "trial:c01339fa6896f760f6f411cf439459022f59d140:0f83775109ddb296554bd526a8e81a7a22a1cec0",
+          "source": "d2b690a50c17a4c8c0ae3e64e1739bcfe958eac1",
+          "base": "root",
+          "manifest": "82bfdc95448b6c454c2866e51e9a5f7eb3f851f0b2da686d2867bdb2005adf5c",
+          "rows": [
+            {
+              "key": "millikan-rise-contact",
+              "width": 390,
+              "height": 844,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-390-chalkboard-armed.png",
+                  "bytes": 123715,
+                  "sha256": "59f4477ecb81e9b57a641c3ac063e64abc7be7b0b4accb58f1e6ab0bd9bca0e3"
+                },
+                {
+                  "file": "millikan-rise-contact-390-chalkboard-stop.png",
+                  "bytes": 125889,
+                  "sha256": "47ab20c0f20db9f4843d9ca1a6d945b6562e8dfd1d07f939800ab94647def58d"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 229.265625,
+                    "y": 461.390625,
+                    "width": 74.015625,
+                    "height": 31.140625
+                  },
+                  "s": {
+                    "x": 50,
+                    "y": 459.96875,
+                    "width": 171.265625,
+                    "height": 34
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 229.265625,
+                    "y": 461.390625,
+                    "width": 86.015625,
+                    "height": 31.140625
+                  },
+                  "s": {
+                    "x": 50,
+                    "y": 459.96875,
+                    "width": 171.265625,
+                    "height": 34
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-390-chalkboard.webm",
+                "bytes": 134819,
+                "sha256": "845d2f8946b330922cda413093e3b0f61da083625bafaef9c42b127c86a4bee1"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 1024,
+              "height": 571,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-1024-chalkboard-armed.png",
+                  "bytes": 182826,
+                  "sha256": "08ebb48579cbe287cc4e1ca8293cb3e2db925918d8ed7b7ce0b18940fbd3fde4"
+                },
+                {
+                  "file": "millikan-rise-contact-1024-chalkboard-stop.png",
+                  "bytes": 186182,
+                  "sha256": "5492a3b36638e82f1d8de2819790eb3e506c4e2c459b128ec7ae71613ad3cd50"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 284.46875,
+                    "y": 339.96875,
+                    "width": 78.015625,
+                    "height": 44
+                  },
+                  "s": {
+                    "x": 114,
+                    "y": 339.96875,
+                    "width": 162.46875,
+                    "height": 44
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 284.46875,
+                    "y": 339.96875,
+                    "width": 91.015625,
+                    "height": 44
+                  },
+                  "s": {
+                    "x": 114,
+                    "y": 339.96875,
+                    "width": 162.46875,
+                    "height": 44
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-1024-chalkboard.webm",
+                "bytes": 192551,
+                "sha256": "744b8903d4ef2664565ad46c2f6c848e026d47eaccfa9494eb6295e771963cc6"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 1280,
+              "height": 720,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-1280-chalkboard-armed.png",
+                  "bytes": 253827,
+                  "sha256": "656a5d9362f6427e09327250c61d9dde256903c033f24a5e3b0c1c89d45122c1"
+                },
+                {
+                  "file": "millikan-rise-contact-1280-chalkboard-stop.png",
+                  "bytes": 259419,
+                  "sha256": "0ca77fec72f814fc89f1587d6394c97551845aa3a7816940ec99d93d06c5f0c1"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 352.578125,
+                    "y": 409.734375,
+                    "width": 97,
+                    "height": 47.5
+                  },
+                  "s": {
+                    "x": 142,
+                    "y": 409.734375,
+                    "width": 202.578125,
+                    "height": 47.5
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 352.578125,
+                    "y": 409.734375,
+                    "width": 113.25,
+                    "height": 47.5
+                  },
+                  "s": {
+                    "x": 142,
+                    "y": 409.734375,
+                    "width": 202.578125,
+                    "height": 47.5
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-1280-chalkboard.webm",
+                "bytes": 277426,
+                "sha256": "373d0fd398cd0d78c01759ec8e657e63bfa2bea4625033bf400cd0e0ccf2f16a"
+              }
+            },
+            {
+              "key": "millikan-free-fall",
+              "width": 1440,
+              "height": 900,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-free-fall-1440-chalkboard-armed.png",
+                  "bytes": 320390,
+                  "sha256": "26d16890ce48a8d2f951e52827455ebbb789af04f1444227b3149e20445902c7"
+                },
+                {
+                  "file": "millikan-free-fall-1440-chalkboard-stop.png",
+                  "bytes": 328656,
+                  "sha256": "3bbb7a364e183c73b7e79b8a95b26946f5dcad0238945ce26b99555794c6bad0"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 395.015625,
+                    "y": 471.71875,
+                    "width": 108.828125,
+                    "height": 53.4375
+                  },
+                  "s": {
+                    "x": 159.5,
+                    "y": 471.71875,
+                    "width": 227.515625,
+                    "height": 53.4375
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 395.015625,
+                    "y": 471.71875,
+                    "width": 127.09375,
+                    "height": 53.4375
+                  },
+                  "s": {
+                    "x": 159.5,
+                    "y": 471.71875,
+                    "width": 227.515625,
+                    "height": 53.4375
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 0,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 0,
+                "voltageV": 0,
+                "fieldE": 0,
+                "fieldEy": 0,
+                "phiPV": 0,
+                "phiTopV": 0,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 0,
+                "electrometerAngleDeg": 0,
+                "dropHeightMm": 0,
+                "dropVyMmS": -442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 0,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": -9.8,
+                "terminal": 1,
+                "dropContact": -1
+              },
+              "video": {
+                "file": "millikan-free-fall-1440-chalkboard.webm",
+                "bytes": 339981,
+                "sha256": "280a28435daabbd32df41c2414fcf4801ed4ef251d1917c40dc72e4d65bf8d20"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 1440,
+              "height": 900,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-1440-chalkboard-armed.png",
+                  "bytes": 321216,
+                  "sha256": "226352ac4158950845674a4dfb766e27b16d1ece92533dda8d295f9d5a818557"
+                },
+                {
+                  "file": "millikan-rise-contact-1440-chalkboard-stop.png",
+                  "bytes": 328729,
+                  "sha256": "455929d5fa3453240a96da41c009609d7930447a9163ed6b12b9f35cfcc86569"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 395.015625,
+                    "y": 471.71875,
+                    "width": 108.828125,
+                    "height": 53.4375
+                  },
+                  "s": {
+                    "x": 159.5,
+                    "y": 471.71875,
+                    "width": 227.515625,
+                    "height": 53.4375
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 395.015625,
+                    "y": 471.71875,
+                    "width": 127.09375,
+                    "height": 53.4375
+                  },
+                  "s": {
+                    "x": 159.5,
+                    "y": 471.71875,
+                    "width": 227.515625,
+                    "height": 53.4375
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-1440-chalkboard.webm",
+                "bytes": 381650,
+                "sha256": "464b55534082c14b470be8264ba6691d3826b299514ca1c5453f02bfb99a846a"
+              }
+            },
+            {
+              "key": "millikan-oil-drop-balance",
+              "width": 1729,
+              "height": 863,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-oil-drop-balance-1729-chalkboard-armed.png",
+                  "bytes": 343155,
+                  "sha256": "774931549332c5e043729f24fc656d848e7aa387ad1d2d30a18dde1bd7308bed"
+                },
+                {
+                  "file": "millikan-oil-drop-balance-1729-chalkboard-run.png",
+                  "bytes": 349182,
+                  "sha256": "f9da623d1719d67c20d962b10c3f5b3aeb95415873f1d7ffdc15e0a07eec5f5e"
+                },
+                {
+                  "file": "millikan-oil-drop-balance-1729-chalkboard-paused.png",
+                  "bytes": 350776,
+                  "sha256": "a3ad41dc4decb662165d2697bf956b178c9c264f570eaa0f5e2b6d22b4e6940f"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 514.203125,
+                    "y": 493.546875,
+                    "width": 116.75,
+                    "height": 57.421875
+                  },
+                  "s": {
+                    "x": 261.921875,
+                    "y": 493.546875,
+                    "width": 244.28125,
+                    "height": 57.421875
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "run",
+                  "x": {
+                    "x": 514.203125,
+                    "y": 493.546875,
+                    "width": 116.75,
+                    "height": 57.421875
+                  },
+                  "s": {
+                    "x": 261.921875,
+                    "y": 493.546875,
+                    "width": 244.28125,
+                    "height": 57.421875
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "paused",
+                  "x": {
+                    "x": 514.203125,
+                    "y": 493.546875,
+                    "width": 116.75,
+                    "height": 57.421875
+                  },
+                  "s": {
+                    "x": 261.921875,
+                    "y": 493.546875,
+                    "width": 244.28125,
+                    "height": 57.421875
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "paused": {
+                "t": 0.04583333333333333,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 200,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 3.5416751251200003,
+                "voltageV": 200,
+                "fieldE": 10000,
+                "fieldEy": -10000,
+                "phiPV": 100,
+                "phiTopV": 200,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 0.354167512512,
+                "electrometerAngleDeg": 32,
+                "dropHeightMm": 10,
+                "dropVyMmS": 0,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 3.2043532679999997e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 0,
+                "terminal": 0,
+                "dropContact": 0,
+                "terminalVelocityMmS": 0
+              },
+              "video": {
+                "file": "millikan-oil-drop-balance-1729-chalkboard.webm",
+                "bytes": 458110,
+                "sha256": "2161546a72e9a2acb25322761ed03e1497dc062d5233b7d9cdf88adc3ea7ab22"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 1920,
+              "height": 1080,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-1920-chalkboard-armed.png",
+                  "bytes": 430565,
+                  "sha256": "2a34710346d51886f61b6d160d180804f50931b1ba32a35f5a678afaffcbca82"
+                },
+                {
+                  "file": "millikan-rise-contact-1920-chalkboard-stop.png",
+                  "bytes": 442044,
+                  "sha256": "df7c1509e10b1451791dfb99f4b7ba31ddd099ef60e436a486a2c43adaeab3a5"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 522.734375,
+                    "y": 612.625,
+                    "width": 144.453125,
+                    "height": 71.25
+                  },
+                  "s": {
+                    "x": 212,
+                    "y": 612.625,
+                    "width": 302.734375,
+                    "height": 71.25
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 522.734375,
+                    "y": 612.625,
+                    "width": 168.8125,
+                    "height": 71.25
+                  },
+                  "s": {
+                    "x": 212,
+                    "y": 612.625,
+                    "width": 302.734375,
+                    "height": 71.25
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-1920-chalkboard.webm",
+                "bytes": 633960,
+                "sha256": "a7bd6488b4e4948ebdbc9abd153a6d03c110cbfd8260a197c7fdf237b0065945"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 2560,
+              "height": 1440,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-2560-chalkboard-armed.png",
+                  "bytes": 616819,
+                  "sha256": "1c621ade67b59a688dc2fc4470fc9a9b0525aca665e6739507413943381710e8"
+                },
+                {
+                  "file": "millikan-rise-contact-2560-chalkboard-stop.png",
+                  "bytes": 635989,
+                  "sha256": "2b1027c2fdd8265d2bbeb89b4b501ab9feb3c21905af37dc8904abc0122b7116"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 693.15625,
+                    "y": 815.484375,
+                    "width": 192.015625,
+                    "height": 95
+                  },
+                  "s": {
+                    "x": 282,
+                    "y": 815.484375,
+                    "width": 403.15625,
+                    "height": 95
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 693.15625,
+                    "y": 815.484375,
+                    "width": 224.515625,
+                    "height": 95
+                  },
+                  "s": {
+                    "x": 282,
+                    "y": 815.484375,
+                    "width": 403.15625,
+                    "height": 95
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-2560-chalkboard.webm",
+                "bytes": 761980,
+                "sha256": "f0d2145cb153db2dd42f8effa0238307852bd0c3c8786b11d5d371a9b7244148"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 3840,
+              "height": 2160,
+              "palette": "chalkboard",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-3840-chalkboard-armed.png",
+                  "bytes": 1395418,
+                  "sha256": "58573c9070f9342e6eba2842e313492a71749617523e513cda12fa58e859bf1e"
+                },
+                {
+                  "file": "millikan-rise-contact-3840-chalkboard-stop.png",
+                  "bytes": 1426073,
+                  "sha256": "63d5a3873f98af6a03eb1cccab400f915aa12f70b2a2ec1b0fb0ccf49cdff8d0"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 1033.734375,
+                    "y": 1221.25,
+                    "width": 287,
+                    "height": 142.5
+                  },
+                  "s": {
+                    "x": 422,
+                    "y": 1221.25,
+                    "width": 603.734375,
+                    "height": 142.5
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 1033.734375,
+                    "y": 1221.25,
+                    "width": 335.75,
+                    "height": 142.5
+                  },
+                  "s": {
+                    "x": 422,
+                    "y": 1221.25,
+                    "width": 603.734375,
+                    "height": 142.5
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-3840-chalkboard.webm",
+                "bytes": 1078757,
+                "sha256": "2c31e4e0c81624e0ccabfdc098030272fe4cb255d2322219f864f6aa6e6d294d"
+              }
+            }
+          ]
+        },
+        "decoder": {
+          "raw": "77d3fefa425836a8e9aea49c5be920bcfda098cf1d18ac79cd7ac6a4f6247387",
+          "rows": [
+            {
+              "file": "millikan-rise-contact-390-chalkboard.webm",
+              "input": "845d2f8946b330922cda413093e3b0f61da083625bafaef9c42b127c86a4bee1",
+              "codec": "vp8",
+              "w": 342,
+              "h": 756,
+              "frames": 89,
+              "digest": "b1b5f6dc456d21c8a69775422bd1351f23b838deca7aba621fb3e0eab31485db",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-rise-contact-390-chalkboard.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-1024-chalkboard.webm",
+              "input": "744b8903d4ef2664565ad46c2f6c848e026d47eaccfa9494eb6295e771963cc6",
+              "codec": "vp8",
+              "w": 972,
+              "h": 509,
+              "frames": 75,
+              "digest": "14a79b74cbe80d371ad28e6fc95c4ce4341c8203ef535731421f5205da6fbd56",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-rise-contact-1024-chalkboard.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-1280-chalkboard.webm",
+              "input": "373d0fd398cd0d78c01759ec8e657e63bfa2bea4625033bf400cd0e0ccf2f16a",
+              "codec": "vp8",
+              "w": 1215,
+              "h": 642,
+              "frames": 72,
+              "digest": "28019a32e82d1de999dee89ed7d2e008e08ccfe4ab99d4c640b8d235b16c3ea4",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-rise-contact-1280-chalkboard.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-free-fall-1440-chalkboard.webm",
+              "input": "280a28435daabbd32df41c2414fcf4801ed4ef251d1917c40dc72e4d65bf8d20",
+              "codec": "vp8",
+              "w": 1366,
+              "h": 812,
+              "frames": 68,
+              "medianY": [
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                316,
+                316,
+                331,
+                343,
+                356,
+                373,
+                392,
+                437,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5,
+                459.5
+              ],
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-free-fall-1440-chalkboard.webm",
+                "-vf",
+                "crop=94:404:532:82",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-1440-chalkboard.webm",
+              "input": "464b55534082c14b470be8264ba6691d3826b299514ca1c5453f02bfb99a846a",
+              "codec": "vp8",
+              "w": 1366,
+              "h": 812,
+              "frames": 73,
+              "medianY": [
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                310,
+                300,
+                279,
+                265,
+                249,
+                230,
+                209,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162,
+                162
+              ],
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-rise-contact-1440-chalkboard.webm",
+                "-vf",
+                "crop=94:404:532:82",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-oil-drop-balance-1729-chalkboard.webm",
+              "input": "2161546a72e9a2acb25322761ed03e1497dc062d5233b7d9cdf88adc3ea7ab22",
+              "codec": "vp8",
+              "w": 1641,
+              "h": 769,
+              "frames": 87,
+              "digest": "b3bec200f05fc84f0c227a90e5593b4b402ff794e8bae7028291d807655664a9",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-oil-drop-balance-1729-chalkboard.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-1920-chalkboard.webm",
+              "input": "a7bd6488b4e4948ebdbc9abd153a6d03c110cbfd8260a197c7fdf237b0065945",
+              "codec": "vp8",
+              "w": 1822,
+              "h": 963,
+              "frames": 82,
+              "digest": "dee9b4ba1b3fd599c2c0e1800c0740f6414986e4c8bdff694ef84974ce56e8c0",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-rise-contact-1920-chalkboard.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-2560-chalkboard.webm",
+              "input": "f0d2145cb153db2dd42f8effa0238307852bd0c3c8786b11d5d371a9b7244148",
+              "codec": "vp8",
+              "w": 2430,
+              "h": 1285,
+              "frames": 60,
+              "digest": "c73b6b792acf2dbaebef498b3e089cc67417afa6b5cb34e4dfa5d742693a433c",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-rise-contact-2560-chalkboard.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-3840-chalkboard.webm",
+              "input": "2c31e4e0c81624e0ccabfdc098030272fe4cb255d2322219f864f6aa6e6d294d",
+              "codec": "vp8",
+              "w": 3645,
+              "h": 1927,
+              "frames": 37,
+              "digest": "e1d08cdbdf926fdf1ee298a7fc820cd44d2905af2089947210c02c4db5eb4cfe",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-root/millikan-rise-contact-3840-chalkboard.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 16611429384,
+        "sha256": "7a706e800a1e0d7c381d9910c550f6b30b516ed8d97c1fdec66790430e64e4f0",
+        "decodedFrames": 552,
+        "browser": {
+          "product": "trial:c01339fa6896f760f6f411cf439459022f59d140:0f83775109ddb296554bd526a8e81a7a22a1cec0",
+          "source": "d2b690a50c17a4c8c0ae3e64e1739bcfe958eac1",
+          "base": "pages",
+          "manifest": "776c8fd03ac4644f51f71c00d2f972cdb2202fc0ced766d42d1dafd467065807",
+          "rows": [
+            {
+              "key": "millikan-rise-contact",
+              "width": 390,
+              "height": 844,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-390-projector-armed.png",
+                  "bytes": 97697,
+                  "sha256": "6385b315f80eb9f4e038e6c6dc7f9d2975b7c3ac1a79c9aaf8883dc10078ccb7"
+                },
+                {
+                  "file": "millikan-rise-contact-390-projector-stop.png",
+                  "bytes": 103693,
+                  "sha256": "d7ff473ef0f3272afa912a742917056d0e62476c550f9adfe2dcc14b256b729e"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 229.265625,
+                    "y": 461.390625,
+                    "width": 74.015625,
+                    "height": 31.140625
+                  },
+                  "s": {
+                    "x": 50,
+                    "y": 459.96875,
+                    "width": 171.265625,
+                    "height": 34
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 229.265625,
+                    "y": 461.390625,
+                    "width": 86.015625,
+                    "height": 31.140625
+                  },
+                  "s": {
+                    "x": 50,
+                    "y": 459.96875,
+                    "width": 171.265625,
+                    "height": 34
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-390-projector.webm",
+                "bytes": 50067,
+                "sha256": "e58feee7c06b5fc18b4e9f93d0d0778127ea88a7ca29a8c678ae06eecb50c295"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 1024,
+              "height": 571,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-1024-projector-armed.png",
+                  "bytes": 132360,
+                  "sha256": "d543333a6b9a9a6c3eb6537c7cffe090e7b57115588d59d7efc66152a91f1822"
+                },
+                {
+                  "file": "millikan-rise-contact-1024-projector-stop.png",
+                  "bytes": 139260,
+                  "sha256": "2e325dc0f3037bccd290adfd33d801091131a4a9b1cf7777f5be0896c584e01e"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 284.46875,
+                    "y": 339.96875,
+                    "width": 78.015625,
+                    "height": 44
+                  },
+                  "s": {
+                    "x": 114,
+                    "y": 339.96875,
+                    "width": 162.46875,
+                    "height": 44
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 284.46875,
+                    "y": 339.96875,
+                    "width": 91.015625,
+                    "height": 44
+                  },
+                  "s": {
+                    "x": 114,
+                    "y": 339.96875,
+                    "width": 162.46875,
+                    "height": 44
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-1024-projector.webm",
+                "bytes": 70104,
+                "sha256": "a3f5ea1ea27a86a09f88907bec203b8ba76f4559b0566f0280c69b2a92000e5a"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 1280,
+              "height": 720,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-1280-projector-armed.png",
+                  "bytes": 175286,
+                  "sha256": "51c3a956cc6bb607e0f88964414f898cf6a44e3a220a1ed65da130f872ebacb0"
+                },
+                {
+                  "file": "millikan-rise-contact-1280-projector-stop.png",
+                  "bytes": 185402,
+                  "sha256": "281409024ce7395267dbd91ea0e0285f09bccbf167db51bfa91c547ad9720263"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 352.578125,
+                    "y": 409.734375,
+                    "width": 97,
+                    "height": 47.5
+                  },
+                  "s": {
+                    "x": 142,
+                    "y": 409.734375,
+                    "width": 202.578125,
+                    "height": 47.5
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 352.578125,
+                    "y": 409.734375,
+                    "width": 113.25,
+                    "height": 47.5
+                  },
+                  "s": {
+                    "x": 142,
+                    "y": 409.734375,
+                    "width": 202.578125,
+                    "height": 47.5
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-1280-projector.webm",
+                "bytes": 97959,
+                "sha256": "fdd1e3548c8b49a0b3b2615f79118fb52e5e03bb3dbc0d73e0c0465ba084a1ec"
+              }
+            },
+            {
+              "key": "millikan-free-fall",
+              "width": 1440,
+              "height": 900,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-free-fall-1440-projector-armed.png",
+                  "bytes": 205495,
+                  "sha256": "9b8786f05e0fed8e72bd97bdb6b3dd8d9ea195fc96b6badbbc3f5e9ec8760780"
+                },
+                {
+                  "file": "millikan-free-fall-1440-projector-stop.png",
+                  "bytes": 219823,
+                  "sha256": "8361666041099e58cc54707c3f28de767ee9328dfa9dbe1b75e79f0b16036f70"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 395.015625,
+                    "y": 471.71875,
+                    "width": 108.828125,
+                    "height": 53.4375
+                  },
+                  "s": {
+                    "x": 159.5,
+                    "y": 471.71875,
+                    "width": 227.515625,
+                    "height": 53.4375
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 395.015625,
+                    "y": 471.71875,
+                    "width": 127.09375,
+                    "height": 53.4375
+                  },
+                  "s": {
+                    "x": 159.5,
+                    "y": 471.71875,
+                    "width": 227.515625,
+                    "height": 53.4375
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 0,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 0,
+                "voltageV": 0,
+                "fieldE": 0,
+                "fieldEy": 0,
+                "phiPV": 0,
+                "phiTopV": 0,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 0,
+                "electrometerAngleDeg": 0,
+                "dropHeightMm": 0,
+                "dropVyMmS": -442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 0,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": -9.8,
+                "terminal": 1,
+                "dropContact": -1
+              },
+              "video": {
+                "file": "millikan-free-fall-1440-projector.webm",
+                "bytes": 102485,
+                "sha256": "ea2bb0e6f0be6524488ea9ade78f92d3f88df484abd02353a179691dd20537e4"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 1440,
+              "height": 900,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-1440-projector-armed.png",
+                  "bytes": 207989,
+                  "sha256": "193d7957a88d834c1b55e6603ab8fea6b33cbbbf70c130f234f429d0a6d24793"
+                },
+                {
+                  "file": "millikan-rise-contact-1440-projector-stop.png",
+                  "bytes": 220922,
+                  "sha256": "0d2a2f8e17ffdf182158c7d84776f42e0be363fe077c2a294de4d8eecbc6efa2"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 395.015625,
+                    "y": 471.71875,
+                    "width": 108.828125,
+                    "height": 53.4375
+                  },
+                  "s": {
+                    "x": 159.5,
+                    "y": 471.71875,
+                    "width": 227.515625,
+                    "height": 53.4375
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 395.015625,
+                    "y": 471.71875,
+                    "width": 127.09375,
+                    "height": 53.4375
+                  },
+                  "s": {
+                    "x": 159.5,
+                    "y": 471.71875,
+                    "width": 227.515625,
+                    "height": 53.4375
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-1440-projector.webm",
+                "bytes": 131295,
+                "sha256": "e299e23dc335b449b5d0bd3349d20b8bbef2f8d81f215eecb657ea64efa5e7f2"
+              }
+            },
+            {
+              "key": "millikan-oil-drop-balance",
+              "width": 1729,
+              "height": 863,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-oil-drop-balance-1729-projector-armed.png",
+                  "bytes": 243686,
+                  "sha256": "bb901e5e1711d5b58fb3a99598f02d9ff980702d64732ff648b026e335590be3"
+                },
+                {
+                  "file": "millikan-oil-drop-balance-1729-projector-run.png",
+                  "bytes": 252512,
+                  "sha256": "290a7c7feb1a93dd007bd3ffcc1b58061a47122ce412f151a1d37815d5801e5b"
+                },
+                {
+                  "file": "millikan-oil-drop-balance-1729-projector-paused.png",
+                  "bytes": 256041,
+                  "sha256": "45c616fe2962c0eb0948b1c32d25b8710e320b0fda12d6e7da79281275a33c77"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 514.203125,
+                    "y": 493.546875,
+                    "width": 116.75,
+                    "height": 57.421875
+                  },
+                  "s": {
+                    "x": 261.921875,
+                    "y": 493.546875,
+                    "width": 244.28125,
+                    "height": 57.421875
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "run",
+                  "x": {
+                    "x": 514.203125,
+                    "y": 493.546875,
+                    "width": 116.75,
+                    "height": 57.421875
+                  },
+                  "s": {
+                    "x": 261.921875,
+                    "y": 493.546875,
+                    "width": 244.28125,
+                    "height": 57.421875
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "paused",
+                  "x": {
+                    "x": 514.203125,
+                    "y": 493.546875,
+                    "width": 116.75,
+                    "height": 57.421875
+                  },
+                  "s": {
+                    "x": 261.921875,
+                    "y": 493.546875,
+                    "width": 244.28125,
+                    "height": 57.421875
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "paused": {
+                "t": 0.05416666666666666,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 200,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 3.5416751251200003,
+                "voltageV": 200,
+                "fieldE": 10000,
+                "fieldEy": -10000,
+                "phiPV": 100,
+                "phiTopV": 200,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 0.354167512512,
+                "electrometerAngleDeg": 32,
+                "dropHeightMm": 10,
+                "dropVyMmS": 0,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 3.2043532679999997e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 0,
+                "terminal": 0,
+                "dropContact": 0,
+                "terminalVelocityMmS": 0
+              },
+              "video": {
+                "file": "millikan-oil-drop-balance-1729-projector.webm",
+                "bytes": 105517,
+                "sha256": "f0460b136e07d25ae1181dcd72c5292186cf19e5a4d52e7a9f1dc651d8fb4c2b"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 1920,
+              "height": 1080,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-1920-projector-armed.png",
+                  "bytes": 293332,
+                  "sha256": "a24e386fd5afbcd32f711c2cc90092e345194c6d0e2da1ea328a80c0c7c15edd"
+                },
+                {
+                  "file": "millikan-rise-contact-1920-projector-stop.png",
+                  "bytes": 309805,
+                  "sha256": "8d4133a7ed496becfcdd8ec3ceba2676b791a95b2134c5a5125cbe52a269745d"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 522.734375,
+                    "y": 612.625,
+                    "width": 144.453125,
+                    "height": 71.25
+                  },
+                  "s": {
+                    "x": 212,
+                    "y": 612.625,
+                    "width": 302.734375,
+                    "height": 71.25
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 522.734375,
+                    "y": 612.625,
+                    "width": 168.8125,
+                    "height": 71.25
+                  },
+                  "s": {
+                    "x": 212,
+                    "y": 612.625,
+                    "width": 302.734375,
+                    "height": 71.25
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-1920-projector.webm",
+                "bytes": 160325,
+                "sha256": "abc1ebef6afe1ce7ca9c4a15b918ef2baa46a0e71da33aaaec9adfdf032bfc02"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 2560,
+              "height": 1440,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-2560-projector-armed.png",
+                  "bytes": 409158,
+                  "sha256": "682b12eac54c043d28e21505335714911e23ef939c2935a3e027eb953050e3a3"
+                },
+                {
+                  "file": "millikan-rise-contact-2560-projector-stop.png",
+                  "bytes": 436466,
+                  "sha256": "3537b4f978dd1d6c564524419e82d32579354dde68369260104095fff90547cc"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 693.15625,
+                    "y": 815.484375,
+                    "width": 192.015625,
+                    "height": 95
+                  },
+                  "s": {
+                    "x": 282,
+                    "y": 815.484375,
+                    "width": 403.15625,
+                    "height": 95
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 693.15625,
+                    "y": 815.484375,
+                    "width": 224.515625,
+                    "height": 95
+                  },
+                  "s": {
+                    "x": 282,
+                    "y": 815.484375,
+                    "width": 403.15625,
+                    "height": 95
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-2560-projector.webm",
+                "bytes": 287691,
+                "sha256": "dd84c78be6f627e0e20caa5da6366c1de8d261e47448e3d860597902884ffd10"
+              }
+            },
+            {
+              "key": "millikan-rise-contact",
+              "width": 3840,
+              "height": 2160,
+              "palette": "projector",
+              "images": [
+                {
+                  "file": "millikan-rise-contact-3840-projector-armed.png",
+                  "bytes": 667461,
+                  "sha256": "0d5cbb27f5bfb9e870880c4d500da9b0d93f6e96170510fef0b28a71d0a5a0cb"
+                },
+                {
+                  "file": "millikan-rise-contact-3840-projector-stop.png",
+                  "bytes": 714555,
+                  "sha256": "811c763ca6436df24c4d60045a13ef7e25875a0fb9245e5dd48a3cd59422fd64"
+                }
+              ],
+              "status": "OK",
+              "errors": [],
+              "points": [
+                {
+                  "tag": "armed",
+                  "x": {
+                    "x": 1033.734375,
+                    "y": 1221.25,
+                    "width": 287,
+                    "height": 142.5
+                  },
+                  "s": {
+                    "x": 422,
+                    "y": 1221.25,
+                    "width": 603.734375,
+                    "height": 142.5
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                },
+                {
+                  "tag": "stop",
+                  "x": {
+                    "x": 1033.734375,
+                    "y": 1221.25,
+                    "width": 335.75,
+                    "height": 142.5
+                  },
+                  "s": {
+                    "x": 422,
+                    "y": 1221.25,
+                    "width": 603.734375,
+                    "height": 142.5
+                  },
+                  "hit": true,
+                  "horizontal": 0,
+                  "opacity": "1"
+                }
+              ],
+              "rate": "0.1",
+              "contact": {
+                "t": 0.04517539514490636,
+                "switchMode": "closed-const-u",
+                "groundMode": "bottom",
+                "sourceVoltageU0": 400,
+                "distanceMm": 20,
+                "areaRatioS": 1,
+                "dielectricEr": 1,
+                "oilDropEnabled": true,
+                "dropChargeSteps": 2,
+                "capacitancePF": 17.708375625600002,
+                "chargeNC": 7.0833502502400005,
+                "voltageV": 400,
+                "fieldE": 20000,
+                "fieldEy": -20000,
+                "phiPV": 160,
+                "phiTopV": 400,
+                "phiBottomV": 0,
+                "storedEnergyUJ": 1.416670050048,
+                "electrometerAngleDeg": 64,
+                "dropHeightMm": 20,
+                "dropVyMmS": 442.71887242008233,
+                "dropChargeC": -3.204353268e-19,
+                "dropMassKg": 3.2697482326530605e-16,
+                "dropElectricForceN": 6.408706535999999e-15,
+                "dropWeightN": 3.2043532679999997e-15,
+                "dropDragForceN": 0,
+                "dropAcceleration": 9.8,
+                "terminal": 1,
+                "dropContact": 1
+              },
+              "video": {
+                "file": "millikan-rise-contact-3840-projector.webm",
+                "bytes": 390320,
+                "sha256": "0b84bfec23865482935a0c9d4a3231297afdefe7631c98ca77a2b6cc156d9ab8"
+              }
+            }
+          ]
+        },
+        "decoder": {
+          "raw": "7a706e800a1e0d7c381d9910c550f6b30b516ed8d97c1fdec66790430e64e4f0",
+          "rows": [
+            {
+              "file": "millikan-rise-contact-390-projector.webm",
+              "input": "e58feee7c06b5fc18b4e9f93d0d0778127ea88a7ca29a8c678ae06eecb50c295",
+              "codec": "vp8",
+              "w": 342,
+              "h": 756,
+              "frames": 82,
+              "digest": "ddd8cda6f727dd20abb573bcc1067322933b044ca28c089b39f5b1edbe3b5d86",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-rise-contact-390-projector.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-1024-projector.webm",
+              "input": "a3f5ea1ea27a86a09f88907bec203b8ba76f4559b0566f0280c69b2a92000e5a",
+              "codec": "vp8",
+              "w": 972,
+              "h": 509,
+              "frames": 73,
+              "digest": "a6ccf134f00a602abc73664d87717aede2995f79e885723fb969742a1209fd35",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-rise-contact-1024-projector.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-1280-projector.webm",
+              "input": "fdd1e3548c8b49a0b3b2615f79118fb52e5e03bb3dbc0d73e0c0465ba084a1ec",
+              "codec": "vp8",
+              "w": 1215,
+              "h": 642,
+              "frames": 67,
+              "digest": "40a39b2076d6613b1c4d669061215fe3bff46a62658f3646fded3e011aabe836",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-rise-contact-1280-projector.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-free-fall-1440-projector.webm",
+              "input": "ea2bb0e6f0be6524488ea9ade78f92d3f88df484abd02353a179691dd20537e4",
+              "codec": "vp8",
+              "w": 1366,
+              "h": 812,
+              "frames": 64,
+              "medianY": [
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                312,
+                316,
+                316,
+                322,
+                331,
+                343,
+                356,
+                392,
+                413,
+                437,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459,
+                459
+              ],
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-free-fall-1440-projector.webm",
+                "-vf",
+                "crop=94:404:532:82",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ],
+              "population": [
+                227,
+                227,
+                237,
+                240,
+                239,
+                239,
+                242,
+                242,
+                242,
+                242,
+                247,
+                248,
+                250,
+                250,
+                250,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                247,
+                244,
+                243,
+                243,
+                246,
+                247,
+                251,
+                248,
+                242,
+                247,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245,
+                245
+              ],
+              "framesKept": [
+                "millikan-free-fall-1440-projector-frame-0.ppm",
+                "millikan-free-fall-1440-projector-frame-39.ppm",
+                "millikan-free-fall-1440-projector-frame-41.ppm",
+                "millikan-free-fall-1440-projector-frame-42.ppm",
+                "millikan-free-fall-1440-projector-frame-43.ppm",
+                "millikan-free-fall-1440-projector-frame-44.ppm",
+                "millikan-free-fall-1440-projector-frame-45.ppm",
+                "millikan-free-fall-1440-projector-frame-46.ppm",
+                "millikan-free-fall-1440-projector-frame-47.ppm",
+                "millikan-free-fall-1440-projector-frame-48.ppm",
+                "millikan-free-fall-1440-projector-frame-63.ppm"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-1440-projector.webm",
+              "input": "e299e23dc335b449b5d0bd3349d20b8bbef2f8d81f215eecb657ea64efa5e7f2",
+              "codec": "vp8",
+              "w": 1366,
+              "h": 812,
+              "frames": 67,
+              "medianY": [
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                311,
+                306,
+                306,
+                291,
+                279,
+                265,
+                249,
+                230,
+                185,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163,
+                163
+              ],
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-rise-contact-1440-projector.webm",
+                "-vf",
+                "crop=94:404:532:82",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ],
+              "population": [
+                223,
+                223,
+                233,
+                240,
+                245,
+                245,
+                251,
+                251,
+                251,
+                251,
+                250,
+                250,
+                248,
+                246,
+                248,
+                248,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                250,
+                242,
+                242,
+                250,
+                242,
+                245,
+                243,
+                239,
+                249,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257,
+                257
+              ],
+              "framesKept": [
+                "millikan-rise-contact-1440-projector-frame-0.ppm",
+                "millikan-rise-contact-1440-projector-frame-38.ppm",
+                "millikan-rise-contact-1440-projector-frame-40.ppm",
+                "millikan-rise-contact-1440-projector-frame-41.ppm",
+                "millikan-rise-contact-1440-projector-frame-42.ppm",
+                "millikan-rise-contact-1440-projector-frame-43.ppm",
+                "millikan-rise-contact-1440-projector-frame-44.ppm",
+                "millikan-rise-contact-1440-projector-frame-45.ppm",
+                "millikan-rise-contact-1440-projector-frame-46.ppm",
+                "millikan-rise-contact-1440-projector-frame-66.ppm"
+              ]
+            },
+            {
+              "file": "millikan-oil-drop-balance-1729-projector.webm",
+              "input": "f0460b136e07d25ae1181dcd72c5292186cf19e5a4d52e7a9f1dc651d8fb4c2b",
+              "codec": "vp8",
+              "w": 1641,
+              "h": 769,
+              "frames": 42,
+              "digest": "643f174b63d361daa13745610faec8d423da27f226a1c8384fbf1a2602301c94",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-oil-drop-balance-1729-projector.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-1920-projector.webm",
+              "input": "abc1ebef6afe1ce7ca9c4a15b918ef2baa46a0e71da33aaaec9adfdf032bfc02",
+              "codec": "vp8",
+              "w": 1822,
+              "h": 963,
+              "frames": 58,
+              "digest": "0bc87256937cc130ed80448cbcaf24a31837bf8e1322011f77530a19b5d32372",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-rise-contact-1920-projector.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-2560-projector.webm",
+              "input": "dd84c78be6f627e0e20caa5da6366c1de8d261e47448e3d860597902884ffd10",
+              "codec": "vp8",
+              "w": 2430,
+              "h": 1285,
+              "frames": 67,
+              "digest": "04f6b946ac874fdfbcdcad70ae57eda4c962eaad9dded2343b3dbc20656a4964",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-rise-contact-2560-projector.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            },
+            {
+              "file": "millikan-rise-contact-3840-projector.webm",
+              "input": "0b84bfec23865482935a0c9d4a3231297afdefe7631c98ca77a2b6cc156d9ab8",
+              "codec": "vp8",
+              "w": 3645,
+              "h": 1927,
+              "frames": 32,
+              "digest": "cdd6e68201d0c45bf46f991695203ee1e04522210fef0426992343f72a2b4fd2",
+              "recipe": [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                "evidence/teaching-recorder-pages/millikan-rise-contact-3840-projector.webm",
+                "-vf",
+                "scale=96:56",
+                "-fps_mode",
+                "passthrough",
+                "-f",
+                "rawvideo",
+                "-pix_fmt",
+                "rgb24",
+                "-"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "disposition": "Promote exact R2 overlay into the isolated A01 line; bind both release manifests and recheck reachable exports, platform and changed dependencies before using this evidence. No formal or whole-item pass."
+}
