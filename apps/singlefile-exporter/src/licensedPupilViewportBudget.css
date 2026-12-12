@@ -1,0 +1,4 @@
+/* An open trace keeps a real plot and both channel selectors; allocate the plot its actual reading width rather than charging the stage both a 365px plot and oversized outer gutters. This stylesheet is compiled ONLY into the independently listed teaching files. */
+@media(min-width:900px){
+[data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section:has(>div:not([hidden]) [data-testid="sf-uplot"]){grid-template-columns:minmax(0,1fr) clamp(190px,20vw,296px);padding-inline:2px;column-gap:3px;}
+}

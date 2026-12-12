@@ -1928,3 +1928,17 @@ input[type="range"].pf-slider::-moz-range-thumb {
 @media (min-width: 900px) and (orientation: landscape) {
   [data-model-id="em-electrostatic-field"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] { max-height: none; }
 }
+
+/* F02 already owns a scrollable stage dock. Never clip the live temperature
+   range halfway through a digit with a second, nested 24vh viewport. */
+@media (min-width:900px) and (orientation:landscape) {
+  [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] { max-height:none; }
+}
+
+/* Short and very wide displays: reserve vertical space for all the MD
+ * statistical readouts without changing any mathematical glyph or scale.
+ * At 1024x571 the prior outer rail needed 26 more pixels, not a smaller font. */
+@media(min-width:900px) and (max-height:920px) and (orientation:landscape){
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="fullscreen-formula"]:has([data-readout-id="speed-statistics"]) { padding-block:4px; }
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="stage-formula-readouts"]:has([data-readout-id="speed-statistics"]) { margin-block-start:2px; padding-block-start:2px; }
+}

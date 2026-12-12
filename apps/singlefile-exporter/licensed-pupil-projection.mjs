@@ -101,8 +101,133 @@ const cases={
     "wedge-convex-defect"
   ]
 };
+const added = {
+  "circuit-dc-capacitor-mna": [
+    "bridge-capacitor-polarity",
+    "closed-circuit-max-power",
+    "closed-power-short-circuit",
+    "divider-lamp-measurement",
+    "nonlinear-diode-iv",
+    "nonlinear-lamp-iv",
+    "rc-charging-curve",
+    "rc-discharging-curve",
+    "series-parallel-branches"
+  ],
+  "optics-ray-studio": [
+    "double-slit-interference",
+    "optical-fiber",
+    "parallel-glass-slab",
+    "prism-dispersion",
+    "thin-lens-real-image",
+    "tir-water-air"
+  ],
+  "em-ac-generator-rms": [
+    "dc-ac-superposition",
+    "full-wave-rectifier-rms",
+    "half-wave-rectifier-rms",
+    "sine-ac-neutral-plane"
+  ],
+  "em-lc-rlc-oscillation": [
+    "lc-free-energy-exchange",
+    "lc-lossless-detuned",
+    "lc-lossless-resonance",
+    "lc-zero-excitation",
+    "rlc-critical-decay",
+    "rlc-damped-decay",
+    "rlc-detuned-driven",
+    "rlc-overdamped-decay",
+    "rlc-series-resonance-peak"
+  ],
+  "em-transformer-grid": [
+    "grid-10x-reference",
+    "grid-infeasible-request",
+    "grid-zero-power",
+    "high-voltage-10x-vs-20x"
+  ],
+  "em-wireframe-rotation": [
+    "circle-gradient-flux",
+    "disk-driven-power",
+    "disk-reverse-drive",
+    "dual-opposite-field-2x-emf",
+    "faraday-copper-disk",
+    "rotating-rod-cutting",
+    "triangle-loop-linear-emf",
+    "wireframe-offgrid-flux"
+  ],
+  "exp-mechanics-error-lab": [
+    "af-ideal-compensated-origin"
+  ],
+  "mech-block-conveyor": [
+    "conveyor-horizontal-startup",
+    "conveyor-misconception-positive-friction",
+    "plank-smooth-ground-momentum"
+  ],
+  "mech-constrained-velocity": [
+    "boat-dock-winch",
+    "dual-rope-asymmetric",
+    "ladder-sliding-wall",
+    "wedge-vertical-rod"
+  ],
+  "mech-dynamic-equilibrium": [
+    "active-pulley-symmetry",
+    "fixed-rod-support-moment",
+    "hemisphere-suspended-rope",
+    "hinged-rod-compression-tension",
+    "similar-triangle-support"
+  ],
+  "mech-shm-resonance": [
+    "damped-phase-spiral",
+    "forced-resonance-peak",
+    "large-angle-nonisochronous",
+    "small-angle-pendulum-reference",
+    "undamped-resonance",
+    "zero-angle-equilibrium"
+  ],
+  "mech-vertical-circular": [
+    "inner-loop-critical",
+    "inner-loop-side-turn",
+    "inner-loop-subcritical"
+  ],
+  "optics-wave-interference": [
+    "air-wedge-concave-defect",
+    "grating-missing-order-3",
+    "grating-overlap-invalid",
+    "grating-rational-missing",
+    "grating-single-slit",
+    "newton-bright-center",
+    "newton-dense-outer-rings",
+    "newtons-rings-standard",
+    "wedge-zero-angle"
+  ],
+  "thermo-piston-gas-laws": [
+    "cylinder-cooling-hit-pin",
+    "cylinder-pin-detach",
+    "mercury-horizontal-reference",
+    "mercury-spill-conserved",
+    "mercury-tube-inverted-spill",
+    "pump-injection-stages",
+    "pump-zero-stroke",
+    "vacuum-pump-boyle-strokes"
+  ]
+};
+const layoutByClassroom={
+  "thermo-piston-gas-laws/vacuum-pump-boyle-strokes": "licensedThermoHeading",
+  "mech-block-conveyor/conveyor-horizontal-startup": "licensedMotionTrace",
+  "mech-block-conveyor/conveyor-misconception-positive-friction": "licensedMotionTrace",
+  "mech-block-conveyor/plank-smooth-ground-momentum": "licensedMotionTrace",
+  "mech-constrained-velocity/boat-dock-winch": "licensedMotionTrace",
+  "thermo-piston-gas-laws/mercury-horizontal-reference": "licensedThermoHeading",
+  "thermo-piston-gas-laws/mercury-spill-conserved": "licensedThermoHeading",
+  "thermo-piston-gas-laws/mercury-tube-inverted-spill": "licensedThermoHeading",
+  "thermo-piston-gas-laws/pump-injection-stages": "licensedThermoHeading",
+  "thermo-piston-gas-laws/pump-zero-stroke": "licensedThermoHeading",
+  "mech-constrained-velocity/dual-rope-asymmetric": "licensedMotionTrace",
+  "mech-constrained-velocity/ladder-sliding-wall": "licensedMotionTrace",
+  "mech-constrained-velocity/wedge-vertical-rod": "licensedMotionTrace"
+};
 export function licensedPupilProjectionPlugin(model,authored,embedded) {
-  const keys=cases[model]; if(!keys||embedded||!keys.includes(authored))return [];
+  const layout=layoutByClassroom[model+"/"+authored];
+  const additional=!!added[model]?.includes(authored),keys=additional?added[model]:cases[model]; if(!keys||embedded||!keys.includes(authored))return [];
   const edits=[
     ["  const [parameterPanelOpen,setParameterPanelOpen]=useState(()=>!window.matchMedia('(max-width: 600px)').matches);",
      "  const [parameterPanelOpen,setParameterPanelOpen]=useState(()=>!window.matchMedia('(max-width: 600px)').matches);\n  const [licensedProjection,toggleLicensedProjection]=useLicensedProjection(activePresetId,"+JSON.stringify(keys)+",bigScreen,parameterPanelOpen,setBigScreen,setParameterPanelOpen);"],
@@ -123,7 +248,8 @@ export function licensedPupilProjectionPlugin(model,authored,embedded) {
   );
   return [{name:'physforge-explicit-native-classroom-projection',enforce:'pre',transform(code,id){
     if(!id.replace(/\\/g,'/').endsWith('/src/SingleFileApp.tsx'))return null;
+    if(additional){const dep=edits.find(r=>r[0]==='waveNodeSpan,zeroExcitationScope]);');if(!dep)this.error('licensed chart effect contract changed');dep[1]=dep[1].replace(',licensedProjection,',",licensedProjection && matchMedia('(min-width:900px)').matches,");}
     for(const [from,to]of edits){if(code.split(from).length!==2)this.error('Pupil native adapter requires source review: '+from.slice(0,45));code=code.replace(from,()=>to);}
-    return {code:(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './licensedPupilProjection.js';\n"+code,map:null};
+    return {code:(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './licensedPupilProjection.js';\n"+code,map:null};
   }}];
 }
