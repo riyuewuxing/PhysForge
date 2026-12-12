@@ -195,6 +195,7 @@ function excalidrawPagehidePlugin(): Plugin {
 }
 
 export default defineConfig({
+  define: { __PHYSFORGE_E02_OWNER_VIEWPORT__: 'true' },
   base: normalizedBasePath,
   plugins: [
     react(),

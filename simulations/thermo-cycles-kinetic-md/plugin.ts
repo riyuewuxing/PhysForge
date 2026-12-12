@@ -17,7 +17,7 @@ const paramSchema: readonly ParamFieldSpec<ThermoCycleMdParams>[] = [
     label: '热学体系',
     defaultValue: 'kinetic-md-box',
     options: [
-      { value: 'kinetic-md-box', label: '空间哈希硬球分子 MD + 布朗运动' },
+      { value: 'kinetic-md-box', label: '二维硬盘气体 MD' },
       { value: 'cycle-carnot', label: '卡诺循环 (等温 + 绝热)' },
       { value: 'cycle-rect-pv', label: 'P-V 矩形热力学循环' }
     ]

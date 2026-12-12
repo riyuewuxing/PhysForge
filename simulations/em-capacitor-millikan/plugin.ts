@@ -1,7 +1,7 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { measureCompactE02OwnerLayout } from '../../packages/sim-sdk/src/measureOwnerViewport.js';
 import { type Viewport, createWorldMapper, defineSimulationPlugin, type ControlHandle, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
-import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, fittedCapacitorOwnerLanes, placeManualCapacitorOwnerLanes, type CapOwnerViewport, isClosedVoltageStudy, isOpenDistanceStudy, type CapOwnerLane } from './layout.js';
+import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, fittedPlateControls, fittedCapacitorOwnerLanes, placeManualCapacitorOwnerLanes, type CapOwnerViewport, isClosedVoltageStudy, isOpenDistanceStudy, type CapOwnerLane } from './layout.js';
 import { capacitorMillikanPresets } from './presets.js';
 import {
   checkInvariants,
@@ -397,7 +397,8 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
       // cannot fit an editor, don't silently fall back to covered stage chips.
       return lanes?groups.map((group,i)=>({...group,ownerLane:lanes[i]})):[];
     }
-    return groups;
+    const landscape=fittedPlateControls(p,viewport);
+    return landscape?.length===groups.length?groups.map((group,i)=>({...group,ownerLane:landscape[i]})):groups;
   }
 });
 

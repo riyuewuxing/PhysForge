@@ -17,7 +17,7 @@ export const estimateCapLabel:Measure=(text,font)=>Array.from(text).reduce((w,c)
 const allLayers=new Set(['plates','oilDrop','electrometer']);
 /** Model-local compact owner reservation. Hosts already fit these bounds around
  * their live chrome, so no pose guesses or host-specific pixel offsets apply. */
-export interface CapOwnerLane {x:number;y:number;top:number;bottom:number;editorWidth:number}
+export interface CapOwnerLane {x:number;y:number;top:number;bottom:number;editorWidth:number;measuredEditorLeft?:number}
 type CapOwnerShelf = {bounds:CapSafeRect;lanes:readonly [CapOwnerLane,CapOwnerLane]};
 type FittedCapViewport=Viewport&{capacitorOwnerFit?:{key:string;lanes:CapOwnerShelf['lanes']}};
 const ownerFitKey=(p:CapacitorMillikanParams,v:Viewport)=>JSON.stringify([
@@ -212,6 +212,107 @@ export function capacitorBoundsFit(s:CapacitorMillikanState,p:CapacitorMillikanP
   const b=capacitorContentBounds(capacitorLayout(s,p,v,allLayers,measure));
   return b.left>=safe.left-.01&&b.right<=safe.right+.01&&b.top>=safe.top-.01&&b.bottom<=safe.bottom+.01;
 }
+
+/** Additional measured owner lanes for a fitted landscape teaching board.
+ * These are not physical handles. The physical anchors, hit segments and
+ * scientific camera remain unchanged. Keep every compact/manual path above.
+ * Each slot is scoped to this precise fitted camera and current parameters. */
+type LandscapeFit = Viewport & {plateControls?:{key:string;lanes:CapOwnerLane[]}};
+const plateKey=(p:CapacitorMillikanParams,v:Viewport)=>JSON.stringify([ownerFitKey(p,v),p.dropStartFrac,p.dropChargeSteps]);
+export function fittedPlateControls(p:CapacitorMillikanParams,v?:Viewport){
+  const meta=(v as LandscapeFit|undefined)?.plateControls;
+  return v&&meta?.key===plateKey(p,v)?meta.lanes:undefined;
+}
+
+function reservePlateControls(p:CapacitorMillikanParams,v:LandscapeFit,safe:CapSafeRect,q:ReturnType<typeof capacitorLayout>){
+  delete v.plateControls;
+  if(v.width<=500||safe.right-safe.left<445||safe.bottom-safe.top<165||q.ownerShelf)return;
+  const g=capacitorGeometry(p),m=createWorldMapper(v),x=m.toX,y=m.toY,d=g.halfD;
+  const left=x(g.left),right=x(g.right),top=y(d),bottom=y(-d);
+  const box=(l:number,r:number,t:number,b:number):CapSafeRect=>({left:l,right:r,top:t,bottom:b});
+  const point=(px:number,py:number,r=24)=>box(px-r,px+r,py-r,py+r);
+  const blocked:CapSafeRect[]=[box(x(-1.74)-24,x(-1.74)+24,top-24,bottom+24),point(x(g.topLeft),top),point(q.probe.x,q.probe.y)];
+  if(p.oilDropEnabled)blocked.push(point(q.drop.x,q.drop.y));
+  if(p.groundMode!=='none'){
+    const up=p.groundMode==='top',a=up?g.topRight:1.5,b=up?d:-d;
+    blocked.push(box(x(a)-24,x(a+.2)+24,y(b+(up ? .17 : 0))-24,y(b-(up?0:.17))+24));
+  }
+  const busy:CapSafeRect[]=[...q.boxes];
+  // Whether air or a filled dielectric, preserve the overlap edges and the
+  // blue/red glow of both plates; the gap may be only a few pixels.
+  busy.push(box(left-1,left+1,top,bottom),box(right-1,right+1,top,bottom));
+  for(const b of q.boxes)if(b.id==='top-plate'||b.id==='bottom-plate'){
+    busy.push(box(b.left-5,b.right+5,b.top-6,b.bottom+6));
+  }
+  for(const b of q.boxes)if(b.id==='drop-dot')busy.push(box(b.left-9,b.right+9,b.top-9,b.bottom+9));
+  const field=computeCapacitorMetrics(p).fieldEy;
+  if(field!==0){
+    const count=Math.max(2,Math.min(6,Math.floor(m.len(g.right-g.left)/21)));
+    for(let i=1;i<=count;i++){
+      const xx=left+i*(right-left)/(count+1),tip=y(.62*d*Math.sign(field));
+      // The head needs extra horizontal clearance only at the arrow tip.
+      busy.push(box(xx-1,xx+1,y(.62*d),y(-.62*d)),point(xx,tip,5));
+      for(const cy of [top+q.glyphOffset,bottom-q.glyphOffset])busy.push(point(xx,cy,8));
+    }
+  }
+  const anchors=[{x:(left+right)/2,y:y(0),w:28}];
+  if(p.switchMode==='closed-const-u'){
+    // When the nominal voltage caption falls outside the measured canvas,
+    // attach to the top electrode itself, never to an off-screen point.
+    const label=y(d+.35);
+    anchors.push({x:x(0),y:label<safe.top+15?top:label,w:30});
+  }
+  if(p.oilDropEnabled)anchors.push({...q.drop,w:65});
+  const lanes:CapOwnerLane[]=[],chips:CapSafeRect[]=[];
+  const touches=(a:CapSafeRect,b:CapSafeRect,k:number)=>a.left<b.right+k&&a.right>b.left-k&&a.top<b.bottom+k&&a.bottom>b.top-k;
+  // The trigger's real width differs from the host's 114px handle exclusion.
+  // Give both rectangles their own test. Evaluate all extrema of the free
+  // intervals incl. narrow corridors between arrows, at ordinary CSS pixels.
+  // Half a pixel remains for the difference between the actual measured
+  // 27.42/29.59/64.02px triggers and their integer ceilings (150px limit).
+  const slots=(width:number,height:number,ax:number,ay:number,trigger:boolean)=>{
+    const xs=new Set<number>(),ys=new Set<number>();
+    const minX=Math.ceil(Math.max(safe.left+1,18)),maxX=Math.floor(safe.right-(trigger?CHIP_WIDTH:width)-1);
+    const minY=Math.ceil(safe.top+1),maxY=Math.floor(safe.bottom-height-1);
+    const add=(list:Set<number>,z:number,lo:number,hi:number)=>{
+      for(const v of [Math.floor(z),Math.ceil(z)])if(v>=lo&&v<=hi)list.add(v);
+    };
+    const sx=(u:number)=>add(xs,u,minX,maxX),sy=(u:number)=>add(ys,u,minY,maxY);
+    sx(minX);sx(maxX);sx(ax-width/2);sy(minY);sy(maxY);sy(ay-height/2);
+    for(const b of [...busy,...chips]){
+      if(!b)continue;
+      sx(b.right+3);sx(b.left-width-3);sy(b.bottom+3);sy(b.top-height-3);
+    }
+    if(trigger)for(const b of blocked){
+      sx(b.right+1);sx(b.left-CHIP_WIDTH-1);sy(b.bottom+1);sy(b.top-height-1);
+    }
+    let score=Infinity,best:CapSafeRect|undefined;
+    for(const l of xs)for(const t of ys){
+      const dx=l+width/2-ax,dy=t+height/2-ay,cost=dx*dx+dy*dy;
+      if(cost>=score||(trigger&&cost>149.5*149.5))continue;
+      const b=box(l,l+width,t,t+height);
+      if(trigger&&blocked.some(o=>touches(o,{...b,right:l+CHIP_WIDTH},1)))continue;
+      if(busy.some(o=>touches(o,b,3))||chips.some(o=>touches(o,b,3)))continue;
+      score=cost;best=b;
+    }
+    return best;
+  };
+  for(const [i,a]of Array.from(anchors.entries()).reverse()){
+    const b=slots(a.w,CHIP_HEIGHT,a.x,a.y,true);
+    if(!b)return;
+    chips[i]=b;
+  }
+  for(const [i,b]of chips.entries()){
+    const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+    // Only one popover can be open. A wide editor must not force a trigger
+    // away from its own object, or cover the labels under a narrow trigger.
+    const h=(i===2?slots(164,174,cx,cy,false):undefined)??slots(148,76,cx,cy,false)??slots(132,72,cx,cy,false);
+    if(!h)return;
+    lanes[i]={x:b.left-12,y:cy,top:h.top,bottom:h.bottom,editorWidth:h.right-h.left,measuredEditorLeft:h.left};
+  }
+  v.plateControls={key:plateKey(p,v),lanes};
+}
+
 export function fitCapacitorViewport(p:CapacitorMillikanParams,v:Viewport,safe:CapSafeRect,measure:Measure=estimateCapLabel):Viewport|null{
   const w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<220||h<160)return null;
@@ -239,6 +340,7 @@ export function fitCapacitorViewport(p:CapacitorMillikanParams,v:Viewport,safe:C
     // when the already-shared scalar positioning asks for the certified slot.
     if(chipsClear)fitted.capacitorOwnerFit={key:ownerFitKey(p,fitted),lanes:shelf.lanes};
   }
+  if(measure!==estimateCapLabel)reservePlateControls(p,fitted,safe,layout);
   return fitted;
 }
 export function capacitorInitialView(p:CapacitorMillikanParams,v:{width:number;height:number}){

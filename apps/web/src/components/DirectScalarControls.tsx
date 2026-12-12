@@ -1,6 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactElement, type ReactNode } from 'react';
 import { worldToScreen, type ControlHandle, type DirectScalarLayoutContext, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 
+declare const __PHYSFORGE_E02_OWNER_VIEWPORT__: boolean;
+
 export type DirectScalarSurface = {
   source: SimulationPluginV2;
   params: ParamRecord;
@@ -23,7 +25,7 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
       continue;
     }
     const { viewport } = surface;
-    const compactLane = (group as typeof group & {ownerLane?:{x:number;y:number;top:number;bottom:number;editorWidth?:number}}).ownerLane;
+    const compactLane = (group as typeof group & {ownerLane?:{x:number;y:number;top:number;bottom:number;editorWidth?:number;measuredEditorLeft?:number}}).ownerLane;
     const { x, y } = compactLane ?? worldToScreen(group.position.x, group.position.y, viewport);
     if (!(x >= 5 && x <= viewport.width - 5 && y >= 5 && y <= viewport.height - 5)) {
       child.hidden = true;
@@ -48,7 +50,7 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
     const editorWidth = Math.min(compactLane?.editorWidth ?? 218, right - 10);
     child.style.left = left + 'px';
     child.style.setProperty('--pf-direct-local-editor-width', editorWidth + 'px');
-    child.style.setProperty('--pf-direct-local-editor-left', (Math.max(5, Math.min(right - editorWidth - 5, left)) - left) + 'px');
+    child.style.setProperty('--pf-direct-local-editor-left', (Math.max(5, Math.min(right - editorWidth - 5, (typeof __PHYSFORGE_E02_OWNER_VIEWPORT__ === 'undefined' || __PHYSFORGE_E02_OWNER_VIEWPORT__) ? compactLane?.measuredEditorLeft ?? left : left)) - left) + 'px');
     child.style.top = place.t + 'px';
     child.style.setProperty('--pf-direct-local-rise', compactLane ? (compactLane.top - place.t) + 'px' : y > viewport.height / 2 ? 'auto' : '100%');
     child.style.setProperty('--pf-direct-local-fall', !compactLane && y > viewport.height / 2 ? '100%' : 'auto');
