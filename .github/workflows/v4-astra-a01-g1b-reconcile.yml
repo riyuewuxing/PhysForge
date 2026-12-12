@@ -1,0 +1,140 @@
+name: 'A01 G1b one-pin reconciliation, bind exact retained production files and audit 27 named historical pupils'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g1b-reconcile.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 7456c4ec552156ac704e38d996dffb6d082347da
+  PF_UI_PRODUCT: '7456c4ec552156ac704e38d996dffb6d082347da'
+jobs:
+  engineering:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [bind, field, dynamics, lab]
+    env:
+      PF_GATE: '${{ matrix.gate }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 48
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        if: matrix.gate == 'bind'
+        with: {name: a01-2feb-joint-static, path: receipt-static, repository: riyuewuxing/PhysForge, run-id: 48780932719, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.gate == 'bind'
+        with: {name: a01-2feb-joint-physics-contracts, path: receipt-content, repository: riyuewuxing/PhysForge, run-id: 48780932719, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.gate == 'bind'
+        with: {name: a01-gap01-strict-rebind-build, path: saved-production, repository: riyuewuxing/PhysForge, run-id: 48966048629, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.gate == 'bind'
+        with: {name: a01-gap1-bases, path: retained, repository: riyuewuxing/PhysForge, run-id: 48965318577, github-token: '${{ github.token }}'}
+      - name: Use complete retained web trees only after exact promotion provenance and every byte match
+        if: matrix.gate == 'bind'
+        run: |
+          set -euo pipefail
+          cp -r saved-production/p03-closure-build artifacts/
+          mv retained/*-dist artifacts/
+          for o in root pages; do
+            (cd "artifacts/$o-dist";find . -type f -print0 | sort -z | xargs -0 sha256sum)>"/tmp/$o.idx"
+            cmp "/tmp/$o.idx" "artifacts/p03-closure-build/$o.SHA256SUMS"
+          done
+          (cd artifacts/p03-closure-build/offline; sha256sum -c ../native.SHA256SUMS)
+      - name: Exact G1 delta and active pins; separately compare each named native file
+        run: node "$A01/g1b_named_bank.mjs"
+      - name: Do not rerun already verified units or rebuild root and pages; finish B4 and control compiles
+        if: matrix.gate == 'bind'
+        run: |
+          set -euo pipefail
+          d=artifacts/p03-closure-build
+          node "$A01/g1b_companion.mjs" | tee "$d/separate-B4.log"
+          node apps/singlefile-exporter/export.mjs --model builder-circuit-mna --preset divider-lamp-measurement --out "$d/b2-divider-candidate.html" > "$d/b2-export.log" 2>&1
+          node apps/singlefile-exporter/export.mjs --model em-3d-magnetic-fields --preset finite-solenoid-3d --out "$d/em-3d-magnetic-fields--finite-solenoid-3d.html" > "$d/e10-export.log" 2>&1
+          (cd "$d";sha256sum b2-divider-candidate.html em-3d-magnetic-fields--finite-solenoid-3d.html) > "$d/singlefiles.sha256"
+          for h in "$d"/*.html;do test "$(stat -c %s "$h")" -lt 2500000;done
+      - name: Identify changed distributions without certifying old entry receipts; require precise source delta
+        if: matrix.gate == 'bind'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:apps/web/src/App.tsx)" = 14181cfa22cdaf164e3eeeb64c53081701dcf6c4
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+          import {execFileSync} from "node:child_process";import {gzipSync} from "node:zlib";
+          const g=(...a)=>execFileSync("git",a,{encoding:"utf8"}).trim(),previous="c000322dac8fcc63cab42a9fd6049c3f890b8d66",product=process.env.PF_PRODUCT,changes=[{"path":"simulations/thermo-cycles-kinetic-md/plugin.ts","base":"10dbf1901879e0b1cef2cc82840461c784a6ef3c","expected":"cd2678f776bbc7db0f092ba485a1aea43a62e73b"}];
+          assert.deepEqual(g("diff","--name-only",previous,product,"--","apps","packages","simulations","scripts","content","pnpm-lock.yaml").split("\n"),changes.map(x=>x.path));
+          for (const {path,base,expected} of changes){assert.equal(g("rev-parse",previous+":"+path),base);assert.equal(g("rev-parse",product+":"+path),expected);assert.equal(g("rev-parse","HEAD:"+path),expected);}
+          for(const name of ["root","pages"]){
+           const src="artifacts/p03-closure-build/"+name,r=JSON.parse(fs.readFileSync(src+".json")),dist="artifacts/"+name+"-dist/",js=fs.readFileSync(dist+r.entry.slice(r.base.length));const files=fs.readFileSync(src+".SHA256SUMS","utf8");assert.equal(r.manifestSha256,createHash("sha256").update(files).digest("hex"));assert.equal(r.source,"775cbf01f5fce4f267a78c21f1c21e9aa4c1c132");assert.equal(r.product,product);assert.ok(r.gzip===gzipSync(js).length&&r.gzip<350000);assert.equal(r.count,648);assert.ok(js.includes("measuredEditorLeft"));assert.equal(r.manifestSha256,{"pages":"5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428","root":"d2219a9734d3503122cb6882b5694daebb8858be69b8fcf4ac690e286723ffac"}[name]);
+           const lazy=fs.readdirSync(dist+"assets").filter(f=>f.endsWith(".js")&&fs.readFileSync(dist+"assets/"+f,"utf8").includes("btn-recording-oil-transport"));assert.equal(lazy.length,1);console.log(name,r.manifestSha256,lazy);
+           const main=fs.readdirSync(dist+'assets').filter(n=>/^index-.*\.css$/.test(n));assert.ok(main.some(f=>fs.readFileSync(dist+'assets/'+f,'utf8').includes('select[id^=param-]')||fs.readFileSync(dist+'assets/'+f,'utf8').includes('select[id^="param-"]')));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g1b-${{ matrix.gate }}
+          path: |
+            artifacts/premerge
+            artifacts/units
+            artifacts/p03-closure-build
+            artifacts/b4-size-fixtures-r678
+            artifacts/identity.json
+          retention-days: 30
+          if-no-files-found: error

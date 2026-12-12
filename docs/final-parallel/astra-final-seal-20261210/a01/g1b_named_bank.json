@@ -1,0 +1,350 @@
+{
+  "product": "7456c4ec552156ac704e38d996dffb6d082347da",
+  "rebindFrom": "775cbf01f5fce4f267a78c21f1c21e9aa4c1c132",
+  "bases": {
+    "root": {
+      "source": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "base": "/",
+      "entry": "/assets/index-CcTHaYND.js",
+      "gzip": 349948,
+      "count": 648,
+      "manifestSha256": "d2219a9734d3503122cb6882b5694daebb8858be69b8fcf4ac690e286723ffac"
+    },
+    "pages": {
+      "source": "e63ac8a1c6b9402e9a348120b52eda5a77ae2fa7",
+      "product": "trial:c000322dac8fcc63cab42a9fd6049c3f890b8d66:cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-B-be9PEV.js",
+      "gzip": 349967,
+      "count": 648,
+      "manifestSha256": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428"
+    }
+  },
+  "rows": [
+    {
+      "id": "builder-custom-ode-lab/harmonic-undamped",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16520088499,
+        "digest": "sha256:0158019bc1c75afe5a96a54ba69ca0a0a7818f01019fd74ca4be7a3be209ebc9",
+        "run": 48778606248,
+        "file": "pupils/harmonic-undamped.html",
+        "sha256": "6178aedc6738f3786158e82f4e7763adc73c6dedfda3f922c16a4eee00f77d97",
+        "bytes": 2190097
+      }
+    },
+    {
+      "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16519458761,
+        "digest": "sha256:649477f4eeb59eb1d7f6723434e3163d9bd79e77120f7cea8f3aed6eaeea02f8",
+        "run": 48778606248,
+        "file": "pupils/nonlinear-duffing-expr.html",
+        "sha256": "155fbc4ebe1dcd29c2bb3df2aace3a716bb2af2fbd20647296e4fe4ec49d5775",
+        "bytes": 2190102
+      }
+    },
+    {
+      "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16518189542,
+        "digest": "sha256:ce1a2dfd42fd366b060c3455c3ae73c27fd342b1976753d12291b15daf7af991",
+        "run": 48778606248,
+        "file": "pupils/kepler-elliptical-orbit.html",
+        "sha256": "ce356314a52f116550ec8016931056b60b24dde7cad9d6bce93fbf93c51e0b72",
+        "bytes": 2190103
+      }
+    },
+    {
+      "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/lagrangian-driven-pendulum.html",
+        "sha256": "d882c93f8aaeeb2db971851e82514923a4c3088bfe6a98e4ea052000a493d84b",
+        "bytes": 2190106
+      }
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16519348985,
+        "digest": "sha256:767488f2e06dce13b755f95b1d523285a101c84232b6a4edf0d939d24649df5d",
+        "run": 48778606248,
+        "file": "pupils/chaos-double-pendulum.html",
+        "sha256": "a4554a04ddf448c2a9e3567b1ae698239c354f7160cbd97184f8fd4b7dcec470",
+        "bytes": 2193354
+      }
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16519694903,
+        "digest": "sha256:a74d9d0d37a01460adbbb72d35b592558b177bbf2d69db830e5b261dffdeda2c",
+        "run": 48778606248,
+        "file": "pupils/coupled-normal-modes-beat.html",
+        "sha256": "3be8380c016a8dc4d58727646b026323675b5d8783be0aabeed4d176b2edf846",
+        "bytes": 2193358
+      }
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16520465046,
+        "digest": "sha256:13d0b2ebb07d0941c5ce79b03becb59424411ff161c35f4cccbdb921714e38b0",
+        "run": 48778606248,
+        "file": "pupils/coriolis-rotating-disk.html",
+        "sha256": "9574e1a73b4f3c4c2036418a76542ff73cdbb7415d6604871039b900e516031c",
+        "bytes": 2193355
+      }
+    },
+    {
+      "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/solid-sphere-slip-to-roll.html",
+        "sha256": "16cfe1c836b1fc6c458b5e38362f160a8eea41e5b625a00f66ac876cc89e65bd",
+        "bytes": 2186696
+      }
+    },
+    {
+      "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16518239298,
+        "digest": "sha256:4e81c957467a4b2d4dd84279397c21e8d910dfe3dca1b98f7b23bc53ac5eefce",
+        "run": 48778606248,
+        "file": "pupils/bowling-backspin-return.html",
+        "sha256": "b87bbce26cb9d74c3d888a10e8b2cf7bc3118c502dcb93d185c7afe47fc6b184",
+        "bytes": 2186694
+      }
+    },
+    {
+      "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+      "group": "dynamics",
+      "reference": {
+        "artifact": 16518239298,
+        "digest": "sha256:4e81c957467a4b2d4dd84279397c21e8d910dfe3dca1b98f7b23bc53ac5eefce",
+        "run": 48778606248,
+        "file": "pupils/four-rigid-bodies-incline-race.html",
+        "sha256": "174da73e90e3cebda4661f07948355cfa4f2cb2d5600c6bc35db84d208b4a9d5",
+        "bytes": 2186701
+      }
+    },
+    {
+      "id": "em-electrostatic-field/dipole-opposite-charges",
+      "group": "field",
+      "reference": {
+        "artifact": 16520088499,
+        "digest": "sha256:0158019bc1c75afe5a96a54ba69ca0a0a7818f01019fd74ca4be7a3be209ebc9",
+        "run": 48778606248,
+        "file": "pupils/dipole-opposite-charges.html",
+        "sha256": "7645c8c78e85f5ea5ceca6b346526356d31407cca7e27efad86be32bc7a13c62",
+        "bytes": 2210042
+      }
+    },
+    {
+      "id": "em-electrostatic-field/equal-same-sign-charges",
+      "group": "field",
+      "reference": {
+        "artifact": 16519458761,
+        "digest": "sha256:649477f4eeb59eb1d7f6723434e3163d9bd79e77120f7cea8f3aed6eaeea02f8",
+        "run": 48778606248,
+        "file": "pupils/equal-same-sign-charges.html",
+        "sha256": "1a53c92c910d310c80c7d2f68b8ed02c1509f771f13cd95a38b1f13057e14e12",
+        "bytes": 2210042
+      }
+    },
+    {
+      "id": "em-electrostatic-field/uniform-three-point-trisection",
+      "group": "field",
+      "reference": {
+        "artifact": 16519348985,
+        "digest": "sha256:767488f2e06dce13b755f95b1d523285a101c84232b6a4edf0d939d24649df5d",
+        "run": 48778606248,
+        "file": "pupils/uniform-three-point-trisection.html",
+        "sha256": "407c1c6203ba1c5ff4b2f5a116e704f8f5b281fe1389e659a8f4367b7b0ccfa0",
+        "bytes": 2210049
+      }
+    },
+    {
+      "id": "em-electrostatic-field/deflection-capacitor-tube",
+      "group": "field",
+      "reference": {
+        "artifact": 16520465046,
+        "digest": "sha256:13d0b2ebb07d0941c5ce79b03becb59424411ff161c35f4cccbdb921714e38b0",
+        "run": 48778606248,
+        "file": "pupils/deflection-capacitor-tube.html",
+        "sha256": "967b0259e72601e898ee17ba957a5c0b43a6cc1220e4cb96f0df0b88bfc11da7",
+        "bytes": 2210044
+      }
+    },
+    {
+      "id": "em-electrostatic-field/uniform-reordered-potential",
+      "group": "field",
+      "reference": {
+        "artifact": 16520465046,
+        "digest": "sha256:13d0b2ebb07d0941c5ce79b03becb59424411ff161c35f4cccbdb921714e38b0",
+        "run": 48778606248,
+        "file": "pupils/uniform-reordered-potential.html",
+        "sha256": "2a9ee4b659062a4dff837d790fb9b06db7a0ce9d2225480bbf5ab958e9859f86",
+        "bytes": 2210046
+      }
+    },
+    {
+      "id": "em-electrostatic-field/uniform-equal-potential",
+      "group": "field",
+      "reference": {
+        "artifact": 16519458761,
+        "digest": "sha256:649477f4eeb59eb1d7f6723434e3163d9bd79e77120f7cea8f3aed6eaeea02f8",
+        "run": 48778606248,
+        "file": "pupils/uniform-equal-potential.html",
+        "sha256": "d9cbcd4bb78c3c4c18b05915ebfa61a9f1466ffd1b6b708cec64032007a8bd2b",
+        "bytes": 2210042
+      }
+    },
+    {
+      "id": "em-electrostatic-field/deflection-plate-contact",
+      "group": "field",
+      "reference": {
+        "artifact": 16519348985,
+        "digest": "sha256:767488f2e06dce13b755f95b1d523285a101c84232b6a4edf0d939d24649df5d",
+        "run": 48778606248,
+        "file": "pupils/deflection-plate-contact.html",
+        "sha256": "8d6d7220bd0f760e63f32ee0e489e9f33e28b88d657dae9e44b4de87cd40cba3",
+        "bytes": 2210043
+      }
+    },
+    {
+      "id": "em-electrostatic-field/deflection-negative-charge",
+      "group": "field",
+      "reference": {
+        "artifact": 16518189542,
+        "digest": "sha256:ce1a2dfd42fd366b060c3455c3ae73c27fd342b1976753d12291b15daf7af991",
+        "run": 48778606248,
+        "file": "pupils/deflection-negative-charge.html",
+        "sha256": "2b5479cee50128364a7090f6f5df71383d08fce5c5c44d719acdb030e990065c",
+        "bytes": 2210045
+      }
+    },
+    {
+      "id": "em-electrostatic-field/deflection-neutral",
+      "group": "field",
+      "reference": {
+        "artifact": 16519694903,
+        "digest": "sha256:a74d9d0d37a01460adbbb72d35b592558b177bbf2d69db830e5b261dffdeda2c",
+        "run": 48778606248,
+        "file": "pupils/deflection-neutral.html",
+        "sha256": "2cbe55d22ce2d70a5c1e4dab841f55d139ec4b85024da97d246da90c62fb1297",
+        "bytes": 2210037
+      }
+    },
+    {
+      "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+      "group": "lab",
+      "reference": {
+        "artifact": 16519694903,
+        "digest": "sha256:a74d9d0d37a01460adbbb72d35b592558b177bbf2d69db830e5b261dffdeda2c",
+        "run": 48778606248,
+        "file": "pupils/emf-voltmeter-across-source.html",
+        "sha256": "ff5723893cb87700243492da449545fd7449a5ff5939a04991bd536e168a1c19",
+        "bytes": 2196948
+      }
+    },
+    {
+      "id": "exp-electrical-error-lab/half-bias-rg-bias",
+      "group": "lab",
+      "reference": {
+        "artifact": 16518239298,
+        "digest": "sha256:4e81c957467a4b2d4dd84279397c21e8d910dfe3dca1b98f7b23bc53ac5eefce",
+        "run": 48778606248,
+        "file": "pupils/half-bias-rg-bias.html",
+        "sha256": "6ccb171da7e8e26ac6ae2d8b2f99af3dbbee799766c85fce397a16d593e593b5",
+        "bytes": 2196938
+      }
+    },
+    {
+      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/bulb-divider-vs-limit.html",
+        "sha256": "dfb5a515b2fdb00951c906993ed5b2b94804ac44d66792e668ae773a088b8afe",
+        "bytes": 2196942
+      }
+    },
+    {
+      "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520088499,
+        "digest": "sha256:0158019bc1c75afe5a96a54ba69ca0a0a7818f01019fd74ca4be7a3be209ebc9",
+        "run": 48778606248,
+        "file": "pupils/caliper-micrometer-drill.html",
+        "sha256": "b65204074f90c0f08b57baee20d475f50abbc944f2612f7dd0efc044cf3219df",
+        "bytes": 2196945
+      }
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/photoelectric-sodium-violet.html",
+        "sha256": "e22e084219d64a0e547c3aa39f4ae9bd837dc07e1e2fae669835b03127b3548d",
+        "bytes": 2190867
+      }
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520088499,
+        "digest": "sha256:0158019bc1c75afe5a96a54ba69ca0a0a7818f01019fd74ca4be7a3be209ebc9",
+        "run": 48778606248,
+        "file": "pupils/photoelectric-red-below-cutoff.html",
+        "sha256": "8a99f01d09f072ec8dabed07f4fe1937c51af85294649f7f6abe9f765466147e",
+        "bytes": 2190870
+      }
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+      "group": "lab",
+      "reference": {
+        "artifact": 16520155493,
+        "digest": "sha256:448b37bebe39d8e4b3ccfad9d5310062ec2219c3d2d1e3f735fdc3146954809c",
+        "run": 48778606248,
+        "file": "pupils/photoelectric-shutter-closed.html",
+        "sha256": "1f9dba51372f1b5a012dda00153d642b40866f47c5411dfba4bd69331e957340",
+        "bytes": 2190868
+      }
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+      "group": "lab",
+      "reference": {
+        "artifact": 16519458761,
+        "digest": "sha256:649477f4eeb59eb1d7f6723434e3163d9bd79e77120f7cea8f3aed6eaeea02f8",
+        "run": 48778606248,
+        "file": "pupils/photoelectric-same-frequency-bright.html",
+        "sha256": "2572c62024049c83d99773a51a3ecd9d941276c45111084b865b5419b399f646",
+        "bytes": 2190875
+      }
+    }
+  ]
+}
