@@ -1,0 +1,93 @@
+name: 'A01 G24d: compare bound lexical declarations and every reference in the two rebuilt panels'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g24d-lexical-link.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: '88e8e8e4561ab45252dbb1faf61d5ae768a40c1d'
+  PF_UI_PRODUCT: '88e8e8e4561ab45252dbb1faf61d5ae768a40c1d'
+  PF_ARTIFACT_SHA: 7c47efd9f48f4214430f4c1fd3cac4737b94a759
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Obtain parsers pinned in this exact public lock; never import the examined application
+        run: |
+          set -euo pipefail
+          test "$(git hash-object "$A01/g24d_lexical.mjs")" = "0dc33481263a8ee9e13911eec1f27b1d151bf731"
+          test "$(git hash-object "$A01/G24D_DIMENSION_AND_WORKER_LINK.json")" = "6d216f85f0f332ef77707e50769cc08658223aef"
+          test "$(git hash-object pnpm-lock.yaml)" = "6dddf59a57557fb66e040ae4a11099a5794f7b9b"
+          pnpm fetch --ignore-scripts
+          test -f node_modules/.pnpm/@babel+parser@7.29.15/node_modules/@babel/parser/package.json
+          test -f node_modules/.pnpm/@babel+traverse@7.29.15/node_modules/@babel/traverse/package.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g23-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48991730308
+          github-token: ${{ github.token }}
+          path: before
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g23-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48991730308
+          github-token: ${{ github.token }}
+          path: old-cert
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g24d-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48995726691
+          github-token: ${{ github.token }}
+          path: after
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g24d-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48995726691
+          github-token: ${{ github.token }}
+          path: new-cert
+      - name: Compare each dependency, binding, property and identifier role, restore only proven local names
+        run: node "$A01/g24d_lexical.mjs"
+      - uses: actions/upload-artifact@v4
+        with: {name: a01-g24d-lexical, path: evidence/, if-no-files-found: error, retention-days: 30}
