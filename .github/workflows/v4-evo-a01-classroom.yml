@@ -1,0 +1,89 @@
+name: 'PhysForge A01 r2 · browser on bound distributions only'
+on:
+  push:
+    branches: ['cloud/v4-astra-autonomous-a01-20261213']
+    paths: ['.github/workflows/v4-evo-a01-classroom.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: '8290f6f49f6336c520f506dc46c250bd8fb2d29c'
+  PF_UI_PRODUCT: '8f6480257782370569f5bb404a2f344512e5ed2f'
+  PF_ART_SOURCE: '841e6121c07eb078be620b9019d803e79f86ff6d'
+  PF_KEYS: '["builder-circuit-mna/divider-lamp-measurement","builder-custom-ode-lab/harmonic-undamped","builder-mechanics-lab/elastic-equal-mass","builder-mechanics-lab/inelastic-collision","builder-mechanics-lab/incline-slide-impact","builder-mechanics-lab/newtons-cradle-chain","builder-mechanics-lab/atwood-udwadia-analytical","builder-mechanics-lab/ideal-spring-oscillator","builder-optics-ray/tir-water-air","em-3d-magnetic-fields/finite-solenoid-3d","em-induction-double-rod/single-rod-battery-drive","mech-shm-resonance/small-angle-pendulum-reference","thermo-cycles-kinetic-md/kinetic-md-300-maxwell","wave-2d-ripple-fdtd/fdtd-double-slit-interference","wave-vibration-coupling/transverse-slope-rule","em-induction-double-rod/double-rod-momentum-conservation","mech-kinematics-chase/brake-safe-margin","mech-block-conveyor/conveyor-horizontal-startup","mech-conical-turntable/turntable-friction-flip","mech-spring-separation/horizontal-natural-length-sep","mech-vertical-circular/smooth-dome-derail","comp-rigid-rolling-slip/solid-sphere-slip-to-roll","em-ac-generator-rms/sine-ac-neutral-plane","em-lc-rlc-oscillation/lc-free-energy-exchange","em-wireframe-rotation/dual-opposite-field-2x-emf","em-transformer-grid/grid-10x-reference","optics-wave-interference/newtons-rings-standard","thermo-cycles-kinetic-md/rect-pv-wide","thermo-piston-gas-laws/mercury-horizontal-reference"]'
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        host: ["root","pages","native"]
+    env:
+      PF_HOST: '${{ matrix.host }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+      - name: Positive checkout only, no simulations, registries or product sources
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-autonomous-a01-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 7
+          test "$(git hash-object 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs')" = "16742ec785f30a106048fc97a12f63720e614247"
+          for p in apps packages simulations content scripts; do test ! -e "$p"; done
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "$PF_ART_SOURCE:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Root lockfile tools, no lifecycle scripts
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.host == 'native' && 'a01-r2-native' || 'a01-r2-web' }}
+          repository: riyuewuxing/PhysForge
+          run-id: 49015128232
+          github-token: ${{ github.token }}
+          path: bound
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Verify font and hashes, then actual Chrome and file-origin class sessions
+        run: |
+          set -euo pipefail
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          node "docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-r2-classroom-${{ matrix.host }}
+          path: evidence/
+          retention-days: 25
+          if-no-files-found: error
