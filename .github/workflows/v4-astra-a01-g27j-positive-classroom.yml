@@ -1,0 +1,154 @@
+name: 'A01 g27j: check control lane against actual B glyphs and keep all sample ticks in clear space'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g27j-positive-classroom.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 'trial:a470090f35bae03489b31b2710eb833c3225fd22:a82c8234fa6c7d02f6a9787ccd2d016dd15de9ec'
+  PF_UI_PRODUCT: 'a470090f35bae03489b31b2710eb833c3225fd22'
+jobs:
+  only_this_proposal:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check all old and new visible-owner lane cases; build both distributions without changing production
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          test "$(git hash-object 'docs/final-parallel/astra-final-seal-20261210/a01/g27j_cuts.json')" = 'a82c8234fa6c7d02f6a9787ccd2d016dd15de9ec'
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const {pins,cuts}=JSON.parse(fs.readFileSync('docs/final-parallel/astra-final-seal-20261210/a01/g27j_cuts.json'));
+          assert.deepEqual(Object.keys(pins),["apps/singlefile-exporter/licensed-pupil-projection.mjs","simulations/modern-nuclear-recoil-decay/plugin.ts","simulations/stse-em-devices-suite/plugin.ts"]);
+          const hash=path=>execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim();
+          for(const [path,[before,after]] of Object.entries(pins)){
+            assert.equal(hash(path),before);let body=fs.readFileSync(path,'utf8');
+            for(const row of cuts.filter(t=>t.path===path)){
+              assert.equal(body.split(row.find).length,2);
+              body=body.replace(row.find,()=>row.replace);
+            }
+            fs.writeFileSync(path,body);assert.equal(hash(path),after);
+          }
+          JS
+          git diff --check
+          test "$(git diff --name-only|paste -sd , -)" = "apps/singlefile-exporter/licensed-pupil-projection.mjs,simulations/catalog.ts,simulations/modern-nuclear-recoil-decay/plugin.ts,simulations/registry.ts,simulations/stse-em-devices-suite/plugin.ts"
+          git diff --unified=0 -- apps/singlefile-exporter/licensed-pupil-projection.mjs simulations/modern-nuclear-recoil-decay/plugin.ts simulations/stse-em-devices-suite/plugin.ts > artifacts/premerge/exact-trial.diff
+          d=artifacts/p03-closure-build
+          mkdir -p "$d"
+          pnpm exec vitest run simulations/modern-rutherford-bohr/bohr-owner-context.test.ts --reporter=json --outputFile="$PWD/$d/bohr-context.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';const v=JSON.parse(fs.readFileSync('artifacts/p03-closure-build/bohr-context.json'));assert.ok(v.success);assert.equal(v.testResults.length,1);assert.ok(v.testResults[0].name.endsWith('/simulations/modern-rutherford-bohr/bohr-owner-context.test.ts'));assert.equal(v.testResults[0].assertionResults.length,2);for(const row of v.testResults[0].assertionResults)assert.equal(row.status,'passed');
+          JS
+          pnpm --filter @physforge/web typecheck > "$d/web-ts.log" 2>&1
+          VITE_BASE_PATH=/ pnpm --filter @physforge/web build > "$d/root.log" 2>&1
+          mv apps/web/dist artifacts/root-dist
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build > "$d/pages.log" 2>&1
+          mv apps/web/dist artifacts/pages-dist
+          for o in root pages;do (cd "artifacts/$o-dist";find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/$o.SHA256SUMS";done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          import {createHash} from 'node:crypto';
+          for(const [o,base] of [['root','/'],['pages','/PhysForge/']]){
+            const d='artifacts/'+o+'-dist/', orig='artifacts/p03-closure-build/';
+            const entry=fs.readFileSync(d+'index.html','utf8').match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];
+            assert.ok(entry?.startsWith(base+'assets/index-'),entry);
+            const gzip=gzipSync(fs.readFileSync(d+entry.slice(base.length))).length;
+            const manifest=fs.readFileSync(orig+o+'.SHA256SUMS'),count=manifest.toString().trim().split('\n').length;
+            const proof={source:process.env.GITHUB_SHA,product:process.env.PF_PRODUCT,base,entry,gzip,count,manifestSha256:createHash('sha256').update(manifest).digest('hex')};
+            fs.writeFileSync(orig+o+'.json',JSON.stringify(proof,null,2)+'\n');
+            console.log(proof);
+            assert.ok(gzip<350000,'strict entry limit: '+gzip);
+            assert.equal(count,648);
+          }
+          JS
+          mkdir -p "$d/native"
+          node apps/singlefile-exporter/export.mjs --model comp-relativity-quantum-tunneling --preset minkowski-lorentz-twins --out "$d/native/minkowski-lorentz-twins.html" >"$d/minkowski-lorentz-twins.log" 2>&1
+          test -s "$d/native/minkowski-lorentz-twins.html" && test "$(stat -c %s "$d/native/minkowski-lorentz-twins.html")" -lt 2500000
+          node apps/singlefile-exporter/export.mjs --model stse-em-devices-suite --preset hall-electron-vs-hole --out "$d/native/hall-electron-vs-hole.html" >"$d/hall-electron-vs-hole.log" 2>&1
+          test -s "$d/native/hall-electron-vs-hole.html" && test "$(stat -c %s "$d/native/hall-electron-vs-hole.html")" -lt 2500000
+          node apps/singlefile-exporter/export.mjs --model stse-em-devices-suite --preset flowmeter-open-circuit --out "$d/native/flowmeter-open-circuit.html" >"$d/flowmeter-open-circuit.log" 2>&1
+          test -s "$d/native/flowmeter-open-circuit.html" && test "$(stat -c %s "$d/native/flowmeter-open-circuit.html")" -lt 2500000
+          node apps/singlefile-exporter/export.mjs --model modern-rutherford-bohr --preset bohr-balmer-ensemble-vs-single --out "$d/native/bohr-balmer-ensemble-vs-single.html" >"$d/bohr-balmer-ensemble-vs-single.log" 2>&1
+          test -s "$d/native/bohr-balmer-ensemble-vs-single.html" && test "$(stat -c %s "$d/native/bohr-balmer-ensemble-vs-single.html")" -lt 2500000
+          node apps/singlefile-exporter/export.mjs --model modern-rutherford-bohr --preset bohr-photon-vs-electron-excitation --out "$d/native/bohr-photon-vs-electron-excitation.html" >"$d/bohr-photon-vs-electron-excitation.log" 2>&1
+          test -s "$d/native/bohr-photon-vs-electron-excitation.html" && test "$(stat -c %s "$d/native/bohr-photon-vs-electron-excitation.html")" -lt 2500000
+          node apps/singlefile-exporter/export.mjs --model modern-nuclear-recoil-decay --preset half-life-mc-ensemble --out "$d/native/half-life-mc-ensemble.html" >"$d/half-life-mc-ensemble.log" 2>&1
+          test -s "$d/native/half-life-mc-ensemble.html" && test "$(stat -c %s "$d/native/half-life-mc-ensemble.html")" -lt 2500000
+          (cd "$d/native"; sha256sum *.html) >"$d/native.SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g27j-proposed-cert
+          path: |
+            artifacts/p03-closure-build
+            artifacts/premerge
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a01-g27j-proposed-bases
+          path: |
+            artifacts/root-dist
+            artifacts/pages-dist
+          if-no-files-found: error
+          retention-days: 14
