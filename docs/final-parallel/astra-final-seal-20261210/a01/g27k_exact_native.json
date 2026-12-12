@@ -1,0 +1,172 @@
+{
+ "runner": "8e67c3ec47c280fdf1ca4967519672b258e78149",
+ "product": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+ "run": 49010505616,
+ "rows": [
+  {
+   "id": "builder-composite-em-field/misconception-lorentz-work",
+   "model": "builder-composite-em-field",
+   "key": "misconception-lorentz-work",
+   "authorization": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+   "kind": "initialOnly",
+   "prior": [
+    "48331258904",
+    "48331258904"
+   ],
+   "file": "misconception-lorentz-work.html",
+   "exit": 0,
+   "bytes": 2196900,
+   "sha256": "b6aa16295b077479f2c87da36b7267717411cf5cf049f510ce1911866a9f7236"
+  },
+  {
+   "id": "em-ac-field-oscilloscope/crt-plate-contact",
+   "model": "em-ac-field-oscilloscope",
+   "key": "crt-plate-contact",
+   "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+   "kind": "initialOnly",
+   "prior": [
+    "48331258904",
+    "48331258904"
+   ],
+   "file": "crt-plate-contact.html",
+   "exit": 0,
+   "bytes": 2188837,
+   "sha256": "1049347c3e1d00aa2a0d8644a157ff8a5897feb780fe67d34c171817d744bbb3"
+  },
+  {
+   "id": "em-ac-field-oscilloscope/crt-screen-miss",
+   "model": "em-ac-field-oscilloscope",
+   "key": "crt-screen-miss",
+   "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+   "kind": "initialOnly",
+   "prior": [
+    "48331258904",
+    "48331258904"
+   ],
+   "file": "crt-screen-miss.html",
+   "exit": 0,
+   "bytes": 2188835,
+   "sha256": "1388a0909ad1e7a5cedb967a16dee573cb59f122630727cc0ebd6e60379ae35d"
+  },
+  {
+   "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+   "model": "em-ac-field-oscilloscope",
+   "key": "crt-no-acceleration",
+   "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+   "kind": "initialOnly",
+   "prior": [
+    "48331258904",
+    "48331258904"
+   ],
+   "file": "crt-no-acceleration.html",
+   "exit": 0,
+   "bytes": 2188839,
+   "sha256": "e825ab6275d0186e893b603226cf67d50e0a8a26a15aef6919e5b7ba8f2f82b9"
+  },
+  {
+   "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+   "model": "stse-tokamak-magnetic-mirror",
+   "key": "mirror-trapped-bounce",
+   "authorization": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+   "kind": "initialOnly",
+   "prior": [
+    "48332297667",
+    "48331258904"
+   ],
+   "file": "mirror-trapped-bounce.html",
+   "exit": 0,
+   "bytes": 2186604,
+   "sha256": "dff4fbf73339b554876472f2caf0e8e6ee7a9bed857385e4f7acb2ac485843d2"
+  },
+  {
+   "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+   "model": "comp-relativity-quantum-tunneling",
+   "key": "minkowski-lorentz-twins",
+   "authorization": "AUTHORIZED_STATIC_EVENT_ONLY",
+   "kind": "staticEvent",
+   "prior": [
+    "48024875442",
+    "48024875442"
+   ],
+   "file": "minkowski-lorentz-twins.html",
+   "exit": 0,
+   "bytes": 2186641,
+   "sha256": "ed07810424333470a94a0769d7341152eb1d530ee68dee48d290a1b6804dc6ce"
+  },
+  {
+   "id": "stse-em-devices-suite/hall-electron-vs-hole",
+   "model": "stse-em-devices-suite",
+   "key": "hall-electron-vs-hole",
+   "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+   "kind": "staticHallOrFlow",
+   "prior": [
+    "48331258904",
+    "48331258904"
+   ],
+   "file": "hall-electron-vs-hole.html",
+   "exit": 0,
+   "bytes": 2223004,
+   "sha256": "b4e634c72462cd63e0da9dece44dd1e4721f128fc4ca0f776a9c8c267dc71588"
+  },
+  {
+   "id": "stse-em-devices-suite/flowmeter-open-circuit",
+   "model": "stse-em-devices-suite",
+   "key": "flowmeter-open-circuit",
+   "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+   "kind": "staticHallOrFlow",
+   "prior": [
+    "48331258904",
+    "48331258904"
+   ],
+   "file": "flowmeter-open-circuit.html",
+   "exit": 0,
+   "bytes": 2223005,
+   "sha256": "b6a53381acad64dd68e798b536e35bbfaaf76f90ad4cad3269fe869ada44ed2f"
+  },
+  {
+   "id": "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+   "model": "modern-rutherford-bohr",
+   "key": "bohr-balmer-ensemble-vs-single",
+   "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+   "kind": "atomicLightOnly",
+   "prior": [
+    "48024551338",
+    "48024551338"
+   ],
+   "file": "bohr-balmer-ensemble-vs-single.html",
+   "exit": 0,
+   "bytes": 2194719,
+   "sha256": "db57699087ef2e06d89dedfee78c3a1faff1f8aedd75f96c44d34b5cd024d9e8"
+  },
+  {
+   "id": "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+   "model": "modern-rutherford-bohr",
+   "key": "bohr-photon-vs-electron-excitation",
+   "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+   "kind": "atomicLightOnly",
+   "prior": [
+    "48037274307,48038041342;48196805334",
+    "48037274307,48038041342;48196805334"
+   ],
+   "file": "bohr-photon-vs-electron-excitation.html",
+   "exit": 0,
+   "bytes": 2194723,
+   "sha256": "b386cbac2e3f717d8a8a9b7612d13ded2a40dfb0422f6725ccc5844301519313"
+  },
+  {
+   "id": "modern-nuclear-recoil-decay/half-life-mc-ensemble",
+   "model": "modern-nuclear-recoil-decay",
+   "key": "half-life-mc-ensemble",
+   "authorization": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY",
+   "kind": "syntheticHalfLifeOnly",
+   "prior": [
+    "48025399524",
+    "48025399524"
+   ],
+   "file": "half-life-mc-ensemble.html",
+   "exit": 0,
+   "bytes": 2191036,
+   "sha256": "aef4700ac42feb34de09952b4e01eb134a16f807d225e5c00727320f121f19b0"
+  }
+ ]
+}
