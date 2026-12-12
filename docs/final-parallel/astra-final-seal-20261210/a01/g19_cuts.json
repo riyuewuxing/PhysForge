@@ -1,0 +1,40 @@
+{
+ "pins": {
+  "simulations/em-electrostatic-field/plugin.ts": [
+   "ef9962a7333f44f785a2780bbb05a09a84d53a3c",
+   "27f15b9bd4dd643e53edcf6a7e1232c303e653c5"
+  ]
+ },
+ "cuts": [
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "    const nativeHost=hostId==='simulation-canvas'||(uniformCaptions&&hostId==='sf-canvas');",
+   "replace": "    const nativeHost=hostId==='simulation-canvas'||(uniformCaptions&&hostId==='sf-canvas');\n    const fieldBoard=uniformCaptions&&nativeHost;"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "        ctx.lineTo(c.x, c.y);\n        ctx.closePath();\n        ctx.stroke();\n\n        if(sol.construction){",
+   "replace": "        ctx.lineTo(c.x, c.y);\n        ctx.closePath();\n        ctx.stroke();\n\n        // On both boards a number must stay off the actual triangle,\n        // construction and velocity segments, not merely the point marks.\n        if(fieldBoard){reserveUniformSegment(a,b,1);reserveUniformSegment(b,c,1);reserveUniformSegment(c,a,1);}\n        if(sol.construction){"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "          reserveUniformPoint(end.x,end.y,3);",
+   "replace": "          reserveUniformPoint(end.x,end.y,3);\n          if(fieldBoard)reserveUniformSegment(start,end,2);"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "        labels.push({id:'initial-v0'",
+   "replace": "        if(fieldBoard){reserveUniformSegment(a,b,2);reserveUniformPoint(b.x,b.y,8);}\n        labels.push({id:'initial-v0'"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "        ctx.moveTo(first.x, first.y);\n        for (let i = 1; i < state.trail.length; i++) {\n          const point = m.toScreen(state.trail[i]!.x, state.trail[i]!.y);\n          ctx.lineTo(point.x, point.y);",
+   "replace": "        ctx.moveTo(first.x, first.y);\n        let prior=first;\n        for (let i = 1; i < state.trail.length; i++) {\n          const point = m.toScreen(state.trail[i]!.x, state.trail[i]!.y);\n          ctx.lineTo(point.x, point.y);\n          if(fieldBoard&&Math.max(point.x,prior.x)>=0&&Math.min(point.x,prior.x)<=viewport.width&&\n             Math.max(point.y,prior.y)>=0&&Math.min(point.y,prior.y)<=viewport.height){\n            if(Math.hypot(point.x-prior.x,point.y-prior.y)<5)reserveUniformPoint(point.x,point.y,2);\n            else reserveUniformSegment(prior,point,2);\n          }\n          prior=point;"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);",
+   "replace": "      // A contour follows the voltage of its marked vertex; at classroom\n      // scale several level spacings are shorter than one complete label.\n      // Keep that label at its owner and interrupt the dashed backdrop only\n      // underneath its typeset plate. Structural strokes are reserved above.\n      const legend=fieldBoard&&activeLayers.has('equipotentials')&&\n        (params.phiA!==params.phiB||params.phiB!==params.phiC)\n        ? labels.map(t=>({...t,bgColor:paper?'#ffffff':'#0c1728'})):labels;\n      resolveAndDrawLabels(ctx, legend, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);"
+  }
+ ]
+}
