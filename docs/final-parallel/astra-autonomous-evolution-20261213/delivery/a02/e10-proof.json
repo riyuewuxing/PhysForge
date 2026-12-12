@@ -1,0 +1,492 @@
+{
+  "source": "dbf9fa868c1fe817a3f8e48185482b1f5ba151c4",
+  "control": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+  "trial": "6720126f3a861af2096587f5875c56da4659de06",
+  "run": 49013961900,
+  "files": [
+    [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "2c454cb7458db1bab00c24d6f522a33c3f948797"
+    ],
+    [
+      "apps/web/src/stage/e10TubeScissor.test.ts",
+      "395551127a236412176a6a33f752f77e6b144601"
+    ],
+    [
+      "apps/web/src/stage/e10TubeScissor.ts",
+      "29bc650f666ecd3d72579ede55223495bf05b64f"
+    ]
+  ],
+  "archives": [
+    [
+      16634230650,
+      "58678ffe566f8cfe9a78fffdb1e2afdbfc5fbbb67472e90cab12f51fdcf73658",
+      "a02-tubes1-comparison-1280",
+      "2027-01-11T19:11:30Z"
+    ],
+    [
+      16633816271,
+      "394e6022b61167b3e4b30ad9abaa983e2ba45f3bdd1223e6083d4ccaae307871",
+      "a02-tubes1-proposed-cert",
+      "2027-01-11T19:07:14Z"
+    ],
+    [
+      16633439152,
+      "b1595e11d2d7e5c3de330fdd0272ebddb1447f83538c3947543597a963d9f97c",
+      "a02-tubes1-comparison-1920",
+      "2027-01-11T19:11:34Z"
+    ]
+  ],
+  "build": {
+    "root": {
+      "source": "dbf9fa868c1fe817a3f8e48185482b1f5ba151c4",
+      "product": "6720126f3a861af2096587f5875c56da4659de06",
+      "base": "/",
+      "entry": "/assets/index-BTtr8VHf.js",
+      "gzip": 349945,
+      "count": 648,
+      "manifestSha256": "0dce1300a2563c48d09e0218c947764e0b50848f505e5d3a5b5e08135c0b99b8"
+    },
+    "pages": {
+      "source": "dbf9fa868c1fe817a3f8e48185482b1f5ba151c4",
+      "product": "6720126f3a861af2096587f5875c56da4659de06",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-Bq1SQOMI.js",
+      "gzip": 349959,
+      "count": 648,
+      "manifestSha256": "c77fe80ec01e783b660e2486fdf6b8f977c717bfd56e42253e93879bddfe8970"
+    }
+  },
+  "resolutions": [
+    {
+      "width": 1280,
+      "arms": {
+        "A": {
+          "hz": 9.2232,
+          "p50": 116.6,
+          "p95": 133.4,
+          "p99": 150,
+          "max": 150.1,
+          "meanArea": 0.2061,
+          "drawCallsPerRaf": 147.2778,
+          "trianglesPerRaf": 102539.4556,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 19.0,
+          "heapDelta": 2921641
+        },
+        "B": {
+          "hz": 12.3859,
+          "p50": 83.3,
+          "p95": 100.1,
+          "p99": 116.7,
+          "max": 116.7,
+          "meanArea": 0.205,
+          "drawCallsPerRaf": 147.3667,
+          "trianglesPerRaf": 57684.5,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 17.0,
+          "heapDelta": 8322565
+        },
+        "C": {
+          "hz": 12.5441,
+          "p50": 83.3,
+          "p95": 100,
+          "p99": 116.7,
+          "max": 116.7,
+          "meanArea": 0.204,
+          "drawCallsPerRaf": 147.4111,
+          "trianglesPerRaf": 57845.5667,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 19.3,
+          "heapDelta": 18466751
+        },
+        "D": {
+          "hz": 10.9426,
+          "p50": 83.5,
+          "p95": 116.6,
+          "p99": 116.8,
+          "max": 133.3,
+          "meanArea": 0.2037,
+          "drawCallsPerRaf": 147.4111,
+          "trianglesPerRaf": 102437.0556,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 20.1,
+          "heapDelta": 12849898
+        },
+        "E": {
+          "hz": 12.2731,
+          "p50": 83.3,
+          "p95": 100.1,
+          "p99": 116.7,
+          "max": 133.3,
+          "meanArea": 0.2049,
+          "drawCallsPerRaf": 147.3667,
+          "trianglesPerRaf": 57645.9222,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 17.3,
+          "heapDelta": 16661865
+        },
+        "F": {
+          "hz": 10.8985,
+          "p50": 99.9,
+          "p95": 100.1,
+          "p99": 116.7,
+          "max": 116.7,
+          "meanArea": 0.2037,
+          "drawCallsPerRaf": 147.4111,
+          "trianglesPerRaf": 102437.0556,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 16.9,
+          "heapDelta": -1521854
+        },
+        "G": {
+          "hz": 10.1413,
+          "p50": 100,
+          "p95": 116.7,
+          "p99": 133.4,
+          "max": 150,
+          "meanArea": 0.2037,
+          "drawCallsPerRaf": 147.4111,
+          "trianglesPerRaf": 102437.0556,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 20.9,
+          "heapDelta": 4032477
+        },
+        "H": {
+          "hz": 12.6617,
+          "p50": 83.3,
+          "p95": 100,
+          "p99": 116.6,
+          "max": 116.7,
+          "meanArea": 0.2049,
+          "drawCallsPerRaf": 147.3667,
+          "trianglesPerRaf": 57652.8222,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 17.1,
+          "heapDelta": 7742215
+        }
+      },
+      "frames": [
+        [
+          0,
+          0,
+          "b225db8624201835f5853becd65301054f91720ef1a9204bd061fa9b86d370c1"
+        ],
+        [
+          1,
+          0.016666666666666666,
+          "d3cd1ec18b4d7ab6ad2fdca7e126751a6cc720aa0ee8355a04b3177c8db92809"
+        ],
+        [
+          4,
+          0.06666666666666667,
+          "7257b129d84df13215dbfbe036270f76c341617cb5b0b2fe57f059ee2e0328a9"
+        ],
+        [
+          12,
+          0.1999999999999999,
+          "b6782f1812bd078f1b82b54cb39307225f9b908c939b42147e27426afa94d4c3"
+        ],
+        [
+          24,
+          0.3999999999999992,
+          "7e9320ace16d9f7aa152bef1a81793b556d6fec659eee7d5ab71456db6b2af73"
+        ],
+        [
+          36,
+          0.5999999999999985,
+          "d74b54bc1090a0bd5b01962142e7d299a27589f824d7103e3775ec707ef49ace"
+        ],
+        [
+          65,
+          1.0833333333333346,
+          "5e8e32c81c638df1ffbd5be575196222a2e66600edc7bb654178845a46ee9747"
+        ],
+        [
+          80,
+          1.333333333333347,
+          "a070fc886daa96c9fbdbb72eb1a5dafbe3f6bb78a756f4542d8f01047a0bedc7"
+        ],
+        [
+          92,
+          1.533333333333357,
+          "f6f2fad51af3092467d8afac38283145be09f8bac3da96d1bf5f16761a454fbc"
+        ]
+      ],
+      "browser": "158.0.8127.88",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pairing": [
+        {
+          "order": [
+            "AD",
+            "BC"
+          ],
+          "control": 10.083,
+          "trial": 12.465,
+          "changeHzPct": 23.625,
+          "changeP95Pct": -19.96,
+          "changeTrianglesPct": -43.637,
+          "changeUploadPct": 0.0,
+          "separated": true
+        },
+        {
+          "order": [
+            "FG",
+            "EH"
+          ],
+          "control": 10.52,
+          "trial": 12.467,
+          "changeHzPct": 18.513,
+          "changeP95Pct": -7.703,
+          "changeTrianglesPct": -43.722,
+          "changeUploadPct": 0.0,
+          "separated": true
+        },
+        {
+          "order": [
+            "ADFG",
+            "BCEH"
+          ],
+          "control": 10.301,
+          "trial": 12.466,
+          "changeHzPct": 21.015,
+          "changeP95Pct": -14.267,
+          "changeTrianglesPct": -43.68,
+          "changeUploadPct": 0.0,
+          "separated": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "arms": {
+        "A": {
+          "hz": 10.0282,
+          "p50": 100,
+          "p95": 116.7,
+          "p99": 133.4,
+          "max": 133.4,
+          "meanArea": 0.2102,
+          "drawCallsPerRaf": 147.1278,
+          "trianglesPerRaf": 102405.8889,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 11.5,
+          "heapDelta": 10927216
+        },
+        "B": {
+          "hz": 13.1392,
+          "p50": 83.3,
+          "p95": 83.4,
+          "p99": 100,
+          "max": 100.1,
+          "meanArea": 0.2112,
+          "drawCallsPerRaf": 147.0833,
+          "trianglesPerRaf": 56461.1444,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 14.3,
+          "heapDelta": 5498778
+        },
+        "C": {
+          "hz": 13.1232,
+          "p50": 83.3,
+          "p95": 99.9,
+          "p99": 100.1,
+          "max": 100.1,
+          "meanArea": 0.2112,
+          "drawCallsPerRaf": 147.0833,
+          "trianglesPerRaf": 56463.8778,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 11.3,
+          "heapDelta": 7762224
+        },
+        "D": {
+          "hz": 11.1115,
+          "p50": 83.4,
+          "p95": 100.1,
+          "p99": 116.7,
+          "max": 116.7,
+          "meanArea": 0.2103,
+          "drawCallsPerRaf": 147.1222,
+          "trianglesPerRaf": 102401.9333,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 9.7,
+          "heapDelta": 8587566
+        },
+        "E": {
+          "hz": 13.1553,
+          "p50": 83.3,
+          "p95": 83.4,
+          "p99": 100,
+          "max": 100.1,
+          "meanArea": 0.2113,
+          "drawCallsPerRaf": 147.0778,
+          "trianglesPerRaf": 56467.4333,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 12.2,
+          "heapDelta": 4672407
+        },
+        "F": {
+          "hz": 10.9316,
+          "p50": 83.4,
+          "p95": 116.7,
+          "p99": 116.7,
+          "max": 116.7,
+          "meanArea": 0.2103,
+          "drawCallsPerRaf": 147.1222,
+          "trianglesPerRaf": 102401.9333,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 11.4,
+          "heapDelta": 10576351
+        },
+        "G": {
+          "hz": 11.2271,
+          "p50": 83.4,
+          "p95": 100.1,
+          "p99": 100.1,
+          "max": 116.7,
+          "meanArea": 0.2103,
+          "drawCallsPerRaf": 147.1222,
+          "trianglesPerRaf": 102401.9333,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 11.1,
+          "heapDelta": 8719280
+        },
+        "H": {
+          "hz": 13.0283,
+          "p50": 83.3,
+          "p95": 99.9,
+          "p99": 100.1,
+          "max": 100.1,
+          "meanArea": 0.2113,
+          "drawCallsPerRaf": 147.0833,
+          "trianglesPerRaf": 56483.2222,
+          "distinctSubmittedPhysicalFrames": 180,
+          "bufferUploadsDelta": 724,
+          "uploadBytesDelta": 15690528,
+          "apiMsDelta": 9.8,
+          "heapDelta": 2484602
+        }
+      },
+      "frames": [
+        [
+          0,
+          0,
+          "f47b0dc8f388e94142cce5de263dac69c0ec05ee9f70cf3c7ec78a56554e9d04"
+        ],
+        [
+          1,
+          0.016666666666666666,
+          "659684fa9b3ed9500d318b20b00728cdd079169bc48b45fe9270f20e8faa6c42"
+        ],
+        [
+          4,
+          0.06666666666666667,
+          "0283230e5d3dfaa2451f26e83e385cb531f5bc7d5ca0d76e8b46cc6d1550a98d"
+        ],
+        [
+          12,
+          0.1999999999999999,
+          "b3a41082b9c62d3f0c5119137780525e0eac2e5bb54dda281e6f6e8744bc45aa"
+        ],
+        [
+          24,
+          0.3999999999999992,
+          "99a81220574217442ba64d8cee830286dc9c234421db04ce3863a6a00bf402e5"
+        ],
+        [
+          36,
+          0.5999999999999985,
+          "4f67d7db5432444af5647519cf3d8fa459beb1a29bc8dac1fc0fd936bc348688"
+        ],
+        [
+          65,
+          1.0833333333333346,
+          "2acd8d4d53842ccd06b78803aee0f9af2aaa412ad2cc1f1b57caa10bc4cccb31"
+        ],
+        [
+          80,
+          1.333333333333347,
+          "5454caf29f86a9192d6346b32b85f00dcc29381aa70fe13d0f34c3441aff7b85"
+        ],
+        [
+          92,
+          1.533333333333357,
+          "5345fd02cc91789eb056d41046015c483557cec5832dfe3b509a9fd82232f0bb"
+        ]
+      ],
+      "browser": "158.0.8127.88",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "pairing": [
+        {
+          "order": [
+            "AD",
+            "BC"
+          ],
+          "control": 10.57,
+          "trial": 13.131,
+          "changeHzPct": 24.233,
+          "changeP95Pct": -15.452,
+          "changeTrianglesPct": -44.863,
+          "changeUploadPct": 0.0,
+          "separated": true
+        },
+        {
+          "order": [
+            "FG",
+            "EH"
+          ],
+          "control": 11.079,
+          "trial": 13.092,
+          "changeHzPct": 18.164,
+          "changeP95Pct": -15.452,
+          "changeTrianglesPct": -44.849,
+          "changeUploadPct": 0.0,
+          "separated": true
+        },
+        {
+          "order": [
+            "ADFG",
+            "BCEH"
+          ],
+          "control": 10.825,
+          "trial": 13.111,
+          "changeHzPct": 21.127,
+          "changeP95Pct": -15.452,
+          "changeTrianglesPct": -44.856,
+          "changeUploadPct": 0.0,
+          "separated": true
+        }
+      ]
+    }
+  ]
+}
