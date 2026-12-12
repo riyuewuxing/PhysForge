@@ -1,0 +1,1132 @@
+{
+ "status": "REJECT_CONTROLS_AND_OFFLINE_PRESENTATION",
+ "receipt": {
+  "run": 49006454815,
+  "source": "6bf8e3ebce27afa010de62e7ebc88926e105d259",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "classroom (file, 3840)",
+    150735083769,
+    "success"
+   ],
+   [
+    "classroom (web, 3840)",
+    150735084015,
+    "success"
+   ],
+   [
+    "classroom (file, 1729)",
+    150735084056,
+    "success"
+   ],
+   [
+    "classroom (web, 1280)",
+    150735084057,
+    "success"
+   ],
+   [
+    "classroom (web, 1024)",
+    150735084061,
+    "success"
+   ],
+   [
+    "classroom (file, 1920)",
+    150735084087,
+    "success"
+   ],
+   [
+    "classroom (file, 1280)",
+    150735084088,
+    "success"
+   ],
+   [
+    "classroom (web, 2560)",
+    150735084103,
+    "success"
+   ],
+   [
+    "classroom (file, 1024)",
+    150735084105,
+    "success"
+   ],
+   [
+    "classroom (file, 2560)",
+    150735084139,
+    "success"
+   ],
+   [
+    "classroom (web, 1729)",
+    150735084153,
+    "success"
+   ],
+   [
+    "classroom (web, 1920)",
+    150735084194,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16631005295,
+    "name": "a01-g27f-current-file-1280",
+    "bytes": 4254682,
+    "zip": "sha256:d3b232eb8ccc56db8c3e564454ec3d5c77624d563b75dde4b5d2602044d95104",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16631005295",
+    "expiresAt": "2027-01-11T17:53:34Z"
+   },
+   {
+    "id": 16630960857,
+    "name": "a01-g27f-current-web-1920",
+    "bytes": 13042031,
+    "zip": "sha256:bad8d78354795c343f605d5f2b96f41267908efe40c9f208473ee9cda2e44d79",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630960857",
+    "expiresAt": "2027-01-11T17:55:24Z"
+   },
+   {
+    "id": 16630900346,
+    "name": "a01-g27f-current-file-3840",
+    "bytes": 9167410,
+    "zip": "sha256:367646a358093ed62fba9abf05b4a93e3e925a8843c404fefdcd0ae668c0bebe",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630900346",
+    "expiresAt": "2027-01-11T17:54:32Z"
+   },
+   {
+    "id": 16630806412,
+    "name": "a01-g27f-current-file-1024",
+    "bytes": 3763067,
+    "zip": "sha256:6e56736ab8324561347dbe434944a54e5b1c57dbb7afa1e65ae11fdab0a14951",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630806412",
+    "expiresAt": "2027-01-11T17:53:39Z"
+   },
+   {
+    "id": 16630671219,
+    "name": "a01-g27f-current-web-2560",
+    "bytes": 18805518,
+    "zip": "sha256:3216da73391f7292595da6923c9c3421e3756e5ce39e131722b8dcb7594552b8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630671219",
+    "expiresAt": "2027-01-11T17:55:20Z"
+   },
+   {
+    "id": 16630462023,
+    "name": "a01-g27f-current-file-1920",
+    "bytes": 5880926,
+    "zip": "sha256:bd8271fda15ca142fd86a04c27e08b81901518ff3295ceb0ae3830c5cb396bfb",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630462023",
+    "expiresAt": "2027-01-11T17:53:30Z"
+   },
+   {
+    "id": 16630373203,
+    "name": "a01-g27f-current-web-1280",
+    "bytes": 7512915,
+    "zip": "sha256:c9c5ccc96a4f8dc7a4dfb06f6acb2d2aaf0639e9cc63c9f379775f526d39bbe1",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630373203",
+    "expiresAt": "2027-01-11T17:54:30Z"
+   },
+   {
+    "id": 16630367044,
+    "name": "a01-g27f-current-file-1729",
+    "bytes": 6277639,
+    "zip": "sha256:132a40af83c1bb9547fb21379f8b1457c0d0c379f09be6c7267485095d53d92e",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630367044",
+    "expiresAt": "2027-01-11T17:53:33Z"
+   },
+   {
+    "id": 16630313336,
+    "name": "a01-g27f-current-web-1024",
+    "bytes": 5550638,
+    "zip": "sha256:4c17464b920d32284e63133a064fef3624597344fa46a6753586feb7090f86d6",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630313336",
+    "expiresAt": "2027-01-11T17:54:34Z"
+   },
+   {
+    "id": 16630144294,
+    "name": "a01-g27f-current-file-2560",
+    "bytes": 7050939,
+    "zip": "sha256:1c3a8fe2f7f10a67af11992fcf49f9f6234ed3dd385df741485c9fda3560d3c2",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630144294",
+    "expiresAt": "2027-01-11T17:54:29Z"
+   },
+   {
+    "id": 16630019947,
+    "name": "a01-g27f-current-web-1729",
+    "bytes": 19634703,
+    "zip": "sha256:7af99b432a376f9cea0e8a1a41845a14a69e9b6940e40f07edea843be1bc58a2",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16630019947",
+    "expiresAt": "2027-01-11T17:55:54Z"
+   },
+   {
+    "id": 16629908379,
+    "name": "a01-g27f-current-web-3840",
+    "bytes": 31546067,
+    "zip": "sha256:ce5fbef692d3217b5a3a1fe7799fc6bd3fd17a9810962b179578d6f2cd6acc4b",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006454815/artifacts/16629908379",
+    "expiresAt": "2027-01-11T17:55:49Z"
+   }
+  ]
+ },
+ "prior": "37505f2e1e1f9764b7c2a70ed930f0c679bc1d94",
+ "product": "a470090f35bae03489b31b2710eb833c3225fd22",
+ "measurements": [
+  {
+   "id": 16631005295,
+   "name": "a01-g27f-current-file-1280",
+   "files": [
+    {
+     "path": "classroom-file-1280-chalkboard/report.json",
+     "sha": "05f3aebde3070003c3ade5894858306dc3bafa57a210a2dbb3742bcf6afc866b",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-file-1280-projector/report.json",
+     "sha": "61c9f41bab9110b5a32c2c7104238084418d1c5877346fc03cb76b70519b5917",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-file-1280/report.json",
+     "sha": "631e71efb418bdcdd818ee710b39b69eeecf28355ee94d39bfbace93c5c99f46",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630960857,
+   "name": "a01-g27f-current-web-1920",
+   "files": [
+    {
+     "path": "classroom-web-1920-chalkboard/report.json",
+     "sha": "32411688dd41ce26c0a97fff156ae4030a16cddffbf417cc064a3cbb3bff0f68",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-web-1920-projector/report.json",
+     "sha": "772292bbac051c64db8433a7e1e9ebd600523b61d351faf44e3e21ca03642fcc",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465,
+      1.1818172491972465
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-web-1920/report.json",
+     "sha": "609e0169f6144cce7d9bfaafdafc04f5d8e63c4c6d8ff7f0cd94f33efe55fff5",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630900346,
+   "name": "a01-g27f-current-file-3840",
+   "files": [
+    {
+     "path": "classroom-file-3840-chalkboard/report.json",
+     "sha": "297e01ea4b21e106db61d4c997aba941ff88c50f0d1b856be7121524ae2eb19d",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-file-3840-projector/report.json",
+     "sha": "599e9a3eefba2a2a86e017d4de7bc51f857b6134ede333ae41ec01c887d5138b",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-file-3840/report.json",
+     "sha": "e8451bd89e85130c9e236724f70da82a02d60ca2291d16b5e21cd9c0e068e327",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630806412,
+   "name": "a01-g27f-current-file-1024",
+   "files": [
+    {
+     "path": "classroom-file-1024-chalkboard/report.json",
+     "sha": "f85dd099ce3c129e127f6052e3456e68d0dbfe8894a66c529711c3d909453e59",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-file-1024-projector/report.json",
+     "sha": "a3f4878a93c0aeb63dbc11fb1dd1ca2d82a70222748f323a419a5ba4f88ea504",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-file-1024/report.json",
+     "sha": "ed3bb080149926596cd1c6ccdfa17820533032937211e55c72aad946e2014ac9",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630671219,
+   "name": "a01-g27f-current-web-2560",
+   "files": [
+    {
+     "path": "classroom-web-2560-chalkboard/report.json",
+     "sha": "eec3b0b2370380ae84e63f5d000349005d620ab794233ba3332d0d2d85f3576b",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-web-2560-projector/report.json",
+     "sha": "257371a5a637a504c81f8aa142bc09d7c07e655fcd285bbe6596b818ad9a7d84",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281,
+      1.1805735696786281
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-web-2560/report.json",
+     "sha": "de379a8038a588f187c005ed43925955892e918c5be22e27c035cfaa6aab230b",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630462023,
+   "name": "a01-g27f-current-file-1920",
+   "files": [
+    {
+     "path": "classroom-file-1920-chalkboard/report.json",
+     "sha": "3216049b1ad400be9f68fb61bd128c5e432c1c097b690848d402dd87a81f4f0f",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-file-1920-projector/report.json",
+     "sha": "821e59ebd73dc3766b20996b4d513b09ed5bec35df7604fda302aa7fda3a224a",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-file-1920/report.json",
+     "sha": "64895193439e002d73dbc726500f6198c7ad8dff7a9f2f1021d25f5b7a1bef30",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630373203,
+   "name": "a01-g27f-current-web-1280",
+   "files": [
+    {
+     "path": "classroom-web-1280-chalkboard/report.json",
+     "sha": "91905b4185a6a392e94816110648b238c3d50bc4c2c26594c2954cd2473fa9ba",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-web-1280-projector/report.json",
+     "sha": "4d7da8406fb69753d030beffb0d2d85969bdf4f8b321d197a28d4b6822851c97",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501,
+      1.1814930194992501
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-web-1280/report.json",
+     "sha": "465c5dab06f9291ac88289ad42905a2e7c68b25acc5259f7392f661f03bc9ead",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630367044,
+   "name": "a01-g27f-current-file-1729",
+   "files": [
+    {
+     "path": "classroom-file-1729-chalkboard/report.json",
+     "sha": "5572550e3ccb04008e1171dff455621564fab89d502bdbaa49d7882edf86bf9d",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-file-1729-projector/report.json",
+     "sha": "a7c53bde7b0ff7b900c8d8505368d8df3fe99e3620a6b7f8f619e2ce54f3222f",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-file-1729/report.json",
+     "sha": "e1f88a2035efc726c13da8df4ffa52b5165c17f7fd95a10cc5a182f00fb4f6f9",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      5,
+      4
+     ]
+    },
+    {
+     "path": "scoped-file-optical/report.json",
+     "sha": "9a1e789289b30fc46e30fd6e53b496c3510e0e2026c80b91e05b894174c656c0",
+     "ids": [
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation"
+     ],
+     "images": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630313336,
+   "name": "a01-g27f-current-web-1024",
+   "files": [
+    {
+     "path": "classroom-web-1024-chalkboard/report.json",
+     "sha": "e8a3f24672b2d8e341bff22fc14c8aeb0922b30c9685bfaa6907e43210ccdf53",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-web-1024-projector/report.json",
+     "sha": "8fbb2c48aa35a09d05ee14bfd70becc7f94b8699dba18f1e42ffcc28212c2889",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556,
+      1.1818218567836556
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-web-1024/report.json",
+     "sha": "9645d95b55dee3842e7e0dc974aac5435c102081b5cbce250b98dfaf77247672",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630144294,
+   "name": "a01-g27f-current-file-2560",
+   "files": [
+    {
+     "path": "classroom-file-2560-chalkboard/report.json",
+     "sha": "06028b2453f71dfeab2425c6b9c55b14869b417f0cae078b13718d8bff96242a",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-file-2560-projector/report.json",
+     "sha": "2974e02526a436fe7a31e02e5d6680479f21e2512097b8dca81bba0f35b49bef",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-file-2560/report.json",
+     "sha": "529850a87c93266638a70de25769923b9beb9ad2a02c1b4de48a6db689772fa0",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16630019947,
+   "name": "a01-g27f-current-web-1729",
+   "files": [
+    {
+     "path": "classroom-web-1729-chalkboard/report.json",
+     "sha": "a477741eb7814ea6a30dd0efa9a50d3432e2296a901af699f65f71eb4cde2c02",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-web-1729-projector/report.json",
+     "sha": "526f59525952a921b82103760d4c78f571c96257a3cb51e8306ae93f4d7dc2f0",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234,
+      1.1824175528100234
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-web-1729/report.json",
+     "sha": "d624aa5370ae95986f7a6ee5e328b3c17fc4fa409f4a25499336a23e659b4e74",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      2,
+      4
+     ]
+    },
+    {
+     "path": "scoped-web-classroom/report.json",
+     "sha": "ac0285a4f89ec5c82f18cc3cbbfb50a03b304569189b3cbf9cf1efdeec0139b3",
+     "ids": [
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit"
+     ],
+     "images": [
+      4,
+      3
+     ]
+    },
+    {
+     "path": "scoped-web-counts/report.json",
+     "sha": "9fbfc38a6f303c7e0228981eba6f1a2d9aa45623a0a9f95dfdb47e57c5ec0abe",
+     "ids": [
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      6
+     ]
+    },
+    {
+     "path": "scoped-web-optical/report.json",
+     "sha": "09aec05b8fc1a5c91f8b10873bd4849cedf645b50a832875fa7a66af209244c1",
+     "ids": [
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation"
+     ],
+     "images": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16629908379,
+   "name": "a01-g27f-current-web-3840",
+   "files": [
+    {
+     "path": "classroom-web-3840-chalkboard/report.json",
+     "sha": "97e9d6fc21839d353904712e9cdfded0d5c0ded07ccd33ed50ff645302f8b5d3",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "classroom-web-3840-projector/report.json",
+     "sha": "0aeccf50e5ab3a14c7a3df568c35f84236fd4b65da6ecedcc800330fc26407a0",
+     "ids": [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble"
+     ],
+     "images": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "areaRatios": [
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322,
+      1.180879893905322
+     ],
+     "returnMax": 0
+    },
+    {
+     "path": "fixed-web-3840/report.json",
+     "sha": "bcd9765ac43d1fa04ab72dad076738d5da7a6f3cf927ca36d94873f50f2d9bbc",
+     "ids": [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins"
+     ],
+     "images": [
+      2,
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "review": "Inspected all 12 paired size/theme contact sheets (288 studio and presentation originals), including the full 1024 Hall and synthetic Web charts, file mode, and native crops. The six independent entries were not covered by the previous 169-key expansion. File rows have exact restore but all 72 file screen pairs report a chart-area ratio of 1. A changed border is not a larger presentation. Web 72/72 actually expand and return but Hall and Flow buttons cover the current and flow arrows on a fresh page. 1024 x 571 pupil Hall labels collide, the flow pipe lower pole crowds both captions. Synthetic title N(t) across the sample grid; trigger collides with chart legend. A green script does not remove any of these findings. Re-evaluate on the same dimensions and test local controls. Probe unlisted siblings ONLY by isolated compiler eligibility identifiers, never render unapproved cases."
+}
