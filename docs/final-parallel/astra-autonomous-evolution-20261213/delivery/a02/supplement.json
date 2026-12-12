@@ -1,0 +1,133 @@
+{
+ "name": "PhysForge-A02-G27K-bases-G28-profile-and-fonts-20261213.zip",
+ "bytes": 117425070,
+ "sha256": "55ea7733e2a4959fc24a6444c6b7676ab4ef4ea12b9f10882a772c415407f3f7",
+ "originals": [
+  {
+   "id": 16632630561,
+   "name": "a01-g27k-production-bases",
+   "size_in_bytes": 41801855,
+   "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16632630561",
+   "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16632630561/zip",
+   "expired": false,
+   "created_at": "2026-12-12T18:34:54Z",
+   "expires_at": "2027-01-02T18:34:50Z",
+   "updated_at": "2026-12-12T18:34:54Z",
+   "digest": "sha256:e5596771d231a721c3f8fae6fe18dd71e6c9a6a5163cb67560dd188e06fb61e3",
+   "workflow_run": {
+    "id": 49010505616,
+    "repository_id": 1467289841,
+    "head_repository_id": 1467289841,
+    "head_branch": "cloud/v4-astra-final-seal-a01-20261210",
+    "head_sha": "8e67c3ec47c280fdf1ca4967519672b258e78149"
+   },
+   "run_id": 49010505616,
+   "members": 1296
+  },
+  {
+   "id": 16632083131,
+   "name": "a01-g27k-production-build",
+   "size_in_bytes": 39924628,
+   "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16632083131",
+   "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16632083131/zip",
+   "expired": false,
+   "created_at": "2026-12-12T18:34:50Z",
+   "expires_at": "2027-01-11T18:34:46Z",
+   "updated_at": "2026-12-12T18:34:50Z",
+   "digest": "sha256:e603a0833c1d58a73831bd90cd6c601322a4522c59fb9ca4be1ab775ac5ac181",
+   "workflow_run": {
+    "id": 49010505616,
+    "repository_id": 1467289841,
+    "head_repository_id": 1467289841,
+    "head_branch": "cloud/v4-astra-final-seal-a01-20261210",
+    "head_sha": "8e67c3ec47c280fdf1ca4967519672b258e78149"
+   },
+   "run_id": 49010505616,
+   "members": 77
+  },
+  {
+   "id": 16630840736,
+   "name": "a01-g28-e10-profile-1920",
+   "size_in_bytes": 6369131,
+   "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16630840736",
+   "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16630840736/zip",
+   "expired": false,
+   "created_at": "2026-12-12T17:54:23Z",
+   "expires_at": "2027-01-11T17:54:22Z",
+   "updated_at": "2026-12-12T17:54:23Z",
+   "digest": "sha256:c3946c54f7ce51486a05bb579958b56710c903ddd13270998270891c0a3dc056",
+   "workflow_run": {
+    "id": 49006499772,
+    "repository_id": 1467289841,
+    "head_repository_id": 1467289841,
+    "head_branch": "cloud/v4-astra-final-seal-a01-20261210",
+    "head_sha": "9a3a5af811c463d5032bb5279a510bda57d650d6"
+   },
+   "run_id": 49006499772,
+   "members": 33
+  },
+  {
+   "id": 16629818504,
+   "name": "a01-g28-e10-profile-1280",
+   "size_in_bytes": 3510095,
+   "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16629818504",
+   "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16629818504/zip",
+   "expired": false,
+   "created_at": "2026-12-12T17:54:07Z",
+   "expires_at": "2027-01-11T17:54:06Z",
+   "updated_at": "2026-12-12T17:54:07Z",
+   "digest": "sha256:a9414ac9a4a538e5d293b7088040cf03ba8ccaafa96d38ab909451cca27ab312",
+   "workflow_run": {
+    "id": 49006499772,
+    "repository_id": 1467289841,
+    "head_repository_id": 1467289841,
+    "head_branch": "cloud/v4-astra-final-seal-a01-20261210",
+    "head_sha": "9a3a5af811c463d5032bb5279a510bda57d650d6"
+   },
+   "run_id": 49006499772,
+   "members": 33
+  },
+  {
+   "id": 16629763669,
+   "name": "a01-g28-four-flagships",
+   "size_in_bytes": 6224075,
+   "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16629763669",
+   "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/16629763669/zip",
+   "expired": false,
+   "created_at": "2026-12-12T17:54:50Z",
+   "expires_at": "2027-01-11T17:54:49Z",
+   "updated_at": "2026-12-12T17:54:50Z",
+   "digest": "sha256:899f6d08b8086157b9fe6d03808db4e57adf6258c5e3a110a41af761f87818e8",
+   "workflow_run": {
+    "id": 49006499772,
+    "repository_id": 1467289841,
+    "head_repository_id": 1467289841,
+    "head_branch": "cloud/v4-astra-final-seal-a01-20261210",
+    "head_sha": "9a3a5af811c463d5032bb5279a510bda57d650d6"
+   },
+   "run_id": 49006499772,
+   "members": 15
+  },
+  {
+   "id": 15926860605,
+   "name": "requalification-runner-fonts",
+   "size_in_bytes": 19499972,
+   "url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/15926860605",
+   "archive_download_url": "https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/15926860605/zip",
+   "expired": false,
+   "created_at": "2026-12-05T09:40:03Z",
+   "expires_at": "2026-12-19T09:40:01Z",
+   "updated_at": "2026-12-05T09:40:03Z",
+   "digest": "sha256:5633b89c85c5c1eac5935f0dc1f2fb8066bbf9a78242faa5e95c694ac8c29ca6",
+   "workflow_run": {
+    "id": 47505311002,
+    "repository_id": 1467289841,
+    "head_repository_id": 1467289841,
+    "head_branch": "cloud/v4-visual-requalification-t02-dot",
+    "head_sha": "3f25bcc4a90debef081dfbb1f82d0e8c4996352a"
+   },
+   "run_id": 47505311002,
+   "members": 3
+  }
+ ]
+}
