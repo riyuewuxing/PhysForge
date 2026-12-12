@@ -1,0 +1,71 @@
+{
+  "product": "412a4f596e7de8aaadaca2d46271432be7308037",
+  "run": 48981126309,
+  "source": "596eabf2d467c82c4d4fe322bac372adf1d0f3a0",
+  "failed": [
+    {
+      "name": "fields (root, 1)",
+      "id": 150653995306,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981126309/job/150653995306",
+      "reason": [
+        "2026-12-12T13:42:28.5837445Z   actual: '412a4f596e7de8aaadaca2d46271432be7308037',",
+        "2026-12-12T13:42:28.5837768Z   expected: 'aa1aed1da134d3dbff4593e2ff74a89614293f93',",
+        "2026-12-12T13:42:28.5941380Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "fields (root, 0)",
+      "id": 150653995375,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981126309/job/150653995375",
+      "reason": [
+        "2026-12-12T13:42:20.2747696Z   actual: '412a4f596e7de8aaadaca2d46271432be7308037',",
+        "2026-12-12T13:42:20.2748342Z   expected: 'aa1aed1da134d3dbff4593e2ff74a89614293f93',",
+        "2026-12-12T13:42:20.2824079Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "fields (pages, 0)",
+      "id": 150653995392,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981126309/job/150653995392",
+      "reason": [
+        "2026-12-12T13:42:56.6452026Z   actual: '412a4f596e7de8aaadaca2d46271432be7308037',",
+        "2026-12-12T13:42:56.6452421Z   expected: 'aa1aed1da134d3dbff4593e2ff74a89614293f93',",
+        "2026-12-12T13:42:56.6575067Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "fields (root, 2)",
+      "id": 150653995407,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981126309/job/150653995407",
+      "reason": [
+        "2026-12-12T13:42:17.4508501Z   actual: '412a4f596e7de8aaadaca2d46271432be7308037',",
+        "2026-12-12T13:42:17.4508917Z   expected: 'aa1aed1da134d3dbff4593e2ff74a89614293f93',",
+        "2026-12-12T13:42:17.4614856Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "fields (pages, 2)",
+      "id": 150653995451,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981126309/job/150653995451",
+      "reason": [
+        "2026-12-12T13:43:09.0823962Z   actual: '412a4f596e7de8aaadaca2d46271432be7308037',",
+        "2026-12-12T13:43:09.0824602Z   expected: 'aa1aed1da134d3dbff4593e2ff74a89614293f93',",
+        "2026-12-12T13:43:09.0943099Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "name": "fields (pages, 1)",
+      "id": 150653995481,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48981126309/job/150653995481",
+      "reason": [
+        "2026-12-12T13:42:57.5385865Z   actual: '412a4f596e7de8aaadaca2d46271432be7308037',",
+        "2026-12-12T13:42:57.5386257Z   expected: 'aa1aed1da134d3dbff4593e2ff74a89614293f93',",
+        "2026-12-12T13:42:57.5502907Z ##[error]Process completed with exit code 1."
+      ]
+    }
+  ],
+  "classification": "TEST SOURCE PIN FAIL (pre-browser). Stale parent product literal remained inside g11_actual_e10_teacher_projection.mjs:2 even though the YAML already correctly checks the G13 manifest. Only these six jobs resubmitted; no change to product, scenarios, samples or thresholds.",
+  "before": "2a04f35bc7abcf29da4d5bb759a952ecc2356277",
+  "after": "90dae3164eb953fd7be1593f2ff42cd1de80fcbe",
+  "proof": "The two test file byte arrays match exactly after replacing the single asserted G11 SHA by G13. Pinned expected source in the new workflow; keep the split results."
+}
