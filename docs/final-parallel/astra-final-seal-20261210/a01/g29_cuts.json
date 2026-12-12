@@ -1,0 +1,49 @@
+{
+  "pins": {
+    "apps/web/src/stage/ThreeStage.tsx": [
+      "be9fc237980a67db2addf679a0fe42eacdcd88ff",
+      "ff2a216b72604a792b36da460dd81fec36312d09"
+    ],
+    "apps/web/src/stage/e10FrameDamage.ts": [
+      "083679674b71c6c9cea1274577a1c993c055bcec",
+      "60d59f79992108576754d5ee0e249836b5edeae8"
+    ]
+  },
+  "cuts": [
+    {
+      "path": "apps/web/src/stage/ThreeStage.tsx",
+      "find": "    const e10PartBounds=isMag3d?Array.from({length:5+Math.ceil(301/24)},()=>new THREE.Box3()):[];\n    const movingCenter=new THREE.Vector3(),movingScale=new THREE.Vector3();",
+      "replace": "    const e10PartBounds=isMag3d?Array.from({length:Math.ceil(301/24)},()=>new THREE.Box3()):[];\n    const e10Dynamic=isMag3d?[marker,velocityArrow,magneticFieldArrow,lorentzForceArrow]:[];\n    const movingCenter=new THREE.Vector3();"
+    },
+    {
+      "path": "apps/web/src/stage/ThreeStage.tsx",
+      "find": "        if(marker.visible){\n          e10PartBounds[0]!.setFromObject(marker);\n          if(particleGlow?.sprite.visible){\n            // Sprite faces the camera. A rotation-independent radius bounds the complete quad.\n            const glow=particleGlow.sprite;\n            glow.getWorldScale(movingScale);\n            const radius=.5*Math.hypot(movingScale.x,movingScale.y);\n            const p=glow.getWorldPosition(movingCenter).clone();\n            expandMovingRadius(e10PartBounds[1]!,p,radius);\n          }\n        }\n        if(velocityArrow.visible)e10PartBounds[2]!.setFromObject(velocityArrow);\n        if(magneticFieldArrow.visible)e10PartBounds[3]!.setFromObject(magneticFieldArrow);\n        if(lorentzForceArrow.visible)e10PartBounds[4]!.setFromObject(lorentzForceArrow);\n",
+      "replace": "        // The billboard and the three arrow assemblies are bounded in their own\n        // frames; forming a second, world-aligned box wastes much of the viewport.\n"
+    },
+    {
+      "path": "apps/web/src/stage/ThreeStage.tsx",
+      "find": "e10PartBounds[5+Math.floor((i-first)/24)]",
+      "replace": "e10PartBounds[Math.floor((i-first)/24)]"
+    },
+    {
+      "path": "apps/web/src/stage/ThreeStage.tsx",
+      "find": "e10Damage.update(e10PartBounds,renderCamera,lastConfigSig,rw,rh,renderer.getPixelRatio())",
+      "replace": "e10Damage.update(e10PartBounds,renderCamera,lastConfigSig,rw,rh,renderer.getPixelRatio(),e10Dynamic)"
+    },
+    {
+      "path": "apps/web/src/stage/e10FrameDamage.ts",
+      "find": "  private readonly projected=new THREE.Vector4();",
+      "replace": "  private readonly projected=new THREE.Vector4();\n  private readonly objectProjection=new THREE.Matrix4();\n  private readonly spriteCenter=new THREE.Vector3();\n  private readonly spriteScale=new THREE.Vector3();"
+    },
+    {
+      "path": "apps/web/src/stage/e10FrameDamage.ts",
+      "find": "height:number,dpr:number):Rect|null{",
+      "replace": "height:number,dpr:number,moving:readonly THREE.Object3D[]=[]):Rect|null{"
+    },
+    {
+      "path": "apps/web/src/stage/e10FrameDamage.ts",
+      "find": "    for(const part of boxes){\n      if(part.isEmpty())continue;\n      any=true;\n      for(const x of [part.min.x,part.max.x])for(const y of [part.min.y,part.max.y])for(const z of [part.min.z,part.max.z]){\n      const p=this.projected.set(x,y,z,1).applyMatrix4(this.viewProjection);\n      // If an edge can cross the eye, near, or far plane, do not approximate clipping.\n      if(!(p.w>0&&p.z>=-p.w&&p.z<=p.w)||![p.x,p.y,p.z,p.w].every(Number.isFinite)){\n        this.invalidate();return null;\n      }\n      const sx=(1+p.x/p.w)*width/2,sy=(1-p.y/p.w)*height/2;\n        minX=Math.min(minX,sx);minY=Math.min(minY,sy);\n        maxX=Math.max(maxX,sx);maxY=Math.max(maxY,sy);\n      }\n    }\n",
+      "replace": "    const include=(x:number,y:number,z:number,transform:THREE.Matrix4):boolean=>{\n      const p=this.projected.set(x,y,z,1).applyMatrix4(transform);\n      // Never trust the perspective divide when any corner approaches a clip plane.\n      if(!(p.w>0&&p.z>=-p.w&&p.z<=p.w)||![p.x,p.y,p.z,p.w].every(Number.isFinite))return false;\n      const sx=(1+p.x/p.w)*width/2,sy=(1-p.y/p.w)*height/2;\n      minX=Math.min(minX,sx);minY=Math.min(minY,sy);\n      maxX=Math.max(maxX,sx);maxY=Math.max(maxY,sy);\n      any=true;return true;\n    };\n    const cover=(part:THREE.Box3,transform:THREE.Matrix4):boolean=>{\n      for(let i=0;i<8;i++)if(!include(\n        i&1?part.max.x:part.min.x,i&2?part.max.y:part.min.y,i&4?part.max.z:part.min.z,transform\n      ))return false;\n      return true;\n    };\n    for(const part of boxes)if(!part.isEmpty()&&!cover(part,this.viewProjection)){\n      this.invalidate();return null;\n    }\n    // Only known E10 sphere, cone, solid shaft and centered camera-facing sprite.\n    // The sprite shader offsets the center in view space before projection.\n    // Project the four corners of its FULL quad, not an alpha cutoff.\n    const visit=(node:THREE.Object3D):boolean=>{\n      if(!node.visible)return true;\n      if(node instanceof THREE.Sprite){\n        if(!node.material.sizeAttenuation||node.material.rotation!==0||\n            node.center.x!==.5||node.center.y!==.5)return false;\n        const s=this.spriteScale.setFromMatrixScale(node.matrixWorld);\n        const p=this.spriteCenter.setFromMatrixPosition(node.matrixWorld).applyMatrix4(camera.matrixWorldInverse);\n        for(let i=0;i<4;i++)if(!include(p.x+((i&1) ? .5 : -.5)*s.x,p.y+((i&2) ? .5 : -.5)*s.y,p.z,camera.projectionMatrix))return false;\n      }else if(node instanceof THREE.Mesh){\n        const geo=node.geometry;\n        if(!(geo instanceof THREE.SphereGeometry||geo instanceof THREE.CylinderGeometry))return false;\n        if(!geo.boundingBox)geo.computeBoundingBox();\n        if(!geo.boundingBox||geo.boundingBox.isEmpty()||\n            !cover(geo.boundingBox,this.objectProjection.multiplyMatrices(this.viewProjection,node.matrixWorld)))return false;\n      }else if(!(node instanceof THREE.ArrowHelper))return false;\n      for(const child of node.children)if(!visit(child))return false;\n      return true;\n    };\n    for(const node of moving){\n      node.updateWorldMatrix(true,true);\n      if(!visit(node)){this.invalidate();return null;}\n    }\n"
+    }
+  ]
+}

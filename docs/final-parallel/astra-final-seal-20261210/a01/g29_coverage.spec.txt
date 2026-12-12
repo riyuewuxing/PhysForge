@@ -1,0 +1,60 @@
+import {describe,it,expect} from 'vitest';
+import * as THREE from 'three';
+import {E10FrameDamage} from './e10FrameDamage.js';
+function setup(){
+ const camera=new THREE.PerspectiveCamera(45,16/9,.1,100);
+ camera.position.set(1.1,.8,3.2);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
+ const marker=new THREE.Mesh(new THREE.SphereGeometry(1,20,20));
+ marker.scale.setScalar(.08);
+ const sprite=new THREE.Sprite(new THREE.SpriteMaterial());
+ sprite.scale.set(7.5,7.5,1);marker.add(sprite);
+ const arrow=new THREE.ArrowHelper(new THREE.Vector3(.41,.89,-.24).normalize(),new THREE.Vector3(),.8);
+ arrow.line.visible=false;
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1,10));
+ shaft.position.y=.34;shaft.scale.y=.69;arrow.add(shaft);
+ const damage=new E10FrameDamage();
+ const read=()=>damage.update([],camera,'same',1280,720,1.5,[marker,arrow]);
+ return {camera,marker,sprite,arrow,read};
+}
+describe('E10 measured local bounds',()=>{
+ it('encloses complete old/new quads and all genuine moving triangle vertices in perspective',()=>{
+  const {camera,marker,sprite,arrow,read}=setup();
+  const put=(a:number)=>{
+   marker.position.set(a,.01,-.19);arrow.position.copy(marker.position);
+   arrow.setDirection(new THREE.Vector3(.1+a,.84,-.21+a).normalize());
+  };
+  const cloud=()=>{
+   const ps:THREE.Vector3[]=[];
+   const p=new THREE.Vector3().setFromMatrixPosition(sprite.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+   const s=new THREE.Vector3().setFromMatrixScale(sprite.matrixWorld);
+   for(const i of [-1,1])for(const j of [-1,1])ps.push(p.clone().add(new THREE.Vector3(i*s.x/2,j*s.y/2,0)).applyMatrix4(camera.projectionMatrix));
+   for(const parent of [marker,arrow])parent.traverseVisible(o=>{
+    if(o instanceof THREE.Mesh){
+     const b=o.geometry.getAttribute('position');
+     for(let i=0;i<b.count;i++)ps.push(new THREE.Vector3().fromBufferAttribute(b,i).applyMatrix4(o.matrixWorld).project(camera));
+    }
+   });
+   expect(ps.length).toBeGreaterThan(460);
+   return ps;
+  };
+  put(-.23);expect(read()).toBeNull();const old=cloud();
+  put(.18);const box=read();expect(box).not.toBeNull();
+  let min=Infinity;
+  for(const p of [...old,...cloud()]){
+   const x=640*(1+p.x),y=360*(1-p.y);
+   min=Math.min(min,x-box!.x,box!.x+box!.width-x,y-box!.y,box!.y+box!.height-y);
+  }
+  expect(min).toBeGreaterThan(2.99);
+ });
+ it('discards history for unsupported sprites, unexpected geometry and near-plane cuts',()=>{
+  const {camera,marker,sprite,arrow,read}=setup();
+  expect(read()).toBeNull();expect(read()).not.toBeNull();
+  sprite.material.rotation=.1;expect(read()).toBeNull();sprite.material.rotation=0;
+  expect(read()).toBeNull();expect(read()).not.toBeNull();
+  sprite.material.sizeAttenuation=false;expect(read()).toBeNull();sprite.material.sizeAttenuation=true;
+  expect(read()).toBeNull();expect(read()).not.toBeNull();
+  arrow.line.visible=true;expect(read()).toBeNull();arrow.line.visible=false;
+  expect(read()).toBeNull();expect(read()).not.toBeNull();
+  marker.position.copy(camera.position);expect(read()).toBeNull();
+ });
+});
