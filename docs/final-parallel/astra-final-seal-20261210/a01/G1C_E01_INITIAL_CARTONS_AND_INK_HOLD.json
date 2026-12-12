@@ -1,0 +1,5514 @@
+{
+ "product": "7456c4ec552156ac704e38d996dffb6d082347da",
+ "evidence": "G1_7456C4_RELEASE_RECONCILIATION.json",
+ "scope": "Not an E01 signoff. Stock-specific evidence, archive digests, public source and artifact identity together. Each report re-read, original binaries and recorded screenshots hashed, physical times and counts checked; 20/20 jobs. Classroom button invokes its presentation layout. Additional trusted laboratory browser fullscreen was triggered by harness, not attributed to the app.",
+ "receipt": {
+  "run": 48966762355,
+  "source": "3e7d84e66b46319b7ce38ce1b8cb9a4a372e10b3",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355",
+  "conclusion": "success",
+  "jobs": [
+   [
+    "compact_ink (1280, projector)",
+    150608186916,
+    "success"
+   ],
+   [
+    "teacher_files (root, 1)",
+    150608187139,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 2)",
+    150608187177,
+    "success"
+   ],
+   [
+    "compact_ink (1024, projector)",
+    150608187207,
+    "success"
+   ],
+   [
+    "classroom (file)",
+    150608187244,
+    "success"
+   ],
+   [
+    "classroom (direct9)",
+    150608187247,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 1)",
+    150608187285,
+    "success"
+   ],
+   [
+    "teacher_files (root, 2)",
+    150608187291,
+    "success"
+   ],
+   [
+    "compact_ink (1280, chalkboard)",
+    150608187308,
+    "success"
+   ],
+   [
+    "classroom (touch)",
+    150608187315,
+    "success"
+   ],
+   [
+    "compact_ink (1024, chalkboard)",
+    150608187321,
+    "success"
+   ],
+   [
+    "teacher_files (root, 0)",
+    150608187337,
+    "success"
+   ],
+   [
+    "classroom (web)",
+    150608187372,
+    "success"
+   ],
+   [
+    "teacher_files (pages, 0)",
+    150608187375,
+    "success"
+   ],
+   [
+    "larger_surfaces (2560, projector)",
+    150608653763,
+    "success"
+   ],
+   [
+    "larger_surfaces (1920, chalkboard)",
+    150608653776,
+    "success"
+   ],
+   [
+    "larger_surfaces (3840, chalkboard)",
+    150608653799,
+    "success"
+   ],
+   [
+    "larger_surfaces (3840, projector)",
+    150608653813,
+    "success"
+   ],
+   [
+    "larger_surfaces (2560, chalkboard)",
+    150608653820,
+    "success"
+   ],
+   [
+    "larger_surfaces (1920, projector)",
+    150608653861,
+    "success"
+   ]
+  ],
+  "archives": [
+   {
+    "id": 16614166341,
+    "name": "a01-g1c-e01-six-pages-1",
+    "bytes": 6006622,
+    "zip": "sha256:b2a707be1cda0250b42750921e37ffd886f7adde91a31d1584cace178043f56a",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16614166341",
+    "expiresAt": "2027-01-11T11:09:44Z"
+   },
+   {
+    "id": 16614135215,
+    "name": "a01-g1c-e01-six-root-2",
+    "bytes": 5071060,
+    "zip": "sha256:934f6f9379fdf7ed08b4533b067ce67a93ee983b1a4374bb7188b4ed3481391e",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16614135215",
+    "expiresAt": "2027-01-11T11:08:00Z"
+   },
+   {
+    "id": 16614105435,
+    "name": "a01-g1c-e01-six-pages-2",
+    "bytes": 5131809,
+    "zip": "sha256:2ca2071aaf92a7ef7c94740e3fe590c8e0a58d630cbc2a3cd1a18cb5367a58d8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16614105435",
+    "expiresAt": "2027-01-11T11:09:28Z"
+   },
+   {
+    "id": 16614085851,
+    "name": "a01-g1c-e01-view-3840-chalkboard",
+    "bytes": 30129386,
+    "zip": "sha256:d5472d9dc4fd7462ad772756c2ed8c470f5388bda5196cee1fb03f6c369e768f",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16614085851",
+    "expiresAt": "2027-01-11T11:10:25Z"
+   },
+   {
+    "id": 16613840980,
+    "name": "a01-g1c-e01-six-root-1",
+    "bytes": 6050235,
+    "zip": "sha256:3c55c3d67821cda449c93737f334a6e97ba6ff4d0e398c8655d32f5d2a7709d9",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613840980",
+    "expiresAt": "2027-01-11T11:08:11Z"
+   },
+   {
+    "id": 16613791246,
+    "name": "a01-g1c-e01-view-3840-projector",
+    "bytes": 10976588,
+    "zip": "sha256:8164eeb78d6c2e720732d1c2a789786f1a37936eb03e708146355d664e7f9bc2",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613791246",
+    "expiresAt": "2027-01-11T11:10:15Z"
+   },
+   {
+    "id": 16613582521,
+    "name": "a01-g1c-e01-view-2560-projector",
+    "bytes": 7920535,
+    "zip": "sha256:3b5aca245924f16324bcbbb30d035a85a011996df3070b3bbe1724e7dd121047",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613582521",
+    "expiresAt": "2027-01-11T11:09:37Z"
+   },
+   {
+    "id": 16613542820,
+    "name": "a01-g1c-e01-view-1920-projector",
+    "bytes": 6208197,
+    "zip": "sha256:159b05806a8696fd439c13b24f3629518bc9c3383580eda15cd8b86fab59ddda",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613542820",
+    "expiresAt": "2027-01-11T11:09:09Z"
+   },
+   {
+    "id": 16613517877,
+    "name": "a01-g1c-e01-six-pages-0",
+    "bytes": 7903019,
+    "zip": "sha256:9682bb1a8e36ed077a796b81cb6db2007b57060228cb0fec5452be824c157f93",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613517877",
+    "expiresAt": "2027-01-11T11:08:58Z"
+   },
+   {
+    "id": 16613502894,
+    "name": "a01-g1c-e01-view-1280-projector",
+    "bytes": 4096237,
+    "zip": "sha256:95e8531ee60507483a01ad818bbcc980f52b494b63cd9e33b0a8558fe147a1a6",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613502894",
+    "expiresAt": "2027-01-11T11:08:02Z"
+   },
+   {
+    "id": 16613482906,
+    "name": "a01-g1c-e01-touch",
+    "bytes": 11902878,
+    "zip": "sha256:658a9961e49cbb2f0b54a3bce6a88ff86674189e3256bb9b1b570dc645a9e487",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613482906",
+    "expiresAt": "2027-01-11T11:08:01Z"
+   },
+   {
+    "id": 16613413128,
+    "name": "a01-g1c-e01-web",
+    "bytes": 12529488,
+    "zip": "sha256:c540fd18f540ec753c40a55337fc1412def5c1b53956b5dfd2fb0709d57bdb49",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613413128",
+    "expiresAt": "2027-01-11T11:07:23Z"
+   },
+   {
+    "id": 16613408144,
+    "name": "a01-g1c-e01-direct9",
+    "bytes": 26732335,
+    "zip": "sha256:c52d43a8b0c2f3511343e42015f3f84715a3a745424d89694a38823c9799ef8c",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613408144",
+    "expiresAt": "2027-01-11T11:07:12Z"
+   },
+   {
+    "id": 16613294718,
+    "name": "a01-g1c-e01-file",
+    "bytes": 4394418,
+    "zip": "sha256:aad544e272c3433386ae4211856e02504f74519c25baf075e77ed64a285ac308",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613294718",
+    "expiresAt": "2027-01-11T11:07:14Z"
+   },
+   {
+    "id": 16613159719,
+    "name": "a01-g1c-e01-view-1024-chalkboard",
+    "bytes": 5836591,
+    "zip": "sha256:21d88459e8d0303ac46f1c9245c6f255765ee636337ad1518fb34371a2ed31eb",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16613159719",
+    "expiresAt": "2027-01-11T11:07:23Z"
+   },
+   {
+    "id": 16612869344,
+    "name": "a01-g1c-e01-view-2560-chalkboard",
+    "bytes": 18459266,
+    "zip": "sha256:79688c26f5e1ac17a31d375d4e4eb79729df04401a4b8bc9998b640c6b90d0bb",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16612869344",
+    "expiresAt": "2027-01-11T11:09:07Z"
+   },
+   {
+    "id": 16612699393,
+    "name": "a01-g1c-e01-view-1280-chalkboard",
+    "bytes": 7711052,
+    "zip": "sha256:610cd1bbf9777fed389c787373549854a92b6445b7e605af32115583af660e12",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16612699393",
+    "expiresAt": "2027-01-11T11:07:05Z"
+   },
+   {
+    "id": 16612664658,
+    "name": "a01-g1c-e01-six-root-0",
+    "bytes": 7922651,
+    "zip": "sha256:3b2a79f75ba6decaca756548454035136ec44b95c943887f6287122dc4cb9f20",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16612664658",
+    "expiresAt": "2027-01-11T11:08:06Z"
+   },
+   {
+    "id": 16612649831,
+    "name": "a01-g1c-e01-view-1920-chalkboard",
+    "bytes": 13107367,
+    "zip": "sha256:fe8aa6c98c4fe5e395bc0b7547cbc55c97cd02739062c204968d142084ab624e",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16612649831",
+    "expiresAt": "2027-01-11T11:08:42Z"
+   },
+   {
+    "id": 16612614558,
+    "name": "a01-g1c-e01-view-1024-projector",
+    "bytes": 3287760,
+    "zip": "sha256:6f0d42b509fedc22551a2913d8fcfb9891f60c32849345af1b0f7763eccbb115",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48966762355/artifacts/16612614558",
+    "expiresAt": "2027-01-11T11:07:06Z"
+   }
+  ]
+ },
+ "records": [
+  {
+   "id": 16614166341,
+   "zip": "sha256:b2a707be1cda0250b42750921e37ffd886f7adde91a31d1584cace178043f56a",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-1/report.json",
+     "hash": "03876ae869e06d14273bcffdbc681cad03828344ad9a82043980e357b150d12a",
+     "rows": [
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 13,
+       "native": 8,
+       "physicalTimes": [
+        5.779166666666659,
+        6.229166666666633
+       ],
+       "metrics": {
+        "frames": 13,
+        "decodedUnique": 13,
+        "firstLastRGBmeanDelta": 1.1091269841269842
+       },
+       "output": {
+        "svg": "6343d90911da135d631f1861b945b09d9f329c3efd38095485c5450ef5e8488e",
+        "print6x": "794c3a16b6aa2453d4aa6bf8236155ac28e007575ecef426ede5f953abdd082c",
+        "tikz": "4ba7fd9112cbd0a02369b870ed8df935e0564b5f4d936465a52f3c3b03f30f3c",
+        "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+        "strobe": "d78a5fa7788c4c6c342acc5dcda453a687f3544ab7b319c6afe65d4bba3054f7",
+        "webm": "0711a3cb2dddb23ae95bdd63593dd669ecfe5e92fa4b90187eb058b74eb474cd"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 9,
+       "native": 7,
+       "physicalTimes": [
+        2.2291666666666723,
+        2.5791666666666897
+       ],
+       "metrics": {
+        "frames": 9,
+        "decodedUnique": 9,
+        "firstLastRGBmeanDelta": 1.8161582341269842
+       },
+       "output": {
+        "svg": "49c8941d25cc8ce6eeb8f4ee20c6bd0878eeb61dfedc2a8b9d365fa2cf645e6f",
+        "print6x": "8a5fd802056d60bb09d48188fe7e1a6fd6e6f705a760c45d0b645ddd59f624a6",
+        "tikz": "bab028be2e0b1671bd7eda6eb5dd310342cf6a7fcdbb820807e6dc1f3f7e2138",
+        "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+        "strobe": "b72d708b6369536200a4871b875f478429935b8c4519860a0923665ee3255488",
+        "webm": "3e98e7a56d71cb3ec2c4067ae7a1150bbc6ec5d6d8205660079a182f64eae1ba"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 12,
+       "native": 8,
+       "physicalTimes": [
+        5.629166666666667,
+        6.079166666666642
+       ],
+       "metrics": {
+        "frames": 12,
+        "decodedUnique": 12,
+        "firstLastRGBmeanDelta": 1.0238715277777777
+       },
+       "output": {
+        "svg": "83dab8c0406f1e2f1ed16062fb94c174b65269dcf31ca489f7b32333651bf257",
+        "print6x": "c724e5159f3a8a0cc9dc1b29f8f77b530327f8bb5e30599b5c9e142658650088",
+        "tikz": "8d480d87df0d3f6e7aeb351550f8a23d5e300b7575a8e7d0d6a14d2cf25cc816",
+        "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+        "strobe": "63ca1ef844b2bb0897686f188c4e81118fa91a056317024fef0c3ede80ee9a18",
+        "webm": "4e83429734ccab818a672aaa96dd8b91a5648b91e17698e7594c66c7c219c54a"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "00055b859658785a73e7c9bea46a66616deb98ac49b42637a79df8ceda0332a2"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 12
+  },
+  {
+   "id": 16614135215,
+   "zip": "sha256:934f6f9379fdf7ed08b4533b067ce67a93ee983b1a4374bb7188b4ed3481391e",
+   "reports": [
+    {
+     "path": "evidence/exports-root-2/report.json",
+     "hash": "68aae409dd443e7883ed25aef386800aa8d1a58582c9695d2df84050282cee62",
+     "rows": [
+      {
+       "id": "deflection-plate-contact",
+       "frames": 48,
+       "native": 29,
+       "physicalTimes": [
+        0.45355339059330274,
+        0.45355339059330274
+       ],
+       "metrics": {
+        "frames": 48,
+        "decodedUnique": 27,
+        "firstLastRGBmeanDelta": 1.0163690476190477,
+        "uncorrectedDecoderWorst": 14.344556051587302,
+        "declaredRange": "pc",
+        "declaredMatrix": "bt709",
+        "actualSourceRGBWorstMeanDelta": 1.0496031746031746
+       },
+       "output": {
+        "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+        "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+        "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+        "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+        "strobe": "2643067ab74c64c1970031a7579ac3f3dd895e03fff4a54f112250882118c163",
+        "webm": "6d58bdd2722334e86f4ff8ed2d13c7f960ac8a95b7f0c5e0d39bcd758bd1bbb1"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 12,
+       "native": 7,
+       "physicalTimes": [
+        5.645833333333333,
+        6.145833333333305
+       ],
+       "metrics": {
+        "frames": 12,
+        "decodedUnique": 12,
+        "firstLastRGBmeanDelta": 1.0238715277777777
+       },
+       "output": {
+        "svg": "919abadd62d916c0915ae29c49bb19625fe0e372b6259bdc0f92303180a99fb0",
+        "print6x": "89a2c72220c7d78cfe5554143f3a9d8f0c3025934c74fdf3f340fe247c01e685",
+        "tikz": "784b89d6a8e8a5104c5fe3a6e5bf7137190db5ceeabd56106aee541d62f716dc",
+        "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+        "strobe": "1a61cf9bfddbfc271890cbd1362011cef429591af1ad79e53915cd4d56c9041a",
+        "webm": "351e28258fd0a915cf6922809b69b39e2b619559a200199ca4af021f58baf7a4"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 10,
+       "native": 9,
+       "physicalTimes": [
+        5.633333333333334,
+        6.033333333333311
+       ],
+       "metrics": {
+        "frames": 10,
+        "decodedUnique": 10,
+        "firstLastRGBmeanDelta": 0.8947172619047619
+       },
+       "output": {
+        "svg": "6f6fea6c351a25a679daaeb002639217cbedc0ac9aeeff8b48bb39de9a80f307",
+        "print6x": "739baa9b31815eff14c1a09e2e187b21304d17d9866b532340639d813a8bf295",
+        "tikz": "f0f1b1c1e31675be9fb2993a11213f9fe66796be94a7c32ff545edf679facbfd",
+        "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+        "strobe": "150e3f44f44df72fec3f129e3ac6562eb45234e70384667b4c82d2faa587c167",
+        "webm": "49f0be32899cf47065fac9ebdee8d94a8bdf3fb0c371246cdece6829063963e8"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "f781dc3ae0354f62eaf4b6c160f042424d472c27d79c6fb746d4550c5c8f883c"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "d2219a9734d3503122cb6882b5694daebb8858be69b8fcf4ac690e286723ffac",
+   "identity": "ac397e598dc37405002da74ee079767b5c2e0889f33c33a9c65552ce94b1a381",
+   "screens": 12
+  },
+  {
+   "id": 16614105435,
+   "zip": "sha256:2ca2071aaf92a7ef7c94740e3fe590c8e0a58d630cbc2a3cd1a18cb5367a58d8",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-2/report.json",
+     "hash": "c55be4e684d59ac0a55f84e14a8b2981da5944573863a29245983f90f9730a25",
+     "rows": [
+      {
+       "id": "deflection-plate-contact",
+       "frames": 64,
+       "native": 42,
+       "physicalTimes": [
+        0.45355339059330274,
+        0.45355339059330274
+       ],
+       "metrics": {
+        "frames": 64,
+        "decodedUnique": 34,
+        "firstLastRGBmeanDelta": 1.0249255952380953,
+        "uncorrectedDecoderWorst": 14.362413194444445,
+        "declaredRange": "pc",
+        "declaredMatrix": "bt709",
+        "actualSourceRGBWorstMeanDelta": 1.0895337301587302
+       },
+       "output": {
+        "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+        "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+        "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+        "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+        "strobe": "2643067ab74c64c1970031a7579ac3f3dd895e03fff4a54f112250882118c163",
+        "webm": "0ad3dbed74322b809582b3390cc323faccfbf575558ab0229f39fbe1a50bf693"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 13,
+       "native": 8,
+       "physicalTimes": [
+        4.76250000000005,
+        5.46250000000001
+       ],
+       "metrics": {
+        "frames": 13,
+        "decodedUnique": 13,
+        "firstLastRGBmeanDelta": 1.0263516865079365
+       },
+       "output": {
+        "svg": "c8ef69f59119aa42697700cc09309b645d1d1e27fc59efb36a7f0ffe39bc4698",
+        "print6x": "cce60238e486cc263d8fa3825b9359a42555e6d09bdd7d86e95dcb253142eee6",
+        "tikz": "2983fbbb97db939ce9bfec0f976e7012572cce463917c9182bed25e64f2cbaac",
+        "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+        "strobe": "e8a36445030cd2f03a5a09b3798101b6b2c79ddb91ae88fd34012c2d99f00048",
+        "webm": "9595be989b4e7efa15c1a6e87ce50b5f13e1a30e85fb3737ed8da2b88f156e2d"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 15,
+       "native": 8,
+       "physicalTimes": [
+        4.612500000000058,
+        5.2625000000000215
+       ],
+       "metrics": {
+        "frames": 15,
+        "decodedUnique": 15,
+        "firstLastRGBmeanDelta": 0.8917410714285714
+       },
+       "output": {
+        "svg": "86621a4fb54ad8c9fc0863c7adb0a588bb8178f3c057591c949b91ce713cf482",
+        "print6x": "7802f95271eabd154457bbe1e75c394e65ebffc89b08804fa20e2b96b3edb4cd",
+        "tikz": "7fd9bdf036004c88345fc68a20a097073541c6e34b1f51649c36f100789b6dfa",
+        "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+        "strobe": "150e3f44f44df72fec3f129e3ac6562eb45234e70384667b4c82d2faa587c167",
+        "webm": "7ddb558a5d3b635c04fc8956dd87c0ed732a2284ab8cf22aa061152ca98fb8e9"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "0110ac242eb3026d60ed3f4b54d34f96be706be1367563fb1eb6948fd24d7890"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 12
+  },
+  {
+   "id": 16614085851,
+   "zip": "sha256:d5472d9dc4fd7462ad772756c2ed8c470f5388bda5196cee1fb03f6c369e768f",
+   "reports": [
+    {
+     "path": "evidence/e01-file-3840-chalkboard/report.json",
+     "hash": "e1715a88c8e29287878d2b64cba7dee92fc629e96973b07e956f95d0d4be698a",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "71e0eb3cac1305080198516a5f2a24c48820bf7966d50757d1782628cb00f4a4",
+        "dipole-opposite-charges-restored.png": "24b77b4e810a63111b373386a715776e3cd1ae63184961b941324d454cfeee31"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "c656dcb8bb9cab20bd56e796d637757e5b99d201808ed4a759d515696a57376a",
+        "equal-same-sign-charges-restored.png": "66a0f781895715fd8c730972dfdd6db617d643de31e22b81d656d2540a8b0b25"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "5412d0fe6ad9a12e304e3ea6d7648c3eb64bc87b6c4b82e599f6e081588371da",
+        "uniform-three-point-trisection-restored.png": "3785e217ac235de7293c496801ca97574e3decc325602a59d7abd1065f3cba2e"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "0f119dbda6693e703b20e0bf29acc61f5927447f8ebe971b063234279b6a63c3",
+        "uniform-reordered-potential-restored.png": "c9aad31d47b04c9ce915ad8f606c54e19c8f531da2312d570106018f2fc099c0"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "7fca3a3ad6c4150db9f42d11b58640c9b76ef46d9bd83d6e5bc9378e3685440b",
+        "uniform-equal-potential-restored.png": "85a88a25f1b2ec73ef0219564af3eba47d280d4b2fab9bbc45ad52c22e448d0d"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "f1063d9e87b242722caf6d9c98696e95f2fcc6bd09f1ff2703891d01a39dfb45",
+        "deflection-capacitor-tube-restored.png": "6a68422ecd3b27636ecf321e1f617a146cd2a8972beac0104a879a0eb5209549"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "f1063d9e87b242722caf6d9c98696e95f2fcc6bd09f1ff2703891d01a39dfb45",
+        "deflection-plate-contact-restored.png": "d4f37b7006510a57fa50e745ad92c089dd1efdd24b2b20f1398043ccd7e0851b"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "f1063d9e87b242722caf6d9c98696e95f2fcc6bd09f1ff2703891d01a39dfb45",
+        "deflection-negative-charge-restored.png": "ae9f08bcad20a83dbbc4ea588d46546228ed48dd4a21befdcb3734a4efe022d5"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "f1063d9e87b242722caf6d9c98696e95f2fcc6bd09f1ff2703891d01a39dfb45",
+        "deflection-neutral-restored.png": "8e3add8b9a7e253f43524e135cadb6a006b42d2ffe12e68a36ee3d526c375603"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 3840,
+     "height": 2160,
+     "host": "file",
+     "theme": "chalkboard"
+    },
+    {
+     "path": "evidence/e01-web-3840-chalkboard/report.json",
+     "hash": "c817d2a027dfb36d5f724f44c2e830289f3725f8625733b581c95b95e55f0c8a",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "3fedcd912f4876e783f380e57c33b2bf042ad84388580b88a0fb1ce48b5cf99b",
+        "dipole-opposite-charges-restored.png": "a05dd80cc1f8f0819a0a8c21a737e2bbed16d1f33d446a8c21bca5f93a04637d"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "4d450f7b2f1dc301ae38d8326971702528a1272c39a42841ab3d0222f3c496e4",
+        "equal-same-sign-charges-restored.png": "cecd4562f080d594f215d1151bd6040b828f1d7e99ab8c1edc5eaa3cdece0135"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "c30fe79a2ee9d85fd7875cec378cd5f51d5c3fc611c9e77c3a9128002d73ddee",
+        "uniform-three-point-trisection-restored.png": "39402f5b0b5ec6a3c63b3abe35bd51026127b37db0dc4c3c5b38f7be0c5d0f0d"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "7689b36a71870772845a4c0a53999f8cc69ee2d197367635287e30fd080b8d5f",
+        "uniform-reordered-potential-restored.png": "7eb7cebcf432552a6fa98079529220cf1ae98b3cb722eca8bf3fd1a60380acf7"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "9485cc2cefacf43728c77532a241bf60f648d8217af1642b53a919aeff3415f5",
+        "uniform-equal-potential-restored.png": "4e96eb42a92692a098f139d949eabe465debf20b05b373d5215d3e8b30990a9b"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "7b29f1c493068cd4d7ad3504fe46d7f160bbe6a0d149f6a809585741a261dd75",
+        "deflection-capacitor-tube-restored.png": "8e07b78c5b6726058558479eeb8937db0312dc462227a21dcdb7401119e5508f"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "d42a70c4eb64759e0402c25cd4c41db6127c6e4cf842fea764efda8ac68150a4",
+        "deflection-plate-contact-restored.png": "de82324df51be4900ed988041b4928aa9477aa33bfa872182348cc0587206cf4"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "7b29f1c493068cd4d7ad3504fe46d7f160bbe6a0d149f6a809585741a261dd75",
+        "deflection-negative-charge-restored.png": "9cbf72da2446e5f6798a9018f24b0a9f1d5ffed5934fc5588e63c727528767e7"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "68046b24bfbaf0d64e3171d2cd254fcac1999220d4f8c7d7261698ccb3466a24",
+        "deflection-neutral-restored.png": "11c0b10d3ec4fd12fe1efbe606f7af5a12c051285b2403499b254b909a89a7eb"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 3840,
+     "height": 2160,
+     "host": "web",
+     "theme": "chalkboard"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16613840980,
+   "zip": "sha256:3c55c3d67821cda449c93737f334a6e97ba6ff4d0e398c8655d32f5d2a7709d9",
+   "reports": [
+    {
+     "path": "evidence/exports-root-1/report.json",
+     "hash": "04678fa2001faf2c19d22c60afe908059298ad30941cd6654f79828bf4366437",
+     "rows": [
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 14,
+       "native": 9,
+       "physicalTimes": [
+        7.245833333333242,
+        8.045833333333198
+       ],
+       "metrics": {
+        "frames": 14,
+        "decodedUnique": 14,
+        "firstLastRGBmeanDelta": 1.101624503968254
+       },
+       "output": {
+        "svg": "8d0c9fddafd2c8efe6912a1a83f636bd590aec4b8e454c5235613eae80abb700",
+        "print6x": "d2f4abf09accbcae584cdb2c8b98cfd0c9ca2bc49a64d1684b4db27b6fd6538c",
+        "tikz": "b8d9bf62632391122e16a20c3f1661b45020caf59a71f58b5cd2e2aad901263f",
+        "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+        "strobe": "b6c3f1004043db78d15429fbdc888cd1709a46db1b097589507c836f7fed754c",
+        "webm": "fffe57b6bf106f474c8c14da828dcc5781de75441d754140f2713ebd8f649d28"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 13,
+       "native": 8,
+       "physicalTimes": [
+        6.779166666666602,
+        7.5791666666665565
+       ],
+       "metrics": {
+        "frames": 13,
+        "decodedUnique": 13,
+        "firstLastRGBmeanDelta": 1.7511780753968254
+       },
+       "output": {
+        "svg": "49c8941d25cc8ce6eeb8f4ee20c6bd0878eeb61dfedc2a8b9d365fa2cf645e6f",
+        "print6x": "8a5fd802056d60bb09d48188fe7e1a6fd6e6f705a760c45d0b645ddd59f624a6",
+        "tikz": "a67877c276c52650ff9acd4eb749224e9a20890b0bcb9f44c47ec8a4dd0f14ed",
+        "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+        "strobe": "3d0def2743a93af6366c8209b81c756233945af31e2e1fc38fe643319789d62f",
+        "webm": "1b2ab5424454a105019c7f9ea396f8f81dcae7289cba889a0c060a8b56fb57e2"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 10,
+       "native": 5,
+       "physicalTimes": [
+        4.329166666666741,
+        5.129166666666696
+       ],
+       "metrics": {
+        "frames": 10,
+        "decodedUnique": 10,
+        "firstLastRGBmeanDelta": 1.0321800595238095
+       },
+       "output": {
+        "svg": "5ea8684dfb4b81f6606489c4a4a8eeeaec2ba1a5d3ba175224056dd314c2aa56",
+        "print6x": "752998e1f6ae912aca93af23e92e6f833f24cddb7b2d3d3d748c89a1c4bb507d",
+        "tikz": "5539296ff7842a1e50a5c90c952cd1c93b76f3cf4623fbfd09d4c5f902fbac68",
+        "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+        "strobe": "1db351cd04343f870a3fad3d2c09b13c35eb1c1e8e65443bd0744938e566566a",
+        "webm": "4a92af154cfe335b712fb10395ce192ce4e04d96b6c702c0194385589ce6e118"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "cecfd8da2f69d1940505ce382a30fd532dcf050d4d938bd1fd999fa5a0f382c1"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "d2219a9734d3503122cb6882b5694daebb8858be69b8fcf4ac690e286723ffac",
+   "identity": "ac397e598dc37405002da74ee079767b5c2e0889f33c33a9c65552ce94b1a381",
+   "screens": 12
+  },
+  {
+   "id": 16613791246,
+   "zip": "sha256:8164eeb78d6c2e720732d1c2a789786f1a37936eb03e708146355d664e7f9bc2",
+   "reports": [
+    {
+     "path": "evidence/e01-file-3840-projector/report.json",
+     "hash": "fa6e3609d7ef9478a8cb52ae521328932cb581b6b2ed2d0a603a6fc35e976fe6",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "570718fbbc42b0c2ebef833495880a8df336fbd408ae89c9a42797e2b464d1fa",
+        "dipole-opposite-charges-restored.png": "e5a8641695e9a455ee369c7bc5ed67f570d8bfed7bd17fe4a38209b9c571ed4f"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "a66aa9206826c355e907433e01b3ba74e7f615d4dc51c7ec699f204f43a34a22",
+        "equal-same-sign-charges-restored.png": "b8e76ef23bae306201839724ee2c4410f948f3245e4067f238635b39c983d485"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "b01fc743f22b3f5292fb3e151b984c6f090ab386848c77cee191307c0344bb99",
+        "uniform-three-point-trisection-restored.png": "6675eb60b4359a65175e89fee27b9ec02c6a413e87f8580f95fe24c6a8c300ef"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "7ca6f0d413981c68aedc5e52da92dee041d920ec53b3d30eda221cdd52c2f7a1",
+        "uniform-reordered-potential-restored.png": "60a71ca14be3b5cf2c79b5e6ca20c4915a516f3fc45dea556c42b7d6c6bdfea6"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "3571273049edbf3aabf390b0e907194a50d7189bdf0beaef40ec1aa555cfbee0",
+        "uniform-equal-potential-restored.png": "ac27033ceafcf9cf95f5fcac33eb3b7d490c9ac96877bfe3a435009d364b24cd"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "85fcd8dde77a9c43d84d80138a5198605c76245352884b225303384acdee4f56",
+        "deflection-capacitor-tube-restored.png": "5e704d810580dd5116241cd69d4dbd754f29ab56cee9fd22ff2ad8431a6ec597"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "85fcd8dde77a9c43d84d80138a5198605c76245352884b225303384acdee4f56",
+        "deflection-plate-contact-restored.png": "8b18feb3b2e976c69160017a572c4ed144469d847347a0c23e5d13ec6d89e7f2"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "85fcd8dde77a9c43d84d80138a5198605c76245352884b225303384acdee4f56",
+        "deflection-negative-charge-restored.png": "02a2cdc810e255ff694d5769b861fa797329c66c50fc16446daf97e7c9fad12e"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        3500,
+        1843
+       ],
+       "large": [
+        3419,
+        2021
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "85fcd8dde77a9c43d84d80138a5198605c76245352884b225303384acdee4f56",
+        "deflection-neutral-restored.png": "0a6955986e5234bf988dff4994094d48e0003cb02dafb88b9a00d3aebe74b718"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 3840,
+     "height": 2160,
+     "host": "file",
+     "theme": "projector"
+    },
+    {
+     "path": "evidence/e01-web-3840-projector/report.json",
+     "hash": "ac4bb63a06a225e4ddfcbbf9c96b544fbf4fae3b51dec4a50e80e7f7aee5a8aa",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "20ac199f21615e65c50cb294bd063391b2b617fcebce4a7ba3d2131094664a3a",
+        "dipole-opposite-charges-restored.png": "29c70514d2961858a47717836bd3539e3bbc555055e449e7a80ad17b9286376d"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "fcca227e2651c0516d56132ae5ed88b9335444def41b77915e688cbc5004cf74",
+        "equal-same-sign-charges-restored.png": "5ea06ab61abf56a3a16e58b34c513983638476688b66b0ca94d9ef873cb1ef98"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "44fc21beea5eb156ebf172481e0ab8086bd72597eb83d5797d56e1f14072c3d7",
+        "uniform-three-point-trisection-restored.png": "bb578170c6857549cf72b0fb68aedaf79dcb26a26b40470811709c4dbca227ee"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "5db14e17b551f75094f7e89aaebc82462b6209884e10e8d00a5ec6e19ca78658",
+        "uniform-reordered-potential-restored.png": "69cdb1e640904e1615710aa70f8cbe62a60792657dcfbe3d97577bae49295a4d"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "052233925346ecfb18608a2bb207dc9172b1444d7cfc67098b8ef6bcb9106b1e",
+        "uniform-equal-potential-restored.png": "66909d3df423fbfedd51329c71d764342b44a34f8bd0baf7badc71952b0e1ffd"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "5ca26ae958082f58b632fcc2a7b2e40f476033ca7f3c2f91498fad89656166b8",
+        "deflection-capacitor-tube-restored.png": "3c17ad996241f3f9c2c6278dcecc6fd959fe49b088b3cc10f7934cb5509edbc5"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "d735b79c73f6d4a8353b99332b4450541814536268cd83edec900d71f522050c",
+        "deflection-plate-contact-restored.png": "27a3561c7c0ddd62d7f6722ced9b0845bba04d806d6e613439c7da9ce119130c"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "5ca26ae958082f58b632fcc2a7b2e40f476033ca7f3c2f91498fad89656166b8",
+        "deflection-negative-charge-restored.png": "eaddada0a00d6c6b6c86cbf2733947093e7a103370d9b4b848475fd69d9fa88d"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        3645,
+        1927
+       ],
+       "large": [
+        2905,
+        1801
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "f74281c8a0238f30defb3293d981b5807b671fb380fee9207a37cd9417b8fb09",
+        "deflection-neutral-restored.png": "83c6c8d3b1121ea183f394e71aa3a5d322ee6cdf09532a1f38ba8110a371698f"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 3840,
+     "height": 2160,
+     "host": "web",
+     "theme": "projector"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16613582521,
+   "zip": "sha256:3b5aca245924f16324bcbbb30d035a85a011996df3070b3bbe1724e7dd121047",
+   "reports": [
+    {
+     "path": "evidence/e01-file-2560-projector/report.json",
+     "hash": "2169d472eca367d952bea7228546cf1dc9a72efbec953c4a67a4b7fb5de82e8b",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "6eed3bcc037e59ed1eb9798e2f4797f0727a90524fdf7952cc1a28431b580806",
+        "dipole-opposite-charges-restored.png": "b3c8d628e1079ac4ead6d3eb40c6edd59fee4faba4422788f3897b1e4c9618e0"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "a29d93638d65bd8234ae4a19e4f7549fcf01a013547181752352f0d91215bd35",
+        "equal-same-sign-charges-restored.png": "c85f804993f8b5aa7694dfc322537f4856e7a59f5dca45a1f6a77cece3b3c886"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "e82daecccfb885822eb49f944ae36b985b5d2cc5accd32717141c802c06b6444",
+        "uniform-three-point-trisection-restored.png": "2b9e70ee8099325a9b5b380a6175b14061d4a6ce8dfd4e97eb0dd63be7f848fd"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "e82d985ce4dbb74ff37cd914a6a2153cc7956c426702daab85fcb20b2ba60e68",
+        "uniform-reordered-potential-restored.png": "30f225314071be50010bbacc5ebaefbac83ca1f6f10f3b308aa8df375fbc4d6d"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "8f173dfb65351c47a7448382e64015af2fa6306ac2a1ed20893d06a6f1d82fb5",
+        "uniform-equal-potential-restored.png": "1b52e2441b343405490dd5e23c3e0a4e54dc9b8e582df0a43d35487f1d0176d9"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "1b1bc6a9a7d5fddeabfb8075ed2cd9f103562036c9a798cdb2581f2c20de9e79",
+        "deflection-capacitor-tube-restored.png": "781a979aeba575f1758853cfe7e456eae7ce72bef1cfe271a981a0cd3497661d"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "1b1bc6a9a7d5fddeabfb8075ed2cd9f103562036c9a798cdb2581f2c20de9e79",
+        "deflection-plate-contact-restored.png": "a2c58d6aec153d987553a65ba894032ca3f44033d25a8e9b60c8eda062dbc6f0"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "1b1bc6a9a7d5fddeabfb8075ed2cd9f103562036c9a798cdb2581f2c20de9e79",
+        "deflection-negative-charge-restored.png": "83779a9c601da081d2a645fefd843fc192d51c8b13401caccb99df14e84b3f6f"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "1b1bc6a9a7d5fddeabfb8075ed2cd9f103562036c9a798cdb2581f2c20de9e79",
+        "deflection-neutral-restored.png": "b47c0ac1c007cc02e283f7bebf399b40652e980584a58e284230f7b2c817910e"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 2560,
+     "height": 1440,
+     "host": "file",
+     "theme": "projector"
+    },
+    {
+     "path": "evidence/e01-web-2560-projector/report.json",
+     "hash": "f917e437cea11af5140ea9ef73c89bc6a6c45f5df3b5fceb0827ae43b6fbdaf8",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "7fabfa5dc2878a56f4c4f66b3cc7e24f01c40cbcd5d5dea6802c53fd2cf713aa",
+        "dipole-opposite-charges-restored.png": "bddda13a6adb9a689cb36bd54dcaf30966c0889685004a60ba6253b9a22ed2d5"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "c38e5c34030360605073438c554a84fcf786fec4c76d87de7c52cf74598ae66d",
+        "equal-same-sign-charges-restored.png": "6259c33ff6633f4c0401ff90b40586444470f4aff248eff828276ed76ca09ad9"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "2d8892d9816ff5049f0a58ef69b8cccc169ca8ad4021682d3f82b01cdfdb6306",
+        "uniform-three-point-trisection-restored.png": "a6a6fa8c3cbb0cfd6c23f8399b7d35af555a0ddfae5411ca76fa65f061cd60e4"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "a3ff1115e16b284d52c09d5487112ad0257c6c1796ddffa6cdf0c329a3fe78ce",
+        "uniform-reordered-potential-restored.png": "fbe267cd57ee0a75786ae0d9468f06cff98bb342953d30d48a334d8d34bf1ab2"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "d8703ee9b7bbd7eb469f07743d5de0349e04c517d1a85de1ee21be2b9e650ce8",
+        "uniform-equal-potential-restored.png": "4cbdcfceb43eafd969b1a581b6cbcf8b5488e3db29f28bead6c4def91f3aac03"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "8d44402ea1a3b5188322e050341e3e6a53ce7adbbb945988e88dc061cc6db04f",
+        "deflection-capacitor-tube-restored.png": "daea3790886013c3ea0b13608e3de9de04b3db6032015ac7f278621b32d37013"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "b2b71921b2858d24b27c32c2edc2a488e3a502c7f5b78273db278d4df23f8e36",
+        "deflection-plate-contact-restored.png": "c2c4b8af53b1309849c9e3f662fde44a4e0b78e044d60ad6cd554b25c4319717"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "8d44402ea1a3b5188322e050341e3e6a53ce7adbbb945988e88dc061cc6db04f",
+        "deflection-negative-charge-restored.png": "a615f78a92663f2f0a69ee2dc7420f6867f3e47fbf3a0491fc7be0c8bbbcdee8"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "3d40c0c083238542f65254cc5abd60672af591d59268a267812d6a1239356fd0",
+        "deflection-neutral-restored.png": "e01a3c5197d18d990d3bf3cdac4c11e0ceaf6f6e0c4d630eaa8da8a87f40e92c"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 2560,
+     "height": 1440,
+     "host": "web",
+     "theme": "projector"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16613542820,
+   "zip": "sha256:159b05806a8696fd439c13b24f3629518bc9c3383580eda15cd8b86fab59ddda",
+   "reports": [
+    {
+     "path": "evidence/e01-file-1920-projector/report.json",
+     "hash": "022121d25974dd30d1246092a719ef87564a8baf001a7421b7ceb5c19976ad53",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "53c321342e034d9430e362d219eb47dd2c94afc658b4feb41a4d712164f33bd0",
+        "dipole-opposite-charges-restored.png": "30183e7118fa9e7103e121da69317f9ac973fe1ff5648b42e663204add169020"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "68200b6edeb6317b88d23e0d7c37b9be4dab9d48c28beff7c704cf0d75fd13e7",
+        "equal-same-sign-charges-restored.png": "3566a16e1b834f5586f0f343135c55469e1c11c5a52498cbca8fb03a43ea8223"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "18f2b9c765caebb243d3fece7458d9d5bb64a744cf29871fa40525b5654b6e21",
+        "uniform-three-point-trisection-restored.png": "72e3da596ce7e99d2333fd549b80f69fbaed237a9c9e30364537006f62e4ab65"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "bb16f78a95d219d816e2996d17627f9207e0a1fb51e448068ea1fde27a70a50e",
+        "uniform-reordered-potential-restored.png": "d2a80b3ae7ec9b6104f540e0a0c3345704599bf1f3fea0387e73cdb20349a809"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "3f3bc24acfa9e69d674e0881596a81d11828bf48568b5353a38dfb7117673b6d",
+        "uniform-equal-potential-restored.png": "d0d3cc1e0606112e5f4302fb1ec257d74e186fc1ec1581dbee0282c546598660"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "abdbb2b6e2ecf009591c77861b0fec4f8f9b6b237db1707d365541b98b182e0e",
+        "deflection-capacitor-tube-restored.png": "ddbffaa24cdabd94eb740ba44d089b60ac43a4c1884a603945ef770a6b95a82e"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "abdbb2b6e2ecf009591c77861b0fec4f8f9b6b237db1707d365541b98b182e0e",
+        "deflection-plate-contact-restored.png": "eec83d0bbb32a4335838dd7010d12cc98957f2afc076ba77ec98ab7694425b12"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "abdbb2b6e2ecf009591c77861b0fec4f8f9b6b237db1707d365541b98b182e0e",
+        "deflection-negative-charge-restored.png": "a8d8d8a2a046ecae272fe91f2e9b05c57471c05b7907c76ebc8e27979340f643"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "abdbb2b6e2ecf009591c77861b0fec4f8f9b6b237db1707d365541b98b182e0e",
+        "deflection-neutral-restored.png": "ae6c005254bd0a09ab4db5fa8dc46f66f0030918bf165a3616e349e3260b89ff"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1920,
+     "height": 1080,
+     "host": "file",
+     "theme": "projector"
+    },
+    {
+     "path": "evidence/e01-web-1920-projector/report.json",
+     "hash": "f4dd1fcdbd47591af776db757dd85209fae13931c5bff1572aa7ee7f60c46bd6",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "1ad32dea998164eb7f50a2aaca00e2948a074aa07d2b7f8e3cd8a69e556d965b",
+        "dipole-opposite-charges-restored.png": "72dd1d182c13775e9e281b02c9084297e9cb6f73d699eee4d4e3889edf8e3748"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "acadd11bc19c7b77913967ae9ccc7e9d9728d0afe3e977ca456eb5639fcaf64f",
+        "equal-same-sign-charges-restored.png": "ca6a0401848d33f6b7cac9e7e1c0ca5af482d5d0c3499765b80279b5d2417e72"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "7b0bbc4b03ad38a25ece10db1b79223be7aaaf55e0a8df7e7bc97c919d93d3c2",
+        "uniform-three-point-trisection-restored.png": "75e4cc8f8e9004262b42ada342b533c32ae1243ef6a75febb375fbd226c1941c"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "c2bcdb38a0129d5657372d62a536cbf72ad8963517a7c300b39e772243ee3640",
+        "uniform-reordered-potential-restored.png": "2aaf2bcf2bd1edd7a33b7ee8f19755c85c90521b2c5cec7e1f952380c0ecf442"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "ca07f4f39afcf9a3d6dc9c3cbb584ca2d75155a0e1cd5421ad749d23ab8fbb13",
+        "uniform-equal-potential-restored.png": "c2aec53f5a05fe2a6b3b70fa8910c134efb3c8d111097ad0eb6a823a1129f584"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "ce009999d68fa06bea5870319ad888488eea391aabea68a945f52879ea1d3195",
+        "deflection-capacitor-tube-restored.png": "4d628438f041df73a86814b66f285747ba6d4274fb70508bb00b5b784dd718ee"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "a21f1c1eba1f3ba18ffab886a7275d3657f0e772070ee4af318dba9471f570de",
+        "deflection-plate-contact-restored.png": "5aec48cca2c1ee551789cbab97cfecaaf0ba3c59126e5d53766c8d29dc1dcc2b"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "ce009999d68fa06bea5870319ad888488eea391aabea68a945f52879ea1d3195",
+        "deflection-negative-charge-restored.png": "0388accdb8dd6b197ee4860c0faf7c800de514b7a8fe746ae1f5de2b74a6267f"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "baaab4cba2a29db3cc192ec9e8f1f61890da55acaef681e83832c2e7fbe4a74e",
+        "deflection-neutral-restored.png": "334fe1f1e51d1060f0ad38001cd8dc5642600ef7d37cccc1a1d6b6ee634e8a0e"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1920,
+     "height": 1080,
+     "host": "web",
+     "theme": "projector"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16613517877,
+   "zip": "sha256:9682bb1a8e36ed077a796b81cb6db2007b57060228cb0fec5452be824c157f93",
+   "reports": [
+    {
+     "path": "evidence/exports-pages-0/report.json",
+     "hash": "4b90097730a3647725980d16cce9e406133055a2ce59de6bd901f92b07896eff",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 11,
+       "native": 5,
+       "physicalTimes": [
+        3.1125000000000496,
+        3.8125000000000844
+       ],
+       "metrics": {
+        "frames": 11,
+        "decodedUnique": 11,
+        "firstLastRGBmeanDelta": 0.8582589285714286
+       },
+       "output": {
+        "svg": "07219ccba7e9b2a2bbc5b38f561e4a202b2dfd5a38d11674555da24e73d1c04d",
+        "print6x": "42ccb2aebfdbc63eab81d6585124d60008a439ec19f229000ebeff08f85996dc",
+        "tikz": "3da8b6d5f27c4fc5fbf18d8be236fb327b0a293322b0fc6765fe693f570ff87c",
+        "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+        "strobe": "1a12aed3c38c30b643e16499949cd2c1d4453db74daf250f6a634dd23381afd8",
+        "webm": "35d2b31264199fd1c155981b8d4013d9aea5cc6a439baec27cdebda9051b5839"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 12,
+       "native": 7,
+       "physicalTimes": [
+        3.029166666666712,
+        3.5791666666667394
+       ],
+       "metrics": {
+        "frames": 12,
+        "decodedUnique": 12,
+        "firstLastRGBmeanDelta": 0.8835565476190477
+       },
+       "output": {
+        "svg": "967e9c5157129f39a1f82da52c3c31a8bbb30c5cf773f9eb4b529ab6456f1556",
+        "print6x": "3c7f78201577384c4f762e578b085303ca30010a8d4c56fbacf425cc6cdd9d33",
+        "tikz": "984978ca5a7b90c74701b7b4e07f6e2086d90494a7624457b0e5efa8d79c9823",
+        "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+        "strobe": "26fa16ef5eeed33e66e4704fb2a99769acddb134dfbd6190725736eaa3d748d2",
+        "webm": "0ac7e32e808575f10100e6890986f84e90605b826fad90b99f1f2be3dab788ba"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 13,
+       "native": 8,
+       "physicalTimes": [
+        4.800000000000048,
+        5.450000000000011
+       ],
+       "metrics": {
+        "frames": 13,
+        "decodedUnique": 13,
+        "firstLastRGBmeanDelta": 0.9851810515873016
+       },
+       "output": {
+        "svg": "3d852db4462c015a32137b3c5a3d7091dcf97578bec6543784ed39886ab392cd",
+        "print6x": "95975c82a5581198f76cf094a2a7da7992964c17333a1a61cc46316c673d289d",
+        "tikz": "09793fd27b887450200b0bdea378c023c38b4f15b1835b7c8dabc53acdc8af35",
+        "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+        "strobe": "b1e790b0c85e5ba4c1dca88e9412477b89aa90f6fed9561ac7866f4b4b29a3c5",
+        "webm": "95618c74a36ddfbb22cecfd10473561b42c3a37416b62aff3036e4d50567a091"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "pages",
+     "decodeSha": "72fa0442989ca2ea26574b1a70b16c152461446b6f32866e237962fa05b7449e"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 12
+  },
+  {
+   "id": 16613502894,
+   "zip": "sha256:95e8531ee60507483a01ad818bbcc980f52b494b63cd9e33b0a8558fe147a1a6",
+   "reports": [
+    {
+     "path": "evidence/e01-file-1280-projector/report.json",
+     "hash": "970f6910a5af697cd34e4c69fe3d94a978a8158af04758fc2aa6546becada926",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "3148a0ba8abf722bdee0ba5601da4fd180a7dec4d15dbf7e2fb61b20c791dc65",
+        "dipole-opposite-charges-restored.png": "69037a56aac1e015355e1fdc669e79a578deb0dad671d398508ffe47ce22b6ef"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "6db26c442a9415263ea8f1e2c2ae7c1920d07734597a7eb1d202c983561ee997",
+        "equal-same-sign-charges-restored.png": "b251d8df41d8d8816756c2a5555a408a05a818ef409b4e66e54543fca65f7f9f"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "ed8389571605a93020e694042955dafda9db608c249338c4b77acfb2e22b37a5",
+        "uniform-three-point-trisection-restored.png": "aceb32766507d9c39154cfb9ca06e51ea5b582f03b3424e902cf9c10e4da382c"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "250a0b0fda284017b9f8aca0be9f9681cde8b29291975aad6714ea7eb7c6d4b8",
+        "uniform-reordered-potential-restored.png": "90e1bc1d2dc1d15bd99a309d88654ced2373e1b4d128825f16182a9b33dda1b7"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "7cdd9ac6424645bd4fbf448956d42ce3da88fd6c02825b30606bd850cadf28df",
+        "uniform-equal-potential-restored.png": "46cf2881b9a3b93e0090da64a8447a7067c3ad4ea3343871fde044cf2f4e1b7d"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "3afff7fa7c2bfa959f8a35c8044926ef8bd70be0277af54ab332e37dc2fdfb57",
+        "deflection-capacitor-tube-restored.png": "23762963036a7545e6de33b5ebefb5f04649132f68b9e063ddac37dd6242f4e1"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "3afff7fa7c2bfa959f8a35c8044926ef8bd70be0277af54ab332e37dc2fdfb57",
+        "deflection-plate-contact-restored.png": "565c30480b6225cb2f45666b870e71d650cb57eaf1f2d4a4efbcebecd755bd5f"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "3afff7fa7c2bfa959f8a35c8044926ef8bd70be0277af54ab332e37dc2fdfb57",
+        "deflection-negative-charge-restored.png": "8b0eb6ed3b37bf95c7c3c2cb55e69626637a6e8ea8e1f0589ac87e5dda91132b"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "3afff7fa7c2bfa959f8a35c8044926ef8bd70be0277af54ab332e37dc2fdfb57",
+        "deflection-neutral-restored.png": "5206e7bdc936091485f6570aa89b984c43b4b4183d63bff67173556caecbb1be"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1280,
+     "height": 720,
+     "host": "file",
+     "theme": "projector"
+    },
+    {
+     "path": "evidence/e01-web-1280-projector/report.json",
+     "hash": "1c47a433c7d807566dddd28550d4d716433a65b5c0fda57acc71436bfbc64a43",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "65d2a3cf921402abf04e5fd6c6d6c6895ef62a9cd1b8641aced2edab18e20c98",
+        "dipole-opposite-charges-restored.png": "874847ce89d75b418faa840456a2de932703c49768838b56f6734c76cdda4027"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "2003e44766548deb00b321a4c1a67d41681556f80eb8e1421e41579132628c3c",
+        "equal-same-sign-charges-restored.png": "b7105e880df0e4f3cab44659103ebecfb96dcb8379cf44af4538a177a925e462"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "81493b2bd2e0f310555d319a692330a94c8b183be3f309d6685a52212d2e6d2b",
+        "uniform-three-point-trisection-restored.png": "14ba395b4244aa39a8849d58648f524294d06cb65b13b2c84c811cd0218529ad"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "164d8f8c7e3ff7a780943c23c4023ef184d8b92ae642848a13752dd722e51878",
+        "uniform-reordered-potential-restored.png": "7e4312e97e4406f0e496759c0a002ee8a458ed3f52f1828c756938d1a94b8222"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "fdd00f3995e4867a0008c668f270bf145579f43ace6d796f4cd91fdd186acce8",
+        "uniform-equal-potential-restored.png": "133f4f62595b2d27692342fd07b8d17c81bfcb732c7c4fae05f17d03da637637"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "bd191f700cf2f21e3a64b8f7a7363441eecc26f742d54216b826bd7116fac23d",
+        "deflection-capacitor-tube-restored.png": "d1ac22cf98357a97112283f7326d7593823d610f6cddef2436050b7aed27291c"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "3738e300cd963ebd4b62babe0e5779b8c28559bb70bdbaa352a020d1157f9564",
+        "deflection-plate-contact-restored.png": "770df1ed4fec380f18a420a919852877265cc6fd6c835b3b6df7dd0d883b39af"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "bd191f700cf2f21e3a64b8f7a7363441eecc26f742d54216b826bd7116fac23d",
+        "deflection-negative-charge-restored.png": "07acab76ce04ce2edbc9d53cd1a7b0e567f76718859fea04eff93f23bfde392b"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "c7c63e5ee509f50954f4b890e5c42611495d559162949d01b441a4b1229455bc",
+        "deflection-neutral-restored.png": "651899808b6cf244a3c9312d36b423eecd2bcaf098c2e8ad7297ebdf51bed870"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1280,
+     "height": 720,
+     "host": "web",
+     "theme": "projector"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16613482906,
+   "zip": "sha256:658a9961e49cbb2f0b54a3bce6a88ff86674189e3256bb9b1b570dc645a9e487",
+   "reports": [
+    {
+     "path": "artifacts/dot-direct-e01-native-touch/report.json",
+     "hash": "6f76472a4377dfd13f28e547c1edd1392a695f64708b10be756e3c749517da37",
+     "rows": [
+      {
+       "id": "equal-same-sign-charges",
+       "host": "web",
+       "control": "x1",
+       "delta": 0.29999999999999993,
+       "cdp": "Input.dispatchTouchEvent"
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "host": "file",
+       "control": "x1",
+       "delta": 0.29999999999999993,
+       "cdp": "Input.dispatchTouchEvent"
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "host": "web",
+       "control": "startY",
+       "delta": 0.30000000000000004,
+       "cdp": "Input.dispatchTouchEvent"
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "host": "file",
+       "control": "startY",
+       "delta": 0.30000000000000004,
+       "cdp": "Input.dispatchTouchEvent"
+      }
+     ],
+     "kind": "touch"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 12
+  },
+  {
+   "id": 16613413128,
+   "zip": "sha256:c540fd18f540ec753c40a55337fc1412def5c1b53956b5dfd2fb0709d57bdb49",
+   "reports": [
+    {
+     "path": "artifacts/a01-e01-field-web/report.json",
+     "hash": "cf86c26d03934aa6a63abbbb814f5f8a5e9498a46b01d2fbc985f6c226e2e092",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 54,
+       "final": 1.0166666666666644,
+       "phase": [],
+       "mode": "dipole-point-charges",
+       "last": {
+        "t": 1.0166666666666644,
+        "mode": "dipole-point-charges",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0.4,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.015107286492234794,
+        "py": 1.4832483708557296,
+        "vx": 2.2969686299562504,
+        "vy": 0.8323973014464707,
+        "Ex": 1.0366118519294525,
+        "Ey": 0.019145111240734147,
+        "eMag": 1.0367886317109332,
+        "phi": 0.015661395940636647,
+        "ek": 2.9844750772292303,
+        "totalEnergy": 2.990739635605485,
+        "energyResidual": 7.549516567451064e-15
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 47,
+       "final": 1.0499999999999976,
+       "phase": [],
+       "mode": "dipole-point-charges",
+       "last": {
+        "t": 1.0499999999999976,
+        "mode": "dipole-point-charges",
+        "q1MicroC": 3,
+        "q2MicroC": 3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": -0.4,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.004460523110120247,
+        "py": 0.010250064322134884,
+        "vx": 1.8378926068611985,
+        "vy": -1.528957454605901,
+        "Ex": 0.030963480155801193,
+        "Ey": 0.035585849069448505,
+        "eMag": 0.04717085707671913,
+        "phi": 4.999713080151084,
+        "ek": 2.857780066175004,
+        "totalEnergy": 0.8578948341145705,
+        "energyResidual": 6.372680161348399e-14
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 46,
+       "final": 0.7458333333333319,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.7458333333333319,
+        "mode": "uniform-three-point",
+        "q1MicroC": 2,
+        "q2MicroC": -2,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0.3,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.8074167427007277,
+        "py": 0.6157198524939168,
+        "vx": 0.05273722627737819,
+        "vy": 0.31031021897810085,
+        "Ex": -4.233576642335767,
+        "Ey": 1.3868613138686132,
+        "eMag": 4.454947305012301,
+        "phi": 0.40665341065499083,
+        "ek": 0.04953682351883414,
+        "constructionDefined": 1,
+        "constructionStartX": 0.2,
+        "constructionStartY": 1.1,
+        "constructionEndX": -0.43333333333333335,
+        "constructionEndY": -0.8333333333333334,
+        "constructionFraction": 0.3333333333333333,
+        "constructionPhi": 4,
+        "totalEnergy": 0.1715328467153314,
+        "energyResidual": 2.9698465908722937e-15
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 46,
+       "final": 0.7458333333333319,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.7458333333333319,
+        "mode": "uniform-three-point",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 4,
+        "phiB": 12,
+        "phiC": 0,
+        "testChargeRatio": 0.3,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -0.3079942214111967,
+        "py": 0.049301627128955736,
+        "vx": 1.3919708029197095,
+        "vy": -1.2085766423357647,
+        "Ex": 1.7518248175182485,
+        "Ey": -5.401459854014599,
+        "eMag": 5.678438055117292,
+        "phi": 7.214611804482587,
+        "ek": 1.6991201082902658,
+        "constructionDefined": 1,
+        "constructionStartX": -1.4,
+        "constructionStartY": -0.9,
+        "constructionEndX": 1.0666666666666667,
+        "constructionEndY": -0.09999999999999998,
+        "constructionFraction": 0.3333333333333333,
+        "constructionPhi": 4,
+        "totalEnergy": 3.863503649635042,
+        "energyResidual": 5.773159728050814e-15
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 43,
+       "final": 0.6958333333333321,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.6958333333333321,
+        "mode": "uniform-three-point",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 4,
+        "phiB": 4,
+        "phiC": 4,
+        "testChargeRatio": 0.3,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -0.5041666666666691,
+        "py": 0.5,
+        "vx": 1,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 4,
+        "ek": 0.5,
+        "constructionDefined": 0,
+        "totalEnergy": 1.7,
+        "energyResidual": 0
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 45,
+       "final": 0.7291666666666653,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.07916666666666666
+        ],
+        [
+         1,
+         2,
+         0.41249999999999976,
+         0.42916666666666636
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7291666666666653,
+        "mode": "deflection-tube",
+        "q1MicroC": 0,
+        "q2MicroC": 0,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 1,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": 2.724789556921632,
+        "py": 0.681197389230407,
+        "vx": 5.656854249492381,
+        "vy": 1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 17,
+        "tubeWork": 0.9999999999999962,
+        "energyResidual": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": 0.24999999999999906
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 45,
+       "final": 0.7291666666666653,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.07916666666666666
+        ],
+        [
+         1,
+         2,
+         0.41249999999999976,
+         0.42916666666666636
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7291666666666653,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": -1,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": 2.724789556921632,
+        "py": -0.681197389230407,
+        "vx": 5.656854249492381,
+        "vy": -1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 17,
+        "tubeWork": 0.9999999999999962,
+        "energyResidual": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": -0.24999999999999906
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "frames": 29,
+       "final": 0.45355339059330274,
+       "phase": [
+        [
+         0,
+         1,
+         0.08333333333333333,
+         0.09999999999999999
+        ],
+        [
+         1,
+         3,
+         0.4499999999999996,
+         0.45355339059330274
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.45355339059330274,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 2,
+        "uAccelV": 4,
+        "uDeflectV": 16,
+        "px": 0.41421356237321394,
+        "py": 1,
+        "vx": 4,
+        "vy": 5.6568542494928495,
+        "Ex": 0,
+        "Ey": 8,
+        "eMag": 8,
+        "phi": -8,
+        "ek": 24.000000000002654,
+        "tubeWork": 16,
+        "energyResidual": 2.653877118063974e-12,
+        "tubePhase": 3,
+        "terminal": 1
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 46,
+       "final": 0.7499999999999986,
+       "phase": [],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7499999999999986,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -1.4,
+        "py": 0,
+        "vx": 0,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 0,
+        "tubeWork": 0,
+        "energyResidual": 0,
+        "tubePhase": 0,
+        "terminal": 0
+       }
+      }
+     ],
+     "kind": "science",
+     "host": "web"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 27
+  },
+  {
+   "id": 16613408144,
+   "zip": "sha256:c52d43a8b0c2f3511343e42015f3f84715a3a745424d89694a38823c9799ef8c",
+   "reports": [
+    {
+     "path": "artifacts/dot-direct-e01-stock/report.json",
+     "hash": "040d507347cd42f341ef902dd3761178f56d33fab96c4e66b2e65dd0647dbbf0",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "host": "web",
+       "edit": [
+        {
+         "group": "test-charge-ratio",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": -0.4,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.2000000000000002,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "dipole-opposite-charges",
+       "host": "file",
+       "edit": [
+        {
+         "group": "test-charge-ratio",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": -0.4,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "host": "web",
+       "edit": [
+        {
+         "group": "test-charge-ratio",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": 0.4,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": true,
+       "at": 0.21666666666666692,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "host": "file",
+       "edit": [
+        {
+         "group": "test-charge-ratio",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": 0.4,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": true,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "host": "web",
+       "edit": [
+        {
+         "group": "uniform-potential-a",
+         "key": "phiA",
+         "rejected": 11,
+         "accepted": 1,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "uniform-potential-b",
+         "key": "phiB",
+         "rejected": 13,
+         "accepted": 5,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "uniform-potential-c",
+         "key": "phiC",
+         "rejected": 21,
+         "accepted": 9,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": true,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "host": "file",
+       "edit": [
+        {
+         "group": "uniform-potential-a",
+         "key": "phiA",
+         "rejected": 11,
+         "accepted": 1,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "uniform-potential-b",
+         "key": "phiB",
+         "rejected": 13,
+         "accepted": 5,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "uniform-potential-c",
+         "key": "phiC",
+         "rejected": 21,
+         "accepted": 9,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": true,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "host": "web",
+       "edit": [
+        {
+         "group": "uniform-potential-a",
+         "key": "phiA",
+         "rejected": 11,
+         "accepted": 3,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "host": "file",
+       "edit": [
+        {
+         "group": "uniform-potential-a",
+         "key": "phiA",
+         "rejected": 11,
+         "accepted": 3,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-equal-potential",
+       "host": "web",
+       "edit": [
+        {
+         "group": "uniform-potential-b",
+         "key": "phiB",
+         "rejected": 13,
+         "accepted": 5,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "uniform-equal-potential",
+       "host": "file",
+       "edit": [
+        {
+         "group": "uniform-potential-b",
+         "key": "phiB",
+         "rejected": 13,
+         "accepted": 5,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.15000000000000005,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "host": "web",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": 1.2,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-entry-inputs",
+         "key": "uAccelV",
+         "rejected": 34,
+         "accepted": 18,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "host": "file",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "testChargeRatio",
+         "rejected": 2.2,
+         "accepted": 1.2,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-entry-inputs",
+         "key": "uAccelV",
+         "rejected": 34,
+         "accepted": 18,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.15000000000000005,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-plate-contact",
+       "host": "web",
+       "edit": [
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 14,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.47796447300925093,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-plate-contact",
+       "host": "file",
+       "edit": [
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 14,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.47796447300925093,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-negative-charge",
+       "host": "web",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "testChargeRatio",
+         "rejected": -2.2,
+         "accepted": -0.8,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.12916666666666665,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-negative-charge",
+       "host": "file",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "testChargeRatio",
+         "rejected": -2.2,
+         "accepted": -0.8,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.13333333333333333,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-neutral",
+       "host": "web",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "uAccelV",
+         "rejected": 34,
+         "accepted": 20,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.12916666666666665,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      },
+      {
+       "id": "deflection-neutral",
+       "host": "file",
+       "edit": [
+        {
+         "group": "tube-entry-inputs",
+         "key": "uAccelV",
+         "rejected": 34,
+         "accepted": 20,
+         "stayedAtInitial": true
+        },
+        {
+         "group": "tube-deflection-voltage",
+         "key": "uDeflectV",
+         "rejected": 17,
+         "accepted": 10,
+         "stayedAtInitial": true
+        }
+       ],
+       "geometry": false,
+       "at": 0.15000000000000005,
+       "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+      }
+     ],
+     "kind": "direct"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 52
+  },
+  {
+   "id": 16613294718,
+   "zip": "sha256:aad544e272c3433386ae4211856e02504f74519c25baf075e77ed64a285ac308",
+   "reports": [
+    {
+     "path": "artifacts/a01-e01-field-file/report.json",
+     "hash": "cca420fedd06e0eb8114c83e23634b24cbdbc6ab3a5768f3c787af027fd2ba94",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 49,
+       "final": 0.8958333333333314,
+       "phase": [],
+       "mode": "dipole-point-charges",
+       "last": {
+        "t": 0.8958333333333314,
+        "mode": "dipole-point-charges",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0.4,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.2895227332876827,
+        "py": 1.383089914241918,
+        "vx": 2.244296413413684,
+        "vy": 0.8221727514070042,
+        "Ex": 1.1336468867406513,
+        "Ey": 0.41978158494104834,
+        "eMag": 1.208872136692872,
+        "phi": 0.33580605849160783,
+        "ek": 2.8564172122088447,
+        "totalEnergy": 2.990739635605488,
+        "energyResidual": 4.884981308350689e-15
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 54,
+       "final": 0.899999999999998,
+       "phase": [],
+       "mode": "dipole-point-charges",
+       "last": {
+        "t": 0.899999999999998,
+        "mode": "dipole-point-charges",
+        "q1MicroC": 3,
+        "q2MicroC": 3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": -0.4,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.28314591898059194,
+        "py": 0.23813681120692742,
+        "vx": 1.8968806986513447,
+        "vy": -1.499585723603266,
+        "Ex": 1.9227094541168614,
+        "Ey": 1.0510823766955633,
+        "eMag": 2.191252109537,
+        "phi": 5.163905073902033,
+        "ek": 2.923456863675372,
+        "totalEnergy": 0.8578948341145587,
+        "energyResidual": 5.1958437552457326e-14
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 45,
+       "final": 0.7499999999999986,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.7499999999999986,
+        "mode": "uniform-three-point",
+        "q1MicroC": 2,
+        "q2MicroC": -2,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0.3,
+        "uAccelV": 10,
+        "uDeflectV": 6,
+        "px": -0.807208029197078,
+        "py": 0.6170164233576637,
+        "vx": 0.0474452554744585,
+        "vy": 0.3120437956204366,
+        "Ex": -4.233576642335767,
+        "Ey": 1.3868613138686132,
+        "eMag": 4.454947305012301,
+        "phi": 0.4057388512973623,
+        "ek": 0.049811191326122724,
+        "constructionDefined": 1,
+        "constructionStartX": 0.2,
+        "constructionStartY": 1.1,
+        "constructionEndX": -0.43333333333333335,
+        "constructionEndY": -0.8333333333333334,
+        "constructionFraction": 0.3333333333333333,
+        "constructionPhi": 4,
+        "totalEnergy": 0.17153284671533142,
+        "energyResidual": 2.9976021664879227e-15
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "frames": 42,
+       "final": 0.7499999999999986,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.7499999999999986,
+        "mode": "uniform-three-point",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 4,
+        "phiB": 12,
+        "phiC": 0,
+        "testChargeRatio": 0.3,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -0.3021897810219023,
+        "py": 0.04425182481752024,
+        "vx": 1.3941605839416074,
+        "vy": -1.215328467153283,
+        "Ex": 1.7518248175182485,
+        "Ey": -5.401459854014599,
+        "eMag": 5.678438055117292,
+        "phi": 7.177167137300888,
+        "ek": 1.710353508444776,
+        "constructionDefined": 1,
+        "constructionStartX": -1.4,
+        "constructionStartY": -0.9,
+        "constructionEndX": 1.0666666666666667,
+        "constructionEndY": -0.09999999999999998,
+        "constructionFraction": 0.3333333333333333,
+        "constructionPhi": 4,
+        "totalEnergy": 3.8635036496350423,
+        "energyResidual": 6.217248937900877e-15
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "frames": 42,
+       "final": 0.6999999999999987,
+       "phase": [],
+       "mode": "uniform-three-point",
+       "last": {
+        "t": 0.6999999999999987,
+        "mode": "uniform-three-point",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 4,
+        "phiB": 4,
+        "phiC": 4,
+        "testChargeRatio": 0.3,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -0.5000000000000024,
+        "py": 0.5,
+        "vx": 1,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 4,
+        "ek": 0.5,
+        "constructionDefined": 0,
+        "totalEnergy": 1.7,
+        "energyResidual": 0
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "frames": 41,
+       "final": 0.7291666666666653,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.08333333333333333
+        ],
+        [
+         1,
+         2,
+         0.41249999999999976,
+         0.42916666666666636
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7291666666666653,
+        "mode": "deflection-tube",
+        "q1MicroC": 0,
+        "q2MicroC": 0,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 1,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": 2.724789556921632,
+        "py": 0.681197389230407,
+        "vx": 5.656854249492381,
+        "vy": 1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 17,
+        "tubeWork": 0.9999999999999962,
+        "energyResidual": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": 0.24999999999999906
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "frames": 42,
+       "final": 0.733333333333332,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.09999999999999999
+        ],
+        [
+         1,
+         2,
+         0.41249999999999976,
+         0.42916666666666636
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.733333333333332,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": -1,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": 2.748359782961183,
+        "py": -0.6870899457402948,
+        "vx": 5.656854249492381,
+        "vy": -1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 17,
+        "tubeWork": 0.9999999999999962,
+        "energyResidual": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": -0.24999999999999906
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "frames": 25,
+       "final": 0.45355339059330274,
+       "phase": [
+        [
+         0,
+         1,
+         0.06666666666666667,
+         0.09999999999999999
+        ],
+        [
+         1,
+         3,
+         0.4499999999999996,
+         0.45355339059330274
+        ]
+       ],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.45355339059330274,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 2,
+        "uAccelV": 4,
+        "uDeflectV": 16,
+        "px": 0.41421356237321394,
+        "py": 1,
+        "vx": 4,
+        "vy": 5.6568542494928495,
+        "Ex": 0,
+        "Ey": 8,
+        "eMag": 8,
+        "phi": -8,
+        "ek": 24.000000000002654,
+        "tubeWork": 16,
+        "energyResidual": 2.653877118063974e-12,
+        "tubePhase": 3,
+        "terminal": 1
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "frames": 40,
+       "final": 0.7458333333333319,
+       "phase": [],
+       "mode": "deflection-tube",
+       "last": {
+        "t": 0.7458333333333319,
+        "mode": "deflection-tube",
+        "q1MicroC": 3,
+        "q2MicroC": -3,
+        "phiA": 0,
+        "phiB": 4,
+        "phiC": 12,
+        "testChargeRatio": 0,
+        "uAccelV": 16,
+        "uDeflectV": 8,
+        "px": -1.4,
+        "py": 0,
+        "vx": 0,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "eMag": 0,
+        "phi": 0,
+        "ek": 0,
+        "tubeWork": 0,
+        "energyResidual": 0,
+        "tubePhase": 0,
+        "terminal": 0
+       }
+      }
+     ],
+     "kind": "science",
+     "host": "file"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 27
+  },
+  {
+   "id": 16613159719,
+   "zip": "sha256:21d88459e8d0303ac46f1c9245c6f255765ee636337ad1518fb34371a2ed31eb",
+   "reports": [
+    {
+     "path": "evidence/e01-file-1024-chalkboard/report.json",
+     "hash": "e80ac053de76b27275cb00703d36b1a81603cfea7194e6a9b01f0a98adfa2d03",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "aac06eff9ad4c4d14284c76fb4a6669e0502576e5c26d490994cd21637095ac1",
+        "dipole-opposite-charges-restored.png": "7549932c2e4447061704f93d867ee022927d0d415a3740e38322f6850448de0d"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "258b8f0b7573cfc7b84d0c67a8d2cba18564defac171bda500e7bf45e4ebea2f",
+        "equal-same-sign-charges-restored.png": "6b11397ef2ce8710625f50152e922b8c6c18c294b24cd52e1c128fd0dd1b22fa"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "6e566779d56f113695bdc4336eeb80da51c51b9c423f99bb94fdd2b15cdde9c5",
+        "uniform-three-point-trisection-restored.png": "91d5e184ccb34466a0122a0544a1dbf6b28ccfcd0020d1f002c2d68831c191d6"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "6a6202c9c92e397d3df03695ec28b62e8fc4da68e6885b830679778850619f73",
+        "uniform-reordered-potential-restored.png": "3e4eda278610c96e7d3ba8a395528293850054700f29bfd23813ae9212bd515f"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "0b92fa18c2d14efcf5f7e2c8728161724eba7ee43a8f2a475f87e66f6f87c7e7",
+        "uniform-equal-potential-restored.png": "3fc7a9a8c5aa1625787b8dddcc7d07a34c2d823023cfaffab627cbabc6947c00"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "a7fcd23661debb2177b316990ae56419881864370ba9c26d0557be85b2631c36",
+        "deflection-capacitor-tube-restored.png": "2111b1f9e2c70dad221cdc3ba25a3ac0b7523d81a87af1aa4e7e02a6066f6cd1"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "a7fcd23661debb2177b316990ae56419881864370ba9c26d0557be85b2631c36",
+        "deflection-plate-contact-restored.png": "e6ac39a4b95cc0664e9b6650f9539a51c6d7e71c9be46ab6afb4524513cd24d5"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "a7fcd23661debb2177b316990ae56419881864370ba9c26d0557be85b2631c36",
+        "deflection-negative-charge-restored.png": "d1cda059d5a3919248fa968b1a812ea80d255bcb84fc076acd1dd75cbe1662ae"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "a7fcd23661debb2177b316990ae56419881864370ba9c26d0557be85b2631c36",
+        "deflection-neutral-restored.png": "d1cda059d5a3919248fa968b1a812ea80d255bcb84fc076acd1dd75cbe1662ae"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1024,
+     "height": 571,
+     "host": "file",
+     "theme": "chalkboard"
+    },
+    {
+     "path": "evidence/e01-web-1024-chalkboard/report.json",
+     "hash": "5a96b17a525b4aeb5dd92b30776aff273d3bc46513e3b76fbc020a6cc9daaf86",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "e3ef4ba8d70d5bd339d9ed416bc7c48370ace8f06cf934307216b2da11c81977",
+        "dipole-opposite-charges-restored.png": "0fa02eb8d4c7e4879a9b5688e450cb62d6003efd693a446206a92e4c60047e32"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "caf8ec1e6d94a82997ca390cb96df4d1d73309af103f8c997693de363a927b8d",
+        "equal-same-sign-charges-restored.png": "4144975441fd858c3c85c7e6b2fafae895091b2e30e25d18816dfff02e41a3be"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "e5643cd6875699307062d71d4f7fd8d53a4b2069371d77e006fd8fa202406d57",
+        "uniform-three-point-trisection-restored.png": "f3f3909a30a7e5f0d2175bf475d80ae73b6e8137081a8593faf2cbc6aecde8f9"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "a48acc68f1570b18ee307cb7b8d63f38f4034df23944a84268c7a5aed76d0383",
+        "uniform-reordered-potential-restored.png": "e7a4119cc1fe68bb6b487b5ff9044e151ffc753b4aa600b43f4241f44fd9de7e"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "f29e76481fc8259227a28bda0336e8272f586cea6c295d77dbc50ff756bed482",
+        "uniform-equal-potential-restored.png": "0f44a9d01629f512a453c40cc9e38e77dc995bae01a1178e17cc34414b6ebb85"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "3ae26e19f04a76fccde8a93338303c6fff436f753faa03bb589f90342f1ce6b7",
+        "deflection-capacitor-tube-restored.png": "d8fea38313ff5f40564d77dbc1640293c212dd649c943c133ee4e5f2bea09800"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "cecb55d5dc55c73083891eedd16a9826446affe000a7915bfe7e35d3882c1dcf",
+        "deflection-plate-contact-restored.png": "d5686f68bfe3069711fa0f3a529b567926e9c1741c1f661a385b7038d63d125d"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "3ae26e19f04a76fccde8a93338303c6fff436f753faa03bb589f90342f1ce6b7",
+        "deflection-negative-charge-restored.png": "e587463b3169bb4486da5dfcc72643e65fcb5ce04987934f3e8e2ed52b2b7d59"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "0afb762143d3b92e4e544990a6aa6ddd44d4e417150ce3de61281fdd76d1c72a",
+        "deflection-neutral-restored.png": "1fd4b4abe14805d06ed713adc0e4d2f4ee81a2c4ef942ffee1af982068a062bb"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1024,
+     "height": 571,
+     "host": "web",
+     "theme": "chalkboard"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16612869344,
+   "zip": "sha256:79688c26f5e1ac17a31d375d4e4eb79729df04401a4b8bc9998b640c6b90d0bb",
+   "reports": [
+    {
+     "path": "evidence/e01-file-2560-chalkboard/report.json",
+     "hash": "e5cbaae9dc4f8cc03efb52735984d49bcb0eba65436f31dbb4a5423fec3c06ba",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "0897d49afe46ccc83ee39949433a0969d94fedc3e2ccde216e418d1fd62c79d3",
+        "dipole-opposite-charges-restored.png": "f2af01299233383bc2015c3f388db29f417d3f7e387c0ed2fe35a59b85f25a05"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "b918073652a9654b3b1b177ea97418107b1a501b61d1ce63c48360f760fab25e",
+        "equal-same-sign-charges-restored.png": "d255fdb00d70db9c4192cce369995d4c151bf89e1fcd4d286af6eb84e10a3035"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "5894d9499511d3c5ee29b3a1665152e9d8e80e0844b49d0dabb3b3f88f58def0",
+        "uniform-three-point-trisection-restored.png": "03fa2264117597a131780f5f3587055886830062cb90e557b9e24f4ee108ac4c"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "cc653d8221ba22f10de5d91e50b0a8214974e5c64bfb77c6f9f9384d132b43d9",
+        "uniform-reordered-potential-restored.png": "a09afc82f6b530bad0483140d7dbd861d4570aff681eed81aeac249a24aaf1de"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "aa30bebc7a8b6fcd98c091fe164e843739fbf8268a51d4bc1c0a79d12168a495",
+        "uniform-equal-potential-restored.png": "6e2f9dcb7368968b61d7ca837464142d833d4eab00af32c3489c9d41398627ab"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "a662fd3e24b15572b0c199dfa66613ff735feddcfb4a2f38a3724a72ce6a1f4b",
+        "deflection-capacitor-tube-restored.png": "eed46cfdd72d910b89f385836a5ea6fa8cbf9a4889dc90bc50a74b508160afcf"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "a662fd3e24b15572b0c199dfa66613ff735feddcfb4a2f38a3724a72ce6a1f4b",
+        "deflection-plate-contact-restored.png": "75c96b72adbad8ec31051a03728637c710a28a2a5a948f3a59166b5bff01bbd8"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "a662fd3e24b15572b0c199dfa66613ff735feddcfb4a2f38a3724a72ce6a1f4b",
+        "deflection-negative-charge-restored.png": "1db738407d13d26f65cb8852f04b578cf34b1675719914217c237179989cf831"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        2220,
+        1123
+       ],
+       "large": [
+        2139,
+        1301
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "a662fd3e24b15572b0c199dfa66613ff735feddcfb4a2f38a3724a72ce6a1f4b",
+        "deflection-neutral-restored.png": "689530bb12af5649d1986c9db7bafe528df9f95280fe20872aec1a669a216bf7"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 2560,
+     "height": 1440,
+     "host": "file",
+     "theme": "chalkboard"
+    },
+    {
+     "path": "evidence/e01-web-2560-chalkboard/report.json",
+     "hash": "53e1b7baf945b3a9d76bd6417344994fb503b42fb4208e4a650b845ddf1ce6f2",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "6aa473ae80b957440bf989acd3544d878a248061593d1f5dc4518510c57ea360",
+        "dipole-opposite-charges-restored.png": "ec543a53e28389500b2cc3f0845ac8b29ce6d3d35629dcc9328e7f201576bb39"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "79e9a04d5f4cbf23b24cbb7ee05a73c305fa6dac6d6a1dfad63f67be4f67c529",
+        "equal-same-sign-charges-restored.png": "6274811bafaecc04bf503a7af4348ed1469754a15c0386483859c70208bdf6a3"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "263ecf867758b62282d370a0e444c4bb87a32f75185cd7bb18545e4f09cf2288",
+        "uniform-three-point-trisection-restored.png": "6111a39034a5d073c0b55bef95a5d2ed93e5dc867d3771cb5e72f6717ee3c63b"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "fbafc80ae0098802ccc66acce316fbfdcf3908d17f4ccca52c6d9f6c4df4b843",
+        "uniform-reordered-potential-restored.png": "ac3192b9e92b2c018bc1b092078688c00bc7cffdbce0965d477e8b3167c1a9d7"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "cad75fb291de87fad4ef4244f7aebad74b98b6406fa7edd8a0420a1400ccd768",
+        "uniform-equal-potential-restored.png": "d31a2b2aa4e360c45e33ea457298a839198e9bfd28b7568a73ae6e0e0814fd23"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "c60de466efcd22871f5260ce05a4a60da2e633080ea74ceb1f4fc59eff9e5a23",
+        "deflection-capacitor-tube-restored.png": "00ef65cf8cfad28eec23da1e850263388fcee69bf199d18b7ce824f8ea786ee8"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "f604c72bfb46f5e0ab24d1db480fff7a3c2ca370c1dc61487b0794ce1a3e2d0d",
+        "deflection-plate-contact-restored.png": "7f5f889f6f1f40c66705c55e83ca39a7ad129771148ddbfcde0c70a12895e837"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "c60de466efcd22871f5260ce05a4a60da2e633080ea74ceb1f4fc59eff9e5a23",
+        "deflection-negative-charge-restored.png": "13f81b79710f7dfe35fef42e553e4e3236e898315c54840f0589928c0ba177bc"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        2430,
+        1285
+       ],
+       "large": [
+        1936,
+        1188
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "09a2057d9677b086a2d129be0e9acdfa17367291e855a6c97a9566db8ba82e70",
+        "deflection-neutral-restored.png": "cf5db26ff9f7152eb4f8fa56ac0763ae8e004ca4bfb8628e01c8b45fa329cd2a"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 2560,
+     "height": 1440,
+     "host": "web",
+     "theme": "chalkboard"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16612699393,
+   "zip": "sha256:610cd1bbf9777fed389c787373549854a92b6445b7e605af32115583af660e12",
+   "reports": [
+    {
+     "path": "evidence/e01-file-1280-chalkboard/report.json",
+     "hash": "d1aaebc0230a7c770b52e23f299589fc81fc8f2533aa7d247da2973422de5132",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "096e6eb903ca2d89c258b99ca037ef8b1807c43b488b52275eef01f09d5d2f45",
+        "dipole-opposite-charges-restored.png": "f73045f3dc920533f4638c44f5a084aae73efac2968b449805ecd429f12ae2db"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "0a84708db691ec4d3e426827c7aa95e01ce8129d6a32851cd01c9f882b954ee2",
+        "equal-same-sign-charges-restored.png": "2eee282662c7d03344a2f317436f41afc04d55bb5f15ab05bfd2100d798b1bc9"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "26535a04f2d282f98b817b040e946198ee3890f1d9c02bf4e787644e8933e3cf",
+        "uniform-three-point-trisection-restored.png": "1c39b0228c5e1b7f4dff20a0e5ba3123a32a0954ddec9e7fef5e445dab1042fe"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "6f6ba48a9461e9dea6576420bb75cb49bdc2bfe02ac6d47108a2c612500e8faf",
+        "uniform-reordered-potential-restored.png": "d6c8ba25551a87bf5f9709cf80fe5f404012cb260a1be98dc8df393385a382be"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "9705b1710c6ecd1b54f38dc2e5dbb0538989c80094ab599b9f78755113a9d120",
+        "uniform-equal-potential-restored.png": "b406322650d76ac62c4d9b59d1147610fef46ecced979c6c2ef77009177b10f1"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "11b439d639a64886c9a58d343ee5aa9593467612add74b2450b1553cd59031e3",
+        "deflection-capacitor-tube-restored.png": "04f4d00a28942ee34bbbf8ab9cb4096504211179adf04dbded829c75a3abff7c"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "11b439d639a64886c9a58d343ee5aa9593467612add74b2450b1553cd59031e3",
+        "deflection-plate-contact-restored.png": "824f5fccb6386372209c0498e93495df77fc7c7795bb70ec22aaa07dbf539b7f"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "11b439d639a64886c9a58d343ee5aa9593467612add74b2450b1553cd59031e3",
+        "deflection-negative-charge-restored.png": "f947c09677030c3c20fcf13d8c68fd8e0b10f9b89c276843f308030c05b9093d"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        940,
+        403
+       ],
+       "large": [
+        973,
+        585
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "11b439d639a64886c9a58d343ee5aa9593467612add74b2450b1553cd59031e3",
+        "deflection-neutral-restored.png": "fe86eb4992f1ccf9e891948f6adfc44a397a7d9f0c019951fe9d5bff8a737800"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1280,
+     "height": 720,
+     "host": "file",
+     "theme": "chalkboard"
+    },
+    {
+     "path": "evidence/e01-web-1280-chalkboard/report.json",
+     "hash": "284ea33f07d0c04e01ef70f285dbaaa1ee0858e120450ea386101f62e5ef767c",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "717ed37a3617c14805f699808a2fe0114fc9e84403f4e5424c9e49821bb2b484",
+        "dipole-opposite-charges-restored.png": "31a3f5e3a45a0a93e1536ed1950d7380e5350243e7cb34e727297647db52f418"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "24b58e38431a17bbb851272d0f77e6f893296b92af34a1b910a27da714b9864f",
+        "equal-same-sign-charges-restored.png": "ef2da7da1573a426793d78d4569324ccadd6c829f62d5d939e7dfefc2132bcfa"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "7a85968af931119ce1b4bd7203fc44cc456cd4427a382b290f957ebfb5a39473",
+        "uniform-three-point-trisection-restored.png": "498acab5e68da9a67d566e20d1094810fa2726a49aeb82685c8dc20814ffdc5f"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "67c9c78bb5f4d9a3511b12f8b7b69a42e4593d7f16a10f09864e9f04e935736a",
+        "uniform-reordered-potential-restored.png": "2f69b92e63df4716179001341123e9ea9f50296dbcefb6167d311bdb26f89cfb"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "1623948c119aaaed23854fba15353e3eecd2f38ebfae09c2d0d7d62d267a2f28",
+        "uniform-equal-potential-restored.png": "1bf701d3174ad679595be253ca27884019312d9efa6368f8bde0306052017f8c"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "846c95a088b379add971addd22e03d53bff2e6cde4abe0ca6716c9193a094852",
+        "deflection-capacitor-tube-restored.png": "2c7ac484d26022a989700910d6de25119dbf12dea63b6750726470da36d5523f"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "e5e7388eda80f89dab50af9760ecba06b2d3364155fc4ab0e80cc2435e900b2d",
+        "deflection-plate-contact-restored.png": "94dc18f57ae7dbdaf7b22151eaec3286434350460028de45b75936e76c0abfb9"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "846c95a088b379add971addd22e03d53bff2e6cde4abe0ca6716c9193a094852",
+        "deflection-negative-charge-restored.png": "224d95ce945fcedebf524ae9692e60d18743d046ec6ee114b784081a7739e22d"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        1215,
+        642
+       ],
+       "large": [
+        968,
+        575
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "c3c2a93642f709aec4535a8e1e598dbf83b8ffb7ba419736bc939453d604acdb",
+        "deflection-neutral-restored.png": "4db2f261feed33df056a34ac59dd5300f25135e0d7cc785ccb28c902b2042676"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1280,
+     "height": 720,
+     "host": "web",
+     "theme": "chalkboard"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16612664658,
+   "zip": "sha256:3b2a79f75ba6decaca756548454035136ec44b95c943887f6287122dc4cb9f20",
+   "reports": [
+    {
+     "path": "evidence/exports-root-0/report.json",
+     "hash": "b9c7cb7b296f963e4e65f2e8e973307cb9ff836d374c8a7ee41bbaa5ae1d44bd",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "frames": 16,
+       "native": 9,
+       "physicalTimes": [
+        6.2124999999999675,
+        7.062499999999919
+       ],
+       "metrics": {
+        "frames": 16,
+        "decodedUnique": 16,
+        "firstLastRGBmeanDelta": 0.8529885912698413
+       },
+       "output": {
+        "svg": "07219ccba7e9b2a2bbc5b38f561e4a202b2dfd5a38d11674555da24e73d1c04d",
+        "print6x": "3cbe6e7992f323db4d6c6639eb5a50b525f445fccfc639ba003d7f946ec1f883",
+        "tikz": "3a7e3f6557c8e608754c7c3ad6ef3d84282f0a55552e87fe7632c602b111e0ea",
+        "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+        "strobe": "103f09c858d18ef387ca1f38c2a46683529a550856bd834263eaffa43e569f6b",
+        "webm": "fc2a56e606c26df4672754899d751d46d3dfb7a421ea17fa89ee6055225fc870"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "frames": 9,
+       "native": 4,
+       "physicalTimes": [
+        3.195833333333387,
+        3.795833333333417
+       ],
+       "metrics": {
+        "frames": 9,
+        "decodedUnique": 9,
+        "firstLastRGBmeanDelta": 0.6006324404761905
+       },
+       "output": {
+        "svg": "addc0d4f0ded07f3dee082baf0c7b1742bab9795f03c001ec96b4561fa4ed6de",
+        "print6x": "217a762710c99f1cfeb5fa5e62743032087b946ed881194b9fa022739994026c",
+        "tikz": "aa87a65b8c2dd60a348b7339139a897f77ccc96867b1f67ee3988ac9e69effe5",
+        "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+        "strobe": "1474da8ed46b6f626bab7f8be62175ed2bbdde306eaa4bc5f0fd0a7c6e553a2c",
+        "webm": "303f6cb26b40cbeb19081950e946e0c0aacbeb5f9bf9d229a0e35967df9a6341"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "frames": 13,
+       "native": 6,
+       "physicalTimes": [
+        5.079166666666699,
+        5.895833333333319
+       ],
+       "metrics": {
+        "frames": 13,
+        "decodedUnique": 13,
+        "firstLastRGBmeanDelta": 0.9285714285714286
+       },
+       "output": {
+        "svg": "a38a8a2fbcddbe883cce021d8640391100975b9a73693bff5512895d1bf82f57",
+        "print6x": "346c64df7b5646b26e25fe88ac787d164a49cf8a830186542325b3b7721f0178",
+        "tikz": "1397e7653424045d20c4a765e34e36f2a6d8095df0083f6d0b77985f4b7981b9",
+        "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+        "strobe": "67f5c0c4b6db103230c4998b507163d50d5d520979039a758da6f34060c26f21",
+        "webm": "4f8dfcf08d5d50ee78a39cfe2ae040899060a0eb7c904a3e4cdc6291c7afe851"
+       }
+      }
+     ],
+     "kind": "exports",
+     "base": "root",
+     "decodeSha": "9f54fcdd8d9f06ec8ffbe06b7ba279526f20eff21a614e0b3a19a4fa701d3017"
+    }
+   ],
+   "hostBase": "/",
+   "manifest": "d2219a9734d3503122cb6882b5694daebb8858be69b8fcf4ac690e286723ffac",
+   "identity": "ac397e598dc37405002da74ee079767b5c2e0889f33c33a9c65552ce94b1a381",
+   "screens": 12
+  },
+  {
+   "id": 16612649831,
+   "zip": "sha256:fe8aa6c98c4fe5e395bc0b7547cbc55c97cd02739062c204968d142084ab624e",
+   "reports": [
+    {
+     "path": "evidence/e01-file-1920-chalkboard/report.json",
+     "hash": "b1f40de251c95f67bf929bd8ea8fe905356d998c6de380a12ff4f1f44a6c6570",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "f666b7a33b1f1a7df2ef6503454d33769d44829669d770c3029dc55852100e3d",
+        "dipole-opposite-charges-restored.png": "57f94fa9bc9c9f3f9f2b0ebb5f1980b9e000729c7b8e0c5578bd9f4b4b3a9489"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "b4d878b2041afa3e10bb876303e4180cc21ec3c580868c9d3047a1805ff58b5c",
+        "equal-same-sign-charges-restored.png": "fd747dc8ebd1d676f0002f777fa9d63e221a5a0ac957e06326ab9f014b8d835d"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "0357b798f8e2adcca198da9a705c4c56e1b1c7a5931e51ba0cc29cd8b5f5952a",
+        "uniform-three-point-trisection-restored.png": "78b6e19375cebb43e0755864c0cf4456676f7f08cfd9fcbaf15b7caa89997638"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "61c9b86c553cd246c227b431d8166e1e083aef7f2a6f513938b450e7273dd21b",
+        "uniform-reordered-potential-restored.png": "7b82fb215a2d2862f608ada76c6621091769daf2fc7bbd605722c7fc4db02167"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "82876ed41c372fa87b79edb0865e1aeb18d7ff51e3f2aee3c8227ca6f6686481",
+        "uniform-equal-potential-restored.png": "6bc8f6d281baa7e11ccef5208ecaf4a91bc1a8934972b1064daa1b5f666c0bae"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "e05247034ac2369149874d0031d64cba7964eb75ab867f433b6fcb64b579c7c6",
+        "deflection-capacitor-tube-restored.png": "539e460c0cc89c2350a9327f2cb617f9fb8557503e595813cf4efd6dac279ab8"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "e05247034ac2369149874d0031d64cba7964eb75ab867f433b6fcb64b579c7c6",
+        "deflection-plate-contact-restored.png": "abfbb8beec076dbe8552925553105ad576765fbbb7ef12534f3804f324efb443"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "e05247034ac2369149874d0031d64cba7964eb75ab867f433b6fcb64b579c7c6",
+        "deflection-negative-charge-restored.png": "f2a083f2d84ff8ec9e270f9ba68cb796324caf10470d2f12c793bb4414acb413"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        1580,
+        763
+       ],
+       "large": [
+        1499,
+        942
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "e05247034ac2369149874d0031d64cba7964eb75ab867f433b6fcb64b579c7c6",
+        "deflection-neutral-restored.png": "28e0c209937eaf3fda6e2aa8b4fd813e61e3095e6570ba1430f665d2df8fbf55"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1920,
+     "height": 1080,
+     "host": "file",
+     "theme": "chalkboard"
+    },
+    {
+     "path": "evidence/e01-web-1920-chalkboard/report.json",
+     "hash": "03bfc7f566e6024e2f30a46d37100b2df82ae3043b0f21171412d058e57f1f27",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "3f1ab17895c9b944f5612038932a303a36522e21b34b70f403ff33c46fd3b1c5",
+        "dipole-opposite-charges-restored.png": "812880d3b9c16b75e8081ca445050330bd081b6baedce2cba30bdc23c6531990"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "af2dfd709a93cca49dee0d0b1ea108d5d8b2adb5aebd619a8901d8f2fa371d5a",
+        "equal-same-sign-charges-restored.png": "8b898b374a964db538002448548104f6bc1f975ae644a804ec1cdbc30c8f3949"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "57df776b92cef4573ef1000e48d1ac42be5732a04ac2f72c64fbbfffe39b4651",
+        "uniform-three-point-trisection-restored.png": "1d10749d73dfec944b2d0fcedb6f70d5b8a5cb4fdfcb109e83cbc8dca83401de"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "3fbac8a005997db79bd74ebfdec9d6207fc6f51caf9706a132c31c562b4b839c",
+        "uniform-reordered-potential-restored.png": "13f74b590a26d995a3371f0450bb3c7c0f60ec7d928cebd2059e35b2f76fcc05"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "ca25201a4aa281a892ae8f77455bbc70dacb4a5e93ae6956f7aa875a867bbfc6",
+        "uniform-equal-potential-restored.png": "5f291d8746cb8e879c25a01514b7d8cb34f506a763d2520f624baeca59a833ec"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "4bc66e0dcc138daea48af3320241334e063452e61386d995485e10d532f4b6b8",
+        "deflection-capacitor-tube-restored.png": "5177d05d7bf9108b6443d3c5e401e795f4bd911067771922c93fb2b3c740694d"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "9b8813399168545b602bce94d695006d20188dc9a43c960e6e4dda408d93764b",
+        "deflection-plate-contact-restored.png": "d5bc9cb0bfd62af0e6c0b61af430a1cdbcbf2a76bfecf500376ed71af39a5d55"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "4bc66e0dcc138daea48af3320241334e063452e61386d995485e10d532f4b6b8",
+        "deflection-negative-charge-restored.png": "804b145652df88cf6a7bbd521d3a40fbebbdce402a7033dbd0e8d00e2bc2f28c"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        1822,
+        963
+       ],
+       "large": [
+        1452,
+        881
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "ff3e50b65d69aad053cb90049940c3fa116043464272d37e686883573e4c07d3",
+        "deflection-neutral-restored.png": "6d5c241cbad48994522f0472e78b59ac79b9efaa2daa02debf867a98b6f5efcb"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1920,
+     "height": 1080,
+     "host": "web",
+     "theme": "chalkboard"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  },
+  {
+   "id": 16612614558,
+   "zip": "sha256:6f0d42b509fedc22551a2913d8fcfb9891f60c32849345af1b0f7763eccbb115",
+   "reports": [
+    {
+     "path": "evidence/e01-file-1024-projector/report.json",
+     "hash": "c3165436f06812515f5c4950761e07eef7e2f443421300a829cb8ca50025a349",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "7d1b6a68cb623e0b827724aa3b322f4781a189adbfd7c06215e869bb6a492f5f",
+        "dipole-opposite-charges-restored.png": "f08a6354e10aceea9267f4570a6f7af9265d135b44a18dc18a21545b75c7d2df"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "0c9923fbdc9f95ec8fb037021f54a222c6f06c9f69d25930a45e223b1486bd82",
+        "equal-same-sign-charges-restored.png": "34e6b90ce5fd445da6ef669791b9542e507f61f674510ecf24e94060d9aa7708"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "163916ed0d4f5d537d60c93a388134534aeb77af0b804fdf3706ef709a6512a8",
+        "uniform-three-point-trisection-restored.png": "397b00d7f5896723b9787e6d3dfb34daf2f731a69aaf6b43547b0740b561b7d6"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "541eddbd544eff4dfe7a72a3ffa37eea0e0f073ef71f6844260868f6aca31f71",
+        "uniform-reordered-potential-restored.png": "c471a9a4003ab7910791efa752eab17d2fcd96958e80d621178c8315874f5dbb"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "5ba3caa6a8b9aa3de5ba857e33186ccfdfc046319eec568f2f9f87a2d281b0c5",
+        "uniform-equal-potential-restored.png": "4c3ead2610727c55779b255675fb153265ec09e87bd698e02754cafcaeef1461"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "c5967855d1c8a3c3dacffb0873d396ca216f3ccdb52ac2111dc35b349e953713",
+        "deflection-capacitor-tube-restored.png": "a07cd9f5dfdd919dbc03386f764a7e2d64a82d4936c25c5774a1ee52e9178959"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "c5967855d1c8a3c3dacffb0873d396ca216f3ccdb52ac2111dc35b349e953713",
+        "deflection-plate-contact-restored.png": "dfb5decd1a0ad7db7378294754ae4c2297179adf5e4ccb503faf1f8229d79b34"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "c5967855d1c8a3c3dacffb0873d396ca216f3ccdb52ac2111dc35b349e953713",
+        "deflection-negative-charge-restored.png": "d00d444b11efbd021be36591dcba7d74184cec88cf3e023531ec5fb71a9fed71"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        684,
+        340
+       ],
+       "large": [
+        775,
+        446
+       ],
+       "glyphs": null,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "c5967855d1c8a3c3dacffb0873d396ca216f3ccdb52ac2111dc35b349e953713",
+        "deflection-neutral-restored.png": "d00d444b11efbd021be36591dcba7d74184cec88cf3e023531ec5fb71a9fed71"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1024,
+     "height": 571,
+     "host": "file",
+     "theme": "projector"
+    },
+    {
+     "path": "evidence/e01-web-1024-projector/report.json",
+     "hash": "a81ce3a922ed10abc620bff4afc7bf6609586ac7cd6882dbae071b9381b34a26",
+     "rows": [
+      {
+       "id": "dipole-opposite-charges",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "dipole-opposite-charges-presentation.png": "bb299da058e60b56812e521a4c5fe67924e9edc1994015345c82eb08cf9ae63f",
+        "dipole-opposite-charges-restored.png": "ae17b1c8896d3f1cc47ee8dd380e8e9648be9b917bc09d6860a3f04dc2761e42"
+       }
+      },
+      {
+       "id": "equal-same-sign-charges",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 17,
+       "legends": null,
+       "images": {
+        "equal-same-sign-charges-presentation.png": "22f4dcae8f63634f10fb349c6886a428b09d5d0a7c2b3756ad71edcad4d5ee67",
+        "equal-same-sign-charges-restored.png": "4f3b5e2e56dfa71c059fe9da58b052f5cf85ab8ff94984079471d50508d2d68f"
+       }
+      },
+      {
+       "id": "uniform-three-point-trisection",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 18,
+       "legends": [
+        "E = 4.45 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-three-point-trisection-presentation.png": "8cc437815ef0e49cfa5c90b9651350e62d01c394f0ce2f6fa1cf08b603ae8d62",
+        "uniform-three-point-trisection-restored.png": "2468736376c7744d472e40b7503f9d3ccfa8cfb454c057020e815b4c9fb4540c"
+       }
+      },
+      {
+       "id": "uniform-reordered-potential",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 5.68 V/m",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-reordered-potential-presentation.png": "1770e174a6ef6e7aaa2e1ac28b313749cc4e5dfa0aaddfd41d934556d8480f71",
+        "uniform-reordered-potential-restored.png": "879aeae3e5f6cd638b66f4a12a463fd1bbf38a30ac14547b3be99884b46b18ca"
+       }
+      },
+      {
+       "id": "uniform-equal-potential",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 17,
+       "legends": [
+        "E = 0 · 全平面等势",
+        "v₀ (0.18 s scale)"
+       ],
+       "images": {
+        "uniform-equal-potential-presentation.png": "45866298a7367395857f39767830b59c19fd66c4cdcef42045ad2db995ed244c",
+        "uniform-equal-potential-restored.png": "57a6fed34d6985e3c8f816cfe3664701939eaa938a292cdcf7c53bd9925adc2a"
+       }
+      },
+      {
+       "id": "deflection-capacitor-tube",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-capacitor-tube-presentation.png": "f00693d791f9f5203e6e337ae8feeb2adab3855e81cc538a2093fa4c0f8d87a7",
+        "deflection-capacitor-tube-restored.png": "6000748d4e87bf3dc77b43cc8232c4820978884953d3ed830ede0f1936916fa7"
+       }
+      },
+      {
+       "id": "deflection-plate-contact",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-plate-contact-presentation.png": "cecd13e6d41c50ecb98480996892aca2a71c0c5f0aa2bc04d58328a6ce706b13",
+        "deflection-plate-contact-restored.png": "933d5e0d8a7885187f3e4db8feb68bedb6297dc468709c4b19e54a82f9ec7933"
+       }
+      },
+      {
+       "id": "deflection-negative-charge",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-negative-charge-presentation.png": "f00693d791f9f5203e6e337ae8feeb2adab3855e81cc538a2093fa4c0f8d87a7",
+        "deflection-negative-charge-restored.png": "c5b37274261da7e2f9d251ee5b7264f6640049cb54f203ef953e48a4f1f2dfc3"
+       }
+      },
+      {
+       "id": "deflection-neutral",
+       "basic": [
+        972,
+        509
+       ],
+       "large": [
+        774,
+        443
+       ],
+       "glyphs": 20,
+       "legends": null,
+       "images": {
+        "deflection-neutral-presentation.png": "3c511223f258e8a9c8e0d4439c661aa3dd84bbef8504a1f1a7f52b85ee5b3dcc",
+        "deflection-neutral-restored.png": "7a26654105d99dd39604602e93cf9979070505a0d3a4e0e16df1aafb2146c56a"
+       }
+      }
+     ],
+     "kind": "visual",
+     "width": 1024,
+     "height": 571,
+     "host": "web",
+     "theme": "projector"
+    }
+   ],
+   "hostBase": "/PhysForge/",
+   "manifest": "5617124d755becf2fabd0f3ff340d119ebf666429003fceea2867889af09c428",
+   "identity": "c668d844213beb3967958143c230a186417cde79f24c9fada5993e0255b11c2a",
+   "screens": 36
+  }
+ ],
+ "summary": {
+  "artifacts": 20,
+  "verifiedCount": 550,
+  "scientificFrames": 781,
+  "direct": 18,
+  "changes": 30,
+  "geometry": 4,
+  "touch": 4,
+  "visualPairs": 180,
+  "visualGlyphs": 1660,
+  "printedFilms": 18,
+  "videoDecoded": 307
+ },
+ "negative": {
+  "path": "evidence/e01-web-1024-projector/report.json",
+  "archive": 16612614558,
+  "sha256": "bb299da058e60b56812e521a4c5fe67924e9edc1994015345c82eb08cf9ae63f",
+  "observed": "The physical η input badge is in front of the left inset on the true 1024×571 Web presentation for opposite charges, occluding the negative lobe. On restored studio it overlaps the small chart too. At this size the same-sign case can cover the horizontal axis in presentation, while the native pupil host uses a separate inset rail. Web glyph clipping/three-point/earlier direct tests do not measure this. Do not shift the physics or suppress the inset.",
+  "scope": "Review ongoing. 360 presentation or return images indexed by key and host are not 360 manual approvals. Historical D45 deflection-pair 3/4 edge pixels and other residuals require separate arbitration.",
+  "next": "Exercise measured profile rectangle against the actual η element, plus velocity/particle geometry and direct hit tests. Recheck only affected presets and routes."
+ }
+}

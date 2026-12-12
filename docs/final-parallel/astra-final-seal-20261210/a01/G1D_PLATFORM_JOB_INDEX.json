@@ -1,0 +1,168 @@
+{
+  "product": "7456c4ec552156ac704e38d996dffb6d082347da",
+  "run": 48967086245,
+  "source": "b98a3819d9a0ea54ffa7b39cb3e4aa4e3d6813bb",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245",
+  "conclusion": "success",
+  "jobs": [
+    [
+      "exact_new_eight_routes (root)",
+      150609227982,
+      "success"
+    ],
+    [
+      "exact_new_eight_routes (pages)",
+      150609228146,
+      "success"
+    ],
+    [
+      "gases (root, direct)",
+      150609228161,
+      "success"
+    ],
+    [
+      "actual (export, root)",
+      150609228211,
+      "success"
+    ],
+    [
+      "gases (pages, native)",
+      150609228227,
+      "success"
+    ],
+    [
+      "gases (root, export)",
+      150609228233,
+      "success"
+    ],
+    [
+      "gases (pages, dynamics)",
+      150609228308,
+      "success"
+    ],
+    [
+      "actual (vault-synthetic, pages)",
+      150609228337,
+      "success"
+    ],
+    [
+      "gases (pages, export)",
+      150609228347,
+      "success"
+    ],
+    [
+      "actual (system, root)",
+      150609228397,
+      "success"
+    ],
+    [
+      "actual (export, pages)",
+      150609228417,
+      "success"
+    ],
+    [
+      "actual (system, pages)",
+      150609228508,
+      "success"
+    ]
+  ],
+  "archives": [
+    {
+      "id": 16614156616,
+      "name": "a01-g1d-strict-rebind-platform-pages-export",
+      "bytes": 4697913,
+      "zip": "sha256:ead6d362050e9fedef7b38ced6be6ace89f8e510c359fbf1cf360d7d6a3d222c",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16614156616",
+      "expiresAt": "2027-01-11T11:11:37Z"
+    },
+    {
+      "id": 16614135748,
+      "name": "a01-g1d-moving-gas-dynamics-pages",
+      "bytes": 4827810,
+      "zip": "sha256:2ef345f539b2b3d0851d7e3579e95098f0b551942182aa267a12e9bca7935670",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16614135748",
+      "expiresAt": "2027-01-11T11:10:48Z"
+    },
+    {
+      "id": 16613916430,
+      "name": "a01-g1d-moving-gas-export-pages",
+      "bytes": 9621804,
+      "zip": "sha256:47bf33fae9ff496c76ee2a1759839d53544191eb50a67fc7fe27f6789c7f55d0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613916430",
+      "expiresAt": "2027-01-11T11:11:51Z"
+    },
+    {
+      "id": 16613850683,
+      "name": "a01-g1d-moving-gas-native-pages",
+      "bytes": 2681863,
+      "zip": "sha256:d5fb6dce5489e524cc84ad885b84c886153dbb82c759485a709eb32587c0a474",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613850683",
+      "expiresAt": "2027-01-11T11:10:45Z"
+    },
+    {
+      "id": 16613806491,
+      "name": "a01-g1d-strict-rebind-platform-pages-vault-synthetic",
+      "bytes": 2490440,
+      "zip": "sha256:ca73673c828d9581da0ddc7562b22a497ea3a8c835561de460b3b629d5ec1f27",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613806491",
+      "expiresAt": "2027-01-11T11:10:54Z"
+    },
+    {
+      "id": 16613523085,
+      "name": "a01-g1d-native-route-8-pages",
+      "bytes": 48294,
+      "zip": "sha256:e3ed252e850dd86b558c10a7c58fdc4849423d5ab978264bda3f40328c3cd84d",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613523085",
+      "expiresAt": "2027-01-11T11:10:27Z"
+    },
+    {
+      "id": 16613483451,
+      "name": "a01-g1d-strict-rebind-platform-pages-system",
+      "bytes": 1554312,
+      "zip": "sha256:47774261564dc21752026b9e9d82b6d607bf5fae36b7f796742d50feb5cc2a92",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613483451",
+      "expiresAt": "2027-01-11T11:11:04Z"
+    },
+    {
+      "id": 16613423579,
+      "name": "a01-g1d-moving-gas-direct-root",
+      "bytes": 9309233,
+      "zip": "sha256:146d9d333949d76ad406fc2226ec13430a33b79388a2ef2be79432529defd957",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613423579",
+      "expiresAt": "2027-01-11T11:11:03Z"
+    },
+    {
+      "id": 16613379018,
+      "name": "a01-g1d-strict-rebind-platform-root-system",
+      "bytes": 1554014,
+      "zip": "sha256:b14286b42e0ea7c64889e7ff2aa465f3dd51f0b4dcf4c18267717b6beea53b58",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613379018",
+      "expiresAt": "2027-01-11T11:11:04Z"
+    },
+    {
+      "id": 16613329512,
+      "name": "a01-g1d-native-route-8-root",
+      "bytes": 48273,
+      "zip": "sha256:879a9f59ff271165a90486f796c493f3e41d534f93618b5f004006813f4aa597",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613329512",
+      "expiresAt": "2027-01-11T11:10:27Z"
+    },
+    {
+      "id": 16613169199,
+      "name": "a01-g1d-moving-gas-export-root",
+      "bytes": 9596311,
+      "zip": "sha256:0b0daf17cea8a8598f7ea4e4963358721e04bf30c39c9a5eb8acb23a97a80727",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613169199",
+      "expiresAt": "2027-01-11T11:12:12Z"
+    },
+    {
+      "id": 16613104278,
+      "name": "a01-g1d-strict-rebind-platform-root-export",
+      "bytes": 4604053,
+      "zip": "sha256:bcea8aea0c66f66a1d1f429096d6c50fc4a337a739d87692ba789263c30ff8dd",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48967086245/artifacts/16613104278",
+      "expiresAt": "2027-01-11T11:11:01Z"
+    }
+  ],
+  "stage": "Job metadata only. Success does not replace original-by-original review or formal acceptance."
+}
