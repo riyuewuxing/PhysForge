@@ -1,0 +1,3896 @@
+{
+  "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+  "previous": "e0cba5ea3c678fff46b40deba79922c3d5355a62",
+  "run": 48988337339,
+  "runner": "1c40fccd322434736da21a1af792baf61af29217",
+  "buildRun": 48988048551,
+  "buildSha": "f5d53643fd3cc61ca0d8856ffe8f7d045bc78659",
+  "bind": "A–G classroom technical adjudication only. Each science/direct/teacher report and photo joins to G21_E01_PHYSICS_DIRECT_EXPORTS.json receipts.archives by numeric archive ID; build and B4 controls, isolated typecheck, unit sets and graph are G21_RELEASE_AND_HOST_LINKS.json. No new formal status.",
+  "imageTuple": [
+    "host",
+    "width",
+    "height",
+    "theme",
+    "artifact",
+    "report sha256",
+    "presentation sha256",
+    "restored sha256"
+  ],
+  "evidence": [
+    "G21_RELEASE_AND_HOST_LINKS.json",
+    "G21_E01_PHYSICS_DIRECT_EXPORTS.json",
+    "G21_NATIVE_PREDICTIONS.json",
+    "G2_PROMOTED_FIELD_RELEASE.json",
+    "G2_E01_SIGNED_INSET_BEFORE_AND_AFTER.json",
+    "G3_MEASURED_LIVE_FORMULAS.json",
+    "G14_FIELD_INK_ACTUAL_PAIRS.json",
+    "G18_FIELD_PAPER_TRIAL.json",
+    "G18_RELEASE_AND_MODULE_LINKS.json",
+    "G19_NEGATIVE_BOARD_BINDING.json",
+    "G19_BOARD_BINDING.json",
+    "G20_BOARD_BINDING.json",
+    "G21_BOARD_BINDING.json"
+  ],
+  "formalHistoryEdited": false,
+  "rows": [
+    {
+      "id": "em-electrostatic-field/deflection-capacitor-tube",
+      "key": "deflection-capacitor-tube",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212881,
+      "sha256": "1ac89fe3f934dc2ebb75635e95a488833b9eafec1441cebdcac66df497e4711f",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "deflection-capacitor-tube",
+          "frames": 45,
+          "final": 0.7291666666666653,
+          "phase": [
+            [
+              0,
+              1,
+              0.06666666666666667,
+              0.08333333333333333
+            ],
+            [
+              1,
+              2,
+              0.41249999999999976,
+              0.42916666666666636
+            ]
+          ],
+          "mode": "deflection-tube",
+          "last": {
+            "t": 0.7291666666666653,
+            "mode": "deflection-tube",
+            "q1MicroC": 0,
+            "q2MicroC": 0,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 1,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": 2.724789556921632,
+            "py": 0.681197389230407,
+            "vx": 5.656854249492381,
+            "vy": 1.4142135623730914,
+            "Ex": 0,
+            "Ey": 0,
+            "eMag": 0,
+            "phi": 0,
+            "ek": 17,
+            "tubeWork": 0.9999999999999962,
+            "energyResidual": 0,
+            "tubePhase": 2,
+            "terminal": 0,
+            "yExit": 0.24999999999999906
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "deflection-capacitor-tube",
+          "frames": 45,
+          "final": 0.7291666666666653,
+          "phase": [
+            [
+              0,
+              1,
+              0.06666666666666667,
+              0.08333333333333333
+            ],
+            [
+              1,
+              2,
+              0.41249999999999976,
+              0.42916666666666636
+            ]
+          ],
+          "mode": "deflection-tube",
+          "last": {
+            "t": 0.7291666666666653,
+            "mode": "deflection-tube",
+            "q1MicroC": 0,
+            "q2MicroC": 0,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 1,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": 2.724789556921632,
+            "py": 0.681197389230407,
+            "vx": 5.656854249492381,
+            "vy": 1.4142135623730914,
+            "Ex": 0,
+            "Ey": 0,
+            "eMag": 0,
+            "phi": 0,
+            "ek": 17,
+            "tubeWork": 0.9999999999999962,
+            "energyResidual": 0,
+            "tubePhase": 2,
+            "terminal": 0,
+            "yExit": 0.24999999999999906
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "deflection-capacitor-tube",
+          "host": "web",
+          "edit": [
+            {
+              "group": "tube-entry-inputs",
+              "key": "testChargeRatio",
+              "rejected": 2.2,
+              "accepted": 1.2,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "tube-entry-inputs",
+              "key": "uAccelV",
+              "rejected": 34,
+              "accepted": 18,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "tube-deflection-voltage",
+              "key": "uDeflectV",
+              "rejected": 17,
+              "accepted": 10,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "deflection-capacitor-tube",
+          "host": "file",
+          "edit": [
+            {
+              "group": "tube-entry-inputs",
+              "key": "testChargeRatio",
+              "rejected": 2.2,
+              "accepted": 1.2,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "tube-entry-inputs",
+              "key": "uAccelV",
+              "rejected": 34,
+              "accepted": 18,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "tube-deflection-voltage",
+              "key": "uDeflectV",
+              "rejected": 17,
+              "accepted": 10,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [],
+      "teacher": [
+        {
+          "origin": "pages",
+          "archive": 16623115252,
+          "path": "evidence/exports-pages-1/report.json",
+          "report": "63e1767bd37b3719eebcecbeccc1ecbae974ca0b241ce31b2b5f40b1094e2e22",
+          "id": "deflection-capacitor-tube",
+          "frames": 16,
+          "native": 10,
+          "physicalTimes": [
+            3.9000000000000887,
+            4.550000000000062
+          ],
+          "metrics": {
+            "frames": 16,
+            "decodedUnique": 16,
+            "firstLastRGBmeanDelta": 1.0275917658730158
+          },
+          "output": {
+            "svg": "3dbaa44f527c005a0bd21bbb68839dc1127476d9981797d0ebb7dfc7eda1fd96",
+            "print6x": "ad4619594ee787b4a503c09ce2fb8ec1a0003ccef2ff8c49d0dc76aae4689b30",
+            "tikz": "bb082b2a4f01c84635fff6cf509ad239ec8b0c85bb18f286c090d2cb1505ef42",
+            "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+            "strobe": "b9abcb30cefef37536dd5def411ea46f6c6c23becd57b6ffea44f27a21bc0fca",
+            "webm": "0bbc373d1f7ab8588fb04e0e4e8dc8b3d4f43c3ac577c333adeffe472c6a3e4e"
+          },
+          "earlier": 16621319357,
+          "sameOutputs": [
+            "scene"
+          ]
+        },
+        {
+          "origin": "root",
+          "archive": 16622402836,
+          "path": "evidence/exports-root-1/report.json",
+          "report": "51f14b7916a7a55492ed1594f1dcca6e68ea7345353889809c8c52b07d70d4e7",
+          "id": "deflection-capacitor-tube",
+          "frames": 15,
+          "native": 9,
+          "physicalTimes": [
+            5.92916666666665,
+            6.379166666666625
+          ],
+          "metrics": {
+            "frames": 15,
+            "decodedUnique": 15,
+            "firstLastRGBmeanDelta": 1.0285218253968254
+          },
+          "output": {
+            "svg": "83dab8c0406f1e2f1ed16062fb94c174b65269dcf31ca489f7b32333651bf257",
+            "print6x": "c724e5159f3a8a0cc9dc1b29f8f77b530327f8bb5e30599b5c9e142658650088",
+            "tikz": "dc38f0a0b34e28ff2bbfca24e82405d74b17eaded1f43574c3a98497848b03de",
+            "scene": "c9e5cc2a5bc78cc39c22563009821d7868d0073e4d3dfee038047cc2c4eb3ca0",
+            "strobe": "8d3eb996f41e2bf5942fe9b0cc06f63c34924cffb33964433ae22c9d02469873",
+            "webm": "e1bbe0c250902579bd6dbe92d713843b80bbdcce49ba728e2b5bdbd85f852351"
+          },
+          "earlier": 16622136651,
+          "sameOutputs": [
+            "svg",
+            "print6x",
+            "scene"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "e05247034ac2369149874d0031d64cba7964eb75ab867f433b6fcb64b579c7c6",
+          "539e460c0cc89c2350a9327f2cb617f9fb8557503e595813cf4efd6dac279ab8"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "4bc66e0dcc138daea48af3320241334e063452e61386d995485e10d532f4b6b8",
+          "5177d05d7bf9108b6443d3c5e401e795f4bd911067771922c93fb2b3c740694d"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "1b1bc6a9a7d5fddeabfb8075ed2cd9f103562036c9a798cdb2581f2c20de9e79",
+          "781a979aeba575f1758853cfe7e456eae7ce72bef1cfe271a981a0cd3497661d"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "8d44402ea1a3b5188322e050341e3e6a53ce7adbbb945988e88dc061cc6db04f",
+          "daea3790886013c3ea0b13608e3de9de04b3db6032015ac7f278621b32d37013"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "a7fcd23661debb2177b316990ae56419881864370ba9c26d0557be85b2631c36",
+          "2111b1f9e2c70dad221cdc3ba25a3ac0b7523d81a87af1aa4e7e02a6066f6cd1"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "3ae26e19f04a76fccde8a93338303c6fff436f753faa03bb589f90342f1ce6b7",
+          "d8fea38313ff5f40564d77dbc1640293c212dd649c943c133ee4e5f2bea09800"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "c5967855d1c8a3c3dacffb0873d396ca216f3ccdb52ac2111dc35b349e953713",
+          "a07cd9f5dfdd919dbc03386f764a7e2d64a82d4936c25c5774a1ee52e9178959"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "f00693d791f9f5203e6e337ae8feeb2adab3855e81cc538a2093fa4c0f8d87a7",
+          "6000748d4e87bf3dc77b43cc8232c4820978884953d3ed830ede0f1936916fa7"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "abdbb2b6e2ecf009591c77861b0fec4f8f9b6b237db1707d365541b98b182e0e",
+          "ddbffaa24cdabd94eb740ba44d089b60ac43a4c1884a603945ef770a6b95a82e"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "ce009999d68fa06bea5870319ad888488eea391aabea68a945f52879ea1d3195",
+          "4d628438f041df73a86814b66f285747ba6d4274fb70508bb00b5b784dd718ee"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "3afff7fa7c2bfa959f8a35c8044926ef8bd70be0277af54ab332e37dc2fdfb57",
+          "23762963036a7545e6de33b5ebefb5f04649132f68b9e063ddac37dd6242f4e1"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "bd191f700cf2f21e3a64b8f7a7363441eecc26f742d54216b826bd7116fac23d",
+          "d1ac22cf98357a97112283f7326d7593823d610f6cddef2436050b7aed27291c"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "f1063d9e87b242722caf6d9c98696e95f2fcc6bd09f1ff2703891d01a39dfb45",
+          "6a68422ecd3b27636ecf321e1f617a146cd2a8972beac0104a879a0eb5209549"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "e76bc7fca0fade61f5dbc35de7c849d2ef84f07d7a421e60c223ce898e2b8652",
+          "8e07b78c5b6726058558479eeb8937db0312dc462227a21dcdb7401119e5508f"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "a662fd3e24b15572b0c199dfa66613ff735feddcfb4a2f38a3724a72ce6a1f4b",
+          "eed46cfdd72d910b89f385836a5ea6fa8cbf9a4889dc90bc50a74b508160afcf"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "c60de466efcd22871f5260ce05a4a60da2e633080ea74ceb1f4fc59eff9e5a23",
+          "00ef65cf8cfad28eec23da1e850263388fcee69bf199d18b7ce824f8ea786ee8"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "85fcd8dde77a9c43d84d80138a5198605c76245352884b225303384acdee4f56",
+          "5e704d810580dd5116241cd69d4dbd754f29ab56cee9fd22ff2ad8431a6ec597"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "e0b0058d481c298821ab334bc573a0ab8dc322dd7c3e9539c603a80c9c0ba498",
+          "3c17ad996241f3f9c2c6278dcecc6fd959fe49b088b3cc10f7934cb5509edbc5"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "11b439d639a64886c9a58d343ee5aa9593467612add74b2450b1553cd59031e3",
+          "04f4d00a28942ee34bbbf8ab9cb4096504211179adf04dbded829c75a3abff7c"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "846c95a088b379add971addd22e03d53bff2e6cde4abe0ca6716c9193a094852",
+          "2c7ac484d26022a989700910d6de25119dbf12dea63b6750726470da36d5523f"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "Positive ratio, positive displacement. Phase 0→1→2. In the gap the transverse work and kinetic-energy change agree; after crossing the far end the continued drift is not acceleration.",
+        "D": "file: 45 strictly timed observations through t=0.7291666666666653 s; web: 45 strictly timed observations through t=0.7291666666666653 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. 38 exact images from older inspected stock; 2 Web UHD presentation panel differences localized and reviewed. Live formula/ratio tests are separate from fallback. Not one of the four formal flagships.",
+        "F": "6 signed scalar/control paths on the pair with bad inputs held out; 0 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "Positive ratio, positive displacement. Phase 0→1→2. In the gap the transverse work and kinetic-energy change agree; after crossing the far end the continued drift is not acceleration.",
+      "formalApproval": false
+    },
+    {
+      "id": "em-electrostatic-field/deflection-negative-charge",
+      "key": "deflection-negative-charge",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212882,
+      "sha256": "239f59e21f7e96342c335d3765e80e46379478347a89f7619ffbd282b0d66020",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "deflection-negative-charge",
+          "frames": 43,
+          "final": 0.7291666666666653,
+          "phase": [
+            [
+              0,
+              1,
+              0.06666666666666667,
+              0.09999999999999999
+            ],
+            [
+              1,
+              2,
+              0.41249999999999976,
+              0.42916666666666636
+            ]
+          ],
+          "mode": "deflection-tube",
+          "last": {
+            "t": 0.7291666666666653,
+            "mode": "deflection-tube",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": -1,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": 2.724789556921632,
+            "py": -0.681197389230407,
+            "vx": 5.656854249492381,
+            "vy": -1.4142135623730914,
+            "Ex": 0,
+            "Ey": 0,
+            "eMag": 0,
+            "phi": 0,
+            "ek": 17,
+            "tubeWork": 0.9999999999999962,
+            "energyResidual": 0,
+            "tubePhase": 2,
+            "terminal": 0,
+            "yExit": -0.24999999999999906
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "deflection-negative-charge",
+          "frames": 44,
+          "final": 0.7124999999999987,
+          "phase": [
+            [
+              0,
+              1,
+              0.06249999999999999,
+              0.07916666666666666
+            ],
+            [
+              1,
+              2,
+              0.4166666666666664,
+              0.42916666666666636
+            ]
+          ],
+          "mode": "deflection-tube",
+          "last": {
+            "t": 0.7124999999999987,
+            "mode": "deflection-tube",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": -1,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": 2.6305086527634263,
+            "py": -0.6576271631908556,
+            "vx": 5.656854249492381,
+            "vy": -1.4142135623730914,
+            "Ex": 0,
+            "Ey": 0,
+            "eMag": 0,
+            "phi": 0,
+            "ek": 17,
+            "tubeWork": 0.9999999999999962,
+            "energyResidual": 0,
+            "tubePhase": 2,
+            "terminal": 0,
+            "yExit": -0.24999999999999906
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "deflection-negative-charge",
+          "host": "web",
+          "edit": [
+            {
+              "group": "tube-entry-inputs",
+              "key": "testChargeRatio",
+              "rejected": -2.2,
+              "accepted": -0.8,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "tube-deflection-voltage",
+              "key": "uDeflectV",
+              "rejected": 17,
+              "accepted": 10,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "deflection-negative-charge",
+          "host": "file",
+          "edit": [
+            {
+              "group": "tube-entry-inputs",
+              "key": "testChargeRatio",
+              "rejected": -2.2,
+              "accepted": -0.8,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "tube-deflection-voltage",
+              "key": "uDeflectV",
+              "rejected": 17,
+              "accepted": 10,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [],
+      "teacher": [
+        {
+          "origin": "pages",
+          "archive": 16622866968,
+          "path": "evidence/exports-pages-2/report.json",
+          "report": "571358f79b1ab3c07a318ac20ad0e402a95a5392224e0802a80bdad255963eba",
+          "id": "deflection-negative-charge",
+          "frames": 12,
+          "native": 7,
+          "physicalTimes": [
+            5.899999999999985,
+            6.449999999999954
+          ],
+          "metrics": {
+            "frames": 12,
+            "decodedUnique": 12,
+            "firstLastRGBmeanDelta": 1.0238715277777777
+          },
+          "output": {
+            "svg": "9f65d3ec1918fbc143455b1b079093efc5b43872e79a81ae990f41dd0e844e7e",
+            "print6x": "1bc586a9bbe0d752097ea17746d29dc881d56faff444bc3f4d10654b1da4933b",
+            "tikz": "2857bbd5c4a050e05d50e5e572fe9bedb5a4ab23d4bc8784ab7932aa88ea89cf",
+            "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+            "strobe": "b7db39ec218928559893b1e8610d02c8df61dc1da3ef09ea2f2f6e4023399098",
+            "webm": "d9520b58454d840346c9f9b6019bb747802b8672321130fa70a67465ae579add"
+          },
+          "earlier": 16621454517,
+          "sameOutputs": [
+            "scene"
+          ]
+        },
+        {
+          "origin": "root",
+          "archive": 16622552600,
+          "path": "evidence/exports-root-2/report.json",
+          "report": "17dafd8d364f7b4058f974bcac3624b8c5ec8f887c2d3755e25373d2f17427fc",
+          "id": "deflection-negative-charge",
+          "frames": 16,
+          "native": 9,
+          "physicalTimes": [
+            6.8624999999999305,
+            7.462499999999896
+          ],
+          "metrics": {
+            "frames": 16,
+            "decodedUnique": 16,
+            "firstLastRGBmeanDelta": 1.0275917658730158
+          },
+          "output": {
+            "svg": "c8ef69f59119aa42697700cc09309b645d1d1e27fc59efb36a7f0ffe39bc4698",
+            "print6x": "cce60238e486cc263d8fa3825b9359a42555e6d09bdd7d86e95dcb253142eee6",
+            "tikz": "1021b06badf612a1129279d71c1a302bb1f5db82d6077613e5730857d23d0094",
+            "scene": "e4c10dfb965eb8b2ce85de363bc7b000da6d1d552a18aa512f5cf3ff561d948e",
+            "strobe": "75371ff67258ecb1ea19a1991086f3a88a56bfc5797e66d98b0e3155274d1599",
+            "webm": "bd9ece9f7e832a5db42445e14990dbcc9f60c3e8feb93fb5b3d9651763af5ddc"
+          },
+          "earlier": 16622250939,
+          "sameOutputs": [
+            "scene"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "e05247034ac2369149874d0031d64cba7964eb75ab867f433b6fcb64b579c7c6",
+          "f2a083f2d84ff8ec9e270f9ba68cb796324caf10470d2f12c793bb4414acb413"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "4bc66e0dcc138daea48af3320241334e063452e61386d995485e10d532f4b6b8",
+          "804b145652df88cf6a7bbd521d3a40fbebbdce402a7033dbd0e8d00e2bc2f28c"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "1b1bc6a9a7d5fddeabfb8075ed2cd9f103562036c9a798cdb2581f2c20de9e79",
+          "83779a9c601da081d2a645fefd843fc192d51c8b13401caccb99df14e84b3f6f"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "8d44402ea1a3b5188322e050341e3e6a53ce7adbbb945988e88dc061cc6db04f",
+          "a615f78a92663f2f0a69ee2dc7420f6867f3e47fbf3a0491fc7be0c8bbbcdee8"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "a7fcd23661debb2177b316990ae56419881864370ba9c26d0557be85b2631c36",
+          "d1cda059d5a3919248fa968b1a812ea80d255bcb84fc076acd1dd75cbe1662ae"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "3ae26e19f04a76fccde8a93338303c6fff436f753faa03bb589f90342f1ce6b7",
+          "e587463b3169bb4486da5dfcc72643e65fcb5ce04987934f3e8e2ed52b2b7d59"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "c5967855d1c8a3c3dacffb0873d396ca216f3ccdb52ac2111dc35b349e953713",
+          "d00d444b11efbd021be36591dcba7d74184cec88cf3e023531ec5fb71a9fed71"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "f00693d791f9f5203e6e337ae8feeb2adab3855e81cc538a2093fa4c0f8d87a7",
+          "c5b37274261da7e2f9d251ee5b7264f6640049cb54f203ef953e48a4f1f2dfc3"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "abdbb2b6e2ecf009591c77861b0fec4f8f9b6b237db1707d365541b98b182e0e",
+          "a8d8d8a2a046ecae272fe91f2e9b05c57471c05b7907c76ebc8e27979340f643"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "ce009999d68fa06bea5870319ad888488eea391aabea68a945f52879ea1d3195",
+          "0388accdb8dd6b197ee4860c0faf7c800de514b7a8fe746ae1f5de2b74a6267f"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "3afff7fa7c2bfa959f8a35c8044926ef8bd70be0277af54ab332e37dc2fdfb57",
+          "8b0eb6ed3b37bf95c7c3c2cb55e69626637a6e8ea8e1f0589ac87e5dda91132b"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "bd191f700cf2f21e3a64b8f7a7363441eecc26f742d54216b826bd7116fac23d",
+          "07acab76ce04ce2edbc9d53cd1a7b0e567f76718859fea04eff93f23bfde392b"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "f1063d9e87b242722caf6d9c98696e95f2fcc6bd09f1ff2703891d01a39dfb45",
+          "ae9f08bcad20a83dbbc4ea588d46546228ed48dd4a21befdcb3734a4efe022d5"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "e76bc7fca0fade61f5dbc35de7c849d2ef84f07d7a421e60c223ce898e2b8652",
+          "9cbf72da2446e5f6798a9018f24b0a9f1d5ffed5934fc5588e63c727528767e7"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "a662fd3e24b15572b0c199dfa66613ff735feddcfb4a2f38a3724a72ce6a1f4b",
+          "1db738407d13d26f65cb8852f04b578cf34b1675719914217c237179989cf831"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "c60de466efcd22871f5260ce05a4a60da2e633080ea74ceb1f4fc59eff9e5a23",
+          "13f81b79710f7dfe35fef42e553e4e3236e898315c54840f0589928c0ba177bc"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "85fcd8dde77a9c43d84d80138a5198605c76245352884b225303384acdee4f56",
+          "02a2cdc810e255ff694d5769b861fa797329c66c50fc16446daf97e7c9fad12e"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "e0b0058d481c298821ab334bc573a0ab8dc322dd7c3e9539c603a80c9c0ba498",
+          "eaddada0a00d6c6b6c86cbf2733947093e7a103370d9b4b848475fd69d9fa88d"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "11b439d639a64886c9a58d343ee5aa9593467612add74b2450b1553cd59031e3",
+          "f947c09677030c3c20fcf13d8c68fd8e0b10f9b89c276843f308030c05b9093d"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "846c95a088b379add971addd22e03d53bff2e6cde4abe0ca6716c9193a094852",
+          "224d95ce945fcedebf524ae9692e60d18743d046ec6ee114b784081a7739e22d"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "Negative ratio with the same speed convention reverses the deflection. Exit phase 2, negative displacement. Separate analytic comparison at each sampled time instead of equating endpoints from two different pauses.",
+        "D": "file: 43 strictly timed observations through t=0.7291666666666653 s; web: 44 strictly timed observations through t=0.7124999999999987 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. 38 exact images from older inspected stock; 2 Web UHD presentation panel differences localized and reviewed. Live formula/ratio tests are separate from fallback. Not one of the four formal flagships.",
+        "F": "4 signed scalar/control paths on the pair with bad inputs held out; 0 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "Negative ratio with the same speed convention reverses the deflection. Exit phase 2, negative displacement. Separate analytic comparison at each sampled time instead of equating endpoints from two different pauses.",
+      "formalApproval": false
+    },
+    {
+      "id": "em-electrostatic-field/deflection-neutral",
+      "key": "deflection-neutral",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212874,
+      "sha256": "0401b2404311af198c1ed7130d536e23588c1158c6ae96bc4fd0cc7a5451d2b9",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "deflection-neutral",
+          "frames": 41,
+          "final": 0.7499999999999986,
+          "phase": [],
+          "mode": "deflection-tube",
+          "last": {
+            "t": 0.7499999999999986,
+            "mode": "deflection-tube",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": -1.4,
+            "py": 0,
+            "vx": 0,
+            "vy": 0,
+            "Ex": 0,
+            "Ey": 0,
+            "eMag": 0,
+            "phi": 0,
+            "ek": 0,
+            "tubeWork": 0,
+            "energyResidual": 0,
+            "tubePhase": 0,
+            "terminal": 0
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "deflection-neutral",
+          "frames": 46,
+          "final": 0.7499999999999986,
+          "phase": [],
+          "mode": "deflection-tube",
+          "last": {
+            "t": 0.7499999999999986,
+            "mode": "deflection-tube",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": -1.4,
+            "py": 0,
+            "vx": 0,
+            "vy": 0,
+            "Ex": 0,
+            "Ey": 0,
+            "eMag": 0,
+            "phi": 0,
+            "ek": 0,
+            "tubeWork": 0,
+            "energyResidual": 0,
+            "tubePhase": 0,
+            "terminal": 0
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "deflection-neutral",
+          "host": "web",
+          "edit": [
+            {
+              "group": "tube-entry-inputs",
+              "key": "uAccelV",
+              "rejected": 34,
+              "accepted": 20,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "tube-deflection-voltage",
+              "key": "uDeflectV",
+              "rejected": 17,
+              "accepted": 10,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.12916666666666665,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "deflection-neutral",
+          "host": "file",
+          "edit": [
+            {
+              "group": "tube-entry-inputs",
+              "key": "uAccelV",
+              "rejected": 34,
+              "accepted": 20,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "tube-deflection-voltage",
+              "key": "uDeflectV",
+              "rejected": 17,
+              "accepted": 10,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [],
+      "teacher": [
+        {
+          "origin": "pages",
+          "archive": 16622866968,
+          "path": "evidence/exports-pages-2/report.json",
+          "report": "571358f79b1ab3c07a318ac20ad0e402a95a5392224e0802a80bdad255963eba",
+          "id": "deflection-neutral",
+          "frames": 16,
+          "native": 9,
+          "physicalTimes": [
+            4.129166666666753,
+            4.650000000000056
+          ],
+          "metrics": {
+            "frames": 16,
+            "decodedUnique": 16,
+            "firstLastRGBmeanDelta": 0.8905009920634921
+          },
+          "output": {
+            "svg": "8d95502bf35ecd187546eea4428279897f66e516496488ca23f3d5f19f881a12",
+            "print6x": "f027b46f5f478324547809c0f976d1958f9dab9925d9a8b280beedfd853d235a",
+            "tikz": "f3b1cb3c37ab07b316eba27da20e643eac1ef1c5ee017d3e5dc851899d6f25c6",
+            "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+            "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+            "webm": "b0cc8c01b7ae845a96df1148bdc461712304acdb81630bad97936dd5ae8107a0"
+          },
+          "earlier": 16621454517,
+          "sameOutputs": [
+            "scene",
+            "strobe"
+          ]
+        },
+        {
+          "origin": "root",
+          "archive": 16622552600,
+          "path": "evidence/exports-root-2/report.json",
+          "report": "17dafd8d364f7b4058f974bcac3624b8c5ec8f887c2d3755e25373d2f17427fc",
+          "id": "deflection-neutral",
+          "frames": 15,
+          "native": 10,
+          "physicalTimes": [
+            5.8833333333333195,
+            6.433333333333288
+          ],
+          "metrics": {
+            "frames": 15,
+            "decodedUnique": 15,
+            "firstLastRGBmeanDelta": 0.8917410714285714
+          },
+          "output": {
+            "svg": "135eb28af92871658e92c3e1bc23b67d11dff01af06c50ceafbc65a213b1d517",
+            "print6x": "5d5acae43562ed2d44ebb4a68033e20ce114331b178c584cfa721d1d1e92f57b",
+            "tikz": "1e4bcae64747bbbb51402829646e01202e0bc698999a4ae32e000b549f8b2402",
+            "scene": "3547fa187c3236047f13aa7825606904bd99e77a8c2e325c4470c350f0cf5877",
+            "strobe": "6cfacbd418adc89300f13f8931e8166b90084e2811d2bd533b71cf9e2aa83542",
+            "webm": "85ab1055e534b0696717ed55ccfa8f57ff9c4363aad8adbc5fdd242189d96e4e"
+          },
+          "earlier": 16622250939,
+          "sameOutputs": [
+            "scene",
+            "strobe"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "e05247034ac2369149874d0031d64cba7964eb75ab867f433b6fcb64b579c7c6",
+          "28e0c209937eaf3fda6e2aa8b4fd813e61e3095e6570ba1430f665d2df8fbf55"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "ff3e50b65d69aad053cb90049940c3fa116043464272d37e686883573e4c07d3",
+          "6d5c241cbad48994522f0472e78b59ac79b9efaa2daa02debf867a98b6f5efcb"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "1b1bc6a9a7d5fddeabfb8075ed2cd9f103562036c9a798cdb2581f2c20de9e79",
+          "b47c0ac1c007cc02e283f7bebf399b40652e980584a58e284230f7b2c817910e"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "3d40c0c083238542f65254cc5abd60672af591d59268a267812d6a1239356fd0",
+          "e01a3c5197d18d990d3bf3cdac4c11e0ceaf6f6e0c4d630eaa8da8a87f40e92c"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "a7fcd23661debb2177b316990ae56419881864370ba9c26d0557be85b2631c36",
+          "d1cda059d5a3919248fa968b1a812ea80d255bcb84fc076acd1dd75cbe1662ae"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "0afb762143d3b92e4e544990a6aa6ddd44d4e417150ce3de61281fdd76d1c72a",
+          "1fd4b4abe14805d06ed713adc0e4d2f4ee81a2c4ef942ffee1af982068a062bb"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "c5967855d1c8a3c3dacffb0873d396ca216f3ccdb52ac2111dc35b349e953713",
+          "d00d444b11efbd021be36591dcba7d74184cec88cf3e023531ec5fb71a9fed71"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "3c511223f258e8a9c8e0d4439c661aa3dd84bbef8504a1f1a7f52b85ee5b3dcc",
+          "7a26654105d99dd39604602e93cf9979070505a0d3a4e0e16df1aafb2146c56a"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "abdbb2b6e2ecf009591c77861b0fec4f8f9b6b237db1707d365541b98b182e0e",
+          "ae6c005254bd0a09ab4db5fa8dc46f66f0030918bf165a3616e349e3260b89ff"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "baaab4cba2a29db3cc192ec9e8f1f61890da55acaef681e83832c2e7fbe4a74e",
+          "334fe1f1e51d1060f0ad38001cd8dc5642600ef7d37cccc1a1d6b6ee634e8a0e"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "3afff7fa7c2bfa959f8a35c8044926ef8bd70be0277af54ab332e37dc2fdfb57",
+          "5206e7bdc936091485f6570aa89b984c43b4b4183d63bff67173556caecbb1be"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "c7c63e5ee509f50954f4b890e5c42611495d559162949d01b441a4b1229455bc",
+          "651899808b6cf244a3c9312d36b423eecd2bcaf098c2e8ad7297ebdf51bed870"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "f1063d9e87b242722caf6d9c98696e95f2fcc6bd09f1ff2703891d01a39dfb45",
+          "8e3add8b9a7e253f43524e135cadb6a006b42d2ffe12e68a36ee3d526c375603"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "eaeb5d09143f925c09013b6545cb8379da575aafdf1b6302a5e3a516e4552418",
+          "11c0b10d3ec4fd12fe1efbe606f7af5a12c051285b2403499b254b909a89a7eb"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "a662fd3e24b15572b0c199dfa66613ff735feddcfb4a2f38a3724a72ce6a1f4b",
+          "689530bb12af5649d1986c9db7bafe528df9f95280fe20872aec1a669a216bf7"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "09a2057d9677b086a2d129be0e9acdfa17367291e855a6c97a9566db8ba82e70",
+          "cf5db26ff9f7152eb4f8fa56ac0763ae8e004ca4bfb8628e01c8b45fa329cd2a"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "85fcd8dde77a9c43d84d80138a5198605c76245352884b225303384acdee4f56",
+          "0a6955986e5234bf988dff4994094d48e0003cb02dafb88b9a00d3aebe74b718"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "aee2a98510025088b3232e18423c733af05dbd097ffa97474372414597cd84da",
+          "83c6c8d3b1121ea183f394e71aa3a5d322ee6cdf09532a1f38ba8110a371698f"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "11b439d639a64886c9a58d343ee5aa9593467612add74b2450b1553cd59031e3",
+          "fe86eb4992f1ccf9e891948f6adfc44a397a7d9f0c019951fe9d5bff8a737800"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "c3c2a93642f709aec4535a8e1e598dbf83b8ffb7ba419736bc939453d604acdb",
+          "4db2f261feed33df056a34ac59dd5300f25135e0d7cc785ccb28c902b2042676"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "At zero signed ratio the released model accelerates neither into nor across the plates. Remaining at (−1.4,0) while the clock advances is the expected result; no division by q or claim of moving frames.",
+        "D": "file: 41 strictly timed observations through t=0.7499999999999986 s; web: 46 strictly timed observations through t=0.7499999999999986 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. 38 exact images from older inspected stock; 2 Web UHD presentation panel differences localized and reviewed. Live formula/ratio tests are separate from fallback. Not one of the four formal flagships.",
+        "F": "4 signed scalar/control paths on the pair with bad inputs held out; 0 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "At zero signed ratio the released model accelerates neither into nor across the plates. Remaining at (−1.4,0) while the clock advances is the expected result; no division by q or claim of moving frames.",
+      "formalApproval": false
+    },
+    {
+      "id": "em-electrostatic-field/deflection-plate-contact",
+      "key": "deflection-plate-contact",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212880,
+      "sha256": "d0d768bbbed55af55d97cba3480717a9f348226020366a4c22cd90ee013b2032",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "deflection-plate-contact",
+          "frames": 29,
+          "final": 0.45355339059330274,
+          "phase": [
+            [
+              0,
+              1,
+              0.08333333333333333,
+              0.09999999999999999
+            ],
+            [
+              1,
+              3,
+              0.4499999999999996,
+              0.45355339059330274
+            ]
+          ],
+          "mode": "deflection-tube",
+          "last": {
+            "t": 0.45355339059330274,
+            "mode": "deflection-tube",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 2,
+            "uAccelV": 4,
+            "uDeflectV": 16,
+            "px": 0.41421356237321394,
+            "py": 1,
+            "vx": 4,
+            "vy": 5.6568542494928495,
+            "Ex": 0,
+            "Ey": 8,
+            "eMag": 8,
+            "phi": -8,
+            "ek": 24.000000000002654,
+            "tubeWork": 16,
+            "energyResidual": 2.653877118063974e-12,
+            "tubePhase": 3,
+            "terminal": 1
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "deflection-plate-contact",
+          "frames": 29,
+          "final": 0.45355339059330274,
+          "phase": [
+            [
+              0,
+              1,
+              0.07916666666666666,
+              0.09999999999999999
+            ],
+            [
+              1,
+              3,
+              0.4499999999999996,
+              0.45355339059330274
+            ]
+          ],
+          "mode": "deflection-tube",
+          "last": {
+            "t": 0.45355339059330274,
+            "mode": "deflection-tube",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 2,
+            "uAccelV": 4,
+            "uDeflectV": 16,
+            "px": 0.41421356237321394,
+            "py": 1,
+            "vx": 4,
+            "vy": 5.6568542494928495,
+            "Ex": 0,
+            "Ey": 8,
+            "eMag": 8,
+            "phi": -8,
+            "ek": 24.000000000002654,
+            "tubeWork": 16,
+            "energyResidual": 2.653877118063974e-12,
+            "tubePhase": 3,
+            "terminal": 1
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "deflection-plate-contact",
+          "host": "web",
+          "edit": [
+            {
+              "group": "tube-deflection-voltage",
+              "key": "uDeflectV",
+              "rejected": 17,
+              "accepted": 14,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.47796447300925093,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "deflection-plate-contact",
+          "host": "file",
+          "edit": [
+            {
+              "group": "tube-deflection-voltage",
+              "key": "uDeflectV",
+              "rejected": 17,
+              "accepted": 14,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.47796447300925093,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [],
+      "teacher": [
+        {
+          "origin": "pages",
+          "archive": 16622866968,
+          "path": "evidence/exports-pages-2/report.json",
+          "report": "571358f79b1ab3c07a318ac20ad0e402a95a5392224e0802a80bdad255963eba",
+          "id": "deflection-plate-contact",
+          "frames": 73,
+          "native": 52,
+          "physicalTimes": [
+            0.45355339059330274,
+            0.45355339059330274
+          ],
+          "metrics": {
+            "frames": 73,
+            "decodedUnique": 31,
+            "firstLastRGBmeanDelta": 1.0191592261904763,
+            "uncorrectedDecoderWorst": 14.366815476190476,
+            "declaredRange": "pc",
+            "declaredMatrix": "bt709",
+            "actualSourceRGBWorstMeanDelta": 1.121031746031746
+          },
+          "output": {
+            "svg": "b248818146180031acac37a771dba086fce15854a4108afa07fcc2606ec7b563",
+            "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+            "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+            "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+            "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+            "webm": "dcf4d37760755a457e12e539be87329be006148264bd1e44ca25c2c2cf0f158d"
+          },
+          "earlier": 16621454517,
+          "sameOutputs": [
+            "svg",
+            "print6x",
+            "tikz",
+            "scene",
+            "strobe"
+          ]
+        },
+        {
+          "origin": "root",
+          "archive": 16622552600,
+          "path": "evidence/exports-root-2/report.json",
+          "report": "17dafd8d364f7b4058f974bcac3624b8c5ec8f887c2d3755e25373d2f17427fc",
+          "id": "deflection-plate-contact",
+          "frames": 71,
+          "native": 48,
+          "physicalTimes": [
+            0.45355339059330274,
+            0.45355339059330274
+          ],
+          "metrics": {
+            "frames": 71,
+            "decodedUnique": 36,
+            "firstLastRGBmeanDelta": 1.0210813492063493,
+            "uncorrectedDecoderWorst": 14.369481646825397,
+            "declaredRange": "pc",
+            "declaredMatrix": "bt709",
+            "actualSourceRGBWorstMeanDelta": 1.1391989087301588
+          },
+          "output": {
+            "svg": "c898ed41857c68e90572020a47dd932a19285203c207952f36d6450d2c82fb57",
+            "print6x": "f8acc290602f4fb31a3e881adae76b16b46073e6f3ce276ef5dfa78aa4d314d1",
+            "tikz": "bef9d25a6860a16628be56c359bd445dc3fa46bb13fb8ac839c13114ff4a5367",
+            "scene": "516ca3d1e4670a222639f7c91a97ab06deee9ac85dc538d3886286bf535ebe70",
+            "strobe": "e276409498c3c796f84c17acffc2bc675109802f17414c3307cb51f5d5fb8dfb",
+            "webm": "892d5123afafe241425b1b26f2351daf5688d803b1a3f0dae9fbb017799a09df"
+          },
+          "earlier": 16622250939,
+          "sameOutputs": [
+            "print6x",
+            "tikz",
+            "scene",
+            "strobe"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "e05247034ac2369149874d0031d64cba7964eb75ab867f433b6fcb64b579c7c6",
+          "abfbb8beec076dbe8552925553105ad576765fbbb7ef12534f3804f324efb443"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "9b8813399168545b602bce94d695006d20188dc9a43c960e6e4dda408d93764b",
+          "d5bc9cb0bfd62af0e6c0b61af430a1cdbcbf2a76bfecf500376ed71af39a5d55"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "1b1bc6a9a7d5fddeabfb8075ed2cd9f103562036c9a798cdb2581f2c20de9e79",
+          "a2c58d6aec153d987553a65ba894032ca3f44033d25a8e9b60c8eda062dbc6f0"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "b2b71921b2858d24b27c32c2edc2a488e3a502c7f5b78273db278d4df23f8e36",
+          "c2c4b8af53b1309849c9e3f662fde44a4e0b78e044d60ad6cd554b25c4319717"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "a7fcd23661debb2177b316990ae56419881864370ba9c26d0557be85b2631c36",
+          "e6ac39a4b95cc0664e9b6650f9539a51c6d7e71c9be46ab6afb4524513cd24d5"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "cecb55d5dc55c73083891eedd16a9826446affe000a7915bfe7e35d3882c1dcf",
+          "d5686f68bfe3069711fa0f3a529b567926e9c1741c1f661a385b7038d63d125d"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "c5967855d1c8a3c3dacffb0873d396ca216f3ccdb52ac2111dc35b349e953713",
+          "dfb5decd1a0ad7db7378294754ae4c2297179adf5e4ccb503faf1f8229d79b34"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "cecd13e6d41c50ecb98480996892aca2a71c0c5f0aa2bc04d58328a6ce706b13",
+          "933d5e0d8a7885187f3e4db8feb68bedb6297dc468709c4b19e54a82f9ec7933"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "abdbb2b6e2ecf009591c77861b0fec4f8f9b6b237db1707d365541b98b182e0e",
+          "eec83d0bbb32a4335838dd7010d12cc98957f2afc076ba77ec98ab7694425b12"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "a21f1c1eba1f3ba18ffab886a7275d3657f0e772070ee4af318dba9471f570de",
+          "5aec48cca2c1ee551789cbab97cfecaaf0ba3c59126e5d53766c8d29dc1dcc2b"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "3afff7fa7c2bfa959f8a35c8044926ef8bd70be0277af54ab332e37dc2fdfb57",
+          "565c30480b6225cb2f45666b870e71d650cb57eaf1f2d4a4efbcebecd755bd5f"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "3738e300cd963ebd4b62babe0e5779b8c28559bb70bdbaa352a020d1157f9564",
+          "770df1ed4fec380f18a420a919852877265cc6fd6c835b3b6df7dd0d883b39af"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "f1063d9e87b242722caf6d9c98696e95f2fcc6bd09f1ff2703891d01a39dfb45",
+          "d4f37b7006510a57fa50e745ad92c089dd1efdd24b2b20f1398043ccd7e0851b"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "905ce013a6c30587c1f6e826eac315812c98dff19e66a814662fdec01a9b566c",
+          "de82324df51be4900ed988041b4928aa9477aa33bfa872182348cc0587206cf4"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "a662fd3e24b15572b0c199dfa66613ff735feddcfb4a2f38a3724a72ce6a1f4b",
+          "75c96b72adbad8ec31051a03728637c710a28a2a5a948f3a59166b5bff01bbd8"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "f604c72bfb46f5e0ab24d1db480fff7a3c2ca370c1dc61487b0794ce1a3e2d0d",
+          "7f5f889f6f1f40c66705c55e83ca39a7ad129771148ddbfcde0c70a12895e837"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "85fcd8dde77a9c43d84d80138a5198605c76245352884b225303384acdee4f56",
+          "8b18feb3b2e976c69160017a572c4ed144469d847347a0c23e5d13ec6d89e7f2"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "60ab5c9770408f3929f4cd07c7290d6003d7bc2b411bed62162330f1fc219ade",
+          "27a3561c7c0ddd62d7f6722ced9b0845bba04d806d6e613439c7da9ce119130c"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "11b439d639a64886c9a58d343ee5aa9593467612add74b2450b1553cd59031e3",
+          "824f5fccb6386372209c0498e93495df77fc7c7795bb70ec22aaa07dbf539b7f"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "e5e7388eda80f89dab50af9760ecba06b2d3364155fc4ab0e80cc2435e900b2d",
+          "94dc18f57ae7dbdaf7b22151eaec3286434350460028de45b75936e76c0abfb9"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "At vₓ=4 and aᵧ=16 the entry time 0.1 s plus √(2/16) s yields 0.4535533905933 s; y=1 and x=√2−1. Phase 3, terminal. Stopped WebM is checked as contact, not moving drift.",
+        "D": "file: 29 strictly timed observations through t=0.45355339059330274 s; web: 29 strictly timed observations through t=0.45355339059330274 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. 38 exact images from older inspected stock; 2 Web UHD presentation panel differences localized and reviewed. Live formula/ratio tests are separate from fallback. Not one of the four formal flagships.",
+        "F": "2 signed scalar/control paths on the pair with bad inputs held out; 0 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "At vₓ=4 and aᵧ=16 the entry time 0.1 s plus √(2/16) s yields 0.4535533905933 s; y=1 and x=√2−1. Phase 3, terminal. Stopped WebM is checked as contact, not moving drift.",
+      "formalApproval": false
+    },
+    {
+      "id": "em-electrostatic-field/dipole-opposite-charges",
+      "key": "dipole-opposite-charges",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212879,
+      "sha256": "a459350be4f6dd59b001333a0431cbbf588763c981cfc4a260da98a4f94dcea1",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "dipole-opposite-charges",
+          "frames": 50,
+          "final": 0.9166666666666646,
+          "phase": [],
+          "mode": "dipole-point-charges",
+          "last": {
+            "t": 0.9166666666666646,
+            "mode": "dipole-point-charges",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.4,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -0.2426685028013591,
+            "py": 1.4002527315202704,
+            "vx": 2.253692170104192,
+            "vy": 0.825352162961672,
+            "Ex": 1.1210182968511968,
+            "Ey": 0.34378769887655625,
+            "eMag": 1.172549360911512,
+            "phi": 0.276430850895653,
+            "ek": 2.880167295247227,
+            "totalEnergy": 2.990739635605488,
+            "energyResidual": 4.884981308350689e-15
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "dipole-opposite-charges",
+          "frames": 53,
+          "final": 0.899999999999998,
+          "phase": [],
+          "mode": "dipole-point-charges",
+          "last": {
+            "t": 0.899999999999998,
+            "mode": "dipole-point-charges",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.4,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -0.2801675646812744,
+            "py": 1.386517073702507,
+            "vx": 2.246183858592581,
+            "vy": 0.8228594994687619,
+            "Ex": 1.131274257764928,
+            "Ey": 0.404336824034253,
+            "eMag": 1.2013616081562184,
+            "phi": 0.3237994859289235,
+            "ek": 2.8612198412339183,
+            "totalEnergy": 2.990739635605488,
+            "energyResidual": 4.884981308350689e-15
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "dipole-opposite-charges",
+          "host": "web",
+          "edit": [
+            {
+              "group": "test-charge-ratio",
+              "key": "testChargeRatio",
+              "rejected": 2.2,
+              "accepted": -0.4,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "dipole-opposite-charges",
+          "host": "file",
+          "edit": [
+            {
+              "group": "test-charge-ratio",
+              "key": "testChargeRatio",
+              "rejected": 2.2,
+              "accepted": -0.4,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [],
+      "teacher": [
+        {
+          "origin": "root",
+          "archive": 16622442694,
+          "path": "evidence/exports-root-0/report.json",
+          "report": "f97d24d5b9bd283798796d1696b892ae99833d0fa7583b1d8eb9179d31ab4535",
+          "id": "dipole-opposite-charges",
+          "frames": 18,
+          "native": 11,
+          "physicalTimes": [
+            3.166666666666719,
+            3.7666666666667488
+          ],
+          "metrics": {
+            "frames": 18,
+            "decodedUnique": 18,
+            "firstLastRGBmeanDelta": 0.8037574404761905
+          },
+          "output": {
+            "svg": "508394cabbdb82f90f0744883000ca99f9bb37246ed4ec7dca44cf7972e7a075",
+            "print6x": "9dec99fdb1392b9a5f2e329cbe2f0f07cddf6f17e9f2459ba229ad03ffbdbb63",
+            "tikz": "ab55b74e900815b0a9b113157b2a1396b27b8738147f7f749b2d08d72c6229a6",
+            "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+            "strobe": "30c3556396133a7a591acf5358241e56ff8633a805c21e07d9b0815879c88cbf",
+            "webm": "90c69934d97077b4cdcce18077cddab53b44b05b851c466d58d467fd1cf8a935"
+          },
+          "earlier": 16621582596,
+          "sameOutputs": [
+            "scene"
+          ]
+        },
+        {
+          "origin": "pages",
+          "archive": 16622299446,
+          "path": "evidence/exports-pages-0/report.json",
+          "report": "0356606a5c1714414cd646a8c473616c65cb1918b339bbfd5e948c30ee8c02f2",
+          "id": "dipole-opposite-charges",
+          "frames": 11,
+          "native": 9,
+          "physicalTimes": [
+            2.6500000000000266,
+            2.9500000000000415
+          ],
+          "metrics": {
+            "frames": 11,
+            "decodedUnique": 11,
+            "firstLastRGBmeanDelta": 0.8250868055555556
+          },
+          "output": {
+            "svg": "086097e52ed21c3d309622db286038557ae1b532541dcfcdad58f3d10339550b",
+            "print6x": "b40bb97df3d9658948df1582f7dc3b91e1d5ce8da2cc3a88e51db310800842e9",
+            "tikz": "6af4c36903258e8a5d59f67e68fcc55703ce77c4c85840e8ecbc8c51d54a0e1b",
+            "scene": "0d41bd066e5945a81e2fec7dd5c7f4df0e8cd6a55be839c22887cc1f8bfea512",
+            "strobe": "101a819a971ff7c8b70c32559378c79565f72fa3fd009348855097aa4d31f123",
+            "webm": "f583cd06f41e106f111f33529b655c970d9249541289998fd432d1382d75dc8e"
+          },
+          "earlier": 16621259386,
+          "sameOutputs": [
+            "scene"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "c4892cef0deb3275b87ef5b5ee78eb2c7515508253c4101a8734cbdca1246b68",
+          "f751e43e2e54a72160a5568d56cd4d8034b76933bddb68b436ad0e123896c4da"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "5992db77965b0782817915c4302aed60783e9c24789c46a76e072bd89814f69b",
+          "c3778f1abcd193b1c36b4023ec5370e02e2b7d0e4c51622874f33368aecc7142"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "c34ecad82a542a33e0b16d1d348a3d4dea51db2f1e0ef9aa717b02021f9c5f90",
+          "8372d8519114361bb7ade7fa06c9ed46fce4b7e405def1c1b11b0e6f8dd87d1d"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "4fdc5ddba839e6c0c8beeb17dafba60c7802899fb1223aea0de6e2138aeeee6a",
+          "1aab8690fc82f018504e1b6cc24cdd016e746957e9466b507b96e3e770b9d9ce"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "eab3ff08da77967ffbcf861cb155151cb68dbaf78b82f4575ce564c936fed07d",
+          "e168955b3cf4844fabfe0c033ed344851013322be14c9f992bfc25d520dbff26"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "86c5ef5b35d8f322ef31ddc3d5352ed1f649cfca36b4a329dc18b35485ca5731",
+          "349a704a5c8e2aa086c2b2bc2f145684671e35746de7df599b046bbadf9378cb"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "81bda8dfd8bed03c3bfb36080e751acd7a19e076769f36ced076773754aa41eb",
+          "a5e33e9de7a1c7559d8187a0b37ecf07c00a070e7567185a6a6127f4df2744ee"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "1929bb3cbdc7509b3273b3c3052ec6924e6a0ed64c6acc675324f988a32374f4",
+          "afeef27b533cf6314dc839b78306a9ed2e6a5df7c5c9304e0c220ab6c33e8898"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "8998f29a8acd8faff7a393292572f89f2ceac3726fbede132f2201f111508b4c",
+          "2537de52ea50910b0cec65aa182dd487c4969788fe57c51e1a6053f1ab76ec01"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "f249cc6e2868da519b81d5c79498ab6ead2ca98bd943030dc8362eac501e9dc9",
+          "d192d8c6f3f3c846366a9568682b851b60098a4191aafab4e1249eb9c60a71ee"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "fdec93e5234e44169f78ea800971aaf8d10ad557fcea3b7ff1369ba6dbe18882",
+          "48b08b1ba8134d4dc0611aeb8eb41166c7a3758069e8fafd6d509735dd250873"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "72cc21b253c4fda52afc069df9824e1c9a33ff8233c398411ba94d84eb4f29d0",
+          "2e865f7b70731268e9597e8482b10c4921a845862c5beb0f7e7569255130b630"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "37c1cabd1f98ce6a623375194c55247e46f352e55066f1ce5c39795b9ebcd40e",
+          "6b597e49bb9b18edbc5520a840d0e0fefef6db2bb9d675df867dde05c3e8bf5e"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "f133e9d39a1281c56e7bbdcf3895824b5724c01bcbdbd0a3969347fcf19e5a41",
+          "5afdff30abc55ee76dcc34ef016c3f0b844cced4a6f585aa079f96c2a6d2fcda"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "de2de672a55d8ece477451238b732015fba6eae2c6e3d523cbfd08028c58e401",
+          "8dfccdf5aba73f90f9777cbf5b238c8dc381de20ad52fa34aa558e93c8051bde"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "313cfbb0703cfd34889e501b4a9521c5c7fc0d4f975fd3b80bf4309d9f43bb6d",
+          "376ce18de4b36791334e308e538968d553b20ee4296d8447e5146fe14050d04e"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "d19833a1b0658ad0d3a95cff4804988e00da72434bd07b58995e9cb72725a977",
+          "d2cf15c5fcd7e283db8024eda90eace9d775ce5ee9697ad64522f9367e9928e4"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "4518ff64d08c4f360468f0071484f9e87b7a3aa076523ea94a7351b9278b93d9",
+          "8e3a0df357334c53081be20b9b6d946e91f0d69460420ae3aa4a8cd7c68aa6bb"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "c5a7622f0d491a08a4501463eb100a5391796632637c91675c217c961eae1151",
+          "78c35f691b8a7d4b86a7a2099c048dbeb13193e133571c6fe0f08eb0b55fa3da"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "137871ad44a26805470afb8ae7b51916e604f2af011cd2b47ebb09cdec21020d",
+          "48a20a22fc7f390c85ec1ff3158bf49e8a6a40e51b1b7ca0f05acff959c42066"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "Unlike signed sources (+3,-3 μC), positive test ratio. Potential inset separated from trajectories, signed initial velocities no longer under source text. Energy residual checked along the same host trajectory, not by matching unequal wall times.",
+        "D": "file: 50 strictly timed observations through t=0.9166666666666646 s; web: 53 strictly timed observations through t=0.899999999999998 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. Contact-sheet review of both surfaces at every matrix size, plus detailed field/velocity letter diagnostics and signed controls in the relevant bound ink trials. Not one of the four formal flagships.",
+        "F": "2 signed scalar/control paths on the pair with bad inputs held out; 0 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "Unlike signed sources (+3,-3 μC), positive test ratio. Potential inset separated from trajectories, signed initial velocities no longer under source text. Energy residual checked along the same host trajectory, not by matching unequal wall times.",
+      "formalApproval": false
+    },
+    {
+      "id": "em-electrostatic-field/equal-same-sign-charges",
+      "key": "equal-same-sign-charges",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212879,
+      "sha256": "e62f861175f03a1e5ce31d36993b286d0e789f60d51a8a6f7c5456c3a8d78132",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "equal-same-sign-charges",
+          "frames": 46,
+          "final": 0.899999999999998,
+          "phase": [],
+          "mode": "dipole-point-charges",
+          "last": {
+            "t": 0.899999999999998,
+            "mode": "dipole-point-charges",
+            "q1MicroC": 3,
+            "q2MicroC": 3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": -0.4,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -0.28314591898059194,
+            "py": 0.23813681120692742,
+            "vx": 1.8968806986513447,
+            "vy": -1.499585723603266,
+            "Ex": 1.9227094541168614,
+            "Ey": 1.0510823766955633,
+            "eMag": 2.191252109537,
+            "phi": 5.163905073902033,
+            "ek": 2.923456863675372,
+            "totalEnergy": 0.8578948341145587,
+            "energyResidual": 5.1958437552457326e-14
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "equal-same-sign-charges",
+          "frames": 56,
+          "final": 0.9624999999999978,
+          "phase": [],
+          "mode": "dipole-point-charges",
+          "last": {
+            "t": 0.9624999999999978,
+            "mode": "dipole-point-charges",
+            "q1MicroC": 3,
+            "q2MicroC": 3,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": -0.4,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -0.16589252447758046,
+            "py": 0.14373487813627128,
+            "vx": 1.8584760361089026,
+            "vy": -1.519174763162637,
+            "Ex": 1.144078926029221,
+            "Ey": 0.5452722011190665,
+            "eMag": 1.2673745943080157,
+            "phi": 5.057544336990234,
+            "ek": 2.8809125689106567,
+            "totalEnergy": 0.8578948341145631,
+            "energyResidual": 5.639932965095795e-14
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "equal-same-sign-charges",
+          "host": "web",
+          "edit": [
+            {
+              "group": "test-charge-ratio",
+              "key": "testChargeRatio",
+              "rejected": 2.2,
+              "accepted": 0.4,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": true,
+          "at": 0.12916666666666665,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "equal-same-sign-charges",
+          "host": "file",
+          "edit": [
+            {
+              "group": "test-charge-ratio",
+              "key": "testChargeRatio",
+              "rejected": 2.2,
+              "accepted": 0.4,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": true,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [
+        {
+          "origin": "pages",
+          "archive": 16621959218,
+          "path": "artifacts/dot-direct-e01-native-touch/report.json",
+          "report": "03226ae621e752f8eb7386291199450e1e2296873e1847684631cc3c209c2476",
+          "id": "equal-same-sign-charges",
+          "host": "web",
+          "control": "x1",
+          "delta": 0.29999999999999993,
+          "cdp": "Input.dispatchTouchEvent"
+        },
+        {
+          "origin": "pages",
+          "archive": 16621959218,
+          "path": "artifacts/dot-direct-e01-native-touch/report.json",
+          "report": "03226ae621e752f8eb7386291199450e1e2296873e1847684631cc3c209c2476",
+          "id": "equal-same-sign-charges",
+          "host": "file",
+          "control": "x1",
+          "delta": 0.29999999999999993,
+          "cdp": "Input.dispatchTouchEvent"
+        }
+      ],
+      "teacher": [
+        {
+          "origin": "root",
+          "archive": 16622442694,
+          "path": "evidence/exports-root-0/report.json",
+          "report": "f97d24d5b9bd283798796d1696b892ae99833d0fa7583b1d8eb9179d31ab4535",
+          "id": "equal-same-sign-charges",
+          "frames": 16,
+          "native": 10,
+          "physicalTimes": [
+            3.1833333333333864,
+            3.7333333333334138
+          ],
+          "metrics": {
+            "frames": 16,
+            "decodedUnique": 16,
+            "firstLastRGBmeanDelta": 0.8484623015873016
+          },
+          "output": {
+            "svg": "90ca88f30b338d7c1e8427d4d4c7eefbd4fa4dd981babd4ebf2c19fa3fff8e43",
+            "print6x": "f1ef52b132dbeb23b6412710785ddcefda1bf38f188f0291d32a0e71901c36b8",
+            "tikz": "fbf4113b304b8d5247d2bb1dd73229b9cb5ce6d2861ae1e4afead1851153d924",
+            "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+            "strobe": "8af73db6f3e8ec554947c396b73f3b5b646a39aacd34baf669cd10e60e290b51",
+            "webm": "5b443667baf29c75960870aa641c480a4d661f5f2315b9ac4075c99870921005"
+          },
+          "earlier": 16621582596,
+          "sameOutputs": [
+            "scene"
+          ]
+        },
+        {
+          "origin": "pages",
+          "archive": 16622299446,
+          "path": "evidence/exports-pages-0/report.json",
+          "report": "0356606a5c1714414cd646a8c473616c65cb1918b339bbfd5e948c30ee8c02f2",
+          "id": "equal-same-sign-charges",
+          "frames": 14,
+          "native": 9,
+          "physicalTimes": [
+            2.729166666666697,
+            3.1791666666667195
+          ],
+          "metrics": {
+            "frames": 14,
+            "decodedUnique": 14,
+            "firstLastRGBmeanDelta": 0.8460441468253969
+          },
+          "output": {
+            "svg": "236d3ac7c6e51b0c48558a381efe4b7bd1a6a3dcfde0522063ec7062cd123719",
+            "print6x": "9a363ee22bdfb2ca3d1526010340c60c50e8b662dd2ac52d40c3af1f907c4559",
+            "tikz": "bb219adab098871a2f3e1ad6625d80e8741de58edf09239630e8925c896f3ef5",
+            "scene": "64741182cf60fa52ced4177ed60caadda9e35e95cba0ce0c3d7935ae46162ee9",
+            "strobe": "6af19722c7b9db265e9def6c898d21f6a2feb08309987608c28c87ea9cd777af",
+            "webm": "b9cfaed98fb792eec62735769ca6526d5dc4353106964a234cb6bf81e97045b8"
+          },
+          "earlier": 16621259386,
+          "sameOutputs": [
+            "scene"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "7d9967d9fa6a490f8fdd1e8af6d09dd128d377cfb385755e37d901c66f9f17db",
+          "d7c78270904f8ae84ee339d1d87bccdacac67b3cbfc9c37f9201b3c266e18038"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "e41d8b502d82853aca3a973ea4d40dd414f522806a4ea14a7c6a186c13188697",
+          "680b0b464c7d1f21e86bd89de2bb470d159e859bb5d62224e4ebd94d21288090"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "cea02b265e675f25e52311eb21b4faf79f24bafe33aeb347c6db6588db06f295",
+          "550edc2432a02e3b80cf1046143d68f8a39e2526f7c634b5c7c858ba65bd079b"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "8e46014688c8c58745519482aacb0304f437b35822c48814453f341d219e8d47",
+          "ebae25504c40168c09d2cb5aa58314683f8cc06f8c57b875d7bc621d6d2d395f"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "48df302811629e6f4fdd17aebfb452c96ec62694f23287776b937e950a638a79",
+          "299f34f0194a577e43e5ff845e78f2093b56c91fbf31e1c9d1edcd0f37c04900"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "acad74608d832607020a4a9f2290aacae75a8ee2f406958317d7b11423eea2d6",
+          "52fac48257eb59293bfbf4d224840d60137caaaf5ebe89396a8a82d1b05d122c"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "7b421bf9fbc997ba9655b4d9121d184a7471af60990d702f79b167b174b7cf53",
+          "210443d25f408707bd3a4e263258e0e04bdaf604bdf2920e53beccc56bd71d4a"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "2ab8e98d482a44eead71e2f9f9cf29912e44c8f657427f6c464da31a570bcfac",
+          "34134d55d854ed80cf710f4c42c36b39b8a69d7fd3c4efd78cc254c5b23a82af"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "41add581f8193822f43717e4b4b401e3fbf19be1e097b74ea743a40b92da5c3d",
+          "86beaa2ede04d8be98f99f4c4a57856ac8bdf2e7d38cb15da04bc3b8f085314d"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "df93de5c4b147e43e3a9e5dac66023042c7b6dcdf3df12a132c5e795f29c512f",
+          "671afa7ccd6a18712395cfee4253cd5ba4ad11b24bf293f215550d5c1d733147"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "63c511691f5bfb4214a921e8be8bca30d25d621de97b3a2f204d475b5a0e1806",
+          "e3dc5892bf8cd37e550acbf4bb4d739d4d3b538798322f1a89f2c9e6f32b004e"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "8660e031e5d4c39d8e34cbad4486516d535f763080691ae2ec5897b026260353",
+          "ffc25e8fba2c70ea7c645f8bec03bf3529d969b7b0b90035e7136b07aef7c325"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "93ed08a03486f8100a4ad90b1fcba03ba5255dd64f72aab764d173a6ac2b028f",
+          "6adbdecbc755cb6cffe3e59d83e8c022a3b490e3c8424ae351fa0a0f43397353"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "2821b033220571a52342295acf1a89203a054dc9e15c9ce145b0c023042a24fe",
+          "11cdba5d4d9dc68905a2242e7814bf96456f15a5dd33dda2521def465ddee4c0"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "8a529812914e3d4b53aa1c95d993c632eedb923c6d0ac0e1c72191668ba8905a",
+          "3f50d1a7984a8c09d3729ef3f3aeadbf2a6be44708161a75389e9e8d9e5f5a1f"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "3431eb2777fac5f45e46d5820f3c95689a09f200cfd7d99afa4384105cab5348",
+          "24e52a477869834c9aba226d72a1246dc81e4c2cfa269a2c44359c2083ec2136"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "51d76e5ce5ebadaef1e65ef6cce6b53554ba5c79e476d807eb595dde1bc37cab",
+          "4cefb3a2cff4d1a225fca50ea7f1ec19e8242f2ada27505d6ed69edd68c33b3a"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "8af5bd4fdda9cffc91f33be8e171fe648b2f02095f8bd62797f9610f57ffcbf7",
+          "020d2af7fdabba8176c7da791b15988b9acf4b34fc1312ae2b071018cc76ce55"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "86ec9d9544844f3dd7f37689cdc9343ed1177a16c461a0364a86a051dff7a3e2",
+          "2c2068f01f27366dae27110eee5139596c8f3d1482db692e595b69dbedb66c48"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "fca958aa007778046ac1bf02268389e6997558d56b0033af718662641cb4fdb4",
+          "0ad17979f6dcf5bf8be75dc721d6973a6f17cf01898ad2a8244b4d6852c59814"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "Both positive (+3,+3 μC); negative test ratio. Preserve the symmetry saddle, do not infer a flat field. Geometry and scalar controls were both exercised; compare real finger cancel/release separately.",
+        "D": "file: 46 strictly timed observations through t=0.899999999999998 s; web: 56 strictly timed observations through t=0.9624999999999978 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. Contact-sheet review of both surfaces at every matrix size, plus detailed field/velocity letter diagnostics and signed controls in the relevant bound ink trials. Not one of the four formal flagships.",
+        "F": "2 signed scalar/control paths on the pair with bad inputs held out; 2 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "Both positive (+3,+3 μC); negative test ratio. Preserve the symmetry saddle, do not infer a flat field. Geometry and scalar controls were both exercised; compare real finger cancel/release separately.",
+      "formalApproval": false
+    },
+    {
+      "id": "em-electrostatic-field/uniform-equal-potential",
+      "key": "uniform-equal-potential",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212879,
+      "sha256": "901bd0c2fc5af21195b85215712a03b677e6ab9aa4ed96efcd3fe67beeb638fd",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "uniform-equal-potential",
+          "frames": 34,
+          "final": 0.6999999999999987,
+          "phase": [],
+          "mode": "uniform-three-point",
+          "last": {
+            "t": 0.6999999999999987,
+            "mode": "uniform-three-point",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 4,
+            "phiB": 4,
+            "phiC": 4,
+            "testChargeRatio": 0.3,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": -0.5000000000000024,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": 0,
+            "Ey": 0,
+            "eMag": 0,
+            "phi": 4,
+            "ek": 0.5,
+            "constructionDefined": 0,
+            "totalEnergy": 1.7,
+            "energyResidual": 0
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "uniform-equal-potential",
+          "frames": 43,
+          "final": 0.6958333333333321,
+          "phase": [],
+          "mode": "uniform-three-point",
+          "last": {
+            "t": 0.6958333333333321,
+            "mode": "uniform-three-point",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 4,
+            "phiB": 4,
+            "phiC": 4,
+            "testChargeRatio": 0.3,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": -0.5041666666666691,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": 0,
+            "Ey": 0,
+            "eMag": 0,
+            "phi": 4,
+            "ek": 0.5,
+            "constructionDefined": 0,
+            "totalEnergy": 1.7,
+            "energyResidual": 0
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "uniform-equal-potential",
+          "host": "web",
+          "edit": [
+            {
+              "group": "uniform-potential-b",
+              "key": "phiB",
+              "rejected": 13,
+              "accepted": 5,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.12916666666666665,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "uniform-equal-potential",
+          "host": "file",
+          "edit": [
+            {
+              "group": "uniform-potential-b",
+              "key": "phiB",
+              "rejected": 13,
+              "accepted": 5,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [],
+      "teacher": [
+        {
+          "origin": "pages",
+          "archive": 16623115252,
+          "path": "evidence/exports-pages-1/report.json",
+          "report": "63e1767bd37b3719eebcecbeccc1ecbae974ca0b241ce31b2b5f40b1094e2e22",
+          "id": "uniform-equal-potential",
+          "frames": 15,
+          "native": 9,
+          "physicalTimes": [
+            4.516666666666731,
+            5.166666666666694
+          ],
+          "metrics": {
+            "frames": 15,
+            "decodedUnique": 15,
+            "firstLastRGBmeanDelta": 1.71484375
+          },
+          "output": {
+            "svg": "a1f4b240d76f8311da73fa4539ca17dfaad259a0a8385dc2eb3585732127b67b",
+            "print6x": "843380d2739779178e210735b18133c199bb39125193d5233d2d1896895afa93",
+            "tikz": "0797e24ec7b6269c4c4577405e1fe8c7b919de00aaf3c24963a08e57bb2da401",
+            "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+            "strobe": "c8ed8b1af6abcbd68907fa9f1094ac1f5a4a2a899e79ac931f62387a96ca8b43",
+            "webm": "b9b0e7b907be32f1662ee6debb1cfcffa68c25ed6820b445d04d5646aee4f3a9"
+          },
+          "earlier": 16621319357,
+          "sameOutputs": [
+            "scene"
+          ]
+        },
+        {
+          "origin": "root",
+          "archive": 16622402836,
+          "path": "evidence/exports-root-1/report.json",
+          "report": "51f14b7916a7a55492ed1594f1dcca6e68ea7345353889809c8c52b07d70d4e7",
+          "id": "uniform-equal-potential",
+          "frames": 14,
+          "native": 11,
+          "physicalTimes": [
+            6.429166666666622,
+            6.879166666666596
+          ],
+          "metrics": {
+            "frames": 14,
+            "decodedUnique": 14,
+            "firstLastRGBmeanDelta": 1.7497519841269842
+          },
+          "output": {
+            "svg": "6202e6c63b5b5a7d91105d1374813e8527b93c7b44698b804f8a5ceab55fb517",
+            "print6x": "432fa6d7bbf87c7466b9e04b3374c487d72911875cda01109c5d5875a2e88af0",
+            "tikz": "c405732f738981584c0f0eebcbe58656287188a63bdfbc1e821ba99aed2d1ca7",
+            "scene": "a3d790ff9070133a9bb2e18f03d94450bd0f7c8ffe7b3c83be55c6f9e8ebe149",
+            "strobe": "6c17f9d1af0a6f00e65d0855aa2df55d31312862b9c1ba213889f5d0780a8b9b",
+            "webm": "ba48ca9e2c9995b81179eeaecd0fd5e2fde187cfa9e345a64f1db9cf0da161c4"
+          },
+          "earlier": 16622136651,
+          "sameOutputs": [
+            "scene"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "4de6524d2e4cb85ba5c028655701bcbaf6976df72b7cb8a07abcce8ad67d800a",
+          "4ce22da1eea98ccc37f3d6061659cfc42b69bf814743f406849ad7fd8be83d0c"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "e175d575a2100b6f9e6656dd4139b806c9fe6f32943e7acde8e5ed1a0f6b269c",
+          "cde8335f4afd01c880cfde9deced7bebb43d234e6afb5f4eedbf118ce721e284"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "1f110b68475bfe677fe4ec5e3f441a9269dca28ad39d2e05d205697f460c8964",
+          "c795ced56cd14d42a8d90f29b697d66e86b45c9d778d587d028236b974cbddbd"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "07290db6d792732ca00734ac61378d5ed3804944e588f5a1ee9d920843b80218",
+          "dd3ec95a2d146d7759f78f0e93c139751a9c5f2b2f90a3fc461e46ecfc3cfc53"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "06f7471dd58b029d03df613d765668b3631ddb6549dda6ae3a5580223e47b23a",
+          "7bba4b22c6f56b8cde070066a01ee70b6b5d86cc6e642d9cfdc9cda141da534d"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "13e9b0d2f5ba525bccd8a5671df5282f9e44b6b45cb380bdfd2321919094722e",
+          "2c4250152142456ba8ce715e0d259f598fb159991fbdb81de677dc00db1a1ec6"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "272b073de7e62b557897e98a9b0af7d3ea38f78c71dab9afcecbf0e995104cef",
+          "9c987588aa16c2bccfb1e03eee4e71bb53ff80a332d4ccbd42ef026070d24e2f"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "fd6f198167534d99ce37054ec4259ac3e273c8ccc48a6201a1b5bc5101c49ddd",
+          "e4263d6d098c21c3a2aaa9fac386fb7529ef868b802f3110a559f42f7dc0d02b"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "1e37e941aa5003ddb557deaff967363e6ab289316f900ec98c8a15410fcbc0f3",
+          "9a2f5c899d82e18747cc9212d5602fc918d564bbf62c0a7533d30093050cba9a"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "19e871af98aef5c742f78dbe7f6839913146dbf3fcc72c4623e2ff24cdeeab91",
+          "0c6a1bc8f4e51f2d37285918e7c3188f916ebbaa473bdf8f708d0907d74c1e69"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "46d23ce6eaf58d042575682ca3eeb2280846143fb4eeb7d0fbf91c9d492ed29c",
+          "8f85fb267c017123075d1b5c6758ffc6bc9065a0f2a00ff3d3fe3932b486ded9"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "d4436cf32da8b7232003fa956c027990fe59ee7f94fbba306f7f59fd041ad2de",
+          "6f01d15887ad4401ab33942c0e609163f0861b36b2f86c37b4968ebb80403bc6"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "ea7595b23b398a98cd463639ff68ca5b8651610aa4f3455e2ea81c53ea2085ce",
+          "16cc052b8f1b64e87d704ea275cf811bbab3cad097fd8e0b54e62e3659e8273c"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "df78e6b32fad6fbeff1462e4293323e25bc4cf4d05fd3041f218a2e7ff27e49d",
+          "0c3b8dfe5c4893253b472f4a04d73b0b81f9015f12bf32ddee108a4687e24bbd"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "4bdbffd9eddc9a4e975ef9260a418fa6f5383be26c38808560e308e3c2ea75d4",
+          "bb27ecbf127683ca79ed66e9ce304dad5425a5241d868758904a6a9bc31108cc"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "11fbc72af8b44f133a04ea051820fc2f0cef77e6fb44c32c05130373f4775521",
+          "e7fa798fdca5a98fd69392bd8f30eedafaf79c3d93d3172e1e1296d532d5b9d3"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "2d70ad4c1b71032306e2bbfb01df74f6fffb06edc6e6cad937ff2c75a626e025",
+          "15b165aee019d5cd350986ec25825af4b4940ce41c3a25b9973f458b97ad8d82"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "86ce4bdce8fd5d38f9da5ab5264241f83e3a1508ebc806567a28890b8a022800",
+          "360c9cca306bff2eb0bb9abe4402d439fb66ae550f01fdb4a505c1bf307cf1dd"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "0339d42ce902daf00fc8ac793e30ffda3d286898671604b3c16db5ff67e20892",
+          "32cf6b507f214e3599626f27486348b71ef263f5207fe4e93a26252a47a7b6b6"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "aa7f72c7a21ed4a0dda9926229afbb185bafa186d50072795dca50a7acbd899f",
+          "fda2380f1b3d63c23dff69ca2eaec3ae218ab67fa6d325e4dbb846036cded039"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "(4,4,4) V implies both field components zero, not an undefined interpolant. Free horizontal motion at finite launch velocity; no nonzero-field construction inferred.",
+        "D": "file: 34 strictly timed observations through t=0.6999999999999987 s; web: 43 strictly timed observations through t=0.6958333333333321 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. Contact-sheet review of both surfaces at every matrix size, plus detailed field/velocity letter diagnostics and signed controls in the relevant bound ink trials. Not one of the four formal flagships.",
+        "F": "2 signed scalar/control paths on the pair with bad inputs held out; 0 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "(4,4,4) V implies both field components zero, not an undefined interpolant. Free horizontal motion at finite launch velocity; no nonzero-field construction inferred.",
+      "formalApproval": false
+    },
+    {
+      "id": "em-electrostatic-field/uniform-reordered-potential",
+      "key": "uniform-reordered-potential",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212883,
+      "sha256": "ab07a98fefeb5faa935d08428113e65cf183bea1e945590da6ac84056c5ace6b",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "uniform-reordered-potential",
+          "frames": 43,
+          "final": 0.7458333333333319,
+          "phase": [],
+          "mode": "uniform-three-point",
+          "last": {
+            "t": 0.7458333333333319,
+            "mode": "uniform-three-point",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 4,
+            "phiB": 12,
+            "phiC": 0,
+            "testChargeRatio": 0.3,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": -0.3079942214111967,
+            "py": 0.049301627128955736,
+            "vx": 1.3919708029197095,
+            "vy": -1.2085766423357647,
+            "Ex": 1.7518248175182485,
+            "Ey": -5.401459854014599,
+            "eMag": 5.678438055117292,
+            "phi": 7.214611804482587,
+            "ek": 1.6991201082902658,
+            "constructionDefined": 1,
+            "constructionStartX": -1.4,
+            "constructionStartY": -0.9,
+            "constructionEndX": 1.0666666666666667,
+            "constructionEndY": -0.09999999999999998,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 3.863503649635042,
+            "energyResidual": 5.773159728050814e-15
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "uniform-reordered-potential",
+          "frames": 46,
+          "final": 0.7458333333333319,
+          "phase": [],
+          "mode": "uniform-three-point",
+          "last": {
+            "t": 0.7458333333333319,
+            "mode": "uniform-three-point",
+            "q1MicroC": 3,
+            "q2MicroC": -3,
+            "phiA": 4,
+            "phiB": 12,
+            "phiC": 0,
+            "testChargeRatio": 0.3,
+            "uAccelV": 16,
+            "uDeflectV": 8,
+            "px": -0.3079942214111967,
+            "py": 0.049301627128955736,
+            "vx": 1.3919708029197095,
+            "vy": -1.2085766423357647,
+            "Ex": 1.7518248175182485,
+            "Ey": -5.401459854014599,
+            "eMag": 5.678438055117292,
+            "phi": 7.214611804482587,
+            "ek": 1.6991201082902658,
+            "constructionDefined": 1,
+            "constructionStartX": -1.4,
+            "constructionStartY": -0.9,
+            "constructionEndX": 1.0666666666666667,
+            "constructionEndY": -0.09999999999999998,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 3.863503649635042,
+            "energyResidual": 5.773159728050814e-15
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "uniform-reordered-potential",
+          "host": "web",
+          "edit": [
+            {
+              "group": "uniform-potential-a",
+              "key": "phiA",
+              "rejected": 11,
+              "accepted": 3,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "uniform-reordered-potential",
+          "host": "file",
+          "edit": [
+            {
+              "group": "uniform-potential-a",
+              "key": "phiA",
+              "rejected": 11,
+              "accepted": 3,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": false,
+          "at": 0.13333333333333333,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [],
+      "teacher": [
+        {
+          "origin": "pages",
+          "archive": 16623115252,
+          "path": "evidence/exports-pages-1/report.json",
+          "report": "63e1767bd37b3719eebcecbeccc1ecbae974ca0b241ce31b2b5f40b1094e2e22",
+          "id": "uniform-reordered-potential",
+          "frames": 20,
+          "native": 13,
+          "physicalTimes": [
+            5.329166666666684,
+            5.979166666666647
+          ],
+          "metrics": {
+            "frames": 20,
+            "decodedUnique": 20,
+            "firstLastRGBmeanDelta": 1.0914558531746033
+          },
+          "output": {
+            "svg": "4ca9166c011abf5ec18580feb18592fe4e499ce0ada8fa3f7e013557101fe8e3",
+            "print6x": "e3d299d1d2f1dfb853c5ff909fdbdf76d2e7c44aeb1f2f1532986e321aa76e55",
+            "tikz": "7828876bb0956917599a91110d6a85499faa5020575b66962000548bea9f67c6",
+            "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+            "strobe": "1b0fb6e531739d3254e88f4b1c629cffc8e0727ce95c8629cdb718acd98ee7cd",
+            "webm": "7331a0efb9b4269c3abbfdbff1872cd7b7f833469e36f45838bd4093e23bc9ca"
+          },
+          "earlier": 16621319357,
+          "sameOutputs": [
+            "scene"
+          ]
+        },
+        {
+          "origin": "root",
+          "archive": 16622402836,
+          "path": "evidence/exports-root-1/report.json",
+          "report": "51f14b7916a7a55492ed1594f1dcca6e68ea7345353889809c8c52b07d70d4e7",
+          "id": "uniform-reordered-potential",
+          "frames": 12,
+          "native": 9,
+          "physicalTimes": [
+            5.550000000000005,
+            5.849999999999988
+          ],
+          "metrics": {
+            "frames": 12,
+            "decodedUnique": 12,
+            "firstLastRGBmeanDelta": 1.1203497023809523
+          },
+          "output": {
+            "svg": "209d747f1f4b13bdb0519dc2a2e03b7cb57541e34572e7fbb1db74adf84d5291",
+            "print6x": "4dba2db1e3a3782bb2310bd51a853015a5e959e1323a1a101cffda7615be8843",
+            "tikz": "7e6b3c416cfe3ddaf0514e46bd9df667024e39447ee0805972b7a9fe552b9b3c",
+            "scene": "87b1f2ce444076293f19d47c3d4fd757c662eb79ada7d52d539dd09c88ed886e",
+            "strobe": "e23314521118ef5c9fa141b6ad939900cbb24c4c78684907a33973fa6f2c1b94",
+            "webm": "d32d884b09b29e84a254fb47de10519357251b2fc10f1afb2f3bd9c95a073f71"
+          },
+          "earlier": 16622136651,
+          "sameOutputs": [
+            "scene"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "c20451969a45568b2756222bb6d9046c2db924474c88e165d9d8ce4331fdfc9f",
+          "9e86f86fa01e252dd9f52ccbf556ad105b61a638fcf2e68c021c0ec77f70504e"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "4e6c6eedb2f48e6ef765430e5463b8d48c27badd7d2238fe772fbc3e876ffeeb",
+          "b1be9058531c733219397bfaee613a0ff3bfe77a38ce5f0c9afabcf1ba860a90"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "a8abf5acfd8026e57c96807cd49538bd936122e68561bd6400722ce8c0e6c6de",
+          "71c1fbefdfd3e4ae55d0b73406e4b0e439b46b5ad84913dc82d35b43c51b8788"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "f6a7818889e447a850bfe137a7b05eeadf587a7e5e42c20ea88836929c0f5a80",
+          "e497522f2b18ff141b9489724334fb965e9c1d354c1d5240abbcbdc7906d6fe9"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "6a57b329a74310fc063336f37463796c0e89ef6159e4c2c68bb28b908c2f1562",
+          "d816a8effd85ecff4043521acb5d881c48435bab882e94e2c3f850fc0cc66d4a"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "bfef0f3d559e10c251556ebe5315c106a13e3b5079557fcaac58e3b480449a34",
+          "0f6406a152ac461f5aad372189d8d879b565537296d3688717f6f1fcf33a2865"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "96be158849289cbff7171d23038f7157a5d2e87b138151a9787332631a2221ac",
+          "9871fde5cae8d9dcdee9a94f8c988bfb4a711ea46385dbad15ec93f2d95206fc"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "5a15982a999219fca9e046cd803ef9a036b7b61a40952df44a779340f3a507b4",
+          "10cc1cd9200c938856f6a29b7bc0fe106f780cffef3cfbbf31e1feb9f413e3c3"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "dda3590384aea539905c769c42b54d9a390897167224ead39b02e193e39d5d1f",
+          "20000e9d60fe5c41339c432c3f5678a4d21bded0a0a0f25828c266ddf92035e0"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "46d8a766b9c3ef266c6b783fea74dce3cef7790c72e72fbe38e35815b6c50d7e",
+          "d02b2f46ce83bb5b594dd65b2344520fa046ee6030558a061bdb6a15db04431b"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "4f89439c6a38977db89bbe75b21cc70a58388622c368f07fb19535360307223f",
+          "b1c1245873aabef94d68361b57d936c2b5b9752d7b09f6ffa4d02bb2442ab899"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "0e082d1c21bf66f558b5b2393044b966709f48f8b078e09917251415996cf729",
+          "42ed42584e4af5de4e85423129cc6b0b6ed589baaa0c22a2c8542381bb7c450a"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "babed843bb538a828797ecc354329adcc9dde06393ccd798ead94f3a25d695bc",
+          "70a863d86b94a04d4a403606705d27d9b407f5f293bb395a230ccc6e2a3ce763"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "9ba808fa8174784f40f922fdd54035550d0f43ae67c923de1e606ed23dc194e3",
+          "f53f42bb165ab53ca16d6d67f390d8e34b09202fe9e158ff03ee0dc1194a6b51"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "0f66af3043a3785c644dd065ccddc0f7a71588190fcf9487d69170736e91b3a7",
+          "21ae9ad91dd4adab95aee1017658ea2543ad8633ebc468517983d014f17b6f4a"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "a32d79df4a668d52a02626e9ea7796e92c4a78a40056d9cdce70b90ac52d7c3e",
+          "bb1c69bf5d0f69ac0b9d61caa14cdc598921d90dee794349ce2a966075109f83"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "60819c9bf03e836a482506e9f528a1e254a2ed2dcc0390d85697bcc623d1b61d",
+          "02024630d167a301e6f12a6af3cbf3a66ca5f324d72c7baeb33af970f7c36120"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "3aa53025a528e7948b52780a00dcdc893c57c57562cecd8a6b167c4eb9469739",
+          "c6a437134198dfc2345e0a384729b28437b12925105dec27bc021fe266903ce6"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "304589cc34c059e6ce94eb788c3893892b7d2403213218517727c7c6ad1f149b",
+          "dd7bbd6f8eb00b9e4ab1c1c601cf7ad3b64bcef635c8fd23f2bdb4704fb59e54"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "fa58ae0940cc07f7b05f2ed2e667c4ce4d54a28be0ba605f381210af2459fbb3",
+          "8a45a8928f43faeca1f495ed3d788ace0c2f5520f8460e16afb0e7b40ff3014c"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "(4,12,0) V gives E≈(+1.75182482,−5.40145985). The point and its leader must follow the reordered extreme pair; rejected the earlier ambiguous attachment. Intermediate value is not selected by vertex name.",
+        "D": "file: 43 strictly timed observations through t=0.7458333333333319 s; web: 46 strictly timed observations through t=0.7458333333333319 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. Contact-sheet review of both surfaces at every matrix size, plus detailed field/velocity letter diagnostics and signed controls in the relevant bound ink trials. Not one of the four formal flagships.",
+        "F": "2 signed scalar/control paths on the pair with bad inputs held out; 0 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "(4,12,0) V gives E≈(+1.75182482,−5.40145985). The point and its leader must follow the reordered extreme pair; rejected the earlier ambiguous attachment. Intermediate value is not selected by vertex name.",
+      "formalApproval": false
+    },
+    {
+      "id": "em-electrostatic-field/uniform-three-point-trisection",
+      "key": "uniform-three-point-trisection",
+      "product": "fa992678e4b7dd9e23e225cff3238d38c9df6c24",
+      "byteCount": 2212886,
+      "sha256": "c2c2b4ef5447f1041e317e1022b673b5a4f287c29e88adcf845488cfde49e258",
+      "nativeArchive": 16622532718,
+      "science": [
+        {
+          "origin": "pages",
+          "archive": 16622452572,
+          "path": "artifacts/a01-e01-field-file/report.json",
+          "report": "7a6320cfb461c3f34acf29a57b06af414d2bc069da4658bea428f29b3afcd318",
+          "host": "file",
+          "id": "uniform-three-point-trisection",
+          "frames": 43,
+          "final": 0.7458333333333319,
+          "phase": [],
+          "mode": "uniform-three-point",
+          "last": {
+            "t": 0.7458333333333319,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -0.8074167427007277,
+            "py": 0.6157198524939168,
+            "vx": 0.05273722627737819,
+            "vy": 0.31031021897810085,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": 0.40665341065499083,
+            "ek": 0.04953682351883414,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.1715328467153314,
+            "energyResidual": 2.9698465908722937e-15
+          }
+        },
+        {
+          "origin": "pages",
+          "archive": 16621709837,
+          "path": "artifacts/a01-e01-field-web/report.json",
+          "report": "176078f15ddba736eda97c32b1b844d388a4cdaa215c7ed76f4d82b1eadbd6da",
+          "host": "web",
+          "id": "uniform-three-point-trisection",
+          "frames": 46,
+          "final": 0.7499999999999986,
+          "phase": [],
+          "mode": "uniform-three-point",
+          "last": {
+            "t": 0.7499999999999986,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -0.807208029197078,
+            "py": 0.6170164233576637,
+            "vx": 0.0474452554744585,
+            "vy": 0.3120437956204366,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": 0.4057388512973623,
+            "ek": 0.049811191326122724,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671533142,
+            "energyResidual": 2.9976021664879227e-15
+          }
+        }
+      ],
+      "direct": [
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "uniform-three-point-trisection",
+          "host": "web",
+          "edit": [
+            {
+              "group": "uniform-potential-a",
+              "key": "phiA",
+              "rejected": 11,
+              "accepted": 1,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "uniform-potential-b",
+              "key": "phiB",
+              "rejected": 13,
+              "accepted": 5,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "uniform-potential-c",
+              "key": "phiC",
+              "rejected": 21,
+              "accepted": 9,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": true,
+          "at": 0.12916666666666665,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        },
+        {
+          "origin": "pages",
+          "archive": 16622477449,
+          "path": "artifacts/dot-direct-e01-stock/report.json",
+          "report": "f951222fde13f33fd039256a70e76e85515b3a7127f00239a899983d730ceffd",
+          "id": "uniform-three-point-trisection",
+          "host": "file",
+          "edit": [
+            {
+              "group": "uniform-potential-a",
+              "key": "phiA",
+              "rejected": 11,
+              "accepted": 1,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "uniform-potential-b",
+              "key": "phiB",
+              "rejected": 13,
+              "accepted": 5,
+              "stayedAtInitial": true
+            },
+            {
+              "group": "uniform-potential-c",
+              "key": "phiC",
+              "rejected": 21,
+              "accepted": 9,
+              "stayedAtInitial": true
+            }
+          ],
+          "geometry": true,
+          "at": 0.15000000000000005,
+          "originalStatus": "SCOPED_PASS_PENDING_ROOT_RUN"
+        }
+      ],
+      "touch": [
+        {
+          "origin": "pages",
+          "archive": 16621959218,
+          "path": "artifacts/dot-direct-e01-native-touch/report.json",
+          "report": "03226ae621e752f8eb7386291199450e1e2296873e1847684631cc3c209c2476",
+          "id": "uniform-three-point-trisection",
+          "host": "web",
+          "control": "startY",
+          "delta": 0.30000000000000004,
+          "cdp": "Input.dispatchTouchEvent"
+        },
+        {
+          "origin": "pages",
+          "archive": 16621959218,
+          "path": "artifacts/dot-direct-e01-native-touch/report.json",
+          "report": "03226ae621e752f8eb7386291199450e1e2296873e1847684631cc3c209c2476",
+          "id": "uniform-three-point-trisection",
+          "host": "file",
+          "control": "startY",
+          "delta": 0.30000000000000004,
+          "cdp": "Input.dispatchTouchEvent"
+        }
+      ],
+      "teacher": [
+        {
+          "origin": "root",
+          "archive": 16622442694,
+          "path": "evidence/exports-root-0/report.json",
+          "report": "f97d24d5b9bd283798796d1696b892ae99833d0fa7583b1d8eb9179d31ab4535",
+          "id": "uniform-three-point-trisection",
+          "frames": 16,
+          "native": 9,
+          "physicalTimes": [
+            7.662499999999885,
+            8.212499999999855
+          ],
+          "metrics": {
+            "frames": 16,
+            "decodedUnique": 16,
+            "firstLastRGBmeanDelta": 1.0151289682539681
+          },
+          "output": {
+            "svg": "118647f285733a07e22a0927598e66a0ba056a31686f86cf6f1b19ff625240d9",
+            "print6x": "f82508cef3254205fbd18fbdc17c77f178b2bd6babbe5275264b1092741cc1ae",
+            "tikz": "8641a5e1552429c9c933496df3912423146b5985c6f1598f2f023ceb2b949b39",
+            "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+            "strobe": "c0dc73c6349ae355250b39295640fc5c959ceff91e939175bed68262f873c7fc",
+            "webm": "caba2224f24b95f930bf1303fd6e78f602c0c0b9de04b330efeda5815ed51ae8"
+          },
+          "earlier": 16621582596,
+          "sameOutputs": [
+            "scene"
+          ]
+        },
+        {
+          "origin": "pages",
+          "archive": 16622299446,
+          "path": "evidence/exports-pages-0/report.json",
+          "report": "0356606a5c1714414cd646a8c473616c65cb1918b339bbfd5e948c30ee8c02f2",
+          "id": "uniform-three-point-trisection",
+          "frames": 14,
+          "native": 8,
+          "physicalTimes": [
+            2.529166666666687,
+            2.929166666666707
+          ],
+          "metrics": {
+            "frames": 14,
+            "decodedUnique": 14,
+            "firstLastRGBmeanDelta": 0.9836309523809523
+          },
+          "output": {
+            "svg": "096f17e82f2445ff3fa3a7875acf1fab7933d5adac6ebe07743bc2e56f61037f",
+            "print6x": "fe15259d3e0e282da433b2995da4f50b2215ea37c5bd922acbb063833e9f5588",
+            "tikz": "369c8b8d98a5d2a19e91fa756a590e86c291b2c0b6e97d938be2470fe11185fe",
+            "scene": "54b7a0aab9966696845622d96ab06228bd30f362c7a7a4a9aad901de1efdf0f4",
+            "strobe": "d49426f5e942a913cb577ba01dbe766658514ecae4ac729a6d5e0d57dd34680c",
+            "webm": "378be584e449b3b9f6804db63f1f931ada7c55cf3966c79fa2f77a18a346092e"
+          },
+          "earlier": 16621259386,
+          "sameOutputs": [
+            "scene"
+          ]
+        }
+      ],
+      "images": [
+        [
+          "file",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "95e2fa75083183d5895fb24e7804cdc3ada16c5843eed54106f13976f923512a",
+          "ee88524ca7a45743ba90101c02db77f8e3a9f98998d8385d9c89c00a89c9e405",
+          "17518a0b91fd6eb560d91ca163bfa841cd6a4b5232064f669660fd51da6f9d1a"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "chalkboard",
+          16623045170,
+          "554d50c0ea14a60023a132efefae608b1cb345599889c579555e866bdd8e964a",
+          "d32746007fe6c1cc33ec4b8e7faf686ec52a25ce6e317c5400b6b74d1ed9f124",
+          "1e1ec562edff6969556171230b8db9d970c6955832b47a2e4bf5e5381744efdb"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "5e505f45e2178d74d6c43fd43e9eeab70ffab7a98422f98172f92c5fa1551dff",
+          "30ba147b981e6cc72e4f513c44684a3f73e4bfc4c7d6a5c4b9cf099d0c36bff9",
+          "f947dd4b97d8c9b2ae39f5b1b5ab7748328c2b5f8402de1402d58063b54ce0fc"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "projector",
+          16623000882,
+          "20a4d64ed11cd4fe4c59ea18079c47975fdf4dd5239be487f7396c8c2edcd1c8",
+          "3757d07a74773cab32b06be87a64613bfbfb418c1c5ae14398a0ee77d4fe8890",
+          "86220e80f020ae0b753a87d6927f0b8c5de5403e0e1faf8e15f22c78fcd100ee"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "3cfcd1445bacfd2497ecf7648407f8246345a0307f265d11786870c59b3b922b",
+          "9e1b528ba0c84ad2a493dd6b7b620977020bc94f122a8b7a1d07bcdd44e1fba2",
+          "f595a971fdd72c66acc2885b129b24294d6540bd69a6d369dd410a1cc4926267"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "chalkboard",
+          16622945153,
+          "9356a55451fbd034ad11fef397391f9380dceb166fbaac2b3fae8c70c7e1a9dc",
+          "ef5d9c4253228cab49ce94bcec0c9ad319972fb2b0f8f8ca288b70c9c02730d3",
+          "26bde1ee530f2c72d4d3b5a4fe5249a4be5bbf8be9f8b1e824358c24ce63df89"
+        ],
+        [
+          "file",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "125d0b22c55ff3ce37126e05ab96ee350978a59e5fdd238eeab8ef8f18202554",
+          "8594345e918ababe1d4d4a4d5fcac6060fc4d0b0b692a98af7e3360684e22208",
+          "7a3c32b5d73d9191905b0e351f333e6a1457bbf20f236366623d06be2127093a"
+        ],
+        [
+          "web",
+          1024,
+          571,
+          "projector",
+          16622940179,
+          "79e7be69d0b74ec544b7e3e4846fc58b3ebbfb00faadb75662237af88d64def4",
+          "97d0e20de04ab95b804168fa48923451feeda2e1c9f53ae738c3627fd3112dc1",
+          "7cd38a9fe909fe633f79e26a37636dfaf4019bf8788751a83bf0f2fa8d7c3849"
+        ],
+        [
+          "file",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "de5f38ba648b74ddf4eb7ea42bf3219aeae2b9a60999a6b288ce2eda601c431e",
+          "87d97ed38bc70622f279fb09dbfdbd768fa9b291e7dd0218195832c4b0ed99ce",
+          "11e91176a1661afde227fb2ba861734ca7e87cb04b89b1b75825d42d68f600e2"
+        ],
+        [
+          "web",
+          1920,
+          1080,
+          "projector",
+          16622817395,
+          "f15cf57e697c4128a1d47c72f258b39cb7565e05e72cbff8915a494a29d19c8f",
+          "ea706d29d122c9fcfb58a23b657db430a4d90eb0d4c4a6033609b65b0df182b2",
+          "6e5bfe854fd0a726676aea419d43446ec4e4846684f9ea0ec71b3e5b1afdc33d"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "a14f1a86c998ea1d88406c890160d3165224d2394482b23cb07ef47d2dd7a972",
+          "6a26a26b7a152545d4b7b86bb3487088198e8024dfde87ad2d897c0288a84a2d",
+          "a7692fe466697c8fe2fe1d616b05a5e7040b0682f8caaa4f8d4f73121e7b7dfb"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "projector",
+          16622792184,
+          "bdded2445301f6c610b1a5e19e3e1dfd687804bacdf94b44a83d72b599b6143f",
+          "89750eb1cb8fc41bc133178f40ad82ef95beca56176da78f4623ee169a70c52e",
+          "f662e09203436bd2477164f2446758e8e433d0448ea0430252071bca0654ec97"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "c508548d63466e8ad679c85c009e93cc3643690f76603768c1782ca5ef8b7aff",
+          "c81f36c76f5db329743833d20bb7cf9c2f963f917e20f9f09b4c9ab4027d0adc",
+          "71af555f10d3d535af64f1e1f30bd8ced2753fe2be5bb676981bb4c5f97309f5"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "chalkboard",
+          16622742365,
+          "7fa934ce1891e7472f43443e21ffaa58702b88e30c889d80b1d962f56f8d4508",
+          "3e1b53bb0eb7915b9df5d71ed3b5768eab909a151ebdd769abdc9189a7da44c8",
+          "780e86bcee7672051191e10d2ae8604936025048535642202d44f8eb0826571a"
+        ],
+        [
+          "file",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "324eb5cc17dfcfc991a40561d9821640fc5e20e8238e238afcb9451d89c4c3cc",
+          "0e6d3bb0f9122bf6c520d841af252c9977b40810cf1dd36665bc22aaa21b01a4",
+          "e5bc79d7fb488b45715f5a2bf2df4c41e473083bafa39a892e32cdda82d8c426"
+        ],
+        [
+          "web",
+          2560,
+          1440,
+          "chalkboard",
+          16622507703,
+          "ad2db57ca8a5f87d30b9058a3b4543e88eeb067bedaae330fd0aa5fe09bda96f",
+          "b19f24a9a76f111e99a3f3556155897ade165dd6eb7b4d4d966c8965d2ed7ff0",
+          "d7bba6b88f6d38c9e314d1f98158b227af3524ad173be1f371e0743d6a273691"
+        ],
+        [
+          "file",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "1b1b73a8510d9c139eef1ffcb9f508aab47953f7fcb7e829803827b5b8d50785",
+          "c44b4c76b533e3e3183a8bfe16120138b5203eee7769abfcb1971372e5353842",
+          "4f4a0118fa6af20e7fb6efaa9820b166ca93b15f42214f4d00da38f6e8472709"
+        ],
+        [
+          "web",
+          3840,
+          2160,
+          "projector",
+          16622314533,
+          "243b938387c658da155f256c80fedb2ad95ee15a654f8335268b9552cf6e8237",
+          "67564a1e5bb50e37748a980dc4f33a66967bb3c2a720ec06d5f4854904d616fe",
+          "4e047cd6875f85532dea38d426d49f8509bb959b3fd0c1b06377c58c992ad749"
+        ],
+        [
+          "file",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "24d88827ad88ec4f7ed814095072a9e03d49f73481373426a4ee5345f66f71a7",
+          "6dee59e68fc172444c6a787ea3460750ca59713660ae3a0a516b1ad479d00f3c",
+          "95a5c64c413a41ae6a950a43db040f64ddc6e827c93029c20c78c10a8cf86e19"
+        ],
+        [
+          "web",
+          1280,
+          720,
+          "chalkboard",
+          16621814523,
+          "9a7f35c00d804968c9bc4a0297eb96eb4418b1dbee48d956352ae6b7925cbcb1",
+          "ebdf7f641266ee3cb5d7e1b9504cb8573f61adba7888da78fc71b378bc94f3ee",
+          "fb0bb0683a22f21fc39cdbcebaef83e58122c96edce6b0ed0bb6a7f419d1b9d2"
+        ]
+      ],
+      "gateEvidence": {
+        "A": "Released named HTML SHA and exact classroom fixture opened offline, alongside same-stock Web; initial inputs/readouts matched. See direct and both science report pins.",
+        "B": "20 distinct host × size × palette observations, two original frames each: presentation and restored. Actual control and native-release checks in associated ZIPs. No physical projector claim.",
+        "C": "Vertex potentials (0,4,12) V determine E≈(−4.23357664,+1.38686131). D follows the actual intermediate-potential fraction; direct geometry and individual scalars exercised. Previous C and D obstructions rejected.",
+        "D": "file: 43 strictly timed observations through t=0.7458333333333319 s; web: 46 strictly timed observations through t=0.7499999999999986 s. Analytic trajectory and event conditions are necessary, not merely frame count.",
+        "E": "40 actual PNGs pinned in the full receipt. Contact-sheet review of both surfaces at every matrix size, plus detailed field/velocity letter diagnostics and signed controls in the relevant bound ink trials. Not one of the four formal flagships.",
+        "F": "6 signed scalar/control paths on the pair with bad inputs held out; 2 additional geometry cases. Each origin produced all six genuine files; both movie decoders read actual samples. Distinct physical states are not inferred from video compression.",
+        "G": "Analytic oracle vs actual stocks on two hosts; per-key report hashes below. 6 owned files / 44 assertions + 209-file allowed selection / 1224 assertions at the pinned source. No full canonical or external-device approval."
+      },
+      "review": "Vertex potentials (0,4,12) V determine E≈(−4.23357664,+1.38686131). D follows the actual intermediate-potential fraction; direct geometry and individual scalars exercised. Previous C and D obstructions rejected.",
+      "formalApproval": false
+    }
+  ]
+}
