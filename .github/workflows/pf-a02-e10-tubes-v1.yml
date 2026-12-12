@@ -1,0 +1,341 @@
+name: 'A02 E10 isolated tube rendering: exact parity and warm matched crossovers'
+on:
+  push:
+    branches: ['cloud/v4-astra-autonomous-a02-20261213']
+    paths: ['.github/workflows/pf-a02-e10-tubes-v1.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: '6720126f3a861af2096587f5875c56da4659de06'
+  PF_UI_PRODUCT: '6720126f3a861af2096587f5875c56da4659de06'
+  A02: docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02
+jobs:
+  only_this_proposal:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /pnpm-workspace.yaml
+            /tsconfig.base.json
+            /vitest.config.ts
+            /apps/
+            /packages/
+            /content/
+            /scripts/
+            /simulations/registry.ts
+            /simulations/catalog.ts
+            /simulations/tsconfig.json
+            /simulations/package.json
+            /simulations/astro-orbital-mechanics/
+            /simulations/builder-circuit-mna/
+            /simulations/builder-composite-em-field/
+            /simulations/builder-custom-ode-lab/
+            /simulations/builder-mechanics-lab/
+            /simulations/builder-optics-ray/
+            /simulations/comp-chaos-normal-coriolis/
+            /simulations/comp-relativity-quantum-tunneling/
+            /simulations/comp-rigid-rolling-slip/
+            /simulations/em-3d-magnetic-fields/
+            /simulations/em-ac-field-oscilloscope/
+            /simulations/em-ac-generator-rms/
+            /simulations/em-capacitor-millikan/
+            /simulations/em-eddy-vortex-field/
+            /simulations/em-electrostatic-field/
+            /simulations/em-induction-double-rod/
+            /simulations/em-lc-rlc-oscillation/
+            /simulations/em-transformer-grid/
+            /simulations/em-wireframe-rotation/
+            /simulations/exp-electrical-error-lab/
+            /simulations/exp-mechanics-error-lab/
+            /simulations/mech-block-conveyor/
+            /simulations/mech-collision-recoil/
+            /simulations/mech-conical-turntable/
+            /simulations/mech-constrained-velocity/
+            /simulations/mech-dynamic-equilibrium/
+            /simulations/mech-kinematics-chase/
+            /simulations/mech-projectile-coupling/
+            /simulations/mech-shm-resonance/
+            /simulations/mech-spring-separation/
+            /simulations/mech-vertical-circular/
+            /simulations/modern-nuclear-recoil-decay/
+            /simulations/modern-photoelectric-compton/
+            /simulations/modern-rutherford-bohr/
+            /simulations/optics-wave-interference/
+            /simulations/stse-em-devices-suite/
+            /simulations/stse-gravity-assist-rendezvous/
+            /simulations/stse-tokamak-magnetic-mirror/
+            /simulations/thermo-cycles-kinetic-md/
+            /simulations/thermo-piston-gas-laws/
+            /simulations/wave-2d-ripple-fdtd/
+            /simulations/wave-vibration-coupling/
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+            !/simulations/**/*.test.ts
+            !/apps/**/*.test.ts
+            !/packages/**/*.test.ts
+            !/scripts/**/*.test.ts
+            /apps/web/src/stage/e10ComponentDamage.test.ts
+            /apps/web/src/stage/e10FrameDamage.test.ts
+            /apps/web/src/stage/e10SceneFocus.test.ts
+            /apps/web/src/stage/e10TubeScissor.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-autonomous-a02-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/vitest.config.ts","/apps/","/packages/","/content/","/scripts/","/simulations/registry.ts","/simulations/catalog.ts","/simulations/tsconfig.json","/simulations/package.json","/simulations/astro-orbital-mechanics/","/simulations/builder-circuit-mna/","/simulations/builder-composite-em-field/","/simulations/builder-custom-ode-lab/","/simulations/builder-mechanics-lab/","/simulations/builder-optics-ray/","/simulations/comp-chaos-normal-coriolis/","/simulations/comp-relativity-quantum-tunneling/","/simulations/comp-rigid-rolling-slip/","/simulations/em-3d-magnetic-fields/","/simulations/em-ac-field-oscilloscope/","/simulations/em-ac-generator-rms/","/simulations/em-capacitor-millikan/","/simulations/em-eddy-vortex-field/","/simulations/em-electrostatic-field/","/simulations/em-induction-double-rod/","/simulations/em-lc-rlc-oscillation/","/simulations/em-transformer-grid/","/simulations/em-wireframe-rotation/","/simulations/exp-electrical-error-lab/","/simulations/exp-mechanics-error-lab/","/simulations/mech-block-conveyor/","/simulations/mech-collision-recoil/","/simulations/mech-conical-turntable/","/simulations/mech-constrained-velocity/","/simulations/mech-dynamic-equilibrium/","/simulations/mech-kinematics-chase/","/simulations/mech-projectile-coupling/","/simulations/mech-shm-resonance/","/simulations/mech-spring-separation/","/simulations/mech-vertical-circular/","/simulations/modern-nuclear-recoil-decay/","/simulations/modern-photoelectric-compton/","/simulations/modern-rutherford-bohr/","/simulations/optics-wave-interference/","/simulations/stse-em-devices-suite/","/simulations/stse-gravity-assist-rendezvous/","/simulations/stse-tokamak-magnetic-mirror/","/simulations/thermo-cycles-kinetic-md/","/simulations/thermo-piston-gas-laws/","/simulations/wave-2d-ripple-fdtd/","/simulations/wave-vibration-coupling/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/simulations/**/*.test.ts","!/apps/**/*.test.ts","!/packages/**/*.test.ts","!/scripts/**/*.test.ts","/apps/web/src/stage/e10ComponentDamage.test.ts","/apps/web/src/stage/e10FrameDamage.test.ts","/apps/web/src/stage/e10SceneFocus.test.ts","/apps/web/src/stage/e10TubeScissor.test.ts"]);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts | sha256sum > artifacts/premerge/fixture-hash.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check static tube projection, retain failed diagnostics and build exact trial outputs only
+        shell: bash
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse HEAD:$p)" = "$(git rev-parse "$PF_UI_PRODUCT:$p")";done
+          test "$(git rev-parse HEAD^)" = "$PF_PRODUCT"
+          test "$(git diff --name-only "$PF_PRODUCT" HEAD | grep -v '^docs/' | paste -sd , -)" = ".github/workflows/pf-a02-e10-tubes-v1.yml"
+          test "$(git hash-object apps/web/src/stage/ThreeStage.tsx)" = 2c454cb7458db1bab00c24d6f522a33c3f948797
+          test "$(git hash-object apps/web/src/stage/e10TubeScissor.ts)" = 29bc650f666ecd3d72579ede55223495bf05b64f
+          test "$(git hash-object apps/web/src/stage/e10TubeScissor.test.ts)" = 395551127a236412176a6a33f752f77e6b144601
+          d=artifacts/p03-closure-build
+          mkdir -p "$d"
+          pnpm exec vitest run apps/web/src/stage/e10ComponentDamage.test.ts apps/web/src/stage/e10FrameDamage.test.ts apps/web/src/stage/e10SceneFocus.test.ts apps/web/src/stage/e10TubeScissor.test.ts --reporter=json --outputFile="$PWD/$d/exact-tests.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';const v=JSON.parse(fs.readFileSync('artifacts/p03-closure-build/exact-tests.json'));assert.ok(v.success);assert.equal(v.testResults.length,4);const sizes={e10ComponentDamage:3,e10FrameDamage:4,e10SceneFocus:6,e10TubeScissor:4};for(const [s,n] of Object.entries(sizes)){const tests=v.testResults.filter(t=>t.name.endsWith('/apps/web/src/stage/'+s+'.test.ts'));assert.equal(tests.length,1);assert.equal(tests[0].assertionResults.length,n);assert.ok(tests[0].assertionResults.every(t=>t.status==='passed'));}
+          JS
+          pnpm --filter @physforge/web typecheck 2>&1 | tee "$d/web-ts.log"
+          VITE_BASE_PATH=/ pnpm --filter @physforge/web build > "$d/root.log" 2>&1
+          mv apps/web/dist artifacts/root-dist
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build > "$d/pages.log" 2>&1
+          mv apps/web/dist artifacts/pages-dist
+          for o in root pages;do (cd "artifacts/$o-dist";find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$d/$o.SHA256SUMS";done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          import {createHash} from 'node:crypto';
+          for(const [o,base] of [['root','/'],['pages','/PhysForge/']]){
+            const d='artifacts/'+o+'-dist/', orig='artifacts/p03-closure-build/';
+            const entry=fs.readFileSync(d+'index.html','utf8').match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];
+            assert.ok(entry?.startsWith(base+'assets/index-'),entry);
+            const gzip=gzipSync(fs.readFileSync(d+entry.slice(base.length))).length;
+            const manifest=fs.readFileSync(orig+o+'.SHA256SUMS'),count=manifest.toString().trim().split('\n').length;
+            const proof={source:process.env.GITHUB_SHA,product:process.env.PF_PRODUCT,base,entry,gzip,count,manifestSha256:createHash('sha256').update(manifest).digest('hex')};
+            fs.writeFileSync(orig+o+'.json',JSON.stringify(proof,null,2)+'\n');
+            console.log(proof);
+            assert.ok(gzip<350000,'strict entry limit: '+gzip);
+            assert.equal(count,648);
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a02-tubes1-proposed-cert
+          path: |
+            artifacts/p03-closure-build
+            artifacts/premerge
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a02-tubes1-proposed-bases
+          path: |
+            artifacts/root-dist
+            artifacts/pages-dist
+          if-no-files-found: error
+          retention-days: 14
+  classroom:
+    needs: only_this_proposal
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      matrix: {width: [1280,1920]}
+      max-parallel: 2
+    env:
+      PF_PRODUCT: 'a4ba13aa0e565b46b6ed5fdc942627d85a3de003'
+      PF_ARTIFACT_SHA: 8e67c3ec47c280fdf1ca4967519672b258e78149
+      PF_TRIAL: '6720126f3a861af2096587f5875c56da4659de06'
+      PF_BASE: pages
+      PF_SIZE: ${{ matrix.width }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-seal-20261210/a01/g29_browser.mjs
+            /docs/final-parallel/astra-final-seal-20261210/a01/g29_cadence.mjs
+            /docs/final-parallel/astra-final-seal-20261210/a01/g29_parity.mjs
+            /docs/final-parallel/astra-final-seal-20261210/a01/g29_judge.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/measure.mjs
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-autonomous-a02-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/g29_judge.mjs"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g27k-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 49010505616
+          github-token: ${{ github.token }}
+          path: base-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g27k-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 49010505616
+          github-token: ${{ github.token }}
+          path: base-proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: a02-tubes1-proposed-bases
+          path: proposal-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: a02-tubes1-proposed-cert
+          path: proposal-proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Verify roots, bind trial to typed patch and production to own revision
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web artifacts
+          (cd fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          node --version
+          for arm in base proposal;do
+            manifest="$arm-proof/p03-closure-build/pages"
+            web="$arm-build/pages-dist"
+            (cd "$web";find . -type f -print0|sort -z|xargs -0 sha256sum)>"artifacts/$arm.txt"
+            cmp "artifacts/$arm.txt" "$manifest.SHA256SUMS"
+            test "$(wc -l <"artifacts/$arm.txt")" = 648
+            if [ "$arm" = base ]; then
+              test "$(sha256sum "artifacts/$arm.txt"|cut -d ' ' -f1)" = "2d08dd8e0672d04a5ef559e401742acfb3de2381e38cc9371bcb456da62865c4"
+              test "$(jq -er .product "$manifest.json")" = "$PF_PRODUCT"
+              test "$(jq -er .source "$manifest.json")" = "$PF_ARTIFACT_SHA"
+            else
+              test "$(sha256sum "artifacts/$arm.txt"|cut -d ' ' -f1)" = "$(jq -er .manifestSha256 "$manifest.json")"
+              test "$(jq -er .product "$manifest.json")" = "$PF_TRIAL"
+              test "$(jq -er .source "$manifest.json")" = "$GITHUB_SHA"
+            fi
+            cp "$manifest.json" "artifacts/$arm.json"
+          done
+          test "$(git hash-object "docs/final-parallel/astra-final-seal-20261210/a01/g29_browser.mjs")" = "51390cab7d3b5e0bee6185d32e1651ce28db0718"
+          test "$(git hash-object "docs/final-parallel/astra-final-seal-20261210/a01/g29_cadence.mjs")" = "ec2d960bf90699ec38996e3f42035890fe79f179"
+          test "$(git hash-object "docs/final-parallel/astra-final-seal-20261210/a01/g29_parity.mjs")" = "a17fece3bc4b4124b1dcdae7aaca406ea7efa8f4"
+          test "$(git hash-object "docs/final-parallel/astra-final-seal-20261210/a01/g29_judge.mjs")" = "f8e61cc656939bc6d358a9da7103afc62a19edaf"
+      - name: Controlled ABBA on same software compositor, fixed resolution, no skipped frames; full repaint reference vs real candidate
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          export PF_E2E_BASE_PATH=/PhysForge/
+          function enter_arm(){
+            export PF_MM_PHASE="$1"
+            if [ "$1" = baseline ];then
+              book=base;export PF_UI_PRODUCT="$PF_PRODUCT"
+            else
+              book=proposal;export PF_UI_PRODUCT="$PF_TRIAL"
+            fi
+            export PF_SHELL_EXPECTED_ENTRY=$(jq -er .entry "artifacts/$book.json")
+            test ! -e apps/web/dist
+            mv "$book-build/pages-dist" apps/web/dist
+          }
+          function leave_arm(){
+            mv apps/web/dist "$book-build/pages-dist"
+          }
+          for pair in baseline:A candidate:B candidate:C baseline:D candidate:E baseline:F baseline:G candidate:H;do
+            enter_arm "${pair%:*}"
+            export PF_MM_ARM="${pair#*:}"
+            node "$A02/measure.mjs"
+            leave_arm
+          done
+          for phase in baseline candidate; do
+            enter_arm "$phase"
+            node "$A01/g29_parity.mjs"
+            leave_arm
+          done
+          node "$A01/g29_judge.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a02-tubes1-comparison-${{ matrix.width }}
+          path: artifacts
+          retention-days: 30
+          if-no-files-found: error
