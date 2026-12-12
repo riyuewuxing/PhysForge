@@ -1,0 +1,62 @@
+{
+  "product": "7456c4ec552156ac704e38d996dffb6d082347da",
+  "source": "775cbf01f5fce4f267a78c21f1c21e9aa4c1c132",
+  "rows": [
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "kinetic-md-300-maxwell",
+      "file": "thermo-cycles-kinetic-md--kinetic-md-300-maxwell.html",
+      "bytes": 2190121,
+      "sha256": "da58a030541c1b8029ede428b2faef5449a96301b4eb2d94f44705a82037a71e",
+      "prior": "045f3d45e231a8961e85539a61e205fe65d2fc404e41954f99ee59e4c409aebb"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "carnot-crossed-reservoirs",
+      "file": "thermo-cycles-kinetic-md--carnot-crossed-reservoirs.html",
+      "bytes": 2190124,
+      "sha256": "9aacb827a3b14ec7411c5cf929763c363b6fc4799faaa923bef37091110bc4da",
+      "prior": "77e4b3efc1d24d8861956f23187bc383eabe435c43b1f60f9e1649af357d5129"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "rect-pv-wide",
+      "file": "thermo-cycles-kinetic-md--rect-pv-wide.html",
+      "bytes": 2190111,
+      "sha256": "fd0c7fe0bda9fcef0acc8a8b5b96933429f02ae8d29dc8a797f0f816cda6b519",
+      "prior": "10ef5db4635be6d7784e113e05fa6a3045e0dcd6bf15b469f8e829a02a309bc7"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "md-fast-sample",
+      "file": "thermo-cycles-kinetic-md--md-fast-sample.html",
+      "bytes": 2190113,
+      "sha256": "5261c2a22f8ae05658ededd2207b8e2424ffcba4a9b123476d353c1809ffd3bc",
+      "prior": "7d3c4e7a5c20e4b2c54f787d176691cfbc0f8204acdeb7dc84926c00da6c72ea"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "rect-pv-thermo-cycle",
+      "file": "thermo-cycles-kinetic-md--rect-pv-thermo-cycle.html",
+      "bytes": 2190119,
+      "sha256": "a39fb9eba560696e322b508236f08d3c5d687364dd19901bf6a56f0499c81412",
+      "prior": "03b515ac4aef089b52c632e870d08c8c9214d55687be4ad8c0e13e7e66e562b3"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "md-400-pollen",
+      "file": "thermo-cycles-kinetic-md--md-400-pollen.html",
+      "bytes": 2190112,
+      "sha256": "516460f03c7fc9b83ff04ef50f93df747a1a96640e63eefe474a39ae8ce2731d",
+      "prior": "65afa91b98f76b04282ce44bb913475ebac5f21b29b6ffca7bbbd0f6f0357be4"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "key": "carnot-ideal-cycle",
+      "file": "thermo-cycles-kinetic-md--carnot-ideal-cycle.html",
+      "bytes": 2190117,
+      "sha256": "b2cf0f832b3dcc291ae6ce1583ad7b0b0a5f78d7b20f37961da47d11ec4ff477",
+      "prior": "7c1492874239b00a43ea164640d0f363b2433b584e26148fc86ffbc48d432453"
+    }
+  ]
+}
