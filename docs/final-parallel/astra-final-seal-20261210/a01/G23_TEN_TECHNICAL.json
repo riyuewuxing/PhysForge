@@ -1,0 +1,398 @@
+{
+  "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+  "releaseAuthority": "Only authorized cloud technical requirements. No new formal signoff, deployment, real device or benchmark approval.",
+  "evidence": [
+    "G23_RELEASE_AND_GATE_JOINS.json",
+    "G23_EXPORTS_AND_PLATFORM.json",
+    "G23_FOURTEEN_PUPIL_AND_VISUAL.json",
+    "G23_CLASSROOM_DIRECT.json",
+    "G23_PHYSICS_READER_MAP.json",
+    "G23_STALE_PIN_EXITS.json",
+    "G22_CLASSROOM_MEDIA_AND_OVERPRINT.json",
+    "D45_40_CURRENT_FILE_AND_NATIVE_BEHAVIOR.json",
+    "CF3A_17_SCIENTIFIC_CLAIMS_REBOUND_TO_34_RAW_ORIGINALS.json"
+  ],
+  "rows": [
+    {
+      "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+      "key": "chaos-double-pendulum",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2193354,
+      "sha256": "a4554a04ddf448c2a9e3567b1ae698239c354f7160cbd97184f8fd4b7dcec470",
+      "nativeArchive": 16623533645,
+      "directArchives": [
+        16625215981
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16623459039,
+        16623229501
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "m₁ 1→1.5 kg, reject 4. Initial independent 24.2537626 J. Two links of 1 m checked analytically using live readings, not inferred from pixel lengths.",
+        "D": "Independent RK4 angles agree with the two actual rounded displays at the host times. Energy-drift display checked. Not normal-mode evidence.",
+        "E": "40 hashed originals, paired contact review. Dual frames, trace and position plot checked as distinct assets. New fixed-ruler motion strip does not superimpose incompatible scales.",
+        "F": "Mode-local numeric editor, both origins, keep m₂, lengths and initial angles unchanged. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+      "key": "coupled-normal-modes-beat",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2193358,
+      "sha256": "3be8380c016a8dc4d58727646b026323675b5d8783be0aabeed4d176b2edf846",
+      "nativeArchive": 16623533645,
+      "directArchives": [
+        16625221773
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16623459039,
+        16623229501
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "Both clocks checked at every recorded point (130 + 125): x₁,₂=.4[cos(5t) ± cos(√45t)], differentiate independently; E=11.2 J and in/out phase split.",
+        "D": "255 strictly timed native observations, signed velocity residual <3×10⁻⁵, relative energy drift <3×10⁻⁶. No movie or common-clock estimate of a beat period.",
+        "E": "40 hashed originals, paired contact review. Dual frames, trace and position plot checked as distinct assets. New fixed-ruler motion strip does not superimpose incompatible scales.",
+        "F": "Change coupling 10→15 via native editor, check shared state, 12 native steps and reset on each origin. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+      "key": "coriolis-rotating-disk",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2193355,
+      "sha256": "9574e1a73b4f3c4c2036418a76542ff73cdbb7415d6604871039b900e516031c",
+      "nativeArchive": 16623533645,
+      "directArchives": [
+        16625215981
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16623459039,
+        16623229501
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "0.9→1.3 m/s; 2.1 refused. Lab and disk radii agree. Independent signed rotated velocity, magnitudes 2Ω|v_rot| and Ω²r including rotating-frame correction.",
+        "D": "Live clock and native readouts match independent transforms. Additional signed paint validation only on Web; new offline observations and earlier byte-pinned settled comparisons separate.",
+        "E": "40 hashed originals, paired contact review. Dual frames, trace and position plot checked as distinct assets. New fixed-ruler motion strip does not superimpose incompatible scales.",
+        "F": "Speed editor on both hosts does not change Ω=1.2 rad/s. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+      "key": "solid-sphere-slip-to-roll",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2186696,
+      "sha256": "16cfe1c836b1fc6c458b5e38362f160a8eea41e5b625a00f66ac876cc89e65bd",
+      "nativeArchive": 16623473595,
+      "directArchives": [
+        16624916393
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16624475131,
+        16623924610
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "Born at 7 m/s with no spin, normal friction −4.9 N gives initial −2.45 m/s² and contact angular momentum 1.68. With I/(mR²)=2/5 the slip law gives lock at 7/(3.5×2.45)=0.81632653 s and v=5 m/s. This last time is analytic, not a sampled frame.",
+        "D": "Separate edited 6 m/s, 50 rad/s case has v=Rω continuously; genuinely turned more than one revolution, actual spoke and time/angle, layer and reset checked.",
+        "E": "40 hashed originals, paired contact review. Ruler, body and energy labels separate. Four-rigid numerical lanes inspected in the composed export.",
+        "F": "Signed v₀, radius, spin, mass and friction edits, cancellation and invalid controls. No wall-clock inference. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+      "key": "bowling-backspin-return",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2186694,
+      "sha256": "b87bbce26cb9d74c3d888a10e8b2cf7bc3118c502dcb93d185c7afe47fc6b184",
+      "nativeArchive": 16623473595,
+      "directArchives": [
+        16625600345,
+        16624643376
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16624475131,
+        16623924610
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "After the cylinder edits u₀=21 m/s, t_stop=5/(.35g), t_lock=21/(3×.35g) with v=−2 m/s. Origin return t=3.57142857 s.",
+        "D": "Native pre-lock sample is already travelling back while still slipping, post-lock velocity −2 with zero slip, then x<0. Three different physical events, not an impact.",
+        "E": "40 hashed originals, paired contact review. Ruler, body and energy labels separate. Four-rigid numerical lanes inspected in the composed export.",
+        "F": "Edited inputs and measured geometry in both mouse and genuine file-touch jobs. Explicit historic reuse in supplemental parameter inventory is not new. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+      "key": "four-rigid-bodies-incline-race",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2186701,
+      "sha256": "174da73e90e3cebda4661f07948355cfa4f2cb2d5600c6bc35db84d208b4a9d5",
+      "nativeArchive": 16623473595,
+      "directArchives": [
+        16625600345,
+        16624643376
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16624475131,
+        16623924610
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "32° request on the authored grid snaps to 30°; a=4.9/(1+c) yields 3.50, 3.27, 2.94 and 2.45 m/s² for solid sphere, solid cylinder, shell and ring in that order. Static traction bound for ring tan(30°)/2.",
+        "D": "Four painted distance/velocity pairs checked at consistent native times; post-edit ring has −6.125 N traction. No hidden initial speed is used.",
+        "E": "40 hashed originals, paired contact review. Ruler, body and energy labels separate. Four-rigid numerical lanes inspected in the composed export.",
+        "F": "Shape, mass, radius and live slope, guarded inactive spin, friction and velocity. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+      "key": "emf-voltmeter-across-source",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2196948,
+      "sha256": "ff5723893cb87700243492da449545fd7449a5ff5939a04991bd536e168a1c19",
+      "nativeArchive": 16623628850,
+      "directArchives": [
+        16625660157,
+        16624962325,
+        16625376150
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16624326656,
+        16623774944
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "Five-point U(I) fit: measured 3/1.01 V and 1.5/1.01 Ω for this wiring, not the unloaded pair.",
+        "D": "With fixed sources these are held observations; fitted curve is not a time history.",
+        "E": "40 hashed originals, paired contact review. Circuit or precision instrument distinct from rail; five stationary downloads per origin also byte-identical to reviewed G22 assets.",
+        "F": "Native source and internal resistance edits plus fit, validity, layer and restore cases. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "exp-electrical-error-lab/half-bias-rg-bias",
+      "key": "half-bias-rg-bias",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2196938,
+      "sha256": "6ccb171da7e8e26ac6ae2d8b2f99af3dbbee799766c85fce397a16d593e593b5",
+      "nativeArchive": 16623628850,
+      "directArchives": [
+        16625660157,
+        16624962325,
+        16625376150
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16624326656,
+        16623774944
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "Finite series resistance gives 2880×120/(2880+120)=115.2 Ω instead of 120 Ω. Absolute relative bias 4%, not a fit error.",
+        "D": "Static operating point with independent clock samples and reset observations.",
+        "E": "40 hashed originals, paired contact review. Circuit or precision instrument distinct from rail; five stationary downloads per origin also byte-identical to reviewed G22 assets.",
+        "F": "Supply voltage and test resistance edited independently. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "key": "bulb-divider-vs-limit",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2196942,
+      "sha256": "dfb5a515b2fdb00951c906993ed5b2b94804ac44d66792e668ae773a088b8afe",
+      "nativeArchive": 16623628850,
+      "directArchives": [
+        16625660157,
+        16625096939,
+        16624962325
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16624326656,
+        16623774944
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "Actual V=1.39104637 V, I=.17179073 A, P=.23896887 W; 11 samples. Independently tested both wiring modes against current balance.",
+        "D": "Static controls. No claim the characteristic curve is a transient.",
+        "E": "40 hashed originals, paired contact review. Circuit or precision instrument distinct from rail; five stationary downloads per origin also byte-identical to reviewed G22 assets.",
+        "F": "Two touch wiring edits per host plus main-layer no-op and native voltage/rheostat edits; camera held. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    },
+    {
+      "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+      "key": "caliper-micrometer-drill",
+      "product": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+      "byteCount": 2196945,
+      "sha256": "b65204074f90c0f08b57baee20d475f50abbc944f2612f7dd0efc044cf3219df",
+      "nativeArchive": 16623628850,
+      "directArchives": [
+        16625660157,
+        16625096939,
+        16624891749,
+        16624962325
+      ],
+      "visualArchives": [
+        16624415555,
+        16624405631,
+        16624361315,
+        16624282296,
+        16624267067,
+        16623993122,
+        16623974149,
+        16623938271,
+        16623548482,
+        16623269842
+      ],
+      "mediaArchives": [
+        16624326656,
+        16623774944
+      ],
+      "gateEvidence": {
+        "A": "Separate named HTML compiled and bound to this preset, exact SHA against G2, disconnected file plus real authorized Web. Current released app and pupil manifests, not a run on the former host.",
+        "B": "Real studio → product presentation → exit, 20 pairs across two hosts × both themes × 1024/1280/1920/2560/3840, exit rect exact. Hardware and OS fullscreen not inferred.",
+        "C": "N=50, 1173/50=23.46 mm; 573/100=5.73 mm. Six real quantization-boundary inputs per host, not continuous analogue values.",
+        "D": "Reading is held across clock observations. 1024 file original reviewed: 23rd vernier correspondence, magnified marks and thimble remain readable.",
+        "E": "40 hashed originals, paired contact review. Circuit or precision instrument distinct from rail; five stationary downloads per origin also byte-identical to reviewed G22 assets.",
+        "F": "Vernier and micrometer touch, hidden-layer no-op, compact divider selector. Historical attached equal-byte native caliper proof has 23.46→25.96 mm at 3.6979488 vs 4.6867776 px/mm with micrometer fixed. Real six downloads per Web base including recorded movie decoded twice; no offline service capability inferred.",
+        "G": "G23 exact gated release, 209/1224 authorized set plus overlapping 23/185; current owner reports from run 48993871340 and hashes in associated ZIPs. This is not a canonical gate or a system-wide proof."
+      },
+      "review": "Separate physical and input evidence in G23_CLASSROOM_DIRECT, hosted export and full-resolution upright/reverse-mode evidence in G23_FOURTEEN_PUPIL_AND_VISUAL and G23_EXPORTS_AND_PLATFORM. Separate approval held."
+    }
+  ]
+}
