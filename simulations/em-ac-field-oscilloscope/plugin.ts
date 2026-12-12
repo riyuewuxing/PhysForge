@@ -371,9 +371,12 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
         }
         if(state.screenX!==null&&state.screenY!==null)dot(state.screenX*cmScale,state.screenY*cmScale,.035,gold,true);
         ctx.restore();
-        label('screen-title',0,screenR+.2,'准静态双轴示波屏 · R=6 cm',ink,'bold 14px sans-serif');
+        // CSS text has a minimum height. A world-only gutter let the title
+        // and the read-only status touch the bezel on small class monitors.
+        const bezelGap=Math.max(.2,17*textScale*screenR/Math.max(1,R));
+        label('screen-title',0,screenR+bezelGap,'准静态双轴示波屏 · R=6 cm',ink,'bold 14px sans-serif');
         const status={lit:'真实命中','no-acceleration':'未加速 · 无电子束','x-plate':'X 板触板 · 断光','y-plate':'Y 板触板 · 断光','both-plates':'两轴触板 · 断光','screen-miss':'超出屏幕 · 断光'}[state.beamStatus];
-        label('beam-status',0,-screenR-.2,status,state.beamStatus==='lit'?green:gold,'bold 13px sans-serif');
+        label('beam-status',0,-screenR-bezelGap,status,state.beamStatus==='lit'?green:gold,'bold 13px sans-serif');
       }
     }else if(p.mode==='equivalent-gravity'){
       const e=equivalentMetrics(state,p);

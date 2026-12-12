@@ -130,7 +130,8 @@ function drawArrow(
   x2: number,
   y2: number,
   color: string,
-  label?: string
+  label?: string,
+  captionRise = 6
 ): void {
   const dx = x2 - x1;
   const dy = y2 - y1;
@@ -157,7 +158,7 @@ function drawArrow(
 
   if (label) {
     ctx.font = 'bold 14px system-ui, sans-serif';
-    ctx.fillText(label, x2 + 6, y2 - 6);
+    ctx.fillText(label, x2 + 6, y2 - captionRise);
   }
   ctx.restore();
 }
@@ -708,7 +709,10 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     const obstacles=viewport.backgroundSymbolOcclusions??[];
     const topPad=(decompositionLegend?32:16)+(uhdHud?(decompositionLegend?33:16):0);
     const bottomPad=hudLine+(uhdHud?10:4);
-    const preferredY=viewport.height-(uhdHud?151:102);
+    // A shallow pupil view has a fixed control at the middle left. Reserve
+    // the strip below it instead of occupying the physical centreline.
+    const shortLesson=viewport.width>=580&&viewport.height<=282&&viewport.height>=172;
+    const preferredY=viewport.height-(shortLesson?39:uhdHud?151:102);
     // Reserve real physical endpoints, velocity-vector strokes and event pins.
     // Do not place the HUD across the actual moving particle or its trail.
     const pointBox=(x:number,y:number,r:number)=>({left:x-r,right:x+r,top:y-r,bottom:y+r});
@@ -741,6 +745,21 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     const hud=clear.find(({box})=>!traceHits(box))??clear[0]??candidates[0]??{x:12,y:preferredY,box:{left:8,right:Math.min(viewport.width-8,hudWidth+12),top:preferredY-(uhdHud?65:32),bottom:preferredY+bottomPad}};
     // Background field glyphs are illustrative; reserve the measured HUD before drawing them.
     const fieldGlyphOcclusions=[...obstacles,hud.box];
+    // The idle grip paints after the vector; hold its annotation lane clear
+    // of the symbolic background. No change to the grip, hit map or vector.
+    let captionRise=6;
+    const first=state.particles[0];
+    if(first&&state.t===0&&activeLayers.has('velocityVector')&&(params.family==='single'||params.family==='translating')){
+      const p=first.state.position,v=first.state.velocity;
+      const owner=toScreen(p.x+.35*v.x,p.y+.35*v.y);
+      const scale=b1VelocityDisplay(first,params,activeLayers).scale;
+      const tip=toScreen(p.x+scale*v.x,p.y+scale*v.y);
+      if(tip.sy>32&&Math.abs(owner.sx-tip.sx-10)<20&&Math.abs(owner.sy-tip.sy+10)<18)captionRise=22;
+      fieldGlyphOcclusions.push({left:tip.sx+3,right:tip.sx+19,top:tip.sy-captionRise-13,bottom:tip.sy-captionRise+4});
+      if(viewport.canvasControlHandles){
+        fieldGlyphOcclusions.push({left:owner.sx-43,right:owner.sx+43,top:owner.sy+8,bottom:owner.sy+27});
+      }
+    }
     const fieldGlyphBoxes:B1SafeRect[]=[];
     // 坐标系微弱网格
     ctx.save();
@@ -924,7 +943,8 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
           p.sx + track.state.velocity.x * vScale,
           p.sy - track.state.velocity.y * vScale,
           paper?'#166534':'#4ade80',
-          track.id === 0 ? 'v' : undefined
+          track.id === 0 ? 'v' : undefined,
+          captionRise
         );
       }
 

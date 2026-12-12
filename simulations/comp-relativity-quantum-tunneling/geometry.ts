@@ -149,9 +149,13 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
     }
     line(sx(E.x,0),sx(E.x,E.y),'muted',true);line(sx(0,E.y),sx(E.x,E.y),'muted',true);
     dot(O,.028,'ink');dot(sx(E.x,E.y),.055,'green');text(X0+E.x*SR_SCALE-.10,E.y*SR_SCALE+.11,'E','green','end');
-    text(X0,compact?-2.35:-2.17,'E=('+fmt(T.x)+', '+fmt(T.y)+')  →  E′=('+fmt(lor.xPrime)+', '+fmt(lor.ctPrime)+')','ink');
-    text(X0,compact?-3.10:-2.36,causal+' · s²='+fmt(s2)+' · 跨系误差 '+lor.err.toExponential(2),'green');
-    text(X0,compact?-3.85:shortLandscapeViewport(v)?-2.61:-2.53,clipped?'部分 S′ 投影超出显示窗，数值仍为精确变换':'光锥斜率 ±1 · 虚线为等坐标投影/不变曲线','muted');
+    // Keep the three event notes in one column beside the lower-left
+    // studio tools. Neither scale, event, light cone nor print chart moves.
+    const noteX=v&&v.canvasControlHandles&&v.width>=800&&v.height>=400
+      ?X0+Math.min(1.3,Math.max(0,(.325*v.width-createWorldMapper(v).toX(X0))/createWorldMapper(v).len(1))):X0;
+    text(noteX,compact?-2.35:-2.17,'E=('+fmt(T.x)+', '+fmt(T.y)+')  →  E′=('+fmt(lor.xPrime)+', '+fmt(lor.ctPrime)+')','ink');
+    text(noteX,compact?-3.10:-2.36,causal+' · s²='+fmt(s2)+' · 跨系误差 '+lor.err.toExponential(2),'green');
+    text(noteX,compact?-3.85:shortLandscapeViewport(v)?-2.61:-2.53,clipped?'部分 S′ 投影超出显示窗，数值仍为精确变换':'光锥斜率 ±1 · 虚线为等坐标投影/不变曲线','muted');
     // Proper-time comparison on an explicitly joined two-leg path, c=1 units.
     const C=compact?X0:2.44,B=compact?-9.70:-1.47,tx=(x:number,ct:number)=>pt(C+SR_SCALE*x,B+SR_SCALE*ct);
     arrow(tx(-5.8,0),tx(5.8,0),'muted');arrow(tx(0,0),tx(0,11.3),'muted');

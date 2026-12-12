@@ -174,7 +174,12 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
         }
         const q=m.toScreen(v.x,v.y);ctx.font=labelFont;ctx.textBaseline='middle';const ink=ctx.measureText(text),w=ink.width;
         const labelHeight=textScale>1?Math.max(labelPx+6,2*Math.max(ink.actualBoundingBoxAscent,ink.actualBoundingBoxDescent)+6*textScale):labelPx+6;
-        labels.push({id:'atomic-'+i,x:q.x+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text,color,font:labelFont,height:labelHeight});
+        // Landscape: the emission control keeps a fixed CSS footprint even
+        // when the level scale contracts. Retain a 12 px gutter to its right
+        // (12 px offset and 64 px control), without moving the energy scale or native export.
+        const centerX=s.mode==='bohr'&&v.text.startsWith('氢原子能级')&&viewport.width>=viewport.height
+          ?Math.max(q.x,Math.min(viewport.width-4-w/2,m.toX(-2.35)+88+w/2)):q.x;
+        labels.push({id:'atomic-'+i,x:centerX+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text,color,font:labelFont,height:labelHeight});
       }else if(v.kind==='line'){
         ctx.setLineDash(v.dashed?[4*strokeScale,4*strokeScale]:[]);drawLine(v.x1,v.y1,v.x2,v.y2,(tone==='grid'?1:1.7)*strokeScale);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){

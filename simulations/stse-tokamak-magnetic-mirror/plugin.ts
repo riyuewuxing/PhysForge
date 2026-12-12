@@ -495,7 +495,11 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     // HUD is a screen-space readout away from title, formula card and scene.
     ctx.fillStyle=paper?'#334155':'#cbd5e1';ctx.font=`600 ${hudPx}px system-ui,sans-serif`;ctx.textAlign='left';
     const leftX=Math.round(12*mark);
-    const y=fusionHudBaseline(viewport.width,viewport.height,mark,viewport.hostLabelObstacles);
+    // Keep passive readouts clear of the left-hand owner in a short file
+    // view. No change to the physical viewpoint or represented quantity.
+    const y=params.mode==='magnetic-mirror'&&viewport.width>=580&&viewport.height>=172&&viewport.height<=282
+      ?Math.max(36,Math.round(viewport.height/2)-70)
+      :fusionHudBaseline(viewport.width,viewport.height,mark,viewport.hostLabelObstacles);
     ctx.fillText(params.mode==='magnetic-mirror'?'轴向 z · 线圈为位形示意':'XY 投影 · 非真实等离子体模拟',leftX,y);
     ctx.fillText(fusionStatus(state,params),leftX,y+hudStep);
     ctx.fillText(params.mode==='magnetic-mirror'?'θ₀='+params.pitchAngleDeg+'° · θc≈'+computeMirrorLossConeDeg(params).toFixed(1)+'°':'q*='+params.safetyFactorQ.toFixed(2)+' · ρ='+fusionMinorRadius(state.position,params).toFixed(3)+' m',leftX,y+hudStep*2);
