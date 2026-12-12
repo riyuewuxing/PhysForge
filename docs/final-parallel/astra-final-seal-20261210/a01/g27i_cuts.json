@@ -1,0 +1,63 @@
+{
+  "pins": {
+    "apps/singlefile-exporter/licensed-pupil-projection.mjs": [
+      "4f73a606e5aace1897763d86e32c8d39fc1055b6",
+      "fc2aef701645684bc14fea392bb7523d3f40d938"
+    ],
+    "simulations/modern-nuclear-recoil-decay/plugin.ts": [
+      "2af620eba8cbe43fa0c01f2b03e7aab6701d9369",
+      "91810c7afcfce52be8fb6a7a17ba651be780ba91"
+    ],
+    "simulations/stse-em-devices-suite/plugin.ts": [
+      "78adfa03f4f38d16ef8d00426ef173fcc7edccfc",
+      "3632f939ac432b8149d9aab5fd9c214c9cc56e3c"
+    ]
+  },
+  "cuts": [
+    {
+      "path": "apps/singlefile-exporter/licensed-pupil-projection.mjs",
+      "find": "const added = {",
+      "replace": "const added = {\n  // These six native classroom entries had a visual-only border toggle, no canvas growth.\n  // Each model has its own invocation and switching to an unlisted case ends ownership.\n  \"comp-relativity-quantum-tunneling\": [\"minkowski-lorentz-twins\"],\n  \"stse-em-devices-suite\": [\"hall-electron-vs-hole\",\"flowmeter-open-circuit\"],\n  \"modern-rutherford-bohr\": [\"bohr-balmer-ensemble-vs-single\",\"bohr-photon-vs-electron-excitation\"],\n  \"modern-nuclear-recoil-decay\": [\"half-life-mc-ensemble\"],"
+    },
+    {
+      "path": "simulations/modern-nuclear-recoil-decay/plugin.ts",
+      "find": "      title: '云室衰变径迹与核反应配图',",
+      "replace": "      title: params.mode === 'half-life-mc' ? '半衰期：合成样本与理论期望' : '云室衰变径迹与核反应配图',"
+    },
+    {
+      "path": "simulations/modern-nuclear-recoil-decay/plugin.ts",
+      "find": "      const shift = halfLifeGraphOffset(viewport);",
+      "replace": "      const shift = halfLifeGraphOffset(viewport);\n      // At t=0, leave the trace origin, its ordinate and its legend visible.\n      // A wide chart has a real gutter beside the sample grid. Portrait is unchanged.\n      const shelf = viewport && viewport.width > 500 ? (() => {\n        const m = createWorldMapper(viewport);\n        const left = m.toScreen(-1.8, .9).x;\n        if (left < 134) return undefined;\n        const width = Math.min(182, left - 33), top = Math.max(6, m.toY(0) - 84);\n        return {x:Math.max(6,left-width-22),y:top+20,top:top+44,bottom:Math.min(viewport.height-6, top+193),editorWidth:width,measuredEditorLeft:left-width-10};\n      })() : undefined;"
+    },
+    {
+      "path": "simulations/modern-nuclear-recoil-decay/plugin.ts",
+      "find": "        position: { x: 0.15 + shift.x, y: 0.9 + shift.y },",
+      "replace": "        position: { x: 0.15 + shift.x, y: 0.9 + shift.y },\n        ...(shelf ? { ownerLane: shelf } : {}),"
+    },
+    {
+      "path": "simulations/modern-nuclear-recoil-decay/plugin.ts",
+      "find": "      const compact = halfLifeCompactColumnFrame(viewport);",
+      "replace": "      // CSS lettering is not part of the physical scale. In a short wide pupil\n      // canvas reserve two real caption rows instead of spilling N(t) onto the data.\n      const compact = halfLifeCompactColumnFrame(viewport) ??\n        (viewport.width > 500 && viewport.height < 315 && !viewport.canvasControlHandles ? {\n          summary:{x:viewport.width*.5,y:19},\n          gridLegend:{x:viewport.width*.32,y:47},\n          graphLegend:{x:viewport.width*.68,y:47}\n        } : undefined);"
+    },
+    {
+      "path": "simulations/stse-em-devices-suite/plugin.ts",
+      "find": "    const shallowSchoolFrame=!viewport.presentationReadoutArea&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235;",
+      "replace": "    const shallowSchoolFrame=(!viewport.presentationReadoutArea&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235) ||\n      ((params.device==='hall-sensor'||params.device==='em-flowmeter')&&viewport.width>500&&viewport.height<=310);"
+    },
+    {
+      "path": "simulations/stse-em-devices-suite/plugin.ts",
+      "find": "    const sensorLane=():OwnerLane|undefined=>{",
+      "replace": "    const sensorLane=():OwnerLane|undefined=>{\n      // Reserve real space beside the left terminal, not on top of the field,\n      // voltage signs or drift arrows. These two classroom controls only.\n      if(viewport && viewport.width>500 && (params.device==='hall-sensor'||params.device==='em-flowmeter')){\n        const m=createWorldMapper(viewport);\n        const hall=params.device==='hall-sensor';\n        const left=m.toScreen(hall?-1.31:-1.45,0).x-(hall&&viewport.height<=310?36:0);\n        if(left>=130){\n          const short=viewport.height<=310,editorWidth=short?114:Math.min(184,left-31),y=m.toY(0),up=y>=245;\n          const top=up?y-221:Math.max(6,y-115),bottom=up?y-30:y-25;\n          if(bottom-top>=66){\n            return {x:short?6:Math.max(6,left-editorWidth-21),y:y-6,top,bottom,editorWidth,measuredEditorLeft:short?18:left-editorWidth-9};\n          }\n        }\n      }"
+    },
+    {
+      "path": "simulations/stse-em-devices-suite/plugin.ts",
+      "find": "    type OwnerLane = {x:number;y:number;top:number;bottom:number;editorWidth?:number};",
+      "replace": "    type OwnerLane = {x:number;y:number;top:number;bottom:number;editorWidth?:number;measuredEditorLeft?:number};"
+    },
+    {
+      "path": "simulations/stse-em-devices-suite/plugin.ts",
+      "find": "      let baseline=p.y;",
+      "replace": "      let baseline=p.y;\n      if(shallowSchoolFrame && viewport.width>500 && params.device==='hall-sensor' && label.text.startsWith('横向电势差')){\n        // Upper terminal has a separate sign; never make it part of the U_H caption.\n        const upper=diagram.labels.find(q=>q.text.startsWith('上 '));\n        if(upper){\n          ctx.save();ctx.font=`bold ${terminalPx}px system-ui, sans-serif`;const ascent=measureInk(upper.text).ascent;ctx.restore();\n          baseline=Math.min(baseline,m.toScreen(upper.x,upper.y).y-ascent-measureInk(label.text).descent-5*mark);\n        }\n      }"
+    }
+  ]
+}
