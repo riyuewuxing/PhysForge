@@ -1,0 +1,100 @@
+{
+ "zip": "sha256:af9bad6f5d7606c6e3ab50bb59af185c76ae126f8231592a82689e8ff68c7e55",
+ "trialDiff": "e612cb88d4f9fc78f5f61af35d2ae45229fe003ef0e783287610b112d6ff7d3e",
+ "runner": "14256572920c5743588773511a8e4ebee5b4aef8",
+ "product": "trial:a470090f35bae03489b31b2710eb833c3225fd22:fba77e0d330cd007957c35fd93eb0f5d2acdda7b",
+ "hosts": {
+  "root": {
+   "source": "14256572920c5743588773511a8e4ebee5b4aef8",
+   "product": "trial:a470090f35bae03489b31b2710eb833c3225fd22:fba77e0d330cd007957c35fd93eb0f5d2acdda7b",
+   "base": "/",
+   "entry": "/assets/index-CpS6DkVW.js",
+   "gzip": 349936,
+   "count": 648,
+   "manifestSha256": "3cc5931cf89bc082e9b5570edf96ae1230ff5cc26c085e6f13b3e7306b348c98"
+  },
+  "pages": {
+   "source": "14256572920c5743588773511a8e4ebee5b4aef8",
+   "product": "trial:a470090f35bae03489b31b2710eb833c3225fd22:fba77e0d330cd007957c35fd93eb0f5d2acdda7b",
+   "base": "/PhysForge/",
+   "entry": "/PhysForge/assets/index-D7pMy815.js",
+   "gzip": 349942,
+   "count": 648,
+   "manifestSha256": "930f9bd1f1ef7c807784c4c9a9d036e736f56274f41a515d1617f7a8df7706f5"
+  }
+ },
+ "rows": [
+  {
+   "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+   "model": "comp-relativity-quantum-tunneling",
+   "key": "minkowski-lorentz-twins",
+   "kind": "staticEvent",
+   "authorization": "AUTHORIZED_STATIC_EVENT_ONLY",
+   "measurement": "relativityQuantumRendered",
+   "mode": "minkowski-relativity",
+   "file": "minkowski-lorentz-twins.html",
+   "bytes": 2186641,
+   "sha256": "ed07810424333470a94a0769d7341152eb1d530ee68dee48d290a1b6804dc6ce"
+  },
+  {
+   "id": "stse-em-devices-suite/hall-electron-vs-hole",
+   "model": "stse-em-devices-suite",
+   "key": "hall-electron-vs-hole",
+   "kind": "staticHallOrFlow",
+   "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+   "measurement": "deviceRendered",
+   "mode": "hall-sensor",
+   "file": "hall-electron-vs-hole.html",
+   "bytes": 2221833,
+   "sha256": "016c1d70d8728954fcdeea1398a6d5a1d20451eeac3a736eca81eb4a72da1173"
+  },
+  {
+   "id": "stse-em-devices-suite/flowmeter-open-circuit",
+   "model": "stse-em-devices-suite",
+   "key": "flowmeter-open-circuit",
+   "kind": "staticHallOrFlow",
+   "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+   "measurement": "deviceRendered",
+   "mode": "em-flowmeter",
+   "file": "flowmeter-open-circuit.html",
+   "bytes": 2221834,
+   "sha256": "18675085ee914bc344ca05223e499b1dcb971442e4af9a82d46f23c816e39c3d"
+  },
+  {
+   "id": "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+   "model": "modern-rutherford-bohr",
+   "key": "bohr-balmer-ensemble-vs-single",
+   "kind": "atomicLightOnly",
+   "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+   "measurement": "atomicRendered",
+   "mode": "bohr",
+   "file": "bohr-balmer-ensemble-vs-single.html",
+   "bytes": 2194719,
+   "sha256": "db57699087ef2e06d89dedfee78c3a1faff1f8aedd75f96c44d34b5cd024d9e8"
+  },
+  {
+   "id": "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+   "model": "modern-rutherford-bohr",
+   "key": "bohr-photon-vs-electron-excitation",
+   "kind": "atomicLightOnly",
+   "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+   "measurement": "atomicRendered",
+   "mode": "bohr",
+   "file": "bohr-photon-vs-electron-excitation.html",
+   "bytes": 2194723,
+   "sha256": "b386cbac2e3f717d8a8a9b7612d13ded2a40dfb0422f6725ccc5844301519313"
+  },
+  {
+   "id": "modern-nuclear-recoil-decay/half-life-mc-ensemble",
+   "model": "modern-nuclear-recoil-decay",
+   "key": "half-life-mc-ensemble",
+   "kind": "syntheticHalfLifeOnly",
+   "authorization": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY",
+   "measurement": "nuclearRendered",
+   "mode": "half-life-mc",
+   "file": "half-life-mc-ensemble.html",
+   "bytes": 2190916,
+   "sha256": "55f36dbde4abe9b7db987a2d2163d357a163962c713c0a1f5c9b973ae56a6497"
+  }
+ ]
+}
