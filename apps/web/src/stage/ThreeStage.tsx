@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { getPixelsPerMeter, isSimulationPluginV3, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type ThreeSceneBridge, type Viewport } from '@physforge/sim-sdk';
 import { DynamicTubeTrail } from './dynamicTubeTrail.js';
+import { E10TubeScissor } from './e10TubeScissor.js';
 import { E10FrameDamage } from './e10FrameDamage.js';
 import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraDirection, separateScreenLabelBoxes } from './cameraMorphController.js';
 import { spatialViewFromOrbit, type StorySpatialCommand, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
@@ -600,6 +601,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     // Project spatially coherent bounds separately before taking ONE screen-space union.
     // A world-space AABB between widely separated depths can cover untouched pixels.
     // The lists/tube/quality, clear, depth, draw order and number of render passes stay unchanged.
+    const e10Tubes = isMag3d ? new E10TubeScissor() : null;
     const e10PartBounds=isMag3d?Array.from({length:5+Math.ceil(301/24)},()=>new THREE.Box3()):[];
     const movingCenter=new THREE.Vector3(),movingScale=new THREE.Vector3();
     const e10RenderSize=new THREE.Vector2();
@@ -1569,7 +1571,12 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         // Keep the original viewport, antialiasing, samples, tone mapping and every layer.
         renderer.setScissor(damage.x,rh-damage.y-damage.height,damage.width,damage.height);
         renderer.setScissorTest(true);
-        try{renderer.render(scene,renderCamera);}finally{renderer.setScissorTest(false);}
+        try {
+          if (e10Tubes) {
+            e10Tubes.render(staticGroup, renderCamera, damage, rw, rh, renderer.getPixelRatio(),
+              () => renderer.render(scene, renderCamera));
+          } else renderer.render(scene, renderCamera);
+        } finally { renderer.setScissorTest(false); }
       }else renderer.render(scene,renderCamera);
       cssRenderer.render(scene, renderCamera);
       if(startingColdSeed!==null)coldSeedPaint=startingColdSeed;
