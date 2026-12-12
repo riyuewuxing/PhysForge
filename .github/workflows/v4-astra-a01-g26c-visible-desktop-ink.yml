@@ -1,0 +1,150 @@
+name: 'A01 G26c: complete desktop glyph and editor observations after final dynamic import renames'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g26c-visible-desktop-ink.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: '6abab68e1ec1097c286ae7f3dc20a9ce1ddd444b'
+  PF_UI_PRODUCT: '6abab68e1ec1097c286ae7f3dc20a9ce1ddd444b'
+  PF_ARTIFACT_SHA: 6fd24efae6eb697090b086b26d646001cc75fb1a
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      matrix: {host: [web], width: [1920,2560,3840]}
+      max-parallel: 4
+    env:
+      PF_BASE: pages
+      PF_WIDTH: ${{ matrix.width }}
+      PF_HOST: ${{ matrix.host }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g26c-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 49000855972
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g26c-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 49000855972
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Require every byte of the promoted product for the requested Web base before entering the browser
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          test "$(jq -er .product proof/p03-closure-build/$PF_BASE.json)" = "$PF_PRODUCT"
+          test "$(jq -er .source proof/p03-closure-build/$PF_BASE.json)" = "$PF_ARTIFACT_SHA"
+
+          test "$(sha256sum evidence/bound-files.txt|cut -d ' ' -f1)" = "188b69b0b8b340859e8ee64a1923f5262a19e2abc2989b7431d22d0a75416668"
+          test "$(git hash-object "$A01/g26_school_ink.mjs")" = "8c24600f1ad68be442ebcd89c3f47a1d1a8f063f"
+          test "$(git hash-object "$A01/g25_contact_rail.mjs")" = "b1a190f88fc05bf069319def5f7e8b8ae6d74526"
+          test "$(git hash-object "$A01/g25_six_studio.mjs")" = "a6265be6db86439761e45ff6960c7ff71dc7189d"
+          test "$(git hash-object "$A01/g26c_six_classroom_motion.mjs")" = "ca7f1066d29f78008c1580d22ce76941c3a0b83c"
+          test "$(git hash-object "$A01/g26c_desktop_visible_ink.mjs")" = "18027b638ee83d737ce287cb4d7278dd26163219"
+          test "$(git hash-object "$A01/visible_four_stocks.json")" = "41f5d05b4e5763793b9b1667a7fe9a5d6a8d085c"
+          test "$(git hash-object "$A01/cf3a_visible_four_short.mjs")" = "e00e38adcce7dd296a19a12587cf3fc514d8c010"
+          test "$(git hash-object "$A01/visible_four_physics.mjs")" = "69262828ef4b4d4664f3a3e0ad136309cf307093"
+          mkdir -p offline
+          cp -r proof/p03-closure-build/school offline/units
+          (cd offline/units; sha256sum -c ../../proof/p03-closure-build/school.SHA256SUMS)
+          python3 - <<'PY'
+          from pathlib import Path as P
+          import os,json,hashlib
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          allow={"photoelectric-sodium-violet":"modern-photoelectric-compton","photoelectric-red-below-cutoff":"modern-photoelectric-compton","photoelectric-shutter-closed":"modern-photoelectric-compton","photoelectric-same-frequency-bright":"modern-photoelectric-compton","oblique-grazing":"mech-collision-recoil","oblique-equal-mass-elastic":"mech-collision-recoil","elastic-1d-heavy-hits-light":"mech-collision-recoil","oblique-miss":"mech-collision-recoil","boat-person-recoil":"mech-collision-recoil","boat-zero-speed":"mech-collision-recoil"}
+          pins={"boat-person-recoil.html":"8c4f805c62e70804734fa4831fab93f834215c8027c4e0ffe7d09dde610e9349","boat-zero-speed.html":"bbff476e2be1a761f1b5eb4f09d5c34319c38ea7164a094332308bc6ba23e294","elastic-1d-heavy-hits-light.html":"d6646a5091e810ce43cbd7af3aec42f32dbcad76354470cb4850236fe15041d8","oblique-equal-mass-elastic.html":"664a8de11b0f63e409576e84021c8f0e6a63edcea4ae533731e90913a1e3a0c8","oblique-grazing.html":"3e1beed5d5ce12416cf6a3ab6decf099cb766f0853d4c8013a34af6ac83cf35d","oblique-miss.html":"80b880ec3f1c0f40d2368240e2fcc3ccbcd97fa6346cc136214c36cfc0f4d0c4","photoelectric-red-below-cutoff.html":"110dec72f96f861f1369b16e97b04c9c21fcc710aa8be2ca8d27cb7c8d68b9cb","photoelectric-same-frequency-bright.html":"371fb01551744b8a63b56218f7a4a1521e9d0ef411ea26a530c52d5dd81df1c0","photoelectric-shutter-closed.html":"608a13e731fbaf8e2cc5ca1aa4d0466bd5ba3da1673218574833623e4b2203ea","photoelectric-sodium-violet.html":"b27a44e2e057cc10f66f90c61c338f00263a28654f6891c997150e84f15e2582"}
+          assert {a+'.html' for a in allow}==set(pins) and len(allow)==10
+          groups={}
+          for g,n,model in [('vlight',4,'modern-photoelectric-compton'),('spheres',6,'mech-collision-recoil')]:
+              rows=[]
+              for key,m in allow.items():
+                  if m!=model:continue
+                  name=key+'.html'
+                  b=(P('offline/units')/name).read_bytes()
+                  assert H(b)==pins[name] and 0<len(b)<2500000
+                  rows.append(dict(model=model,key=key,file='units/'+name,sha256=H(b),bytes=len(b)))
+              assert len(rows)==n
+              groups[g]=dict(product=os.environ['PF_PRODUCT'],source=os.environ['PF_ARTIFACT_SHA'],rows=rows)
+          P('evidence/bindings.json').write_text(json.dumps(groups))
+          for path,group in [('visible_four_manifest','vlight'),('21-manifest','vlight'),('nineteen','spheres')]:
+              P('offline/'+path+'.json').write_text(json.dumps(groups[group]))
+          PY
+      - name: High resolution real Web ink and studio to stage state in both palettes
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          export PHYSFORGE_BUILD_SHA="$PF_PRODUCT"
+          export PF_E2E_BASE_PATH=/PhysForge/
+          rc=0
+          PF_GROUP=visible node "$A01/g26c_desktop_visible_ink.mjs" || rc=1
+          for t in projector chalkboard;do PF_THEME=$t node "$A01/cf3a_visible_four_short.mjs" || rc=1;done
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g26c-optical-${{ matrix.host }}-${{ matrix.width }}
+          path: evidence
+          retention-days: 30
+          if-no-files-found: error
