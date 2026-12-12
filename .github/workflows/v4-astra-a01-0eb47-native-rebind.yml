@@ -1,0 +1,156 @@
+name: 'A01 0eb47 scanner regression: original 21 controls, 150 transforms, final 19 source-built offline lessons, 266 real-browser pixel comparisons'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-0eb47-native-rebind.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_PRODUCT: 0eb479957df868b758d7f2fada68e2aea06ba22a
+  P01_VERIFIED_BUILD_SHA: 0eb479957df868b758d7f2fada68e2aea06ba22a
+  P01_X02_PRODUCT: 0eb479957df868b758d7f2fada68e2aea06ba22a
+  PHYSFORGE_BUILD_SHA: 0eb479957df868b758d7f2fada68e2aea06ba22a
+  VITE_BASE_PATH: /PhysForge/
+  PF_E2E_BASE_PATH: /PhysForge/
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+jobs:
+  singles:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: {shard: [0,1,2,3,4,5]}
+    env:
+      SHARD: ${{ matrix.shard }}
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 48
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Recompile the exact full HTML and compare every byte
+        run: |
+          set -euo pipefail
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          node "$A01/0eb47_actual_40.mjs"
+      - name: Inspect actual TS contract of the new owner code, not only Vite transpilation
+        if: matrix.shard == 0
+        run: |
+          set -euo pipefail
+          pnpm -r --filter '!@physforge/simulations' --if-present typecheck 2>&1 | tee evidence/typed-apps.log
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/licensedInlineTrace.ts)" = '3622542f0928ac9bcaea01426f25b77378f26ff8'
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 0
+        with: {artifact-ids: '16609140590', path: pilot/16609140590, repository: riyuewuxing/PhysForge, run-id: 48954893895, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 1 || matrix.shard == 2
+        with: {artifact-ids: '16609055675', path: pilot/16609055675, repository: riyuewuxing/PhysForge, run-id: 48954893895, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 3
+        with: {artifact-ids: '16608672833', path: pilot/16608672833, repository: riyuewuxing/PhysForge, run-id: 48954893895, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 4
+        with: {artifact-ids: '16608357622', path: pilot/16608357622, repository: riyuewuxing/PhysForge, run-id: 48954893895, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 5
+        with: {artifact-ids: '16608073241', path: pilot/16608073241, repository: riyuewuxing/PhysForge, run-id: 48954893895, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 0 || matrix.shard == 1
+        with: {artifact-ids: '16607928779', path: pilot/16607928779, repository: riyuewuxing/PhysForge, run-id: 48954893895, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 2
+        with: {artifact-ids: '16609135682', path: pilot/16609135682, repository: riyuewuxing/PhysForge, run-id: 48955112981, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 3
+        with: {artifact-ids: '16607983843', path: pilot/16607983843, repository: riyuewuxing/PhysForge, run-id: 48955112981, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 4
+        with: {artifact-ids: '16608428951', path: pilot/16608428951, repository: riyuewuxing/PhysForge, run-id: 48955112981, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 5
+        with: {artifact-ids: '16608947358', path: pilot/16608947358, repository: riyuewuxing/PhysForge, run-id: 48955597590, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 0
+        with: {artifact-ids: '16608941980', path: pilot/16608941980, repository: riyuewuxing/PhysForge, run-id: 48955597590, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 1
+        with: {artifact-ids: '16608941979', path: pilot/16608941979, repository: riyuewuxing/PhysForge, run-id: 48955597590, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 2
+        with: {artifact-ids: '16608704012', path: pilot/16608704012, repository: riyuewuxing/PhysForge, run-id: 48955597590, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 3
+        with: {artifact-ids: '16608697660', path: pilot/16608697660, repository: riyuewuxing/PhysForge, run-id: 48955597590, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 4
+        with: {artifact-ids: '16608408282', path: pilot/16608408282, repository: riyuewuxing/PhysForge, run-id: 48955597590, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 5
+        with: {artifact-ids: '16608298458', path: pilot/16608298458, repository: riyuewuxing/PhysForge, run-id: 48955597590, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 0
+        with: {artifact-ids: '16607819829', path: pilot/16607819829, repository: riyuewuxing/PhysForge, run-id: 48955597590, github-token: '${{ github.token }}'}
+      - name: Repeat the real CDP controls and compare every classroom image, value and world scale against both origins
+        run: |
+          set -euo pipefail
+          (cd fonts;sha256sum -c SHA256SUMS);install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          node "$A01/0eb47_offline_19.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-0eb47-binding-gates-${{ matrix.shard }}', path: evidence/, retention-days: 30, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-0eb47-binding-html-${{ matrix.shard }}', path: offline/, retention-days: 30, if-no-files-found: error}
