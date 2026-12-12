@@ -556,7 +556,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     // floating chrome. Never use guessed breakpoint panel widths.
     const hostId=ctx.canvas?.dataset?.testid;
     const nativeHost=hostId==='simulation-canvas'||(uniformCaptions&&hostId==='sf-canvas');
-    const hostRects = (isEqualStockPair(params)||uniformCaptions) && nativeHost ? (() => {
+    // The signed pair also has an inset on the teacher canvas. Preserve the
+    // old caption route but measure the current host chrome for both insets.
+    const measuredHost = (stockCaptions||uniformCaptions) && nativeHost ? (() => {
       const canvas=ctx.canvas,b=canvas.getBoundingClientRect();
       if(!b.width||!b.height)return [];
       return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'+(uniformCaptions?',button[data-testid^="direct-scalar-"][aria-expanded]':'')))
@@ -565,6 +567,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           return {left:(r.left-b.left)*x-6,right:(r.right-b.left)*x+6,top:(r.top-b.top)*y-6,bottom:(r.bottom-b.top)*y+6};
         }).filter(r=>r.right>0&&r.left<viewport.width&&r.bottom>0&&r.top<viewport.height);
     })() : [];
+    const hostRects = isEqualStockPair(params)||uniformCaptions ? measuredHost : [];
     const captionObstacles: LabelObstacle[] | undefined = stockCaptions
       ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))]  : undefined;
     const uniformObstacles:LabelObstacle[] = uniformCaptions ? [...(viewport.hostLabelObstacles??[]),...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : [];
@@ -799,7 +802,13 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const rightInsetX=viewport.width-200*u-margin;
       let profileLeft=compactStory&&crossing&&rightInsetX>home.x+20?rightInsetX:a.x;
       let placedTop=profileTop;
-      if (!offlineRail && isEqualStockPair(params)) {
+      // Anchor the profile independently from the editable η control.
+      // In both teaching layouts the direct-control host can choose any of
+      // the 114 × 30 px lanes at (home.x+12 | home.x−126, home.y−62…+32).
+      // Account for all of them and 5 px clearance even once play has hidden
+      // η, so the curve cannot jump at the first frame or on a paused edit.
+      const etaLane=hostId==='simulation-canvas'&&stockCaptions&&activeLayers.has('particle');
+      if (!offlineRail && (isEqualStockPair(params)||etaLane)) {
         const route=activeLayers.has('particle')?equalTeachingPath(params).map(p=>m.toScreen(p.x,p.y)):[];
         // Reserve a stable inset rail using initial geometry, not the moving
         // particle. Keep it inside the backing Canvas in every host.
@@ -812,13 +821,14 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           const blocked=(cx:number,cy:number,r:number)=>cx+r>=x&&cx-r<=x+w&&cy+r>=y&&cy-r<=y+h;
           if(activeLayers.has('particle')&&blocked(home.x,home.y,pad))return false;
           if(route.some(c=>blocked(c.x,c.y,pad)))return false;
-          if(hostRects.some(r=>x<r.right&&x+w>r.left&&y<r.bottom&&y+h>r.top))return false;
+          if(etaLane && x<home.x+131&&x+w>home.x-131&&y<home.y+67&&y+h>home.y-67)return false;
+          if(measuredHost.some(r=>x<r.right&&x+w>r.left&&y<r.bottom&&y+h>r.top))return false;
           return [params.x1,params.x2].every(q=>{
             const c=m.toScreen(q,0);
             return !blocked(c.x,c.y,Math.max(5,m.len(.095))+8);
           });
         };
-        const candidates=[[left,top],[rightInsetX,top],...hostRects.map(r=>[r.left-w-margin,top]),[viewport.width/2-w/2,top],[left,bottom],[rightInsetX,bottom],...hostRects.map(r=>[r.left-w-margin,bottom])];
+        const candidates=[[left,top],[rightInsetX,top],...measuredHost.map(r=>[r.left-w-margin,top]),[viewport.width/2-w/2,top],[left,bottom],[rightInsetX,bottom],...measuredHost.map(r=>[r.left-w-margin,bottom])];
         const candidate=candidates.find(([x,y])=>safe(x!,y!));
         if(candidate){profileLeft=candidate[0]!;placedTop=candidate[1]!;}
       }
