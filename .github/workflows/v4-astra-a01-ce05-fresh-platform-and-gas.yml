@@ -1,0 +1,629 @@
+name: 'A01 c01339 both exact shipped roots: cold links, vault fixtures, paired teacher, optics and field reference, gas/time histories and dry exports'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-ce05-fresh-platform-and-gas.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: c01339fa6896f760f6f411cf439459022f59d140
+  PF_UI_PRODUCT: 'c01339fa6896f760f6f411cf439459022f59d140'
+jobs:
+  actual:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lane: system, origin: root}
+          - {lane: system, origin: pages}
+          - {lane: export, origin: root}
+          - {lane: export, origin: pages}
+          - {lane: vault-synthetic, origin: pages}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /scripts/visual-audit.mjs
+            /scripts/e2e-subpath-and-export.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /scripts/audit-v4-p03-safe-pwa.mjs
+            /scripts/audit-v4-p03-benign-presenter.mjs
+            /scripts/audit-v4-p03-safe-export.mjs
+            /scripts/audit-v4-p03-vault-fixture.mjs
+            /scripts/audit-v4-p03-byok-fixture.mjs
+      - name: Verify the exact public branch, positive source set and runtime tree before dependency install
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 11
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml scripts; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p artifacts/premerge
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - run: pnpm install --ignore-scripts --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: final-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: final-manifests
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Check every runtime byte and use genuine browser fixtures without any live credential
+        env:
+          ORIGIN: ${{ matrix.origin }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web
+          mv "final-bases/$ORIGIN-dist" apps/web/dist
+          P=final-manifests/p03-closure-build
+          (cd apps/web/dist;find . -type f -print0 | sort -z | xargs -0 sha256sum)>artifacts/premerge/bound.SHA256SUMS
+          cmp artifacts/premerge/bound.SHA256SUMS "$P/$ORIGIN.SHA256SUMS"
+          test "$(wc -l < artifacts/premerge/bound.SHA256SUMS)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          export VITE_BASE_PATH="$(jq -er '.base' "$P/$ORIGIN.json")" PF_SHELL_EXPECTED_ENTRY="$(jq -er '.entry' "$P/$ORIGIN.json")"
+          export PF_E2E_BASE_PATH="$VITE_BASE_PATH"
+          google-chrome --version
+          printf '%s\n' "$GITHUB_SHA $PF_UI_PRODUCT $ORIGIN $LANE $VITE_BASE_PATH $PF_SHELL_EXPECTED_ENTRY" > artifacts/premerge/exact.txt
+          case "$LANE" in
+            system)
+              timeout 195 node scripts/audit-v4-p03-safe-pwa.mjs
+              timeout 195 node scripts/audit-v4-p03-benign-presenter.mjs ;;
+            export)
+              timeout 340 node scripts/audit-v4-p03-safe-export.mjs ;;
+            vault-synthetic)
+              test "$VITE_BASE_PATH" = /PhysForge/
+              mkdir -p local-http
+              ln -s "$PWD/apps/web/dist" local-http/PhysForge
+              python3 -m http.server 4173 --bind 127.0.0.1 --directory local-http > artifacts/premerge/local-http.log 2>&1 &
+              PID=$!; trap 'kill "$PID" 2>/dev/null || true' EXIT
+              for i in {1..25};do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null;then break;fi;sleep .2;done
+              timeout 195 node scripts/audit-v4-p03-vault-fixture.mjs
+              timeout 195 node scripts/audit-v4-p03-byok-fixture.mjs ;;
+            *) exit 2;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-ce05-strict-rebind-platform-${{ matrix.origin }}-${{ matrix.lane }}
+          path: |
+            artifacts/premerge
+            artifacts/pwa-vault
+            artifacts/p03-benign-presenter-*
+            artifacts/p03-safe-export
+            artifacts/byok-audit
+          if-no-files-found: error
+          retention-days: 30
+  gold:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Bind deployed bytes, font, exact reference parameters and browser input
+        run: |
+          set -euo pipefail
+          mkdir -p display; mv native-bases/pages-dist display/PhysForge
+          (cd display/PhysForge; find . -type f -print0 | sort -z | xargs -0 sha256sum) > evidence/pages.SHA256SUMS
+          cmp evidence/pages.SHA256SUMS "$(find proof -name pages.SHA256SUMS -print -quit)"
+          test "$(wc -l <evidence/pages.SHA256SUMS)" = 648
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a01"
+          meta="$(find proof -name pages.json -print -quit)"
+          export PF_ENTRY="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).entry' "$meta")"
+          test -n "$PF_ENTRY" && test "$PF_ENTRY" != undefined
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory display > evidence/local-http.log 2>&1 &
+          srv=$!
+          trap 'kill "$srv" 2>/dev/null || true' EXIT
+          for i in {1..25}; do if curl -fsS http://127.0.0.1:4173/PhysForge/index.html >/dev/null; then break; fi; sleep .2; done
+          node "$A01/current_four_gold.mjs"
+      - name: Publish native reference and exact screenshot side by side with no retouching
+        if: ${{ always() && hashFiles('evidence/gold/result.json') != '' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/a01-image"
+          "$RUNNER_TEMP/a01-image/bin/pip" --disable-pip-version-check install Pillow==11.3.0
+          "$RUNNER_TEMP/a01-image/bin/python" - <<'PY'
+          from PIL import Image
+          import pathlib, json, os, shutil
+          out=pathlib.Path('evidence/gold')
+          if (out/'result.json').is_file():
+           for row in json.loads((out/'result.json').read_text())['rows']:
+            if not row.get('drawings'):continue
+            ref=pathlib.Path('docs/ui-benchmark')/row['reference']
+            shutil.copyfile(ref,out/(row['id']+'-reference.png'))
+            for d in row['drawings']:
+             a=Image.open(ref).convert('RGB'); b=Image.open(out/d['file']).convert('RGB')
+             assert a.size==b.size==(1024,571)
+             duo=Image.new('RGB',(2048,571));duo.paste(a,(0,0));duo.paste(b,(1024,0));duo.save(out/(row['id']+'-pair-'+d['tag']+'.png'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-ce05-strict-rebind-four-flagships
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  four_thermal_export:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix: {base: [root, pages]}
+    env:
+      PF_BASE: ${{ matrix.base }}
+      PF_CLASSROOM: t02b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Exact new root and Pages payload; real paused physics, six authored formats, native browser plus independent FFmpeg
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          if ! command -v ffmpeg; then sudo apt-get -qq update && sudo apt-get -y -qq install --no-install-recommends ffmpeg; fi
+          command -v ffmpeg
+          export PF_E2E_BASE_PATH="$(jq -er .base "$(find proof -name "$PF_BASE.json" -print -quit)")"
+          node "$A01/389e_four_true_thermal_exports.mjs"
+          python3 "$A01/389e_four_independent_held_decode.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-ce05-four-native-thermal-exports-${{ matrix.base }}', path: evidence/, retention-days: 30, if-no-files-found: error}
+  exact_new_eight_routes:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix: {base: [root, pages]}
+    env:
+      PF_BASE: ${{ matrix.base }}
+      PF_CLASSROOM: t02b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Test default, explicit lesson, old URL, malformed route, presenter precedence and real recovery against newly compiled entry
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          if [ "$PF_BASE" = root ]; then SERVE=apps/web/dist; else mkdir display; ln -s "$PWD/apps/web/dist" display/PhysForge; SERVE=display; fi
+          python3 -m http.server 4372 --bind 127.0.0.1 --directory "$SERVE" >evidence/http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          timeout 480 node "$A01/actual_cold_route_recovery.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-ce05-native-route-8-${{ matrix.base }}', path: evidence/, retention-days: 30, if-no-files-found: error}
+
+  stage_readout:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix: {width: [1024, 1280, 1729, 1920, 2560, 3840]}
+      max-parallel: 3
+    env:
+      PF_BASE: pages
+      PF_WIDTH: ${{ matrix.width }}
+      PF_CLASSROOM: t02b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Frozen Pages physical classroom, compiled styles only; real native controls, restored raster and overflow check
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          export PF_E2E_BASE_PATH=/PhysForge/
+          node "$A01/ce05_compiled_stage_rail.mjs"
+          mkdir -p evidence/gas
+          cp evidence/bound-files.txt evidence/gas/bound-files.txt
+          node "$A01/ce05_gas_and_contrast.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-ce05-f02-reading-rail-${{ matrix.width }}', path: evidence/, retention-days: 30, if-no-files-found: error}
+
+  gases:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {base: root, trial: direct}
+          - {base: pages, trial: dynamics}
+          - {base: root, trial: export}
+          - {base: pages, trial: export}
+      max-parallel: 3
+    env:
+      PF_BASE: ${{ matrix.base }}
+      PF_TRIAL: ${{ matrix.trial }}
+      PF_CLASSROOM: md
+      PF_LANE: md-stock-gap
+      PF_HOST: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/audit-dot-direct-t02-md-stock-gap.mjs
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-ce05-strict-rebind-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - uses: actions/download-artifact@v4
+        if: matrix.trial == 'direct'
+        with:
+          name: a01-ce05-binding-html-2
+          repository: riyuewuxing/PhysForge
+          run-id: 48960880978
+          github-token: ${{ github.token }}
+          path: offline
+      - name: Physical gas samples, speed manipulations or dual media exports against exact current ZIPs
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          export PF_E2E_BASE_PATH="$(jq -er .base "$(find proof -name "$PF_BASE.json" -print -quit)")"
+          test "$(jq -er .product "$(find proof -name "$PF_BASE.json" -print -quit)")" = "$PF_PRODUCT"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          export PHYSFORGE_BUILD_SHA="$PF_PRODUCT"
+          case "$PF_TRIAL" in
+            direct) node "$A01/ce05_md_input.mjs" ;;
+            dynamics) node "$A01/ce05_md_studio_frames.mjs" ;;
+            export)
+              if ! command -v ffmpeg; then sudo apt-get -qq update && sudo apt-get -y -qq install --no-install-recommends ffmpeg; fi
+              node "$A01/cf3a_three_moving_gas_exports.mjs"
+              python3 "$A01/twentysix_safe_classroom_ffmpeg.py"
+              ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-ce05-moving-gas-${{ matrix.trial }}-${{ matrix.base }}', path: evidence/, retention-days: 30, if-no-files-found: error}
