@@ -1,0 +1,30 @@
+{
+ "pins": {
+  "simulations/em-electrostatic-field/plugin.ts": [
+   "cafbc9cffe60dfc8df63a8f6e168a30f0d7d7d3e",
+   "ef9962a7333f44f785a2780bbb05a09a84d53a3c"
+  ]
+ },
+ "cuts": [
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "    const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;",
+   "replace": "    const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;\n    // v₀ is anchored at the vector, not at either charge. In particular its\n    // label can lie beyond BOTH charge-centred pruning windows on a projector.\n    // Keep all actual segments for this one t=0 label only, not during play.\n    const velocityInk: LabelObstacle[] | undefined = stockCaptions && state.t<=1e-12 &&\n      activeLayers.has('particle') && Math.hypot(params.v0x,params.v0y)*INITIAL_VELOCITY_ARROW_SECONDS>=.18 ? [] : undefined;"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "      if (captionAnchors.some(a=>Math.abs(x-a.x)<=captionSearch+width/2 && Math.abs(y-a.y)<=captionSearch+height/2)) {",
+   "replace": "      if (velocityInk) velocityInk.push({x,y,width,height});\n      if (captionAnchors.some(a=>Math.abs(x-a.x)<=captionSearch+width/2 && Math.abs(y-a.y)<=captionSearch+height/2)) {"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "    if (isEqualStockPair(params) && captionObstacles) {",
+   "replace": "    // Scan available horizontal intervals, nearest to the arrow first. A\n    // discrete set of eight rays may miss an entire gap between two curves.\n    // Do not erase a field line, clip a contour or move any physical marker.\n    const drawScale=(tag:CanvasLabel, fixed:readonly LabelObstacle[])=>{\n      if(!velocityInk)return false;\n      const origin=m.toScreen(-2.2,params.startY);\n      const tip=m.toScreen(-2.2+params.v0x*INITIAL_VELOCITY_ARROW_SECONDS,\n        params.startY+params.v0y*INITIAL_VELOCITY_ARROW_SECONDS);\n      const spans:LabelObstacle[]=[...velocityInk,...fixed,\n        ...measuredHost.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top})),\n        {x:origin.x,y:origin.y,width:hostId?264:28,height:hostId?134:28},\n        {x:(origin.x+tip.x)/2,y:(origin.y+tip.y)/2,width:Math.abs(origin.x-tip.x)+20,height:Math.abs(origin.y-tip.y)+20}];\n      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';\n      ctx.font=captionFont+'px sans-serif';ctx.fillStyle=tag.color;\n      const rx=ctx.measureText(tag.text).width/2+4,ry=captionFont*.65+4;\n      const x0=rx+8,x1=viewport.width-x0,y0=ry+8,y1=viewport.height-y0;\n      const bx=Math.max(x0,Math.min(x1,tag.x)),by=Math.max(y0,Math.min(y1,tag.y));\n      let score=Infinity,tx=0,ty=0;\n      for(let dy=0;dy<=y1-y0&&dy<=score;dy+=Math.max(3,captionFont/4)){\n        for(const y of dy===0?[by]:[by-dy,by+dy]){\n          if(y<y0||y>y1)continue;\n          const lanes=spans.filter(o=>Math.abs(y-o.y)<=ry+o.height/2)\n            .map(o=>[o.x-o.width/2-rx,o.x+o.width/2+rx] as const).sort((a,b)=>a[0]-b[0]);\n          let lo=x0;\n          const consider=(hi:number)=>{\n            if(lo>hi)return;\n            const x=Math.max(lo,Math.min(bx,hi)),d=Math.hypot(x-bx,y-by);\n            if(d<score){score=d;tx=x;ty=y;}\n          };\n          for(const [left,right] of lanes){\n            if(left>x1)break;\n            consider(left);lo=Math.max(lo,right);\n            if(lo>x1)break;\n          }\n          consider(x1);\n        }\n      }\n      if(Number.isFinite(score))ctx.fillText(tag.text,tx,ty);\n      ctx.restore();\n      return Number.isFinite(score);\n    };\n    if (isEqualStockPair(params) && captionObstacles) {"
+  },
+  {
+   "path": "simulations/em-electrostatic-field/plugin.ts",
+   "find": "      resolveAndDrawLabels(ctx,otherCaptions,viewport.width,viewport.height,fixed);",
+   "replace": "      const remaining=otherCaptions.filter(t=>t.id!=='initial-v0'||!drawScale(t,fixed));\n      resolveAndDrawLabels(ctx,remaining,viewport.width,viewport.height,fixed);\n    } else if (velocityInk && captionObstacles) {\n      const sources=labels.filter(t=>t.id!=='initial-v0');\n      const tag=labels.find(t=>t.id==='initial-v0');\n      const reserved=resolveLabelBoxes(sources,(s,f)=>{ctx.font=f??'bold 12px sans-serif';return ctx.measureText(s).width;},\n        viewport.width,viewport.height,captionObstacles);\n      resolveAndDrawLabels(ctx,sources,viewport.width,viewport.height,captionObstacles);\n      if(tag&&!drawScale(tag,[...captionObstacles,...reserved]))\n        resolveAndDrawLabels(ctx,[tag],viewport.width,viewport.height,[...captionObstacles,...reserved]);"
+  }
+ ]
+}
