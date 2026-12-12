@@ -1,0 +1,179 @@
+name: 'A01 G2 observe actual η/profile intersections, 101 independent plot values, editor and physical-time transitions'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g2-true-insets.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: trial:7456c4ec552156ac704e38d996dffb6d082347da:cafbc9cffe60dfc8df63a8f6e168a30f0d7d7d3e
+  PF_UI_PRODUCT: 7456c4ec552156ac704e38d996dffb6d082347da
+  PF_ARTIFACT_SHA: 28a94c3bf967ed654a26928864a7fcf38604ff69
+jobs:
+  profile_control_overlap:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {size: ["1024x571","1280x720","1729x863"]}
+    env:
+      PF_E2E_BASE_PATH: /PhysForge/
+      PF_SIZE: ${{ matrix.size }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml scripts simulations content apps packages; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with: {name: a01-g2-bases, path: next-bases, repository: riyuewuxing/PhysForge, run-id: 48967619694, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: a01-g2-cert, path: new, repository: riyuewuxing/PhysForge, run-id: 48967619694, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: a01-gap1-bases, path: previous-bases, repository: riyuewuxing/PhysForge, run-id: 48965318577, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: a01-g1b-bind, path: prior, repository: riyuewuxing/PhysForge, run-id: 48966366874, github-token: '${{ github.token }}'}
+      - name: Measure without changing browser control behavior, pixel ratio or physics
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence/after evidence/before
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          test "$(jq -r .source new/p03-closure-build/pages.json)" = "$PF_ARTIFACT_SHA"
+          test "$(jq -r .product new/p03-closure-build/pages.json)" = "$PF_PRODUCT"
+          (cd new/p03-closure-build/offline;sha256sum -c ../native.SHA256SUMS)
+          check(){
+            (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)> "evidence/$1/manifest.txt"
+            cmp "evidence/$1/manifest.txt" "$2/p03-closure-build/pages.SHA256SUMS"
+            test "$(wc -l <"evidence/$1/manifest.txt")" = 648
+          }
+          test "$(jq -r .source prior/p03-closure-build/pages.json)" = '775cbf01f5fce4f267a78c21f1c21e9aa4c1c132'
+          test "$(jq -r .product prior/p03-closure-build/pages.json)" = "$PF_UI_PRODUCT"
+          mv previous-bases/pages-dist apps/web/dist
+          check before prior
+          PF_ARM=before node "$A01/g2_profile_observer.mjs"
+          mv apps/web/dist previous-bases/consumed
+          mv next-bases/pages-dist apps/web/dist
+          check after new
+          PF_ARM=after node "$A01/g2_profile_observer.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-g2-profile-${{ matrix.size }}', path: evidence/, retention-days: 30, if-no-files-found: error}
+  other_sizes:
+    needs: profile_control_overlap
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {size: ["1024x768","1920x1080","2560x1440","3840x2160"]}
+    env:
+      PF_E2E_BASE_PATH: /PhysForge/
+      PF_SIZE: ${{ matrix.size }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in docs/ui-benchmark pnpm-lock.yaml scripts simulations content apps packages; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with: {name: a01-g2-bases, path: next-bases, repository: riyuewuxing/PhysForge, run-id: 48967619694, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: a01-g2-cert, path: new, repository: riyuewuxing/PhysForge, run-id: 48967619694, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {name: requalification-runner-fonts, path: fonts, repository: riyuewuxing/PhysForge, run-id: 47505311002, github-token: '${{ github.token }}'}
+      - name: Measure without changing browser control behavior, pixel ratio or physics
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence/after evidence/before
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          test "$(jq -r .source new/p03-closure-build/pages.json)" = "$PF_ARTIFACT_SHA"
+          test "$(jq -r .product new/p03-closure-build/pages.json)" = "$PF_PRODUCT"
+          (cd new/p03-closure-build/offline;sha256sum -c ../native.SHA256SUMS)
+          check(){
+            (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)> "evidence/$1/manifest.txt"
+            cmp "evidence/$1/manifest.txt" "$2/p03-closure-build/pages.SHA256SUMS"
+            test "$(wc -l <"evidence/$1/manifest.txt")" = 648
+          }
+          mv next-bases/pages-dist apps/web/dist
+          check after new
+          PF_ARM=after node "$A01/g2_profile_observer.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'a01-g2-profile-${{ matrix.size }}', path: evidence/, retention-days: 30, if-no-files-found: error}
