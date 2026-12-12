@@ -1,0 +1,72 @@
+{
+  "product": "389e43bec0e209c15ff552d1439fd7aa57a31e53",
+  "oldAdapterGit": "d13a34ec3e6ddf01ff90de46a79ae08bbbbe487b",
+  "oldTrial": "be8e3a8b336c10e0e7011092e36f109a76c9e77d45889a3bcdd45871ef9f9604",
+  "candidate": "3e912a8c3e476d54b2d335515bf7478cd05ddd3baf4877fca7ac5670cec7ec0b",
+  "css": "cb57e1199bcc4fbbdbc5e32bce595ff1e2f5acea8b443331cc811226e9c56b85",
+  "styles": {
+    "licensedMotionTrace": "4a5c0fb9d3e7835de7436192a2b0067aaea83d7f5e67d71ae2fbffcfe9f47a96",
+    "licensedThermoHeading": "2e6f51fd3b744b2b566144414ad778ff76ff34c78ef95fd3c9f114b93a9b027b",
+    "licensedInductionAxes": "03882c033ac0ba1b4b37feb6c7d4bb50973f2f7f906faa60adf333a00282b931"
+  },
+  "scope": "Specifically measured negative control, one candidate per authored ID, no authorisation beyond the named classroom. Original mobile presentation, actual returned pixels, no new differences, and all quantitative gates preserved.",
+  "rows": [
+    {
+      "id": "mech-constrained-velocity/dual-rope-asymmetric",
+      "model": "mech-constrained-velocity",
+      "key": "dual-rope-asymmetric",
+      "adapterModel": "mech-constrained-velocity",
+      "shard": 17,
+      "style": "licensedMotionTrace",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606437649,
+        "digest": "sha256:681993b050cae6b5e513efc7aa92449eef7bddd0eaea89b3e704b45be6eb1a38",
+        "report": "cafa39088dc766b1df74ca1a0f83cdf807bc2f157863ddb2014d1e61a9f8e06e",
+        "images": {
+          "id": 16606602138,
+          "zip": "sha256:45cc57e2f8bc06766b785d93289de3fd6f33847a458550eddda8607be9f6dbd5"
+        }
+      }
+    },
+    {
+      "id": "mech-constrained-velocity/ladder-sliding-wall",
+      "model": "mech-constrained-velocity",
+      "key": "ladder-sliding-wall",
+      "adapterModel": "mech-constrained-velocity",
+      "shard": 18,
+      "style": "licensedMotionTrace",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16606457699,
+        "digest": "sha256:eb60899cfb490afccf8e1c603649ce8a11d02a8d2dd135f02a4d14c7d57a2769",
+        "report": "367aa5e315a0fe4e481102add506c681e5fe967e13316ccaf01efd2ed35c4b34",
+        "images": {
+          "id": 16606138706,
+          "zip": "sha256:cd789140b8d380ed72cc5a3528ecc1f32ff9378f58fee4b9e3f11fa9ff6bcd1f"
+        }
+      }
+    },
+    {
+      "id": "mech-constrained-velocity/wedge-vertical-rod",
+      "model": "mech-constrained-velocity",
+      "key": "wedge-vertical-rod",
+      "adapterModel": "mech-constrained-velocity",
+      "shard": 19,
+      "style": "licensedMotionTrace",
+      "previous": {
+        "run": 48949224462,
+        "runner": "88b7a50a62c40eb5a15421cba0d4ed6c47889565",
+        "artifact": 16607140204,
+        "digest": "sha256:65e3b6a996998134c454ec09e2e02f0eed3b7c0e895c2788f29958317a7e0051",
+        "report": "b5b2f68bab04c1ee1a5c5441181ed743dd060c01227c5745325cf4735ace6402",
+        "images": {
+          "id": 16607065417,
+          "zip": "sha256:c83c561a10a1e88ee9f62131adeb653001d2d8a3f92410dd624dbef5e5b91da9"
+        }
+      }
+    }
+  ]
+}
