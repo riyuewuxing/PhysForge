@@ -87,13 +87,16 @@ export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
   }
   const b=s.bohr,n=Math.max(2,Math.min(8,Math.round(p.excitedLevelN)));
   const lx=-2.22,rx=-.51,y0=-1.0,y1=2.2,Y=(e:number)=>y0+(e+13.6)/13.6*(y1-y0);
-  text(-1.30,3.34,'氢原子能级 · Eₙ = −13.6/n² eV');
-  text(-1.30,2.94,'能级高度按能量线性标尺');
-  line(lx-.13,y0,lx-.13,y1);text(lx-.13,y1+.05,'E/eV','ink','end');
+  // The heading spans the two plots. Keep the top-left blank for the
+  // native “发光原子” control, including narrow landscape file canvases.
+  text(.28,3.34,'氢原子能级 · Eₙ = −13.6/n² eV');
+  // The whole portrait axis margin can be narrower than “continuum”.
+  // Explain the physical boundary in the heading. Only zero and its unit
+  // belong on the exact level axis; do not move the high-n spacing.
+  text(1.29,2.86,'线性能标 · 连续态 E≥0');
+  line(lx-.13,y0,lx-.13,y1);text(lx-.24,y1,'0 eV','ink','end');
   for(const e of [-13.6,-10,-5,0]){line(lx-.17,Y(e),lx-.13,Y(e));if(e!==0)text(lx-.19,Y(e),String(e),'ink','end');}
-  // Label the continuum from the axis margin. In a compact projection
-  // the subtitle would otherwise push the label across high-n transitions.
-  line(lx,y1,rx,y1,'grid',true);text(lx-.24,y1+.39,'E=0 连续态','ink','end');
+  line(lx,y1,rx,y1,'grid',true);
   for(let level=1;level<=n;level++){
     const e=bohrEnergyEv(level),y=Y(e);
     line(lx,y,rx,y,'energy');

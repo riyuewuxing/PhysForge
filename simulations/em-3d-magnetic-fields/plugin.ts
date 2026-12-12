@@ -159,7 +159,7 @@ const side=(p:{x:number;y:number;z:number}):Point=>({x:p.z,y:p.y});
 /** All primary geometry stays in the exact 3D morph plane z-y.
  * Axial wires overlap in that projection, so show a separately labeled
  * transverse x-y section rather than moving the actual conductor. */
-export function magneticProjectionScene(s:Magnetic3dState,p:Magnetic3dParams,layers:ReadonlySet<string>):Mark[]{
+export function magneticProjectionScene(s:Magnetic3dState,p:Magnetic3dParams,layers:ReadonlySet<string>,inset?:Point&{ratio:number;gap:number}):Mark[]{
   const marks:Mark[]=[],R=Math.max(.2,p.radiusR),wire=p.geometryType==='straight-wire'||p.geometryType==='parallel-wires';
   const add=(primitive:DiagramPrimitive,tone:Tone,solid=false)=>marks.push({primitive,tone,solid});
   const line=(a:Point,b:Point,tone:Tone,dashed=false)=>add({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,dashed},tone);
@@ -189,22 +189,22 @@ export function magneticProjectionScene(s:Magnetic3dState,p:Magnetic3dParams,lay
     for(const points of lines){const projected=points.map(side);poly(projected,'field');direction(projected,'field',.045*R);}
   }
   if(wire){
-    const center={x:2.45,y:2.0*R},scale=.52,section=(p:{x:number;y:number}):Point=>({x:center.x+scale*p.x,y:center.y+scale*p.y});
-    const half=1.1*R,lo={x:center.x-half,y:center.y-half},hi={x:center.x+half,y:center.y+half};
+    const center=inset??{x:2.45,y:2.0*R},ratio=inset?.ratio??1,gap=inset?.gap??.16*R,scale=.52*ratio,section=(p:{x:number;y:number}):Point=>({x:center.x+scale*p.x,y:center.y+scale*p.y});
+    const half=1.1*R*ratio,lo={x:center.x-half,y:center.y-half},hi={x:center.x+half,y:center.y+half};
     add({kind:'rect',x:lo.x,y:lo.y,width:2*half,height:2*half},'muted');
-    label(center.x,hi.y+.16*R,'横截面 x-y · +z 出纸面','muted');
+    label(center.x,hi.y+gap,'横截面 x-y · +z 出纸面','muted');
     if(layers.has('fieldLines3d')){
       const mid=getMagneticDisplayFieldLines(p).filter(q=>Math.abs(q[0]?.z??99)<1e-9);
-      for(const q of mid){const pts=q.map(section);poly(pts,'field');direction(pts,'field',.035*R);}
+      for(const q of mid){const pts=q.map(section);poly(pts,'field');direction(pts,'field',.035*R*ratio);}
     }
     if(layers.has('conductors')){
       const xs=p.geometryType==='straight-wire'?[0]:[-.8*R,.8*R];
-      for(const x of xs){const a=section({x,y:0}),r=.08*R;circle(a.x,a.y,r,'wire');
+      for(const x of xs){const a=section({x,y:0}),r=.08*R*ratio;circle(a.x,a.y,r,'wire');
         if(p.currentI>0)circle(a.x,a.y,.022*R,'wire',true);
         if(p.currentI<0){const d=r*.55;line({x:a.x-d,y:a.y-d},{x:a.x+d,y:a.y+d},'wire');line({x:a.x-d,y:a.y+d},{x:a.x+d,y:a.y-d},'wire');}
       }
     }
-    label(center.x,lo.y-.16*R,p.geometryType==='parallel-wires'?'侧视重合 · 截面分离':'有限导线 · 横截面','muted');
+    label(center.x,lo.y-gap,p.geometryType==='parallel-wires'?'侧视重合 · 截面分离':'有限导线 · 横截面','muted');
   }
   poly(s.trail.map(side),'trail');const pos=side(s.position);circle(pos.x,pos.y,Math.max(.033,.04*R),'trail',true);
   if(layers.has('handednessTriad')){
@@ -465,7 +465,19 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
     const noForce=p.geometryType==='uniform-helix'&&(p.uniformBz===0||p.vPerp===0||p.qOverM===0);
     const boundaryCaption=p.uniformBz===0?'B=0 · 无洛伦兹力':p.vPerp===0?'沿轴向入射 · 无洛伦兹力':'q/m=0 · 无洛伦兹力';
     const reserved=[...(v.hostLabelObstacles??[])];
-    for(const [i,{primitive:q,tone,solid}] of magneticProjectionScene(s,p,layers).entries()){
+    // The transverse x-y section is a detached inset, NOT a particle
+    // position in the main z-y coordinate system. Keep its frame clear of
+    // the top legend and floating right inspector on the teacher surface.
+    // Preserve isotropic scale and separate it from the -2 m field stroke.
+    const wireInset=()=>{
+      const origin=m.toScreen(0,0);
+      const half=Math.max(22,Math.min(v.width*.14,(Math.min(v.height*.65,origin.y)-146)/2));
+      const at=Math.max(half+16,Math.min(v.width*.237,m.toX(-2)-half-24));
+      return {x:(at-origin.x)/m.ppm,y:(origin.y-82-half)/m.ppm,
+        ratio:half/(1.1*Math.max(.2,p.radiusR)*m.ppm),gap:(projectionFont*.6+6)/m.ppm};
+    };
+    const inset=p.geometryType==='straight-wire'&&v.width>=600&&v.height>=440?wireInset():undefined;
+    for(const [i,{primitive:q,tone,solid}] of magneticProjectionScene(s,p,layers,inset).entries()){
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='field'?1.2:tone==='muted'?1.2:2.4;
       ctx.globalAlpha=tone==='field'&&q.kind==='polyline'?.55:1;ctx.shadowBlur=!paper&&tone!=='muted'&&q.kind!=='text'?tone==='field'?3:6:0;ctx.shadowColor=color;
       if(q.kind==='text'){const a=m.toScreen(q.x,q.y);labels.push({id:'e10-flat-'+i,x:a.x,y:a.y,text:q.text,color,font:projectionFont+'px sans-serif',height:projectionFont+5});}

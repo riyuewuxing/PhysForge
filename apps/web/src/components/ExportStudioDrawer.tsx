@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Camera, Check, Copy, Download, FileCode2, Film, Image as ImageIcon, Square, X } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
-import { resolveInitialCameraTransform, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, resolveInitialCameraTransform, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 import { useClassroomStore } from '../store/useClassroomStore.js';
 import '../secondary-reference.css';
 import {
@@ -76,6 +76,46 @@ function strobeViewport(plugin: AnySimulationPlugin, params: ParamRecord, state:
     default:
       return vp;
   }
+}
+
+// A stroboscope marks the moving charge at the actual sampled times.
+// Repainting the field, the complete path and numerical captions with every
+// exposure made stale arrows/labels as dark as the current ones. Preserve ALL
+// sampled centres and paint the actual final field and vectors once.
+function chargeExposures(
+  id: string, params: ParamRecord, sampled: readonly { state: unknown }[], layers: ReadonlySet<string>, vp: Viewport
+) {
+  const magnetic = id === 'em-3d-magnetic-fields';
+  if (sampled.length < 2 || (!magnetic && (id !== 'em-electrostatic-field' || !layers.has('particle')))) return;
+  const points = sampled.map(({state: value}) => {
+    if (!value || typeof value !== 'object') return;
+    if (magnetic && 'position' in value) {
+      const p = value.position;
+      if (p && typeof p === 'object' && 'z' in p && 'y' in p &&
+          typeof p.z === 'number' && typeof p.y === 'number') return { x: p.z, y: p.y };
+    }
+    if (!magnetic && 'px' in value && 'py' in value &&
+        typeof value.px === 'number' && typeof value.py === 'number') return { x: value.px, y: value.py };
+  });
+  if (!points.every(p => p && Number.isFinite(p.x) && Number.isFinite(p.y))) return;
+  // Fit the original frame AND the sampled track once. Keep the old scale
+  // for in-bounds motion. No per-sample zoom or coordinate clamp.
+  const old = createWorldMapper(vp);
+  const pixels = points.map(p => old.toScreen(p!.x, p!.y));
+  const radius = typeof params.radiusR === 'number' ? Math.max(.6, params.radiusR) : 1;
+  const room = magnetic ? old.len(.79 * radius) + 27 : 14;
+  const loX = Math.min(0, ...pixels.map(p => p.x - room));
+  const hiX = Math.max(vp.width, ...pixels.map(p => p.x + room));
+  const loY = Math.min(0, ...pixels.map(p => p.y - room - 16));
+  const hiY = Math.max(vp.height, ...pixels.map(p => p.y + room + 16));
+  const k = Math.min(vp.width / (hiX - loX), vp.height / (hiY - loY));
+  const origin = old.toScreen(0, 0);
+  const paper = k === 1 ? vp : { ...vp, scale: vp.scale * k,
+    offsetX: (origin.x - (loX + hiX) / 2) * k + vp.width * .05,
+    offsetY: (origin.y - (loY + hiY) / 2) * k };
+  const mapper = createWorldMapper(paper);
+  return { paper, dots: points.map(p => mapper.toScreen(p!.x, p!.y)),
+    color: magnetic ? '#b45309' : '#047857', radius: Math.max(3, mapper.len(.04)) };
 }
 
 interface ExportStudioDrawerProps {
@@ -211,18 +251,28 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
         ? frames
         : Array.from({ length: 12 }, (_, idx) => frames[Math.floor((idx * (frames.length - 1)) / 11)]!);
     const layerSet = new Set(activeLayers);
-    const vp = strobeViewport(plugin, params, latestState);
+    const original = strobeViewport(plugin, params, latestState);
+    const exposures = chargeExposures(plugin.meta.id, params, sampled, layerSet, original);
+    const vp = exposures?.paper ?? original;
     const blob = await renderStrobeCompositePng(
       vp.width,
       vp.height,
       sampled,
-      (ctx, frame) => {
+      (ctx, frame, _alpha, index) => {
+        if (exposures && index < sampled.length - 1) {
+          const dot = exposures.dots[index]!;
+          ctx.fillStyle = exposures.color;
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, exposures.radius, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
         plugin.renderCanvas(ctx, frame.state, params, vp, layerSet);
       },
       '#ffffff'
     );
     downloadBlob(blob, `${plugin.meta.id}-strobe.png`);
-    setStatusText(`已合成 ${sampled.length} 帧频闪长图 PNG（${(blob.size / 1024).toFixed(1)} KB）`);
+    setStatusText(`已合成 ${sampled.length} 帧频闪长图 PNG（${(blob.size / 1024).toFixed(1)} KB）${exposures ? '；圆点为各次位置，标注与矢量为末帧' : ''}`);
   };
 
   const handleToggleRecord = async () => {
