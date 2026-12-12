@@ -618,6 +618,21 @@ export function stepSandbox(
   return {nextState:state,events:[],advancedTime:0};
 }
 
+/**
+ * A finite horizontal rail, not a pendulum. These are geometric distances from
+ * the right edge, not solver contact flags or interpolated event times.
+ * Positive clearance means even the leftmost point is beyond the support.
+ */
+export function cradleReadings(state: SandboxState) {
+  const rail = state.bodies.find(b => b.id === 'floor')!;
+  const ball = state.bodies.find(b => b.id === 'c3')!;
+  const offset = ball.x - (rail.x + rail.halfW);
+  return {
+    lastBallX: ball.x, lastBallY: ball.y, lastBallVx: ball.vx, lastBallVy: ball.vy,
+    railOffsetM: offset, railClearanceM: offset - ball.halfW
+  };
+}
+
 export function computeObservables(
   state: SandboxState,
   params: SandboxParams
@@ -641,7 +656,7 @@ export function computeObservables(
     ...(params.scenario==='atwood-constrained'?{atwoodAtLimit:state.terminal==='pulley-contact'?1:0}:{}),
     ...(params.scenario==='incline-slide'?{sliderY:firstDyn!.y,sliderVy:firstDyn!.vy,sliderAngle:firstDyn!.angle}:{}),
     ...(params.scenario==='elastic-collision'?{secondaryVx:state.bodies.find(b=>b.id==='b2')!.vx}:{}),
-    ...(params.scenario==='newtons-cradle'?{lastBallVx:state.bodies.find(b=>b.id==='c3')!.vx}:{}),
+    ...(params.scenario==='newtons-cradle'?{...cradleReadings(state),mechanicalEnergyJ:ke+pe}:{}),
     engineUnavailable:state.terminal==='engine-unavailable'?1:0
   };
 }
