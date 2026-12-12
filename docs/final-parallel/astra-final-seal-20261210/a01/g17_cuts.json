@@ -1,0 +1,20 @@
+{
+ "pins": {
+  "apps/web/src/components/ExportStudioDrawer.tsx": [
+   "d5b5462fccb9b88aa138c899d75a26218dea64f7",
+   "fda7fb1656c805b49981638111b65d868608291b"
+  ]
+ },
+ "cuts": [
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "  const paper = k === 1 ? vp : { ...vp, scale: vp.scale * k,\n    offsetX: (origin.x - (loX + hiX) / 2) * k + vp.width * .05,\n    offsetY: (origin.y - (loY + hiY) / 2) * k };\n  const mapper = createWorldMapper(paper);",
+   "replace": "  // The uniform field and plates are the scale reference. A long free\n  // drift must not compress a three-point construction to the width of a\n  // single caption. Grow the actual PNG paper before reducing world scale.\n  // Use the same affine map for all instants; no clamping of positions.\n  const extend = !magnetic && (params.mode === 'uniform-three-point' || params.mode === 'deflection-tube');\n  // In a three-point construction a 13px caption is wider than the\n  // distance between adjacent equipotentials at the old 134.4 px/m.\n  // Reserve print density for those same measured contour intervals.\n  const quality = params.mode === 'uniform-three-point' ? 2.4 : 1;\n  const fit = extend ? Math.min(quality, 4064 / Math.max(hiX - loX, hiY - loY)) : k;\n  const size = (span: number, min: number) => extend\n    ? Math.max(min, Math.min(4096, Math.ceil(span * fit + 32 * Math.max(0, 1 - fit)))) : min;\n  const width = size(hiX - loX, vp.width), height = size(hiY - loY, vp.height);\n  const paper = k === 1 && fit === 1 ? vp : { ...vp, width, height,\n    scale: vp.scale * fit * (Math.min(vp.width, vp.height) / Math.min(width, height)),\n    offsetX: (origin.x - (loX + hiX) / 2) * fit + width * .05,\n    offsetY: (origin.y - (loY + hiY) / 2) * fit };\n  const mapper = createWorldMapper(paper);"
+  },
+  {
+   "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+   "find": "    const vp = exposures?.paper ?? original;",
+   "replace": "    const vp: Viewport = exposures?.paper ?? original;\n    if (exposures && plugin.meta.id === 'em-electrostatic-field' && params.mode === 'uniform-three-point') {\n      // Supply the normal owner with the *actual paper* obstacles. In\n      // particular the triangle sides and levels are not axis-aligned.\n      // Sample along them, not their enclosing box, so a gap stays a gap.\n      const map = createWorldMapper(vp);\n      const occupied = exposures.dots.map(({ x, y }) => ({\n        x, y, width: 2 * (exposures.radius + 3), height: 2 * (exposures.radius + 3)\n      }));\n      type Point = { x: number; y: number };\n      const segment = (p: Point, q: Point) => {\n        const a = map.toScreen(p.x, p.y), b = map.toScreen(q.x, q.y);\n        const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 5));\n        for (let i = 0; i <= n; i++) occupied.push({\n          x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n, width: 9, height: 9\n        });\n      };\n      for (const item of diagramIr.primitives) {\n        if (item.kind === 'polyline' || item.kind === 'trajectory') {\n          if (item.dashed && !layerSet.has('equipotentials')) continue;\n          const points = item.points;\n          for (let i = 1; i < points.length; i++) segment(points[i - 1]!, points[i]!);\n          if (item.kind === 'polyline' && item.closed && points.length > 2) segment(points[points.length - 1]!, points[0]!);\n        } else if (item.kind === 'line' && (!item.dashed || layerSet.has('equipotentials'))) {\n          segment({x: item.x1, y: item.y1}, {x: item.x2, y: item.y2});\n        }\n      }\n      vp.hostLabelObstacles = [...(vp.hostLabelObstacles ?? []), ...occupied];\n    }"
+  }
+ ]
+}
