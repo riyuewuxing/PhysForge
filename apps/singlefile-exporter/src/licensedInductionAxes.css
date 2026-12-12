@@ -1,0 +1,29 @@
+/* E04 can carry two different units. Pay for both complete numerical axes
+ * and both unit labels before allocating the visible sample plot. No scale,
+ * tick precision, trace, interaction or display resolution is discarded. */
+@media(min-width:900px){
+ [data-model-id="em-induction-double-rod"][data-licensed-pupil-projection="yes"] main:has(>aside[hidden])>section:has(>div:not([hidden]) [data-testid="sf-uplot"]) {
+   grid-template-columns:minmax(0,1fr) clamp(364px,32.5vw,538px); padding-block:2px;
+ }
+ [data-model-id="em-induction-double-rod"][data-licensed-pupil-projection="yes"] [data-scalar-group][data-clear-lane="yes"] {
+   left:var(--pf-free-x)!important;top:var(--pf-free-y)!important;
+ }
+}
+
+[data-model-id="em-induction-double-rod"] header:has(#sf-induction-owner-editor) {position:relative}
+#sf-induction-owner-editor:empty {display:none}
+[data-model-id="em-induction-double-rod"] header:has(#sf-induction-owner-editor:not(:empty)) > :not(#sf-induction-owner-editor) {visibility:hidden}
+#sf-induction-owner-editor:not(:empty) {
+  position:absolute;inset:0;z-index:30;overflow:auto;display:flex;align-items:flex-start;gap:8px;
+  padding:3px 8px;border-bottom:1px solid var(--pf-border);
+  background:var(--pf-surface);color:var(--pf-text);
+}
+#sf-induction-owner-editor > button {
+  flex:0 0 auto;padding:4px 7px;min-height:30px;border:1px solid var(--pf-border);
+  border-radius:6px;background:var(--pf-surface-elevated);font-size:12px;
+}
+#sf-induction-owner-editor > div {
+  position:static !important;flex:1;width:auto !important;max-height:none !important;
+  display:flex;flex-wrap:wrap;gap:3px 8px;align-items:start;padding:2px 4px !important;
+}
+#sf-induction-owner-editor form {flex:1 1 120px;min-width:95px;max-width:180px}

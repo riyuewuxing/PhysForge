@@ -208,6 +208,14 @@ const added = {
     "pump-injection-stages",
     "pump-zero-stroke",
     "vacuum-pump-boyle-strokes"
+  ],
+  "em-induction-double-rod": [
+    "double-rod-constant-force",
+    "double-rod-momentum-conservation",
+    "single-rod-battery-drive",
+    "single-rod-capacitor",
+    "single-rod-ideal-cap-constant-force",
+    "unequal-double-rod-momentum"
   ]
 };
 const layoutByClassroom={
@@ -223,7 +231,13 @@ const layoutByClassroom={
   "thermo-piston-gas-laws/pump-zero-stroke": "licensedThermoHeading",
   "mech-constrained-velocity/dual-rope-asymmetric": "licensedMotionTrace",
   "mech-constrained-velocity/ladder-sliding-wall": "licensedMotionTrace",
-  "mech-constrained-velocity/wedge-vertical-rod": "licensedMotionTrace"
+  "mech-constrained-velocity/wedge-vertical-rod": "licensedMotionTrace",
+  "em-induction-double-rod/double-rod-constant-force": "licensedInductionAxes",
+  "em-induction-double-rod/double-rod-momentum-conservation": "licensedInductionAxes",
+  "em-induction-double-rod/single-rod-battery-drive": "licensedInductionAxes",
+  "em-induction-double-rod/single-rod-capacitor": "licensedInductionAxes",
+  "em-induction-double-rod/single-rod-ideal-cap-constant-force": "licensedInductionAxes",
+  "em-induction-double-rod/unequal-double-rod-momentum": "licensedInductionAxes"
 };
 export function licensedPupilProjectionPlugin(model,authored,embedded) {
   const layout=layoutByClassroom[model+"/"+authored];
@@ -246,10 +260,16 @@ export function licensedPupilProjectionPlugin(model,authored,embedded) {
     ["        <div className=\"flex flex-wrap items-center gap-1.5\">","        <div id=\"sf-thermal-owner-editor\" role=\"region\" aria-label=\"循环图局部输入\" />\n        <div className=\"flex flex-wrap items-center gap-1.5\">"],
     ["<DirectScalarControls key={String(params.mode??params.sceneMode??'')}","<DirectScalarControls renderEditor={element=>{const slot=(params.mode==='cycle-carnot'||params.mode==='cycle-rect-pv') ? document.getElementById('sf-thermal-owner-editor') : null;return slot?createPortal(<><button type='button' data-testid='sf-thermal-end-local-edit' onClick={()=>{const trigger=document.querySelector<HTMLButtonElement>('[data-scalar-group] button[aria-expanded=true]');trigger?.click();trigger?.focus();}}>返回课堂</button>{element}</>,slot):element;}} key={String(params.mode??params.sceneMode??'')}"]
   );
+  const induction=layout==="licensedInductionAxes";
+  if(induction)edits.push(
+    ["        <div className=\"flex flex-wrap items-center gap-1.5\">","        <div id=\"sf-induction-owner-editor\" role=\"region\" aria-label=\"导轨图局部输入\" />\n        <div className=\"flex flex-wrap items-center gap-1.5\">"],
+    ["<DirectScalarControls key={String(params.mode??params.sceneMode??'')}","<DirectScalarControls renderEditor={element=>{const slot=(licensedProjection&&matchMedia('(min-width:900px)').matches) ? document.getElementById('sf-induction-owner-editor') : null;return slot?createPortal(<><button type='button' data-testid='sf-induction-end-local-edit' onClick={()=>{const trigger=document.querySelector<HTMLButtonElement>('[data-scalar-group] button[aria-expanded=true]');trigger?.click();trigger?.focus();}}>返回课堂</button>{element}</>,slot):element;}} key={String(params.mode??params.sceneMode??'')}"]
+  );
+  if(induction)edits.push(["    ctx.restore();\n  };\n\n  const syncPlot =","    ctx.restore();\n    reserveInductionInk(directScalarRoot.current,directScalarSurface.current,canvas,th);\n  };\n\n  const syncPlot ="]);
   return [{name:'physforge-explicit-native-classroom-projection',enforce:'pre',transform(code,id){
     if(!id.replace(/\\/g,'/').endsWith('/src/SingleFileApp.tsx'))return null;
     if(additional){const dep=edits.find(r=>r[0]==='waveNodeSpan,zeroExcitationScope]);');if(!dep)this.error('licensed chart effect contract changed');dep[1]=dep[1].replace(',licensedProjection,',",licensedProjection && matchMedia('(min-width:900px)').matches,");}
     for(const [from,to]of edits){if(code.split(from).length!==2)this.error('Pupil native adapter requires source review: '+from.slice(0,45));code=code.replace(from,()=>to);}
-    return {code:(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './licensedPupilProjection.js';\n"+code,map:null};
+    return {code:(induction?"import {createPortal} from 'react-dom'; import {reserveInductionInk} from './licensedInductionInk.js';\n":"")+(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './licensedPupilProjection.js';\n"+code,map:null};
   }}];
 }
