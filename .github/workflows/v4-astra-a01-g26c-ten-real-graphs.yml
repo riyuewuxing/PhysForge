@@ -1,0 +1,45 @@
+name: 'A01 G26c: independently recompute 10 technical decisions and 200 paired originals'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g26c-ten-real-graphs.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: 6abab68e1ec1097c286ae7f3dc20a9ce1ddd444b
+  PF_UI_PRODUCT: '6abab68e1ec1097c286ae7f3dc20a9ce1ddd444b'
+jobs:
+  ledger:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Recompute analytic values, dispositioned exclusions and both actual hosts
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          git sparse-checkout list | grep -Fx "/$A01/"
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          mkdir evidence
+          python3 "$A01/g26c_measure.py" | tee evidence/g26c.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-G26c-science-actual
+          path: evidence
+          if-no-files-found: error
+          retention-days: 30
