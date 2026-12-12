@@ -1,0 +1,15 @@
+{
+  "pins": {
+    "simulations/modern-rutherford-bohr/plugin.ts": [
+      "4c871a90186cc5cae6facdd17a817022a43e8723",
+      "d8db459d378882b35670d04feeeb2842dbfc94cd"
+    ]
+  },
+  "cuts": [
+    {
+      "path": "simulations/modern-rutherford-bohr/plugin.ts",
+      "find": "        labels.push({id:'atomic-'+i,x:q.x+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text,color,font:labelFont,height:labelHeight});",
+      "replace": "        // Landscape: the emission control keeps a fixed CSS footprint even\n        // when the level scale contracts. Retain a 12 px gutter to its right\n        // (12 px offset and 64 px control), without moving the energy scale or native export.\n        const centerX=s.mode==='bohr'&&v.text.startsWith('氢原子能级')&&viewport.width>=viewport.height\n          ?Math.max(q.x,Math.min(viewport.width-4-w/2,m.toX(-2.35)+88+w/2)):q.x;\n        labels.push({id:'atomic-'+i,x:centerX+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text,color,font:labelFont,height:labelHeight});"
+    }
+  ]
+}
