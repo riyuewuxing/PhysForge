@@ -1,0 +1,60 @@
+name: 'G23 independent evidence accounting and explicit fail-closed terminal pass'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g23-whole-accounting.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: cff262d6ba498463ff69aa107bc732a9e197fd2e
+  PF_UI_PRODUCT: 'cff262d6ba498463ff69aa107bc732a9e197fd2e'
+jobs:
+  ledger:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /docs/final-parallel/sol-closure-20261210/p03/STOCK_RECONCILIATION.tsv
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Original cohort, unchanged G21 checker on pre-G23 ledger snapshot and actual two-host observations
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          git sparse-checkout list | grep -Fx "/$A01/"
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content pnpm-lock.yaml scripts;do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")";done
+          mkdir -p evidence/prior
+          for f in "$A01"/*; do
+            test -f "$f" || continue
+            case "$(basename "$f")" in
+              FINAL_CLOSURE_LEDGER.*|FINAL_GATE_MATRIX.*|EVIDENCE_INDEX.json|check_active_g21.py)
+                git show "1b8451a040d25df78b8869d7491f73428aa197d4:$f" > "evidence/prior/$(basename "$f")";;
+              *) ln -s "$GITHUB_WORKSPACE/$f" "evidence/prior/$(basename "$f")";;
+            esac
+          done
+          python3 evidence/prior/check_active_g21.py > evidence/prior-accounting.json
+          python3 "$A01/g23_independent_actions.py" > evidence/independent.txt
+          python3 "$A01/check_ledger.py" > evidence/cf3a-history.json
+          python3 "$A01/check_active_g23.py" > evidence/accounting.json
+      - name: Original closure requirement (intentionally red while any executable obligations remain)
+        run: python3 "$A01/check_active_g23.py" --require-terminal | tee evidence/terminal.json; exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-G23-exact-IDs-only
+          path: |
+            evidence/*.json
+            evidence/*.txt
+          if-no-files-found: error
+          retention-days: 30
