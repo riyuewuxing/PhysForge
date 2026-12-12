@@ -1,0 +1,61 @@
+{
+  "product": "fe44eb8ee3e2479220dafddb950ab4ca7adc1afc",
+  "legacyProduct": "469323f1592d3e9f49d907652f3f57d7c73f6792",
+  "legacyCanonical": "2f373a5f7d41062c38dcf75fa902ebd877210812",
+  "actualSourcePins": {
+    "apps/singlefile-exporter/b4-compression.mjs": "45b1767b34f58e56bc511a8e74105b009534a47d",
+    "apps/singlefile-exporter/b4-standalone-han.mjs": "f179ca274a7827d69f73565e547e4f44a05a3da2",
+    "apps/singlefile-exporter/export.mjs": "359c06d3fefa106f696e01b46348d0d4715565a9",
+    "apps/singlefile-exporter/licensed-pupil-projection.mjs": "4f73a606e5aace1897763d86e32c8d39fc1055b6",
+    "apps/singlefile-exporter/package.json": "fbd199d834391e0b58b32aa9d12ba30bb269bad9",
+    "apps/singlefile-exporter/src/SingleFileApp.tsx": "84bea6359053ef0e4ecf8905c7230b3e5c7866ad",
+    "apps/singlefile-exporter/src/licensedPupilProjection.css": "ea3834a9520a88186a6183f032f535d20c701914",
+    "apps/singlefile-exporter/src/licensedPupilProjection.ts": "c65c345e5ebf1c66273424fded1543ef65c96757",
+    "scripts/audit-v4-p03-b4-cap.mjs": "2f373a5f7d41062c38dcf75fa902ebd877210812",
+    "apps/singlefile-exporter/src/licensedThermalOwnerLane.css": "a6e8197050f53285dfd00dfe1be5f1ad34609642",
+    "apps/singlefile-exporter/src/licensedPupilViewportBudget.css": "af300305a11e568865e9965289d1db9320a49d67",
+    "apps/singlefile-exporter/src/licensedMotionTrace.css": "b901592fa6e58bd29ee1452050ec4b1fca8d144b",
+    "apps/singlefile-exporter/src/licensedThermoHeading.css": "f328cf8d76e53ae14aa6a50e856db8c06fd0aa20",
+    "apps/web/src/index.css": "3c726e66b40090509a36526dc590c9cdace1801a",
+    "apps/singlefile-exporter/src/licensedInductionInk.ts": "2c7b1c048301dfde6bfd2283f924d76b9e8ea0d6",
+    "apps/singlefile-exporter/src/licensedInductionAxes.css": "cf20197d0f269774ba06fe5020e1bcd51fdae027",
+    "apps/singlefile-exporter/src/licensedInlineTrace.ts": "3622542f0928ac9bcaea01426f25b77378f26ff8",
+    "apps/singlefile-exporter/src/licensedCompactLab.css": "d6f73e621f87f9f77922bb242d3b83802d6d8305",
+    "apps/singlefile-exporter/src/licensedSpectrumTrace.css": "0d4cb9890168d36e44782e0250a2d768ade02ef4",
+    "apps/singlefile-exporter/src/licensedPanelTrace.css": "8b73c72da349d7482f265e961c670308e180ee54",
+    "apps/web/src/components/DirectScalarControls.tsx": "af25732cce6d4209f929bfd2ebb4c951708f4da1",
+    "apps/web/vite.config.ts": "8d994d15bbeaf6f2e33174cf14440b1d1319a6ed",
+    "simulations/em-capacitor-millikan/layout.ts": "ee33453b5db7f8ccf533251bec49274b524c188d",
+    "simulations/em-capacitor-millikan/plugin.ts": "a66836eb8a10f17c83c6bfecd0fb7752e401284a",
+    "simulations/thermo-cycles-kinetic-md/plugin.ts": "cd2678f776bbc7db0f092ba485a1aea43a62e73b",
+    "simulations/em-electrostatic-field/plugin.ts": "cafbc9cffe60dfc8df63a8f6e168a30f0d7d7d3e",
+    "apps/web/src/components/ExportStudioDrawer.tsx": "576e77c29eed1bb895b0594f8b13ba8d9261dbc7"
+  },
+  "originalNames": [
+    "elastic-equal-mass",
+    "inelastic-collision"
+  ],
+  "legacyFrozenFiles": [
+    [
+      "elastic-equal-mass",
+      2499920,
+      "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+    ],
+    [
+      "inelastic-collision",
+      2499921,
+      "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+    ]
+  ],
+  "priorRun": 48780932719,
+  "priorRunner": "11feda73db85e5b4b3611d4129122b8b1a3507df",
+  "canonicalCurrent": "EXPECTED_RED__ORIGINAL_FROZEN_SOURCE_FINGERPRINT_CHANGED__NOT_A_CURRENT_PASS",
+  "observed": [
+    "2026-12-11T12:18:45.1826873Z AssertionError [ERR_ASSERTION]: single-file exporter pin changed; stop and re-review",
+    "2026-12-11T12:18:45.1833692Z   actual: '359c06d3fefa106f696e01b46348d0d4715565a9',",
+    "2026-12-11T12:18:45.1834290Z   expected: '59420cf3679a80f45b795fa1c4e65433c43fc6a4',"
+  ],
+  "before": "Native original unmodified verifier, source 4693, passed the byte-immutable historical fixtures in 48767341602. 2FEB is required to change these two HTML files to repair their actual projector; the actual current original tool rightfully exits 1 rather than certifying a different source. Original threshold and both exact frozen originals are retained. Use companion verification below for new technical candidates, not formal acceptance of a new fingerprint.",
+  "priorValidatedProduct": "2feb0ea9201d5eb2ac606788fe2fdd2df1dadcd9",
+  "scope": "Current direct builds. The 2FEB receipts are distinct historical negatives/reference; full authorized checks are separate jobs; no mixed fixture, formal status or B4 reference substitution."
+}
