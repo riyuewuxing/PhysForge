@@ -1,0 +1,75 @@
+{
+  "product": "88e8e8e4561ab45252dbb1faf61d5ae768a40c1d",
+  "prior": "cff262d6ba498463ff69aa107bc732a9e197fd2e",
+  "rows": [
+    {
+      "id": "builder-custom-ode-lab/harmonic-undamped",
+      "model": "builder-custom-ode-lab",
+      "key": "harmonic-undamped",
+      "file": "harmonic-undamped.html",
+      "bytes": 2191055,
+      "sha256": "3c7368f71dd8f78d42e0dd4056e1fece92beb5eaa725e434ea2da3b792bbefd4",
+      "origin": "88e8e8e4561ab45252dbb1faf61d5ae768a40c1d"
+    },
+    {
+      "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+      "model": "builder-custom-ode-lab",
+      "key": "kepler-elliptical-orbit",
+      "file": "kepler-elliptical-orbit.html",
+      "bytes": 2191061,
+      "sha256": "e49eaffbd45ec0ec03577f7ba2c2f43e777c58e437f3a805821bd6bed2d3b54e",
+      "origin": "88e8e8e4561ab45252dbb1faf61d5ae768a40c1d"
+    },
+    {
+      "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+      "model": "builder-custom-ode-lab",
+      "key": "lagrangian-driven-pendulum",
+      "file": "lagrangian-driven-pendulum.html",
+      "bytes": 2191064,
+      "sha256": "e8a28f9ca66ae7fe59b4628fa664408a5e992264691045455d4f52e223d66479",
+      "origin": "88e8e8e4561ab45252dbb1faf61d5ae768a40c1d"
+    },
+    {
+      "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+      "model": "builder-custom-ode-lab",
+      "key": "nonlinear-duffing-expr",
+      "file": "nonlinear-duffing-expr.html",
+      "bytes": 2191060,
+      "sha256": "41048c0b37aabb6531352ce51bdafbbae0d3fb658c65fbf05e42909fdd735669",
+      "origin": "88e8e8e4561ab45252dbb1faf61d5ae768a40c1d"
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+      "model": "comp-chaos-normal-coriolis",
+      "key": "coupled-normal-modes-beat",
+      "file": "coupled-normal-modes-beat.html",
+      "bytes": 2193358,
+      "sha256": "3be8380c016a8dc4d58727646b026323675b5d8783be0aabeed4d176b2edf846",
+      "origin": "cff262d6ba498463ff69aa107bc732a9e197fd2e"
+    }
+  ],
+  "map": {
+    "audit-dot-direct-b5-central-conservation-r492.mjs": {
+      "name": "g24d_measured_kepler.mjs",
+      "original": "3522ffb52fcff8364c911721f611ce89ed0b07df",
+      "bound": "ee9bd657e240315d7e9ac4cd0bb649f95c677144",
+      "find": "spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',preset,'--out',html]",
+      "replace": "spawnSync('cp',['--','offline/'+preset+'.html',html]"
+    },
+    "audit-dot-direct-b5-two-classroom-odes-r484.mjs": {
+      "name": "g24d_measured_nonlinear.mjs",
+      "original": "653fa6a12c43559a9f815139d84eb604e6cf9638",
+      "bound": "634ae0df85cc1f99277e4c815af535cc83004824",
+      "find": "spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',q.preset,'--out',html]",
+      "replace": "spawnSync('cp',['--','offline/'+q.preset+'.html',html]"
+    },
+    "audit-dot-direct-b5-presentation-r499.mjs": {
+      "name": "g24d_measured_native.mjs",
+      "original": "b5ccb24f95b18cc2b0b746d44b46f8fbfcffe538",
+      "bound": "4a7a3ed09eeea6f427877fc0c5ca248c2cb56f2f",
+      "find": "spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',f.preset,'--out',html]",
+      "replace": "spawnSync('cp',['--','offline/'+f.preset+'.html',html]"
+    }
+  },
+  "scope": "Four B5 pupils exactly as exported on current build. One unchanged G23 coupled-mode stock kept as an explicit non-B5 control, not a new native compilation. Unmodified reporter and all view/physics/interaction checks. Three runners use a real checked cp exit for obtaining the already compiled artifact, no exporter in the no-sim checkout."
+}

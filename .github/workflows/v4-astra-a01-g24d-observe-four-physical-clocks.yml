@@ -1,0 +1,171 @@
+name: 'A01 G24d real clocks, authentic edited states and authenticated individual HTML'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-seal-a01-20261210']
+    paths: ['.github/workflows/v4-astra-a01-g24d-observe-four-physical-clocks.yml']
+permissions: {contents: read, actions: read}
+env:
+  A01: docs/final-parallel/astra-final-seal-20261210/a01
+  PF_PRODUCT: '88e8e8e4561ab45252dbb1faf61d5ae768a40c1d'
+  PF_UI_PRODUCT: '88e8e8e4561ab45252dbb1faf61d5ae768a40c1d'
+  PF_ARTIFACT_SHA: 7c47efd9f48f4214430f4c1fd3cac4737b94a759
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      matrix: {lane: [dynamics,kepler,nonlinear,native,oscillators]}
+      max-parallel: 4
+    env:
+      PF_BASE: pages
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/visual-audit.mjs
+            /scripts/presentation-renderer-audit.mjs
+            /AGENTS.md
+            /package.json
+            /pnpm-lock.yaml
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-final-seal-20261210/a01/
+      - name: Check exact source and positive allowlist before dependencies; no registrations or simulations checked out
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-seal-a01-20261210
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          git sparse-checkout list | grep -Fx "/AGENTS.md"
+          git sparse-checkout list | grep -Fx "/docs/final-parallel/astra-final-seal-20261210/a01/"
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml; do test "$(git rev-parse "HEAD:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"; done
+          mkdir -p evidence/gold
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Install only the lockfile root tools; no model or mixed test sources exist
+        run: |
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g24d-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 48995726691
+          github-token: ${{ github.token }}
+          path: native-bases
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g24d-production-build
+          repository: riyuewuxing/PhysForge
+          run-id: 48995726691
+          github-token: ${{ github.token }}
+          path: proof
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Require every byte of the promoted product for the requested Web base before entering the browser
+        run: |
+          set -euo pipefail
+          mkdir -p apps/web evidence
+          mv "native-bases/$PF_BASE-dist" apps/web/dist
+          (cd apps/web/dist;find . -type f -print0|sort -z|xargs -0 sha256sum)>evidence/bound-files.txt
+          cmp evidence/bound-files.txt "$(find proof -name "$PF_BASE.SHA256SUMS" -print -quit)"
+          test "$(wc -l <evidence/bound-files.txt)" = 648
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
+          test "$(jq -er .product proof/p03-closure-build/$PF_BASE.json)" = "$PF_PRODUCT"
+          test "$(jq -er .source proof/p03-closure-build/$PF_BASE.json)" = "$PF_ARTIFACT_SHA"
+
+          test "$(git hash-object "$A01/unsigned_classroom_21.json")" = "4c1dddda46e5910e312d58543d35482efca3f4e4"
+          test "$(git hash-object "$A01/g24d_four_phase.mjs")" = "cb0ea322bb2dae741362028d0cd2e0d909678124"
+          test "$(sha256sum evidence/bound-files.txt|cut -d ' ' -f1)" = "f92f4eacb400afebf1ac1d2865de22756065adb224329ce39a577f81104747e9"
+          cp -r proof/p03-closure-build/native offline
+          (cd offline;sha256sum -c ../proof/p03-closure-build/b5.SHA256SUMS)
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g23-direct-pupil-c02
+          repository: riyuewuxing/PhysForge
+          run-id: 48991965049
+          github-token: ${{ github.token }}
+          path: control
+      - name: Validate the SHA and manifests of each native lesson before exercising it
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/premerge artifacts/a01-oscillators
+          cp control/units/coupled-normal-modes-beat.html offline/
+          cp control/identity-c02.json offline/
+          for f in harmonic-undamped coupled-normal-modes-beat; do cp "offline/$f.html" artifacts/a01-oscillators/; done
+          test "$(git hash-object "$A01/G24D_PHYSICS_MAP.json")" = "59e3b84390ef56799bef24e900d9aa186e47847d"
+          test "$(git hash-object "$A01/b5_current_dynamics.mjs")" = "1889936f280ab08988fecb07b133bff22248554d"
+          test "$(git hash-object "$A01/g23_oscillators.mjs")" = "f1d4cc54183c16f5a92e42fc1745770bc4dfa41e"
+          test "$(git hash-object "$A01/cf3a_two_oscillator_native_changes.mjs")" = "4f1cdd1a481e31f537fd57ad1e02deced40e3655"
+          python3 - <<'PY'
+          import json,pathlib,hashlib,os,subprocess
+          P=pathlib.Path; A=P(os.environ['A01']); m=json.loads((A/'G24D_PHYSICS_MAP.json').read_bytes())
+          assert m['product']==os.environ['PF_PRODUCT']
+          def rev(*args):return subprocess.check_output(['git',*args]).decode().strip()
+          for k,d in m['map'].items():
+           assert rev('rev-parse',m['product']+':scripts/'+k)==d['original']
+           assert rev('hash-object',str(A/d['name']))==d['bound']
+          for r in m['rows']:
+           b=(P('offline')/r['file']).read_bytes();assert hashlib.sha256(b).hexdigest()==r['sha256'] and len(b)==r['bytes']<2500000
+          assert len(m['rows'])==5 and sum(r['origin']==m['product']for r in m['rows'])==4
+          for folder in ['simulations/comp-chaos-normal-coriolis','apps/singlefile-exporter','packages','pnpm-lock.yaml']:
+           assert rev('rev-parse',m['product']+':'+folder)==rev('rev-parse',m['prior']+':'+folder)
+          for n in ['identity-b5','21-manifest']:
+           (P('offline')/(n+'.json')).write_text(json.dumps(m))
+          P('artifacts/premerge/bound-five.json').write_text(json.dumps(m))
+          PY
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
+          const dist='apps/web/dist',hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const f=path.join(p,e.name);return e.isDirectory()?walk(f):[[path.relative(dist,f),hash(fs.readFileSync(f))]];});
+          const list=walk(dist);assert.equal(list.length,648);
+          const r={source:process.env.PF_PRODUCT,distSha256:hash(JSON.stringify(list)),indexSha256:hash(fs.readFileSync(dist+'/index.html'))};
+          fs.writeFileSync('artifacts/premerge/exact-selected-build.json',JSON.stringify(r,null,2));
+          const by={'builder-custom-ode-lab':['harmonic-undamped','nonlinear-duffing-expr','kepler-elliptical-orbit','lagrangian-driven-pendulum']};
+          const ledger=JSON.parse(fs.readFileSync(process.env.A01+'/FINAL_CLOSURE_LEDGER.json'));for(const [model,ids] of Object.entries(by)){const rows=ledger.rows.filter(x=>x.model===model);assert.deepEqual(rows.map(x=>x.preset).sort(),ids.slice().sort());assert.ok(rows.every(x=>!x.formalSigned&&x.authorization==='AUTHORIZED_ORIGINAL_CLASSROOM_STOCK'&&x.technicalStatus!=='BLOCKED_SCOPE'));}
+          JS
+          export PHYSFORGE_PRODUCT_SHA="$PF_PRODUCT"
+          export PHYSFORGE_BUILD_SHA="$PF_PRODUCT"
+          export PF_E2E_BASE_PATH=/PhysForge/
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          case "$LANE" in
+            dynamics) node "$A01/b5_current_dynamics.mjs";;
+            kepler|nonlinear|native) node "$A01/g24d_measured_$LANE.mjs";;
+            oscillators)
+              rc=0
+              node "$A01/g23_oscillators.mjs" || rc=1
+              for host in file web;do PF_HOST=$host node "$A01/cf3a_two_oscillator_native_changes.mjs" || rc=1;done
+              exit "$rc";;
+            *) exit 4;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-g24d-physical-${{ matrix.lane }}
+          path: |
+            evidence
+            artifacts
+          retention-days: 30
+          if-no-files-found: error
