@@ -178,7 +178,9 @@ z21=eprod['authorized']['static'];assert z21['found']==len(z21['rows'])==209 and
 assert all(t['passing']==t['assertions']>0 and t['discovery']==1 for t in z21['rows'])
 assert sum(t[1] for t in eprod['build']['tests'])==44 and len(eprod['build']['tests'])==6
 assert eprod['build']['diff']==lab21['build']['isolation'] and lab21['badAnchors']==[] and lab21['maxFitError']<.51
-assert len(lab21['records'])==6 and sum(len(v['entries'])for v in lab21['records'].values())==252
+assert len(lab21['records'])==7 and sum(len(v['entries'])for v in lab21['records'].values())==252
+assert {(v['W'],v['H'])for v in lab21['records'].values()}=={(1024,571),(1024,768),(1280,720),(1729,863),(1920,1080),(2560,1440),(3840,2160)}
+assert all(len(v['entries'])==len({t[0]for t in v['entries']})==36 for v in lab21['records'].values())
 assert all(dig(t[1]) for v in lab21['records'].values()for t in v['entries'])
 assert lab21['numeric']['samples']==252 and lab21['numeric']['moving']==84 and lab21['numeric']['glyphs']==1344
 assert lab21['numeric']['crossed']==lab21['numeric']['controlOverlap']==lab21['numeric']['glyphIntersections']==0 and lab21['numeric']['actualPhysicalResidual']<1e-8
