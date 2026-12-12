@@ -1,0 +1,1954 @@
+@import "tailwindcss";
+@import "uplot/dist/uPlot.min.css";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --pf-bg: #0b0e13;
+  --pf-topbar-bg: rgba(15, 18, 23, 0.96);
+  --pf-rail-bg: rgba(24, 27, 33, 0.96);
+  --pf-surface: rgba(35, 39, 46, 0.88);
+  --pf-surface-elevated: rgba(35, 40, 49, 0.98);
+  --pf-glass: rgba(42, 46, 54, 0.86);
+  --pf-border: rgba(177, 188, 204, 0.25);
+  --pf-border-strong: rgba(103, 232, 249, 0.54);
+  --pf-text: #f4f5f7;
+  --pf-text-muted: #b0bac7;
+  --pf-accent: #67e8f9;
+  --pf-accent-glow: rgba(60, 213, 246, 0.50);
+  --pf-canvas-bg: #0b0e13;
+  --pf-glass-gradient: linear-gradient(155deg, rgba(65,69,78,.86) 0%, rgba(39,43,50,.91) 45%, rgba(30,34,41,.92) 100%);
+  --pf-glass-shadow: 0 12px 34px rgba(0,0,0,.40), inset 0 1px 1px rgba(255,255,255,.15), inset 0 -1px 0 rgba(255,255,255,.035);
+}
+
+[data-theme="projector"] {
+  --pf-bg: #f8fafc;
+  --pf-topbar-bg: rgba(255, 255, 255, 0.94);
+  --pf-rail-bg: rgba(248, 250, 252, 0.96);
+  --pf-surface: #ffffff;
+  --pf-surface-elevated: #e2e8f0;
+  --pf-glass: rgba(255, 255, 255, 0.92);
+  --pf-border: rgba(100, 116, 139, 0.28);
+  --pf-border-strong: rgba(2, 132, 199, 0.55);
+  --pf-text: #0f172a;
+  --pf-text-muted: #475569;
+  --pf-accent: #0284c7;
+  --pf-accent-glow: rgba(2, 132, 199, 0.35);
+  --pf-canvas-bg: #ffffff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--pf-bg);
+  color: var(--pf-text);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.big-screen-mode {
+  font-size: 18px;
+}
+
+.big-screen-mode .pf-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 18px;
+}
+
+.pf-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.pf-top-action {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 12px;
+  color: var(--pf-text-muted);
+  font-size: 12px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.pf-top-action:hover,
+.pf-top-action[aria-expanded="true"] {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--pf-text);
+}
+
+.pf-top-action-primary {
+  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+}
+
+.pf-floating-glass {
+  background: var(--pf-glass-gradient) !important;
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  box-shadow: var(--pf-glass-shadow);
+}
+
+.pf-presentation-formula .katex {
+  font-size: 1.2em;
+}
+
+[data-theme="projector"] .pf-floating-glass {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0f172a;
+  border-color: rgba(100, 116, 139, 0.32);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="projector"] .pf-top-action-primary {
+  color: #075985;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 2px;
+}
+
+input[type="range"].pf-slider {
+  --pf-progress: 0%;
+}
+
+input[type="range"].pf-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--pf-accent) 0 var(--pf-progress), rgba(148, 163, 184, 0.26) var(--pf-progress) 100%);
+}
+
+input[type="range"].pf-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.26);
+}
+
+input[type="range"].pf-slider::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--pf-accent);
+}
+
+input[type="range"].pf-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--pf-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 760px) {
+  [data-testid="topbar"] > div:first-child {
+    max-width: 28%;
+  }
+  [data-testid="topbar"] [data-testid="topbar-actions"] span {
+    display: none;
+  }
+  [data-testid="right-control-panel"] {
+    width: min(272px, calc(100vw - 64px));
+  }
+}
+
+/* 加大范围滑块在白板电磁笔下的可点击热区 */
+input[type="range"].pf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].pf-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--pf-border);
+}
+
+input[type="range"].pf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--pf-accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* 标尺视图的三枚顶部轻量胶囊 */
+.pf-top-pill {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.48);
+  padding: 0 12px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 140ms ease;
+  cursor: pointer;
+}
+
+.pf-top-pill:hover,
+.pf-top-pill[aria-expanded="true"] {
+  border-color: rgba(148, 163, 184, 0.32);
+  background: rgba(51, 65, 85, 0.6);
+  color: #f8fafc;
+}
+
+.pf-top-pill-primary {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+}
+
+.pf-top-pill-primary:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="projector"] .pf-floating-glass {
+  color: #0f172a;
+}
+
+[data-theme="projector"] .pf-top-pill {
+  background: rgba(226, 232, 240, 0.72);
+  color: #1e293b;
+}
+
+[data-theme="projector"] .pf-top-pill-primary {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
+}
+
+input[type="range"].pf-slider {
+  height: 26px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].pf-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--pf-accent) 0%, var(--pf-accent) var(--pf-progress), rgba(148,163,184,.27) var(--pf-progress), rgba(148,163,184,.27) 100%);
+  box-shadow: 0 0 9px var(--pf-accent-glow);
+}
+
+input[type="range"].pf-slider::-webkit-slider-thumb {
+  margin-top: -5px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #e0f2fe;
+  background: var(--pf-accent);
+  box-shadow: 0 0 12px var(--pf-accent-glow);
+}
+
+input[type="range"].pf-slider::-moz-range-track,
+input[type="range"].pf-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+}
+
+input[type="range"].pf-slider::-moz-range-track {
+  background: rgba(148, 163, 184, 0.22);
+}
+
+input[type="range"].pf-slider::-moz-range-progress {
+  background: var(--pf-accent);
+}
+
+input[type="range"].pf-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #e0f2fe;
+  border-radius: 50%;
+  background: var(--pf-accent);
+  box-shadow: 0 0 12px var(--pf-accent-glow);
+}
+
+.pf-right-formula .katex {
+  font-size: 0.94em;
+  white-space: nowrap;
+}
+
+.pf-presentation-formula .katex {
+  font-size: 1.05em;
+}
+
+.pf-3d-label {
+  pointer-events: none;
+  user-select: none;
+  background: rgba(11, 15, 23, 0.78);
+  border-radius: 6px;
+  padding: 1px 7px;
+  line-height: 1.2;
+  font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92), 0 0 14px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+
+.pf-compact-scope .u-legend {
+  display: none !important;
+}
+
+.pf-compact-scope .u-wrap {
+  background: transparent !important;
+}
+
+/* Excalidraw 透明板书覆盖层去背景 */
+.pf-excalidraw-transparent .excalidraw {
+  --color-surface-lowest: transparent;
+  background: transparent !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .pf-printable-drawer {
+    position: static !important;
+    max-width: none !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* V3 spatial presentation; studio selectors remain unchanged. */
+.pf-story-caption { position:absolute; z-index:25; bottom:5.4rem; left:50%; transform:translateX(-50%); max-width:min(80vw,1000px); width:max-content; text-align:center; color:#f8fafc; border:1px solid rgba(255,255,255,.15); border-radius:1rem; background:rgba(2,6,23,.78); padding:.65rem 1.15rem; backdrop-filter:blur(14px); }
+.pf-story-caption--docked { position:relative; bottom:auto; left:auto; transform:none; flex-shrink:0; align-self:center; margin:.25rem .5rem 0; width:fit-content; max-width:calc(100% - 1rem); max-height:24dvh; overflow:auto; padding:.4rem .85rem; }
+.pf-story-caption--docked .pf-story-navigation { flex-wrap:wrap; }
+.pf-story-caption-text { font-size:clamp(1.1rem,2.4vw,2rem); font-weight:650; line-height:1.35; overflow-wrap:anywhere; }
+.pf-story-navigation { display:flex; align-items:center; justify-content:center; gap:.45rem; margin-top:.3rem; font-size:.75rem; }
+.pf-story-navigation button { cursor:pointer; min-width:1.5rem; min-height:1.5rem; border-radius:50%; }
+.pf-story-navigation button:disabled { opacity:.35; cursor:default; }
+.pf-story-navigation .pf-story-dot { min-width:.75rem; min-height:.75rem; background:#64748b; }
+.pf-story-navigation .pf-story-dot.active { background:#38bdf8; }
+.pf-story-freeze { color:#fde68a; font-weight:600; margin-top:.25rem; }
+.pf-story-blackout { position:absolute; inset:0; z-index:80; background:#000; display:flex; align-items:flex-end; justify-content:center; }
+.pf-story-blackout button { margin:1rem; color:#94a3b8; padding:.5rem .85rem; border:1px solid #334155; border-radius:999px; cursor:pointer; }
+
+/* V3 live formula touch targets and independent scrub HUD. */
+.pf-live-var { padding:3px 6px; touch-action:none; user-select:none; cursor:ew-resize; border-bottom:1px dashed #38bdf8; color:#7dd3fc; }
+.pf-live-var--dragging { background:rgba(56,189,248,.18); border-radius:4px; }
+/* Touch-action must live on a box to which it applies; KaTeX's non-replaced
+   inline token alone cannot prevent the browser taking over a drag. */
+.pf-live-formula-markup { text-align:center; font-size:.9rem; touch-action:none; }
+.pf-live-formula-markup .katex-display { margin:.3rem 0; }
+/* Only the declared live variables own input inside the KaTeX visual layer.
+   Fraction struts, radical wrappers and aligned rows remain paint-only;
+   neither mouse hit testing nor touch adjustment should select them.
+   The surrounding formula panel and non-live KaTeX retain their behavior. */
+.pf-live-formula-markup .katex-html { pointer-events:none; }
+.pf-live-formula-markup .katex-html .pf-live-var { pointer-events:auto; }
+.pf-live-formula-hud { position:fixed; z-index:90; transform:translate(-50%,calc(-100% - 9px)); pointer-events:none; border:1px solid #475569; border-radius:8px; background:#020617; color:#e2e8f0; padding:.45rem .65rem; font-size:12px; box-shadow:0 6px 20px #0008; }
+.pf-live-formula-hud[hidden] { display:none; }
+
+/* V3.1 Hero material layer, dark teaching mode only. */
+[data-theme="chalkboard"] [data-testid="fullscreen-formula"],
+[data-theme="chalkboard"] [data-testid="fullscreen-controls"] {
+  background: var(--pf-glass-gradient);
+  border-color: var(--pf-border);
+  box-shadow: var(--pf-glass-shadow);
+  backdrop-filter: blur(18px) saturate(115%);
+}
+[data-theme="chalkboard"] [data-testid="formula-card"] {
+  background: linear-gradient(155deg, rgba(18,20,25,.88), rgba(28,31,38,.92));
+  border-color: rgba(190,198,210,.17);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.34), 0 3px 10px rgba(0,0,0,.15);
+}
+[data-theme="chalkboard"] [data-testid="right-control-panel"] [data-testid="preset-select"] { font-size: 13px; }
+[data-theme="chalkboard"] [data-testid="right-control-panel"] section:first-of-type label[for^="param-"],
+[data-theme="chalkboard"] [data-testid="right-control-panel"] section:first-of-type [data-testid^="param-value-"] {
+  font-size: 13px; line-height: 1.35; font-weight: 500; color: var(--pf-text);
+}
+[data-theme="chalkboard"] [data-testid="right-control-panel"] section:first-of-type [data-testid^="param-value-"] { font-family: inherit; }
+[data-theme="chalkboard"] [data-testid="topbar"] .pf-top-pill {
+  border-radius: 10px; border-color: rgba(190,198,210,.19);
+  background: linear-gradient(150deg, rgba(66,71,81,.74), rgba(34,38,45,.80));
+  color: var(--pf-text);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+[data-theme="chalkboard"] [data-testid="topbar"] .pf-top-pill-primary { border-color: rgba(103,232,249,.35); }
+[data-theme="chalkboard"] [data-testid="btn-play-pause"] {
+  color: #f8fdff;
+  background: radial-gradient(circle at 35% 23%, #87dbff, #309cea 54%, #2165c3 100%);
+  box-shadow: 0 0 15px rgba(74,170,255,.42), inset 0 1px 1px rgba(255,255,255,.45);
+}
+[data-theme="chalkboard"] .pf-live-var { border-bottom-color: var(--pf-accent); color: #a5f3fc; }
+@media (min-width: 1024px) {
+  [data-theme="chalkboard"] [data-testid="topbar"] > div:first-child > div:first-child { font-size: 18px; line-height: 1.25; }
+  [data-theme="chalkboard"] [data-testid="topbar"] > div:first-child > div:nth-child(2) { font-size: 11px; font-family: inherit; }
+}
+
+/* E04 instrument prototype: independent physical-unit axes, room for true
+   traces, a reserved center lane between tools and the inspector. */
+.pf-hero-scope-chart { height: 152px; }
+.pf-energy-readouts { color: var(--pf-text-muted); }
+.pf-energy-readouts [data-testid^="e04-energy-"] { color: var(--pf-text); }
+@media (min-width: 1024px) {
+  .pf-hero-scope { left: calc((100% - 80px) / 2); width: min(520px, calc(100% - 520px)); }
+}
+@media (max-height: 720px) { .pf-hero-scope-chart { height: 110px; } }
+[data-theme="projector"] .pf-hero-scope .text-sky-200 { color: #075985; }
+
+/* Compact reference-workbench inspector on short mouse-driven displays.
+   Do not reduce touch targets on touch/hybrid devices or in big-screen mode.
+   The same controls, physical readouts and formula font sizes are retained. */
+@media (min-width: 900px) and (max-height: 720px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll > * {
+    flex-shrink: 0;
+    margin-block: 0;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    min-height: 30px;
+    height: 30px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="btn-close-parameter-panel"] {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* KaTeX tall glyphs/struts can extend below the line box by several pixels.
+   Allocate real bottom space before the overflow boundary, not hidden ink.
+   Do not change math font sizes or the live-variable hit-testing subtree. */
+.pf-katex-row {
+  padding-block: 2px 6px;
+}
+
+/* Preserve native scrollbar affordances for touch and forced-colors.
+   Dense inspectors and classroom readouts may still need genuine scrolling. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (forced-colors: none) {
+  :root { --pf-inspector-scroll-thumb: rgba(176, 186, 199, .55); }
+  [data-theme="projector"] { --pf-inspector-scroll-thumb: rgba(71, 85, 105, .60); }
+  :is(.pf-parameter-scroll, .pf-presentation-formula, [data-testid="stage-formula-values"], .pf-katex-row) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pf-inspector-scroll-thumb) transparent;
+  }
+}
+
+/* B2/B3: reclaim spacing, not content or touch target size. */
+@media (min-width: 900px) and (max-height: 720px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: 9px; gap: 6px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) .pf-parameter-core > * {
+    margin-block: 0;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="formula-card"] {
+    padding-top: 24px; padding-bottom: 8px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="b2-divider-readouts"] > * {
+    margin-block: 0; line-height: 1.6;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-optics-ray"] [data-testid="b3-interface-power"] > * {
+    margin-block: 0;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-optics-ray"] [data-testid="b3-interface-power"] > * + * {
+    margin-top: 4px;
+  }
+}
+
+/* Instrument ticks use numeric labels; units stay in the channel headers.
+   A single sample is not a time series: show an honest empty-state instead
+   of uPlot's fallback 0–100 axes. Keep the actual canvas in the layout. */
+.pf-hero-scope { padding-bottom: 7px; }
+.pf-scope-empty { display: none; }
+.pf-hero-scope [data-sample-count="0"], .pf-hero-scope [data-sample-count="1"] { visibility: hidden; }
+.pf-hero-scope [data-sample-count="0"] + .pf-scope-empty,
+.pf-hero-scope [data-sample-count="1"] + .pf-scope-empty { display: grid; }
+/* Explicit paper-mode contrast for utility-colored foregrounds, not a
+   blanket canvas/filter inversion (would destroy physical color semantics). */
+[data-theme="projector"] [data-testid="topbar"] > div:first-child > div:first-child,
+[data-theme="projector"] [data-testid="topbar"] [data-testid="btn-step"],
+[data-theme="projector"] [data-testid="topbar"] [data-testid="btn-reset"],
+[data-theme="projector"] [data-testid="topbar"] select,
+[data-theme="projector"] [data-testid="right-control-panel"] label,
+[data-theme="projector"] [data-testid="right-control-panel"] [data-testid^="param-value-"],
+[data-theme="projector"] [data-testid="right-control-panel"] select,
+[data-theme="projector"] [data-testid="right-control-panel"] summary,
+[data-theme="projector"] [data-testid="right-control-panel"] .pf-right-formula { color: var(--pf-text); }
+[data-theme="projector"] [data-testid="topbar"] > div:first-child > div:nth-child(2),
+[data-theme="projector"] [data-testid="btn-toggle-formula-values"] { color: var(--pf-text-muted); }
+[data-theme="projector"] [data-testid="right-control-panel"] > div > div:first-child,
+[data-theme="projector"] [data-testid="right-control-panel"] details,
+[data-theme="projector"] [data-testid="right-control-panel"] details select,
+[data-theme="projector"] [data-testid="right-control-panel"] select[id^="param-"],
+[data-theme="projector"] [data-testid="right-control-panel"] details label,
+[data-theme="projector"] [data-testid="formula-card"] { background: #f1f5f9; border-color: var(--pf-border); }
+[data-theme="projector"] [data-testid="right-control-panel"] option { background: #fff; color: #0f172a; }
+[data-theme="projector"] [data-testid="formula-card"] [class*="text-emerald-"] { color: #166534; }
+
+/* H81: the title is outside SimulationStage, but its background is the actual
+   rendered stage. A projector 2D canvas (including the lazy-stage fallback)
+   is white; the mounted Three.js canvas retains a dark scene. Keep the
+   original dark-scene typography and do not recolor physical primitives. */
+[data-theme="projector"] [data-testid="presentation-stage-area"]:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] {
+  color: var(--pf-text);
+  filter: none;
+}
+[data-theme="projector"] [data-testid="presentation-stage-area"]:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] > div:nth-child(2) {
+  color: var(--pf-text-muted);
+}
+
+
+/* H3: same potential stops in the Canvas, both legends and paper mode. */
+[data-divider-palette="range"] { background:linear-gradient(90deg,#67e8f9 0%,#d3dbd9 25%,#ffc76f 50%,#ff7d77 100%); }
+[data-divider-palette="zero"] { background:#67e8f9; }
+[data-theme="projector"] [data-divider-palette="range"] { background:linear-gradient(90deg,#075985 0%,#475569 25%,#92400e 50%,#b91c1c 100%);box-shadow:none; }
+[data-theme="projector"] [data-divider-palette="zero"] { background:#075985;box-shadow:none; }
+[data-theme="projector"] [data-testid="b2-potential-scale"] { color:var(--pf-text); }
+
+/* H17: explicit paper surfaces for M02's real controls; never invert canvas colors. */
+[data-theme="projector"] [data-model-id="mech-dynamic-equilibrium"] [data-testid="right-control-panel"] select,
+[data-theme="projector"] [data-model-id="mech-dynamic-equilibrium"] [data-testid="right-control-panel"] label {background-color:var(--pf-surface-elevated);color:var(--pf-text);border-color:var(--pf-border);}
+[data-theme="projector"] [data-model-id="mech-dynamic-equilibrium"] [data-testid="right-control-panel"] [data-testid="equilibrium-no-solution"] {color:#9f1239;}
+
+
+/* S01 only: a true paper palette in the mounted 3D scene. Other 3D
+   scenes retain the established dark-stage projection treatment. */
+[data-theme="projector"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] {
+  color: var(--pf-text);
+  filter: none;
+}
+[data-theme="projector"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] > div:nth-child(2) {
+  color: var(--pf-text-muted);
+}
+[data-s01-palette="projector"] [data-testid="mirror-loss-cone"],
+[data-s01-palette="projector"] [data-testid="s01-torus-status"],
+[data-s01-palette="projector"] [data-testid="three-vector-legend"],
+[data-s01-palette="projector"] [data-testid="three-axis-widget"] {
+  background: rgba(248,250,252,.95);
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 8px #0f172a18;
+}
+[data-s01-palette="projector"] [data-testid="three-vector-legend"] .text-slate-400 { color:#475569; }
+[data-s01-palette="projector"] [data-testid="mirror-loss-cone"] .text-amber-300 { color:#92400e; }
+[data-s01-palette="projector"] [data-testid="mirror-loss-cone"] .text-sky-300 { color:#075985; }
+[data-s01-palette="projector"] [data-testid="mirror-loss-cone"] .text-pink-300 { color:#9f1239; }
+
+[data-s01-palette="projector"] [data-physical-axis="X"] line { stroke:#be123c; }
+[data-s01-palette="projector"] [data-physical-axis="X"] polygon,
+[data-s01-palette="projector"] [data-physical-axis="X"] text { fill:#be123c; }
+[data-s01-palette="projector"] [data-physical-axis="Y"] line { stroke:#166534; }
+[data-s01-palette="projector"] [data-physical-axis="Y"] polygon,
+[data-s01-palette="projector"] [data-physical-axis="Y"] text { fill:#166534; }
+[data-s01-palette="projector"] [data-physical-axis="Z"] line { stroke:#075985; }
+[data-s01-palette="projector"] [data-physical-axis="Z"] polygon,
+[data-s01-palette="projector"] [data-physical-axis="Z"] text { fill:#075985; }
+[data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [stroke="#4ade80"] { stroke:#166534; }
+[data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [stroke="#94a3b8"] { stroke:#475569; }
+[data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [fill="#86efac"] { fill:#166534; }
+[data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [fill="#cbd5e1"] { fill:#475569; }
+
+/* Compact workbench: transport and action controls occupy separate rows.
+   Fullscreen presentation still owns its own layout. */
+@media (max-width: 600px) {
+  header[data-testid="topbar"]:not(.hidden) {
+    display: grid; height: 88px; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) 36px; gap: 2px 6px;
+    padding: 4px 8px 4px 56px; align-items: center;
+  }
+  [data-testid="topbar"] > div:first-child { max-width: none; min-width: 0; }
+  [data-testid="topbar-transport"] { position: static; translate: none; transform: none; grid-row: 2; grid-column: 1 / -1; justify-self: center; }
+  [data-testid="topbar-actions"] { grid-row: 1; grid-column: 2; }
+  [data-testid="tools-menu"] { top: 88px; right: 8px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 96px); }
+  [data-testid="left-catalog-sidebar"] { top: 88px; }
+}
+
+/* Keep the narrow workbench's ordinary measurement tools reachable in both
+   scope states. The multi-row B2 instrument dock has a separate layout. */
+@media (max-width: 600px) {
+  [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="floating-scope-dock"],
+  [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="btn-expand-oscilloscope"] { bottom: 76px; }
+  [data-testid="app-shell"] [data-testid="stage-tool-dock"] { max-width: calc(100% - 24px); }
+}
+
+/* The free E10 presentation bar floats 24px above the bottom, and its
+   36px buttons plus padding/border occupy 54px. Reserve a 12px gap for
+   the compact axis widget instead of shrinking the fitted 3D viewport.
+   Story and portrait-docked presentations keep the ordinary widget lane. */
+[data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+  bottom: 90px;
+}
+
+/* E10 hero composition: reserve less header/legend height without hiding
+   physical caveats or changing the camera, conductor or field-line model.
+   Keep story-authored cameras, short screens and portrait layouts untouched. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"] {
+    width: min(288px, 22vw); padding: 12px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-title"] { top: 14px; }
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-title"] > div:first-child {
+    font-size: 20px; line-height: 1.3;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    top: 64px; width: calc(100% - 24px); max-width: calc(100% - 24px);
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start; gap: 6px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="three-vector-legend"] {
+    padding: 5px 8px; column-gap: 8px; row-gap: 2px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] {
+    max-width: none; padding: 4px 8px; line-height: 1.35;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] > div {
+    gap: 4px; margin-bottom: 2px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] button { padding: 3px 7px; }
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (forced-colors: none) {
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"],
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"] .overflow-x-auto,
+  [data-e10-solenoid-presentation="true"] [data-testid="stage-formula-values"] {
+    scrollbar-width: thin; scrollbar-color: rgba(176, 186, 199, .42) transparent;
+  }
+}
+
+/* In X01 portrait presentation, allocate a real header row. A floating
+   title over the paper/graph would invalidate the compact text layout. */
+@media (orientation: portrait) {
+  [data-testid="app-shell"][data-model-id="exp-mechanics-error-lab"] [data-testid="presentation-stage-area"] > [data-testid="fullscreen-title"] {
+    position: relative; top: auto; left: auto; order: -1; flex-shrink: 0;
+    margin: 16px 24px 8px 68px;
+  }
+}
+
+/* Original reference material is a shared dark-shell contract, not a four-model exception.
+   Projector contrast, physical color semantics and accessible controls are independent. */
+[data-theme="chalkboard"] [data-testid="app-shell"] {
+  --pf-glass-gradient: radial-gradient(ellipse at 12% 0%, rgba(238,244,255,.10), transparent 66%), linear-gradient(157deg, rgba(66,71,80,.88) 0%, rgba(44,48,56,.90) 45%, rgba(36,40,47,.93) 100%);
+  --pf-glass-shadow: 0 10px 28px rgba(0,0,0,.46), inset 0 1px 1px rgba(255,255,255,.23), inset 0 0 0 1px rgba(204,219,235,.035), inset 0 -1px 0 rgba(255,255,255,.07);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] :is([data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-formula"]) {
+  border-color: rgba(193,203,215,.22) !important;
+  border-radius: 13px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="formula-card"] {
+  background: radial-gradient(ellipse at 48% 0%, rgba(140,151,168,.07), transparent 75%), linear-gradient(155deg, #16191f, #22262d);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.48), 0 1px 0 rgba(238,245,255,.05);
+  border-color: rgba(193,203,215,.15);
+  border-radius: 8px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill {
+  background: linear-gradient(155deg, rgba(90,95,104,.62), rgba(41,45,52,.87));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 7px rgba(0,0,0,.2);
+  border-radius: 8px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill:hover,
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill[aria-expanded="true"] {
+  background: linear-gradient(155deg, rgba(116,127,140,.70), rgba(52,60,70,.95));
+  border-color: rgba(103,232,249,.43);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button[aria-pressed="false"],
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button:not([aria-pressed]) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button:not([aria-pressed]):not(:hover) {
+  background-image: linear-gradient(150deg, rgba(255,255,255,.045), transparent);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="b2-potential-scale"] {
+  border-radius: 9px;
+  border-color: rgba(193,203,215,.22);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="b2-component-toolbar"] button[aria-pressed="true"] {
+  box-shadow: 0 0 10px rgba(34,211,238,.12), inset 0 1px 0 rgba(148,231,250,.16);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
+  background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
+  box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
+  background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
+  box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
+}
+[data-theme="chalkboard"] [data-e10-solenoid-presentation="true"] .pf-3d-label {
+  background: rgba(11,15,23,.56);
+  text-shadow: 0 1px 2px #080c12, 0 0 10px #080c12, 0 0 16px rgba(0,0,0,.82);
+}
+[data-theme="chalkboard"] [data-e10-solenoid-presentation="true"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+  background: linear-gradient(155deg, rgba(32,42,53,.82), rgba(10,16,25,.78));
+  border-color: rgba(160,188,209,.20);
+}
+
+/* Narrow B4 Atwood has its own studio instrument lane. The chart's region
+   stays anchored to the dock bottom while its replay action gets a new row. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  [data-testid="app-shell"]:has([data-testid="right-control-panel"]) [data-b4-atwood-studio] [data-testid="floating-scope-dock"] {
+    /* Inspector offset 12px plus clearance 12px, then half the 410px dock. */
+    left: min(50%, calc(100% - var(--pf-shell-inspector, 272px) - 24px - 205px));
+  }
+  [data-b4-atwood-studio] [data-b4-atwood-force-hud] > div {
+    top: var(--pf-atwood-force-hud-top, 38px);
+  }
+  [data-b4-atwood-studio] [data-b4-atwood-replay="true"] > div:first-child {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 28px;
+    grid-template-rows: 28px 24px;
+    column-gap: 8px;
+    row-gap: 2px;
+    height: auto;
+  }
+  [data-b4-atwood-replay="true"] [data-testid="btn-toggle-oscilloscope"] { grid-area: 1 / 3; }
+  [data-b4-atwood-replay="true"] [data-testid="btn-b4-atwood-return-latest"] {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: start;
+    min-height: 24px;
+    border-radius: 6px;
+    padding-inline: 8px;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fbbf24;
+    cursor: pointer;
+  }
+  [data-theme="projector"] [data-b4-atwood-replay="true"] [data-testid="btn-b4-atwood-return-latest"] {
+    color: #92400e;
+    background-color: #fff7ed;
+  }
+}
+
+/* B2's two-row instrument dock is wider than the ordinary tool dock.
+   Keep the scope in a distinct lane, without shrinking tool hit targets. */
+@media (min-width: 600px) and (max-width: 959px) {
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 114px; --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]):has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    left: auto; right: 12px; --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+    width: min(410px, calc(100% - 394px));
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]):has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    right: 296px;
+    width: min(410px, calc(100% - 678px));
+  }
+}
+
+/* E04's measured stage lane on tablets: the scope belongs above the tools,
+   not across the floating inspector. Preserve the original desktop layout. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"] :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 76px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"] [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+
+/* E10 workbench: the physical-axis indicator must remain visible beside
+   the inspector. Scope and tool controls have distinct, reachable lanes. */
+@media (min-width: 600px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="three-axis-widget"] {
+  right: 296px;
+  }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 90px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: auto; right: 380px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 592px));
+  }
+}
+/* Short classroom controls wrap into two rows; 90px is insufficient. */
+@media (max-width: 999px) and (orientation: landscape) {
+  [data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+    bottom: 108px;
+  }
+}
+
+/* Use the same compact two-column legend as the large classroom view when
+   a short workbench has a sufficiently wide visible lane. No caveat is hidden. */
+@media (min-width: 960px) and (max-height: 760px) and (orientation: landscape) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start; width: min(720px, calc(100% - 24px)); max-width: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="e10-legend-stack"] {
+    width: min(720px, calc(100% - 312px));
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] {
+    max-width: none; line-height: 1.35;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] > div {
+    gap: 4px; margin-bottom: 2px;
+  }
+}
+@media (min-width: 900px) and (max-width: 999px) and (orientation: landscape) {
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start; width: calc(100% - 24px); max-width: none; gap: 6px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] {
+    max-width: none; padding: 4px 8px; line-height: 1.35;
+  }
+}
+
+/* The tablet's collapsed scope fits between the tool dock and axis widget. */
+@media (min-width: 756px) and (max-width: 959px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="btn-expand-oscilloscope"] {
+    left: auto; right: 380px; bottom: 12px;
+  }
+}
+
+/* Reference-replica R1: normalized 01/04 composition, provisional pixel measurements.
+   Layout is in CSS coordinates; the renderer and pointer mapping retain native geometry. */
+[data-testid="app-shell"] {
+  --pf-shell-header: 48px;
+  --pf-shell-rail: 48px;
+  --pf-shell-inspector: 272px;
+  --pf-stage-formula-ideal: 320px;
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-testid="app-shell"] {
+    /* 01 reference shown as 1024 x 571; use independent horizontal
+       occupancy and a uniform typography unit. No CSS transform or DPR-based zoom. */
+    --pf-ref-unit: min(0.09765625vw, 0.17513135vh);
+    --pf-shell-header: calc(62 * var(--pf-ref-unit));
+    --pf-shell-rail: 5.078125vw;
+    --pf-shell-inspector: 19.53125vw;
+    --pf-ref-scope-width: 36.03515625vw;
+    --pf-ref-edge: calc(16 * var(--pf-ref-unit));
+    --pf-ui-body: calc(13 * var(--pf-ref-unit));
+    --pf-ui-title: calc(18 * var(--pf-ref-unit));
+    --pf-ui-hit: calc(34 * var(--pf-ref-unit));
+    --pf-ui-icon: calc(17 * var(--pf-ref-unit));
+    --pf-control-size: calc(28 * var(--pf-ref-unit));
+    --pf-slider-thumb: calc(13 * var(--pf-ref-unit));
+    --pf-slider-track: calc(5 * var(--pf-ref-unit));
+    --pf-stage-formula-ideal: 16.8vw;
+    --pf-stage-title: calc(20 * var(--pf-ref-unit));
+    --pf-stage-title-cap: 65vw;
+    --pf-stage-caption: calc(14 * var(--pf-ref-unit));
+    --pf-stage-formula-font: calc(27 * var(--pf-ref-unit));
+    --pf-stage-hit: calc(40 * var(--pf-ref-unit));
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] {
+    height: var(--pf-shell-header);
+    padding-inline: calc(var(--pf-shell-rail) + 16 * var(--pf-ref-unit)) var(--pf-ref-edge);
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child {
+    max-width: 32%;
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child > div:first-child {
+    font-size: var(--pf-ui-title);
+    line-height: 1.17;
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child > div:nth-child(2),
+  [data-testid="app-shell"] [data-testid="topbar"] :is(.pf-top-pill, [data-testid="topbar-transport"] > :is(button, select)) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.22;
+  }
+  [data-testid="topbar-transport"] { height: calc(var(--pf-ui-hit) + 10px); }
+  [data-testid="app-shell"] [data-testid="topbar"] :is(.pf-top-pill, [data-testid="topbar-transport"] > :is(button, select)),
+  [data-testid="left-catalog-rail"] button {
+    min-height: var(--pf-ui-hit);
+    min-width: var(--pf-ui-hit);
+  }
+  [data-testid="topbar-transport"] > [data-testid="btn-play-pause"] { width: var(--pf-ui-hit); }
+  [data-testid="app-shell"] [data-testid="tools-menu"] {
+    top: var(--pf-shell-header);
+    width: min(36vw, calc(100vw - var(--pf-shell-rail) - 2 * var(--pf-ref-edge)));
+    max-height: calc(100dvh - var(--pf-shell-header) - 16px);
+  }
+  [data-testid="tools-menu"] :is(button, select) { min-height: var(--pf-ui-hit); font-size: var(--pf-ui-body); }
+  [data-testid="left-catalog-rail"],
+  [data-testid="left-catalog-rail"] button { width: var(--pf-shell-rail); }
+  [data-testid="left-catalog-rail"] :is(svg),
+  [data-testid="topbar"] :is(button, label) > svg:first-child { width: var(--pf-ui-icon); height: var(--pf-ui-icon); }
+  [data-testid="app-shell"] [data-testid="left-catalog-sidebar"] {
+    top: var(--pf-shell-header);
+    left: var(--pf-shell-rail);
+    width: min(32vw, calc(100vw - var(--pf-shell-rail)));
+    max-width: calc(100% - var(--pf-shell-rail));
+  }
+  [data-testid="left-catalog-sidebar"] :is(button, select, input) {
+    font-size: var(--pf-ui-body);
+    min-height: var(--pf-ui-hit);
+  }
+  [data-testid="left-catalog-sidebar"] button :where([class*="text-"]) { font-size: inherit; }
+  [data-testid="app-shell"] [data-testid="right-control-panel"] {
+    width: var(--pf-shell-inspector);
+  }
+  [data-testid="app-shell"] [data-testid="right-control-panel"] :is(label, select, input:not([type="range"]), textarea, summary, button, [data-testid^="param-value-"], .pf-parameter-scroll [class*="text-[10px]"], .pf-parameter-scroll [class*="text-[11px]"], .pf-parameter-scroll .text-xs) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.35;
+  }
+  [data-testid="right-control-panel"] .pf-parameter-scroll { padding: calc(12 * var(--pf-ref-unit)); }
+  [data-testid="right-control-panel"] :is(label[for^="param-"], [data-testid^="param-value-"]) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  [data-testid="right-control-panel"] [data-testid^="param-value-"] { max-width: 48%; text-align: end; }
+  [data-testid="right-control-panel"] :is(select, summary, [data-testid="btn-close-parameter-panel"]) { min-height: var(--pf-ui-hit); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider {
+    height: var(--pf-control-size);
+    min-height: var(--pf-control-size);
+  }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-runnable-track { height: var(--pf-slider-track); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
+    width: var(--pf-slider-thumb);
+    height: var(--pf-slider-thumb);
+    margin-top: calc((var(--pf-slider-track) - var(--pf-slider-thumb)) / 2);
+  }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-track,
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-progress { height: var(--pf-slider-track); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
+    width: var(--pf-slider-thumb);
+    height: var(--pf-slider-thumb);
+  }
+  [data-testid="right-control-panel"] .pf-katex-row { font-size: calc(18 * var(--pf-ref-unit)); }
+  .pf-katex-row:has(.katex) { max-width: 100%; }
+  [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
+    width: min(var(--pf-ref-scope-width), calc(100% - 2 * var(--pf-ref-edge)));
+  }
+  [data-testid="app-shell"] .pf-hero-scope-chart { height: calc(92 * var(--pf-ref-unit)); }
+  [data-testid="floating-scope-dock"] :is(button, select, label, [class*="text-[10px]"], [class*="text-[11px]"], .text-xs),
+  [data-testid="stage-tool-dock"] button { font-size: var(--pf-ui-body); }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="three-axis-widget"] {
+    right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:first-child {
+    font-size: var(--pf-stage-title);
+    line-height: 1.16;
+    /* Keep the physical model title, with a wrapped fallback for a docked lane. */
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:nth-child(2) {
+    font-size: var(--pf-stage-caption);
+    line-height: 1.22;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    width: var(--pf-stage-formula-ideal);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="docked"] {
+    width: var(--pf-stage-formula-ideal);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"] :is(.pf-katex-row, .pf-live-formula-markup) .katex {
+    font-size: var(--pf-stage-formula-font);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"] :is(button, select, summary) {
+    min-height: var(--pf-stage-hit);
+    font-size: var(--pf-stage-caption);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-controls"] {
+    max-width: calc(100% - 32px);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-controls"] > :is(button, select) {
+    min-height: var(--pf-stage-hit);
+    min-width: var(--pf-stage-hit);
+    font-size: var(--pf-stage-caption);
+  }
+  [data-testid="app-shell"][data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+    bottom: calc(54px + var(--pf-stage-hit));
+  }
+}
+
+/* Let an actual chart wrapper size the plot; charts do not stretch Canvas pixels. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-testid="floating-scope-dock"] > div:first-child { min-height: var(--pf-ui-hit); }
+  [data-testid="floating-scope-dock"] > div:first-child button { min-height: var(--pf-ui-hit); }
+  [data-testid="floating-scope-dock"] > div:first-child :is([data-testid="scope-channel-a"], [data-testid="scope-channel-b"]) { max-width: 12vw; }
+  [data-testid="btn-expand-oscilloscope"] { min-height: var(--pf-ui-hit); font-size: var(--pf-ui-body); }
+  [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) { height: calc(92 * var(--pf-ref-unit)); }
+  [data-testid="uplot-container"] { font-size: calc(11 * var(--pf-ref-unit)); }
+  [data-testid="three-stage-container"] :is([data-testid="three-vector-legend"], [data-testid="e10-focus-legend"], [data-testid="mirror-loss-cone"], [data-testid="b1-field-caption"], [data-testid="s01-torus-status"]) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.35;
+  }
+  [data-testid="app-shell"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="three-vector-legend"] {
+    max-width: min(48%, 650px);
+    flex-wrap: wrap;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="three-vector-legend"] {
+    top: calc(34px + var(--pf-stage-title) + var(--pf-stage-caption) + 14px);
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="e10-focus-legend"] {
+    top: calc(72px + var(--pf-stage-title) + var(--pf-stage-caption) + 14px);
+    max-width: min(44%, 630px);
+  }
+}
+
+
+/* The reference rail occupies the entire left edge, including the top row.
+   The real flex lane is reserved; no transformed Canvas or fake backdrop. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  #root [data-testid="app-shell"] > main:has(> [data-testid="left-catalog-rail"]) {
+    padding-inline-start: var(--pf-shell-rail);
+  }
+  #root [data-testid="app-shell"] [data-testid="left-catalog-rail"] {
+    position: fixed; inset: 0 auto 0 0; height: 100dvh;
+    width: var(--pf-shell-rail); z-index: 45;
+    padding-block: calc(11 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:first-child { width: 100%; }
+  #root [data-testid="left-catalog-rail"] > div:first-child button,
+  #root [data-testid="left-catalog-rail"] > div:last-child > button {
+    width: var(--pf-shell-rail); height: calc(42 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:first-child > div {
+    margin-top: calc(52 * var(--pf-ref-unit)); gap: calc(1 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass {
+    left: calc(var(--pf-shell-rail) + 8 * var(--pf-ref-unit));
+    width: calc(210 * var(--pf-ref-unit)); padding: calc(9 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass button {
+    width: 100%; font-size: var(--pf-ui-body); min-height: var(--pf-ui-hit);
+  }
+  #root [data-testid="topbar"] { border-bottom-color: transparent; }
+  #root [data-testid="topbar"] > div:first-child { max-width: 32vw; }
+  #root [data-testid="topbar"] > div:first-child > div:nth-child(2) {
+    font-family: inherit; color: var(--pf-text-muted);
+  }
+  #root [data-testid="topbar-transport"] {
+    width: 20.3125vw; height: calc(44 * var(--pf-ref-unit));
+    padding: calc(4 * var(--pf-ref-unit)); gap: calc(3 * var(--pf-ref-unit));
+  }
+  #root [data-testid="topbar-transport"] > :is(button,select) {
+    height: var(--pf-ui-hit); padding-inline: calc(4 * var(--pf-ref-unit));
+    min-width: 0; flex: 1 1 0; white-space: nowrap;
+  }
+  #root [data-testid="topbar-transport"] > [data-testid="btn-play-pause"] {
+    width: var(--pf-ui-hit); flex: 0 0 var(--pf-ui-hit); padding: 0;
+  }
+  #root [data-testid="topbar-actions"] { gap: calc(8 * var(--pf-ref-unit)); }
+  #root [data-testid="topbar-actions"] > button {
+    min-height: calc(38 * var(--pf-ref-unit)); border-radius: calc(7 * var(--pf-ref-unit));
+    padding-inline: calc(8 * var(--pf-ref-unit)); gap: calc(4 * var(--pf-ref-unit));
+    white-space: nowrap;
+  }
+  #root [data-testid="topbar-actions"] > button svg { width: calc(13 * var(--pf-ref-unit)); height: calc(13 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] {
+    width: var(--pf-shell-inspector); right: var(--pf-ref-edge);
+    top: calc(9 * var(--pf-ref-unit)); max-height: calc(100% - 22 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] > div:first-child {
+    min-height: calc(27 * var(--pf-ref-unit)); padding-inline: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="btn-close-parameter-panel"] {
+    min-height: calc(27 * var(--pf-ref-unit)); width: calc(27 * var(--pf-ref-unit)); height: calc(27 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: calc(12 * var(--pf-ref-unit)); display: flex; flex-direction: column;
+    gap: calc(10 * var(--pf-ref-unit)); font-size: var(--pf-ui-body);
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > * { margin-block: 0; flex-shrink: 0; }
+  #root [data-testid="right-control-panel"] :is(label,select,summary,[data-testid^="param-value-"],.text-xs,.text-sm,[class*="text-[10px]"],[class*="text-[11px]"]) {
+    font-size: var(--pf-ui-body); line-height: 1.35;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    height: var(--pf-control-size); min-height: var(--pf-control-size);
+  }
+  #root [data-testid="right-control-panel"] :is(select, summary) { min-height: calc(28 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] .pf-katex-row { font-size: calc(18 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    border-radius: calc(7 * var(--pf-ref-unit)); padding: calc(27 * var(--pf-ref-unit)) calc(9 * var(--pf-ref-unit)) calc(9 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] > button {
+    top: calc(4 * var(--pf-ref-unit)); right: calc(5 * var(--pf-ref-unit)); font-size: calc(10 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] {
+    left: calc(45.263671875vw - var(--pf-shell-rail)); right: auto;
+    width: var(--pf-ref-scope-width); bottom: calc(13 * var(--pf-ref-unit));
+    padding: calc(7 * var(--pf-ref-unit)) calc(12 * var(--pf-ref-unit)) calc(5 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] > div:first-child {
+    min-height: calc(26 * var(--pf-ref-unit)); height: auto; font-size: var(--pf-ui-body);
+    gap: calc(5 * var(--pf-ref-unit)); margin-bottom: calc(2 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] > div:first-child button {
+    min-height: calc(22 * var(--pf-ref-unit)); height: auto; font-size: calc(11 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] .pf-scope-plot-frame { height: calc(90 * var(--pf-ref-unit)); }
+  #root [data-testid="btn-expand-oscilloscope"] { bottom: calc(13 * var(--pf-ref-unit)); min-height: var(--pf-ui-hit); }
+  /* Reference 02: 176 x 68 dock, normalized to the full viewport. */
+  #root [data-testid="stage-tool-dock"] {
+    left: calc(15 * var(--pf-ref-unit));
+    bottom: calc(12 * var(--pf-ref-unit));
+    gap: calc(6 * var(--pf-ref-unit));
+  }
+  #root [data-testid="stage-tool-dock"] > .pf-floating-glass:has([data-testid="btn-tool-ruler"]) {
+    min-width: 17.1875vw;
+    min-height: calc(68 * var(--pf-ref-unit));
+    padding: calc(8 * var(--pf-ref-unit));
+    gap: calc(4 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="stage-tool-dock"] .pf-touch-target {
+    flex: 1 0 auto;
+    min-width: calc(36 * var(--pf-ref-unit)); min-height: calc(48 * var(--pf-ref-unit));
+    padding-inline: calc(4 * var(--pf-ref-unit));
+    border-radius: calc(9 * var(--pf-ref-unit));
+  }
+  #root [data-testid="stage-tool-dock"] svg { width: calc(22 * var(--pf-ref-unit)); height: calc(22 * var(--pf-ref-unit)); }
+  #root [data-testid="stage-tool-dock"] [data-testid="viewport-zoom-badge"] { font-size: calc(12 * var(--pf-ref-unit)); padding-inline-end: calc(3 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-title"] > div:first-child { font-size: var(--pf-stage-title); font-weight: 500; }
+  #root [data-testid="fullscreen-title"] > div:nth-child(2) { font-size: var(--pf-stage-caption); }
+  #root [data-testid="fullscreen-title"].absolute { left: 6.64vw; top: calc(20 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    right: var(--pf-ref-edge); top: calc(16 * var(--pf-ref-unit));
+    width: var(--pf-stage-formula-ideal); padding: calc(12 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-formula"][data-layout="docked"] {
+    width: var(--pf-stage-formula-ideal);
+    min-width: calc(172 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] {
+    padding: calc(5 * var(--pf-ref-unit)); gap: calc(6 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"].absolute { bottom: calc(13 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-controls"] > :is(button,select) {
+    min-height: var(--pf-stage-hit); font-size: var(--pf-stage-caption);
+    padding-inline: calc(8 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] > [data-testid="btn-play-pause"] {
+    width: var(--pf-stage-hit); height: var(--pf-stage-hit); padding: 0;
+  }
+  #root [data-testid="fullscreen-controls"] svg { width: calc(20 * var(--pf-ref-unit)); height: calc(20 * var(--pf-ref-unit)); }
+  /* Large special instrument docks retain a separate lane. Reference material
+     does not justify obscuring a real B2, E10, or replay control. */
+  #root [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    left: auto; right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+    translate: none; transform: none;
+    width: min(var(--pf-ref-scope-width), calc(100% - var(--pf-shell-inspector) - 4 * var(--pf-ref-edge) - 280px));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"] [data-testid="three-axis-widget"] {
+    right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not(:has([data-testid="right-control-panel"])) [data-testid="three-axis-widget"] {
+    right: var(--pf-ref-edge);
+  }
+  #root [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    top: calc(64 * var(--pf-ref-unit));
+  }
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) and (any-pointer: coarse) {
+  #root [data-testid="app-shell"] :is([data-testid="topbar-transport"], [data-testid="topbar-actions"], [data-testid="fullscreen-controls"]) > :is(button,select),
+  #root [data-testid="left-catalog-rail"] button,
+  #root [data-testid="right-control-panel"] :is(select,summary,input[type="range"]),
+  #root [data-testid="stage-tool-dock"] button {
+    min-height: 44px; min-width: 44px;
+  }
+}
+
+/* R2 source-image calibration. Measured 01 raster medians: stage #0d0d0f,
+   rail #1e1d22, transport #27272c, inspector high #484b53, low #34353c,
+   scope #43454c, formula recess #1d1e23. Materials remain real CSS. */
+[data-theme="chalkboard"] {
+  --pf-bg: #0d0d0f;
+  --pf-canvas-bg: #0d0d0f;
+  --pf-topbar-bg: #101012;
+  --pf-rail-bg: #1e1d22;
+  --pf-text: #e3e3e6;
+  --pf-text-muted: #adaeb4;
+  --pf-accent: #67e7f4;
+  --pf-border: rgba(189,194,206,.22);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] {
+  --pf-glass-gradient: linear-gradient(155deg,#484b53 0%,#3c3e45 45%,#34353c 100%);
+  --pf-glass-shadow: 0 9px 23px rgba(0,0,0,.42), inset 0 1px 1px rgba(255,255,255,.19), inset 0 -1px 0 rgba(255,255,255,.06);
+}
+[data-theme="chalkboard"] [data-testid="topbar-transport"] {
+  background: linear-gradient(155deg,#33343a,#27272c) !important;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="formula-card"] {
+  background: linear-gradient(155deg,#1d1e23,#24252a);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
+  background: linear-gradient(155deg,#43454c,#35373d) !important;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="fullscreen-formula"] {
+  background: linear-gradient(155deg,#565962,#3a3d44) !important;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-canvas-box"] {
+  border-color: transparent;
+  border-radius: 0;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] [data-testid="preset-select"] {
+  color: var(--pf-text);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child {
+  background: linear-gradient(155deg,#565960,#42444b);
+  border-color: rgba(224,228,234,.12);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill {
+  color: #dedee2;
+  background: linear-gradient(155deg,#3b3c42,#27282d);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill-primary {
+  background: linear-gradient(155deg,#555961,#3a3d44);
+  border-color: rgba(223,226,232,.18);
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  #root [data-testid="topbar-transport"] { top: calc(13 * var(--pf-ref-unit)); }
+  #root [data-testid="topbar"] > div:first-child { padding-top: calc(7 * var(--pf-ref-unit)); }
+  #root [data-testid="topbar-actions"] { margin-top: calc(6 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] > div:first-child {
+    position: absolute; inset: calc(12 * var(--pf-ref-unit)) calc(12 * var(--pf-ref-unit)) auto auto;
+    border: 0; padding: 0; z-index: 1;
+  }
+  #root [data-testid="right-control-panel"] > div:first-child > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll {
+    gap: calc(10 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child {
+    min-height: calc(32 * var(--pf-ref-unit));
+    padding: calc(3 * var(--pf-ref-unit)) calc(31 * var(--pf-ref-unit)) calc(3 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    gap: calc(6 * var(--pf-ref-unit)); border-radius: calc(6 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] [data-testid="preset-select"] {
+    min-height: calc(24 * var(--pf-ref-unit)); line-height: 1.25;
+  }
+  #root [data-testid="btn-close-parameter-panel"] {
+    min-width: calc(28 * var(--pf-ref-unit)); width: calc(28 * var(--pf-ref-unit));
+    min-height: calc(32 * var(--pf-ref-unit)); height: calc(32 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core {
+    display:flex; flex-direction:column; gap: calc(5 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > div { margin-block: 0; }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > div > div:first-child {
+    font-weight: 400; gap: calc(5 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    height: max(30px, calc(29 * var(--pf-ref-unit))); min-height: max(30px, calc(29 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="right-control-panel"] [data-testid^="param-value-"] { font-family: inherit; }
+  #root [data-testid="right-control-panel"] .pf-parameter-core label { font-weight: 400; }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] { padding-top: calc(21 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-right-formula .katex { font-size: calc(18 * var(--pf-ref-unit)); }
+  #root [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
+    translate: -50% 0; transform:none;
+  }
+  #root [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    left:auto; right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+    --tw-translate-x: 0px; translate: none; transform: none;
+    width: min(var(--pf-ref-scope-width), calc(100% - var(--pf-shell-inspector) - 4 * var(--pf-ref-edge) - 280 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]):not(:has([data-testid="right-control-panel"])) [data-testid="floating-scope-dock"] {
+    right: var(--pf-ref-edge);
+    width: min(var(--pf-ref-scope-width), calc(100% - 4 * var(--pf-ref-edge) - 280 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    left: calc(27.24609375vw - var(--pf-shell-rail)); right:auto;
+    translate:none; transform:none; --tw-translate-x:0px; width:var(--pf-ref-scope-width);
+  }
+  #root [data-testid="fullscreen-title"] > div:first-child { white-space:normal; overflow-wrap:anywhere; text-overflow:clip; }
+  #root [data-testid="fullscreen-title"].absolute { top:calc(20 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-formula"] .pf-live-formula-tile > div:first-child:not(.pf-live-formula-markup) {
+    font-size: var(--pf-stage-caption); line-height:1.3;
+  }
+  /* Rich derivations require a wider functional dock than the two short
+     equations painted in 04. The simple reference hero keeps its own width. */
+  #root [data-testid="app-shell"]:not([data-model-id="em-3d-magnetic-fields"]) [data-testid="fullscreen-formula"][data-layout="docked"] {
+    width: min(22vw, calc(228 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-transformer-grid"] [data-testid="fullscreen-title"].absolute {
+    top: calc(14 * var(--pf-ref-unit)); left: calc(40 * var(--pf-ref-unit));
+    font-size:var(--pf-stage-caption);
+  }
+  #root [data-testid="fullscreen-formula"] .pf-live-formula-markup { overflow-x:auto; }
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) and (any-pointer: coarse) {
+  #root [data-testid="right-control-panel"] > div:first-child { position:static; padding-inline:calc(12 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] > div:first-child > span { position:static; width:auto; height:auto; clip-path:none; }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child { padding-inline:calc(8 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider,
+  #root [data-testid="right-control-panel"] [data-testid="preset-select"],
+  #root [data-testid="btn-close-parameter-panel"] { min-height:44px; }
+  #root [data-testid="btn-close-parameter-panel"] { min-width:44px; }
+}
+
+/* Use native horizontal scrolling for the rare expression too long at the
+   minimum readable size. The live variable elements and their pointer input
+   remain the same DOM nodes. */
+.pf-live-formula-markup.overflow-x-auto { max-width:100%; }
+[data-testid="fullscreen-formula"] .pf-live-formula-markup .katex-display { overflow:visible; }
+
+/* R4: the scope's original left edge is 279/1024, not its center.
+   Use native absolute left geometry; older model-specific translate
+   utility resets cannot shift the dock into the inspector. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="floating-scope-dock"] {
+    left:calc(27.24609375vw - var(--pf-shell-rail));
+    right:auto; translate:none; transform:none; --tw-translate-x:0px;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"] [data-testid="floating-scope-dock"] {
+    left:calc(27.24609375vw - var(--pf-shell-rail));
+    right:auto; translate:none; transform:none; --tw-translate-x:0px;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    left:calc(27.24609375vw - var(--pf-shell-rail));
+    right:auto; translate:none; transform:none; --tw-translate-x:0px;
+  }
+  #root [data-testid="right-control-panel"] [data-formula-id="snell-eq"] .pf-katex-row {
+    margin-inline:calc(-4 * var(--pf-ref-unit));
+  }
+}
+[data-theme="projector"] [data-testid="fullscreen-formula"],
+[data-theme="projector"] [data-testid="fullscreen-controls"] {
+  background:#f8fafc; color:#172033;
+  border-color:rgba(100,116,139,.28);
+  box-shadow:0 8px 24px rgba(15,23,42,.12);
+}
+[data-theme="projector"] [data-testid="fullscreen-formula"] :is(.pf-right-formula,.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400) {
+  color:#334155;
+}
+[data-theme="projector"] [data-testid="fullscreen-formula"] :is(.text-emerald-300,[class*="text-emerald-"]) { color:#166534; }
+[data-theme="projector"] [data-testid="fullscreen-formula"] .pf-live-var { color:#075985; border-bottom-color:#0369a1; }
+[data-theme="projector"] [data-testid="fullscreen-controls"] :is(button,select):not([data-testid="btn-play-pause"]) { color:#334155; }
+
+/* R6: exact source-shape refinements. Hit regions can exceed painted glyphs.
+   Keep the user's functional catalogue, parameters, accessibility, and data. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="right-control-panel"] .pf-parameter-core { gap: calc(2 * var(--pf-ref-unit)); }
+  #root [data-testid="left-catalog-sidebar"] {
+    top:0; left:var(--pf-shell-rail);
+    width:min(32vw,calc(100vw - var(--pf-shell-rail)));
+    max-width:calc(100vw - var(--pf-shell-rail));
+    border-radius:0 calc(12 * var(--pf-ref-unit)) calc(12 * var(--pf-ref-unit)) 0;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child {
+    height:var(--pf-shell-header);
+    padding-inline:calc(16 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div > div:first-child {
+    font-size:var(--pf-ui-title); font-weight:500;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div > div:nth-child(2) {
+    font-size:calc(11 * var(--pf-ref-unit)); color:var(--pf-text-muted);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2),
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(3) { padding:calc(12 * var(--pf-ref-unit)); }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) :is(input,select) {
+    min-height:max(32px,calc(34 * var(--pf-ref-unit)));
+    font-size:var(--pf-ui-body); padding-inline:calc(10 * var(--pf-ref-unit));
+    border-radius:calc(7 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] {
+    padding:calc(12 * var(--pf-ref-unit)); border-radius:calc(8 * var(--pf-ref-unit));
+    line-height:1.4;
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:first-child {
+    font-size:calc(15 * var(--pf-ref-unit)); font-weight:500;
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:nth-child(2),
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] span { font-size:calc(11 * var(--pf-ref-unit)); }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] span { padding:calc(2 * var(--pf-ref-unit)) calc(5 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-title"] > div:first-child { font-size:calc(18 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-title"] > div:nth-child(2) { font-size:calc(12 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-formula"][data-layout="docked"] {
+    margin:calc(16 * var(--pf-ref-unit)) var(--pf-ref-edge) calc(8 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    max-height:calc(100% - 29 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] { gap:calc(3 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-controls"] > :is(button,select) {
+    padding-inline:calc(6 * var(--pf-ref-unit)); font-size:calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] > :is([data-testid="btn-play-pause"],[data-testid="btn-reset"]) {
+    width:var(--pf-stage-hit); height:var(--pf-stage-hit); padding:0;
+  }
+  #root [data-testid="three-axis-widget"] { background:transparent; border-color:transparent; box-shadow:none; backdrop-filter:none; }
+  #root [data-testid="three-axis-widget"] svg { width:calc(60 * var(--pf-ref-unit)); height:calc(60 * var(--pf-ref-unit)); }
+  /* E10 labels are actual CSS2D annotations, not rasterized text. Scale
+     with the same reference unit as title/formula; preserve other models. */
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"] .pf-3d-label {
+    font-size:calc(22 * var(--pf-ref-unit));
+    padding:calc(1 * var(--pf-ref-unit)) calc(7 * var(--pf-ref-unit));
+    border-radius:calc(6 * var(--pf-ref-unit));
+    text-shadow:0 calc(2 * var(--pf-ref-unit)) calc(10 * var(--pf-ref-unit)) rgba(0,0,0,.92),
+      0 0 calc(14 * var(--pf-ref-unit)) rgba(0,0,0,.75);
+  }
+  #root [data-testid="three-stage-container"] [data-testid="e10-legend-stack"] {
+    top:calc(72 * var(--pf-ref-unit));
+  }
+  #root [data-testid="three-stage-container"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+    font-size:calc(11 * var(--pf-ref-unit)); border-radius:calc(5 * var(--pf-ref-unit));
+  }
+  /* Workbench has its own header above the canvas. The old 360px cap and
+     classroom top inset squeezed a 4K legend into a 1631px tall column,
+     and the 1024px camera into a 167px high strip. Use the actual lane. */
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] {
+    left:calc(12 * var(--pf-ref-unit)); top:calc(10 * var(--pf-ref-unit));
+    width:min(calc(680 * var(--pf-ref-unit)),calc(100% - 24 * var(--pf-ref-unit)));
+    max-width:none; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+    gap:calc(6 * var(--pf-ref-unit)); align-items:start;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="e10-legend-stack"] {
+    width:min(calc(680 * var(--pf-ref-unit)),calc(100% - var(--pf-shell-inspector) - 40 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] > :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+    position:static; inset:auto; min-width:0; width:100%; max-width:none;
+    padding:calc(4 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    column-gap:calc(6 * var(--pf-ref-unit)); row-gap:calc(2 * var(--pf-ref-unit));
+    line-height:1.35; overflow-wrap:break-word;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] > div {
+    gap:calc(4 * var(--pf-ref-unit)); margin-bottom:calc(2 * var(--pf-ref-unit));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] button {
+    padding:calc(3 * var(--pf-ref-unit)) calc(7 * var(--pf-ref-unit));
+  }
+}
+[data-theme="chalkboard"] #root [data-testid="topbar-actions"] .pf-top-action {
+  border-color:rgba(205,207,218,.13);
+  background:linear-gradient(155deg,#303137,#24252b);
+  color:#dedee2;
+}
+[data-theme="chalkboard"] #root [data-testid="topbar-actions"] .pf-top-action-primary {
+  background:linear-gradient(155deg,#484b53,#34353c);
+  color:#f1f1f4;
+}
+[data-theme="chalkboard"] #root [data-testid="left-catalog-sidebar"] :is(input,select) {
+  background:#24252a; color:#e3e3e6; border-color:#555861;
+}
+[data-theme="chalkboard"] #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] {
+  background:linear-gradient(145deg,#383a41,#2a2c31);
+}
+[data-theme="chalkboard"] #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"]:hover {
+  border-color:#78c9d8;
+}
+[data-theme="chalkboard"] #root [data-testid="topbar-transport"] {
+  background:linear-gradient(155deg,#303136,#27272c) !important;
+}
+
+/* Reference accent calibration; visible glow can be brighter than the sampled core. */
+[data-theme="chalkboard"] {
+  --pf-accent:#54b8c6;
+  --pf-accent-glow:rgba(84,184,198,.50);
+}
+[data-theme="chalkboard"] #root [data-testid="app-shell"] :is([data-testid="topbar-transport"],[data-testid="fullscreen-controls"]) > [data-testid="btn-play-pause"] {
+  background:radial-gradient(circle at 34% 24%,#83c6ff,#4a99fb 56%,#2d6dc8 100%);
+  color:#fff; box-shadow:0 0 0 3px rgba(74,153,251,.16),0 0 17px rgba(74,153,251,.54),inset 0 1px 1px rgba(255,255,255,.4);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-webkit-slider-runnable-track {
+  background:linear-gradient(to right,#54b8c6 0 var(--pf-progress),rgba(148,163,184,.20) var(--pf-progress) 100%);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-webkit-slider-thumb {
+  background:#82e6f0; border-color:#a0f5fa; box-shadow:0 0 10px rgba(84,184,198,.55);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-moz-range-progress {background:#54b8c6;}
+
+/* M11 formulas may wrap at KaTeX semantic breakpoints instead of hiding their tails. */
+[data-model-id="mech-shm-resonance"] .pf-katex-row .katex {
+  white-space: normal;
+}
+
+/* Direct classroom formulas: allocate space for actual expressions, not
+   the short reference hero equations. Story camera geometry is unchanged. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-app-mode="stage"]:is([data-model-id="mech-shm-resonance"],[data-model-id="stse-em-devices-suite"]) [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    width: min(26vw, calc(258 * var(--pf-ref-unit)));
+    max-height: calc(100% - 32 * var(--pf-ref-unit));
+  }
+  #root [data-testid="app-shell"][data-app-mode="stage"]:is([data-model-id="mech-shm-resonance"],[data-model-id="stse-em-devices-suite"]) [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] {
+    max-height:none;
+    overflow-y:visible;
+  }
+}
+/* Device equations may wrap at real mathematical boundaries, rather than
+   shrinking a multi-equation row to a miniature single line. */
+[data-model-id="stse-em-devices-suite"] .pf-katex-row .katex {
+  white-space:normal;
+}
+@media (orientation:portrait) {
+  [data-model-id="stse-em-devices-suite"][data-app-mode="stage"] [data-testid="fullscreen-formula"] .pf-katex-row .katex {
+    font-size:16px;
+  }
+  [data-model-id="stse-em-devices-suite"][data-app-mode="stage"] [data-testid="stage-formula-values"] .pf-katex-row .katex {
+    font-size:14px;
+  }
+}
+
+/* Separate mathematical hierarchy from numerical telemetry. The former
+   remains projection-sized; the latter uses its own readable reference unit
+   so every original expression can be visible at once. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="mech-shm-resonance"] [data-testid="fullscreen-formula"] .pf-katex-row .katex {
+    font-size:calc(24 * var(--pf-ref-unit));
+  }
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="mech-shm-resonance"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] .pf-katex-row .katex {
+    font-size:calc(18 * var(--pf-ref-unit));
+  }
+}
+[data-model-id="stse-em-devices-suite"] .pf-live-formula-markup .katex {
+  white-space:normal;
+}
+@media (orientation:portrait) {
+  [data-model-id="stse-em-devices-suite"][data-app-mode="stage"] [data-testid="fullscreen-formula"] .pf-live-formula-markup .katex {
+    font-size:16px;
+  }
+}
+
+/* N03 narrow teaching card: keep mathematical relations in native KaTeX,
+   with separate readable numerical telemetry and no forced one-line fit. */
+[data-model-id="modern-nuclear-recoil-decay"] .pf-katex-row .katex {
+  white-space:normal;
+}
+@media (orientation:portrait) {
+  [data-model-id="modern-nuclear-recoil-decay"][data-app-mode="stage"] [data-testid="fullscreen-formula"] .pf-katex-row .katex {
+    font-size:16px;
+  }
+  [data-model-id="modern-nuclear-recoil-decay"][data-app-mode="stage"] [data-testid="stage-formula-values"] .pf-katex-row .katex {
+    font-size:14px;
+  }
+}
+
+/* Keep the complete M11 readout inside the large classroom card without
+   reducing the accepted mathematical font sizes. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="mech-shm-resonance"] [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    padding-block:calc(6 * var(--pf-ref-unit));
+  }
+}
+/* The actual live cyclotron panel contains scientific-notation readouts.
+   The wider portrait lane is matched by the title's real available width. */
+@media (orientation:portrait) {
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="stse-em-devices-suite"]:has([data-testid="fullscreen-formula"] [data-formula-id="cyclotron-energy"]) [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    width:min(184px, 46vw);
+  }
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="stse-em-devices-suite"]:has([data-testid="fullscreen-formula"][data-layout="overlay"] [data-formula-id="cyclotron-energy"]) [data-testid="fullscreen-title"] {
+    max-width:calc(100% - min(184px, 46vw) - 108px) !important;
+  }
+}
+
+/* S01: keep the measured scope chart at its established readable minimum
+   on landscape workbenches. The magnetic model's free-canvas reserve
+   already includes the expanded scope; do not alter other model docks. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-testid="app-shell"][data-model-id="stse-tokamak-magnetic-mirror"] .pf-hero-scope-chart {
+    min-height: 152px;
+  }
+}
+
+/* C01: separate-axis sampled curves require the same real plot height as S01. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-testid="app-shell"][data-model-id="builder-composite-em-field"] .pf-hero-scope-chart { min-height: 152px; }
+}
+
+/* S01 narrow portrait workbench: keep the physical status in a separate
+   upper lane. The expanded scope retains its original size and controls.
+   ThreeStage measures the real card and scope rectangles for camera fitting. */
+@media (max-width: 600px) and (orientation: portrait) {
+  [data-s01-workbench="true"] :is([data-testid="mirror-loss-cone"], [data-testid="s01-torus-status"]) {
+    top: 12px;
+    bottom: auto;
+    max-width: calc(100% - 24px);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The S02 portrait lesson puts its title outside the dark 3D WebGL panel.
+   Use the light-shell ink there, not the light ink of an overlaid 3D title. */
+@media (orientation: portrait) {
+  [data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"][data-app-mode="story"]
+    [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"] canvas) > [data-testid="fullscreen-title"]:not(.absolute) {
+    color: var(--pf-text);
+    filter: none;
+  }
+  [data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"][data-app-mode="story"]
+    [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"] canvas) > [data-testid="fullscreen-title"]:not(.absolute) > div:nth-child(2) {
+    color: var(--pf-text-muted);
+  }
+  [data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"][data-app-mode="story"]
+    [data-testid="fullscreen-controls"] [data-testid="story-deck-select"] {
+    background-color: #f8fafc;
+    color: #1e293b;
+    outline: 1px solid #64748b;
+  }
+}
+
+/* S02: actual projector select is a dark utility in every landscape Story too. */
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"][data-app-mode="story"] [data-testid="story-deck-select"] {
+  background: #f8fafc !important; color: #1e293b !important; outline: 1px solid #64748b;
+}
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="story-deck-select"] option { background:#f8fafc; color:#1e293b; }
+/* Direct 3D title now occupies its own lane, just as in authored 3D Story. */
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"] canvas) > [data-testid="fullscreen-title"]:not(.absolute) { color:var(--pf-text); filter:none; }
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"] canvas) > [data-testid="fullscreen-title"]:not(.absolute) > div:nth-child(2) { color:var(--pf-text-muted); }
+/* S02 compact dock: retain all expressions and real scroll, without wasting vertical padding. */
+@media (min-width:1000px) and (max-height:760px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="fullscreen-formula"][data-layout="docked"] { padding-block: 6px; }
+}
+
+/* C01 direct spatial presentation: the caption and physical axis occupy
+   disjoint measured lanes even when the reference unit scales on UHD.
+   The docked title sits on the paper shell, not on the dark WebGL canvas. */
+#root [data-testid="app-shell"][data-model-id="builder-composite-em-field"]:is([data-app-mode="stage"],[data-app-mode="story"]) [data-testid="three-stage-container"] [data-testid="b1-field-caption"] {
+  right: max(88px, calc(60 * var(--pf-ref-unit, 1px) + 30px)) !important;
+  font-size: clamp(11px, calc(11 * var(--pf-ref-unit, 1px)), 44px) !important;
+}
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="builder-composite-em-field"] [data-testid="presentation-stage-area"]:has([data-testid="b1-field-caption"]) > [data-testid="fullscreen-title"]:not(.absolute) {
+  color: var(--pf-text);
+  filter: none;
+}
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="builder-composite-em-field"] [data-testid="presentation-stage-area"]:has([data-testid="b1-field-caption"]) > [data-testid="fullscreen-title"]:not(.absolute) > div:nth-child(2) {
+  color: var(--pf-text-muted);
+}
+
+/* Workbench formula reflow: preserve inspector geometry and readable type. */
+#root [data-testid="right-control-panel"] .pf-right-formula .katex { white-space: normal; }
+#root [data-testid="right-control-panel"] .pf-katex-row { padding-bottom: 7px; }
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) { #root [data-testid="right-control-panel"] [data-testid="formula-card"] { margin-inline: calc(-6 * var(--pf-ref-unit)); padding-inline: calc(5 * var(--pf-ref-unit)); } }
+
+/* Direct landscape E10: the local helical approximation is the hero, while
+   the live Biot-Savart tokens and measured values remain in a native disclosure.
+   Keep every transport action, accessible name and existing hit-area minimum. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-formula"] { min-height:calc(196 * var(--pf-ref-unit)); padding:calc(12 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] .pf-e10-formula-detail { margin-top:calc(8 * var(--pf-ref-unit)); border-top:1px solid rgba(148,163,184,.25); padding-top:calc(6 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] .pf-e10-formula-detail > summary { font-size:calc(12 * var(--pf-ref-unit)); min-height:calc(28 * var(--pf-ref-unit)); line-height:calc(24 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-controls"] > :is([data-testid="btn-stage-fbd"],[data-testid="btn-toggle-story"],[data-testid="btn-stage-blackout"],[data-testid="btn-presenter"],[data-testid="btn-exit-fullscreen-speech"]) { display:grid; place-items:center; width:var(--pf-stage-hit); height:var(--pf-stage-hit); padding:0; }
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-controls"] > [data-testid="btn-view-3d-fullscreen"] { padding-inline:calc(6 * var(--pf-ref-unit)); }
+}
+
+/* Keep the reference transport at 256px without making secondary actions
+   tiny. The native overflow menu has full-size labeled controls. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-controls"] {
+    min-width:calc(256 * var(--pf-ref-unit));
+    /* Reference frame is 61u high; preserve the qualified width, action
+       hit sizes and bottom anchor. Center the existing controls in the frame. */
+    min-height:calc(61 * var(--pf-ref-unit));
+    align-items:center;
+  }
+  #root [data-e10-compact-hero="true"] .pf-e10-stage-tools > summary { list-style:none; width:var(--pf-stage-hit); height:var(--pf-stage-hit); }
+  #root [data-e10-compact-hero="true"] .pf-e10-stage-tools > summary::-webkit-details-marker { display:none; }
+  #root [data-e10-compact-hero="true"] .pf-e10-stage-tool-menu { position:absolute; right:0; bottom:calc(100% + 8 * var(--pf-ref-unit)); min-width:calc(144 * var(--pf-ref-unit)); display:grid; gap:calc(3 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] .pf-e10-stage-tool-menu > button { min-height:var(--pf-stage-hit); font-size:var(--pf-stage-caption); text-align:left; }
+  #root [data-e10-compact-hero="true"] [data-testid="e10-local-helical-hero"] .pf-katex-row .katex { font-size:calc(24 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] [data-testid="e10-local-helical-hero"] .pf-katex-row:first-child .katex { font-size:calc(13 * var(--pf-ref-unit)); }
+  [data-theme="projector"] #root [data-e10-compact-hero="true"] .pf-e10-stage-tool-menu { background:rgba(255,255,255,.97); color:#334155; border-color:#cbd5e1; }
+}
+
+/* Measured direct-stage formula overflow: retain the authored TeX and
+   standard KaTeX semantic line breaks for these four selected models only. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-stage-tail-reflow="true"] [data-testid="fullscreen-formula"] .pf-katex-row .katex {
+    white-space:normal;
+  }
+}
+
+/* E10 reference landscape: a seamless actual WebGL viewport under the
+   corner formula overlay, not a simulated continuation or duplicate scene.
+   Keep the full teaching legend and all real controls reachable. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-e10-compact-hero="true"] [data-testid="stage-canvas-box"] {
+    border:0; border-radius:0;
+  }
+  #root [data-e10-compact-hero="true"] [data-testid="three-stage-container"] { border-radius:0; }
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    max-height:calc(100% - 32 * var(--pf-ref-unit));
+  }
+  #root [data-e10-compact-hero="true"] [data-testid="e10-legend-stack"] {
+    width:calc(100% - var(--pf-stage-formula-ideal) - 2 * var(--pf-ref-edge) - 12 * var(--pf-ref-unit));
+    max-width:none;
+  }
+  #root [data-e10-compact-hero="true"] [data-testid="three-axis-widget"] {
+    bottom:calc(12 * var(--pf-ref-unit));
+  }
+}
+
+/* UI-reference U2: secondary surfaces inherit the same reference unit as
+   R19. These surfaces are not depicted in the four gold images; use their
+   typography, rhythm and glass vocabulary, not invented pixel targets.
+   Keep the approved outer shell, stage geometry and input semantics intact. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"] {
+    --pf-secondary-heading: calc(16 * var(--pf-ref-unit));
+    --pf-secondary-caption: calc(11 * var(--pf-ref-unit));
+    --pf-secondary-inset: calc(12 * var(--pf-ref-unit));
+    --pf-secondary-gap: calc(6 * var(--pf-ref-unit));
+    --pf-secondary-hit: max(44px, calc(38 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"] [data-testid="tools-menu"] {
+    right: var(--pf-ref-edge);
+    padding: var(--pf-secondary-inset);
+    border-radius: calc(12 * var(--pf-ref-unit));
+    max-height: calc(100dvh - var(--pf-shell-header) - var(--pf-ref-edge));
+    overscroll-behavior: contain;
+  }
+  #root [data-testid="tools-menu"] > div:first-child {
+    font-size: var(--pf-secondary-heading);
+    line-height: 1.3;
+    padding: 0 0 var(--pf-secondary-gap);
+    color: var(--pf-text);
+    letter-spacing: normal;
+  }
+  #root [data-testid="tools-menu"] > .grid { gap: var(--pf-secondary-gap); }
+  #root [data-testid="tools-menu"] :is(button,select) {
+    min-width: 0;
+    min-height: var(--pf-secondary-hit);
+    font-size: var(--pf-ui-body);
+    line-height: 1.35;
+    border-radius: calc(8 * var(--pf-ref-unit));
+    padding: calc(5 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    gap: var(--pf-secondary-gap);
+  }
+  #root [data-testid="tools-menu"] button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #root [data-testid="tools-menu"] button > svg,
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass button > svg {
+    width: var(--pf-ui-icon);
+    height: var(--pf-ui-icon);
+    flex-shrink: 0;
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass {
+    padding: var(--pf-secondary-inset);
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass button {
+    min-height: var(--pf-secondary-hit);
+    padding: calc(5 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    gap: var(--pf-secondary-gap);
+    line-height: 1.35;
+    color: var(--pf-text);
+    border-radius: calc(8 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child {
+    height: calc(48 * var(--pf-ref-unit));
+    padding-inline: var(--pf-secondary-inset);
+    gap: var(--pf-secondary-gap);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div {
+    min-width: 0;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div > div:first-child {
+    font-size: var(--pf-secondary-heading);
+    line-height: 1.25;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div > div:nth-child(2) {
+    font-size: var(--pf-secondary-caption);
+    line-height: 1.3;
+    color: var(--pf-text-muted);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > button {
+    width: var(--pf-secondary-hit);
+    min-height: var(--pf-secondary-hit);
+    height: var(--pf-secondary-hit);
+    flex-shrink: 0;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > button > svg {
+    width: var(--pf-ui-icon);
+    height: var(--pf-ui-icon);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) {
+    padding: var(--pf-secondary-inset);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) > :not([hidden]) ~ :not([hidden]) {
+    margin-top: var(--pf-secondary-gap);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) .grid {
+    gap: var(--pf-secondary-gap);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) :is(input,select) {
+    min-height: var(--pf-secondary-hit);
+    height: auto;
+    border-radius: calc(8 * var(--pf-ref-unit));
+    padding: calc(5 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(3) {
+    padding: var(--pf-secondary-inset);
+    overscroll-behavior: contain;
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] {
+    padding: var(--pf-secondary-inset);
+    border-radius: calc(10 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:nth-child(2) {
+    font-size: var(--pf-secondary-caption);
+    line-height: 1.35;
+    color: var(--pf-text-muted);
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:nth-child(3) {
+    gap: calc(4 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:nth-child(3) > span {
+    font-size: var(--pf-secondary-caption);
+    padding: calc(2 * var(--pf-ref-unit)) calc(6 * var(--pf-ref-unit));
+  }
+}
+
+/* UI-reference U2 inspector material and internal rhythm.
+   The three original right-card images have a darker face than the generic
+   floating glass. Keep this material local to the inspector, not the scope,
+   transport or accepted R19 rail. Preserve all formula rows, live values,
+   slider hit regions, panel width and native scroll. */
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] {
+  --pf-glass-gradient: linear-gradient(155deg,#3e4149 0%,#30343b 45%,#282b31 100%);
+}
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll {
+    gap: calc(8 * var(--pf-ref-unit));
+    overscroll-behavior: contain;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    padding-block: calc(27 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] > [data-testid="btn-toggle-formula-values"] {
+    min-height:calc(22 * var(--pf-ref-unit));
+    padding:calc(2 * var(--pf-ref-unit)) calc(6 * var(--pf-ref-unit));
+    font-size:calc(11 * var(--pf-ref-unit));
+    line-height:1.25;
+    color:var(--pf-text-muted);
+    border-radius:calc(4 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] [data-formula-id] {
+    margin-block:0;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] [data-formula-id] + [data-formula-id] {
+    margin-block-start:calc(4 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-katex-row {
+    margin-block:0;
+    /* Keep the previously qualified 7px KaTeX ink clearance. The first
+       T2 full formula audit found clipped descenders when reduced to 3u. */
+    padding-bottom:7px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-katex-row + .pf-katex-row {
+    margin-block-start:calc(2 * var(--pf-ref-unit));
+  }
+}
+/* Existing touch layouts keep the action in normal flow. No absolutely
+   positioned 44px button over mathematical ink or pointer-owned slider. */
+@media (any-pointer:coarse) {
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    padding-top:8px;
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] > [data-testid="btn-toggle-formula-values"] {
+    position:static; display:block; margin:0 0 4px auto;
+    min-height:44px; min-width:44px; max-width:100%;
+    color:var(--pf-text-muted);
+  }
+}
+
+/* On compact classroom views, reserve real canvas space. Neither inspector nor
+   expanded editor may sit on top of plotted science. Flagship geometry is unchanged. */
+@media (min-width: 601px) and (max-width: 1100px) {
+  #root [data-model-id="thermo-cycles-kinetic-md"] > main > [data-testid="right-control-panel"] {
+    position: relative; inset: auto; flex-shrink: 0; align-self: flex-start;
+    margin: 8px 10px 8px 6px; max-height: calc(100% - 16px);
+  }
+}
+@media (max-width: 600px) {
+  #root [data-model-id="thermo-cycles-kinetic-md"] > main:has(> [data-testid="right-control-panel"]) { --pf-thermal-dock: clamp(120px, 29dvh, 190px); }
+  #root [data-model-id="thermo-cycles-kinetic-md"] > main:has(> [data-testid="right-control-panel"]) > section { margin-bottom: calc(var(--pf-thermal-dock) + 8px); }
+  #root [data-model-id="thermo-cycles-kinetic-md"] > main > [data-testid="right-control-panel"] {
+    inset: auto 6px 4px 52px; width: auto; min-width: 0; max-width: none; height: var(--pf-thermal-dock); max-height: var(--pf-thermal-dock);
+  }
+}
+.pf-direct-editor-dock:empty { display: none; }
+.pf-direct-editor-dock:not(:empty) { flex: none; position: relative; z-index: 22; min-width: 0; max-height: min(128px, 24dvh); overflow: auto; }
+#pf-bohr-direct-editor-dock:not(:empty) { margin: 2px 6px; }
+.pf-direct-editor-dock > div { position: relative !important; inset: auto !important; width: 100% !important; max-height: none !important; }
+
+@media (max-width:500px) and (max-height:720px) and (orientation:portrait) {
+  #root [data-model-id="modern-rutherford-bohr"]:has(#pf-bohr-direct-editor-dock:not(:empty)) [data-testid="fullscreen-controls"] {
+    position: relative; inset: auto; translate: none; transform: none; margin: 2px auto; flex: none;
+    max-width: 100%; flex-wrap: wrap; justify-content: center;
+  }
+}
+
+/* B2 portrait: reserve a real lower inspector area. At 390×640 a floating
+   272px editor previously squeezed the 342px circuit canvas into a 39px strip. */
+@media (max-width:600px) and (orientation:portrait) {
+  #root [data-model-id="builder-circuit-mna"] > main:has(> [data-testid="right-control-panel"]) { --pf-b2-dock:clamp(132px,29dvh,196px); }
+  #root [data-model-id="builder-circuit-mna"] > main:has(> [data-testid="right-control-panel"]) > section { margin-bottom:calc(var(--pf-b2-dock) + 8px); }
+  #root [data-model-id="builder-circuit-mna"] > main > [data-testid="right-control-panel"] {
+    inset:auto 6px 4px 52px; width:auto; min-width:0; max-width:none; height:var(--pf-b2-dock); max-height:var(--pf-b2-dock);
+  }
+}
+
+/* The E01 rail already supplies a scroll fallback. A second 24vh window
+   bisected the actual energy/work line even with space below it. */
+@media (min-width: 900px) and (orientation: landscape) {
+  [data-model-id="em-electrostatic-field"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] { max-height: none; }
+}
+
+/* F02 already owns a scrollable stage dock. Never clip the live temperature
+   range halfway through a digit with a second, nested 24vh viewport. */
+@media (min-width:900px) and (orientation:landscape) {
+  [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] { max-height:none; }
+}
+
+/* Short and very wide displays: reserve vertical space for all the MD
+ * statistical readouts without changing any mathematical glyph or scale.
+ * At 1024x571 the prior outer rail needed 26 more pixels, not a smaller font. */
+@media(min-width:900px) and (max-height:920px) and (orientation:landscape){
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="fullscreen-formula"]:has([data-readout-id="speed-statistics"]) { padding-block:4px; }
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-testid="stage-formula-readouts"]:has([data-readout-id="speed-statistics"]) { margin-block-start:2px; padding-block-start:2px; }
+}
+
+/* E01 uses a responsive formula font inside a horizontal scroller.
+   Reserve the actual descent of subscripts and denominator line boxes
+   rather than reducing notation, removing overflow or suppressing inputs. */
+@media(min-width:900px) and (orientation:landscape){
+  [data-model-id="em-electrostatic-field"] [data-testid="fullscreen-formula"] :is([data-testid="live-formula-deflection-acceleration"], [data-testid="live-formula-two-charge-potential"]) .katex-display > .katex { padding-block-end:.25em; }
+  /* The draggable q/m used an inline border through m. Fit both rows of the fraction. */
+  [data-model-id="em-electrostatic-field"] [data-testid="fullscreen-formula"] [data-testid="live-formula-deflection-acceleration"] .katex-html .pf-live-var:has([data-param="testChargeRatio"]) { display:inline-block; padding-block-end:max(3px,.08em); }
+}
