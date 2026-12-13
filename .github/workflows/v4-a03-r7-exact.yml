@@ -1,0 +1,91 @@
+name: 'PhysForge A03 · R7 isolated E10 trace equivalence'
+on:
+  push:
+    branches: ['cloud/v4-astra-cloud-final-acceptance-a03-20261213']
+    paths: ['.github/workflows/v4-a03-r7-exact.yml']
+permissions: {contents: read}
+env:
+  PF_INPUT: 'acc195074cb2fefbbd09d056fc509456c7926953'
+  PF_UI_PRODUCT: 'f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed'
+  PF_OLD: 'a1e75ec14eeaf81ff472e0ce04358ca958241666'
+jobs:
+  equivalence:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 80
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /pnpm-workspace.yaml
+            /tsconfig.base.json
+            /vitest.config.ts
+            /packages/physics-core/
+            /packages/sim-sdk/
+            /packages/analysis-lab/package.json
+            /simulations/package.json
+            /simulations/tsconfig.json
+            /simulations/em-3d-magnetic-fields/
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/r7-exact.ts
+      - name: Only one family, shared libraries, manifests and independent reference
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-cloud-final-acceptance-a03-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/registry.ts && test ! -e simulations/catalog.ts
+          test ! -e apps && test ! -e content && test ! -e simulations/stse-em-devices-suite
+          test "$(find simulations -mindepth 1 -maxdepth 1 -type d |wc -l)" = 1
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 12
+          for p in package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json vitest.config.ts packages/physics-core/ packages/sim-sdk/ packages/analysis-lab/package.json simulations/package.json simulations/tsconfig.json simulations/em-3d-magnetic-fields/ docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/r7-exact.ts; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test -e "$p"
+          done
+          sim=simulations/em-3d-magnetic-fields
+          test "$(git diff --name-only "$PF_OLD" "$PF_UI_PRODUCT" -- apps packages simulations content scripts |paste -sd , -)" = "$sim/engine.test.ts,$sim/engine.ts"
+          git diff --quiet "$PF_UI_PRODUCT" HEAD -- "$sim" packages pnpm-lock.yaml
+          test "$(git hash-object "$sim/engine.ts")" = "$(git rev-parse "$PF_UI_PRODUCT:$sim/engine.ts")"
+          git show "$PF_OLD:$sim/engine.ts" > "$sim/r6-engine.ts"
+          test "$(git hash-object "$sim/r6-engine.ts")" = "$(git rev-parse "$PF_OLD:$sim/engine.ts")"
+          cp docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/r7-exact.ts "$sim/r7-exact.test.ts"
+          mkdir artifacts
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Discover every test file; never infer coverage from a command
+        run: |
+          set -euo pipefail
+          pnpm install --ignore-scripts --frozen-lockfile
+          pnpm exec vitest run simulations/em-3d-magnetic-fields/ --reporter=json --outputFile=artifacts/tests.json
+          python3 - <<'PY'
+          import json,pathlib
+          suites=json.load(open('artifacts/tests.json'))['testResults']
+          rows={pathlib.Path(d['name']).name:d['assertionResults'] for d in suites}
+          tests=sorted(p.name for p in pathlib.Path('simulations/em-3d-magnetic-fields').glob('*.test.ts'))
+          assert len(suites)==len(rows)==len(tests)==6 and sorted(rows)==tests
+          for k,v in rows.items():
+              print(k,len(v))
+              assert v and all(q['status']=='passed' for q in v)
+          assert sum('binary64 reference' in x['fullName'] for x in rows['engine.test.ts'])==3
+          data=json.load(open('artifacts/chronology.json'))
+          assert len(data['rows'])==9 and sum(x['quanta'] for x in data['rows'])==64800
+          print(data['cpu'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a03-r7-chronology
+          path: artifacts/
+          retention-days: 30
+          if-no-files-found: error
