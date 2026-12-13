@@ -83,6 +83,9 @@ async function run(width,height){
    await open();await choose('builder-optics-ray');await showInspector();
    const field=p.locator('[aria-label="实验参数栏"]').getByRole('checkbox',{name:/连续扫描入射角/});
    const play=p.locator('header [data-testid=btn-play-pause]:visible').first();
+   // The sweep switch belongs to the authored "more parameters" fold.
+   // Respect the real accordion instead of treating a hidden input as absent.
+   if(!(await field.isVisible()))await p.locator('[aria-label="实验参数栏"] summary').filter({hasText:'更多参数与图层'}).click();
    await field.waitFor();assert.ok(await field.isChecked());assert.ok(await play.isEnabled());
    await field.uncheck();await paint();assert.equal(await play.isDisabled(),true);
    assert.equal(await shell.getAttribute('data-active-preset'),'');await shot('steady');
