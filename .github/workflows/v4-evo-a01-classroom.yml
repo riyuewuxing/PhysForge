@@ -1,11 +1,11 @@
-name: 'PhysForge A01 projection-boundary · browser on bound distributions only'
+name: 'PhysForge A01 projection-platform · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: 'c81c84f6e4f6451ca19d99f345750d0a27e6e49d'
+  PF_INPUT: '1eedbb687dce9532b56627c92a5834db47152809'
   PF_UI_PRODUCT: '9fc0228d09edae8ebee97abfc1fd1c7c80f04803'
   PF_ART_SOURCE: '2577ab8d8476e9d2e28c17c63f34cfa71434c1a4'
   PF_PHASE: 'complete'
@@ -34,11 +34,13 @@ jobs:
             /package.json
             /pnpm-lock.yaml
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/provider.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/vault.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/concurrent.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/presenter.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/isolatedServer.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/vaultServer.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs
+            /scripts/e2e-base-route-smoke.mjs
+            /scripts/audit-v4-p03-safe-export.mjs
+            /scripts/audit-v4-p03-safe-pwa.mjs
+            /simulations/registry.ts
+            /simulations/catalog.ts
       - name: Verify explicit sparse list, public revision, product and evidence inputs
         run: |
           set -euo pipefail
@@ -49,7 +51,7 @@ jobs:
           git config --local core.sparseCheckoutCone false
           test "$(git config --get core.sparseCheckout)" = true
           test "$(git config --get core.sparseCheckoutCone)" = false
-          test "$(git sparse-checkout list|wc -l)" = 8
+          test "$(git sparse-checkout list|wc -l)" = 10
           test ! -e apps && test ! -e packages && test ! -e content
           test ! -e simulations/stse-em-launch-regen-brake
           test ! -e simulations/stse-em-devices-suite
@@ -60,17 +62,39 @@ jobs:
           test "$(git hash-object pnpm-lock.yaml)" = "$(git rev-parse "$PF_UI_PRODUCT:pnpm-lock.yaml")"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs)" = "42595cf83ef654ca418fdc2ba42a31828030c8a9"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/provider.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/provider.mjs)" = "e7df799bd286a32762448d51b89524a3dd30ceea"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/vault.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/vault.mjs)" = "5171ae755ab08257d4f68430afd297996b896167"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/concurrent.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/concurrent.mjs)" = "c65e1a183e693d60b2efdc00da036f2a7a5016b8"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/presenter.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/presenter.mjs)" = "63982c5a0bcef94c6840d4d0b3d15511deae6ec7"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/isolatedServer.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/isolatedServer.mjs)" = "e97875c08fea37edde920f5ae5cd5678254ab780"
-          test ! -e simulations
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/vaultServer.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/vaultServer.mjs)" = "c03ef49e547e84962e34acb482c97b900b9e9231"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
+          git sparse-checkout list | grep -Fxq "/scripts/e2e-base-route-smoke.mjs"
+          test "$(git hash-object scripts/e2e-base-route-smoke.mjs)" = "$(git rev-parse "$PF_UI_PRODUCT:scripts/e2e-base-route-smoke.mjs")"
+          git sparse-checkout list | grep -Fxq "/scripts/audit-v4-p03-safe-export.mjs"
+          test "$(git hash-object scripts/audit-v4-p03-safe-export.mjs)" = "$(git rev-parse "$PF_UI_PRODUCT:scripts/audit-v4-p03-safe-export.mjs")"
+          git sparse-checkout list | grep -Fxq "/scripts/audit-v4-p03-safe-pwa.mjs"
+          test "$(git hash-object scripts/audit-v4-p03-safe-pwa.mjs)" = "$(git rev-parse "$PF_UI_PRODUCT:scripts/audit-v4-p03-safe-pwa.mjs")"
+          git sparse-checkout list | grep -Fxq "/simulations/registry.ts"
+          test "$(git hash-object simulations/registry.ts)" = "$(git rev-parse "$PF_UI_PRODUCT:simulations/registry.ts")"
+          git sparse-checkout list | grep -Fxq "/simulations/catalog.ts"
+          test "$(git hash-object simulations/catalog.ts)" = "$(git rev-parse "$PF_UI_PRODUCT:simulations/catalog.ts")"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
           mkdir -p evidence
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
@@ -102,36 +126,24 @@ jobs:
           install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
           node "$PF_QA/mount.mjs" link
-          mkdir -p scripts evidence/boundary
-          cp "$PF_QA/isolatedServer.mjs" scripts/e2e-subpath-and-export.mjs
+          cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
+          cp "$PF_QA/vaultServer.mjs" scripts/visual-audit.mjs
           if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
-          export PF_VAULT_VARIANT=candidate-"$PF_HOST" PF_TARGET_PRODUCT="$PF_UI_PRODUCT"
-          export PF_SHELL_EXPECTED_ENTRY=$(node -p 'require("./evidence/mount.json").entry')
+          export VITE_BASE_PATH="$PF_E2E_BASE_PATH" PF_ROUTE_PREFLIGHT_OUT=artifacts/route
           failures=0
-          for script in presenter provider vault concurrent; do
-            cp "$PF_QA/$script.mjs" "scripts/$script.mjs"
-            if node "scripts/$script.mjs" > "$script.log" 2>&1; then
+          for script in e2e-base-route-smoke audit-v4-p03-safe-pwa audit-v4-p03-safe-export; do
+            if node "scripts/$script.mjs" > "evidence/$script.log" 2>&1; then
               echo "$script passed"
             else
-              echo "$script did not pass"
+              tail -50 "evidence/$script.log"
               failures=$((failures+1))
             fi
           done
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const {PF_HOST:host,PF_UI_PRODUCT:product,GITHUB_SHA:runner}=process.env;
-          const paths={provider:'synthetic/byok-audit/report.json',vault:'synthetic/byok-audit/vault-report.json',concurrent:'synthetic/p03-vault-async/report.json'};
-          for(const [name,p] of Object.entries(paths)){
-            const text=fs.existsSync(p)?fs.readFileSync(p,'utf8'):JSON.stringify({fail:name+' did not produce evidence'});
-            const report=JSON.parse(text.replaceAll(/fixture-[\w-]+|Bearer [\w-]+/gi,'[synthetic]'));
-            fs.writeFileSync('evidence/boundary/'+name+'.json', JSON.stringify({host,product,runner,report},null,2)+'\n');
-          }
-          NODE
           test "$failures" = 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-projection-boundary-${{ matrix.host }}
+          name: a01-projection-platform-${{ matrix.host }}
           path: |
             evidence/
             artifacts/
