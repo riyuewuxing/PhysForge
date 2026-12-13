@@ -166,7 +166,9 @@ async function main() {
     ],
     resolve: {
       alias: {
-        '@physforge/target-plugin': pluginEntry
+        '@physforge/target-plugin': pluginDirName === 'em-3d-magnetic-fields'
+          ? path.resolve(repoRoot, 'simulations', pluginDirName, 'sideLesson.ts')
+          : pluginEntry
       }
     },
     define: {
