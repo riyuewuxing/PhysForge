@@ -1,0 +1,133 @@
+name: 'PhysForge A05 · R21 classroom bundle and offline walk'
+on:
+  push:
+    branches: ['cloud/v4-astra-remaining-closure-a05-20261214']
+    paths: ['.github/workflows/v4-a05-r21-classroom.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: '8693ce6ded044ee9af818161f6917df0168d5f86'
+  PF_UI_PRODUCT: '25cdf59d34d96a1b3c184cc2164509fab17027c6'
+  PF_KIT: 'docs/final-parallel/astra-remaining-closure-20261214/delivery/a05'
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/package.py
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/repack.py
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/PACKAGE_RECIPE.json
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/package-walk.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/reference.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/LC-RLC.md
+      - name: Only tooling and the audited delivery recipe; no product checkout
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-remaining-closure-a05-20261214
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 8
+          for p in package.json pnpm-lock.yaml docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/package.py docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/repack.py docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/PACKAGE_RECIPE.json docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/package-walk.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/reference.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/LC-RLC.md; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$PF_INPUT:$p")"
+          done
+          mkdir evidence inputs assembly classroom
+      - name: Exact public runner archives by immutable ID and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/riyuewuxing/PhysForge --jq .visibility)" = public
+          python3 - <<'PY'
+          import json,subprocess,pathlib,hashlib,os
+          recipe=json.loads((pathlib.Path(os.environ['PF_KIT'])/'PACKAGE_RECIPE.json').read_text())
+          assert recipe['repo']==os.environ['GITHUB_REPOSITORY'] and recipe['product']==os.environ['PF_UI_PRODUCT']
+          ids={16691325497,16670471111,16686298476,16686432989,16686347249,16686099308,16686666229,16686383173}
+          assert len(ids)==len(recipe['artifacts'])==8 and {a['id'] for a in recipe['artifacts'].values()}==ids
+          for key,data in recipe['artifacts'].items():
+              aid=data['id'];url=f"repos/riyuewuxing/PhysForge/actions/artifacts/{aid}"
+              obj=json.loads(subprocess.check_output(['gh','api',url]))
+              assert not obj['expired'] and obj['id']==aid and obj['name']==data['name']
+              assert obj['digest']=='sha256:'+data['sha256'] and obj['size_in_bytes']==data['bytes']
+              run=obj['workflow_run'];expected=recipe['finderWorkflow'] if key=='finder' else recipe['workflow'] if key=='web' else recipe['nativeComponent']['workflow']
+              assert run['id']==data['run'] and run['head_sha']==expected and run['repository_id']==run['head_repository_id']==1467289841
+              buf=subprocess.check_output(['gh','api',url+'/zip'])
+              assert len(buf)==data['bytes'] and hashlib.sha256(buf).hexdigest()==data['sha256']
+              (pathlib.Path('inputs')/(str(aid)+'.zip')).write_bytes(buf)
+              print(key,aid,expected,data['sha256'])
+          PY
+      - name: Reconstruct; compare 1,551 independent members; lossless download mirrors
+        run: |
+          set -euo pipefail
+          python3 -c 'import zlib,sys;print(sys.version,zlib.ZLIB_RUNTIME_VERSION)'
+          file=assembly/PhysForge-V4-25cdf59d-classroom.zip
+          python3 "$PF_KIT/package.py" "$PF_KIT/PACKAGE_RECIPE.json" inputs "$file" | tee evidence/primary.json
+          test "$(jq .members evidence/primary.json)" = 1551
+          python3 "$PF_KIT/qa/repack.py" "$file" "$(jq -r .sha256 evidence/primary.json)" | tee evidence/mirrors.json
+          unzip -q "$file" -d classroom
+          (cd classroom && sha256sum -c --strict --quiet SHA256SUMS && test "$(find . -type f|wc -l)" = 1551 && sha256sum SHA256SUMS)
+          cp classroom/SHA256SUMS evidence/
+          mkdir -p evidence/recovery
+          cp classroom/proof/root.SHA256SUMS classroom/proof/pages.SHA256SUMS evidence/
+          cp classroom/INDEX.json classroom/proof/root.json classroom/proof/pages.json classroom/proof/finder.json evidence/recovery/
+          cp classroom/START.html evidence/recovery/START.html.txt
+          cp classroom/LESSONS.md evidence/recovery/LESSONS.md.txt
+          sha256sum evidence/recovery/*
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Enter classes and come back, offline, via six actual touch and keyboard workflows
+        run: |
+          set -euo pipefail
+          (cd fonts;sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a04/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/a04"
+          pnpm install --ignore-scripts --frozen-lockfile
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          google-chrome --version
+          node "$PF_KIT/qa/package-walk.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a05-r21-classroom-receipt
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhysForge-V4-25cdf59d-classroom
+          path: classroom/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a05-r21-classroom-lossless-downloads
+          path: |
+            assembly/PhysForge-V4-25cdf59d-classroom.tar.xz
+            assembly/PhysForge-V4-465538eb-three-native-lessons.zip
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
