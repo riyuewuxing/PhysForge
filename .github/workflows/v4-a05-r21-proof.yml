@@ -1,0 +1,72 @@
+name: 'PhysForge A05 · r21-proof'
+on:
+  push:
+    branches: ['cloud/v4-astra-remaining-closure-a05-20261214']
+    paths: ['.github/workflows/v4-a05-r21-proof.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: '8d78663a5e2f09f3f3f2d058e92af80eb2d21b28'
+  PF_ART_SOURCE: '5fccc842f4588136f69ea06843725cd614fe659e'
+  PF_UI_PRODUCT: '25cdf59d34d96a1b3c184cc2164509fab17027c6'
+  PF_QA: 'docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa'
+jobs:
+  digest:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 120
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/reference.json
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/native-probe.mjs
+            /apps/singlefile-exporter/export.mjs
+            /apps/singlefile-exporter/src/SingleFileApp.tsx
+      - name: Verify post-build closure only; no new export
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-remaining-closure-a05-20261214
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 4
+          for p in docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/reference.json docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/native-probe.mjs apps/singlefile-exporter/export.mjs apps/singlefile-exporter/src/SingleFileApp.tsx; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$PF_INPUT:$p")"
+            if [ "$p" != "docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/native-probe.mjs" ]; then test "$(git hash-object "$p")" = "$(git rev-parse "$PF_ART_SOURCE:$p")"; fi
+          done
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json vitest.config.ts; do
+            test "$(git rev-parse "$PF_ART_SOURCE:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"
+          done
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify the raw immutable ZIP and all bytes of the three outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16691416563/zip" > raw.zip
+          test "$(stat -c %s raw.zip)" = 3465031
+          printf '%s  raw.zip\n' 'd2dd474b7dbba730e38f6725569bdca4e1454036f845223c1021a93477d2652c' | sha256sum -c -
+          unzip -tq raw.zip
+          unzip -q raw.zip -d artifacts
+      - name: Bind to the previous producing event SHA, not the current validation event
+        run: |
+          set -euo pipefail
+          node "docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/native-probe.mjs"
+          printf '%s\n' "$GITHUB_SHA" > artifacts/validator-sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a05-r21-proof
+          if-no-files-found: error
+          path: |
+            artifacts/native-probe.json
+            artifacts/validator-sha.txt
