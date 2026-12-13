@@ -110,8 +110,9 @@ def assemble(info,folder,outpath):
         rev=info['closure']['revision']
         require(rev['source']==product and rev['runner']==source and rev['count']==225 and not rev['mismatch'] and not rev['missing'] and rev['total']==sum(r['bytes'] for r in rows),'incomplete provenance')
         require(rev['unchanged']==194 and len(rev['controls'])==31 and len(rev['compiledDifferenceBeyondGuard'])==8 and len(rev['B4'])==6,'unexpected change set')
+        expected={r['file'] for r in rows if r['shard'] in ('native-fixed','native-limit')}
+        require(len(expected)==31 and {r[0] for r in rev['controls']}==expected and set(rev['compiledDifferenceBeyondGuard'])<=expected,'wrong scope of compiled delta')
         for file,old,new,old_size,new_size in rev['controls']:
-            require(file.startswith('em-3d-magnetic-fields/') and new_size-old_size==231,'unexpected engine delta')
             require(old!=new and new_size-old_size==104 and checks['native/'+file]==new,'changed lesson missing')
         require(g['runner']==info['finderWorkflow'] and g['errors']==g['external']==[] and len(g['rows'])==3,'finder result')
         require(all(q['returned'] and q['geometry']=={'wide':False,'wrap':0} and sum(q['topicCounts'])==225 for q in g['rows']),'finder smoke')
