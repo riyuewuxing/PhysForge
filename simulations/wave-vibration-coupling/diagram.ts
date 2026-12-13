@@ -347,8 +347,22 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
         // Only move the legend if a measured Web instrument would clip it.
         for(const b of v.hostLabelObstacles??[]){
           const top=b.y-b.height/2;
-          if(Math.abs(x-b.x)<(w+b.width)/2&&y<top+b.height&&y+px>top&&top>v.height*.55)
-            y=Math.min(y,top-px);
+          if(Math.abs(x-b.x)>=(w+b.width)/2||y>=top+b.height||top<=v.height*.55)continue;
+          // The generic resolver clears a 22 px box by a 27 px hop.
+          // Use the narrow real gap above the scope before it jumps through it.
+          const measure=labels.find(l=>l.text.startsWith('r₂−r₁='));
+          const lower=measure?measure.y+((measure.height??22)+22)/2+1:-Infinity;
+          const upper=top-px-2;
+          if(measure&&y<lower&&y+27+px>top){
+            if(lower<=upper)y=lower;
+            else{
+              ctx.font=measure.font??font;
+              const left=measure.x-(ctx.measureText(measure.text).width+w)/2-16;
+              ctx.font=font;
+              if(left>w/2+14)x=left;
+            }
+          }
+          y=Math.min(y,upper);
         }
       }
       if(lanes&&tone==='muted'){

@@ -335,7 +335,10 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       const g=graph(p,layout);line([{x:g.left,y:layout.railY},{x:g.right,y:layout.railY}],gold,2);
       for(const f of [0,.25,.5,.75,1]){const x=phaseX(p,f,layout);line([{x,y:layout.railY-.035},{x,y:layout.railY+.035}],gold);}
       const x=phaseX(p,p.dutyCycleD,layout),q=m.toScreen(x,layout.railY);ctx.fillStyle=gold;ctx.beginPath();ctx.arc(q.x,q.y,4.5,0,2*Math.PI);ctx.fill();
-      label('duty-rail',x,layout.railY+(layout.portrait?.24:.1),'D='+Math.round(100*p.dutyCycleD)+'%',gold);
+      // The host opens a pointer tooltip immediately to the right of the
+      // actual knob. Reserve its leading edge without moving the hit target.
+      const railLabelX=x-14*classroomMarkScale(v.width,v.height)/Math.max(1,m.len(1));
+      label('duty-rail',railLabelX,layout.railY+(layout.portrait?.24:.1),'D='+Math.round(100*p.dutyCycleD)+'%',gold);
     }
     resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
   },

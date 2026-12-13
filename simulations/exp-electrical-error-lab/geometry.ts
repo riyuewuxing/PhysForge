@@ -230,7 +230,10 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       line(x,-.32+lowerZoomShift,x,-.16+lowerZoomShift,i===j?'selected':'ink');text(x,-.40+lowerZoomShift,String(i),'muted','middle','detail');
     }
     line(zc,-.08+zoomShift,zc,-.15+zoomShift,'selected',true);
-    text(.65,-.09+zoomShift,'局部放大','muted','start','detail');text(.65,compact?-.40:-.26,'第 '+j+' 格对齐','selected','start','detail');
+    // The 684 px true-file stage lies between the narrow layout and the desktop.
+    // Preserve the local magnification's vertical budget and the thimble frame.
+    const middle=viewportWidth!==undefined&&viewportWidth>600&&viewportWidth<1000;
+    text(.65,-.09+zoomShift,'局部放大','muted','start','detail');text(.65,compact?-.40:middle?-.32:-.26,'第 '+j+' 格对齐','selected','start','detail');
     // Sleeve: only exposed half-mm graduations are visible, with alternating sides.
     const xEnd=microX(q.targetMicrometerMm),y=MICRO_RULER_Y,half=v.microFixedHalfMmCount,div=v.microThimbleDiv;
     rect(MICRO_ZERO_X-.06,y-.19,Math.max(.06,xEnd-MICRO_ZERO_X+.06),.38);
@@ -251,7 +254,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       if(i===0||n%5===0)text(tx+.26,yy,String(n),i===0?'selected':'muted','start','scale');
     }
     line(xEnd,y,tx-.12,y,'selected',true);
-    text(0,-.65,compact?'测微器 · 固定尺0.5 mm · 可动尺50格（局部展开）':'螺旋测微器 · 固定尺 0.5 mm · 可动尺50格（局部展开）');
+    text(0,middle?-.594:-.65,compact?'测微器 · 固定尺0.5 mm · 可动尺50格（局部展开）':'螺旋测微器 · 固定尺 0.5 mm · 可动尺50格（局部展开）');
     text(0,-1.43,fmt(half*.5,2)+' mm + '+div+' × 0.01 mm = '+v.microReadoutMm.toFixed(2)+' mm','selected');
     text(0,-1.62,'待测 '+fmt(q.targetMicrometerMm)+' mm；量化差 '+fmt(v.microQuantErrorMm,5)+' mm','muted');
     text(0,-1.80,'示数按最小分度量化；未模拟估读、零误差或机械间隙','muted','middle','detail');
