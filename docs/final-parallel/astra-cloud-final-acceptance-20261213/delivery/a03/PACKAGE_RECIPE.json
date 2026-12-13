@@ -1,0 +1,447 @@
+{
+  "repo": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-cloud-final-acceptance-a03-20261213",
+  "product": "6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300",
+  "workflow": "91dc0f39c1dc73b76feabbe5a1e5d46767f31665",
+  "run": 49113022052,
+  "shards": {
+    "native-0": [
+      "builder-circuit-mna/divider-lamp-measurement",
+      "builder-circuit-mna/bridge-capacitor-polarity",
+      "builder-circuit-mna/nonlinear-lamp-iv",
+      "builder-custom-ode-lab/lagrangian-driven-pendulum",
+      "builder-mechanics-lab/newtons-cradle-chain",
+      "builder-optics-ray/parallel-glass-slab",
+      "builder-optics-ray/thin-lens-real-image",
+      "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+      "em-3d-magnetic-fields/single-loop-biot-savart",
+      "em-3d-magnetic-fields/uniform-negative-field",
+      "em-ac-generator-rms/sine-ac-neutral-plane",
+      "em-ac-generator-rms/full-wave-rectifier-rms",
+      "em-capacitor-millikan/millikan-oil-drop-balance",
+      "em-capacitor-millikan/capacitor-reversed-polarity",
+      "em-eddy-vortex-field/outer-region-1overr-decay",
+      "em-eddy-vortex-field/eddy-zero-damping",
+      "em-electrostatic-field/deflection-capacitor-tube",
+      "em-electrostatic-field/deflection-negative-charge",
+      "em-induction-double-rod/single-rod-capacitor",
+      "em-lc-rlc-oscillation/lc-free-energy-exchange",
+      "em-lc-rlc-oscillation/rlc-overdamped-decay",
+      "em-lc-rlc-oscillation/lc-zero-excitation",
+      "em-transformer-grid/grid-10x-reference",
+      "em-wireframe-rotation/dual-opposite-field-2x-emf",
+      "em-wireframe-rotation/wireframe-offgrid-flux",
+      "exp-electrical-error-lab/emf-voltmeter-across-source",
+      "exp-mechanics-error-lab/af-under-compensated-f-intercept",
+      "mech-block-conveyor/conveyor-horizontal-startup",
+      "mech-conical-turntable/turntable-friction-flip",
+      "mech-conical-turntable/turntable-balanced",
+      "mech-constrained-velocity/wedge-vertical-rod",
+      "mech-dynamic-equilibrium/similar-triangle-support",
+      "mech-kinematics-chase/brake-safe-margin",
+      "mech-shm-resonance/large-angle-nonisochronous",
+      "mech-shm-resonance/undamped-resonance",
+      "mech-spring-separation/spring-recontact",
+      "mech-vertical-circular/inner-loop-subcritical",
+      "mech-vertical-circular/inner-loop-side-turn",
+      "optics-wave-interference/grating-missing-order-3",
+      "optics-wave-interference/grating-rational-missing",
+      "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+      "thermo-cycles-kinetic-md/md-fast-sample",
+      "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+      "thermo-piston-gas-laws/mercury-horizontal-reference",
+      "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction",
+      "wave-2d-ripple-fdtd/fdtd-overlap-invalid",
+      "wave-vibration-coupling/interference-anti-phase-misconception",
+      "wave-vibration-coupling/causal-wavefront-left",
+      "wave-vibration-coupling/doppler-offaxis"
+    ],
+    "native-1": [
+      "builder-circuit-mna/rc-charging-curve",
+      "builder-circuit-mna/nonlinear-diode-iv",
+      "builder-custom-ode-lab/harmonic-undamped",
+      "builder-mechanics-lab/elastic-equal-mass",
+      "builder-mechanics-lab/atwood-udwadia-analytical",
+      "builder-optics-ray/prism-dispersion",
+      "comp-chaos-normal-coriolis/chaos-double-pendulum",
+      "comp-rigid-rolling-slip/bowling-backspin-return",
+      "em-3d-magnetic-fields/finite-solenoid-3d",
+      "em-3d-magnetic-fields/uniform-zero-field",
+      "em-ac-generator-rms/half-wave-rectifier-rms",
+      "em-ac-generator-rms/sawtooth-wave-rms",
+      "em-capacitor-millikan/top-plate-grounded-potential",
+      "em-capacitor-millikan/capacitor-reference-double-gap",
+      "em-eddy-vortex-field/vortex-negative-charge",
+      "em-electrostatic-field/dipole-opposite-charges",
+      "em-electrostatic-field/uniform-reordered-potential",
+      "em-electrostatic-field/deflection-neutral",
+      "em-induction-double-rod/single-rod-battery-drive",
+      "em-lc-rlc-oscillation/rlc-series-resonance-peak",
+      "em-lc-rlc-oscillation/rlc-detuned-driven",
+      "em-transformer-grid/primary-resistor-parallel-users",
+      "em-transformer-grid/grid-infeasible-request",
+      "em-wireframe-rotation/triangle-loop-linear-emf",
+      "em-wireframe-rotation/disk-driven-power",
+      "exp-electrical-error-lab/half-bias-rg-bias",
+      "exp-mechanics-error-lab/af-over-compensated-a-intercept",
+      "mech-block-conveyor/conveyor-inclined-downward-break",
+      "mech-conical-turntable/turntable-breakout",
+      "mech-conical-turntable/conical-pendulum-rest",
+      "mech-constrained-velocity/dual-rope-asymmetric",
+      "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+      "mech-kinematics-chase/catchup-acceleration",
+      "mech-shm-resonance/damped-phase-spiral",
+      "mech-spring-separation/horizontal-natural-length-sep",
+      "mech-spring-separation/spring-zero-tangent",
+      "mech-vertical-circular/light-rod-full-loop",
+      "optics-wave-interference/air-wedge-flat-fringes",
+      "optics-wave-interference/wedge-zero-angle",
+      "optics-wave-interference/grating-single-slit",
+      "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+      "thermo-piston-gas-laws/pump-injection-stages",
+      "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend",
+      "wave-vibration-coupling/transverse-slope-rule",
+      "wave-vibration-coupling/doppler-moving-source",
+      "wave-vibration-coupling/standing-wave-node",
+      "wave-vibration-coupling/doppler-two-branches"
+    ],
+    "native-2": [
+      "builder-circuit-mna/rc-discharging-curve",
+      "builder-circuit-mna/closed-power-short-circuit",
+      "builder-custom-ode-lab/nonlinear-duffing-expr",
+      "builder-mechanics-lab/inelastic-collision",
+      "builder-mechanics-lab/ideal-spring-oscillator",
+      "builder-optics-ray/optical-fiber",
+      "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+      "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+      "em-3d-magnetic-fields/uniform-3d-helical-pitch",
+      "em-3d-magnetic-fields/uniform-parallel-only",
+      "em-ac-generator-rms/duty-square-wave-rms",
+      "em-capacitor-millikan/open-switch-distance-invariant",
+      "em-capacitor-millikan/millikan-free-fall",
+      "em-eddy-vortex-field/betatron-vortex-acceleration",
+      "em-eddy-vortex-field/vortex-neutral-crossing",
+      "em-electrostatic-field/equal-same-sign-charges",
+      "em-electrostatic-field/uniform-equal-potential",
+      "em-induction-double-rod/double-rod-momentum-conservation",
+      "em-induction-double-rod/unequal-double-rod-momentum",
+      "em-lc-rlc-oscillation/rlc-damped-decay",
+      "em-lc-rlc-oscillation/lc-lossless-resonance",
+      "em-transformer-grid/high-voltage-10x-vs-20x",
+      "em-transformer-grid/grid-zero-power",
+      "em-wireframe-rotation/rotating-rod-cutting",
+      "em-wireframe-rotation/disk-reverse-drive",
+      "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "exp-mechanics-error-lab/af-heavy-hanger-bend",
+      "mech-block-conveyor/conveyor-misconception-positive-friction",
+      "mech-conical-turntable/conical-pendulum-steady",
+      "mech-constrained-velocity/boat-dock-winch",
+      "mech-dynamic-equilibrium/dead-knot-triangle",
+      "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+      "mech-kinematics-chase/both-braking-lock",
+      "mech-shm-resonance/forced-resonance-peak",
+      "mech-spring-separation/incline-spring-sep",
+      "mech-spring-separation/spring-initial-release",
+      "mech-vertical-circular/inner-loop-critical",
+      "optics-wave-interference/air-wedge-concave-defect",
+      "optics-wave-interference/wedge-convex-defect",
+      "optics-wave-interference/grating-overlap-invalid",
+      "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "thermo-cycles-kinetic-md/rect-pv-wide",
+      "thermo-piston-gas-laws/cylinder-cooling-hit-pin",
+      "thermo-piston-gas-laws/pump-zero-stroke",
+      "wave-2d-ripple-fdtd/fdtd-refraction-snell",
+      "wave-vibration-coupling/causal-wavefront-startup",
+      "wave-vibration-coupling/standing-wave-nodes",
+      "wave-vibration-coupling/interference-causal-two-arrivals"
+    ],
+    "native-3": [
+      "builder-circuit-mna/closed-circuit-max-power",
+      "builder-circuit-mna/series-parallel-branches",
+      "builder-custom-ode-lab/kepler-elliptical-orbit",
+      "builder-mechanics-lab/incline-slide-impact",
+      "builder-optics-ray/tir-water-air",
+      "builder-optics-ray/double-slit-interference",
+      "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+      "em-3d-magnetic-fields/helmholtz-uniform-core-3d",
+      "em-3d-magnetic-fields/uniform-negative-charge",
+      "em-3d-magnetic-fields/finite-wire-reverse",
+      "em-ac-generator-rms/dc-ac-superposition",
+      "em-capacitor-millikan/closed-switch-const-u",
+      "em-capacitor-millikan/millikan-rise-contact",
+      "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum",
+      "em-eddy-vortex-field/vortex-zero-ramp",
+      "em-electrostatic-field/uniform-three-point-trisection",
+      "em-electrostatic-field/deflection-plate-contact",
+      "em-induction-double-rod/double-rod-constant-force",
+      "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+      "em-lc-rlc-oscillation/rlc-critical-decay",
+      "em-lc-rlc-oscillation/lc-lossless-detuned",
+      "em-transformer-grid/multi-tap-dual-secondary",
+      "em-transformer-grid/multi-tap-open-load",
+      "em-wireframe-rotation/faraday-copper-disk",
+      "em-wireframe-rotation/circle-gradient-flux",
+      "exp-electrical-error-lab/caliper-micrometer-drill",
+      "exp-mechanics-error-lab/af-ideal-compensated-origin",
+      "mech-block-conveyor/plank-smooth-ground-momentum",
+      "mech-conical-turntable/turntable-a-dominant",
+      "mech-constrained-velocity/ladder-sliding-wall",
+      "mech-dynamic-equilibrium/active-pulley-symmetry",
+      "mech-dynamic-equilibrium/fixed-rod-support-moment",
+      "mech-shm-resonance/small-angle-pendulum-reference",
+      "mech-shm-resonance/zero-angle-equilibrium",
+      "mech-spring-separation/external-pull-early-sep",
+      "mech-vertical-circular/smooth-dome-derail",
+      "mech-vertical-circular/outer-launch-release",
+      "optics-wave-interference/newtons-rings-standard",
+      "optics-wave-interference/newton-bright-center",
+      "optics-wave-interference/newton-dense-outer-rings",
+      "thermo-cycles-kinetic-md/md-400-pollen",
+      "thermo-piston-gas-laws/cylinder-pin-detach",
+      "thermo-piston-gas-laws/mercury-spill-conserved",
+      "wave-2d-ripple-fdtd/fdtd-double-slit-interference",
+      "wave-2d-ripple-fdtd/fdtd-double-slit-fast",
+      "wave-vibration-coupling/interference-in-phase",
+      "wave-vibration-coupling/supersonic-mach-cone",
+      "wave-vibration-coupling/doppler-sonic-boundary"
+    ],
+    "native-limit": [
+      "astro-orbital-mechanics/binary-lagrange-roche",
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "em-ac-field-oscilloscope/square-wave-four-phases",
+      "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1",
+      "em-ac-field-oscilloscope/equivalent-gravity-tilted",
+      "em-ac-field-oscilloscope/sine-wave-acceleration",
+      "em-ac-field-oscilloscope/equivalent-gravity-zero",
+      "em-ac-field-oscilloscope/equivalent-rod-compression",
+      "mech-collision-recoil/oblique-equal-mass-elastic",
+      "mech-collision-recoil/elastic-1d-heavy-hits-light",
+      "mech-collision-recoil/boat-person-recoil",
+      "mech-collision-recoil/oblique-miss",
+      "mech-collision-recoil/oblique-grazing",
+      "mech-collision-recoil/boat-zero-speed",
+      "mech-projectile-coupling/flat-throw-onto-37deg",
+      "mech-projectile-coupling/semicircle-trough-hit",
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble",
+      "modern-photoelectric-compton/photoelectric-sodium-violet",
+      "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+      "modern-photoelectric-compton/photoelectric-shutter-closed",
+      "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "stse-em-devices-suite/hall-electron-vs-hole",
+      "stse-em-devices-suite/flowmeter-open-circuit",
+      "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox"
+    ],
+    "native-fixed": [
+      "builder-composite-em-field/misconception-lorentz-work",
+      "em-ac-field-oscilloscope/crt-plate-contact",
+      "em-ac-field-oscilloscope/crt-screen-miss",
+      "em-ac-field-oscilloscope/crt-no-acceleration",
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce"
+    ]
+  },
+  "artifacts": {
+    "web": {
+      "id": 16675887403,
+      "name": "a03-r5-freeze-web",
+      "bytes": 41985791,
+      "sha256": "e23d98697f41f8041fbc80df2f63c763704065ff3f1fb844d4cef782e61a71b2",
+      "expires": "2027-01-12T13:05:39Z",
+      "run": 49113022052
+    },
+    "finder": {
+      "id": 16670471111,
+      "name": "a01-rc-finder-native",
+      "bytes": 652544,
+      "sha256": "d7d35f887bdbf4c35e442045f686ab664e373d743c9117dbc19a4d2c982d4d5e",
+      "expires": "2027-01-07T10:45:49Z",
+      "run": 49099964300
+    },
+    "native-0": {
+      "id": 16675383484,
+      "name": "a03-r5-freeze-native-0",
+      "bytes": 57123405,
+      "sha256": "5e4cb61c96b8aac720a796ec14683d15b6c8dafcf1939871144c05ca56fac745",
+      "expires": "2027-01-12T13:07:27Z",
+      "run": 49113022052
+    },
+    "native-1": {
+      "id": 16676200346,
+      "name": "a03-r5-freeze-native-1",
+      "bytes": 57470218,
+      "sha256": "2006689501f36ee38b8d5c1e893f993621fccdb1d42329fb462aebf50380dc44",
+      "expires": "2027-01-12T13:08:15Z",
+      "run": 49113022052
+    },
+    "native-2": {
+      "id": 16675737586,
+      "name": "a03-r5-freeze-native-2",
+      "bytes": 56300140,
+      "sha256": "2fa118ceab9a415cbd5687cd036358d8b86bf7e11d364f6d333063da6a209876",
+      "expires": "2027-01-12T13:07:29Z",
+      "run": 49113022052
+    },
+    "native-3": {
+      "id": 16675283512,
+      "name": "a03-r5-freeze-native-3",
+      "bytes": 55958674,
+      "sha256": "b8183c00ee8fd93248887948fa537f2b0deaebf153ba38b177bf5aadb52764ef",
+      "expires": "2027-01-12T13:07:27Z",
+      "run": 49113022052
+    },
+    "native-limit": {
+      "id": 16675079736,
+      "name": "a03-r5-freeze-native-limit",
+      "bytes": 30670869,
+      "sha256": "18e3e6613c48e6b9ed45238aaa634b148a1e7601d0ab7ea0bc2ee640f9931668",
+      "expires": "2027-01-12T13:07:15Z",
+      "run": 49113022052
+    },
+    "native-fixed": {
+      "id": 16675952654,
+      "name": "a03-r5-freeze-native-fixed",
+      "bytes": 5891144,
+      "sha256": "7aca3ca9294e75e0d096c0e9757c9e72d84394e2ec33ec94056a167be69bd118",
+      "expires": "2027-01-12T13:08:00Z",
+      "run": 49113022052
+    }
+  },
+  "nativeComponent": {
+    "product": "6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300",
+    "workflow": "91dc0f39c1dc73b76feabbe5a1e5d46767f31665",
+    "run": 49113022052,
+    "verified": 225,
+    "relation": "SAME_PRODUCT_REBUILT_BYTE_EQUAL"
+  },
+  "finderWorkflow": "7748972ab921f05391851ade8009cec8dab5f3d2",
+  "finderSha256": "34e920c7a5075d6ee73ac962d232093671332837d55d8bfa97c05d237fdc5313",
+  "finderSource": {
+    "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "workflow": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+    "run": 49099964300,
+    "count": 225,
+    "direct": "single-rod-battery-drive",
+    "binder": "proof/finder.json"
+  },
+  "closure": {
+    "nativeRebuild": [
+      {
+        "prior": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+        "runner": "82539d5ae2bcaba4fdfd25c66b4aeaf6e81ca48c",
+        "source": "298cbd35df6cce251982747e572d3dbb7e47764f",
+        "count": 225,
+        "total": 481380863,
+        "mismatch": [],
+        "missing": [],
+        "shards": {
+          "native-3": {
+            "id": 16675565077,
+            "rows": 48,
+            "manifest": "19f18e35a096e56e2a59d89471bad519dd30f7e45f24cafa3591d02be4a1ba9d"
+          },
+          "native-0": {
+            "id": 16675345424,
+            "rows": 49,
+            "manifest": "1cf5f3c120a8676932a340afde0d0c16c7a7bbc383f5807642e86dbca1b599a9"
+          },
+          "native-limit": {
+            "id": 16674941727,
+            "rows": 26,
+            "manifest": "96dcf9ee29370402b0c3fa84dc05afba191f7bd956e7306d068e137b33b97282"
+          },
+          "native-fixed": {
+            "id": 16674607797,
+            "rows": 5,
+            "manifest": "2f5563f0388a9b88b8e734a03d8ca99db0bed68f0805ef440c73b20d7c234261"
+          },
+          "native-1": {
+            "id": 16674519823,
+            "rows": 49,
+            "manifest": "915ceb176c1c69fe33ea7fbaca3288ba3ae127d69201a99650b9e02fd4c6029f"
+          },
+          "native-2": {
+            "id": 16674493274,
+            "rows": 48,
+            "manifest": "da67cbfeb7ef8f91730ae090fda3f3d7cbc6c8f699a9f0d78d20338e7b6c5ef1"
+          }
+        }
+      },
+      {
+        "shards": {
+          "native-1": {
+            "id": 16676200346,
+            "rows": 49,
+            "manifest": "ded3105154080c7ef3663405301d4b3ca25f04387dc4a9f9d2d45e9f7f9c7234"
+          },
+          "native-fixed": {
+            "id": 16675952654,
+            "rows": 5,
+            "manifest": "4353570281fceb6e0aa78fef23ce92729c89bc2790928d206c3f599153b4f656"
+          },
+          "native-2": {
+            "id": 16675737586,
+            "rows": 48,
+            "manifest": "d4e74a63242c6ed1745025160657e1fbf425e1b665bdd3effc23f9399e5c1e6e"
+          },
+          "native-0": {
+            "id": 16675383484,
+            "rows": 49,
+            "manifest": "7c7106baec995ef5137f329cb6ed5f8a09ae5de3ce72490134a985e424cdb2cb"
+          },
+          "native-3": {
+            "id": 16675283512,
+            "rows": 48,
+            "manifest": "813e25bd1fef1478d94dc29747d6207634b8d081f9c6d4aa236a910d5493ae6d"
+          },
+          "native-limit": {
+            "id": 16675079736,
+            "rows": 26,
+            "manifest": "aed07a56fce19bb4b195bd8e0661f000420cada430b161c5e80eedee9199b2bf"
+          }
+        },
+        "count": 225,
+        "total": 481380863,
+        "mismatch": [],
+        "missing": [],
+        "B4": [
+          [
+            "builder-mechanics-lab/elastic-equal-mass.html",
+            2402041,
+            "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194"
+          ],
+          [
+            "builder-mechanics-lab/atwood-udwadia-analytical.html",
+            2402048,
+            "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787"
+          ],
+          [
+            "builder-mechanics-lab/inelastic-collision.html",
+            2402042,
+            "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3"
+          ],
+          [
+            "builder-mechanics-lab/ideal-spring-oscillator.html",
+            2402046,
+            "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50"
+          ],
+          [
+            "builder-mechanics-lab/newtons-cradle-chain.html",
+            2402043,
+            "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46"
+          ],
+          [
+            "builder-mechanics-lab/incline-slide-impact.html",
+            2402043,
+            "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799"
+          ]
+        ]
+      }
+    ],
+    "proof": "R5 225 byte-comparisons with R2, R2 225 SHA-256 comparisons with historical c9 and the finder. The finder indexes exactly these files."
+  },
+  "license": "MIT License\n\nCopyright (c) 2026 PhysForge Contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+  "start": "PhysForge V4 · 云端技术候选（非正式发布／签收）\n集成候选 / Web：6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300\nWeb 构建：91dc0f39c1dc73b76feabbe5a1e5d46767f31665  https://github.com/riyuewuxing/PhysForge/actions/runs/49113022052\n225 个原生文件：6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300  https://github.com/riyuewuxing/PhysForge/actions/runs/49113022052\n中文目录：https://github.com/riyuewuxing/PhysForge/actions/runs/49099964300\n本包不覆盖或改写任何成品字节。中文目录沿用已验证的 c9d3aa50 索引；225 个原生文件已从本候选重建，内容逐字节相同。组件哈希及等价复核见 proof/origin.json。\n仓库：riyuewuxing/PhysForge，分支 cloud/v4-astra-cloud-final-acceptance-a03-20261213\n\n解压到新目录，不覆盖原站点、老缓存或已有课件。优先使用没有账户、密钥、历史数据的临时浏览器配置。\nA. 不联网单课：双击 START.html，按主题检索或输入“单杆 反电动势”；也可直接打开 native/em-induction-double-rod/single-rod-battery-drive.html。\n   可用单步、复位与两点测量。从 LESSONS.md 找已核准课，文件名即稳定的 model/preset 路径。\nB. 进阶：整站 Web，单课体验无需此步。仅在此解压目录、仅本机执行以下其中一条（Windows 可用 py -3 替换 python3）：\n   python3 -m http.server 8741 --bind 127.0.0.1 --directory root-dist\n   http://127.0.0.1:8741/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   或：\n   python3 -m http.server 8742 --bind 127.0.0.1 --directory pages\n   http://127.0.0.1:8742/PhysForge/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   Ctrl+C 结束。两个入口须分端口；不能双击 Web 的 index.html 或把子路径安装到根。首次离线缓存前需先完成装载。\nC. 课堂建议：同一课先单步，打开工具→分析，选择两个不同采样点。真全屏失败时仍可用窗口演说。E10 的 Web 是三维场景，单课文件为 z−y 侧投影，不是三维绕转。教师实物验的是 Web 2D 课堂路径，不承诺三维录制。\nD. 边界：42 个模型的限定课堂快照，不是原始全库。条目恰为 194 个整族预设、26 个许可限定、5 个仅静态被动首帧。严格遵守 INDEX.json 每行 authorization。26 个限定只能查看原许可课的核准演示；5 个只读初帧不得运行、改参、导出或进入后续事件。不要通过界面、URL、存档或开发工具进入清单外模式。无需且不得填入真实密钥或账户。\nE. 核验：SHA256SUMS 覆盖除清单自身外的全部文件；在本目录可执行 sha256sum -c SHA256SUMS。proof/ 保留原产品清单；INDEX.json 列出路径和源工件。若任何摘要不符请勿运行。MIT 许可见 LICENSE，字体等原始授权随成品保留。整机图形速度、投影、iPad、真实密钥与正式审批另核。\nF. 回退：停止本机服务、关闭临时配置，返回未覆盖的原包；不要在原用户配置中清站点数据。不升级、不覆盖、不自动迁移历史资料。"
+}

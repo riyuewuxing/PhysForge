@@ -1,0 +1,117 @@
+{
+  "product": "6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300",
+  "run": 49113022052,
+  "input": "native-* from the same product as both Web origins",
+  "compared": "hash/CRC R2 to c9d3aa50; every actual R5 file byte-for-byte to R2",
+  "previous": {
+    "prior": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "runner": "82539d5ae2bcaba4fdfd25c66b4aeaf6e81ca48c",
+    "source": "298cbd35df6cce251982747e572d3dbb7e47764f",
+    "count": 225,
+    "total": 481380863,
+    "mismatch": [],
+    "missing": [],
+    "shards": {
+      "native-3": {
+        "id": 16675565077,
+        "rows": 48,
+        "manifest": "19f18e35a096e56e2a59d89471bad519dd30f7e45f24cafa3591d02be4a1ba9d"
+      },
+      "native-0": {
+        "id": 16675345424,
+        "rows": 49,
+        "manifest": "1cf5f3c120a8676932a340afde0d0c16c7a7bbc383f5807642e86dbca1b599a9"
+      },
+      "native-limit": {
+        "id": 16674941727,
+        "rows": 26,
+        "manifest": "96dcf9ee29370402b0c3fa84dc05afba191f7bd956e7306d068e137b33b97282"
+      },
+      "native-fixed": {
+        "id": 16674607797,
+        "rows": 5,
+        "manifest": "2f5563f0388a9b88b8e734a03d8ca99db0bed68f0805ef440c73b20d7c234261"
+      },
+      "native-1": {
+        "id": 16674519823,
+        "rows": 49,
+        "manifest": "915ceb176c1c69fe33ea7fbaca3288ba3ae127d69201a99650b9e02fd4c6029f"
+      },
+      "native-2": {
+        "id": 16674493274,
+        "rows": 48,
+        "manifest": "da67cbfeb7ef8f91730ae090fda3f3d7cbc6c8f699a9f0d78d20338e7b6c5ef1"
+      }
+    }
+  },
+  "current": {
+    "shards": {
+      "native-1": {
+        "id": 16676200346,
+        "rows": 49,
+        "manifest": "ded3105154080c7ef3663405301d4b3ca25f04387dc4a9f9d2d45e9f7f9c7234"
+      },
+      "native-fixed": {
+        "id": 16675952654,
+        "rows": 5,
+        "manifest": "4353570281fceb6e0aa78fef23ce92729c89bc2790928d206c3f599153b4f656"
+      },
+      "native-2": {
+        "id": 16675737586,
+        "rows": 48,
+        "manifest": "d4e74a63242c6ed1745025160657e1fbf425e1b665bdd3effc23f9399e5c1e6e"
+      },
+      "native-0": {
+        "id": 16675383484,
+        "rows": 49,
+        "manifest": "7c7106baec995ef5137f329cb6ed5f8a09ae5de3ce72490134a985e424cdb2cb"
+      },
+      "native-3": {
+        "id": 16675283512,
+        "rows": 48,
+        "manifest": "813e25bd1fef1478d94dc29747d6207634b8d081f9c6d4aa236a910d5493ae6d"
+      },
+      "native-limit": {
+        "id": 16675079736,
+        "rows": 26,
+        "manifest": "aed07a56fce19bb4b195bd8e0661f000420cada430b161c5e80eedee9199b2bf"
+      }
+    },
+    "count": 225,
+    "total": 481380863,
+    "mismatch": [],
+    "missing": [],
+    "B4": [
+      [
+        "builder-mechanics-lab/elastic-equal-mass.html",
+        2402041,
+        "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194"
+      ],
+      [
+        "builder-mechanics-lab/atwood-udwadia-analytical.html",
+        2402048,
+        "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787"
+      ],
+      [
+        "builder-mechanics-lab/inelastic-collision.html",
+        2402042,
+        "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3"
+      ],
+      [
+        "builder-mechanics-lab/ideal-spring-oscillator.html",
+        2402046,
+        "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50"
+      ],
+      [
+        "builder-mechanics-lab/newtons-cradle-chain.html",
+        2402043,
+        "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46"
+      ],
+      [
+        "builder-mechanics-lab/incline-slide-impact.html",
+        2402043,
+        "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799"
+      ]
+    ]
+  }
+}
