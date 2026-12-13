@@ -8,7 +8,7 @@ type Strip={mesh:THREE.Mesh;pose:THREE.Matrix4;material:THREE.MeshBasicMaterial;
   revision:number;rgb:THREE.Color;opacity:number;index:THREE.BufferAttribute;iv:number;vertices:Float32Array};
 type Span={strip:Strip;start:number;end:number};
 type ScreenBox={x0:number;y0:number;x1:number;y1:number;link?:Span};
-const STRIDE=8;
+const STRIDE=4;
 const MAX_RECTS=384;
 
 export class E10Footprint {
@@ -33,14 +33,14 @@ export class E10Footprint {
   private nx=0;
   private ny=0;
   private live=false;
+  private touched=0;
   private w=0;
   private h=0;
   private clip:Rect|null=null;
   get region():Rect|null{return this.live?this.clip:null;}
   get fraction():number {
     if (!this.live) return 1;
-    let k=0;for(const v of this.cells)k+=v;
-    return k/this.cells.length;
+    return this.touched/this.cells.length;
   }
   constructor(){
     this.geometry.setAttribute('position',this.data);
@@ -151,7 +151,7 @@ export class E10Footprint {
     this.guardX=2*guard/width;this.guardY=2*guard/height;
     this.nx=Math.ceil(width/STRIDE);this.ny=Math.ceil(height/STRIDE);
     if(this.cells.length!==this.nx*this.ny)this.cells=new Uint8Array(this.nx*this.ny);
-    this.cells.fill(0);
+    this.cells.fill(0);this.touched=0;
     let n=0,minX=width,maxX=0,minY=height,maxY=0;
     // Avoid drawing the identical area for both the trail core and halo.
     // Only discard boxes fully enclosed by another, never partial crossings.
@@ -187,8 +187,13 @@ export class E10Footprint {
         t=Math.max(box.y0,damage.y),b=Math.min(box.y1,damage.y+damage.height);
       if(l>=r||t>=b)continue;
       minX=Math.min(minX,l);minY=Math.min(minY,t);maxX=Math.max(maxX,r);maxY=Math.max(maxY,b);
-      for(let y=Math.floor(t/STRIDE);y<Math.ceil(b/STRIDE);y++)
-        this.cells.fill(1,y*this.nx+Math.floor(l/STRIDE),y*this.nx+Math.ceil(r/STRIDE));
+      const left=Math.floor(l/STRIDE),right=Math.ceil(r/STRIDE);
+      for(let y=Math.floor(t/STRIDE);y<Math.ceil(b/STRIDE);y++){
+        for(let i=y*this.nx+left,end=y*this.nx+right;i<end;i++){
+          if(this.cells[i])continue;
+          this.cells[i]=1;this.touched++;
+        }
+      }
       const u=2*l/width-1,v=2*r/width-1,s=1-2*t/height,q=1-2*b/height;
       this.data.setXYZ(n++,u,q,0);this.data.setXYZ(n++,v,q,0);this.data.setXYZ(n++,v,s,0);
       this.data.setXYZ(n++,u,q,0);this.data.setXYZ(n++,v,s,0);this.data.setXYZ(n++,u,s,0);

@@ -115,3 +115,48 @@ describe('ordered E10 disjoint projection runs',()=>{
     scissor.render(group,camera,clip,800,600,1,()=>expect(cone.visible).toBe(true));
   });
 });
+
+describe('E10 sparse static render stream',()=>{
+  it('keeps the exact ordered subsequence, full sort bounds, original picking and disposal on throw',()=>{
+    const {mesh,tube,group,camera,scissor}=fixture();
+    const index=tube.index!,pos=tube.getAttribute('position'),material=mesh.material;
+    const snapshot=Array.from(index.array),columns=[-.44,-.25,-.13,-.01,.09,.25,.4,.49];
+    const coverage={overlaps:(l:number,r:number)=>columns.some(x=>x>=l&&x<=r)};
+    const view={x:0,y:0,width:800,height:600};
+    let disposed=0;
+    for(const angle of [0,.7,.16]){
+      mesh.rotation.y=angle;group.updateMatrixWorld(true);
+      const expected:number[]=[];
+      for(let i=0;i<index.count;i+=3){
+        const ids=snapshot.slice(i,i+3);
+        const xx=ids.map(j=>new THREE.Vector3().fromBufferAttribute(pos,j).applyMatrix4(mesh.matrixWorld).project(camera).x);
+        if(coverage.overlaps(Math.min(...xx)-.01,Math.max(...xx)+.01))expected.push(...ids);
+      }
+      expect(expected.length).toBeGreaterThan(100);
+      expect(expected.length).toBeLessThan(index.count/2);
+      expect(()=>scissor.render(group,camera,view,800,600,1,()=>{
+        const g=mesh.geometry;
+        expect(g).not.toBe(tube);
+        expect(g.boundingSphere).toBe(tube.boundingSphere);
+        expect(g.getAttribute('position')).toBe(pos);
+        expect(mesh.material).toBe(material);
+        expect(Array.from(g.index!.array.slice(0,g.drawRange.count))).toEqual(expected);
+        if(!angle)g.addEventListener('dispose',()=>disposed++);
+        throw Error('stream exception');
+      },coverage)).toThrow('stream exception');
+      expect(mesh.geometry).toBe(tube);expect(tube.index).toBe(index);
+      expect(Array.from(index.array)).toEqual(snapshot);
+    }
+    scissor.render(group,camera,view,800,600,1,()=>expect(mesh.visible).toBe(false),{overlaps:()=>false});
+    expect(mesh.visible).toBe(true);
+    tube.dispose();expect(disposed).toBe(1);
+  });
+  it('does not stream wireframes, clipped tubes or unsupported material sides',()=>{
+    const {mesh,tube,group,camera,scissor}=fixture();
+    const coverage={overlaps:()=>true};
+    const run=()=>scissor.render(group,camera,clip,800,600,1,()=>expect(mesh.geometry).toBe(tube),coverage);
+    mesh.material.wireframe=true;run();
+    mesh.material.wireframe=false;mesh.material.side=THREE.DoubleSide;run();
+    mesh.material.side=THREE.FrontSide;tube.translate(0,0,5.91);run();
+  });
+});

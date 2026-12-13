@@ -7,7 +7,7 @@ type Projection = {
   index: THREE.BufferAttribute;
   positionVersion: number;
   indexVersion: number;
-  blocks: Float64Array | null;
+  screen: {blocks:Float64Array;xy:Float64Array} | null;
 };
 const STRIDE = 30; // 10 triangles: one complete five-sided field-line link
 
@@ -15,7 +15,7 @@ const STRIDE = 30; // 10 triangles: one complete five-sided field-line link
  * Finite-solenoid static tubes only. Ordinary WebGL scissoring still owns the
  * exact pixel boundary. Disjoint intervals are omitted only when their padded
  * projections miss the scissor, preserving every surviving triangle in order.
- * No substitute geometry, render targets, index uploads or double-sided splits.
+ * No substitute facets, targets, material changes or double-sided splits.
  *
  * For w>0 the perspective projection of each point inside a triangle is a
  * convex combination of the projected vertices (weights proportional to w).
@@ -30,6 +30,22 @@ export class E10TubeScissor {
   private readonly changed: THREE.BufferGeometry[] = [];
   private readonly hidden: THREE.Mesh[] = [];
   private readonly divided: {mesh:THREE.Mesh; material:THREE.Material}[] = [];
+
+  // No persistent mutation of the live scene's geometry, including in a pick
+  // following a failed draw. Use one streaming index per source geometry.
+  // Share all vertex attributes and the *full* bounding sphere, so Three's
+  // render-list depth and the original transparent ordering are unchanged.
+  private readonly streams=new WeakMap<THREE.BufferGeometry,THREE.BufferGeometry>();
+  private readonly swapped:{mesh:THREE.Mesh;source:THREE.BufferGeometry}[]=[];
+  private streamFor(g:THREE.BufferGeometry,index:THREE.BufferAttribute) {
+    const prior=this.streams.get(g);
+    if(prior)return prior;
+    const stream=new THREE.BufferGeometry();
+    stream.setIndex(new THREE.BufferAttribute(index.array.slice(),1).setUsage(THREE.DynamicDrawUsage));
+    g.addEventListener('dispose',()=>{stream.dispose();this.streams.delete(g);});
+    this.streams.set(g,stream);
+    return stream;
+  }
 
   private compile(position: THREE.BufferAttribute, index: THREE.BufferAttribute) {
     const xy = new Float64Array(2 * position.count);
@@ -55,7 +71,7 @@ export class E10TubeScissor {
       boxes[k] = left; boxes[k+1] = right;
       boxes[k+2] = bottom; boxes[k+3] = top;
     }
-    return boxes;
+    return {blocks:boxes,xy};
   }
 
   render(group: THREE.Group, camera: THREE.Camera, clip: Rect,
@@ -90,18 +106,38 @@ export class E10TubeScissor {
             e.positionVersion !== position.version || e.indexVersion !== index.version ||
             !e.transform.equals(this.local)) {
           e = {transform:this.local.clone(), position, index, positionVersion:position.version,
-            indexVersion:index.version, blocks:this.compile(position, index)};
+            indexVersion:index.version, screen:this.compile(position, index)};
           this.memo.set(mesh, e);
         }
-        if (!e.blocks) continue;
+        if (!e.screen) continue;
+        const {blocks:v,xy}=e.screen;
         let start = index.count, end = 0, from = -1;
         const splittable = !cone && material.side !== THREE.DoubleSide && !material.wireframe;
-        for (let k = 0; k < e.blocks.length; k += 4) {
-          const v = e.blocks;
+        const stream=coverage&&splittable?this.streamFor(g,index):undefined;
+        const target=stream?.index;
+        const compact=target&&target.count===index.count&&
+          target.array.constructor===index.array.constructor&&index.itemSize===1&&!index.normalized;
+        let count=0;
+        const dx=2*pad/width,dy=2*pad/height;
+        for (let k = 0; k < v.length; k += 4) {
           if (v[k]! > r || v[k+1]! < l || v[k+2]! > t || v[k+3]! < b) continue;
           if(coverage&&!coverage.overlaps(v[k]!-2*pad/width,v[k+1]!+2*pad/width,
             v[k+2]!-2*pad/height,v[k+3]!+2*pad/height))continue;
           const first = k / 4 * STRIDE;
+          if(compact&&target&&coverage){
+            // Refine only surviving blocks. AABB of a triangle with positive
+            // clip w encloses every covered sample. Never back-face cull in JS.
+            const last=Math.min(first+STRIDE,index.count);
+            for(let j=first;j<last;j+=3){
+              const a=index.getX(j),d=index.getX(j+1),c=index.getX(j+2);
+              const ax=xy[2*a]!,bx=xy[2*d]!,cx=xy[2*c]!;
+              const ay=xy[2*a+1]!,by=xy[2*d+1]!,cy=xy[2*c+1]!;
+              if(!coverage.overlaps(Math.min(ax,bx,cx)-dx,Math.max(ax,bx,cx)+dx,
+                Math.min(ay,by,cy)-dy,Math.max(ay,by,cy)+dy))continue;
+              target.setX(count++,a);target.setX(count++,d);target.setX(count++,c);
+            }
+            continue;
+          }
           // A single entry in the material array: Three sorts with the same
           // mesh identity, depth and material id. The stable order within it
           // remains ascending. Avoid an extra draw for short gaps or wireframes.
@@ -117,6 +153,19 @@ export class E10TubeScissor {
           start = Math.min(start, first);
           end = Math.min(index.count, first + STRIDE);
         }
+        if(compact&&stream&&target){
+          if(count===0){this.hidden.push(mesh);mesh.visible=false;}
+          else if(count<index.count){
+            target.clearUpdateRanges();target.addUpdateRange(0,count);target.needsUpdate=true;
+            stream.setDrawRange(0,count);
+            stream.attributes=g.attributes;
+            if(!g.boundingSphere)g.computeBoundingSphere();
+            stream.boundingSphere=g.boundingSphere;
+            this.swapped.push({mesh,source:g});
+            mesh.geometry=stream;
+          }
+          continue;
+        }
         if (from >= 0) g.addGroup(from,end-from,0);
         if (end === 0) {
           this.hidden.push(mesh);
@@ -128,6 +177,8 @@ export class E10TubeScissor {
       }
       draw();
     } finally {
+      for(const {mesh,source} of this.swapped)mesh.geometry=source;
+      this.swapped.length=0;
       for (const geometry of this.changed) geometry.setDrawRange(0, Infinity);
       this.changed.length = 0;
       for (const mesh of this.hidden) mesh.visible=true;
