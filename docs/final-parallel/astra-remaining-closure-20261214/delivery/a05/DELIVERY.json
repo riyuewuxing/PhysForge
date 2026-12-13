@@ -1,0 +1,351 @@
+{
+  "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+  "production": false,
+  "adopted": false,
+  "technicalSeal": false,
+  "portfolio": "R22 licensed native T02 x7 + R18 x218 + R21 Web x2; no monolithic rebuild claim.",
+  "web": {
+    "root": {
+      "source": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "base": "/",
+      "entry": "/assets/index-COUFVoQ6.js",
+      "gzip": 347255,
+      "count": 653,
+      "manifestSha256": "636c824d1da43f6ee508e3e21bbbc5683b9b745362d3dcb5201012e7ad65b3cd",
+      "ruler": [
+        "assets/RulerToolboxOverlay-BMuqdQy9.js"
+      ],
+      "initialScripts": [
+        "/assets/index-COUFVoQ6.js",
+        "/registerSW.js"
+      ],
+      "folder": "root-dist/"
+    },
+    "pages": {
+      "source": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-CuduCj86.js",
+      "gzip": 347267,
+      "count": 653,
+      "manifestSha256": "55850c1bae75fe88e76d5be2928fdf7001b7841cf6510a6104abafe1e6ad0528",
+      "ruler": [
+        "assets/RulerToolboxOverlay-CPEj_ZPB.js"
+      ],
+      "initialScripts": [
+        "/PhysForge/assets/index-CuduCj86.js",
+        "/PhysForge/registerSW.js"
+      ],
+      "folder": "pages/PhysForge/"
+    }
+  },
+  "thermal": {
+    "name": "a05-r22-thermal-native",
+    "bytes": 11912656,
+    "id": 16692820861,
+    "sha256": "bb3d0798f9a2aa51fa28930eba6252f9955228580ebe5c0fa6deeec91beb72e2",
+    "run": 49152676666,
+    "workflow": "afa89cb9b17bfbb3f7ec113eb37d05160a1159a3"
+  },
+  "remaining": {
+    "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+    "workflow": "169841aae402cfc269276a394e0bd9d734af0c31",
+    "run": 49138301632,
+    "verified": 218,
+    "relation": "UNCHANGED R18; excludes seven T02 files from thermalComponent; Web built at prior.workflow"
+  },
+  "canonical": {
+    "name": "PhysForge-V4-45516977-classroom.zip",
+    "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+    "mode": "primary",
+    "zlib": "1.3.1",
+    "sha256": "ad5f052d6e55ec87c296b04a02b49e79643195305e73581e5ea8c1c55fc9d8cb",
+    "bytes": 306823940,
+    "members": 1551,
+    "native": 225,
+    "replaced": 7,
+    "web": 1306,
+    "manifest": "85ed74ed23f9bc63320253bca124da3f755e1f10d1546bbc04ac43f265b53d17",
+    "index": "5f60142da4386603de59266401515899541d41c8f45993a41fa49618ad0a15ec",
+    "sources": {
+      "tree": {
+        "name": "PhysForge-V4-25cdf59d-classroom",
+        "bytes": 305522756,
+        "id": 16692126235,
+        "sha256": "60e5be428c4753f81f533a471543cae334f6aee31835c353e13e77c852be9f16",
+        "run": 49151085588,
+        "workflow": "712f5e7ca2ea2d42256596c76e110778eab9f6c1"
+      },
+      "thermal": {
+        "name": "a05-r22-thermal-native",
+        "bytes": 11912656,
+        "id": 16692820861,
+        "sha256": "bb3d0798f9a2aa51fa28930eba6252f9955228580ebe5c0fa6deeec91beb72e2",
+        "run": 49152676666,
+        "workflow": "afa89cb9b17bfbb3f7ec113eb37d05160a1159a3"
+      }
+    }
+  },
+  "mirrors": [
+    {
+      "name": "PhysForge-V4-45516977-classroom.tar.xz",
+      "bytes": 42673184,
+      "sha256": "1fb727ed5b5b67361a986aec1b8cd7438e1a9d9be072f5a260df051f7b2c2686"
+    },
+    {
+      "name": "PhysForge-V4-45516977-three-native-lessons.zip",
+      "bytes": 3487793,
+      "sha256": "59b3daa9f553810a02c93c0ab486a6a719283be71b63bb3cb9f84cc3f2edf76c"
+    }
+  ],
+  "assembly": {
+    "workflow": "3fa5e0bb1726aae6a06d255c0b6b6bdbecaa724e",
+    "run": 49153325146,
+    "receipt": 16692359216
+  },
+  "recovery": {
+    "workflow": "13aa5588aad1179dd6d511226eadf4e824c227d0",
+    "run": 49153697763,
+    "receipt": 16692534496,
+    "restored": {
+      "name": "PhysForge-V4-45516977-classroom.zip",
+      "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+      "mode": "restore",
+      "zlib": "1.3.1",
+      "sha256": "ad5f052d6e55ec87c296b04a02b49e79643195305e73581e5ea8c1c55fc9d8cb",
+      "bytes": 306823940,
+      "members": 1551,
+      "native": 225,
+      "replaced": 7,
+      "web": 1306,
+      "manifest": "85ed74ed23f9bc63320253bca124da3f755e1f10d1546bbc04ac43f265b53d17",
+      "index": "5f60142da4386603de59266401515899541d41c8f45993a41fa49618ad0a15ec",
+      "sources": {
+        "tree": {
+          "name": "PhysForge-25cdf59d-canonical",
+          "bytes": 306823309,
+          "id": 16691918147,
+          "sha256": "090489e5e64659847497553a60568bdd324073fd11e1493888d02e091215aec8",
+          "run": 49151763886,
+          "workflow": "bf974957cb0996403213fb03d9882cdc770a9a7d"
+        },
+        "thermal": {
+          "name": "a05-r22-isolated-native",
+          "bytes": 8100302,
+          "id": 16692765816,
+          "sha256": "058107c02a210d7457dc3d35c6d7a55bfed64e98553a372b457b75a4e9f1a574",
+          "run": 49152966856,
+          "workflow": "cc11fb0ab4280322d4cd57c047c9a7e23908b388"
+        }
+      }
+    },
+    "originalDownloadVerification": {
+      "origin": "3fa5e0bb1726aae6a06d255c0b6b6bdbecaa724e",
+      "run": 49153325146,
+      "downloads": [
+        {
+          "id": 16692950734,
+          "size": 305524337,
+          "name": "PhysForge-V4-45516977-classroom",
+          "digest": "sha256:dc4741a76452140570959ad47627554e1e9c95303330e957fe803688c7f24aca",
+          "membersCompared": 1551,
+          "crc": "verified"
+        },
+        {
+          "id": 16692781454,
+          "size": 46161351,
+          "name": "a05-r22-bundle-lossless-downloads",
+          "digest": "sha256:cf982b5260e7a072fa5db6cf3b26db447bd0971413d29f51520fa3713d2a1e2f",
+          "membersCompared": 2,
+          "crc": "verified"
+        }
+      ]
+    }
+  },
+  "walk": {
+    "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+    "menu": "4f68e8e3a3ee2f621e2ab05800489d24dccf3c9320ce942459b4571e4eb0a594",
+    "source": "34e920c7a5075d6ee73ac962d232093671332837d55d8bfa97c05d237fdc5313",
+    "runner": "3fa5e0bb1726aae6a06d255c0b6b6bdbecaa724e",
+    "sessions": [
+      {
+        "width": 390,
+        "height": 844,
+        "hasTouch": true,
+        "colorScheme": "light",
+        "total": 225,
+        "stats": {
+          "wide": false,
+          "wrap": 0
+        },
+        "matches": 1,
+        "query": "单杆 反电动势",
+        "target": "em-induction-double-rod/single-rod-battery-drive",
+        "returned": true
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "hasTouch": true,
+        "colorScheme": "light",
+        "total": 225,
+        "stats": {
+          "wide": false,
+          "wrap": 0
+        },
+        "matches": 1,
+        "query": "400 花粉",
+        "target": "thermo-cycles-kinetic-md/md-400-pollen",
+        "returned": true
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "hasTouch": false,
+        "colorScheme": "dark",
+        "total": 225,
+        "stats": {
+          "wide": false,
+          "wrap": 0
+        },
+        "matches": 1,
+        "query": "远距离 高压输电",
+        "target": "em-transformer-grid/high-voltage-10x-vs-20x",
+        "returned": true
+      },
+      {
+        "width": 1024,
+        "height": 571,
+        "hasTouch": true,
+        "colorScheme": "dark",
+        "total": 225,
+        "stats": {
+          "wide": false,
+          "wrap": 0
+        },
+        "matches": 1,
+        "query": "电桥 极性",
+        "target": "builder-circuit-mna/bridge-capacitor-polarity",
+        "returned": true
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "hasTouch": false,
+        "colorScheme": "dark",
+        "total": 225,
+        "stats": {
+          "wide": false,
+          "wrap": 0
+        },
+        "matches": 1,
+        "query": "螺线管",
+        "target": "em-3d-magnetic-fields/finite-solenoid-3d",
+        "returned": true
+      },
+      {
+        "width": 1729,
+        "height": 863,
+        "hasTouch": false,
+        "colorScheme": "light",
+        "total": 225,
+        "stats": {
+          "wide": false,
+          "wrap": 0
+        },
+        "matches": 1,
+        "query": "单杆 反电动势",
+        "target": "em-induction-double-rod/single-rod-battery-drive",
+        "returned": true
+      }
+    ],
+    "failures": [],
+    "external": []
+  },
+  "downloads": [
+    {
+      "name": "PhysForge-V4-45516977-classroom",
+      "size": 305524337,
+      "id": 16692950734,
+      "digest": "sha256:dc4741a76452140570959ad47627554e1e9c95303330e957fe803688c7f24aca",
+      "expires_at": "2027-03-13T19:27:36Z",
+      "run": 49153325146,
+      "workflow": "3fa5e0bb1726aae6a06d255c0b6b6bdbecaa724e",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153325146/artifacts/16692950734",
+      "secondCheck": "independent restore compared every member",
+      "checkedMembers": 1551
+    },
+    {
+      "name": "a05-r22-bundle-lossless-downloads",
+      "size": 46161351,
+      "id": 16692781454,
+      "digest": "sha256:cf982b5260e7a072fa5db6cf3b26db447bd0971413d29f51520fa3713d2a1e2f",
+      "expires_at": "2027-03-13T19:27:36Z",
+      "run": 49153325146,
+      "workflow": "3fa5e0bb1726aae6a06d255c0b6b6bdbecaa724e",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153325146/artifacts/16692781454",
+      "secondCheck": "independent restore compared every member",
+      "checkedMembers": 2
+    },
+    {
+      "name": "PhysForge-45516977-recovered",
+      "size": 42673374,
+      "id": 16693285652,
+      "digest": "sha256:7fc2bd03afb9d33484d5607b9cc86013bd7ae4c3766ffdee78fcdda211b6ed9c",
+      "expires_at": "2027-03-13T19:31:04Z",
+      "run": 49153697763,
+      "workflow": "13aa5588aad1179dd6d511226eadf4e824c227d0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153697763/artifacts/16693285652",
+      "secondCheck": "outer ZIP SHA256, CRC, and named digest(s) below",
+      "checkedMembers": [
+        [
+          "PhysForge-V4-45516977-classroom.tar.xz",
+          "1fb727ed5b5b67361a986aec1b8cd7438e1a9d9be072f5a260df051f7b2c2686"
+        ]
+      ]
+    },
+    {
+      "name": "PhysForge-45516977-canonical",
+      "size": 306824124,
+      "id": 16692579280,
+      "digest": "sha256:9fd6a55f982067481c8e5c4192dfc30c4bb7b9cd98bdf2a29e61bc71505a684c",
+      "expires_at": "2027-03-13T19:31:04Z",
+      "run": 49153697763,
+      "workflow": "13aa5588aad1179dd6d511226eadf4e824c227d0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153697763/artifacts/16692579280",
+      "secondCheck": "outer ZIP SHA256, CRC, and named digest(s) below",
+      "checkedMembers": [
+        [
+          "PhysForge-V4-45516977-classroom.zip",
+          "ad5f052d6e55ec87c296b04a02b49e79643195305e73581e5ea8c1c55fc9d8cb"
+        ]
+      ]
+    },
+    {
+      "name": "PhysForge-45516977-three-thermal-lessons",
+      "size": 3469522,
+      "id": 16692444376,
+      "digest": "sha256:2bd1e850d0c599752f5f4c7c8b14086da4e107e501bc3e7bd19a6da0c8f5a00f",
+      "expires_at": "2027-03-13T19:31:04Z",
+      "run": 49153697763,
+      "workflow": "13aa5588aad1179dd6d511226eadf4e824c227d0",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153697763/artifacts/16692444376",
+      "secondCheck": "outer ZIP SHA256, CRC, and named digest(s) below",
+      "checkedMembers": [
+        [
+          "01-md-400-pollen.html",
+          "1ef49bea9e4f3074684ab0cae92b2d0028fe39b63acc6fc25498418a829ef15c"
+        ],
+        [
+          "02-carnot-ideal-cycle.html",
+          "e20c8632db5e3c3e5890ef05cc51866a82481945499bdc4c593a04374296d8a3"
+        ],
+        [
+          "03-rect-pv-wide.html",
+          "1b7e22d2872ecc6cf77f4eb2d6e13ca23bf106f9bfebea22f8a895d082967edb"
+        ]
+      ]
+    }
+  ]
+}
