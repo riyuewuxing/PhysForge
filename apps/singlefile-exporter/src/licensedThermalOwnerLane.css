@@ -1,7 +1,7 @@
 /* The graph's original backing store and viewport do not resize during an edit.
  * Keep a real state/units readable: place the on-diagram trigger in blank canvas
  * chrome and temporarily give the visible header to the editor, not the plot. */
-[data-model-id="thermo-cycles-kinetic-md"] :is([data-scalar-group="carnot-cycle-scalars"],[data-scalar-group="rect-cycle-scalars"]) {
+[data-model-id="thermo-cycles-kinetic-md"] :is([data-scalar-group="carnot-cycle-scalars"],[data-scalar-group="rect-cycle-scalars"],[data-scalar-group="md-ensemble-inputs"]) {
   left:12px !important;top:8px !important;
 }
 [data-model-id="thermo-cycles-kinetic-md"] header:has(#sf-thermal-owner-editor) {position:relative}
@@ -21,3 +21,29 @@
   display:flex;flex-wrap:wrap;gap:3px 8px;align-items:start;padding:2px 4px !important;
 }
 #sf-thermal-owner-editor form {flex:1 1 120px;min-width:95px;max-width:180px}
+
+/* The owner's 12+114 by 8+44 corner is kept clear by licensedThermalCamera.
+ * Even on a short phone, scrolling the pane must reach the full trace.
+ * Do not resize the backing store while a form is open. */
+[data-model-id="thermo-cycles-kinetic-md"] [data-scalar-group] > button {
+  min-height:44px !important;
+}
+[data-model-id="thermo-cycles-kinetic-md"] main > section {
+  min-height:0; overflow-y:auto;
+}
+@media (max-width:899px) {
+  [data-model-id="thermo-cycles-kinetic-md"] main > section > div:first-child {
+    min-height:276px;
+  }
+  [data-model-id="thermo-cycles-kinetic-md"] [data-testid="sf-scope-channels"] {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  [data-model-id="thermo-cycles-kinetic-md"] [data-testid^="sf-scope-channel-"] {
+    width:100%; min-width:0;
+  }
+}
+@media (min-width:601px) and (max-width:899px) and (max-height:849px) {
+  [data-model-id="thermo-cycles-kinetic-md"] main > aside {
+    width:min(320px,38%);
+  }
+}

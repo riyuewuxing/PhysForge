@@ -305,13 +305,15 @@ export function licensedPupilProjectionPlugin(model,authored,embedded) {
     ["plot.setSize({ width: Math.max(280, uplotWrapRef.current.clientWidth), height: 150 })","plot.setSize(licensedPupilSize(uplotWrapRef.current))"],
     ["waveNodeSpan,zeroExcitationScope]);","waveNodeSpan,zeroExcitationScope,licensedProjection,parameterPanelOpen]);"]
   ];
-  // The native local editor for the four static heat-engine lessons must never cover
-  // the high-pressure end of the measured P–V path. This branch is compiled only
-  // into this one approved classroom model; its MD control remains unchanged.
+  // The native local editor for the seven thermal lessons must never cover
+  // the gas box, initial conditions or the P–V path. This branch is compiled only
+  // into this one approved classroom model; other transforms are unchanged.
   const thermal=model==='thermo-cycles-kinetic-md';
   if(thermal)edits.push(
-    ["        <div className=\"flex flex-wrap items-center gap-1.5\">","        <div id=\"sf-thermal-owner-editor\" role=\"region\" aria-label=\"循环图局部输入\" />\n        <div className=\"flex flex-wrap items-center gap-1.5\">"],
-    ["<DirectScalarControls key={String(params.mode??params.sceneMode??'')}","<DirectScalarControls renderEditor={element=>{const slot=(params.mode==='cycle-carnot'||params.mode==='cycle-rect-pv') ? document.getElementById('sf-thermal-owner-editor') : null;return slot?createPortal(<><button type='button' data-testid='sf-thermal-end-local-edit' onClick={()=>{const trigger=document.querySelector<HTMLButtonElement>('[data-scalar-group] button[aria-expanded=true]');trigger?.click();trigger?.focus();}}>返回课堂</button>{element}</>,slot):element;}} key={String(params.mode??params.sceneMode??'')}"]
+    ["function resolveSliceCamera(params:ParamRecord,width:number,height:number){","function resolveSliceCamera(params:ParamRecord,width:number,height:number){\n  if(thermalCycleSlice)return licensedThermalCamera(params,width,height);"],
+    ["const tabletDockEligible=inductionScope||opticalSlice||circuitSlice;","const tabletDockEligible=thermalCycleSlice||inductionScope||opticalSlice||circuitSlice;"],
+    ["        <div className=\"flex flex-wrap items-center gap-1.5\">","        <div id=\"sf-thermal-owner-editor\" role=\"region\" aria-label=\"热学图局部输入\" />\n        <div className=\"flex flex-wrap items-center gap-1.5\">"],
+    ["<DirectScalarControls key={String(params.mode??params.sceneMode??'')}","<DirectScalarControls renderEditor={element=>{const slot=document.getElementById('sf-thermal-owner-editor');return slot?createPortal(<><button type='button' data-testid='sf-thermal-end-local-edit' onClick={()=>{const trigger=document.querySelector<HTMLButtonElement>('[data-scalar-group] button[aria-expanded=true]');trigger?.click();trigger?.focus();}}>返回课堂</button>{element}</>,slot):element;}} key={String(params.mode??params.sceneMode??'')}"]
   );
   const induction=layout==="licensedInductionAxes";
   if(induction)edits.push(
@@ -323,6 +325,6 @@ export function licensedPupilProjectionPlugin(model,authored,embedded) {
     if(!id.replace(/\\/g,'/').endsWith('/src/SingleFileApp.tsx'))return null;
     if(additional){const dep=edits.find(r=>r[0]==='waveNodeSpan,zeroExcitationScope]);');if(!dep)this.error('licensed chart effect contract changed');dep[1]=dep[1].replace(',licensedProjection,',",licensedProjection && matchMedia('(min-width:900px)').matches,");}
     for(const [from,to]of edits){if(code.split(from).length!==2)this.error('Pupil native adapter requires source review: '+from.slice(0,45));code=code.replace(from,()=>to);}
-    return {code:(induction?"import {createPortal} from 'react-dom'; import {reserveInductionInk} from './licensedInductionInk.js';\n":"")+(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './"+(sideBySideChannels?'licensedInlineTrace':'licensedPupilProjection')+".js';\n"+code,map:null};
+    return {code:(induction?"import {createPortal} from 'react-dom'; import {reserveInductionInk} from './licensedInductionInk.js';\n":"")+(layout?"import './"+layout+".css';\n":"")+(additional?"import './licensedPupilViewportBudget.css';\n":"")+(thermal?"import {createPortal} from 'react-dom';import './licensedThermalOwnerLane.css'; import {licensedThermalCamera} from './licensedThermalCamera.js';\n":"")+"import {useLicensedProjection,licensedPupilOptions,licensedPupilSize} from './"+(sideBySideChannels?'licensedInlineTrace':'licensedPupilProjection')+".js';\n"+code,map:null};
   }}];
 }
