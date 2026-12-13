@@ -3,7 +3,7 @@
   "status": "IN_PROGRESS",
   "baseline": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
   "mission": "276e115444ce233d9ab921a6291164bb2697935c",
-  "latest_verified_own_product": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
+  "latest_verified_own_product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
   "candidate": null,
   "formal": {
     "signed": 176,
@@ -21,21 +21,22 @@
   "global_gates": "PARTIAL",
   "device_gpu_ipad_projector_byok": "NOT_RUN",
   "remaining": [
-    "Resolve observed issues before freezing product; visual, direct-control and lazy catalog real-host gates",
-    "Teacher tools: all actual allowed downloads, decoding and sampled science; no input on 5 fixed lessons",
-    "A02 historical and scientific acceptance, per-key and global ledgers, performance limits",
-    "Final origin and standalone proofs bound to one product",
-    "Local-only device and recovery instructions"
+    "Origin and file-page compact geometry + projected palette. Rebuild and retest according to real impact.",
+    "A02 independent scientific and operational verdicts, residual legacy evidence, performance wall.",
+    "Joint product binding and local handoff incl. missing GPU/device measurements."
   ],
-  "latest_integration": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
-  "latest_verified_scope": "B4 readiness: scoped types, all six B4 standalones, web 2 bases. Separate test path admission fix on same product: 10 files / 101 assertions. NOT full gates.",
+  "latest_integration": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+  "latest_verified_scope": "Scoped gates on b2ca; byte-verified joint Web and exact native closure. More compact-layout fixes due.",
   "evidence": [
     "INTERIM_BINDINGS.json",
     "ROUND_BINDINGS.json",
-    "INTERMEDIATE_69dc843c_NATIVE_INDEX.json"
+    "INTERMEDIATE_69dc843c_NATIVE_INDEX.json",
+    "JOINT_BINDINGS.json",
+    "JOINT_NATIVE_INDEX.json",
+    "JOINT_TEACHER_INDEX.json"
   ],
   "browserRun": null,
-  "as_of_utc": "2026-12-13T09:35:38.581Z",
+  "as_of_utc": "2026-12-13T10:17:06.597Z",
   "full_scope_intermediate": {
     "product": "69dc843c1969bdff398c47b0a0b5f25e6961c5d1",
     "run": 49091123660,
@@ -47,9 +48,83 @@
   },
   "in_progress": [
     {
-      "run": 49093429453,
-      "product": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
-      "scope": "198 keys x 2 paths teacher outputs; 22 prior scoped trials across different products not promoted"
+      "kind": "visual follow-up",
+      "reason": "A02 independent review and A01 projector catalogue review; no joint pass or frozen product yet."
     }
-  ]
+  ],
+  "jointCheckpoint": {
+    "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+    "web": {
+      "root": {
+        "source": "c2c42c1d927cabf67a4816aeadf1b4e0d8a7a69f",
+        "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+        "base": "/",
+        "entry": "/assets/index-BoQWTDrR.js",
+        "gzip": 348320,
+        "count": 651,
+        "manifestSha256": "281e5aebcb1a0d1534a8b2aef38393cacb24c4e970f14f5f3f5888ad0aa62ee5",
+        "ruler": [
+          "assets/RulerToolboxOverlay-_Oxo3rIZ.js"
+        ],
+        "initialScripts": [
+          "/assets/index-BoQWTDrR.js",
+          "/registerSW.js"
+        ]
+      },
+      "pages": {
+        "source": "c2c42c1d927cabf67a4816aeadf1b4e0d8a7a69f",
+        "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-B7w_miHk.js",
+        "gzip": 348325,
+        "count": 651,
+        "manifestSha256": "6c6ea2cd3f99a78662e19e4f750d9e89ed8e94621949559a23a0bc26697fa309",
+        "ruler": [
+          "assets/RulerToolboxOverlay-Q2FyZXTm.js"
+        ],
+        "initialScripts": [
+          "/PhysForge/assets/index-B7w_miHk.js",
+          "/PhysForge/registerSW.js"
+        ]
+      },
+      "equalAgainst": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "memberCount": 1302
+    },
+    "standalone": {
+      "loadedFrom": "JOINT_NATIVE_INDEX.json",
+      "counts": {
+        "REBUILT_E10_SIDE": 9,
+        "REBUILT_IDENTICAL": 8,
+        "EQUIVALENT_UNCHANGED_CLOSURE": 208
+      },
+      "total": 225,
+      "bytes": 481347650
+    },
+    "teacher": {
+      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "equivalent": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+      "keys": 220,
+      "paths": 440,
+      "excludedPassive": 5,
+      "source": "JOINT_TEACHER_INDEX.json",
+      "objects": 2640,
+      "objectsBytes": 506932195,
+      "sourceFrames": 880,
+      "sourceFramesBytes": 580662122,
+      "LIVE_ARTIFACTS": 302,
+      "presented": 16198,
+      "decoded": 21374,
+      "HELD_ARTIFACTS": 138
+    },
+    "classroom": [
+      24,
+      20,
+      20
+    ],
+    "standaloneSideChanges": 27,
+    "priorAssertions": 1224,
+    "newAssertions": 160,
+    "canonicalVault43": "RED",
+    "mixedDiagnostics": "RED__ORIGINAL_3_TS2322"
+  }
 }

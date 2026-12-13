@@ -1,0 +1,1254 @@
+{
+  "schema": "physforge.public-artifacts/1",
+  "asOf": "2026-12-13T10:17:06.590Z",
+  "branch": "cloud/v4-astra-autonomous-a01-20261213",
+  "repository": "riyuewuxing/PhysForge",
+  "formal": false,
+  "meaning": "Exact public originals, including failed jobs. Workflow SHA ≠ product SHA. A digest verifies bytes; job status is not acceptance.",
+  "entries": [
+    {
+      "label": "teacher-set",
+      "product": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
+      "workflow": "e70a9ed209363f5a7ac2b9725254df6688911245",
+      "run": 49093429453,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49093429453",
+      "jobs": [
+        [
+          151014888156,
+          "classroom (pages, 3)",
+          "success"
+        ],
+        [
+          151014888321,
+          "classroom (root, 8)",
+          "failure"
+        ],
+        [
+          151014888324,
+          "classroom (pages, 5)",
+          "success"
+        ],
+        [
+          151014888345,
+          "classroom (root, 5)",
+          "success"
+        ],
+        [
+          151014888358,
+          "classroom (root, 3)",
+          "success"
+        ],
+        [
+          151014888362,
+          "classroom (root, 9)",
+          "failure"
+        ],
+        [
+          151014888364,
+          "classroom (root, 7)",
+          "failure"
+        ],
+        [
+          151014888365,
+          "classroom (root, 2)",
+          "failure"
+        ],
+        [
+          151014888374,
+          "classroom (pages, 2)",
+          "failure"
+        ],
+        [
+          151014888392,
+          "classroom (root, 6)",
+          "success"
+        ],
+        [
+          151014888406,
+          "classroom (root, 4)",
+          "failure"
+        ],
+        [
+          151014888418,
+          "classroom (root, 10)",
+          "success"
+        ],
+        [
+          151014888452,
+          "classroom (pages, 7)",
+          "failure"
+        ],
+        [
+          151014888467,
+          "classroom (pages, 6)",
+          "success"
+        ],
+        [
+          151014888486,
+          "classroom (pages, 4)",
+          "failure"
+        ],
+        [
+          151014889432,
+          "classroom (pages, 8)",
+          "failure"
+        ],
+        [
+          151014889433,
+          "classroom (pages, 10)",
+          "success"
+        ],
+        [
+          151014889435,
+          "classroom (pages, 9)",
+          "failure"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668031607,
+          "name": "a01-teacher-set-pages-6",
+          "bytes": 42666614,
+          "sha256": "744e998c0713ef2ad4fad353a0107ad26d477d5faee46c6a7f930aebb4478376",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:46:20.279Z",
+          "expires": "2027-01-07T09:45:04Z"
+        },
+        {
+          "id": 16667965254,
+          "name": "a01-teacher-set-root-2",
+          "bytes": 46190899,
+          "sha256": "3a742f9079a5b78f6d61c3ccfd7f71a4bccce98dc4d6e93516e06853791234fe",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:38:35.730Z",
+          "expires": "2027-01-07T09:38:12Z"
+        },
+        {
+          "id": 16667946987,
+          "name": "a01-teacher-set-pages-7",
+          "bytes": 40355790,
+          "sha256": "561a614d2f4b43b49b47ba31843dc70aa2bd7c3fb618cae6b1c141769e727016",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:46:31.442Z",
+          "expires": "2027-01-07T09:45:18Z"
+        },
+        {
+          "id": 16667942602,
+          "name": "a01-teacher-set-pages-8",
+          "bytes": 42353854,
+          "sha256": "50076ec2c3f6a4bbcd80baab123de0b75662ef92646eb1b0c8c4de6c83563c5d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:48:27.036Z",
+          "expires": "2027-01-07T09:47:42Z"
+        },
+        {
+          "id": 16667935636,
+          "name": "a01-teacher-set-root-6",
+          "bytes": 42353647,
+          "sha256": "8cb6daacda7418176d7ae177d172ecdd4aef8478ad9be609302bb31fd9a76281",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:39:01.524Z",
+          "expires": "2027-01-07T09:37:38Z"
+        },
+        {
+          "id": 16667822838,
+          "name": "a01-teacher-set-pages-9",
+          "bytes": 40222516,
+          "sha256": "747672cf3cee13f0521537fe8b3d8fa5d2562740d3f9eeb6a37ff1005f939977",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:48:41.294Z",
+          "expires": "2027-01-07T09:47:15Z"
+        },
+        {
+          "id": 16667806448,
+          "name": "a01-teacher-set-root-4",
+          "bytes": 43522793,
+          "sha256": "9a7702db0d3e4d63cd7801e02c6d3837ee7994368c207ebcf5053952ad50c121",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:39:21.058Z",
+          "expires": "2027-01-07T09:38:00Z"
+        },
+        {
+          "id": 16667718558,
+          "name": "a01-teacher-set-pages-10",
+          "bytes": 49492222,
+          "sha256": "8dee70fe42179bb048cabc8a4e5b5de69c13bfdf612fe7f85dc1eb5f4a60acf5",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:48:49.910Z",
+          "expires": "2027-01-07T09:47:52Z"
+        },
+        {
+          "id": 16667682135,
+          "name": "a01-teacher-set-pages-5",
+          "bytes": 43586926,
+          "sha256": "f6a3131ef8b1a89de05f728edb0502a048ec6cbcb2f08e25957919bac1528639",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:46:39.050Z",
+          "expires": "2027-01-07T09:44:50Z"
+        },
+        {
+          "id": 16667582629,
+          "name": "a01-teacher-set-pages-4",
+          "bytes": 44013076,
+          "sha256": "f2ff3acebe61378ad1534672a9295f61bec73590fe099dfe211da1949ac1e5a2",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:46:45.373Z",
+          "expires": "2027-01-07T09:44:25Z"
+        },
+        {
+          "id": 16667527863,
+          "name": "a01-teacher-set-root-9",
+          "bytes": 39843709,
+          "sha256": "37264ce9a436f1efb03b2d1410e367325dda141112ab31d2730a0a0a36c764a6",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:42:06.587Z",
+          "expires": "2027-01-07T09:41:34Z"
+        },
+        {
+          "id": 16667398254,
+          "name": "a01-teacher-set-pages-3",
+          "bytes": 41912322,
+          "sha256": "f9e39905a5755aa0cca4c204729fe903c3e6da0e9bd6cbdfc38f083e125dd197",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:46:57.997Z",
+          "expires": "2027-01-07T09:44:16Z"
+        },
+        {
+          "id": 16667382964,
+          "name": "a01-teacher-set-root-7",
+          "bytes": 40341263,
+          "sha256": "0e5391da327f9a044dd6a8554c64b56ebbc2ad3200700e085e84a6ed0f9b3fdb",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:42:23.062Z",
+          "expires": "2027-01-07T09:40:58Z"
+        },
+        {
+          "id": 16667352999,
+          "name": "a01-teacher-set-root-3",
+          "bytes": 41934198,
+          "sha256": "1d5bf23289cb78725d081f13742b2c776a01485df2c48f026cc9bf333e6964ec",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:39:27.825Z",
+          "expires": "2027-01-07T09:38:11Z"
+        },
+        {
+          "id": 16667268679,
+          "name": "a01-teacher-set-root-8",
+          "bytes": 42449978,
+          "sha256": "71fc7739391017f35c052a1412baa14ed49cc0ec9c46623b1a0c9ceeaecccd4e",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:42:30.573Z",
+          "expires": "2027-01-07T09:41:23Z"
+        },
+        {
+          "id": 16667268677,
+          "name": "a01-teacher-set-root-10",
+          "bytes": 48959776,
+          "sha256": "4cda954a2f307c25e27fa340fb26f40d889238f9d336e5ff8f8a472ad6ee4c25",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:42:38.949Z",
+          "expires": "2027-01-07T09:41:23Z"
+        },
+        {
+          "id": 16667239903,
+          "name": "a01-teacher-set-pages-2",
+          "bytes": 46020229,
+          "sha256": "545b928c220fd1b12a364bf7600e291360a682dcb0304fb9c0ba95238056107d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:47:05.128Z",
+          "expires": "2027-01-07T09:42:11Z"
+        },
+        {
+          "id": 16667233299,
+          "name": "a01-teacher-set-root-5",
+          "bytes": 42728545,
+          "sha256": "6a5d9524423db9450e539bfa8732acbf02329124dea7933a36ce2f926ada9b08",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:42:53.314Z",
+          "expires": "2027-01-07T09:38:30Z"
+        }
+      ]
+    },
+    {
+      "label": "controls",
+      "product": "aa738bd8a6585b8de04e8bd30cb21446ca365ee2",
+      "workflow": "0e67075de6268eafb1f13645d94a69a6d089a1ee",
+      "run": 49094192014,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49094192014",
+      "jobs": [
+        [
+          151017287179,
+          "verify (native)",
+          "failure"
+        ],
+        [
+          151017287425,
+          "verify (types)",
+          "success"
+        ],
+        [
+          151017287463,
+          "verify (web)",
+          "success"
+        ],
+        [
+          151017287468,
+          "verify (current)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668285753,
+          "name": "a01-controls-native",
+          "bytes": 22021793,
+          "sha256": "6c19d6206cf3b3822a3bf6162ff46699e78d071648df46f88f645bdfc2cfdc28",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:46:13.069Z",
+          "expires": "2027-01-03T09:44:46Z"
+        },
+        {
+          "id": 16667946873,
+          "name": "a01-controls-web",
+          "bytes": 41943810,
+          "sha256": "066d6e9f7b4e1c1846b423faa7f0a45c59cafc67750012349bf753f1125bf55e",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:45:07.313Z",
+          "expires": "2027-01-03T09:44:33Z"
+        },
+        {
+          "id": 16667847085,
+          "name": "a01-controls-types",
+          "bytes": 1014,
+          "sha256": "1bbd3d34c80a71c152287974397697d1a9cb7b9ecb684dee8fc622dd5ebc29cf",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:45:10.971Z",
+          "expires": "2027-01-03T09:43:40Z"
+        },
+        {
+          "id": 16667448471,
+          "name": "a01-controls-current",
+          "bytes": 6788,
+          "sha256": "4011dc37bfa044e39fae5a0d62c642b7cfb26729ec7f5bad27f9ac539c0ff40a",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:45:21.499Z",
+          "expires": "2027-01-03T09:43:32Z"
+        }
+      ]
+    },
+    {
+      "label": "controls-pupil",
+      "product": "b0676258563434d1954dceb70f9b170cb9ca3d6c",
+      "workflow": "c90399a93888adf5b0d0fe774a3a7dcc0210007a",
+      "run": 49094462505,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49094462505",
+      "jobs": [
+        [
+          151018152228,
+          "verify (types)",
+          "success"
+        ],
+        [
+          151018152502,
+          "verify (native)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16667802863,
+          "name": "a01-controls-pupil-types",
+          "bytes": 1013,
+          "sha256": "7583338d2b0dc44b2a57a4c64c0a8603395aa6ea5682c4f90d483147a737582b",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:49:26.972Z",
+          "expires": "2027-01-03T09:46:34Z"
+        },
+        {
+          "id": 16667757199,
+          "name": "a01-controls-pupil-native",
+          "bytes": 42866562,
+          "sha256": "aeb6cdf2084a8a8ae4f27768118c046fbf477ec6eede4bfc56997674af78cb5e",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:49:39.664Z",
+          "expires": "2027-01-03T09:48:46Z"
+        }
+      ]
+    },
+    {
+      "label": "paper",
+      "product": "9a62eaf1f02e285ffb5d4e5420836ab528d0bb4a",
+      "workflow": "c7eca38f7e9f567d33d2f8037f53147023707d4f",
+      "run": 49094726017,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49094726017",
+      "jobs": [
+        [
+          151018999444,
+          "verify (types)",
+          "success"
+        ],
+        [
+          151018999637,
+          "verify (web)",
+          "success"
+        ],
+        [
+          151018999647,
+          "verify (original)",
+          "failure"
+        ],
+        [
+          151018999688,
+          "verify (current)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668351273,
+          "name": "a01-paper-current",
+          "bytes": 7166,
+          "sha256": "24732ae889660566fdf88caa408d9bc440bda1fd7c5ccbc2ca1c761c00f4fff6",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:53:00.439Z",
+          "expires": "2027-01-03T09:49:23Z"
+        },
+        {
+          "id": 16668017563,
+          "name": "a01-paper-original",
+          "bytes": 84503,
+          "sha256": "ef6ca72798b35176ed6c62e0cd17c0a4fca12d44aea3057c9a3f4267bcc4e4c6",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:50:38.840Z",
+          "expires": "2027-01-03T09:49:45Z"
+        },
+        {
+          "id": 16667704260,
+          "name": "a01-paper-web",
+          "bytes": 41947257,
+          "sha256": "5c6b5372cf546ebaf5b52588d41711c7d4da7ca3b0dd433f81ecd8ac28886f75",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:53:13.651Z",
+          "expires": "2027-01-03T09:50:26Z"
+        },
+        {
+          "id": 16667704095,
+          "name": "a01-paper-types",
+          "bytes": 1013,
+          "sha256": "00f3fd74e08c6d293c92e76175ce8a3ea88b913c6ad8441576182fb8f369cefa",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:53:17.122Z",
+          "expires": "2027-01-03T09:49:27Z"
+        }
+      ]
+    },
+    {
+      "label": "clock",
+      "product": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0",
+      "workflow": "2e12920576a053a1199f260f0ef71ef2ab5342d1",
+      "run": 49095133070,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095133070",
+      "jobs": [
+        [
+          151020283501,
+          "verify (types)",
+          "success"
+        ],
+        [
+          151020283708,
+          "verify (original)",
+          "success"
+        ],
+        [
+          151020283834,
+          "verify (web)",
+          "failure"
+        ],
+        [
+          151020283915,
+          "verify (current)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668347303,
+          "name": "a01-clock-web",
+          "bytes": 41946906,
+          "sha256": "c5bcec74bb484a0725d510eb5ad0bdc11bf21662deea586fccd91896771de666",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:55:31.922Z",
+          "expires": "2027-01-03T09:54:41Z"
+        },
+        {
+          "id": 16668347216,
+          "name": "a01-clock-original",
+          "bytes": 84109,
+          "sha256": "4b12fbbdb28b52f74a7d0b421da5180b8652931aee238fc1dd0b71c05d5dfb47",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:55:43.511Z",
+          "expires": "2027-01-03T09:54:17Z"
+        },
+        {
+          "id": 16667988356,
+          "name": "a01-clock-types",
+          "bytes": 1014,
+          "sha256": "67702f732bc1b3e2f8f9141546ed237312a547158a1e5d05eef9a1c6e34ed8e1",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:55:46.884Z",
+          "expires": "2027-01-03T09:53:57Z"
+        },
+        {
+          "id": 16667699880,
+          "name": "a01-clock-current",
+          "bytes": 7748,
+          "sha256": "22dfe63213e75637c8e3301b0674b2dee91109851ac45c53dbc38b99bdc341fb",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:55:50.570Z",
+          "expires": "2027-01-03T09:53:42Z"
+        }
+      ]
+    },
+    {
+      "label": "joint",
+      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "workflow": "536be2f299b7441939cbe619f315487301ec4d67",
+      "run": 49095329726,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095329726",
+      "jobs": [
+        [
+          151020910445,
+          "verify (content)",
+          "success"
+        ],
+        [
+          151020910587,
+          "verify (native-fixed)",
+          "success"
+        ],
+        [
+          151020910606,
+          "verify (native-2)",
+          "success"
+        ],
+        [
+          151020910610,
+          "verify (native-limit)",
+          "success"
+        ],
+        [
+          151020910612,
+          "verify (original)",
+          "success"
+        ],
+        [
+          151020910620,
+          "verify (native-0)",
+          "success"
+        ],
+        [
+          151020910662,
+          "verify (current)",
+          "success"
+        ],
+        [
+          151020910665,
+          "verify (web)",
+          "success"
+        ],
+        [
+          151020910685,
+          "verify (native-3)",
+          "success"
+        ],
+        [
+          151020910695,
+          "verify (native-1)",
+          "success"
+        ],
+        [
+          151020910765,
+          "verify (types)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668795688,
+          "name": "a01-joint-native-2",
+          "bytes": 56298456,
+          "sha256": "d3be0c0380e2bc05d5a68f4e078d44224304ffd3e30324178db1dbeea01350c2",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:59:22.377Z",
+          "expires": "2027-01-03T09:58:24Z"
+        },
+        {
+          "id": 16668711031,
+          "name": "a01-joint-native-3",
+          "bytes": 55957054,
+          "sha256": "35896a5df97687926ededc8b14608d313e7ba89d4b3a6f958cd54afdf3f8167d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:59:31.215Z",
+          "expires": "2027-01-03T09:58:39Z"
+        },
+        {
+          "id": 16668611277,
+          "name": "a01-joint-native-1",
+          "bytes": 57467578,
+          "sha256": "15d692c858cb1aa67cdfd9faaf6a44d9c69ef79c4d8670d5d504e0409bb40a4a",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:59:38.394Z",
+          "expires": "2027-01-03T09:57:58Z"
+        },
+        {
+          "id": 16668352516,
+          "name": "a01-joint-original",
+          "bytes": 84030,
+          "sha256": "068dd4c17310961183628c8f0525ea6e109f5e5523155bffc26380a0885b932c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:57:42.684Z",
+          "expires": "2027-01-03T09:56:19Z"
+        },
+        {
+          "id": 16668228167,
+          "name": "a01-joint-native-0",
+          "bytes": 57121160,
+          "sha256": "cef04cd693dd511d6960e298b909ade1432d5d04e8136500098d17147358ad5c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:59:51.787Z",
+          "expires": "2027-01-03T09:58:22Z"
+        },
+        {
+          "id": 16668108322,
+          "name": "a01-joint-content",
+          "bytes": 8388,
+          "sha256": "0bfb697d75354bcd209eda5e6ddc59c04605f08c654b24f5186c5a4e6b4cf9c3",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:57:46.034Z",
+          "expires": "2027-01-03T09:56:08Z"
+        },
+        {
+          "id": 16668103366,
+          "name": "a01-joint-native-fixed",
+          "bytes": 5890188,
+          "sha256": "9e8a35d1a0d73dd49694c1d136f55589bf3b76cb4aa0b780b5c5f335eaa2aa1e",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:57:50.120Z",
+          "expires": "2027-01-03T09:56:15Z"
+        },
+        {
+          "id": 16668052330,
+          "name": "a01-joint-types",
+          "bytes": 1014,
+          "sha256": "48f6920d56723c3a1694d3dd94b2dcf64b8d374c94fcb18ee365e6436337cda1",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:58:00.620Z",
+          "expires": "2027-01-03T09:56:02Z"
+        },
+        {
+          "id": 16667944105,
+          "name": "a01-joint-current",
+          "bytes": 7787,
+          "sha256": "b5d312899487ef501bc79d22855b452c94a33cf45cd3e3d448dcf02928c505af",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:58:07.992Z",
+          "expires": "2027-01-03T09:55:59Z"
+        },
+        {
+          "id": 16667829624,
+          "name": "a01-joint-native-limit",
+          "bytes": 30666183,
+          "sha256": "59cacb9a24fdbaa110a5817a9087b3d65721991621c2a6e2a180ad4b18815698",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:59:58.060Z",
+          "expires": "2027-01-03T09:57:18Z"
+        },
+        {
+          "id": 16667749948,
+          "name": "a01-joint-web",
+          "bytes": 41950233,
+          "sha256": "d3e54b20536fd5a646facfc7dbfd56ae76d068a3b8971284b1fcfc61c75803b2",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T09:58:16.436Z",
+          "expires": "2027-01-03T09:56:47Z"
+        }
+      ]
+    },
+    {
+      "label": "joint-platform",
+      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "workflow": "a483946ed7ff00d53c45f96e7449df3d29fb2864",
+      "run": 49095523633,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095523633",
+      "jobs": [
+        [
+          151021537183,
+          "classroom (pages)",
+          "success"
+        ],
+        [
+          151021537362,
+          "classroom (root)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668531248,
+          "name": "a01-joint-platform-pages",
+          "bytes": 6891343,
+          "sha256": "9287a5017ebe20012f849aa8419291d470d540c4255e56ac20852f8e35cb993f",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:02:15.289Z",
+          "expires": "2027-01-07T09:58:48Z"
+        },
+        {
+          "id": 16668263357,
+          "name": "a01-joint-platform-root",
+          "bytes": 6851553,
+          "sha256": "8f45d15bf3544b33dd8b751b1ca5ec4d59367ccd7ccd5c1ff0e419de4f53ef1d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:02:21.077Z",
+          "expires": "2027-01-07T09:59:01Z"
+        }
+      ]
+    },
+    {
+      "label": "teacher-repairs",
+      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "workflow": "009a5f9c437e429823e9d466a0a7419ca52a9d41",
+      "run": 49095501591,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095501591",
+      "jobs": [
+        [
+          151021465276,
+          "classroom (root, 0)",
+          "success"
+        ],
+        [
+          151021465674,
+          "classroom (pages, 0)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668830885,
+          "name": "a01-teacher-repairs-pages-0",
+          "bytes": 44222930,
+          "sha256": "45678328c6dee58df4ee4c464f55f98c19907b15bdb24503254b8deb5f405a36",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:02:38.014Z",
+          "expires": "2027-01-07T10:00:47Z"
+        },
+        {
+          "id": 16667734062,
+          "name": "a01-teacher-repairs-root-0",
+          "bytes": 44529741,
+          "sha256": "36cee842ca6a23f130dd5b473d87b023a930eec1434ae93550e320d0351ef9c5",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:02:46.106Z",
+          "expires": "2027-01-07T10:01:12Z"
+        }
+      ]
+    },
+    {
+      "label": "joint-classroom",
+      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "workflow": "10b032531a0349f7dfa0a601abfa64ad59067cac",
+      "run": 49095680749,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095680749",
+      "jobs": [
+        [
+          151022038698,
+          "classroom (native)",
+          "success"
+        ],
+        [
+          151022038853,
+          "classroom (root)",
+          "success"
+        ],
+        [
+          151022038855,
+          "classroom (pages)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16669030159,
+          "name": "a01-joint-classroom-pages",
+          "bytes": 1174196,
+          "sha256": "e83834ac7e1f3e471e13fd32b56b674cbf7fbfdb2cf8edad04b22c5efff6717f",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:47.504Z",
+          "expires": "2027-01-07T10:00:47Z"
+        },
+        {
+          "id": 16668980384,
+          "name": "a01-joint-classroom-native",
+          "bytes": 619396,
+          "sha256": "93b991df8c097e482e883e3f08dbe59bc11ad10f308c98fdad394fd50f8760ca",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:52.549Z",
+          "expires": "2027-01-07T10:00:42Z"
+        },
+        {
+          "id": 16668875560,
+          "name": "a01-joint-classroom-root",
+          "bytes": 9036378,
+          "sha256": "05376822865032cc3e3697b9546273492ab8cbf6e66d12103a61f2874e39854d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:57.277Z",
+          "expires": "2027-01-07T10:02:03Z"
+        }
+      ]
+    },
+    {
+      "label": "joint-catalog",
+      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "workflow": "de2414de1b4f087667b4f700bb3cdd0c5a6c2d31",
+      "run": 49095674346,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095674346",
+      "jobs": [
+        [
+          151022018884,
+          "classroom (pages)",
+          "failure"
+        ],
+        [
+          151022019065,
+          "classroom (root)",
+          "failure"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668237406,
+          "name": "a01-joint-catalog-root",
+          "bytes": 2132526,
+          "sha256": "0401220dea39bb386df27e8089acdac49a446896d8d2dc913cddcd39a17e0249",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:01:57.722Z",
+          "expires": "2027-01-07T10:00:33Z"
+        },
+        {
+          "id": 16667923320,
+          "name": "a01-joint-catalog-pages",
+          "bytes": 2132565,
+          "sha256": "9b98c52b79c3e400ba37c08a8446e1d7c074a7c722eca4af64a62ca7469eaf4b",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:02:08.020Z",
+          "expires": "2027-01-07T10:00:17Z"
+        }
+      ]
+    },
+    {
+      "label": "catalog-fold",
+      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "workflow": "6141772c6527fafbbf010b6a32eed2ec9c22aa57",
+      "run": 49096001361,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49096001361",
+      "jobs": [
+        [
+          151023007851,
+          "classroom (root)",
+          "success"
+        ],
+        [
+          151023008086,
+          "classroom (pages)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668372522,
+          "name": "a01-catalog-fold-pages",
+          "bytes": 2422881,
+          "sha256": "93644d776693178f6bf95f7b634c61870c662120413222a12f2a9db3dab5b7f4",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:07:22.770Z",
+          "expires": "2027-01-07T10:03:20Z"
+        },
+        {
+          "id": 16668079820,
+          "name": "a01-catalog-fold-root",
+          "bytes": 2422857,
+          "sha256": "5b44a3ca30da0b4ef82eb0d415ba5997c0b0ba2fc03ac84101811a25d95491cf",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:07:27.415Z",
+          "expires": "2027-01-07T10:03:24Z"
+        }
+      ]
+    },
+    {
+      "label": "side",
+      "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+      "workflow": "b6bdba3be82a226615dc832a5ebf70a3bbc75cac",
+      "run": 49095862176,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095862176",
+      "jobs": [
+        [
+          151022561039,
+          "verify (current)",
+          "success"
+        ],
+        [
+          151022561282,
+          "verify (types)",
+          "success"
+        ],
+        [
+          151022561395,
+          "verify (native)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668307381,
+          "name": "a01-side-native",
+          "bytes": 10389702,
+          "sha256": "d92801dc9f08b74bda440fef68cf3728546d28726f12059b23cccbdbc2d03d29",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:14.995Z",
+          "expires": "2027-01-03T10:02:12Z"
+        },
+        {
+          "id": 16668228812,
+          "name": "a01-side-current",
+          "bytes": 7721,
+          "sha256": "f2968c14cafdead00d5dabcfdfe43a05d9a37a8d6b075e4a1f65a36b4920953b",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:26.253Z",
+          "expires": "2027-01-03T10:01:53Z"
+        },
+        {
+          "id": 16668144343,
+          "name": "a01-side-types",
+          "bytes": 1013,
+          "sha256": "630eb3a77b4873e596fffca1878059fb717acd61dc31ac633a150437e61556ec",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:30.158Z",
+          "expires": "2027-01-03T10:01:44Z"
+        }
+      ]
+    },
+    {
+      "label": "control",
+      "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+      "workflow": "39c42f3cacbd01768ca5051a138bd016591a6f20",
+      "run": 49095869006,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095869006",
+      "jobs": [
+        [
+          151022585056,
+          "verify (native)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668122940,
+          "name": "a01-control-native",
+          "bytes": 9697890,
+          "sha256": "51b6ffc60694d5d4c778468da8a248445b7dd4987e1cc53e5ae58438d291d64e",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:35.244Z",
+          "expires": "2027-01-03T10:02:16Z"
+        }
+      ]
+    },
+    {
+      "label": "file-editor",
+      "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+      "workflow": "8ade92c9e00e53e7b282598fff799d2cb7ef4de5",
+      "run": 49096389701,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49096389701",
+      "jobs": [
+        [
+          151024263646,
+          "classroom (native)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668404223,
+          "name": "a01-file-editor-native",
+          "bytes": 2457745,
+          "sha256": "ae2a7bb0836a4bc3528c8655b0f5cfc9faecb66ba6c08bc15b4e529657c0478d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:08:55.271Z",
+          "expires": "2027-01-07T10:07:12Z"
+        }
+      ]
+    },
+    {
+      "label": "close",
+      "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+      "workflow": "c2c42c1d927cabf67a4816aeadf1b4e0d8a7a69f",
+      "run": 49096430540,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49096430540",
+      "jobs": [
+        [
+          151024395663,
+          "verify (original)",
+          "success"
+        ],
+        [
+          151024395866,
+          "verify (content)",
+          "success"
+        ],
+        [
+          151024395934,
+          "verify (web)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16669315476,
+          "name": "a01-close-web",
+          "bytes": 41950233,
+          "sha256": "6997c79573e15a8b6054bf4aa99ff24bd83e4e05eb37fe137cccf7b77d7344b9",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:09:09.765Z",
+          "expires": "2027-01-03T10:08:40Z"
+        },
+        {
+          "id": 16668582285,
+          "name": "a01-close-content",
+          "bytes": 8386,
+          "sha256": "3bef24048cff7bb82da69ab3fa734e43c636d0aa31a164f592fb426e32667836",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:09:13.509Z",
+          "expires": "2027-01-03T10:08:02Z"
+        },
+        {
+          "id": 16668183630,
+          "name": "a01-close-original",
+          "bytes": 84028,
+          "sha256": "a2ad0aee0482458d027ca4759be9a6695288f29fe55a11c88f411286cce8568a",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:09:17.341Z",
+          "expires": "2027-01-03T10:07:54Z"
+        }
+      ]
+    },
+    {
+      "label": "joint-teacher",
+      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+      "workflow": "b4d4ed3005c8a6d15865b49ff65cd691f0c3d1f1",
+      "run": 49095691978,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095691978",
+      "jobs": [
+        [
+          151022073639,
+          "classroom (root, 5)",
+          "success"
+        ],
+        [
+          151022073756,
+          "classroom (root, 4)",
+          "success"
+        ],
+        [
+          151022073768,
+          "classroom (pages, 4)",
+          "success"
+        ],
+        [
+          151022073773,
+          "classroom (pages, 1)",
+          "success"
+        ],
+        [
+          151022073797,
+          "classroom (root, 10)",
+          "success"
+        ],
+        [
+          151022073804,
+          "classroom (pages, 2)",
+          "success"
+        ],
+        [
+          151022073809,
+          "classroom (root, 8)",
+          "success"
+        ],
+        [
+          151022073810,
+          "classroom (root, 1)",
+          "success"
+        ],
+        [
+          151022073814,
+          "classroom (root, 2)",
+          "success"
+        ],
+        [
+          151022073819,
+          "classroom (pages, 3)",
+          "success"
+        ],
+        [
+          151022073826,
+          "classroom (root, 3)",
+          "success"
+        ],
+        [
+          151022073835,
+          "classroom (root, 6)",
+          "success"
+        ],
+        [
+          151022073847,
+          "classroom (root, 9)",
+          "success"
+        ],
+        [
+          151022073856,
+          "classroom (root, 7)",
+          "success"
+        ],
+        [
+          151022073870,
+          "classroom (pages, 5)",
+          "success"
+        ],
+        [
+          151022074972,
+          "classroom (pages, 6)",
+          "success"
+        ],
+        [
+          151022075064,
+          "classroom (pages, 8)",
+          "success"
+        ],
+        [
+          151022075072,
+          "classroom (pages, 7)",
+          "success"
+        ],
+        [
+          151022075140,
+          "classroom (pages, 9)",
+          "success"
+        ],
+        [
+          151022075145,
+          "classroom (pages, 10)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16669375160,
+          "name": "a01-joint-teacher-pages-3",
+          "bytes": 40756966,
+          "sha256": "4d7cbb37beacb0a1a8a08949a2e7a73f0101a8934ec268cbdf48575f17c80fc4",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:11:07.910Z",
+          "expires": "2027-01-07T10:09:34Z"
+        },
+        {
+          "id": 16669355969,
+          "name": "a01-joint-teacher-pages-10",
+          "bytes": 37374985,
+          "sha256": "6aac64814d924dc78b5bad940e3a26fd68d17803d851a5755c72b99d197dace8",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:14:05.458Z",
+          "expires": "2027-01-07T10:13:05Z"
+        },
+        {
+          "id": 16669355389,
+          "name": "a01-joint-teacher-pages-4",
+          "bytes": 38407252,
+          "sha256": "1c6a90df49ddc463f02ee141520876c92c4085f06442bcd568fab2a7a7c8809d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:11:15.731Z",
+          "expires": "2027-01-07T10:09:41Z"
+        },
+        {
+          "id": 16669180139,
+          "name": "a01-joint-teacher-root-7",
+          "bytes": 44061758,
+          "sha256": "7df4db92e905f7c74296b83cf9279f6d23f67895fb927915e643c9dc0c7d9f2c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:07:03.552Z",
+          "expires": "2027-01-07T10:05:53Z"
+        },
+        {
+          "id": 16669165726,
+          "name": "a01-joint-teacher-pages-5",
+          "bytes": 39314512,
+          "sha256": "8d517c0ec3b661715f214859b7aad6dc60299f61da002507e911bd275623df2a",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:11:31.397Z",
+          "expires": "2027-01-07T10:09:43Z"
+        },
+        {
+          "id": 16669150131,
+          "name": "a01-joint-teacher-root-1",
+          "bytes": 40918192,
+          "sha256": "3cd7ee4a703f5bd587135cfe72bf5aa77de21d5d86a9f5113499c6539aca1b45",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:30.597Z",
+          "expires": "2027-01-07T10:02:47Z"
+        },
+        {
+          "id": 16669140792,
+          "name": "a01-joint-teacher-pages-2",
+          "bytes": 41044203,
+          "sha256": "7f61642d1102bf34a7bbeea9fac9f62dc78f05b5a050954f2e0a6499234312f6",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:11:38.079Z",
+          "expires": "2027-01-07T10:09:33Z"
+        },
+        {
+          "id": 16669006171,
+          "name": "a01-joint-teacher-pages-1",
+          "bytes": 40769350,
+          "sha256": "667b2215c392f67b776b5bbbea41536c736df10fb57fb353c220933be6ac8038",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:11:45.170Z",
+          "expires": "2027-01-07T10:09:03Z"
+        },
+        {
+          "id": 16668890528,
+          "name": "a01-joint-teacher-root-2",
+          "bytes": 41044417,
+          "sha256": "6415f55c811891cd8f00af585cd951c004ab278f359411e7df887efa9ce15a70",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:38.301Z",
+          "expires": "2027-01-07T10:02:50Z"
+        },
+        {
+          "id": 16668826291,
+          "name": "a01-joint-teacher-root-8",
+          "bytes": 36725613,
+          "sha256": "8c601f0729a462b20d04ee08aa944d0ef1b119eacf4d60d95b22f453dfda578c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:07:11.174Z",
+          "expires": "2027-01-07T10:06:08Z"
+        },
+        {
+          "id": 16668757091,
+          "name": "a01-joint-teacher-root-10",
+          "bytes": 37145478,
+          "sha256": "d5e76509fc14e0383366b11f022d417cf4c3a147d2f875617e942ffc04c66cb5",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:07:24.408Z",
+          "expires": "2027-01-07T10:06:08Z"
+        },
+        {
+          "id": 16668561753,
+          "name": "a01-joint-teacher-root-4",
+          "bytes": 38592016,
+          "sha256": "26ed7f40781eefc363c617758bebeeb754651b5fb7e251e9b61a50360e2201fe",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:03:53.353Z",
+          "expires": "2027-01-07T10:02:52Z"
+        },
+        {
+          "id": 16668363167,
+          "name": "a01-joint-teacher-root-9",
+          "bytes": 36990547,
+          "sha256": "0fedf62607351733e990dffaba3882c2ba89b7444fb722655b68d0ac94336454",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:07:30.988Z",
+          "expires": "2027-01-07T10:06:14Z"
+        },
+        {
+          "id": 16668338921,
+          "name": "a01-joint-teacher-pages-7",
+          "bytes": 44563311,
+          "sha256": "dd83f438262649ab4169e3f63882d6289d5406246f025dcb393e6db69423e732",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:14:18.665Z",
+          "expires": "2027-01-07T10:12:39Z"
+        },
+        {
+          "id": 16668319127,
+          "name": "a01-joint-teacher-pages-6",
+          "bytes": 44107346,
+          "sha256": "8568d49b7ca76a10875cc03be3eb1c5989b72fb91b2954800b93bd25a3498f58",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:14:26.454Z",
+          "expires": "2027-01-07T10:12:07Z"
+        },
+        {
+          "id": 16668292590,
+          "name": "a01-joint-teacher-root-5",
+          "bytes": 39533681,
+          "sha256": "d8609753c38b89eb00b5c0dbf36cc2201bb280a9c86ac6ced030a9eda13f190d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:04:00.414Z",
+          "expires": "2027-01-07T10:02:45Z"
+        },
+        {
+          "id": 16668233985,
+          "name": "a01-joint-teacher-pages-8",
+          "bytes": 35887101,
+          "sha256": "49ecd89ee619e4f73751019e5870ae0727e46fa7718231eecab9a68e77a9a220",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:14:34.346Z",
+          "expires": "2027-01-07T10:12:50Z"
+        },
+        {
+          "id": 16668233908,
+          "name": "a01-joint-teacher-pages-9",
+          "bytes": 37233156,
+          "sha256": "04a9cb5b972463e1c8cce74a3c521ec9ed235aa31b79467f6b32705334a6a650",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:14:46.482Z",
+          "expires": "2027-01-07T10:12:13Z"
+        },
+        {
+          "id": 16668113699,
+          "name": "a01-joint-teacher-root-6",
+          "bytes": 43718309,
+          "sha256": "7353bfbdad67ad2df6a95a36f7133b8a84c643afc7b08f976f7e05889a070350",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:07:44.475Z",
+          "expires": "2027-01-07T10:06:33Z"
+        },
+        {
+          "id": 16668038521,
+          "name": "a01-joint-teacher-root-3",
+          "bytes": 40119543,
+          "sha256": "9e25523ab52c27774575c938ae16d3fa6528e86d150c78152436814b3f3838a9",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:04:13.345Z",
+          "expires": "2027-01-07T10:02:55Z"
+        }
+      ]
+    }
+  ],
+  "count": 82,
+  "bytes": 2260661944
+}
