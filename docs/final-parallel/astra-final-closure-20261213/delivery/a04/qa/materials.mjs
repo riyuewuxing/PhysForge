@@ -41,7 +41,8 @@ try{
         const tags=new WeakMap(),map=new WeakMap();
         window.hist={};window.tag='';
         proto.shaderSource=function(shader,code){
-          const name=code.match(/#define SHADER_NAME +([^\s]+)/)?.[1]||'other';
+          const name=code.match(/#define SHADER_NAME +([^\s]+)/)?.[1]||
+            code.match(/#define SHADER_TYPE +([^\s]+)/)?.[1]||'other';
           tags.set(shader,name);
           return Reflect.apply(src,this,[shader,code]);
         };
@@ -105,7 +106,7 @@ try{
     assert.ok(n>10);
     const diff=i=>(a.at(-1)[i]-a[0][i])/n;
     const r={arm,ms:diff(0),count:n,commands:diff(5),triangles:diff(6)/3,uploads:diff(9),tiny:diff(10),suppressed:diff(11)};
-    r.hist=await p.evaluate(()=>window.hist);if(arm==='real')assert.equal(r.suppressed,0);
+    r.hist=await p.evaluate(()=>window.hist);if(arm==='real')assert.equal(r.suppressed,0);else assert.ok(r.suppressed>0,arm+' instrument not active: '+JSON.stringify(r.hist));
     report.test.push({...r,times});save();console.log(JSON.stringify({width,diagnosticOnly:r,devices:report.renderDevice}));
     await p.goto('about:blank');
     }

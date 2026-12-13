@@ -100,7 +100,7 @@ async function run(full){
       // JS evaluates after the complete natural rAF (including WebGL draw).
     };
     await photo(0);
-    for(let n=1;n<=205;n++){await advance();if([1,4,12,24,36,65,80,92,115,143,176,205].includes(n))await photo(n);}
+    for(let n=1;n<=575;n++){await advance();if([1,4,12,24,36,65,80,92,115,143,176,205,253,299,301,302,360,415,493,575].includes(n))await photo(n);}
     row.studio=write((full?'full':'damage')+'-studio.png',await page.screenshot());
     if(full)assert.ok(row.shots.every(s=>s.masked>0&&s.area===1&&s.tested===0),'full fallback never proven');
     else assert.ok(row.shots.slice(1).some(s=>s.area<1&&s.tested>0)&&row.shots.every(s=>s.masked===0),'partial branch never exercised');
@@ -113,8 +113,8 @@ async function run(full){
   finally{await ctx.close();}
 }
 try{
-  const measured=await run(false);assert.equal(measured.shots.length,13);
-  const all=await run(true);assert.equal(all.shots.length,13);
+  const measured=await run(false);assert.equal(measured.shots.length,21);
+  const all=await run(true);assert.equal(all.shots.length,21);
   report.dual=measured.shots.map((s,i)=>({n:s.n,t:s.state.t,color:s.color.sha256,full:all.shots[i].color.sha256,
     match:s.color.sha256===all.shots[i].color.sha256}));
   for(const [i,s] of measured.shots.entries()) for(const k of ['drawing','state','bounds','occlusion','lineCount','conductorCount'])assert.deepEqual(s[k],all.shots[i][k]);
