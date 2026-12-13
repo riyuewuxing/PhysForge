@@ -1,0 +1,50 @@
+{
+  "schema": "pf.v4.a05.decision.v1",
+  "mission": "19bc02150bbd2368461d840770cb93edb22f751e",
+  "prior": {
+    "snapshotUTC": "2026-12-13T17:59:00Z",
+    "path": "docs/final-parallel/astra-final-closure-20261213/delivery/a04/FINAL_STATUS.json",
+    "gitBlob": "2fa412613fcdbef2fe2373fe4f9ba71f14b5b47b",
+    "state": "BLOCKED_EXTERNAL",
+    "waitingForUser": "WAITING_FOR_USER_PREVIEW_DECISION_ONLY"
+  },
+  "source": "User decision forwarded verbatim by Dot; applies only to the specified product after the snapshot.",
+  "decision": "采纳为独立课堂预览，不上线",
+  "decisionTime": "2026-12-14T02:17:32+08:00",
+  "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+  "freeze": [
+    "169841aae402cfc269276a394e0bd9d734af0c31",
+    49138301632
+  ],
+  "package": [
+    "1da72803ed08e70b57b28369e4793e59f6234dba",
+    49139071123
+  ],
+  "recovery": [
+    "cac3470a437fca902ae2c979f264d0db4aabf52d",
+    49140088454
+  ],
+  "manifestSHA256": "35902a7ea9033397921b2cf1e2f589f0048b5242bff0dc27698cdf3ed60999a6",
+  "scope": "42 independent models / 225 graded entries (194 full, 26 limited, 5 first-frame), not original full inventory",
+  "derived": {
+    "adopted": true,
+    "adoption": "INDEPENDENT_CLASSROOM_PREVIEW_ONLY",
+    "waitingForUser": false,
+    "gate": "T08.classroom: R18_PREVIEW_ADOPTED_ONLY",
+    "unchangedHistoricalSignatures": [
+      176,
+      258
+    ],
+    "unchangedFlagships": [
+      0,
+      4
+    ],
+    "technicalSeal": false,
+    "productionReady": false,
+    "productionAuthorization": false,
+    "productionChanged": false,
+    "fullProductCompleted": false,
+    "appliesToLaterRevisions": false,
+    "protectedScopeChanged": false
+  }
+}
