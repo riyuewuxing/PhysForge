@@ -1,9 +1,9 @@
 {
   "repo": "riyuewuxing/PhysForge",
   "branch": "cloud/v4-astra-cloud-final-acceptance-a03-20261213",
-  "product": "6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300",
-  "workflow": "91dc0f39c1dc73b76feabbe5a1e5d46767f31665",
-  "run": 49113022052,
+  "product": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+  "workflow": "358ab155c558652b64c52914ed1f2ad6359d48d3",
+  "run": 49114540513,
   "shards": {
     "native-0": [
       "builder-circuit-mna/divider-lamp-measurement",
@@ -245,12 +245,12 @@
   },
   "artifacts": {
     "web": {
-      "id": 16675887403,
-      "name": "a03-r5-freeze-web",
-      "bytes": 41985791,
-      "sha256": "e23d98697f41f8041fbc80df2f63c763704065ff3f1fb844d4cef782e61a71b2",
-      "expires": "2027-01-12T13:05:39Z",
-      "run": 49113022052
+      "id": 16676970180,
+      "name": "a03-r6-freeze-web",
+      "bytes": 41985640,
+      "sha256": "6c96e3160fc28a0f83d9464f6b8ef214051cf5a9d9fa25987dcca1e730d5cb06",
+      "expires": "2027-01-12T13:20:42Z",
+      "run": 49114540513
     },
     "finder": {
       "id": 16670471111,
@@ -261,60 +261,60 @@
       "run": 49099964300
     },
     "native-0": {
-      "id": 16675383484,
-      "name": "a03-r5-freeze-native-0",
-      "bytes": 57123405,
-      "sha256": "5e4cb61c96b8aac720a796ec14683d15b6c8dafcf1939871144c05ca56fac745",
-      "expires": "2027-01-12T13:07:27Z",
-      "run": 49113022052
+      "id": 16676611236,
+      "name": "a03-r6-freeze-native-0",
+      "bytes": 57123392,
+      "sha256": "636e396aff6d23bac47c4c4ac1bab3390a487e9ee88b55ac7bcfa8da6e59b4ac",
+      "expires": "2027-01-12T13:22:06Z",
+      "run": 49114540513
     },
     "native-1": {
-      "id": 16676200346,
-      "name": "a03-r5-freeze-native-1",
-      "bytes": 57470218,
-      "sha256": "2006689501f36ee38b8d5c1e893f993621fccdb1d42329fb462aebf50380dc44",
-      "expires": "2027-01-12T13:08:15Z",
-      "run": 49113022052
+      "id": 16676647012,
+      "name": "a03-r6-freeze-native-1",
+      "bytes": 57470199,
+      "sha256": "747b55a229b67b385898641a934214927daae6c3f4579e11e183575eca215168",
+      "expires": "2027-01-12T13:22:31Z",
+      "run": 49114540513
     },
     "native-2": {
-      "id": 16675737586,
-      "name": "a03-r5-freeze-native-2",
-      "bytes": 56300140,
-      "sha256": "2fa118ceab9a415cbd5687cd036358d8b86bf7e11d364f6d333063da6a209876",
-      "expires": "2027-01-12T13:07:29Z",
-      "run": 49113022052
+      "id": 16675994602,
+      "name": "a03-r6-freeze-native-2",
+      "bytes": 56300135,
+      "sha256": "b5a1224621b8d1004c2b0dcb3d171dbc8c6fb67b1c7325b4c2ffde1435dc69ee",
+      "expires": "2027-01-12T13:22:34Z",
+      "run": 49114540513
     },
     "native-3": {
-      "id": 16675283512,
-      "name": "a03-r5-freeze-native-3",
-      "bytes": 55958674,
-      "sha256": "b8183c00ee8fd93248887948fa537f2b0deaebf153ba38b177bf5aadb52764ef",
-      "expires": "2027-01-12T13:07:27Z",
-      "run": 49113022052
+      "id": 16676536519,
+      "name": "a03-r6-freeze-native-3",
+      "bytes": 55958665,
+      "sha256": "debd600fbd564fa4851437c8cda0a6348edff8faba4f8f5ba29da491e69e9da9",
+      "expires": "2027-01-12T13:23:21Z",
+      "run": 49114540513
     },
     "native-limit": {
-      "id": 16675079736,
-      "name": "a03-r5-freeze-native-limit",
-      "bytes": 30670869,
-      "sha256": "18e3e6613c48e6b9ed45238aaa634b148a1e7601d0ab7ea0bc2ee640f9931668",
-      "expires": "2027-01-12T13:07:15Z",
-      "run": 49113022052
+      "id": 16676631450,
+      "name": "a03-r6-freeze-native-limit",
+      "bytes": 30670740,
+      "sha256": "6b9c6abd2f91591cec5809166d85de34addc5c01b03b550647643fb9547b4436",
+      "expires": "2027-01-12T13:22:20Z",
+      "run": 49114540513
     },
     "native-fixed": {
-      "id": 16675952654,
-      "name": "a03-r5-freeze-native-fixed",
-      "bytes": 5891144,
-      "sha256": "7aca3ca9294e75e0d096c0e9757c9e72d84394e2ec33ec94056a167be69bd118",
-      "expires": "2027-01-12T13:08:00Z",
-      "run": 49113022052
+      "id": 16676292085,
+      "name": "a03-r6-freeze-native-fixed",
+      "bytes": 5891126,
+      "sha256": "7f95ae0b15f6f4787758e8324f587fb96369bd2ec4949783fa5c75edde34f3d5",
+      "expires": "2027-01-12T13:22:47Z",
+      "run": 49114540513
     }
   },
   "nativeComponent": {
-    "product": "6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300",
-    "workflow": "91dc0f39c1dc73b76feabbe5a1e5d46767f31665",
-    "run": 49113022052,
+    "product": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+    "workflow": "358ab155c558652b64c52914ed1f2ad6359d48d3",
+    "run": 49114540513,
     "verified": 225,
-    "relation": "SAME_PRODUCT_REBUILT_BYTE_EQUAL"
+    "relation": "SAME_PRODUCT_FULL_REBUILD"
   },
   "finderWorkflow": "7748972ab921f05391851ade8009cec8dab5f3d2",
   "finderSha256": "34e920c7a5075d6ee73ac962d232093671332837d55d8bfa97c05d237fdc5313",
@@ -327,121 +327,286 @@
     "binder": "proof/finder.json"
   },
   "closure": {
-    "nativeRebuild": [
-      {
-        "prior": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
-        "runner": "82539d5ae2bcaba4fdfd25c66b4aeaf6e81ca48c",
-        "source": "298cbd35df6cce251982747e572d3dbb7e47764f",
-        "count": 225,
-        "total": 481380863,
-        "mismatch": [],
-        "missing": [],
-        "shards": {
-          "native-3": {
-            "id": 16675565077,
-            "rows": 48,
-            "manifest": "19f18e35a096e56e2a59d89471bad519dd30f7e45f24cafa3591d02be4a1ba9d"
-          },
-          "native-0": {
-            "id": 16675345424,
-            "rows": 49,
-            "manifest": "1cf5f3c120a8676932a340afde0d0c16c7a7bbc383f5807642e86dbca1b599a9"
-          },
-          "native-limit": {
-            "id": 16674941727,
-            "rows": 26,
-            "manifest": "96dcf9ee29370402b0c3fa84dc05afba191f7bd956e7306d068e137b33b97282"
-          },
-          "native-fixed": {
-            "id": 16674607797,
-            "rows": 5,
-            "manifest": "2f5563f0388a9b88b8e734a03d8ca99db0bed68f0805ef440c73b20d7c234261"
-          },
-          "native-1": {
-            "id": 16674519823,
-            "rows": 49,
-            "manifest": "915ceb176c1c69fe33ea7fbaca3288ba3ae127d69201a99650b9e02fd4c6029f"
-          },
-          "native-2": {
-            "id": 16674493274,
-            "rows": 48,
-            "manifest": "da67cbfeb7ef8f91730ae090fda3f3d7cbc6c8f699a9f0d78d20338e7b6c5ef1"
-          }
+    "revision": {
+      "source": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+      "prior": "6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300",
+      "runner": "358ab155c558652b64c52914ed1f2ad6359d48d3",
+      "shards": {
+        "native-1": {
+          "id": 16676647012,
+          "rows": 49,
+          "manifest": "5544d7f5662a8daa11c583f30911d3a27ba09e487a8ef7b8dbb94b7f4acbc065"
+        },
+        "native-limit": {
+          "id": 16676631450,
+          "rows": 26,
+          "manifest": "bd6e8bf8b6b0a95cb73492aa2539fe4297e05efb923e5ed8539f27b364aadbf7"
+        },
+        "native-0": {
+          "id": 16676611236,
+          "rows": 49,
+          "manifest": "fe5bfc7daafe6464bdcf318744d8288e523da06855109bc798fbb66cd1ea9432"
+        },
+        "native-3": {
+          "id": 16676536519,
+          "rows": 48,
+          "manifest": "af329fb84f86b843b5774164f17bce14e7ff34e5370455474b5e07b102edda32"
+        },
+        "native-fixed": {
+          "id": 16676292085,
+          "rows": 5,
+          "manifest": "51eff4ce1dfc74e1bcc732bccd939184116cb2bc25009846da0cc95032926ca5"
+        },
+        "native-2": {
+          "id": 16675994602,
+          "rows": 48,
+          "manifest": "48afe6d0a37c6132608532c2c7654b896256d8474b35c7f8536125607b332cfd"
         }
       },
-      {
-        "shards": {
-          "native-1": {
-            "id": 16676200346,
-            "rows": 49,
-            "manifest": "ded3105154080c7ef3663405301d4b3ca25f04387dc4a9f9d2d45e9f7f9c7234"
-          },
-          "native-fixed": {
-            "id": 16675952654,
-            "rows": 5,
-            "manifest": "4353570281fceb6e0aa78fef23ce92729c89bc2790928d206c3f599153b4f656"
-          },
-          "native-2": {
-            "id": 16675737586,
-            "rows": 48,
-            "manifest": "d4e74a63242c6ed1745025160657e1fbf425e1b665bdd3effc23f9399e5c1e6e"
-          },
-          "native-0": {
-            "id": 16675383484,
-            "rows": 49,
-            "manifest": "7c7106baec995ef5137f329cb6ed5f8a09ae5de3ce72490134a985e424cdb2cb"
-          },
-          "native-3": {
-            "id": 16675283512,
-            "rows": 48,
-            "manifest": "813e25bd1fef1478d94dc29747d6207634b8d081f9c6d4aa236a910d5493ae6d"
-          },
-          "native-limit": {
-            "id": 16675079736,
-            "rows": 26,
-            "manifest": "aed07a56fce19bb4b195bd8e0661f000420cada430b161c5e80eedee9199b2bf"
-          }
-        },
-        "count": 225,
-        "total": 481380863,
-        "mismatch": [],
-        "missing": [],
-        "B4": [
-          [
-            "builder-mechanics-lab/elastic-equal-mass.html",
-            2402041,
-            "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194"
-          ],
-          [
-            "builder-mechanics-lab/atwood-udwadia-analytical.html",
-            2402048,
-            "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787"
-          ],
-          [
-            "builder-mechanics-lab/inelastic-collision.html",
-            2402042,
-            "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3"
-          ],
-          [
-            "builder-mechanics-lab/ideal-spring-oscillator.html",
-            2402046,
-            "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50"
-          ],
-          [
-            "builder-mechanics-lab/newtons-cradle-chain.html",
-            2402043,
-            "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46"
-          ],
-          [
-            "builder-mechanics-lab/incline-slide-impact.html",
-            2402043,
-            "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799"
-          ]
+      "count": 225,
+      "total": 481380765,
+      "mismatch": [],
+      "missing": [],
+      "B4": [
+        [
+          "builder-mechanics-lab/elastic-equal-mass.html",
+          2402041,
+          "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194"
+        ],
+        [
+          "builder-mechanics-lab/atwood-udwadia-analytical.html",
+          2402048,
+          "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787"
+        ],
+        [
+          "builder-mechanics-lab/newtons-cradle-chain.html",
+          2402043,
+          "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46"
+        ],
+        [
+          "builder-mechanics-lab/incline-slide-impact.html",
+          2402043,
+          "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799"
+        ],
+        [
+          "builder-mechanics-lab/inelastic-collision.html",
+          2402042,
+          "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3"
+        ],
+        [
+          "builder-mechanics-lab/ideal-spring-oscillator.html",
+          2402046,
+          "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50"
         ]
-      }
-    ],
-    "proof": "R5 225 byte-comparisons with R2, R2 225 SHA-256 comparisons with historical c9 and the finder. The finder indexes exactly these files."
+      ],
+      "labelOnly": [
+        [
+          "builder-circuit-mna/rc-charging-curve.html",
+          "029b6d2a9450d1532c9ae842f4180d79c0f11b5ef889715df78ce94a7f7008b3",
+          "bc41a7e91585b92d4a8f018ebce254443330be2ea020273afd4647de88375754"
+        ],
+        [
+          "builder-circuit-mna/nonlinear-diode-iv.html",
+          "dd86c604002d416b3347d56f2fe8b04108c433f37ab68fb6225f9a53952f9234",
+          "785bee4ccaa54ddb32c37e9adf4de7805b183138067df0a458d8a451bfea1654"
+        ],
+        [
+          "builder-circuit-mna/divider-lamp-measurement.html",
+          "4892ed731830c94a7473b3b6d4a382b00a040b0f4092008cc804810057663634",
+          "0ff906c56a647aac00c5fd9f32e55c66f0a0db24b9fda19a78beb369298e7556"
+        ],
+        [
+          "builder-circuit-mna/bridge-capacitor-polarity.html",
+          "0b519c95174e1e47ce487ab706cb29f9ae67d6ff8436562bef76396fd679f5a1",
+          "8f57628321f5f4420eba15d29917c05ac3561547b0d6dbfa73cb26d92fce99b0"
+        ],
+        [
+          "builder-circuit-mna/nonlinear-lamp-iv.html",
+          "22603fa0d5f0f2b76ed43aa4fa70ab302fde9a54b8937ba7716609ce1f35e0d1",
+          "fbb31c56b2eda8c01c3812af9e40c2e11bf176670c743cf7e6ab23e34a246242"
+        ],
+        [
+          "builder-circuit-mna/closed-circuit-max-power.html",
+          "9c33e7872ec5d749b11fd4e5243237c0794ff04e013a7cfca78eb8a7987c62b0",
+          "dfaa558542c873743245ed3f616269a94c0976a941763306d0bf3d6c56e2a549"
+        ],
+        [
+          "builder-circuit-mna/series-parallel-branches.html",
+          "ce27b87ab820a81564c3329a20c8ad2d1c14c6ee586991dff63b96b4389ddb0c",
+          "c2ef77fb3884164453fa528f93fd99fdca5ffdc1815b841bcbdb9a09c2e0673a"
+        ],
+        [
+          "builder-circuit-mna/rc-discharging-curve.html",
+          "8418c1a254ae718bd847636c3fea64e4a6389ce51a1f59b317833c61e1192930",
+          "869acafa981652f46ee3d077f3e57113e68efea19129304ac8eacbd1b0ad713d"
+        ],
+        [
+          "builder-circuit-mna/closed-power-short-circuit.html",
+          "b98e78de616c90a2554fb81aa319d546ec86f02270472721a31c264a2e514392",
+          "2fa256a48091a24c5f6889b40afe56e63274e421e26a9438509ea7e90045f881"
+        ]
+      ],
+      "templateOnly": [
+        [
+          "astro-orbital-mechanics/binary-lagrange-roche.html",
+          "eddad58f3de5c39c2be7dd98eef1ef30906e4689e63b96eb9e4e17ddc7608702",
+          "76a49c0a97530a598f2d529118c5fdc024403d7b56621b10ed2fe2d0147183ed"
+        ],
+        [
+          "comp-relativity-quantum-tunneling/minkowski-lorentz-twins.html",
+          "05e5acdb64fe975c96e9d9c7b1ed63c855d75a3891542a912d2c4679ee93d893",
+          "3341fdb7b4462ebcea035134a0ea7089c1a422d6f2c10568d52aeb291c781743"
+        ],
+        [
+          "em-ac-field-oscilloscope/square-wave-four-phases.html",
+          "12a77084d8959af52aa928e87854455127a35265ef8bd580758311ce12d5a3a6",
+          "7edabb0a249a720852746e419da20b9955625d617e9b2bba435bde0cd5310d68"
+        ],
+        [
+          "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1.html",
+          "fdc67362aa7105fe70b792ddd41c8fc51ae8df7603892b7a6896ad85a7b6166d",
+          "0a390d1a9f87d4c1cffa026de23fc091ba86d3ec3cf14993508e694d4bb07e95"
+        ],
+        [
+          "em-ac-field-oscilloscope/equivalent-gravity-tilted.html",
+          "4948ff8f7f75ea7e95052fbe6d1b1698c41096dc06810328fb64013748dfc80c",
+          "2d62f7d009940a5abe131c08c7dd52e9a85d0dcb6b334218d7e00b4d1584c2c5"
+        ],
+        [
+          "em-ac-field-oscilloscope/sine-wave-acceleration.html",
+          "f41a5ba9f8babb6cbdc5ce7aa923777c80de133798e02ca5ef5c9e864b9762a2",
+          "5e1354bc95147ec54c1d364f51d82bdc946d125bde691f664dbc527761d96654"
+        ],
+        [
+          "em-ac-field-oscilloscope/equivalent-gravity-zero.html",
+          "5b783e5dbbeaa482c9fa7905ebfc29a00fd6af9fed35872cc0d564ab1ddaea0e",
+          "958e747a13bfa0b83bfe59b364b4c86eac74a5a50a6892b284fe6d7dc4904ce6"
+        ],
+        [
+          "em-ac-field-oscilloscope/equivalent-rod-compression.html",
+          "54dccc206bedae628ec4ac137dcb39f705966150dd17efeabf7bcf90e2507a02",
+          "880b1a1bbec1f731fd394cff95983672e58cb76a4e772c7170b03fbdb65a17e5"
+        ],
+        [
+          "mech-collision-recoil/oblique-equal-mass-elastic.html",
+          "cab092cfebba5cf7529d71acf269879ec647174efaa095104117bc2d4475ef54",
+          "071e442eb1b4c755de3c6739121eec0e4d184544a5cb6c2412c5623ba8ff91b8"
+        ],
+        [
+          "mech-collision-recoil/elastic-1d-heavy-hits-light.html",
+          "00752632a141b1e533ed25c227018710c48bb796a90acb72ad531183ae1fb833",
+          "e23770ac2b1758690d8840e7413e147c1b858634ad4b842e086d9aa5bf7adf94"
+        ],
+        [
+          "mech-collision-recoil/boat-person-recoil.html",
+          "598edaaef929ac1573e19e30adaf673d2545756d01b98f36fc0007d122b262e0",
+          "7e678484ec7d9750eab4c5a72ca4d404b3244193a0f340d43af081612d9ab4c1"
+        ],
+        [
+          "mech-collision-recoil/oblique-miss.html",
+          "27e34ad9ac9f5382c4fd3a2833466a107fcda70ee7f64d0924e1533495bcd278",
+          "c2f81d816bade6112891cffe6f4a5a0389a30a82e11cf8b31a5812c3fcc4bd6a"
+        ],
+        [
+          "mech-collision-recoil/oblique-grazing.html",
+          "9ca6a4c7e6fefaf4bcdd1f446db095e54d2923d3fab0785f545c41e9f4320a66",
+          "b1e8f34ac627ecd740a65a8f9526fbe43ec6c0f23e9f197c5af0117c36573146"
+        ],
+        [
+          "mech-collision-recoil/boat-zero-speed.html",
+          "d2a1ffd0d55f3c84f9a1521f97744b37e2c103605d8141d7748316d65b8d8478",
+          "91c6f585b80106905b54f229ace7a3ed45d0b702a096fa4a63d49e8ad7dee4b5"
+        ],
+        [
+          "mech-projectile-coupling/flat-throw-onto-37deg.html",
+          "a0ff74260d75d76406c018a40025257b215b1cb18205c9cb9044bb2978447642",
+          "4987e22d0f1b7fa7007b92e5b3a40a47a3564b9bb0630e06f89c89ab0ae0ee92"
+        ],
+        [
+          "mech-projectile-coupling/semicircle-trough-hit.html",
+          "e488b2e51457e23890ec20e888bef87c998315ffc16f2b27071a20436dda7729",
+          "adad558dc3950185c4f1fdbf379de41c79a22ac02b9d44a14eb157e269e14e82"
+        ],
+        [
+          "modern-nuclear-recoil-decay/half-life-mc-ensemble.html",
+          "6a5600f76f6a6eca3556814dcd2450249ef61dc30718c2c947abd58141e264f3",
+          "fcceca315bcb1323a96f46582d20ecf0a360bd9e1dd9f238bfabb7d80f369d93"
+        ],
+        [
+          "modern-photoelectric-compton/photoelectric-sodium-violet.html",
+          "6fe548995b8b459c4b5e4a6bcdfc853187de6f410bbfe2f0dc74e299806c4930",
+          "61f767417d6f143eb771001f8cd2ce4880c5461ebf1c599db1430688dde18e28"
+        ],
+        [
+          "modern-photoelectric-compton/photoelectric-red-below-cutoff.html",
+          "f493fecbc085acf132aba1bae3b3cf835c8345e0ab3d9ae8eeaa681b7e33ca5a",
+          "a7531db9fac2783682480f4cc56222d2ee4c317c2d016990afef8115f0336eb7"
+        ],
+        [
+          "modern-photoelectric-compton/photoelectric-shutter-closed.html",
+          "3c02178d531c22faaa79fb7ee062c952f51d8b77690498bbe4b15b2158fbacfc",
+          "b44c97480ddf028c8ce7d3adfbb8ba73e01b3ff6471c76ad70dfb88cbf981d1e"
+        ],
+        [
+          "modern-photoelectric-compton/photoelectric-same-frequency-bright.html",
+          "fc825d4653d2201ae11fdb93edccbb9a616019a2f320044baea6e937677da933",
+          "b0a0b7628133b42ed052d0296e2804ee18a69679c13d330eb2694d759ce34950"
+        ],
+        [
+          "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single.html",
+          "bff9e8bd75375777c56bca9248e52d7cac47b860458a5d59e1f7cf428ad08b52",
+          "0e330e6561783587cdf37e6386f130b647b6517107233764f12f6f1b63e6bfab"
+        ],
+        [
+          "modern-rutherford-bohr/bohr-photon-vs-electron-excitation.html",
+          "e1f27ef03094fbb8fc2a8dd161bdd1f98e92d95201d1e24be8fb39a73296514c",
+          "fc9cd7e31c414cd007a4ae3f74cad57b7f5cd6baf438a4b5733cb60f0865c605"
+        ],
+        [
+          "stse-em-devices-suite/hall-electron-vs-hole.html",
+          "58ba18e117b9a8e4ff6ad544aa49abe26142a2d26e540ca91f31e1aa9bb34618",
+          "a5112a869fb621f1d78a47e2c07798c258ccb228285f4f6e5198437076030058"
+        ],
+        [
+          "stse-em-devices-suite/flowmeter-open-circuit.html",
+          "bba436def6e0d355bb2d11c736bb62af798bc9d8fa4c2a3bc08b955c0d98cdac",
+          "171f2809d46fde9f3cdb7f6ad759fe820660a6415a1ff26d84c6e628b073c272"
+        ],
+        [
+          "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox.html",
+          "298e8f4fe6d7fd017a0dded57e3f1b6616865e4eede6ecfb5be22e3b45baa59b",
+          "77a4ace27e102412f037fbe5218cdd28d1acdc7335193019d01d66ae2e097aab"
+        ],
+        [
+          "builder-composite-em-field/misconception-lorentz-work.html",
+          "81c9480b3e3b223ecfe5d3599ad0194aedbfb76b3dd615e6742f1bbb0dadb1f0",
+          "5b69a795f37c3771d0cd814fade73a4932cb45c16a24e27f6132cf01ffe47bf2"
+        ],
+        [
+          "em-ac-field-oscilloscope/crt-plate-contact.html",
+          "82a81bc0c77ab63446499ff8e68e864e0d884da2abfba5c66f3519ee79831112",
+          "a046dd427d50f0be941624f44c0d9b4373becf31216b6a6ceb886ece880e3864"
+        ],
+        [
+          "em-ac-field-oscilloscope/crt-screen-miss.html",
+          "c9d2dadaaa51835cd84d9654eae9fb5ed61e0a865579c9a4ed971a61aaaa847b",
+          "837a7d316eab42c5ba87d73061a3d4fb2761025360230fdd96a6594db2653b45"
+        ],
+        [
+          "em-ac-field-oscilloscope/crt-no-acceleration.html",
+          "56e07c57be3b52d777104173876cbcb10c7e75f9dbaf6645ee1a294941340271",
+          "b8cf594c3b5469c40a31f4a1ae920c0d4f664cc53d2991f394f27cd93114bacb"
+        ],
+        [
+          "stse-tokamak-magnetic-mirror/mirror-trapped-bounce.html",
+          "4b5719901a6758c4cbf06dac38e25255d0cf7b9fe297f5475d1f1af0dc1d3a86",
+          "5f42b6b2322610d4a4967a773840ff2a2ffedc28a36001ab7c7129d25da02996"
+        ]
+      ],
+      "unchanged": 185
+    },
+    "proof": "The finder is unchanged: 225 relative links and its exact E04 lesson are verified. All HTML files are built from this product. Compared to R5, 185 files identical, 9 B2 files have only four plain-text subscript replacements each, and 31 restricted template outputs have only two inert shared-text replacements each. No expanded use. No changes to physical or numeric inputs."
   },
   "license": "MIT License\n\nCopyright (c) 2026 PhysForge Contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-  "start": "PhysForge V4 · 云端技术候选（非正式发布／签收）\n集成候选 / Web：6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300\nWeb 构建：91dc0f39c1dc73b76feabbe5a1e5d46767f31665  https://github.com/riyuewuxing/PhysForge/actions/runs/49113022052\n225 个原生文件：6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300  https://github.com/riyuewuxing/PhysForge/actions/runs/49113022052\n中文目录：https://github.com/riyuewuxing/PhysForge/actions/runs/49099964300\n本包不覆盖或改写任何成品字节。中文目录沿用已验证的 c9d3aa50 索引；225 个原生文件已从本候选重建，内容逐字节相同。组件哈希及等价复核见 proof/origin.json。\n仓库：riyuewuxing/PhysForge，分支 cloud/v4-astra-cloud-final-acceptance-a03-20261213\n\n解压到新目录，不覆盖原站点、老缓存或已有课件。优先使用没有账户、密钥、历史数据的临时浏览器配置。\nA. 不联网单课：双击 START.html，按主题检索或输入“单杆 反电动势”；也可直接打开 native/em-induction-double-rod/single-rod-battery-drive.html。\n   可用单步、复位与两点测量。从 LESSONS.md 找已核准课，文件名即稳定的 model/preset 路径。\nB. 进阶：整站 Web，单课体验无需此步。仅在此解压目录、仅本机执行以下其中一条（Windows 可用 py -3 替换 python3）：\n   python3 -m http.server 8741 --bind 127.0.0.1 --directory root-dist\n   http://127.0.0.1:8741/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   或：\n   python3 -m http.server 8742 --bind 127.0.0.1 --directory pages\n   http://127.0.0.1:8742/PhysForge/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   Ctrl+C 结束。两个入口须分端口；不能双击 Web 的 index.html 或把子路径安装到根。首次离线缓存前需先完成装载。\nC. 课堂建议：同一课先单步，打开工具→分析，选择两个不同采样点。真全屏失败时仍可用窗口演说。E10 的 Web 是三维场景，单课文件为 z−y 侧投影，不是三维绕转。教师实物验的是 Web 2D 课堂路径，不承诺三维录制。\nD. 边界：42 个模型的限定课堂快照，不是原始全库。条目恰为 194 个整族预设、26 个许可限定、5 个仅静态被动首帧。严格遵守 INDEX.json 每行 authorization。26 个限定只能查看原许可课的核准演示；5 个只读初帧不得运行、改参、导出或进入后续事件。不要通过界面、URL、存档或开发工具进入清单外模式。无需且不得填入真实密钥或账户。\nE. 核验：SHA256SUMS 覆盖除清单自身外的全部文件；在本目录可执行 sha256sum -c SHA256SUMS。proof/ 保留原产品清单；INDEX.json 列出路径和源工件。若任何摘要不符请勿运行。MIT 许可见 LICENSE，字体等原始授权随成品保留。整机图形速度、投影、iPad、真实密钥与正式审批另核。\nF. 回退：停止本机服务、关闭临时配置，返回未覆盖的原包；不要在原用户配置中清站点数据。不升级、不覆盖、不自动迁移历史资料。"
+  "start": "PhysForge V4 · 云端技术候选（非正式发布／签收）\n集成候选 / Web：a1e75ec14eeaf81ff472e0ce04358ca958241666\nWeb 构建：358ab155c558652b64c52914ed1f2ad6359d48d3  https://github.com/riyuewuxing/PhysForge/actions/runs/49114540513\n225 个原生文件：a1e75ec14eeaf81ff472e0ce04358ca958241666  https://github.com/riyuewuxing/PhysForge/actions/runs/49114540513\n中文目录：https://github.com/riyuewuxing/PhysForge/actions/runs/49099964300\n本包不覆盖或改写任何成品字节。中文检索目录沿用已验证的 c9d3aa50 索引；225 个单课文件均为本候选新构建，目录路径与单杆入口校验无误。组件哈希及等价复核见 proof/origin.json。\n仓库：riyuewuxing/PhysForge，分支 cloud/v4-astra-cloud-final-acceptance-a03-20261213\n\n解压到新目录，不覆盖原站点、老缓存或已有课件。优先使用没有账户、密钥、历史数据的临时浏览器配置。\nA. 不联网单课：双击 START.html，按主题检索或输入“单杆 反电动势”；也可直接打开 native/em-induction-double-rod/single-rod-battery-drive.html。\n   可用单步、复位与两点测量。从 LESSONS.md 找已核准课，文件名即稳定的 model/preset 路径。独立课件适合断网直接使用。\nB. 进阶：整站 Web，单课体验无需此步。仅在此解压目录、仅本机执行以下其中一条（Windows 可用 py -3 替换 python3）：\n   python3 -m http.server 8741 --bind 127.0.0.1 --directory root-dist\n   http://127.0.0.1:8741/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   或：\n   python3 -m http.server 8742 --bind 127.0.0.1 --directory pages\n   http://127.0.0.1:8742/PhysForge/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   Ctrl+C 结束。两个入口须分端口；不能双击 Web 的 index.html 或把子路径安装到根。首次离线缓存前需先完成装载。\nC. 课堂建议：同一课先单步，打开工具→分析，选择两个不同采样点。真全屏失败时仍可用窗口演说。E10 的 Web 是三维场景，单课文件为 z−y 侧投影，不是三维绕转。教师实物验的是 Web 2D 课堂路径，不承诺三维录制。\nD. 边界：42 个模型的限定课堂快照，不是原始全库。条目恰为 194 个整族预设、26 个许可限定、5 个仅静态被动首帧。严格遵守 INDEX.json 每行 authorization。26 个限定只能查看原许可课的核准演示；5 个只读初帧不得运行、改参、导出或进入后续事件。不要通过界面、URL、存档或开发工具进入清单外模式。无需且不得填入真实密钥或账户。\nE. 核验：SHA256SUMS 覆盖除清单自身外的全部文件；在本目录可执行 sha256sum -c SHA256SUMS。proof/ 保留原产品清单；INDEX.json 列出路径和源工件。若任何摘要不符请勿运行。MIT 许可见 LICENSE，字体等原始授权随成品保留。整机图形速度、投影、iPad、真实密钥与正式审批另核。\nF. 回退：停止本机服务、关闭临时配置，返回未覆盖的原包；不要在原用户配置中清站点数据。不升级、不覆盖、不自动迁移历史资料。"
 }

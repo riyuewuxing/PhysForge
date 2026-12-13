@@ -107,7 +107,11 @@ def assemble(info,folder,outpath):
         raw=guide.read('evidence/guide.json')
         g=json.loads(raw);anchor=info['finderSource']
         require(g['product']==anchor['product'] and g['source']==anchor['workflow'] and anchor['count']==225,'wrong finder reference')
-        require(all(t['count']==225 and not t['mismatch'] and not t['missing'] and t['total']==sum(r['bytes'] for r in rows) for t in info['closure']['nativeRebuild']),'incomplete equivalence')
+        rev=info['closure']['revision']
+        require(rev['source']==product and rev['runner']==source and rev['count']==225 and not rev['mismatch'] and not rev['missing'] and rev['total']==sum(r['bytes'] for r in rows),'incomplete provenance')
+        require(rev['unchanged']==185 and len(rev['labelOnly'])==9 and len(rev['templateOnly'])==31,'unexpected change set')
+        for file,old,new in rev['labelOnly']+rev['templateOnly']:
+            require(old!=new and checks['native/'+file]==new,'changed lesson missing')
         require(g['runner']==info['finderWorkflow'] and g['errors']==g['external']==[] and len(g['rows'])==3,'finder result')
         require(all(q['returned'] and q['geometry']=={'wide':False,'wrap':0} and sum(q['topicCounts'])==225 for q in g['rows']),'finder smoke')
         require(g['lesson']==checks['native/em-induction-double-rod/single-rod-battery-drive.html'],'native finder target')

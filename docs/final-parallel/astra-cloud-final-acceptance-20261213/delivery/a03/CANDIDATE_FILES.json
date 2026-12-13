@@ -1,0 +1,26 @@
+{
+  "product": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+  "workflow": "358ab155c558652b64c52914ed1f2ad6359d48d3",
+  "run": 49114540513,
+  "primaryReconstruction": {
+    "name": "PhysForge-V4-a1e75ec1-Web-225.zip",
+    "bytes": 306797031,
+    "sha256": "cf8a53fa194b2ff7c2cbeab7b82ed4e376293499700dec6c3611e8bb8c902f3e",
+    "members": 1549,
+    "native": 225,
+    "web": 1306
+  },
+  "deliverables": [
+    {
+      "name": "PhysForge-V4-a1e75ec1-Web-225.tar.xz",
+      "bytes": 42656908,
+      "sha256": "c2408e5fb9186b6387ce08baef151391abe513be1880f034cdac26c0d37ab023"
+    },
+    {
+      "name": "PhysForge-V4-a1e75ec1-4-lessons.zip",
+      "bytes": 4664298,
+      "sha256": "6355e7bed1718765d9af871e9adf5ac3ab86d6777746b6ed483a8b9ec796b7f5"
+    }
+  ],
+  "complete": "tar.xz expands to exactly the 1,549 members of the original archive under one parent folder. Slim set = 4 exact native files with simpler names, plus original license. This is not a live promotion."
+}
