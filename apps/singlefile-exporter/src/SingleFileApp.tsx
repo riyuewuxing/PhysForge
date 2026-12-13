@@ -1195,6 +1195,7 @@ export const SingleFileApp: React.FC = () => {
     <div
       data-testid="singlefile-shell" data-presentation-surface={surface.mode}
       data-model-id={targetPlugin.meta.id}
+      data-active-preset={activePresetId ?? ''}
       className={`h-screen w-screen flex flex-col overflow-hidden ${bigScreen ? 'big-screen-mode' : ''}`}
       style={{ backgroundColor: 'var(--pf-bg)', color: 'var(--pf-text)' }}
     >

@@ -473,6 +473,7 @@ const ClassroomApp: React.FC = () => {
     <div
       data-testid="app-shell" data-presentation-surface={surface.mode}
       data-model-id={plugin.meta.id}
+      data-active-preset={store.activePresetId ?? ''}
       data-app-mode={store.appMode}
       data-e10-compact-hero={e10CompactHero ? 'true' : undefined}
       data-stage-tail-reflow={stageTailMainReflow||stageTailReadoutIds.length>0 ? 'true' : undefined}

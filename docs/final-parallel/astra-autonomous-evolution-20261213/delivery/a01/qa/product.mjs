@@ -42,7 +42,19 @@ if(mode==='web'){
   }
   assert.ok(report.every(r=>r.gzip<350000),'strict main entry budget');
 }else if(mode==='native'){
-  const selected=JSON.parse(process.env.PF_SELECTED);
+  let selected=JSON.parse(process.env.PF_SELECTED);
+  const gate=process.env.PF_GATE;
+  if (gate.startsWith('native-')) {
+    // Bind every shard to the complete positive register, not an option
+    // accepting arbitrary model names. No wider-family smoke fallback.
+    const split=JSON.parse(fs.readFileSync(new URL('./shards.json',import.meta.url)));
+    const keys=['native-0','native-1','native-2','native-3','native-limit','native-fixed'];
+    assert.deepEqual(Object.keys(split),keys); assert.ok(keys.includes(gate));
+    assert.deepEqual(keys.map(k=>split[k].length),[49,49,48,48,26,5]);
+    assert.deepEqual(Object.values(split).flat().sort(),allowed.map(r=>r.id).sort());
+    assert.deepEqual(split['native-fixed'].slice().sort(),allowed.filter(r=>/^(STATIC_FIXED|PASSIVE_)/.test(r.authorization)).map(r=>r.id).sort());
+    selected=split[gate];
+  }
   const wanted=new Set(selected);
   const chosen=allowed.filter(r=>wanted.has(r.id));
   assert.equal(wanted.size,selected.length);assert.equal(chosen.length,wanted.size);assert.ok(wanted.size>0);
