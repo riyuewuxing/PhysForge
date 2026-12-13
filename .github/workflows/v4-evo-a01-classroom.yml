@@ -1,16 +1,16 @@
-name: 'PhysForge A01 joint-catalog · browser on bound distributions only'
+name: 'PhysForge A01 joint-classroom · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '42a413fdfada47679365cd75909d1e1085395a8a'
+  PF_INPUT: 'de2414de1b4f087667b4f700bb3cdd0c5a6c2d31'
   PF_UI_PRODUCT: '8adfde5f487acb218f9c6805896faf5f2825148c'
   PF_ART_SOURCE: '536be2f299b7441939cbe619f315487301ec4d67'
   PF_PHASE: 'complete'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
-  PF_KEYS: '[]'
+  PF_KEYS: '["builder-circuit-mna/divider-lamp-measurement","builder-custom-ode-lab/harmonic-undamped","builder-mechanics-lab/elastic-equal-mass","builder-mechanics-lab/inelastic-collision","builder-mechanics-lab/incline-slide-impact","builder-mechanics-lab/newtons-cradle-chain","builder-mechanics-lab/atwood-udwadia-analytical","builder-mechanics-lab/ideal-spring-oscillator","builder-optics-ray/tir-water-air","em-3d-magnetic-fields/finite-solenoid-3d","em-induction-double-rod/single-rod-battery-drive","mech-shm-resonance/small-angle-pendulum-reference","thermo-cycles-kinetic-md/kinetic-md-300-maxwell","wave-2d-ripple-fdtd/fdtd-double-slit-interference","wave-vibration-coupling/transverse-slope-rule","em-induction-double-rod/double-rod-momentum-conservation","mech-kinematics-chase/brake-safe-margin","mech-block-conveyor/conveyor-horizontal-startup","mech-conical-turntable/turntable-friction-flip","mech-spring-separation/horizontal-natural-length-sep","mech-vertical-circular/smooth-dome-derail","comp-rigid-rolling-slip/solid-sphere-slip-to-roll","em-ac-generator-rms/sine-ac-neutral-plane","em-lc-rlc-oscillation/lc-free-energy-exchange","em-wireframe-rotation/dual-opposite-field-2x-emf","em-transformer-grid/grid-10x-reference","optics-wave-interference/newtons-rings-standard","thermo-cycles-kinetic-md/rect-pv-wide","thermo-piston-gas-laws/mercury-horizontal-reference"]'
 jobs:
   classroom:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        host: ["root","pages"]
+        host: ["root","pages","native"]
     env:
       PF_HOST: '${{ matrix.host }}'
     steps:
@@ -34,8 +34,12 @@ jobs:
             /package.json
             /pnpm-lock.yaml
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
       - name: Verify explicit sparse list, public revision, product and evidence inputs
         run: |
           set -euo pipefail
@@ -46,7 +50,7 @@ jobs:
           git config --local core.sparseCheckoutCone false
           test "$(git config --get core.sparseCheckout)" = true
           test "$(git config --get core.sparseCheckoutCone)" = false
-          test "$(git sparse-checkout list|wc -l)" = 5
+          test "$(git sparse-checkout list|wc -l)" = 9
           test ! -e apps && test ! -e packages && test ! -e content
           test ! -e simulations/stse-em-launch-regen-brake
           test ! -e simulations/stse-em-devices-suite
@@ -57,10 +61,18 @@ jobs:
           test "$(git hash-object pnpm-lock.yaml)" = "$(git rev-parse "$PF_UI_PRODUCT:pnpm-lock.yaml")"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs)" = "42595cf83ef654ca418fdc2ba42a31828030c8a9"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs)" = "db4dcf11a912991e5a633e0412fa8e4328ff260c"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs)" = "d516d126b7491fec4c4370ca0988dac283a2e6fc"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json)" = "d44a9efd90e67290fff0ba5a133d33991ada296b"
+          git sparse-checkout list | grep -Fxq "/docs/ui-benchmark/01_workbench_em.png"
+          test "$(git hash-object docs/ui-benchmark/01_workbench_em.png)" = "$(git rev-parse "$PF_UI_PRODUCT:docs/ui-benchmark/01_workbench_em.png")"
+          git sparse-checkout list | grep -Fxq "/docs/ui-benchmark/02_optics_clean.png"
+          test "$(git hash-object docs/ui-benchmark/02_optics_clean.png)" = "$(git rev-parse "$PF_UI_PRODUCT:docs/ui-benchmark/02_optics_clean.png")"
+          git sparse-checkout list | grep -Fxq "/docs/ui-benchmark/03_circuit_mna.png"
+          test "$(git hash-object docs/ui-benchmark/03_circuit_mna.png)" = "$(git rev-parse "$PF_UI_PRODUCT:docs/ui-benchmark/03_circuit_mna.png")"
+          git sparse-checkout list | grep -Fxq "/docs/ui-benchmark/04_fullscreen_3d.png"
+          test "$(git hash-object docs/ui-benchmark/04_fullscreen_3d.png)" = "$(git rev-parse "$PF_UI_PRODUCT:docs/ui-benchmark/04_fullscreen_3d.png")"
           test ! -e simulations
           mkdir -p evidence
       - uses: actions/setup-node@v4
@@ -73,12 +85,21 @@ jobs:
           node -p 'require("playwright/package.json").version'
           google-chrome --version
       - uses: actions/download-artifact@v4
+        if: matrix.host != 'native'
         with:
           name: a01-joint-web
           repository: riyuewuxing/PhysForge
           run-id: 49095329726
           github-token: ${{ github.token }}
           path: bound
+      - uses: actions/download-artifact@v4
+        if: matrix.host == 'native'
+        with:
+          pattern: 'a01-joint-native-[0123]'
+          repository: riyuewuxing/PhysForge
+          run-id: 49095329726
+          github-token: ${{ github.token }}
+          path: native
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
@@ -92,15 +113,12 @@ jobs:
           (cd fonts;sha256sum -c SHA256SUMS)
           install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
-          node "$PF_QA/mount.mjs" link
-          mkdir -p scripts
-          cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
-          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
-          node "$PF_QA/catalog.mjs"
+          node "$PF_QA/mount.mjs"
+          node "$PF_QA/classroom.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-joint-catalog-${{ matrix.host }}
+          name: a01-joint-classroom-${{ matrix.host }}
           path: |
             evidence/
             artifacts/
