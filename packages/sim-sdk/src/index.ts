@@ -260,6 +260,41 @@ export interface ControlHandle {
 }
 
 /**
+ * Use at the point where a typed numeric consumer reads a heterogeneous
+ * ControlHandle edit. Never turn a missing key, string, boolean, accessor,
+ * or non-finite number into a physical reading (not even a default value).
+ */
+export function readControlNumber(edit: Readonly<ParamRecord>, key: string): number {
+  const field = Object.getOwnPropertyDescriptor(edit, key);
+  const raw: unknown = field?.value;
+  if (typeof raw !== 'number' || !Number.isFinite(raw)) {
+    throw new TypeError('Expected an own finite numeric control value: ' + key);
+  }
+  return raw;
+}
+
+/** A direct edit is one undo step. Reject the whole change before applying
+ * another field if its numeric members fail the same strict contract. */
+export function checkedControlEdits(
+  edit: Readonly<ParamRecord>,
+  schema: readonly { readonly key: string; readonly kind: string }[]
+): ParamRecord | null {
+  const checked: ParamRecord = {};
+  for (const field of schema) {
+    if (!Object.prototype.hasOwnProperty.call(edit, field.key)) continue;
+    if (field.kind === 'number') {
+      try { checked[field.key] = readControlNumber(edit, field.key); }
+      catch (error) { if (error instanceof TypeError) return null; throw error; }
+    } else {
+      const raw: unknown = Object.getOwnPropertyDescriptor(edit, field.key)?.value;
+      if (typeof raw !== (field.kind === 'boolean' ? 'boolean' : 'string')) return null;
+      if (typeof raw === 'boolean' || typeof raw === 'string') checked[field.key] = raw;
+    }
+  }
+  return checked;
+}
+
+/**
  * Auto-FBD 受力矢量项（供外壳统一绘制箭头、正交分解虚线与碰撞排斥标签）
  */
 export interface ForceVectorItem {

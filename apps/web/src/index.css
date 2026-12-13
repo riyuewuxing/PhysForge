@@ -2101,3 +2101,17 @@ input[type="range"].pf-slider::-moz-range-thumb {
     margin-top:0;
   }
 }
+
+/* Landscape docks the close button on the same row. Keep the preset name
+   (rather than a redundant prefix) and leave room for the OS disclosure. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) and (any-pointer:fine) {
+  #root [data-testid="right-control-panel"] label[for="preset-select"] {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  #root [data-testid="right-control-panel"] #preset-select {
+    min-height:max(28px,calc(24 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child:has(#preset-select) {
+    padding-block:max(1px,calc(3 * var(--pf-ref-unit) - 2px));
+  }
+}

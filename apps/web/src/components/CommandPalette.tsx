@@ -308,6 +308,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   return (
     <div
       data-testid="command-palette-modal"
+      role="dialog" aria-modal="true" aria-label="全局检索与课堂资料"
+      onKeyDown={event=>{
+        if(event.defaultPrevented||event.nativeEvent.isComposing||event.key!=='Escape')return;
+        event.stopPropagation();event.preventDefault();requestClose();
+      }}
       className="pf-sec-backdrop fixed inset-0 z-50 flex items-start justify-center p-4 pt-[6vh]"
       onClick={requestClose}
     >
@@ -321,6 +326,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="text"
             autoFocus
             data-testid="command-palette-input"
+            aria-label="搜索课堂、预设或已保存资料"
+            onKeyDown={event=>{
+              // Enter must never open or modify a saved lesson implicitly.
+              if(event.key!=='Enter'||event.defaultPrevented||event.nativeEvent.isComposing||event.repeat||
+                  event.ctrlKey||event.altKey||event.metaKey||event.shiftKey||editorDirty||busyRef.current||
+                  !query.trim()||ranked.length!==1)return;
+              const entry=ranked[0]?.entry;
+              if(!entry||entry.kind==='vault')return;
+              event.preventDefault();event.stopPropagation();
+              onSelectModelPreset(entry.modelId,entry.kind==='preset'?entry.presetId:undefined);
+              onClose();
+            }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索模型、人教版章节、课标标签、磁聚焦预设或本地 Vault..."
@@ -395,6 +412,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           onPreview={segmentId => void handleLaunch(segmentId)} onPresent={() => void handleLaunch()} onShare={handleShareLesson}
           onClose={() => { setActiveLesson(null); setHistory(emptyLessonHistory()); setEditorDirty(false); }} onDirty={setEditorDirty} />}
         <div className="overflow-y-auto min-h-[72px]">
+          {ranked.length===0&&<div role="status" className="p-5 text-center text-sm">
+            <p>没有找到匹配结果。</p>
+            <button type="button" className="pf-sec-btn mt-2 min-h-11 px-4" onClick={()=>setQuery('')}>清除搜索</button>
+          </div>}
           {ranked.map(({ entry }) => (
             <button
               key={entry.id}
@@ -433,7 +454,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               className="pf-sec-palette-row w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer"
             >
               <div className="min-w-0">
-                <div className="font-semibold text-sm truncate">{entry.title}</div>
+                <div className="font-semibold text-sm leading-relaxed [overflow-wrap:anywhere]">{entry.title}</div>
                 <div className="text-xs truncate" style={{ color: 'var(--pf-ref-text-muted)' }}>
                   {entry.subtitle}
                 </div>

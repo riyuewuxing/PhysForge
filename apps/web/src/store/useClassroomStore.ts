@@ -3,6 +3,7 @@ import { isDirectObservationPatch } from '../stage/directObservation.js';
 import { create } from 'zustand';
 import type { LessonDocumentV1 } from '@physforge/workspace-vault';
 import {
+  checkedControlEdits,
   resolvePluginParams,
   isSimulationPluginV3,
   type StoryDeck,
@@ -465,7 +466,11 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     const cur = get();
     if (cur.isLessonTransitioning) return;
     const plugin = cur.loadedPlugin;
-    const merged = { ...cur.params, ...patch };
+    // Unlike loading an incomplete preset, a malformed live drag must not
+    // silently replace the previous measurement with its schema default.
+    const edit = checkedControlEdits(patch, plugin.paramSchema);
+    if (!edit) return;
+    const merged = { ...cur.params, ...edit };
     const resolved = resolvePluginParams(plugin.paramSchema, merged);
     const changed = plugin.paramSchema.filter(field => resolved[field.key] !== cur.params[field.key]);
     if (!changed.length) return;
