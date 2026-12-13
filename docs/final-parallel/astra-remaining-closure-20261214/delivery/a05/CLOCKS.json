@@ -1,0 +1,2516 @@
+{
+  "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+  "mode": "R18 control and trial on same standard public CPU per width (different across runs). Browser display signal != hardware. No rate is a gate waiver.",
+  "grid": [
+    {
+      "run": 49147597831,
+      "workflow": "ac029cde937a37326d2ef165444609cb1312e92f",
+      "raw": 16690780823,
+      "bytes": 151949,
+      "sha256": "1febd0537cbd1be3ed22f9b9716d2b5ee9dc02036ccd6cc4c86bf8782c3a7dce",
+      "until": "2027-01-12T18:37:36Z",
+      "width": 1280,
+      "trial": "R19",
+      "submissionOrder": "ABBA",
+      "arms": {
+        "baseline": {
+          "target": "465538eb9fafb229af0cedaf04566d06e9a52065",
+          "profile": {
+            "browser": "158.0.8127.88",
+            "render": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "width": 1213,
+              "height": 641,
+              "lines": "33",
+              "turns": "10",
+              "MSAA": 4,
+              "aa": true
+            },
+            "groups": {
+              "partial:center": {
+                "intervals": 204,
+                "advanceGL": 204,
+                "wall": 4001.7,
+                "calls": 68.38235294,
+                "triangles": 5066.93137255,
+                "pixels": 0.02221856,
+                "maskedArea": 0.01325146,
+                "Hz": 50.97833421
+              },
+              "partial:tail": {
+                "intervals": 288,
+                "advanceGL": 288,
+                "wall": 7599.7,
+                "calls": 72.00347222,
+                "triangles": 14324.19444444,
+                "pixels": 0.1527461,
+                "maskedArea": 0.01519407,
+                "Hz": 37.89623275
+              },
+              "full:tail": {
+                "intervals": 2,
+                "advanceGL": 2,
+                "wall": 146.6,
+                "calls": 143,
+                "triangles": 104462,
+                "pixels": 1,
+                "maskedArea": 0,
+                "Hz": 13.6425648
+              },
+              "held-exterior:tail": {
+                "intervals": 139,
+                "advanceGL": 0,
+                "wall": 2421.4,
+                "calls": 0,
+                "triangles": 0,
+                "pixels": 0,
+                "maskedArea": 0,
+                "Hz": 0
+              }
+            },
+            "stress": {
+              "input": 70,
+              "n": 210,
+              "advanced": 209,
+              "full": 209,
+              "resolvedHz": 7.5524334,
+              "p50": 132.4,
+              "p95": 143.9,
+              "p99": 147.8,
+              "max": 153.1
+            },
+            "diagnosticOnly": [
+              {
+                "size": 0.1,
+                "width": 1213,
+                "height": 641,
+                "w": 121,
+                "h": 64,
+                "MSAA": 4,
+                "Hz": 60.16087217
+              },
+              {
+                "size": 0.25,
+                "width": 1213,
+                "height": 641,
+                "w": 303,
+                "h": 160,
+                "MSAA": 4,
+                "Hz": 60.00200007
+              },
+              {
+                "size": 1,
+                "width": 1213,
+                "height": 641,
+                "w": 1213,
+                "h": 641,
+                "MSAA": 4,
+                "Hz": 60
+              }
+            ],
+            "sample": 634,
+            "first": [
+              31.1,
+              0.01666667
+            ],
+            "last": [
+              14200.5,
+              14.19583333
+            ]
+          },
+          "display": {
+            "renderer": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "w": 1213,
+              "h": 641,
+              "samples": 4,
+              "dpr": 1,
+              "lines": "33",
+              "turns": "10"
+            },
+            "present": {
+              "hz": 38.33493407,
+              "n": 242,
+              "p50": 17.327,
+              "p95": 70.998,
+              "p99": 81.429,
+              "max": 174.336
+            },
+            "glMotion": 39.42290268,
+            "distinctCaptures": 111,
+            "rateCapture": 32.56065376,
+            "roi": {
+              "distinct": 70,
+              "changed": 69,
+              "comparisons": 131,
+              "changedHz": 17.15026801,
+              "maxChanged": 1250
+            },
+            "scope": "Software browser compositor and capture. No physical panel scanout or hardware assertion.",
+            "crop": [
+              297,
+              246,
+              642,
+              301
+            ],
+            "first": [
+              1797186861788.7002,
+              0.31666667,
+              1110
+            ],
+            "last": [
+              1797186867825.8,
+              6.3625,
+              18816
+            ],
+            "traceFrames": 242,
+            "droppedEvents": 124,
+            "captured": 152
+          },
+          "apps": [
+            {
+              "realHz": 54.54876053,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3299.8,
+              "drawCallsPerRaf": 63.95555556,
+              "trianglesPerRaf": 4240.5,
+              "meanArea": 0.0225685,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 33.4,
+              "max": 66.7,
+              "over33_5": 1,
+              "over50_5": 1,
+              "first": [
+                0.6125,
+                2407
+              ],
+              "last": [
+                3.9125,
+                13786
+              ]
+            },
+            {
+              "realHz": 52.94273361,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3399.9,
+              "drawCallsPerRaf": 70.77222222,
+              "trianglesPerRaf": 5417.42222222,
+              "meanArea": 0.02356199,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.3,
+              "p99": 33.4,
+              "max": 33.4,
+              "over33_5": 0,
+              "over50_5": 0,
+              "first": [
+                0.27916667,
+                990
+              ],
+              "last": [
+                3.67916667,
+                13610
+              ]
+            }
+          ]
+        },
+        "candidate": {
+          "target": "2994984b7b224145cde4d97cc9fd184ab77691f3",
+          "profile": {
+            "browser": "158.0.8127.88",
+            "render": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "width": 1213,
+              "height": 641,
+              "lines": "33",
+              "turns": "10",
+              "MSAA": 4,
+              "aa": true
+            },
+            "groups": {
+              "partial:center": {
+                "intervals": 207,
+                "advanceGL": 207,
+                "wall": 3998.5,
+                "calls": 63.56521739,
+                "triangles": 4551.26086957,
+                "pixels": 0.02217896,
+                "maskedArea": 0.01176983,
+                "Hz": 51.76941353
+              },
+              "partial:tail": {
+                "intervals": 289,
+                "advanceGL": 289,
+                "wall": 7599.4,
+                "calls": 70.22145329,
+                "triangles": 14299.04844291,
+                "pixels": 0.15331268,
+                "maskedArea": 0.01340406,
+                "Hz": 38.0293181
+              },
+              "full:tail": {
+                "intervals": 2,
+                "advanceGL": 2,
+                "wall": 144.8,
+                "calls": 143,
+                "triangles": 104462,
+                "pixels": 1,
+                "maskedArea": 0,
+                "Hz": 13.8121547
+              },
+              "held-exterior:tail": {
+                "intervals": 140,
+                "advanceGL": 0,
+                "wall": 2437.7,
+                "calls": 0,
+                "triangles": 0,
+                "pixels": 0,
+                "maskedArea": 0,
+                "Hz": 0
+              }
+            },
+            "stress": {
+              "input": 70,
+              "n": 210,
+              "advanced": 209,
+              "full": 209,
+              "resolvedHz": 7.59552554,
+              "p50": 131.5,
+              "p95": 144.1,
+              "p99": 151.9,
+              "max": 174.9
+            },
+            "diagnosticOnly": [
+              {
+                "size": 0.1,
+                "width": 1213,
+                "height": 641,
+                "w": 121,
+                "h": 64,
+                "MSAA": 4,
+                "Hz": 60.09495667
+              },
+              {
+                "size": 0.25,
+                "width": 1213,
+                "height": 641,
+                "w": 303,
+                "h": 160,
+                "MSAA": 4,
+                "Hz": 60.00200007
+              },
+              {
+                "size": 1,
+                "width": 1213,
+                "height": 641,
+                "w": 1213,
+                "h": 641,
+                "MSAA": 4,
+                "Hz": 60
+              }
+            ],
+            "sample": 639,
+            "first": [
+              30,
+              0.01666667
+            ],
+            "last": [
+              14210.4,
+              14.2125
+            ]
+          },
+          "display": {
+            "renderer": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "w": 1213,
+              "h": 641,
+              "samples": 4,
+              "dpr": 1,
+              "lines": "33",
+              "turns": "10"
+            },
+            "present": {
+              "hz": 41.06168447,
+              "n": 256,
+              "p50": 16.995,
+              "p95": 56.629,
+              "p99": 59.973,
+              "max": 177.399
+            },
+            "glMotion": 42.21513062,
+            "distinctCaptures": 127,
+            "rateCapture": 39.0669343,
+            "roi": {
+              "distinct": 78,
+              "changed": 77,
+              "comparisons": 159,
+              "changedHz": 18.91920718,
+              "maxChanged": 1250
+            },
+            "scope": "Software browser compositor and capture. No physical panel scanout or hardware assertion.",
+            "crop": [
+              297,
+              246,
+              642,
+              301
+            ],
+            "first": [
+              1797186955890.9,
+              0.25,
+              785
+            ],
+            "last": [
+              1797186961907.7,
+              6.27916667,
+              19402
+            ],
+            "traceFrames": 256,
+            "droppedEvents": 119,
+            "captured": 186
+          },
+          "apps": [
+            {
+              "realHz": 54.27572066,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3316.4,
+              "drawCallsPerRaf": 66.56111111,
+              "trianglesPerRaf": 5017.62222222,
+              "meanArea": 0.02350736,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.3,
+              "p99": 33.4,
+              "max": 33.4,
+              "over33_5": 0,
+              "over50_5": 0,
+              "first": [
+                0.28333333,
+                891
+              ],
+              "last": [
+                3.59583333,
+                12773
+              ]
+            },
+            {
+              "realHz": 54.54710749,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3299.9,
+              "drawCallsPerRaf": 66.78333333,
+              "trianglesPerRaf": 5038.80555556,
+              "meanArea": 0.02349624,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 33.4,
+              "max": 33.4,
+              "over33_5": 0,
+              "over50_5": 0,
+              "first": [
+                0.27916667,
+                893
+              ],
+              "last": [
+                3.57916667,
+                12815
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 49147597831,
+      "workflow": "ac029cde937a37326d2ef165444609cb1312e92f",
+      "raw": 16690074246,
+      "bytes": 136880,
+      "sha256": "72585489876cbce74ad6b5ad9424f7ea8ddf19a4b78797fe0adc67d4747f80d8",
+      "until": "2027-01-12T18:37:55Z",
+      "width": 1920,
+      "trial": "R19",
+      "submissionOrder": "BAAB",
+      "arms": {
+        "baseline": {
+          "target": "465538eb9fafb229af0cedaf04566d06e9a52065",
+          "profile": {
+            "browser": "158.0.8127.88",
+            "render": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "width": 1821,
+              "height": 962,
+              "lines": "33",
+              "turns": "10",
+              "MSAA": 4,
+              "aa": true
+            },
+            "groups": {
+              "partial:center": {
+                "intervals": 176,
+                "advanceGL": 176,
+                "wall": 3718.3,
+                "calls": 70.73863636,
+                "triangles": 4753.18181818,
+                "pixels": 0.02727272,
+                "maskedArea": 0.01392919,
+                "Hz": 47.33345884
+              },
+              "partial:tail": {
+                "intervals": 225,
+                "advanceGL": 225,
+                "wall": 7066.1,
+                "calls": 78.55555556,
+                "triangles": 16267.19111111,
+                "pixels": 0.17349786,
+                "maskedArea": 0.01474667,
+                "Hz": 31.84217602
+              },
+              "full:tail": {
+                "intervals": 5,
+                "advanceGL": 5,
+                "wall": 627.5,
+                "calls": 143,
+                "triangles": 104462,
+                "pixels": 1,
+                "maskedArea": 0,
+                "Hz": 7.96812749
+              },
+              "held-exterior:tail": {
+                "intervals": 160,
+                "advanceGL": 0,
+                "wall": 2788.4,
+                "calls": 0,
+                "triangles": 0,
+                "pixels": 0,
+                "maskedArea": 0,
+                "Hz": 0
+              }
+            },
+            "stress": {
+              "input": 70,
+              "n": 210,
+              "advanced": 209,
+              "full": 209,
+              "resolvedHz": 6.34388725,
+              "p50": 155.4,
+              "p95": 181.5,
+              "p99": 189.6,
+              "max": 193.8
+            },
+            "diagnosticOnly": [
+              {
+                "size": 0.1,
+                "width": 1821,
+                "height": 962,
+                "w": 182,
+                "h": 96,
+                "MSAA": 4,
+                "Hz": 59.8902013
+              },
+              {
+                "size": 0.25,
+                "width": 1821,
+                "height": 962,
+                "w": 455,
+                "h": 241,
+                "MSAA": 4,
+                "Hz": 60.00400027
+              },
+              {
+                "size": 1,
+                "width": 1821,
+                "height": 962,
+                "w": 1821,
+                "h": 962,
+                "MSAA": 4,
+                "Hz": 60.00200007
+              }
+            ],
+            "sample": 567,
+            "first": [
+              4,
+              0
+            ],
+            "last": [
+              14204.3,
+              14.19583333
+            ]
+          },
+          "display": {
+            "renderer": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "w": 1821,
+              "h": 962,
+              "samples": 4,
+              "dpr": 1,
+              "lines": "33",
+              "turns": "10"
+            },
+            "present": {
+              "hz": 37.79399125,
+              "n": 229,
+              "p50": 17.235,
+              "p95": 63.611,
+              "p99": 69.356,
+              "max": 143.212
+            },
+            "glMotion": 37.98670558,
+            "distinctCaptures": 94,
+            "rateCapture": 24.82396456,
+            "roi": {
+              "distinct": 64,
+              "changed": 63,
+              "comparisons": 98,
+              "changedHz": 15.95826293,
+              "maxChanged": 2415
+            },
+            "scope": "Software browser compositor and capture. No physical panel scanout or hardware assertion.",
+            "crop": [
+              445,
+              368,
+              965,
+              452
+            ],
+            "first": [
+              1797186968606.5,
+              0.01666667,
+              552
+            ],
+            "last": [
+              1797186974608.5999,
+              6.0125,
+              18690
+            ],
+            "traceFrames": 229,
+            "droppedEvents": 133,
+            "captured": 109
+          },
+          "apps": [
+            {
+              "realHz": 50.94531869,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3533.2,
+              "drawCallsPerRaf": 69.08888889,
+              "trianglesPerRaf": 4485.97777778,
+              "meanArea": 0.0260818,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 50,
+              "max": 50,
+              "over33_5": 2,
+              "over50_5": 0,
+              "first": [
+                0.2625,
+                1011
+              ],
+              "last": [
+                3.79583333,
+                13316
+              ]
+            },
+            {
+              "realHz": 51.43151037,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3499.8,
+              "drawCallsPerRaf": 68.97777778,
+              "trianglesPerRaf": 4517.35555556,
+              "meanArea": 0.02634796,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 33.4,
+              "max": 50.1,
+              "over33_5": 1,
+              "over50_5": 0,
+              "first": [
+                0.2625,
+                1011
+              ],
+              "last": [
+                3.7625,
+                13296
+              ]
+            }
+          ]
+        },
+        "candidate": {
+          "target": "2994984b7b224145cde4d97cc9fd184ab77691f3",
+          "profile": {
+            "browser": "158.0.8127.88",
+            "render": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "width": 1821,
+              "height": 962,
+              "lines": "33",
+              "turns": "10",
+              "MSAA": 4,
+              "aa": true
+            },
+            "groups": {
+              "partial:center": {
+                "intervals": 186,
+                "advanceGL": 186,
+                "wall": 3715.7,
+                "calls": 66.64516129,
+                "triangles": 4371.77419355,
+                "pixels": 0.0269761,
+                "maskedArea": 0.01272581,
+                "Hz": 50.05786258
+              },
+              "partial:tail": {
+                "intervals": 227,
+                "advanceGL": 227,
+                "wall": 7068,
+                "calls": 75.54185022,
+                "triangles": 15566.36123348,
+                "pixels": 0.17221419,
+                "maskedArea": 0.01414301,
+                "Hz": 32.11658178
+              },
+              "full:tail": {
+                "intervals": 5,
+                "advanceGL": 5,
+                "wall": 621.3,
+                "calls": 143,
+                "triangles": 104462,
+                "pixels": 1,
+                "maskedArea": 0,
+                "Hz": 8.04764204
+              },
+              "held-exterior:tail": {
+                "intervals": 161,
+                "advanceGL": 0,
+                "wall": 2808.4,
+                "calls": 0,
+                "triangles": 0,
+                "pixels": 0,
+                "maskedArea": 0,
+                "Hz": 0
+              }
+            },
+            "stress": {
+              "input": 70,
+              "n": 210,
+              "advanced": 209,
+              "full": 209,
+              "resolvedHz": 6.26373001,
+              "p50": 159.2,
+              "p95": 182,
+              "p99": 186.1,
+              "max": 188.6
+            },
+            "diagnosticOnly": [
+              {
+                "size": 0.1,
+                "width": 1821,
+                "height": 962,
+                "w": 182,
+                "h": 96,
+                "MSAA": 4,
+                "Hz": 59.80662525
+              },
+              {
+                "size": 0.25,
+                "width": 1821,
+                "height": 962,
+                "w": 455,
+                "h": 241,
+                "MSAA": 4,
+                "Hz": 60
+              },
+              {
+                "size": 1,
+                "width": 1821,
+                "height": 962,
+                "w": 1821,
+                "h": 962,
+                "MSAA": 4,
+                "Hz": 60.00400027
+              }
+            ],
+            "sample": 580,
+            "first": [
+              1.3,
+              0
+            ],
+            "last": [
+              14214.7,
+              14.2125
+            ]
+          },
+          "display": {
+            "renderer": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "w": 1821,
+              "h": 962,
+              "samples": 4,
+              "dpr": 1,
+              "lines": "33",
+              "turns": "10"
+            },
+            "present": {
+              "hz": 35.75941068,
+              "n": 223,
+              "p50": 17.739,
+              "p95": 79.492,
+              "p99": 94.521,
+              "max": 146.93
+            },
+            "glMotion": 36.51082108,
+            "distinctCaptures": 81,
+            "rateCapture": 20.96442749,
+            "roi": {
+              "distinct": 54,
+              "changed": 53,
+              "comparisons": 85,
+              "changedHz": 13.07193714,
+              "maxChanged": 2448
+            },
+            "scope": "Software browser compositor and capture. No physical panel scanout or hardware assertion.",
+            "crop": [
+              445,
+              368,
+              965,
+              452
+            ],
+            "first": [
+              1797186869470.5,
+              0.21666667,
+              788
+            ],
+            "last": [
+              1797186875523.5,
+              6.27916667,
+              17124
+            ],
+            "traceFrames": 223,
+            "droppedEvents": 154,
+            "captured": 86
+          },
+          "apps": [
+            {
+              "realHz": 54.8245614,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3283.2,
+              "drawCallsPerRaf": 61.96111111,
+              "trianglesPerRaf": 3483.30555556,
+              "meanArea": 0.02536762,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.3,
+              "p99": 33.4,
+              "max": 33.4,
+              "over33_5": 0,
+              "over50_5": 0,
+              "first": [
+                0.57916667,
+                2017
+              ],
+              "last": [
+                3.8625,
+                13057
+              ]
+            },
+            {
+              "realHz": 51.6766192,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3483.2,
+              "drawCallsPerRaf": 64.2,
+              "trianglesPerRaf": 3914.82222222,
+              "meanArea": 0.02630006,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 50,
+              "max": 50,
+              "over33_5": 2,
+              "over50_5": 0,
+              "first": [
+                0.3,
+                890
+              ],
+              "last": [
+                3.77916667,
+                12347
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 49149298164,
+      "workflow": "64d1825d5eef6e02aaabb35081ec1d133ec2649e",
+      "raw": 16690318998,
+      "bytes": 144884,
+      "sha256": "772e705bf3ca5c756d602bc04d600806681a24e74484d16d4aa23087225dde5d",
+      "until": "2027-01-12T18:54:21Z",
+      "width": 1280,
+      "trial": "R21",
+      "submissionOrder": "ABBA",
+      "arms": {
+        "baseline": {
+          "target": "465538eb9fafb229af0cedaf04566d06e9a52065",
+          "profile": {
+            "browser": "158.0.8127.88",
+            "render": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "width": 1213,
+              "height": 641,
+              "lines": "33",
+              "turns": "10",
+              "MSAA": 4,
+              "aa": true
+            },
+            "groups": {
+              "partial:center": {
+                "intervals": 190,
+                "advanceGL": 190,
+                "wall": 3999.5,
+                "calls": 65.11052632,
+                "triangles": 4537.06315789,
+                "pixels": 0.02224542,
+                "maskedArea": 0.01329298,
+                "Hz": 47.50593824
+              },
+              "partial:tail": {
+                "intervals": 264,
+                "advanceGL": 264,
+                "wall": 7599.3,
+                "calls": 68.29924242,
+                "triangles": 12870.1969697,
+                "pixels": 0.14360176,
+                "maskedArea": 0.01574037,
+                "Hz": 34.74004185
+              },
+              "full:tail": {
+                "intervals": 2,
+                "advanceGL": 2,
+                "wall": 177,
+                "calls": 143,
+                "triangles": 104462,
+                "pixels": 1,
+                "maskedArea": 0,
+                "Hz": 11.29943503
+              },
+              "held-exterior:tail": {
+                "intervals": 137,
+                "advanceGL": 0,
+                "wall": 2406.7,
+                "calls": 0,
+                "triangles": 0,
+                "pixels": 0,
+                "maskedArea": 0,
+                "Hz": 0
+              }
+            },
+            "stress": {
+              "input": 70,
+              "n": 212,
+              "advanced": 211,
+              "full": 210,
+              "resolvedHz": 6.0928598,
+              "p50": 164.3,
+              "p95": 185.1,
+              "p99": 187.2,
+              "max": 201.1
+            },
+            "diagnosticOnly": [
+              {
+                "size": 0.1,
+                "width": 1213,
+                "height": 641,
+                "w": 121,
+                "h": 64,
+                "MSAA": 4,
+                "Hz": 60.24296888
+              },
+              {
+                "size": 0.25,
+                "width": 1213,
+                "height": 641,
+                "w": 303,
+                "h": 160,
+                "MSAA": 4,
+                "Hz": 60
+              },
+              {
+                "size": 1,
+                "width": 1213,
+                "height": 641,
+                "w": 1213,
+                "h": 641,
+                "MSAA": 4,
+                "Hz": 60.00400027
+              }
+            ],
+            "sample": 594,
+            "first": [
+              25.9,
+              0.0125
+            ],
+            "last": [
+              14208.4,
+              14.2125
+            ]
+          },
+          "display": {
+            "renderer": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "w": 1213,
+              "h": 641,
+              "samples": 4,
+              "dpr": 1,
+              "lines": "33",
+              "turns": "10"
+            },
+            "present": {
+              "hz": 35.37640012,
+              "n": 223,
+              "p50": 17.263,
+              "p95": 86.995,
+              "p99": 93.392,
+              "max": 219.807
+            },
+            "glMotion": 36.64040741,
+            "distinctCaptures": 88,
+            "rateCapture": 27.41098577,
+            "roi": {
+              "distinct": 60,
+              "changed": 59,
+              "comparisons": 108,
+              "changedHz": 14.97452001,
+              "maxChanged": 1167
+            },
+            "scope": "Software browser compositor and capture. No physical panel scanout or hardware assertion.",
+            "crop": [
+              297,
+              246,
+              642,
+              301
+            ],
+            "first": [
+              1797187842616,
+              0.36666667,
+              990
+            ],
+            "last": [
+              1797187848620.3,
+              6.3625,
+              16490
+            ],
+            "traceFrames": 223,
+            "droppedEvents": 154,
+            "captured": 125
+          },
+          "apps": [
+            {
+              "realHz": 52.94273361,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3399.9,
+              "drawCallsPerRaf": 60.5,
+              "trianglesPerRaf": 3769.25555556,
+              "meanArea": 0.02168932,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.3,
+              "p99": 49.9,
+              "max": 50,
+              "over33_5": 2,
+              "over50_5": 0,
+              "first": [
+                0.68333333,
+                2098
+              ],
+              "last": [
+                4.07916667,
+                12869
+              ]
+            },
+            {
+              "realHz": 50.46964811,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3566.5,
+              "drawCallsPerRaf": 65.03888889,
+              "trianglesPerRaf": 4561.62222222,
+              "meanArea": 0.02294158,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 50,
+              "max": 50.1,
+              "over33_5": 5,
+              "over50_5": 0,
+              "first": [
+                0.35,
+                985
+              ],
+              "last": [
+                3.9125,
+                12562
+              ]
+            }
+          ]
+        },
+        "candidate": {
+          "target": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+          "profile": {
+            "browser": "158.0.8127.88",
+            "render": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "width": 1213,
+              "height": 641,
+              "lines": "33",
+              "turns": "10",
+              "MSAA": 4,
+              "aa": true
+            },
+            "groups": {
+              "partial:center": {
+                "intervals": 197,
+                "advanceGL": 197,
+                "wall": 4007.5,
+                "calls": 61.89847716,
+                "triangles": 2863.93908629,
+                "pixels": 0.02220428,
+                "maskedArea": 0.0118231,
+                "Hz": 49.15782907
+              },
+              "partial:tail": {
+                "intervals": 268,
+                "advanceGL": 268,
+                "wall": 7598.6,
+                "calls": 66.58208955,
+                "triangles": 12187.77238806,
+                "pixels": 0.14513918,
+                "maskedArea": 0.01413823,
+                "Hz": 35.26965494
+              },
+              "full:tail": {
+                "intervals": 2,
+                "advanceGL": 2,
+                "wall": 171.3,
+                "calls": 143,
+                "triangles": 60979,
+                "pixels": 1,
+                "maskedArea": 0,
+                "Hz": 11.67542323
+              },
+              "held-exterior:tail": {
+                "intervals": 138,
+                "advanceGL": 0,
+                "wall": 2412,
+                "calls": 0,
+                "triangles": 0,
+                "pixels": 0,
+                "maskedArea": 0,
+                "Hz": 0
+              }
+            },
+            "stress": {
+              "input": 70,
+              "n": 212,
+              "advanced": 211,
+              "full": 210,
+              "resolvedHz": 6.32607783,
+              "p50": 158.8,
+              "p95": 176.1,
+              "p99": 182.8,
+              "max": 190.7
+            },
+            "diagnosticOnly": [
+              {
+                "size": 0.1,
+                "width": 1213,
+                "height": 641,
+                "w": 121,
+                "h": 64,
+                "MSAA": 4,
+                "Hz": 59.81258723
+              },
+              {
+                "size": 0.25,
+                "width": 1213,
+                "height": 641,
+                "w": 303,
+                "h": 160,
+                "MSAA": 4,
+                "Hz": 59.99800007
+              },
+              {
+                "size": 1,
+                "width": 1213,
+                "height": 641,
+                "w": 1213,
+                "h": 641,
+                "MSAA": 4,
+                "Hz": 60.00200007
+              }
+            ],
+            "sample": 606,
+            "first": [
+              22.1,
+              0.01666667
+            ],
+            "last": [
+              14211.5,
+              14.2125
+            ]
+          },
+          "display": {
+            "renderer": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "w": 1213,
+              "h": 641,
+              "samples": 4,
+              "dpr": 1,
+              "lines": "33",
+              "turns": "10"
+            },
+            "present": {
+              "hz": 37.8374961,
+              "n": 238,
+              "p50": 17.255,
+              "p95": 70.228,
+              "p99": 74.93,
+              "max": 212.961
+            },
+            "glMotion": 39.13796613,
+            "distinctCaptures": 117,
+            "rateCapture": 34.73822813,
+            "roi": {
+              "distinct": 77,
+              "changed": 76,
+              "comparisons": 141,
+              "changedHz": 18.72415133,
+              "maxChanged": 1204
+            },
+            "scope": "Software browser compositor and capture. No physical panel scanout or hardware assertion.",
+            "crop": [
+              297,
+              246,
+              642,
+              301
+            ],
+            "first": [
+              1797187948424.4001,
+              0.32916667,
+              875
+            ],
+            "last": [
+              1797187954428.8,
+              6.32916667,
+              17410
+            ],
+            "traceFrames": 238,
+            "droppedEvents": 139,
+            "captured": 168
+          },
+          "apps": [
+            {
+              "realHz": 52.42922055,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3433.2,
+              "drawCallsPerRaf": 63.42222222,
+              "trianglesPerRaf": 2984.98333333,
+              "meanArea": 0.02345866,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 50,
+              "max": 50.1,
+              "over33_5": 2,
+              "over50_5": 0,
+              "first": [
+                0.33333333,
+                880
+              ],
+              "last": [
+                3.7625,
+                12201
+              ]
+            },
+            {
+              "realHz": 51.18580447,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3516.6,
+              "drawCallsPerRaf": 62.62222222,
+              "trianglesPerRaf": 2898.05,
+              "meanArea": 0.02321584,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 50,
+              "max": 66.6,
+              "over33_5": 3,
+              "over50_5": 1,
+              "first": [
+                0.3125,
+                882
+              ],
+              "last": [
+                3.82916667,
+                12056
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run": 49149298164,
+      "workflow": "64d1825d5eef6e02aaabb35081ec1d133ec2649e",
+      "raw": 16691048578,
+      "bytes": 138839,
+      "sha256": "14a43e85186e9991e022425d2ed2e4b6a0b00cf1b4c798caf0eb184ddbbb60c7",
+      "until": "2027-01-12T18:53:57Z",
+      "width": 1920,
+      "trial": "R21",
+      "submissionOrder": "BAAB",
+      "arms": {
+        "baseline": {
+          "target": "465538eb9fafb229af0cedaf04566d06e9a52065",
+          "profile": {
+            "browser": "158.0.8127.88",
+            "render": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "width": 1821,
+              "height": 962,
+              "lines": "33",
+              "turns": "10",
+              "MSAA": 4,
+              "aa": true
+            },
+            "groups": {
+              "partial:center": {
+                "intervals": 186,
+                "advanceGL": 186,
+                "wall": 3718.1,
+                "calls": 71.90860215,
+                "triangles": 4949.27956989,
+                "pixels": 0.02694225,
+                "maskedArea": 0.01384348,
+                "Hz": 50.02555068
+              },
+              "partial:tail": {
+                "intervals": 228,
+                "advanceGL": 228,
+                "wall": 7066.3,
+                "calls": 78.01754386,
+                "triangles": 15929.07894737,
+                "pixels": 0.17277882,
+                "maskedArea": 0.01509603,
+                "Hz": 32.26582511
+              },
+              "full:tail": {
+                "intervals": 6,
+                "advanceGL": 6,
+                "wall": 762.8,
+                "calls": 143,
+                "triangles": 104462,
+                "pixels": 1,
+                "maskedArea": 0,
+                "Hz": 7.86575773
+              },
+              "held-exterior:tail": {
+                "intervals": 152,
+                "advanceGL": 0,
+                "wall": 2652.6,
+                "calls": 0,
+                "triangles": 0,
+                "pixels": 0,
+                "maskedArea": 0,
+                "Hz": 0
+              }
+            },
+            "stress": {
+              "input": 70,
+              "n": 210,
+              "advanced": 209,
+              "full": 209,
+              "resolvedHz": 5.76414975,
+              "p50": 172.3,
+              "p95": 198.3,
+              "p99": 201.9,
+              "max": 214.3
+            },
+            "diagnosticOnly": [
+              {
+                "size": 0.1,
+                "width": 1821,
+                "height": 962,
+                "w": 182,
+                "h": 96,
+                "MSAA": 4,
+                "Hz": 59.76294034
+              },
+              {
+                "size": 0.25,
+                "width": 1821,
+                "height": 962,
+                "w": 455,
+                "h": 241,
+                "MSAA": 4,
+                "Hz": 60
+              },
+              {
+                "size": 1,
+                "width": 1821,
+                "height": 962,
+                "w": 1821,
+                "h": 962,
+                "MSAA": 4,
+                "Hz": 60.00400027
+              }
+            ],
+            "sample": 573,
+            "first": [
+              4.4,
+              0
+            ],
+            "last": [
+              14204.2,
+              14.19583333
+            ]
+          },
+          "display": {
+            "renderer": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "w": 1821,
+              "h": 962,
+              "samples": 4,
+              "dpr": 1,
+              "lines": "33",
+              "turns": "10"
+            },
+            "present": {
+              "hz": 37.88021647,
+              "n": 230,
+              "p50": 17.423,
+              "p95": 61.484,
+              "p99": 69.724,
+              "max": 142.259
+            },
+            "glMotion": 38.09302109,
+            "distinctCaptures": 95,
+            "rateCapture": 26.87063881,
+            "roi": {
+              "distinct": 66,
+              "changed": 65,
+              "comparisons": 103,
+              "changedHz": 16.95719925,
+              "maxChanged": 2592
+            },
+            "scope": "Software browser compositor and capture. No physical panel scanout or hardware assertion.",
+            "crop": [
+              445,
+              368,
+              965,
+              452
+            ],
+            "first": [
+              1797187927477.2,
+              0.01666667,
+              552
+            ],
+            "last": [
+              1797187933488.7998,
+              6.02916667,
+              18904
+            ],
+            "traceFrames": 230,
+            "droppedEvents": 130,
+            "captured": 115
+          },
+          "apps": [
+            {
+              "realHz": 51.92557334,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3466.5,
+              "drawCallsPerRaf": 70.82222222,
+              "trianglesPerRaf": 4757.05555556,
+              "meanArea": 0.02684859,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 33.4,
+              "max": 33.4,
+              "over33_5": 0,
+              "over50_5": 0,
+              "first": [
+                0.23333333,
+                993
+              ],
+              "last": [
+                3.69583333,
+                13618
+              ]
+            },
+            {
+              "realHz": 51.6766192,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3483.2,
+              "drawCallsPerRaf": 70.58333333,
+              "trianglesPerRaf": 4704.67777778,
+              "meanArea": 0.02663046,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 33.4,
+              "max": 50,
+              "over33_5": 1,
+              "over50_5": 0,
+              "first": [
+                0.23333333,
+                993
+              ],
+              "last": [
+                3.7125,
+                13575
+              ]
+            }
+          ]
+        },
+        "candidate": {
+          "target": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+          "profile": {
+            "browser": "158.0.8127.88",
+            "render": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "width": 1821,
+              "height": 962,
+              "lines": "33",
+              "turns": "10",
+              "MSAA": 4,
+              "aa": true
+            },
+            "groups": {
+              "partial:center": {
+                "intervals": 187,
+                "advanceGL": 187,
+                "wall": 3718,
+                "calls": 66.6684492,
+                "triangles": 2907.45989305,
+                "pixels": 0.02704913,
+                "maskedArea": 0.01272954,
+                "Hz": 50.29585799
+              },
+              "partial:tail": {
+                "intervals": 224,
+                "advanceGL": 224,
+                "wall": 7067.8,
+                "calls": 74.06696429,
+                "triangles": 14207.17410714,
+                "pixels": 0.17065292,
+                "maskedArea": 0.01472313,
+                "Hz": 31.69303036
+              },
+              "full:tail": {
+                "intervals": 5,
+                "advanceGL": 5,
+                "wall": 667.8,
+                "calls": 143,
+                "triangles": 58056,
+                "pixels": 1,
+                "maskedArea": 0,
+                "Hz": 7.48727164
+              },
+              "held-exterior:tail": {
+                "intervals": 157,
+                "advanceGL": 0,
+                "wall": 2746.6,
+                "calls": 0,
+                "triangles": 0,
+                "pixels": 0,
+                "maskedArea": 0,
+                "Hz": 0
+              }
+            },
+            "stress": {
+              "input": 70,
+              "n": 210,
+              "advanced": 209,
+              "full": 209,
+              "resolvedHz": 6.52270933,
+              "p50": 152.5,
+              "p95": 178.1,
+              "p99": 183.7,
+              "max": 189.7
+            },
+            "diagnosticOnly": [
+              {
+                "size": 0.1,
+                "width": 1821,
+                "height": 962,
+                "w": 182,
+                "h": 96,
+                "MSAA": 4,
+                "Hz": 59.77683316
+              },
+              {
+                "size": 0.25,
+                "width": 1821,
+                "height": 962,
+                "w": 455,
+                "h": 241,
+                "MSAA": 4,
+                "Hz": 60.00200007
+              },
+              {
+                "size": 1,
+                "width": 1821,
+                "height": 962,
+                "w": 1821,
+                "h": 962,
+                "MSAA": 4,
+                "Hz": 60.00400027
+              }
+            ],
+            "sample": 574,
+            "first": [
+              1.9,
+              0
+            ],
+            "last": [
+              14202.1,
+              14.19583333
+            ]
+          },
+          "display": {
+            "renderer": {
+              "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+              "w": 1821,
+              "h": 962,
+              "samples": 4,
+              "dpr": 1,
+              "lines": "33",
+              "turns": "10"
+            },
+            "present": {
+              "hz": 36.5633339,
+              "n": 225,
+              "p50": 17.102,
+              "p95": 66.601,
+              "p99": 73.496,
+              "max": 178.657
+            },
+            "glMotion": 37.06165863,
+            "distinctCaptures": 90,
+            "rateCapture": 25.41056167,
+            "roi": {
+              "distinct": 62,
+              "changed": 61,
+              "comparisons": 98,
+              "changedHz": 15.81677818,
+              "maxChanged": 2592
+            },
+            "scope": "Software browser compositor and capture. No physical panel scanout or hardware assertion.",
+            "crop": [
+              445,
+              368,
+              965,
+              452
+            ],
+            "first": [
+              1797187828615.5,
+              0.07916667,
+              672
+            ],
+            "last": [
+              1797187834632.5,
+              6.1125,
+              17251
+            ],
+            "traceFrames": 225,
+            "droppedEvents": 143,
+            "captured": 111
+          },
+          "apps": [
+            {
+              "realHz": 50.70565368,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3549.9,
+              "drawCallsPerRaf": 64.31666667,
+              "trianglesPerRaf": 2602.19444444,
+              "meanArea": 0.02610069,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 33.4,
+              "max": 33.4,
+              "over33_5": 0,
+              "over50_5": 0,
+              "first": [
+                0.25,
+                894
+              ],
+              "last": [
+                3.79583333,
+                12371
+              ]
+            },
+            {
+              "realHz": 53.20406716,
+              "distinctSubmittedPhysicalFrames": 180,
+              "span": 3383.2,
+              "drawCallsPerRaf": 67.12222222,
+              "trianglesPerRaf": 2823.12222222,
+              "meanArea": 0.02732055,
+              "partialRafSamples": 181,
+              "p50": 16.7,
+              "p95": 33.4,
+              "p99": 33.4,
+              "max": 33.4,
+              "over33_5": 0,
+              "over50_5": 0,
+              "first": [
+                0.22916667,
+                901
+              ],
+              "last": [
+                3.6125,
+                12883
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "run": 49150492034,
+      "workflow": "8c91bbab8e5dcb33ac47f1253e06510b994b382f",
+      "raw": 16692015013,
+      "bytes": 29608,
+      "sha256": "ae30b8bb440174b5511dfd1f2fdc4e7420f694ab1a2b01b03d9486f32ec8a69f",
+      "until": "2027-01-12T19:03:18Z",
+      "kind": "firefox",
+      "browser": "159.0",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "render": {
+        "name": "llvmpipe, or similar",
+        "width": 1213,
+        "height": 641,
+        "lines": "33",
+        "turns": "10",
+        "MSAA": 4,
+        "aa": true
+      },
+      "groups": {
+        "partial:center": {
+          "intervals": 171,
+          "advanceGL": 171,
+          "wall": 4033,
+          "calls": 61.41520468,
+          "triangles": 2910.28070175,
+          "pixels": 0.02250733,
+          "maskedArea": 0.01183845,
+          "Hz": 42.40019836
+        },
+        "partial:tail": {
+          "intervals": 310,
+          "advanceGL": 309,
+          "wall": 7598,
+          "calls": 77.70967742,
+          "triangles": 17175.9483871,
+          "pixels": 0.16763701,
+          "maskedArea": 0.01201063,
+          "Hz": 40.668597
+        },
+        "full:tail": {
+          "intervals": 3,
+          "advanceGL": 3,
+          "wall": 136,
+          "calls": 143,
+          "triangles": 60979,
+          "pixels": 1,
+          "maskedArea": 0,
+          "Hz": 22.05882353
+        },
+        "held-exterior:tail": {
+          "intervals": 139,
+          "advanceGL": 0,
+          "wall": 2435,
+          "calls": 0,
+          "triangles": 0,
+          "pixels": 0,
+          "maskedArea": 0,
+          "Hz": 0
+        }
+      },
+      "note": "Linux software, not Apple device/GPU. Original workflow later/also records 2 E08 fullscreen assertions in separate page report, diagnosed in r21-boundaries."
+    },
+    {
+      "run": 49150492034,
+      "workflow": "8c91bbab8e5dcb33ac47f1253e06510b994b382f",
+      "raw": 16691243735,
+      "bytes": 11835,
+      "sha256": "42bc7b86808290406e427c0f34df041eb4f188fe4e87473b93e5ad21a77eaaad",
+      "until": "2027-01-12T19:03:17Z",
+      "kind": "webkit",
+      "browser": "27.2",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "render": {
+        "name": "Apple GPU",
+        "width": 1213,
+        "height": 641,
+        "lines": "33",
+        "turns": "10",
+        "MSAA": 4,
+        "aa": true
+      },
+      "groups": {
+        "partial:center": {
+          "intervals": 30,
+          "advanceGL": 30,
+          "wall": 3282,
+          "calls": 62.4,
+          "triangles": 3078.03333333,
+          "pixels": 0.02939146,
+          "maskedArea": 0.01556268,
+          "Hz": 9.14076782
+        },
+        "partial:tail": {
+          "intervals": 68,
+          "advanceGL": 68,
+          "wall": 7573,
+          "calls": 81.86764706,
+          "triangles": 19130.80882353,
+          "pixels": 0.18750672,
+          "maskedArea": 0.01596422,
+          "Hz": 8.97926845
+        },
+        "full:tail": {
+          "intervals": 1,
+          "advanceGL": 1,
+          "wall": 134,
+          "calls": 143,
+          "triangles": 60979,
+          "pixels": 1,
+          "maskedArea": 0,
+          "Hz": 7.46268657
+        },
+        "held-exterior:tail": {
+          "intervals": 32,
+          "advanceGL": 0,
+          "wall": 2659,
+          "calls": 0,
+          "triangles": 0,
+          "pixels": 0,
+          "maskedArea": 0,
+          "Hz": 0
+        }
+      },
+      "note": "Linux software, not Apple device/GPU. Original workflow later/also records 2 E08 fullscreen assertions in separate page report, diagnosed in r21-boundaries."
+    }
+  ],
+  "parity": [
+    {
+      "run": 49149285810,
+      "workflow": "f1e835e493f9d91508726cd4f8cd2a5d28900824",
+      "raw": 16691401431,
+      "bytes": 13908,
+      "sha256": "c89da439504e29d64caa6ba1f02d4d59bcfb35079b7723b654b7f027cd43b43d",
+      "until": "2027-01-12T18:53:16Z",
+      "width": 1280,
+      "height": 720,
+      "browser": "158.0.8127.88",
+      "dpr": 1,
+      "drawing": {
+        "width": 1213,
+        "height": 641
+      },
+      "columns": [
+        "sample",
+        "t",
+        "sha256 exact optimized and control",
+        "damageAreaFraction",
+        "fullAreaFraction"
+      ],
+      "pairs": [
+        [
+          0,
+          0,
+          "b59135c054e718a27e6c88799c530a46d973f53cd44fb62729d614173aa724e0",
+          1,
+          1
+        ],
+        [
+          1,
+          0.01666667,
+          "147afafe3ff047a99d715538fff8885a927d7a4f2d1ac2060d4300ab0c5ba45b",
+          0.03704023,
+          1
+        ],
+        [
+          4,
+          0.06666667,
+          "c9f967d0ce38aa4e2cbdb82c95642c7d456fe92d6ced5ea8a76cb9f39126f93d",
+          0.02944698,
+          1
+        ],
+        [
+          12,
+          0.2,
+          "33911d880fb9ee6c9e98ff00901906c1099ba85cd1b28fa3aab360512003d94c",
+          0.02315014,
+          1
+        ],
+        [
+          24,
+          0.4,
+          "9e6b8b7264e989c69b64a5ba3411ca452112088ff2510cff172b7896b617694f",
+          0.02515263,
+          1
+        ],
+        [
+          36,
+          0.6,
+          "4501e5ca8385ae356c0e0db6c6f0962bc0937128f89e2f8409e7594a18bc0c61",
+          0.0212081,
+          1
+        ],
+        [
+          65,
+          1.08333333,
+          "68bda11d3fdf3de0d467ecc06ec66d9d1a514e77797adb2624c7327ecb47c895",
+          0.0143145,
+          1
+        ],
+        [
+          80,
+          1.33333333,
+          "9406ebd39cee0c20708be78dcf63fc788f8a87aacac0910e7728d2dc7b905d39",
+          0.02520665,
+          1
+        ],
+        [
+          92,
+          1.53333333,
+          "d59b1627799e9709a8fc4ae9740a554e25dcc9d38f35b40ad754b159e2f24091",
+          0.01539484,
+          1
+        ],
+        [
+          115,
+          1.91666667,
+          "3865e7aee8a1cde61877144705170dc8a6dbf4e91f6e7e69486ed8be15d8a258",
+          0.01596074,
+          1
+        ],
+        [
+          143,
+          2.38333333,
+          "25fd578ed4ae6db3e4effb111248bb8822b4c701a7f101079022c577c51aeb6a",
+          0.02292507,
+          1
+        ],
+        [
+          176,
+          2.93333333,
+          "0b4c1cb23ab64bba725d927f1890e429c5a3ca82ec52718d7cf323bbde85e640",
+          0.0205779,
+          1
+        ],
+        [
+          205,
+          3.41666667,
+          "cba03a4c52f865c6002f50c3d4b43becec3b3cbfb81635fd1162ab15ee791b43",
+          0.02564007,
+          1
+        ],
+        [
+          253,
+          4.21666667,
+          "9e5ce07a6f402ef7360ae9ee7f89dde23bf4052d29edcf6d0ac0f76ecb779399",
+          0.27616577,
+          1
+        ],
+        [
+          299,
+          4.98333333,
+          "9e5ce07a6f402ef7360ae9ee7f89dde23bf4052d29edcf6d0ac0f76ecb779399",
+          0.27616577,
+          1
+        ],
+        [
+          301,
+          5.01666667,
+          "9e5ce07a6f402ef7360ae9ee7f89dde23bf4052d29edcf6d0ac0f76ecb779399",
+          0.27616577,
+          1
+        ],
+        [
+          302,
+          5.03333333,
+          "9e5ce07a6f402ef7360ae9ee7f89dde23bf4052d29edcf6d0ac0f76ecb779399",
+          0.27616577,
+          1
+        ],
+        [
+          360,
+          6,
+          "9e5ce07a6f402ef7360ae9ee7f89dde23bf4052d29edcf6d0ac0f76ecb779399",
+          0.27616577,
+          1
+        ],
+        [
+          415,
+          6.91666667,
+          "9e5ce07a6f402ef7360ae9ee7f89dde23bf4052d29edcf6d0ac0f76ecb779399",
+          0.27616577,
+          1
+        ],
+        [
+          493,
+          8.21666667,
+          "de542afb2521f24246d178186ecd67092244bc1c4873fe68dd22b6ae3f8dbb54",
+          0.24015958,
+          1
+        ],
+        [
+          575,
+          9.58333333,
+          "454b21b0088df77599342f97085d995d7a91fb7a1926110e38d40ebb847afee7",
+          0.14661757,
+          1
+        ]
+      ]
+    },
+    {
+      "run": 49149285810,
+      "workflow": "f1e835e493f9d91508726cd4f8cd2a5d28900824",
+      "raw": 16691570453,
+      "bytes": 14205,
+      "sha256": "155de3bf2917cb3b87ae06a205dca7ec83738f5f4e825e297f62a8040e942188",
+      "until": "2027-01-12T18:53:39Z",
+      "width": 1920,
+      "height": 1080,
+      "browser": "158.0.8127.88",
+      "dpr": 1,
+      "drawing": {
+        "width": 1821,
+        "height": 962
+      },
+      "columns": [
+        "sample",
+        "t",
+        "sha256 exact optimized and control",
+        "damageAreaFraction",
+        "fullAreaFraction"
+      ],
+      "pairs": [
+        [
+          0,
+          0,
+          "cb6455c5ee6191a3cc53b78106d19c44945ebc97e10e3225f63eb7a9f3df54b7",
+          1,
+          1
+        ],
+        [
+          1,
+          0.01666667,
+          "bddf1d6ca64611682dd38f27b1dd4af2a34e14b15ea7d388d8708eaa3b6c588f",
+          0.04331939,
+          1
+        ],
+        [
+          4,
+          0.06666667,
+          "96f366375e2d47310499dde691497628ee61e5bbd50b582bb77436467a0c6211",
+          0.0344628,
+          1
+        ],
+        [
+          12,
+          0.2,
+          "2acf9ecf6f2202dd1dbcc93e3a27add3e681abe4757b23e75e9fc792ad875f9f",
+          0.02728048,
+          1
+        ],
+        [
+          24,
+          0.4,
+          "3f5198cda6bcd17b41596c600e03bc403a20218a0940b21681c341effd2534b2",
+          0.0294217,
+          1
+        ],
+        [
+          36,
+          0.6,
+          "dc5bb467894ac8073e4951d97474d0ab3829cac40adfe4899d16fd68c169613e",
+          0.0251638,
+          1
+        ],
+        [
+          65,
+          1.08333333,
+          "520efbbd185f656badf71026462ffebf074e43b7feb363b03bde952e54fc3eb6",
+          0.01718345,
+          1
+        ],
+        [
+          80,
+          1.33333333,
+          "bfd67762b9bbb8b5b527236342aa0db176510952b57549352cd82401640c9ef1",
+          0.03031735,
+          1
+        ],
+        [
+          92,
+          1.53333333,
+          "fb63b2779ce97bec022d7e508d30a2e90c23c6e5ceb3ad749a41db1000c6fe24",
+          0.01856603,
+          1
+        ],
+        [
+          115,
+          1.91666667,
+          "f6ac8a531cc0d0e8818757eae8c7aa670f938a836d8267563e2abc260254e8e3",
+          0.01953531,
+          1
+        ],
+        [
+          143,
+          2.38333333,
+          "17458de57ecbde2a057c3cb83a08873e2e1bc1bb86d12cdfbabd91d9d39fd839",
+          0.02822465,
+          1
+        ],
+        [
+          176,
+          2.93333333,
+          "e178a67763faa3782a43170b7f8cbf312c30c476c90f2aae936d533cddff6c17",
+          0.02574492,
+          1
+        ],
+        [
+          205,
+          3.41666667,
+          "9e8f3581e888c29817a9a32a052231c589c8a9bc14d5920edfa2348461099cea",
+          0.02154467,
+          1
+        ],
+        [
+          253,
+          4.21666667,
+          "0a97004319b4b60eec85ac9db4c0e3ba06db8043320c5f6c2417f5ede52fcd69",
+          0.27500254,
+          1
+        ],
+        [
+          299,
+          4.98333333,
+          "0a97004319b4b60eec85ac9db4c0e3ba06db8043320c5f6c2417f5ede52fcd69",
+          0.27500254,
+          1
+        ],
+        [
+          301,
+          5.01666667,
+          "0a97004319b4b60eec85ac9db4c0e3ba06db8043320c5f6c2417f5ede52fcd69",
+          0.27500254,
+          1
+        ],
+        [
+          302,
+          5.03333333,
+          "0a97004319b4b60eec85ac9db4c0e3ba06db8043320c5f6c2417f5ede52fcd69",
+          0.27500254,
+          1
+        ],
+        [
+          360,
+          6,
+          "0a97004319b4b60eec85ac9db4c0e3ba06db8043320c5f6c2417f5ede52fcd69",
+          0.27500254,
+          1
+        ],
+        [
+          415,
+          6.91666667,
+          "0a97004319b4b60eec85ac9db4c0e3ba06db8043320c5f6c2417f5ede52fcd69",
+          0.27500254,
+          1
+        ],
+        [
+          493,
+          8.21666667,
+          "91b7779abfac8dd0a3119d997e88e268665da312b84abbc02d3de65814ffec11",
+          0.2353331,
+          1
+        ],
+        [
+          575,
+          9.58333333,
+          "e964ed370aadbcd44f57424dad17f13c8dfb7de511507094a9f33829de77e994",
+          0.13366237,
+          1
+        ]
+      ]
+    },
+    {
+      "run": 49149285810,
+      "workflow": "f1e835e493f9d91508726cd4f8cd2a5d28900824",
+      "raw": 16691091365,
+      "bytes": 8849,
+      "sha256": "17f768c45d59ea9ca26d11c47ef2607acb63b6b8c1b03d2af761468955d58196",
+      "until": "2027-01-12T18:51:23Z",
+      "width": 1280,
+      "height": 720,
+      "browser": "158.0.8127.88",
+      "dpr": 1.25,
+      "drawing": {
+        "width": 1516,
+        "height": 801
+      },
+      "columns": [
+        "sample",
+        "t",
+        "sha256 exact optimized and control",
+        "damageAreaFraction",
+        "fullAreaFraction"
+      ],
+      "pairs": [
+        [
+          0,
+          0,
+          "b0972bf4688fb86248e6116ffc43b43978fb79ffb33d4e855feed6f34bbee724",
+          1,
+          1
+        ],
+        [
+          1,
+          0.01666667,
+          "8f869af112ed225a1b17642e02f02a3a5a26fb71fb5859b871a33dc4cfc198cf",
+          0.03704023,
+          1
+        ],
+        [
+          4,
+          0.06666667,
+          "a17c7039fd14c6204020440e289c259ac7d60d274bf1fa96d851529ddd5b48fd",
+          0.02944698,
+          1
+        ],
+        [
+          12,
+          0.2,
+          "e5e22d930e39049725b11dad07c1d41b6377ebbc08550294eda748137a004f12",
+          0.02315014,
+          1
+        ],
+        [
+          24,
+          0.4,
+          "205abdd156f681a4888f36958607c6490e3a9340602899af00f2d446fedad054",
+          0.02515263,
+          1
+        ],
+        [
+          36,
+          0.6,
+          "27518b680c58640eee49ba1ec6fc1703a29dc9c512f845169f02f9191e281e38",
+          0.0212081,
+          1
+        ],
+        [
+          65,
+          1.08333333,
+          "52a3e199b579dcc54b7fd05dcf5d3fab2e5397c4210a11b5986068bd3f82618c",
+          0.0143145,
+          1
+        ],
+        [
+          80,
+          1.33333333,
+          "067d039d947ef3989a38afcbd62ca967230edf271af948806ee93caf70638fab",
+          0.02520665,
+          1
+        ],
+        [
+          92,
+          1.53333333,
+          "6073f50d1fc9fff60149e00af1aa9f0ad3b8a9c0b5d6c2f47ae8a2f79d0547f2",
+          0.01539484,
+          1
+        ],
+        [
+          115,
+          1.91666667,
+          "ff8bd692b2e1dd61a0a1ac935b0b03b53ed5c7db7268e541cf51f7c039d93483",
+          0.01596074,
+          1
+        ],
+        [
+          143,
+          2.38333333,
+          "f8aa328d5ff80ff9d1a633ef5c708e3d7c55122e01061f58976e39b7f62c4a25",
+          0.02292507,
+          1
+        ],
+        [
+          154,
+          2.56666667,
+          "fddd8b73501391feabed55862beb7a85316247a0ea4e417fc70670f40202a132",
+          0.01941525,
+          1
+        ]
+      ]
+    },
+    {
+      "run": 49149285810,
+      "workflow": "f1e835e493f9d91508726cd4f8cd2a5d28900824",
+      "raw": 16690384811,
+      "bytes": 8859,
+      "sha256": "c17c70eefef154c7dfbdebd5062044794f007a1cd02f868548054c1d97d2aeeb",
+      "until": "2027-01-12T18:51:12Z",
+      "width": 1280,
+      "height": 720,
+      "browser": "158.0.8127.88",
+      "dpr": 2,
+      "drawing": {
+        "width": 2426,
+        "height": 1282
+      },
+      "columns": [
+        "sample",
+        "t",
+        "sha256 exact optimized and control",
+        "damageAreaFraction",
+        "fullAreaFraction"
+      ],
+      "pairs": [
+        [
+          0,
+          0,
+          "755ec9248661f2531d05ac9f7390cb7afd2a5f2651f9cb5b1087220ae68d234b",
+          1,
+          1
+        ],
+        [
+          1,
+          0.01666667,
+          "a2908d7f1b37e75c98a508b11de13f8cde40ccf820b98c7792ff70d914bec40a",
+          0.03704023,
+          1
+        ],
+        [
+          4,
+          0.06666667,
+          "1cdb4d7f271bb61fd5f21c87f69296101d01e397220c55a6f5ecda188c41b2fe",
+          0.02944698,
+          1
+        ],
+        [
+          12,
+          0.2,
+          "0ef8c0960ef847671990ec210982d49adc25ed30f2635095be9579d77ccd1d00",
+          0.02315014,
+          1
+        ],
+        [
+          24,
+          0.4,
+          "dff1d28e47cf85371ad38697d57dcb52208a7261747b7ce6e4f5c7aea5687904",
+          0.02515263,
+          1
+        ],
+        [
+          36,
+          0.6,
+          "059a6995ef3595bc7c7157932f24a47246eb38de57ea4d28c32a0e7ca4a62150",
+          0.0212081,
+          1
+        ],
+        [
+          65,
+          1.08333333,
+          "60493bbb5495f41f985159f303899f2c542e8cf686c44f299bb4b0235752b6f1",
+          0.0143145,
+          1
+        ],
+        [
+          80,
+          1.33333333,
+          "c76efa1fde491f5911e18a7e6ede61c4689cf99bf2c8b70ffa13242d287a0b1f",
+          0.02520665,
+          1
+        ],
+        [
+          92,
+          1.53333333,
+          "daa007f9ea45e47faf615f6cfe05c8ef9114567c14cbbe729519798817bde345",
+          0.01539484,
+          1
+        ],
+        [
+          115,
+          1.91666667,
+          "6b0de227bb65b89e57f4dda6c32488ce53cc26457349c68302e255033d20a311",
+          0.01596074,
+          1
+        ],
+        [
+          143,
+          2.38333333,
+          "0c0e85075363bc7e1953124f7f16f899373a4ee2eb59bef05761da4ba882363c",
+          0.02292507,
+          1
+        ],
+        [
+          154,
+          2.56666667,
+          "c08d90d36b50c2dbfbd62e3abaa7a3a78dcd4ca91bf3796f854155ea8e7313e2",
+          0.01941525,
+          1
+        ]
+      ]
+    },
+    {
+      "run": 49150236599,
+      "workflow": "a07f63240e9b174c40c62df19a1b2255d516cf93",
+      "raw": 16691233365,
+      "bytes": 3328,
+      "sha256": "6699b22b017041fe51c15484a57dacc7b40a75eefa4512a70f86d670129ab8b7",
+      "until": "2027-01-12T18:59:57Z",
+      "width": 1280,
+      "height": 720,
+      "browser": "158.0.8127.88",
+      "dpr": 1,
+      "drawing": {
+        "width": 1213,
+        "height": 641
+      },
+      "columns": [
+        "sample",
+        "t",
+        "sha256 exact optimized and control",
+        "damageAreaFraction",
+        "fullAreaFraction"
+      ],
+      "pairs": [
+        [
+          "first",
+          0.01666667,
+          "147afafe3ff047a99d715538fff8885a927d7a4f2d1ac2060d4300ab0c5ba45b",
+          0.03704023,
+          1
+        ],
+        [
+          "domain-0",
+          0.01666667,
+          "0b5dc506fb89208e8fbacd94f8d748998936f6daed0001b0044ab803aef60289",
+          1,
+          1
+        ],
+        [
+          "body-1",
+          0.01666667,
+          "d4eb215cb1e82ba22408d45a24925dc82947f59f67a50dbbb9b6f3a73461fe26",
+          1,
+          1
+        ],
+        [
+          "domain-2",
+          0.01666667,
+          "0b5dc506fb89208e8fbacd94f8d748998936f6daed0001b0044ab803aef60289",
+          1,
+          1
+        ],
+        [
+          "return",
+          0.03333333,
+          "963405ced979101390a55640d3f64d8c71c1a22fbf7f9d2e0a9b75265aa63371",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "run": 49150236599,
+      "workflow": "a07f63240e9b174c40c62df19a1b2255d516cf93",
+      "raw": 16691072536,
+      "bytes": 3346,
+      "sha256": "3fcbbe95e7c6b77f9bd3c4fed6fe35dd5b4cd0fcd2633fa15295ec98b580fed1",
+      "until": "2027-01-12T18:59:46Z",
+      "width": 1920,
+      "height": 1080,
+      "browser": "158.0.8127.88",
+      "dpr": 1,
+      "drawing": {
+        "width": 1821,
+        "height": 962
+      },
+      "columns": [
+        "sample",
+        "t",
+        "sha256 exact optimized and control",
+        "damageAreaFraction",
+        "fullAreaFraction"
+      ],
+      "pairs": [
+        [
+          "first",
+          0.01666667,
+          "bddf1d6ca64611682dd38f27b1dd4af2a34e14b15ea7d388d8708eaa3b6c588f",
+          0.04331939,
+          1
+        ],
+        [
+          "domain-0",
+          0.01666667,
+          "f0eb3f22c537b5011d9205165edba27799ea0cb190a660ad6420faaa2572f047",
+          1,
+          1
+        ],
+        [
+          "body-1",
+          0.01666667,
+          "4a1e13a0b6634327c60278d36b3c2599a4383d07ee179c06490d12fa5cd81910",
+          1,
+          1
+        ],
+        [
+          "domain-2",
+          0.01666667,
+          "f0eb3f22c537b5011d9205165edba27799ea0cb190a660ad6420faaa2572f047",
+          1,
+          1
+        ],
+        [
+          "return",
+          0.03333333,
+          "7c451cbc771196731b8e692a4f0ce21d3a372a20083711c3d86e1fe5a17798dd",
+          0.00650302,
+          1
+        ]
+      ]
+    }
+  ],
+  "legacy": {
+    "source": "A04 FINAL_CLOCKS.json, 49136958560 ablation. Do not compare across machines as an improvement.",
+    "displayHz": [
+      46.19924,
+      36.98678
+    ],
+    "physicsSubmissionHz": [
+      57.45109,
+      50.94532
+    ]
+  },
+  "goal": 60,
+  "status": "BELOW_TARGET",
+  "realHardware": "NOT_RUN",
+  "evidenceNotes": [
+    "apps: independent 180 physics+GL submissions per arm × two. Neither submitted frames nor timer callbacks necessarily reached the display. Times in ms.",
+    "display: trace Display::FrameDisplayed and simulation + GL in 6s. rateCapture is a separate 4s screencast. roi.changedHz counts changed decoded interior pixels in successive captured frames, not PNG header changes and not a full-stage rate.",
+    "profile: 14.2 s wall sample; partial:center or tail means projected marker visible or out, respectively. Count only physical time + GL work. held-exterior has 0 new GL and supplies no credit. Seconds simulated and wall time differ. Stress: 70 real pointer movements; resolvedHz uses advanced submissions and p95 uses callback gaps. diagnosticOnly is empty clear, never product.",
+    "Full fallback masks only perceived persistence at construction; real target retains original RGBA, MSAA=4, 10 turns, 33 lines. Same engine state and SHA; domain/body/domain series held while framed, not during the two additional steps."
+  ],
+  "integratedProduct": "45516977ec4119618ca80d38d509d0b55b942c45",
+  "scope": "Web component R21; no Web source change at R22. See REUSE.md."
+}
