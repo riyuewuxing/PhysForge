@@ -1,12 +1,12 @@
-name: 'PhysForge A01 close · isolated, same-source classroom candidate'
+name: 'PhysForge A01 palette · isolated, same-source classroom candidate'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-gates.yml']
 permissions: {contents: read}
 env:
-  PF_INPUT: '8ade92c9e00e53e7b282598fff799d2cb7ef4de5'
-  PF_UI_PRODUCT: 'b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb'
+  PF_INPUT: '61c2ddfbac76fbd6b71549b434cdba7ac66ee852'
+  PF_UI_PRODUCT: '61c2ddfbac76fbd6b71549b434cdba7ac66ee852'
   PF_SELECTED: '[]'
   PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts","apps/web/src/stage/e10PoseClock.test.ts","apps/web/src/components/directInk.test.ts","simulations/mech-free-sandbox/rigid-status.test.ts","apps/web/src/stage/lessonClock.test.ts","apps/web/src/stage/classroomPaper.test.ts"]'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: ["original","web","content"]
+        gate: ["types","web"]
     env:
       PF_GATE: '${{ matrix.gate }}'
     steps:
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-close-${{ matrix.gate }}
+          name: a01-palette-${{ matrix.gate }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 21
