@@ -1,0 +1,132 @@
+{
+  "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+  "description": "One reversible batch. No plugin or identity change outside four complete families. Web overlays and independent file scrolling apply only to the current approved surfaces.",
+  "files": [
+    "simulations/mech-block-conveyor/plugin.ts",
+    "simulations/em-ac-generator-rms/plugin.ts",
+    "simulations/exp-electrical-error-lab/geometry.ts",
+    "simulations/wave-vibration-coupling/diagram.ts"
+  ],
+  "new": "simulations/em-ac-generator-rms/resistive-load.test.ts",
+  "before": {
+    "simulations/em-ac-generator-rms/plugin.ts": "bfd7625869a3ee6ee49cc6ed77a0fea5baf62b38",
+    "simulations/mech-block-conveyor/plugin.ts": "2b5e6951dc266a2fca0daaa195d3bc70c76d04b9",
+    "simulations/exp-electrical-error-lab/geometry.ts": "2d3cace90cded8ac2ae33631aca036d431faa622",
+    "apps/web/src/components/SimulationStage.tsx": "becf43681839d5ccfcfe0b60af5798055a7b5c62",
+    "simulations/wave-vibration-coupling/diagram.ts": "e3f1186be3f072c7360307626d758606fc626986",
+    "apps/singlefile-exporter/src/SingleFileApp.tsx": "1814ca17ccaf9a27cf1d4b4b06d30324d0977d29",
+    "apps/web/src/components/DirectScalarControls.tsx": "0c96a5b48f4536bcdd943b4554d85d5725fa3c96"
+  },
+  "apply": [
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "import { beginDirectCaptionPass,",
+      "import { reserveCaptionInk } from './directInk.js';\nimport { beginDirectCaptionPass,"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "          const safeBottom=scope&&scope.height>0&&scope.left<box.left+usable?scope.top-box.top-10:undefined;",
+      "          // These three classroom circuits put the left current reading in\n          // the same lane as the expanded tools. Keep the approved shell.\n          const tool=p.meta.id==='builder-circuit-mna'&&(pm.topology==='closed-power'||pm.topology==='nonlinear-lamp-diode')\n            ? document.querySelector('[data-testid=\"stage-tool-dock\"]')?.getBoundingClientRect() : undefined;\n          const lower=scope&&scope.height>0&&scope.left<box.left+usable?scope.top-box.top-10:undefined;\n          const safeBottom=tool&&tool.height&&tool.top>box.top&&tool.right>box.left+usable*.29\n            ?Math.min(lower??v.height,tool.top-box.top-16):lower;"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "      // B5, N02 and S04 captions have their own screen-space reserve.",
+      "      const useMeasuredInk=measuredCaptionViewport&&!masked&&frame?.t===0&&\n        !latestRef.current.isPlaying&&!requestedStoryDeckRef.current&&(\n        p.meta.id==='mech-block-conveyor'||p.meta.id==='mech-constrained-velocity'&&pm.mode==='wedge-rod'||p.meta.id==='mech-spring-separation'||\n        p.meta.id==='thermo-piston-gas-laws'&&pm.mode==='stop-pin-cylinder'||p.meta.id==='thermo-cycles-kinetic-md'&&pm.mode==='cycle-carnot'||\n        p.meta.id==='wave-vibration-coupling'&&pm.mode==='interference');\n      const waveLane=p.meta.id==='wave-vibration-coupling'&&pm.mode==='interference';\n      if(useMeasuredInk||waveLane||p.meta.id==='mech-dynamic-equilibrium'&&pm.mode==='hemisphere-suspension'){\n        const base=canvas.getBoundingClientRect();\n        const tools=latestRef.current.presentationMode\n          ? '[data-testid=\"fullscreen-controls\"],[data-testid=\"fullscreen-formula\"]'\n          : '[data-testid=\"stage-tool-dock\"],[data-testid=\"floating-scope-dock\"],[data-testid=\"right-control-panel\"]';\n        for(const el of document.querySelectorAll(tools)){\n          const b=el.getBoundingClientRect();\n          if(b.width&&b.height)hostLabelObstacles.push({x:b.left-base.left+b.width/2,y:b.top-base.top+b.height/2,width:b.width+8,height:b.height+8});\n        }\n      }\n      // B5, N02 and S04 captions have their own screen-space reserve."
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "      const finishCaptionPass = beginDirectCaptionPass(ctx, directScalarRoot.current, directScalarSurface.current);\n      try {",
+      "      const finishCaptionPass = beginDirectCaptionPass(ctx, directScalarRoot.current, directScalarSurface.current);\n      // The inner probe owns one synchronous t=0 paint on these surfaces.\n      // It restores the outer scalar probe before any pointer label is drawn.\n      let finishLabels=useMeasuredInk?reserveCaptionInk(ctx,vp.width,vp.height,boxes=>{\n        for(const b of boxes)measuredPaintedInk.push({x:(b.l+b.r)/2,y:(b.t+b.b)/2,width:b.r-b.l,height:b.b-b.t});\n      }):undefined;\n      try {"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "          ...(w01SlopePresentation ? { w01SlopePresentation } : {}),",
+      "          ...(w01SlopePresentation ? { w01SlopePresentation } : {}), ...(waveLane?{hostLabelObstacles}:{}),"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "      // V2 画布直操手柄渲染",
+      "      finishLabels?.();finishLabels=undefined;\n      // V2 画布直操手柄渲染"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "        if(measuredAdvancedCaption||measuredPaperCaption){",
+      "        if(measuredAdvancedCaption||measuredPaperCaption||useMeasuredInk){"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "            if(measuredPaperCaption?h.id!=='tape-ruler-origin':!['double-pendulum-bob1','double-pendulum-bob2'].includes(h.id))continue;",
+      "            if(useMeasuredInk){\n              if(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current)continue;\n              if(!['carrier-initial-velocity','block-initial-velocity','initial-compression','pin-volume','carnot-t-hot','wave-probe','prescribed-speed'].includes(h.id))continue;\n            }else if(measuredPaperCaption?h.id!=='tape-ruler-origin':!['double-pendulum-bob1','double-pendulum-bob2'].includes(h.id))continue;"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "[...reserved,...otherMarkers],measuredPaperCaption?8:1);",
+      "[...reserved,...otherMarkers],measuredPaperCaption||useMeasuredInk?8:1);"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "      } finally { finishCaptionPass?.(); }",
+      "      } finally { finishLabels?.();finishCaptionPass?.(); }"
+    ],
+    [
+      "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||thermalPanelStack||capacitorSlice||electroSlice?'min-h-0':''} ${capacitorSlice||electroSlice||circuitSlice||waveSlice?'overflow-y-auto':''}`}>",
+      "        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||thermalPanelStack||capacitorSlice||electroSlice?'min-h-0':''} ${capacitorSlice||electroSlice||circuitSlice||waveSlice||lcSlice||generatorSlice||constrainedSlice||mechanicsErrorSlice||tallPair?'overflow-y-auto':''}`}>"
+    ],
+    [
+      "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "            style={{ minHeight:circuitSlice?414:waveSlice?340:undefined,",
+      "            style={{ minHeight:circuitSlice?414:waveSlice||lcSlice||generatorSlice||constrainedSlice||mechanicsErrorSlice||tallPair?422:undefined,"
+    ],
+    [
+      "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "  const [params, setParams] = useState<ParamRecord>(() =>",
+      "  // Local height only for the two licensed wave charts and the same\n  // classroom cart that owns a visible input. No other surface is probed.\n  const tallPair=!__PF_NATIVE_FAMILY__&&(\n    acSlice&&(activePresetId==='square-wave-four-phases'||activePresetId==='sine-wave-acceleration')||\n    projectileSlice&&activePresetId==='flat-throw-onto-37deg');\n  const [params, setParams] = useState<ParamRecord>(() =>"
+    ],
+    [
+      "apps/web/src/components/DirectScalarControls.tsx",
+      "  if(!root||!surface?.editable||!root.children.length||!inkOwners.has(surface.source.meta.id))return;",
+      "  if(!root||!surface?.editable||!root.children.length)return;\n  if(!inkOwners.has(surface.source.meta.id)){\n    // The only additional lanes belong to already-mounted, named\n    // classroom inputs. Never ask a restricted plugin for other modes.\n    if(typeof __PF_NATIVE_FAMILY__==='string'&&__PF_NATIVE_FAMILY__)return;\n    const id=root.closest('[data-active-preset]')?.getAttribute('data-active-preset');\n    if(!((id==='square-wave-four-phases'||id==='sine-wave-acceleration')&&root.querySelector('[data-scalar-group=\"ac-classroom-wave\"]')||\n       id==='flat-throw-onto-37deg'&&root.querySelector('[data-scalar-group=\"m04-incline-particle-inputs\"]')))return;\n  }"
+    ],
+    [
+      "apps/web/src/components/DirectScalarControls.tsx",
+      "    const place=placeByInk(candidates,compactLane?[]:taken??[],obstacles,bw,bh,right,viewport.height);",
+      "    const fixedLane=compactLane&&!(typeof __PF_NATIVE_FAMILY__==='undefined'||!__PF_NATIVE_FAMILY__\n      ? group.id==='ac-classroom-wave'||group.id==='m04-incline-particle-inputs':false);\n    const place=placeByInk(candidates,fixedLane?[]:taken??[],obstacles,bw,bh,right,viewport.height);"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')",
+      "(plugin.meta.id==='em-ac-generator-rms'&&(h.id==='duty-cycle'||h.id==='resistive-load'))"
+    ]
+  ],
+  "audit": "For each item assert old text occurs once before substitution. Use exact blobs for files and new. No rewriting model registries, preset identities, numerical engines, printing, controls, sideLesson or authorized scope. Control and viewport restore required.",
+  "surfaces": {
+    "web": [
+      "mech-block-conveyor",
+      "mech-constrained-velocity:wedge-rod",
+      "mech-spring-separation",
+      "thermo-piston-gas-laws:stop-pin-cylinder",
+      "thermo-cycles-kinetic-md:cycle-carnot",
+      "wave-vibration-coupling:interference",
+      "mech-dynamic-equilibrium:hemisphere-suspension",
+      "builder-circuit-mna:closed-power/nonlinear-lamp-diode",
+      "em-ac-generator-rms:sawtooth",
+      "exp-electrical-error-lab:caliper-micrometer/bulb-iv-curve"
+    ],
+    "native": [
+      "mech-block-conveyor:horizontal",
+      "em-ac-generator-rms",
+      "em-lc-rlc-oscillation",
+      "wave-vibration-coupling",
+      "mech-constrained-velocity",
+      "exp-mechanics-error-lab",
+      "exp-electrical-error-lab:caliper-micrometer/bulb-iv-curve"
+    ],
+    "mountedScalarOnly": [
+      "em-ac-field-oscilloscope/square-wave-four-phases",
+      "em-ac-field-oscilloscope/sine-wave-acceleration",
+      "mech-projectile-coupling/flat-throw-onto-37deg"
+    ],
+    "layout": "1024x571/1729x863, both themes and full-screen. .html section real wheel scroll for short screens; chips have no new actions, no extra inspection or plugin access. No apparatus fiction in synthetic waveform: auxiliary resistive ruler loadR 2..30 Ω, t=0 only."
+  }
+}

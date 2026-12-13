@@ -92,7 +92,10 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
         text(l+11/ppm,t+.95*f/ppm,yLabel,'ink','start');
       }else text(outsideX,t-.45*f/ppm,yLabel,'ink','end');
     }else{
-      text(r+.08,xTitleY,xLabel,'ink','end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
+      // Only a short live bulb chart: move the unit to the right of
+      // the last numeral; keep the trial dots, ticks and export IR fixed.
+      const tight=viewportWidth!==undefined&&q.mode==='bulb-iv-curve'&&viewportWidth>=610&&viewportWidth<1150;
+      text(r+.08,xTitleY,xLabel,'ink',tight?'start':'end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
     }
     for(let i=0;i<=nx;i++){
       const p=map(i*dx,0);line(p.x,b-.02,p.x,b+.02);
@@ -217,7 +220,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     text(0,compact?.35:.41,'主尺 '+v.vernierMainMm+' mm + 第 '+j+' 格 × '+fmt(1/N)+' = '+v.vernierReadoutMm.toFixed(2)+' mm','selected');
     text(0,compact?.18:.25,'待测 '+fmt(q.targetVernierMm)+' mm；量化差 '+fmt(v.vernierQuantErrorMm,5)+' mm','muted');
     // True-proportion local magnification of the corresponding three graduations.
-    const k=v.vernierMainMm+j,zoom=.38,zc=-.5,zoomShift=compact?-.12:0,lowerZoomShift=compact?-.06:0;
+    const k=v.vernierMainMm+j,zoom=.38,zc=-.5,zoomShift=compact?-.12:viewportWidth!==undefined&&viewportWidth<1000?-.04:0,lowerZoomShift=compact?-.06:0;
     for(let i=Math.max(0,k-2);i<=Math.min(100,k+2);i++){
       const x=zc+(i-k)*zoom;line(x,.08+zoomShift,x,-.07+zoomShift,i===k?'selected':'ink');
       text(x,.14+zoomShift,String(i),'muted','middle','detail');
