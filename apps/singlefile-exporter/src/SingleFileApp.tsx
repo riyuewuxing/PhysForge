@@ -1218,7 +1218,7 @@ export const SingleFileApp: React.FC = () => {
           <div className="min-w-0">
           <div className="font-bold text-base">{targetPlugin.meta.title}</div>
           <div className="text-xs" data-testid="sf-summary-clock" data-sample-time={summary.t} style={{ color: 'var(--pf-text-muted)' }}>
-            离线课堂单文件切片 · {targetPlugin.meta.textbookRef} · {thermoStaticSlice?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativitySlice?'静态洛伦兹事件 · 调参比较':nuclearSlice?'静态理想化 · 调参比较':atomicSlice?'静态能级与谱线比较':quantumSlice?'静态量子实验 · 调参比较':thermalCycleSlice?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomicSlice?`演示时间 ${summary.t.toFixed(3)} s`:thermalCycleSlice||orbitCompareSlice||relativitySlice?`t* = ${summary.t.toFixed(3)}（约化）`:waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':astroScope?`演示时间 ${summary.t.toFixed(3)} s · t* = ${(summary.observables.tNorm??0).toFixed(3)}（约化）`:deviceScope?`演示时间 ${summary.t.toFixed(3)} s（非物理飞行时间）`:`t = ${summary.t.toFixed(3)} s`}
+            离线课堂单文件切片 · {targetPlugin.meta.textbookRef} · {thermoStaticSlice?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativitySlice?'静态洛伦兹事件 · 调参比较':nuclearSlice?'静态理想化 · 调参比较':atomicSlice?'静态能级与谱线比较':quantumSlice?'静态量子实验 · 调参比较':thermalCycleSlice?'静态解析循环 · 调参比较':thermoSlice?'独立等温状态 · 调参比较':waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':'静态 · 调参比较'):atomicSlice?`演示时间 ${summary.t.toFixed(3)} s`:thermalCycleSlice||orbitCompareSlice||relativitySlice?`t* = ${summary.t.toFixed(3)}（约化）`:waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':astroScope?`演示时间 ${summary.t.toFixed(3)} s · t* = ${(summary.observables.tNorm??0).toFixed(3)}（约化）`:deviceScope?`演示时间 ${summary.t.toFixed(3)} s（非物理飞行时间）`:`t = ${summary.t.toFixed(3)} s`}
           </div>
           </div>
           <button type="button" data-testid="sf-toggle-parameters" aria-expanded={parameterPanelOpen} aria-controls="sf-parameter-panel" onClick={()=>setParameterPanelOpen(v=>!v)} className="pf-touch-target shrink-0 rounded-lg border px-2 py-1 text-xs" style={{borderColor:'var(--pf-border)',color:'var(--pf-text)'}}>{parameterPanelOpen?'收起参数':'展开参数'}</button>
@@ -1456,7 +1456,7 @@ export const SingleFileApp: React.FC = () => {
             className="rounded-xl border p-2 shrink-0"
             id={circuitSlice?'sf-b2-scope-panel':undefined}
             data-testid={circuitSlice?'sf-b2-scope-panel':undefined}
-            hidden={opticalSlice||transformerSlice||waveOpticsSlice||thermoStaticSlice||(staticDivider&&!dividerScopeOpen)}
+            hidden={opticalSlice||transformerSlice||waveOpticsSlice||(staticDivider?!dividerScopeOpen:thermoStaticSlice)}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
           >
             <div data-testid="sf-scope-channels" className={`items-center gap-2 text-xs mb-1 ${compactLayout?'grid grid-cols-2':'flex'}`}>

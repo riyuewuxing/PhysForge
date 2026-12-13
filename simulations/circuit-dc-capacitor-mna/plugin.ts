@@ -453,6 +453,8 @@ export function resolveCircuitWorkbenchCamera(params:CircuitParams,width:number,
 }
 
 export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<CircuitParams, CircuitState>({
+  // A parameter comparison is not elapsed experimental time. Recheck on every edit.
+  timeSemantics: p=>p.topology==='rc-transient'||p.topology==='rc-bridge-charge'?'evolving':'static-analytic',
   meta: {
     id: 'builder-circuit-mna',
     title: '自由拓扑线性与非线性电路建模器 (B2)',

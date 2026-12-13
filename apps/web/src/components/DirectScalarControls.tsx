@@ -96,7 +96,12 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
     }
     // Only the local control moves with the painted frame; React does not re-render at frame rate.
     const right=Math.min(viewport.width,surface.right??viewport.width);
-    const bw=114,bh=30,pad=24;
+    const bw=114,pad=24;
+    let bh=30;
+    if(taken&&!compactLane){
+      child.hidden=false;
+      bh=Math.max(bh,child.querySelector('button')?.offsetHeight??0);
+    }
     if(right<bw+10){child.hidden=true;continue;}
     const obstacles=surface.handles.map(h=>{
       const points=[h.position,...(h.hitSegment?[h.hitSegment.from,h.hitSegment.to]:[])]

@@ -3376,7 +3376,6 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1||measuredLaneModels.includes(p.meta.id))?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
-      } finally { finishCaptionPass?.(); }
       if (inductionFallbackLabels && inductionDrivenIdeal) {
         // This numeric handle is painted by the host *after* Auto-FBD.
         // Reserve its actual idle ink and hover plate, not just the plugin's
@@ -3721,6 +3720,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         ctx.restore();
       }
 
+      } finally { finishCaptionPass?.(); }
       // Atwood's engine caption is already in the first left lane. In the
       // compact studio keep COM/replay in later lanes rather than on top of
       // it or behind the floating inspector. These are screen-space only.
