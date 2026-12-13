@@ -22,25 +22,25 @@
     "root.images": 1350,
     "root.channels": 11327,
     "root.edits": 194,
-    "root.times": 1064,
+    "root.times": 1054,
     "cold.open": 49,
     "magnetPortable.open": 18,
     "pages.open": 35,
     "pages.images": 180,
     "pages.channels": 720,
     "pages.edits": 9,
-    "pages.times": 91,
+    "pages.times": 112,
     "teacherBohr.captures": 2,
     "teacherBohr.objects": 12,
     "teacherBohr.ffmpeg": 236,
     "teacherBohr.browser": 174,
     "magnetTeacher.captures": 18,
     "magnetTeacher.objects": 108,
-    "magnetTeacher.ffmpeg": 345,
-    "magnetTeacher.browser": 289,
+    "magnetTeacher.ffmpeg": 397,
+    "magnetTeacher.browser": 312,
     "chosen.live": 302,
-    "chosen.browser": 15976,
-    "chosen.ffmpeg": 21295,
+    "chosen.browser": 15999,
+    "chosen.ffmpeg": 21347,
     "chosen.objects": 2640,
     "chosen.held": 138
   },
@@ -420,69 +420,57 @@
   "E10visible": {
     "em-3d-magnetic-fields/single-loop-biot-savart": {
       "root": [
+        6,
+        6,
+        6
+      ],
+      "pages": [
+        9,
+        9,
+        9
+      ]
+    },
+    "em-3d-magnetic-fields/uniform-negative-field": {
+      "root": [
+        8,
+        8,
+        8
+      ],
+      "pages": [
+        14,
+        14,
+        14
+      ]
+    },
+    "em-3d-magnetic-fields/finite-solenoid-3d": {
+      "root": [
         7,
         7,
         7
       ],
       "pages": [
-        8,
-        8,
-        8
-      ]
-    },
-    "em-3d-magnetic-fields/uniform-negative-field": {
-      "root": [
-        9,
-        9,
-        9
-      ],
-      "pages": [
         11,
         11,
         11
-      ]
-    },
-    "em-3d-magnetic-fields/finite-solenoid-3d": {
-      "root": [
-        8,
-        8,
-        8
-      ],
-      "pages": [
-        9,
-        9,
-        9
       ]
     },
     "em-3d-magnetic-fields/uniform-zero-field": {
       "root": [
-        11,
-        11,
-        11
+        10,
+        10,
+        10
       ],
       "pages": [
-        13,
-        13,
-        13
+        16,
+        16,
+        16
       ]
     },
     "em-3d-magnetic-fields/uniform-3d-helical-pitch": {
       "root": [
-        9,
-        9,
-        9
-      ],
-      "pages": [
-        10,
-        10,
-        10
-      ]
-    },
-    "em-3d-magnetic-fields/uniform-parallel-only": {
-      "root": [
-        11,
-        11,
-        11
+        8,
+        8,
+        8
       ],
       "pages": [
         13,
@@ -490,40 +478,52 @@
         13
       ]
     },
-    "em-3d-magnetic-fields/helmholtz-uniform-core-3d": {
+    "em-3d-magnetic-fields/uniform-parallel-only": {
       "root": [
-        8,
-        8,
-        8
+        10,
+        10,
+        10
       ],
       "pages": [
-        8,
-        8,
-        8
+        16,
+        16,
+        16
+      ]
+    },
+    "em-3d-magnetic-fields/helmholtz-uniform-core-3d": {
+      "root": [
+        7,
+        7,
+        7
+      ],
+      "pages": [
+        10,
+        10,
+        10
       ]
     },
     "em-3d-magnetic-fields/uniform-negative-charge": {
       "root": [
-        10,
-        10,
-        10
+        9,
+        9,
+        9
       ],
       "pages": [
-        10,
-        10,
-        10
+        12,
+        12,
+        12
       ]
     },
     "em-3d-magnetic-fields/finite-wire-reverse": {
       "root": [
-        9,
-        9,
-        9
+        7,
+        7,
+        7
       ],
       "pages": [
-        9,
-        9,
-        9
+        11,
+        11,
+        11
       ]
     }
   },
@@ -555,7 +555,7 @@
       null
     ],
     [
-      16678179217,
+      16680235266,
       1,
       "001-chalkboard-show.png",
       [
@@ -600,11 +600,23 @@
           "-10.4px"
         ],
         "width": 352,
-        "scroll": 362
+        "scroll": 362,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "oklch(0.704 0.04 256.788)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 5.946803994393923
+          }
+        ]
       }
     ],
     [
-      16678179217,
+      16680235266,
       1,
       "001-projector-show.png",
       [
@@ -649,11 +661,45 @@
           "-10.4px"
         ],
         "width": 352,
-        "scroll": 362
+        "scroll": 362,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "rgb(191, 209, 231)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 10.046963451135053
+          }
+        ],
+        "angle": {
+          "fg": "rgb(179, 191, 206)",
+          "bg": "rgba(8, 17, 31, 0.93)",
+          "ratio": 8.587835538975648
+        },
+        "arrows": [
+          {
+            "fg": "rgb(255, 211, 107)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 11.273714773217847
+          },
+          {
+            "fg": "rgb(251, 113, 133)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 5.950755596255095
+          },
+          {
+            "fg": "rgb(84, 215, 237)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 9.396043060440931
+          }
+        ]
       }
     ],
     [
-      16678368826,
+      16679847763,
       1,
       "001-chalkboard-show.png",
       [
@@ -698,11 +744,23 @@
           "-10.4px"
         ],
         "width": 235,
-        "scroll": 245
+        "scroll": 245,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "oklch(0.704 0.04 256.788)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 5.946803994393923
+          }
+        ]
       }
     ],
     [
-      16678368826,
+      16679847763,
       1,
       "001-projector-show.png",
       [
@@ -747,11 +805,45 @@
           "-10.4px"
         ],
         "width": 235,
-        "scroll": 245
+        "scroll": 245,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "rgb(191, 209, 231)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 10.046963451135053
+          }
+        ],
+        "angle": {
+          "fg": "rgb(179, 191, 206)",
+          "bg": "rgba(8, 17, 31, 0.93)",
+          "ratio": 8.587835538975648
+        },
+        "arrows": [
+          {
+            "fg": "rgb(255, 211, 107)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 11.273714773217847
+          },
+          {
+            "fg": "rgb(251, 113, 133)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 5.950755596255095
+          },
+          {
+            "fg": "rgb(84, 215, 237)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 9.396043060440931
+          }
+        ]
       }
     ],
     [
-      16678544253,
+      16679563539,
       1,
       "001-chalkboard-show.png",
       [
@@ -796,11 +888,23 @@
           "-10.4px"
         ],
         "width": 469,
-        "scroll": 479
+        "scroll": 479,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "oklch(0.704 0.04 256.788)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 5.946803994393923
+          }
+        ]
       }
     ],
     [
-      16678544253,
+      16679563539,
       1,
       "001-projector-show.png",
       [
@@ -845,11 +949,45 @@
           "-10.4px"
         ],
         "width": 469,
-        "scroll": 479
+        "scroll": 479,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "rgb(191, 209, 231)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 10.046963451135053
+          }
+        ],
+        "angle": {
+          "fg": "rgb(179, 191, 206)",
+          "bg": "rgba(8, 17, 31, 0.93)",
+          "ratio": 8.587835538975648
+        },
+        "arrows": [
+          {
+            "fg": "rgb(255, 211, 107)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 11.273714773217847
+          },
+          {
+            "fg": "rgb(251, 113, 133)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 5.950755596255095
+          },
+          {
+            "fg": "rgb(84, 215, 237)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 9.396043060440931
+          }
+        ]
       }
     ],
     [
-      16678947397,
+      16679228690,
       2,
       "002-chalkboard-show.png",
       [
@@ -894,11 +1032,23 @@
           "-10.4px"
         ],
         "width": 187,
-        "scroll": 198
+        "scroll": 198,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "oklch(0.704 0.04 256.788)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 5.946803994393923
+          }
+        ]
       }
     ],
     [
-      16678947397,
+      16679228690,
       2,
       "002-projector-show.png",
       [
@@ -943,11 +1093,45 @@
           "-10.4px"
         ],
         "width": 187,
-        "scroll": 198
+        "scroll": 198,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "rgb(191, 209, 231)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 10.046963451135053
+          }
+        ],
+        "angle": {
+          "fg": "rgb(179, 191, 206)",
+          "bg": "rgba(8, 17, 31, 0.93)",
+          "ratio": 8.587835538975648
+        },
+        "arrows": [
+          {
+            "fg": "rgb(255, 211, 107)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 11.273714773217847
+          },
+          {
+            "fg": "rgb(251, 113, 133)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 5.950755596255095
+          },
+          {
+            "fg": "rgb(84, 215, 237)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 9.396043060440931
+          }
+        ]
       }
     ],
     [
-      16679320562,
+      16680027129,
       1,
       "001-chalkboard-show.png",
       [
@@ -992,11 +1176,23 @@
           "-10.4px"
         ],
         "width": 704,
-        "scroll": 714
+        "scroll": 714,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "oklch(0.704 0.04 256.788)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 5.946803994393923
+          }
+        ]
       }
     ],
     [
-      16679320562,
+      16680027129,
       1,
       "001-projector-show.png",
       [
@@ -1041,7 +1237,41 @@
           "-10.4px"
         ],
         "width": 704,
-        "scroll": 714
+        "scroll": 714,
+        "darkPlate": [
+          {
+            "fg": "oklch(0.968 0.007 247.896)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 14.277214015602446
+          },
+          {
+            "fg": "rgb(191, 209, 231)",
+            "bg": "rgba(7, 12, 18, 0.9)",
+            "ratio": 10.046963451135053
+          }
+        ],
+        "angle": {
+          "fg": "rgb(179, 191, 206)",
+          "bg": "rgba(8, 17, 31, 0.93)",
+          "ratio": 8.587835538975648
+        },
+        "arrows": [
+          {
+            "fg": "rgb(255, 211, 107)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 11.273714773217847
+          },
+          {
+            "fg": "rgb(251, 113, 133)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 5.950755596255095
+          },
+          {
+            "fg": "rgb(84, 215, 237)",
+            "bg": "rgba(8, 17, 31, 0.93)",
+            "ratio": 9.396043060440931
+          }
+        ]
       }
     ]
   ],

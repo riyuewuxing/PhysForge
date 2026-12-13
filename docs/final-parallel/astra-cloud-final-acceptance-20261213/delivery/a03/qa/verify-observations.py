@@ -27,8 +27,8 @@ for x in refs:
  for j,r in enumerate(doc['rows']):
   role=x['scope'];key=r['id']
   ring=key.startswith('em-3d-magnetic-fields/')
-  if role in ('spatial10','magnet10','magnetTeacher10'):
-   assert ring;role=role.removesuffix('10');current=True
+  if role in ('spatial11','magnet11','magnetTeacher11'):
+   assert ring;role=role.removesuffix('11');current=True
   elif role in ('spatial','magnet','magnetTeacher'):
    assert ring
    out['superseded'].setdefault(key,[]).append([aid,j])

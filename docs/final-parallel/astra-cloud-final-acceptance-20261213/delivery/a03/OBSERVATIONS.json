@@ -936,15 +936,15 @@
       "rawDigest": "b7a948b997f728142f601e2187a6bc085d537b73adc3fea4cdb3c370680428d5"
     },
     {
-      "scope": "magnet10",
-      "run": 49120520259,
-      "runner": "12e1cc4b968b300e9fe4a940ffb104f0d8d7ed25",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-magnet-pages-size1",
-      "zip": 16678179217,
-      "digest": "f89058aee5912cf6caa6b5849f9e9df39e4ad949138ae9783c386c1ab4d2384c",
-      "raw": 16678547698,
-      "rawDigest": "2f8fd8679098b016030c07b428eceada48aee280d2f36bf9236374cb0b2ce645"
+      "scope": "magnet11",
+      "run": 49122906996,
+      "runner": "ce37213e88704499ef556335e0b288bed23d3761",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-magnet-pages-size1",
+      "zip": 16680235266,
+      "digest": "a367966a36f6b821be3acdd3ba3bc0f34ec6f109f100f1544f5d51b1ed939cc3",
+      "raw": 16679728464,
+      "rawDigest": "794a9eb493fe134d98505975dd24164038e02d2be3c5db276e41f7ffaf1b8713"
     },
     {
       "scope": "magnetPortable",
@@ -991,15 +991,15 @@
       "rawDigest": "03444ee959b3546259f7042c66595f98a200fedb1b8631de10d9c57db9559da4"
     },
     {
-      "scope": "magnet10",
-      "run": 49120520259,
-      "runner": "12e1cc4b968b300e9fe4a940ffb104f0d8d7ed25",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-magnet-pages-size0",
-      "zip": 16678368826,
-      "digest": "2b6a0affd3d2cbf0ffd307deac65b50049cadffb9054f837ff97d4623b606647",
-      "raw": 16678862471,
-      "rawDigest": "7b5fdfa29387d3403c10e2671c6a9f071e66498278eacd154a975997e9a268b7"
+      "scope": "magnet11",
+      "run": 49122906996,
+      "runner": "ce37213e88704499ef556335e0b288bed23d3761",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-magnet-pages-size0",
+      "zip": 16679847763,
+      "digest": "edf0a9f242af3ea58948dab0b33f8a3260aab0b5ffae0262562a9ea2714b7926",
+      "raw": 16679574005,
+      "rawDigest": "044bad9a59efffbe0193107ac5da3fe189feb9773fc3e4730086d0f2ac37c12f"
     },
     {
       "scope": "teacher8",
@@ -1035,81 +1035,81 @@
       "rawDigest": "0787f1d203b0aec77029ad1f7776132bc2f543a613ff1df3dbdee47ad7e4b595"
     },
     {
-      "scope": "magnet10",
-      "run": 49120520259,
-      "runner": "12e1cc4b968b300e9fe4a940ffb104f0d8d7ed25",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-magnet-pages-size2",
-      "zip": 16678544253,
-      "digest": "d679b9e012617ac9b250e7805f750392c3beb281230daf75e7e1acdcd33985a2",
-      "raw": 16679390040,
-      "rawDigest": "7e1d2b7ab7760799d84b98d8710e2c8a8a8ec9d355ec19f30f958aedff5c1e6a"
+      "scope": "magnet11",
+      "run": 49122906996,
+      "runner": "ce37213e88704499ef556335e0b288bed23d3761",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-magnet-pages-size2",
+      "zip": 16679563539,
+      "digest": "8478579d96944ad351026459d6eb55ac1a32e60a7b086752b4c81589789f0f32",
+      "raw": 16679688227,
+      "rawDigest": "7b8c8f732d79ea761c1e3aa7529c76aff5ba4b44adcfe5fb2f79a86a0992e523"
     },
     {
-      "scope": "spatial10",
-      "run": 49120549480,
-      "runner": "a2e3f899baad10b3fdfb48733465a62239313e6a",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-spatial-root-web-e10",
-      "zip": 16678594648,
-      "digest": "32e86a1d822487d81db8e265f1b17d4b5cf0003e18b0b7477c441807501d8516",
-      "raw": 16679032496,
-      "rawDigest": "0ca582398db2b0bcfc0247cb77ef27ac70689569d87124181a18b134c57ac3a0"
+      "scope": "spatial11",
+      "run": 49122914720,
+      "runner": "8e5f339e1de0edc3059458c13db0c26a2bc91e3e",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-spatial-root-web-e10",
+      "zip": 16679349409,
+      "digest": "88bcd87f522b4b6bb1e3a2fc940f636bd4aa917bac067673fcfc0323a5e1da45",
+      "raw": 16680345833,
+      "rawDigest": "bad63d916dfbe6ee56e6318db4f86ab6fe262870b40428c287c349787acbc574"
     },
     {
-      "scope": "magnetTeacher10",
-      "run": 49120562093,
-      "runner": "b2578d73d7ab28029bdd0dbf0f9deac53fd0377d",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-teacher-pages-0",
-      "zip": 16678823102,
-      "digest": "9dff251e033daa3fb1d4cafec27b6149347a2bfbb5f425b01e78d086acb83941",
-      "raw": 16679036967,
-      "rawDigest": "c5349d842c3c3ee4d955c1c8896123d4936ebbc539a086c211c3204ee6e67f37"
+      "scope": "magnetTeacher11",
+      "run": 49123012473,
+      "runner": "4fd15007159bc8fbd580701af6e562b2083b35be",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-teacher-pages-0",
+      "zip": 16678954933,
+      "digest": "a4d5257df6fabafb262997eca356783a8e23898161c3c6c26e370c39f09caa04",
+      "raw": 16678879998,
+      "rawDigest": "6b9f041a5b4420b93e9f05c551b138ba542ffb164e0e90191ae40fb4866b8db2"
     },
     {
-      "scope": "magnet10",
-      "run": 49120520259,
-      "runner": "12e1cc4b968b300e9fe4a940ffb104f0d8d7ed25",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-magnet-pages-magnet",
-      "zip": 16678947397,
-      "digest": "f1498d25ca72d435d6750c1c2ac2e9bf52a1bd4bc386353ff9cf36f074554996",
-      "raw": 16678822982,
-      "rawDigest": "b811d562c68e4788b89ad2d79274b3372163d65ce7db3b3300e1828668566261"
+      "scope": "magnet11",
+      "run": 49122906996,
+      "runner": "ce37213e88704499ef556335e0b288bed23d3761",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-magnet-pages-magnet",
+      "zip": 16679228690,
+      "digest": "8dff46845059542cfc3b2b2f07b00c808ac4c31020aa59d9a88b242be0ffc470",
+      "raw": 16679438043,
+      "rawDigest": "21a24d0ae5bc92f97e5607693d88c66704780fbba9bb6b38461185562d30c5e4"
     },
     {
-      "scope": "magnetTeacher10",
-      "run": 49120562093,
-      "runner": "b2578d73d7ab28029bdd0dbf0f9deac53fd0377d",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-teacher-root-0",
-      "zip": 16679026149,
-      "digest": "defd22e0a5e0ebf820f9984cbc10450b42628c4a9844cf8b2721c8130286e6a2",
-      "raw": 16679365131,
-      "rawDigest": "65dbd5f084fc4de13450708fca50d9fbb3d2ec339294c4321ba72097e34d4a35"
+      "scope": "magnetTeacher11",
+      "run": 49123012473,
+      "runner": "4fd15007159bc8fbd580701af6e562b2083b35be",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-teacher-root-0",
+      "zip": 16680270609,
+      "digest": "d19e4b997786df14f5e3c6e327bb50f752996e993631afdaee5764fbec16b46d",
+      "raw": 16679224480,
+      "rawDigest": "a68ce6488d86755c4f2700375a025263c4a611ec7bb751dc41703f52ed22ba66"
     },
     {
-      "scope": "magnet10",
-      "run": 49120520259,
-      "runner": "12e1cc4b968b300e9fe4a940ffb104f0d8d7ed25",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-magnet-pages-size3",
-      "zip": 16679320562,
-      "digest": "9d00c954fe1162847aa3274d68e00a6e9df2d9427d719ac2c6a067c2f048083a",
-      "raw": 16679420290,
-      "rawDigest": "97d5f2408fcb6c2f4d7e35c40dd9359bff98231f3be7fe3438a126c752c9361a"
+      "scope": "magnet11",
+      "run": 49122906996,
+      "runner": "ce37213e88704499ef556335e0b288bed23d3761",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-magnet-pages-size3",
+      "zip": 16680027129,
+      "digest": "35fd9ef85fa73cb4175e90e7936d6f12a79fdc41b328ab311593ac8f2b9e0f75",
+      "raw": 16679728689,
+      "rawDigest": "cdde89b875864e7897b4f36b1c7d9b2f275aa280e9952aed621e7e324ad1ab47"
     },
     {
-      "scope": "spatial10",
-      "run": 49120549480,
-      "runner": "a2e3f899baad10b3fdfb48733465a62239313e6a",
-      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "name": "summary-r10-spatial-pages-web-e10",
-      "zip": 16679520107,
-      "digest": "6d4a37d6e560cff9f456cdcd7f376c4a43cbf3eb4fea8693819fd8331577d8e2",
-      "raw": 16678852200,
-      "rawDigest": "2b20b67bfb8dac14f861ca2ef2e078ff3ff20370ea50c4a29ff312c0d05cf36a"
+      "scope": "spatial11",
+      "run": 49122914720,
+      "runner": "8e5f339e1de0edc3059458c13db0c26a2bc91e3e",
+      "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "name": "summary-r11-spatial-pages-web-e10",
+      "zip": 16680002423,
+      "digest": "0a8c8e8b6775bc13da3917ced66bc25c7afe2af3c0221ae23bc49153140d2584",
+      "raw": 16679683095,
+      "rawDigest": "51814c09e332386c8793cfafa138808cf8d3e5b6bf627b5cd375f674cbb1cb39"
     }
   ],
   "complete": true,
@@ -1388,10 +1388,10 @@
   ],
   "bohr": "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
   "sources": {
-    "66d31cc9cb2e833b44f31e1c6bdb775050236443": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
     "b7c843ea10411a3474b7f87e457414d0b81beeae": "798801738170d55d487e5a6c2c30142e330fd430",
     "8049d92b7fa5fa2fef53fe88b0160591c7200bb3": "bd417f7a149e088ab2b19684ebb7f8a93884049a",
     "a1e75ec14eeaf81ff472e0ce04358ca958241666": "358ab155c558652b64c52914ed1f2ad6359d48d3",
-    "f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed": "3097e6c6180d519939bdd688bda0d317684ae5d8"
+    "f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed": "3097e6c6180d519939bdd688bda0d317684ae5d8",
+    "5f720045dc51382fac50f1a1a03026fb56bc3f5d": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6"
   }
 }
