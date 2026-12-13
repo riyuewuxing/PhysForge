@@ -1,4 +1,4 @@
-import { fixedClock } from '../stage/clockPolicy.js';
+import { clockLockedFor } from '../stage/clockPolicy.js';
 import { isDirectObservationPatch } from '../stage/directObservation.js';
 import { create } from 'zustand';
 import type { LessonDocumentV1 } from '@physforge/workspace-vault';
@@ -492,7 +492,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
       scrubTime: null,
       autoFreezeBadge: null,
       paramContextEpoch: s.paramContextEpoch + (contextChanged ? 1 : 0),
-      ...((plugin.getParamFields||plugin.meta.id==='mech-kinematics-chase')?{isPlaying:false}:{}),
+      ...((plugin.getParamFields||plugin.meta.id==='mech-kinematics-chase'||clockLockedFor(plugin,resolved))?{isPlaying:false}:{}),
       ...((plugin.meta.id==='exp-mechanics-error-lab'&&cur.params.scenario!==resolved.scenario)||Object.prototype.hasOwnProperty.call(patch, 'topology')||((plugin.meta.id==='thermo-piston-gas-laws'||plugin.meta.id==='thermo-cycles-kinetic-md'||plugin.meta.id==='modern-rutherford-bohr'||plugin.meta.id==='comp-relativity-quantum-tunneling')&&Object.prototype.hasOwnProperty.call(patch,'mode'))
         ? { oscilloscopeCollapsed: isNonTimeSeriesModel(plugin.meta.id, resolved) }
         : {}),
@@ -516,6 +516,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       activePresetId: null,
       params: entry.beforeParams,
+      ...(clockLockedFor(s.loadedPlugin,entry.beforeParams)?{isPlaying:false}:{}),
       ...w01ModeLayerTransition(s.loadedPlugin.meta.id, s.params.mode, entry.beforeParams.mode, s.activeLayers),
       ...(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario!==entry.beforeParams.scenario?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.beforeParams)}:{}),
       ...((s.loadedPlugin.meta.id==='thermo-piston-gas-laws'||s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'||s.loadedPlugin.meta.id==='modern-rutherford-bohr'||s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling')?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.beforeParams)}:{}),
@@ -542,6 +543,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       activePresetId: null,
       params: entry.afterParams,
+      ...(clockLockedFor(s.loadedPlugin,entry.afterParams)?{isPlaying:false}:{}),
       ...w01ModeLayerTransition(s.loadedPlugin.meta.id, s.params.mode, entry.afterParams.mode, s.activeLayers),
       ...(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario!==entry.afterParams.scenario?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.afterParams)}:{}),
       ...((s.loadedPlugin.meta.id==='thermo-piston-gas-laws'||s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'||s.loadedPlugin.meta.id==='modern-rutherford-bohr'||s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling')?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.afterParams)}:{}),
@@ -561,11 +563,11 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
         : [...s.activeLayers, layerId]
     })),
 
-  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params,s.loadedPlugin.timeSemantics))?false:playing, scrubTime: playing ? null : s.scrubTime,
+  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||clockLockedFor(s.loadedPlugin,s.params))?false:playing, scrubTime: playing ? null : s.scrubTime,
     autoFreezeBadge: playing ? null : s.autoFreezeBadge })),
   togglePlaying: () =>
     set((s) => ({
-      isPlaying: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params,s.loadedPlugin.timeSemantics))?false:!s.isPlaying,
+      isPlaying: (s.isLessonTransitioning||clockLockedFor(s.loadedPlugin,s.params))?false:!s.isPlaying,
       scrubTime: !s.isPlaying ? null : s.scrubTime,
       autoFreezeBadge: !s.isPlaying ? null : s.autoFreezeBadge
     })),
@@ -693,7 +695,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       isPlaying: false,
       scrubTime: null,
-      stepOnceNonce: (s.isLessonTransitioning||fixedClock(s.loadedPlugin.meta.id,s.params,s.loadedPlugin.timeSemantics))?s.stepOnceNonce:s.stepOnceNonce + 1
+      stepOnceNonce: (s.isLessonTransitioning||clockLockedFor(s.loadedPlugin,s.params))?s.stepOnceNonce:s.stepOnceNonce + 1
     })),
   setScrubTime: (t) => set({ scrubTime: t }),
   setTelemetry: (telemetry) => set({ telemetry })

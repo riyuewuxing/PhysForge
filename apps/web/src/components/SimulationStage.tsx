@@ -1,4 +1,4 @@
-import { fixedClock } from '../stage/clockPolicy.js';
+import { clockLockedFor } from '../stage/clockPolicy.js';
 import { advancePhysicalTime, settleFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
 import { beginDirectCaptionPass, DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';
 import { isStockS02Story } from '../presentation/storyCamera.js';
@@ -4110,7 +4110,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         controlSimulation: (action) => {
           const current=latestRef.current;
           const playing = (action === 'play' || action === 'reset-play') &&
-            !fixedClock(current.plugin.meta.id,current.params,current.plugin.timeSemantics);
+            !clockLockedFor(current.plugin,current.params);
           latestRef.current.isPlaying = playing;
           latestRef.current.scrubTime = null;
           storyCallbacksRef.current.onStoryPlaying?.(playing);
@@ -4281,7 +4281,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const { plugin: owner, params: pm } = current;
     const state = simStateRef.current;
     if (state === null || quanta === 0) return null;
-    if (fixedClock(owner.meta.id,pm,owner.timeSemantics)) {
+    if (clockLockedFor(owner,pm)) {
       if (current.isPlaying) {
         current.isPlaying = false;
         lastFrameMsRef.current = null; accumulatorRef.current = 0;

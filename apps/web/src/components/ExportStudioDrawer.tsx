@@ -4,7 +4,7 @@ import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import { createWorldMapper, resolveInitialCameraTransform, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 import { useClassroomStore } from '../store/useClassroomStore.js';
 import '../secondary-reference.css';
-import { fixedClock } from '../stage/clockPolicy.js';
+import { clockLockedFor } from '../stage/clockPolicy.js';
 import {
   copyDiagramPngToClipboard,
   createCanvasWebmRecorder,
@@ -346,7 +346,7 @@ function RecordingTransport() {
   const toggle=()=>{
     const s=useClassroomStore.getState(),p=s.loadedPlugin;
     if(s.isLessonTransitioning||!recordWithClock.has(p.meta.id)||
-       fixedClock(p.meta.id,s.params,p.timeSemantics)||s.telemetry.observables.terminal===1)return;
+       clockLockedFor(p,s.params)||s.telemetry.observables.terminal===1)return;
     s.togglePlaying();
   };
   return <button type="button" className="pf-sec-btn px-3 py-1.5 text-sm"
@@ -370,7 +370,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   const snapshots = useMemo(() => getSnapshotStates(), [getSnapshotStates,previewRevision]);
   const oil = plugin.meta.id==='em-capacitor-millikan' && params.oilDropEnabled===true;
   const hasTransport = oil || (recordWithClock.has(plugin.meta.id) &&
-    !fixedClock(plugin.meta.id,params,plugin.timeSemantics));
+    !clockLockedFor(plugin,params));
   const latestState = useMemo(() => {
     if (snapshots.length > 0) return snapshots[snapshots.length - 1]!.state;
     return plugin.engine.createInitialState(params);

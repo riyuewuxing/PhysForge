@@ -588,7 +588,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
 ];
 export const opticsRayStudioPlugin = Object.assign(defineSimulationPlugin<OpticsParams, OpticsState>({
   // A parameter comparison is not elapsed experimental time. Recheck on every edit.
-  timeSemantics: p=>p.animateSweep&&p.sceneMode!=='double-slit'&&p.sceneMode!=='thin-lens-imaging'?'evolving':'static-analytic',
+  classroomStatic: p=>!p.animateSweep||p.sceneMode==='double-slit'||p.sceneMode==='thin-lens-imaging',
   meta: {
     id: 'builder-optics-ray',
     title: '自由几何光学与波动光学建模器 (B3)',

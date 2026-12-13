@@ -4,7 +4,9 @@ import { circuitDcCapacitorMnaPlugin as circuit } from '../../../../simulations/
 import { opticsRayStudioPlugin as optics } from '../../../../simulations/optics-ray-studio/plugin.js';
 import { expElectricalErrorLabPlugin as bench } from '../../../../simulations/exp-electrical-error-lab/plugin.js';
 import { mechDynamicEquilibriumPlugin as equilibrium } from '../../../../simulations/mech-dynamic-equilibrium/plugin.js';
-import { fixedClock } from './clockPolicy.js';
+import { auditSceneHeadless } from '@physforge/ai-copilot';
+import type { AnySimulationPlugin } from '@physforge/simulations/registry';
+import { clockLockedFor } from './clockPolicy.js';
 
 // Stock identity and the physical reason for each clock are independent
 // of the plugin declaration. The controls must recheck live values too.
@@ -17,8 +19,7 @@ const cases=[
 ];
 function held(x:typeof cases[number],patch:ParamRecord={}){
   const {model:m}=x;
-  const decl=m.timeSemantics as 'static-analytic'|((p:ParamRecord)=>'static-analytic'|'evolving');
-  return fixedClock(m.meta.id,{...x.params,...patch},decl);
+  return clockLockedFor(m as AnySimulationPlugin,{...x.params,...patch});
 }
 describe('static apparatus does not acquire a fictional clock',()=>{
   it('keeps 25 distinct stocks and ten real scans or transients',()=>{
@@ -36,5 +37,20 @@ describe('static apparatus does not acquire a fictional clock',()=>{
       expect(held(x,{topology:'rc-transient'})).toBe(false);
       expect(held(x,{topology:'divider-lamp'})).toBe(true);
     }
+  });
+});
+
+describe('classroom locks preserve the stricter headless solver contract',()=>{
+  for(const x of cases)it(x.model.meta.id+'/'+x.id,async()=>{
+    const model=x.model as AnySimulationPlugin;
+    const check=await auditSceneHeadless({
+      schemaVersion:'2.0',modelId:model.meta.id,presetId:x.id,title:'实验',params:{...x.params},
+      visibleLayers:model.layers.filter(l=>l.defaultVisible).map(l=>l.id)
+    },{pluginResolver:async id=>id===model.meta.id?model:undefined});
+    if(x.id==='closed-power-short-circuit'){
+      expect(check.passed).toBe(false);
+      expect(check.errors.join(' ')).toContain('Undefined or nonfinite observation');
+    }else expect(check.passed,check.errors.join(' ')).toBe(true);
+    expect(model.timeSemantics).toBeUndefined();
   });
 });

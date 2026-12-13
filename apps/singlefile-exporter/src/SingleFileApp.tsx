@@ -327,6 +327,7 @@ export const SingleFileApp: React.FC = () => {
   const measuredScope=baseMeasuredScope||(regenSlice&&params.mode==='regen-brake');
   const mechanicsTapeStatic=mechanicsErrorSlice&&params.scenario==='synthetic-tape';
   const thermoStaticSliceFor=(params:ParamRecord)=>
+    targetPlugin.classroomStatic?.(params)===true||
     (typeof targetPlugin.timeSemantics==='function' ? targetPlugin.timeSemantics(params) : targetPlugin.timeSemantics)==='static-analytic'||
     (mechanicsErrorSlice&&params.scenario==='synthetic-tape')||(thermoSlice&&params.mode!=='stop-pin-cylinder')||(thermalCycleSlice&&params.mode!=='kinetic-md-box')||quantumSlice||(atomicSlice&&params.mode==='bohr')||(nuclearSlice&&params.mode!=='half-life-mc')||(relativitySlice&&params.mode==='minkowski-relativity');
   const thermoStaticSlice=thermoStaticSliceFor(params);
@@ -937,6 +938,10 @@ export const SingleFileApp: React.FC = () => {
     const camera = resolveSliceCamera(latestRef.current.params,viewportRef.current.width,viewportRef.current.height);
     if(!directDragRef.current&&!rollingManualView.current)viewportRef.current = { ...viewportRef.current, ...camera };
     if(simStateRef.current!==null)targetPlugin.engine.disposeState?.(simStateRef.current);
+    if (thermoStaticSlice && latestRef.current.isPlaying) {
+      latestRef.current.isPlaying=false;
+      setIsPlaying(false);
+    }
     const init = targetPlugin.engine.createInitialState(params);
     const obs0 = targetPlugin.engine.computeObservables(init, params);
     simStateRef.current = init;
@@ -1709,7 +1714,7 @@ export const SingleFileApp: React.FC = () => {
                         })
                       );
                       if(legacyScope||relativitySlice||equilibriumSlice||waveOpticsSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&params.mode==='regen-brake')){setIsPlaying(false);setScrubTime(null);}
-                      if(legacyScope||relativitySlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||regenSlice||orbitCompareSlice)setActivePresetId(null);
+                      if(targetPlugin.classroomStatic||legacyScope||relativitySlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||regenSlice||orbitCompareSlice)setActivePresetId(null);
                       setResetNonce((n) => n + 1);
                     }}
                   />
@@ -1735,7 +1740,7 @@ export const SingleFileApp: React.FC = () => {
                       setActivePresetId(null);
                     }
                     if(isDirectObservationPatch(capacitorSlice,params,next)){setActivePresetId(null);setScrubTime(null);return;}
-                    if(legacyScope||mechanicsErrorSlice){setActivePresetId(null);}if(legacyScope||mechanicsErrorSlice||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
+                    if(targetPlugin.classroomStatic||legacyScope||mechanicsErrorSlice){setActivePresetId(null);}if(legacyScope||mechanicsErrorSlice||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
                     setResetNonce((n) => n + 1);
                   }}
                   className="w-full rounded border px-2 py-1.5"

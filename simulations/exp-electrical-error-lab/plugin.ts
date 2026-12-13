@@ -105,7 +105,7 @@ const telemetryChannels = [
 
 export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErrorParams, ElectricalErrorState>({
   // A parameter comparison is not elapsed experimental time. Recheck on every edit.
-  timeSemantics: 'static-analytic',
+  classroomStatic: ()=>true,
   meta: {
     id: 'exp-electrical-error-lab',
     title: '电学核心实验真误差与精密读数台 (X02)',

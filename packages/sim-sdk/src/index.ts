@@ -359,6 +359,10 @@ export interface SimulationPlugin<TParams extends ParamRecord, TState> {
   paramSchema: readonly (string extends keyof TParams ? AnyParamFieldSpec : ParamFieldSpec<TParams>)[];
   presets: readonly PresetSpec<TParams>[];
   engine: SimulationEngine<TParams, TState>;
+  /** A steady apparatus can be edited but a playhead would be misleading.
+   * This presentation lock does NOT certify a zero-step engine or relax the
+   * separate headless timeSemantics contract. Re-read on every parameter set. */
+  classroomStatic?: (params:TParams)=>boolean;
   /** Explicit opt-in for static analytic comparisons; omitted means time-evolving. */
   timeSemantics?: 'static-analytic' | ((params:TParams)=>'static-analytic'|'evolving');
   layers: readonly LayerSpec[];

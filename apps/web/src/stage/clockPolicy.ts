@@ -19,3 +19,10 @@ export function fixedClock(id:string, params:ParamRecord, declaration?:Declarati
     default: return false;
   }
 }
+
+/** A steady lesson may still expose a real numerical step API to researchers. */
+export function clockLockedFor(model:{
+  meta:{id:string}; timeSemantics?:Declaration; classroomStatic?:(params:ParamRecord)=>boolean
+},params:ParamRecord):boolean {
+  return fixedClock(model.meta.id,params,model.timeSemantics)||model.classroomStatic?.(params)===true;
+}
