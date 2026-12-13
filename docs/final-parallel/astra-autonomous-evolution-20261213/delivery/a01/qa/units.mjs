@@ -4,7 +4,7 @@ import { spawnSync,execFileSync } from 'node:child_process';
 const tests=JSON.parse(process.env.PF_NEW_TESTS);
 const file='artifacts/targeted.json';
 assert.equal(new Set(tests).size,tests.length);
-for(const name of tests) if (!['simulations/mech-free-sandbox/cradleFlight.test.ts','simulations/mech-free-sandbox/rigid-status.test.ts'].includes(name)) assert.match(name,/^(apps\/(singlefile-exporter|web)|packages\/sim-sdk)\/src\/[A-Za-z0-9/]+\.test\.ts$/);
+for(const name of tests) if (!['simulations/mech-free-sandbox/cradleFlight.test.ts','simulations/mech-free-sandbox/rigid-status.test.ts','simulations/em-ac-generator-rms/resistive-load.test.ts'].includes(name)) assert.match(name,/^(apps\/(singlefile-exporter|web)|packages\/sim-sdk)\/src\/[A-Za-z0-9/]+\.test\.ts$/);
 const r=spawnSync('pnpm',['exec','vitest','run',...tests,'--reporter=json','--outputFile',file],{stdio:'inherit'});
 const raw=JSON.parse(fs.readFileSync(file));
 const rows=tests.map(test=>{

@@ -318,6 +318,11 @@ export const SingleFileApp: React.FC = () => {
     // an actual stock export without a user scene.
     __INITIAL_PRESET_DATA__ ? __INITIAL_PRESET_DATA__.presetId ?? null : initialPreset?.id ?? null
   );
+  // Local height only for the two licensed wave charts and the same
+  // classroom cart that owns a visible input. No other surface is probed.
+  const tallPair=!__PF_NATIVE_FAMILY__&&(
+    acSlice&&(activePresetId==='square-wave-four-phases'||activePresetId==='sine-wave-acceleration')||
+    projectileSlice&&activePresetId==='flat-throw-onto-37deg');
   const [params, setParams] = useState<ParamRecord>(() =>
     resolvePluginParams(
       targetPlugin.paramSchema,
@@ -1330,11 +1335,11 @@ export const SingleFileApp: React.FC = () => {
       </header>
 
       <main data-layout={tabletPortrait?'tablet-portrait':compactLayout?'compact':'side'} className={`relative flex-1 flex min-h-0 overflow-hidden ${tabletPortrait||thermalPanelStack?'flex-col':''}`}>
-        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||thermalPanelStack||capacitorSlice||electroSlice?'min-h-0':''} ${capacitorSlice||electroSlice||circuitSlice||waveSlice?'overflow-y-auto':''}`}>
+        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||thermalPanelStack||capacitorSlice||electroSlice?'min-h-0':''} ${capacitorSlice||electroSlice||circuitSlice||waveSlice||lcSlice||generatorSlice||constrainedSlice||mechanicsErrorSlice||tallPair?'overflow-y-auto':''}`}>
           <div
             ref={stageBoxRef}
             className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice||electroSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):thermalPanelStack&&parameterPanelOpen?'min-h-[140px]':'min-h-[220px]'}`}
-            style={{ minHeight:circuitSlice?414:waveSlice?340:undefined, borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
+            style={{ minHeight:circuitSlice?414:waveSlice||lcSlice||generatorSlice||constrainedSlice||mechanicsErrorSlice||tallPair?422:undefined, borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&classroomCanvasModeAllowed(params)&&(!(inductionScope||mechanicsSlice)||directPhaseAllowed(params))?'touch-none':''}`}
               onDoubleClick={e=>{

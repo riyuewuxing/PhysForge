@@ -122,6 +122,14 @@ function initialView(p:AcGeneratorParams,v:{width:number;height:number}){
   return {scale:q.scale,offsetRatioX:q.offsetX/v.width,offsetRatioY:q.offsetY/v.height};
 }
 
+// A pure resistive load, NOT a coil gesture. The waveform's own voltage
+// scale remains fixed when the dissipated power changes. The 15 legal
+// rheostat values occupy equal distances on this separate lower scale.
+function resistiveLoadRail(p:AcGeneratorParams,l:GeneratorLayout){
+  const span=l.graph.right-l.graph.left;
+  const left=l.graph.left+.565*span,right=l.graph.left+.985*span;
+  return {left,right,y:l.phaseAxisY,x:left+(right-left)*(p.loadR-2)/28};
+}
 export function dutyRailVisible(p:AcGeneratorParams,layers:ReadonlySet<string>):boolean{
   return p.waveform==='duty-square'&&layers.has('powerFill');
 }
@@ -182,7 +190,14 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
   getControlHandles:(s,p,viewport)=>{
     // Duty changes alter the source law and accumulated Q. Only expose the
     // rail before time advances; the host applies this input from the x phase axis.
-    if(p.waveform!=='duty-square'||s.t!==0)return [];
+    if(s.t!==0)return [];
+    if(p.waveform==='sawtooth'){
+      const g=resistiveLoadRail(p,generatorLayout(p,viewport?.width??1200,viewport?.height??800));
+      return [{id:'resistive-load',label:'负载 R='+p.loadR+' Ω',position:{x:g.x,y:g.y},
+        handleKind:'point',color:'#fbbf24',requiredLayer:'powerFill',showWhenIdle:false,
+        onDrag:wp=>({loadR:Number.isFinite(wp.x)?2+2*Math.round(14*Math.max(0,Math.min(1,(wp.x-g.left)/(g.right-g.left)))):p.loadR})}];
+    }
+    if(p.waveform!=='duty-square')return [];
     const layout=viewport?generatorLayout(p,viewport.width,viewport.height):undefined;
     const g=graph(p,layout);
     return [{id:'duty-cycle',label:'D='+Math.round(p.dutyCycleD*100)+'%',
@@ -218,11 +233,11 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#f472b6',labels:CanvasLabel[]=[];
     // Scale CSS ink for signed generator stock and exact synthetic classroom controls without changing graph geometry.
     const stockSyntheticInk=isStockSyntheticClassroom(p);
-    const calculatedBoost=isGeneratorLoad(p)||stockSyntheticInk?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
+    const calculatedBoost=isGeneratorLoad(p)||stockSyntheticInk||p.waveform==='sawtooth'?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
     // The inner canvas of the real UHD classroom is shorter than the screen.
     // Keep its last three synthetic axis marks at 20 CSS px while leaving
     // compact and all other modes at their measured base typography.
-    const classroomBoost=stockSyntheticInk&&v.width>=3400&&v.height>=1500?Math.max(9,calculatedBoost):calculatedBoost;
+    const classroomBoost=(stockSyntheticInk||p.waveform==='sawtooth')&&v.width>=3400&&v.height>=1500?Math.max(9,calculatedBoost):calculatedBoost;
     const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{
       const q=m.toScreen(x,y),readable=font.replace(/([0-9]+)px/,(_m,n)=>String(Number(n)+classroomBoost)+'px');
       if(layout.portrait){
@@ -299,7 +314,18 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       for(const f of [0,.5,1])label('phase-'+f,phaseX(p,f,layout),layout.phaseTickY,f===0?'0':f===.5?'½':'1',muted,'11px sans-serif');
       const phaseCaption=p.freqHz>0?'t/T · '+(rectified?'源 ':'')+'T='+(1/p.freqHz).toFixed(2)+' s'+
         (s.uPeakV>0?(p.waveform==='half-wave'?' · Tᵤ=T':p.waveform==='full-wave'?' · Tᵤ='+(1/(2*p.freqHz)).toFixed(2)+' s':''):''):'f=0 · 无有限周期';
-      label('phase-axis',mid,layout.phaseAxisY,phaseCaption,muted,'11px sans-serif');
+      if(p.waveform==='sawtooth'){
+        const a=resistiveLoadRail(p,layout),span=g.right-g.left;
+        label('phase-axis',g.left+.135*span,layout.phaseAxisY,phaseCaption,muted,'11px sans-serif');
+        label('load',g.left+.405*span,a.y,'R='+p.loadR+' Ω',gold,'bold 11px sans-serif');
+        line([{x:a.left,y:a.y},{x:a.right,y:a.y}],gold,2);
+        for(let n=0;n<=14;n++){
+          const x=a.left+(a.right-a.left)*n/14,h=n%7===0?.032:.014;
+          line([{x,y:a.y-h},{x,y:a.y+h}],gold);
+        }
+        const point=m.toScreen(a.x,a.y);
+        ctx.fillStyle=gold;ctx.beginPath();ctx.arc(point.x,point.y,Math.max(5,5*classroomMarkScale(v.width,v.height)),0,Math.PI*2);ctx.fill();
+      }else label('phase-axis',mid,layout.phaseAxisY,phaseCaption,muted,'11px sans-serif');
     }
     if(dutyRailVisible(p,layers)){
       const g=graph(p,layout);line([{x:g.left,y:layout.railY},{x:g.right,y:layout.railY}],gold,2);

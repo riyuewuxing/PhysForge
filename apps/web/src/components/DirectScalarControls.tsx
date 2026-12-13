@@ -62,7 +62,15 @@ export function beginDirectCaptionPass(
   root:HTMLDivElement|null,
   surface:DirectScalarSurface|null
 ){
-  if(!root||!surface?.editable||!root.children.length||!inkOwners.has(surface.source.meta.id))return;
+  if(!root||!surface?.editable||!root.children.length)return;
+  if(!inkOwners.has(surface.source.meta.id)){
+    // The only additional lanes belong to already-mounted, named
+    // classroom inputs. Never ask a restricted plugin for other modes.
+    if(typeof __PF_NATIVE_FAMILY__==='string'&&__PF_NATIVE_FAMILY__)return;
+    const id=root.closest('[data-active-preset]')?.getAttribute('data-active-preset');
+    if(!((id==='square-wave-four-phases'||id==='sine-wave-acceleration')&&root.querySelector('[data-scalar-group="ac-classroom-wave"]')||
+       id==='flat-throw-onto-37deg'&&root.querySelector('[data-scalar-group="m04-incline-particle-inputs"]')))return;
+  }
   const {width,height}=surface.viewport;
   return reserveCaptionInk(ctx,width,height,boxes=>{
     const r=ctx.canvas.getBoundingClientRect();
@@ -111,7 +119,9 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
     });
     const candidates=[[x+12,y-15],[x-bw-12,y-15],[x+12,y-bh-32],[x-bw-12,y-bh-32],[x+12,y+32],[x-bw-12,y+32]]
       .map(([l=0,t=0])=>({l:Math.max(5,Math.min(right-bw-5,l)),t:Math.max(5,Math.min(viewport.height-bh-5,t))}));
-    const place=placeByInk(candidates,compactLane?[]:taken??[],obstacles,bw,bh,right,viewport.height);
+    const fixedLane=compactLane&&!(typeof __PF_NATIVE_FAMILY__==='undefined'||!__PF_NATIVE_FAMILY__
+      ? group.id==='ac-classroom-wave'||group.id==='m04-incline-particle-inputs':false);
+    const place=placeByInk(candidates,fixedLane?[]:taken??[],obstacles,bw,bh,right,viewport.height);
     // If no safe lane exists, don't steal a real geometry gesture. The inspector stays available.
     if(!place){child.hidden=true;continue;}
     taken?.push({l:place.l-3,t:place.t-3,r:place.l+bw+3,b:place.t+bh+3});

@@ -1,5 +1,6 @@
 import { clockLockedFor } from '../stage/clockPolicy.js';
 import { advancePhysicalTime, settleFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
+import { reserveCaptionInk } from './directInk.js';
 import { beginDirectCaptionPass, DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';
 import { isStockS02Story } from '../presentation/storyCamera.js';
 import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-3d-magnetic-fields/engine.js';
@@ -1168,7 +1169,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const usable=cur.rightSidebarOpen&&!outside?Math.max(1,Math.min(v.width,panel&&panel.width>0?panel.left-box.left-16:v.width-300)):v.width;
           workbenchLaneRef.current=usable;
           const scope=p.meta.id==='builder-circuit-mna'&&!cur.oscilloscopeCollapsed?document.querySelector<HTMLElement>('[data-testid="floating-scope-dock"]')?.getBoundingClientRect():undefined;
-          const safeBottom=scope&&scope.height>0&&scope.left<box.left+usable?scope.top-box.top-10:undefined;
+          // These three classroom circuits put the left current reading in
+          // the same lane as the expanded tools. Keep the approved shell.
+          const tool=p.meta.id==='builder-circuit-mna'&&(pm.topology==='closed-power'||pm.topology==='nonlinear-lamp-diode')
+            ? document.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect() : undefined;
+          const lower=scope&&scope.height>0&&scope.left<box.left+usable?scope.top-box.top-10:undefined;
+          const safeBottom=tool&&tool.height&&tool.top>box.top&&tool.right>box.left+usable*.29
+            ?Math.min(lower??v.height,tool.top-box.top-16):lower;
           next=p.meta.id==='builder-circuit-mna'?(p as unknown as CircuitStagePlugin).resolveCircuitWorkbenchCamera(pm as CircuitParams,v.width,v.height,usable,safeBottom):(p as unknown as OpticsStagePlugin).resolveOpticsSliceCamera(pm as OpticsParams,v.width,v.height,usable);
         }
         cameraRef.current=next;viewportRef.current={...v,...next};
@@ -3107,6 +3114,22 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const left=Math.max(0,r.left),right=Math.min(vp.width,r.right),top=Math.max(0,r.top),bottom=Math.min(vp.height,r.bottom);
         hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
       }
+      const useMeasuredInk=measuredCaptionViewport&&!masked&&frame?.t===0&&
+        !latestRef.current.isPlaying&&!requestedStoryDeckRef.current&&(
+        p.meta.id==='mech-block-conveyor'||p.meta.id==='mech-constrained-velocity'&&pm.mode==='wedge-rod'||p.meta.id==='mech-spring-separation'||
+        p.meta.id==='thermo-piston-gas-laws'&&pm.mode==='stop-pin-cylinder'||p.meta.id==='thermo-cycles-kinetic-md'&&pm.mode==='cycle-carnot'||
+        p.meta.id==='wave-vibration-coupling'&&pm.mode==='interference');
+      const waveLane=p.meta.id==='wave-vibration-coupling'&&pm.mode==='interference';
+      if(useMeasuredInk||waveLane||p.meta.id==='mech-dynamic-equilibrium'&&pm.mode==='hemisphere-suspension'){
+        const base=canvas.getBoundingClientRect();
+        const tools=latestRef.current.presentationMode
+          ? '[data-testid="fullscreen-controls"],[data-testid="fullscreen-formula"]'
+          : '[data-testid="stage-tool-dock"],[data-testid="floating-scope-dock"],[data-testid="right-control-panel"]';
+        for(const el of document.querySelectorAll(tools)){
+          const b=el.getBoundingClientRect();
+          if(b.width&&b.height)hostLabelObstacles.push({x:b.left-base.left+b.width/2,y:b.top-base.top+b.height/2,width:b.width+8,height:b.height+8});
+        }
+      }
       // B5, N02 and S04 captions have their own screen-space reserve. The model resolver
       // sees the exact same idle/hover rectangle; picking still uses hm only.
       const measuredCaptionLayouts=new Map<string,B5HandleCaption>();
@@ -3310,6 +3333,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const inductionFallbackLabels: import('../stage/autoFbdLabelAvoidance.js').FbdLabelRect[] | undefined =
         inductionFallbackLabelOptIn && showFbd && !masked && !layerSet.has('forceVectors') ? [] : undefined;
       const finishCaptionPass = beginDirectCaptionPass(ctx, directScalarRoot.current, directScalarSurface.current);
+      // The inner probe owns one synchronous t=0 paint on these surfaces.
+      // It restores the outer scalar probe before any pointer label is drawn.
+      let finishLabels=useMeasuredInk?reserveCaptionInk(ctx,vp.width,vp.height,boxes=>{
+        for(const b of boxes)measuredPaintedInk.push({x:(b.l+b.r)/2,y:(b.t+b.b)/2,width:b.r-b.l,height:b.b-b.t});
+      }):undefined;
       try {
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
@@ -3372,7 +3400,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(o01FlatContactStoryRail ? { o01FlatContactStoryRail } : {}),
           ...(inductionFallbackLabels ? { inductionFallbackLabels } : {}),
           ...(inductionIdealForceConnector ? { inductionIdealForceConnector } : {}),
-          ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
+          ...(w01SlopePresentation ? { w01SlopePresentation } : {}), ...(waveLane?{hostLabelObstacles}:{}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1||measuredLaneModels.includes(p.meta.id))?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
@@ -3467,6 +3495,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
       if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height, contactFbdObstacles);
 
+      finishLabels?.();finishLabels=undefined;
       // V2 画布直操手柄渲染
       if(p.meta.id==='stse-em-devices-suite')delete canvas.dataset.s02PaintedHandles;
       if (!masked && v2.getControlHandles) {
@@ -3480,20 +3509,23 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // C02 paints anchored model labels rather than using the shared
         // resolver. Use their actual ink report, then place the two captions.
         // Do not feed the caption dimensions into pointer hit detection.
-        if(measuredAdvancedCaption||measuredPaperCaption){
+        if(measuredAdvancedCaption||measuredPaperCaption||useMeasuredInk){
           const markers=new Map(handles.map(h=>{
             const point=worldToScreen(h.position.x,h.position.y,vp);
             return [h.id,{x:point.x,y:point.y,width:32,height:32}] as const;
           }));
           const reserved:LabelObstacle[]=[...hostLabelObstacles,...measuredPaintedInk];
           for(const h of handles){
-            if(measuredPaperCaption?h.id!=='tape-ruler-origin':!['double-pendulum-bob1','double-pendulum-bob2'].includes(h.id))continue;
+            if(useMeasuredInk){
+              if(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current)continue;
+              if(!['carrier-initial-velocity','block-initial-velocity','initial-compression','pin-volume','carnot-t-hot','wave-probe','prescribed-speed'].includes(h.id))continue;
+            }else if(measuredPaperCaption?h.id!=='tape-ruler-origin':!['double-pendulum-bob1','double-pendulum-bob2'].includes(h.id))continue;
             const point=worldToScreen(h.position.x,h.position.y,vp);
             // Own marker already has the helper's explicit radial gap.
             // Its redundant 32px square incorrectly rejected every 1.35x
             // position at 1733px; other markers remain reserved.
             const otherMarkers=[...markers].filter(([id])=>id!==h.id).map(([,box])=>box);
-            const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),[...reserved,...otherMarkers],measuredPaperCaption?8:1);
+            const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),[...reserved,...otherMarkers],measuredPaperCaption||useMeasuredInk?8:1);
             if(layout){measuredCaptionLayouts.set(h.id,layout);reserved.push(layout.obstacle);}
           }
         }
@@ -3729,7 +3761,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         ctx.restore();
       }
 
-      } finally { finishCaptionPass?.(); }
+      } finally { finishLabels?.();finishCaptionPass?.(); }
       // Atwood's engine caption is already in the first left lane. In the
       // compact studio keep COM/replay in later lanes rather than on top of
       // it or behind the floating inspector. These are screen-space only.
@@ -4987,7 +5019,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 if(h){
                   canvas.setPointerCapture?.(e.pointerId);
                   dragModeRef.current = { kind: 'handle', handle: h, pointerId:e.pointerId,
-                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')||(plugin.meta.id==='mech-shm-resonance'&&h.id==='initial-bob-pose')||(plugin.meta.id==='thermo-cycles-kinetic-md'&&h.id==='carnot-t-hot')||(plugin.meta.id==='em-wireframe-rotation'&&latestRef.current.params.mode==='faraday-disk'&&h.id==='loop-size')?{...effectiveVp}:undefined };
+                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&(h.id==='duty-cycle'||h.id==='resistive-load'))||(plugin.meta.id==='mech-shm-resonance'&&h.id==='initial-bob-pose')||(plugin.meta.id==='thermo-cycles-kinetic-md'&&h.id==='carnot-t-hot')||(plugin.meta.id==='em-wireframe-rotation'&&latestRef.current.params.mode==='faraday-disk'&&h.id==='loop-size')?{...effectiveVp}:undefined };
                   hoveredHandleIdRef.current = h.id;
                   canvas.style.cursor = 'grabbing';
                   if(h.requiredLayer)renderFrameToCanvas();

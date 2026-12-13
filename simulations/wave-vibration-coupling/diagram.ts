@@ -343,6 +343,14 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
       const font=(tone==='ink'?'bold ':'')+px+'px system-ui';
       ctx.font=font;const w=ctx.measureText(q.text).width;
       let x=a.x+(q.align==='end'?-w/2:q.align==='start'?w/2:0),y=a.y;
+      if(p.mode==='interference'&&q.text.startsWith('屏幕热色：')){
+        // Only move the legend if a measured Web instrument would clip it.
+        for(const b of v.hostLabelObstacles??[]){
+          const top=b.y-b.height/2;
+          if(Math.abs(x-b.x)<(w+b.width)/2&&y<top+b.height&&y+px>top&&top>v.height*.55)
+            y=Math.min(y,top-px);
+        }
+      }
       if(lanes&&tone==='muted'){
         if(q.y===-.24&&Number.isInteger(q.x)&&q.text===String(q.x)){
           y=lanes.tickRow;

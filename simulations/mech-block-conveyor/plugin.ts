@@ -197,6 +197,10 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
     const mg=p.massBlock*CLASSROOM_GRAVITY;
     const magnitude=Math.abs(s.frictionOnBlockN);
     const covered=autoFbd&&magnitude>=Math.max(mg,magnitude)*1e-6;
+    // In the ordinary lesson, too, the glyph resolver must see the real
+    // strokes. Otherwise v₁ appearing one step later displaces f₁ onto its
+    // own arrow. Auto FBD continues to supply its pre-existing shared list.
+    const localStrokes=sharedObstacles??(p.systemMode==='conveyor'&&incline(p)===0?[]:undefined);
     const d=contactDiagram(s,p,covered),m=createWorldMapper(vp),paper=vp.theme==='projector';
     const colors:Record<ContactRole,string>=paper?{support:'#334155',block:'#0369a1',trace:'#9d174d',velocity:'#166534',friction:'#9d174d',ink:'#0f172a',event:'#b91c1c'}:{support:'#94a3b8',block:'#38bdf8',trace:'#f472b6',velocity:'#4ade80',friction:'#fbbf24',ink:'#e2e8f0',event:'#fb7185'};
     // CSS viewport scale, not device pixel ratio: projector and UHD need readable marks.
@@ -214,9 +218,9 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
         if(q.kind==='arrow'){
           const ang=Math.atan2(b.y-a.y,b.x-a.x);
           const length=Math.hypot(b.x-a.x,b.y-a.y);
-          if(sharedObstacles&&length>2){
+          if(localStrokes&&length>2){
             const steps=Math.max(1,Math.ceil(length/7));
-            for(let j=0;j<=steps;j++){const t=j/steps,side=j===steps?2*head+4:2*mark+8;sharedObstacles.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,width:side,height:side});}
+            for(let j=0;j<=steps;j++){const t=j/steps,side=j===steps?2*head+4:2*mark+8;localStrokes.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,width:side,height:side});}
           }
           if(length>2){const tip=Math.min(head,length*.45);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.4),b.y-tip*Math.sin(ang-.4));ctx.lineTo(b.x-tip*Math.cos(ang+.4),b.y-tip*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
           if(q.label){
@@ -269,7 +273,7 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
       ctx.restore();
     }
     if(sharedLabels)sharedLabels.push(...labels);
-    else resolveAndDrawLabels(ctx,labels,vp.width,vp.height);
+    else resolveAndDrawLabels(ctx,labels,vp.width,vp.height,localStrokes);
 }
 
 export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
