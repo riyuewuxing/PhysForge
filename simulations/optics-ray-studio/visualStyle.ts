@@ -50,17 +50,17 @@ export function drawTirMediumWindow(ctx:CanvasRenderingContext2D,left:number,rig
   const w=right-left;
   // The reference glass tint is a shallow viewing band. Leave the physical
   // half spaces, ray endpoints, camera bounds and the sole interface unchanged.
-  const tintTop=hit.y+(top-hit.y)*.56,tintBottom=hit.y+(bottom-hit.y)*.56;
+  const tintTop=hit.y+(top-hit.y)*.56,tintBottom=hit.y+(bottom-hit.y)*(paper?.56:.68);
   ctx.save();
   const upper=ctx.createLinearGradient(0,tintTop,0,hit.y);
   // A short feather at the top keeps this a viewing window, not a
   // second optical interface. The rest reads as continuous glass rather
   // than a dark empty half-plane; projector contrast remains unchanged.
-  upper.addColorStop(0,paper?'rgba(56,189,248,.035)':'rgba(91,151,199,.22)');
+  upper.addColorStop(0,paper?'rgba(56,189,248,.035)':'rgba(120,182,231,.31)');
   upper.addColorStop(.09,paper?'rgba(56,189,248,.05)':'rgba(99,159,205,.36)');
   upper.addColorStop(.42,paper?'rgba(56,189,248,.10)':'rgba(112,178,220,.42)');
   upper.addColorStop(.77,paper?'rgba(56,189,248,.16)':'rgba(108,181,229,.43)');
-  upper.addColorStop(1,paper?'rgba(56,189,248,.20)':'rgba(133,201,241,.47)');
+  upper.addColorStop(1,paper?'rgba(56,189,248,.20)':'rgba(104,179,223,.43)');
   ctx.fillStyle=upper;
   ctx.beginPath();ctx.moveTo(left,tintTop);ctx.lineTo(right,tintTop);ctx.lineTo(right,hit.y);ctx.lineTo(left,hit.y);ctx.closePath();ctx.fill();
   // A soft local specular wash provides glass-like depth without extra walls.
@@ -70,6 +70,10 @@ export function drawTirMediumWindow(ctx:CanvasRenderingContext2D,left:number,rig
     wash.addColorStop(0,'rgba(151,213,245,.23)');
     wash.addColorStop(.48,'rgba(106,176,221,.075)');wash.addColorStop(1,'rgba(72,139,184,0)');
     ctx.fillStyle=wash;ctx.fill();
+    const sheen=ctx.createLinearGradient(left,tintTop,right,hit.y);
+    for(const [z,a] of [[0,.12],[.30,.015],[.51,.08],[.68,.14],[.78,0],[1,0]] as const)
+      sheen.addColorStop(z,'rgba(200,228,255,'+a+')');
+    ctx.fillStyle=sheen;ctx.fill();
   }
   const lower=ctx.createLinearGradient(0,hit.y,0,tintBottom);
   lower.addColorStop(0,paper?'rgba(100,116,139,.07)':'rgba(112,138,167,.13)');

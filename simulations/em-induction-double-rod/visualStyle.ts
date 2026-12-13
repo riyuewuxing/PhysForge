@@ -72,6 +72,19 @@ export function drawInductionRail(
     ctx.strokeStyle='#64748b';ctx.lineWidth=1;
     ctx.strokeRect(x1+.5,y-thickness/2+.5,x2-x1-1,thickness-1);
   } else {
+    // E04: a soft cylinder highlight, not an independent conductor.
+    // The span and two fade ends are the actual moving electrical contacts.
+    if(hi>lo+thickness){
+      const specular=ctx.createLinearGradient(lo,0,hi,0);
+      specular.addColorStop(0,'rgba(236,240,251,0)');
+      specular.addColorStop(.17,'rgba(224,233,253,.54)');
+      specular.addColorStop(.68,'rgba(254,254,255,.82)');
+      specular.addColorStop(1,'rgba(213,233,253,0)');
+      ctx.fillStyle=specular;
+      ctx.fillRect(lo,y-thickness*.32,hi-lo,thickness*.11);
+      ctx.fillStyle='rgba(118,139,167,.30)';
+      ctx.fillRect(lo,y+thickness*.24,hi-lo,thickness*.13);
+    }
     const fade=(edge:number,inner:number)=>{
       if(Math.abs(edge-inner)<.5)return;
       const g=ctx.createLinearGradient(edge,0,inner,0);
@@ -121,15 +134,15 @@ export function drawInductionRod(
   if(!projector){
     // A transverse halo, clipped by its own radial falloff, not a second rod.
     // Build in local normalized space so the ends remain softly feathered.
-    ctx.save();ctx.translate(x,(yTop+yBot)/2);ctx.scale(width*2.35,(h+24)*.54);
+    ctx.save();ctx.translate(x,(yTop+yBot)/2);ctx.scale(width*2.75,(h+24)*.55);
     const soft=ctx.createRadialGradient(0,0,0,0,0,1);
-    soft.addColorStop(0,tint+'30');soft.addColorStop(.45,tint+'12');soft.addColorStop(1,tint+'00');
+    soft.addColorStop(0,tint+'42');soft.addColorStop(.45,tint+'18');soft.addColorStop(1,tint+'00');
     ctx.fillStyle=soft;ctx.fillRect(-1,-1,2,2);ctx.restore();
   }
   const metal=ctx.createLinearGradient(left,0,left+width,0);
   metal.addColorStop(0,projector?tint:tint+'bc');
-  metal.addColorStop(.20,core);metal.addColorStop(.40,tint);
-  metal.addColorStop(.76,tint);metal.addColorStop(.92,projector?tint:core+'d0');metal.addColorStop(1,tint);
+  metal.addColorStop(.23,core);metal.addColorStop(.52,tint);
+  metal.addColorStop(.70,tint);metal.addColorStop(.92,projector?tint:core+'8e');metal.addColorStop(1,tint);
   ctx.fillStyle=metal;ctx.shadowColor=tint;ctx.shadowBlur=projector?0:15;
   ctx.beginPath();ctx.roundRect(left,top,width,height,radius);ctx.fill();ctx.shadowBlur=0;
   ctx.fillStyle=projector?'rgba(255,255,255,.48)':'rgba(231,252,255,.48)';

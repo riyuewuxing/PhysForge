@@ -1520,7 +1520,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 // body framing owns this pose, never the teacher or an authored Story.
                 if(hero){
                   const target=controls.target.clone(),distance=camera.position.distanceTo(target);
-                  const direction=new THREE.Vector3().setFromSpherical(new THREE.Spherical(distance,1.45,-.50));
+                  const direction=new THREE.Vector3().setFromSpherical(new THREE.Spherical(distance,1.365,-.618));
                   morph.syncFromOrbitPosition(target.clone().add(direction),target,camera.fov);
                 }
                 const heroFrame={...belowLegend,left:Math.max(belowLegend.left,Math.round(rw*.21)),right:panel?Math.min(belowLegend.right,panel.left-12):belowLegend.right,
@@ -1646,6 +1646,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       const masked=!!(footprint&&e10Damage&&!e10Damage.canKeepStaticPixels&&
         frameParams.geometryType==='finite-solenoid'&&scene.background===magneticBackdrop&&magneticBackdrop&&
         footprint.prepare(renderCamera,e10Moving,rw,rh,renderer.getPixelRatio(),damage));
+      if(masked&&footprint?.region){
+        damage=footprint.region;
+        container.dataset.e10RenderArea=String(damage.width*damage.height/(rw*rh));
+      }
       if(footprint){
         if(!damage&&!masked)footprint.invalidate();
         if(masked)container.dataset.e10MaskArea=String(footprint.fraction);

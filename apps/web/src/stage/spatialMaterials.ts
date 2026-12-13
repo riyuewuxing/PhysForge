@@ -42,14 +42,14 @@ export function e10ConductorRadius(geometryType:string,radiusR:number,turns:numb
 export function e10CopperMaterial(): THREE.MeshPhysicalMaterial {
   // Darker warm copper base and controlled specular reflection retain depth
   // instead of washing the front turns into uniform pale peach.
-  return new THREE.MeshPhysicalMaterial({color:0x985b3c,metalness:.92,roughness:.18,clearcoat:.43,clearcoatRoughness:.14,envMapIntensity:.72});
+  return new THREE.MeshPhysicalMaterial({color:0x9f6043,metalness:.90,roughness:.225,clearcoat:.52,clearcoatRoughness:.19,envMapIntensity:.74});
 }
 export function e10FluxCoreMaterial(vertexColors=false,role:E10FluxRole='meridian'): THREE.MeshBasicMaterial {
   const opacity=role==='meridian'?(vertexColors?.79:.95):(vertexColors?.34:.44);
-  return new THREE.MeshBasicMaterial({color:0x53ccdf,toneMapped:false,transparent:true,opacity,depthWrite:false,vertexColors});
+  return new THREE.MeshBasicMaterial({color:0x66d2e3,toneMapped:false,transparent:true,opacity,depthWrite:false,vertexColors});
 }
 export function e10FluxHaloMaterial(role:E10FluxRole='meridian'): THREE.MeshBasicMaterial {
-  return new THREE.MeshBasicMaterial({color:0x2ebbd7,toneMapped:false,transparent:true,opacity:role==='meridian'?.19:.045,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true});
+  return new THREE.MeshBasicMaterial({color:0x2ebbd7,toneMapped:false,transparent:true,opacity:role==='meridian'?.205:.065,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true});
 }
 /** Smoothly fade the nonphysical floor grid, including the endpoints.
  * This is strictly E10 scenery, not a coordinate or field magnitude encoding. */

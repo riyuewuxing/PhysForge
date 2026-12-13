@@ -73,7 +73,10 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
     () =>
       items.map((item) => ({
         ...item,
-        baseHtml: (compactReflow ? compactFormulaLines(item.latex) : [item.latex]).map(renderLatex),
+        // Rejoin equality continuations in the TIR inspector. Keep the
+        // original TeX for export, spoken text, and stage substitution.
+        baseHtml: (compactReflow ? compactFormulaLines(item.id==='snell-eq'
+          ? item.latex.replaceAll(String.raw`\\{}=`, '=') : item.latex) : [item.latex]).map(renderLatex),
         subHtml: showSubstituted && item.substitutedLatex ? (compactReflow ? compactFormulaLines(item.substitutedLatex) : [item.substitutedLatex]).map(renderLatex) : null
       })),
     [items, compactReflow, showSubstituted]

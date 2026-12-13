@@ -5,8 +5,8 @@ import * as THREE from 'three';
 
 type Rect={x:number;y:number;width:number;height:number};
 type ScreenBox={x0:number;y0:number;x1:number;y1:number};
-const STRIDE=16;
-const MAX_RECTS=256;
+const STRIDE=8;
+const MAX_RECTS=384;
 
 export class E10Footprint {
   private old:ScreenBox[]|null=null;
@@ -30,6 +30,8 @@ export class E10Footprint {
   private live=false;
   private w=0;
   private h=0;
+  private clip:Rect|null=null;
+  get region():Rect|null{return this.live?this.clip:null;}
   get fraction():number {
     if (!this.live) return 1;
     let k=0;for(const v of this.cells)k+=v;
@@ -97,12 +99,28 @@ export class E10Footprint {
         if(!g.drawRange.count)return;
         this.local.multiplyMatrices(this.vp,o.matrixWorld);
         const tail=o.name==='magnetic-particle-trail'||o.name==='magnetic-particle-trail-halo';
+        // Subdivide the shaft in *local* coordinates, never the actual
+        // geometry. Under perspective (w>0), a projected point in the prism
+        // remains a convex combination of the projected prism corners.
+        if(o.name==='magnetic-vector-shaft'&&g instanceof THREE.CylinderGeometry){
+          if(!g.boundingBox)g.computeBoundingBox();
+          if(!g.boundingBox){valid=false;return;}
+          const {min,max}=g.boundingBox;
+          for(let s=0;s<9;s++){
+            for(let j=0;j<8;j++){
+              const y=min.y+(max.y-min.y)*(s+((j>>1)&1))/9;
+              this.p.set(j&1?min.x:max.x,y,j&4?min.z:max.z,1).applyMatrix4(this.local);project();
+            }
+            flush();
+          }
+          return;
+        }
         // Trail: six vertices/ring, 36 indices/link. Keep the connecting
         // ring in BOTH adjacent blocks (not just the two disjoint AABBs).
         const count=tail?6*(1+g.drawRange.count/36):pos.count;
         if(!Number.isInteger(count)||count>pos.count||count<1){valid=false;return;}
         for(let i=0;i<count;){
-          const end=tail?Math.min(i+9*6,count):count;
+          const end=tail?Math.min(i+7*6,count):count;
           for(let j=i;j<end;j++){
             this.p.set(pos.getX(j),pos.getY(j),pos.getZ(j),1).applyMatrix4(this.local);project();
           }
@@ -117,11 +135,18 @@ export class E10Footprint {
     this.nx=Math.ceil(width/STRIDE);this.ny=Math.ceil(height/STRIDE);
     if(this.cells.length!==this.nx*this.ny)this.cells=new Uint8Array(this.nx*this.ny);
     this.cells.fill(0);
-    let n=0;
-    for(const box of old.concat(boxes)){
+    let n=0,minX=width,maxX=0,minY=height,maxY=0;
+    // Avoid drawing the identical area for both the trail core and halo.
+    // Only discard boxes fully enclosed by another, never partial crossings.
+    const kept:ScreenBox[]=[];
+    const area=(b:ScreenBox)=>(b.x1-b.x0)*(b.y1-b.y0);
+    for(const box of old.concat(boxes).sort((a,b)=>area(b)-area(a))){
+      if(kept.some(z=>box.x0>=z.x0&&box.y0>=z.y0&&box.x1<=z.x1&&box.y1<=z.y1))continue;
+      kept.push(box);
       const l=Math.max(box.x0,damage.x),r=Math.min(box.x1,damage.x+damage.width),
         t=Math.max(box.y0,damage.y),b=Math.min(box.y1,damage.y+damage.height);
       if(l>=r||t>=b)continue;
+      minX=Math.min(minX,l);minY=Math.min(minY,t);maxX=Math.max(maxX,r);maxY=Math.max(maxY,b);
       for(let y=Math.floor(t/STRIDE);y<Math.ceil(b/STRIDE);y++)
         this.cells.fill(1,y*this.nx+Math.floor(l/STRIDE),y*this.nx+Math.ceil(r/STRIDE));
       const u=2*l/width-1,v=2*r/width-1,s=1-2*t/height,q=1-2*b/height;
@@ -129,6 +154,7 @@ export class E10Footprint {
       this.data.setXYZ(n++,u,q,0);this.data.setXYZ(n++,v,s,0);this.data.setXYZ(n++,u,s,0);
     }
     if(!n)return false;
+    this.clip={x:minX,y:minY,width:maxX-minX,height:maxY-minY};
     this.geometry.setDrawRange(0,n);this.data.needsUpdate=true;
     return this.live=true;
   }

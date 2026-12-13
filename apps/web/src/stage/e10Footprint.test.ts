@@ -20,6 +20,23 @@ describe('E10 moving primitive coverage (no texture substitution)',()=>{
   expect(mask.overlaps(-.01,.01,-.01,.01)).toBe(false);
   expect(mask.fraction).toBeLessThan(.09);mask.dispose();
  });
+ it('bounds a moving inclined arrow including both end rings while dropping empty corners',()=>{
+   const {c,mask}=fixture(),shaft=new T.Mesh(new T.CylinderGeometry(.012,.012,1,10));
+   shaft.name='magnetic-vector-shaft';shaft.scale.y=3;shaft.rotation.z=Math.PI/4;
+   mask.prepare(c,[shaft],800,600,1,full);shaft.position.x=.1;
+   expect(mask.prepare(c,[shaft],800,600,1,full)).toBe(true);
+   const p=new T.Vector3(),bb=mask.region!;
+   expect(bb.width*bb.height).toBeLessThan(70000);
+   for(const x of [0,.1]){
+     shaft.position.x=x;shaft.updateMatrixWorld();
+     const attr=shaft.geometry.getAttribute('position');
+     for(let k=0;k<attr.count;k++){
+       p.fromBufferAttribute(attr,k).applyMatrix4(shaft.matrixWorld).project(c);
+       expect(mask.overlaps(p.x,p.x,p.y,p.y)).toBe(true);
+     }
+   }
+   expect(mask.overlaps(.21,.25,.28,.34)).toBe(false);mask.dispose();
+ });
  it('fails open to original draw for malformed, near-plane, unsupported or reset scenes',()=>{
   const {c,mesh,sprite,mask}=fixture();const go=()=>mask.prepare(c,[mesh],800,600,1,full);
   expect(go()).toBe(false);expect(go()).toBe(true);mask.invalidate();expect(go()).toBe(false);

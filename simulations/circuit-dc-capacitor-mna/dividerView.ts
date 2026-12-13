@@ -101,7 +101,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   const markScale=classroomMarkScale(viewport.width,viewport.height);
   const classroom=Math.max(1,Math.min(1.72,Math.sqrt(Math.min(viewport.width/1240,viewport.height/640))));
   const f=Math.round(Math.max(11*classroom,Math.min(19*classroom,len(.126))));
-  const wireWidth=Math.max(2.5,Math.min(6,len(.028)));
+  const wireWidth=paper?Math.max(2.5,Math.min(6,len(.028))):Math.max(3.2,Math.min(7,len(.036)));
   function trace(points:Point[],from:string,to=from,width=wireWidth) {
     const ps=points.map(s),first=ps[0]!,last=ps.at(-1)!;
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
@@ -111,7 +111,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
     }
     ctx.strokeStyle=paint;ctx.beginPath();ctx.moveTo(first.x,first.y);
     for(const p of ps.slice(1))ctx.lineTo(p.x,p.y);
-    if(!paper){ctx.shadowColor=from;ctx.shadowBlur=20;ctx.lineWidth=width*1.65;ctx.globalAlpha=.26;ctx.stroke();}
+    if(!paper){ctx.shadowColor=from;ctx.shadowBlur=20;ctx.lineWidth=width*1.80;ctx.globalAlpha=.30;ctx.stroke();}
     ctx.shadowBlur=paper?0:5;ctx.globalAlpha=1;ctx.lineWidth=width;ctx.stroke();
     if(!paper){ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.19)';ctx.lineWidth=Math.max(.6,width*.32);ctx.stroke();}
     ctx.restore();
@@ -214,12 +214,17 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   // The web reference workbench has a documented, measured outside area.
   // With a floating inspector, never guess its position from nominal CSS.
   const original=s(pt(.70,-.02)),far=s(pt(2.12,-.96));
-  const w=far.x-original.x,h=far.y-original.y;
-  const c1=dividerIvAnchor(original,w,h,s(pt(X_NEG,Y_BOTTOM)),viewport.height,viewport.referenceChartLane);
+  const w=far.x-original.x,naturalH=far.y-original.y,wire=s(pt(X_NEG,Y_BOTTOM));
+  // Grow only into a measured, empty chart lane. Maintain the chart fallback
+  // at every zoom on which the original inside anchor is required.
+  const extended=Math.max(naturalH,Math.min(w*.93,(viewport.height-wire.y-13)/1.10));
+  const choose=(h:number)=>dividerIvAnchor(original,w,h,wire,viewport.height,viewport.referenceChartLane);
+  const target=choose(extended),h=target===original?naturalH:extended;
+  const c1=target===original?choose(naturalH):target;
   const c2=pt(c1.x+w,c1.y+h);
   const card=ctx.createLinearGradient(c1.x,c1.y,c2.x,c2.y);card.addColorStop(0,paper?'#fff':'#4b525c');card.addColorStop(.38,paper?'#f8fafc':'#333a44');card.addColorStop(1,paper?'#eef2f6':'#222831');
   ctx.fillStyle=card;ctx.strokeStyle=paper?'#94a3b8':'#5c6570';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(c1.x,c1.y,w,h,Math.max(3,len(.06)));ctx.fill();ctx.stroke();
-  const plotLeft=c1.x+w*.26,plotRight=c1.x+w*.91,plotTop=c1.y+h*.35,plotBottom=c1.y+h*.78;
+  const plotLeft=c1.x+w*.26,plotRight=c1.x+w*.91,plotTop=c1.y+h*.30,plotBottom=c1.y+h*.82;
   // Quiet instrument grid, subordinate to the physical curve and point.
   ctx.save();ctx.strokeStyle=paper?'rgba(100,116,139,.18)':'rgba(180,211,228,.11)';ctx.lineWidth=.75;
   ctx.beginPath();for(const t of [.25,.50,.75]){
@@ -232,7 +237,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   const curve=ctx.createLinearGradient(plotLeft,plotBottom,plotRight,plotTop);curve.addColorStop(0,low);curve.addColorStop(.5,dividerPotentialColor(maxU*.5,maxU,paper));curve.addColorStop(1,dividerPotentialColor(maxU,maxU,paper));
   const area=ctx.createLinearGradient(0,plotTop,0,plotBottom);area.addColorStop(0,paper?'rgba(146,64,14,.15)':'rgba(255,155,106,.22)');area.addColorStop(1,'rgba(103,232,249,.035)');
   ctx.fillStyle=area;ctx.beginPath();ctx.moveTo(plotLeft,plotBottom);samples.forEach(p=>{const q=cp(p.u,p.i);ctx.lineTo(q.x,q.y);});ctx.lineTo(plotRight,plotBottom);ctx.closePath();ctx.fill();
-  ctx.strokeStyle=curve;ctx.lineWidth=Math.max(1.7,len(.018));ctx.beginPath();samples.forEach((p,i)=>{const q=cp(p.u,p.i);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(!paper){ctx.shadowColor='#f0b18a';ctx.shadowBlur=7;}ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle=curve;ctx.lineWidth=Math.max(2.0,len(.021));ctx.beginPath();samples.forEach((p,i)=>{const q=cp(p.u,p.i);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(!paper){ctx.shadowColor='#f0b18a';ctx.shadowBlur=7;}ctx.stroke();ctx.shadowBlur=0;
   const op=cp(lamp,state.branchCurrent2);ctx.fillStyle=warm;ctx.beginPath();ctx.arc(op.x,op.y,Math.max(2,len(.023)),0,Math.PI*2);ctx.fill();
   // Font tracks actual card dimensions (including narrow/tablet and manual zoom),
   // not an unrelated world-length. Cap title and tick widths independently.

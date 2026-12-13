@@ -141,14 +141,24 @@ function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,param
   if(layers.has('normalLine')) {
     const a={x:p.x,y:m.toY(2.14)},b={x:p.x,y:m.toY(-2.14)};
     ctx.strokeStyle=normal;ctx.lineWidth=1.4*detail;ctx.setLineDash([6*detail,6*detail]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);obstacles.push({a,b});
-    const radius=m.len(.49),theta1=degToRad(state.activeAngleDeg),a1=-Math.PI/2-theta1/2;
-    ctx.strokeStyle=warm;ctx.lineWidth=1.6*detail;
-    if(theta1>1e-5){ctx.beginPath();ctx.arc(p.x,p.y,radius,-Math.PI/2-theta1,-Math.PI/2);ctx.stroke();}
+    const radius=m.len(.62),theta1=degToRad(state.activeAngleDeg),a1=-Math.PI/2-theta1/2;
+    // Each sector terminates on the measured normal, not the surface.
+    const markAngle=(end:number,angle:number,color:string)=>{
+      if(!(angle>1e-5))return;
+      if(!paper){
+        const tint=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);
+        tint.addColorStop(0,color+'12');tint.addColorStop(.72,color+'32');tint.addColorStop(1,color+'42');
+        ctx.fillStyle=tint;ctx.beginPath();ctx.moveTo(p.x,p.y);
+        ctx.arc(p.x,p.y,radius,end-angle,end);ctx.closePath();ctx.fill();
+      }
+      ctx.strokeStyle=color;ctx.lineWidth=1.6*detail;
+      ctx.beginPath();ctx.arc(p.x,p.y,radius,end-angle,end);ctx.stroke();
+    };
+    markAngle(-Math.PI/2,theta1,warm);
     add('θ₁ = '+state.activeAngleDeg.toFixed(1)+'°',warm,p.x+(radius+32*detail)*Math.cos(a1),p.y+(radius+32*detail)*Math.sin(a1),'upper',{origin:p,direction:a1,halfAngle:theta1/2,maxRadius:m.len(2.14)});
     if(state.refractedAngleDeg!==null) {
       const theta2=degToRad(state.refractedAngleDeg),a2=Math.PI/2-theta2/2;
-      ctx.strokeStyle=cool;
-      if(theta2>1e-5){ctx.beginPath();ctx.arc(p.x,p.y,radius,Math.PI/2-theta2,Math.PI/2);ctx.stroke();}
+      markAngle(Math.PI/2,theta2,cool);
       add('θ₂ = '+state.refractedAngleDeg.toFixed(1)+'°',cool,p.x+(radius+33*detail)*Math.cos(a2),p.y+(radius+33*detail)*Math.sin(a2),'lower',{origin:p,direction:a2,halfAngle:theta2/2,maxRadius:m.len(2.14)});
     }
   }

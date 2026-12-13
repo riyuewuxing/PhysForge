@@ -2115,3 +2115,45 @@ input[type="range"].pf-slider::-moz-range-thumb {
     padding-block:max(1px,calc(3 * var(--pf-ref-unit) - 2px));
   }
 }
+
+/* Direct classroom comparison. Preserve the enlarged inspector, rail,
+   transport and all independent hit regions. Never dim the paper theme. */
+[data-theme="chalkboard"] #root [data-testid="app-shell"] [data-testid="topbar"] {
+  border-bottom-color:transparent;
+  background:linear-gradient(180deg,#101013,#0d0d0f);
+}
+[data-theme="chalkboard"] #root [data-testid="topbar"] > div:first-child > div:first-child {
+  font-weight:500;letter-spacing:.01em;color:#e6e6e9;
+}
+[data-theme="chalkboard"] #root [data-testid="topbar"] > div:first-child > div:nth-child(2) {
+  font-family:inherit;color:#b4b6be;
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] {
+  background:radial-gradient(ellipse at 7% -5%,rgba(201,208,227,.135),transparent 54%),
+    linear-gradient(152deg,#42444b,#33353b 55%,#2c2d32) !important;
+  box-shadow:0 12px 27px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.17),inset 0 -1px 0 rgba(255,255,255,.06);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] [data-testid="preset-select"] {
+  background-image:linear-gradient(153deg,rgba(207,215,233,.125),transparent 72%);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] [data-testid="formula-card"] {
+  background:linear-gradient(132deg,#1d1e23,#202127);
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.31),0 1px 0 rgba(235,236,240,.08);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-webkit-slider-runnable-track {
+  background:linear-gradient(to right,#68e4f4 0 var(--pf-progress),rgba(164,171,181,.17) var(--pf-progress) 100%);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-webkit-slider-thumb {
+  background:radial-gradient(circle at 34% 26%,#abf8ff,#68e7f5 54%,#50cde0);
+  border-color:#79edf8;box-shadow:0 0 12px rgba(96,227,246,.55);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-moz-range-progress {background:#68e4f4;}
+[data-theme="chalkboard"] #root [data-e10-solenoid-presentation="true"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+  background:linear-gradient(145deg,rgba(29,38,50,.82),rgba(11,15,21,.68));
+  border-color:rgba(173,193,213,.16);border-radius:8px;
+}
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="right-control-panel"] [data-formula-id="snell-eq"] .pf-right-formula .katex {
+    white-space:nowrap;
+  }
+}
