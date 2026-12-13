@@ -1,0 +1,285 @@
+{
+ "tests": [
+  49140581683,
+  49140878908
+ ],
+ "reason": "Finite-height E08 panel and long W row seen in the 1024×571 projector image. Explicitly verify accessibility by real browser touch and wheel while preserving minimum formula font size. Partial visibility before scrolling is not a no-scroll claim.",
+ "raw": [
+  16687570955,
+  16687193964
+ ],
+ "gestures": [
+  {
+   "viewport": [
+    1024,
+    571
+   ],
+   "touch": false,
+   "outerBefore": [
+    0,
+    369,
+    470,
+    "auto"
+   ],
+   "outerAfter": [
+    101,
+    369,
+    470,
+    "auto"
+   ],
+   "innerBefore": [
+    0,
+    137,
+    177,
+    "auto"
+   ],
+   "innerAfter": [
+    40,
+    137,
+    177,
+    "auto"
+   ],
+   "readoutCount": 3,
+   "formulaBefore": {
+    "id": "grid-power",
+    "text": "P=100000.0WPr​+ΔP=92000.0+8000.0W​",
+    "width": 146,
+    "scrollWidth": 173,
+    "x": 0,
+    "font": "12.50",
+    "scrollStyle": "auto",
+    "left": 0,
+    "right": 25
+   },
+   "formulaAfter": {
+    "id": "grid-power",
+    "text": "P=100000.0WPr​+ΔP=92000.0+8000.0W​",
+    "width": 146,
+    "scrollWidth": 173,
+    "x": 27,
+    "font": "12.50",
+    "scrollStyle": "auto",
+    "left": -27,
+    "right": -2
+   },
+   "status": "REACHABLE",
+   "shots": [
+    {
+     "file": "1024-initial.png",
+     "sha256": "927e145c505c4533cb50d31da1683e39b49f23438bd93d36c72af586c92e764d"
+    },
+    {
+     "file": "1024-last.png",
+     "sha256": "bfaf235de7bd285a09605c2d7d21bb20acdca940faf1b9196f2329aec203ecc4"
+    },
+    {
+     "file": "1024-units.png",
+     "sha256": "ce3a42b288ac102a4778d28299ea677f79afc5b953660dde0bfcc681c511e559"
+    }
+   ]
+  },
+  {
+   "viewport": [
+    1280,
+    720
+   ],
+   "touch": true,
+   "outerBefore": [
+    0,
+    466,
+    576,
+    "auto"
+   ],
+   "outerAfter": [
+    110,
+    466,
+    576,
+    "auto"
+   ],
+   "innerBefore": [
+    0,
+    173,
+    214,
+    "auto"
+   ],
+   "innerAfter": [
+    41,
+    173,
+    214,
+    "auto"
+   ],
+   "readoutCount": 3,
+   "formulaBefore": {
+    "id": "grid-power",
+    "text": "P=100000.0WPr​+ΔP=92000.0+8000.0W​",
+    "width": 183,
+    "scrollWidth": 216,
+    "x": 0,
+    "font": "15.63",
+    "scrollStyle": "auto",
+    "left": 0,
+    "right": 30.609375
+   },
+   "formulaAfter": {
+    "id": "grid-power",
+    "text": "P=100000.0WPr​+ΔP=92000.0+8000.0W​",
+    "width": 183,
+    "scrollWidth": 216,
+    "x": 33,
+    "font": "15.63",
+    "scrollStyle": "auto",
+    "left": -33,
+    "right": -2.390625
+   },
+   "status": "REACHABLE",
+   "shots": [
+    {
+     "file": "1280-initial.png",
+     "sha256": "bfff030e2f27b4d7b576b3ecc097d5045cd075054c92f8b821ff301c2ee792d7"
+    },
+    {
+     "file": "1280-last.png",
+     "sha256": "50057130cd2846d1f94c93fd6802c4c1c40976e33c7bfde23fce30b0fe883038"
+    },
+    {
+     "file": "1280-units.png",
+     "sha256": "bc474cc7ddf77e6606fd119bf236b5917c78e068e2023597ef8e2c09170c7ccc"
+    }
+   ]
+  },
+  {
+   "viewport": [
+    820,
+    1180
+   ],
+   "touch": true,
+   "outerBefore": [
+    0,
+    210,
+    367,
+    "auto"
+   ],
+   "outerAfter": [
+    157,
+    210,
+    367,
+    "auto"
+   ],
+   "innerBefore": [
+    0,
+    134,
+    134,
+    "auto"
+   ],
+   "innerAfter": [
+    0,
+    134,
+    134,
+    "auto"
+   ],
+   "readoutCount": 3,
+   "formulaBefore": {
+    "id": "grid-power",
+    "text": "P=100000.0WPr​+ΔP=92000.0+8000.0W​",
+    "width": 770,
+    "scrollWidth": 770,
+    "x": 0,
+    "font": "12.60",
+    "scrollStyle": "auto",
+    "left": 298.78125,
+    "right": -298.796875
+   },
+   "formulaAfter": {
+    "id": "grid-power",
+    "text": "P=100000.0WPr​+ΔP=92000.0+8000.0W​",
+    "width": 770,
+    "scrollWidth": 770,
+    "x": 0,
+    "font": "12.60",
+    "scrollStyle": "auto",
+    "left": 298.78125,
+    "right": -298.796875
+   },
+   "status": "REACHABLE",
+   "shots": [
+    {
+     "file": "820-initial.png",
+     "sha256": "5db7d9c063c5f0b150e4612de195df1dd575db06b09bfc3bdf7115a206a185fd"
+    },
+    {
+     "file": "820-last.png",
+     "sha256": "dadf0005d29d5fc699b0c724393ab0010e6538d3205f678c94fd69680465acd7"
+    }
+   ]
+  },
+  {
+   "viewport": [
+    1920,
+    1080
+   ],
+   "touch": false,
+   "outerBefore": [
+    0,
+    700,
+    840,
+    "auto"
+   ],
+   "outerAfter": [
+    140,
+    700,
+    840,
+    "auto"
+   ],
+   "innerBefore": [
+    0,
+    259,
+    310,
+    "auto"
+   ],
+   "innerAfter": [
+    51,
+    259,
+    310,
+    "auto"
+   ],
+   "readoutCount": 3,
+   "formulaBefore": {
+    "id": "grid-power",
+    "text": "P=100000.0WPr​+ΔP=92000.0+8000.0W​",
+    "width": 276,
+    "scrollWidth": 323,
+    "x": 0,
+    "font": "23.44",
+    "scrollStyle": "auto",
+    "left": 0,
+    "right": 45.015625
+   },
+   "formulaAfter": {
+    "id": "grid-power",
+    "text": "P=100000.0WPr​+ΔP=92000.0+8000.0W​",
+    "width": 276,
+    "scrollWidth": 323,
+    "x": 47,
+    "font": "23.44",
+    "scrollStyle": "auto",
+    "left": -47,
+    "right": -1.984375
+   },
+   "status": "REACHABLE",
+   "shots": [
+    {
+     "file": "1920-initial.png",
+     "sha256": "4ec91c632885f369d4bd2bc508317f198170af5ee1b2a64560d5365253d7f2d8"
+    },
+    {
+     "file": "1920-last.png",
+     "sha256": "9d1a7abd40fdfa4bb28ea965cf361afc939a8f1757cb955a5e18e63d3e4b7412"
+    },
+    {
+     "file": "1920-units.png",
+     "sha256": "9779ede307f51b016bdfb3dc2c053a8dfd8542f0bfb341b6f6b4751148467bc9"
+    }
+   ]
+  }
+ ]
+}
