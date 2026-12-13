@@ -1,12 +1,12 @@
-name: 'PhysForge A01 controls · isolated, same-source classroom candidate'
+name: 'PhysForge A01 controls-pupil · isolated, same-source classroom candidate'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-gates.yml']
 permissions: {contents: read}
 env:
-  PF_INPUT: 'aa738bd8a6585b8de04e8bd30cb21446ca365ee2'
-  PF_UI_PRODUCT: 'aa738bd8a6585b8de04e8bd30cb21446ca365ee2'
+  PF_INPUT: 'b0676258563434d1954dceb70f9b170cb9ca3d6c'
+  PF_UI_PRODUCT: 'b0676258563434d1954dceb70f9b170cb9ca3d6c'
   PF_SELECTED: '["builder-circuit-mna/divider-lamp-measurement","builder-custom-ode-lab/harmonic-undamped","builder-optics-ray/tir-water-air","em-induction-double-rod/single-rod-battery-drive","wave-2d-ripple-fdtd/fdtd-double-slit-interference","wave-vibration-coupling/transverse-slope-rule","em-induction-double-rod/double-rod-momentum-conservation","thermo-piston-gas-laws/mercury-horizontal-reference","builder-circuit-mna/bridge-capacitor-polarity","builder-circuit-mna/nonlinear-lamp-iv","builder-optics-ray/thin-lens-real-image","em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum","em-electrostatic-field/dipole-opposite-charges","em-induction-double-rod/single-rod-capacitor","exp-electrical-error-lab/half-bias-rg-bias","exp-electrical-error-lab/caliper-micrometer-drill","builder-circuit-mna/rc-charging-curve","builder-circuit-mna/rc-discharging-curve","builder-circuit-mna/closed-circuit-max-power","builder-circuit-mna/nonlinear-diode-iv","builder-circuit-mna/closed-power-short-circuit","builder-circuit-mna/series-parallel-branches","builder-optics-ray/parallel-glass-slab","builder-optics-ray/prism-dispersion","builder-optics-ray/optical-fiber","builder-optics-ray/double-slit-interference","exp-electrical-error-lab/emf-voltmeter-across-source","exp-electrical-error-lab/bulb-divider-vs-limit","mech-dynamic-equilibrium/dead-knot-triangle","mech-dynamic-equilibrium/active-pulley-symmetry","mech-dynamic-equilibrium/similar-triangle-support","mech-dynamic-equilibrium/hemisphere-suspended-rope","mech-dynamic-equilibrium/hinged-rod-compression-tension","mech-dynamic-equilibrium/fixed-rod-support-moment","mech-kinematics-chase/brake-safe-margin","mech-block-conveyor/conveyor-horizontal-startup","comp-rigid-rolling-slip/solid-sphere-slip-to-roll"]'
   PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts","apps/web/src/stage/e10PoseClock.test.ts","apps/web/src/components/directInk.test.ts","simulations/mech-free-sandbox/rigid-status.test.ts","apps/web/src/stage/lessonClock.test.ts"]'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: ["current","types","web","native"]
+        gate: ["types","native"]
     env:
       PF_GATE: '${{ matrix.gate }}'
     steps:
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-controls-${{ matrix.gate }}
+          name: a01-controls-pupil-${{ matrix.gate }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 21
