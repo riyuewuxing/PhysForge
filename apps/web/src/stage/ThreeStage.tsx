@@ -1316,7 +1316,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           }
         }
       }
-      if (contextLost || !dirty || now - lastRenderTime < performanceGuard.interval) return;
+      // Do not rate-limit a new E10 physical pose a second time. On a 60 Hz
+      // display, a 16.6 ms rAF interval is real work, not a duplicate of 16.7.
+      // Keep the idle-camera guard and every other classroom policy unchanged.
+      const freshMagneticPose = isMag3d && changed && latestState !== lastSyncedState;
+      if (contextLost || !dirty || (!freshMagneticPose && now - lastRenderTime < performanceGuard.interval)) return;
 
       const renderStart = performance.now();
       if((changed&&(isBoundedStage||isTokamak3d||isMag3d))||fusionThemeChanged)syncLatest();
