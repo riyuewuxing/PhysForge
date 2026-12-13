@@ -20,6 +20,21 @@ describe('E10 moving primitive coverage (no texture substitution)',()=>{
   expect(mask.overlaps(-.01,.01,-.01,.01)).toBe(false);
   expect(mask.fraction).toBeLessThan(.09);mask.dispose();
  });
+ it('retains only bit-identical trail links and repaints any changed vertex or material',()=>{
+   const {c,mask,mesh}=fixture(),g=new T.BufferGeometry(),points=[];
+   for(let i=0;i<25;i++)for(let j=0;j<6;j++)points.push(-3+i*.1,j*.002,0);
+   const attr=new T.Float32BufferAttribute(points,3);
+   g.setAttribute('position',attr);g.setIndex(new Array(24*36).fill(0));g.setDrawRange(0,24*36);
+   const trail=new T.Mesh(g,new T.MeshBasicMaterial({color:0xfbc66b}));trail.name='magnetic-particle-trail';
+   mesh.position.x=1;
+   const go=()=>mask.prepare(c,[mesh,trail],800,600,1,full);
+   expect(go()).toBe(false);mesh.position.y=.1;expect(go()).toBe(true);expect(mask.region!.x).toBeGreaterThan(400);
+   // A subpixel change inside the same bounds must still invalidate the block.
+   attr.setY(20,.0025);expect(go()).toBe(true);expect(mask.region!.x).toBeLessThan(120);
+   expect(go()).toBe(true);expect(mask.region!.x).toBeGreaterThan(400);
+   trail.material.color.setHex(0xeeeeee);expect(go()).toBe(true);expect(mask.region!.x).toBeLessThan(120);
+   trail.visible=false;expect(go()).toBe(true);expect(mask.region!.x).toBeLessThan(120);mask.dispose();
+ });
  it('bounds a moving inclined arrow including both end rings while dropping empty corners',()=>{
    const {c,mask}=fixture(),shaft=new T.Mesh(new T.CylinderGeometry(.012,.012,1,10));
    shaft.name='magnetic-vector-shaft';shaft.scale.y=3;shaft.rotation.z=Math.PI/4;

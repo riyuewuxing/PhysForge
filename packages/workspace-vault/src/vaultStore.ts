@@ -85,6 +85,8 @@ const MAX_ENTRY_BYTES = 8 * 1024 * 1024;
 const MAX_EXPANDED_BYTES = 64 * 1024 * 1024;
 
 export interface VaultStoreOptions {
+  /** Active release's built-in namespace. Never delete another release's keys. */
+  readonly builtinIds?: ReadonlySet<string>;
   /** Must include model-domain and required physics validation at the application boundary. */
   validateLesson?: (raw: unknown) => Promise<LessonDocumentV1>;
   /** Parse historical intent and identify its model; never certify a saved result. */
@@ -174,6 +176,11 @@ export async function migrateVaultSceneToLesson(record: VaultRecord, identity: {
 export class WorkspaceVaultStore {
   private memoryCache = new Map<string, VaultRecord>();
   private rejectedRecords = 0;
+  private unavailable = 0;
+  get unavailableBuiltinCount():number { return this.unavailable; }
+  private inactive(id:unknown):boolean {
+    return typeof id==='string' && id.startsWith('builtin:') && !!this.options.builtinIds && !this.options.builtinIds.has(id);
+  }
   constructor(private readonly options: VaultStoreOptions = {}) {}
   get rejectedRecordCount(): number { return this.rejectedRecords; }
 
@@ -209,11 +216,30 @@ export class WorkspaceVaultStore {
     try {
       const records=await new Promise<VaultRecord[]>((resolve,reject)=>{
         const tx=db.transaction(STORE_NAME,'readonly');
-        const req=tx.objectStore(STORE_NAME).getAll();
+        const store=tx.objectStore(STORE_NAME),raw:unknown[]=[];
+        let unavailable=0;
+        if(this.options.builtinIds){
+          // Query only the count for the reserved namespace. Fetch known
+          // entries by exact key. No unregistered built-in value is opened.
+          const lower=store.getAll(IDBKeyRange.upperBound('builtin:',true));
+          const upper=store.getAll(IDBKeyRange.lowerBound('builtin;'));
+          const total=store.count(IDBKeyRange.bound('builtin:','builtin;',false,true));
+          lower.onsuccess=()=>{for(const r of lower.result)raw.push(r);};
+          upper.onsuccess=()=>{for(const r of upper.result)raw.push(r);};
+          total.onsuccess=()=>{unavailable+=total.result;};
+          for(const id of this.options.builtinIds){
+            if(!id.startsWith('builtin:'))continue;
+            const request=store.get(id);
+            request.onsuccess=()=>{if(request.result!==undefined){unavailable--;raw.push(request.result);}};
+          }
+        }else{
+          const req=store.getAll();req.onsuccess=()=>{for(const r of req.result)raw.push(r);};
+        }
         tx.oncomplete=()=>{
           try{
-            const list=(req.result as unknown[]).map(normalizeRecord).filter((item):item is VaultRecord=>item!==null);
-            this.rejectedRecords=(req.result as unknown[]).length-list.length;
+            const list=raw.map(normalizeRecord).filter((item):item is VaultRecord=>item!==null);
+            this.unavailable=unavailable;
+            this.rejectedRecords=raw.length-list.length;
             resolve(list);
           }catch(error){reject(error);}
         };
@@ -228,6 +254,7 @@ export class WorkspaceVaultStore {
 
   /** Write only after validation; resolve on transaction completion, not on request success. */
   private async writeBatch(records: readonly VaultRecord[], rejectConflicts = false, expectedLessonRevision?: number | null): Promise<VaultPersistence> {
+    for(const record of records)if(this.inactive(record.id))throw new Error('本版本没有该内置资产。未写入数据。');
     const checkConflict = (record: VaultRecord, previous: VaultRecord | null, exists: boolean) => {
       if (expectedLessonRevision !== undefined) {
         if (expectedLessonRevision === null ? exists : previous?.kind !== 'lesson' || previous.source !== 'user' || previous.payload.lesson?.revision !== expectedLessonRevision) {
@@ -392,6 +419,7 @@ export class WorkspaceVaultStore {
   }
 
   async remove(id: string): Promise<void> {
+    if(this.inactive(id))throw new Error('其他版本内置资产保留在原库，不可删除。');
     const db = await openVaultDb().catch(() => null);
     if (!db) { this.memoryCache.delete(id); return; }
     try {
@@ -485,6 +513,12 @@ export class WorkspaceVaultStore {
    * 解析 fflate ZIP 压缩包并合并恢复进入 Vault
    */
   async importZipBytes(zipBytes: Uint8Array): Promise<VaultRecord[]> {
+    return (await this.restoreZip(zipBytes,false)).records;
+  }
+
+  /** Explicit UI restore of this release's records. Counts omitted resources,
+   * never mutates the incoming ZIP and never skips a user's own record. */
+  async restoreZip(zipBytes: Uint8Array, currentOnly:boolean): Promise<{records:VaultRecord[];unavailable:number}> {
     if (zipBytes.byteLength > VAULT_ZIP_MAX_BYTES) throw new Error('Vault ZIP exceeds compressed size limit.');
     const names = new Set<string>();
     let expanded = 0;
@@ -503,14 +537,26 @@ export class WorkspaceVaultStore {
       typeof manifest.recordCount !== 'number' || !Number.isSafeInteger(manifest.recordCount) || manifest.recordCount < 0 ||
       manifest.recordCount !== names.size - 1) throw new Error('Invalid Vault manifest/count.');
     const rawRecords = Object.entries(extracted).filter(([name]) => name !== 'manifest.json').map(([, bytes]) => JSON.parse(strFromU8(bytes)) as unknown);
-    const records = await this.validateImport(rawRecords);
+    if(currentOnly){
+      // Enforce archive uniqueness even for inactive entries, rather than
+      // allowing filtering to turn duplicate or ambiguous IDs into success.
+      const ids=new Set<string>();
+      for(const item of rawRecords){
+        if(!plain(item)||typeof item.id!=='string'||!item.id)throw new Error('Invalid Vault record ID.');
+        if(ids.has(item.id))throw new Error('Duplicate Vault ID: '+item.id);
+        ids.add(item.id);
+      }
+    }
+    const recognized = currentOnly ? rawRecords.filter(row=>!(plain(row)&&row.source==='builtin'&&
+      row.kind==='preset'&&this.inactive(row.id))) : rawRecords;
+    const records = await this.validateImport(recognized);
     if (manifest.schemaVersion === '2.0' && records.some(r => r.kind === 'lesson')) throw new Error('Lesson requires Vault archive 2.1 or later.');
     if (manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && manifest.schemaVersion !== '2.5' && records.some(r => r.kind === 'experiment')) throw new Error('Experiment requires Vault archive 2.2 or later.');
     if (manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && manifest.schemaVersion !== '2.5' && records.some(r=>r.payload.experiment?.evidenceKind==='fft-spectrum')) throw new Error('FFT evidence requires Vault archive 2.3.');
     if(manifest.schemaVersion!=='2.4'&&manifest.schemaVersion!=='2.5'&&records.some(r=>r.kind==='intent-evidence'))throw Error('AI evidence requires Vault archive 2.4.');
     if(manifest.schemaVersion!=='2.5'&&records.some(r=>r.payload.experiment?.sourceIntent))throw Error('Linked AI sweep requires Vault archive 2.5.');
     await this.writeBatch(records, true);
-    return records;
+    return {records,unavailable:rawRecords.length-records.length};
   }
 
   /**

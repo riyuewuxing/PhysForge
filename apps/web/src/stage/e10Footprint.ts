@@ -4,7 +4,10 @@
 import * as THREE from 'three';
 
 type Rect={x:number;y:number;width:number;height:number};
-type ScreenBox={x0:number;y0:number;x1:number;y1:number};
+type Strip={mesh:THREE.Mesh;pose:THREE.Matrix4;material:THREE.MeshBasicMaterial;
+  revision:number;rgb:THREE.Color;opacity:number;index:THREE.BufferAttribute;iv:number;vertices:Float32Array};
+type Span={strip:Strip;start:number;end:number};
+type ScreenBox={x0:number;y0:number;x1:number;y1:number;link?:Span};
 const STRIDE=8;
 const MAX_RECTS=384;
 
@@ -71,10 +74,10 @@ export class E10Footprint {
       const sx=(x/w+1)*width/2,sy=(1-y/w)*height/2;
       x0=Math.min(x0,sx);x1=Math.max(x1,sx);y0=Math.min(y0,sy);y1=Math.max(y1,sy);
     };
-    const flush=()=>{
+    const flush=(link?:Span)=>{
       const a=Math.max(0,Math.floor(x0-pad)),b=Math.max(0,Math.floor(y0-pad)),
         c=Math.min(width,Math.ceil(x1+pad)),d=Math.min(height,Math.ceil(y1+pad));
-      if(c>a&&d>b)boxes.push({x0:a,y0:b,x1:c,y1:d});
+      if(c>a&&d>b)boxes.push({x0:a,y0:b,x1:c,y1:d,...(link?{link}:{})});
       x0=y0=Infinity;x1=y1=-Infinity;
     };
     for(const root of objects){
@@ -119,12 +122,22 @@ export class E10Footprint {
         // ring in BOTH adjacent blocks (not just the two disjoint AABBs).
         const count=tail?6*(1+g.drawRange.count/36):pos.count;
         if(!Number.isInteger(count)||count>pos.count||count<1){valid=false;return;}
+        // An added sample changes the previous end ring. Compare actual
+        // rendered buffers, including the connecting ring, separately for both
+        // meshes. Normals are not used by this unlit solid-color material.
+        const m=o.material;
+        const strip:Strip|undefined=tail&&g.index&&pos.itemSize===3&&!pos.normalized&&
+          pos.array instanceof Float32Array&&m instanceof THREE.MeshBasicMaterial&&
+          !m.map&&!m.alphaMap&&!m.vertexColors&&!m.wireframe
+          ? {mesh:o,pose:this.local.clone(),material:m,revision:m.version,rgb:m.color.clone(),
+             opacity:m.opacity,index:g.index,iv:g.index.version,vertices:pos.array.slice(0,3*count)}
+          : undefined;
         for(let i=0;i<count;){
           const end=tail?Math.min(i+7*6,count):count;
           for(let j=i;j<end;j++){
             this.p.set(pos.getX(j),pos.getY(j),pos.getZ(j),1).applyMatrix4(this.local);project();
           }
-          flush();if(end===count)break;i=end-6;
+          flush(strip?{strip,start:i,end}:undefined);if(end===count)break;i=end-6;
         }
       });
     }
@@ -140,7 +153,30 @@ export class E10Footprint {
     // Only discard boxes fully enclosed by another, never partial crossings.
     const kept:ScreenBox[]=[];
     const area=(b:ScreenBox)=>(b.x1-b.x0)*(b.y1-b.y0);
+    const unchanged=new Set<ScreenBox>();
+    const byStrip=new Map<THREE.Mesh,Map<number,ScreenBox>>();
+    for(const z of old)if(z.link){
+      const key=z.link.strip.mesh;
+      let index=byStrip.get(key);
+      if(!index){index=new Map();byStrip.set(key,index);}
+      index.set(z.link.start,z);
+    }
+    for(const z of boxes)if(z.link){
+      const {strip:x,start,end}=z.link;
+      const before=byStrip.get(x.mesh)?.get(start);
+      if(!before?.link||before.link.end!==end)continue;
+      const y=before.link.strip;
+      if(x.index!==y.index||x.iv!==y.iv||x.material!==y.material||x.revision!==y.revision||
+        x.opacity!==y.opacity||!x.rgb.equals(y.rgb)||!x.pose.equals(y.pose)||
+        z.x0!==before.x0||z.y0!==before.y0||z.x1!==before.x1||z.y1!==before.y1)continue;
+      let same=true;
+      for(let j=start*3;j<end*3;j++)if(!Object.is(x.vertices[j],y.vertices[j])){same=false;break;}
+      if(same){unchanged.add(z);unchanged.add(before);}
+    }
+    // These triangles still draw inside every other primitive's damage so a
+    // changing occluder, arrow or glow cannot punch holes in the trail.
     for(const box of old.concat(boxes).sort((a,b)=>area(b)-area(a))){
+      if(unchanged.has(box))continue;
       if(kept.some(z=>box.x0>=z.x0&&box.y0>=z.y0&&box.x1<=z.x1&&box.y1<=z.y1))continue;
       kept.push(box);
       const l=Math.max(box.x0,damage.x),r=Math.min(box.x1,damage.x+damage.width),

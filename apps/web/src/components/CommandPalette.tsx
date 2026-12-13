@@ -2,7 +2,7 @@ import { lessonIndex } from './classroomIndex.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Archive, FolderSync, Plus, Search, Upload, X } from 'lucide-react';
 import { validateLessonForUse } from '../lessons/lessonValidation.js';
-import { sharedVaultStore } from '../lessons/workspaceVault.js';
+import { builtinVaultAssets, sharedVaultStore } from '../lessons/workspaceVault.js';
 import { LessonEditorPanel } from '../lessons/LessonEditorPanel.js';
 import { createDemoLesson, lessonDemoCatalog } from '../lessons/lessonDemos.js';
 import { applyLessonEdit, emptyLessonHistory, recordLessonEdit, lessonHistoryStep, type LessonEdit } from '../lessons/lessonEditing.js';
@@ -14,54 +14,11 @@ import {
   encodeLessonExchange, decodeLessonExchange, copyImportedLesson, LESSON_EXCHANGE_MAX_BYTES, VAULT_ZIP_MAX_BYTES,
   type LessonVisibility,
   searchGlobalEntries,
-  type BuiltinPresetAsset,
   type DirectoryHandleLike,
   type GlobalSearchEntry,
   type VaultRecord,
   type LessonDocumentV1
 } from '@physforge/workspace-vault';
-
-interface RawContentPresetJson {
-  readonly schemaVersion?: '2.0';
-  readonly modelId: string;
-  readonly presetId?: string;
-  readonly title?: string;
-  readonly notes?: string;
-  readonly params?: ParamRecord;
-  readonly preset?: {
-    id: string;
-    name: string;
-    description?: string;
-    params: ParamRecord;
-  };
-}
-
-const rawBuiltinModules = import.meta.glob<RawContentPresetJson>(
-  '../../../../content/presets/*.json',
-  { eager: true, import: 'default' }
-);
-
-const builtinVaultAssets: BuiltinPresetAsset[] = Object.entries(rawBuiltinModules).map(([filePath, entry]) => {
-  if (entry.preset) {
-    return {
-      id: entry.preset.id,
-      modelId: entry.modelId,
-      title: entry.preset.name,
-      tags: [entry.modelId],
-      params: entry.preset.params,
-      notes: entry.preset.description
-    };
-  }
-  const fallbackId = filePath.split('/').pop()?.replace(/\.json$/, '') ?? entry.modelId;
-  return {
-    id: entry.presetId ?? fallbackId,
-    modelId: entry.modelId,
-    title: entry.title ?? entry.modelId,
-    tags: [entry.modelId, 'V2-SceneDSL'],
-    params: entry.params ?? {},
-    notes: entry.notes
-  };
-});
 
 interface CommandPaletteProps {
   readonly currentModelId: string;
@@ -287,9 +244,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     await runLessonAction(async () => {
       if(file.size>VAULT_ZIP_MAX_BYTES)throw new Error('ZIP 超过压缩文件大小限制。');
       const buf = new Uint8Array(await file.arrayBuffer());
-      const imported = await sharedVaultStore.importZipBytes(buf);
+      const {records:imported,unavailable} = await sharedVaultStore.restoreZip(buf,true);
       await refreshVault();
-      setStatusMsg(`已从 ZIP 恢复 ${imported.length} 条 Vault 记录`);
+      setStatusMsg(`已从 ZIP 恢复 ${imported.length} 条 Vault 记录`+(unavailable?`；另有 ${unavailable} 条其他版本内置资源，仅保留在原 ZIP。`:``));
     });
   };
 
@@ -396,6 +353,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <FolderSync className="w-3.5 h-3.5" />
             <span>目录同步</span>
           </button>
+          {sharedVaultStore.unavailableBuiltinCount>0 && <span role="status" data-testid="vault-inactive-builtins" className="text-xs leading-relaxed break-words">
+            {sharedVaultStore.unavailableBuiltinCount} 条其他版本的内置资源仍在原库。本版不打开这些资源，导出与同步仅含本版可用记录。
+          </span>}
           {statusMsg && <span data-testid="vault-status" className="font-semibold ml-auto" style={{ color: 'var(--pf-ref-emerald)' }}>{statusMsg}</span>}
           {errorMsg && <span role="alert" data-testid="vault-error" className="font-semibold break-words max-w-full" style={{ color: 'var(--pf-ref-coral)' }}>{errorMsg}</span>}
         </div>

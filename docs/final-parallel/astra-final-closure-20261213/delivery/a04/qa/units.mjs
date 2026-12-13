@@ -11,4 +11,4 @@ const report={source:process.env.GITHUB_SHA,product:process.env.PF_UI_PRODUCT,ex
 fs.writeFileSync(dir+'/report.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify({expected:tests.length,found:results.length,tests:report.tests,missing:tests.filter(f=>!results.some(t=>t.file===f)),extra:results.filter(t=>!tests.includes(t.file)),failed:results.filter(t=>t.status!=='passed'||t.passed!==t.count||!t.count)}));
 assert.deepEqual(results.map(t=>t.file).sort(),tests);assert.ok(results.every(t=>t.status==='passed'&&t.passed===t.count&&t.count>0));
-assert.equal(r.status,0);assert.ok(report.tests>=1426);
+assert.equal(r.status,0);assert.ok(report.tests>=1430);

@@ -2119,7 +2119,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
 /* Direct classroom comparison. Preserve the enlarged inspector, rail,
    transport and all independent hit regions. Never dim the paper theme. */
 [data-theme="chalkboard"] #root [data-testid="app-shell"] [data-testid="topbar"] {
-  border-bottom-color:transparent;
+  border-bottom-color:transparent !important;
   background:linear-gradient(180deg,#101013,#0d0d0f);
 }
 [data-theme="chalkboard"] #root [data-testid="topbar"] > div:first-child > div:first-child {

@@ -109,3 +109,31 @@ describe('workspace-vault store and search', () => {
     expect(res2[0]!.entry.id).toBe('model:conveyor');
   });
 });
+
+describe('release-specific built-ins and reversible user ZIPs',()=>{
+  const custom={id:'user:scene:test',kind:'scene',modelId:'em-lc-rlc-oscillation',title:'电容实验',tags:[],
+    updatedAt:'2026-12-01T00:00:00.000Z',source:'user',payload:{params:{capacitanceF:.1}}} as const;
+  const modelId='em-lc-rlc-oscillation',available='builtin:'+modelId+':demo';
+  const current=()=>new WorkspaceVaultStore({builtinIds:new Set([available])});
+  it('retains the personal record, blocks an unregistered asset and supports a fresh round trip',async()=>{
+    const prior=new WorkspaceVaultStore(),now=current();
+    await prior.put(custom);
+    await prior.mergeBuiltinAssets(['demo','retired'].map(id=>({id,modelId,title:id,params:{capacitanceF:.4}})));
+    const bytes=await prior.exportZipBytes(),copy=bytes.slice();
+    await expect(now.importZipBytes(bytes)).rejects.toThrow('未写入数据');
+    expect(await now.listAll()).toHaveLength(0);
+    const result=await now.restoreZip(bytes,true);
+    expect(result.unavailable).toBe(1);
+    expect(result.records.map(x=>x.id).sort()).toEqual([available,custom.id]);
+    expect(bytes).toEqual(copy);expect((await prior.listAll()).length).toBe(3);
+    const restored=await current().importZipBytes(await now.exportZipBytes());
+    expect(restored.find(x=>x.id===custom.id)).toMatchObject(custom);
+    await expect(now.remove('builtin:test:retired')).rejects.toThrow('不可删除');
+  });
+  it('refuses a personal record under a retired built-in key rather than silently dropping it',async()=>{
+    const prior=new WorkspaceVaultStore(),now=current();
+    await prior.put(custom);await prior.put({...custom,id:'builtin:test:custom'});
+    await expect(now.restoreZip(await prior.exportZipBytes(),true)).rejects.toThrow('未写入数据');
+    expect(await now.listAll()).toHaveLength(0);
+  });
+});
