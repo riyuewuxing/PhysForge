@@ -1,21 +1,21 @@
-name: 'PhysForge A01 projection-proof · browser on bound distributions only'
+name: 'PhysForge A01 projection-class · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '3b14e67a3b86e8c322a6d868dc4ebb85eb65a030'
+  PF_INPUT: '32192327270eee3a92513672d8910db1a1cdd063'
   PF_UI_PRODUCT: '9fc0228d09edae8ebee97abfc1fd1c7c80f04803'
   PF_ART_SOURCE: '2577ab8d8476e9d2e28c17c63f34cfa71434c1a4'
   PF_PHASE: 'complete'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
-  PF_KEYS: '[]'
+  PF_KEYS: '["builder-circuit-mna/divider-lamp-measurement","builder-custom-ode-lab/harmonic-undamped","builder-mechanics-lab/elastic-equal-mass","builder-mechanics-lab/inelastic-collision","builder-mechanics-lab/incline-slide-impact","builder-mechanics-lab/newtons-cradle-chain","builder-mechanics-lab/atwood-udwadia-analytical","builder-mechanics-lab/ideal-spring-oscillator","builder-optics-ray/tir-water-air","em-3d-magnetic-fields/finite-solenoid-3d","em-induction-double-rod/single-rod-battery-drive","mech-shm-resonance/small-angle-pendulum-reference","thermo-cycles-kinetic-md/kinetic-md-300-maxwell","wave-2d-ripple-fdtd/fdtd-double-slit-interference","wave-vibration-coupling/transverse-slope-rule","em-induction-double-rod/double-rod-momentum-conservation","mech-kinematics-chase/brake-safe-margin","mech-block-conveyor/conveyor-horizontal-startup","mech-conical-turntable/turntable-friction-flip","mech-spring-separation/horizontal-natural-length-sep","mech-vertical-circular/smooth-dome-derail","comp-rigid-rolling-slip/solid-sphere-slip-to-roll","em-ac-generator-rms/sine-ac-neutral-plane","em-lc-rlc-oscillation/lc-free-energy-exchange","em-wireframe-rotation/dual-opposite-field-2x-emf","em-transformer-grid/grid-10x-reference","optics-wave-interference/newtons-rings-standard","thermo-cycles-kinetic-md/rect-pv-wide","thermo-piston-gas-laws/mercury-horizontal-reference","em-3d-magnetic-fields/uniform-parallel-only","em-3d-magnetic-fields/uniform-zero-field","em-3d-magnetic-fields/helmholtz-uniform-core-3d","em-3d-magnetic-fields/uniform-negative-charge","em-3d-magnetic-fields/finite-wire-reverse","em-3d-magnetic-fields/single-loop-biot-savart","em-3d-magnetic-fields/uniform-negative-field","em-3d-magnetic-fields/uniform-3d-helical-pitch"]'
 jobs:
   classroom:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 28
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -34,10 +34,16 @@ jobs:
             /package.json
             /pnpm-lock.yaml
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/side.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/railExport.mjs
       - name: Verify explicit sparse list, public revision, product and evidence inputs
         run: |
           set -euo pipefail
@@ -48,7 +54,7 @@ jobs:
           git config --local core.sparseCheckoutCone false
           test "$(git config --get core.sparseCheckout)" = true
           test "$(git config --get core.sparseCheckoutCone)" = false
-          test "$(git sparse-checkout list|wc -l)" = 7
+          test "$(git sparse-checkout list|wc -l)" = 13
           test ! -e apps && test ! -e packages && test ! -e content
           test ! -e simulations/stse-em-launch-regen-brake
           test ! -e simulations/stse-em-devices-suite
@@ -59,14 +65,26 @@ jobs:
           test "$(git hash-object pnpm-lock.yaml)" = "$(git rev-parse "$PF_UI_PRODUCT:pnpm-lock.yaml")"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs)" = "42595cf83ef654ca418fdc2ba42a31828030c8a9"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/classroom.mjs)" = "d516d126b7491fec4c4370ca0988dac283a2e6fc"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json)" = "d44a9efd90e67290fff0ba5a133d33991ada296b"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json)" = "60dd260d7c670ac70e5ea5a078d0e8f6a77b629e"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs)" = "fd9b9ac88fc894e0afc7cdfc77ec405240f1891a"
+          git sparse-checkout list | grep -Fxq "/docs/ui-benchmark/01_workbench_em.png"
+          test "$(git hash-object docs/ui-benchmark/01_workbench_em.png)" = "$(git rev-parse "$PF_UI_PRODUCT:docs/ui-benchmark/01_workbench_em.png")"
+          git sparse-checkout list | grep -Fxq "/docs/ui-benchmark/02_optics_clean.png"
+          test "$(git hash-object docs/ui-benchmark/02_optics_clean.png)" = "$(git rev-parse "$PF_UI_PRODUCT:docs/ui-benchmark/02_optics_clean.png")"
+          git sparse-checkout list | grep -Fxq "/docs/ui-benchmark/03_circuit_mna.png"
+          test "$(git hash-object docs/ui-benchmark/03_circuit_mna.png)" = "$(git rev-parse "$PF_UI_PRODUCT:docs/ui-benchmark/03_circuit_mna.png")"
+          git sparse-checkout list | grep -Fxq "/docs/ui-benchmark/04_fullscreen_3d.png"
+          test "$(git hash-object docs/ui-benchmark/04_fullscreen_3d.png)" = "$(git rev-parse "$PF_UI_PRODUCT:docs/ui-benchmark/04_fullscreen_3d.png")"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/side.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/side.mjs)" = "b5a58d36977becf48443fa441046a824b164e02a"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs)" = "92b0c8093f162bd655d994c48f459c53ea768a54"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/railExport.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/railExport.mjs)" = "46b95385a41715f107de60ff165ce2575ffb9439"
           test ! -e simulations
           mkdir -p evidence
       - uses: actions/setup-node@v4
@@ -99,19 +117,22 @@ jobs:
           install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
           node "$PF_QA/mount.mjs" link
-          mkdir -p scripts
-          cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
-          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
-          export PF_PART=0 PF_PROJECTION_AUDIT=1
-          if ! command -v ffmpeg || ! command -v ffprobe; then
-            sudo apt-get -qq update
-            sudo apt-get install -qq -y --no-install-recommends ffmpeg
+          faults=0
+          node "$PF_QA/classroom.mjs" || faults=$((faults+1))
+          if [ "$PF_HOST" = native ]; then
+            PF_SIDE_SHARDS=1 node "$PF_QA/side.mjs" || faults=$((faults+1))
+          else
+            mkdir -p scripts
+            cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
+            if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+            node "$PF_QA/catalog.mjs" || faults=$((faults+1))
+            node "$PF_QA/railExport.mjs" || faults=$((faults+1))
           fi
-          node "$PF_QA/teacher.mjs"
+          test "$faults" = 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-projection-proof-${{ matrix.host }}
+          name: a01-projection-class-${{ matrix.host }}
           path: |
             evidence/
             artifacts/
