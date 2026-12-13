@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { getPixelsPerMeter, isSimulationPluginV3, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type ThreeSceneBridge, type Viewport } from '@physforge/sim-sdk';
 import { DynamicTubeTrail } from './dynamicTubeTrail.js';
+import { E10PoseClock } from './e10PoseClock.js';
 import { E10TubeScissor } from './e10TubeScissor.js';
 import { E10FrameDamage } from './e10FrameDamage.js';
 import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraDirection, separateScreenLabelBoxes } from './cameraMorphController.js';
@@ -632,6 +633,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let rafId = 0;
     let dirty = true;
     let contextLost = false;
+    const magneticPoseClock = new E10PoseClock();
     let lastRenderTime = 0;
     // Only E10's finite-solenoid scene has the audited static / moving mesh split.
     const e10Damage=isMag3d&&renderer.getContext().getContextAttributes()?.preserveDrawingBuffer
@@ -1354,7 +1356,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           }
         }
       }
-      if (contextLost || !dirty || now - lastRenderTime < performanceGuard.interval) return;
+      // A real 60 Hz pulse can be 16.6 ms. Keep phase across rounded rAF
+      // timestamps and high-refresh displays, never manufacture idle paints.
+      if (contextLost || !dirty) return;
+      const freshMagneticPose = isMag3d && changed && latestState !== lastSyncedState;
+      if (freshMagneticPose ? !magneticPoseClock.accept(now) : now - lastRenderTime < performanceGuard.interval) return;
 
       const renderStart = performance.now();
       if((changed&&(isBoundedStage||isTokamak3d||isMag3d))||fusionThemeChanged)syncLatest();

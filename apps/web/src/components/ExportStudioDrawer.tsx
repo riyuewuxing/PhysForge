@@ -4,6 +4,7 @@ import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import { createWorldMapper, resolveInitialCameraTransform, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 import { useClassroomStore } from '../store/useClassroomStore.js';
 import '../secondary-reference.css';
+import { fixedClock } from '../stage/clockPolicy.js';
 import {
   copyDiagramPngToClipboard,
   createCanvasWebmRecorder,
@@ -301,6 +302,60 @@ function OilRecordingTransport() {
   );
 }
 
+// Only the classroom families verified with the shared play contract opt in.
+// A recorder is never a new solver, and starting the encoder never starts time.
+// Short collisions, switches and contacts can now be captured from the initial
+// condition instead of requiring a race through two modal panels after Play.
+const recordWithClock = new Set([
+  'builder-circuit-mna',
+  'builder-custom-ode-lab',
+  'builder-mechanics-lab',
+  'builder-optics-ray',
+  'comp-chaos-normal-coriolis',
+  'comp-rigid-rolling-slip',
+  'em-3d-magnetic-fields',
+  'em-ac-generator-rms',
+  'em-capacitor-millikan',
+  'em-eddy-vortex-field',
+  'em-electrostatic-field',
+  'em-induction-double-rod',
+  'em-lc-rlc-oscillation',
+  'em-transformer-grid',
+  'em-wireframe-rotation',
+  'exp-electrical-error-lab',
+  'exp-mechanics-error-lab',
+  'mech-block-conveyor',
+  'mech-conical-turntable',
+  'mech-constrained-velocity',
+  'mech-dynamic-equilibrium',
+  'mech-kinematics-chase',
+  'mech-shm-resonance',
+  'mech-spring-separation',
+  'mech-vertical-circular',
+  'optics-wave-interference',
+  'thermo-cycles-kinetic-md',
+  'thermo-piston-gas-laws',
+  'wave-2d-ripple-fdtd',
+  'wave-vibration-coupling'
+]);
+
+function RecordingTransport() {
+  const playing=useClassroomStore(s=>s.isPlaying);
+  const transitioning=useClassroomStore(s=>s.isLessonTransitioning);
+  const terminal=useClassroomStore(s=>s.telemetry.observables.terminal===1);
+  const toggle=()=>{
+    const s=useClassroomStore.getState(),p=s.loadedPlugin;
+    if(s.isLessonTransitioning||!recordWithClock.has(p.meta.id)||
+       fixedClock(p.meta.id,s.params,p.timeSemantics)||s.telemetry.observables.terminal===1)return;
+    s.togglePlaying();
+  };
+  return <button type="button" className="pf-sec-btn px-3 py-1.5 text-sm"
+    data-testid="btn-recording-transport" aria-pressed={playing}
+    disabled={terminal||transitioning} onClick={toggle}>
+    {terminal?'已到终点':playing?'暂停实验':'播放实验'}
+  </button>;
+}
+
 export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   plugin,
   params,
@@ -309,7 +364,13 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   getSnapshotStates,
   onClose
 }) => {
-  const snapshots = useMemo(() => getSnapshotStates(), [getSnapshotStates]);
+  const [previewRevision, refreshPreview] = React.useReducer((v:number)=>v+1,0);
+  // Freeze paper at a named preview. Reading the live getter on every paint
+  // would make the downloaded sheet differ from the preview while playing.
+  const snapshots = useMemo(() => getSnapshotStates(), [getSnapshotStates,previewRevision]);
+  const oil = plugin.meta.id==='em-capacitor-millikan' && params.oilDropEnabled===true;
+  const hasTransport = oil || (recordWithClock.has(plugin.meta.id) &&
+    !fixedClock(plugin.meta.id,params,plugin.timeSemantics));
   const latestState = useMemo(() => {
     if (snapshots.length > 0) return snapshots[snapshots.length - 1]!.state;
     return plugin.engine.createInitialState(params);
@@ -326,6 +387,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   const [activeTab, setActiveTab] = useState<'svg' | 'tikz' | 'media'>('svg');
   const [statusText, setStatusText] = useState<string | null>(null);
   const [recording, setRecording] = useState(false);
+  const [exposure, setExposure] = useState<readonly number[] | null>(null);
   const [arming, setArming] = useState(false);
   const recorderRef = useRef<CanvasRecorderController | null>(null);
   const armTimeout = useRef<number | undefined>(undefined);
@@ -382,13 +444,16 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   };
 
   const handleStrobeComposite = async () => {
-    const frames = snapshots.length > 0 ? snapshots : [{ t: 0, state: latestState }];
+    // Unlike a preview, a strobe is an exposure requested now. Re-read the
+    // bounded history, including samples created while the modal was open.
+    const current=getSnapshotStates();
+    const frames = current.length ? current : [{ t: 0, state: plugin.engine.createInitialState(params) }];
     const sampled =
       frames.length <= 12
         ? frames
         : Array.from({ length: 12 }, (_, idx) => frames[Math.floor((idx * (frames.length - 1)) / 11)]!);
     const layerSet = new Set(activeLayers);
-    const original = strobeViewport(plugin, params, latestState);
+    const original = strobeViewport(plugin, params, frames[frames.length-1]!.state);
     const exposures = chargeExposures(plugin.meta.id, params, sampled, layerSet, original);
     const vp: Viewport = exposures?.paper ?? original;
     if (exposures && plugin.meta.id === 'em-electrostatic-field' && params.mode === 'uniform-three-point') {
@@ -462,6 +527,8 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
       '#ffffff'
     );
     downloadBlob(blob, `${plugin.meta.id}-strobe.png`);
+    setExposure(sampled.map(s=>s.t));
+    refreshPreview();
     setStatusText(`已合成 ${sampled.length} 帧频闪长图 PNG（${(blob.size / 1024).toFixed(1)} KB）${mechanics ? '；末帧图下方附各次实测位置与时刻，固定坐标尺' : exposures ? '；圆点为各次位置，标注与矢量为末帧' : md ? (layerSet.has('mainView') ? '；圆盘为各次位置，统计与刻度取末帧' : '；气体盒未显示，仅呈现末帧可见图层') : ''}`);
   };
 
@@ -510,6 +577,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
         try {
           const blob = await rec.stop();
           downloadBlob(blob, `${plugin.meta.id}-recording.webm`);
+          refreshPreview();
           setStatusText(`WebM 动画录制已完成（${(blob.size / 1024).toFixed(1)} KB）`);
         } catch (err) {
           setStatusText(err instanceof Error ? err.message : '无法保存这次视频，未导出文件。');
@@ -583,6 +651,11 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
           >
             WebM 录屏 / 频闪长图 / 切片 JSON
           </button>
+          {activeTab!=='media'&&<button type="button" data-testid="btn-refresh-worksheet"
+            className="pf-sec-btn px-2 py-1 text-xs" onClick={refreshPreview}
+            data-samples={snapshots.length} data-sample-time={snapshots[snapshots.length-1]?.t??0}>
+            更新取图 · 快照 {snapshots.length} 帧
+          </button>}
           {statusText && (
             <span className="ml-auto text-xs font-semibold inline-flex items-center gap-1" style={{ color: 'var(--pf-ref-emerald)' }}>
               <Check className="w-3.5 h-3.5" />
@@ -673,15 +746,16 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
               <div className="pf-sec-card p-4 space-y-2.5">
                 <div className="font-semibold text-sm flex items-center gap-1.5">
                   <Film className="w-4 h-4" style={{ color: 'var(--pf-ref-coral)' }} />
-                  <span>60fps WebM 动画录屏</span>
+                  <span>WebM 录屏 · 目标 60 fps</span>
                 </div>
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--pf-ref-text-muted)' }}>
-                  直接录制当前高 DPR 仿真画布输出透明无水印 WebM 视频，适合嵌入 PPT 公开课。
+                  录制二维画布，不含面板。实际帧率取决于设备。
+                  {hasTransport?'可先录制再播放，保留实验起点。':'录制不会自动启动实验。'}
                 </p>
-                {recording && plugin.meta.id === 'em-capacitor-millikan' && params.oilDropEnabled === true ? (
+                {recording && hasTransport ? (
                   <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                     {recordButton}
-                    <OilRecordingTransport />
+                    {oil?<OilRecordingTransport />:<RecordingTransport />}
                   </div>
                 ) : recordButton}
               </div>
@@ -692,12 +766,12 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                   <span>多帧频闪合成长图 & 切片预设 JSON</span>
                 </div>
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--pf-ref-text-muted)' }}>
-                  将已运行的多帧快照渐隐叠加生成白底频闪长图（当前已捕获 {snapshots.length} 帧），或导出切片预设文件。
+                  频闪图在点击时按记录序号选取至多 12 帧，不保证等时。JSON 保存参数与图层，不含运行历史。
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    data-testid="btn-strobe-composite"
+                    data-testid="btn-strobe-composite" data-exposure-times={exposure?JSON.stringify(exposure):undefined}
                     onClick={() => void handleStrobeComposite()}
                     className="pf-sec-btn-cyan px-3 py-1.5 text-sm"
                   >
