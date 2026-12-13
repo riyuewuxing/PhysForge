@@ -30,7 +30,7 @@ const staticFamily=new Set(['astro-orbital-mechanics','stse-gravity-assist-rende
   'comp-relativity-quantum-tunneling','modern-rutherford-bohr','modern-photoelectric-compton',
   'stse-em-devices-suite','optics-wave-interference','em-transformer-grid']);
 const stationary=new Set(['boat-zero-speed','zero-angle-equilibrium','conical-pendulum-rest','lc-zero-excitation',
-  'millikan-oil-drop-balance','fdtd-overlap-invalid','vortex-zero-ramp','turntable-balanced']);
+  'millikan-oil-drop-balance','fdtd-overlap-invalid','vortex-zero-ramp','equivalent-gravity-zero','equivalent-rod-compression','deflection-neutral']);
 function physicalStill(model,key){
   return staticFamily.has(model)||stationary.has(key)
     ||(model==='em-capacitor-millikan'&&!key.startsWith('millikan-'))
@@ -122,6 +122,10 @@ async function session(id){
     await scene.waitFor({state:'visible'});await settle();await shell.waitFor();
     const disabled=await transport.isDisabled();
     const held=disabled||physicalStill(model,key);const limited=permits['native-limit'].includes(id);
+    if(['exp-electrical-error-lab','builder-optics-ray','builder-circuit-mna','mech-dynamic-equilibrium'].includes(model)){
+      const sweep=model==='mech-dynamic-equilibrium'||['tir-water-air','rc-charging-curve','rc-discharging-curve','bridge-capacitor-polarity'].includes(key);
+      assert.equal(disabled,!sweep,'classroom clock ownership');
+    }
     row.initial={disabled,held,limited,clock:await p.locator('header .tabular-nums').first().innerText()};
     // Preserve a paper and JSON snapshot before time changes.
     row.phase='paper';await open();
@@ -147,7 +151,21 @@ async function session(id){
     row.paramCount=Object.keys(saved.params).length;row.layerCount=saved.visibleLayers.length;
     if(model==='modern-nuclear-recoil-decay')assert.equal(saved.params.mode,'half-life-mc');
     if(model==='modern-rutherford-bohr')assert.equal(saved.params.mode,'bohr');
-    if(model==='stse-em-devices-suite')assert.ok(['hall-sensor','flowmeter'].includes(saved.params.device));
+    if(model==='stse-em-devices-suite')assert.equal(saved.params.device,key==='flowmeter-open-circuit'?'em-flowmeter':'hall-sensor');
+    // Only these exact control stocks are held. A real tilt, voltage or
+    // charge change isn't authorised as a surrogate for a null case.
+    if(['equivalent-gravity-zero','equivalent-rod-compression'].includes(key)){
+      const x=saved.params;
+      assert.deepEqual([x.mode,x.eqFieldAccelX,x.eqFieldAccelY,x.initialAngleDeg],
+        key==='equivalent-gravity-zero'?['equivalent-gravity',0,9.8,35]:['equivalent-gravity',0,12,0]);
+    }
+    if(key==='deflection-neutral')assert.deepEqual([saved.params.mode,saved.params.testChargeRatio],['deflection-tube',0]);
+    if(model==='em-induction-double-rod'){
+      row.fieldRings=(svg.toString().match(/<circle [^>]* r="6\.5"/g)??[]).length;
+      assert.ok(!svg.includes('r="0.035"')&&row.fieldRings>0,'field symbols lost to subpixel projection');
+      if(key==='double-rod-momentum-conservation')assert.ok(sheet.labels.some(x=>x.includes('v1 = 6.00')&&x.includes('v2 = 0.00')));
+    }
+    if(key==='newtons-cradle-chain')assert.ok(sheet.labels.some(x=>x.includes('未过轨端'))&&sheet.labels.some(x=>x.includes('vy = 0.00')));
     if(model==='comp-relativity-quantum-tunneling')assert.equal(saved.params.mode,'minkowski-relativity');
     row.phase='recording';
     if(!held&&limited){
@@ -168,7 +186,9 @@ async function session(id){
       assert.equal(await transport.getAttribute('aria-label'),'运行');
       await control.click();
     } else if(held)assert.equal(await transport.getAttribute('aria-label'),'运行');
-    await p.waitForTimeout(1150);
+    // The first callback on a busy headless decoder needn't be frame 1.
+    // Increase the stationary capture, not the frame or duration tolerance.
+    await p.waitForTimeout(held?1800:1150);
     if(!held&&!limited&&await control.isEnabled()&&await transport.getAttribute('aria-label')==='暂停')await control.click();
     const last=await grab('end');row.sourceFrames=[first,last];
     const movie=await dl('btn-toggle-webm-record','movie');assert.equal(movie.subarray(0,4).toString('hex'),'1a45dfa3');assert.ok(movie.length>1000&&movie.includes(Buffer.from('V_VP')));

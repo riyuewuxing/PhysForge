@@ -21,7 +21,9 @@ if(host==='native'){
   fs.mkdirSync(root,{recursive:true});
   for(let i=0;i<4;i++){
     const k='native-'+i;
-    const dir='native/a01-final-'+k+'/products/',m=read(dir+'native.json');
+    const paths=fs.readdirSync('native').filter(n=>n.match(/^a01-[-a-z0-9]+-native-[0-3]$/)&&n.endsWith('-'+k));
+    assert.equal(paths.length,1);
+    const dir='native/'+paths[0]+'/products/',m=read(dir+'native.json');
     bind(m);assert.deepEqual(m.rows.map(r=>r.model+'/'+r.preset).sort(),shards[k].sort());
     inputs.push({k,sha:sha(fs.readFileSync(dir+'native.json')),count:m.rows.length});
     for(const r of m.rows){
