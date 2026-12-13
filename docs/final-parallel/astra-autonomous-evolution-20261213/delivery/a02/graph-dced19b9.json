@@ -1,0 +1,94 @@
+{
+  "derivation": {
+    "pages": {
+      "last": {
+        "cacheEntries": 610,
+        "cacheRevisionVerified": true,
+        "css": "@media(min-width:1000px)and (min-height:500px)and (orientation:landscape){#root [data-testid=app-shell][data-model-id=optics-wave-interference]:not([data-app-mode=story]) [data-testid=presentation-stage-area]>[data-testid=fullscreen-title].absolute{width:max-content;left:75vw;top:calc(9 * var(--pf-ref-unit));translate:-100%}#root [data-testid=app-shell][data-model-id=builder-optics-ray]:is([data-active-preset=parallel-glass-slab],[data-active-preset=\"\"]:has([data-scalar-group=slab])) [data-testid=fullscreen-controls].absolute{left:60vw}}@media(min-width:3200px)and (min-height:1700px)and (orientation:landscape){#root [data-testid=app-shell][data-model-id=modern-rutherford-bohr][data-active-preset=bohr-balmer-ensemble-vs-single][data-presentation-surface=off] [data-scalar-group=n02-bohr-probe-kind]{translate:3vw}}",
+        "cssBytes": 823,
+        "exact": 473,
+        "iconTwice": true,
+        "indexReferences": true,
+        "namePairsSha": "4fa2a4e4168d3091d499b3245af1273b0ec402a884042a40764f4cb2157fc0a9",
+        "renamedJs": 175,
+        "total": 651
+      },
+      "middle": {
+        "cacheEntries": 610,
+        "cacheRevisionVerified": true,
+        "css": "@media(min-width:1000px)and (min-height:500px)and (orientation:landscape){#root [data-testid=app-shell][data-model-id=optics-wave-interference]:not([data-app-mode=story]) [data-testid=presentation-stage-area]>[data-testid=fullscreen-title].absolute{width:max-content;left:75vw;top:calc(9 * var(--pf-ref-unit));translate:-100%}}@media(min-width:1000px)and (max-width:1150px)and (min-height:500px)and (max-height:650px){#root [data-testid=app-shell][data-model-id=builder-optics-ray]:is([data-active-preset=parallel-glass-slab],[data-active-preset=\"\"]:has([data-scalar-group=slab])) [data-testid=fullscreen-controls].absolute{left:60vw}}@media(min-width:3200px)and (min-height:1700px)and (orientation:landscape){#root [data-testid=app-shell][data-model-id=modern-rutherford-bohr][data-active-preset=bohr-balmer-ensemble-vs-single][data-presentation-surface=off] [data-scalar-group=n02-bohr-probe-kind]{translate:3vw}}",
+        "cssBytes": 915,
+        "exact": 473,
+        "iconTwice": true,
+        "indexReferences": true,
+        "namePairsSha": "4be489d3039f5a52d5fdd2ee1eba6f24aeae83a98fb4230d1b40a74ce278660c",
+        "renamedJs": 175,
+        "total": 651
+      }
+    },
+    "root": {
+      "last": {
+        "cacheEntries": 610,
+        "cacheRevisionVerified": true,
+        "css": "@media(min-width:1000px)and (min-height:500px)and (orientation:landscape){#root [data-testid=app-shell][data-model-id=optics-wave-interference]:not([data-app-mode=story]) [data-testid=presentation-stage-area]>[data-testid=fullscreen-title].absolute{width:max-content;left:75vw;top:calc(9 * var(--pf-ref-unit));translate:-100%}#root [data-testid=app-shell][data-model-id=builder-optics-ray]:is([data-active-preset=parallel-glass-slab],[data-active-preset=\"\"]:has([data-scalar-group=slab])) [data-testid=fullscreen-controls].absolute{left:60vw}}@media(min-width:3200px)and (min-height:1700px)and (orientation:landscape){#root [data-testid=app-shell][data-model-id=modern-rutherford-bohr][data-active-preset=bohr-balmer-ensemble-vs-single][data-presentation-surface=off] [data-scalar-group=n02-bohr-probe-kind]{translate:3vw}}",
+        "cssBytes": 823,
+        "exact": 473,
+        "iconTwice": true,
+        "indexReferences": true,
+        "namePairsSha": "e5ce4fb77e88191c936c2a56c6462aa20240ea85cc12b032fdb8cec387d59ccd",
+        "renamedJs": 175,
+        "total": 651
+      },
+      "middle": {
+        "cacheEntries": 610,
+        "cacheRevisionVerified": true,
+        "css": "@media(min-width:1000px)and (min-height:500px)and (orientation:landscape){#root [data-testid=app-shell][data-model-id=optics-wave-interference]:not([data-app-mode=story]) [data-testid=presentation-stage-area]>[data-testid=fullscreen-title].absolute{width:max-content;left:75vw;top:calc(9 * var(--pf-ref-unit));translate:-100%}}@media(min-width:1000px)and (max-width:1150px)and (min-height:500px)and (max-height:650px){#root [data-testid=app-shell][data-model-id=builder-optics-ray]:is([data-active-preset=parallel-glass-slab],[data-active-preset=\"\"]:has([data-scalar-group=slab])) [data-testid=fullscreen-controls].absolute{left:60vw}}@media(min-width:3200px)and (min-height:1700px)and (orientation:landscape){#root [data-testid=app-shell][data-model-id=modern-rutherford-bohr][data-active-preset=bohr-balmer-ensemble-vs-single][data-presentation-surface=off] [data-scalar-group=n02-bohr-probe-kind]{translate:3vw}}",
+        "cssBytes": 915,
+        "exact": 473,
+        "iconTwice": true,
+        "indexReferences": true,
+        "namePairsSha": "87fbea9c551e2283cf34e5ab88ee8d82546845abaa78108845ecfe7a65b3fa73",
+        "renamedJs": 175,
+        "total": 651
+      }
+    }
+  },
+  "inspected": {
+    "web": 1309
+  },
+  "native": {},
+  "pins": {
+    "archives": {
+      "web": [
+        16670852346,
+        41957480,
+        "74861e6a5e9d364671a55f72caddd5e3b09808651def0a3bcb976de8e27e4001"
+      ]
+    },
+    "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+    "run": 49101350843,
+    "source": "ab5ffe4dc0e3265323c84117b2a833563e3239c0"
+  },
+  "prior": [
+    "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "9fc0228d09edae8ebee97abfc1fd1c7c80f04803"
+  ],
+  "web": {
+    "pages": {
+      "entry": "/PhysForge/assets/index-BoaBEBNo.js",
+      "entrySha": "bea3ed9cd68a4c20412973aed3662db29533605883cda1e33406f44a06ad04ea",
+      "files": 651,
+      "manifest": "9797d455c2391c9fc3d4ef7ab274208b922f9b2551f20eb46c64e5b1c1bc86d9",
+      "nodeGzip": 349002,
+      "pythonGzip": 346610
+    },
+    "root": {
+      "entry": "/assets/index-CHJhkwdA.js",
+      "entrySha": "13903265690c5c1dadad71dca8917500d376024be4fbf74e274ecd8932025f48",
+      "files": 651,
+      "manifest": "70b73843ff939492ea25512a78c19a3b3930aa608f71651c881e041c80dc004d",
+      "nodeGzip": 348980,
+      "pythonGzip": 346592
+    }
+  }
+}

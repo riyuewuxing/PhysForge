@@ -1,0 +1,170 @@
+{
+  "content": {
+    "canonicalVault": "RED 43 required, both 42",
+    "formal": false,
+    "members": 8,
+    "packs": 5,
+    "scenes": 7,
+    "scopedVault": {
+      "archiveBytes": 3605,
+      "archiveSHA256": "eee7c3f6e57ff19edb7b04e13fcd50723323c7fafc91a8c88239392e2bcfa56b",
+      "assets": [
+        "gaokao-sodium-photoelectric-stopping-voltage",
+        "gaokao-nonlinear-diode-workpoint",
+        "gaokao-single-rod-capacitor-drive",
+        "gaokao-inner-loop-derail-threshold",
+        "gaokao-sodium-newton-rings",
+        "gaokao-ammeter-half-deflection",
+        "conveyor-inclined-downward-break"
+      ],
+      "canonicalOriginal43": "RED__REQUIRED_ISOLATION__NOT_A_43_PASS",
+      "inventory": 42,
+      "merged": 7,
+      "restored": 7,
+      "searchHits": 1
+    }
+  },
+  "current": {
+    "assertions": 163,
+    "files": 13,
+    "index": "0f224e0bfbd39c870c546588c367a607fd6185e6a6f467501a53a4a9ca2a66f7",
+    "raw": "686cc83db01ad4088365fc6e0d74ca60f89dd1edcdd1427f675c9fa23e96b2ca"
+  },
+  "inspected": {
+    "content": 12,
+    "current": 3,
+    "native": 17,
+    "original": 3,
+    "types": 5,
+    "web": 1309
+  },
+  "native": {
+    "builder-mechanics-lab/newtons-cradle-chain": [
+      2402043,
+      "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46"
+    ],
+    "builder-optics-ray/parallel-glass-slab": [
+      2120609,
+      "51bb0ab40aa4963c6498a51b893f6bce78794d7140470e1f1bee9007c75a0f70"
+    ],
+    "em-induction-double-rod/single-rod-battery-drive": [
+      2141787,
+      "f5a2b4ca6c6863679688c64483a06b25c508b1e1d974d7178ae2d4d07417b52d"
+    ],
+    "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single": [
+      2201825,
+      "bff9e8bd75375777c56bca9248e52d7cac47b860458a5d59e1f7cf428ad08b52"
+    ],
+    "optics-wave-interference/air-wedge-concave-defect": [
+      2117273,
+      "02265f9bd49231106105adccf93ce4f870791ef6233306080d9beecbd6b5fec7"
+    ],
+    "optics-wave-interference/air-wedge-flat-fringes": [
+      2116819,
+      "f7beaf768ce0efef9c71ebb0fcb198c32ec9be467d518b11bbd1803e7ca5dbb6"
+    ],
+    "optics-wave-interference/grating-missing-order-3": [
+      2117272,
+      "46942c1b5f7222493afab333de66c08be88351d476e502ba3028e88860fdc1dd"
+    ],
+    "optics-wave-interference/grating-overlap-invalid": [
+      2117272,
+      "ef096ec0acb295843fa9df3d272ca2ab1c95bbcda579145fb426ab78eec87921"
+    ],
+    "optics-wave-interference/grating-rational-missing": [
+      2117273,
+      "1f762f3c8913381b378350587509d069801d55ff5b0585c2118dab5a18c786e4"
+    ],
+    "optics-wave-interference/grating-single-slit": [
+      2117268,
+      "52b45b6b265974421f59ff66b93873ad88f3c6f838f2d806ff296bdce0e52270"
+    ],
+    "optics-wave-interference/newton-bright-center": [
+      2117269,
+      "ef8e6e43b5a40a52922722d19dd5eb0fc3b8e8bf5edf7cde6d88798163bba46b"
+    ],
+    "optics-wave-interference/newton-dense-outer-rings": [
+      2117273,
+      "313ba775f511d6532757079497f3e8a5e9258c974c5c7b56ffa617c2cdf34328"
+    ],
+    "optics-wave-interference/newtons-rings-standard": [
+      2117271,
+      "f83c63281081ba775f5ac42a67426fa8e0ed86ac6e2c23c13f5d66687df9c11b"
+    ],
+    "optics-wave-interference/wedge-convex-defect": [
+      2116816,
+      "c2c1db05a5697d8af90fa5e9f4bb46c0639ec30ce4a2fe936fd37389576bddae"
+    ],
+    "optics-wave-interference/wedge-zero-angle": [
+      2117265,
+      "4eecc4462691719f26c16aaeeae769471bd45063a23f382441844aaa4e4b0fe0"
+    ]
+  },
+  "original": {
+    "assertions": 1224,
+    "files": 209,
+    "index": "4e7b75e0319b414fd3bf9138ad73649f044084f58375b9aff9c1c1afbd3631bc",
+    "raw": "3bdc101c737b9cb211ac38d7ed10ae73e7c3df6ecdc45e91b21ca848c4f961a7"
+  },
+  "pins": {
+    "archives": {
+      "content": [
+        16670238344,
+        8390,
+        "37e24941b303437f290929c763080381109695e47ed548aa9cb7c4231bcf8128"
+      ],
+      "current": [
+        16670228352,
+        8067,
+        "011a6884b6579faaa596f9abd891ee836828b4c202f2d5ba4b7a0e82cc8393ac"
+      ],
+      "native": [
+        16670243113,
+        17739406,
+        "4922a4014ca71b74ea499bd92b4a0bef88c211c4657c9f39d42da6f52bddb6ff"
+      ],
+      "original": [
+        16670273419,
+        84149,
+        "d2cdd96e2849eb14430660a4b6f1e8b42a9ed6a5c024504326de211c07c0f641"
+      ],
+      "types": [
+        16670995363,
+        1014,
+        "072bc0493cef4e9151377b1fc7bbc41668014f58f26a706a23bbf4ae9e090c27"
+      ],
+      "web": [
+        16671050065,
+        41957838,
+        "9d2c1ec2bba5b774f741b5c120f2cdb463135f49e2e348ec18386543db21cbd5"
+      ]
+    },
+    "product": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+    "run": 49100776641,
+    "source": "2577ab8d8476e9d2e28c17c63f34cfa71434c1a4"
+  },
+  "typeScope": {
+    "priorCanonicalExit": 1,
+    "priorDiagnostics": 3,
+    "protectedMixedTest": "NOT_RUN",
+    "scope": "non-cone only"
+  },
+  "web": {
+    "pages": {
+      "entry": "/PhysForge/assets/index-DZDgrQLg.js",
+      "entrySha": "050e503dc2ef866a88b6d0a52c3ffcccab49475c125491054bd0af21e00eb8b6",
+      "files": 651,
+      "manifest": "9335603ba6f7c6fe0f6dedcb0218c40c599adb6c55bf1227da891e36382c6fa2",
+      "nodeGzip": 348987,
+      "pythonGzip": 346599
+    },
+    "root": {
+      "entry": "/assets/index-4ZmcBH3G.js",
+      "entrySha": "8b7501e2a2324795e5d54ce3dcf12ff0929db323facd34a9a75809a41e5d22e6",
+      "files": 651,
+      "manifest": "542f6ed709d798edfe8f65c6925262ab18ec8899c65b985561b524f11806d31b",
+      "nodeGzip": 348986,
+      "pythonGzip": 346596
+    }
+  }
+}

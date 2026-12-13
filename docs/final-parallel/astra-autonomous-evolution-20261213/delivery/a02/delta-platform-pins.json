@@ -1,0 +1,30 @@
+{
+  "platform-root": {
+    "id": 16671300932,
+    "run": 49101517506,
+    "source": "53765d059531e6053d968c2b52d7cc7c50e3e9bc",
+    "digest": "6b7e714f3e338c352e66e09411adb3df473d529109b2ddecdb2e1286abd8854b",
+    "product": "dced19b9"
+  },
+  "platform-pages": {
+    "id": 16671236088,
+    "run": 49101517506,
+    "source": "53765d059531e6053d968c2b52d7cc7c50e3e9bc",
+    "digest": "6e1f6ea26b603d520d8cb2d4a2bfbf3910eaff6e79ce7cbdf3154febc461ff55",
+    "product": "dced19b9"
+  },
+  "boundary-root": {
+    "id": 16671195240,
+    "run": 49100987644,
+    "source": "1eedbb687dce9532b56627c92a5834db47152809",
+    "digest": "5bea40b2973892d165ca073dc52866bf4dbe62dc553a7775bc6515262d6a6794",
+    "product": "9fc0228d"
+  },
+  "boundary-pages": {
+    "id": 16671135504,
+    "run": 49100987644,
+    "source": "1eedbb687dce9532b56627c92a5834db47152809",
+    "digest": "d979a41b9da73ce836ebde67c412d06433fe0d79d48957ab619c43843995d7df",
+    "product": "9fc0228d"
+  }
+}
