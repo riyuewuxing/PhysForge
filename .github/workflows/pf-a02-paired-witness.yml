@@ -1,12 +1,10 @@
-name: 'A02 calibrated paired classroom observer, 69dc approved classroom submodes, plus only missing S01 on-screen first frame'
+name: 'A02 calibrated paired classroom observer, early and final-position caption clearance on authentic web and native surfaces'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a02-20261213']
     paths: ['.github/workflows/pf-a02-paired-witness.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_SUBJECT: '69dc843c1969bdff398c47b0a0b5f25e6961c5d1'
-  PF_BUILD: 'e1a780229c4cd663d42ae8c6ba4e6ce31b164b06'
   KIT: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02'
 jobs:
   pair:
@@ -17,10 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {host: root, part: fix3d}
-          - {host: root, part: native-limit}
-          - {host: native, part: native-limit}
+          - {host: root, part: caption-web, source: 'f7863ff4796d412ba16222d7270e0dcc94b63c73', product: '5ac8439d7778f56ff88195da31001fe59e90f994', run: 49092694954, artifact: a01-ink-web}
+          - {host: native, part: caption-native, source: 'ef6e7c5a2abe9add983f45fdce1ce99212bd904a', product: 'ff48b113438396029b1522eb4d55694ff13a5bd3', run: 49092863514, artifact: a01-ink-pupil-native}
     env:
+      PF_BUILD: ${{ matrix.source }}
+      PF_SUBJECT: ${{ matrix.product }}
       PF_HOST: ${{ matrix.host }}
       PF_PART: ${{ matrix.part }}
     steps:
@@ -32,7 +31,7 @@ jobs:
           sparse-checkout: |
             /package.json
             /pnpm-lock.yaml
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/paired.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/caption-survey.mjs
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/routes.json
       - name: Positive path and runner fences; no model or product checkout
         run: |
@@ -47,7 +46,7 @@ jobs:
           test "$(git hash-object package.json)" = 5a081f64af07ef1e07b9082db3aae743daece39e
           for p in apps simulations scripts content packages; do test ! -e "$p"; done
           mkdir evidence
-          sha256sum "$KIT"/paired.mjs "$KIT"/routes.json pnpm-lock.yaml package.json > evidence/sources.txt
+          sha256sum "$KIT"/caption-survey.mjs "$KIT"/routes.json pnpm-lock.yaml package.json > evidence/sources.txt
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - uses: pnpm/action-setup@v4
@@ -55,15 +54,15 @@ jobs:
       - name: Lockfile-only tools without lifecycle code
         run: |
           set -euo pipefail
-          node --check "$KIT/paired.mjs"
+          node --check "$KIT/caption-survey.mjs"
           pnpm install --ignore-scripts --frozen-lockfile
           node -p 'require("playwright/package.json").version'
           google-chrome --version
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ matrix.host == 'native' && format('a01-final-{0}', matrix.part) || 'a01-final-web' }}
+          name: ${{ matrix.artifact }}
           repository: riyuewuxing/PhysForge
-          run-id: 49091123660
+          run-id: ${{ matrix.run }}
           github-token: ${{ github.token }}
           path: bound
       - uses: actions/download-artifact@v4
@@ -86,11 +85,11 @@ jobs:
           (cd fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a02/NotoSansCJK-Regular.ttc"; fc-cache "$HOME/.local/share/fonts/a02"
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
-          node "$KIT/paired.mjs"
+          node "$KIT/caption-survey.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a02-69dc-modes-${{ matrix.host }}-${{ matrix.part }}
+          name: a02-early-ink-${{ matrix.host }}-${{ matrix.part }}
           path: evidence/
           retention-days: 30
           if-no-files-found: error
