@@ -1,13 +1,13 @@
-name: 'PhysForge A01 lanes · isolated, same-source classroom candidate'
+name: 'PhysForge A01 locate · isolated, same-source classroom candidate'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-gates.yml']
 permissions: {contents: read}
 env:
-  PF_INPUT: '45b7300422006e1baa1ceb67f8eadbb687bfa46d'
-  PF_UI_PRODUCT: '45b7300422006e1baa1ceb67f8eadbb687bfa46d'
-  PF_SELECTED: '["em-ac-field-oscilloscope/square-wave-four-phases","em-ac-field-oscilloscope/sine-wave-acceleration","em-ac-generator-rms/sine-ac-neutral-plane","em-ac-generator-rms/half-wave-rectifier-rms","em-ac-generator-rms/duty-square-wave-rms","em-ac-generator-rms/dc-ac-superposition","em-ac-generator-rms/full-wave-rectifier-rms","em-ac-generator-rms/sawtooth-wave-rms","em-lc-rlc-oscillation/lc-free-energy-exchange","em-lc-rlc-oscillation/rlc-series-resonance-peak","em-lc-rlc-oscillation/rlc-damped-decay","em-lc-rlc-oscillation/rlc-critical-decay","em-lc-rlc-oscillation/rlc-overdamped-decay","em-lc-rlc-oscillation/rlc-detuned-driven","em-lc-rlc-oscillation/lc-lossless-resonance","em-lc-rlc-oscillation/lc-lossless-detuned","em-lc-rlc-oscillation/lc-zero-excitation","exp-electrical-error-lab/emf-voltmeter-across-source","exp-electrical-error-lab/half-bias-rg-bias","exp-electrical-error-lab/bulb-divider-vs-limit","exp-electrical-error-lab/caliper-micrometer-drill","exp-mechanics-error-lab/af-under-compensated-f-intercept","exp-mechanics-error-lab/af-over-compensated-a-intercept","exp-mechanics-error-lab/af-heavy-hanger-bend","exp-mechanics-error-lab/af-ideal-compensated-origin","mech-block-conveyor/conveyor-horizontal-startup","mech-block-conveyor/conveyor-inclined-downward-break","mech-block-conveyor/conveyor-misconception-positive-friction","mech-block-conveyor/plank-smooth-ground-momentum","mech-constrained-velocity/boat-dock-winch","mech-constrained-velocity/ladder-sliding-wall","mech-constrained-velocity/wedge-vertical-rod","mech-constrained-velocity/dual-rope-asymmetric","mech-projectile-coupling/flat-throw-onto-37deg","wave-vibration-coupling/transverse-slope-rule","wave-vibration-coupling/causal-wavefront-startup","wave-vibration-coupling/interference-in-phase","wave-vibration-coupling/interference-anti-phase-misconception","wave-vibration-coupling/doppler-moving-source","wave-vibration-coupling/standing-wave-nodes","wave-vibration-coupling/supersonic-mach-cone","wave-vibration-coupling/causal-wavefront-left","wave-vibration-coupling/standing-wave-node","wave-vibration-coupling/interference-causal-two-arrivals","wave-vibration-coupling/doppler-sonic-boundary","wave-vibration-coupling/doppler-offaxis","wave-vibration-coupling/doppler-two-branches"]'
+  PF_INPUT: 'adba8941d289746dd051cefd2b47e899b405e39a'
+  PF_UI_PRODUCT: 'adba8941d289746dd051cefd2b47e899b405e39a'
+  PF_SELECTED: '["em-ac-generator-rms/sine-ac-neutral-plane","em-ac-generator-rms/half-wave-rectifier-rms","em-ac-generator-rms/duty-square-wave-rms","em-ac-generator-rms/dc-ac-superposition","em-ac-generator-rms/full-wave-rectifier-rms","em-ac-generator-rms/sawtooth-wave-rms"]'
   PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts","apps/web/src/stage/e10PoseClock.test.ts","apps/web/src/components/directInk.test.ts","simulations/mech-free-sandbox/rigid-status.test.ts","apps/web/src/stage/lessonClock.test.ts","apps/web/src/stage/classroomPaper.test.ts","simulations/em-ac-generator-rms/resistive-load.test.ts"]'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_OLD: 'docs/final-parallel/astra-final-seal-20261210/a01'
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-lanes-${{ matrix.gate }}
+          name: a01-locate-${{ matrix.gate }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 21
