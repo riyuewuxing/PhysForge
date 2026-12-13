@@ -235,11 +235,12 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   const isCircuit = plugin.meta.id === 'builder-circuit-mna' || plugin.meta.id === 'circuit-dc-capacitor-mna';
   const emf = typeof params.emf === 'number' ? params.emf : 12;
   const divider = isCircuit && params.topology==='divider-lamp';
-  const circuitReadouts:Record<string,{key:string;label:string;unit:string}[]>={
+  // A700 is a tone mark, not a subscript C. Use ordinary glyphs even on fallback fonts.
+  const circuitReadouts:Record<string,{key:string;label:React.ReactNode;unit:string}[]>={
     'closed-power':[{key:'totalCurrent',label:'干路 I',unit:'A'},{key:'terminalVoltage',label:'路端 U',unit:'V'},{key:'outputPower',label:'负载功率 P',unit:'W'}],
     'series-parallel-dynamic':[{key:'totalCurrent',label:'干路 I',unit:'A'},{key:'branchCurrent1',label:'R₂ 支路 I₂',unit:'A'},{key:'branchCurrent2',label:'Rₚ 支路 Iₚ',unit:'A'}],
-    'rc-transient':[{key:'capVoltage',label:'电容 U꜀',unit:'V'},{key:'capCurrent',label:'电容 I꜀',unit:'A'},{key:'capCharge',label:'电荷 Q',unit:'C'}],
-    'rc-bridge-charge':[{key:'capVoltage',label:'左−右电势差 U꜀',unit:'V'},{key:'capCurrent',label:'左→右 I꜀',unit:'A'},{key:'capCharge',label:'左板电荷 Q',unit:'C'}],
+    'rc-transient':[{key:'capVoltage',label:<>电容 U<sub>C</sub></>,unit:'V'},{key:'capCurrent',label:<>电容 I<sub>C</sub></>,unit:'A'},{key:'capCharge',label:'电荷 Q',unit:'C'}],
+    'rc-bridge-charge':[{key:'capVoltage',label:<>左−右电势差 U<sub>C</sub></>,unit:'V'},{key:'capCurrent',label:<>左→右 I<sub>C</sub></>,unit:'A'},{key:'capCharge',label:'左板电荷 Q',unit:'C'}],
     'nonlinear-lamp-diode':[{key:'totalCurrent',label:'干路 I',unit:'A'},{key:'terminalVoltage',label:'器件电压 U',unit:'V'},{key:'outputPower',label:'器件功率 P',unit:'W'}]
   };
   const isInduction = plugin.meta.id === 'em-induction-double-rod';
@@ -247,7 +248,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   const energyReadouts = [
     { key: 'kineticEnergy', label: '总动能 Eₖ' },
     { key: 'jouleHeat', label: '累计焦耳热 Q' },
-    ...(params.rodMode === 'single' && params.circuitLoad === 'capacitor' ? [{ key: 'capacitorEnergy', label: '电容储能 E꜀' }] : []),
+    ...(params.rodMode === 'single' && params.circuitLoad === 'capacitor' ? [{ key: 'capacitorEnergy', label: <>电容储能 E<sub>C</sub></> }] : []),
     ...(params.rodMode === 'single' && params.circuitLoad === 'battery' ? [{ key: 'sourceWork', label: '电源做功 W' }] : [])
   ];
   const kineticEnergy = telemetry.observables.kineticEnergy;
