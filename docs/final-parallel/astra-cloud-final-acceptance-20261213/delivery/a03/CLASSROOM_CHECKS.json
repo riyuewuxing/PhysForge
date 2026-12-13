@@ -1,0 +1,1537 @@
+{
+  "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+  "ui": [
+    [
+      16679410257,
+      "pages",
+      "chromium",
+      "158.0.8127.88",
+      "capacitor-final",
+      3,
+      21,
+      [
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "capacitor-820"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "capacitor-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1729,
+              "height": 863
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "capacitor-1729"
+        ]
+      ]
+    ],
+    [
+      16679410257,
+      "pages",
+      "chromium",
+      "158.0.8127.88",
+      "discover",
+      3,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 600
+            },
+            "hasTouch": true,
+            "deviceScaleFactor": 2
+          },
+          "filter"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "palette"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "guard"
+        ]
+      ]
+    ],
+    [
+      16679410257,
+      "pages",
+      "chromium",
+      "158.0.8127.88",
+      "explore",
+      8,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "cold"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "link"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "failure"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1180,
+              "height": 820
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-1180"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-820"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 768,
+              "height": 560
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": true
+          },
+          "class-768"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1366"
+        ]
+      ]
+    ],
+    [
+      16679410257,
+      "pages",
+      "chromium",
+      "158.0.8127.88",
+      "focus",
+      4,
+      32,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            }
+          },
+          "entry-0"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            }
+          },
+          "entry-1"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            }
+          },
+          "entry-2"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            }
+          },
+          "entry-3"
+        ]
+      ]
+    ],
+    [
+      16679410257,
+      "pages",
+      "chromium",
+      "158.0.8127.88",
+      "picker",
+      3,
+      582,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "labels-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "labels-1366"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "labels-820"
+        ]
+      ]
+    ],
+    [
+      16679350724,
+      "root",
+      "firefox",
+      "159.0",
+      "discover",
+      3,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 600
+            },
+            "hasTouch": true,
+            "deviceScaleFactor": 2
+          },
+          "filter"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "palette"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "guard"
+        ]
+      ]
+    ],
+    [
+      16679350724,
+      "root",
+      "firefox",
+      "159.0",
+      "explore",
+      8,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "cold"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "link"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "failure"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1180,
+              "height": 820
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-1180"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-820"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 768,
+              "height": 560
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": true
+          },
+          "class-768"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1366"
+        ]
+      ]
+    ],
+    [
+      16679350724,
+      "root",
+      "firefox",
+      "159.0",
+      "capacitor-final",
+      1,
+      7,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "capacitor-1024"
+        ]
+      ]
+    ],
+    [
+      16679350724,
+      "root",
+      "firefox",
+      "159.0",
+      "picker",
+      1,
+      194,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "labels-1024"
+        ]
+      ]
+    ],
+    [
+      16679345166,
+      "pages",
+      "webkit",
+      "27.2",
+      "discover",
+      3,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 600
+            },
+            "hasTouch": true,
+            "deviceScaleFactor": 2
+          },
+          "filter"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "palette"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "guard"
+        ]
+      ]
+    ],
+    [
+      16679345166,
+      "pages",
+      "webkit",
+      "27.2",
+      "capacitor-final",
+      1,
+      7,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "capacitor-1024"
+        ]
+      ]
+    ],
+    [
+      16679345166,
+      "pages",
+      "webkit",
+      "27.2",
+      "explore",
+      8,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "cold"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "link"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "failure"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1180,
+              "height": 820
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-1180"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-820"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 768,
+              "height": 560
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": true
+          },
+          "class-768"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1366"
+        ]
+      ]
+    ],
+    [
+      16679345166,
+      "pages",
+      "webkit",
+      "27.2",
+      "picker",
+      1,
+      194,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "labels-1024"
+        ]
+      ]
+    ],
+    [
+      16678987764,
+      "root",
+      "chromium",
+      "158.0.8127.88",
+      "capacitor-final",
+      3,
+      21,
+      [
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "capacitor-820"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "capacitor-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1729,
+              "height": 863
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "capacitor-1729"
+        ]
+      ]
+    ],
+    [
+      16678987764,
+      "root",
+      "chromium",
+      "158.0.8127.88",
+      "discover",
+      3,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 600
+            },
+            "hasTouch": true,
+            "deviceScaleFactor": 2
+          },
+          "filter"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "palette"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "guard"
+        ]
+      ]
+    ],
+    [
+      16678987764,
+      "root",
+      "chromium",
+      "158.0.8127.88",
+      "explore",
+      8,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "cold"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "link"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "failure"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1180,
+              "height": 820
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-1180"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-820"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 768,
+              "height": 560
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": true
+          },
+          "class-768"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1366"
+        ]
+      ]
+    ],
+    [
+      16678987764,
+      "root",
+      "chromium",
+      "158.0.8127.88",
+      "focus",
+      4,
+      32,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            }
+          },
+          "entry-0"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            }
+          },
+          "entry-1"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            }
+          },
+          "entry-2"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            }
+          },
+          "entry-3"
+        ]
+      ]
+    ],
+    [
+      16678987764,
+      "root",
+      "chromium",
+      "158.0.8127.88",
+      "picker",
+      3,
+      582,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "labels-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "labels-1366"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "labels-820"
+        ]
+      ]
+    ]
+  ],
+  "platform": [
+    {
+      "host": "pages",
+      "zip": 16678554293,
+      "route": "/PhysForge/assets/index-BzTo3eyx.js",
+      "index": "e8fec4f92006ffb93d87a3a4a4186bf0457dfaa50425584b0193964269780ff1",
+      "speaker": [
+        "actual base and JS entry confirmed",
+        "real isolated presenter window contains no second simulation",
+        "approved actual E04 classroom notes from primary",
+        "actual playing time published by primary to second window",
+        "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+        "actual previous beat resets and pauses via approved authored deck",
+        "closed primary leaves stale snapshot without active presenter controls",
+        "zero page/HTTP/external errors"
+      ],
+      "vault": [
+        "real service worker controls route and precache",
+        "real UI saves one IndexedDB record",
+        "offline reload still controlled",
+        "IndexedDB exact persisted record after offline reload",
+        "actual offline UI ZIP download",
+        "offline lazy model switch and new real record",
+        "fresh context actual ZIP import restores exact user record",
+        "import persisted after fresh reload",
+        "zero page/console/external/HTTP errors"
+      ],
+      "cached": 611,
+      "hybrid": [
+        "em-3d-magnetic-fields",
+        "em-induction-double-rod"
+      ],
+      "mock": {
+        "gets": 2,
+        "posts": 2,
+        "unexpected": 0
+      },
+      "vaultConcurrency": {
+        "staleImport": "PASS_OLD_RESULT_DISCARDED",
+        "concurrentBusy": "PASS_CURRENT_READ_REMAINS_BUSY",
+        "latestAndForget": "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+        "external": "NO_REQUESTS",
+        "realByok": "NOT_RUN"
+      },
+      "staff": "NO_REAL_CREDENTIALS"
+    },
+    {
+      "host": "root",
+      "zip": 16678409011,
+      "route": "/assets/index-Df-o8_bU.js",
+      "index": "789a11a3e8967000717dfe533633601fb652a3857d545e2fc675ec696adf608c",
+      "speaker": [
+        "actual base and JS entry confirmed",
+        "real isolated presenter window contains no second simulation",
+        "approved actual E04 classroom notes from primary",
+        "actual playing time published by primary to second window",
+        "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+        "actual previous beat resets and pauses via approved authored deck",
+        "closed primary leaves stale snapshot without active presenter controls",
+        "zero page/HTTP/external errors"
+      ],
+      "vault": [
+        "real service worker controls route and precache",
+        "real UI saves one IndexedDB record",
+        "offline reload still controlled",
+        "IndexedDB exact persisted record after offline reload",
+        "actual offline UI ZIP download",
+        "offline lazy model switch and new real record",
+        "fresh context actual ZIP import restores exact user record",
+        "import persisted after fresh reload",
+        "zero page/console/external/HTTP errors"
+      ],
+      "cached": 611,
+      "hybrid": [
+        "em-3d-magnetic-fields",
+        "em-induction-double-rod"
+      ],
+      "mock": {
+        "gets": 2,
+        "posts": 2,
+        "unexpected": 0
+      },
+      "vaultConcurrency": {
+        "staleImport": "PASS_OLD_RESULT_DISCARDED",
+        "concurrentBusy": "PASS_CURRENT_READ_REMAINS_BUSY",
+        "latestAndForget": "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+        "external": "NO_REQUESTS",
+        "realByok": "NOT_RUN"
+      },
+      "staff": "NO_REAL_CREDENTIALS"
+    }
+  ],
+  "gold": [
+    {
+      "zip": 16678309655,
+      "row": "01_workbench_em",
+      "ref": {
+        "file": "01_workbench_em.png",
+        "sha256": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f"
+      },
+      "pair": "01_workbench_em-paired.png",
+      "sha256": "55ef9049c6f358f4cc3197c8d50d32e4da11b195a1b33aec2fef1485762f4b34",
+      "actual": [
+        {
+          "file": "01_workbench_em-actual.png",
+          "bytes": 255911,
+          "sha256": "4a2d6629187b524db84ddc9bb9f8e8f66785833411760b0a74e4cfb41ae17944"
+        },
+        {
+          "file": "01_workbench_em-paired.png",
+          "sha256": "55ef9049c6f358f4cc3197c8d50d32e4da11b195a1b33aec2fef1485762f4b34"
+        },
+        {
+          "file": "01_workbench_em-wide.png",
+          "bytes": 495323,
+          "sha256": "0be22e85027543069c1047de3998437f4aa1c8be2cd8fe17e5fc8429b34f27b7"
+        }
+      ],
+      "rails": [
+        [
+          52,
+          200
+        ],
+        [
+          87.796875,
+          337.6875
+        ]
+      ]
+    },
+    {
+      "zip": 16678309655,
+      "row": "02_optics_clean",
+      "ref": {
+        "file": "02_optics_clean.png",
+        "sha256": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc"
+      },
+      "pair": "02_optics_clean-paired.png",
+      "sha256": "b1774325db9e3617d501ab0ee0faa530758d333e55eb1c6772bffe4ab45e8051",
+      "actual": [
+        {
+          "file": "02_optics_clean-actual.png",
+          "bytes": 286976,
+          "sha256": "837953ea096277d840a3e953dc37c6e644e44bb44b92b186d160d16cc96d014e"
+        },
+        {
+          "file": "02_optics_clean-paired.png",
+          "sha256": "b1774325db9e3617d501ab0ee0faa530758d333e55eb1c6772bffe4ab45e8051"
+        },
+        {
+          "file": "02_optics_clean-wide.png",
+          "bytes": 586550,
+          "sha256": "cc9f13ede90a64f4c59edbc629ce312d7643b379650b5cb46d7de8f122592e0a"
+        }
+      ],
+      "rails": [
+        [
+          52,
+          200
+        ],
+        [
+          87.796875,
+          337.6875
+        ]
+      ]
+    },
+    {
+      "zip": 16678309655,
+      "row": "03_circuit_mna",
+      "ref": {
+        "file": "03_circuit_mna.png",
+        "sha256": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf"
+      },
+      "pair": "03_circuit_mna-paired.png",
+      "sha256": "ce1df7a33707f2de568cf9a3be102497e9c4d764cfb218f3446becb3961ebd32",
+      "actual": [
+        {
+          "file": "03_circuit_mna-actual.png",
+          "bytes": 296444,
+          "sha256": "ca98b48113cfe3b5465b0e6889bbb7b37456b1502a712ef1ec3c0274fe753592"
+        },
+        {
+          "file": "03_circuit_mna-paired.png",
+          "sha256": "ce1df7a33707f2de568cf9a3be102497e9c4d764cfb218f3446becb3961ebd32"
+        },
+        {
+          "file": "03_circuit_mna-wide.png",
+          "bytes": 590460,
+          "sha256": "f5ecdfc951020bb9dc8af8941e56f3a02b76a316b72a115d8d81d6b5c7d5f494"
+        }
+      ],
+      "rails": [
+        [
+          52,
+          200
+        ],
+        [
+          87.796875,
+          337.6875
+        ]
+      ]
+    },
+    {
+      "zip": 16678309655,
+      "row": "04_fullscreen_3d",
+      "ref": {
+        "file": "04_fullscreen_3d.png",
+        "sha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387"
+      },
+      "pair": "04_fullscreen_3d-paired.png",
+      "sha256": "d1a8f8ee480e42d6cc7d33bae3f868a3c483922c3df0ba0e941fb3b8455014bf",
+      "actual": [
+        {
+          "file": "04_fullscreen_3d-actual.png",
+          "bytes": 345518,
+          "sha256": "a4c5789c6d3a00464ac0f68cba9f2a049bd8cbb6b0bfcae9e8f4008f42d4a661"
+        },
+        {
+          "file": "04_fullscreen_3d-paired.png",
+          "sha256": "d1a8f8ee480e42d6cc7d33bae3f868a3c483922c3df0ba0e941fb3b8455014bf"
+        },
+        {
+          "file": "04_fullscreen_3d-wide.png",
+          "bytes": 707727,
+          "sha256": "38040282be6a3a95a2c2a76fcdbcf764bca34bc77895066e5102f3387bfbbefa"
+        }
+      ],
+      "rails": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "catalog": {
+    "pages": {
+      "zip": 16678947447,
+      "goldAndLessonRows": 20,
+      "units": [
+        [
+          "measure-0",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ],
+        [
+          "measure-1",
+          "mech-shm-resonance/small-angle-pendulum-reference",
+          1366,
+          768
+        ],
+        [
+          "measure-2",
+          "mech-kinematics-chase/brake-safe-margin",
+          1366,
+          768
+        ],
+        [
+          "measure-3",
+          "mech-block-conveyor/conveyor-horizontal-startup",
+          1366,
+          768
+        ],
+        [
+          "measure-4",
+          "mech-conical-turntable/turntable-friction-flip",
+          1366,
+          768
+        ],
+        [
+          "measure-5",
+          "mech-spring-separation/horizontal-natural-length-sep",
+          1366,
+          768
+        ],
+        [
+          "measure-6",
+          "mech-vertical-circular/smooth-dome-derail",
+          1366,
+          768
+        ],
+        [
+          "measure-7",
+          "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          1366,
+          768
+        ],
+        [
+          "measure-8",
+          "em-ac-generator-rms/sine-ac-neutral-plane",
+          1366,
+          768
+        ],
+        [
+          "measure-9",
+          "em-lc-rlc-oscillation/lc-free-energy-exchange",
+          1366,
+          768
+        ],
+        [
+          "measure-10",
+          "em-wireframe-rotation/dual-opposite-field-2x-emf",
+          1366,
+          768
+        ],
+        [
+          "measure-11",
+          "wave-vibration-coupling/transverse-slope-rule",
+          1366,
+          768
+        ],
+        [
+          "static-0",
+          "em-transformer-grid/grid-10x-reference",
+          1366,
+          768
+        ],
+        [
+          "static-1",
+          "optics-wave-interference/newtons-rings-standard",
+          1366,
+          768
+        ],
+        [
+          "static-2",
+          "thermo-cycles-kinetic-md/rect-pv-wide",
+          1366,
+          768
+        ],
+        [
+          "static-3",
+          "thermo-piston-gas-laws/mercury-horizontal-reference",
+          1366,
+          768
+        ],
+        [
+          "real-motion",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ],
+        [
+          "offline-reload",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1280,
+          800
+        ],
+        [
+          "presentation",
+          "wave-vibration-coupling/transverse-slope-rule",
+          1366,
+          768
+        ],
+        [
+          "limited",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ]
+      ],
+      "catalog": [
+        [
+          1024,
+          571,
+          10
+        ],
+        [
+          1729,
+          863,
+          10
+        ]
+      ],
+      "rail": [
+        [
+          "builder-mechanics-lab/newtons-cradle-chain",
+          60,
+          3
+        ],
+        [
+          "builder-mechanics-lab/newtons-cradle-chain",
+          180,
+          3
+        ]
+      ]
+    },
+    "root": {
+      "zip": 16678309655,
+      "goldAndLessonRows": 24,
+      "units": [
+        [
+          "measure-0",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ],
+        [
+          "measure-1",
+          "mech-shm-resonance/small-angle-pendulum-reference",
+          1366,
+          768
+        ],
+        [
+          "measure-2",
+          "mech-kinematics-chase/brake-safe-margin",
+          1366,
+          768
+        ],
+        [
+          "measure-3",
+          "mech-block-conveyor/conveyor-horizontal-startup",
+          1366,
+          768
+        ],
+        [
+          "measure-4",
+          "mech-conical-turntable/turntable-friction-flip",
+          1366,
+          768
+        ],
+        [
+          "measure-5",
+          "mech-spring-separation/horizontal-natural-length-sep",
+          1366,
+          768
+        ],
+        [
+          "measure-6",
+          "mech-vertical-circular/smooth-dome-derail",
+          1366,
+          768
+        ],
+        [
+          "measure-7",
+          "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          1366,
+          768
+        ],
+        [
+          "measure-8",
+          "em-ac-generator-rms/sine-ac-neutral-plane",
+          1366,
+          768
+        ],
+        [
+          "measure-9",
+          "em-lc-rlc-oscillation/lc-free-energy-exchange",
+          1366,
+          768
+        ],
+        [
+          "measure-10",
+          "em-wireframe-rotation/dual-opposite-field-2x-emf",
+          1366,
+          768
+        ],
+        [
+          "measure-11",
+          "wave-vibration-coupling/transverse-slope-rule",
+          1366,
+          768
+        ],
+        [
+          "static-0",
+          "em-transformer-grid/grid-10x-reference",
+          1366,
+          768
+        ],
+        [
+          "static-1",
+          "optics-wave-interference/newtons-rings-standard",
+          1366,
+          768
+        ],
+        [
+          "static-2",
+          "thermo-cycles-kinetic-md/rect-pv-wide",
+          1366,
+          768
+        ],
+        [
+          "static-3",
+          "thermo-piston-gas-laws/mercury-horizontal-reference",
+          1366,
+          768
+        ],
+        [
+          "real-motion",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ],
+        [
+          "offline-reload",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1280,
+          800
+        ],
+        [
+          "presentation",
+          "wave-vibration-coupling/transverse-slope-rule",
+          1366,
+          768
+        ],
+        [
+          "limited",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ],
+        [
+          "01_workbench_em",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1024,
+          571
+        ],
+        [
+          "02_optics_clean",
+          "builder-optics-ray/tir-water-air",
+          1024,
+          571
+        ],
+        [
+          "03_circuit_mna",
+          "builder-circuit-mna/divider-lamp-measurement",
+          1024,
+          571
+        ],
+        [
+          "04_fullscreen_3d",
+          "em-3d-magnetic-fields/finite-solenoid-3d",
+          1024,
+          571
+        ]
+      ],
+      "catalog": [
+        [
+          1024,
+          571,
+          10
+        ],
+        [
+          1729,
+          863,
+          10
+        ]
+      ],
+      "rail": [
+        [
+          "builder-mechanics-lab/newtons-cradle-chain",
+          60,
+          3
+        ],
+        [
+          "builder-mechanics-lab/newtons-cradle-chain",
+          180,
+          3
+        ]
+      ]
+    }
+  },
+  "live": [
+    "https://riyuewuxing.github.io/PhysForge/ 200 text/html; charset=utf-8 711",
+    "ac37302ffe9d00bc0570959db14e13ee78a2eabb2d88863f5bb21dace671ad24",
+    "/PhysForge/assets/index-DlU859iV.js",
+    "/PhysForge/assets/index-DqNcu9QR.css"
+  ],
+  "inputs": [
+    [
+      16679410257,
+      49120515702,
+      "32c64a7f358e7305f427314dc8c9d22aa73d3bf2",
+      "13409b1e19e404283dda13180e572a98a47d220116a18a2b3ba4b96ee4e3e646"
+    ],
+    [
+      16679350724,
+      49120515702,
+      "32c64a7f358e7305f427314dc8c9d22aa73d3bf2",
+      "bd3dafc1233b655756fb4e8b3cf5ffc8c0032f32e13e85ea1e475ea5839dddab"
+    ],
+    [
+      16679345166,
+      49120515702,
+      "32c64a7f358e7305f427314dc8c9d22aa73d3bf2",
+      "7e37bdbae7f32cf0224b7b29f352630a6e728d9d707c611bc73824f999521d1e"
+    ],
+    [
+      16678987764,
+      49120515702,
+      "32c64a7f358e7305f427314dc8c9d22aa73d3bf2",
+      "fdeb454045a5bda30e38bd0d5c898675f6fa80d237c0e32e94a0afd2aa292173"
+    ],
+    [
+      16678554293,
+      49120574376,
+      "0a395ade5e115868885c989e1776a19e74a8c9f7",
+      "7bdea811fa486f551a3d672b010883f595e7e7aa11eddbe7ed98ccf53f25e2f0"
+    ],
+    [
+      16678409011,
+      49120574376,
+      "0a395ade5e115868885c989e1776a19e74a8c9f7",
+      "9a88d366c7ade98caeaefef86fda81dd3ebb5db960cd36a3b84e6151f67db207"
+    ],
+    [
+      16678947447,
+      49120555283,
+      "f4ad477c409891f3fba45b186114bf78a342bbc1",
+      "f6c9a22b529da5e69a671d6029b2ae2a1049a978e23652514d0302cabace41e7"
+    ],
+    [
+      16678309655,
+      49120555283,
+      "f4ad477c409891f3fba45b186114bf78a342bbc1",
+      "94edc340746146888c82c2974eeba322514d2daf61fa949d5e890d7898770de4"
+    ]
+  ],
+  "total": {
+    "discover": [
+      12,
+      0
+    ],
+    "explore": [
+      32,
+      0
+    ],
+    "focus": [
+      8,
+      64
+    ],
+    "picker": [
+      8,
+      1552
+    ],
+    "capacitor-final": [
+      8,
+      56
+    ]
+  }
+}

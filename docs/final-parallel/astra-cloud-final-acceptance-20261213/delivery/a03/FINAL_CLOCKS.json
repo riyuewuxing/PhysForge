@@ -1,0 +1,530 @@
+{
+  "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+  "inputs": [
+    [
+      16678388488,
+      49120276503,
+      "ff868521b31a1fe6c35d6b9b61ce724a68cf3209",
+      "f4d24114a9a1500d5ba00ef560a56412f97375caaf9199b69fef8b12e58ca643"
+    ],
+    [
+      16677754989,
+      49120276503,
+      "ff868521b31a1fe6c35d6b9b61ce724a68cf3209",
+      "d3887857b4f5079946112c9db9cd3d042edac2582d5ae1bc8f549353404a431e"
+    ],
+    [
+      16679190876,
+      49120580148,
+      "74001a4b74d3040b57422ca94facb2cafc912d78",
+      "72e9268a7aa07316c3e660db0fd460793eb704a630e6ab33f84b4d85d620bd28"
+    ],
+    [
+      16679091685,
+      49120580148,
+      "74001a4b74d3040b57422ca94facb2cafc912d78",
+      "4e482f6855076d6f3607f8de74d474bdca9b8f3cc33171ed9ce03357fd454ff9"
+    ],
+    [
+      16679335011,
+      49120569391,
+      "837c22baedc90847f800315c7f6fe073ba49cf03",
+      "76331c6c4e86e5c6052b3b6837fbd3700edaf658efc6b208abed62b70f92bdd0"
+    ],
+    [
+      16679170994,
+      49120569391,
+      "837c22baedc90847f800315c7f6fe073ba49cf03",
+      "5de383fe4e13544d364a6c63733ff72de0e2cd5275b5f6865b7fd0397d05f9ad"
+    ]
+  ],
+  "E10": [
+    {
+      "product": "1e8c49a7a355ff654ff0aa7e49bb8d407aadd27a",
+      "whole": 1.000038129703342,
+      "early": {
+        "n": 93,
+        "hz": 13.414106447425358,
+        "speed": 1.000048079234537
+      },
+      "t11plus": null,
+      "meanScissor": 0.18701411240117155,
+      "p99": 100.10000000000036,
+      "telemetry": {
+        "bufferSize": [
+          1821,
+          962
+        ],
+        "dpr": 1,
+        "timerExtensionOffered": false,
+        "gpuElapsed": "NOT_MEASURED",
+        "reactCommits": "UNKNOWN: no production profiler injection",
+        "gcCount": "UNKNOWN: no forced garbage collection",
+        "active": "finite-solenoid-3d"
+      },
+      "zip": 16678388488,
+      "source": "ff868521b31a1fe6c35d6b9b61ce724a68cf3209",
+      "width": 1920,
+      "height": 1080,
+      "renderer": {
+        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "w": 1821,
+        "h": 962,
+        "samples": 4,
+        "dpr": 1,
+        "lines": "33",
+        "turns": "10"
+      },
+      "chrome": "158.0.8127.88",
+      "distinctGL": 180,
+      "openLoopHz": 18.718218025643957,
+      "glP95": 83.40000000000055,
+      "triangles": 5200452,
+      "calls": 20374,
+      "traceDisplayEvents": 89,
+      "traceHz": 14.39540446342602,
+      "traceMotion": 14.442231075697212,
+      "distinctCaptures": 87,
+      "lost": false
+    },
+    {
+      "product": "1e8c49a7a355ff654ff0aa7e49bb8d407aadd27a",
+      "whole": 1.000042555002299,
+      "early": {
+        "n": 105,
+        "hz": 15.218052958824298,
+        "speed": 0.9994395891608394
+      },
+      "t11plus": null,
+      "meanScissor": 0.19705624688164988,
+      "p99": 83.40000000000146,
+      "telemetry": {
+        "bufferSize": [
+          1213,
+          641
+        ],
+        "dpr": 1,
+        "timerExtensionOffered": false,
+        "gpuElapsed": "NOT_MEASURED",
+        "reactCommits": "UNKNOWN: no production profiler injection",
+        "gcCount": "UNKNOWN: no forced garbage collection",
+        "active": "finite-solenoid-3d"
+      },
+      "zip": 16677754989,
+      "source": "ff868521b31a1fe6c35d6b9b61ce724a68cf3209",
+      "width": 1280,
+      "height": 720,
+      "renderer": {
+        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "w": 1213,
+        "h": 641,
+        "samples": 4,
+        "dpr": 1,
+        "lines": "33",
+        "turns": "10"
+      },
+      "chrome": "158.0.8127.88",
+      "distinctGL": 180,
+      "openLoopHz": 19.149751053236308,
+      "glP95": 83.39999999999964,
+      "triangles": 6100342,
+      "calls": 22646,
+      "traceDisplayEvents": 94,
+      "traceHz": 15.244579609407642,
+      "traceMotion": 15.32567049808429,
+      "distinctCaptures": 100,
+      "lost": false
+    },
+    {
+      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+      "whole": 0.9996233182660216,
+      "early": {
+        "n": 90,
+        "hz": 12.950199289177949,
+        "speed": 0.9994436210675338
+      },
+      "t11plus": null,
+      "meanScissor": 0.18125804424238,
+      "p99": 100.10000000000036,
+      "telemetry": {
+        "bufferSize": [
+          1821,
+          962
+        ],
+        "dpr": 1,
+        "timerExtensionOffered": false,
+        "gpuElapsed": "NOT_MEASURED",
+        "reactCommits": "UNKNOWN: no production profiler injection",
+        "gcCount": "UNKNOWN: no forced garbage collection",
+        "active": "finite-solenoid-3d"
+      },
+      "zip": 16679190876,
+      "source": "74001a4b74d3040b57422ca94facb2cafc912d78",
+      "width": 1920,
+      "height": 1080,
+      "renderer": {
+        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "w": 1821,
+        "h": 962,
+        "samples": 4,
+        "dpr": 1,
+        "lines": "33",
+        "turns": "10"
+      },
+      "chrome": "158.0.8127.88",
+      "distinctGL": 180,
+      "openLoopHz": 18.00072002880115,
+      "glP95": 100,
+      "triangles": 5149420,
+      "calls": 20432,
+      "traceDisplayEvents": 79,
+      "traceHz": 12.964753157748468,
+      "traceMotion": 13.018008350826133,
+      "distinctCaptures": 80,
+      "lost": false
+    },
+    {
+      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+      "whole": 1.0000442008486137,
+      "early": {
+        "n": 109,
+        "hz": 15.759643745301025,
+        "speed": 1.0000385557033105
+      },
+      "t11plus": null,
+      "meanScissor": 0.20138901851729332,
+      "p99": 83.39999999999964,
+      "telemetry": {
+        "bufferSize": [
+          1213,
+          641
+        ],
+        "dpr": 1,
+        "timerExtensionOffered": false,
+        "gpuElapsed": "NOT_MEASURED",
+        "reactCommits": "UNKNOWN: no production profiler injection",
+        "gcCount": "UNKNOWN: no forced garbage collection",
+        "active": "finite-solenoid-3d"
+      },
+      "zip": 16679091685,
+      "source": "74001a4b74d3040b57422ca94facb2cafc912d78",
+      "width": 1280,
+      "height": 720,
+      "renderer": {
+        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "w": 1213,
+        "h": 641,
+        "samples": 4,
+        "dpr": 1,
+        "lines": "33",
+        "turns": "10"
+      },
+      "chrome": "158.0.8127.88",
+      "distinctGL": 180,
+      "openLoopHz": 19.89038189533239,
+      "glP95": 83.29999999999927,
+      "triangles": 6116220,
+      "calls": 22424,
+      "traceDisplayEvents": 114,
+      "traceHz": 18.501975290530133,
+      "traceMotion": 18.557486635937355,
+      "distinctCaptures": 109,
+      "lost": false
+    }
+  ],
+  "E04": [
+    {
+      "zip": 16679335011,
+      "host": "root",
+      "factor": 1,
+      "total": {
+        "n": 423,
+        "wall": 7048.1999999999825,
+        "hz": 59.873442864845074,
+        "speed": 0.9996642168686003,
+        "p95": 17.10000000000582,
+        "max": 33.89999999999418
+      },
+      "warm": {
+        "n": 333,
+        "wall": 5549.799999999988,
+        "hz": 59.821975566687215,
+        "speed": 1.0000360373346668,
+        "p95": 17.10000000000582,
+        "max": 33.89999999999418
+      },
+      "maxErrorXVI": [
+        3.339550858072471e-13,
+        4.4853010194856324e-14,
+        3.352873534367973e-14
+      ]
+    },
+    {
+      "zip": 16679335011,
+      "host": "root",
+      "factor": 2,
+      "total": {
+        "n": 423,
+        "wall": 7032.400000000023,
+        "hz": 60.007963142028125,
+        "speed": 2.000265438067536,
+        "p95": 17.29999999998836,
+        "max": 22.300000000017462
+      },
+      "warm": {
+        "n": 334,
+        "wall": 5551.100000000006,
+        "hz": 59.98811046459254,
+        "speed": 1.9996036821529903,
+        "p95": 17.39999999999418,
+        "max": 22.300000000017462
+      },
+      "maxErrorXVI": [
+        1.9539925233402755e-12,
+        4.4853010194856324e-14,
+        3.352873534367973e-14
+      ]
+    },
+    {
+      "zip": 16679335011,
+      "host": "root",
+      "factor": 2,
+      "total": {
+        "n": 424,
+        "wall": 7051,
+        "hz": 59.99149056871366,
+        "speed": 1.999125419562169,
+        "p95": 17.10000000000582,
+        "max": 23.20000000001164
+      },
+      "warm": {
+        "n": 334,
+        "wall": 5549.899999999994,
+        "hz": 60.001081100560434,
+        "speed": 2.000036036685253,
+        "p95": 17.10000000000582,
+        "max": 23.20000000001164
+      },
+      "maxErrorXVI": [
+        1.9539925233402755e-12,
+        4.4853010194856324e-14,
+        3.352873534367973e-14
+      ]
+    },
+    {
+      "zip": 16679335011,
+      "host": "root",
+      "factor": 1,
+      "total": {
+        "n": 424,
+        "wall": 7051.200000000012,
+        "hz": 59.989788972089755,
+        "speed": 0.9992389002344625,
+        "p95": 17,
+        "max": 22.199999999982538
+      },
+      "warm": {
+        "n": 334,
+        "wall": 5550.100000000006,
+        "hz": 59.998918938397445,
+        "speed": 0.9992312450826565,
+        "p95": 17,
+        "max": 22.199999999982538
+      },
+      "maxErrorXVI": [
+        3.232969447708456e-13,
+        4.4853010194856324e-14,
+        3.352873534367973e-14
+      ]
+    },
+    {
+      "zip": 16679170994,
+      "host": "pages",
+      "factor": 1,
+      "total": {
+        "n": 424,
+        "wall": 7048.300000000003,
+        "hz": 60.01447157470593,
+        "speed": 0.9996500338142883,
+        "p95": 17,
+        "max": 19.19999999999709
+      },
+      "warm": {
+        "n": 334,
+        "wall": 5549.900000000009,
+        "hz": 60.00108110056028,
+        "speed": 1.0000180183426572,
+        "p95": 17,
+        "max": 19.19999999999709
+      },
+      "maxErrorXVI": [
+        3.339550858072471e-13,
+        4.4853010194856324e-14,
+        3.352873534367973e-14
+      ]
+    },
+    {
+      "zip": 16679170994,
+      "host": "pages",
+      "factor": 2,
+      "total": {
+        "n": 424,
+        "wall": 7049.600000000006,
+        "hz": 60.003404448479294,
+        "speed": 2.000113481615908,
+        "p95": 17,
+        "max": 21.80000000000291
+      },
+      "warm": {
+        "n": 334,
+        "wall": 5549.399999999994,
+        "hz": 60.00648718780415,
+        "speed": 2.0002162395933754,
+        "p95": 16.90000000000873,
+        "max": 21.80000000000291
+      },
+      "maxErrorXVI": [
+        1.9895196601282805e-12,
+        4.4853010194856324e-14,
+        3.352873534367973e-14
+      ]
+    },
+    {
+      "zip": 16679170994,
+      "host": "pages",
+      "factor": 2,
+      "total": {
+        "n": 424,
+        "wall": 7049.800000000003,
+        "hz": 60.00170217594823,
+        "speed": 2.0000567391982056,
+        "p95": 17,
+        "max": 19.40000000000873
+      },
+      "warm": {
+        "n": 334,
+        "wall": 5549.5,
+        "hz": 60.00540589242274,
+        "speed": 2.0001801964139956,
+        "p95": 16.90000000000873,
+        "max": 19.40000000000873
+      },
+      "maxErrorXVI": [
+        1.9753088054130785e-12,
+        4.4853010194856324e-14,
+        3.352873534367973e-14
+      ]
+    },
+    {
+      "zip": 16679170994,
+      "host": "pages",
+      "factor": 1,
+      "total": {
+        "n": 424,
+        "wall": 7049.400000000009,
+        "hz": 60.00510681760142,
+        "speed": 0.9994940467746535,
+        "p95": 17,
+        "max": 20.69999999999709
+      },
+      "warm": {
+        "n": 334,
+        "wall": 5549.900000000009,
+        "hz": 60.00108110056028,
+        "speed": 1.0000180183426572,
+        "p95": 17,
+        "max": 20.69999999999709
+      },
+      "maxErrorXVI": [
+        3.339550858072471e-13,
+        4.4853010194856324e-14,
+        3.352873534367973e-14
+      ]
+    }
+  ],
+  "parity": [
+    {
+      "zip": 16678388488,
+      "width": 1920,
+      "pairs": 9,
+      "times": [
+        0,
+        0.016666666666666666,
+        0.06666666666666667,
+        0.1999999999999999,
+        0.3999999999999992,
+        0.5999999999999985,
+        1.0833333333333346,
+        1.333333333333347,
+        1.533333333333357
+      ]
+    },
+    {
+      "zip": 16677754989,
+      "width": 1280,
+      "pairs": 9,
+      "times": [
+        0,
+        0.016666666666666666,
+        0.06666666666666667,
+        0.1999999999999999,
+        0.3999999999999992,
+        0.5999999999999985,
+        1.0833333333333346,
+        1.333333333333347,
+        1.533333333333357
+      ]
+    },
+    {
+      "zip": 16679190876,
+      "width": 1920,
+      "pairs": 9,
+      "times": [
+        0,
+        0.016666666666666666,
+        0.06666666666666667,
+        0.1999999999999999,
+        0.3999999999999992,
+        0.5999999999999985,
+        1.0833333333333346,
+        1.333333333333347,
+        1.533333333333357
+      ]
+    },
+    {
+      "zip": 16679091685,
+      "width": 1280,
+      "pairs": 9,
+      "times": [
+        0,
+        0.016666666666666666,
+        0.06666666666666667,
+        0.1999999999999999,
+        0.3999999999999992,
+        0.5999999999999985,
+        1.0833333333333346,
+        1.333333333333347,
+        1.533333333333357
+      ]
+    }
+  ],
+  "policy": "No 60 Hz or display-hardware certification. Display is Chrome trace, NOT physical scanout. GL cadence, trace and screencast are distinct counters.",
+  "medians": {
+    "1280": {
+      "openLoopHz": 19.52006647428435,
+      "traceHz": 16.87327744996889,
+      "glP95": 83.34999999999945
+    },
+    "1920": {
+      "openLoopHz": 18.359469027222552,
+      "traceHz": 13.680078810587244,
+      "glP95": 91.70000000000027
+    }
+  },
+  "E04samples": 3390,
+  "E04max": [
+    1.9895196601282805e-12,
+    4.4853010194856324e-14,
+    3.352873534367973e-14
+  ]
+}

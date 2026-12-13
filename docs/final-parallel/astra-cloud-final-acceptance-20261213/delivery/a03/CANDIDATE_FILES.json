@@ -1,26 +1,196 @@
 {
-  "product": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
-  "workflow": "358ab155c558652b64c52914ed1f2ad6359d48d3",
-  "run": 49114540513,
-  "primaryReconstruction": {
-    "name": "PhysForge-V4-a1e75ec1-Web-225.zip",
-    "bytes": 306797031,
-    "sha256": "cf8a53fa194b2ff7c2cbeab7b82ed4e376293499700dec6c3611e8bb8c902f3e",
-    "members": 1549,
-    "native": 225,
-    "web": 1306
-  },
-  "deliverables": [
+  "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+  "workflow": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+  "run": 49120315308,
+  "packageRunner": "ddf1c31f1154e1a231c84a92a0f48aeb1867b447",
+  "packaging": 49120832367,
+  "actionArtifacts": [
     {
-      "name": "PhysForge-V4-a1e75ec1-Web-225.tar.xz",
-      "bytes": 42656908,
-      "sha256": "c2408e5fb9186b6387ce08baef151391abe513be1880f034cdac26c0d37ab023"
+      "name": "a03-r10-classroom-receipt",
+      "id": 16679425519,
+      "bytes": 1549991,
+      "sha256": "27138e1170680a1415a34072abaf214d5b29afa91f3858e9b1e9110f9aea8329",
+      "expiry": "2027-01-12T14:22:51Z",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49120832367/artifacts/16679425519"
     },
     {
-      "name": "PhysForge-V4-a1e75ec1-4-lessons.zip",
-      "bytes": 4664298,
-      "sha256": "6355e7bed1718765d9af871e9adf5ac3ab86d6777746b6ed483a8b9ec796b7f5"
+      "name": "a03-r10-lossless-downloads",
+      "id": 16679215942,
+      "bytes": 47315533,
+      "sha256": "d2eb97c2ff1e127796bf3c65d33f36f85c768fe716087a29512838b0e43516ab",
+      "expiry": "2027-01-12T14:23:05Z",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49120832367/artifacts/16679215942"
+    },
+    {
+      "name": "PhysForge-V4-66d31cc9-classroom",
+      "id": 16678966789,
+      "bytes": 305495765,
+      "sha256": "7772b7f83d0491121e902d02181e2b5e3e3b3c93da43d224462b6d390c24ede6",
+      "expiry": "2027-01-12T14:22:52Z",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49120832367/artifacts/16678966789"
     }
   ],
-  "complete": "tar.xz expands to exactly the 1,549 members of the original archive under one parent folder. Slim set = 4 exact native files with simpler names, plus original license. This is not a live promotion."
+  "hashPolicy": "The GitHub artifact transport ZIP is not the intermediate, locally reconstructible archive. All 1549 unpacked members match, including SHA256SUMS. Both alternative deliverables were independently re-read from the verified mirror ZIP: all tar members agree by path and bytes and all four classroom lessons and MIT license agree by hash and order.",
+  "receipt": {
+    "assembly": {
+      "name": "PhysForge-V4-66d31cc9-classroom.zip",
+      "bytes": 306795916,
+      "sha256": "22727f91f1fc3d678108b08154fd17a299131ad03b4403f2b3d91fbd38021a70",
+      "members": 1549,
+      "native": 225,
+      "web": 1306
+    },
+    "mirrors": [
+      {
+        "name": "PhysForge-V4-66d31cc9-classroom.tar.xz",
+        "bytes": 42650844,
+        "sha256": "62554cfe328e13d1abe9dacfc31ddb476af8d558d617673003c9a9eabf99885a"
+      },
+      {
+        "name": "PhysForge-V4-66d31cc9-4-lessons.zip",
+        "bytes": 4664337,
+        "sha256": "1e921cc0dd8644855f72bf6028d5611797205542611d8588079074db25dfb6ed"
+      }
+    ],
+    "walk": {
+      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+      "menu": "fe85162e2e924fac6461a2895e7f4a0a801daf050ad055e57c8dcc8780f4d473",
+      "source": "34e920c7a5075d6ee73ac962d232093671332837d55d8bfa97c05d237fdc5313",
+      "runner": "ddf1c31f1154e1a231c84a92a0f48aeb1867b447",
+      "sessions": [
+        {
+          "width": 390,
+          "height": 844,
+          "hasTouch": true,
+          "colorScheme": "light",
+          "total": 225,
+          "stats": {
+            "wide": false,
+            "wrap": 0
+          },
+          "matches": 1,
+          "query": "单杆 反电动势",
+          "target": "em-induction-double-rod/single-rod-battery-drive",
+          "returned": true
+        },
+        {
+          "width": 1024,
+          "height": 571,
+          "hasTouch": true,
+          "colorScheme": "dark",
+          "total": 225,
+          "stats": {
+            "wide": false,
+            "wrap": 0
+          },
+          "matches": 1,
+          "query": "电桥 极性",
+          "target": "builder-circuit-mna/bridge-capacitor-polarity",
+          "returned": true
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "hasTouch": false,
+          "colorScheme": "dark",
+          "total": 225,
+          "stats": {
+            "wide": false,
+            "wrap": 0
+          },
+          "matches": 1,
+          "query": "螺线管",
+          "target": "em-3d-magnetic-fields/finite-solenoid-3d",
+          "returned": true
+        },
+        {
+          "width": 1729,
+          "height": 863,
+          "hasTouch": false,
+          "colorScheme": "light",
+          "total": 225,
+          "stats": {
+            "wide": false,
+            "wrap": 0
+          },
+          "matches": 1,
+          "query": "单杆 反电动势",
+          "target": "em-induction-double-rod/single-rod-battery-drive",
+          "returned": true
+        }
+      ],
+      "failures": [],
+      "external": []
+    },
+    "sumFileSha256": "a23c6e188f6931e82515d4a9c1497daee1654399897bb34783bf855945eed92c",
+    "native": 225,
+    "roots": 1306,
+    "manifest": {
+      "INDEX.json": "95c8f5182c2270f3ec4b6987d8c2d48c08aa48ab0c946931a5800c302103591c",
+      "LICENSE": "ee08d30c8196e50867ec3cbd50b2aa72d8c7c1ec3f1108df40883ac6372b8ee4",
+      "START.html": "fe85162e2e924fac6461a2895e7f4a0a801daf050ad055e57c8dcc8780f4d473",
+      "pages/PhysForge/index.html": "e8fec4f92006ffb93d87a3a4a4186bf0457dfaa50425584b0193964269780ff1",
+      "pages/PhysForge/manifest.webmanifest": "d84033000ca3b99f4a8e5e67e3ec98b33498b5b634d8c62c34c8f51bed0898d2",
+      "pages/PhysForge/sw.js": "0a1568385463c685bba2fc18d3e7958bd8d96f9ccf2009da5b75e49cc18ff6c8",
+      "root-dist/index.html": "789a11a3e8967000717dfe533633601fb652a3857d545e2fc675ec696adf608c",
+      "root-dist/manifest.webmanifest": "6ef3109adf7cd745b859d9fc7dce148486d2a3db9166ce9855b67f56aa095766",
+      "root-dist/sw.js": "3dc9028dde8326512a86966d02de77ede6ff36d8ffa9815bab01e8bc76e62ce5"
+    }
+  },
+  "web": [
+    {
+      "source": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+      "base": "/",
+      "entry": "/assets/index-Df-o8_bU.js",
+      "gzip": 346938,
+      "count": 653,
+      "manifestSha256": "1e7888bef38dd3b18571e3328748309cf19e667647d862f6dac3ead15ba96a23",
+      "ruler": [
+        "assets/RulerToolboxOverlay-Vl6QUUK2.js"
+      ],
+      "initialScripts": [
+        "/assets/index-Df-o8_bU.js",
+        "/registerSW.js"
+      ]
+    },
+    {
+      "source": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+      "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-BzTo3eyx.js",
+      "gzip": 346942,
+      "count": 653,
+      "manifestSha256": "41431a6318c5f6d5e1bb57b8547610af0512fc455749c0817602d0ba442c8b1e",
+      "ruler": [
+        "assets/RulerToolboxOverlay-C4a5uzGd.js"
+      ],
+      "initialScripts": [
+        "/PhysForge/assets/index-BzTo3eyx.js",
+        "/PhysForge/registerSW.js"
+      ]
+    }
+  ],
+  "native": {
+    "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+    "workflow": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+    "run": 49120315308,
+    "verified": 225,
+    "relation": "SAME_PRODUCT_FULL_REBUILD"
+  },
+  "production": {
+    "url": "https://riyuewuxing.github.io/PhysForge/",
+    "deployedBuild": 45420910020,
+    "buildJob": 138539842104,
+    "verifyJob": 138540544384,
+    "head": "30a8787454967049c373d80c4e18064dbbe1978e",
+    "observed": [
+      "https://riyuewuxing.github.io/PhysForge/ 200 text/html; charset=utf-8 711",
+      "ac37302ffe9d00bc0570959db14e13ee78a2eabb2d88863f5bb21dace671ad24",
+      "/PhysForge/assets/index-DlU859iV.js",
+      "/PhysForge/assets/index-DqNcu9QR.css"
+    ],
+    "candidateOnline": false,
+    "siteChangedByA03": false
+  }
 }

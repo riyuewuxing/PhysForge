@@ -1,0 +1,143 @@
+{
+  "disposition": "B4_CANDIDATE_ONLY_NOT_ORIGINAL_GATE",
+  "schema": 1,
+  "old": {
+    "run": 48760056894,
+    "zip": 16509316331,
+    "digest": "sha256:db3dcbbb65d3d97d61466e816624d61106b212aac9ee28768bd550d691d7f7df",
+    "source": "36e116a4060d251b404664b477b34b8435c7be99",
+    "pins": {
+      "apps/singlefile-exporter/src/SingleFileApp.tsx": "84bea6359053ef0e4ecf8905c7230b3e5c7866ad",
+      "apps/singlefile-exporter/export.mjs": "59420cf3679a80f45b795fa1c4e65433c43fc6a4"
+    },
+    "originals": {
+      "elastic-equal-mass": {
+        "bytes": 2499920,
+        "sha256": "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+      },
+      "inelastic-collision": {
+        "bytes": 2499921,
+        "sha256": "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+      }
+    },
+    "scope": "size-only, no execution"
+  },
+  "candidate": {
+    "source": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+    "pins": {
+      "apps/singlefile-exporter/src/SingleFileApp.tsx": "1748b86cba76a53284782cd84ca77709b7e44ed6",
+      "apps/singlefile-exporter/export.mjs": "4bd56f007a2130fddc86f84c25bd67384a000368",
+      "scripts/audit-v4-p03-b4-cap.mjs": "2f373a5f7d41062c38dcf75fa902ebd877210812"
+    },
+    "priorNative": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "priorRun": 49099240395,
+    "files": [
+      {
+        "model": "builder-mechanics-lab",
+        "preset": "atwood-udwadia-analytical",
+        "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+        "file": "builder-mechanics-lab/atwood-udwadia-analytical.html",
+        "sha256": "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787",
+        "bytes": 2402048,
+        "zip": 16670495496,
+        "shard": "native-1",
+        "finalZip": 16676647012
+      },
+      {
+        "model": "builder-mechanics-lab",
+        "preset": "elastic-equal-mass",
+        "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+        "file": "builder-mechanics-lab/elastic-equal-mass.html",
+        "sha256": "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194",
+        "bytes": 2402041,
+        "zip": 16670495496,
+        "shard": "native-1",
+        "finalZip": 16676647012
+      },
+      {
+        "model": "builder-mechanics-lab",
+        "preset": "ideal-spring-oscillator",
+        "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+        "file": "builder-mechanics-lab/ideal-spring-oscillator.html",
+        "sha256": "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+        "bytes": 2402046,
+        "zip": 16670585322,
+        "shard": "native-2",
+        "finalZip": 16675994602
+      },
+      {
+        "model": "builder-mechanics-lab",
+        "preset": "incline-slide-impact",
+        "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+        "file": "builder-mechanics-lab/incline-slide-impact.html",
+        "sha256": "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+        "bytes": 2402043,
+        "zip": 16670306542,
+        "shard": "native-3",
+        "finalZip": 16676536519
+      },
+      {
+        "model": "builder-mechanics-lab",
+        "preset": "inelastic-collision",
+        "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+        "file": "builder-mechanics-lab/inelastic-collision.html",
+        "sha256": "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+        "bytes": 2402042,
+        "zip": 16670585322,
+        "shard": "native-2",
+        "finalZip": 16675994602
+      },
+      {
+        "model": "builder-mechanics-lab",
+        "preset": "newtons-cradle-chain",
+        "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+        "file": "builder-mechanics-lab/newtons-cradle-chain.html",
+        "sha256": "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+        "bytes": 2402043,
+        "zip": 16670117335,
+        "shard": "native-0",
+        "finalZip": 16676611236
+      }
+    ],
+    "finalRun": 49114540513
+  },
+  "confirmation": {
+    "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+    "workflow": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+    "build": 49120315308,
+    "originalPinFailure": 49114683139,
+    "holds": "An implementation hash is not a physics assertion. Requires owner ratification before adopting as a replacement. No historical gate changed.",
+    "inheritedCandidates": [
+      [
+        "builder-mechanics-lab/newtons-cradle-chain.html",
+        "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+        2402043
+      ],
+      [
+        "builder-mechanics-lab/incline-slide-impact.html",
+        "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+        2402043
+      ],
+      [
+        "builder-mechanics-lab/elastic-equal-mass.html",
+        "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194",
+        2402041
+      ],
+      [
+        "builder-mechanics-lab/atwood-udwadia-analytical.html",
+        "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787",
+        2402048
+      ],
+      [
+        "builder-mechanics-lab/inelastic-collision.html",
+        "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+        2402042
+      ],
+      [
+        "builder-mechanics-lab/ideal-spring-oscillator.html",
+        "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+        2402046
+      ]
+    ]
+  }
+}
