@@ -108,8 +108,16 @@ async function session(id){
     row.phase='entry';await p.goto(origin+basePrefix+'?model='+model+'&preset='+key,{waitUntil:'load',timeout:28000});
     const shell=p.locator('[data-testid="app-shell"][data-model-id="'+model+'"][data-active-preset="'+key+'"]');
     await shell.waitFor();await settle();
-    if(await b('btn-view-3d').isVisible()&&(await b('btn-view-3d').innerText()).includes('切回 2D')){
-      await b('btn-view-3d').click();await p.waitForTimeout(1050);
+    if(model==='em-3d-magnetic-fields'){
+      // The studio's 3D switch lives inside the Tools popover. Recording the
+      // 2D worksheet is a real camera change, not a hidden-canvas readback.
+      await b('btn-tools-menu').click();
+      const view=b('btn-view-3d');await view.waitFor();
+      row.viewBefore=await view.innerText();
+      if(row.viewBefore.includes('切回 2D')){
+        await view.click();await b('three-stage-container').waitFor({state:'detached',timeout:22000});
+      }
+      if(await b('tools-menu').isVisible())await b('btn-tools-menu').click();
     }
     await scene.waitFor({state:'visible'});await settle();await shell.waitFor();
     const disabled=await transport.isDisabled();
