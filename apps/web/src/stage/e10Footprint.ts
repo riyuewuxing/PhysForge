@@ -28,6 +28,8 @@ export class E10Footprint {
     fragmentShader:'void main(){ gl_FragColor=vec4(0.0); }'
   });
   private cells=new Uint8Array();
+  private guardX=0;
+  private guardY=0;
   private nx=0;
   private ny=0;
   private live=false;
@@ -145,6 +147,8 @@ export class E10Footprint {
     this.old=boxes;
     if(!damage||!old)return false;
     this.w=width;this.h=height;
+    const guard=Math.max(4,4/dpr);
+    this.guardX=2*guard/width;this.guardY=2*guard/height;
     this.nx=Math.ceil(width/STRIDE);this.ny=Math.ceil(height/STRIDE);
     if(this.cells.length!==this.nx*this.ny)this.cells=new Uint8Array(this.nx*this.ny);
     this.cells.fill(0);
@@ -193,6 +197,39 @@ export class E10Footprint {
     this.clip={x:minX,y:minY,width:maxX-minX,height:maxY-minY};
     this.geometry.setDrawRange(0,n);this.data.needsUpdate=true;
     return this.live=true;
+  }
+
+
+  /** The finite-solenoid ground is 51 immutable, independently sorted line
+   * strips. Never change a strip's primitive order, bounds, alpha, or pick
+   * shape. Only skip the entire line when EACH segment's padded clip-space
+   * box misses this frame's stencil. Near-plane/unknown cases fail open. */
+  paintGrid(grid:THREE.Group,draw:()=>void):void {
+    if(!this.live||!grid.visible){draw();return;}
+    const off:THREE.Line[]=[];
+    grid.updateWorldMatrix(true,true);
+    try{
+      for(const o of grid.children){
+        if(!(o instanceof THREE.Line)||o instanceof THREE.LineLoop||
+           o instanceof THREE.LineSegments||!o.visible||o.children.length||
+           !(o.material instanceof THREE.LineBasicMaterial)||o.material.linewidth!==1||
+           o.morphTargetInfluences||o.geometry.index)continue;
+        const p=o.geometry.getAttribute('position');
+        if(!(p instanceof THREE.BufferAttribute)||p.itemSize!==3||p.count<2||p.normalized)continue;
+        this.local.multiplyMatrices(this.vp,o.matrixWorld);
+        let x0=0,y0=0,hit=false;
+        for(let i=0;i<p.count;i++){
+          const v=this.p.set(p.getX(i),p.getY(i),p.getZ(i),1).applyMatrix4(this.local);
+          if(!(v.w>.001&&Number.isFinite(v.x+v.y+v.z+v.w))){hit=true;break;}
+          const x=v.x/v.w,y=v.y/v.w;
+          if(i&&this.overlaps(Math.min(x0,x)-this.guardX,Math.max(x0,x)+this.guardX,
+            Math.min(y0,y)-this.guardY,Math.max(y0,y)+this.guardY)){hit=true;break;}
+          x0=x;y0=y;
+        }
+        if(!hit){off.push(o);o.visible=false;}
+      }
+      draw();
+    }finally{for(const o of off)o.visible=true;}
   }
 
   draw(renderer:THREE.WebGLRenderer,renderScene:()=>void):void{

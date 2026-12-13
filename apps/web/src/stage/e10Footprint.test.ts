@@ -35,6 +35,28 @@ describe('E10 moving primitive coverage (no texture substitution)',()=>{
    trail.material.color.setHex(0xeeeeee);expect(go()).toBe(true);expect(mask.region!.x).toBeLessThan(120);
    trail.visible=false;expect(go()).toBe(true);expect(mask.region!.x).toBeLessThan(120);mask.dispose();
  });
+ it('keeps an intersecting line even if both endpoints miss, restores visibility on exceptions',()=>{
+  const {c,mask,mesh}=fixture(),g=new T.Group();
+  const line=(y:number,z=0)=>new T.Line(new T.BufferGeometry().setFromPoints([
+    new T.Vector3(-3,y,z),new T.Vector3(3,y,z)
+  ]),new T.LineBasicMaterial());
+  const miss=line(2.5),hit=line(0),hid=line(2.5);hid.visible=false;
+  const special=line(2.5);special.material.linewidth=3;
+  g.add(miss,hit,hid,special);
+  for(const ratio of [.75,1,1.5,2]){
+    mask.invalidate();mask.prepare(c,[mesh],800,600,ratio,full);
+    expect(mask.prepare(c,[mesh],800,600,ratio,full)).toBe(true);
+    expect(()=>mask.paintGrid(g,()=>{
+      expect(g.children.map(o=>o.visible)).toEqual([false,true,false,true]);
+      throw new Error('witness');
+    })).toThrow('witness');
+    expect(g.children.map(o=>o.visible)).toEqual([true,true,false,true]);
+    g.position.y=-2.5;
+    mask.paintGrid(g,()=>expect(g.children.map(o=>o.visible)).toEqual([true,false,false,true]));
+    g.position.y=0;
+  }
+  mask.dispose();
+ });
  it('bounds a moving inclined arrow including both end rings while dropping empty corners',()=>{
    const {c,mask}=fixture(),shaft=new T.Mesh(new T.CylinderGeometry(.012,.012,1,10));
    shaft.name='magnetic-vector-shaft';shaft.scale.y=3;shaft.rotation.z=Math.PI/4;

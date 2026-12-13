@@ -9,7 +9,7 @@ type Projection = {
   indexVersion: number;
   blocks: Float64Array | null;
 };
-const STRIDE = 96; // 32 consecutive triangles, always aligned to primitives
+const STRIDE = 30; // 10 triangles: one complete five-sided field-line link
 
 /**
  * Finite-solenoid static tubes only. Ordinary WebGL scissoring still owns the
@@ -105,7 +105,7 @@ export class E10TubeScissor {
           // A single entry in the material array: Three sorts with the same
           // mesh identity, depth and material id. The stable order within it
           // remains ascending. Avoid an extra draw for short gaps or wireframes.
-          if (end && splittable && first - end >= 6 * STRIDE && g.groups.length < 3) {
+          if (end && splittable && first - end >= 18 * STRIDE && g.groups.length < 3) {
             if (from < 0) {
               this.divided.push({mesh,material});
               mesh.material = [material];

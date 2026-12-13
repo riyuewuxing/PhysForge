@@ -1665,7 +1665,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           const draw=()=>renderer.render(scene, renderCamera);
           const compose=()=>e10Tubes?e10Tubes.render(staticGroup, renderCamera, region, rw, rh,
             renderer.getPixelRatio(),draw,masked&&footprint?footprint:undefined):draw();
-          if(masked&&footprint)footprint.draw(renderer,compose);else compose();
+          if(masked&&footprint)footprint.paintGrid(grid,()=>footprint.draw(renderer,compose));else compose();
         } finally { renderer.setScissorTest(false); }
       }else if(!e10Damage?.canKeepStaticPixels){
         renderer.render(scene,renderCamera);
