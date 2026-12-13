@@ -1,0 +1,20 @@
+{
+  "source": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+  "files": {
+    "apps/web/src/index.css": {
+      "oldBlob": "3ae383b0f9ff50acbfaf275ed7afa0e69e1ffc79",
+      "apply": [
+        [
+          "/* The glass slab's emergent-ray note sits under the centred transport in a short window. */\n@media (min-width:1000px) and (max-width:1150px) and (min-height:500px) and (max-height:650px) {\n",
+          "/* On the glass slab, keep the scaled controls beside the emergent-ray note. */\n@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {\n"
+        ]
+      ]
+    }
+  },
+  "scope": "Only the previous exact B3 parallel note transport rule; extend the same remedy to the larger landscape classroom sizes. No changed owner, preset mask, interaction, UI dimensions or other declarations.",
+  "evidence": {
+    "run": 49100969274,
+    "artifact": 16670880662,
+    "trial": "Extra 2560/3840 alternate key; 337.25/1607.484375 px² tip clash outside historic four-size representative. 1280 and 1920 clear, 1024 and 1733 full key control checks passed on root."
+  }
+}
