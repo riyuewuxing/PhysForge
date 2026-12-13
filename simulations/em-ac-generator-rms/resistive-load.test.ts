@@ -9,6 +9,23 @@ const p=resolvePluginParams(plugin.paramSchema,saw.params);
 const drag=plugin.getControlHandles!(createInitialState(p),p)[0]!;
 
 describe('独立锯齿波的负载标尺',()=>{
+  it('a pure resistance drag retains 4K voltage type; a different calibration does not',()=>{
+    const font=(loadR:number,freqHz:number)=>{
+      const q={...p,loadR,freqHz},labels:{text:string;font:string}[]=[];
+      const noop=()=>{};
+      const ctx={font:'10px sans-serif',save:noop,restore:noop,beginPath:noop,closePath:noop,setLineDash:noop,
+        moveTo:noop,lineTo:noop,arc:noop,fill:noop,stroke:noop,fillRect:noop,createLinearGradient:()=>({addColorStop:noop}),
+        measureText:(s:string)=>({width:s.length*7,actualBoundingBoxAscent:10,actualBoundingBoxDescent:3}),
+        fillText(text:string){labels.push({text,font:this.font});}};
+      plugin.renderCanvas?.(ctx as unknown as CanvasRenderingContext2D,createInitialState(q),q,
+        {width:3840,height:2160,dpr:1,offsetX:0,offsetY:0,scale:1},new Set(['powerFill']));
+      return labels.find(a=>a.text.startsWith('u / V'))?.font;
+    };
+    for(const r of [2,10,30]){
+      expect(font(r,2)).toBe('22px sans-serif');
+      expect(font(r,3)).toBe('13px sans-serif');
+    }
+  });
   it('changes only load, not waveform calibration, and locks accumulated heat',()=>{
     expect(drag).toMatchObject({id:'resistive-load',requiredLayer:'powerFill'});
     expect(plugin.getDirectScalarGroups!(p)).toEqual([]);

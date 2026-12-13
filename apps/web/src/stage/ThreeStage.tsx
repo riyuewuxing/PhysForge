@@ -318,6 +318,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   const dismissSpatial=()=>{armSpatial(false);setSpatialTarget(null);setSpatialAnchor(null);};
   useEffect(()=>{if(!canPickRef.current)dismissSpatial();},[allowDirectInitialEdit,morphTarget,mirrorSpatial,plugin]);
 
+  const [e10Outside,setE10Outside]=useState(false);
+  const e10Locate=useRef({outside:false,requested:false});
   const [e10Mode,setE10Mode]=useState<E10FrameMode>('body');
   const [e10Automatic,setE10Automatic]=useState(initialB1AutoFit&&b1AutoFitAllowed);
   // A teacher's explicit choice survives layout changes. The untouched default
@@ -325,6 +327,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   const e10ModeRequest=useRef<{mode:E10FrameMode|null;nonce:number}>({mode:null,nonce:0});
   const selectE10Mode=(mode:E10FrameMode)=>{
     if(!b1AutoFitAllowed||morphTarget!==0)return;
+    e10Locate.current.requested=false;
     e10ModeRequest.current={mode,nonce:e10ModeRequest.current.nonce+1};
     setE10Mode(mode);
   };
@@ -1277,6 +1280,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       const frameParams = getFrameParams?.() ?? latestParamsRef.current;
       const frameLayers = readLayers();
       if(isMag3d){
+        if(e10Locate.current.requested)dirty=true;
         const request=e10ModeRequest.current;
         if(frameParams.geometryType==='finite-solenoid'&&request.nonce!==lastE10ModeNonce){
           lastE10ModeNonce=request.nonce;
@@ -1364,6 +1368,22 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
 
       const renderStart = performance.now();
       if((changed&&(isBoundedStage||isTokamak3d||isMag3d))||fusionThemeChanged)syncLatest();
+      if(isMag3d&&e10Locate.current.requested){
+        e10Locate.current.requested=false;
+        // A single manual pan in the existing world camera. Translate eye
+        // and orbit target together at the actual paint instant. Never take
+        // the camera from a story, a scrub or a morph; no tracking loop.
+        if(frameParams.geometryType==='finite-solenoid'&&marker.visible&&latestState&&b1Policy.allowed&&
+          morph&&!morph.isAnimating&&morph.getMorphT()===0&&controls.enabled&&e10Locate.current.outside){
+          const target=marker.position.clone(),eye=camera.position.clone().sub(controls.target).add(target);
+          if([target,eye].every(v=>Number.isFinite(v.x+v.y+v.z))){
+            b1AutoFit=false;
+            morph.syncFromOrbitPosition(eye,target,camera.fov);
+            transferOrbitFromMorph();
+            lastMagneticProjectionKey='';
+          }
+        }
+      }
       if(isTokamak3d)applyFusionPalette();
       const b1=isBoundedStage&&latestState!==null&&latestState!==undefined?latestState as BoundedMagneticState:null;
       const bp=frameParams as BoundedMagneticParams;
@@ -1572,6 +1592,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           e10Ring.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) translate(-50%,-50%)';
         }
         container.dataset.e10ParticleProjection=JSON.stringify(p);
+        const outside=frameParams.geometryType==='finite-solenoid'&&marker.visible&&!p.visible&&
+          b1Policy.allowed&&!!morph&&!morph.isAnimating&&morph.getMorphT()===0;
+        if(outside!==e10Locate.current.outside){e10Locate.current.outside=outside;setE10Outside(outside);}
         const automatic=b1AutoFit&&b1Policy.allowed;
         container.dataset.e10AutoFit=String(automatic);
         // Only ownership transitions enter React state; never publish rAF
@@ -1830,6 +1853,12 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           <span data-testid="e10-frame-caption" className="text-slate-300">{!b1AutoFitAllowed?'分镜 / 回放镜头':!e10Automatic?'手动视角 · 点击重取景':e10Mode==='body'?(presentationMode?'特写 · 外围场线可出画':'局部取景 · 外围场线可出画'):'全域取景'}</span>
         </div>}
         {params.geometryType==='finite-solenoid'&&activeLayers.has('fieldLines3d')?(presentationMode?'亮线：z-y 剖面 · 淡线：其他空间采样（非场强） · ':'亮线：z-y 观察剖面 · 淡线：其他空间采样（非场强） · '):''}虚线环：粒子中心被导体遮挡
+        {e10Solenoid&&e10Outside&&b1AutoFitAllowed&&morphTarget===0&&
+          <button type="button" data-testid="e10-find-particle" title="平移一次，保持方向与倍率；点全域磁场或线圈特写可重新取景"
+            className="pointer-events-auto absolute left-0 top-full mt-1 rounded border border-sky-300/70 bg-slate-950 px-3 py-2 text-xs font-medium text-sky-100 hover:bg-sky-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300"
+            onClick={()=>{e10Locate.current.requested=true;containerRef.current?.querySelector<HTMLButtonElement>('[data-testid="e10-frame-'+e10Mode+'"]')?.focus({preventScroll:true});}}>
+            粒子已出画 · 定位一次
+          </button>}
       </div>}
       </div>
        <div aria-hidden="true" data-testid="three-axis-widget" className={`pointer-events-none absolute ${plugin.meta.id==='stse-em-devices-suite'&&!presentationMode?'bottom-[78px]':'bottom-3'} right-3 z-10 rounded-lg border border-white/10 bg-slate-950/70 p-1 shadow-lg backdrop-blur`}>

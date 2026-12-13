@@ -138,9 +138,10 @@ export function dutyCycleFromRailX(x:number,left:number,right:number,current:num
   const ratio=Math.max(0,Math.min(1,(x-left)/(right-left)));
   return Number((Math.round(20*ratio)/20).toFixed(2));
 }
-const isStockSyntheticClassroom=(p:AcGeneratorParams):boolean=>p.turnsN===10&&p.magneticB===.5&&p.coilAreaS===.2&&p.freqHz===2&&p.loadR===10&&
+const isClassroomVoltageScale=(p:AcGeneratorParams):boolean=>p.turnsN===10&&p.magneticB===.5&&p.coilAreaS===.2&&p.freqHz===2&&
       ((p.waveform==='duty-square'&&p.dcOffsetV===0)||(p.waveform==='dc-plus-sine'&&p.dcOffsetV===10&&p.dutyCycleD===.5)||
        (p.waveform==='sawtooth'&&p.dcOffsetV===0&&p.dutyCycleD===.5));
+const isStockSyntheticClassroom=(p:AcGeneratorParams):boolean=>p.loadR===10&&isClassroomVoltageScale(p);
 const waveName:Record<AcGeneratorParams['waveform'],string>={
   sine:'正弦交流', 'half-wave':'理想半波整流','full-wave':'理想全波整流',
   'duty-square':'独立脉冲波','sawtooth':'独立锯齿波','dc-plus-sine':'独立 DC + AC 波'
@@ -233,11 +234,14 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#f472b6',labels:CanvasLabel[]=[];
     // Scale CSS ink for signed generator stock and exact synthetic classroom controls without changing graph geometry.
     const stockSyntheticInk=isStockSyntheticClassroom(p);
-    const calculatedBoost=isGeneratorLoad(p)||stockSyntheticInk||p.waveform==='sawtooth'?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
+    // R changes only dissipated power. Preserve the classroom size while
+    // dragging it, not on an arbitrary frequency/amplitude calibration.
+    const classroomScale=stockSyntheticInk||(p.waveform==='sawtooth'&&isClassroomVoltageScale(p));
+    const calculatedBoost=isGeneratorLoad(p)||classroomScale?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
     // The inner canvas of the real UHD classroom is shorter than the screen.
     // Keep its last three synthetic axis marks at 20 CSS px while leaving
     // compact and all other modes at their measured base typography.
-    const classroomBoost=(stockSyntheticInk||p.waveform==='sawtooth')&&v.width>=3400&&v.height>=1500?Math.max(9,calculatedBoost):calculatedBoost;
+    const classroomBoost=classroomScale&&v.width>=3400&&v.height>=1500?Math.max(9,calculatedBoost):calculatedBoost;
     const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{
       const q=m.toScreen(x,y),readable=font.replace(/([0-9]+)px/,(_m,n)=>String(Number(n)+classroomBoost)+'px');
       if(layout.portrait){
