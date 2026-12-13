@@ -1,14 +1,14 @@
-name: 'PhysForge A01 final2 · isolated, same-source classroom candidate'
+name: 'PhysForge A01 recorder · isolated, same-source classroom candidate'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-gates.yml']
 permissions: {contents: read}
 env:
-  PF_INPUT: '8dd95adf4c72240953d02f8d62f5f97e1167a7fc'
-  PF_UI_PRODUCT: '8dd95adf4c72240953d02f8d62f5f97e1167a7fc'
-  PF_SELECTED: '["builder-circuit-mna/divider-lamp-measurement","builder-custom-ode-lab/harmonic-undamped","builder-mechanics-lab/elastic-equal-mass","builder-mechanics-lab/inelastic-collision","builder-mechanics-lab/incline-slide-impact","builder-mechanics-lab/newtons-cradle-chain","builder-mechanics-lab/atwood-udwadia-analytical","builder-mechanics-lab/ideal-spring-oscillator","builder-optics-ray/tir-water-air","em-3d-magnetic-fields/finite-solenoid-3d","em-induction-double-rod/single-rod-battery-drive","wave-2d-ripple-fdtd/fdtd-double-slit-interference","wave-vibration-coupling/transverse-slope-rule","em-induction-double-rod/double-rod-momentum-conservation","thermo-piston-gas-laws/mercury-horizontal-reference"]'
-  PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts"]'
+  PF_INPUT: 'cff06538a05155ea2e8f03d49f99ac414bf0af12'
+  PF_UI_PRODUCT: 'cff06538a05155ea2e8f03d49f99ac414bf0af12'
+  PF_SELECTED: '[]'
+  PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts","apps/web/src/stage/e10PoseClock.test.ts"]'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_OLD: 'docs/final-parallel/astra-final-seal-20261210/a01'
 jobs:
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: ["web","types","native"]
+        gate: ["types","web","current"]
     env:
       PF_GATE: '${{ matrix.gate }}'
     steps:
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-final2-${{ matrix.gate }}
+          name: a01-recorder-${{ matrix.gate }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 21
