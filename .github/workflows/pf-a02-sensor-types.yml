@@ -1,0 +1,81 @@
+name: 'A02: independent SDK numeric-patch contract for Hall/Flow, no simulation checkout'
+on:
+  push:
+    branches: ['cloud/v4-astra-autonomous-a02-20261213']
+    paths: ['.github/workflows/pf-a02-sensor-types.yml']
+permissions: {contents: read, actions: read}
+env:
+  KIT: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02'
+  PF_SUBJECT: '7ed4fd2cd66a3053d147741f89ce6b916bd07f9b'
+jobs:
+  strict:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/sensor-scalar.ts
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PF_SUBJECT }}
+          persist-credentials: false
+          path: subject
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /packages/sim-sdk/src/
+            !/packages/**/*.test.ts
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Strict SDK type proof with synthetic negative controls; archival typecheck remains red
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-autonomous-a02-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C subject rev-parse HEAD)" = "$PF_SUBJECT"
+          for p in . subject; do
+            git -C "$p" config --local core.sparseCheckoutCone false
+            test "$(git -C "$p" config --get core.sparseCheckout)" = true
+            test ! -e "$p/simulations" && test ! -e "$p/apps"
+          done
+          test "$(git sparse-checkout list | wc -l)" = 1
+          test "$(git -C subject sparse-checkout list | wc -l)" = 4
+          mkdir -p subject/{evidence,isolated}
+          cp "$KIT/sensor-scalar.ts" subject/isolated/
+          cd subject
+          sha256sum packages/sim-sdk/src/*.ts isolated/*.ts > evidence/pins.txt
+          printf '%s\n' "$GITHUB_SHA" "$PF_SUBJECT" > evidence/source.txt
+          pnpm install --ignore-scripts --frozen-lockfile
+          flags=(--strict --noEmit --noUncheckedIndexedAccess --noImplicitOverride --noFallthroughCasesInSwitch --isolatedModules --target ES2022 --lib ES2022,DOM,DOM.Iterable --module esnext --moduleResolution bundler)
+          cat > isolated/invalid.ts <<'TS'
+          import type { ControlHandle } from '../packages/sim-sdk/src/index.js';
+          type Edit=ReturnType<ControlHandle['onDrag']>;
+          const patch: Edit={hallThicknessM:.0005,hallCurrentA:3,flowDiameterM:.2};
+          const a: number=patch.hallThicknessM!;
+          const b: number=patch.hallCurrentA!;
+          const c: number=patch.flowDiameterM!;
+          TS
+          cp isolated/invalid.ts evidence/negative.ts.txt
+          if pnpm exec tsc "${flags[@]}" isolated/invalid.ts > evidence/negative.log 2>&1; then rc=0; else rc=$?; fi
+          echo "$rc" > evidence/negative.exit
+          cat evidence/negative.log
+          test "$rc" -ne 0
+          test "$(grep -c 'error TS' evidence/negative.log)" = 3
+          test "$(grep -c "isolated/invalid.ts.*TS2322: Type 'ParamValue' is not assignable to type 'number'" evidence/negative.log)" = 3
+          pnpm exec tsc "${flags[@]}" isolated/sensor-scalar.ts 2>&1 | tee evidence/strict.log
+          node --experimental-strip-types isolated/sensor-scalar.ts | tee evidence/guarded.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a02-hall-flow-typed
+          path: subject/evidence
+          retention-days: 30
+          if-no-files-found: error
