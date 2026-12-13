@@ -1,0 +1,32 @@
+{
+  "source": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+  "files": {
+    "apps/web/src/index.css": {
+      "oldBlob": "1598f9e400feb2708a08c2b0ca800a9ab0f3ab05",
+      "apply": [
+        [
+          "[data-theme=\"chalkboard\"] #root [data-testid=\"left-catalog-sidebar\"] [aria-current=\"true\"] {\n  box-shadow:inset 3px 0 #79d2f2;\n}",
+          "[data-theme=\"chalkboard\"] #root [data-testid=\"left-catalog-sidebar\"] [aria-current=\"true\"] {\n  box-shadow:inset 3px 0 #79d2f2;\n}\n\n/* Web-only projection clearances, no model coordinate or hit-size changes.\n   Keep the optics control by the apparatus. Move its title, not its button. */\n@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {\n  #root [data-testid=\"app-shell\"][data-model-id=\"optics-wave-interference\"]:not([data-app-mode=\"story\"]) [data-testid=\"presentation-stage-area\"] > [data-testid=\"fullscreen-title\"].absolute {\n    left:75vw; width:max-content; translate:-100% 0; top:calc(9 * var(--pf-ref-unit));\n  }\n}\n/* The glass slab's emergent-ray note sits under the centred transport in a short window. */\n@media (min-width:1000px) and (max-width:1150px) and (min-height:500px) and (max-height:650px) {\n  #root [data-testid=\"app-shell\"][data-model-id=\"builder-optics-ray\"]:is([data-active-preset=\"parallel-glass-slab\"],[data-active-preset=\"\"]:has([data-scalar-group=\"slab\"])) [data-testid=\"fullscreen-controls\"].absolute {\n    left:60vw;\n  }\n}\n/* At 4K the 15 eV tick grows into the Bohr stock label's fixed gutter. */\n@media (min-width:3200px) and (min-height:1700px) and (orientation:landscape) {\n  #root [data-testid=\"app-shell\"][data-model-id=\"modern-rutherford-bohr\"][data-active-preset=\"bohr-balmer-ensemble-vs-single\"][data-presentation-surface=\"off\"] [data-scalar-group=\"n02-bohr-probe-kind\"] {\n    translate:3vw 0;\n  }\n}"
+        ]
+      ]
+    }
+  },
+  "scope": "Web style only. O01 lesson titles on landscape fullscreen ≥1000×500, B3 parallel slab on short fullscreen incl. edits, Bohr exact approved static initial 4K label only. No app logic/asset/model/physics/print/native change.",
+  "witnesses": [
+    [
+      "49099496137/16670441719",
+      "029-chalkboard-show.png",
+      "O01 title intersects chip; 11 × two themes × two viewports plus four larger sizes on flat wedge"
+    ],
+    [
+      "49099496137/16670196486",
+      "003-chalkboard-show.png",
+      "B3 parallel note intersects controls by 817.2 px²"
+    ],
+    [
+      "49099496137/16670930196",
+      "038-chalkboard-still.png",
+      "Bohr passive 15 eV / label intersect by 683.25 px²; preserve no-event restriction."
+    ]
+  ]
+}
