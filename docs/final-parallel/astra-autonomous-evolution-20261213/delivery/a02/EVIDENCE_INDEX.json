@@ -1,0 +1,3128 @@
+{
+ "schema": "pf.a02-receipts.v2",
+ "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+ "evidenceOwner": "cloud/v4-astra-autonomous-a02-20261213",
+ "upstream": {
+  "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+  "firstProjection": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+  "mission": "276e115444ce233d9ab921a6291164bb2697935c",
+  "integrationDocs": "33baa98ace5e99eb5256100f0bc9dbde410cb27a",
+  "integrationRoot": "https://github.com/riyuewuxing/PhysForge/blob/33baa98ace5e99eb5256100f0bc9dbde410cb27a/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/",
+  "sourceChangeRecord": "https://github.com/riyuewuxing/PhysForge/blob/33baa98ace5e99eb5256100f0bc9dbde410cb27a/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/PRODUCT_DELTA.json",
+  "nativeClosure": "https://github.com/riyuewuxing/PhysForge/blob/33baa98ace5e99eb5256100f0bc9dbde410cb27a/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/NATIVE_CLOSURE.json",
+  "compiled": "https://github.com/riyuewuxing/PhysForge/blob/33baa98ace5e99eb5256100f0bc9dbde410cb27a/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/COMPILED_GRAPH.json"
+ },
+ "target": "Candidate only. Public ubuntu-latest, non-cone allowlists; do not execute removed or protected items. No private access links.",
+ "primary": "A02 original 128: see bundle names, exact SHA and named public source indexes. A01 62: exact artifact IDs and verified digests, 4 AB references deduped. Membership counts for A01 are not asserted here.",
+ "unpack": "In separate owner workspace verify outer SHA-256 then read exact id.zip without auto-start. Recheck sha256 against archives[id]. Entries there are [run,sha256,innerMembersA02Only,index]. Prefix A01/ resolves at upstream.integrationRoot. Public fallback: https://github.com/riyuewuxing/PhysForge/actions/runs/<run>/artifacts/<id>. Signed downloads can expire. Recollection is not the original.",
+ "bundlesA02": [
+  {
+   "filename": "PhysForge-A02-G27K-G29-originals-20261213.zip",
+   "sha256": "abf57e3cb07807d1fb2060503261fbc9e0f74c13ee7e50ddc38122876f885ae4",
+   "bytes": 247503664,
+   "members": 2011,
+   "originals": 21
+  },
+  {
+   "filename": "PhysForge-A02-G27K-bases-G28-profile-and-fonts-20261213.zip",
+   "bytes": 117425070,
+   "sha256": "55ea7733e2a4959fc24a6444c6b7676ab4ef4ea12b9f10882a772c415407f3f7",
+   "members": 1457,
+   "originals": 6
+  },
+  {
+   "filename": "PhysForge-A02-E10-B4-observations-r2-20261213.zip",
+   "sha256": "2f95a21a7d743f40f5f950892ffc0f06a9f0d7d8fcd5fd16cb1a845ba0c93a94",
+   "bytes": 94628571,
+   "members": 1445,
+   "originals": 11
+  },
+  {
+   "filename": "PhysForge-A02-controls-and-physical-witnesses-20261213.zip",
+   "bytes": 243514653,
+   "sha256": "81ad5763504c36c50e850df4733cdedbbb0fc9cc302f88c8458b777d89c6d97a",
+   "members": 1113,
+   "originals": 20
+  },
+  {
+   "filename": "PhysForge-A02-scope-and-rays-20261213.zip",
+   "bytes": 221510092,
+   "sha256": "22de9a3074dab08f31fa7506c89456cc98159b02ea2999ed82060df1315ddfa5",
+   "members": 926,
+   "originals": 17
+  },
+  {
+   "filename": "PhysForge-A02-planar-native-20261213.zip",
+   "bytes": 115725128,
+   "sha256": "322a05c9abda37a981e6526947217c03b0f1d4555286348879e862f22f5f1491",
+   "members": 895,
+   "originals": 4
+  },
+  {
+   "filename": "PhysForge-A02-planar-web-20261213.zip",
+   "bytes": 273631737,
+   "sha256": "01d68f43984f42d1a55a0bd7aaa9a8bddceb078b77874fb6aeb53514742fdef3",
+   "members": 895,
+   "originals": 4
+  },
+  {
+   "filename": "PhysForge-A02-real-camera-and-lanes-20261213.zip",
+   "bytes": 139061472,
+   "sha256": "d1760742da648db0541390ec55036e8f6a0396f93d0bd7661c107eef1f850b40",
+   "members": 566,
+   "originals": 9
+  },
+  {
+   "filename": "PhysForge-A02-RC-atlas-stock-20261213.zip",
+   "bytes": 199551188,
+   "sha256": "0db728919ee898b6bbfe5cb084c4d885f7149a0f5015f5682a4f70fd7feaa9e5",
+   "members": 1022,
+   "originals": 6
+  },
+  {
+   "filename": "PhysForge-A02-RC-atlas-sizes-20261213.zip",
+   "bytes": 301231927,
+   "sha256": "89fbb25822457fc603ad3b2b47ce046f365c778bab35d8490aa2b998083cf242",
+   "members": 607,
+   "originals": 10
+  },
+  {
+   "filename": "PhysForge-A02-RC-native-20261213.zip",
+   "bytes": 154168531,
+   "sha256": "1446dae279ba607ae8f33dfadc365a6a6e270bb47fdeba9e21259b5906aa38d5",
+   "members": 1159,
+   "originals": 6
+  },
+  {
+   "filename": "PhysForge-A02-RC-root-20261213.zip",
+   "bytes": 313128781,
+   "sha256": "6c5c6e88857435d34bc4cf86cc8b23cefdfe5664f6bf80abdad4d7e9f510578a",
+   "members": 1024,
+   "originals": 6
+  },
+  {
+   "filename": "PhysForge-A02-RC-spatial-20261213.zip",
+   "bytes": 100525145,
+   "sha256": "e57a158810e366a5ca727161e067231e715a5b87c7c464e55038698d22de8636",
+   "members": 220,
+   "originals": 2
+  },
+  {
+   "filename": "PhysForge-A02-final-projection-20261213.zip",
+   "bytes": 105905882,
+   "sha256": "1f1140fb13e2d35b11e0e6bf78707f15b577c827e8f39342902ce590c8f3749a",
+   "members": 348,
+   "originals": 6
+  }
+ ],
+ "bundlesA01": [
+  {
+   "name": "PhysForge-A01-c9d3aa50-lessons-and-platform-20261213.zip",
+   "bytes": 343736258,
+   "sha256": "bab6c5c5a568d5900a4c0fc26f0bccd2b54db8368fa7d6f2f10ff58a1859b28b",
+   "originals": 19
+  },
+  {
+   "name": "PhysForge-A01-teacher-c9d3aa50-root-20261213.zip",
+   "bytes": 443004898,
+   "sha256": "eeee8dc978db39af749ab2cbd6ed1cd0ad83ba870a1a717a9475ecb102329511",
+   "originals": 11
+  },
+  {
+   "name": "PhysForge-A01-teacher-c9d3aa50-pages-20261213.zip",
+   "bytes": 445153658,
+   "sha256": "4eed89ba28bc438fe24b9fa4cf5760ad2c67d1b5f73b5b34d0eca2125a4fab85",
+   "originals": 11
+  },
+  {
+   "name": "PhysForge-A01-dced19b9-final-origins-20261213.zip",
+   "bytes": 220461655,
+   "sha256": "21ccb5b0c238ec44d7ae4a4e9696816769bc03d56be3b3a38719790d81e43a60",
+   "originals": 21
+  }
+ ],
+ "archives": {
+  "16632790586": [
+   49010877345,
+   "746b47d7947b0ee83f0b7b0417dd5ed5e9ae41e4909c0a87f28bff5dce253cd7",
+   44,
+   "source.json"
+  ],
+  "16632775098": [
+   49010877345,
+   "914b1b1c1d4fd74ed52dd445d72baf081ae10e0e150b8bd7eb9ab6447c68b2fb",
+   44,
+   "source.json"
+  ],
+  "16632700059": [
+   49010877345,
+   "3044830e178bdeefed4b92eca8875ae1c17cfa849a0a2afb35bb248ae9bfecdb",
+   44,
+   "source.json"
+  ],
+  "16632601250": [
+   49010877345,
+   "2278cf3f0c56779bc9f1b44c91c9d5f1129ec7c904331d5aa6080cf76e1297a1",
+   44,
+   "source.json"
+  ],
+  "16632576867": [
+   49010877345,
+   "588afe1f29e81406a9d45e2c70b3ba69f3b25fd2838066bfeed9fd38595d6072",
+   44,
+   "source.json"
+  ],
+  "16632463043": [
+   49010877345,
+   "9e58403c28d94df9d5b92b0195d3b3735b2b5e283dc8f3382859893f0a4a5ebf",
+   44,
+   "source.json"
+  ],
+  "16632348331": [
+   49010877345,
+   "09ce3fcc24987d8f37f71190da69137f7c81ed24ac388a60e8c9c093238dcb1e",
+   44,
+   "source.json"
+  ],
+  "16632343538": [
+   49010877345,
+   "fc8db8757a06c93573987c8315bc0a7d35eade8f39869036293bd16e01ad53ba",
+   67,
+   "source.json"
+  ],
+  "16632327072": [
+   49010877345,
+   "9a9182edb15b40b2a16721700248725692aef4727f9dad8986b7c74b92ca33b4",
+   44,
+   "source.json"
+  ],
+  "16631973954": [
+   49010877345,
+   "3da5c3976769243ba8097a9747c60f23f2d4c200a4384aef3baf92779a462c38",
+   44,
+   "source.json"
+  ],
+  "16631784376": [
+   49010877345,
+   "055f268c10160417cc10b122e50f51f48ea720ae7241948ba5de56d11773b5ad",
+   67,
+   "source.json"
+  ],
+  "16631514478": [
+   49010877345,
+   "7e553c21ca8d9b98cc211246cf9e7c2e1079d3f2a2914c175d10a5547d4ac5bc",
+   44,
+   "source.json"
+  ],
+  "16632462517": [
+   49010886053,
+   "1aa55dd079523678de4259d88049120fd82a0c204ec22a339632087ac5f59d16",
+   11,
+   "source.json"
+  ],
+  "16632442613": [
+   49010886053,
+   "98ec22c899e36267491efa69a93535e2b3e5b4f33306d45e5d39e843736e67d6",
+   19,
+   "source.json"
+  ],
+  "16632078587": [
+   49010886053,
+   "390e20be9a5de744b81464b186926ebf5dc4b0b9fcb6d008d91b56a2440fee9b",
+   19,
+   "source.json"
+  ],
+  "16631239779": [
+   49010886053,
+   "0397158c1badee16abaeec5d64da91d601a6b17185061d0498919d10614e910d",
+   11,
+   "source.json"
+  ],
+  "16632123192": [
+   49011012069,
+   "a1953cf6a487af313f224399ebd272f8c6020561b2a54a70001fbd708cd4ab00",
+   1,
+   "source.json"
+  ],
+  "16632581492": [
+   49010696883,
+   "033e29caece0122361ac871c1ce9d1025a66071a4c40bf3d099c69edbf3aa0b3",
+   1296,
+   "source.json"
+  ],
+  "16631714052": [
+   49010696883,
+   "d3dd5807d1d74f61f97e3b515ee1089e2c2712210925af2d4e448c10aaf0a4c9",
+   10,
+   "source.json"
+  ],
+  "16632283885": [
+   49010964590,
+   "f5e0c5d1405a11753be313f8505834d5a6ad4d9564cd68c12bd14271e134388e",
+   35,
+   "source.json"
+  ],
+  "16632044010": [
+   49010964590,
+   "5fd3fd55aced3a3121aca12e2fcfafe6c34380f672f64daf6ec677a99b703423",
+   35,
+   "source.json"
+  ],
+  "16632630561": [
+   49010505616,
+   "e5596771d231a721c3f8fae6fe18dd71e6c9a6a5163cb67560dd188e06fb61e3",
+   1296,
+   "supplement.json"
+  ],
+  "16632083131": [
+   49010505616,
+   "e603a0833c1d58a73831bd90cd6c601322a4522c59fb9ca4be1ab775ac5ac181",
+   77,
+   "supplement.json"
+  ],
+  "16630840736": [
+   49006499772,
+   "c3946c54f7ce51486a05bb579958b56710c903ddd13270998270891c0a3dc056",
+   33,
+   "supplement.json"
+  ],
+  "16629818504": [
+   49006499772,
+   "a9414ac9a4a538e5d293b7088040cf03ba8ccaafa96d38ab909451cca27ab312",
+   33,
+   "supplement.json"
+  ],
+  "16629763669": [
+   49006499772,
+   "899f6d08b8086157b9fe6d03808db4e57adf6258c5e3a110a41af761f87818e8",
+   15,
+   "supplement.json"
+  ],
+  "15926860605": [
+   47505311002,
+   "5633b89c85c5c1eac5935f0dc1f2fb8066bbf9a78242faa5e95c694ac8c29ca6",
+   3,
+   "supplement.json"
+  ],
+  "16634230650": [
+   49013961900,
+   "58678ffe566f8cfe9a78fffdb1e2afdbfc5fbbb67472e90cab12f51fdcf73658",
+   43,
+   "intermediate-archives.json"
+  ],
+  "16633816271": [
+   49013961900,
+   "394e6022b61167b3e4b30ad9abaa983e2ba45f3bdd1223e6083d4ccaae307871",
+   9,
+   "intermediate-archives.json"
+  ],
+  "16633786464": [
+   49013961900,
+   "262f8250dc4c837611281e066ea1b94f32df4889415fce5d3e9d6209ed494373",
+   1296,
+   "intermediate-archives.json"
+  ],
+  "16633439152": [
+   49013961900,
+   "b1595e11d2d7e5c3de330fdd0272ebddb1447f83538c3947543597a963d9f97c",
+   43,
+   "intermediate-archives.json"
+  ],
+  "16633244376": [
+   49014374058,
+   "1f66072eb176b17c5fd2ccb8d5809570de14e34a539dc692a48dcdc087ef49b9",
+   3,
+   "intermediate-archives.json"
+  ],
+  "16634511437": [
+   49015666530,
+   "073ff36dd6ce138a649eaf51b7311300362627b844d5186e76c2a8fff065ec32",
+   4,
+   "intermediate-archives.json"
+  ],
+  "16634387236": [
+   49015704209,
+   "b37e6b6d98538868acc682f244b7ab233ef91fc3593f8624576095e7d042fa78",
+   10,
+   "intermediate-archives.json"
+  ],
+  "16634293157": [
+   49015704209,
+   "d46c8e896d30c8385a10a280a29cd74d91bb6133bd4ea3d40ce8dab0b907106c",
+   6,
+   "intermediate-archives.json"
+  ],
+  "16633843434": [
+   49015704209,
+   "857f39ceb369e804c2e4335f82ec00dbd75cc70d88e26d12eba05c2591a2cdf7",
+   22,
+   "intermediate-archives.json"
+  ],
+  "16634631646": [
+   49016078287,
+   "dba47d898698878621852d7a49b9cb783be20e0048568685558d82d591f02a53",
+   4,
+   "intermediate-archives.json"
+  ],
+  "16634352946": [
+   49016302913,
+   "094ca6740916e2a7d2aa57f3e75329855b1493f2e25540a24d10cfa2ed4c17dc",
+   5,
+   "intermediate-archives.json"
+  ],
+  "16667140225": [
+   49091365704,
+   "9ce350cc3e26d9b7e282950ff87ad3eb8359daf9d10fc41213e180c84c649aeb",
+   6,
+   "controls-archives.json"
+  ],
+  "16666706626": [
+   49091365704,
+   "79cfd5b838b0dc1a293651f9e4d5322e044e537291a311e0fbc38a339341aa69",
+   232,
+   "controls-archives.json"
+  ],
+  "16666537483": [
+   49091365704,
+   "0947044f7ba6e57d23d257a1a6cf3cc738a01bbb3d9d347f7ab1f42aa225c56e",
+   7,
+   "controls-archives.json"
+  ],
+  "16667357616": [
+   49093132181,
+   "c72abf97147f59847f32a668228a02a3c9bab77131ad4a2ca07a4aea2e83feda",
+   119,
+   "controls-archives.json"
+  ],
+  "16667207707": [
+   49093132181,
+   "d355d171a0d32daa6a97d708aa418f29c77ea0db4ff9d3000acbf307e38ef3ce",
+   117,
+   "controls-archives.json"
+  ],
+  "16666829823": [
+   49093132181,
+   "1d90a1e62ba8511006049542ff375906e76058b621945b8ec4e474c437b444cc",
+   3,
+   "controls-archives.json"
+  ],
+  "16667162629": [
+   49092314742,
+   "3422e1c3525174102ddc12401f711437961dbfe1a918152be55025ae885e141e",
+   242,
+   "controls-archives.json"
+  ],
+  "16666723243": [
+   49092314742,
+   "018b8dbd8da35b1041978e7049826ecf905264e0ad7c7d1de29b0624eda446a7",
+   3,
+   "controls-archives.json"
+  ],
+  "16667800868": [
+   49093220160,
+   "8328f08e19bc1f588a6637895f3d37660e4c71901702d35395f9ab787f19b7cd",
+   140,
+   "controls-archives.json"
+  ],
+  "16667611875": [
+   49093220160,
+   "1085eb36f6fdc4738638c206df1f9ba14c043ee10bb612d312fdf58f7e7c4cca",
+   68,
+   "controls-archives.json"
+  ],
+  "16668165288": [
+   49094105270,
+   "468497f4ae301e43109e90a852635a0ff65bc8e4c9b4bbce60954f6d3a5522ce",
+   4,
+   "controls-archives.json"
+  ],
+  "16668001504": [
+   49094105270,
+   "10911aee5150bfd1b6a670743da3fa14f4e14ebeebf4814ed3fa049ac7ac145f",
+   37,
+   "controls-archives.json"
+  ],
+  "16667916780": [
+   49094105270,
+   "7ffd281eb994853ae07ae59f7138bc2b6cfa246ea4e1d84d7402b1dace68ab9b",
+   37,
+   "controls-archives.json"
+  ],
+  "16665244911": [
+   49090661195,
+   "e12cfdeead350a1f64ffe123844d6d66eaf8f54e13612e062c7402e616cfdc90",
+   4,
+   "controls-archives.json"
+  ],
+  "16667056262": [
+   49091560304,
+   "23c30e803326f8a207596729ea3500d50b9ec941aa09959f35eb9f89480b2a7b",
+   7,
+   "controls-archives.json"
+  ],
+  "16666491857": [
+   49091560304,
+   "56ef6ba46910f9759b284fbe180c6ba375f2a1d19c4bd91cf373f1b11e89f437",
+   3,
+   "controls-archives.json"
+  ],
+  "16666223615": [
+   49091560304,
+   "2e479b17af056b7672091d94760dbbcd3be9d0617d0438e053b54b01e37d6385",
+   7,
+   "controls-archives.json"
+  ],
+  "16667540834": [
+   49092520961,
+   "50a21be963e0f42527ec38baf6cafdd8f38d6d08b0fb33be67cee12dc509aa1b",
+   35,
+   "controls-archives.json"
+  ],
+  "16667252990": [
+   49092520961,
+   "2142fd48f693efbb5cb967cfb9a202b703fce877e379336ac73c863aec478a27",
+   35,
+   "controls-archives.json"
+  ],
+  "16667895517": [
+   49093527854,
+   "ee404125ad19a576abc08c5ba5c20fee3d8127b63332b26e4739a3f25d94fba2",
+   7,
+   "controls-archives.json"
+  ],
+  "16668051079": [
+   49094490739,
+   "2475762c3fb8bcfa6a8daacf00196161f335301f350b069d74ab883e1618167d",
+   1,
+   "joint-archives.json"
+  ],
+  "16667932966": [
+   49094490739,
+   "0e444d8937815a42baeb130fbccca66d9f54e6a37761c06e3191535ac84ddf4b",
+   188,
+   "joint-archives.json"
+  ],
+  "16667663754": [
+   49094490739,
+   "9d6d8db3d9ddb7f420230bf3a101e075ca7f4c086012004f22ebfe4d862df6f0",
+   4,
+   "joint-archives.json"
+  ],
+  "16667689313": [
+   49094757335,
+   "e260f806cb0a71bff4894653c3352eac910cf9cc8bc877cc05b3982c9d039fe9",
+   113,
+   "joint-archives.json"
+  ],
+  "16668675922": [
+   49095453463,
+   "a881b80c12a8013ad123822228dbb55a643676089b0fa3c859cfb67626cbbb18",
+   4,
+   "joint-archives.json"
+  ],
+  "16668695646": [
+   49095728042,
+   "bf5ee3e8be98683e14da7069ea3211e1fd85983f4e7115ada31e848f49860f01",
+   7,
+   "joint-archives.json"
+  ],
+  "16668656051": [
+   49095728042,
+   "043306d3f7267daed59a91cfde0ba6ca4a920628113243d7132fa1d8c2f72582",
+   7,
+   "joint-archives.json"
+  ],
+  "16668242970": [
+   49095728042,
+   "ab373694840b323fbdb9521575d24eaad5782111bd7b984293acfbb542e192be",
+   119,
+   "joint-archives.json"
+  ],
+  "16668208637": [
+   49095728042,
+   "5c075e7f2b86937b40fb940997648b468704d2bb5e865e804e3ff9751b9ca062",
+   119,
+   "joint-archives.json"
+  ],
+  "16668901657": [
+   49096112809,
+   "0a0238cd44b83fdaf066c8f3979f574cc11023770a020eb70116d465e27b13d1",
+   137,
+   "joint-archives.json"
+  ],
+  "16668124069": [
+   49096234869,
+   "8f0ae48d5d5aa915c87bd79628d8fd4d6a9d6d7473aff6cead0e51c13b3f9cd4",
+   57,
+   "joint-archives.json"
+  ],
+  "16668642497": [
+   49096234869,
+   "af84b768b6983c680988b3024b56e29dbacb9b847b1b9f8c1b73a40a326dd38d",
+   145,
+   "joint-archives.json"
+  ],
+  "16669455376": [
+   49097097048,
+   "50164478b4ae01d0cd2b03225bdccb05cea3cb0d3778a5ef085ba8e67b261b14",
+   5,
+   "joint-archives.json"
+  ],
+  "16669097739": [
+   49097189165,
+   "78d977b329536d9b694dc06c42ffd47dfca4fa32cecb92093a679fd921441030",
+   5,
+   "joint-archives.json"
+  ],
+  "16669445631": [
+   49097189165,
+   "610244111187d2071ab6f5a3e2b2f22c16bb76c1e46126021739df9d69247ce6",
+   5,
+   "joint-archives.json"
+  ],
+  "16668693111": [
+   49097189165,
+   "43190dd8f6beafe5268f43ad6f6b95a03e0cebe1c0ea9a44fabba8d9f212410f",
+   5,
+   "joint-archives.json"
+  ],
+  "16668782532": [
+   49097189165,
+   "1150442355ae99e351e2284db01f2c6a6935946b3052315b3dff02cebc8e73be",
+   5,
+   "joint-archives.json"
+  ],
+  "16667759483": [
+   49095951498,
+   "2370ac5bf7df9a4ec913f4e0556bc4944bd2a989ee457c71c57fb3d834519d86",
+   232,
+   "joint-archives.json"
+  ],
+  "16668797031": [
+   49095951498,
+   "1ab975fee8be0c10f89863891648f30c96f84474f226db01eebce4d63813658f",
+   225,
+   "joint-archives.json"
+  ],
+  "16668887573": [
+   49095951498,
+   "92999b14f5833cc861eabab1a4f720562eb303c1d060460e96dd89e59339daf0",
+   221,
+   "joint-archives.json"
+  ],
+  "16667959594": [
+   49095951498,
+   "4c19aa93e402c13583168e4b6b878ca359315ea508cfd4e8f5467dd49f327087",
+   217,
+   "joint-archives.json"
+  ],
+  "16669255900": [
+   49095951498,
+   "a58115e06b249e0784e6de460bf1e9c212104909e0748337102ba54373ec3bcb",
+   217,
+   "joint-archives.json"
+  ],
+  "16669161296": [
+   49095951498,
+   "91f4a1847acd0abf1f6e79d983ff47d5510179d96c951e0b1a744cef48aa3d13",
+   225,
+   "joint-archives.json"
+  ],
+  "16667999282": [
+   49095951498,
+   "90fdd1a3fb11a79c4b55bbb7229d914c509041af4621988a6719d8108e6b54e1",
+   232,
+   "joint-archives.json"
+  ],
+  "16668039908": [
+   49095951498,
+   "f7711b670d429511644832fb8259a55083fef33c770791b240cac67b17580854",
+   221,
+   "joint-archives.json"
+  ],
+  "16670110240": [
+   49098410742,
+   "c84d538b43c0a477215a480cb99e18102ba95934ed0d22d0821ae52a74bdbdca",
+   34,
+   "rc-archives.json"
+  ],
+  "16669433773": [
+   49098410742,
+   "4e925232146a19666d1fe9c18711b1c999927006db8db5dbe589d14ddc84ccad",
+   96,
+   "rc-archives.json"
+  ],
+  "16670090663": [
+   49098410742,
+   "ca2b0862174b71b4ccc0edf07c1e6bb181981902ee229171a300785391f579f6",
+   103,
+   "rc-archives.json"
+  ],
+  "16669817016": [
+   49098410742,
+   "eaa7a255c48ba8196a1b28a84716e3c0723f74593fc206a1efe3e234d2027718",
+   143,
+   "rc-archives.json"
+  ],
+  "16670156206": [
+   49098410742,
+   "3127e9a98a664c15b4e150d6a05aa4c28904e17f9d8f3a7d96ff7e8484749543",
+   150,
+   "rc-archives.json"
+  ],
+  "16669856046": [
+   49098498218,
+   "f16e42541349b59753c64087dc69627c0f13af3f0612c7a8e7eda735f54add94",
+   7,
+   "rc-archives.json"
+  ],
+  "16669731910": [
+   49098498218,
+   "53abe65bc2faa61927afc34d5d78338565a2c8e41d808b0580721a80ce6cbb4a",
+   7,
+   "rc-archives.json"
+  ],
+  "16670130810": [
+   49098691210,
+   "701e0f9805f4f0c82df7a29259817877710e479c9b8ca734bdc6128937423bf0",
+   13,
+   "rc-archives.json"
+  ],
+  "16670215597": [
+   49098691210,
+   "8558febf0a626f0f403161b2f93d26d2e49ad44611b02f5241686cc1b088253e",
+   13,
+   "rc-archives.json"
+  ],
+  "16670441719": [
+   49099496137,
+   "cfd2bac74a2bed12b147523cd69530682e60deedd8ae3c74b825bbc59af53c18",
+   170,
+   "rc-archives.json"
+  ],
+  "16670072942": [
+   49099496137,
+   "f4ffc9707f3303744ce386dcab815205b13d730d83c47bb4a7486ef6c90d9611",
+   166,
+   "rc-archives.json"
+  ],
+  "16670401152": [
+   49099496137,
+   "02b9ec99345364dff156b3221644c03263fbbb3e09bc3617847aeefab70b69a6",
+   168,
+   "rc-archives.json"
+  ],
+  "16670196486": [
+   49099496137,
+   "2ebdbb834a1f049d1e8a3a73f8a2223c7f7cdec65c75140db2c39f95e8c20ca1",
+   170,
+   "rc-archives.json"
+  ],
+  "16669659654": [
+   49099496137,
+   "6cb0f36dd4da626df3dc96c8f721959c5b723797baeb84053f6524de8a6122c8",
+   178,
+   "rc-archives.json"
+  ],
+  "16670522096": [
+   49099496137,
+   "3a866773e85232ae580b20b8b7096cf94c5491a5c4091b7117f075b126858784",
+   170,
+   "rc-archives.json"
+  ],
+  "16670138115": [
+   49099496137,
+   "c6689dfca3824e6d6bfadf825eb4faa9d45701e77ffd97edc4f7b86e7e5ecedc",
+   143,
+   "rc-archives.json"
+  ],
+  "16670611821": [
+   49099496137,
+   "7125cec16068f05d94a71e04ff6a443d8a6bcb9b2af2d60d53a1faf766dd2383",
+   143,
+   "rc-archives.json"
+  ],
+  "16670397021": [
+   49099496137,
+   "9be216df3ef713a93b2de1c421c7bac30ef9d7a5c199776200800125ab6066f6",
+   143,
+   "rc-archives.json"
+  ],
+  "16670930196": [
+   49099496137,
+   "3b0c7323ac540a7d8236db292c61b20d5508a6c3d8ae37dfd64c461e366d7f00",
+   143,
+   "rc-archives.json"
+  ],
+  "16670523094": [
+   49100502153,
+   "16bce7f997641715563b1e9daf417e1f4c09a7d1b3f049343af0f80fac5a8a27",
+   6,
+   "rc-archives.json"
+  ],
+  "16670825634": [
+   49100502153,
+   "bac33918daaae76935bfb3a44b2630a87de69fbe81d7a0f22019da0130ca858d",
+   6,
+   "rc-archives.json"
+  ],
+  "16670347304": [
+   49100502153,
+   "87f6eaf0a8a4119e035c6a8376bcd706894e942901c0050f26386905e1e5ad2e",
+   6,
+   "rc-archives.json"
+  ],
+  "16670402143": [
+   49100502153,
+   "75b071d0232d26b58274faec8ab9e480801469e4ac29b3748e4ec225c3473fa4",
+   7,
+   "rc-archives.json"
+  ],
+  "16670692303": [
+   49100502153,
+   "1027e8353272a30eeeb29781b15f7e54a67bab339ade29342c7f772e364f8ef4",
+   6,
+   "rc-archives.json"
+  ],
+  "16669509624": [
+   49099333703,
+   "d2889233fbc97fe04c139a2b8f42bc653f2e905c2a5be78b1dc52036a28ee5d2",
+   4,
+   "rc-archives.json"
+  ],
+  "16669928855": [
+   49099646906,
+   "6be7de94797a63f51e0ebb5c48b290a156b61ccc32ed5073a7749e167ac82e62",
+   257,
+   "rc-archives.json"
+  ],
+  "16670357582": [
+   49099646906,
+   "609ddcd92e3b0f556c7d9c1419fd68d4bcb06697f05eaba2e24ca08971b881f9",
+   262,
+   "rc-archives.json"
+  ],
+  "16670218622": [
+   49099646906,
+   "905f2aea56a316a5d46a290f8d04861f1a2733e503d75a47c734ab229e47183f",
+   252,
+   "rc-archives.json"
+  ],
+  "16669564966": [
+   49099646906,
+   "f13103a86b8d205703f7f9c583e5d60a14169a99eddc9359b3cb5a959461b037",
+   262,
+   "rc-archives.json"
+  ],
+  "16670730734": [
+   49099646906,
+   "7a7a3f2327e7d9c446289f9868d4eb472c19fccb98d83094eff5c06ee3b2c4a1",
+   7,
+   "rc-archives.json"
+  ],
+  "16670114401": [
+   49099646906,
+   "825159078af51f7a70ed833d878fa19975de0aff3242777769e92964466f918c",
+   119,
+   "rc-archives.json"
+  ],
+  "16670650957": [
+   49099646906,
+   "5a5e299b5f8abe10141bbe194525851bc85f5c37231d7c94e9d93b57f2217f75",
+   227,
+   "rc-archives.json"
+  ],
+  "16669609043": [
+   49099646906,
+   "f2c1c39989891a2c06e490237e127bfbad88e97bdc92e4466a939f5cddfdc815",
+   232,
+   "rc-archives.json"
+  ],
+  "16670805539": [
+   49099646906,
+   "81d964aca0ac0208420eff2b192ea464ef4bb35f161eb25766fd7f878efbbfa6",
+   7,
+   "rc-archives.json"
+  ],
+  "16670730560": [
+   49099646906,
+   "37fc244c03fd682ffe99f6dc57188bcba7cf0611f012a66f22f6bc92c299f98d",
+   222,
+   "rc-archives.json"
+  ],
+  "16670591785": [
+   49099646906,
+   "dd637348fc291e60c22ebf97b96395bb4773fded2f9cbd2c79a26b0a17bf1472",
+   217,
+   "rc-archives.json"
+  ],
+  "16670646830": [
+   49099646906,
+   "b6bd2c13ef84dcf36444c9d02a43cafe82ac4abfa9115c1f56ccf4a08de75d27",
+   119,
+   "rc-archives.json"
+  ],
+  "16670577233": [
+   49099646906,
+   "c34c787bbe205ec4283a235dcb8014f35c7951e9d1c821f417bac4cd725a4660",
+   65,
+   "rc-archives.json"
+  ],
+  "16670721397": [
+   49099646906,
+   "c9aedd54bee82e079b1ec10ec1077e1dd94bd617a210acdf42ecab1aa042ac56",
+   155,
+   "rc-archives.json"
+  ],
+  "16670880662": [
+   49100969274,
+   "515becdb27fc76abf1c94a43c2c1ab44270994dba1655557ff1cf5a5154038c5",
+   35,
+   "projection-archives.json"
+  ],
+  "16670747151": [
+   49100969274,
+   "f5ede6a908268830acf27ccd9bfbb7c1775c69aa79f444dfeb9c32088dfc8150",
+   35,
+   "projection-archives.json"
+  ],
+  "16671255208": [
+   49100969274,
+   "6bd387f982134f79de35c842d157fa0320b0f4659424616198b0a9bf21c93901",
+   100,
+   "projection-archives.json"
+  ],
+  "16670484362": [
+   49100969274,
+   "c45d3285da40fc2dbaad14d50734768a57f4238383538df641f3778a98612c37",
+   100,
+   "projection-archives.json"
+  ],
+  "16670548379": [
+   49101568715,
+   "ccc90f4b6c87312cdfb6d2f6558dc3c706af727ab8907884f259334896506104",
+   39,
+   "projection-archives.json"
+  ],
+  "16670313984": [
+   49101568715,
+   "28e173345192e2fafb4cd5a6226330e9f7a8e679f4f18f2148637375d7d92783",
+   39,
+   "projection-archives.json"
+  ],
+  "16670595171": [
+   49099240395,
+   "5480d9e36804f347cdad6356222da9d4333546e46d59754d4e88d7230b0b072d",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670585322": [
+   49099240395,
+   "4b79ce41cf28ef5ed1114bfffcce942630dd37980465c93936cdf4acc4c78fa7",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670495496": [
+   49099240395,
+   "0af0ec79f69c359126d38a7a47bbbecb3982f2c051e2d2817cceade530044020",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670430492": [
+   49099240395,
+   "94a37b0f87dcd80463b4a0846cca4760fb7de92d5cc516c71253ab9785f5ecf0",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670306542": [
+   49099240395,
+   "939f8bc185935828aef2c34a1ec072255edbfa83970c42ba3fd5008fc7aa52a1",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670117335": [
+   49099240395,
+   "0367523e6306da9b463458c5f9120e76258f103c013dbb31ac20a5e78f700c6c",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670091942": [
+   49099240395,
+   "e16afc4949e4842b9322a59dee86c3cbb4c7e70986954cb291ef4d84912b4f14",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670022148": [
+   49099240395,
+   "872414c661331b910358d8a4dceeccb79b1ab8967a540185f4df5b7ea12f7cf7",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16669916545": [
+   49099240395,
+   "f65477f7b273981f5df1362720c92087240f45dfc6c5ac037f230cde985c4a4e",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16669772025": [
+   49099240395,
+   "d526853f281b127e71711d3eec84f6c8e2be7554550c9ccd9dd11e01fbe2addd",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16669697587": [
+   49099240395,
+   "0293c45c60b625800c83deed91406907d0c103b7e2ede71cc63f1d2b624baae7",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670337114": [
+   49099611224,
+   "0573fc080f4271c1727e5f2d812d69f9de0bfb3e01a7d9c0bd3a5385b0da1692",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16669844088": [
+   49099611224,
+   "ccc61cf572fac77edc98bf2b209a77e54e74f58e80b83191c619971cd79d6bc7",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16669623609": [
+   49099611224,
+   "838ffb6cc686949dd3b96f3bb8a5067663bbd2d4d4abee9b38f0218af65ea0b5",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670052572": [
+   49099458209,
+   "1531f115aec167eeaee182faf47fde429a22f7d191fbb5f28ad1fe64038bcd91",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16669901942": [
+   49099458209,
+   "2457cedfd4215ce1fe2e7e10e6144da2b790f25bf6909f3b7f160a85cc2275d0",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670386502": [
+   49099467010,
+   "1cc16dbdd7692124efa04e7c939c941cfdde68611ea13ffef63b035da6186d56",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16669274388": [
+   49099467010,
+   "9079f18902d955d7121feadd0eec8b6a1260aaebd363d49102cff262f0162310",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16670471111": [
+   49099964300,
+   "d7d35f887bdbf4c35e442045f686ab664e373d743c9117dbc19a4d2c982d4d5e",
+   null,
+   "A01/RC_BINDINGS.json"
+  ],
+  "16671050065": [
+   49100776641,
+   "9d2c1ec2bba5b774f741b5c120f2cdb463135f49e2e348ec18386543db21cbd5",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670995363": [
+   49100776641,
+   "072bc0493cef4e9151377b1fc7bbc41668014f58f26a706a23bbf4ae9e090c27",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670273419": [
+   49100776641,
+   "d2cdd96e2849eb14430660a4b6f1e8b42a9ed6a5c024504326de211c07c0f641",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670243113": [
+   49100776641,
+   "4922a4014ca71b74ea499bd92b4a0bef88c211c4657c9f39d42da6f52bddb6ff",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670238344": [
+   49100776641,
+   "37e24941b303437f290929c763080381109695e47ed548aa9cb7c4231bcf8128",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670228352": [
+   49100776641,
+   "011a6884b6579faaa596f9abd891ee836828b4c202f2d5ba4b7a0e82cc8393ac",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670920660": [
+   49100980655,
+   "ec1d32fc520ee28e9e6f2a8d4bb82f63702755aaf322068ad0eab0bba097411d",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670268887": [
+   49100980655,
+   "aefb67c8c9c8d20b5175f0a6505c86adf32f69a46b5ed455c3338999c646f34e",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16671195240": [
+   49100987644,
+   "5bea40b2973892d165ca073dc52866bf4dbe62dc553a7775bc6515262d6a6794",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16671135504": [
+   49100987644,
+   "d979a41b9da73ce836ebde67c412d06433fe0d79d48957ab619c43843995d7df",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670384635": [
+   49100998162,
+   "ff04481428da7d661d22ad3c7f4d0dae06b568db228b5f0747a379344bd72ba5",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670238816": [
+   49100998162,
+   "702fa6d111058611b7e34174cd3378b40c01adaf78c9c8d73bdeaebd186cb9bf",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670268910": [
+   49100974476,
+   "6ae0141e8c8c67a1e88b968e548ddc91369fc38a8fd5273e22a1ea3f2df79835",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16669744760": [
+   49100974476,
+   "dd92ebce63c4a817cc06386f9e28e39472a6d2ca82b90901589c453abd7e3ce2",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670222413": [
+   49100309722,
+   "2bcb35d8dee402a44702fa89e080d2d7e86b35e577f02dc149c7e7b3fc7298cf",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670074359": [
+   49100309722,
+   "2d3a55dde2319eb4e3659904c02e2414cd5e34c4daaa0420b6be7840cc8e893a",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670870642": [
+   49100573042,
+   "dfd2c0e8acc7b144706a831ca2b69d3856245e98791da6f2994bba45e1174945",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16669894084": [
+   49100573042,
+   "cef77e3ddad95384ce1411194825bc27ef2c6760ac69662ea97b6a3b9b8f07a4",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670852346": [
+   49101350843,
+   "74861e6a5e9d364671a55f72caddd5e3b09808651def0a3bcb976de8e27e4001",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16671300932": [
+   49101517506,
+   "6b7e714f3e338c352e66e09411adb3df473d529109b2ddecdb2e1286abd8854b",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16671236088": [
+   49101517506,
+   "6e1f6ea26b603d520d8cb2d4a2bfbf3910eaff6e79ce7cbdf3154febc461ff55",
+   null,
+   "A01/FINAL_BINDINGS.json"
+  ],
+  "16670765127": [
+   49099451843,
+   "f17ea3f1b254b0cadb22bff74a0ef0920ef99893d09f4364daeb52344566ccb2",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670642160": [
+   49099451843,
+   "2d88c6df212f4a6e55487014746c769706f872e6ef30172056574468cddd284c",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670605541": [
+   49099451843,
+   "8a303204bbf7b92081e6eb611a227976b56e965c7ca0e40c9a4a085d0f4980b6",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670561275": [
+   49099451843,
+   "cf26d788b2fe9db60341701cf7b787eff136b95591e6d8ec5a291b2468b08af1",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670501345": [
+   49099451843,
+   "00613ddfff46421a1346ce357f4ccea00527f3d78c621df70fe7202ba1361156",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670417322": [
+   49099451843,
+   "2135813044b6e653ba7f7b40bf6ec466fec49510ef17f17e6bd0f930f8763818",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670392694": [
+   49099451843,
+   "2d039fee4ea2d2d3a5c594862bf5c1bd005a5b07dd367711b6ba02dcd8cda92c",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670367489": [
+   49099451843,
+   "3f8d4c9aa566406dd41d4705209c3005fb2546f5a0f54c168068295adefb55b0",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670319269": [
+   49099451843,
+   "3f9abddaf6d62a204d9389f70453c0c1316ae7acee02b22d3fe8447da8af7c21",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670282077": [
+   49099451843,
+   "d59cb4a89efea4e2ccaee577e3047e9ce7c5bdff2bdaad27527d512eef8952b1",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670259127": [
+   49099451843,
+   "565908699e0e4042e307b89652247ce80a35c1290dd9393363ec8fb8292daa05",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670254231": [
+   49099451843,
+   "fbdb37a375a0d11dbe4e03ef78481f09797d468a8401677f0b7bebbd7261787c",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670227204": [
+   49099451843,
+   "cfdd965e3eb2ca4846175bfa212e00baef25ba304943621a34bc6124725d9cb5",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670162497": [
+   49099451843,
+   "bbea8faee776834c8209019343913e2c66b7e459e9b8b5702400a78634aae77a",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670147640": [
+   49099451843,
+   "dd53d61303e8224f0af9c34a48748206780541f204f11575ff57b7a511c97eb2",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670093961": [
+   49099451843,
+   "786c83f776374ba7744bfb76f1fa807f754c1510281997c2b83a2ca12b3e5a13",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670089626": [
+   49099451843,
+   "0808df00439037091eb7373b7ec1be3afa0fab7a8cc74720841b54882fa14e38",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16670074734": [
+   49099451843,
+   "64594a20acc14ecf61d0d82fa06406fbcb29dea6cd9cb21d4db5b377770dfdc1",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16669963897": [
+   49099451843,
+   "0dde1d00323d623aaf171ce456971ef99eec63b6576053d36c7e6681f350ff29",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16669683198": [
+   49099451843,
+   "f39df18afdc7d1b5402a38a05e366b69379baae4b1b0fdac8d113c5e1923f39a",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16669678776": [
+   49099451843,
+   "2b0e6291b82f57961cdf57c945e813911b49066d3e4a9c5e3c077ffa3e02b99b",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ],
+  "16669344376": [
+   49099451843,
+   "ad8d1f01eaa58d89a1fbba583f97be74180d4ea304cb5f9ce2edf1c6478a6c4a",
+   null,
+   "A01/RC_MEDIA_BINDINGS.json"
+  ]
+ },
+ "runs": {
+  "49010877345": {
+   "source": "9931fa50921593b9d9798098b9d45ca201b483ef",
+   "index": "source.json",
+   "originals": {
+    "16632790586": "a01-g27k-current-file-1024",
+    "16632775098": "a01-g27k-current-web-3840",
+    "16632700059": "a01-g27k-current-file-1280",
+    "16632601250": "a01-g27k-current-web-1280",
+    "16632576867": "a01-g27k-current-file-1920",
+    "16632463043": "a01-g27k-current-web-2560",
+    "16632348331": "a01-g27k-current-web-1024",
+    "16632343538": "a01-g27k-current-web-1729",
+    "16632327072": "a01-g27k-current-file-3840",
+    "16631973954": "a01-g27k-current-file-2560",
+    "16631784376": "a01-g27k-current-file-1729",
+    "16631514478": "a01-g27k-current-web-1920"
+   },
+   "conclusion": "success",
+   "name": "A01 g27k: exercise six corrected native pupils, measured editor geometry, direct inputs and synthetic counts",
+   "workflow": 451402826,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010877345",
+   "workflowBlob": "35c1a5387fe4963a526afa81c5fc6cd93767b8e1",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/9931fa50921593b9d9798098b9d45ca201b483ef/.github/workflows/v4-astra-a01-g27k-studio-projection-live.yml",
+   "jobs": [
+    [
+     150749557604,
+     "classroom (file, 3840)",
+     "success"
+    ],
+    [
+     150749557810,
+     "classroom (web, 1024)",
+     "success"
+    ],
+    [
+     150749557893,
+     "classroom (web, 1729)",
+     "success"
+    ],
+    [
+     150749557905,
+     "classroom (web, 1280)",
+     "success"
+    ],
+    [
+     150749557924,
+     "classroom (web, 3840)",
+     "success"
+    ],
+    [
+     150749557945,
+     "classroom (file, 1280)",
+     "success"
+    ],
+    [
+     150749557957,
+     "classroom (web, 1920)",
+     "success"
+    ],
+    [
+     150749557962,
+     "classroom (file, 2560)",
+     "success"
+    ],
+    [
+     150749557974,
+     "classroom (file, 1729)",
+     "success"
+    ],
+    [
+     150749558016,
+     "classroom (file, 1920)",
+     "success"
+    ],
+    [
+     150749558089,
+     "classroom (file, 1024)",
+     "success"
+    ],
+    [
+     150749558145,
+     "classroom (web, 2560)",
+     "success"
+    ]
+   ]
+  },
+  "49010886053": {
+   "source": "5ca6a6543196a69b82dad8bbdf4c270dc24bd059",
+   "index": "source.json",
+   "originals": {
+    "16632462517": "a01-g27k-static-lightcount-root",
+    "16632442613": "a01-g27k-static-events-pages",
+    "16632078587": "a01-g27k-static-events-root",
+    "16631239779": "a01-g27k-static-lightcount-pages"
+   },
+   "conclusion": "success",
+   "name": "A01 G27k: native print sheets exact dimensions, verify three updated live lessons plus native title and both codecs",
+   "workflow": 451402996,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010886053",
+   "workflowBlob": "9d920e0d4d8e9ecdbb1adc516cbbd8c3d4a3f63c",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/5ca6a6543196a69b82dad8bbdf4c270dc24bd059/.github/workflows/v4-astra-a01-g27k-dual-published-changes.yml",
+   "jobs": [
+    [
+     150749586129,
+     "media (pages, lightcount)",
+     "success"
+    ],
+    [
+     150749586381,
+     "media (pages, events)",
+     "success"
+    ],
+    [
+     150749586429,
+     "media (root, events)",
+     "success"
+    ],
+    [
+     150749586448,
+     "media (root, lightcount)",
+     "success"
+    ]
+   ]
+  },
+  "49011012069": {
+   "source": "7200d1c485b5b904775f983cb1b97acecabf2072",
+   "index": "source.json",
+   "originals": {
+    "16632123192": "a01-g27k-dups-lexical"
+   },
+   "conclusion": "success",
+   "name": "A01 g27k: distinguish two narrow classroom modules from lexical rebinds and service-worker revisions",
+   "workflow": 451405644,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49011012069",
+   "workflowBlob": "3582cd8859adcf01abdba164735c3ef28929c23b",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/7200d1c485b5b904775f983cb1b97acecabf2072/.github/workflows/v4-astra-a01-g27k-bindings-and-duplicates.yml",
+   "jobs": [
+    [
+     150750016142,
+     "classroom",
+     "success"
+    ]
+   ]
+  },
+  "49010696883": {
+   "source": "ee2bcf297aa34eb413cd7e00635d0e8edb137a33",
+   "index": "source.json",
+   "originals": {
+    "16632581492": "a01-g29-proposed-bases",
+    "16631714052": "a01-g29-proposed-cert"
+   },
+   "conclusion": "success",
+   "name": "A01 g29: isolated finite-solenoid frame projection proposal, exact objects and invalidation",
+   "workflow": 451398803,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010696883",
+   "workflowBlob": "237b04e91310692cbd988b148d2373eab6df6661",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/ee2bcf297aa34eb413cd7e00635d0e8edb137a33/.github/workflows/v4-astra-a01-g29-local-quad-proposal.yml",
+   "jobs": [
+    [
+     150748919449,
+     "only_this_proposal",
+     "success"
+    ]
+   ]
+  },
+  "49010964590": {
+   "source": "5a13b2200cf63e538582226e027e6d9b7e744a54",
+   "index": "source.json",
+   "originals": {
+    "16632283885": "a01-g29-comparison-1280",
+    "16632044010": "a01-g29-comparison-1920"
+   },
+   "conclusion": "success",
+   "name": "A01 g29: E10 parity and matched software-compositor ABBA before any adoption",
+   "workflow": 451404517,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010964590",
+   "workflowBlob": "ba42a1b7c4d3c1cf82f1614d0e3cd5f66273afcb",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/5a13b2200cf63e538582226e027e6d9b7e744a54/.github/workflows/v4-astra-a01-g29-paired-gl-observations.yml",
+   "jobs": [
+    [
+     150749851990,
+     "classroom (1920)",
+     "success"
+    ],
+    [
+     150749852228,
+     "classroom (1280)",
+     "success"
+    ]
+   ]
+  },
+  "49010505616": {
+   "source": "8e67c3ec47c280fdf1ca4967519672b258e78149",
+   "index": "supplement.json",
+   "originals": {
+    "16632630561": "a01-g27k-production-bases",
+    "16632083131": "a01-g27k-production-build"
+   },
+   "conclusion": "success",
+   "name": "A01 g27k: pin six updated j files, positive sensors and six native projections, exact native and two-base measurements, original scope authorization",
+   "workflow": 451396872,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49010505616"
+  },
+  "49006499772": {
+   "source": "9a3a5af811c463d5032bb5279a510bda57d650d6",
+   "index": "supplement.json",
+   "originals": {
+    "16630840736": "a01-g28-e10-profile-1920",
+    "16629818504": "a01-g28-e10-profile-1280",
+    "16629763669": "a01-g28-four-flagships"
+   },
+   "conclusion": "success",
+   "name": "A01 G28: genuine four reference images and standard compositor performance check",
+   "workflow": 451362093,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49006499772"
+  },
+  "47505311002": {
+   "source": "3f25bcc4a90debef081dfbb1f82d0e8c4996352a",
+   "index": "supplement.json",
+   "originals": {
+    "15926860605": "requalification-runner-fonts"
+   },
+   "conclusion": "failure",
+   "name": "V4 public layout requalification T02",
+   "workflow": 438560895,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47505311002",
+   "redDisposition": "Font asset only: SHA/CRC and checksum-checked install; no inherited test or other fixture claim."
+  },
+  "49013961900": {
+   "source": "dbf9fa868c1fe817a3f8e48185482b1f5ba151c4",
+   "index": "intermediate-archives.json",
+   "originals": {
+    "16634230650": "a02-tubes1-comparison-1280",
+    "16633816271": "a02-tubes1-proposed-cert",
+    "16633786464": "a02-tubes1-proposed-bases",
+    "16633439152": "a02-tubes1-comparison-1920"
+   },
+   "conclusion": "success",
+   "name": "A02 E10 isolated tube rendering: exact parity and warm matched crossovers",
+   "workflow": 451430240,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49013961900",
+   "workflowBlob": "6a95cca9e13694d71cb75847fab46c0ff29541c6",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/dbf9fa868c1fe817a3f8e48185482b1f5ba151c4/.github/workflows/pf-a02-e10-tubes-v1.yml"
+  },
+  "49014374058": {
+   "source": "843f5cc0b6a955642f9efa37553a8e6354f308c6",
+   "index": "intermediate-archives.json",
+   "originals": {
+    "16633244376": "a02-time-replay"
+   },
+   "conclusion": "failure",
+   "name": "A02: independent physical clocks, observations and interval fidelity",
+   "workflow": 451434148,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49014374058",
+   "workflowBlob": "1f8606459aaf671fd46b27b885952f52cd9ba15d",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/843f5cc0b6a955642f9efa37553a8e6354f308c6/.github/workflows/pf-a02-time-replay.yml",
+   "redDisposition": "M03 terminal replacement needed both emission sequence and retained last-at-time check. Distinguish 21 frozen states. See 49016078287, 49016302913, 49099333703."
+  },
+  "49015666530": {
+   "source": "cefb8034eda9144c84785a5b15eb896a3d02dc45",
+   "index": "intermediate-archives.json",
+   "originals": {
+    "16634511437": "a02-b4-flight"
+   },
+   "conclusion": "success",
+   "name": "A02: B4 finite rail and post-transfer observations",
+   "workflow": 451444011,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49015666530",
+   "workflowBlob": "84d56d5b7878ce15d79d7f8ef63fdb9fb37dc74a",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/cefb8034eda9144c84785a5b15eb896a3d02dc45/.github/workflows/pf-a02-b4-rail.yml"
+  },
+  "49015704209": {
+   "source": "ce9c413f9ca7c36692dfa3f3434f5aafea7dacc0",
+   "index": "intermediate-archives.json",
+   "originals": {
+    "16634387236": "a01-r2-classroom-pages",
+    "16634293157": "a01-r2-classroom-native",
+    "16633843434": "a01-r2-classroom-root"
+   },
+   "conclusion": "failure",
+   "name": "PhysForge A01 r2 · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49015704209",
+   "workflowBlob": "cb28f442fbf18182e969124c8d8c408c326d8f1d",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/ce9c413f9ca7c36692dfa3f3434f5aafea7dacc0/.github/workflows/v4-evo-a01-classroom.yml",
+   "redDisposition": "Reference-only R2. Ambiguous hidden copy selection on static controls; 49016028062 and candidates 49099611224/49100980655; original job is not a pass."
+  },
+  "49016078287": {
+   "source": "1dd4d70b1d84be960a64f60dcfd84bfb6c244aaa",
+   "index": "intermediate-archives.json",
+   "originals": {
+    "16634631646": "a02-time-replay"
+   },
+   "conclusion": "failure",
+   "name": "A02: independent physical clocks, observations and interval fidelity",
+   "workflow": 451434148,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49016078287",
+   "workflowBlob": "c1b09723e212259af89c6568e94ad3ff3a077236",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/1dd4d70b1d84be960a64f60dcfd84bfb6c244aaa/.github/workflows/pf-a02-time-replay.yml",
+   "redDisposition": "Three B4 tampered late readings not initially detected; kept all failures, included constituent state and late velocities at 49016302913; 49099333703 checks 194 of 194 tampered."
+  },
+  "49016302913": {
+   "source": "d6dad10a73c0991ec05b61e0437426d1f8aceeaf",
+   "index": "intermediate-archives.json",
+   "originals": {
+    "16634352946": "a02-rigid-law-supplement"
+   },
+   "conclusion": "success",
+   "name": "A02: preserve every trace; augment six rigid histories and challenge all 194 laws",
+   "workflow": 451434148,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49016302913",
+   "workflowBlob": "e08eb8724f8f59d01deba31d9a4d38bd23c959b5",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/d6dad10a73c0991ec05b61e0437426d1f8aceeaf/.github/workflows/pf-a02-time-replay.yml"
+  },
+  "49091365704": {
+   "source": "1713a913ea9fa02d2ee21b4afe2cdc0b6395058a",
+   "index": "controls-archives.json",
+   "originals": {
+    "16667140225": "a02-69dc-first-root-native-fixed",
+    "16666706626": "a02-69dc-first-root-native-0",
+    "16666537483": "a02-69dc-first-native-native-fixed"
+   },
+   "conclusion": "failure",
+   "name": "A02 calibrated paired classroom observer, pin 69dc843c initial 49 and five passive",
+   "workflow": 452098015,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49091365704",
+   "workflowBlob": "5dc5dbec5e8f3a89f8e1f168a5e9cbbd2016edfb",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/1713a913ea9fa02d2ee21b4afe2cdc0b6395058a/.github/workflows/pf-a02-paired-witness.yml",
+   "redDisposition": "Actual cold B4 not bound at t=0; fixed readiness. Two E10 and one passive three-dimensional scene need actual spatial root, not 2D canvas. See 49093132181, 49094105270, 49099646906."
+  },
+  "49093132181": {
+   "source": "c8c98fb3899e4a99d4209be63f962613f24fc16e",
+   "index": "controls-archives.json",
+   "originals": {
+    "16667357616": "a02-69dc-modes-native-native-limit",
+    "16667207707": "a02-69dc-modes-root-native-limit",
+    "16666829823": "a02-69dc-modes-root-fix3d"
+   },
+   "conclusion": "failure",
+   "name": "A02 calibrated paired classroom observer, 69dc approved classroom submodes, plus only missing S01 on-screen first frame",
+   "workflow": 452098015,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49093132181",
+   "workflowBlob": "3d8bf2a0d5390c5cfb2f819f2412b9ab6d51035f",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/c8c98fb3899e4a99d4209be63f962613f24fc16e/.github/workflows/pf-a02-paired-witness.yml",
+   "redDisposition": "Paused readout is a normalized time, not seconds. Missing common t found at 49094105270 with the restricted comparator, replayed in 49099646906."
+  },
+  "49092314742": {
+   "source": "cbf9e8279aef7b49307e56d20df1abf7ee5c5bfe",
+   "index": "controls-archives.json",
+   "originals": {
+    "16667162629": "a02-69dc-nativecheck-native-native-0",
+    "16666723243": "a02-e10-clock-history"
+   },
+   "conclusion": "failure",
+   "name": "A02 calibrated paired classroom observer, 69dc native baseline and isolated 60 Hz physical clocks",
+   "workflow": 452098015,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49092314742",
+   "workflowBlob": "80da4b3e23c8a865dab7dae5bcd3b5a6c1124405",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/cbf9e8279aef7b49307e56d20df1abf7ee5c5bfe/.github/workflows/pf-a02-paired-witness.yml",
+   "redDisposition": "Cold B4 prebinding flag is not the warm solver's active state. See 49094105270 and 49099646906; no waiver after first step."
+  },
+  "49093220160": {
+   "source": "08ce475c49854da527f880c88c648f7f0b35716f",
+   "index": "controls-archives.json",
+   "originals": {
+    "16667800868": "a02-early-ink-root-caption-web",
+    "16667611875": "a02-early-ink-native-caption-native"
+   },
+   "conclusion": "success",
+   "name": "A02 calibrated paired classroom observer, early and final-position caption clearance on authentic web and native surfaces",
+   "workflow": 452098015,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49093220160",
+   "workflowBlob": "8956a8eb5835f900657c6ad5f8efa035856db66f",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/08ce475c49854da527f880c88c648f7f0b35716f/.github/workflows/pf-a02-paired-witness.yml"
+  },
+  "49094105270": {
+   "source": "d96c143b637cec5b62d3db2c62f81ec5c08aeacb",
+   "index": "controls-archives.json",
+   "originals": {
+    "16668165288": "a02-bound-root-comparison",
+    "16668001504": "a02-bound-root-rail",
+    "16667916780": "a02-bound-native-rail"
+   },
+   "conclusion": "success",
+   "name": "A02 cold rigid states and isolated reduced-time display",
+   "workflow": 452121757,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49094105270",
+   "workflowBlob": "423e3c3fe8ce24975074a3683fcbc73b8a06a1f0",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/d96c143b637cec5b62d3db2c62f81ec5c08aeacb/.github/workflows/pf-a02-bound-endpoints.yml"
+  },
+  "49090661195": {
+   "source": "ef7a5ba523bdabc21d57a99a634bc8a2bd416ab6",
+   "index": "controls-archives.json",
+   "originals": {
+    "16665244911": "a02-time-settled-v2"
+   },
+   "conclusion": "success",
+   "name": "A02: independent direct, foreground debt, samples & 194 law controls",
+   "workflow": 451434148,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49090661195",
+   "workflowBlob": "2a5050a2c902de4841d21f282c21b8193adc5333",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/ef7a5ba523bdabc21d57a99a634bc8a2bd416ab6/.github/workflows/pf-a02-time-replay.yml"
+  },
+  "49091560304": {
+   "source": "a57af1d64c5058ae04744bdfb430cf96192488d1",
+   "index": "controls-archives.json",
+   "originals": {
+    "16667056262": "a02-69dc-e10-1920",
+    "16666491857": "a02-69dc-b4-original-pin",
+    "16666223615": "a02-69dc-e10-1280"
+   },
+   "conclusion": "failure",
+   "name": "A02 69dc843c independent E10 driver profile and unchanged archival B4 rejection",
+   "workflow": 452099602,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49091560304",
+   "workflowBlob": "cad410249eef0d610046f806aa0b4bbf474a71c0",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/a57af1d64c5058ae04744bdfb430cf96192488d1/.github/workflows/pf-a02-final-e10-b4.yml",
+   "redDisposition": "Unchanged B4 legacy script exited 1 on immutable source pins. Historical gate remains red; size and behavior separately reviewed. E10 also insufficient at 60."
+  },
+  "49092520961": {
+   "source": "cc0520e9bdba51d4401299444da91324c38a2248",
+   "index": "controls-archives.json",
+   "originals": {
+    "16667540834": "a02-cff0-e10-1280",
+    "16667252990": "a02-cff0-e10-1920"
+   },
+   "conclusion": "success",
+   "name": "A02 cff06538 changed-pose E10 direct raster and GL profile",
+   "workflow": 452099602,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49092520961",
+   "workflowBlob": "cb0d75af8e17a974e07fbba41a1eee4cb20381cd",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/cc0520e9bdba51d4401299444da91324c38a2248/.github/workflows/pf-a02-final-e10-b4.yml"
+  },
+  "49093527854": {
+   "source": "7b339e9bc543eafe420353d5231c09a7ce64160c",
+   "index": "controls-archives.json",
+   "originals": {
+    "16667895517": "a02-hall-flow-typed"
+   },
+   "conclusion": "success",
+   "name": "A02: independent SDK numeric-patch contract for Hall/Flow, no simulation checkout",
+   "workflow": 452116694,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49093527854",
+   "workflowBlob": "71f9a8161ed821dd7dc55f95c39e5e4711831168",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/7b339e9bc543eafe420353d5231c09a7ce64160c/.github/workflows/pf-a02-sensor-types.yml"
+  },
+  "49094490739": {
+   "source": "e43d363bf461154905edf74f66c551c36c303cbe",
+   "index": "joint-archives.json",
+   "originals": {
+    "16668051079": "a02-measured-ink-native-caption-native",
+    "16667932966": "a02-measured-ink-root-caption-web",
+    "16667663754": "a02-declared-time"
+   },
+   "conclusion": "failure",
+   "name": "A02 194 independent traces and late-ink layout on declared clock lessons",
+   "workflow": 452098015,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49094490739",
+   "workflowBlob": "fbe56783b3ff664837afecfc3fe17da851f0c447",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/e43d363bf461154905edf74f66c551c36c303cbe/.github/workflows/pf-a02-paired-witness.yml",
+   "redDisposition": "Native evidence stopped after manifest, failed closed due to source extraction boundary in corresponding build; do not credit native. Corrected artifact and witness at 49094757335. Only designated clock job used."
+  },
+  "49094757335": {
+   "source": "ee65d2b15ac42c601a05a8ea50781a788e114d56",
+   "index": "joint-archives.json",
+   "originals": {
+    "16667689313": "a02-native-correction-native-caption-native"
+   },
+   "conclusion": "success",
+   "name": "A02 native clock and placement after corrected build fence",
+   "workflow": 452098015,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49094757335",
+   "workflowBlob": "be9738de1db04ee0b13057d235c84ce42fb29600",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/ee65d2b15ac42c601a05a8ea50781a788e114d56/.github/workflows/pf-a02-paired-witness.yml"
+  },
+  "49095453463": {
+   "source": "f632b2319dff866cce34952919de73df8febc403",
+   "index": "joint-archives.json",
+   "originals": {
+    "16668675922": "a02-joint-timeline"
+   },
+   "conclusion": "success",
+   "name": "A02: independent direct, foreground debt, samples & 194 law controls + product/classroom semantic separation",
+   "workflow": 451434148,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095453463",
+   "workflowBlob": "d19542d2a93922cbb34f018193a89b1df7e83d2b",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/f632b2319dff866cce34952919de73df8febc403/.github/workflows/pf-a02-time-replay.yml"
+  },
+  "49095728042": {
+   "source": "d423ecd7a50ac3d2077989af659a2fc25e0d5635",
+   "index": "joint-archives.json",
+   "originals": {
+    "16668695646": "a02-joint-scope-root-native-fixed",
+    "16668656051": "a02-joint-scope-native-native-fixed",
+    "16668242970": "a02-joint-scope-native-native-limit",
+    "16668208637": "a02-joint-scope-root-native-limit"
+   },
+   "conclusion": "success",
+   "name": "A02 same-source passive and permitted classroom checks, no protected input",
+   "workflow": 452136150,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095728042",
+   "workflowBlob": "fa671ee64088023143243e1db58817a11cceb3a6",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/d423ecd7a50ac3d2077989af659a2fc25e0d5635/.github/workflows/pf-a02-joint-boundaries.yml"
+  },
+  "49096112809": {
+   "source": "f48db1ec54e7ec9c97b15f66948300f9961f3f43",
+   "index": "joint-archives.json",
+   "originals": {
+    "16668901657": "a02-side-native-native-e10"
+   },
+   "conclusion": "success",
+   "name": "A02 real side-projection inputs and original 9 E10 offline classrooms",
+   "workflow": 452139023,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49096112809",
+   "workflowBlob": "3cc9231c73ec241acd9b4e99595ac7bcc608ea21",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/f48db1ec54e7ec9c97b15f66948300f9961f3f43/.github/workflows/pf-a02-side-lesson.yml"
+  },
+  "49096234869": {
+   "source": "9498f1422a3254a652ba816ab93f0b9351771323",
+   "index": "joint-archives.json",
+   "originals": {
+    "16668124069": "a02-spatial-pages-web-e10",
+    "16668642497": "a02-spatial-root-web-e10"
+   },
+   "conclusion": "failure",
+   "name": "A02 exact E10 particle rays on both Web roots and physically advancing frames",
+   "workflow": 452139841,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49096234869",
+   "workflowBlob": "f09eb7c7c8f95a21e8a5ba9ccff753181c35dd01",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/9498f1422a3254a652ba816ab93f0b9351771323/.github/workflows/pf-a02-joint-spatial.yml",
+   "redDisposition": "Touch after orbit hit a moved target; 49097097048 distinguishes legitimate miss from valid hit. 49099646906 uses actual pointer-centred motion and projection."
+  },
+  "49097097048": {
+   "source": "ce9591ff84948ae6ed8d9fcc74b655a4751c7b17",
+   "index": "joint-archives.json",
+   "originals": {
+    "16669455376": "a02-settled-root-web-e10"
+   },
+   "conclusion": "success",
+   "name": "A02 finite wire touch during orbit hold and after convergence",
+   "workflow": 452147299,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49097097048",
+   "workflowBlob": "d3a08de2c53539629fa6097e0e2b5f8fea5736df",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/ce9591ff84948ae6ed8d9fcc74b655a4751c7b17/.github/workflows/pf-a02-settled-particle.yml"
+  },
+  "49097189165": {
+   "source": "6c1dc35d8af8ff897c1aaa56896ed7c911a85ef3",
+   "index": "joint-archives.json",
+   "originals": {
+    "16669097739": "a02-point-rails-root-native-2",
+    "16669445631": "a02-point-rails-native-native-1",
+    "16668693111": "a02-point-rails-native-native-2",
+    "16668782532": "a02-point-rails-root-native-1"
+   },
+   "conclusion": "success",
+   "name": "A02 latent point drag and duty waveform rail on four shipped pages",
+   "workflow": 452148193,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49097189165",
+   "workflowBlob": "04b6d67536008709183bc7b41b31d4940a60485d",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/6c1dc35d8af8ff897c1aaa56896ed7c911a85ef3/.github/workflows/pf-a02-point-rails.yml"
+  },
+  "49095951498": {
+   "source": "d754b19add6980001cf1763376d47001140de06a",
+   "index": "joint-archives.json",
+   "originals": {
+    "16667759483": "a02-joint-pair-native-native-0",
+    "16668797031": "a02-joint-pair-native-native-1",
+    "16668887573": "a02-joint-pair-native-native-2",
+    "16667959594": "a02-joint-pair-native-native-3",
+    "16669255900": "a02-joint-pair-root-native-3",
+    "16669161296": "a02-joint-pair-root-native-1",
+    "16667999282": "a02-joint-pair-root-native-0",
+    "16668039908": "a02-joint-pair-root-native-2"
+   },
+   "conclusion": "success",
+   "name": "A02 8adfde5f full authorized planar classes, field and classroom hosts",
+   "workflow": 452137633,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49095951498",
+   "workflowBlob": "3bd8c3abea547127ce825dc7069d6fe9284b0023",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/d754b19add6980001cf1763376d47001140de06a/.github/workflows/pf-a02-joint-pairs.yml"
+  },
+  "49098410742": {
+   "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+   "index": "rc-archives.json",
+   "originals": {
+    "16670110240": "a02-lane-review-native-ohm",
+    "16669433773": "a02-lane-review-native-half1",
+    "16670090663": "a02-lane-review-native-half0",
+    "16669817016": "a02-lane-review-root-half1",
+    "16670156206": "a02-lane-review-root-half0"
+   },
+   "conclusion": "success",
+   "name": "A02 adba Web + 41 portable 45b7 pages + 6 adba pages, targeted classroom ink and physics",
+   "workflow": 452159009,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49098410742",
+   "jobs": [
+    [
+     151030680205,
+     "pair (native, ohm, a01-locate-native, 49098174966, adba8941d289746dd051cefd2b47e899b405e39a, e29f...",
+     "success",
+     []
+    ],
+    [
+     151030680401,
+     "pair (native, half1, a01-lanes-native, 49097908764, 45b7300422006e1baa1ceb67f8eadbb687bfa46d, 766...",
+     "success",
+     []
+    ],
+    [
+     151030680424,
+     "pair (root, half1, a01-locate-web, 49098174966, adba8941d289746dd051cefd2b47e899b405e39a, e29f453...",
+     "success",
+     []
+    ],
+    [
+     151030680425,
+     "pair (native, half0, a01-lanes-native, 49097908764, 45b7300422006e1baa1ceb67f8eadbb687bfa46d, 766...",
+     "success",
+     []
+    ],
+    [
+     151030680468,
+     "pair (root, half0, a01-locate-web, 49098174966, adba8941d289746dd051cefd2b47e899b405e39a, e29f453...",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "6126aa9245a7e667c4ba78effa3d2b4020f6fd07",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb/.github/workflows/pf-a02-lane-review.yml"
+  },
+  "49098498218": {
+   "source": "a553c1a74a6480728271291129e5031cc1f7c8c5",
+   "index": "rc-archives.json",
+   "originals": {
+    "16669856046": "a02-return-pages-web-e10",
+    "16669731910": "a02-return-root-web-e10"
+   },
+   "conclusion": "failure",
+   "name": "A02 actual offscreen finite solenoid camera, pan, orbit, physical time and recovery",
+   "workflow": 452160414,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49098498218",
+   "jobs": [
+    [
+     151030971030,
+     "pair (root, web-e10)",
+     "failure",
+     [
+      "Real cold browser, step and running states, pointer input, scene and restore"
+     ]
+    ],
+    [
+     151030971217,
+     "pair (pages, web-e10)",
+     "failure",
+     [
+      "Real cold browser, step and running states, pointer input, scene and restore"
+     ]
+    ]
+   ],
+   "workflowBlob": "b5acecf6794aa75663f318bc09b01bd056e3d11e",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/a553c1a74a6480728271291129e5031cc1f7c8c5/.github/workflows/pf-a02-particle-return.yml",
+   "redDisposition": "Attempt at interaction while using the presentation surface instead of the workbench control. Keep intact; restore-specific flow and later replay at 49098691210 and 49099646906."
+  },
+  "49098691210": {
+   "source": "7d8c4ccbc236ab7e07b26b615c9983c47fba7b4c",
+   "index": "rc-archives.json",
+   "originals": {
+    "16670130810": "a02-restore-root-web-e10",
+    "16670215597": "a02-restore-pages-web-e10"
+   },
+   "conclusion": "success",
+   "name": "A02 actual offscreen finite solenoid camera, pan, orbit, physical time and recovery",
+   "workflow": 452162233,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49098691210",
+   "jobs": [
+    [
+     151031574719,
+     "pair (pages, web-e10)",
+     "success",
+     []
+    ],
+    [
+     151031574948,
+     "pair (root, web-e10)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "125880a95c5ad4ff29b485779e3ef199c68e923d",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/7d8c4ccbc236ab7e07b26b615c9983c47fba7b4c/.github/workflows/pf-a02-camera-restore.yml"
+  },
+  "49099496137": {
+   "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+   "index": "rc-archives.json",
+   "originals": {
+    "16670441719": "a02-rc-atlas-pages-stock2",
+    "16670072942": "a02-rc-atlas-pages-stock4",
+    "16670401152": "a02-rc-atlas-pages-stock3",
+    "16670196486": "a02-rc-atlas-pages-stock1",
+    "16669659654": "a02-rc-atlas-pages-stock0",
+    "16670522096": "a02-rc-atlas-pages-stock5",
+    "16670138115": "a02-rc-atlas-pages-size0",
+    "16670611821": "a02-rc-atlas-pages-size1",
+    "16670397021": "a02-rc-atlas-pages-size2",
+    "16670930196": "a02-rc-atlas-pages-size3"
+   },
+   "conclusion": "failure",
+   "name": "A02 c9d3aa5 registered composition map, true presentation and untouched passive views",
+   "workflow": 452169315,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099496137",
+   "jobs": [
+    [
+     151034117834,
+     "pair (pages, size2)",
+     "failure",
+     [
+      "Real cold compositions, stock themes, presentation, initial passive surfaces"
+     ]
+    ],
+    [
+     151034118017,
+     "pair (pages, size0)",
+     "failure",
+     [
+      "Real cold compositions, stock themes, presentation, initial passive surfaces"
+     ]
+    ],
+    [
+     151034118027,
+     "pair (pages, size1)",
+     "failure",
+     [
+      "Real cold compositions, stock themes, presentation, initial passive surfaces"
+     ]
+    ],
+    [
+     151034118033,
+     "pair (pages, stock4)",
+     "success",
+     []
+    ],
+    [
+     151034118058,
+     "pair (pages, stock3)",
+     "failure",
+     [
+      "Real cold compositions, stock themes, presentation, initial passive surfaces"
+     ]
+    ],
+    [
+     151034118062,
+     "pair (pages, stock2)",
+     "success",
+     []
+    ],
+    [
+     151034118071,
+     "pair (pages, stock1)",
+     "success",
+     []
+    ],
+    [
+     151034118086,
+     "pair (pages, size3)",
+     "failure",
+     [
+      "Real cold compositions, stock themes, presentation, initial passive surfaces"
+     ]
+    ],
+    [
+     151034118087,
+     "pair (pages, stock5)",
+     "success",
+     []
+    ],
+    [
+     151034118089,
+     "pair (pages, stock0)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "d273a8855cd550f76d866f1c1dabb8a3d6039258",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/5437440df97a3a9c0a7efe271552957513c8bcfe/.github/workflows/pf-a02-rc-atlas.yml",
+   "redDisposition": "Five failed shards retained. Four clocks misclassified, two photos missing; replaced by direct draw clocks 49100502153. Actual ink and overlay defects fixed; see 49100969274 and 49101568715."
+  },
+  "49100502153": {
+   "source": "2be88a20752287248d0a5c3c6a2376cdf0dfb755",
+   "index": "rc-archives.json",
+   "originals": {
+    "16670523094": "a02-rc-times-pages-size2",
+    "16670825634": "a02-rc-times-pages-size1",
+    "16670347304": "a02-rc-times-pages-size0",
+    "16670402143": "a02-rc-times-pages-stock0",
+    "16670692303": "a02-rc-times-pages-size3"
+   },
+   "conclusion": "success",
+   "name": "A02 c9d3aa5 actual rendered clock discrimination on 4 rows",
+   "workflow": 452177515,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100502153",
+   "jobs": [
+    [
+     151037267111,
+     "pair (pages, size1)",
+     "success",
+     []
+    ],
+    [
+     151037267322,
+     "pair (pages, size3)",
+     "success",
+     []
+    ],
+    [
+     151037267381,
+     "pair (pages, size0)",
+     "success",
+     []
+    ],
+    [
+     151037267397,
+     "pair (pages, size2)",
+     "success",
+     []
+    ],
+    [
+     151037267412,
+     "pair (pages, stock0)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "605cfb30c01b5f5579e04d5eb5f85e54c60e0a91",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/2be88a20752287248d0a5c3c6a2376cdf0dfb755/.github/workflows/pf-a02-rc-times.yml"
+  },
+  "49099333703": {
+   "source": "136d2fcf47b3aaa20464962b800ab2f0f06063a6",
+   "index": "rc-archives.json",
+   "originals": {
+    "16669509624": "a02-rc-timeline"
+   },
+   "conclusion": "success",
+   "name": "A02 RC: independent direct, foreground debt, samples & 194 law controls + product/classroom semantic separation",
+   "workflow": 452167655,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099333703",
+   "jobs": [
+    [
+     151033604340,
+     "solver",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "6ee3e0834f2fc94522204e621567526ab916710d",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/136d2fcf47b3aaa20464962b800ab2f0f06063a6/.github/workflows/pf-a02-rc-clock.yml"
+  },
+  "49099646906": {
+   "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+   "index": "rc-archives.json",
+   "originals": {
+    "16669928855": "a02-rc-dual-native-native-1",
+    "16670357582": "a02-rc-dual-native-native-0",
+    "16670218622": "a02-rc-dual-native-native-2",
+    "16669564966": "a02-rc-dual-native-native-3",
+    "16670730734": "a02-rc-dual-native-native-fixed",
+    "16670114401": "a02-rc-dual-native-native-limit",
+    "16670650957": "a02-rc-dual-root-native-1",
+    "16669609043": "a02-rc-dual-root-native-0",
+    "16670805539": "a02-rc-dual-root-native-fixed",
+    "16670730560": "a02-rc-dual-root-native-2",
+    "16670591785": "a02-rc-dual-root-native-3",
+    "16670646830": "a02-rc-dual-root-native-limit",
+    "16670577233": "a02-rc-dual-pages-web-e10",
+    "16670721397": "a02-rc-dual-root-web-e10"
+   },
+   "conclusion": "success",
+   "name": "A02 c9d3aa5 same-origin controlled physics: 225 browser and 225 offline including 5 passive each",
+   "workflow": 452170473,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099646906",
+   "jobs": [
+    [
+     151034589489,
+     "pair (native, native-2, pair)",
+     "success",
+     []
+    ],
+    [
+     151034589672,
+     "pair (native, native-fixed, limited)",
+     "success",
+     []
+    ],
+    [
+     151034589714,
+     "pair (root, native-fixed, limited)",
+     "success",
+     []
+    ],
+    [
+     151034589726,
+     "pair (root, native-1, pair)",
+     "success",
+     []
+    ],
+    [
+     151034589730,
+     "pair (root, native-3, pair)",
+     "success",
+     []
+    ],
+    [
+     151034589742,
+     "pair (native, native-3, pair)",
+     "success",
+     []
+    ],
+    [
+     151034589749,
+     "pair (pages, web-e10, spatial)",
+     "success",
+     []
+    ],
+    [
+     151034589761,
+     "pair (root, native-2, pair)",
+     "success",
+     []
+    ],
+    [
+     151034589767,
+     "pair (root, native-0, pair)",
+     "success",
+     []
+    ],
+    [
+     151034589771,
+     "pair (root, web-e10, spatial)",
+     "success",
+     []
+    ],
+    [
+     151034589772,
+     "pair (native, native-1, pair)",
+     "success",
+     []
+    ],
+    [
+     151034589789,
+     "pair (root, native-limit, limited)",
+     "success",
+     []
+    ],
+    [
+     151034589835,
+     "pair (native, native-limit, limited)",
+     "success",
+     []
+    ],
+    [
+     151034589837,
+     "pair (native, native-0, pair)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "b25cb5854eacc4bf7e200cbc4c88a646d5029bab",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e/.github/workflows/pf-a02-rc-dual.yml"
+  },
+  "49100969274": {
+   "source": "459e3189b255b92a3688a7d22a927f465260d08c",
+   "index": "projection-archives.json",
+   "originals": {
+    "16670880662": "a02-rc-projection-root-size0",
+    "16670747151": "a02-rc-projection-pages-size0",
+    "16671255208": "a02-rc-projection-root-stock0",
+    "16670484362": "a02-rc-projection-pages-stock0"
+   },
+   "conclusion": "failure",
+   "name": "A02 9fc0228d actual projection controls and passive tick clearance",
+   "workflow": 452182187,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100969274",
+   "jobs": [
+    [
+     151038759118,
+     "pair (root, stock0)",
+     "success",
+     []
+    ],
+    [
+     151038759192,
+     "pair (pages, stock0)",
+     "success",
+     []
+    ],
+    [
+     151038759230,
+     "pair (root, size0)",
+     "failure",
+     [
+      "Real cold compositions, stock themes, presentation, initial passive surfaces"
+     ]
+    ],
+    [
+     151038759292,
+     "pair (pages, size0)",
+     "failure",
+     [
+      "Real cold compositions, stock themes, presentation, initial passive surfaces"
+     ]
+    ]
+   ],
+   "workflowBlob": "1eef64b7a866183116e4c660c555d0b2e9c023d1",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/459e3189b255b92a3688a7d22a927f465260d08c/.github/workflows/pf-a02-rc-projection.yml",
+   "redDisposition": "Two desktop size jobs fail on genuine slab overlap at 2560/3840. Exact dced19b9 replacement in 49101568715, 72 images, 18 live edits. First failures preserved."
+  },
+  "49101568715": {
+   "source": "39bd92689f71d17314b37f729534f0d035743c19",
+   "index": "projection-archives.json",
+   "originals": {
+    "16670548379": "a02-rc-slab-pages-stock0",
+    "16670313984": "a02-rc-slab-root-stock0"
+   },
+   "conclusion": "success",
+   "name": "A02 dced19b9 parallel translation, projection clearance and true edit",
+   "workflow": 452186996,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49101568715",
+   "jobs": [
+    [
+     151040643225,
+     "pair (pages, stock0)",
+     "success",
+     []
+    ],
+    [
+     151040643416,
+     "pair (root, stock0)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "73db03b183d7250d6beb7f66ef86a5d263f0ee53",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/39bd92689f71d17314b37f729534f0d035743c19/.github/workflows/pf-a02-rc-slab.yml"
+  },
+  "49099240395": {
+   "source": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+   "index": "A01/RC_BINDINGS.json",
+   "originals": {
+    "16670595171": "a01-rc-types",
+    "16670585322": "a01-rc-native-2",
+    "16670495496": "a01-rc-native-1",
+    "16670430492": "a01-rc-web",
+    "16670306542": "a01-rc-native-3",
+    "16670117335": "a01-rc-native-0",
+    "16670091942": "a01-rc-native-fixed",
+    "16670022148": "a01-rc-current",
+    "16669916545": "a01-rc-content",
+    "16669772025": "a01-rc-native-limit",
+    "16669697587": "a01-rc-original"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 rc · isolated, same-source classroom candidate",
+   "workflow": 451433033,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099240395",
+   "jobs": [
+    [
+     151033309738,
+     "verify (current)",
+     "success",
+     []
+    ],
+    [
+     151033309922,
+     "verify (original)",
+     "success",
+     []
+    ],
+    [
+     151033309924,
+     "verify (types)",
+     "success",
+     []
+    ],
+    [
+     151033309932,
+     "verify (content)",
+     "success",
+     []
+    ],
+    [
+     151033309942,
+     "verify (native-2)",
+     "success",
+     []
+    ],
+    [
+     151033309955,
+     "verify (web)",
+     "success",
+     []
+    ],
+    [
+     151033309963,
+     "verify (native-limit)",
+     "success",
+     []
+    ],
+    [
+     151033309982,
+     "verify (native-3)",
+     "success",
+     []
+    ],
+    [
+     151033309994,
+     "verify (native-1)",
+     "success",
+     []
+    ],
+    [
+     151033310009,
+     "verify (native-fixed)",
+     "success",
+     []
+    ],
+    [
+     151033310028,
+     "verify (native-0)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "bda472383531c51bb4f4ef7552173129783bb851",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/2b58f5e2d1ad78e64e3954b42507839e87fb589f/.github/workflows/v4-evo-a01-gates.yml"
+  },
+  "49099611224": {
+   "source": "35cdc47b2d5c1339fec5e6d405c409a007c27a84",
+   "index": "A01/RC_BINDINGS.json",
+   "originals": {
+    "16670337114": "a01-rc-classroom-native",
+    "16669844088": "a01-rc-classroom-root",
+    "16669623609": "a01-rc-classroom-pages"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 rc-classroom · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099611224",
+   "jobs": [
+    [
+     151034476713,
+     "classroom (pages)",
+     "success",
+     []
+    ],
+    [
+     151034476997,
+     "classroom (native)",
+     "success",
+     []
+    ],
+    [
+     151034477065,
+     "classroom (root)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "432a2d5a870e41483ce2c16958b39860c55b3645",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/35cdc47b2d5c1339fec5e6d405c409a007c27a84/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49099458209": {
+   "source": "e920242b10cd999d4be82db18fa53de36d70bb82",
+   "index": "A01/RC_BINDINGS.json",
+   "originals": {
+    "16670052572": "a01-rc-boundary-pages",
+    "16669901942": "a01-rc-boundary-root"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 rc-boundary · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099458209",
+   "jobs": [
+    [
+     151034005654,
+     "classroom (root)",
+     "success",
+     []
+    ],
+    [
+     151034005882,
+     "classroom (pages)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "623de0cb70a932d07ff9d254b8862dcb5bf54ef9",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/e920242b10cd999d4be82db18fa53de36d70bb82/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49099467010": {
+   "source": "28af4221f7d87103e790644426cbafa86c3de802",
+   "index": "A01/RC_BINDINGS.json",
+   "originals": {
+    "16670386502": "a01-rc-platform-pages",
+    "16669274388": "a01-rc-platform-root"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 rc-platform · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099467010",
+   "jobs": [
+    [
+     151034032388,
+     "classroom (pages)",
+     "success",
+     []
+    ],
+    [
+     151034032660,
+     "classroom (root)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "bf9bf82894a029a3cb0c6520334a7e1e5cd120ff",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/28af4221f7d87103e790644426cbafa86c3de802/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49099964300": {
+   "source": "7748972ab921f05391851ade8009cec8dab5f3d2",
+   "index": "A01/RC_BINDINGS.json",
+   "originals": {
+    "16670471111": "a01-rc-finder-native"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 rc-finder · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099964300",
+   "jobs": [
+    [
+     151035585280,
+     "classroom (native)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "2fd63d3542b885baa2cad053778c67f2fce9c786",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/7748972ab921f05391851ade8009cec8dab5f3d2/.github/workflows/v4-evo-a01-classroom.yml",
+   "use": "A01 supplementary / pointer only; not an independent A02 pass"
+  },
+  "49100776641": {
+   "source": "2577ab8d8476e9d2e28c17c63f34cfa71434c1a4",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16671050065": "a01-projector-rc-web",
+    "16670995363": "a01-projector-rc-types",
+    "16670273419": "a01-projector-rc-original",
+    "16670243113": "a01-projector-rc-native",
+    "16670238344": "a01-projector-rc-content",
+    "16670228352": "a01-projector-rc-current"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 projector-rc · isolated, same-source classroom candidate",
+   "workflow": 451433033,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100776641",
+   "jobs": [
+    [
+     151038149213,
+     "verify (current)",
+     "success",
+     []
+    ],
+    [
+     151038149365,
+     "verify (content)",
+     "success",
+     []
+    ],
+    [
+     151038149382,
+     "verify (types)",
+     "success",
+     []
+    ],
+    [
+     151038149393,
+     "verify (native)",
+     "success",
+     []
+    ],
+    [
+     151038149453,
+     "verify (original)",
+     "success",
+     []
+    ],
+    [
+     151038149465,
+     "verify (web)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "a6fcfa56c5d64704132137f52c8a35c6dcb4e799",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/2577ab8d8476e9d2e28c17c63f34cfa71434c1a4/.github/workflows/v4-evo-a01-gates.yml"
+  },
+  "49100980655": {
+   "source": "c81c84f6e4f6451ca19d99f345750d0a27e6e49d",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16670920660": "a01-projection-class-root",
+    "16670268887": "a01-projection-class-pages"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 projection-class · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100980655",
+   "jobs": [
+    [
+     151038794696,
+     "classroom (pages)",
+     "success",
+     []
+    ],
+    [
+     151038794934,
+     "classroom (root)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "bf244e34c02f8946efb7fd0b3b158053f3a20ef7",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/c81c84f6e4f6451ca19d99f345750d0a27e6e49d/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49100987644": {
+   "source": "1eedbb687dce9532b56627c92a5834db47152809",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16671195240": "a01-projection-boundary-root",
+    "16671135504": "a01-projection-boundary-pages"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 projection-boundary · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100987644",
+   "jobs": [
+    [
+     151038818907,
+     "classroom (root)",
+     "success",
+     []
+    ],
+    [
+     151038819301,
+     "classroom (pages)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "6e5d1c3d1b8ab5a0fc7fc63f3dbdd17bbb51fe7f",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/1eedbb687dce9532b56627c92a5834db47152809/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49100998162": {
+   "source": "7364b8a4c6950f3046c3ae7ef4a9f9093a0ec843",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16670384635": "a01-projection-platform-root",
+    "16670238816": "a01-projection-platform-pages"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 projection-platform · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100998162",
+   "jobs": [
+    [
+     151038852868,
+     "classroom (root)",
+     "success",
+     []
+    ],
+    [
+     151038853049,
+     "classroom (pages)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "b015d63a499f69f6a934d82cde4aa7d2039d5cb8",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/7364b8a4c6950f3046c3ae7ef4a9f9093a0ec843/.github/workflows/v4-evo-a01-classroom.yml",
+   "use": "A01 supplementary / pointer only; not an independent A02 pass"
+  },
+  "49100974476": {
+   "source": "32192327270eee3a92513672d8910db1a1cdd063",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16670268910": "a01-projection-proof-root",
+    "16669744760": "a01-projection-proof-pages"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 projection-proof · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100974476",
+   "jobs": [
+    [
+     151038775769,
+     "classroom (pages)",
+     "success",
+     []
+    ],
+    [
+     151038775997,
+     "classroom (root)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "eaa87a037cb0f53d131a8815e4b2f2f233373554",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/32192327270eee3a92513672d8910db1a1cdd063/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49100309722": {
+   "source": "6f9087657708f2a1323d44acb123b1fabf04a613",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16670222413": "a01-rc-pacing-pages",
+    "16670074359": "a01-rc-pacing-root"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 rc-pacing · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100309722",
+   "jobs": [
+    [
+     151036673175,
+     "classroom (root)",
+     "success",
+     []
+    ],
+    [
+     151036673347,
+     "classroom (pages)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "0549e3e1c7c675674923042f526766578834c2e2",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/6f9087657708f2a1323d44acb123b1fabf04a613/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49100573042": {
+   "source": "6c99f441498c53042d3a722de66b335fdc67cbfb",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16670870642": "a01-final-pacing-root",
+    "16669894084": "a01-final-pacing-pages"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 final-pacing · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100573042",
+   "jobs": [
+    [
+     151037489727,
+     "classroom (root)",
+     "success",
+     []
+    ],
+    [
+     151037489991,
+     "classroom (pages)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "d9f75fdde413080a6962c07d49c29fd9572ba7d7",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/6c99f441498c53042d3a722de66b335fdc67cbfb/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49101350843": {
+   "source": "ab5ffe4dc0e3265323c84117b2a833563e3239c0",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16670852346": "a01-landscape-web"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 landscape · isolated, same-source classroom candidate",
+   "workflow": 451433033,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49101350843",
+   "jobs": [
+    [
+     151039962866,
+     "verify (web)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "60c52e99b487613e1ed23e80660e5451e192852b",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/ab5ffe4dc0e3265323c84117b2a833563e3239c0/.github/workflows/v4-evo-a01-gates.yml"
+  },
+  "49101517506": {
+   "source": "53765d059531e6053d968c2b52d7cc7c50e3e9bc",
+   "index": "A01/FINAL_BINDINGS.json",
+   "originals": {
+    "16671300932": "a01-candidate-origin-root",
+    "16671236088": "a01-candidate-origin-pages"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 candidate-origin · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49101517506",
+   "jobs": [
+    [
+     151040476521,
+     "classroom (root)",
+     "success",
+     []
+    ],
+    [
+     151040476680,
+     "classroom (pages)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "283063eb1a8154cd62916dc7eede4f0a65f2d64a",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/53765d059531e6053d968c2b52d7cc7c50e3e9bc/.github/workflows/v4-evo-a01-classroom.yml"
+  },
+  "49099451843": {
+   "source": "8c084c7b21344dc1188b03bda648f056a4c43579",
+   "index": "A01/RC_MEDIA_BINDINGS.json",
+   "originals": {
+    "16670765127": "a01-rc-teacher-pages-1",
+    "16670642160": "a01-rc-teacher-pages-3",
+    "16670605541": "a01-rc-teacher-root-3",
+    "16670561275": "a01-rc-teacher-root-2",
+    "16670501345": "a01-rc-teacher-root-7",
+    "16670417322": "a01-rc-teacher-root-9",
+    "16670392694": "a01-rc-teacher-pages-10",
+    "16670367489": "a01-rc-teacher-root-5",
+    "16670319269": "a01-rc-teacher-pages-9",
+    "16670282077": "a01-rc-teacher-root-10",
+    "16670259127": "a01-rc-teacher-pages-5",
+    "16670254231": "a01-rc-teacher-pages-8",
+    "16670227204": "a01-rc-teacher-root-6",
+    "16670162497": "a01-rc-teacher-root-0",
+    "16670147640": "a01-rc-teacher-root-4",
+    "16670093961": "a01-rc-teacher-pages-2",
+    "16670089626": "a01-rc-teacher-pages-4",
+    "16670074734": "a01-rc-teacher-pages-6",
+    "16669963897": "a01-rc-teacher-pages-7",
+    "16669683198": "a01-rc-teacher-root-8",
+    "16669678776": "a01-rc-teacher-pages-0",
+    "16669344376": "a01-rc-teacher-root-1"
+   },
+   "conclusion": "success",
+   "name": "PhysForge A01 rc-teacher · browser on bound distributions only",
+   "workflow": 451444334,
+   "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099451843",
+   "jobs": [
+    [
+     151033985564,
+     "classroom (root, 10)",
+     "success",
+     []
+    ],
+    [
+     151033985689,
+     "classroom (pages, 3)",
+     "success",
+     []
+    ],
+    [
+     151033985694,
+     "classroom (root, 1)",
+     "success",
+     []
+    ],
+    [
+     151033985710,
+     "classroom (root, 6)",
+     "success",
+     []
+    ],
+    [
+     151033985726,
+     "classroom (pages, 1)",
+     "success",
+     []
+    ],
+    [
+     151033985750,
+     "classroom (pages, 2)",
+     "success",
+     []
+    ],
+    [
+     151033985753,
+     "classroom (pages, 0)",
+     "success",
+     []
+    ],
+    [
+     151033985756,
+     "classroom (root, 2)",
+     "success",
+     []
+    ],
+    [
+     151033985757,
+     "classroom (root, 7)",
+     "success",
+     []
+    ],
+    [
+     151033985768,
+     "classroom (root, 5)",
+     "success",
+     []
+    ],
+    [
+     151033985774,
+     "classroom (root, 3)",
+     "success",
+     []
+    ],
+    [
+     151033985786,
+     "classroom (root, 4)",
+     "success",
+     []
+    ],
+    [
+     151033985832,
+     "classroom (root, 8)",
+     "success",
+     []
+    ],
+    [
+     151033985841,
+     "classroom (root, 9)",
+     "success",
+     []
+    ],
+    [
+     151033985903,
+     "classroom (root, 0)",
+     "success",
+     []
+    ],
+    [
+     151033987013,
+     "classroom (pages, 5)",
+     "success",
+     []
+    ],
+    [
+     151033987034,
+     "classroom (pages, 4)",
+     "success",
+     []
+    ],
+    [
+     151033987037,
+     "classroom (pages, 9)",
+     "success",
+     []
+    ],
+    [
+     151033987049,
+     "classroom (pages, 7)",
+     "success",
+     []
+    ],
+    [
+     151033987053,
+     "classroom (pages, 6)",
+     "success",
+     []
+    ],
+    [
+     151033987077,
+     "classroom (pages, 8)",
+     "success",
+     []
+    ],
+    [
+     151033987086,
+     "classroom (pages, 10)",
+     "success",
+     []
+    ]
+   ],
+   "workflowBlob": "474f2e4c5d222d1558f2a428b3ee32b894d4018c",
+   "commandSource": "https://github.com/riyuewuxing/PhysForge/blob/8c084c7b21344dc1188b03bda648f056a4c43579/.github/workflows/v4-evo-a01-classroom.yml"
+  }
+ },
+ "portOrigin": [
+  {
+   "origin": "6720126f3a861af2096587f5875c56da4659de06",
+   "integration": "d944e0c9522a5a092b366d36f6e8cd2f11a63cd7",
+   "effect": "E10: geometrically reversible draw range; preserve mesh, depth and pixel identity"
+  },
+  {
+   "origin": "92189d99af8329928c3d3af1cb42c3abe98e4765",
+   "integration": "5787487e507b4d90eee69584da9e314785fd68c2",
+   "effect": "B4: separate centre exit, ball clearance and free flight; signed vertical velocity and full mechanical energy"
+  },
+  {
+   "origin": "e10ae695e9acd81d971c3e64591c8bc64799550b",
+   "integration": "cff06538a05155ea2e8f03d49f99ac414bf0af12",
+   "effect": "E10: 60 Hz phase budget on fresh poses only; port delta since a57af1d6, not first unconstrained attempt"
+  },
+  {
+   "origin": "27be5d8e031a5e7d682ac34b77d9b9387145da1a",
+   "integration": "5ac8439d7778f56ff88195da31001fe59e90f994",
+   "effect": "Measure current local ink and avoid direct-control text on editable approved initial states. Standalone eligibility corrected at ff48b113."
+  },
+  {
+   "origin": "186e2f5e00cab11b760f33d91651020c2df00e69",
+   "integration": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
+   "effect": "B4: explicit pre-step readiness and cold asynchronous refresh. Listener moved out of extracted region at b0676258."
+  },
+  {
+   "origin": "07198b2baa3e6c5ed5175febb7d9b4a71c70f183",
+   "integration": "aa738bd8a6585b8de04e8bd30cb21446ca365ee2",
+   "effect": "Use actual wrapped button heights and include later handle captions."
+  },
+  {
+   "origin": "c024e338db042f42ab0135c9e0149c5e22790866",
+   "integration": "8adfde5f487acb218f9c6805896faf5f2825148c",
+   "effect": "Compact conveyor, tube and FDTD text; maintain scroll area on standalone B2 and W01."
+  },
+  {
+   "origin": "eacd3af0908134580509033415406e5805211a19",
+   "integration": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+   "effect": "E10 standalone side-projection edit and a single scoped build alias; not fake in-plane steering."
+  },
+  {
+   "origin": "78bfaa0e07c7443ae1785cdbb7c5b20bc4f4a0cf",
+   "integration": "45b7300422006e1baa1ceb67f8eadbb687bfa46d",
+   "effect": "Combined compact host adjustments, instrument clearance and E07 real load ruler incl. targeted tests."
+  },
+  {
+   "origin": "82ceb938090a0ca37fad8e4235c03642e1951447",
+   "integration": "adba8941d289746dd051cefd2b47e899b405e39a",
+   "effect": "Off-calibration E07 fix and E10 true out-of-frame one-shot manual re-centering."
+  },
+  {
+   "origin": "b23c3907f96a17545bc9d7e19c77dd9786952c93",
+   "integration": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+   "effect": "One coupled W01, X02 and E07 label clearance patch before full replay."
+  },
+  {
+   "origin": "022656a2c83240a9253c5bf64e0bf498a42caf75",
+   "integration": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+   "effect": "Web presentation overlay O01, B3 and one 4K passive visible-light classroom label; no standalone input."
+  },
+  {
+   "origin": "b976e49858ddfe58dc3f961fbacd774719a1b23b",
+   "integration": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+   "effect": "After additional 2560 and 3840 failure, remove upper size bound of only the same B3 landscape rule."
+  }
+ ],
+ "changeBasis": {
+  "legacyCheckpoint": "7200d1c485b5b904775f983cb1b97acecabf2072",
+  "legacyProduct": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+  "base": "276e115444ce233d9ab921a6291164bb2697935c",
+  "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+  "relation": "108 first-parent commits, no merges since base. Compare old product/source to mission separately from mission to product. Count is a provenance check, not progress.",
+  "comparison": "https://github.com/riyuewuxing/PhysForge/compare/276e115444ce233d9ab921a6291164bb2697935c...dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+  "changed": 97,
+  "deliveryScriptsAndDocs": 37,
+  "workflowDefinitions": 2,
+  "sourceAndTests": 58,
+  "sourceByPath": {
+   "standalone": 7,
+   "web": 27,
+   "sdk": 5,
+   "modules": 19
+  },
+  "removed": 0
+ },
+ "experimentalGateRed": {
+  "mixed": {
+   "run": 48539119545,
+   "artifact": 16403257740,
+   "member": "canonical.log",
+   "sha256": "1503c350d088404d1d56367411b2c60bf4a3494b82878ddf34e374dc2741b4ec",
+   "legacyExit": 1,
+   "codes": [
+    "TS2322@31:25",
+    "TS2322@34:23",
+    "TS2322@88:62"
+   ],
+   "finalAttempt": "NOT_RUN",
+   "limitedAnalogue": 49093527854,
+   "official": false
+  },
+  "vault": {
+   "expected": 43,
+   "registry": 42,
+   "catalog": 42,
+   "exit": 1,
+   "reports": [
+    "gate-c9d3aa50.json",
+    "gate-9fc0228d.json"
+   ],
+   "supersededByScoped": false
+  },
+  "b4": {
+   "originalScript": "scripts/audit-v4-p03-b4-cap.mjs",
+   "blob": "2f373a5f7d41062c38dcf75fa902ebd877210812",
+   "expected": [
+    "84bea6359053ef0e4ecf8905c7230b3e5c7866ad",
+    "59420cf3679a80f45b795fa1c4e65433c43fc6a4"
+   ],
+   "historicalTrial": "69dc843c1969bdff398c47b0a0b5f25e6961c5d1",
+   "run": 49091560304,
+   "artifact": 16666491857,
+   "exit": 1,
+   "finalReadback": [
+    [
+     "apps/singlefile-exporter/src/SingleFileApp.tsx",
+     "d6606ea726601028ec73d1a64ea1c4e0fd8138a2"
+    ],
+    [
+     "apps/singlefile-exporter/export.mjs",
+     "4bd56f007a2130fddc86f84c25bd67384a000368"
+    ]
+   ],
+   "finalAttempt": "NOT_RUN: immutable current source inputs both provably differ from unchanged exact pins; output checks both differ. Separate strict size/envelope verification.",
+   "finalComparison": "gate-c9d3aa50.json/B4"
+  },
+  "performance": {
+   "run": 49099646906,
+   "clock": 49100309722,
+   "sixtyHz": false,
+   "details": "PERFORMANCE_E10.md"
+  }
+ },
+ "inputProof": [
+  "source-domains.json",
+  "graph-dced19b9.json",
+  "gate-9fc0228d.json",
+  "gate-c9d3aa50.json"
+ ],
+ "execution": "runs[run].commandSource is pinned complete public YAML; original command and positive list are inseparable. Native/browser jobs use the exact published input, not another build. Run conclusion is GitHub job status, not necessarily the interior expected negative command exit. A command exit is not manufactured when only the job conclusion exists."
+}
