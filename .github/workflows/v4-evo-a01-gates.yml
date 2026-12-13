@@ -1,13 +1,13 @@
-name: 'PhysForge A01 r3 · isolated, same-source classroom candidate'
+name: 'PhysForge A01 final · isolated, same-source classroom candidate'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-gates.yml']
 permissions: {contents: read}
 env:
-  PF_INPUT: '74bd8dd995fab5c8b1c9b21bfaae86721d092a0a'
-  PF_UI_PRODUCT: '74bd8dd995fab5c8b1c9b21bfaae86721d092a0a'
-  PF_SELECTED: '["builder-circuit-mna/divider-lamp-measurement","builder-custom-ode-lab/harmonic-undamped","builder-mechanics-lab/elastic-equal-mass","builder-mechanics-lab/inelastic-collision","builder-mechanics-lab/incline-slide-impact","builder-mechanics-lab/newtons-cradle-chain","builder-mechanics-lab/atwood-udwadia-analytical","builder-mechanics-lab/ideal-spring-oscillator","builder-optics-ray/tir-water-air","em-3d-magnetic-fields/finite-solenoid-3d","em-induction-double-rod/single-rod-battery-drive","mech-shm-resonance/small-angle-pendulum-reference","thermo-cycles-kinetic-md/kinetic-md-300-maxwell","wave-2d-ripple-fdtd/fdtd-double-slit-interference","wave-vibration-coupling/transverse-slope-rule","em-induction-double-rod/double-rod-momentum-conservation","mech-kinematics-chase/brake-safe-margin","mech-block-conveyor/conveyor-horizontal-startup","mech-conical-turntable/turntable-friction-flip","mech-spring-separation/horizontal-natural-length-sep","mech-vertical-circular/smooth-dome-derail","comp-rigid-rolling-slip/solid-sphere-slip-to-roll","em-ac-generator-rms/sine-ac-neutral-plane","em-lc-rlc-oscillation/lc-free-energy-exchange","em-wireframe-rotation/dual-opposite-field-2x-emf","em-transformer-grid/grid-10x-reference","optics-wave-interference/newtons-rings-standard","thermo-cycles-kinetic-md/rect-pv-wide","thermo-piston-gas-laws/mercury-horizontal-reference"]'
+  PF_INPUT: '69dc843c1969bdff398c47b0a0b5f25e6961c5d1'
+  PF_UI_PRODUCT: '69dc843c1969bdff398c47b0a0b5f25e6961c5d1'
+  PF_SELECTED: '[]'
   PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts"]'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_OLD: 'docs/final-parallel/astra-final-seal-20261210/a01'
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: ["current","types","original","web","native","content"]
+        gate: ["current","types","original","web","content","native-0","native-1","native-2","native-3","native-limit","native-fixed"]
     env:
       PF_GATE: '${{ matrix.gate }}'
     steps:
@@ -108,7 +108,7 @@ jobs:
               for p in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault; do test -s "packages/$p/dist/index.js"; done
               node "$PF_QA/product.mjs" web
               ;;
-            native)
+            native-0|native-1|native-2|native-3|native-limit|native-fixed)
               node "$PF_QA/product.mjs" native
               ;;
             *) exit 1 ;;
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-r3-${{ matrix.gate }}
+          name: a01-final-${{ matrix.gate }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 21
