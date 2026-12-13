@@ -102,21 +102,21 @@
     "finalRun": 49114540513
   },
   "confirmation": {
-    "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-    "workflow": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
-    "build": 49120315308,
+    "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+    "workflow": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
+    "build": 49122727582,
     "originalPinFailure": 49114683139,
     "holds": "An implementation hash is not a physics assertion. Requires owner ratification before adopting as a replacement. No historical gate changed.",
     "inheritedCandidates": [
       [
-        "builder-mechanics-lab/newtons-cradle-chain.html",
-        "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
-        2402043
+        "builder-mechanics-lab/inelastic-collision.html",
+        "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+        2402042
       ],
       [
-        "builder-mechanics-lab/incline-slide-impact.html",
-        "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
-        2402043
+        "builder-mechanics-lab/ideal-spring-oscillator.html",
+        "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+        2402046
       ],
       [
         "builder-mechanics-lab/elastic-equal-mass.html",
@@ -129,14 +129,14 @@
         2402048
       ],
       [
-        "builder-mechanics-lab/inelastic-collision.html",
-        "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
-        2402042
+        "builder-mechanics-lab/newtons-cradle-chain.html",
+        "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+        2402043
       ],
       [
-        "builder-mechanics-lab/ideal-spring-oscillator.html",
-        "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
-        2402046
+        "builder-mechanics-lab/incline-slide-impact.html",
+        "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+        2402043
       ]
     ]
   }

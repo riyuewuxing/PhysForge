@@ -4,8 +4,8 @@
     "f9a6a4dd46fdf6b71ee77cdf55171f6034ce39bd"
   ],
   "originalProduct": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
-  "finalProduct": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-  "finalWorkflow": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+  "finalProduct": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+  "finalWorkflow": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
   "changes": [
     {
       "source": "eaa6633dfe89ab342620e31f7ee2f97b3385a992",
@@ -109,6 +109,15 @@
       "files": [
         "apps/web/src/stage/e10FrameDamage.test.ts",
         "apps/web/src/stage/e10Exterior.test.ts"
+      ]
+    },
+    {
+      "source": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "change": "R11 | Keep projected 3D titles legible and remeasure the field picker after leaving fullscreen",
+      "files": [
+        "apps/web/src/stage/ThreeStage.tsx",
+        "apps/web/src/stage/DirectSpatialInputs.tsx",
+        "apps/web/src/index.css"
       ]
     }
   ]

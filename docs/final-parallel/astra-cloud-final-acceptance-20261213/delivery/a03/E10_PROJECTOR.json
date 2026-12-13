@@ -1,0 +1,514 @@
+{
+  "sources": [
+    "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+    "5f720045dc51382fac50f1a1a03026fb56bc3f5d"
+  ],
+  "runs": [
+    49120520259,
+    49122906996
+  ],
+  "originals": [
+    [
+      [
+        16678179217,
+        "f89058aee5912cf6caa6b5849f9e9df39e4ad949138ae9783c386c1ab4d2384c",
+        16678547698,
+        "2f8fd8679098b016030c07b428eceada48aee280d2f36bf9236374cb0b2ce645"
+      ],
+      [
+        16680235266,
+        "a367966a36f6b821be3acdd3ba3bc0f34ec6f109f100f1544f5d51b1ed939cc3",
+        16679728464,
+        "794a9eb493fe134d98505975dd24164038e02d2be3c5db276e41f7ffaf1b8713"
+      ]
+    ],
+    [
+      [
+        16678368826,
+        "2b6a0affd3d2cbf0ffd307deac65b50049cadffb9054f837ff97d4623b606647",
+        16678862471,
+        "7b5fdfa29387d3403c10e2671c6a9f071e66498278eacd154a975997e9a268b7"
+      ],
+      [
+        16679847763,
+        "edf0a9f242af3ea58948dab0b33f8a3260aab0b5ffae0262562a9ea2714b7926",
+        16679574005,
+        "044bad9a59efffbe0193107ac5da3fe189feb9773fc3e4730086d0f2ac37c12f"
+      ]
+    ],
+    [
+      [
+        16678544253,
+        "d679b9e012617ac9b250e7805f750392c3beb281230daf75e7e1acdcd33985a2",
+        16679390040,
+        "7e1d2b7ab7760799d84b98d8710e2c8a8a8ec9d355ec19f30f958aedff5c1e6a"
+      ],
+      [
+        16679563539,
+        "8478579d96944ad351026459d6eb55ac1a32e60a7b086752b4c81589789f0f32",
+        16679688227,
+        "7b8c8f732d79ea761c1e3aa7529c76aff5ba4b44adcfe5fb2f79a86a0992e523"
+      ]
+    ],
+    [
+      [
+        16678947397,
+        "f1498d25ca72d435d6750c1c2ac2e9bf52a1bd4bc386353ff9cf36f074554996",
+        16678822982,
+        "b811d562c68e4788b89ad2d79274b3372163d65ce7db3b3300e1828668566261"
+      ],
+      [
+        16679228690,
+        "8dff46845059542cfc3b2b2f07b00c808ac4c31020aa59d9a88b242be0ffc470",
+        16679438043,
+        "21a24d0ae5bc92f97e5607693d88c66704780fbba9bb6b38461185562d30c5e4"
+      ]
+    ],
+    [
+      [
+        16679320562,
+        "9d00c954fe1162847aa3274d68e00a6e9df2d9427d719ac2c6a067c2f048083a",
+        16679420290,
+        "97d5f2408fcb6c2f4d7e35c40dd9359bff98231f3be7fe3438a126c752c9361a"
+      ],
+      [
+        16680027129,
+        "35fd9ef85fa73cb4175e90e7936d6f12a79fdc41b328ab311593ac8f2b9e0f75",
+        16679728689,
+        "cdde89b875864e7897b4f36b1c7d9b2f275aa280e9952aed621e7e324ad1ab47"
+      ]
+    ]
+  ],
+  "format": "[[before,after],...]; each [summary id,SHA256,raw id,SHA256]",
+  "views": 68,
+  "visible": 68,
+  "contrast": [
+    {
+      "width": 1920,
+      "before": [
+        "001-projector-show.png",
+        891077,
+        "5aaf0d98c422f3afdbe9addab84555b36e0585a9c3d7212b09e2f2847e507ded"
+      ],
+      "after": [
+        "001-projector-show.png",
+        887941,
+        "363306444d26a9e3bb149b3e871054b945550ea344b6aa071e460987c4f7ecef"
+      ],
+      "titleSubtitleAngleVAB": [
+        14.277214015602446,
+        10.046963451135053,
+        8.587835538975648,
+        11.273714773217847,
+        5.950755596255095,
+        9.396043060440931
+      ]
+    },
+    {
+      "width": 1280,
+      "before": [
+        "001-projector-show.png",
+        462424,
+        "fcc2316209861cf79caf8c7c54e01816075a9e2ceb9f70f7b17753828e6ef97f"
+      ],
+      "after": [
+        "001-projector-show.png",
+        460129,
+        "37cfafff70e120cb678cb3e3404f54257726b158a83a7ad6f7705c568bfcbd22"
+      ],
+      "titleSubtitleAngleVAB": [
+        14.277214015602446,
+        10.046963451135053,
+        8.587835538975648,
+        11.273714773217847,
+        5.950755596255095,
+        9.396043060440931
+      ]
+    },
+    {
+      "width": 2560,
+      "before": [
+        "001-projector-show.png",
+        1378923,
+        "1a5081fc8b83072b23c7452940bc60f9e0bb641730bda1036c79c7ce94b30cd3"
+      ],
+      "after": [
+        "001-projector-show.png",
+        1374725,
+        "5e2b89de433ccf1249cca54f6ffd2617e0750a67587bdd88e8aa5de6900324d7"
+      ],
+      "titleSubtitleAngleVAB": [
+        14.277214015602446,
+        10.046963451135053,
+        8.587835538975648,
+        11.273714773217847,
+        5.950755596255095,
+        9.396043060440931
+      ]
+    },
+    {
+      "width": 1024,
+      "before": [
+        "002-projector-show.png",
+        311537,
+        "fddc37837df9f1b0c6f52873e8ffe17bd236f524a4401ba09a965d595b7707bd"
+      ],
+      "after": [
+        "002-projector-show.png",
+        310047,
+        "24d6cb745ff5336ebd35bbd8ed04899e1fff14d7ecefaa4c1ac8fa66bab17d90"
+      ],
+      "titleSubtitleAngleVAB": [
+        14.277214015602446,
+        10.046963451135053,
+        8.587835538975648,
+        11.273714773217847,
+        5.950755596255095,
+        9.396043060440931
+      ]
+    },
+    {
+      "width": 3840,
+      "before": [
+        "001-projector-show.png",
+        2580252,
+        "586bd006185508c3043f8c64cbf5f5c6ca6507e0db72971df112566de94ce7cc"
+      ],
+      "after": [
+        "001-projector-show.png",
+        2571803,
+        "72acb52234ac912db6f669329f78823ebdbdf1e485dc6ffb833a0cd5dc44eff2"
+      ],
+      "titleSubtitleAngleVAB": [
+        14.277214015602446,
+        10.046963451135053,
+        8.587835538975648,
+        11.273714773217847,
+        5.950755596255095,
+        9.396043060440931
+      ]
+    }
+  ],
+  "captionBefore": [
+    [
+      1920,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      1920,
+      "chalkboard-show",
+      0
+    ],
+    [
+      1920,
+      "projector-studio",
+      1932.314453125
+    ],
+    [
+      1920,
+      "projector-show",
+      0
+    ],
+    [
+      1280,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      1280,
+      "chalkboard-show",
+      0
+    ],
+    [
+      1280,
+      "projector-studio",
+      1782.2900390625
+    ],
+    [
+      1280,
+      "projector-show",
+      0
+    ],
+    [
+      2560,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      2560,
+      "chalkboard-show",
+      0
+    ],
+    [
+      2560,
+      "projector-studio",
+      912.1484375
+    ],
+    [
+      2560,
+      "projector-show",
+      0
+    ],
+    [
+      1024,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      1024,
+      "chalkboard-show",
+      0
+    ],
+    [
+      1024,
+      "projector-studio",
+      1425.23193359375
+    ],
+    [
+      1024,
+      "projector-show",
+      0
+    ],
+    [
+      3840,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      3840,
+      "chalkboard-show",
+      0
+    ],
+    [
+      3840,
+      "projector-studio",
+      0
+    ],
+    [
+      3840,
+      "projector-show",
+      0
+    ]
+  ],
+  "captionAfter": [
+    [
+      1920,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      1920,
+      "chalkboard-show",
+      0
+    ],
+    [
+      1920,
+      "projector-studio",
+      0
+    ],
+    [
+      1920,
+      "projector-show",
+      0
+    ],
+    [
+      1280,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      1280,
+      "chalkboard-show",
+      0
+    ],
+    [
+      1280,
+      "projector-studio",
+      0
+    ],
+    [
+      1280,
+      "projector-show",
+      0
+    ],
+    [
+      2560,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      2560,
+      "chalkboard-show",
+      0
+    ],
+    [
+      2560,
+      "projector-studio",
+      0
+    ],
+    [
+      2560,
+      "projector-show",
+      0
+    ],
+    [
+      1024,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      1024,
+      "chalkboard-show",
+      0
+    ],
+    [
+      1024,
+      "projector-studio",
+      0
+    ],
+    [
+      1024,
+      "projector-show",
+      0
+    ],
+    [
+      3840,
+      "chalkboard-studio",
+      0
+    ],
+    [
+      3840,
+      "chalkboard-show",
+      0
+    ],
+    [
+      3840,
+      "projector-studio",
+      0
+    ],
+    [
+      3840,
+      "projector-show",
+      0
+    ]
+  ],
+  "fixed": [
+    {
+      "width": 1920,
+      "mode": "projector-studio",
+      "before": [
+        "001-projector-studio.png",
+        688944,
+        "f9efd03227b3a5c5756d3b0a8cfe19e7db1c914e3afb903635e3889c36c190e4"
+      ],
+      "after": [
+        "001-projector-studio.png",
+        689518,
+        "d2d68b2aa7e932d91dfd84a441eed6a0d279c45636f2537cb62b1558a431c2a3"
+      ],
+      "original": [
+        997.140625,
+        129.25,
+        96.015625,
+        42,
+        "12px"
+      ],
+      "replacement": [
+        110.5,
+        328.828125,
+        96.015625,
+        42,
+        "12px"
+      ],
+      "area": 1932.314453125
+    },
+    {
+      "width": 1280,
+      "mode": "projector-studio",
+      "before": [
+        "001-projector-studio.png",
+        362129,
+        "bfc6c71ef2a81d296564492d26fa247f559cf24522b21c278512ebbad57027a1"
+      ],
+      "after": [
+        "001-projector-studio.png",
+        363070,
+        "2af43a5cbde1e89c500585754a673c03357fea76c7f5f72a08e238989c1e5fa1"
+      ],
+      "original": [
+        648.75,
+        90.5,
+        96.015625,
+        42,
+        "12px"
+      ],
+      "replacement": [
+        78,
+        219.40625,
+        96.015625,
+        42,
+        "12px"
+      ],
+      "area": 1782.2900390625
+    },
+    {
+      "width": 2560,
+      "mode": "projector-studio",
+      "before": [
+        "001-projector-studio.png",
+        1048338,
+        "ede33330f8a568f022e84f1304bf5355b1598c89ad9f0a2c3bd9acea55f45624"
+      ],
+      "after": [
+        "001-projector-studio.png",
+        1048579,
+        "53ca2a8b85f7ec577c928b842e24a4d84ceac6d6be96d5ed867a50bdbe611765"
+      ],
+      "original": [
+        1345.546875,
+        168,
+        96.015625,
+        42,
+        "12px"
+      ],
+      "replacement": [
+        1879.703125,
+        168,
+        96.015625,
+        42,
+        "12px"
+      ],
+      "area": 912.1484375
+    },
+    {
+      "width": 1024,
+      "mode": "projector-studio",
+      "before": [
+        "002-projector-studio.png",
+        246391,
+        "151f8598da043b329322c16d93e3e43bf517d9cfbc6ca5bcc2949539bba73180"
+      ],
+      "after": [
+        "002-projector-studio.png",
+        249021,
+        "66c546af6e1ae0cb65affe35ffe02278c213e467b505ade36145b78da5699266"
+      ],
+      "original": [
+        509.390625,
+        74.984375,
+        96.015625,
+        42,
+        "12px"
+      ],
+      "replacement": [
+        65,
+        174.515625,
+        96.015625,
+        42,
+        "12px"
+      ],
+      "area": 1425.23193359375
+    }
+  ]
+}

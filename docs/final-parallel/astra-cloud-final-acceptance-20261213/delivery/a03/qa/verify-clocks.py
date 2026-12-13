@@ -1,15 +1,15 @@
 """Compute speed directly from public Chrome evidence; input = directory with <artifact id>.zip."""
 import zipfile,hashlib,json,math,statistics,sys
 from pathlib import Path
-refs=[[16678388488,49120276503,"ff868521b31a1fe6c35d6b9b61ce724a68cf3209","f4d24114a9a1500d5ba00ef560a56412f97375caaf9199b69fef8b12e58ca643"],[16677754989,49120276503,"ff868521b31a1fe6c35d6b9b61ce724a68cf3209","d3887857b4f5079946112c9db9cd3d042edac2582d5ae1bc8f549353404a431e"],[16679190876,49120580148,"74001a4b74d3040b57422ca94facb2cafc912d78","72e9268a7aa07316c3e660db0fd460793eb704a630e6ab33f84b4d85d620bd28"],[16679091685,49120580148,"74001a4b74d3040b57422ca94facb2cafc912d78","4e482f6855076d6f3607f8de74d474bdca9b8f3cc33171ed9ce03357fd454ff9"],[16679335011,49120569391,"837c22baedc90847f800315c7f6fe073ba49cf03","76331c6c4e86e5c6052b3b6837fbd3700edaf658efc6b208abed62b70f92bdd0"],[16679170994,49120569391,"837c22baedc90847f800315c7f6fe073ba49cf03","5de383fe4e13544d364a6c63733ff72de0e2cd5275b5f6865b7fd0397d05f9ad"]]
-product='66d31cc9cb2e833b44f31e1c6bdb775050236443'
+refs=[[16678388488,49120276503,"ff868521b31a1fe6c35d6b9b61ce724a68cf3209","f4d24114a9a1500d5ba00ef560a56412f97375caaf9199b69fef8b12e58ca643"],[16677754989,49120276503,"ff868521b31a1fe6c35d6b9b61ce724a68cf3209","d3887857b4f5079946112c9db9cd3d042edac2582d5ae1bc8f549353404a431e"],[16680061172,49122934271,"854576df0f31bb53f5bf017969c10c71fad3fe42","228c1662dd7c70922fc0f075d68f82e7ca1567cc5831b1f48fec01fa949a97f8"],[16679233617,49122934271,"854576df0f31bb53f5bf017969c10c71fad3fe42","21468c0bdd55e397775a5a439c1de6ccdd8fe7d252a802e9e0118c4071bac4c5"],[16680057112,49123019245,"d862dad636e2239c1ebcc08041256b4a1d623a60","c92b2c83b13b690d3cf69814c1bcb9319ea7fa64fe2346c7b7e18b350e5e488e"],[16679532933,49123019245,"d862dad636e2239c1ebcc08041256b4a1d623a60","e92cf4ba06d48cde7c2697f154d8d6d6892d715c3d7b44ee97cea2f04ef9645c"]]
+product='5f720045dc51382fac50f1a1a03026fb56bc3f5d'
 out={'product':product,'inputs':refs,'E10':[],'E04':[],'parity':[],'policy':'No 60 Hz or display-hardware certification. Display is Chrome trace, NOT physical scanout. GL cadence, trace and screencast are distinct counters.'}
 for key,run,source,sha in refs:
- path=Path(sys.argv[2] if run==49120569391 else sys.argv[1])/(str(key)+'.zip')
+ path=Path(sys.argv[1] if run==49120276503 else sys.argv[2])/(str(key)+'.zip')
  assert hashlib.sha256(path.read_bytes()).hexdigest()==sha
  z=zipfile.ZipFile(path);assert z.testzip() is None
  read=lambda k: json.loads(z.read(k))
- if run==49120569391:
+ if run==49123019245:
   d=read('motion.json')
   assert d['product']==product and d['runner']==source and not d['errors'] and not d['external']
   assert [v['factor'] for v in d['trials']]==[1,2,2,1]

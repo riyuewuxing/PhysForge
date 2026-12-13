@@ -1,14 +1,14 @@
 """Join original Web UI, real dual-host, dual-window and scoped synthetic data boundaries."""
 import sys,json,zipfile,hashlib
 from pathlib import Path
-prod='66d31cc9cb2e833b44f31e1c6bdb775050236443'
-refs=[[16679410257,49120515702,"32c64a7f358e7305f427314dc8c9d22aa73d3bf2","13409b1e19e404283dda13180e572a98a47d220116a18a2b3ba4b96ee4e3e646"],[16679350724,49120515702,"32c64a7f358e7305f427314dc8c9d22aa73d3bf2","bd3dafc1233b655756fb4e8b3cf5ffc8c0032f32e13e85ea1e475ea5839dddab"],[16679345166,49120515702,"32c64a7f358e7305f427314dc8c9d22aa73d3bf2","7e37bdbae7f32cf0224b7b29f352630a6e728d9d707c611bc73824f999521d1e"],[16678987764,49120515702,"32c64a7f358e7305f427314dc8c9d22aa73d3bf2","fdeb454045a5bda30e38bd0d5c898675f6fa80d237c0e32e94a0afd2aa292173"],[16678554293,49120574376,"0a395ade5e115868885c989e1776a19e74a8c9f7","7bdea811fa486f551a3d672b010883f595e7e7aa11eddbe7ed98ccf53f25e2f0"],[16678409011,49120574376,"0a395ade5e115868885c989e1776a19e74a8c9f7","9a88d366c7ade98caeaefef86fda81dd3ebb5db960cd36a3b84e6151f67db207"],[16678947447,49120555283,"f4ad477c409891f3fba45b186114bf78a342bbc1","f6c9a22b529da5e69a671d6029b2ae2a1049a978e23652514d0302cabace41e7"],[16678309655,49120555283,"f4ad477c409891f3fba45b186114bf78a342bbc1","94edc340746146888c82c2974eeba322514d2daf61fa949d5e890d7898770de4"]]
+prod='5f720045dc51382fac50f1a1a03026fb56bc3f5d'
+refs=[[16679926907,49122998345,"e9b79b944f49a82ab408cbc9183132ce05e379ed","08051aa5e63ed6dd5640ece7a72a2b25e5b689e9a84e39f75a347dbe02fde8b3"],[16679923509,49122998345,"e9b79b944f49a82ab408cbc9183132ce05e379ed","cab798716b0ab5ad63d5c554282f6e4a5445abcdf65be54ba2e93a81567d9bb8"],[16679828885,49122998345,"e9b79b944f49a82ab408cbc9183132ce05e379ed","7937b2253acaf013f1726981880e97c5624f44191f08fc7430a9572885c42a7b"],[16679234219,49122998345,"e9b79b944f49a82ab408cbc9183132ce05e379ed","7f45d2066edd5235b28806544bc79166eec461af3773abaf35d9b2b59e1a4f0a"],[16680315340,49123003639,"437a6c44acc793ae8ad21f93223a49521fb74f19","184307d8440cc8e6b42cf2abbfefb8bd58d0f2540b2ea03c6337f2932b7989ac"],[16679259845,49123003639,"437a6c44acc793ae8ad21f93223a49521fb74f19","28a41380398fec370497555dc748d811e023a9dd027f59ed513ca48a3a5f424b"],[16679269708,49122919880,"52339162420de01db53a1e162c052f865b303ba7","9fd66463776db6197c75a706231a2243c4ae3dc68c26eaff7797b2c1a167e666"],[16678964700,49122919880,"52339162420de01db53a1e162c052f865b303ba7","4db76e1c2d9f82c77a27986b188a8becccab093d8865697124b7a0800d7b2aa8"]]
 out={'product':prod,'ui':[],'platform':[],'gold':[],'catalog':{},'live':None,'inputs':refs}
 for aid,run,src,dig in refs:
- p=Path(sys.argv[1 if run==49120515702 else 2])/(str(aid)+'.zip')
+ p=Path(sys.argv[1 if run==49122998345 else 2])/(str(aid)+'.zip')
  assert hashlib.sha256(p.read_bytes()).hexdigest()==dig
  z=zipfile.ZipFile(p);assert not z.testzip();read=lambda k:json.loads(z.read(k))
- if run==49120515702:
+ if run==49122998345:
   for k in z.namelist():
    if k.endswith('live.txt'):
     lines=z.read(k).decode().splitlines();out['live']=[lines[0],lines[1].split()[0]]+lines[2:]
@@ -24,7 +24,7 @@ for aid,run,src,dig in refs:
     extra=sum(len(v['facts']['entries']) for v in r)
    if m=='capacitor-final':extra=sum(len(v['facts']['rows']) for v in r)
    out['ui'].append([aid,d['host'],d['engine'],d['version'],m,len(r),extra,[[k.get('options'),k['tag']] for k in r]])
- if run==49120574376:
+ if run==49123003639:
   route=read('artifacts/route/report.json');prefix='pages' if route['base']=='/PhysForge/' else 'root'
   speaker=read('artifacts/p03-benign-presenter-'+prefix+'/report.json')
   vault=read('artifacts/pwa-vault/report.json');exports=read('artifacts/p03-safe-export/report.json')
@@ -37,7 +37,7 @@ for aid,run,src,dig in refs:
   byok=read('synthetic/byok-audit/report.json');asyncs=read('synthetic/p03-vault-async/report.json')
   assert byok['checks']['fixtureEndToEnd']=='PASS' and byok['mock']['unexpected']==0 and not asyncs['fail']
   out['platform'].append(dict(host=prefix,zip=aid,route=route['entry'],index=route['indexSha256'],speaker=[x['label'] for x in speaker['checks']],vault=[x['label'] for x in vault['checks']],cached=vault['checks'][0]['data']['entries'],hybrid=[m['model'] for m in exports['morph']],mock=byok['mock'],vaultConcurrency=asyncs['checks'],staff='NO_REAL_CREDENTIALS'))
- if run==49120555283:
+ if run==49122919880:
   d=read('report.json');r=d['rows'];host=d['host']
   assert d['product']==prod and d['runner']==src and len(r)==(24 if host=='root' else 20)
   assert all(v['ok'] and not v['outside'] and not v['errors'] for v in r)

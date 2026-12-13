@@ -1,9 +1,186 @@
 {
-  "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+  "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
   "ui": [
     [
-      16679410257,
+      16679926907,
       "pages",
+      "webkit",
+      "27.2",
+      "capacitor-final",
+      1,
+      7,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "capacitor-1024"
+        ]
+      ]
+    ],
+    [
+      16679926907,
+      "pages",
+      "webkit",
+      "27.2",
+      "discover",
+      3,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 600
+            },
+            "hasTouch": true,
+            "deviceScaleFactor": 2
+          },
+          "filter"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "palette"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "guard"
+        ]
+      ]
+    ],
+    [
+      16679926907,
+      "pages",
+      "webkit",
+      "27.2",
+      "explore",
+      8,
+      0,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "cold"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "link"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "failure"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1024"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1180,
+              "height": 820
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-1180"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 820,
+              "height": 1180
+            },
+            "deviceScaleFactor": 2,
+            "hasTouch": true
+          },
+          "class-820"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 768,
+              "height": 560
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": true
+          },
+          "class-768"
+        ],
+        [
+          {
+            "viewport": {
+              "width": 1366,
+              "height": 768
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "class-1366"
+        ]
+      ]
+    ],
+    [
+      16679926907,
+      "pages",
+      "webkit",
+      "27.2",
+      "picker",
+      1,
+      194,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "labels-1024"
+        ]
+      ]
+    ],
+    [
+      16679923509,
+      "root",
       "chromium",
       "158.0.8127.88",
       "capacitor-final",
@@ -46,8 +223,8 @@
       ]
     ],
     [
-      16679410257,
-      "pages",
+      16679923509,
+      "root",
       "chromium",
       "158.0.8127.88",
       "discover",
@@ -86,8 +263,8 @@
       ]
     ],
     [
-      16679410257,
-      "pages",
+      16679923509,
+      "root",
       "chromium",
       "158.0.8127.88",
       "explore",
@@ -179,8 +356,8 @@
       ]
     ],
     [
-      16679410257,
-      "pages",
+      16679923509,
+      "root",
       "chromium",
       "158.0.8127.88",
       "focus",
@@ -226,8 +403,8 @@
       ]
     ],
     [
-      16679410257,
-      "pages",
+      16679923509,
+      "root",
       "chromium",
       "158.0.8127.88",
       "picker",
@@ -270,7 +447,7 @@
       ]
     ],
     [
-      16679350724,
+      16679828885,
       "root",
       "firefox",
       "159.0",
@@ -310,7 +487,29 @@
       ]
     ],
     [
-      16679350724,
+      16679828885,
+      "root",
+      "firefox",
+      "159.0",
+      "capacitor-final",
+      1,
+      7,
+      [
+        [
+          {
+            "viewport": {
+              "width": 1024,
+              "height": 571
+            },
+            "deviceScaleFactor": 1,
+            "hasTouch": false
+          },
+          "capacitor-1024"
+        ]
+      ]
+    ],
+    [
+      16679828885,
       "root",
       "firefox",
       "159.0",
@@ -403,29 +602,7 @@
       ]
     ],
     [
-      16679350724,
-      "root",
-      "firefox",
-      "159.0",
-      "capacitor-final",
-      1,
-      7,
-      [
-        [
-          {
-            "viewport": {
-              "width": 1024,
-              "height": 571
-            },
-            "deviceScaleFactor": 1,
-            "hasTouch": false
-          },
-          "capacitor-1024"
-        ]
-      ]
-    ],
-    [
-      16679350724,
+      16679828885,
       "root",
       "firefox",
       "159.0",
@@ -447,10 +624,10 @@
       ]
     ],
     [
-      16679345166,
+      16679234219,
       "pages",
-      "webkit",
-      "27.2",
+      "chromium",
+      "158.0.8127.88",
       "discover",
       3,
       0,
@@ -487,145 +664,8 @@
       ]
     ],
     [
-      16679345166,
+      16679234219,
       "pages",
-      "webkit",
-      "27.2",
-      "capacitor-final",
-      1,
-      7,
-      [
-        [
-          {
-            "viewport": {
-              "width": 1024,
-              "height": 571
-            },
-            "deviceScaleFactor": 1,
-            "hasTouch": false
-          },
-          "capacitor-1024"
-        ]
-      ]
-    ],
-    [
-      16679345166,
-      "pages",
-      "webkit",
-      "27.2",
-      "explore",
-      8,
-      0,
-      [
-        [
-          {
-            "viewport": {
-              "width": 1280,
-              "height": 720
-            }
-          },
-          "cold"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 1280,
-              "height": 720
-            }
-          },
-          "link"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 1280,
-              "height": 720
-            }
-          },
-          "failure"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 1024,
-              "height": 571
-            },
-            "deviceScaleFactor": 1,
-            "hasTouch": false
-          },
-          "class-1024"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 1180,
-              "height": 820
-            },
-            "deviceScaleFactor": 2,
-            "hasTouch": true
-          },
-          "class-1180"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 820,
-              "height": 1180
-            },
-            "deviceScaleFactor": 2,
-            "hasTouch": true
-          },
-          "class-820"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 768,
-              "height": 560
-            },
-            "deviceScaleFactor": 1,
-            "hasTouch": true
-          },
-          "class-768"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 1366,
-              "height": 768
-            },
-            "deviceScaleFactor": 1,
-            "hasTouch": false
-          },
-          "class-1366"
-        ]
-      ]
-    ],
-    [
-      16679345166,
-      "pages",
-      "webkit",
-      "27.2",
-      "picker",
-      1,
-      194,
-      [
-        [
-          {
-            "viewport": {
-              "width": 1024,
-              "height": 571
-            },
-            "deviceScaleFactor": 1,
-            "hasTouch": false
-          },
-          "labels-1024"
-        ]
-      ]
-    ],
-    [
-      16678987764,
-      "root",
       "chromium",
       "158.0.8127.88",
       "capacitor-final",
@@ -668,48 +708,8 @@
       ]
     ],
     [
-      16678987764,
-      "root",
-      "chromium",
-      "158.0.8127.88",
-      "discover",
-      3,
-      0,
-      [
-        [
-          {
-            "viewport": {
-              "width": 1024,
-              "height": 600
-            },
-            "hasTouch": true,
-            "deviceScaleFactor": 2
-          },
-          "filter"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 1280,
-              "height": 720
-            }
-          },
-          "palette"
-        ],
-        [
-          {
-            "viewport": {
-              "width": 1280,
-              "height": 720
-            }
-          },
-          "guard"
-        ]
-      ]
-    ],
-    [
-      16678987764,
-      "root",
+      16679234219,
+      "pages",
       "chromium",
       "158.0.8127.88",
       "explore",
@@ -801,8 +801,8 @@
       ]
     ],
     [
-      16678987764,
-      "root",
+      16679234219,
+      "pages",
       "chromium",
       "158.0.8127.88",
       "focus",
@@ -848,8 +848,8 @@
       ]
     ],
     [
-      16678987764,
-      "root",
+      16679234219,
+      "pages",
       "chromium",
       "158.0.8127.88",
       "picker",
@@ -895,9 +895,9 @@
   "platform": [
     {
       "host": "pages",
-      "zip": 16678554293,
-      "route": "/PhysForge/assets/index-BzTo3eyx.js",
-      "index": "e8fec4f92006ffb93d87a3a4a4186bf0457dfaa50425584b0193964269780ff1",
+      "zip": 16680315340,
+      "route": "/PhysForge/assets/index-B5O8CTw-.js",
+      "index": "63ee135102b5cbf7434c9d7a7b9f54b0c58e9d7389dd58525efe477d5c441394",
       "speaker": [
         "actual base and JS entry confirmed",
         "real isolated presenter window contains no second simulation",
@@ -940,9 +940,9 @@
     },
     {
       "host": "root",
-      "zip": 16678409011,
-      "route": "/assets/index-Df-o8_bU.js",
-      "index": "789a11a3e8967000717dfe533633601fb652a3857d545e2fc675ec696adf608c",
+      "zip": 16679259845,
+      "route": "/assets/index-B16xpBmg.js",
+      "index": "0daff94058eadef30869710162cfdf5b69052e710082cac84afbf474d8abde84",
       "speaker": [
         "actual base and JS entry confirmed",
         "real isolated presenter window contains no second simulation",
@@ -986,7 +986,7 @@
   ],
   "gold": [
     {
-      "zip": 16678309655,
+      "zip": 16679269708,
       "row": "01_workbench_em",
       "ref": {
         "file": "01_workbench_em.png",
@@ -1022,7 +1022,7 @@
       ]
     },
     {
-      "zip": 16678309655,
+      "zip": 16679269708,
       "row": "02_optics_clean",
       "ref": {
         "file": "02_optics_clean.png",
@@ -1058,7 +1058,7 @@
       ]
     },
     {
-      "zip": 16678309655,
+      "zip": 16679269708,
       "row": "03_circuit_mna",
       "ref": {
         "file": "03_circuit_mna.png",
@@ -1094,7 +1094,7 @@
       ]
     },
     {
-      "zip": 16678309655,
+      "zip": 16679269708,
       "row": "04_fullscreen_3d",
       "ref": {
         "file": "04_fullscreen_3d.png",
@@ -1131,158 +1131,8 @@
     }
   ],
   "catalog": {
-    "pages": {
-      "zip": 16678947447,
-      "goldAndLessonRows": 20,
-      "units": [
-        [
-          "measure-0",
-          "em-induction-double-rod/single-rod-battery-drive",
-          1366,
-          768
-        ],
-        [
-          "measure-1",
-          "mech-shm-resonance/small-angle-pendulum-reference",
-          1366,
-          768
-        ],
-        [
-          "measure-2",
-          "mech-kinematics-chase/brake-safe-margin",
-          1366,
-          768
-        ],
-        [
-          "measure-3",
-          "mech-block-conveyor/conveyor-horizontal-startup",
-          1366,
-          768
-        ],
-        [
-          "measure-4",
-          "mech-conical-turntable/turntable-friction-flip",
-          1366,
-          768
-        ],
-        [
-          "measure-5",
-          "mech-spring-separation/horizontal-natural-length-sep",
-          1366,
-          768
-        ],
-        [
-          "measure-6",
-          "mech-vertical-circular/smooth-dome-derail",
-          1366,
-          768
-        ],
-        [
-          "measure-7",
-          "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
-          1366,
-          768
-        ],
-        [
-          "measure-8",
-          "em-ac-generator-rms/sine-ac-neutral-plane",
-          1366,
-          768
-        ],
-        [
-          "measure-9",
-          "em-lc-rlc-oscillation/lc-free-energy-exchange",
-          1366,
-          768
-        ],
-        [
-          "measure-10",
-          "em-wireframe-rotation/dual-opposite-field-2x-emf",
-          1366,
-          768
-        ],
-        [
-          "measure-11",
-          "wave-vibration-coupling/transverse-slope-rule",
-          1366,
-          768
-        ],
-        [
-          "static-0",
-          "em-transformer-grid/grid-10x-reference",
-          1366,
-          768
-        ],
-        [
-          "static-1",
-          "optics-wave-interference/newtons-rings-standard",
-          1366,
-          768
-        ],
-        [
-          "static-2",
-          "thermo-cycles-kinetic-md/rect-pv-wide",
-          1366,
-          768
-        ],
-        [
-          "static-3",
-          "thermo-piston-gas-laws/mercury-horizontal-reference",
-          1366,
-          768
-        ],
-        [
-          "real-motion",
-          "em-induction-double-rod/single-rod-battery-drive",
-          1366,
-          768
-        ],
-        [
-          "offline-reload",
-          "em-induction-double-rod/single-rod-battery-drive",
-          1280,
-          800
-        ],
-        [
-          "presentation",
-          "wave-vibration-coupling/transverse-slope-rule",
-          1366,
-          768
-        ],
-        [
-          "limited",
-          "em-induction-double-rod/single-rod-battery-drive",
-          1366,
-          768
-        ]
-      ],
-      "catalog": [
-        [
-          1024,
-          571,
-          10
-        ],
-        [
-          1729,
-          863,
-          10
-        ]
-      ],
-      "rail": [
-        [
-          "builder-mechanics-lab/newtons-cradle-chain",
-          60,
-          3
-        ],
-        [
-          "builder-mechanics-lab/newtons-cradle-chain",
-          180,
-          3
-        ]
-      ]
-    },
     "root": {
-      "zip": 16678309655,
+      "zip": 16679269708,
       "goldAndLessonRows": 24,
       "units": [
         [
@@ -1454,6 +1304,156 @@
           3
         ]
       ]
+    },
+    "pages": {
+      "zip": 16678964700,
+      "goldAndLessonRows": 20,
+      "units": [
+        [
+          "measure-0",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ],
+        [
+          "measure-1",
+          "mech-shm-resonance/small-angle-pendulum-reference",
+          1366,
+          768
+        ],
+        [
+          "measure-2",
+          "mech-kinematics-chase/brake-safe-margin",
+          1366,
+          768
+        ],
+        [
+          "measure-3",
+          "mech-block-conveyor/conveyor-horizontal-startup",
+          1366,
+          768
+        ],
+        [
+          "measure-4",
+          "mech-conical-turntable/turntable-friction-flip",
+          1366,
+          768
+        ],
+        [
+          "measure-5",
+          "mech-spring-separation/horizontal-natural-length-sep",
+          1366,
+          768
+        ],
+        [
+          "measure-6",
+          "mech-vertical-circular/smooth-dome-derail",
+          1366,
+          768
+        ],
+        [
+          "measure-7",
+          "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+          1366,
+          768
+        ],
+        [
+          "measure-8",
+          "em-ac-generator-rms/sine-ac-neutral-plane",
+          1366,
+          768
+        ],
+        [
+          "measure-9",
+          "em-lc-rlc-oscillation/lc-free-energy-exchange",
+          1366,
+          768
+        ],
+        [
+          "measure-10",
+          "em-wireframe-rotation/dual-opposite-field-2x-emf",
+          1366,
+          768
+        ],
+        [
+          "measure-11",
+          "wave-vibration-coupling/transverse-slope-rule",
+          1366,
+          768
+        ],
+        [
+          "static-0",
+          "em-transformer-grid/grid-10x-reference",
+          1366,
+          768
+        ],
+        [
+          "static-1",
+          "optics-wave-interference/newtons-rings-standard",
+          1366,
+          768
+        ],
+        [
+          "static-2",
+          "thermo-cycles-kinetic-md/rect-pv-wide",
+          1366,
+          768
+        ],
+        [
+          "static-3",
+          "thermo-piston-gas-laws/mercury-horizontal-reference",
+          1366,
+          768
+        ],
+        [
+          "real-motion",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ],
+        [
+          "offline-reload",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1280,
+          800
+        ],
+        [
+          "presentation",
+          "wave-vibration-coupling/transverse-slope-rule",
+          1366,
+          768
+        ],
+        [
+          "limited",
+          "em-induction-double-rod/single-rod-battery-drive",
+          1366,
+          768
+        ]
+      ],
+      "catalog": [
+        [
+          1024,
+          571,
+          10
+        ],
+        [
+          1729,
+          863,
+          10
+        ]
+      ],
+      "rail": [
+        [
+          "builder-mechanics-lab/newtons-cradle-chain",
+          60,
+          3
+        ],
+        [
+          "builder-mechanics-lab/newtons-cradle-chain",
+          180,
+          3
+        ]
+      ]
     }
   },
   "live": [
@@ -1464,52 +1464,52 @@
   ],
   "inputs": [
     [
-      16679410257,
-      49120515702,
-      "32c64a7f358e7305f427314dc8c9d22aa73d3bf2",
-      "13409b1e19e404283dda13180e572a98a47d220116a18a2b3ba4b96ee4e3e646"
+      16679926907,
+      49122998345,
+      "e9b79b944f49a82ab408cbc9183132ce05e379ed",
+      "08051aa5e63ed6dd5640ece7a72a2b25e5b689e9a84e39f75a347dbe02fde8b3"
     ],
     [
-      16679350724,
-      49120515702,
-      "32c64a7f358e7305f427314dc8c9d22aa73d3bf2",
-      "bd3dafc1233b655756fb4e8b3cf5ffc8c0032f32e13e85ea1e475ea5839dddab"
+      16679923509,
+      49122998345,
+      "e9b79b944f49a82ab408cbc9183132ce05e379ed",
+      "cab798716b0ab5ad63d5c554282f6e4a5445abcdf65be54ba2e93a81567d9bb8"
     ],
     [
-      16679345166,
-      49120515702,
-      "32c64a7f358e7305f427314dc8c9d22aa73d3bf2",
-      "7e37bdbae7f32cf0224b7b29f352630a6e728d9d707c611bc73824f999521d1e"
+      16679828885,
+      49122998345,
+      "e9b79b944f49a82ab408cbc9183132ce05e379ed",
+      "7937b2253acaf013f1726981880e97c5624f44191f08fc7430a9572885c42a7b"
     ],
     [
-      16678987764,
-      49120515702,
-      "32c64a7f358e7305f427314dc8c9d22aa73d3bf2",
-      "fdeb454045a5bda30e38bd0d5c898675f6fa80d237c0e32e94a0afd2aa292173"
+      16679234219,
+      49122998345,
+      "e9b79b944f49a82ab408cbc9183132ce05e379ed",
+      "7f45d2066edd5235b28806544bc79166eec461af3773abaf35d9b2b59e1a4f0a"
     ],
     [
-      16678554293,
-      49120574376,
-      "0a395ade5e115868885c989e1776a19e74a8c9f7",
-      "7bdea811fa486f551a3d672b010883f595e7e7aa11eddbe7ed98ccf53f25e2f0"
+      16680315340,
+      49123003639,
+      "437a6c44acc793ae8ad21f93223a49521fb74f19",
+      "184307d8440cc8e6b42cf2abbfefb8bd58d0f2540b2ea03c6337f2932b7989ac"
     ],
     [
-      16678409011,
-      49120574376,
-      "0a395ade5e115868885c989e1776a19e74a8c9f7",
-      "9a88d366c7ade98caeaefef86fda81dd3ebb5db960cd36a3b84e6151f67db207"
+      16679259845,
+      49123003639,
+      "437a6c44acc793ae8ad21f93223a49521fb74f19",
+      "28a41380398fec370497555dc748d811e023a9dd027f59ed513ca48a3a5f424b"
     ],
     [
-      16678947447,
-      49120555283,
-      "f4ad477c409891f3fba45b186114bf78a342bbc1",
-      "f6c9a22b529da5e69a671d6029b2ae2a1049a978e23652514d0302cabace41e7"
+      16679269708,
+      49122919880,
+      "52339162420de01db53a1e162c052f865b303ba7",
+      "9fd66463776db6197c75a706231a2243c4ae3dc68c26eaff7797b2c1a167e666"
     ],
     [
-      16678309655,
-      49120555283,
-      "f4ad477c409891f3fba45b186114bf78a342bbc1",
-      "94edc340746146888c82c2974eeba322514d2daf61fa949d5e890d7898770de4"
+      16678964700,
+      49122919880,
+      "52339162420de01db53a1e162c052f865b303ba7",
+      "4db76e1c2d9f82c77a27986b188a8becccab093d8865697124b7a0800d7b2aa8"
     ]
   ],
   "total": {
