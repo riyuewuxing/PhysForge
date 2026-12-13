@@ -1,13 +1,13 @@
-name: 'PhysForge A01 teacher-coils · browser on bound distributions only'
+name: 'PhysForge A01 teacher-set · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '2e34c79850c289348b391356d4deff315c2a38ad'
-  PF_UI_PRODUCT: '5ac8439d7778f56ff88195da31001fe59e90f994'
-  PF_ART_SOURCE: 'f7863ff4796d412ba16222d7270e0dcc94b63c73'
+  PF_INPUT: '6b0b6aea13e5a39b21b62030e8cc56dee214c408'
+  PF_UI_PRODUCT: '7ed4fd2cd66a3053d147741f89ce6b916bd07f9b'
+  PF_ART_SOURCE: '2b30faf3ee1c3794fe30b5274b9f387beec1f8d0'
   PF_PHASE: 'complete'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_KEYS: '[]'
@@ -21,7 +21,7 @@ jobs:
       max-parallel: 5
       matrix:
         host: ["root","pages"]
-        part: [1]
+        part: [2,3,4,5,6,7,8,9,10]
     env:
       PF_HOST: '${{ matrix.host }}'
     steps:
@@ -81,9 +81,9 @@ jobs:
           google-chrome --version
       - uses: actions/download-artifact@v4
         with:
-          name: a01-ink-web
+          name: a01-ready-web
           repository: riyuewuxing/PhysForge
-          run-id: 49092694954
+          run-id: 49093213964
           github-token: ${{ github.token }}
           path: bound
       - uses: actions/download-artifact@v4
@@ -112,7 +112,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-teacher-coils-${{ matrix.host }}-${{ matrix.part }}
+          name: a01-teacher-set-${{ matrix.host }}-${{ matrix.part }}
           path: |
             evidence/
             artifacts/
