@@ -119,10 +119,14 @@ def assemble(info,folder,outpath):
         links=re.findall('href="([^"]+)"',menu.decode('utf-8'))
         require(sorted(links)==sorted(['#top']+['native/'+x+'.html' for x in pages]),'finder relative links')
         require(digest(menu)==g['index']==info['finderSha256'],'finder digest')
-        put('START.html',menu,g['index'])
+        old='技术候选 · '+info['finderSource']['product'][:8]
+        new='课堂版本 · '+product[:8]+'　目录来源 · '+info['finderSource']['product'][:8]
+        require(menu.count(old.encode())==1,'expected finder identity')
+        menu=menu.replace(old.encode(),new.encode())
+        put('START.html',menu,info['releaseFinderSha256'])
         put('proof/finder.json',raw)
         put('proof/origin.json',dump({k:v for k,v in info.items() if k not in ['license','start']}))
-        put('INDEX.json',dump(dict(product=product,workflow=source,run=info['run'],nativeComponent=native,guide=g['index'],web=web,native=rows,formal=False)))
+        put('INDEX.json',dump(dict(product=product,workflow=source,run=info['run'],nativeComponent=native,guide=digest(menu),guideSource=g['index'],web=web,native=rows,formal=False)))
         put('LICENSE',info['license'])
         put('START.txt','\ufeff'+info['start'])
         lines=['# PhysForge V4 · 单课入口','','只使用下列许可键，受限页不切换、扩展到其他实验。路径相对于解压后的本目录。','']
