@@ -1,9 +1,9 @@
 {
   "repo": "riyuewuxing/PhysForge",
   "branch": "cloud/v4-astra-cloud-final-acceptance-a03-20261213",
-  "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-  "workflow": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
-  "run": 49120315308,
+  "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+  "workflow": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
+  "run": 49122727582,
   "shards": {
     "native-0": [
       "builder-circuit-mna/divider-lamp-measurement",
@@ -245,12 +245,12 @@
   },
   "artifacts": {
     "web": {
-      "id": 16678234723,
-      "name": "a03-r10-freeze-web",
-      "bytes": 41986675,
-      "sha256": "d6ffb0a56dbb66a47a8caad4af3fb1a57e61639041aff2b46ef764e84e10faff",
-      "expires": "2027-01-12T14:17:27Z",
-      "run": 49120315308
+      "id": 16679747309,
+      "name": "a03-r11-freeze-web",
+      "bytes": 41987233,
+      "sha256": "0ba69f68c7342b92be0b908010088b2adcba43b44d093b015dcd35e1f25f11ad",
+      "expires": "2027-01-12T14:40:29Z",
+      "run": 49122727582
     },
     "finder": {
       "id": 16670471111,
@@ -261,58 +261,58 @@
       "run": 49099964300
     },
     "native-0": {
-      "id": 16679046442,
-      "name": "a03-r10-freeze-native-0",
-      "bytes": 57123531,
-      "sha256": "85ff30e1ac14132692de2ca85712ea6092b125fef38e424e37ddb3b25660101a",
-      "expires": "2027-01-12T14:19:57Z",
-      "run": 49120315308
+      "id": 16678954810,
+      "name": "a03-r11-freeze-native-0",
+      "bytes": 57123533,
+      "sha256": "0c5b2d403ac3f1768bb9dda0c0b810c7d900e644c96f9da15d59394bc435bbf9",
+      "expires": "2027-01-12T14:42:59Z",
+      "run": 49122727582
     },
     "native-1": {
-      "id": 16678593449,
-      "name": "a03-r10-freeze-native-1",
-      "bytes": 57470349,
-      "sha256": "0eadca1cfc1910231f006e253478f8aa024cbc9721b3f2657bc79833f5285018",
-      "expires": "2027-01-12T14:19:26Z",
-      "run": 49120315308
+      "id": 16680036368,
+      "name": "a03-r11-freeze-native-1",
+      "bytes": 57470350,
+      "sha256": "228e9d50bbd983de06f594e914938a3409c98605386612481866c9cb3e9e5c11",
+      "expires": "2027-01-12T14:43:18Z",
+      "run": 49122727582
     },
     "native-2": {
-      "id": 16678429901,
-      "name": "a03-r10-freeze-native-2",
-      "bytes": 56300269,
-      "sha256": "3bec9f2f232cfbdbd7631964f6f6d4de4871bbd22f19e24f94a69f7b11734051",
-      "expires": "2027-01-12T14:19:33Z",
-      "run": 49120315308
+      "id": 16680136295,
+      "name": "a03-r11-freeze-native-2",
+      "bytes": 56300267,
+      "sha256": "b2ef400600b73d20a41358c0d37c0d135ac03d0f62fd8259255d71827cb412a7",
+      "expires": "2027-01-12T14:43:10Z",
+      "run": 49122727582
     },
     "native-3": {
-      "id": 16678647331,
-      "name": "a03-r10-freeze-native-3",
-      "bytes": 55958881,
-      "sha256": "9b8df0c6d8d5b311f162c8e1e1e108c2738f48b50f4ccbabf072947eb52aafa4",
-      "expires": "2027-01-12T14:19:11Z",
-      "run": 49120315308
+      "id": 16678884901,
+      "name": "a03-r11-freeze-native-3",
+      "bytes": 55958880,
+      "sha256": "8a408cc45448b85a45181a2448ee25d19cedabc46b6b1b0b513a7ae4b7907e3a",
+      "expires": "2027-01-12T14:42:47Z",
+      "run": 49122727582
     },
     "native-limit": {
-      "id": 16678569137,
-      "name": "a03-r10-freeze-native-limit",
+      "id": 16679808270,
+      "name": "a03-r11-freeze-native-limit",
       "bytes": 30671540,
-      "sha256": "c6b11133ba42573990e07edc1f415ca0e075e874309b48f4a07255d17e27ed4c",
-      "expires": "2027-01-12T14:19:33Z",
-      "run": 49120315308
+      "sha256": "d372a92eccf945a3087d77126991a6a4a8a56c31f46a2ed162b758e93b4925f3",
+      "expires": "2027-01-12T14:42:20Z",
+      "run": 49122727582
     },
     "native-fixed": {
-      "id": 16678708653,
-      "name": "a03-r10-freeze-native-fixed",
-      "bytes": 5891256,
-      "sha256": "182d74c04b60fdea2e8060934496c17c2cf616721948bac5fb20eada617a1493",
-      "expires": "2027-01-12T14:20:03Z",
-      "run": 49120315308
+      "id": 16680076174,
+      "name": "a03-r11-freeze-native-fixed",
+      "bytes": 5891255,
+      "sha256": "12cabb84a66989717d3fa0686152e0588e5df02be03e0f5dd58856cad3e5e3f7",
+      "expires": "2027-01-12T14:43:03Z",
+      "run": 49122727582
     }
   },
   "nativeComponent": {
-    "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-    "workflow": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
-    "run": 49120315308,
+    "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+    "workflow": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
+    "run": 49122727582,
     "verified": 225,
     "relation": "SAME_PRODUCT_FULL_REBUILD"
   },
@@ -328,39 +328,39 @@
   },
   "closure": {
     "revision": {
-      "source": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
-      "prior": "b7c843ea10411a3474b7f87e457414d0b81beeae",
-      "runner": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+      "source": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+      "prior": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+      "runner": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
       "shards": {
-        "native-0": {
-          "id": 16679046442,
-          "rows": 49,
-          "manifest": "cb36f6e4c71524268da9dd5b4db0ea955aafc729bdf370b2d9950b8439b116d3"
+        "native-2": {
+          "id": 16680136295,
+          "rows": 48,
+          "manifest": "bbe194cddd7bdbc3be38b0eb17dac5a2504a9f49952740c5eddd407c6098d396"
         },
         "native-fixed": {
-          "id": 16678708653,
+          "id": 16680076174,
           "rows": 5,
-          "manifest": "a6c85cf65f086f1c763227856ef12ce09239edb59447b6bb6bbe1747f24ef188"
-        },
-        "native-3": {
-          "id": 16678647331,
-          "rows": 48,
-          "manifest": "3fbc032a18ea41e40d6eb09dd98756fd8672a1962b599e9f703e7a67e09fa0cc"
+          "manifest": "eb241591cd310bb1f7257bb0976903d1283058e159616906ec308621ac6ac70f"
         },
         "native-1": {
-          "id": 16678593449,
+          "id": 16680036368,
           "rows": 49,
-          "manifest": "710a9f2ca0af163f1ac28772c3512e42baad99b69ab2c52ec33c360ce0e77978"
+          "manifest": "e8fd3b6ac16e6066068bc295f9c4be63a3c153183d2702bf527c2b8414885f31"
         },
         "native-limit": {
-          "id": 16678569137,
+          "id": 16679808270,
           "rows": 26,
-          "manifest": "96883205fbd0525b9ad7df3d2a420d96db27176e46352ca13caa17cadf04a08e"
+          "manifest": "82c792ff226cdb8cf372d0b98e0ed043a4def4e012c7900897dc262ec31e838f"
         },
-        "native-2": {
-          "id": 16678429901,
+        "native-0": {
+          "id": 16678954810,
+          "rows": 49,
+          "manifest": "d2cb9769ea26da153280670a5e796fe7e20f5d505dc1144c18e3789cf97075f6"
+        },
+        "native-3": {
+          "id": 16678884901,
           "rows": 48,
-          "manifest": "0c48c76fd9496131fef6e93829502cd843419d38df183495fe4e391d7eacce01"
+          "manifest": "6129380cbcfb2d4167cffe5fa4c990d0cc411ec330d4d1f1871d0b24154ab0d0"
         }
       },
       "count": 225,
@@ -369,14 +369,14 @@
       "missing": [],
       "B4": [
         [
-          "builder-mechanics-lab/newtons-cradle-chain.html",
-          "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
-          2402043
+          "builder-mechanics-lab/inelastic-collision.html",
+          "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+          2402042
         ],
         [
-          "builder-mechanics-lab/incline-slide-impact.html",
-          "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
-          2402043
+          "builder-mechanics-lab/ideal-spring-oscillator.html",
+          "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+          2402046
         ],
         [
           "builder-mechanics-lab/elastic-equal-mass.html",
@@ -389,22 +389,22 @@
           2402048
         ],
         [
-          "builder-mechanics-lab/inelastic-collision.html",
-          "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
-          2402042
+          "builder-mechanics-lab/newtons-cradle-chain.html",
+          "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+          2402043
         ],
         [
-          "builder-mechanics-lab/ideal-spring-oscillator.html",
-          "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
-          2402046
+          "builder-mechanics-lab/incline-slide-impact.html",
+          "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+          2402043
         ]
       ],
       "rings": [],
       "unchanged": 225
     },
-    "proof": "All 225 native files were freshly rebuilt at the same release source and independently read back. Each is exactly the same bytes as R8, including the six budgeted B4 files and all nine E10 side projections. R9/R10 affect the live WebGL Web renderer only. Every file has its own digest and original shard. Both HTTP sets together contain 1,306 files."
+    "proof": "Same-source regeneration, all 225 file pages exactly equal to R10, and via NATIVE_CLOSURE_R10 also to R8. This includes six B4 files and nine standalone E10 projections. Only the WebGL stage's theme and editor placement have changed since R10. Both Web sets were regenerated and have 1,306 files in total."
   },
   "license": "MIT License\n\nCopyright (c) 2026 PhysForge Contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-  "start": "PhysForge V4 · 云端技术候选（非正式发布／签收）\n集成候选 / Web：66d31cc9cb2e833b44f31e1c6bdb775050236443\nWeb 构建：2d653bdf183b20c40fbd5c94c8c9739d901f6fc8  https://github.com/riyuewuxing/PhysForge/actions/runs/49120315308\n225 个原生文件：66d31cc9cb2e833b44f31e1c6bdb775050236443  https://github.com/riyuewuxing/PhysForge/actions/runs/49120315308\n中文目录：https://github.com/riyuewuxing/PhysForge/actions/runs/49099964300\nWeb 与单课保留构建字节。检索目录沿用 c9d3aa50 索引，页脚分别显示课堂及目录来源；225 个单课文件均为本候选新构建，目录路径与单杆入口校验无误。组件哈希及等价复核见 proof/origin.json。\n仓库：riyuewuxing/PhysForge，分支 cloud/v4-astra-cloud-final-acceptance-a03-20261213\n\n解压到新目录，不覆盖原站点、老缓存或已有课件。优先使用没有账户、密钥、历史数据的临时浏览器配置。\nA. 不联网单课：双击 START.html，按主题检索或输入“单杆 反电动势”；也可直接打开 native/em-induction-double-rod/single-rod-battery-drive.html。\n   可用单步、复位与两点测量。从 LESSONS.md 找已核准课，文件名即稳定的 model/preset 路径。独立课件适合断网直接使用。\nB. 进阶：整站 Web，单课体验无需此步。仅在此解压目录、仅本机执行以下其中一条（Windows 可用 py -3 替换 python3）：\n   python3 -m http.server 8741 --bind 127.0.0.1 --directory root-dist\n   http://127.0.0.1:8741/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   或：\n   python3 -m http.server 8742 --bind 127.0.0.1 --directory pages\n   http://127.0.0.1:8742/PhysForge/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   Ctrl+C 结束。两个入口须分端口；不能双击 Web 的 index.html 或把子路径安装到根。首次离线缓存前需先完成装载。\nC. 课堂建议：同一课先单步，打开工具→分析，选择两个不同采样点。真全屏失败时仍可用窗口演说。E10 的 Web 是三维场景，单课文件为 z−y 侧投影，不是三维绕转。教师实物验的是 Web 2D 课堂路径，不承诺三维录制。\nD. 边界：42 个模型的限定课堂快照，不是原始全库。条目恰为 194 个整族预设、26 个许可限定、5 个仅静态被动首帧。严格遵守 INDEX.json 每行 authorization。26 个限定只能查看原许可课的核准演示；5 个只读初帧不得运行、改参、导出或进入后续事件。不要通过界面、URL、存档或开发工具进入清单外模式。无需且不得填入真实密钥或账户。\nE. 核验：SHA256SUMS 覆盖除清单自身外的全部文件；在本目录可执行 sha256sum -c SHA256SUMS。proof/ 保留原产品清单；INDEX.json 列出路径和源工件。若任何摘要不符请勿运行。MIT 许可见 LICENSE，字体等原始授权随成品保留。整机图形速度、投影、iPad、真实密钥与正式审批另核。\nF. 回退：停止本机服务、关闭临时配置，返回未覆盖的原包；不要在原用户配置中清站点数据。不升级、不覆盖、不自动迁移历史资料。",
-  "releaseFinderSha256": "fe85162e2e924fac6461a2895e7f4a0a801daf050ad055e57c8dcc8780f4d473"
+  "start": "PhysForge V4 · 云端技术候选（非正式发布／签收）\n集成候选 / Web：5f720045dc51382fac50f1a1a03026fb56bc3f5d\nWeb 构建：88f0487dd724b85ffcd8bb2c3ff70099b44d39c6  https://github.com/riyuewuxing/PhysForge/actions/runs/49122727582\n225 个原生文件：5f720045dc51382fac50f1a1a03026fb56bc3f5d  https://github.com/riyuewuxing/PhysForge/actions/runs/49122727582\n中文目录：https://github.com/riyuewuxing/PhysForge/actions/runs/49099964300\nWeb 与单课保留构建字节。检索目录沿用 c9d3aa50 索引，页脚分别显示课堂及目录来源；225 个单课文件均为本候选新构建，目录路径与单杆入口校验无误。组件哈希及等价复核见 proof/origin.json。\n仓库：riyuewuxing/PhysForge，分支 cloud/v4-astra-cloud-final-acceptance-a03-20261213\n\n解压到新目录，不覆盖原站点、老缓存或已有课件。优先使用没有账户、密钥、历史数据的临时浏览器配置。\nA. 不联网单课：双击 START.html，按主题检索或输入“单杆 反电动势”；也可直接打开 native/em-induction-double-rod/single-rod-battery-drive.html。\n   可用单步、复位与两点测量。从 LESSONS.md 找已核准课，文件名即稳定的 model/preset 路径。独立课件适合断网直接使用。\nB. 进阶：整站 Web，单课体验无需此步。仅在此解压目录、仅本机执行以下其中一条（Windows 可用 py -3 替换 python3）：\n   python3 -m http.server 8741 --bind 127.0.0.1 --directory root-dist\n   http://127.0.0.1:8741/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   或：\n   python3 -m http.server 8742 --bind 127.0.0.1 --directory pages\n   http://127.0.0.1:8742/PhysForge/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   Ctrl+C 结束。两个入口须分端口；不能双击 Web 的 index.html 或把子路径安装到根。首次离线缓存前需先完成装载。\nC. 课堂建议：同一课先单步，打开工具→分析，选择两个不同采样点。真全屏失败时仍可用窗口演说。E10 的 Web 是三维场景，单课文件为 z−y 侧投影，不是三维绕转。教师实物验的是 Web 2D 课堂路径，不承诺三维录制。\nD. 边界：42 个模型的限定课堂快照，不是原始全库。条目恰为 194 个整族预设、26 个许可限定、5 个仅静态被动首帧。严格遵守 INDEX.json 每行 authorization。26 个限定只能查看原许可课的核准演示；5 个只读初帧不得运行、改参、导出或进入后续事件。不要通过界面、URL、存档或开发工具进入清单外模式。无需且不得填入真实密钥或账户。\nE. 核验：SHA256SUMS 覆盖除清单自身外的全部文件；在本目录可执行 sha256sum -c SHA256SUMS。proof/ 保留原产品清单；INDEX.json 列出路径和源工件。若任何摘要不符请勿运行。MIT 许可见 LICENSE，字体等原始授权随成品保留。整机图形速度、投影、iPad、真实密钥与正式审批另核。\nF. 回退：停止本机服务、关闭临时配置，返回未覆盖的原包；不要在原用户配置中清站点数据。不升级、不覆盖、不自动迁移历史资料。",
+  "releaseFinderSha256": "713e1314a359e109ccdcc2d8f51f764a752dd59dd888aee2852108749ef4f2bb"
 }

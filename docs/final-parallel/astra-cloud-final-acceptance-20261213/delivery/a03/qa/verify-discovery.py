@@ -4,10 +4,10 @@ from hashlib import sha256
 import json,sys
 p=Path(sys.argv[1])
 get=lambda aid:ZipFile(p/(str(aid)+'.zip'))
-A,B,T,C=map(get,[16679195452,16679165220,16678612755,16678921331])
+A,B,T,C=map(get,[16679169036,16679004077,16678764973,16679319606])
 read=lambda z,n:json.loads(z.read(n))
 a=read(A,'p03-closure-static/unit-discovery.json');b=read(B,'targeted-index.json');t=read(T,'typecheck.json');c=read(C,'p03-engineering/report.json')
-prod='66d31cc9cb2e833b44f31e1c6bdb775050236443';src='2d653bdf183b20c40fbd5c94c8c9739d901f6fc8'
+prod='5f720045dc51382fac50f1a1a03026fb56bc3f5d';src='88f0487dd724b85ffcd8bb2c3ff70099b44d39c6'
 assert all(d['product']==prod and d['source']==src for d in [a,b,c])
 assert a['found']==a['files']==209 and a['exit']==0 and a['passes']==1224 and b['exit']==0
 assert len(b['rows'])==16 and all(row['found']==1 and not row['errors'] and row['assertions']>0 for row in b['rows'])

@@ -12,7 +12,7 @@ const data=JSON.parse(fs.readFileSync(folder('INDEX.json')));
 const url=pathToFileURL(folder('START.html')).href;
 const expected=data.native.map(r=>'native/'+r.file);
 assert.equal(data.product,process.env.PF_UI_PRODUCT);
-assert.equal(data.guide,'fe85162e2e924fac6461a2895e7f4a0a801daf050ad055e57c8dcc8780f4d473');
+assert.equal(data.guide,'713e1314a359e109ccdcc2d8f51f764a752dd59dd888aee2852108749ef4f2bb');
 assert.equal(data.guide,digest('START.html'));
 assert.equal(expected.length,225);assert.equal(new Set(expected).size,225);
 for(const row of data.native)assert.equal(row.sha256,digest('native/'+row.file));
@@ -30,7 +30,7 @@ try{
   p.on('pageerror',e=>result.failures.push(e.message));
   await ctx.route(/^https?:/,r=>{result.external.push(r.request().url());return r.abort()});
   await p.goto(url);assert.equal(await p.evaluate(()=>navigator.onLine),false);
-  assert.ok((await p.locator('footer').innerText()).replace(/\s/g,'').includes('课堂版本·66d31cc9目录来源·c9d3aa50'));
+  assert.ok((await p.locator('footer').innerText()).replace(/\s/g,'').includes('课堂版本·5f720045目录来源·c9d3aa50'));
   const hits=p.locator('li:visible'),q=p.locator('#search'),tabs=p.locator('#tabs button'),clear=p.locator('#clear');
   assert.deepEqual((await p.locator('li a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).sort(),expected.slice().sort());
   assert.equal(await hits.count(),225);assert.equal(await tabs.count(),7);
