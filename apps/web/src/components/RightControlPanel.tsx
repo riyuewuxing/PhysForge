@@ -1,3 +1,4 @@
+import { compactPicker } from '../store/lessonLabels.js';
 import React, { useMemo, useState, useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
 import { classroomCompressionStep } from '../../../../simulations/mech-spring-separation/classroomCompression.js';
@@ -12,19 +13,7 @@ import { EnergyBarChart } from './EnergyBarChart.js';
 const MechanicsReadouts = React.lazy(()=>import('./MechanicsReadouts.js'));
 const FieldReadouts=React.lazy(()=>import('./FieldReadouts.js'));
 const fieldInstruments=new Set(["thermo-cycles-kinetic-md","thermo-piston-gas-laws","optics-wave-interference","em-transformer-grid","wave-2d-ripple-fdtd","wave-vibration-coupling"]);
-const compactPicker=new Map<string,string>([
-  ['single-rod-battery-drive','单杆接电源'],['single-rod-capacitor','单杆接电容'],
-  ['double-rod-constant-force','恒力拉双杆'],['double-rod-momentum-conservation','光滑双杆'],
-  ['unequal-double-rod-momentum','异距双杆'],['single-rod-ideal-cap-constant-force','零阻接电容'],
-  ['tir-water-air','临界角扫描'],['parallel-glass-slab','平行玻璃砖'],['optical-fiber','光导纤维'],
-  ['prism-dispersion','棱镜色散'],['double-slit-interference','双缝干涉'],['thin-lens-real-image','凸透镜实像'],
-  ['divider-lamp-measurement','分压测灯泡'],['nonlinear-lamp-iv','串联灯泡'],['rc-charging-curve','电容充电'],
-  ['rc-discharging-curve','电容放电'],['series-parallel-branches','混联分流'],['bridge-capacitor-polarity','电桥极性'],
-  ['closed-circuit-max-power','最大功率'],['closed-power-short-circuit','理想短路'],['nonlinear-diode-iv','二极管导通'],
-  ['finite-solenoid-3d','有限螺线管'],['finite-wire-reverse','反向直导线'],['uniform-3d-helical-pitch','螺距与周期'],
-  ['uniform-negative-charge','负电荷回旋'],['uniform-negative-field','反向磁场'],['uniform-parallel-only','平行磁场'],
-  ['uniform-zero-field','零场直线'],['helmholtz-uniform-core-3d','亥姆霍兹'],['single-loop-biot-savart','单匝圆环']
-]);
+
 const measuredMechanics=new Set(["mech-dynamic-equilibrium","mech-kinematics-chase","mech-block-conveyor","mech-vertical-circular","mech-conical-turntable","mech-spring-separation"]);
 
 interface RightControlPanelProps {
@@ -479,10 +468,10 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           </div>
         ) : null}
 
-        {(extraFields.length > 0 || telemetry.invariants.length > 0 || visibleLayers.length > 0) && (
+        {(extraFields.length > 0 || telemetry.invariants.length > 0 || visibleLayers.length > 0 || Boolean(activePreset&&compactPicker.has(activePreset.id))) && (
           <details className="rounded-xl border border-white/10 bg-slate-950/35 px-2.5">
             <summary className="cursor-pointer list-none py-2 text-[11px] font-medium text-slate-400 hover:text-slate-200">更多参数与图层 <span className="float-right">⌄</span></summary>
-            {activePreset&&compactPicker.has(activePreset.id)&&<p data-testid="preset-full-name" className="mb-2 text-xs leading-relaxed">{activePreset.name}</p>}
+            {activePreset&&!fullB4PresetName&&compactPicker.has(activePreset.id)&&<p data-testid="preset-full-name" className="mb-2 text-xs leading-relaxed">{activePreset.name}</p>}
             <div className="space-y-2.5 pb-3">
               {extraFields.map(renderField)}
               {x01?<section data-testid="x01-diagnostics" data-mode={x01Synthetic?'synthetic-tape':x01ZeroNoise?'zero-noise':'noisy'} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>

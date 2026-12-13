@@ -414,7 +414,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div className="overflow-y-auto min-h-[72px]">
           {ranked.length===0&&<div role="status" className="p-5 text-center text-sm">
             <p>没有找到匹配结果。</p>
-            <button type="button" className="pf-sec-btn mt-2 min-h-11 px-4" onClick={()=>setQuery('')}>清除搜索</button>
+            <button type="button" style={{minHeight:44}} className="pf-sec-btn mt-2 px-4" onClick={()=>setQuery('')}>清除搜索</button>
           </div>}
           {ranked.map(({ entry }) => (
             <button

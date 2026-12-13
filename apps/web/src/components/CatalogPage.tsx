@@ -136,7 +136,7 @@ export default function CatalogPage({
           })}
           {filtered.length === 0 && <div className="p-4 text-center text-sm">
             <p role="status">当前筛选条件下暂无匹配模型</p>
-            <button type="button" className="mt-3 min-h-11 rounded-xl border px-5 font-medium" onClick={()=>{
+            <button type="button" style={{minHeight:44}} className="mt-3 rounded-xl border px-5 font-medium" onClick={()=>{
               setSearch('');setTagFilter('全部素养');setTextbookFilter('全部教材');setDiffFilter('全部难度');
             }}>清除筛选</button>
           </div>}

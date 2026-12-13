@@ -19,3 +19,14 @@ describe('classroom lookup without lazy module reads',()=>{
     expect(matchLesson('other','课堂','单杆 反电动势').match).toBe(false);
   });
 });
+
+it('binds concise, distinct picker labels without truncating or renaming the stored lessons', async()=>{
+  const {compactPicker,prepareLessonLabels}=await import('../store/lessonLabels.js');
+  const authored=new Set(lessonIndex.map(([m,,,label])=>m+'/'+label));
+  expect(authored.size).toBe(194);
+  expect(lessonIndex.every(([,id,title,label])=>id&&title&&label&&Array.from(label).length<=5)).toBe(true);
+  for(const [,id,,label] of lessonIndex)if(compactPicker.has(id))expect(compactPicker.get(id)).toEqual(label);
+  await prepareLessonLabels();
+  expect(compactPicker.size).toEqual(194);
+  for(const [,id,,label] of lessonIndex) expect(compactPicker.get(id)).toEqual(label);
+});

@@ -1,3 +1,4 @@
+import { prepareLessonLabels } from './lessonLabels.js';
 import { clockLockedFor } from '../stage/clockPolicy.js';
 import { isDirectObservationPatch } from '../stage/directObservation.js';
 import { create } from 'zustand';
@@ -220,6 +221,11 @@ const initialParams = resolvePluginParams(initialPlugin.paramSchema, initialPres
 const pluginCache = new Map<string, AnySimulationPlugin>([[initialPlugin.meta.id, initialPlugin]]);
 let pluginSelectionSeq = 0;
 
+async function loadClassroom(id:string) {
+  const [loaded] = await Promise.all([loadSimulationById(id), prepareLessonLabels()]);
+  return loaded;
+}
+
 function applyLoadedPluginState(
   set: (fn: (state: ClassroomStore) => Partial<ClassroomStore>) => void,
   plugin: AnySimulationPlugin,
@@ -287,7 +293,7 @@ async function activateLessonSegment(set: ClassroomSet, document: LessonDocument
   const { buildLessonRunDeck } = await import('../lessons/lessonEditing.js');
   let plugin = pluginCache.get(segment.scene.modelId);
   if (!plugin) {
-    plugin = await loadSimulationById(segment.scene.modelId);
+    plugin = await loadClassroom(segment.scene.modelId);
     if (!plugin || plugin.meta.id !== segment.scene.modelId) throw new Error('课件模型无法加载。');
     pluginCache.set(plugin.meta.id, plugin);
   }
@@ -443,7 +449,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     if (!plugin) {
       set({isLoadingPlugin:true,selectionFailure:null});
       let loaded;
-      try { loaded=await loadSimulationById(canonical); }
+      try { loaded=await loadClassroom(canonical); }
       catch { fail('unavailable');return; }
       if(!loaded||loaded.meta.id!==canonical){fail('missing');return;}
       pluginCache.set(loaded.meta.id, loaded);

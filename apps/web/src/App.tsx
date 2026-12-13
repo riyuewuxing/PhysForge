@@ -3,7 +3,7 @@ import { clockLockedFor } from './stage/clockPolicy.js';
 import { useShallow } from 'zustand/react/shallow';
 import type { TelemetrySummary } from './store/useClassroomStore.js';
 import { isStockS02Story } from './presentation/storyCamera.js';
-import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   BookOpen,
@@ -101,6 +101,21 @@ function Instrument({ children }: { children: (sample: TelemetrySummary) => Reac
 const ClassroomApp: React.FC = () => {
   const store = useClassroomStore(useShallow(({ telemetry: _sample, ...controls }) => controls));
   const surface=usePresentationSurface(store.fullscreenPresentation,()=>store.setAppMode('studio'));
+  const studioRoot = useRef<HTMLDivElement>(null);
+  const restoreFocus = useRef<HTMLElement | null>(null);
+  useLayoutEffect(()=>{
+    // Chrome can retain focus on the hidden launcher during the async native
+    // transition. A quick Space then clicks it a second time and exits.
+    if (store.fullscreenPresentation) {
+      const previous=document.activeElement;
+      restoreFocus.current=previous instanceof HTMLElement && previous!==document.body ? previous : null;
+      studioRoot.current?.focus({preventScroll:true});
+    } else {
+      const previous=restoreFocus.current;
+      restoreFocus.current=null;
+      if(previous?.isConnected && previous.getClientRects().length)previous.focus({preventScroll:true});
+    }
+  },[store.fullscreenPresentation]);
   const simCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const snapshotsGetterRef = useRef<() => readonly RecordedTelemetryFrame[]>(() => []);
   const [teachingPackOpen, setTeachingPackOpen] = useState(false);
@@ -502,6 +517,7 @@ const ClassroomApp: React.FC = () => {
 
   return (
     <div
+      ref={studioRoot} tabIndex={-1}
       data-testid="app-shell" data-presentation-surface={surface.mode}
       data-model-id={plugin.meta.id}
       data-active-preset={store.activePresetId ?? ''}
