@@ -1,11 +1,11 @@
-name: 'A02: independent direct, foreground debt, samples & 194 law controls'
+name: 'A02: independent direct, foreground debt, samples & 194 law controls + product/classroom semantic separation'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a02-20261213']
     paths: ['.github/workflows/pf-a02-time-replay.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_SUBJECT: '74bd8dd995fab5c8b1c9b21bfaae86721d092a0a'
+  PF_SUBJECT: '8adfde5f487acb218f9c6805896faf5f2825148c'
   KIT: docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02
 jobs:
   solver:
@@ -129,7 +129,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a02-time-settled-v2
+          name: a02-joint-timeline
           path: subject/evidence/
           retention-days: 30
           if-no-files-found: error

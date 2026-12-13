@@ -438,6 +438,11 @@ function law(test, label, data) {
 function trace(plugin, preset, row) {
   const engine=plugin.engine, params=resolvePluginParams(plugin.paramSchema,preset.params);
   const semantic=typeof plugin.timeSemantics==='function'?plugin.timeSemantics(params):plugin.timeSemantics;
+  const steady=plugin.classroomStatic?.(params)===true;
+  const declaredSteady=["divider-lamp-measurement","nonlinear-lamp-iv","thin-lens-real-image","half-bias-rg-bias","caliper-micrometer-drill","closed-circuit-max-power","nonlinear-diode-iv","closed-power-short-circuit","series-parallel-branches","parallel-glass-slab","prism-dispersion","optical-fiber","double-slit-interference","emf-voltmeter-across-source","bulb-divider-vs-limit"].includes(preset.id);
+  law(steady===declaredSteady,'incorrect independent steady-state declaration',[preset.id,steady]);
+  if(steady)law(semantic!=='static-analytic','steady classroom must not rewrite raw engine',[preset.id]);
+  row.classroomOnlyLock=steady;
   row.params=values(params);row.semantics=semantic??'evolving/default';row.samples=[];row.warnings=[];
   const take=(state,phase)=>{
     const o=engine.computeObservables(state,params);
