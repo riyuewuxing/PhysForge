@@ -1632,10 +1632,12 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if(!morph?.isAnimating&&e10RenderSize.x===rw&&e10RenderSize.y===rh){
           damage=e10Damage.update(e10PartBounds,renderCamera,lastConfigSig,rw,rh,renderer.getPixelRatio());
         }else e10Damage.invalidate();
-        container.dataset.e10RenderArea=String(damage?damage.width*damage.height/(rw*rh):1);
+        container.dataset.e10RenderArea=String(e10Damage.canKeepStaticPixels?0:damage?damage.width*damage.height/(rw*rh):1);
+        container.dataset.e10Raster=e10Damage.canKeepStaticPixels?'held-exterior':damage?'partial':'full';
       }else if(e10Damage){
         e10Damage.invalidate();
         delete container.dataset.e10RenderArea;
+        delete container.dataset.e10Raster;
       }
       if(damage){
         // Clear and redraw the SAME complete scene and ordering inside the union.
@@ -1648,7 +1650,12 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
               () => renderer.render(scene, renderCamera));
           } else renderer.render(scene, renderCamera);
         } finally { renderer.setScissorTest(false); }
-      }else renderer.render(scene,renderCamera);
+      }else if(!e10Damage?.canKeepStaticPixels){
+        renderer.render(scene,renderCamera);
+        e10Damage?.confirmFullPaint();
+      }
+      // Physical time, visible readings and the out-of-view locator remain
+      // live. A retained static image is explicitly not a submitted GL frame.
       cssRenderer.render(scene, renderCamera);
       if(startingColdSeed!==null)coldSeedPaint=startingColdSeed;
       if (paintedCameraRef) {
