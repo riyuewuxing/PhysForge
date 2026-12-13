@@ -1,0 +1,72 @@
+{
+  "repo": "riyuewuxing/PhysForge",
+  "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+  "primary": {
+    "tree": {
+      "name": "PhysForge-V4-25cdf59d-classroom",
+      "bytes": 305522756,
+      "id": 16692126235,
+      "sha256": "60e5be428c4753f81f533a471543cae334f6aee31835c353e13e77c852be9f16",
+      "run": 49151085588,
+      "workflow": "712f5e7ca2ea2d42256596c76e110778eab9f6c1"
+    },
+    "thermal": {
+      "name": "a05-r22-thermal-native",
+      "bytes": 11912656,
+      "id": 16692820861,
+      "sha256": "bb3d0798f9a2aa51fa28930eba6252f9955228580ebe5c0fa6deeec91beb72e2",
+      "run": 49152676666,
+      "workflow": "afa89cb9b17bfbb3f7ec113eb37d05160a1159a3"
+    }
+  },
+  "restore": {
+    "tree": {
+      "name": "PhysForge-25cdf59d-canonical",
+      "bytes": 306823309,
+      "id": 16691918147,
+      "sha256": "090489e5e64659847497553a60568bdd324073fd11e1493888d02e091215aec8",
+      "run": 49151763886,
+      "workflow": "bf974957cb0996403213fb03d9882cdc770a9a7d"
+    },
+    "thermal": {
+      "name": "a05-r22-isolated-native",
+      "bytes": 8100302,
+      "id": 16692765816,
+      "sha256": "058107c02a210d7457dc3d35c6d7a55bfed64e98553a372b457b75a4e9f1a574",
+      "run": 49152966856,
+      "workflow": "cc11fb0ab4280322d4cd57c047c9a7e23908b388"
+    }
+  },
+  "prior": {
+    "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+    "workflow": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+    "canonical": {
+      "name": "PhysForge-V4-25cdf59d-classroom.zip",
+      "bytes": 306823125,
+      "sha256": "e15c34f9111d665d930dc6ea6301557563996debf9e9d9faa5c2383365f1413b",
+      "members": 1551,
+      "native": 225,
+      "web": 1306
+    },
+    "manifest": "cef302575a6969397a73191c33e7448e4980b299359fd5d31aa14e5b119d551e",
+    "guide": "d0a126e73fdcc4fdcfc3488b21f1d9af9c610be5518752575e0f3dbdac5e2445"
+  },
+  "inherited": {
+    "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+    "workflow": "169841aae402cfc269276a394e0bd9d734af0c31",
+    "run": 49138301632,
+    "verified": 218,
+    "relation": "UNCHANGED R18; excludes seven T02 files from thermalComponent; Web built at prior.workflow"
+  },
+  "thermalHashes": {
+    "thermo-cycles-kinetic-md/carnot-crossed-reservoirs.html": "235f35bdae03befcca7c95a049d3dc802df79ce81375235a9e70b404ae579aff",
+    "thermo-cycles-kinetic-md/carnot-ideal-cycle.html": "e20c8632db5e3c3e5890ef05cc51866a82481945499bdc4c593a04374296d8a3",
+    "thermo-cycles-kinetic-md/kinetic-md-300-maxwell.html": "9408d35726c561a7436f10f69013eea31d7a999804dcbcb685960d2347bcd706",
+    "thermo-cycles-kinetic-md/md-400-pollen.html": "1ef49bea9e4f3074684ab0cae92b2d0028fe39b63acc6fc25498418a829ef15c",
+    "thermo-cycles-kinetic-md/md-fast-sample.html": "55c2cfec77e9fb1710b8b00867afd971b68c6a3b813548e9896ef21af4d0e142",
+    "thermo-cycles-kinetic-md/rect-pv-thermo-cycle.html": "b0eff81a50b8d1423dc5a9317a8bbfa4a1121cf0c47143f6223abc908cd6d564",
+    "thermo-cycles-kinetic-md/rect-pv-wide.html": "1b7e22d2872ecc6cf77f4eb2d6e13ca23bf106f9bfebea22f8a895d082967edb"
+  },
+  "guide": "4f68e8e3a3ee2f621e2ab05800489d24dccf3c9320ce942459b4571e4eb0a594",
+  "start": "PhysForge V4 · 独立课堂工程候选 R22（未采纳、未正式签收、未上线）\n产品：45516977ec4119618ca80d38d509d0b55b942c45\n热学七单课修复及首构：afa89cb9b17bfbb3f7ec113eb37d05160a1159a3 https://github.com/riyuewuxing/PhysForge/actions/runs/49152676666\n其余 218 份原生课件复用 R18（已采纳为独立预览）：465538eb9fafb229af0cedaf04566d06e9a52065 https://github.com/riyuewuxing/PhysForge/actions/runs/49138301632\nWeb 为 R21 的原始字节：25cdf59d34d96a1b3c184cc2164509fab17027c6 https://github.com/riyuewuxing/PhysForge/actions/runs/49149126006\n中文目录：https://github.com/riyuewuxing/PhysForge/actions/runs/49099964300；沿用 c9d3aa50 索引，页脚分别显示课堂版本和目录来源。\n仓库：riyuewuxing/PhysForge，分支 cloud/v4-astra-remaining-closure-a05-20261214\n\n体验顺序：双击 START.html，输入“400 花粉”看 R22 单课或“卡诺”看循环示意；Web 还可体验 E08 远距离输电和 E10 有限长螺线管的改动。\n解压到新目录，不覆盖原站点、老缓存或已有课件。优先使用没有账户、密钥、历史数据的临时浏览器配置。\nA. 不联网单课：双击 START.html，按主题检索或输入“单杆 反电动势”；也可直接打开 native/em-induction-double-rod/single-rod-battery-drive.html。\n   可用单步、复位与两点测量。从 LESSONS.md 找已核准课，文件名即稳定的 model/preset 路径。独立课件适合断网直接使用。\nB. 进阶：整站 Web，单课体验无需此步。仅在此解压目录、仅本机执行以下其中一条（Windows 可用 py -3 替换 python3）：\n   python3 -m http.server 8741 --bind 127.0.0.1 --directory root-dist\n   http://127.0.0.1:8741/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   或：\n   python3 -m http.server 8742 --bind 127.0.0.1 --directory pages\n   http://127.0.0.1:8742/PhysForge/?model=em-induction-double-rod&preset=single-rod-battery-drive\n   Ctrl+C 结束。两个入口须分端口；不能双击 Web 的 index.html 或把子路径安装到根。首次离线缓存前需先完成装载。\nC. 课堂建议：同一课先单步，打开工具→分析，选择两个不同采样点。真全屏失败时仍可用窗口演说。E10 的 Web 是三维场景，单课文件为 z−y 侧投影，不是三维绕转。教师实物验的是 Web 2D 课堂路径，不承诺三维录制。\nD. 边界：42 个模型的限定课堂快照，不是原始全库。条目恰为 194 个整族预设、26 个许可限定、5 个仅静态被动首帧。严格遵守 INDEX.json 每行 authorization。26 个限定只能查看原许可课的核准演示；5 个只读初帧不得运行、改参、导出或进入后续事件。不要通过界面、URL、存档或开发工具进入清单外模式。无需且不得填入真实密钥或账户。\nE. 核验：SHA256SUMS 覆盖除清单自身外的全部文件；在本目录可执行 sha256sum -c SHA256SUMS。proof/ 保留原产品清单；INDEX.json 列出路径和源工件。若任何摘要不符请勿运行。MIT 许可见 LICENSE，字体等原始授权随成品保留。整机图形速度、投影、iPad、真实密钥与正式审批另核。\nF. 教研：LC-RLC.md 可单独备课；Web 教研包包含 LC/RLC 预测、观测、解释与练习。场景库还有三节对应课，另存副本后再实验。新版启动、回退仅经过受控合成存档演练，不能当作旧正式站用户数据迁移许可。E10 三维在软件渲染器上未稳定达到每秒 60 帧。\nG. 回退：停止本机服务、关闭临时配置，返回未覆盖的原包；不要在原用户配置中清站点数据。不升级、不覆盖、不自动迁移历史资料。"
+}
