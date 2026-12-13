@@ -1,0 +1,1412 @@
+{
+  "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+  "source": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+  "topics": {
+    "运动与力": {
+      "mech-dynamic-equilibrium": "静力平衡",
+      "mech-kinematics-chase": "运动与追及",
+      "mech-constrained-velocity": "关联速度",
+      "mech-block-conveyor": "滑块与传送带",
+      "mech-vertical-circular": "竖直面圆周运动",
+      "mech-conical-turntable": "圆锥摆与转台",
+      "mech-spring-separation": "弹簧与分离",
+      "mech-shm-resonance": "简谐运动与共振",
+      "mech-projectile-coupling": "课堂平抛",
+      "mech-collision-recoil": "碰撞与人船",
+      "comp-rigid-rolling-slip": "滚动与滑动",
+      "builder-mechanics-lab": "力学实验台"
+    },
+    "电场与电路": {
+      "em-electrostatic-field": "静电场",
+      "em-capacitor-millikan": "电容与油滴",
+      "builder-circuit-mna": "直流电路",
+      "em-lc-rlc-oscillation": "电磁振荡",
+      "em-transformer-grid": "变压与输电",
+      "em-ac-generator-rms": "交流与有效值",
+      "em-ac-field-oscilloscope": "交变场与示波图形"
+    },
+    "磁场与感应": {
+      "em-induction-double-rod": "导体棒与感应",
+      "em-3d-magnetic-fields": "磁场侧投影",
+      "em-eddy-vortex-field": "涡旋场",
+      "em-wireframe-rotation": "线框与圆盘",
+      "stse-em-devices-suite": "霍尔与流量",
+      "builder-composite-em-field": "复合场",
+      "stse-tokamak-magnetic-mirror": "磁镜示意"
+    },
+    "热、波与光": {
+      "thermo-cycles-kinetic-md": "热循环与微观统计",
+      "thermo-piston-gas-laws": "气体与活塞",
+      "wave-vibration-coupling": "振动与波",
+      "wave-2d-ripple-fdtd": "二维水波",
+      "builder-optics-ray": "几何光学",
+      "optics-wave-interference": "波动光学"
+    },
+    "天体与近代": {
+      "astro-orbital-mechanics": "天体与等势面",
+      "stse-gravity-assist-rendezvous": "理想相位比较",
+      "modern-photoelectric-compton": "可见光与光电流",
+      "modern-rutherford-bohr": "玻尔能级",
+      "modern-nuclear-recoil-decay": "半衰期统计",
+      "comp-relativity-quantum-tunneling": "时空事件"
+    },
+    "探究与测量": {
+      "exp-electrical-error-lab": "电学与量具",
+      "exp-mechanics-error-lab": "力学实验",
+      "builder-custom-ode-lab": "自定义方程",
+      "comp-chaos-normal-coriolis": "拓展力学"
+    }
+  },
+  "items": [
+    {
+      "id": "astro-orbital-mechanics/binary-lagrange-roche",
+      "title": "限制性三体洛希等势面与 L₁–L₅ 拉格朗日点",
+      "sha256": "eddad58f3de5c39c2be7dd98eef1ef30906e4689e63b96eb9e4e17ddc7608702",
+      "authorization": "AUTHORIZED_PAUSED_CLASSROOM_ONLY"
+    },
+    {
+      "id": "builder-circuit-mna/bridge-capacitor-polarity",
+      "title": "5. 直流电桥含容支路电荷与极性反转",
+      "sha256": "0b519c95174e1e47ce487ab706cb29f9ae67d6ff8436562bef76396fd679f5a1",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-circuit-mna/closed-circuit-max-power",
+      "title": "4. 闭合电路输出功率极值 (R = r)",
+      "sha256": "9c33e7872ec5d749b11fd4e5243237c0794ff04e013a7cfca78eb8a7987c62b0",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-circuit-mna/closed-power-short-circuit",
+      "title": "7. 理想电源零欧姆短路（无有限解）",
+      "sha256": "b98e78de616c90a2554fb81aa319d546ec86f02270472721a31c264a2e514392",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-circuit-mna/divider-lamp-measurement",
+      "title": "1. 分压电路测小灯泡伏安特性",
+      "sha256": "4892ed731830c94a7473b3b6d4a382b00a040b0f4092008cc804810057663634",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-circuit-mna/nonlinear-diode-iv",
+      "title": "6. 非线性肖克利二极管 / 小灯泡导通特性",
+      "sha256": "dd86c604002d416b3347d56f2fe8b04108c433f37ab68fb6225f9a53952f9234",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-circuit-mna/nonlinear-lamp-iv",
+      "title": "9. 串联非线性小灯泡",
+      "sha256": "22603fa0d5f0f2b76ed43aa4fa70ab302fde9a54b8937ba7716609ce1f35e0d1",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-circuit-mna/rc-charging-curve",
+      "title": "2. RC 含容电路指数充电瞬态",
+      "sha256": "029b6d2a9450d1532c9ae842f4180d79c0f11b5ef889715df78ce94a7f7008b3",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-circuit-mna/rc-discharging-curve",
+      "title": "3. 断开电源电容经 R₁ 指数放电",
+      "sha256": "8418c1a254ae718bd847636c3fea64e4a6389ce51a1f59b317833c61e1192930",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-circuit-mna/series-parallel-branches",
+      "title": "8. 混联分流与支路电流",
+      "sha256": "ce27b87ab820a81564c3329a20c8ad2d1c14c6ee586991dff63b96b4389ddb0c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-composite-em-field/misconception-lorentz-work",
+      "title": "5. 易错反例：洛伦兹力永不做功",
+      "sha256": "81c9480b3e3b223ecfe5d3599ad0194aedbfb76b3dd615e6742f1bbb0dadb1f0",
+      "authorization": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY"
+    },
+    {
+      "id": "builder-custom-ode-lab/harmonic-undamped",
+      "title": "1. 无阻尼简谐振子 (RK4 守恒验证)",
+      "sha256": "88b089d0b37198900020ec13cdd58dbf747370c71bbaf0ce237f47972d61df99",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-custom-ode-lab/kepler-elliptical-orbit",
+      "title": "3. 开普勒二维中心引力椭圆轨道 (VelocityVerlet)",
+      "sha256": "0c5b2601d0f513ee19bd0a675bf206f4e90c4800d3c827d94fbd6902ca8510b4",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-custom-ode-lab/lagrangian-driven-pendulum",
+      "title": "4. 拉格朗日受驱非线性单摆",
+      "sha256": "e0961a813022b0008f354778a2a88075d470ef4116a25abc613833a694d57e5d",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-custom-ode-lab/nonlinear-duffing-expr",
+      "title": "2. 自定义 Duffing 非线性恢复力方程 (Safe AST)",
+      "sha256": "67fefa66dcd6e677d0e37807cb2fc297ed0a4110696285752cf0df6bb110d4d6",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-mechanics-lab/atwood-udwadia-analytical",
+      "title": "5. 阿特伍德机精确约束与张力求解 (Udwadia-Kalaba)",
+      "sha256": "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-mechanics-lab/elastic-equal-mass",
+      "title": "1. 等质量完全弹性碰撞（速度交换）",
+      "sha256": "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-mechanics-lab/ideal-spring-oscillator",
+      "title": "6. 理想气垫导轨弹簧振子",
+      "sha256": "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-mechanics-lab/incline-slide-impact",
+      "title": "3. 斜面滑块加速下滑撞击",
+      "sha256": "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-mechanics-lab/inelastic-collision",
+      "title": "2. 完全非弹性碰撞（动能损失最大）",
+      "sha256": "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-mechanics-lab/newtons-cradle-chain",
+      "title": "4. 多球连锁动量传递（牛顿摆原型）",
+      "sha256": "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "builder-optics-ray/double-slit-interference",
+      "title": "5. 双缝干涉条纹与波长测量",
+      "sha256": "58ee05f64801d5b95245104dac5e27b083653eb86c10cce08a39b887917a5cf9",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-optics-ray/optical-fiber",
+      "title": "4. 光导纤维内部全反射传导",
+      "sha256": "bc40398cbd440c3f8956cbd556a4097526882f0006cb04e737e1c57e1459d8d7",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-optics-ray/parallel-glass-slab",
+      "title": "2. 平行玻璃砖侧移测折射率",
+      "sha256": "51bb0ab40aa4963c6498a51b893f6bce78794d7140470e1f1bee9007c75a0f70",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-optics-ray/prism-dispersion",
+      "title": "3. 三棱镜对复色光的色散",
+      "sha256": "c224176b07f6a96b4c9d453b011f35a44d8ac5ddd0fc24dff9eaeebd4e618b97",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-optics-ray/thin-lens-real-image",
+      "title": "6. 薄凸透镜成倒立实像 (u > 2f)",
+      "sha256": "3cba4411bc5b21ffeb6638008816946e8e22071700de2fc3bfadb1bb33d34dae",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "builder-optics-ray/tir-water-air",
+      "title": "1. 全反射与临界角扫描（光密→光疏）",
+      "sha256": "92189c7726495a4dfa4976cca031e9453aeb9a3bfedda6df24b238880cabae93",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/chaos-double-pendulum",
+      "title": "混沌双摆双初值分离（δθ₀ = 1e-4 rad 蝴蝶效应 + RK45）",
+      "sha256": "169f3d0a103aa2049b39417e8629bac97d16f1b62cd47c1bdd750a168849fd55",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coriolis-rotating-disk",
+      "title": "旋转圆盘非惯性科里奥利力双视口实证对照",
+      "sha256": "1f87213903b0d4ee7be0d131b615c8b4b72dfa2f0673cd41fbd17f1fd3d71901",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "comp-chaos-normal-coriolis/coupled-normal-modes-beat",
+      "title": "耦合双振子简正模与单振子激振拍频迁移",
+      "sha256": "99d67ed5f326ccb2d6bb4906b0cbe254bb39cfe5deb84c002869e7d17cfdd8c5",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+      "title": "狭义相对论闵可夫斯基时空图：同时线偏转、光锥与双生子佯谬",
+      "sha256": "05e5acdb64fe975c96e9d9c7b1ed63c855d75a3891542a912d2c4679ee93d893",
+      "authorization": "AUTHORIZED_STATIC_EVENT_ONLY"
+    },
+    {
+      "id": "comp-rigid-rolling-slip/bowling-backspin-return",
+      "title": "“回旋保龄球”强倒旋抛投：减速止步后逆向滚回起点",
+      "sha256": "792504611052a2176e193f2e6a37910ae8e03e730e0033e064afb82bcb177967",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race",
+      "title": "四刚体同斜面纯滚动竞速：实心球最快 vs 薄圆环最慢",
+      "sha256": "d4c3fc832fb180082ec4caf1dd6cabc5e8ac20ea98f9614f1f7aa09c24dfd956",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll",
+      "title": "水平实心球平动打滑转纯滚（t_c = 2v₀/7μg, v_c = 5v₀/7）",
+      "sha256": "853fbb22f16e47173323cd8a78156831544bccc70072819631dac330d46849a6",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "em-3d-magnetic-fields/finite-solenoid-3d",
+      "title": "有限长通电螺线管空间 3D 磁感应线",
+      "sha256": "520a06b76c60ac27dab9a5568edceef934589b6473d29ef62f76b83e00a6743c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-3d-magnetic-fields/finite-wire-reverse",
+      "title": "有限直导线 · 反向电流",
+      "sha256": "87baea9541a58de74b1398a3e382465432a84dda2d8c4cf78fbaaab500fb602c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-3d-magnetic-fields/helmholtz-uniform-core-3d",
+      "title": "亥姆霍兹双线圈 3D 磁感线与匀强中心区",
+      "sha256": "2b7481aec291da0ff646ddc63bccf0bbbba56e7777b7a087c6968394754cb107",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-3d-magnetic-fields/single-loop-biot-savart",
+      "title": "单匝环形电流安培定则（右手螺旋 3D 磁感线）",
+      "sha256": "a32d8aea6c60145cfe4e2fa6da5afdfe3d6b2825efeec83749a3b1091567cf61",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-3d-helical-pitch",
+      "title": "3D 匀强磁场斜射等距螺旋线（螺距 p=v∥·T）",
+      "sha256": "18172815c5355a06873890dc1a2914cebf6a7522a37b72b4a364a1ca6f513cee",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-negative-charge",
+      "title": "负电荷 · 反向回旋",
+      "sha256": "478a6146ef3463b3db9530aba3b525b2c91803817ce28434ac168cbe33cad300",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-negative-field",
+      "title": "反向磁场 · 正电荷",
+      "sha256": "0de217b675e3474e8f093a3bd309096c13d354ceb0835e3991d8e4d48ea10c28",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-parallel-only",
+      "title": "沿轴向入射 · 无洛伦兹力",
+      "sha256": "a471f76671bc5fcbebea9661d1af2c5b1730e8cc760f8b97cb63c866ef6fc3a6",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-3d-magnetic-fields/uniform-zero-field",
+      "title": "零磁场 · 匀速直线",
+      "sha256": "5aacc41e46d3e2ca46355dd6f202304822c538160fff6e37e165fd44c3a1c93b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/crt-no-acceleration",
+      "title": "零加速电压 · 无电子束",
+      "sha256": "56e07c57be3b52d777104173876cbcb10c7e75f9dbaf6645ee1a294941340271",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/crt-plate-contact",
+      "title": "低加速电压 · 偏转触板断光",
+      "sha256": "82a81bc0c77ab63446499ff8e68e864e0d884da2abfba5c66f3519ee79831112",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/crt-screen-miss",
+      "title": "两轴均出板 · 超出圆形屏幕",
+      "sha256": "c9d2dadaaa51835cd84d9654eae9fb5ed61e0a865579c9a4ed971a61aaaa847b",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/equivalent-gravity-tilted",
+      "title": "等效重力场刚性杆摆（45° 等效高低点）",
+      "sha256": "4948ff8f7f75ea7e95052fbe6d1b1698c41096dc06810328fb64013748dfc80c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/equivalent-gravity-zero",
+      "title": "电场力抵消重力 · 无等效高低点",
+      "sha256": "5b783e5dbbeaa482c9fa7905ebfc29a00fd6af9fed35872cc0d564ab1ddaea0e",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/equivalent-rod-compression",
+      "title": "等效重力向上 · 刚性杆受压",
+      "sha256": "54dccc206bedae628ec4ac137dcb39f705966150dd17efeabf7bcf90e2507a02",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1",
+      "title": "示波管余辉扫描与 2:1 李萨如图形",
+      "sha256": "fdc67362aa7105fe70b792ddd41c8fc51ae8df7603892b7a6896ad85a7b6166d",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/sine-wave-acceleration",
+      "title": "正弦交变电场同步对比",
+      "sha256": "f41a5ba9f8babb6cbdc5ce7aa923777c80de133798e02ca5ef5c9e864b9762a2",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-field-oscilloscope/square-wave-four-phases",
+      "title": "方波交变电场四相位粒子群对比 (t₀=0, T/8, T/4, 3T/8)",
+      "sha256": "12a77084d8959af52aa928e87854455127a35265ef8bd580758311ce12d5a3a6",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-generator-rms/dc-ac-superposition",
+      "title": "直流偏置叠加正弦波有效值 (√(Udc² + Um²/2))",
+      "sha256": "29a264bf0dd3e1036553224eec3d8bdccae5658ac3eb6cc5e91662e76384456b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-generator-rms/duty-square-wave-rms",
+      "title": "占空比可调方波有效值 (Urms = Um√D)",
+      "sha256": "2615ab051d305dc4cf5d3e4e94b3643777efd0655b30cc5d92802f10a1ac0e99",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-generator-rms/full-wave-rectifier-rms",
+      "title": "理想全波整流 · 负载电压非负",
+      "sha256": "18a546748377cd40dcfb6de21dc0c6b59c68bfdb0a6eae6e4819d25ca2707757",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-generator-rms/half-wave-rectifier-rms",
+      "title": "二极管半波整流波形有效值 (Urms = Um/2)",
+      "sha256": "07333e02deaa65a0d3b6b919936e90a813844c50318b99bceef04a815ffa00e5",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-generator-rms/sawtooth-wave-rms",
+      "title": "锯齿波 · 周期端点跳变",
+      "sha256": "71df0a1633463f429c0151c6ef8b93b0e1d40660382531f4f2f9aef2b470f029",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-ac-generator-rms/sine-ac-neutral-plane",
+      "title": "标准正弦交流发电机与削峰填谷 P=U²/R",
+      "sha256": "460054ee2452a320abcb1f1804f8e13149088c147b9e679699b96264257aae0b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-capacitor-millikan/capacitor-reference-double-gap",
+      "title": "恒荷 · 板距加倍",
+      "sha256": "edb458c9ed665ef109514796137551b15160c2baa4d249a3306fd0d5326d2c28",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-capacitor-millikan/capacitor-reversed-polarity",
+      "title": "反向电压 · 正对区域与电场反向",
+      "sha256": "f8ba93d25512ed1402d773d201ec1eac57fe9b0960ce54f43e114e7aa64b9eb7",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-capacitor-millikan/closed-switch-const-u",
+      "title": "闭合开关接恒压电源（调 d、S、εr）",
+      "sha256": "40174e1233f5bd5785d7e975cf81115b9e3ae2f5cd3814948a1d49a9a9e84346",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-free-fall",
+      "title": "零电压 · 油滴自由落体触板",
+      "sha256": "d33e17272f39c9e99376f9c20e430156af9a2fd14fc9ac2385fbee309227dd1c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-oil-drop-balance",
+      "title": "密立根油滴静悬平衡态 (qE = mg)",
+      "sha256": "2cde72b2fad3da0160cd0022920cf6d6b37babadb5445b8c87e36b706941cd88",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-capacitor-millikan/millikan-rise-contact",
+      "title": "增大电压 · 油滴向上触板",
+      "sha256": "f2291b1a86df9ef8ae74adb5bfda08665ad4e8842e811e3678b26d1fd2a912c4",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-capacitor-millikan/open-switch-distance-invariant",
+      "title": "断开开关改变极板间距 d（场强 E 严格不变）",
+      "sha256": "3e0dedcd721eb5d23b6825e02f1f804a8e68428b2ae42988335d9f5d9bf48f0a",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-capacitor-millikan/top-plate-grounded-potential",
+      "title": "上极板接地 · 电势零点对照",
+      "sha256": "a33e8a73b8e67094148da1a6f2dc095904f2f3f0d92d1947f03ccde2c53ea70d",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-eddy-vortex-field/betatron-vortex-acceleration",
+      "title": "柱对称涡旋电场与带正电试探粒子",
+      "sha256": "693eb8712fa7a0be1ca9a049b4c7ffb2fa0812a013d8263e3f2ef15eea5501e7",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum",
+      "title": "电磁阻尼双摆对照（整块铜板 vs 开槽铜板）",
+      "sha256": "dc0eaea4b3677788887c1460eee9078936d92078ba7e049159482ed8c9e64e53",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-eddy-vortex-field/eddy-zero-damping",
+      "title": "零阻尼 · 两摆完全重合的能量对照",
+      "sha256": "cdfb8300633399ea7a2fafde3e68cee257398e161a2c49423cf7839b8046bf06",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-eddy-vortex-field/outer-region-1overr-decay",
+      "title": "柱外 r > R 区域涡旋电场 1/r 衰减检验",
+      "sha256": "589cda0fd8f33c7040b6773afa84a51cd2047e3c20a5a311fceb1d9a2b14823b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-eddy-vortex-field/vortex-negative-charge",
+      "title": "负荷质比 · 感生功与运动方向",
+      "sha256": "7af66611241bba1773e2649473bd02a87231a9e24471553e3f4fef06882b9858",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-eddy-vortex-field/vortex-neutral-crossing",
+      "title": "中性粒子 · 精确磁区几何出界",
+      "sha256": "bfd08b671f36f66c9d018f053a0d91204e6a7bd642d5857dbc873f3dcdeec174",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-eddy-vortex-field/vortex-zero-ramp",
+      "title": "B 不变 · 只有磁力的回旋",
+      "sha256": "3c049bb6dd940c39391b6574ff903959536073b3f9e67a95e8bb1c9f398d6414",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/deflection-capacitor-tube",
+      "title": "带电粒子先经 U₁ 加速后在 U₂ 偏转极板偏转",
+      "sha256": "2a547ef51a79af8c333966a7e249fad591853221525212eb73e9e755a5576a5c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/deflection-negative-charge",
+      "title": "负电荷 · 反向偏转",
+      "sha256": "cf810388d3f97ebd1e1b7635e8afe1c6ad7115028fbf991a60147bbb7669ab2f",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/deflection-neutral",
+      "title": "零荷质比 · 不产生加速初速",
+      "sha256": "97fd92bbcd29e699ebb4e9be1e1fb39043f22acce5c8caca4b9f5dc999115022",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/deflection-plate-contact",
+      "title": "偏转过大 · 首次触板停止",
+      "sha256": "1118547d22740a74c986d536130868f5519db01cdb62a03b31ba07bd81f268b9",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/dipole-opposite-charges",
+      "title": "等量异种点电荷电场线与等势面",
+      "sha256": "1fe89558dd771949f252588c881a5b572fd3ee15689cf49aeb5ad377f7147a78",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/equal-same-sign-charges",
+      "title": "等量同种正电荷（中心对称零场强点）",
+      "sha256": "d0fb5a00c685c44d1031151ea69755a393542507420f59143b21b00f100eda6e",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/uniform-equal-potential",
+      "title": "三点等势 · E=0",
+      "sha256": "bcdf5df5fde71299916b56ec0b81e57cb9e2436d046f2be36ef060c4e6726457",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/uniform-reordered-potential",
+      "title": "三点电势换序 · 中值点不再是 B",
+      "sha256": "195f1c6ebbffd51767852d8296e867ceb55809e177b8051532af4688fa041734",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-electrostatic-field/uniform-three-point-trisection",
+      "title": "匀强电场“三点等分法”电势定方向",
+      "sha256": "f44d2ae15327d94f9d7fb46e1e558c9527439b8f1677b3dff7564491fa506d56",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-induction-double-rod/double-rod-constant-force",
+      "title": "2. 恒力拉动双杆（等加速度稳定差）",
+      "sha256": "e9abb6acf8174ee792aff207836a76cfc42a68fad1606db8d6c7b25f59aedd8b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-induction-double-rod/double-rod-momentum-conservation",
+      "title": "1. 光滑双杆无外力切割（动量守恒）",
+      "sha256": "29962a4843ddbc3e8597e4a665a4a0bd525c244483e201644da3ea21a026c32f",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-battery-drive",
+      "title": "4. 单杆接恒定电源（电磁驱动/反电动势）",
+      "sha256": "f5a2b4ca6c6863679688c64483a06b25c508b1e1d974d7178ae2d4d07417b52d",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-capacitor",
+      "title": "3. 单杆接电容器（电荷与动能分配）",
+      "sha256": "090c3c927728b1fd0d6754bbf33806db0d5a18477eaa133012d5f5627145982b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-induction-double-rod/single-rod-ideal-cap-constant-force",
+      "title": "6. 零阻单杆接电容器恒力驱动（a=F/(m+CB²L²)）",
+      "sha256": "1da7912a3abb75a2e0633c2179ec8aa4b70a9c96da904165b9b4f43d37efad0c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-induction-double-rod/unequal-double-rod-momentum",
+      "title": "5. 不等距双杆切割（L₁≠L₂ 广义动量守恒）",
+      "sha256": "de857bb4adad5bcc073c53b3d46416d961aac913e6587114c7e767373d7260cb",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/lc-free-energy-exchange",
+      "title": "理想 LC 无阻尼电磁振荡（E_E 与 E_B 互补转化）",
+      "sha256": "36baef00c7559ce70b57ba97d51fb8722b27603b9cc9b3919814b64ab154ad61",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/lc-lossless-detuned",
+      "title": "零电阻失谐 · 非吸引特解",
+      "sha256": "b03087ef49a09f552eff616338b7af85ba4ab58411294a2774661a218849c52c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/lc-lossless-resonance",
+      "title": "零电阻精确谐振 · 无有限周期稳态",
+      "sha256": "06cd5ed48bb694ba3856df2a2ff447b04ee222fddc738534dd3633e0c291f744",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/lc-zero-excitation",
+      "title": "零初态零驱动 · 无激发",
+      "sha256": "711e4565c0eb31625e72645f56c158540d185d246bc9b4953952c0dc3c24991c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-critical-decay",
+      "title": "临界阻尼 · 非振荡衰减",
+      "sha256": "11ec09c7f481a53e3f8d513d192ab332a5a0bbb2d24689f412ce321774d5d573",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-damped-decay",
+      "title": "有电阻 R 阻尼衰减电磁振荡",
+      "sha256": "f875831f6b1adbc008b1f6e32634fa3425cea1af6580a71a3233789060c50327",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-detuned-driven",
+      "title": "有阻受迫 · 失谐响应",
+      "sha256": "f9ff74ddd098970d17aeb3e7407911f79ffabd33dc42cdc854530e2f3fd963f9",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-overdamped-decay",
+      "title": "过阻尼 · 非振荡衰减",
+      "sha256": "f29c45f22cf074ca88980b86de4419e79cfa9df659da1e1f1e8c02ebc891842d",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-lc-rlc-oscillation/rlc-series-resonance-peak",
+      "title": "RLC 串联交流电谐振峰 (XL = XC, I=Um/R)",
+      "sha256": "c0786f951cc2534ba38b9c72f2e82dac9a75d166c513276674b3a5e131ab035e",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-transformer-grid/grid-10x-reference",
+      "title": "同功率 · 十倍升压基准",
+      "sha256": "d852c379b36e31db438580eb9cfa72a279bdfaf7eeff6f4a0c8865c16752f497",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-transformer-grid/grid-infeasible-request",
+      "title": "过载请求 · 无有效工作点",
+      "sha256": "2ccfba9273c48c01a9dd36debc960f5e19436a4f1cc7a9eda49789ce7bea08d9",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-transformer-grid/grid-zero-power",
+      "title": "零功率 · 效率未定义",
+      "sha256": "ed12f0c70ee4405a8fb6eb33d9570075100f14b1bd5258abe0149c268502e005",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-transformer-grid/high-voltage-10x-vs-20x",
+      "title": "远距离高压输电（升压比翻倍 → 线损降为 1/4）",
+      "sha256": "3061bf60101537970484497ffd285cb122f0e15005b86709cd01b4bdada0ac3b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-transformer-grid/multi-tap-dual-secondary",
+      "title": "双副线圈独立变压输出功率耦合",
+      "sha256": "42e46c70ed43b9a4ff2a6eb74f9e32bbd718ba1da09d5aa682ee5e0961d98b00",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-transformer-grid/multi-tap-open-load",
+      "title": "副路全部断开 · 有电压无电流",
+      "sha256": "8cb70ecf3ab8baab837f01e5342b77b57a7fc54bd9a5d6ee310f841b64bc77b2",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-transformer-grid/primary-resistor-parallel-users",
+      "title": "含原线圈串联电阻 R₀ 动态并入多用户（电表↑/↓实时标定）",
+      "sha256": "4f0ce07a6490568d9bffc75e1855354a1d60e7823cb01c1dfaba6389caf01776",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-wireframe-rotation/circle-gradient-flux",
+      "title": "圆形线框 · 梯度磁场",
+      "sha256": "337dfed09ba8c080fea2975e368ec837db6fc568df64dd4d794da529e8903604",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-wireframe-rotation/disk-driven-power",
+      "title": "圆盘恒速驱动 · 功率与力矩",
+      "sha256": "01022f9f03a791c03fd1f426d0213137d7330767a084b560615940cceb3adc53",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-wireframe-rotation/disk-reverse-drive",
+      "title": "反向转动 · 电动势与力矩反向",
+      "sha256": "c2d938b72142e96951a9456160da8bf49b372a9881e1cfaf2f945ce62d82041a",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-wireframe-rotation/dual-opposite-field-2x-emf",
+      "title": "反向双区域磁场穿越（同速切割因子 2 倍）",
+      "sha256": "4973b3a65c6ce7891737f8d4ccdd0c86cc918ba057867ced8bf0251eef9e3807",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-wireframe-rotation/faraday-copper-disk",
+      "title": "法拉第铜盘发电机（径向恒定电动势）",
+      "sha256": "e7783e472b954135de36aa8ec0fd5fbd41f8558d446c2b1ce88354b03debfb4b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-wireframe-rotation/rotating-rod-cutting",
+      "title": "金属杆绕端点 OA 匀速转动切割磁感线",
+      "sha256": "d266d6464d58acfd66ebdcc71ae33a0a5701ed807ff4af5eea822ecf08313992",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-wireframe-rotation/triangle-loop-linear-emf",
+      "title": "底边向下三角形线框落入匀强磁场",
+      "sha256": "b7f03bfbf5691a5adb4a709e8e49f147fbb20d262080537f5b9c0b50d69d87b7",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "em-wireframe-rotation/wireframe-offgrid-flux",
+      "title": "矩形线框 · 精确部分重叠磁通",
+      "sha256": "8b0c9974f49453cc9b5bb303d280e84ace7adca7931e9954826ee4fcb152e113",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "exp-electrical-error-lab/bulb-divider-vs-limit",
+      "title": "小灯泡非线性伏安特性：分压接法（0 伏起调）vs 限流接法",
+      "sha256": "9f146330c5ec80bad7b42e46f3897428509e426726528858f8234c757a877c02",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "exp-electrical-error-lab/caliper-micrometer-drill",
+      "title": "游标卡尺（50 分度）与螺旋测微器：分度和读数",
+      "sha256": "3154e1faab9eeac173037933bb1dcf8b9f2caa91ca17f6fb9fcc91776b7982f4",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "exp-electrical-error-lab/emf-voltmeter-across-source",
+      "title": "测电源 E,r 电压表直接并接电源（E_测 < E, r_测 < r）",
+      "sha256": "e9018b4d0c6540670a30e9141d816853fbcc9b2449521f2e82f97482294dc01d",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "exp-electrical-error-lab/half-bias-rg-bias",
+      "title": "半偏法测电流表内阻 R_g（严格偏小且随电源电压 E 增大趋近真值）",
+      "sha256": "835a319d65704aad7729479410f427f0fcd14ce94ce6ed8840f89ec9b998af94",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "exp-mechanics-error-lab/af-heavy-hanger-bend",
+      "title": "未满足 m ≪ M 导致 a-F 图像末端明显向下弯曲",
+      "sha256": "d9f7965bae993045e022a01e624509c6734272357d90260164f0098dea5691be",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "exp-mechanics-error-lab/af-ideal-compensated-origin",
+      "title": "恰当平衡阻力（小钩码近似过原点）",
+      "sha256": "4f1065439bb3d217dd591d4f2aef95a606ed218a42bb1ac7188e7abd3cc75eb4",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "exp-mechanics-error-lab/af-over-compensated-a-intercept",
+      "title": "倾角过大过度平衡（纵轴正截距 a₀ = g sinθ - f/M）",
+      "sha256": "b8119d20f306909d458810e59d392054b753af2f3de38eccc1851dab53acdfa9",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "exp-mechanics-error-lab/af-under-compensated-f-intercept",
+      "title": "未平衡摩擦力（横轴正截距 F₀ = f - Mgsinθ）",
+      "sha256": "683754800c84cd870c03c086f4afcfb9158d4d7bfc1bbf7692192c48d528518a",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-block-conveyor/conveyor-horizontal-startup",
+      "title": "1. 水平传送带从静止加速至共速",
+      "sha256": "8bb1f565f884ce258ca1c79b77fd78241f8b1c8dce131e01357eaff395187065",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-block-conveyor/conveyor-inclined-downward-break",
+      "title": "2. 倾斜向下传送带共速摩擦力突变",
+      "sha256": "bce371ab4ec0c8a2c75194ecad7f7bd5ff68293233145bcb9d76b6f6d38f82a3",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-block-conveyor/conveyor-misconception-positive-friction",
+      "title": "3. 易错反例：滑动摩擦力也可以做正功",
+      "sha256": "e3cfd6416973b13b56e7fe51d06f129072d1296bef7ef2bc971a3d21c3e0b02c",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-block-conveyor/plank-smooth-ground-momentum",
+      "title": "4. 光滑地面板块滑行至共速",
+      "sha256": "c23a873daf30a39f249aaf4b2698bb531ac56b7d3feb774b7b400d24f6391b76",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-collision-recoil/boat-person-recoil",
+      "title": "人船反冲（质心位置严格恒定）",
+      "sha256": "598edaaef929ac1573e19e30adaf673d2545756d01b98f36fc0007d122b262e0",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+    },
+    {
+      "id": "mech-collision-recoil/boat-zero-speed",
+      "title": "人船零速度静止",
+      "sha256": "d2a1ffd0d55f3c84f9a1521f97744b37e2c103605d8141d7748316d65b8d8478",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+    },
+    {
+      "id": "mech-collision-recoil/elastic-1d-heavy-hits-light",
+      "title": "一维大碰小 / 动碰静恢复系数 e",
+      "sha256": "00752632a141b1e533ed25c227018710c48bb796a90acb72ad531183ae1fb833",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+    },
+    {
+      "id": "mech-collision-recoil/oblique-equal-mass-elastic",
+      "title": "等质量二维弹性斜碰（垂直分离 90°）",
+      "sha256": "cab092cfebba5cf7529d71acf269879ec647174efaa095104117bc2d4475ef54",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+    },
+    {
+      "id": "mech-collision-recoil/oblique-grazing",
+      "title": "精确擦边：b 等于两球半径和",
+      "sha256": "9ca6a4c7e6fefaf4bcdd1f446db095e54d2923d3fab0785f545c41e9f4320a66",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+    },
+    {
+      "id": "mech-collision-recoil/oblique-miss",
+      "title": "未命中：b 大于两球半径和",
+      "sha256": "27e34ad9ac9f5382c4fd3a2833466a107fcda70ee7f64d0924e1533495bcd278",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+    },
+    {
+      "id": "mech-conical-turntable/conical-pendulum-rest",
+      "title": "6. 圆锥摆竖直静止支",
+      "sha256": "f01f0a7bb0dc9960c27711e41fed2403367037210e441aebc0aeb6ca34e8c7d0",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-conical-turntable/conical-pendulum-steady",
+      "title": "3. 圆锥摆定态张力与周期关系 (ω = √(g / (L cosθ)))",
+      "sha256": "7a25a2b1206d4b2d3b1ecd9f9eae8bef8cb658740a58eeed92b9bd681148a755",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-conical-turntable/turntable-a-dominant",
+      "title": "4. A 质量半径乘积主导（B 反向）",
+      "sha256": "91b2fac038792902a8e0219abbb226a40be64523bde8e457426b0d7f3f9df40b",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-conical-turntable/turntable-balanced",
+      "title": "5. mA rA=mB rB：无有限滑移临界",
+      "sha256": "1f0812683f78a5905a87b2ea1f89bc3c7c85f8c784afd864fd261784479b184f",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-conical-turntable/turntable-breakout",
+      "title": "2. 超过极限角速度 ω₃：真实二维滑移",
+      "sha256": "98fab0a41aaeb593948709f8a5121faed03b834d7ff2ab3a5290c979a48a3e80",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-conical-turntable/turntable-friction-flip",
+      "title": "1. 圆盘 A 静摩擦反向（仍共转）",
+      "sha256": "84a825cee86747e932d083c79eee3b1ed414778ffed2801c45299390dbb59007",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-constrained-velocity/boat-dock-winch",
+      "title": "1. 河岸定滑轮收绳拉船（变加速靠岸）",
+      "sha256": "2dd59e75b67d826c44af18c4d190869da0dbe705ef1b8762c82e36c3bf7e7c9d",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-constrained-velocity/dual-rope-asymmetric",
+      "title": "4. 双绳不等速收绳拉物",
+      "sha256": "417dc4757fc1b2acd95c2d145e5294670d66eaa85a91ee0ad0eabc4db65c0d69",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-constrained-velocity/ladder-sliding-wall",
+      "title": "2. 靠墙直杆两端关联下滑",
+      "sha256": "13b7942aebfdc26aaffeb73f64bb0925fd1122eb0ded81155fb043a1746b2b9b",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-constrained-velocity/wedge-vertical-rod",
+      "title": "3. 倾斜劈面推竖直轻杆（法向速度相等）",
+      "sha256": "1a38a9e9669a21898866441aa51e3c4da4161540cc6fd7b69e72b95fabf24769",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-dynamic-equilibrium/active-pulley-symmetry",
+      "title": "2. 活结轻滑轮等张力律 (T₁ ≡ T₂)",
+      "sha256": "7f10fcc8ec8f145f156a766a1fbe341549fc014451c9cacd8d9bc4420d55c276",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-dynamic-equilibrium/dead-knot-triangle",
+      "title": "1. 死结旋转拉起：矢量三角形与极小拉力 (F₂⊥F₁)",
+      "sha256": "69a0c6ca3b239f1ef855f2bb5c483a2c455628432262a133931ef61a8b086adf",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-dynamic-equilibrium/fixed-rod-support-moment",
+      "title": "6. 定杆：任意方向支承力与力矩",
+      "sha256": "cc2c55e8b55d84ceddbb5a650d330585217b9ff2b8cd3d06a0eb87f1544bced0",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-dynamic-equilibrium/hemisphere-suspended-rope",
+      "title": "4. 光滑半球悬绳：相似三角形",
+      "sha256": "93d59efe5b85d7e715672671269c1d1fc46e16ee623954799deaffc8678b32fc",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-dynamic-equilibrium/hinged-rod-compression-tension",
+      "title": "5. 动杆：二力杆受压与受拉",
+      "sha256": "f32d3bd9e9f3780758827c4db5176fe58e85998059d6c3793aff8386e549de10",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-dynamic-equilibrium/similar-triangle-support",
+      "title": "3. 光滑斜面与水平拉力",
+      "sha256": "2308151976a5eb813354f7b3e29abeff76963082266bb54122ec3df7966321b2",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-kinematics-chase/both-braking-lock",
+      "title": "3. 同向双车紧急刹车（单向零速锁止）",
+      "sha256": "8449feb448ad8fd3d12a2607b30118d6e744428736bb749498cf54eaa078ce7f",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-kinematics-chase/brake-safe-margin",
+      "title": "1. 反应后制动追及匀速车（安全间距）",
+      "sha256": "c527497c2807b356c8b03a8fad22d4e198610db77dd3ca7187d1ed98b5c0346b",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-kinematics-chase/catchup-acceleration",
+      "title": "2. 静止加速追及匀速目标 (Δx极大值与相遇)",
+      "sha256": "cb8b1d718be888b3e8fe67b2eb59639e1d713ef58c202033d0fe1c4e937cadd3",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-projectile-coupling/flat-throw-onto-37deg",
+      "title": "1. 平抛落 37° 斜面（飞行时间 t=2v₀tanθ/g）",
+      "sha256": "a0ff74260d75d76406c018a40025257b215b1cb18205c9cb9044bb2978447642",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+    },
+    {
+      "id": "mech-projectile-coupling/semicircle-trough-hit",
+      "title": "2. 水平抛射进入半圆弧槽",
+      "sha256": "e488b2e51457e23890ec20e888bef87c998315ffc16f2b27071a20436dda7729",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+    },
+    {
+      "id": "mech-shm-resonance/damped-phase-spiral",
+      "title": "阻尼单摆与相空间螺线收敛",
+      "sha256": "4df64e760f961894f328ba1331eff1fadecda7cbf98903b01d0c71ad05b34870",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-shm-resonance/forced-resonance-peak",
+      "title": "受迫振动与线性理论幅频峰",
+      "sha256": "497e3bf48b705beeeeba7f3652005c5f3d2bcee79cd70f06127f869c95a348a4",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-shm-resonance/large-angle-nonisochronous",
+      "title": "大角度非线性摆 vs 谐振幽灵摆 (60°)",
+      "sha256": "3245fced7caca8fe4f8aa659ce6e5b3c4f131c720dfe85c02aeaab456cf80226",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-shm-resonance/small-angle-pendulum-reference",
+      "title": "小角单摆等时性与参考圆对照 (2°)",
+      "sha256": "499a0562a55e40b7365d90d3c9ddd1d9f0405e807e72d508e422915a7dded7ad",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-shm-resonance/undamped-resonance",
+      "title": "无阻尼 · 线性共振奇点",
+      "sha256": "4fc0a04ee53821104e2218d8ee94e6082f63fc9dd9da9258c6c95c788115fd97",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-shm-resonance/zero-angle-equilibrium",
+      "title": "零初角 · 稳定平衡",
+      "sha256": "23fc85d20bbf2e5ce3745026394845bbeb881ea6bc0f5e070df6133d33eede10",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-spring-separation/external-pull-early-sep",
+      "title": "3. 施加恒定拉力提前分离（压缩区尚未回原长即脱开）",
+      "sha256": "e5a2bec8995d7dba093b61186f31693ebdef3abee54c39ad76e1b8028219fb88",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-spring-separation/horizontal-natural-length-sep",
+      "title": "1. 水平弹簧双物块无外力分离（原长处 F_N = 0）",
+      "sha256": "ee025605da1af36d97197208070008baf8b00e524004028fa6d35b509f7a8d88",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-spring-separation/incline-spring-sep",
+      "title": "2. 30° 光滑斜面上并排接触双块",
+      "sha256": "b1a64b79e6c1dad8e05588a6333edcba5491434b1f5cc3e920ea8597f17f954d",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-spring-separation/spring-initial-release",
+      "title": "6. 初始接触不可行（立即分离）",
+      "sha256": "cefa4242ecd2eb7810ed16bd9eaffafe9e6ed9259541537b18575db62c65e68d",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-spring-separation/spring-recontact",
+      "title": "4. 斜面分离后首次再接触",
+      "sha256": "73a209a6c11ef5ecece6e7913e90c4837b1391f3ec90bc267a5f4384f6e96e36",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-spring-separation/spring-zero-tangent",
+      "title": "5. 原长处零力转折（不分离）",
+      "sha256": "3945c7048f313b984a8c3e4a632a22e0f2f839a7f9a5277b19f2067e8fce73ef",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-vertical-circular/inner-loop-critical",
+      "title": "4. 内轨临界完整圆周（最高点 N=0）",
+      "sha256": "c553276f147876599ab93c1fbd1e2bf0153b773dcb7b127199656d392f3d890f",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-vertical-circular/inner-loop-side-turn",
+      "title": "6. 内轨侧点零力折返（v=0）",
+      "sha256": "6af78d7de11a0e66de7bf4ae49c185d1598d39c3bab4672d2ffc9d124b81df71",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-vertical-circular/inner-loop-subcritical",
+      "title": "2. 竖直内圆轨道脱离（√2gR < v₀ < √5gR）",
+      "sha256": "afd43e2890afcf0c81bfc0ddf4987cc163304d888e1bf9b49b15881a3b694b3a",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-vertical-circular/light-rod-full-loop",
+      "title": "3. 双边轻杆完整圆周（可压可拉）",
+      "sha256": "c568365236d25f1cbd1a3746121233d3315f75b000050397273436df7665da3d",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-vertical-circular/outer-launch-release",
+      "title": "5. 外凸起始接触不成立（t=0 脱离）",
+      "sha256": "f892471cef83048102583c0c866c63ed2fd12c0c0c822e3a0aebe170a1e6e6ee",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "mech-vertical-circular/smooth-dome-derail",
+      "title": "1. 光滑半球面微扰下滑（近似 cosθd=2/3）",
+      "sha256": "0cd60d0614fab0e5ed8e94a5b8e67096fa2bd17b67550bbdd22aca4dd6045ecf",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "modern-nuclear-recoil-decay/half-life-mc-ensemble",
+      "title": "半衰期蒙特卡洛统计规律（N₀=1600 可重复确定性 PRNG）",
+      "sha256": "6a5600f76f6a6eca3556814dcd2450249ef61dc30718c2c947abd58141e264f3",
+      "authorization": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY"
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+      "title": "红光 650 nm 照射锌板：低于截止频率不产生光电流",
+      "sha256": "f493fecbc085acf132aba1bae3b3cf835c8345e0ab3d9ae8eeaa681b7e33ca5a",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+      "title": "钠阴极 · 同频率强光与弱光",
+      "sha256": "fc825d4653d2201ae11fdb93edccbb9a616019a2f320044baea6e937677da933",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-shutter-closed",
+      "title": "钠阴极 · 405 nm 关光",
+      "sha256": "3c02178d531c22faaa79fb7ee062c952f51d8b77690498bbe4b15b2158fbacfc",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "modern-photoelectric-compton/photoelectric-sodium-violet",
+      "title": "钠阴极光电效应：405 nm 紫光遏止电压 U_c 与 E_km-ν 直线",
+      "sha256": "6fe548995b8b459c4b5e4a6bcdfc853187de6f410bbfe2f0dc74e299806c4930",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+      "title": "玻尔氢原子 n=6 能级跃迁：巴耳末四条可见光谱线与单/多原子对比",
+      "sha256": "bff9e8bd75375777c56bca9248e52d7cac47b860458a5d59e1f7cf428ad08b52",
+      "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY"
+    },
+    {
+      "id": "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+      "title": "实物电子 vs 光子激发对照（12.5 eV 探针入射基态氢原子）",
+      "sha256": "e1f27ef03094fbb8fc2a8dd161bdd1f98e92d95201d1e24be8fb39a73296514c",
+      "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY"
+    },
+    {
+      "id": "optics-wave-interference/air-wedge-concave-defect",
+      "title": "工件表面凹坑缺陷检测（条纹向薄端弯曲）",
+      "sha256": "02265f9bd49231106105adccf93ce4f870791ef6233306080d9beecbd6b5fec7",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/air-wedge-flat-fringes",
+      "title": "空气劈尖等厚干涉条纹（Δx = λ/(2n tanα)）",
+      "sha256": "f7beaf768ce0efef9c71ebb0fcb198c32ec9be467d518b11bbd1803e7ca5dbb6",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/grating-missing-order-3",
+      "title": "夫琅禾费光栅缺级现象（d/a = 3 → 第 3、6 级严格消光）",
+      "sha256": "46942c1b5f7222493afab333de66c08be88351d476e502ba3028e88860fdc1dd",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/grating-overlap-invalid",
+      "title": "重叠狭缝 · 无效几何",
+      "sha256": "ef096ec0acb295843fa9df3d272ca2ab1c95bbcda579145fb426ab78eec87921",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/grating-rational-missing",
+      "title": "光栅 d/a=2.5 · 缺级 5、10",
+      "sha256": "1f762f3c8913381b378350587509d069801d55ff5b0585c2118dab5a18c786e4",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/grating-single-slit",
+      "title": "单缝衍射 · 无光栅级次",
+      "sha256": "52b45b6b265974421f59ff66b93873ad88f3c6f838f2d806ff296bdce0e52270",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/newton-bright-center",
+      "title": "牛顿环 · 无相对半波损失",
+      "sha256": "ef8e6e43b5a40a52922722d19dd5eb0fc3b8e8bf5edf7cde6d88798163bba46b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/newton-dense-outer-rings",
+      "title": "牛顿环 · 外圈密集的分辨率边界",
+      "sha256": "313ba775f511d6532757079497f3e8a5e9258c974c5c7b56ffa617c2cdf34328",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/newtons-rings-standard",
+      "title": "牛顿环（中心暗斑 + 内疏外密 r_k ≈ √(kRλ)）",
+      "sha256": "f83c63281081ba775f5ac42a67426fa8e0ed86ac6e2c23c13f5d66687df9c11b",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/wedge-convex-defect",
+      "title": "微凸起 · 等厚点向厚端移动",
+      "sha256": "c2c1db05a5697d8af90fa5e9f4bb46c0639ec30ce4a2fe936fd37389576bddae",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "optics-wave-interference/wedge-zero-angle",
+      "title": "零夹角 · 无周期条纹",
+      "sha256": "4eecc4462691719f26c16aaeeae769471bd45063a23f382441844aaa4e4b0fe0",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "stse-em-devices-suite/flowmeter-open-circuit",
+      "title": "电磁流量计：开路电压与体积流量",
+      "sha256": "bba436def6e0d355bb2d11c736bb62af798bc9d8fa4c2a3bc08b955c0d98cdac",
+      "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY"
+    },
+    {
+      "id": "stse-em-devices-suite/hall-electron-vs-hole",
+      "title": "霍尔元件载流子极性翻转（N 型电子 vs P 型空穴）",
+      "sha256": "58ba18e117b9a8e4ff6ad544aa49abe26142a2d26e540ca91f31e1aa9bb34618",
+      "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY"
+    },
+    {
+      "id": "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox",
+      "title": "圆轨相位比较：初始切向增速",
+      "sha256": "298e8f4fe6d7fd017a0dded57e3f1b6616865e4eede6ecfb5be22e3b45baa59b",
+      "authorization": "AUTHORIZED_PAUSED_CLASSROOM_ONLY"
+    },
+    {
+      "id": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce",
+      "title": "磁瓶往复反射约束（θ = 52° > 逃逸锥角 38.7°）",
+      "sha256": "4b5719901a6758c4cbf06dac38e25255d0cf7b9fe297f5475d1f1af0dc1d3a86",
+      "authorization": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs",
+      "title": "卡诺非法边界 · T_H≤T_C",
+      "sha256": "b125763d846b6aadebe89b4ad8f5a3372bfe6cbfd0efa1a6db5628e1e05949ee",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/carnot-ideal-cycle",
+      "title": "卡诺理想热机循环（η_C = 1 - T_C/T_H）",
+      "sha256": "d8e1ffe866b6b7663375c2f26ac0e1b24f46e4e755adc6937d9e50585c2719a4",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell",
+      "title": "300 分子二维硬盘 MD（麦克斯韦速率分布与器壁压强）",
+      "sha256": "e03296785fa5a7daec1b828a09a4ee1b421f5fd1109f0e3df753c7a3100fcedf",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-400-pollen",
+      "title": "400 气体圆盘 + 重花粉",
+      "sha256": "1491ae5577a335bb1b09b39815260c7ce7aa70f165d8c639352be1a0dd78f4a2",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/md-fast-sample",
+      "title": "200 圆盘 · 初速 2 倍",
+      "sha256": "89b8d64a9d5d868647b377de3d0366e8c519169970d0fcb4f84dd788cd6be8c6",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle",
+      "title": "P-V 矩形热力学循环（四段功热账本拆解）",
+      "sha256": "cba83dd4b8212b0a9ca9b642edc64e805edd4404d5a629a2f7f46dc012bd6adb",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-cycles-kinetic-md/rect-pv-wide",
+      "title": "矩形循环 · 实际高温由 PV 决定",
+      "sha256": "eb0f9aa5ba60cfeb95f73729fd6cf1542a8e586495b2a9934bd9399c037c79f5",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-piston-gas-laws/cylinder-cooling-hit-pin",
+      "title": "热汽缸降温 · 触及下卡口",
+      "sha256": "98d907b638d2369e602130e83897d1f32a349190c85e3aef6eafe11c4768e33b",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-piston-gas-laws/cylinder-pin-detach",
+      "title": "下卡口 · 等容升温后等压膨胀",
+      "sha256": "106345f19001c838fdedd3d92cd35994a080f370493166713ccad809b07a6f0b",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-piston-gas-laws/mercury-horizontal-reference",
+      "title": "水平管 · 原始参考状态",
+      "sha256": "b639e566d5e49243c338472450b44cb043f492785aaf2f06be8f24c6151d1d5a",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-piston-gas-laws/mercury-spill-conserved",
+      "title": "竖直倒置 · 溢出后守恒",
+      "sha256": "65894c40d6a6fc92140c69b76894b994d503275123a0a28671b9b215f67166f4",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-piston-gas-laws/mercury-tube-inverted-spill",
+      "title": "倾转水银柱玻璃管（开口向上/水平/倒置溢出判别）",
+      "sha256": "525dbdfcb19059414450246a85d429f2ccc9e76c5e89413f4c719c77c07b2127",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-piston-gas-laws/pump-injection-stages",
+      "title": "打气 · 五次等温操作",
+      "sha256": "e8117456bc756c22298b58ac74a2c3c055dae45e7ead3c5a7042f616862f6ab8",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-piston-gas-laws/pump-zero-stroke",
+      "title": "零次操作 · 大气压初态",
+      "sha256": "f4268957b0da6f069a63f82d0514fb59ec9334ff53365b2a9e8526f1d86d1e7e",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "thermo-piston-gas-laws/vacuum-pump-boyle-strokes",
+      "title": "变质量抽气机连续抽气 k 次（P_k = P₀(V/(V+ΔV))^k）",
+      "sha256": "b1c83b2b5fd88d3b9f71c34a8590b40dbeb4471070eb56dba3ab3e9a3d181583",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK"
+    },
+    {
+      "id": "wave-2d-ripple-fdtd/fdtd-double-slit-fast",
+      "title": "高速双缝 · 实测屏面",
+      "sha256": "a5dc7806836bb99e2c95734d4c07b3eae8ffc571f7d791ef3c7e87b3a0f6e2a2",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-2d-ripple-fdtd/fdtd-double-slit-interference",
+      "title": "2D FDTD 双缝干涉（近轴条纹间距 Δy≈Lλ/d）",
+      "sha256": "f4eedf041a4b8404dde4a1c3a15b4d5e43272ef64e46f876bdfe268d5b2c460f",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend",
+      "title": "小障碍物绕射与波后填补对比",
+      "sha256": "0053b0fbdeab4617f457736f3b2774cf99d900f2fd74c31d367483daaa750e91",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-2d-ripple-fdtd/fdtd-overlap-invalid",
+      "title": "反例 · 重叠双缝请求",
+      "sha256": "25ffbcaf7a32c593e5ad2891bd8939326141b95d6432fca1bf58bf183affa340",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-2d-ripple-fdtd/fdtd-refraction-snell",
+      "title": "波速梯度斜界面折射（c₂ = c₁ / n，波长缩短偏折）",
+      "sha256": "5c1a6a080d481b06e6685d041e02fcc1b5a23b24c2504ac987b5ed5d667e99ca",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction",
+      "title": "单缝显性衍射（狭缝宽度 a ≈ λ）",
+      "sha256": "5f6ca1c856a3826efeda23ae17b813ca5a2c94fea0f1f575a14f5801a3145cdc",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/causal-wavefront-left",
+      "title": "8. 向左起振 · 左侧质点延迟",
+      "sha256": "278949656ccca2998191f2c4041c8df615bba1cbf3c3c3bb7f2215ab2bc3f619",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/causal-wavefront-startup",
+      "title": "2. 波源起振因果波前传播",
+      "sha256": "09be82b7b78eaf3d20d414a1eeb78a90887f0b734506df091f71af02374d0bfd",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/doppler-moving-source",
+      "title": "5. 运动波源多普勒效应（波前挤压）",
+      "sha256": "e7835938c4b0882099f2d7f0d2c876c5e78506d21a6e0310c4ccffbfedda4f56",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/doppler-offaxis",
+      "title": "12. 斜向接收 · 延迟相位",
+      "sha256": "f402f7ad717d6a1f48488cf2e2fc5e6713ff9ecdff198db95c857c2fa2ed4080",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/doppler-sonic-boundary",
+      "title": "11. 声速边界 · 前方周期接收无定义",
+      "sha256": "81f2d297df0b8fdd5cd667aa2a26dafc886c31ce8d73c6193780b2bff1d16feb",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/doppler-two-branches",
+      "title": "13. 超声速 · 双传播分支",
+      "sha256": "e2d6ebc7f7596e19bf19a7603b133c4d0e79b7b12bc6d5c710734ecab9412614",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/interference-anti-phase-misconception",
+      "title": "4. 反例辨析：反相波源中垂线相消",
+      "sha256": "cafa8b24dc9ec53f3826cf66b128ae067701de11b0826b01d0e5102d10d93a87",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/interference-causal-two-arrivals",
+      "title": "10. 因果干涉 · 两次抵达",
+      "sha256": "2de945e277fe0775a150944a3dc70040924c2be5c50f1e9209d53aa623ec8b0d",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/interference-in-phase",
+      "title": "3. 双波源同相水波干涉",
+      "sha256": "728e8035904bc5a250564fec55ce3fc23e7a5c998bb6dda040a9c9f1bbea1857",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/standing-wave-node",
+      "title": "9. 驻波波节 · 始终静止",
+      "sha256": "614c70ecc508219993582ba71cba5671818e1dc66328aefd34140cec69495946",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/standing-wave-nodes",
+      "title": "6. 等幅相向行波叠加形成驻波（固定波节与波腹）",
+      "sha256": "d7b5ade54a2918ef543c860cb5fb0acc80b1d5ff973cff09d0e2369ca845221c",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/supersonic-mach-cone",
+      "title": "7. 超音速波源与马赫锥 (vs = 1.15 v波)",
+      "sha256": "5949ec5467d40efaa8d3a78015e6c69c008dba5301daa6992d06eb5aeed6224d",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    },
+    {
+      "id": "wave-vibration-coupling/transverse-slope-rule",
+      "title": "1. 波形传播与上下坡法判振向",
+      "sha256": "b089e568b877333cbf3bbf88bbb23ffcd729260d2b345364cc17cc3b3636a341",
+      "authorization": "MODEL_LOCAL_CLASSROOM"
+    }
+  ]
+}
