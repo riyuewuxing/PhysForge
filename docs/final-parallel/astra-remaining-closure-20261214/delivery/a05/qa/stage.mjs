@@ -61,7 +61,7 @@ function visibleStage(cv){
  const inner=get('stage-canvas-box'),boundary=[clip[0]+inner.clientLeft,clip[1]+inner.clientTop,inner.clientWidth,inner.clientHeight];
  let stage=intersection(intersection(raw,boundary),[0,0,W,H]);
  const fixed=['topbar','topbar-transport','left-catalog-rail','right-control-panel','stage-tool-dock','b2-component-toolbar',
-   'floating-scope-dock','fullscreen-formula','fullscreen-controls','fullscreen-title','e10-legend-stack','three-axis-widget','three-vector-legend','e10-focus-legend'];
+   'floating-scope-dock','btn-expand-oscilloscope','fullscreen-formula','fullscreen-controls','fullscreen-title','e10-legend-stack','three-axis-widget','three-vector-legend','e10-focus-legend'];
  const candidates=fixed.map(k=>[k,box(get(k))]);
  for(const el of document.querySelectorAll('[data-scalar-group]>button,[data-scalar-group]>div,[data-testid=three-stage-container] .pf-floating-glass'))candidates.push([el.dataset.testid||el.id||el.parentElement.dataset.scalarGroup||'plate',box(el)]);
  const controls=candidates.filter(q=>q[1]&&area(q[1])>0);
@@ -89,7 +89,29 @@ const steps=async({p,row,visible,tap,use,tools,shot,model,preset,width,height,to
  const base=phase==='baseline';
  const cold=await shot('open');
  assert.equal(cold.preset,preset);
+ const testGroups=async label=>{
+   const btns=p.locator('[data-scalar-group]>button').filter({visible:true});
+   const boxes=await btns.evaluateAll(els=>els.map(el=>{
+     const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+     return {id:el.dataset.testid,box:[b.x,b.y,b.width,b.height],hit:el.contains(document.elementFromPoint(x,y))};
+   }));
+   (row.groups??={})[label]=boxes;
+   if(!boxes.length)return;
+   assert.ok(boxes.every(b=>b.hit),JSON.stringify(boxes));
+   for(let i=0;i<boxes.length;i++){
+    const button=btns.nth(i);
+    await use(button);
+    const editor=p.locator('[data-testid^=direct-scalar-value-]').filter({visible:true}).first();await editor.waitFor();
+    const current=await editor.getAttribute('name');
+    const submit=editor.locator('xpath=ancestor::form').locator('button[type=submit]');
+    await submit.scrollIntoViewIfNeeded();
+    const ok=await submit.evaluate(el=>{const b=el.getBoundingClientRect();return el.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2))});
+    assert.ok(ok,boxes[i].id+' '+current+' submit occluded');
+    await editor.press('Escape');await editor.waitFor({state:'hidden'});
+   }
+  };
  if(model===grid){
+  if(width>=1000)await testGroups('workbench');
   await tap('btn-fullscreen-speech');await p.waitForFunction(()=>!!document.fullscreenElement);
   const panel=visible('fullscreen-formula');
   await panel.waitFor();await pause(p);
@@ -119,6 +141,7 @@ const steps=async({p,row,visible,tap,use,tools,shot,model,preset,width,height,to
    const size=(await inspect())[part];if(!size||size[2]-size[1]-size[0]<2)break;await down(el);
   }
   row.after=await inspect();await shot('values');
+  if(width>=1000)await testGroups('stage');
   if(!base){
    const a=row.after;
    assert.ok(a.lines.length);
@@ -134,7 +157,19 @@ const steps=async({p,row,visible,tap,use,tools,shot,model,preset,width,height,to
   }
   await tap('btn-exit-fullscreen-speech');await p.waitForFunction(()=>!document.fullscreenElement);return;
  }
- if(model!==thermal||base||lane==='sizes')return;
+ if(model!==thermal||base)return;
+ if(lane==='sizes'){
+   if(width===768&&ctrl(cold,'btn-expand-oscilloscope')){
+    const a=ctrl(cold,'stage-tool-dock'),b=ctrl(cold,'btn-expand-oscilloscope');
+    assert.ok(a[0]+a[2]<b[0]);
+    await tap('btn-expand-oscilloscope');
+    const expanded=await shot('scope');
+    const scale=ctrl(expanded,'floating-scope-dock');
+    assert.ok(scale&&scale[1]+scale[3]<a[1]);
+    await tap('btn-toggle-oscilloscope');
+   }
+   await testGroups('compact');return;
+ }
  assert.ok(ctrl(cold,'right-control-panel'));
  assert.equal(!!ctrl(cold,'floating-scope-dock'),row.approval==='FULL_ADVANCE');
  await tools('btn-tools-parameter-panel');await p.getByTestId('right-control-panel').waitFor({state:'hidden'});
@@ -157,6 +192,9 @@ const steps=async({p,row,visible,tap,use,tools,shot,model,preset,width,height,to
     return String(Number((v+step<=Number(e.max)?v+step:v-step).toFixed(6)));
  });
  if(preset==='md-400-pollen'||preset==='carnot-ideal-cycle')await shot('editor');
+ const close=visible('btn-close-parameter-panel');
+ const canClose=await close.evaluate(el=>{const b=el.getBoundingClientRect();return el.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2))});
+ assert.ok(canClose,'local editor hides inspector dismiss');
  await editor.fill(newValue);
  await use(editor.locator('xpath=ancestor::form').locator('button[type=submit]'));
  await editor.waitFor({state:'hidden'});
