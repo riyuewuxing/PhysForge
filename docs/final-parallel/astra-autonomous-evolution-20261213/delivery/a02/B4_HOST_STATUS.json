@@ -1,0 +1,12 @@
+[
+  [
+    "apps/web/src/components/SimulationStage.tsx",
+    "    return onB4ClassroomHanReady(document.fonts, () => {\n      const current = latestRef.current;\n      if (current.plugin.meta.id === B4_CLASSROOM_HAN_MODEL && !current.isPlaying &&\n          simStateModelIdRef.current === current.plugin.meta.id &&\n          simStateResetNonceRef.current === current.resetNonce) {\n        b4StatusRepaintRef.current?.();\n      }\n    });",
+    "    const repaint = () => {\n      const current = latestRef.current;\n      if (current.plugin.meta.id === B4_CLASSROOM_HAN_MODEL && !current.isPlaying &&\n          simStateModelIdRef.current === current.plugin.meta.id &&\n          simStateResetNonceRef.current === current.resetNonce) {\n        b4StatusRepaintRef.current?.();\n      }\n    };\n    const stop = onB4ClassroomHanReady(document.fonts, repaint);\n    window.addEventListener('pf-rigid-status', repaint);\n    repaint(); // resolve a cold load which completed before this effect mounted\n    return () => { window.removeEventListener('pf-rigid-status', repaint); stop?.(); };"
+  ],
+  [
+    "apps/singlefile-exporter/src/SingleFileApp.tsx",
+    "  const syncPlot = () => {",
+    "  useEffect(() => {\n    if (!mechanicsSlice) return;\n    const repaint = () => { if (!latestRef.current.isPlaying) drawCanvas(); };\n    window.addEventListener('pf-rigid-status', repaint);\n    repaint();\n    return () => window.removeEventListener('pf-rigid-status', repaint);\n  }, []);\n\n  const syncPlot = () => {"
+  ]
+]

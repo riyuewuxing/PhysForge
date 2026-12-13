@@ -1,5 +1,5 @@
 import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
-import { ensureRapierLoaded } from './rapierLoader.js';
+import { ensureRapierLoaded, getLoadedRapier, getRapierLoadError } from './rapierLoader.js';
 import { b4InclinePrintLabels, b4StockInclineSlide, b4StockInclineTypography } from './inclineReadout.js';
 import { b4CollisionInboardLane, b4MassCaptionBounds, b4PaintedBlockBox, layoutB4ClassroomSpeeds,
   cradleVelocityFontPx,layoutCradleLabels, type B4SpeedLabel, type CradleLabel } from './cradleLabelLayout.js';
@@ -16,6 +16,14 @@ import {
   type SandboxParams,
   type SandboxState
 } from './engine.js';
+
+// The lab can load while the physical clock is paused. Loading the module
+// is not the same as binding this particular state to a collision world.
+export function rigidStatusLabel(state: Pick<SandboxState,'terminal'|'rapierActive'|'t'>): string {
+  if (state.terminal==='engine-unavailable'||getRapierLoadError()) return '刚体引擎加载失败 · 请复位重试';
+  if (state.rapierActive) return state.t===0 ? 'Rapier2D WASM 已绑定 · 待运行' : 'Rapier2D WASM 刚体内核已接管';
+  return getLoadedRapier() ? 'Rapier2D WASM 已就绪 · 待首步绑定' : 'Rapier2D WASM 准备中 · 暂停计时';
+}
 
 const paramSchema: readonly ParamFieldSpec<SandboxParams>[] = [
   {
@@ -374,7 +382,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     return [
       {
         id: 'sandbox-momentum',
-        label: `碰撞动量与能量监测（${state.terminal==='engine-unavailable'?'加载失败，请复位重试':state.rapierActive ? 'Rapier2D WASM 已接管' : '正在按需加载 WASM，物理时间暂停'}）`,
+        label: `碰撞动量与能量监测（${state.terminal==='engine-unavailable'?'加载失败，请复位重试':state.rapierActive?'Rapier2D WASM 已接管':'初态未绑定 · 首步检查内核'}）`,
         latex: '\\begin{gathered}p_x = \\sum m_i v_{ix}\\\\E_k = \\sum (\\frac{1}{2}m_i v_i^2+\\frac{1}{2}I_i\\omega_i^2)\\end{gathered}',
         substitutedLatex: `p_x = ${(obs.totalMomentumX ?? 0).toFixed(2)}\\text{ kg}\\cdot\\text{m/s},\\; E_k = ${(obs.kineticEnergy ?? 0).toFixed(2)}\\text{ J}`
       },
@@ -582,7 +590,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     const rail = params.scenario==='newtons-cradle' && state.rapierActive ? cradleReadings(state) : null;
     ctx.fillText(
       rail && rail.railOffsetM>0 ? (rail.railClearanceM>0 ? '末球已越轨端' : '末球球心已过轨端')+' · vᵧ='+rail.lastBallVy.toFixed(2)+' m/s' :
-      `引擎状态：${params.scenario==='spring-oscillator'?'理想简谐运动解析流':params.scenario==='atwood-constrained'?(state.terminal==='pulley-contact'?'首次接触滑轮 · 碰撞前一瞬':'Udwadia-Kalaba 轻绳约束'):state.terminal==='engine-unavailable'?'刚体引擎加载失败 · 请复位重试':state.rapierActive?'Rapier2D WASM 刚体内核运行中':'等待 Rapier2D WASM · 物理时间暂停'}`,
+      `引擎状态：${params.scenario==='spring-oscillator'?'理想简谐运动解析流':params.scenario==='atwood-constrained'?(state.terminal==='pulley-contact'?'首次接触滑轮 · 碰撞前一瞬':'Udwadia-Kalaba 轻绳约束'):rigidStatusLabel(state)}`,
       18,
       teachingType?.statusBaseline ?? 26
     );
