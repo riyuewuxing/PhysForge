@@ -1,0 +1,181 @@
+{
+  "product": "f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed",
+  "prior": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+  "source": "cb392cf6edb5dacc92925abe791b47a3edf9e8de",
+  "rows": [
+    {
+      "id": "helmholtz-uniform-core-3d",
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "visibleFieldLines": 7,
+      "maxSpeedError": 5.995204332975845e-15,
+      "digest": "4103cd3f6ed5cc50190515329f852be680ec183ab17932c6695cd46a8ad1b520"
+    },
+    {
+      "id": "single-loop-biot-savart",
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "visibleFieldLines": 7,
+      "maxSpeedError": 3.774758283725532e-15,
+      "digest": "50cd34e2cc482625c2fe081b1690672a4bf348197bdccd5b4833b5aadc0cd9b3"
+    },
+    {
+      "id": "finite-solenoid-3d",
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "visibleFieldLines": 33,
+      "maxSpeedError": 5.551115123125783e-15,
+      "digest": "be9866b910cfdf5717fba41ed1901490b767e5ef147cc95114be530d5a8ed2c5"
+    },
+    {
+      "id": "uniform-3d-helical-pitch",
+      "quanta": 7200,
+      "t": 29.999999999980837,
+      "visibleFieldLines": 5,
+      "maxSpeedError": 7.771561172376096e-15,
+      "digest": "b19aaca10f91b4428cc81916f6ecda9fe98435ba59fd620161bb27e24c766773"
+    },
+    {
+      "id": "uniform-negative-charge",
+      "quanta": 7200,
+      "t": 29.999999999975433,
+      "visibleFieldLines": 5,
+      "maxSpeedError": 3.8191672047105385e-14,
+      "digest": "27efc573956ef466ac90212049a65d7e8be72919d1b26c7ec44e574bd0c4aef5"
+    },
+    {
+      "id": "uniform-negative-field",
+      "quanta": 7200,
+      "t": 29.999999999975433,
+      "visibleFieldLines": 5,
+      "maxSpeedError": 3.8191672047105385e-14,
+      "digest": "1c1aa5b7f15309af75bd30e36f67072fa60225bf72ea81a1623f6cd4e12dc343"
+    },
+    {
+      "id": "uniform-zero-field",
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "visibleFieldLines": 0,
+      "maxSpeedError": 0,
+      "digest": "5148aa2fa1e41868503e2e08d9630d92fe157af75d262b5604dc8386a2b8251b"
+    },
+    {
+      "id": "uniform-parallel-only",
+      "quanta": 7200,
+      "t": 29.999999999980837,
+      "visibleFieldLines": 5,
+      "maxSpeedError": 0,
+      "digest": "42d0ae06049ab10e24c32777105cd9417e763031949579e354d03adc71811e07"
+    },
+    {
+      "id": "finite-wire-reverse",
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "visibleFieldLines": 9,
+      "maxSpeedError": 1.3766765505351941e-14,
+      "digest": "6293503ae26f80b901923f25b30e8fb395d63942b6835fab46583de9c18cae3d"
+    }
+  ],
+  "cpu": [
+    {
+      "which": "before",
+      "ms": 340.35747999999967,
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "position": {
+        "x": 5.68765678044121,
+        "y": 20.52641426957542,
+        "z": 27.644263570327645
+      }
+    },
+    {
+      "which": "now",
+      "ms": 73.55042799999956,
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "position": {
+        "x": 5.68765678044121,
+        "y": 20.52641426957542,
+        "z": 27.644263570327645
+      }
+    },
+    {
+      "which": "now",
+      "ms": 67.22069300000021,
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "position": {
+        "x": 5.68765678044121,
+        "y": 20.52641426957542,
+        "z": 27.644263570327645
+      }
+    },
+    {
+      "which": "before",
+      "ms": 336.3353130000005,
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "position": {
+        "x": 5.68765678044121,
+        "y": 20.52641426957542,
+        "z": 27.644263570327645
+      }
+    },
+    {
+      "which": "now",
+      "ms": 67.1762060000001,
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "position": {
+        "x": 5.68765678044121,
+        "y": 20.52641426957542,
+        "z": 27.644263570327645
+      }
+    },
+    {
+      "which": "before",
+      "ms": 334.96141799999987,
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "position": {
+        "x": 5.68765678044121,
+        "y": 20.52641426957542,
+        "z": 27.644263570327645
+      }
+    },
+    {
+      "which": "before",
+      "ms": 334.9097899999997,
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "position": {
+        "x": 5.68765678044121,
+        "y": 20.52641426957542,
+        "z": 27.644263570327645
+      }
+    },
+    {
+      "which": "now",
+      "ms": 67.09612600000037,
+      "quanta": 7200,
+      "t": 30.00000000001039,
+      "position": {
+        "x": 5.68765678044121,
+        "y": 20.52641426957542,
+        "z": 27.644263570327645
+      }
+    }
+  ],
+  "assertions": {
+    "direct3dTargets.test.ts": 4,
+    "engine.test.ts": 26,
+    "native-initial-grid.test.ts": 2,
+    "native-worksheet.test.ts": 10,
+    "plugin.test.ts": 10,
+    "r7-exact.test.ts": 1
+  },
+  "timing": {
+    "before": 335.6483655000002,
+    "now": 67.19844950000015
+  }
+}

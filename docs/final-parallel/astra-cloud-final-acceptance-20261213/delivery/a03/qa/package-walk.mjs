@@ -12,7 +12,7 @@ const data=JSON.parse(fs.readFileSync(folder('INDEX.json')));
 const url=pathToFileURL(folder('START.html')).href;
 const expected=data.native.map(r=>'native/'+r.file);
 assert.equal(data.product,process.env.PF_UI_PRODUCT);
-assert.equal(data.guide,'e16f8629f17407abf8c8a50a723e8064a5d909b9577fd1382d24f0e2b8bf2acb');
+assert.equal(data.guide,'73df457c85bd948c744023c0da346b0018c1fefe73686fc188282437dd07c5c0');
 assert.equal(data.guide,digest('START.html'));
 assert.equal(expected.length,225);assert.equal(new Set(expected).size,225);
 for(const row of data.native)assert.equal(row.sha256,digest('native/'+row.file));
@@ -22,6 +22,7 @@ try{
  for(const [width,height,hasTouch,colorScheme,target,query] of [
    [390,844,true,'light','em-induction-double-rod/single-rod-battery-drive','单杆 反电动势'],
    [1024,571,true,'dark','builder-circuit-mna/bridge-capacitor-polarity','电桥 极性'],
+   [1366,768,false,'dark','em-3d-magnetic-fields/finite-solenoid-3d','螺线管'],
    [1729,863,false,'light','em-induction-double-rod/single-rod-battery-drive','单杆 反电动势']
  ]){
   const ctx=await driver.newContext({viewport:{width,height},hasTouch,colorScheme,offline:true,serviceWorkers:'block'});
@@ -29,7 +30,7 @@ try{
   p.on('pageerror',e=>result.failures.push(e.message));
   await ctx.route(/^https?:/,r=>{result.external.push(r.request().url());return r.abort()});
   await p.goto(url);assert.equal(await p.evaluate(()=>navigator.onLine),false);
-  assert.ok((await p.locator('footer').innerText()).replace(/\s/g,'').includes('课堂版本·a1e75ec1目录来源·c9d3aa50'));
+  assert.ok((await p.locator('footer').innerText()).replace(/\s/g,'').includes('课堂版本·f2b4cba5目录来源·c9d3aa50'));
   const hits=p.locator('li:visible'),q=p.locator('#search'),tabs=p.locator('#tabs button'),clear=p.locator('#clear');
   assert.deepEqual((await p.locator('li a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).sort(),expected.slice().sort());
   assert.equal(await hits.count(),225);assert.equal(await tabs.count(),7);
@@ -54,5 +55,5 @@ try{
   result.sessions.push({width,height,hasTouch,colorScheme,total,stats,matches,query,target,returned:true});
   await ctx.close();
  }
- assert.equal(result.sessions.length,3);assert.deepEqual(result.failures,[]);assert.deepEqual(result.external,[]);
+ assert.equal(result.sessions.length,4);assert.deepEqual(result.failures,[]);assert.deepEqual(result.external,[]);
 }finally{await driver.close();fs.writeFileSync('evidence/walk.json',JSON.stringify(result,null,2)+'\n')}
