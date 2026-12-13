@@ -25,7 +25,10 @@ export async function ensureRapierLoaded(): Promise<RapierModule> {
       await rapier.init();
       rapierModuleCache = rapier;
       return rapier;
-    })().catch(error=>{rapierLoadError=error;rapierInitPromise=null;throw error;});
+    })().catch(error=>{rapierLoadError=error;rapierInitPromise=null;throw error;})
+      .finally(()=>{
+        if(typeof window!=='undefined')window.dispatchEvent(new Event('pf-rigid-status'));
+      });
   }
   return rapierInitPromise;
 }

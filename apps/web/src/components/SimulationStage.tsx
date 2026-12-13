@@ -4570,14 +4570,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   });
   useEffect(() => {
     if (plugin.meta.id !== B4_CLASSROOM_HAN_MODEL || typeof document === 'undefined') return;
-    return onB4ClassroomHanReady(document.fonts, () => {
+    const repaint = () => {
       const current = latestRef.current;
       if (current.plugin.meta.id === B4_CLASSROOM_HAN_MODEL && !current.isPlaying &&
           simStateModelIdRef.current === current.plugin.meta.id &&
           simStateResetNonceRef.current === current.resetNonce) {
         b4StatusRepaintRef.current?.();
       }
-    });
+    };
+    const stop = onB4ClassroomHanReady(document.fonts, repaint);
+    window.addEventListener('pf-rigid-status', repaint);
+    repaint(); // resolve a cold load which completed before this effect mounted
+    return () => { window.removeEventListener('pf-rigid-status', repaint); stop?.(); };
   }, [plugin.meta.id]);
 
   // 主 60fps requestAnimationFrame 固定物理步长循环

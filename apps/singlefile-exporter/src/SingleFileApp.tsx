@@ -862,6 +862,14 @@ export const SingleFileApp: React.FC = () => {
     ctx.restore();
   };
 
+  useEffect(() => {
+    if (!mechanicsSlice) return;
+    const repaint = () => { if (!latestRef.current.isPlaying) drawCanvas(); };
+    window.addEventListener('pf-rigid-status', repaint);
+    repaint();
+    return () => window.removeEventListener('pf-rigid-status', repaint);
+  }, []);
+
   const syncPlot = () => {
     const plot = uplotRef.current;
     if (!plot) return;
