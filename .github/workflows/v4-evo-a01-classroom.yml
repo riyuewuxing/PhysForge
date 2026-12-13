@@ -1,13 +1,13 @@
-name: 'PhysForge A01 projection-platform · browser on bound distributions only'
+name: 'PhysForge A01 candidate-origin · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '1eedbb687dce9532b56627c92a5834db47152809'
-  PF_UI_PRODUCT: '9fc0228d09edae8ebee97abfc1fd1c7c80f04803'
-  PF_ART_SOURCE: '2577ab8d8476e9d2e28c17c63f34cfa71434c1a4'
+  PF_INPUT: 'ab5ffe4dc0e3265323c84117b2a833563e3239c0'
+  PF_UI_PRODUCT: 'dced19b9e5da29dda8fda5b8b4cf30eb2d828784'
+  PF_ART_SOURCE: 'ab5ffe4dc0e3265323c84117b2a833563e3239c0'
   PF_PHASE: 'complete'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_KEYS: '[]'
@@ -107,9 +107,9 @@ jobs:
           google-chrome --version
       - uses: actions/download-artifact@v4
         with:
-          name: a01-projector-rc-web
+          name: a01-landscape-web
           repository: riyuewuxing/PhysForge
-          run-id: 49100776641
+          run-id: 49101350843
           github-token: ${{ github.token }}
           path: bound
       - uses: actions/download-artifact@v4
@@ -143,7 +143,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-projection-platform-${{ matrix.host }}
+          name: a01-candidate-origin-${{ matrix.host }}
           path: |
             evidence/
             artifacts/
