@@ -72,7 +72,7 @@ async function run(width,height){
    await filter.selectOption({label:'全部难度'});await search.fill('');assert.equal(await all.count(),42);await shot('drawer');
    // The catalogue is a real focus/selection surface. Sample explicit swatches
    // (including the active entry) on the opened projector, not theme tokens.
-   row.palette=await drawer.evaluate(node=>{
+   const readPalette=async()=>drawer.evaluate(node=>{
      // Tailwind v4 emits oklch(), not just rgb(). Convert with the same
      // browser's sRGB rasterizer before compositing alpha. Reject a parser
      // that silently retains the previous fill instead of guessing.
@@ -95,7 +95,17 @@ async function run(width,height){
      function read(item,id,pseudo){
        if(!item)throw Error('missing swatch: '+id);
        const parents=[];for(let t=item;t;t=t.parentElement)parents.unshift(t);
-       const bg=parents.reduce((base,t)=>blend(rgb(getComputedStyle(t).backgroundColor),base),[255,255,255]);
+       // On chalkboard the card is a #383a41 → #2a2c31 opaque gradient.
+       // Use its lightest stop, not a transparent computed backgroundColor.
+       const chalk=document.documentElement.dataset.theme==='chalkboard';
+       const bg=parents.reduce((base,t)=>{
+         const style=getComputedStyle(t);
+         if(chalk&&t.dataset.testid?.startsWith('model-card-')&&style.backgroundImage.includes('gradient')){
+           if(!style.backgroundImage.includes('56, 58, 65')||!style.backgroundImage.includes('42, 44, 49'))throw Error(style.backgroundImage);
+           return [56,58,65];
+         }
+         return blend(rgb(style.backgroundColor),base);
+       },[255,255,255]);
        const style=getComputedStyle(item,pseudo||null);
        const color=rgb(style.color);color[3]=(color[3]??1)*Number(style.opacity);
        const fg=blend(color,bg),a=lum(bg),b=lum(fg);
@@ -110,6 +120,18 @@ async function run(width,height){
      }
      return swatches;
    });
+   row.palette=await readPalette();
+   assert.equal(await drawer.locator('[aria-current=true]').count(),1);
+   assert.equal(await card('em-induction-double-rod').getAttribute('aria-current'),'true');
+   async function swap(expected){
+     await drawer.getByLabel('收起模型目录',{exact:true}).click();
+     await drawer.waitFor({state:'detached'});
+     await b('btn-rail-settings').click();await b('btn-rail-theme').click();
+     assert.equal(await theme(),expected);
+     await open();await paint();
+   }
+   await swap('chalkboard');await shot('chalkboard');row.darkPalette=await readPalette();
+   await swap('projector');
    for(const [model,inspect] of catalog){
      row.phase=model;if(!(await drawer.isVisible()))await open();await choose(model);await showInspector();
      const read=b(inspect);await read.waitFor();const at=async()=>Number(await read.getAttribute('data-sample-time'));
@@ -149,7 +171,8 @@ async function run(width,height){
    assert.ok(row.mods.some(m=>m.key.includes('MechanicsReadouts-')&&m.cached));
    assert.deepEqual(row.errors,[]);
    row.phase='palette and formula ink';
-   row.lowContrast=row.palette.filter(t=>t.ratio<4.5).map(t=>t.id);
+   assert.equal(row.palette.length,17);assert.equal(row.darkPalette.length,17);
+   row.lowContrast=[...row.palette,...row.darkPalette].filter(t=>t.ratio<4.5).map(t=>t.id);
    assert.ok(row.readings.every(t=>t.formulas.length>0));
    row.wide=row.readings.flatMap(t=>t.formulas.filter(f=>f.scroll>f.width+1||Math.max(...f.x)>1).map(f=>f.id));
    assert.deepEqual(row.lowContrast,[]);assert.deepEqual(row.wide,[]);
