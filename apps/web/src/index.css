@@ -2058,3 +2058,23 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-theme="chalkboard"] #root [data-testid="left-catalog-sidebar"] [aria-current="true"] {
   box-shadow:inset 3px 0 #79d2f2;
 }
+
+/* Web-only projection clearances, no model coordinate or hit-size changes.
+   Keep the optics control by the apparatus. Move its title, not its button. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-model-id="optics-wave-interference"]:not([data-app-mode="story"]) [data-testid="presentation-stage-area"] > [data-testid="fullscreen-title"].absolute {
+    left:75vw; width:max-content; translate:-100% 0; top:calc(9 * var(--pf-ref-unit));
+  }
+}
+/* The glass slab's emergent-ray note sits under the centred transport in a short window. */
+@media (min-width:1000px) and (max-width:1150px) and (min-height:500px) and (max-height:650px) {
+  #root [data-testid="app-shell"][data-model-id="builder-optics-ray"]:is([data-active-preset="parallel-glass-slab"],[data-active-preset=""]:has([data-scalar-group="slab"])) [data-testid="fullscreen-controls"].absolute {
+    left:60vw;
+  }
+}
+/* At 4K the 15 eV tick grows into the Bohr stock label's fixed gutter. */
+@media (min-width:3200px) and (min-height:1700px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-model-id="modern-rutherford-bohr"][data-active-preset="bohr-balmer-ensemble-vs-single"][data-presentation-surface="off"] [data-scalar-group="n02-bohr-probe-kind"] {
+    translate:3vw 0;
+  }
+}
