@@ -1,0 +1,1821 @@
+{
+ "run": 49142757481,
+ "raw": 16688372145,
+ "sha256": "ae0b044de899810979e9dec13c5844a9735cde84c5cdbe151498e68f8bc1f1ad",
+ "action": "Seven Pages T02 lessons. Four touch chalkboard, three mouse projector. Click tools panel close, true fullscreen, leave fullscreen, reopen. Compare input .type/.value and canvas (not checkbox .checked or simulations).",
+ "measurement": "35 original PNG SHA-256 verified. 756×509 opened → 972×509 closed → 774×443 or 774×447 with formulas → 972×509 → 756×509. Formula column and playback are real features. No mask removal. Fractions are drawing bounds not a count of uncovered pixels. This supplemental test is outside the 1,592 canonical images.",
+ "reviewed": [
+  "2-open.png",
+  "2-closed.png",
+  "2-speech.png",
+  "1-return.png",
+  "0-closed.png",
+  "4-closed.png",
+  "3-closed.png",
+  "5-closed.png",
+  "6-closed.png"
+ ],
+ "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+ "build": "169841aae402cfc269276a394e0bd9d734af0c31",
+ "runner": "5f715ce35096eb0327aaba1d2b87514f3e5d06ed",
+ "host": "pages",
+ "rows": [
+  {
+   "model": "thermo-cycles-kinetic-md",
+   "preset": "carnot-crossed-reservoirs",
+   "hasTouch": true,
+   "width": 1024,
+   "height": 571,
+   "errors": [],
+   "outside": [],
+   "shots": [
+    {
+     "file": "0-open.png",
+     "phase": "open",
+     "theme": "chalkboard",
+     "preset": "carnot-crossed-reservoirs",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "range",
+       "400"
+      ],
+      [
+       "range",
+       "450"
+      ],
+      [
+       "range",
+       "2.5"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "e8f4ebc8d1da30bf7a48e833d5df4b3e773d1d9926a8b5cce16f0cf387f6eee2"
+    },
+    {
+     "file": "0-closed.png",
+     "phase": "closed",
+     "theme": "chalkboard",
+     "preset": "carnot-crossed-reservoirs",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "1a9b68cb05bbc9b4f6b6b50c05f4b037ac2ccb4aed7d45a552f52f9ee4687384"
+    },
+    {
+     "file": "0-speech.png",
+     "phase": "speech",
+     "theme": "chalkboard",
+     "preset": "carnot-crossed-reservoirs",
+     "fullscreen": true,
+     "box": [
+      1,
+      64.5,
+      774,
+      443
+     ],
+     "actualBuffer": [
+      774,
+      443
+     ],
+     "fraction": 0.5864197953152365,
+     "panel": null,
+     "scope": null,
+     "formula": [
+      782.75,
+      15.984375,
+      225.265625,
+      76.390625
+     ],
+     "host": [
+      0,
+      63.5,
+      774.765625,
+      443.53125
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "9db18cfb155888d81c60c1b9373131f1ef119b0b1ada3d2e8522e494ffafd30a"
+    },
+    {
+     "file": "0-return.png",
+     "phase": "return",
+     "theme": "chalkboard",
+     "preset": "carnot-crossed-reservoirs",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "e87dbc752371383412d26d72d024a18c72f27b0fc45c556862802a2dd05b1015"
+    },
+    {
+     "file": "0-restored.png",
+     "phase": "restored",
+     "theme": "chalkboard",
+     "preset": "carnot-crossed-reservoirs",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "range",
+       "400"
+      ],
+      [
+       "range",
+       "450"
+      ],
+      [
+       "range",
+       "2.5"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "6f567c7f41a5a535569d80256c9b9c467d650a20c0c40feb97ae01099c9d4cf7"
+    }
+   ],
+   "afterExit": "CLOSED",
+   "status": "RESTORED"
+  },
+  {
+   "model": "thermo-cycles-kinetic-md",
+   "preset": "carnot-ideal-cycle",
+   "hasTouch": false,
+   "width": 1024,
+   "height": 571,
+   "errors": [],
+   "outside": [],
+   "shots": [
+    {
+     "file": "1-open.png",
+     "phase": "open",
+     "theme": "projector",
+     "preset": "carnot-ideal-cycle",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "range",
+       "600"
+      ],
+      [
+       "range",
+       "300"
+      ],
+      [
+       "range",
+       "2.5"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "956340c35c7fbf044a9fd716a9687f6d397caebe989af1c160f1cdc7ae6ce785"
+    },
+    {
+     "file": "1-closed.png",
+     "phase": "closed",
+     "theme": "projector",
+     "preset": "carnot-ideal-cycle",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "16aaae673a7b791568ee7c8ff4f57d26b0267a47a79ee094b38b27de8bd42cc2"
+    },
+    {
+     "file": "1-speech.png",
+     "phase": "speech",
+     "theme": "projector",
+     "preset": "carnot-ideal-cycle",
+     "fullscreen": true,
+     "box": [
+      1,
+      64.5,
+      774,
+      447
+     ],
+     "actualBuffer": [
+      774,
+      447
+     ],
+     "fraction": 0.5917147821803853,
+     "panel": null,
+     "scope": null,
+     "formula": [
+      782.75,
+      15.984375,
+      225.265625,
+      424.046875
+     ],
+     "host": [
+      0,
+      63.5,
+      774.765625,
+      447.546875
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "a1762874a1ab62ff4e3f5c7091275d5ae1b80523756b963d64a84c64d68c5dba"
+    },
+    {
+     "file": "1-return.png",
+     "phase": "return",
+     "theme": "projector",
+     "preset": "carnot-ideal-cycle",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "16aaae673a7b791568ee7c8ff4f57d26b0267a47a79ee094b38b27de8bd42cc2"
+    },
+    {
+     "file": "1-restored.png",
+     "phase": "restored",
+     "theme": "projector",
+     "preset": "carnot-ideal-cycle",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "range",
+       "600"
+      ],
+      [
+       "range",
+       "300"
+      ],
+      [
+       "range",
+       "2.5"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "d5af593c66533c38d53d5730522a194fa960c4f491d1e9e00af3d8f98ed26bb5"
+    }
+   ],
+   "afterExit": "CLOSED",
+   "status": "RESTORED"
+  },
+  {
+   "model": "thermo-cycles-kinetic-md",
+   "preset": "kinetic-md-300-maxwell",
+   "hasTouch": true,
+   "width": 1024,
+   "height": 571,
+   "errors": [],
+   "outside": [],
+   "shots": [
+    {
+     "file": "2-open.png",
+     "phase": "open",
+     "theme": "chalkboard",
+     "preset": "kinetic-md-300-maxwell",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "range",
+       "300"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "range",
+       "20261122"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "382042cf0ac25b3f3c812f2fefa67062cca53c1b602428abd2e0c4a70748c2d4"
+    },
+    {
+     "file": "2-closed.png",
+     "phase": "closed",
+     "theme": "chalkboard",
+     "preset": "kinetic-md-300-maxwell",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "48bfb94d23af6824d379ef7abf27dacff79dc5dc74495599e4cc6feb0d2fdfac"
+    },
+    {
+     "file": "2-speech.png",
+     "phase": "speech",
+     "theme": "chalkboard",
+     "preset": "kinetic-md-300-maxwell",
+     "fullscreen": true,
+     "box": [
+      1,
+      64.5,
+      774,
+      443
+     ],
+     "actualBuffer": [
+      774,
+      443
+     ],
+     "fraction": 0.5864197953152365,
+     "panel": null,
+     "scope": null,
+     "formula": [
+      782.75,
+      15.984375,
+      225.265625,
+      472.234375
+     ],
+     "host": [
+      0,
+      63.5,
+      774.765625,
+      443.53125
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "3697ebe83deb66996e0ef345410cdb0dacf087f814da9fbec17fe6d30af91b7f"
+    },
+    {
+     "file": "2-return.png",
+     "phase": "return",
+     "theme": "chalkboard",
+     "preset": "kinetic-md-300-maxwell",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "5973593f5d336a1d3f006bdcfe738a16a292d5d040cefc2f6e74ba24be1d7ab1"
+    },
+    {
+     "file": "2-restored.png",
+     "phase": "restored",
+     "theme": "chalkboard",
+     "preset": "kinetic-md-300-maxwell",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "range",
+       "300"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "range",
+       "20261122"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "e20fed456fef1af590e629a9487f3b1caba67a72ab10c428e47af18a2b89a203"
+    }
+   ],
+   "afterExit": "CLOSED",
+   "status": "RESTORED"
+  },
+  {
+   "model": "thermo-cycles-kinetic-md",
+   "preset": "md-400-pollen",
+   "hasTouch": false,
+   "width": 1024,
+   "height": 571,
+   "errors": [],
+   "outside": [],
+   "shots": [
+    {
+     "file": "3-open.png",
+     "phase": "open",
+     "theme": "projector",
+     "preset": "md-400-pollen",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "range",
+       "400"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "range",
+       "20261122"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "bd16b86a0e211bba489b9ad9e32fc7251a7cf0e03cec7952f1e9e9d92f64a459"
+    },
+    {
+     "file": "3-closed.png",
+     "phase": "closed",
+     "theme": "projector",
+     "preset": "md-400-pollen",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "982636364298eea170ba3979626a7c0cb452394506b996b6dc9c96d982c65dc9"
+    },
+    {
+     "file": "3-speech.png",
+     "phase": "speech",
+     "theme": "projector",
+     "preset": "md-400-pollen",
+     "fullscreen": true,
+     "box": [
+      1,
+      64.5,
+      774,
+      447
+     ],
+     "actualBuffer": [
+      774,
+      447
+     ],
+     "fraction": 0.5917147821803853,
+     "panel": null,
+     "scope": null,
+     "formula": [
+      782.75,
+      15.984375,
+      225.265625,
+      472.234375
+     ],
+     "host": [
+      0,
+      63.5,
+      774.765625,
+      447.546875
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "20298110df339c7d4eed8cf18bbd29f78d0f2da87d9ec5dc96c5ae9c473c19fa"
+    },
+    {
+     "file": "3-return.png",
+     "phase": "return",
+     "theme": "projector",
+     "preset": "md-400-pollen",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "982636364298eea170ba3979626a7c0cb452394506b996b6dc9c96d982c65dc9"
+    },
+    {
+     "file": "3-restored.png",
+     "phase": "restored",
+     "theme": "projector",
+     "preset": "md-400-pollen",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "range",
+       "400"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "range",
+       "20261122"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "e276716ffe7f85e3ffc3fbb1c25bfb007c48dde3876d50713a126677291a8081"
+    }
+   ],
+   "afterExit": "CLOSED",
+   "status": "RESTORED"
+  },
+  {
+   "model": "thermo-cycles-kinetic-md",
+   "preset": "md-fast-sample",
+   "hasTouch": true,
+   "width": 1024,
+   "height": 571,
+   "errors": [],
+   "outside": [],
+   "shots": [
+    {
+     "file": "4-open.png",
+     "phase": "open",
+     "theme": "chalkboard",
+     "preset": "md-fast-sample",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "range",
+       "200"
+      ],
+      [
+       "range",
+       "2"
+      ],
+      [
+       "range",
+       "20261122"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "2dced0ed73bc5c21719f307fb6e84aa6cf4c4f0cbe55be1e8c772c64a580a53e"
+    },
+    {
+     "file": "4-closed.png",
+     "phase": "closed",
+     "theme": "chalkboard",
+     "preset": "md-fast-sample",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "bfd14a56dafa1f554606d5a98f55a307fb7e6508647d4205c9b0683678cd4882"
+    },
+    {
+     "file": "4-speech.png",
+     "phase": "speech",
+     "theme": "chalkboard",
+     "preset": "md-fast-sample",
+     "fullscreen": true,
+     "box": [
+      1,
+      64.5,
+      774,
+      443
+     ],
+     "actualBuffer": [
+      774,
+      443
+     ],
+     "fraction": 0.5864197953152365,
+     "panel": null,
+     "scope": null,
+     "formula": [
+      782.75,
+      15.984375,
+      225.265625,
+      472.234375
+     ],
+     "host": [
+      0,
+      63.5,
+      774.765625,
+      443.53125
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "808e005ee9ab007c7f8497b96d8c4117ffe63575fedf0444afd6a97f79732611"
+    },
+    {
+     "file": "4-return.png",
+     "phase": "return",
+     "theme": "chalkboard",
+     "preset": "md-fast-sample",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "50890d518b1a304998b168c78d224afaa510d820f66c38b9a73fd2cb4712d117"
+    },
+    {
+     "file": "4-restored.png",
+     "phase": "restored",
+     "theme": "chalkboard",
+     "preset": "md-fast-sample",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": [
+      279,
+      426.09375,
+      369,
+      131.921875
+     ],
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "range",
+       "200"
+      ],
+      [
+       "range",
+       "2"
+      ],
+      [
+       "range",
+       "20261122"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "247b8b7eac4f1f456fdc16bf7f4b6d2b367bacc8302c18665769a5bb09aeac58"
+    }
+   ],
+   "afterExit": "CLOSED",
+   "status": "RESTORED"
+  },
+  {
+   "model": "thermo-cycles-kinetic-md",
+   "preset": "rect-pv-thermo-cycle",
+   "hasTouch": false,
+   "width": 1024,
+   "height": 571,
+   "errors": [],
+   "outside": [],
+   "shots": [
+    {
+     "file": "5-open.png",
+     "phase": "open",
+     "theme": "projector",
+     "preset": "rect-pv-thermo-cycle",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "range",
+       "300"
+      ],
+      [
+       "range",
+       "2.2"
+      ],
+      [
+       "range",
+       "2"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "895d949bc634aac23e3e6bb1d1341c791f5d3e10bd64176d79ed592d17d3aed7"
+    },
+    {
+     "file": "5-closed.png",
+     "phase": "closed",
+     "theme": "projector",
+     "preset": "rect-pv-thermo-cycle",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "3b1ef65926b2819df60ca24ccb676a0a9acb92c32fb9e792eab0f318cc7c0173"
+    },
+    {
+     "file": "5-speech.png",
+     "phase": "speech",
+     "theme": "projector",
+     "preset": "rect-pv-thermo-cycle",
+     "fullscreen": true,
+     "box": [
+      1,
+      64.5,
+      774,
+      447
+     ],
+     "actualBuffer": [
+      774,
+      447
+     ],
+     "fraction": 0.5917147821803853,
+     "panel": null,
+     "scope": null,
+     "formula": [
+      782.75,
+      15.984375,
+      225.265625,
+      424.046875
+     ],
+     "host": [
+      0,
+      63.5,
+      774.765625,
+      447.546875
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "c162191fc28e8d4152373098c6d2a01424356a0de344bda648b18cbb6e6d90f7"
+    },
+    {
+     "file": "5-return.png",
+     "phase": "return",
+     "theme": "projector",
+     "preset": "rect-pv-thermo-cycle",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "3b1ef65926b2819df60ca24ccb676a0a9acb92c32fb9e792eab0f318cc7c0173"
+    },
+    {
+     "file": "5-restored.png",
+     "phase": "restored",
+     "theme": "projector",
+     "preset": "rect-pv-thermo-cycle",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "range",
+       "300"
+      ],
+      [
+       "range",
+       "2.2"
+      ],
+      [
+       "range",
+       "2"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "e454832d23ec278769068ff364361ff18f3f94eaeee01e261ba21d3a7996dfe0"
+    }
+   ],
+   "afterExit": "CLOSED",
+   "status": "RESTORED"
+  },
+  {
+   "model": "thermo-cycles-kinetic-md",
+   "preset": "rect-pv-wide",
+   "hasTouch": true,
+   "width": 1024,
+   "height": 571,
+   "errors": [],
+   "outside": [],
+   "shots": [
+    {
+     "file": "6-open.png",
+     "phase": "open",
+     "theme": "chalkboard",
+     "preset": "rect-pv-wide",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "range",
+       "300"
+      ],
+      [
+       "range",
+       "4"
+      ],
+      [
+       "range",
+       "3"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "1a441cb6b26f7772c059db8431b22d2121c71eb9dc60f7435f468c34265dee13"
+    },
+    {
+     "file": "6-closed.png",
+     "phase": "closed",
+     "theme": "chalkboard",
+     "preset": "rect-pv-wide",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "290cbfad30f47c433f19ac24f0264343663741fb14dfc03a9e927e3f3c2bac68"
+    },
+    {
+     "file": "6-speech.png",
+     "phase": "speech",
+     "theme": "chalkboard",
+     "preset": "rect-pv-wide",
+     "fullscreen": true,
+     "box": [
+      1,
+      64.5,
+      774,
+      443
+     ],
+     "actualBuffer": [
+      774,
+      443
+     ],
+     "fraction": 0.5864197953152365,
+     "panel": null,
+     "scope": null,
+     "formula": [
+      782.75,
+      15.984375,
+      225.265625,
+      416.09375
+     ],
+     "host": [
+      0,
+      63.5,
+      774.765625,
+      443.53125
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "5da3cffedbf21729dcd237c7460a36e3ea0858ca0dd6d70d92ef2f14988aea26"
+    },
+    {
+     "file": "6-return.png",
+     "phase": "return",
+     "theme": "chalkboard",
+     "preset": "rect-pv-wide",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      972,
+      509
+     ],
+     "actualBuffer": [
+      972,
+      509
+     ],
+     "fraction": 0.8461512149737302,
+     "panel": null,
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      972,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [],
+     "broken": 0,
+     "sha256": "8b1243ea62a8fd7fa16c3122108b2d529daa54a096f0a3658b697fc976a57499"
+    },
+    {
+     "file": "6-restored.png",
+     "phase": "restored",
+     "theme": "chalkboard",
+     "preset": "rect-pv-wide",
+     "fullscreen": false,
+     "box": [
+      53,
+      62.984375,
+      756,
+      509
+     ],
+     "actualBuffer": [
+      756,
+      509
+     ],
+     "fraction": 0.6581176116462347,
+     "panel": [
+      814,
+      69.984375,
+      200,
+      493.015625
+     ],
+     "scope": null,
+     "formula": null,
+     "host": [
+      52,
+      61.984375,
+      756,
+      509.015625
+     ],
+     "overflow": [
+      0,
+      0
+     ],
+     "values": [
+      [
+       "range",
+       "300"
+      ],
+      [
+       "range",
+       "4"
+      ],
+      [
+       "range",
+       "3"
+      ],
+      [
+       "range",
+       "1"
+      ],
+      [
+       "checkbox",
+       "on"
+      ],
+      [
+       "checkbox",
+       "on"
+      ]
+     ],
+     "broken": 0,
+     "sha256": "4df0fc8ec6e48c00546a19d58f78914073904ed88e9a8548f5b099d902a91ec9"
+    }
+   ],
+   "afterExit": "CLOSED",
+   "status": "RESTORED"
+  }
+ ],
+ "version": "158.0.8127.88"
+}

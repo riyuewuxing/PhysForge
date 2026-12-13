@@ -1,0 +1,320 @@
+{
+  "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+  "workflow": "169841aae402cfc269276a394e0bd9d734af0c31",
+  "method": "沿用 A03 18 云端 + 1 外部原门而不偷换分母。state 是原门状态，classroom 是独立授权范围。DIRECT_SCOPED 指 R18 冻结后直验；REPLAY_AND_MATCH 按 REUSE.md 逐影响域实测或严格等价，不扩权。SCOPE_HOLD 中独立版新验收合格并不转成原门通过。APPROVAL_HOLD 不代表获批即可越过其他红灯。runs 中包含失败与历史对照，见引用原文。",
+  "counts": {
+    "REPLAY_AND_MATCH": 9,
+    "DIRECT_SCOPED": 4,
+    "APPROVAL_HOLD": 2,
+    "SCOPE_HOLD": 2,
+    "BELOW_TARGET": 1,
+    "NOT_RUN": 1
+  },
+  "gates": {
+    "A": {
+      "name": "全预设原始责任及适用 Web/HTML 入口",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "VERIFIED_PER_PROFILE",
+      "result": "225 稳定键 × 根、/PhysForge/、断网 file 三入口 = 675。194 整族、26 限定、5 被动；31 禁止及 2 仅计数，均没有执行。",
+      "runs": [
+        49135973557,
+        49135973562,
+        49138550537,
+        49138301632
+      ],
+      "ref": "ENTRIES.json"
+    },
+    "B": {
+      "name": "四尺度及课堂视口/投影样式",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "VERIFIED_PER_PROFILE",
+      "result": "原四尺度面 296/344；40 禁止切换和 8 仅计数不补推。455 个键-视口行，1592 幅（758 真全屏、76 被动）；45 张拼板全看。",
+      "runs": [
+        49136389963,
+        49136389992,
+        49138550536
+      ],
+      "ref": "VIEWS.json"
+    },
+    "C": {
+      "name": "物理事件与实时读数一致",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "VERIFIED_PER_PROFILE",
+      "result": "三宿主 34116 次通道比较（含重复）。E04 双基址 3378 个分析样本，最大偏差 < 1.96e-12。碰撞、静态、限定按各自物理契约。",
+      "runs": [
+        49099333703,
+        49117725385,
+        49135973557,
+        49135973562,
+        49136281795,
+        49138550537
+      ],
+      "ref": "FINAL_CLOCKS.json"
+    },
+    "D": {
+      "name": "连续动画/混合相机/图表及复位",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "VERIFIED_PER_PROFILE",
+      "result": "12×2 分析测量，4×2 静态对照，冷开、全屏回退、离线复载、真实图表、混合镜头与 E10 保留区。没有把镜外保持算显示帧。",
+      "runs": [
+        49136281752,
+        49136281795,
+        49138016192,
+        49138550529,
+        49138550537
+      ],
+      "ref": "MOTION_AND_LENS.json"
+    },
+    "E": {
+      "name": "主体比例、组合布局、图例与四金图",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "R19_GEOMETRY_VERIFIED_ORIGINAL_AREA_NOT_CLEARED",
+      "result": "R18 四原图配对、模型矩阵和 68 个 E10 图，拾取无遮挡。E08 实际触控和滚轮可至末符。保留静态旧净面积歧义，不声称像素等同。 整窗分母下 448 行 84.11%–84.71%，7 行 65.81%；原 72/85 未通过。",
+      "runs": [
+        49136389963,
+        49138550536,
+        49138550570,
+        49140581683,
+        49140878908,
+        49142757481
+      ],
+      "ref": "VISUAL_AUDIT.json"
+    },
+    "F": {
+      "name": "真实双端本地交互和公共功能",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "VERIFIED_PER_PROFILE",
+      "result": "194×3 真实图上操作；220 × 两个 Web 基址 × 六类下载实物。视频为 302 运动和 138 定帧；45 个影响域键重走，175 按原报告逐件核对及依赖域复用。",
+      "runs": [
+        49112703993,
+        49114762268,
+        49119184235,
+        49136281804,
+        49138550529,
+        49138550537
+      ],
+      "ref": "TEACHER.json"
+    },
+    "G": {
+      "name": "独立物理原则、禁止降门禁",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "VERIFIED_PER_PROFILE",
+      "result": "保留独立科学反例与原 E10 状态全轨迹等值；求解器未变。新增 E04 解析、LC/RLC 物理校验、B4 真实末球自由越端、三处独立混合类型负控、E10 66 组全帧等值。",
+      "runs": [
+        49099333703,
+        49117725385,
+        49136281795,
+        49136281752,
+        49138016192,
+        49138016156,
+        49138301632,
+        49138550549
+      ],
+      "ref": "REUSE.md"
+    },
+    "T02-R": {
+      "name": "R19 及真实工作台多视口",
+      "priorA03": "DIRECT_SCOPED",
+      "state": "DIRECT_SCOPED",
+      "cloud": true,
+      "classroom": "VERIFIED_SCOPED",
+      "result": "按用户已认可 R19 / R14 放大比例验 1024×571、1729×863；四张原图逐对检查，左轨/右台 52/200、87.80/337.69，无页级横滚。旧 48/272 与整窗分母差异见报告。 T02 七节真手势收参后 65.81%→84.62%；全屏因公式占位不是扩大图，退回后参数和预设实测恢复。",
+      "runs": [
+        49138550570,
+        49138550685,
+        49142757481
+      ],
+      "ref": "CLASSROOM_CHECKS.json"
+    },
+    "T03": {
+      "name": "公共 UI、镜头、动力阶段和 P0",
+      "priorA03": "DIRECT_SCOPED",
+      "state": "DIRECT_SCOPED",
+      "cloud": true,
+      "classroom": "VERIFIED_SCOPED",
+      "result": "根和 Pages × Chromium/Firefox/WebKit；18 发现、48 探索、10 选择、10 电容、8 焦点案例合计 64 焦点循环；SW、合成恢复、异常、双窗、图形交互。",
+      "runs": [
+        49138550685,
+        49138550529,
+        49138550537,
+        49138550604
+      ],
+      "ref": "CLASSROOM_CHECKS.json"
+    },
+    "T04–T07": {
+      "name": "模型族、原台账每个剩余项目",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "VERIFIED_PER_PROFILE",
+      "result": "包含原 220 义务、82 未签中有画像的 56；原交集 54、并集 248，其中 222 有画像。逐键连接入口、视图、文件引擎与教研，不能推到未授权域或签字。",
+      "runs": [
+        49135973557,
+        49135973562,
+        49135973587,
+        49136281804,
+        49138550537
+      ],
+      "ref": "KEYS.json"
+    },
+    "T08": {
+      "name": "固定 SHA 及发布准备",
+      "priorA03": "APPROVAL_HOLD",
+      "state": "APPROVAL_HOLD",
+      "cloud": true,
+      "classroom": "CANDIDATE_VERIFIED_NOT_ADOPTED",
+      "result": "冻结 1551 件、独立复原、两次前向与一次反向合成迁移已实测；无永久试站或上线。旧生产不可变产物不可用。",
+      "runs": [
+        49138301632,
+        49138550604,
+        49139071123,
+        49140088454,
+        45420910020
+      ],
+      "ref": "RELEASE_ROLLBACK.md",
+      "resume": "采用该独立预览需明确决定；正式上线还须合规旧部署恢复链、相关质量门与确切站点/版本的独立授权。"
+    },
+    "L3.unit": {
+      "name": "类型、单测、发现性",
+      "priorA03": "SCOPE_HOLD",
+      "state": "SCOPE_HOLD",
+      "cloud": true,
+      "classroom": "AUTHORIZED_ALTERNATIVE_VERIFIED",
+      "result": "隔离范围类型、227 非零测试文件/1432 例，中性 3 点单独及联合 TS2322 负控均精确命中。原三处失败未被重写，保护混合输入没有复跑。",
+      "runs": [
+        48539119545,
+        49132656804,
+        49133084462,
+        49138301632
+      ],
+      "ref": "L3_DISCOVERY.json",
+      "resume": "原权威提供可公开隔离的合法原门审定或独立审计；用户已准独立版，不能追认原门。"
+    },
+    "L3.pack": {
+      "name": "verify:packs / scenes / vault",
+      "priorA03": "SCOPE_HOLD",
+      "state": "SCOPE_HOLD",
+      "cloud": true,
+      "classroom": "AUTHORIZED_ALTERNATIVE_VERIFIED",
+      "result": "独立课堂版 42 模型、6 包、10 场景，十项导入恢复，教研包和场景原命令为 0。原 5/6、7/10 不变，原 43 库存命令实测 42/43 exit 1。",
+      "runs": [
+        49138301632,
+        49138550549,
+        49138550604
+      ],
+      "ref": "L3_DISCOVERY.json",
+      "resume": "原 43 门须由有权方在不违反隔离的条件下另行裁定，独立课堂版不等于原门。"
+    },
+    "L3.web": {
+      "name": "实际双部署基址构建及包体",
+      "priorA03": "DIRECT_SCOPED",
+      "state": "DIRECT_SCOPED",
+      "cloud": true,
+      "classroom": "VERIFIED_SCOPED",
+      "result": "两真实 Web 构建各 653 文件；JS 主入口 gzip 347135 / 347160 B；入口、分包、路由、404、离线缓存和兼容升级实证。",
+      "runs": [
+        49138301632,
+        49138550529,
+        49138550685,
+        49138550604
+      ],
+      "ref": "DELIVERY_HASHES.json"
+    },
+    "L3.file": {
+      "name": "真断网 HTML 冷开与重载",
+      "priorA03": "REPLAY_AND_MATCH",
+      "state": "REPLAY_AND_MATCH",
+      "cloud": true,
+      "classroom": "VERIFIED_PER_PROFILE",
+      "result": "225 件全部重建与 R15 逐文件字节等同，Chromium 225，另 Firefox/WebKit 各 194。B4 6 件 2402041–2402048 B，获准独立新指纹实证；旧 pin 保留红。",
+      "runs": [
+        49114683139,
+        49135445247,
+        49135973562,
+        49135973587,
+        49138016166,
+        49138301632,
+        49139071123,
+        49140088454
+      ],
+      "ref": "B4_FINGERPRINTS.json"
+    },
+    "L3.platform": {
+      "name": "精确最终 PWA/Vault/双窗/BYOK 隔离",
+      "priorA03": "DIRECT_SCOPED",
+      "state": "DIRECT_SCOPED",
+      "cloud": true,
+      "classroom": "VERIFIED_SCOPED",
+      "result": "双真实隔离 HTTP、SW 每侧 611 缓存项、IndexedDB、ZIP 复原、新旧交替 7 步、双窗、合成 BYOK、陈旧异步与多次开关。非生产或真实服务。",
+      "runs": [
+        49135009007,
+        49135523008,
+        49136046018,
+        49138550529,
+        49138550604
+      ],
+      "ref": "CLASSROOM_CHECKS.json"
+    },
+    "L3.gold": {
+      "name": "四旗舰逐像素审批",
+      "priorA03": "APPROVAL_HOLD",
+      "state": "APPROVAL_HOLD",
+      "cloud": true,
+      "classroom": "R14_TRADEOFF_APPROVED_R18_COMPARED",
+      "result": "用户只认可展示的 R14 放大布局及科学优先取舍。R18 页面四对实图复核，未获正式 1:1 签核。保留 0/4。",
+      "runs": [
+        49134429643,
+        49136045933,
+        49138550570
+      ],
+      "ref": "VISUAL_AUDIT.json",
+      "resume": "历史正式签收独立裁决；不用主观批准代替防回归。"
+    },
+    "L3.performance": {
+      "name": "软件与实际显示性能",
+      "priorA03": "BELOW_TARGET",
+      "state": "BELOW_TARGET",
+      "cloud": true,
+      "classroom": "BELOW_TARGET",
+      "result": "R17 与 R18 全 Web 字节同一。720p / 1080p Chrome SwiftShader 物理且 GL 57.45 / 50.95 Hz，独立显示信号 46.20 / 36.99 Hz。没有持续 60 Hz。",
+      "runs": [
+        49132000059,
+        49133905560,
+        49136390017,
+        49136958560,
+        49137410078,
+        49137764921,
+        49138016192,
+        49138016156,
+        49138301632
+      ],
+      "ref": "FINAL_CLOCKS.json",
+      "resume": "需真正支持 60 Hz 的获准图形与显示环境实测；软件成绩仍不通过，不把外部硬件测量回填为软件 60。"
+    },
+    "L3.hardware_release": {
+      "name": "真实 iPad/GPU/投影/在线 BYOK 与发布",
+      "priorA03": "NOT_RUN",
+      "state": "NOT_RUN",
+      "cloud": false,
+      "classroom": "NOT_RUN",
+      "result": "实体投影、iPad、真实 GPU、真实服务账户和密钥、生产历史数据及正式部署没有执行。",
+      "runs": [],
+      "ref": "RELEASE_ROLLBACK.md",
+      "resume": "应只增补不能由云端浏览器代证的真实设备、受控服务或正式站事实；不要求用户通用网页复验。"
+    }
+  }
+}
