@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Assemble verified public outputs, not source builds. Python 3.10+ / stdlib."""
+import argparse
+from contextlib import ExitStack
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import zipfile
+
+def require(test, why):
+    if not test:
+        raise ValueError(why)
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+def clean(name):
+    p=PurePosixPath(name)
+    return (str(p)==name and not p.is_absolute() and '..' not in p.parts
+            and '\\' not in name and ':' not in name and all(ord(x)>=32 for x in name)
+            and not any(x.lower() in {'.env','.git','credentials','id_rsa','.npmrc','.netrc','storage-state.json'} for x in p.parts))
+
+def assemble(info,folder,outpath):
+    require(info['repo']=='riyuewuxing/PhysForge' and info['branch']=='cloud/v4-astra-autonomous-a01-20261213','wrong source')
+    product,source=info['product'],info['workflow']
+    require(all(re.fullmatch('[a-f0-9]{40}',x) for x in (product,source)), 'bad revision')
+    shards=info['shards']
+    require(list(shards)==['native-0','native-1','native-2','native-3','native-limit','native-fixed'],'shard order')
+    require([len(x) for x in shards.values()]==[49,49,48,48,26,5], 'scope')
+    allowed=set().union(*shards.values())
+    require(len(allowed)==225 and all(re.fullmatch('[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+',i) for i in allowed),'permission register')
+    require(set(info['artifacts'])==set(shards)|{'web'},'archive set')
+    with ExitStack() as stack:
+        sources={}
+        for task,data in info['artifacts'].items():
+            uid=data['id']
+            require(isinstance(uid,int) and uid>0,'bad artifact ID')
+            file=folder/(str(uid)+'.zip')
+            require(not file.is_symlink() and file.stat().st_size==data['bytes'] and digest(file.read_bytes())==data['sha256'],'archive mismatch '+str(uid))
+            z=stack.enter_context(zipfile.ZipFile(file))
+            require(len(z.namelist())==len(set(z.namelist())) and all(clean(i.filename) and not stat.S_ISLNK(i.external_attr>>16) for i in z.infolist()) and sum(i.file_size for i in z.infolist())<1000000000 and z.testzip() is None,'unsafe archive')
+            sources[task]=z
+
+        output=stack.enter_context(zipfile.ZipFile(outpath,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6,allowZip64=False))
+        checks={}
+        def put(path,b,expected=None):
+            if isinstance(b,str): b=b.encode('utf-8')
+            require(clean(path) and path not in checks,'output path')
+            sha=digest(b)
+            if expected is not None:require(sha==expected,'member mismatch: '+path)
+            checks[path]=sha
+            output.writestr(path,b)
+        def match(m):
+            require(m['product']==product and m['source']==source,'different checkout')
+        def dump(x):
+            return json.dumps(x,indent=2,ensure_ascii=False)+'\n'
+        web={}
+        for host,base,dest in [('root','/','root-dist/'),('pages','/PhysForge/','pages/PhysForge/')]:
+            z=sources['web']
+            path='products/'+host
+            m=json.loads(z.read(path+'.json'))
+            match(m)
+            require(m['base']==base and 0<m['gzip']<350000,'wrong base or entry size')
+            raw=z.read(path+'.SHA256SUMS')
+            require(digest(raw)==m['manifestSha256'],'manifest digest')
+            prefix=path+'-dist/'
+            lines=raw.decode().splitlines()
+            require(len(lines)==m['count']==sum(f.startswith(prefix) for f in z.namelist()),'member count')
+            for line in lines:
+                sha,name=line.split('  ./',1)
+                require(clean(name),'relative path')
+                put(dest+name,z.read(prefix+name),sha)
+            require(all(dest+p in checks for p in ('sw.js','index.html','manifest.webmanifest','ai-vault.html')),'web essentials')
+            web[host]=dict(m,folder=dest)
+            put('proof/'+host+'.json',z.read(path+'.json'))
+            put('proof/'+host+'.SHA256SUMS',raw)
+        rows=[]; pages=set()
+        for shard,keys in shards.items():
+            z=sources[shard]
+            raw=z.read('products/native.json')
+            m=json.loads(raw);match(m)
+            require(sorted(r['model']+'/'+r['preset'] for r in m['rows'])==sorted(keys),'shard keys')
+            put('proof/'+shard+'.json',raw)
+            for r in m['rows']:
+                lesson=r['model']+'/'+r['preset']
+                require(r['file']==lesson+'.html' and lesson not in pages,'file key mismatch')
+                pages.add(lesson)
+                b=z.read('products/'+r['file'])
+                require(0<len(b)==r['bytes'],'native size')
+                if r['model']=='builder-mechanics-lab':require(len(b)<2500000,'B4 budget')
+                put('native/'+r['file'],b,r['sha256'])
+                rows.append(dict(r,shard=shard,artifact=info['artifacts'][shard]['id']))
+        require(pages==allowed and len({r['sha256'] for r in rows})==225,'missing or dupe')
+        require(all(r['authorization'].startswith(('PASSIVE_', 'STATIC_FIXED'))==(r['shard']=='native-fixed') for r in rows),'first-frame scope')
+        put('proof/origin.json',dump({k:v for k,v in info.items() if k not in ['license','start']}))
+        put('INDEX.json',dump(dict(product=product,workflow=source,run=info['run'],web=web,native=rows,formal=False)))
+        put('LICENSE',info['license'])
+        put('START.txt','\ufeff'+info['start'])
+        lines=['# PhysForge V4 · 单课入口','','只使用下列许可键，受限页不切换、扩展到其他实验。路径相对于解压后的本目录。','']
+        for group,title in [('family','整族课 · 194'),('native-limit','限定课堂 · 26（逐条按 INDEX.json 许可）'),('native-fixed','仅允许查看被动首帧 · 5（不操作、不导出）')]:
+            lines.extend(['## '+title,''])
+            for r in sorted(rows,key=lambda r:r['file']):
+                if (group=='family' and r['shard'] not in ['native-limit','native-fixed']) or r['shard']==group:
+                    lines.append('- ['+r['model']+' / '+r['preset']+'](native/'+r['file']+')')
+            lines.append('')
+        put('LESSONS.md','\n'.join(lines))
+        put('SHA256SUMS',''.join(v+'  '+k+'\n' for k,v in sorted(checks.items())))
+    with zipfile.ZipFile(outpath) as result:
+        require(result.testzip() is None and set(checks)==set(result.namelist()),'archive readback')
+        for f,sha in checks.items():
+            require(digest(result.read(f))==sha,'readback '+f)
+    return dict(name=outpath.name,bytes=outpath.stat().st_size,sha256=digest(outpath.read_bytes()),members=len(checks),native=len(pages),web=sum(r['count'] for r in web.values()))
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('recipe',type=Path,help='Packaging recipe with explicit qualified ZIP identities')
+    parser.add_argument('inputs',type=Path,help='Directory containing <artifact_id>.zip')
+    parser.add_argument('output',type=Path,help='New candidate ZIP; never overwrite')
+    a=parser.parse_args()
+    print(json.dumps(assemble(json.loads(a.recipe.read_text(encoding='utf-8')),a.inputs,a.output)))
