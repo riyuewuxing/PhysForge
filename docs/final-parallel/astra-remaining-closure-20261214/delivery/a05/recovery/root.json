@@ -1,0 +1,16 @@
+{
+  "source": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+  "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+  "base": "/",
+  "entry": "/assets/index-COUFVoQ6.js",
+  "gzip": 347255,
+  "count": 653,
+  "manifestSha256": "636c824d1da43f6ee508e3e21bbbc5683b9b745362d3dcb5201012e7ad65b3cd",
+  "ruler": [
+    "assets/RulerToolboxOverlay-BMuqdQy9.js"
+  ],
+  "initialScripts": [
+    "/assets/index-COUFVoQ6.js",
+    "/registerSW.js"
+  ]
+}

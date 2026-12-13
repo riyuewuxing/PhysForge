@@ -1,0 +1,16 @@
+{
+  "source": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+  "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+  "base": "/PhysForge/",
+  "entry": "/PhysForge/assets/index-CuduCj86.js",
+  "gzip": 347267,
+  "count": 653,
+  "manifestSha256": "55850c1bae75fe88e76d5be2928fdf7001b7841cf6510a6104abafe1e6ad0528",
+  "ruler": [
+    "assets/RulerToolboxOverlay-CPEj_ZPB.js"
+  ],
+  "initialScripts": [
+    "/PhysForge/assets/index-CuduCj86.js",
+    "/PhysForge/registerSW.js"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "pf.classroom.restore.v1",
+  "note": "A historical archive, not a new signing ceremony. Validate input identities separately. Never replace source metadata with that of the restore job.",
+  "repo": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-remaining-closure-a05-20261214",
+  "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+  "workflow": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+  "run": 49149126006,
+  "packaging": "712f5e7ca2ea2d42256596c76e110778eab9f6c1",
+  "packageRun": 49151085588,
+  "canonical": {
+    "name": "PhysForge-V4-25cdf59d-classroom.zip",
+    "bytes": 306823125,
+    "sha256": "e15c34f9111d665d930dc6ea6301557563996debf9e9d9faa5c2383365f1413b",
+    "members": 1551,
+    "native": 225,
+    "web": 1306
+  },
+  "manifest": "cef302575a6969397a73191c33e7448e4980b299359fd5d31aa14e5b119d551e",
+  "documents": {
+    "START.html": {
+      "stored": "START.html.txt",
+      "sha": "d0a126e73fdcc4fdcfc3488b21f1d9af9c610be5518752575e0f3dbdac5e2445"
+    },
+    "LESSONS.md": {
+      "stored": "LESSONS.md.txt",
+      "sha": "0cf6d7a673c7033728435e19ce84595cf67262e70c99fad9be3ab3fc783988fb",
+      "inherit": "A04"
+    },
+    "INDEX.json": {
+      "stored": "INDEX.json",
+      "sha": "e87157b85884f3bdee73c847d1d3f79c6fa24df2cfa6ef497b935d1c7931e575"
+    },
+    "proof/pages.json": {
+      "stored": "pages.json",
+      "sha": "50f8269110c54c5ef93fefa560be71c1228235ec67ab0a88af9932d161904e58"
+    },
+    "proof/root.json": {
+      "stored": "root.json",
+      "sha": "a3e92f430763dfbb3640295e0d1580512a8d29f8fc167d44730c10672d44b571"
+    },
+    "proof/finder.json": {
+      "stored": "finder.json",
+      "sha": "dd8193fe3dee1b1cf79b1c384e08c47c7b13d4357827b00bbdfa6a0a1972ef5b",
+      "inherit": "A04"
+    }
+  },
+  "inputs": {
+    "web": {
+      "id": 16692255836,
+      "name": "a05-r21-rebuild-web",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "workflow": "3190527fa0a5148d6fdc0131998c5f72648a7d9c",
+      "run": 49151128039,
+      "sha256": "e95461a8c20184f792958c37de691efdd31469c21a07fb5a2547ed7b31025a35",
+      "bytes": 42005439
+    },
+    "native-0": {
+      "id": 16684823006,
+      "name": "a04-r15-complete-native-0",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "6dfc160410a06d2c3cd9dbed0db9edbdaaa84770f69a307318f55ea460e4b154",
+      "bytes": 57124318
+    },
+    "native-1": {
+      "id": 16685271483,
+      "name": "a04-r15-complete-native-1",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "72275e57fa93b1c7cb207ee9a032c519a096a1e193abf0e0826cd03061eeb5c8",
+      "bytes": 57470887
+    },
+    "native-2": {
+      "id": 16684868008,
+      "name": "a04-r15-complete-native-2",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "b237006ef118b9a49aa056ac300edf19a17da35b13af5b20c0510872231105fb",
+      "bytes": 56300881
+    },
+    "native-3": {
+      "id": 16685780283,
+      "name": "a04-r15-complete-native-3",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "4575abbb9280c999291c2c835c72f9bdc85f76f03beb1e4161749f7c677a36da",
+      "bytes": 55959699
+    },
+    "native-limit": {
+      "id": 16685555787,
+      "name": "a04-r15-complete-native-limit",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "1935283bdfc841b967ad6ac435f739dea8993112be905cb1bbfe4179965f1886",
+      "bytes": 30671601
+    },
+    "native-fixed": {
+      "id": 16684728229,
+      "name": "a04-r15-complete-native-fixed",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "8cbd7ad2d39da50a835b16e546e45ef919064b75ab2864dbda4feeaa06ff740f",
+      "bytes": 5891269
+    }
+  },
+  "mirrors": [
+    {
+      "name": "PhysForge-V4-25cdf59d-classroom.tar.xz",
+      "bytes": 42669568,
+      "sha256": "0c31ced2b2409ce92212ddf1fe91727470e8741394e6b901eaef6c14c655bf18"
+    },
+    {
+      "name": "PhysForge-V4-465538eb-three-native-lessons.zip",
+      "bytes": 3485524,
+      "sha256": "1240235906aae57f4ed3537e6440cbd0eda5f71d0ea04133aab3792f62a5ab78"
+    }
+  ]
+}
