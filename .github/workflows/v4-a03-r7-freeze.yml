@@ -1,0 +1,142 @@
+name: 'PhysForge A03 · r7-freeze'
+on:
+  push:
+    branches: ['cloud/v4-astra-cloud-final-acceptance-a03-20261213']
+    paths: ['.github/workflows/v4-a03-r7-freeze.yml']
+permissions: {contents: read}
+env:
+  PF_INPUT: 'f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed'
+  PF_UI_PRODUCT: 'f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed'
+  PF_SELECTED: '[]'
+  PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts","apps/web/src/stage/e10PoseClock.test.ts","apps/web/src/components/directInk.test.ts","simulations/mech-free-sandbox/rigid-status.test.ts","apps/web/src/stage/lessonClock.test.ts","apps/web/src/stage/classroomPaper.test.ts","simulations/em-ac-generator-rms/resistive-load.test.ts","apps/web/src/components/classroomIndex.test.ts","packages/sim-sdk/src/controlReading.test.ts"]'
+  PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
+  PF_OLD: 'docs/final-parallel/astra-final-seal-20261210/a01'
+jobs:
+  verify:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        gate: ["web","types","current","original","content","native-0","native-1","native-2","native-3","native-limit","native-fixed"]
+    env:
+      PF_GATE: '${{ matrix.gate }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 80
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-cloud-final-acceptance-a03-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations/stse-em-devices-suite/p06-controls.test.ts
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/','!/simulations/stse-em-devices-suite/*.test.ts']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          git diff --quiet "$PF_UI_PRODUCT" HEAD -- apps packages simulations content scripts pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json vitest.config.ts docs/ui-benchmark
+          printf '%s\n' "$GITHUB_SHA" "$PF_UI_PRODUCT" > artifacts/premerge/source.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Same-source gate, exact selection only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/p03-closure-static artifacts/products
+          case "$PF_GATE" in
+            types)
+              pnpm -r --filter '!@physforge/simulations' --if-present typecheck 2>&1 | tee artifacts/workspaces.log
+              pnpm exec tsc -p scripts/tsconfig.json --noEmit 2>&1 | tee artifacts/scripts.log
+              pnpm exec tsc -p simulations/tsconfig.json --noEmit 2>&1 | tee artifacts/scoped-simulations.log
+              cat > artifacts/independent.ts <<'TS'
+          import { readControlNumber, type ControlHandle } from '../packages/sim-sdk/src/index.js';
+          declare const edit: ReturnType<ControlHandle['onDrag']>;
+          const current: number = readControlNumber(edit,'hallCurrentA');
+          const thickness: number = readControlNumber(edit,'hallThicknessM');
+          const diameter: number = readControlNumber(edit,'flowDiameterM');
+          console.log(current,thickness,diameter);
+          TS
+              printf '%s\n' '{"extends":"../packages/sim-sdk/tsconfig.json","compilerOptions":{"noEmit":true,"rootDir":".."},"include":["independent.ts"]}' > artifacts/check.json
+              pnpm exec tsc -p artifacts/check.json --pretty false 2>&1 | tee artifacts/isolated-good.log
+              cp artifacts/independent.ts artifacts/checked-contract.txt
+              sed -Ei "s/readControlNumber\(edit,'([^']+)'\)/edit['\1']/g;s/readControlNumber, type/type/" artifacts/independent.ts
+              rc=0; pnpm exec tsc -p artifacts/check.json --pretty false > artifacts/isolated-bad.log 2>&1 || rc=$?
+              test "$rc" -ne 0
+              test "$(grep -c 'error TS' artifacts/isolated-bad.log)" = 3
+              test "$(grep -c 'error TS2322' artifacts/isolated-bad.log)" = 3
+              mv artifacts/independent.ts artifacts/diagnostic-only.txt
+              printf '%s\n' '{"scope":"non-cone only","priorCanonicalExit":1,"protectedMixedTest":"NOT_RUN","priorDiagnostics":3}' > artifacts/typecheck.json
+              ;;
+            original)
+              node "$PF_OLD/joint_units_cf3a.mjs"
+              ;;
+            current)
+              node "$PF_QA/units.mjs"
+              ;;
+            content)
+              node "$PF_OLD/joint_content.mjs"
+              ;;
+            web)
+              VITE_BASE_PATH=/ pnpm --filter @physforge/web build > artifacts/root.log 2>&1 || { tail -60 artifacts/root.log; exit 1; }
+              mv apps/web/dist artifacts/products/root-dist
+              VITE_BASE_PATH=/PhysForge/ pnpm -r --filter '!@physforge/singlefile-exporter' --if-present build > artifacts/pages.log 2>&1 || { tail -60 artifacts/pages.log; exit 1; }
+              mv apps/web/dist artifacts/products/pages-dist
+              for p in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault; do test -s "packages/$p/dist/index.js"; done
+              node docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/product.mjs web
+              ;;
+            native|native-0|native-1|native-2|native-3|native-limit|native-fixed)
+              node docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/product.mjs native
+              ;;
+
+            *) exit 1 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a03-r7-freeze-${{ matrix.gate }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
