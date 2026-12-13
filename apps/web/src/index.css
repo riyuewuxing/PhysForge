@@ -2004,11 +2004,14 @@ input[type="range"].pf-slider::-moz-range-thumb {
     :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
       background:linear-gradient(145deg,rgba(27,35,45,.94),rgba(12,19,29,.92));
   }
-  [data-theme="projector"] #root [data-e10-compact-hero="true"] [data-testid="fullscreen-title"]::before {
-    background:rgba(255,255,255,.94);box-shadow:0 0 .65em .3em rgba(255,255,255,.94);
+  /* WebGL does not turn into a paper surface with the application frame.
+     Preserve a dark, high-contrast plate behind the title and field legend. */
+  [data-theme="projector"] #root [data-e10-compact-hero="true"] [data-testid="fullscreen-title"] > div:nth-child(2) {
+    color:#bfd1e7;
   }
-  [data-theme="projector"] #root [data-e10-compact-hero="true"] [data-testid="three-vector-legend"] > span:last-child {
-    color:#334155;
+  [data-theme="projector"] #root [data-e10-compact-hero="true"]
+    :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+      background:rgba(8,17,31,.93);
   }
 }
 
@@ -2022,9 +2025,6 @@ input[type="range"].pf-slider::-moz-range-thumb {
 .pf-view-bearing[data-bearing="v"] { color:#ffd36b; }
 .pf-view-bearing[data-bearing="a"] { color:#fb7185; }
 .pf-view-bearing[data-bearing="B"] { color:#54d7ed; }
-[data-theme="projector"] .pf-view-bearing[data-bearing="v"] { color:#92400e; }
-[data-theme="projector"] .pf-view-bearing[data-bearing="a"] { color:#be123c; }
-[data-theme="projector"] .pf-view-bearing[data-bearing="B"] { color:#0369a1; }
 
 /* The opened catalogue originally inherited light-on-dark badges on a white
    projection surface. Scope both palettes to the drawer, not the classroom. */

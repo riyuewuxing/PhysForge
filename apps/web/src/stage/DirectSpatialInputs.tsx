@@ -2,13 +2,13 @@ import {useId,useLayoutEffect,useRef} from 'react';
 import type {NumberParamSpec, ParamRecord} from '@physforge/sim-sdk';
 
 type Props = {
-  enabled: boolean; armed: boolean; label?:string; testIdPrefix?:string; pickHelp?:string; anchor?:{x:number;y:number;vectors:readonly {l:number;t:number;r:number;b:number}[]}|null;
+  enabled: boolean; armed: boolean; label?:string; layoutKey?:string; testIdPrefix?:string; pickHelp?:string; anchor?:{x:number;y:number;vectors:readonly {l:number;t:number;r:number;b:number}[]}|null;
   fields: readonly NumberParamSpec[]; params: ParamRecord;
   onArm: () => void; onDismiss: () => void;
   onCommit: (key:string,value:number,label:string)=>void;
 };
 
-export function DirectSpatialInputs({enabled,armed,label,fields,params,onArm,onDismiss,onCommit,anchor,testIdPrefix='e10-spatial',pickHelp='点按可见粒子、导体或中心场线，空白处不改参数。'}:Props){
+export function DirectSpatialInputs({enabled,armed,label,fields,params,onArm,onDismiss,onCommit,anchor,layoutKey,testIdPrefix='e10-spatial',pickHelp='点按可见粒子、导体或中心场线，空白处不改参数。'}:Props){
  const id=useId();
  const overlayRef=useRef<HTMLDivElement|null>(null);
  useLayoutEffect(()=>{
@@ -55,8 +55,15 @@ export function DirectSpatialInputs({enabled,armed,label,fields,params,onArm,onD
   place();
   const observer=new ResizeObserver(place);
   [stage,panel,...obstacles].forEach(e=>observer.observe(e));
-  return ()=>observer.disconnect();
- },[enabled,armed,anchor,label]);
+  // A scene can change shell without changing the stage or picker's size.
+  // React replaces the inspector on speech exit. The camera then releases
+  // its measured legend inset, another position-only change. Observe THAT
+  // inset, not moving objects, and never remount the editor or lose focus.
+  const stack=layoutKey ? stage.querySelector('[data-testid="e10-legend-stack"]') : null;
+  const inset=stack ? new MutationObserver(place) : null;
+  if(stack&&inset)inset.observe(stack,{attributes:true,attributeFilter:['style']});
+  return ()=>{observer.disconnect();inset?.disconnect();};
+ },[enabled,armed,anchor,label,layoutKey]);
  if(!enabled)return null;
  return <div ref={overlayRef} data-testid={testIdPrefix+'-overlay'} style={{position:'absolute',left:12,top:12,zIndex:12,color:'var(--pf-text)',background:'var(--pf-surface-elevated)',
    border:'1px solid var(--pf-border)',borderRadius:8,fontSize:12,padding:6,maxWidth:'min(230px, 90%)'}}
