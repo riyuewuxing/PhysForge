@@ -120,6 +120,7 @@ export default function CatalogPage({
                 key={plugin.meta.id}
                 type="button"
                 data-testid={`model-card-${plugin.meta.id}`}
+                aria-current={active ? "true" : undefined}
                 onClick={() => onSelectPlugin(plugin.meta.id)}
                 className={`w-full rounded-xl border p-3 text-left transition ${active ? 'border-sky-400/70 bg-sky-400/10' : 'border-white/10 bg-slate-950/25 hover:border-white/20 hover:bg-white/5'}`}
               >
