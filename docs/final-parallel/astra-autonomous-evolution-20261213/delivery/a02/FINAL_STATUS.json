@@ -50,53 +50,72 @@
    "perHostSteps": 821,
    "uniqueChecks": 10695,
    "details": "Five start-only rows prohibit input; two classroom paused displays separately observed. No numerical claims beyond exact keyed settings."
+  },
+  {
+   "file": "clock-8adfde5f.json",
+   "keys": 194,
+   "oracleSamples": 2894,
+   "comparisons": 19094,
+   "rawStatic": 43,
+   "moving": 151,
+   "pressureCases": 44
+  },
+  {
+   "file": "permitted-8adfde5f.json",
+   "keys": 14,
+   "perHostSteps": 821,
+   "perHostRecords": 835,
+   "uniqueChecks": 10695,
+   "limits": "No new authority over any model, mode or key. Fixed five start only."
   }
  ],
  "engineeringEvidence": [
   "gate-69dc843c.json",
   "E10-analysis-cff06538.json",
-  "FINAL_REPORT.md"
+  "FINAL_REPORT.md",
+  "gate-8adfde5f.json",
+  "joint-archives.json"
  ],
  "gates": {
   "A": {
    "name": "全预设原始责任及适用 Web/HTML 入口",
    "state": "NEEDS_WORK",
-   "note": "69dc843c 2×649 Web and integrity of 194 A02 + 225 reported separately by A01; 26/26 and 5/5 limited and passive host obligations observed. Await integrated pair."
+   "note": "8adf root and true file 185+26+5; 9 E10 / and /PhysForge/ plus b2ca native. Scope identities, not a 225/225 approval."
   },
   "B": {
    "name": "四尺度及课堂视口/投影样式",
    "state": "NEEDS_WORK",
-   "note": "Actual 1729×863 and 1024×571 screen, 1280 and 1920 E10; not full 4-scale set."
+   "note": "8adf real 1729 and 1024, E10 five widths; original 296-cell representative matrix needs rebind."
   },
   "C": {
    "name": "物理事件与实时读数一致",
    "state": "NEEDS_WORK",
-   "note": "aa738bd8 194 direct/batch and independent laws; 69dc843c permitted quantities; no transfer to final yet."
+   "note": "8adf 194 SDK direct and sample identity + 14 limited laws; do not equate matching diagrams with an independent oracle."
   },
   "D": {
    "name": "连续动画/混合相机/图表及复位",
    "state": "NEEDS_WORK",
-   "note": "Three real-time hosts except limited/presentation evidence not universal. Pending final."
+   "note": "One shifted touch on finite wire correctly rejected; post-rotation settlement verified. Offscreen long solenoid recovered only after pending adba retest."
   },
   "E": {
    "name": "主体比例、组合布局、图例与四金图",
    "state": "NEEDS_WORK",
-   "note": "89→6 residual Web overprints, two further deltas pending; reference approvals not transferred."
+   "note": "Earlier chip overprint removed in sampled poses, residual collisions given to integrator in 78bfaa0e. 4 golds not approved."
   },
   "F": {
    "name": "真实双端本地交互和公共功能",
    "state": "NEEDS_WORK",
-   "note": "Trusted touch / POE and direct controls sampled. Not all-key export or final interaction."
+   "note": "Two invisible handles independently dragged; integrated 78bfaa0e load rail on adba under test; host-dependent native projection explicitly two-dimensional."
   },
   "G": {
    "name": "独立物理原则、禁止降门禁",
    "state": "NEEDS_WORK",
-   "note": "194+14 sampled observations + limited controls, negative probes; no independent expert signature."
+   "note": "19,094 + 10,695 independent comparisons, with clock, event, bounds and static controls; not an independent expert signature."
   },
   "L3.file": {
    "name": "真断网 HTML 冷开与重载",
    "state": "NEEDS_WORK",
-   "note": "Cold file: + blocked network + sentinel checks; full run required on final."
+   "note": "Bound file offline + sentinel, cold starts and playback in allowed subset. Fixed 5 only at cold initial frame, no events."
   },
   "L3.gold": {
    "name": "四旗舰逐像素审批",
@@ -126,12 +145,12 @@
   "L3.unit": {
    "name": "类型、单测、发现性",
    "state": "NEEDS_WORK",
-   "note": "Original scoped 209/1224, additions, 3 prior canonical TS2322 red (scope-protected)."
+   "note": "8adf authorized 209/1224 and 12/160. 45b7 1223/1224 known scale regression. adba fix; mixed red unchanged."
   },
   "L3.web": {
    "name": "实际双部署基址构建及包体",
    "state": "NEEDS_WORK",
-   "note": "Both base paths and compressed-byte threshold intermediate only."
+   "note": "8adf independently hashed 1302 files. Entrance gzip 348320/348325. New final artifact binding pending."
   },
   "T02-R": {
    "name": "R19 及真实工作台多视口",
@@ -160,5 +179,19 @@
   "flagships": 0,
   "flagshipDenominator": 4,
   "delta": 0
+ },
+ "liveReview": {
+  "anchor": "8adfde5f487acb218f9c6805896faf5f2825148c",
+  "reviewCandidate": "adba8941d289746dd051cefd2b47e899b405e39a",
+  "jointAcceptance": false,
+  "boundWeb": 49098174966,
+  "pairedPlanar": 49095951498,
+  "partial": 49095728042,
+  "rays": 49096234869,
+  "rayTiming": 49097097048,
+  "sideProjection": 49096112809,
+  "hoverRails": 49097189165,
+  "pendingInk": 49098410742,
+  "pendingLocate": 49098498218
  }
 }

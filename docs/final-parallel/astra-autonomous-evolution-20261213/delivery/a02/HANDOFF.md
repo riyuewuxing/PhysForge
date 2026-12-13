@@ -40,3 +40,7 @@ A02 负责独立裁定，不代签。新 A01 尚无固定终验候选。下一�
 - 转 [本线进展及复核命令](FINAL_REPORT.md)、[统一状态](FINAL_STATUS.json)。A01 是产品集成唯一责任方。未对旧候选兜底过户，最终产品 SHA 尚未固定；原正式与保护边界不变。其后若有新提交，以同源差分与相称复验为准。
 - [20 份追加原件](controls-archives.json) 收纳带失败的早期真浏览器、原 B4 pin 失败、修复后双端轨迹、独立长时钟、真实 GL 提交与像素对照。所有者私有包 `PhysForge-A02-controls-and-physical-witnesses-20261213.zip`，243514653 B，SHA-256 `81ad5763504c36c50e850df4733cdedbbb0fc9cc302f88c8458b777d89c6d97a`。20 份 ZIP 内 1,113 成员，外包另有 MANIFEST 和一份仅诊断日志；未复制受限混合夹具。与 A01 已归档的 69dc843c 225 页 / 双入口产品不重复。
 - A02 交 A01：E10 `6720126f` + `e10ae695`，B4 `92189d99` + `186e2f5e`，实图避让 `27be5d8e` + `07198b2b`。Web 原生按组装差异做精确增量，不用整个组件跨线覆盖；首版原生误带课名表在 A01 已改为编译期裁剪。严禁用此前测试数量认定最终状态。
+
+## 联合底样与新增差分
+
+- [底样 8adfde5f 及其否决项](FINAL_REPORT.md)，[25 件追加归档索引](joint-archives.json)。E10 离线侧投影 eacd3af0 → b2ca0ffe；字形与直接操作 78bfaa0e → 45b73004；E10 离屏定位、锯齿兼容 82ceb938 → adba8941。目前准入结论见 [状态](FINAL_STATUS.json)，没有签收。后续先核 [影响组](https://github.com/riyuewuxing/PhysForge/actions/runs/49098410742) 与 [定位](https://github.com/riyuewuxing/PhysForge/actions/runs/49098498218)，不能把 45b7 误报作旧单测全绿。

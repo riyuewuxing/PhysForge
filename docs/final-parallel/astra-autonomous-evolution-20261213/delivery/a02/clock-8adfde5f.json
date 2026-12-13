@@ -1,0 +1,1387 @@
+{
+ "assertions": 196,
+ "comparisons": 19094,
+ "controls": 194,
+ "directDifferences": [],
+ "eventDifferences": [],
+ "files": {
+  "inputs.txt": "7d497bd759c4ce12b92908a60a10427afef0743dccd0ae71e7fd7963668a0a69",
+  "laws.json": "1cda718bd17be7157e77e009ee69716d006a21235048bcc209f2a980d75ac7d0",
+  "time.json": "c671de8eaef2cf979bb94a5bbec521657fd0407f86f08c34d6d6a405f3b2439a",
+  "vitest.json": "b91cef0fcbfb3fd9dab92e3fdf81cf7a4ff61963fbbc4183907e60ba772ed1f6"
+ },
+ "keys": 194,
+ "lawProgram": "849a60af911578265469bdd18348a82e6b79249417b0cecf09b60b779b5c2b55",
+ "lawsSamples": 2894,
+ "physicalCanPlay": 151,
+ "prior": "aa738bd8a6585b8de04e8bd30cb21446ca365ee2",
+ "priorSource": "e43d363bf461154905edf74f66c551c36c303cbe",
+ "rawSDKStaticProbes": 43,
+ "rows": {
+  "builder-circuit-mna/bridge-capacitor-polarity": [
+   true,
+   720,
+   180,
+   0,
+   "f5a2c7080c06a859aac2a13c31f1be77bd968b751f3e4d6b8a826c7b2dac013f"
+  ],
+  "builder-circuit-mna/closed-circuit-max-power": [
+   false,
+   720,
+   180,
+   0,
+   "c6eb04c630c626d4eceb1b96493a2d143a28a4f3300db5dd688a633dec6171f9"
+  ],
+  "builder-circuit-mna/closed-power-short-circuit": [
+   false,
+   720,
+   180,
+   0,
+   "759ef029c55df4b56e83e423f1cb045d4ee3d3fe34950a162590b132eecec4c6"
+  ],
+  "builder-circuit-mna/divider-lamp-measurement": [
+   false,
+   720,
+   180,
+   0,
+   "cdff7ca6586ef437350cabd7a49af291c1c0afe3e4e99e6ee95e85584dfa23b1"
+  ],
+  "builder-circuit-mna/nonlinear-diode-iv": [
+   false,
+   720,
+   180,
+   0,
+   "2e0a4327dd91e0acd4137734a771e8a9e911aaba8c7edf18c4e2fe1642c060de"
+  ],
+  "builder-circuit-mna/nonlinear-lamp-iv": [
+   false,
+   720,
+   180,
+   0,
+   "57a7d1fba9fa4dd13eb3fe171c3c93916eec3ad229f980f39b8c520d48b3934c"
+  ],
+  "builder-circuit-mna/rc-charging-curve": [
+   true,
+   720,
+   180,
+   0,
+   "75334fcf3a82a66768cb45c1a045c7d7f7428418d4d2f70da05a2adbe779838e"
+  ],
+  "builder-circuit-mna/rc-discharging-curve": [
+   true,
+   720,
+   180,
+   0,
+   "9b5de853a47819cd67af30bc21c8f295179012357b16aa492d7d94c2dfe3790d"
+  ],
+  "builder-circuit-mna/series-parallel-branches": [
+   false,
+   720,
+   180,
+   0,
+   "22e950227c26ac6fee6d613acf65bd25e55737921a7688f57d81a09d7ef3704c"
+  ],
+  "builder-custom-ode-lab/harmonic-undamped": [
+   true,
+   720,
+   180,
+   0,
+   "f94b6e4604c84ec3a2c5c932a3bc1cf652feb8a1ec82dd15cd17b2439085961e"
+  ],
+  "builder-custom-ode-lab/kepler-elliptical-orbit": [
+   true,
+   720,
+   180,
+   0,
+   "00d0b5726906eaf966486a0dfa16df5ce0f05114cd21096fe50eab887e9656a7"
+  ],
+  "builder-custom-ode-lab/lagrangian-driven-pendulum": [
+   true,
+   720,
+   180,
+   0,
+   "ba21bfcda6dc6bccc57b71d99f5e2854091f2b222ed1bf02df2fcb8d16ce6cc5"
+  ],
+  "builder-custom-ode-lab/nonlinear-duffing-expr": [
+   true,
+   720,
+   180,
+   0,
+   "a3de16f8974d7d6985bab97ade76e3a6695d9aa0ae03395768ab343af8bcb898"
+  ],
+  "builder-mechanics-lab/atwood-udwadia-analytical": [
+   true,
+   169,
+   43,
+   0,
+   "46b63692ac7b6792bb95faccaef175cb897f47f0398a2e396fb694e2c83cc597"
+  ],
+  "builder-mechanics-lab/elastic-equal-mass": [
+   true,
+   720,
+   180,
+   0,
+   "4d02f539d4ef1ab0873c9fa873ac6cbab21295f74d3754d5ef7d2ef78a394d49"
+  ],
+  "builder-mechanics-lab/ideal-spring-oscillator": [
+   true,
+   4800,
+   1200,
+   0,
+   "a118867790b43869fad94e329697633f4acccd44f33884edcd82593581bdd488"
+  ],
+  "builder-mechanics-lab/incline-slide-impact": [
+   true,
+   720,
+   180,
+   0,
+   "5c033a88dfcfdda18228e5fd0a2fef9a77e6c3208d282f7f8d5872a05a6f54ae"
+  ],
+  "builder-mechanics-lab/inelastic-collision": [
+   true,
+   720,
+   180,
+   0,
+   "a7a779fbd19fa3f7bb4d994248923910fb6b7c6515624e79cdd2e810c9fc4366"
+  ],
+  "builder-mechanics-lab/newtons-cradle-chain": [
+   true,
+   720,
+   180,
+   0,
+   "620a27f69b98459abd04b2c1373b7c1b5e0d9e5ff55fd47d8bc886bdc1cd2eb6"
+  ],
+  "builder-optics-ray/double-slit-interference": [
+   false,
+   720,
+   180,
+   0,
+   "8e66964522ee439c935750887a5cd28a4d967457600720576bad2de56a501305"
+  ],
+  "builder-optics-ray/optical-fiber": [
+   false,
+   720,
+   180,
+   0,
+   "f82ea0979b9daba1f41e4726a862fe48fba5cf79db19939767e1e1151ce8428d"
+  ],
+  "builder-optics-ray/parallel-glass-slab": [
+   false,
+   720,
+   180,
+   0,
+   "28113523c449375e5b71e0de18d0823d188f882a64bd869f5a453a5b428fdc08"
+  ],
+  "builder-optics-ray/prism-dispersion": [
+   false,
+   720,
+   180,
+   0,
+   "4601b7ab1351609b4bce2fa1dd892738e67477942dc86fc613c5eb0f2f4ca052"
+  ],
+  "builder-optics-ray/thin-lens-real-image": [
+   false,
+   720,
+   180,
+   0,
+   "400bceb2a54384f39a5e7ac20e23234e96a94f1a310cbcbd0c0473aca14cb547"
+  ],
+  "builder-optics-ray/tir-water-air": [
+   true,
+   720,
+   180,
+   0,
+   "c8aa763d65fb11e20441143c432413ca28043af107e3d2c907ace4f0c0250e73"
+  ],
+  "comp-chaos-normal-coriolis/chaos-double-pendulum": [
+   true,
+   7200,
+   1800,
+   0,
+   "3369d0437f888d70bd42fe0fdaa2b7d606a7d0dfdfe492010af60c3bdef82c78"
+  ],
+  "comp-chaos-normal-coriolis/coriolis-rotating-disk": [
+   true,
+   720,
+   180,
+   0,
+   "43fc05337d2a942c60d2b24f1dca38d514b196ada75230cd5d8d8c1ec991b3f9"
+  ],
+  "comp-chaos-normal-coriolis/coupled-normal-modes-beat": [
+   true,
+   720,
+   180,
+   0,
+   "fcd778e9e620b30d4f7dfcc9807a9439155d8eb11fe53fb117fb06e708877de7"
+  ],
+  "comp-rigid-rolling-slip/bowling-backspin-return": [
+   true,
+   720,
+   180,
+   0,
+   "1be37c7a69fd22ee7deac98220b4e3af432b41591a76090bc402b9c6e7ce8dd7"
+  ],
+  "comp-rigid-rolling-slip/four-rigid-bodies-incline-race": [
+   true,
+   720,
+   180,
+   0,
+   "71abc0e828bfdaa1e486c8edb4510263c660a644ca022ae59adc1cd9a04f7720"
+  ],
+  "comp-rigid-rolling-slip/solid-sphere-slip-to-roll": [
+   true,
+   720,
+   180,
+   0,
+   "2215f86f30b61b4128a00ed1dcc32ec016590c64cab0bf5bdfb7617f045f0b60"
+  ],
+  "em-3d-magnetic-fields/finite-solenoid-3d": [
+   true,
+   720,
+   180,
+   0,
+   "33dd9b95c26f7cbf7fb190ae081b2c041709f1c0e2960b843f0f547f00500fc6"
+  ],
+  "em-3d-magnetic-fields/finite-wire-reverse": [
+   true,
+   720,
+   180,
+   0,
+   "285e005cdbbb5475b7fe9be1692b65e99f57db733bceccdcbc3a015c23ec19ea"
+  ],
+  "em-3d-magnetic-fields/helmholtz-uniform-core-3d": [
+   true,
+   720,
+   180,
+   0,
+   "c9b023130bb04cfdb3722249a238c204b778d47e117a7f053de94acff8854631"
+  ],
+  "em-3d-magnetic-fields/single-loop-biot-savart": [
+   true,
+   720,
+   180,
+   0,
+   "66fa49466f4f500038a28249d725e66815e073675dcd0797676705bd69428549"
+  ],
+  "em-3d-magnetic-fields/uniform-3d-helical-pitch": [
+   true,
+   720,
+   180,
+   0,
+   "9772cfa0dc31e7ae80132b6eae467e8d6830334299676cda00e3ca1fac174ed6"
+  ],
+  "em-3d-magnetic-fields/uniform-negative-charge": [
+   true,
+   720,
+   180,
+   0,
+   "d9ed06e8a269159bac3ae3251a9a53d4e7ad6b4815549ae4ab9d9f155dccfd1c"
+  ],
+  "em-3d-magnetic-fields/uniform-negative-field": [
+   true,
+   720,
+   180,
+   0,
+   "94611ab90fabccbb6472af6be1f2fe4b67c6c970b4c00b720ebe25b9969e5d30"
+  ],
+  "em-3d-magnetic-fields/uniform-parallel-only": [
+   true,
+   720,
+   180,
+   0,
+   "e947b33026d94f9642a889b3d3cf27203b820954e031a42437d414dcd273b13b"
+  ],
+  "em-3d-magnetic-fields/uniform-zero-field": [
+   true,
+   720,
+   180,
+   0,
+   "ff0a70bf9ef351a0d4c7dfe6ebc3c6fa032804c137bb424f85cd72a6c56bb697"
+  ],
+  "em-ac-generator-rms/dc-ac-superposition": [
+   true,
+   720,
+   180,
+   0,
+   "2528c88f786d341a723945894c66d89938be030dc9db9faa94e28f1783e37abb"
+  ],
+  "em-ac-generator-rms/duty-square-wave-rms": [
+   true,
+   720,
+   180,
+   0,
+   "a1f6cccf1013e1517b1f6aaba5fc1ed40ffee200ffa7d1b455e2cadd7f43d12c"
+  ],
+  "em-ac-generator-rms/full-wave-rectifier-rms": [
+   true,
+   720,
+   180,
+   0,
+   "10e2da94cfe39d824b8b383f76095982b50f0ab3d6700997dc7edead9bd9b75d"
+  ],
+  "em-ac-generator-rms/half-wave-rectifier-rms": [
+   true,
+   720,
+   180,
+   0,
+   "99ca0336bfc832a6a7b0c8b68f7ae80ce9c116aca76553ffb326ac833787f7c5"
+  ],
+  "em-ac-generator-rms/sawtooth-wave-rms": [
+   true,
+   720,
+   180,
+   0,
+   "353f0b5c4e5503dd1f3bbab2c7459bce43f1e58f7bcdfd086eea10268be5aa37"
+  ],
+  "em-ac-generator-rms/sine-ac-neutral-plane": [
+   true,
+   720,
+   180,
+   0,
+   "95847b55c95464f1166b7229fc470788dd218242cbfc1380fdb69138a9310fe3"
+  ],
+  "em-capacitor-millikan/capacitor-reference-double-gap": [
+   true,
+   720,
+   180,
+   0,
+   "c22ede50c7474e0c3b70e2ed1c1097327e08e70be557deb2ac7fb1121ab79ecc"
+  ],
+  "em-capacitor-millikan/capacitor-reversed-polarity": [
+   true,
+   720,
+   180,
+   0,
+   "b7261654ead63acb70b70da20e5e7ece92ba5705c44ae1fa56522a801dd5a717"
+  ],
+  "em-capacitor-millikan/closed-switch-const-u": [
+   true,
+   720,
+   180,
+   0,
+   "87119abcd1eb2663418825ab8bb853de6a0c362192ed50849850b57fd4988f37"
+  ],
+  "em-capacitor-millikan/millikan-free-fall": [
+   true,
+   11,
+   3,
+   0,
+   "9cb67dc92c9a5836fa1c73a2a2973fe1e8bddd002d6d5242d3e2d9c67d5c55cf"
+  ],
+  "em-capacitor-millikan/millikan-oil-drop-balance": [
+   true,
+   720,
+   180,
+   0,
+   "38f0aaf626f51e3fc13aee44a3997f6d0f589a57f366afb9464416d671f8d72e"
+  ],
+  "em-capacitor-millikan/millikan-rise-contact": [
+   true,
+   11,
+   3,
+   0,
+   "576d944839af8357ae6d0b8f976593c5f7aaa53a3ebc0e15c933d1156bdb74e5"
+  ],
+  "em-capacitor-millikan/open-switch-distance-invariant": [
+   true,
+   720,
+   180,
+   0,
+   "323fcad94aad53769ca72ebd2e72b672dcf045b846bb3e5c4e325c69c0c11454"
+  ],
+  "em-capacitor-millikan/top-plate-grounded-potential": [
+   true,
+   720,
+   180,
+   0,
+   "6171beaf78a77c67fe99e30213ee1d82bc903800d3990c22290186e0c152098b"
+  ],
+  "em-eddy-vortex-field/betatron-vortex-acceleration": [
+   true,
+   720,
+   180,
+   0,
+   "7d9e1feca0aeb25671446219d7b210b3398bb0b5f63dd5ed6fa306ed79d6702a"
+  ],
+  "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum": [
+   true,
+   720,
+   180,
+   0,
+   "a748180e9139a8c8d2a111127004b96589720c64cc3078a08fb6b1bdbb0dfb88"
+  ],
+  "em-eddy-vortex-field/eddy-zero-damping": [
+   true,
+   720,
+   180,
+   0,
+   "d96fe75afcd867bec3fa46fe8ded479f65d536a3ab290c8a0a148a498118b97f"
+  ],
+  "em-eddy-vortex-field/outer-region-1overr-decay": [
+   true,
+   720,
+   180,
+   0,
+   "76e480a28dd80aec200097c2a6f786b60b9d3dff0d613c3bc7cf16992be5d6d7"
+  ],
+  "em-eddy-vortex-field/vortex-negative-charge": [
+   true,
+   720,
+   180,
+   0,
+   "63cd6bba8476a7b77d5a4dae38af8824d976fa67e0f6af0391121dacfe29a4df"
+  ],
+  "em-eddy-vortex-field/vortex-neutral-crossing": [
+   true,
+   720,
+   180,
+   0,
+   "7eeaf99571412ef2682162076b61b57ca3cc42f98148d5d74e5132f64c2c390d"
+  ],
+  "em-eddy-vortex-field/vortex-zero-ramp": [
+   true,
+   720,
+   180,
+   0,
+   "79cec8dbf593531a5b4ee7920bfec4c10ba651073bef8e9e428f55f5ce8ccae4"
+  ],
+  "em-electrostatic-field/deflection-capacitor-tube": [
+   true,
+   720,
+   180,
+   0,
+   "a58003fa8237bb925ccac99177595d787b7cd3ecb027716108fd4b7d0de63264"
+  ],
+  "em-electrostatic-field/deflection-negative-charge": [
+   true,
+   720,
+   180,
+   0,
+   "a5b5d5a908541a84b2848a535bfa3edecb32db93834d82ee0ea9bcacd8cdf3e7"
+  ],
+  "em-electrostatic-field/deflection-neutral": [
+   true,
+   720,
+   180,
+   0,
+   "d5aefa19c844c54a45fd129b091507c1443ea1089328ef2e72b3385fa2e5cd9d"
+  ],
+  "em-electrostatic-field/deflection-plate-contact": [
+   true,
+   109,
+   28,
+   0,
+   "e948255a52173e9e070f0cdbccd0d18081374e011f0c093f7ac9b2371387ee07"
+  ],
+  "em-electrostatic-field/dipole-opposite-charges": [
+   true,
+   720,
+   180,
+   0,
+   "78adaae71706cb9b414b916cbd30e88bc8911f67f83cf7a7816075fb2507eb65"
+  ],
+  "em-electrostatic-field/equal-same-sign-charges": [
+   true,
+   720,
+   180,
+   0,
+   "01acdda9cb261e2fa0c48e2c249aca0af6b31369dba51204982db00af072d318"
+  ],
+  "em-electrostatic-field/uniform-equal-potential": [
+   true,
+   720,
+   180,
+   0,
+   "2d36551ac9c131c1a162fa838edcea9fc9f5acf1a5c07682755d5ecce26487a5"
+  ],
+  "em-electrostatic-field/uniform-reordered-potential": [
+   true,
+   720,
+   180,
+   0,
+   "35491796594a90e992780e2a64b61b905fb0a0bea9db4ab814a8cbee7162c1a5"
+  ],
+  "em-electrostatic-field/uniform-three-point-trisection": [
+   true,
+   720,
+   180,
+   0,
+   "cefb0827006b459541f4ac596782c5254219d6c147fad5f42c18d5ec9a408425"
+  ],
+  "em-induction-double-rod/double-rod-constant-force": [
+   true,
+   720,
+   180,
+   0,
+   "3b39d90e5d7dd6d86d0d2611be626bb1650f1387655e142a1191c65eda457350"
+  ],
+  "em-induction-double-rod/double-rod-momentum-conservation": [
+   true,
+   720,
+   180,
+   0,
+   "a806a82b8d59a1731373a3f0c420e4b08b86b30a2f838bb7d153f50260574a00"
+  ],
+  "em-induction-double-rod/single-rod-battery-drive": [
+   true,
+   720,
+   180,
+   0,
+   "a8717dc7f4106e5358b46e70ecda6b3e5ba0b7bb1cd51398b3b23666f4343a0b"
+  ],
+  "em-induction-double-rod/single-rod-capacitor": [
+   true,
+   720,
+   180,
+   0,
+   "ea719f741b7af8be4238af0d92bc4f65a97df9ed57e8b0b3c6c8695ed4a399ee"
+  ],
+  "em-induction-double-rod/single-rod-ideal-cap-constant-force": [
+   true,
+   720,
+   180,
+   0,
+   "49b2cc248146db77ea2eac34d6438496e7377a9f96b7e840ff03d482fbfa16b7"
+  ],
+  "em-induction-double-rod/unequal-double-rod-momentum": [
+   true,
+   720,
+   180,
+   0,
+   "64fa49ec8f3866945c1286036e8c3fc8783f3c51f3f3e83a1784bb2c69b1c86a"
+  ],
+  "em-lc-rlc-oscillation/lc-free-energy-exchange": [
+   true,
+   720,
+   180,
+   0,
+   "8b594200f72f3ce056fba1807843a2f62f6e3f668f367feb2e4b4bbe61e48c81"
+  ],
+  "em-lc-rlc-oscillation/lc-lossless-detuned": [
+   true,
+   720,
+   180,
+   0,
+   "767c6060857739ef81bcf29d5fcaaf453925550446da8ca6500cdba4d2b0db7f"
+  ],
+  "em-lc-rlc-oscillation/lc-lossless-resonance": [
+   true,
+   720,
+   180,
+   0,
+   "3fa4acf54eb90764847c865d3b5aaade5f578e2bc88f4c5ef625421225618da3"
+  ],
+  "em-lc-rlc-oscillation/lc-zero-excitation": [
+   true,
+   720,
+   180,
+   0,
+   "228495f41fbf453d446f2e638bc49c3872e8522afefb56e4f94c73b67ea6cd8d"
+  ],
+  "em-lc-rlc-oscillation/rlc-critical-decay": [
+   true,
+   720,
+   180,
+   0,
+   "b38994613c6374e5eafc9a02c5cb71a1040ba6632a6575a505c7036d54d9a5cf"
+  ],
+  "em-lc-rlc-oscillation/rlc-damped-decay": [
+   true,
+   720,
+   180,
+   0,
+   "d00c221453049b9db5318b8af86d6c8fb752ddb21e13d671f101e9877973b072"
+  ],
+  "em-lc-rlc-oscillation/rlc-detuned-driven": [
+   true,
+   720,
+   180,
+   0,
+   "8478969e3eac75e2d6471361fbd8bd2b3d594e4ddb08111ba7a2597a33345f60"
+  ],
+  "em-lc-rlc-oscillation/rlc-overdamped-decay": [
+   true,
+   720,
+   180,
+   0,
+   "4360c5ceee640ebf5ebe17f9d709202424927a710ad3b41d7ca785b605edf7b6"
+  ],
+  "em-lc-rlc-oscillation/rlc-series-resonance-peak": [
+   true,
+   720,
+   180,
+   0,
+   "23dddfd9a800b1b5685556ed0497ba38eaa221783ee70bff2ae99caa325ebf65"
+  ],
+  "em-transformer-grid/grid-10x-reference": [
+   false,
+   720,
+   180,
+   0,
+   "79794284ffe211497eadcb158749994aefd9ae1e4dc2ffb4b5803714b67a02f2"
+  ],
+  "em-transformer-grid/grid-infeasible-request": [
+   false,
+   720,
+   180,
+   0,
+   "bf9d35937f767f5d065d0d6d50db5ae446fcb528f53f99673b2e9f9b84b27a17"
+  ],
+  "em-transformer-grid/grid-zero-power": [
+   false,
+   720,
+   180,
+   0,
+   "9148d3d461604ab874dd8c405492cb1090d145c601d8eb00f4539efeda5148cd"
+  ],
+  "em-transformer-grid/high-voltage-10x-vs-20x": [
+   false,
+   720,
+   180,
+   0,
+   "59960a223c1785b39b539b4ccefa6aa35de87e5ad355cbec000224fa6a8f71db"
+  ],
+  "em-transformer-grid/multi-tap-dual-secondary": [
+   false,
+   720,
+   180,
+   0,
+   "dafd2157b39c3e34931ff936f86c5758573ba7b9a8c0c7e099c71efdeb92d4dc"
+  ],
+  "em-transformer-grid/multi-tap-open-load": [
+   false,
+   720,
+   180,
+   0,
+   "45f98a5cf21c032289f5fa7b84ee10a86dbe4cbc90df7005c37b48b839fa2313"
+  ],
+  "em-transformer-grid/primary-resistor-parallel-users": [
+   false,
+   720,
+   180,
+   0,
+   "cf59aefe875484ae2c5aa756abe0f66006043d3ea141c0cb8198ddfbe11e5c37"
+  ],
+  "em-wireframe-rotation/circle-gradient-flux": [
+   true,
+   720,
+   180,
+   0,
+   "344ac68d3181738a410229dbda9a47804675498cd247a0c2f06bb0698d1bb03f"
+  ],
+  "em-wireframe-rotation/disk-driven-power": [
+   true,
+   720,
+   180,
+   0,
+   "5dd947fb3649bbb7ad827d4a31584dbd525e7f323ff7a394d6d1938a665be22c"
+  ],
+  "em-wireframe-rotation/disk-reverse-drive": [
+   true,
+   720,
+   180,
+   0,
+   "83b55bf06ee91a81bca50d876069a7cc9819ca09ffccdb50e69f8f47bfa16350"
+  ],
+  "em-wireframe-rotation/dual-opposite-field-2x-emf": [
+   true,
+   720,
+   180,
+   0,
+   "df798556d3d294d25719ff069dc553f9309d48eb616b5b7cb65732abbd8e539d"
+  ],
+  "em-wireframe-rotation/faraday-copper-disk": [
+   true,
+   720,
+   180,
+   0,
+   "e4d78e03692f11bc1abe3b695bac15b78fab7b0aab43ffbbebbc1dfb8eecfebc"
+  ],
+  "em-wireframe-rotation/rotating-rod-cutting": [
+   true,
+   720,
+   180,
+   0,
+   "308fe0df15ebb0bbcb1e0505760df856444e46b739e3a1af440d6e07ad036bf4"
+  ],
+  "em-wireframe-rotation/triangle-loop-linear-emf": [
+   true,
+   720,
+   180,
+   0,
+   "677fb54c46e8fc25fc88f9c308b831cca48fd1a8b6a6587992635d0daf24249c"
+  ],
+  "em-wireframe-rotation/wireframe-offgrid-flux": [
+   true,
+   720,
+   180,
+   0,
+   "cdfdd63a2cd4153eb1c10549a8390f2560e967f89156710ac852421daf3ca1e8"
+  ],
+  "exp-electrical-error-lab/bulb-divider-vs-limit": [
+   false,
+   720,
+   180,
+   0,
+   "73277604e43698746887fdc7627e070621dedd4c0929f95ef2eaf3ade4dc56bc"
+  ],
+  "exp-electrical-error-lab/caliper-micrometer-drill": [
+   false,
+   720,
+   180,
+   0,
+   "7fe82959276225d6c9a03c27125b78b9ed1b119faabc203053e8b084c9ffcc3a"
+  ],
+  "exp-electrical-error-lab/emf-voltmeter-across-source": [
+   false,
+   720,
+   180,
+   0,
+   "7fe82959276225d6c9a03c27125b78b9ed1b119faabc203053e8b084c9ffcc3a"
+  ],
+  "exp-electrical-error-lab/half-bias-rg-bias": [
+   false,
+   720,
+   180,
+   0,
+   "3a289adcbd3f94530fec42bd413588ff92e49239e83c409d7a0ae93301537427"
+  ],
+  "exp-mechanics-error-lab/af-heavy-hanger-bend": [
+   true,
+   145,
+   37,
+   0,
+   "e067c552a66c220051114a52ff953397dbe47fa56cfbdd2210ff91a0a1389d9e"
+  ],
+  "exp-mechanics-error-lab/af-ideal-compensated-origin": [
+   true,
+   145,
+   37,
+   0,
+   "f458436150ab71b78707fd34da2f8739353cd00f87a713eacfcb506114d9c2d4"
+  ],
+  "exp-mechanics-error-lab/af-over-compensated-a-intercept": [
+   true,
+   145,
+   37,
+   0,
+   "08ef9f66d72712528d0ecb15e6bd9d0054a9ac7e55d26a73125c9d7f7d0859b2"
+  ],
+  "exp-mechanics-error-lab/af-under-compensated-f-intercept": [
+   true,
+   145,
+   37,
+   0,
+   "d475294381b66bce65eba5e34a7e50201871386be908d089f836d22c1f94adc7"
+  ],
+  "mech-block-conveyor/conveyor-horizontal-startup": [
+   true,
+   720,
+   180,
+   0,
+   "b4cc8f9a9a8817277a76919ca3a8eb2007d7d70fd574d193438c4944e4a76150"
+  ],
+  "mech-block-conveyor/conveyor-inclined-downward-break": [
+   true,
+   720,
+   180,
+   0,
+   "8a66100712ebca847882da2e3030244df0fa19591b612601e4740fa7f1f2120e"
+  ],
+  "mech-block-conveyor/conveyor-misconception-positive-friction": [
+   true,
+   720,
+   180,
+   0,
+   "04426cb5cfcee1a019a510e2a01867e59fdcecdcdfdb983bf6b3d4cc440af94f"
+  ],
+  "mech-block-conveyor/plank-smooth-ground-momentum": [
+   true,
+   720,
+   180,
+   0,
+   "bdf46a82de361920ec7034dd9664cd71eac82a5a022c200492d099b6d9857634"
+  ],
+  "mech-conical-turntable/conical-pendulum-rest": [
+   true,
+   720,
+   180,
+   0,
+   "6b3ba3e3e71d9423a7d245ba1879fc106305bb8406f7a8094156bf2a2cc7d37a"
+  ],
+  "mech-conical-turntable/conical-pendulum-steady": [
+   true,
+   720,
+   180,
+   0,
+   "e3a0380352a0bd76c7ee3189d7420bc6fe589b04a1b3844e555aa134c9c528fd"
+  ],
+  "mech-conical-turntable/turntable-a-dominant": [
+   true,
+   720,
+   180,
+   0,
+   "16bfb3f1bedc1daf18558b6a1e2ecc6aad0459de4e6034074a5b1384f0869d3f"
+  ],
+  "mech-conical-turntable/turntable-balanced": [
+   true,
+   720,
+   180,
+   0,
+   "69b5775e4e1321179bc71f31f8e1c0f63f604d7fef3ed3fe57b7321c47784fab"
+  ],
+  "mech-conical-turntable/turntable-breakout": [
+   true,
+   248,
+   62,
+   0,
+   "07cc2d5202458856799deb98d8fea9548428d3927350ffb3bbf638cad6429575"
+  ],
+  "mech-conical-turntable/turntable-friction-flip": [
+   true,
+   720,
+   180,
+   0,
+   "4987d6c794a352879ab0b21ad31449e4b461bed18055384e1f3ca4d651314e61"
+  ],
+  "mech-constrained-velocity/boat-dock-winch": [
+   true,
+   390,
+   98,
+   0,
+   "782ef59bc638f6a425c2ec9cc91981a52def8103b94a7dd212cd684513fbb4d0"
+  ],
+  "mech-constrained-velocity/dual-rope-asymmetric": [
+   true,
+   119,
+   30,
+   0,
+   "253093ace83faf9569f4bdd6d851fdbb8ee810421893744dc6701161e41ac016"
+  ],
+  "mech-constrained-velocity/ladder-sliding-wall": [
+   true,
+   590,
+   148,
+   0,
+   "d2c48c77d1a2224699c0c5e0bfedd638f39e151db8a7fd8865e6068d4ee8248d"
+  ],
+  "mech-constrained-velocity/wedge-vertical-rod": [
+   true,
+   181,
+   46,
+   1,
+   "cbb64ac19d5b284678edbc288d6d03175451df7c0820b81ceb15b42f9bfafc73"
+  ],
+  "mech-dynamic-equilibrium/active-pulley-symmetry": [
+   true,
+   720,
+   180,
+   0,
+   "c96b23427edc683167608ba7b29f36d825e145795bdddc3c1eae00fc836dc4fa"
+  ],
+  "mech-dynamic-equilibrium/dead-knot-triangle": [
+   true,
+   720,
+   180,
+   0,
+   "52f85ed9e2159b2b50bc0f30494f9e6e694df3bdee846e98c70ef14ebbdbd717"
+  ],
+  "mech-dynamic-equilibrium/fixed-rod-support-moment": [
+   true,
+   720,
+   180,
+   0,
+   "c5365d6fecda8dceb71d960039d227a65d384e46c09bb4bbaff8f7596e306803"
+  ],
+  "mech-dynamic-equilibrium/hemisphere-suspended-rope": [
+   true,
+   720,
+   180,
+   0,
+   "58a502c688f56d60e2ce8192f0043d2ae5446b69abe17ca1dfae5d14901f1797"
+  ],
+  "mech-dynamic-equilibrium/hinged-rod-compression-tension": [
+   true,
+   720,
+   180,
+   0,
+   "0780ba4ce845a158374bc8482ab33492e4e32d7ad05b20039b00fc83784eaf6b"
+  ],
+  "mech-dynamic-equilibrium/similar-triangle-support": [
+   true,
+   720,
+   180,
+   0,
+   "218af5a68ae0d610cb25596d1241fd6804a01b982fa14dfcd20ca2d9206f822a"
+  ],
+  "mech-kinematics-chase/both-braking-lock": [
+   true,
+   2880,
+   720,
+   0,
+   "0abb667dcdf3469654c0e494ebf4c848656aac851768dc6c176f3ad216ad0ba5"
+  ],
+  "mech-kinematics-chase/brake-safe-margin": [
+   true,
+   2880,
+   720,
+   0,
+   "cf9d8ead145aaf5f02f31f19ffa92a14881e3aeecc3eabacf4c92e93309bdab7"
+  ],
+  "mech-kinematics-chase/catchup-acceleration": [
+   true,
+   2880,
+   720,
+   0,
+   "24e62d37b73d72b87c5576796afad0136c19d63b1f95e6e8c060740e3a872e0b"
+  ],
+  "mech-shm-resonance/damped-phase-spiral": [
+   true,
+   720,
+   180,
+   0,
+   "4ad044dd94e4409e4434e1a84d56545539cc754e9bb8893c647384ecd052de9b"
+  ],
+  "mech-shm-resonance/forced-resonance-peak": [
+   true,
+   720,
+   180,
+   0,
+   "5b754c9de9f578c1bae9b13f170557b29b70ea7dbc66a78053578e5327904376"
+  ],
+  "mech-shm-resonance/large-angle-nonisochronous": [
+   true,
+   1440,
+   360,
+   0,
+   "f56cdb9625b52d620583398a282ebb3cb9131a7e425ba273bd1b3277ee09db56"
+  ],
+  "mech-shm-resonance/small-angle-pendulum-reference": [
+   true,
+   1440,
+   360,
+   0,
+   "d78b2af952fb0faa0bc769e822401db73367180a6f7b94abec73f55fb110bd1a"
+  ],
+  "mech-shm-resonance/undamped-resonance": [
+   true,
+   720,
+   180,
+   0,
+   "8b83b67f0ecec311c173d56a646d684726f4f4b2a55617d65084b2b964fe6632"
+  ],
+  "mech-shm-resonance/zero-angle-equilibrium": [
+   true,
+   720,
+   180,
+   0,
+   "bc0c5694bf0fb9d8baff1e9bea23543e9b746e68816a58f2272cdd53b21f69a3"
+  ],
+  "mech-spring-separation/external-pull-early-sep": [
+   true,
+   720,
+   180,
+   0,
+   "2ca46648a2af40207789eef477495081704f20c62265b246d86176b89deaa00b"
+  ],
+  "mech-spring-separation/horizontal-natural-length-sep": [
+   true,
+   720,
+   180,
+   0,
+   "0dd3245f282578536af4752f07f3841109b719088d4dcc23233b9b1baeb5fc38"
+  ],
+  "mech-spring-separation/incline-spring-sep": [
+   true,
+   387,
+   97,
+   0,
+   "82396032abbc00b1c84a6c9f3fb0f70c6fb9fa181683c70e5b0efa3de13e5117"
+  ],
+  "mech-spring-separation/spring-initial-release": [
+   true,
+   720,
+   180,
+   0,
+   "b5c45e6bdbdb9aed68fd5c70e5ba49213d0ea98ca9274eeacbe5ff331b8c379e"
+  ],
+  "mech-spring-separation/spring-recontact": [
+   true,
+   387,
+   97,
+   0,
+   "01d0b7c25c5b30f877880719bfcfc3d0cde2f00b036c7a501de71325b50b8718"
+  ],
+  "mech-spring-separation/spring-zero-tangent": [
+   true,
+   720,
+   180,
+   0,
+   "a313290ce79e2d9a267156cc0834eef6434362d1cb6da6e18a2ddfb7ff9efbaa"
+  ],
+  "mech-vertical-circular/inner-loop-critical": [
+   true,
+   720,
+   180,
+   0,
+   "4be68b0c30280e1bb2539cd7b7e123c64206a39097b9cf821d6af5fd95fcfe57"
+  ],
+  "mech-vertical-circular/inner-loop-side-turn": [
+   true,
+   720,
+   180,
+   0,
+   "f7fd660ca88f90a4eb596c8523dde2a75a74f713ca0810bc73356d5482c663d7"
+  ],
+  "mech-vertical-circular/inner-loop-subcritical": [
+   true,
+   720,
+   180,
+   0,
+   "4b2688751e7e6981fe7c7c417870808b930e4dd85746c33dafdafaf7faaf39f2"
+  ],
+  "mech-vertical-circular/light-rod-full-loop": [
+   true,
+   720,
+   180,
+   0,
+   "3cef41ff3dc0e88bf7b9a3d6ed09880737a3d83c7cdbd99d057217fdde7ce5d4"
+  ],
+  "mech-vertical-circular/outer-launch-release": [
+   true,
+   720,
+   180,
+   0,
+   "4115c6e9efa2ab1a70e8e44b0564563d02c8af385899b8d205999513a738ef64"
+  ],
+  "mech-vertical-circular/smooth-dome-derail": [
+   true,
+   720,
+   180,
+   0,
+   "b92463c0ef6ffbf50a4025398ecfb529c4444d7f7d92114217c18864fd2e0850"
+  ],
+  "optics-wave-interference/air-wedge-concave-defect": [
+   false,
+   720,
+   180,
+   0,
+   "3613bfaf5da370b01fa89d4275e92b5cf306bc6e84749fc26c907537a4e4bcdf"
+  ],
+  "optics-wave-interference/air-wedge-flat-fringes": [
+   false,
+   720,
+   180,
+   0,
+   "6bb82e22be50d95f672834eb27c30f23a488c91d9110779fd527a8b16aa3e0c8"
+  ],
+  "optics-wave-interference/grating-missing-order-3": [
+   false,
+   720,
+   180,
+   0,
+   "8c1faa661116216966748ec4fe415da9e6a1386dff89efaf2bddc5df2a8f7f17"
+  ],
+  "optics-wave-interference/grating-overlap-invalid": [
+   false,
+   720,
+   180,
+   0,
+   "b1ff85bc66a3be7cafa14721b1be8f3ea21925bb484a910063fa1a08475b4fd9"
+  ],
+  "optics-wave-interference/grating-rational-missing": [
+   false,
+   720,
+   180,
+   0,
+   "ffc203c0b151139d126b31761b1e64f4657827aae837a2e53e925082a758bd45"
+  ],
+  "optics-wave-interference/grating-single-slit": [
+   false,
+   720,
+   180,
+   0,
+   "5e095f167818a9ccd03380236a234aecad00597320d8682a380dd422f5c7483a"
+  ],
+  "optics-wave-interference/newton-bright-center": [
+   false,
+   720,
+   180,
+   0,
+   "b45f409c618c1beb566bc50a4ad8a68de884be5773a3e5e008f05235b5addf0f"
+  ],
+  "optics-wave-interference/newton-dense-outer-rings": [
+   false,
+   720,
+   180,
+   0,
+   "3f6f1c62bf7a86bfa64d8c1b63a817f8a7621b6d0f0af8b45dba1959cdd36e11"
+  ],
+  "optics-wave-interference/newtons-rings-standard": [
+   false,
+   720,
+   180,
+   0,
+   "a346a400138ecd4ef779c1eae4f7db6a5f4feac75fbb702ef674620861387bce"
+  ],
+  "optics-wave-interference/wedge-convex-defect": [
+   false,
+   720,
+   180,
+   0,
+   "c62b2552eee00f5c6883506aedb51d2d7b06be84b8ba5940be96b3ad6a189f95"
+  ],
+  "optics-wave-interference/wedge-zero-angle": [
+   false,
+   720,
+   180,
+   0,
+   "1ca476b01199fec3bcfc5c32dfa66942ffcad1b619e2ee7f8b9e3fbe645dbdc3"
+  ],
+  "thermo-cycles-kinetic-md/carnot-crossed-reservoirs": [
+   false,
+   720,
+   180,
+   0,
+   "a9eea62631114a5040882285051d94090c4e6d6419ffa7ddad7ce5e68d6aca88"
+  ],
+  "thermo-cycles-kinetic-md/carnot-ideal-cycle": [
+   false,
+   720,
+   180,
+   0,
+   "8767553400523578ddcf0fb63ab85d97626314de8a1b39e2e427e2e81e8cd644"
+  ],
+  "thermo-cycles-kinetic-md/kinetic-md-300-maxwell": [
+   true,
+   720,
+   180,
+   0,
+   "6e0c41f2ef2b4d5487a939bd04b7718d3b147de21653bf6e67def0720110004a"
+  ],
+  "thermo-cycles-kinetic-md/md-400-pollen": [
+   true,
+   720,
+   180,
+   0,
+   "d7a39eae7e3e4c4ee13a33d5b07859d38ef016dad0eed28b4369b0e812586445"
+  ],
+  "thermo-cycles-kinetic-md/md-fast-sample": [
+   true,
+   720,
+   180,
+   0,
+   "1feab811496feec4ce90a5b2e53bbd4b4498c8920cbec265081f698f2303221e"
+  ],
+  "thermo-cycles-kinetic-md/rect-pv-thermo-cycle": [
+   false,
+   720,
+   180,
+   0,
+   "2c95a2f615ab25fc0607c2069f8ddc7bb530add9f0116eccec7a129ec2bad6ba"
+  ],
+  "thermo-cycles-kinetic-md/rect-pv-wide": [
+   false,
+   720,
+   180,
+   0,
+   "3352967418807d2812e36663ce5e4589b6ef5b6e1fc528ac77be7a306f6d368f"
+  ],
+  "thermo-piston-gas-laws/cylinder-cooling-hit-pin": [
+   true,
+   1200,
+   300,
+   0,
+   "7b5baa0b0fc92faf0a89c156bb561c53beb94be0cbe0024029858ddcff514d17"
+  ],
+  "thermo-piston-gas-laws/cylinder-pin-detach": [
+   true,
+   720,
+   180,
+   0,
+   "a0bcb1d2b3a41fc5422f6b75f2d7f860be7b39a13d5690eb518e4bc60231d582"
+  ],
+  "thermo-piston-gas-laws/mercury-horizontal-reference": [
+   false,
+   720,
+   180,
+   0,
+   "8abd0a06f79ea7391b89c0840934b62276fdab98be37eb095550dc087dcf639b"
+  ],
+  "thermo-piston-gas-laws/mercury-spill-conserved": [
+   false,
+   720,
+   180,
+   0,
+   "cb327dd5897d24ce235cdaa728d10df31d3ad056ffa985e8268dc37ddfcf3904"
+  ],
+  "thermo-piston-gas-laws/mercury-tube-inverted-spill": [
+   false,
+   720,
+   180,
+   0,
+   "d03c248fa6292855f65581f48721c4a942fbe703e3a621555287daa603c11e77"
+  ],
+  "thermo-piston-gas-laws/pump-injection-stages": [
+   false,
+   720,
+   180,
+   0,
+   "47513d7308bf92da91f9a7abe98d047c4ffef7ce6a3b230248eb251f0f8545bc"
+  ],
+  "thermo-piston-gas-laws/pump-zero-stroke": [
+   false,
+   720,
+   180,
+   0,
+   "6a1b1445f520cd5c220dbdf3639b7aadadae15139475f667f3bd536da18c5723"
+  ],
+  "thermo-piston-gas-laws/vacuum-pump-boyle-strokes": [
+   false,
+   720,
+   180,
+   0,
+   "e05ce3919c748a80a5aaa08e41b197f8fe84132c5d3446dbaa8a7f28a5cb18f4"
+  ],
+  "wave-2d-ripple-fdtd/fdtd-double-slit-fast": [
+   true,
+   4440,
+   370,
+   0,
+   "748163c4ad72d9bd8724699cfe8b2a4ca8f7135a756e013a72a1bb088cdd3093"
+  ],
+  "wave-2d-ripple-fdtd/fdtd-double-slit-interference": [
+   true,
+   4440,
+   370,
+   0,
+   "8c5f1d4fff677c71a30c49a4e7a1a941a513af4525c27c91e038ff56b705895c"
+  ],
+  "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend": [
+   true,
+   4440,
+   370,
+   0,
+   "2e635112489bf67f194393c959f798dfe3b2006370783151ee0dffb4935933b6"
+  ],
+  "wave-2d-ripple-fdtd/fdtd-overlap-invalid": [
+   true,
+   1,
+   1,
+   0,
+   "de7824c0b2e4137da752b2ff9666b11afe76f5e3ba6694a4e387e481350416cf"
+  ],
+  "wave-2d-ripple-fdtd/fdtd-refraction-snell": [
+   true,
+   4440,
+   370,
+   0,
+   "ec649a96e8bb97c45ba2407bbdced6626fcbf0c5d68e012e74ad64ff47872de6"
+  ],
+  "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction": [
+   true,
+   4440,
+   370,
+   0,
+   "6077fffec6d78157322ec39393436cd19f1b17e3df81d67a056454db416b54af"
+  ],
+  "wave-vibration-coupling/causal-wavefront-left": [
+   true,
+   720,
+   180,
+   0,
+   "38c5cce19eab6b4af054326c4af354ff69e949ce49b9954d16d0ccc9df0479d0"
+  ],
+  "wave-vibration-coupling/causal-wavefront-startup": [
+   true,
+   720,
+   180,
+   0,
+   "aaaa71412d9747171d64eb70be9441b44d8a14194ce8638b688aab1a230c52a2"
+  ],
+  "wave-vibration-coupling/doppler-moving-source": [
+   true,
+   720,
+   180,
+   0,
+   "2523a177344be12323f830ae8458d1d2b12e96ebd5129a34ed1ea5e38c246b7b"
+  ],
+  "wave-vibration-coupling/doppler-offaxis": [
+   true,
+   720,
+   180,
+   0,
+   "bb7d6882f2363ad61d4521e8ce4553c690874acbd9da5aaff252af23e7b3114a"
+  ],
+  "wave-vibration-coupling/doppler-sonic-boundary": [
+   true,
+   720,
+   180,
+   0,
+   "de9d437f5d2fd18de9d4a22561a52cad939c96c4f0b276ccd9a8cc3fbd4f3957"
+  ],
+  "wave-vibration-coupling/doppler-two-branches": [
+   true,
+   720,
+   180,
+   0,
+   "6d1e9a5b923ab4fcc21a6472dfc525ab53aa66559733910f99536d481449b0d5"
+  ],
+  "wave-vibration-coupling/interference-anti-phase-misconception": [
+   true,
+   720,
+   180,
+   0,
+   "da6aaecdd9e88825826c563e0d1dbb89f36011e6a9b8e11dfe30555d88bfa349"
+  ],
+  "wave-vibration-coupling/interference-causal-two-arrivals": [
+   true,
+   720,
+   180,
+   0,
+   "c905b26e7c95afb94f586a4f2fe9457687a1e589f01fbd069f88e8fa43ff660f"
+  ],
+  "wave-vibration-coupling/interference-in-phase": [
+   true,
+   720,
+   180,
+   0,
+   "b2b02c910e6910bb7df248d4d780ad695f2280207f43556deefe23add283768b"
+  ],
+  "wave-vibration-coupling/standing-wave-node": [
+   true,
+   720,
+   180,
+   0,
+   "037cac316812b2559f834e3c753f1a682c477645e6b724a17d05d5afbd4706eb"
+  ],
+  "wave-vibration-coupling/standing-wave-nodes": [
+   true,
+   720,
+   180,
+   0,
+   "fe3731a2378ab9284a843cbbd79b101ebb92b3e1b27866710171a0f8f83844dd"
+  ],
+  "wave-vibration-coupling/supersonic-mach-cone": [
+   true,
+   720,
+   180,
+   0,
+   "0797b2169548a3c8bdf237f94032171b6ff1587b91a294761cd3218456042a2f"
+  ],
+  "wave-vibration-coupling/transverse-slope-rule": [
+   true,
+   720,
+   180,
+   0,
+   "f016787ffa2dfcce2e45817c0642e4e9a102d9751287411e42871b79574eb32b"
+  ]
+ },
+ "sampleDifferences": [],
+ "scheduleCases": 44,
+ "source": "f632b2319dff866cce34952919de73df8febc403",
+ "subject": "8adfde5f487acb218f9c6805896faf5f2825148c",
+ "testFiles": 1,
+ "timingChanges": [],
+ "trace": "c671de8eaef2cf979bb94a5bbec521657fd0407f86f08c34d6d6a405f3b2439a"
+}

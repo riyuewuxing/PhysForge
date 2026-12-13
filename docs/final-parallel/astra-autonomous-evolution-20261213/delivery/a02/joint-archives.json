@@ -1,0 +1,379 @@
+[
+ {
+  "filename": "PhysForge-A02-scope-and-rays-20261213.zip",
+  "sha256": "22de9a3074dab08f31fa7506c89456cc98159b02ea2999ed82060df1315ddfa5",
+  "bytes": 221510092,
+  "members": 926,
+  "records": [
+   {
+    "artifact": 16668051079,
+    "bytes": 410,
+    "sha256": "2475762c3fb8bcfa6a8daacf00196161f335301f350b069d74ab883e1618167d",
+    "source": "e43d363bf461154905edf74f66c551c36c303cbe",
+    "run": 49094490739,
+    "expires": "2027-01-12T09:46:32Z",
+    "name": "a02-measured-ink-native-caption-native",
+    "members": 1,
+    "reports": {
+     "sources.txt": "dc91fe6c898b053fc3356d221c42f1b92c3a7b3ec43b2a05b5e7b016f75843e4"
+    }
+   },
+   {
+    "artifact": 16667932966,
+    "bytes": 38055604,
+    "sha256": "0e444d8937815a42baeb130fbccca66d9f54e6a37761c06e3191535ac84ddf4b",
+    "source": "e43d363bf461154905edf74f66c551c36c303cbe",
+    "run": 49094490739,
+    "expires": "2027-01-12T09:50:11Z",
+    "name": "a02-measured-ink-root-caption-web",
+    "members": 188,
+    "reports": {
+     "sources.txt": "dc91fe6c898b053fc3356d221c42f1b92c3a7b3ec43b2a05b5e7b016f75843e4",
+     "views.json": "6c6721610756d177e1264af107be281d4ee197068d606da2feb52447e2c9ccea"
+    }
+   },
+   {
+    "artifact": 16667663754,
+    "bytes": 303205,
+    "sha256": "9d6d8db3d9ddb7f420230bf3a101e075ca7f4c086012004f22ebfe4d862df6f0",
+    "source": "e43d363bf461154905edf74f66c551c36c303cbe",
+    "run": 49094490739,
+    "expires": "2027-01-12T09:46:52Z",
+    "name": "a02-declared-time",
+    "members": 4,
+    "reports": {
+     "inputs.txt": "2cc8c2cba5e773aea21e84321dc1899318972f93c2cffd66ccd2961100947256",
+     "time.json": "4b010fcbdff5575d7e07e3a3e0f90a3a3c0ab4858effac02a451e49c0548cd14",
+     "laws.json": "45dc33dff69b9a618c1291c3f498cb1740dd02162f00fec0235ef55dee6ce278",
+     "vitest.json": "2e65bf9d015c627ef8c09724cc6172e54a5da0f18d5f5ce2c74bf730ab16c147"
+    }
+   },
+   {
+    "artifact": 16667689313,
+    "bytes": 11785984,
+    "sha256": "e260f806cb0a71bff4894653c3352eac910cf9cc8bc877cc05b3982c9d039fe9",
+    "source": "ee65d2b15ac42c601a05a8ea50781a788e114d56",
+    "run": 49094757335,
+    "expires": "2027-01-12T09:50:43Z",
+    "name": "a02-native-correction-native-caption-native",
+    "members": 113,
+    "reports": {
+     "sources.txt": "dc91fe6c898b053fc3356d221c42f1b92c3a7b3ec43b2a05b5e7b016f75843e4",
+     "views.json": "b9ca7fa20f5f6458999ffb4fe5292fb97928810f7e617b1049e2f4045499cbba"
+    }
+   },
+   {
+    "artifact": 16668675922,
+    "bytes": 303217,
+    "sha256": "a881b80c12a8013ad123822228dbb55a643676089b0fa3c859cfb67626cbbb18",
+    "source": "f632b2319dff866cce34952919de73df8febc403",
+    "run": 49095453463,
+    "expires": "2027-01-12T09:57:47Z",
+    "name": "a02-joint-timeline",
+    "members": 4,
+    "reports": {
+     "time.json": "c671de8eaef2cf979bb94a5bbec521657fd0407f86f08c34d6d6a405f3b2439a",
+     "vitest.json": "b91cef0fcbfb3fd9dab92e3fdf81cf7a4ff61963fbbc4183907e60ba772ed1f6",
+     "inputs.txt": "7d497bd759c4ce12b92908a60a10427afef0743dccd0ae71e7fd7963668a0a69",
+     "laws.json": "1cda718bd17be7157e77e009ee69716d006a21235048bcc209f2a980d75ac7d0"
+    }
+   },
+   {
+    "artifact": 16668695646,
+    "bytes": 2375448,
+    "sha256": "bf5ee3e8be98683e14da7069ea3211e1fd85983f4e7115ada31e848f49860f01",
+    "source": "d423ecd7a50ac3d2077989af659a2fc25e0d5635",
+    "run": 49095728042,
+    "expires": "2027-01-12T10:00:52Z",
+    "name": "a02-joint-scope-root-native-fixed",
+    "members": 7,
+    "reports": {
+     "sources.txt": "bbe9c7103eec7bdc29ac922fa080673e22af04a5ab4f25685262d6fbd9ca7a82",
+     "views.json": "50632a18bd8d962dd5bce9a93f14501f552bb7b59b0d63862abd1509226887b9"
+    }
+   },
+   {
+    "artifact": 16668656051,
+    "bytes": 859009,
+    "sha256": "043306d3f7267daed59a91cfde0ba6ca4a920628113243d7132fa1d8c2f72582",
+    "source": "d423ecd7a50ac3d2077989af659a2fc25e0d5635",
+    "run": 49095728042,
+    "expires": "2027-01-12T10:00:36Z",
+    "name": "a02-joint-scope-native-native-fixed",
+    "members": 7,
+    "reports": {
+     "sources.txt": "bbe9c7103eec7bdc29ac922fa080673e22af04a5ab4f25685262d6fbd9ca7a82",
+     "views.json": "5420e1c98097ba5dcec4ce0f3c8c2b9ce6b3c63164623f3f971e253184138ad5"
+    }
+   },
+   {
+    "artifact": 16668242970,
+    "bytes": 14846519,
+    "sha256": "ab373694840b323fbdb9521575d24eaad5782111bd7b984293acfbb542e192be",
+    "source": "d423ecd7a50ac3d2077989af659a2fc25e0d5635",
+    "run": 49095728042,
+    "expires": "2027-01-12T10:03:09Z",
+    "name": "a02-joint-scope-native-native-limit",
+    "members": 119,
+    "reports": {
+     "sources.txt": "bbe9c7103eec7bdc29ac922fa080673e22af04a5ab4f25685262d6fbd9ca7a82",
+     "views.json": "4af55202447d9dac466bce3cb304d524a2ce4b1a8ea56c3da3ff460c1c80af69"
+    }
+   },
+   {
+    "artifact": 16668208637,
+    "bytes": 35742219,
+    "sha256": "5c075e7f2b86937b40fb940997648b468704d2bb5e865e804e3ff9751b9ca062",
+    "source": "d423ecd7a50ac3d2077989af659a2fc25e0d5635",
+    "run": 49095728042,
+    "expires": "2027-01-12T10:06:19Z",
+    "name": "a02-joint-scope-root-native-limit",
+    "members": 119,
+    "reports": {
+     "sources.txt": "bbe9c7103eec7bdc29ac922fa080673e22af04a5ab4f25685262d6fbd9ca7a82",
+     "views.json": "e888d942da53d18b7c936a8ca3fd686a78cce56b3cbd9430eb0c75149b79c9e5"
+    }
+   },
+   {
+    "artifact": 16668901657,
+    "bytes": 22343481,
+    "sha256": "0a0238cd44b83fdaf066c8f3979f574cc11023770a020eb70116d465e27b13d1",
+    "source": "f48db1ec54e7ec9c97b15f66948300f9961f3f43",
+    "run": 49096112809,
+    "expires": "2027-01-12T10:06:09Z",
+    "name": "a02-side-native-native-e10",
+    "members": 137,
+    "reports": {
+     "sources.txt": "052045696ca96f41e0cdc4d2671baee413a5fe04955ae9c7fb01ed5a71b164ae",
+     "views.json": "9728a2b82bede7decb335305bdc2c4936e0b3a682aa3b96154c1e4c961c2b120"
+    }
+   },
+   {
+    "artifact": 16668124069,
+    "bytes": 23456825,
+    "sha256": "8f0ae48d5d5aa915c87bd79628d8fd4d6a9d6d7473aff6cead0e51c13b3f9cd4",
+    "source": "9498f1422a3254a652ba816ab93f0b9351771323",
+    "run": 49096234869,
+    "expires": "2027-01-12T10:10:46Z",
+    "name": "a02-spatial-pages-web-e10",
+    "members": 57,
+    "reports": {
+     "sources.txt": "5217c48e145359ca47ca4e4c01e156f26dad976ca6096268b3e598450fca479d",
+     "views.json": "1255c67b8b1c1840d5973936897536330ed4f079bdf5912217fdfd117d9162e7"
+    }
+   },
+   {
+    "artifact": 16668642497,
+    "bytes": 66830052,
+    "sha256": "af84b768b6983c680988b3024b56e29dbacb9b847b1b9f8c1b73a40a326dd38d",
+    "source": "9498f1422a3254a652ba816ab93f0b9351771323",
+    "run": 49096234869,
+    "expires": "2027-01-12T10:11:16Z",
+    "name": "a02-spatial-root-web-e10",
+    "members": 145,
+    "reports": {
+     "sources.txt": "5217c48e145359ca47ca4e4c01e156f26dad976ca6096268b3e598450fca479d",
+     "views.json": "3b069ebfaf1bb04cfc4febd35b95a9057aa7ea8c4c22ff797546fcabc8b98b78"
+    }
+   },
+   {
+    "artifact": 16669455376,
+    "bytes": 1191026,
+    "sha256": "50164478b4ae01d0cd2b03225bdccb05cea3cb0d3778a5ef085ba8e67b261b14",
+    "source": "ce9591ff84948ae6ed8d9fcc74b655a4751c7b17",
+    "run": 49097097048,
+    "expires": "2027-01-12T10:15:30Z",
+    "name": "a02-settled-root-web-e10",
+    "members": 5,
+    "reports": {
+     "sources.txt": "37da8e10ad68cb857d051a1fe54161009ff1466ba8e6d0c183bbbfdf5847d395",
+     "views.json": "36e3deeec1bbb8206b2a572e2a330989082f7c69e3f5a0685493f86f5baec30f"
+    }
+   },
+   {
+    "artifact": 16669097739,
+    "bytes": 1291189,
+    "sha256": "78d977b329536d9b694dc06c42ffd47dfca4fa32cecb92093a679fd921441030",
+    "source": "6c1dc35d8af8ff897c1aaa56896ed7c911a85ef3",
+    "run": 49097189165,
+    "expires": "2027-01-12T10:15:56Z",
+    "name": "a02-point-rails-root-native-2",
+    "members": 5,
+    "reports": {
+     "sources.txt": "5608434df4647e20781f99616f17053f2638b6b63a8545a182eadc1ab2c7bf2c",
+     "views.json": "a2dc33b6f16fd03605ac0fe0660fd1c253445cf2412e53b3c848b90b771f2b7f"
+    }
+   },
+   {
+    "artifact": 16669445631,
+    "bytes": 411639,
+    "sha256": "610244111187d2071ab6f5a3e2b2f22c16bb76c1e46126021739df9d69247ce6",
+    "source": "6c1dc35d8af8ff897c1aaa56896ed7c911a85ef3",
+    "run": 49097189165,
+    "expires": "2027-01-12T10:15:55Z",
+    "name": "a02-point-rails-native-native-1",
+    "members": 5,
+    "reports": {
+     "sources.txt": "5608434df4647e20781f99616f17053f2638b6b63a8545a182eadc1ab2c7bf2c",
+     "views.json": "c47708b1461445d2e116405abad8930ae205708c74e589f5f3f919b214756329"
+    }
+   },
+   {
+    "artifact": 16668693111,
+    "bytes": 439707,
+    "sha256": "43190dd8f6beafe5268f43ad6f6b95a03e0cebe1c0ea9a44fabba8d9f212410f",
+    "source": "6c1dc35d8af8ff897c1aaa56896ed7c911a85ef3",
+    "run": 49097189165,
+    "expires": "2027-01-12T10:15:42Z",
+    "name": "a02-point-rails-native-native-2",
+    "members": 5,
+    "reports": {
+     "sources.txt": "5608434df4647e20781f99616f17053f2638b6b63a8545a182eadc1ab2c7bf2c",
+     "views.json": "d0a38123058d3e1caf12a4a655729d6529dfc9dd67ef39c21a1915c3665def8e"
+    }
+   },
+   {
+    "artifact": 16668782532,
+    "bytes": 1263422,
+    "sha256": "1150442355ae99e351e2284db01f2c6a6935946b3052315b3dff02cebc8e73be",
+    "source": "6c1dc35d8af8ff897c1aaa56896ed7c911a85ef3",
+    "run": 49097189165,
+    "expires": "2027-01-12T10:16:12Z",
+    "name": "a02-point-rails-root-native-1",
+    "members": 5,
+    "reports": {
+     "sources.txt": "5608434df4647e20781f99616f17053f2638b6b63a8545a182eadc1ab2c7bf2c",
+     "views.json": "483a9ac79418960da88c02a78e05f9b78608d586d882545d5e9982da0f3f098c"
+    }
+   }
+  ]
+ },
+ {
+  "filename": "PhysForge-A02-planar-native-20261213.zip",
+  "sha256": "322a05c9abda37a981e6526947217c03b0f1d4555286348879e862f22f5f1491",
+  "bytes": 115725128,
+  "members": 895,
+  "records": [
+   {
+    "artifact": 16667759483,
+    "bytes": 30594919,
+    "sha256": "2370ac5bf7df9a4ec913f4e0556bc4944bd2a989ee457c71c57fb3d834519d86",
+    "source": "d754b19add6980001cf1763376d47001140de06a",
+    "run": 49095951498,
+    "expires": "2027-01-12T10:06:14Z",
+    "name": "a02-joint-pair-native-native-0",
+    "members": 232,
+    "reports": {
+     "sources.txt": "b044e20e82c1d24fa88f6301268b8490c76bd0bcafc5936819860cd15c939903",
+     "views.json": "e205bc2da3cccd2c8c67d2a1e08f9f91e2e197ac70599605185e79be439c0c72"
+    }
+   },
+   {
+    "artifact": 16668797031,
+    "bytes": 27977679,
+    "sha256": "1ab975fee8be0c10f89863891648f30c96f84474f226db01eebce4d63813658f",
+    "source": "d754b19add6980001cf1763376d47001140de06a",
+    "run": 49095951498,
+    "expires": "2027-01-12T10:06:05Z",
+    "name": "a02-joint-pair-native-native-1",
+    "members": 225,
+    "reports": {
+     "sources.txt": "b044e20e82c1d24fa88f6301268b8490c76bd0bcafc5936819860cd15c939903",
+     "views.json": "2e724dd2e97925808456c448fe150ff080d3e90b8f9fbd73c927e1a8ec587923"
+    }
+   },
+   {
+    "artifact": 16668887573,
+    "bytes": 27660318,
+    "sha256": "92999b14f5833cc861eabab1a4f720562eb303c1d060460e96dd89e59339daf0",
+    "source": "d754b19add6980001cf1763376d47001140de06a",
+    "run": 49095951498,
+    "expires": "2027-01-12T10:10:41Z",
+    "name": "a02-joint-pair-native-native-2",
+    "members": 221,
+    "reports": {
+     "sources.txt": "b044e20e82c1d24fa88f6301268b8490c76bd0bcafc5936819860cd15c939903",
+     "views.json": "2e402b1dd3adfdfe26a3ef3f8b1679b6f5d7419eec0afeb567f86a22e7fe1f5f"
+    }
+   },
+   {
+    "artifact": 16667959594,
+    "bytes": 29489545,
+    "sha256": "4c19aa93e402c13583168e4b6b878ca359315ea508cfd4e8f5467dd49f327087",
+    "source": "d754b19add6980001cf1763376d47001140de06a",
+    "run": 49095951498,
+    "expires": "2027-01-12T10:10:19Z",
+    "name": "a02-joint-pair-native-native-3",
+    "members": 217,
+    "reports": {
+     "sources.txt": "b044e20e82c1d24fa88f6301268b8490c76bd0bcafc5936819860cd15c939903",
+     "views.json": "021e3746480e61ad5f280f0289ccd78f75013887a2b66d390cdaa5d364663c5c"
+    }
+   }
+  ]
+ },
+ {
+  "filename": "PhysForge-A02-planar-web-20261213.zip",
+  "sha256": "01d68f43984f42d1a55a0bd7aaa9a8bddceb078b77874fb6aeb53514742fdef3",
+  "bytes": 273631737,
+  "members": 895,
+  "records": [
+   {
+    "artifact": 16669255900,
+    "bytes": 67627504,
+    "sha256": "a58115e06b249e0784e6de460bf1e9c212104909e0748337102ba54373ec3bcb",
+    "source": "d754b19add6980001cf1763376d47001140de06a",
+    "run": 49095951498,
+    "expires": "2027-01-12T10:09:30Z",
+    "name": "a02-joint-pair-root-native-3",
+    "members": 217,
+    "reports": {
+     "sources.txt": "b044e20e82c1d24fa88f6301268b8490c76bd0bcafc5936819860cd15c939903",
+     "views.json": "55da377813e4b9ef960f4db5125539ad70e7326c37ddc4563e3678d4c95aa52e"
+    }
+   },
+   {
+    "artifact": 16669161296,
+    "bytes": 67411115,
+    "sha256": "91f4a1847acd0abf1f6e79d983ff47d5510179d96c951e0b1a744cef48aa3d13",
+    "source": "d754b19add6980001cf1763376d47001140de06a",
+    "run": 49095951498,
+    "expires": "2027-01-12T10:09:34Z",
+    "name": "a02-joint-pair-root-native-1",
+    "members": 225,
+    "reports": {
+     "sources.txt": "b044e20e82c1d24fa88f6301268b8490c76bd0bcafc5936819860cd15c939903",
+     "views.json": "4a50d2037752706e360642a4c912a082cec08d153e57d6658a65d33a8721a758"
+    }
+   },
+   {
+    "artifact": 16667999282,
+    "bytes": 72136600,
+    "sha256": "90fdd1a3fb11a79c4b55bbb7229d914c509041af4621988a6719d8108e6b54e1",
+    "source": "d754b19add6980001cf1763376d47001140de06a",
+    "run": 49095951498,
+    "expires": "2027-01-12T10:10:07Z",
+    "name": "a02-joint-pair-root-native-0",
+    "members": 232,
+    "reports": {
+     "sources.txt": "b044e20e82c1d24fa88f6301268b8490c76bd0bcafc5936819860cd15c939903",
+     "views.json": "4ce492bd9727a34206c98be46383309d6a0d4b0eea44573df7d979dadf893c7c"
+    }
+   },
+   {
+    "artifact": 16668039908,
+    "bytes": 66453859,
+    "sha256": "f7711b670d429511644832fb8259a55083fef33c770791b240cac67b17580854",
+    "source": "d754b19add6980001cf1763376d47001140de06a",
+    "run": 49095951498,
+    "expires": "2027-01-12T10:12:10Z",
+    "name": "a02-joint-pair-root-native-2",
+    "members": 221,
+    "reports": {
+     "sources.txt": "b044e20e82c1d24fa88f6301268b8490c76bd0bcafc5936819860cd15c939903",
+     "views.json": "3b0eab654f8a15bd1622242d7b281a325be30e2f9bec63f2dc2bfe958b113e1c"
+    }
+   }
+  ]
+ }
+]

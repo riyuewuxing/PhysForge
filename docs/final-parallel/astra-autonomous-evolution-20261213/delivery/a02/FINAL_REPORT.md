@@ -34,3 +34,11 @@ python3 E10-analysis.py "$ARCHIVES/16667540834.zip" "$ARCHIVES/16667252990.zip"
 ```
 
 以上 20 件 A02 中间原件的归档不含更晚 #16667663754（下一份单独保全），也不重复存 A01 的产品包。不能从当前状态跳过实际同源双宿主复验或相应工程门。
+
+## 8adfde5f 现场闭环与否决记录（持续更新）
+
+- 以 8adfde5f487acb218f9c6805896faf5f2825148c 为底，直接核 [产品字节、原测试发现、入口、B4 六件和旧固定件](gate-8adfde5f.json)；双 Web 各 651 文件，Node gzip 348320 / 348325 B，B4 2402028–2402035 B，原锁定两件并不相同，绝不改 pin。新增 12 文件 160 断言与 209 / 1224 旧测试分列。受保护混合门及 Vault 原门不由此转绿。
+- [时序及分析](clock-8adfde5f.json) 194 键，151 可动、43 课堂静帧；44 低帧率/压力时钟，2894 样本 19094 个独立比较。与 aa738bd8 逐键比直接步和分批步的采样、事件，不能将不动课当推进成功。[有限课堂](permitted-8adfde5f.json) 在限定模式的 14 键每宿主 835 帧、821 步，10695 个含单位、解析和观察量的独立比较。其余按许可单列，未做跨模式推断。
+- [八组平面双端](https://github.com/riyuewuxing/PhysForge/actions/runs/49095951498)：185 键 × 2，起始、步后、运行、编辑、投影、退出和离线冷开。静止时不强行开钟。初次探针不能把 M02 半球与 E07 占空比的悬停目标当作不存在，已按真实空间 [点击拖动并比对平衡力和有效值](https://github.com/riyuewuxing/PhysForge/actions/runs/49097189165)。另 26 键 + 5 冷开 [初始授权范围](https://github.com/riyuewuxing/PhysForge/actions/runs/49095728042)。对应图像有真实遮挡，故各流程运行成功不计 A–G 全项。修复 78bfaa0e → 45b73004 后，原 E07 非标定 3 Hz 锯齿字号回归（原样 1223/1224，未改断言）；82ceb938 → adba8941 单独恢复标定域，复验中。
+- E10 [九个原生侧投影](https://github.com/riyuewuxing/PhysForge/actions/runs/49096112809) 用 b2ca0ffe 的原件，不冒称离线三维。[两种 Web 基址](https://github.com/riyuewuxing/PhysForge/actions/runs/49096234869) 九键测真实 GL、相机、射线。有限直导线首次触点转动后落在移走的目标外，原失败不抹除；[真实触摸稳定性复验](https://github.com/riyuewuxing/PhysForge/actions/runs/49097097048) 拒绝 24.17 px 外点，稳定后 0.146 px 中心点接收，不扩大 13 px 命中域。有限螺线管长程中粒子离画，已发 82ceb938 一次性平移，保持原时刻和轨迹，不作黏性追踪。adba 独立实测未写入结果前不计闭合。
+- [25 个源 ZIP，2716 内部成员](joint-archives.json)；所有者私库新增三个外包，合计 610866957 字节。含失败和补跑，另保留 CRC 与 SHA；不公开访问令牌或私有地址。取出原 ZIP、按索引核 SHA，再按各自 run/source 回看 workflow 的正向范围。对 8adf 可复核 `compare-traces.py <16667663754.zip> <16668675922.zip>` 和 `permitted-laws.py <16668208637.zip> <16668242970.zip>`。勿在本机全仓重跑。
