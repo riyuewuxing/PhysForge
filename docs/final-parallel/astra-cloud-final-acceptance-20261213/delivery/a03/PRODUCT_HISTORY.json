@@ -1,0 +1,115 @@
+{
+  "lineage": [
+    "07c403fcd8ce7ba279f842904cf4e9d77e5bdbd3",
+    "f9a6a4dd46fdf6b71ee77cdf55171f6034ce39bd"
+  ],
+  "originalProduct": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+  "finalProduct": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+  "finalWorkflow": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+  "changes": [
+    {
+      "source": "eaa6633dfe89ab342620e31f7ee2f97b3385a992",
+      "change": "A03: retain the live class on load failure, bind real lesson links, index classroom names and repair controls",
+      "files": [
+        "apps/web/src/components/classroomIndex.ts",
+        "apps/web/src/components/CatalogPage.tsx",
+        "apps/web/src/components/CommandPalette.tsx",
+        "apps/web/src/components/LeftCatalogSidebar.tsx",
+        "apps/web/src/components/classroomIndex.test.ts",
+        "apps/web/src/store/useClassroomStore.ts",
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/FieldReadouts.tsx",
+        "apps/web/src/components/RightControlPanel.tsx",
+        "apps/web/src/index.css"
+      ]
+    },
+    {
+      "source": "298cbd35df6cce251982747e572d3dbb7e47764f",
+      "change": "Guard real control edits atomically, preserve drafts on Escape and make empty lookup and unique keyboard entry actionable",
+      "files": [
+        "apps/web/src/components/CommandPalette.tsx",
+        "apps/web/src/components/CatalogPage.tsx",
+        "apps/web/src/index.css",
+        "packages/sim-sdk/src/index.ts",
+        "apps/web/src/store/useClassroomStore.ts",
+        "packages/sim-sdk/src/controlReading.test.ts"
+      ]
+    },
+    {
+      "source": "4d0463419a3f263f22f68f58991e56456448b888",
+      "change": "Close the JSX keyboard handler and clarify the palette hint",
+      "files": [
+        "apps/web/src/components/CommandPalette.tsx"
+      ]
+    },
+    {
+      "source": "769264d6ff1fd8e99f7615c09d5d4cc9e206b638",
+      "change": "Trial: cull only disjoint projected E10 spans while retaining ordered static tubes and exception-safe picking",
+      "files": [
+        "apps/web/src/stage/e10TubeScissor.ts",
+        "apps/web/src/stage/e10TubeScissor.test.ts"
+      ]
+    },
+    {
+      "source": "8049d92b7fa5fa2fef53fe88b0160591c7200bb3",
+      "change": "Keep focus on the live stage during fullscreen activation; expose all 194 concise picker names and real 44px reset targets",
+      "files": [
+        "apps/web/src/components/classroomIndex.ts",
+        "apps/web/src/store/lessonLabels.ts",
+        "apps/web/src/store/useClassroomStore.ts",
+        "apps/web/src/components/RightControlPanel.tsx",
+        "apps/web/src/components/classroomIndex.test.ts",
+        "apps/web/src/components/CatalogPage.tsx",
+        "apps/web/src/components/CommandPalette.tsx",
+        "apps/web/src/App.tsx"
+      ]
+    },
+    {
+      "source": "6e1884bf7fda4d9ba6b7c35b72a2af0ea15b2300",
+      "change": "fix(classroom): typeset capacitor subscripts with standard text; verify fallback fonts against real UI",
+      "files": [
+        "apps/web/src/components/RightControlPanel.tsx"
+      ]
+    },
+    {
+      "source": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+      "change": "fix(circuits): use unambiguous plain-text U_C and I_C in the schematic and stand-alone readout",
+      "files": [
+        "apps/singlefile-exporter/src/SingleFileApp.tsx",
+        "simulations/circuit-dc-capacitor-mna/topologyView.ts"
+      ]
+    },
+    {
+      "source": "f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed",
+      "change": "E10 | reuse exact binary64 circle geometry in every turn; preserve all position-dependent sums, bounds and Boris steps",
+      "files": [
+        "simulations/em-3d-magnetic-fields/engine.ts",
+        "simulations/em-3d-magnetic-fields/engine.test.ts"
+      ]
+    },
+    {
+      "source": "b7c843ea10411a3474b7f87e457414d0b81beeae",
+      "change": "R8 | Keep the mounted Bohr comparison chip off the 4K eV tick via the existing measured ink pass",
+      "files": [
+        "apps/web/src/components/DirectScalarControls.tsx"
+      ]
+    },
+    {
+      "source": "1e8c49a7a355ff654ff0aa7e49bb8d407aadd27a",
+      "change": "R9 | Stop repainting static E10 buffers only after full exit, preserving every visible pose, readout and camera change",
+      "files": [
+        "apps/web/src/stage/ThreeStage.tsx",
+        "apps/web/src/stage/e10FrameDamage.ts",
+        "apps/web/src/stage/e10FrameDamage.test.ts"
+      ]
+    },
+    {
+      "source": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+      "change": "L3 | Preserve the exact 1224-case inventory; keep all four additional exit tests as a separate selected file",
+      "files": [
+        "apps/web/src/stage/e10FrameDamage.test.ts",
+        "apps/web/src/stage/e10Exterior.test.ts"
+      ]
+    }
+  ]
+}
