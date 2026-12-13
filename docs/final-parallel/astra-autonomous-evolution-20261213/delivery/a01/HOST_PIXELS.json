@@ -1,0 +1,1441 @@
+{
+  "schema": "physforge/cross-origin-pixel-deltas/v1",
+  "inputAuthority": "c77b9b11d935deb5fa29093d30007a338a6fc4d0",
+  "coordinates": "x,y in source pixels. bbox maximum x,y are exclusive. byRegion uses the listed measured host rectangles in order and counts a pixel once. inStage is the inclusive underlying stage area; overlays can cover it. An exact PNG requires no second image decode. Unequal PNGs are compared as RGBA without rescale, filtering, thresholding or altering the source.",
+  "tool": "qa/host_pixels.py",
+  "toolBlob": "f10ac1389fc8396ab0c933921d9f64102ceb4074",
+  "sources": [
+    {
+      "id": 16670880662,
+      "run": 49100969274,
+      "sha256": "515becdb27fc76abf1c94a43c2c1ab44270994dba1655557ff1cf5a5154038c5"
+    },
+    {
+      "id": 16670747151,
+      "run": 49100969274,
+      "sha256": "f5ede6a908268830acf27ccd9bfbb7c1775c69aa79f444dfeb9c32088dfc8150"
+    },
+    {
+      "id": 16671255208,
+      "run": 49100969274,
+      "sha256": "6bd387f982134f79de35c842d157fa0320b0f4659424616198b0a9bf21c93901"
+    },
+    {
+      "id": 16670484362,
+      "run": 49100969274,
+      "sha256": "c45d3285da40fc2dbaad14d50734768a57f4238383538df641f3778a98612c37"
+    },
+    {
+      "id": 16670548379,
+      "run": 49101568715,
+      "sha256": "ccc90f4b6c87312cdfb6d2f6558dc3c706af727ab8907884f259334896506104"
+    },
+    {
+      "id": 16670313984,
+      "run": 49101568715,
+      "sha256": "28e173345192e2fafb4cd5a6226330e9f7a8e679f4f18f2148637375d7d92783"
+    }
+  ],
+  "meaning": "Read-only analysis of existing public artifacts. Not 160 new browser executions or a visual waiver. Four earlier failed B3 records remain failures; their fixes were separately exercised. No claims about why a rasterizer produced these differences.",
+  "byRegion": {
+    "left-catalog-rail": 479,
+    "right-control-panel": 53,
+    "stage-tool-dock": 22,
+    "topbar": 950
+  },
+  "byteExact": 141,
+  "changedPixels": 1504,
+  "differences": [
+    {
+      "activeDecoration": {
+        "right-control-panel": 1,
+        "stage-canvas-box": 2,
+        "stage-tool-dock": 1
+      },
+      "bbox": [
+        95,
+        622,
+        1012,
+        691
+      ],
+      "byRegion": {
+        "right-control-panel": 1,
+        "stage-tool-dock": 1
+      },
+      "changed": 2,
+      "inStage": 2,
+      "key": [
+        "fpEnd",
+        "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+        1280,
+        720,
+        "chalkboard-still"
+      ],
+      "levelCounts": {
+        "1": 2,
+        "2": 1,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.75,
+      "outsideHostRects": 0,
+      "peak": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "peakExample": [
+        1011,
+        690,
+        [
+          52,
+          55,
+          61,
+          255
+        ],
+        [
+          53,
+          56,
+          64,
+          255
+        ]
+      ],
+      "sha256": [
+        "a28a9d006524392aa442197fb1af411c8751a72432b37ba3ae61349d66fd51df",
+        "1d7eaf44a8cce9f075ca3a809f91e76228b5a7d7562bfbca6f3e09dde5998f98"
+      ],
+      "source": [
+        [
+          "16670880662",
+          "008-chalkboard-still.png"
+        ],
+        [
+          "16670747151",
+          "008-chalkboard-still.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "topbar": 926
+      },
+      "bbox": [
+        1438,
+        26,
+        1894,
+        105
+      ],
+      "byRegion": {
+        "topbar": 926
+      },
+      "changed": 926,
+      "inStage": 0,
+      "key": [
+        "fpEnd",
+        "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+        1920,
+        1080,
+        "chalkboard-still"
+      ],
+      "levelCounts": {
+        "1": 926,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.4870410367170626,
+      "outsideHostRects": 0,
+      "peak": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "peakExample": [
+        1454,
+        26,
+        [
+          16,
+          16,
+          18,
+          255
+        ],
+        [
+          16,
+          16,
+          17,
+          255
+        ]
+      ],
+      "sha256": [
+        "e0fa82e953f3c963ddf629c8761a7be2eeb444284b9c09750e0866be637b5eb9",
+        "508e639d294c5ba579e26b33235d9275c6c29c582afc39de323d79f14dffd9e3"
+      ],
+      "source": [
+        [
+          "16670880662",
+          "009-chalkboard-still.png"
+        ],
+        [
+          "16670747151",
+          "009-chalkboard-still.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "right-control-panel": 18,
+        "stage-canvas-box": 18
+      },
+      "bbox": [
+        1372,
+        833,
+        1704,
+        844
+      ],
+      "byRegion": {
+        "right-control-panel": 18
+      },
+      "changed": 18,
+      "inStage": 18,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/air-wedge-concave-defect",
+        1733,
+        864,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 18,
+        "2": 1,
+        "5": 1,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.5138888888888888,
+      "outsideHostRects": 0,
+      "peak": [
+        5,
+        5,
+        5,
+        0
+      ],
+      "peakExample": [
+        1698,
+        841,
+        [
+          72,
+          77,
+          84,
+          255
+        ],
+        [
+          67,
+          72,
+          79,
+          255
+        ]
+      ],
+      "sha256": [
+        "4f8ed15ad94cf626845f4351e28490e3020b90e47a6c94250341b994e46c6e70",
+        "d3f964d2bb82796a04c2140c1cc30164343e8c36cb49e275cdfa470e700d82a1"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "001-chalkboard-studio.png"
+        ],
+        [
+          "16670484362",
+          "001-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "right-control-panel": 18,
+        "stage-canvas-box": 18
+      },
+      "bbox": [
+        1372,
+        833,
+        1704,
+        844
+      ],
+      "byRegion": {
+        "right-control-panel": 18
+      },
+      "changed": 18,
+      "inStage": 18,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/air-wedge-flat-fringes",
+        1733,
+        864,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 18,
+        "2": 1,
+        "5": 1,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.5138888888888888,
+      "outsideHostRects": 0,
+      "peak": [
+        5,
+        5,
+        5,
+        0
+      ],
+      "peakExample": [
+        1698,
+        841,
+        [
+          67,
+          72,
+          79,
+          255
+        ],
+        [
+          72,
+          77,
+          84,
+          255
+        ]
+      ],
+      "sha256": [
+        "29b6da0225b1405dbfadc422ac7cc24b8b8203a5a48185311e07f7130b053094",
+        "f5558db69d09a74cb709b83297568b85f25a81470aa53d7d7dd846f074669d4d"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "003-chalkboard-studio.png"
+        ],
+        [
+          "16670484362",
+          "003-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "stage-canvas-box": 1,
+        "stage-tool-dock": 1
+      },
+      "bbox": [
+        293,
+        788,
+        294,
+        789
+      ],
+      "byRegion": {
+        "stage-tool-dock": 1
+      },
+      "changed": 1,
+      "inStage": 1,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/air-wedge-flat-fringes",
+        1733,
+        864,
+        "projector-studio"
+      ],
+      "levelCounts": {
+        "1": 1,
+        "2": 1,
+        "5": 1,
+        "10": 1,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 6,
+      "outsideHostRects": 0,
+      "peak": [
+        10,
+        8,
+        6,
+        0
+      ],
+      "peakExample": [
+        293,
+        788,
+        [
+          241,
+          244,
+          248,
+          255
+        ],
+        [
+          231,
+          236,
+          242,
+          255
+        ]
+      ],
+      "sha256": [
+        "27efe4c3b95791069353def4923d3aa794c0b5d645b9b8e035d8f95c3b108ada",
+        "663f7b096c732173a5fb01ac5a246550edbd5399c1f41cba597a05e85fa8fc5d"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "003-projector-studio.png"
+        ],
+        [
+          "16670484362",
+          "003-projector-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "stage-canvas-box": 2,
+        "stage-tool-dock": 2
+      },
+      "bbox": [
+        451,
+        937,
+        456,
+        946
+      ],
+      "byRegion": {
+        "stage-tool-dock": 2
+      },
+      "changed": 2,
+      "inStage": 2,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/air-wedge-flat-fringes",
+        1920,
+        1080,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 2,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.5,
+      "outsideHostRects": 0,
+      "peak": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "peakExample": [
+        451,
+        937,
+        [
+          78,
+          79,
+          86,
+          255
+        ],
+        [
+          77,
+          78,
+          85,
+          255
+        ]
+      ],
+      "sha256": [
+        "34f36c5cdd353faddb28fd31fccbd70d82e03ab92e6ea1980b8973a5cb483818",
+        "976770ab77a7d96bc3adb1f9a42ed49c89c7b1bc4d0951b5db106ce4dffab3e8"
+      ],
+      "source": [
+        [
+          "16670880662",
+          "001-chalkboard-studio.png"
+        ],
+        [
+          "16670747151",
+          "001-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "left-catalog-rail": 479,
+        "stage-canvas-box": 12,
+        "stage-tool-dock": 12
+      },
+      "bbox": [
+        1,
+        375,
+        590,
+        1380
+      ],
+      "byRegion": {
+        "left-catalog-rail": 479,
+        "stage-tool-dock": 12
+      },
+      "changed": 491,
+      "inStage": 12,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/air-wedge-flat-fringes",
+        2560,
+        1440,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 491,
+        "2": 3,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.26323828920570264,
+      "outsideHostRects": 0,
+      "peak": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "peakExample": [
+        192,
+        1240,
+        [
+          94,
+          97,
+          103,
+          255
+        ],
+        [
+          95,
+          98,
+          105,
+          255
+        ]
+      ],
+      "sha256": [
+        "d9602bc4278d989f82d73da6729c2cdd18031f8263661694b77c9e410e189dff",
+        "e5ef8b1a2266b1ba8134986cd5ebe8ee9930bc0c2e8ab7d1e15e036cbaca3d11"
+      ],
+      "source": [
+        [
+          "16670880662",
+          "002-chalkboard-studio.png"
+        ],
+        [
+          "16670747151",
+          "002-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "right-control-panel": 6,
+        "stage-canvas-box": 6
+      },
+      "bbox": [
+        1371,
+        826,
+        1704,
+        844
+      ],
+      "byRegion": {
+        "right-control-panel": 6
+      },
+      "changed": 6,
+      "inStage": 6,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/grating-missing-order-3",
+        1733,
+        864,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 6,
+        "2": 3,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.8333333333333334,
+      "outsideHostRects": 0,
+      "peak": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "peakExample": [
+        1371,
+        827,
+        [
+          54,
+          56,
+          63,
+          255
+        ],
+        [
+          56,
+          58,
+          65,
+          255
+        ]
+      ],
+      "sha256": [
+        "f8d27b6732847d2c75867fba12fa633dcd19faee9fe8401f744a3d10accd5818",
+        "c77a1dc7a823ed259f736d13dc612d452d6f6ebab2a3a187950af499d29318c7"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "005-chalkboard-studio.png"
+        ],
+        [
+          "16670484362",
+          "005-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "right-control-panel": 4,
+        "stage-canvas-box": 4
+      },
+      "bbox": [
+        1371,
+        826,
+        1372,
+        830
+      ],
+      "byRegion": {
+        "right-control-panel": 4
+      },
+      "changed": 4,
+      "inStage": 4,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/grating-overlap-invalid",
+        1733,
+        864,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 4,
+        "2": 3,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 1.125,
+      "outsideHostRects": 0,
+      "peak": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "peakExample": [
+        1371,
+        827,
+        [
+          56,
+          58,
+          65,
+          255
+        ],
+        [
+          54,
+          56,
+          63,
+          255
+        ]
+      ],
+      "sha256": [
+        "d9dbd18cf894cc03e111681dcc1d8a034013f72008d1f709003c7742bb9287ab",
+        "c2636fc8b9cf2a82105fff404d0aa47e15399f9ae0750e2a843fa3bdd21c3c64"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "007-chalkboard-studio.png"
+        ],
+        [
+          "16670484362",
+          "007-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "stage-canvas-box": 1,
+        "stage-tool-dock": 1
+      },
+      "bbox": [
+        293,
+        788,
+        294,
+        789
+      ],
+      "byRegion": {
+        "stage-tool-dock": 1
+      },
+      "changed": 1,
+      "inStage": 1,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/grating-overlap-invalid",
+        1733,
+        864,
+        "projector-studio"
+      ],
+      "levelCounts": {
+        "1": 1,
+        "2": 1,
+        "5": 1,
+        "10": 1,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 6,
+      "outsideHostRects": 0,
+      "peak": [
+        10,
+        8,
+        6,
+        0
+      ],
+      "peakExample": [
+        293,
+        788,
+        [
+          231,
+          236,
+          242,
+          255
+        ],
+        [
+          241,
+          244,
+          248,
+          255
+        ]
+      ],
+      "sha256": [
+        "b7448c56a97e41f28a95d1b3a9ea1f60585b95f7c6553316cad1583052f27c80",
+        "faf9e9f214dec187e7907352b15302da69fb6c5baa5df13aeddfcfdc9f0589af"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "007-projector-studio.png"
+        ],
+        [
+          "16670484362",
+          "007-projector-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "stage-canvas-box": 1,
+        "stage-tool-dock": 1
+      },
+      "bbox": [
+        293,
+        788,
+        294,
+        789
+      ],
+      "byRegion": {
+        "stage-tool-dock": 1
+      },
+      "changed": 1,
+      "inStage": 1,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/grating-rational-missing",
+        1733,
+        864,
+        "projector-studio"
+      ],
+      "levelCounts": {
+        "1": 1,
+        "2": 1,
+        "5": 1,
+        "10": 1,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 6,
+      "outsideHostRects": 0,
+      "peak": [
+        10,
+        8,
+        6,
+        0
+      ],
+      "peakExample": [
+        293,
+        788,
+        [
+          231,
+          236,
+          242,
+          255
+        ],
+        [
+          241,
+          244,
+          248,
+          255
+        ]
+      ],
+      "sha256": [
+        "79868a66ea0cc0ac1d131eeedb2f045fec26b2f1a08f831cc534eb343326c3ec",
+        "da3618f87c0eee3b4f22d60cd7c32cd633cd59788aa32d93252a75aaac5e8a18"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "009-projector-studio.png"
+        ],
+        [
+          "16670484362",
+          "009-projector-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "right-control-panel": 2,
+        "stage-canvas-box": 2
+      },
+      "bbox": [
+        809,
+        547,
+        810,
+        549
+      ],
+      "byRegion": {
+        "right-control-panel": 2
+      },
+      "changed": 2,
+      "inStage": 2,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/newton-bright-center",
+        1024,
+        571,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 2,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.75,
+      "outsideHostRects": 0,
+      "peak": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "peakExample": [
+        809,
+        547,
+        [
+          56,
+          59,
+          64,
+          255
+        ],
+        [
+          57,
+          60,
+          65,
+          255
+        ]
+      ],
+      "sha256": [
+        "a9e6176fdd9b2eda4dbf69d2d09722cf58d26fce36d4339353e8bfd68804944b",
+        "cd9d4da6d6ec5fae2bfe7d667bc308ffa5f3b12365b49b4d16fb603a2cd42f59"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "012-chalkboard-studio.png"
+        ],
+        [
+          "16670484362",
+          "012-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "stage-canvas-box": 1,
+        "stage-tool-dock": 1
+      },
+      "bbox": [
+        293,
+        788,
+        294,
+        789
+      ],
+      "byRegion": {
+        "stage-tool-dock": 1
+      },
+      "changed": 1,
+      "inStage": 1,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/newton-bright-center",
+        1733,
+        864,
+        "projector-studio"
+      ],
+      "levelCounts": {
+        "1": 1,
+        "2": 1,
+        "5": 1,
+        "10": 1,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 6,
+      "outsideHostRects": 0,
+      "peak": [
+        10,
+        8,
+        6,
+        0
+      ],
+      "peakExample": [
+        293,
+        788,
+        [
+          241,
+          244,
+          248,
+          255
+        ],
+        [
+          231,
+          236,
+          242,
+          255
+        ]
+      ],
+      "sha256": [
+        "b46e88867dbaa9a9a10f0ff20f2c1d3b398371b4c97b11cf33e2924e41976735",
+        "542fd03ef51d69a170acf7bd02202ccbe454ea3182729a290c4a0862696b2baa"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "013-projector-studio.png"
+        ],
+        [
+          "16670484362",
+          "013-projector-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "stage-canvas-box": 1,
+        "stage-tool-dock": 1
+      },
+      "bbox": [
+        293,
+        788,
+        294,
+        789
+      ],
+      "byRegion": {
+        "stage-tool-dock": 1
+      },
+      "changed": 1,
+      "inStage": 1,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/newtons-rings-standard",
+        1733,
+        864,
+        "projector-studio"
+      ],
+      "levelCounts": {
+        "1": 1,
+        "2": 1,
+        "5": 1,
+        "10": 1,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 6,
+      "outsideHostRects": 0,
+      "peak": [
+        10,
+        8,
+        6,
+        0
+      ],
+      "peakExample": [
+        293,
+        788,
+        [
+          231,
+          236,
+          242,
+          255
+        ],
+        [
+          241,
+          244,
+          248,
+          255
+        ]
+      ],
+      "sha256": [
+        "b1cf3c125151ff25918c1a81de937c4ffe2de686e46e207dfe1c781f7a4e4b17",
+        "5ee42b79b4e16bdb44fed42bb08784df0e38e1eae816bb125cedf60d112e4450"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "017-projector-studio.png"
+        ],
+        [
+          "16670484362",
+          "017-projector-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "right-control-panel": 2,
+        "stage-canvas-box": 2
+      },
+      "bbox": [
+        809,
+        547,
+        810,
+        549
+      ],
+      "byRegion": {
+        "right-control-panel": 2
+      },
+      "changed": 2,
+      "inStage": 2,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/wedge-convex-defect",
+        1024,
+        571,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 2,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.75,
+      "outsideHostRects": 0,
+      "peak": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "peakExample": [
+        809,
+        547,
+        [
+          57,
+          60,
+          65,
+          255
+        ],
+        [
+          56,
+          59,
+          64,
+          255
+        ]
+      ],
+      "sha256": [
+        "2110f4a13cb25ddbe06ca1a39cd056327d6ce4d4e96ae4487557ab13d2181d3d",
+        "afd2fb274090ba9b0c14b911566f4a0040069a7f27393f90fb41dd58030b8b31"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "018-chalkboard-studio.png"
+        ],
+        [
+          "16670484362",
+          "018-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "stage-canvas-box": 1,
+        "stage-tool-dock": 1
+      },
+      "bbox": [
+        293,
+        788,
+        294,
+        789
+      ],
+      "byRegion": {
+        "stage-tool-dock": 1
+      },
+      "changed": 1,
+      "inStage": 1,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/wedge-convex-defect",
+        1733,
+        864,
+        "projector-studio"
+      ],
+      "levelCounts": {
+        "1": 1,
+        "2": 1,
+        "5": 1,
+        "10": 1,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 6,
+      "outsideHostRects": 0,
+      "peak": [
+        10,
+        8,
+        6,
+        0
+      ],
+      "peakExample": [
+        293,
+        788,
+        [
+          241,
+          244,
+          248,
+          255
+        ],
+        [
+          231,
+          236,
+          242,
+          255
+        ]
+      ],
+      "sha256": [
+        "21c1b6ac98e4541fb95ae65dd524ca0c12d7d1c2a8eae5625c06da2ce5d53be5",
+        "054a5be543fcb88eb09f383e5eebd321cf0885939e11652b245feb10fa79cdd1"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "019-projector-studio.png"
+        ],
+        [
+          "16670484362",
+          "019-projector-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "right-control-panel": 2,
+        "stage-canvas-box": 2
+      },
+      "bbox": [
+        809,
+        547,
+        810,
+        549
+      ],
+      "byRegion": {
+        "right-control-panel": 2
+      },
+      "changed": 2,
+      "inStage": 2,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/wedge-zero-angle",
+        1024,
+        571,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 2,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.75,
+      "outsideHostRects": 0,
+      "peak": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "peakExample": [
+        809,
+        547,
+        [
+          57,
+          60,
+          65,
+          255
+        ],
+        [
+          56,
+          59,
+          64,
+          255
+        ]
+      ],
+      "sha256": [
+        "e32064af7c4c161675abe572ee89f2db3e1d7d99cd3f186f60a5e5288ed4ff2b",
+        "47b01051596eca770c33d2f606b4cb03d9f5ba24fdfb85806792568e359a1009"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "020-chalkboard-studio.png"
+        ],
+        [
+          "16670484362",
+          "020-chalkboard-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "stage-canvas-box": 1,
+        "stage-tool-dock": 1
+      },
+      "bbox": [
+        293,
+        788,
+        294,
+        789
+      ],
+      "byRegion": {
+        "stage-tool-dock": 1
+      },
+      "changed": 1,
+      "inStage": 1,
+      "key": [
+        "fpEnd",
+        "optics-wave-interference/wedge-zero-angle",
+        1733,
+        864,
+        "projector-studio"
+      ],
+      "levelCounts": {
+        "1": 1,
+        "2": 1,
+        "5": 1,
+        "10": 1,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 6,
+      "outsideHostRects": 0,
+      "peak": [
+        10,
+        8,
+        6,
+        0
+      ],
+      "peakExample": [
+        293,
+        788,
+        [
+          231,
+          236,
+          242,
+          255
+        ],
+        [
+          241,
+          244,
+          248,
+          255
+        ]
+      ],
+      "sha256": [
+        "26c0a0d194654cea5161a7f53243d2dbb4daf1409523924877d3dbedfa60ca0d",
+        "5b27a5dd24335f3a455b0da8fd083541fc1d42cb8ede267edcbf9660ad18070b"
+      ],
+      "source": [
+        [
+          "16671255208",
+          "021-projector-studio.png"
+        ],
+        [
+          "16670484362",
+          "021-projector-studio.png"
+        ]
+      ]
+    },
+    {
+      "activeDecoration": {
+        "topbar": 24
+      },
+      "bbox": [
+        955,
+        16,
+        1264,
+        72
+      ],
+      "byRegion": {
+        "topbar": 24
+      },
+      "changed": 24,
+      "inStage": 0,
+      "key": [
+        "slabEnd",
+        "builder-optics-ray/parallel-glass-slab",
+        1280,
+        720,
+        "chalkboard-studio"
+      ],
+      "levelCounts": {
+        "1": 24,
+        "2": 0,
+        "5": 0,
+        "10": 0,
+        "20": 0,
+        "50": 0,
+        "100": 0
+      },
+      "meanAbsolute": 0.75,
+      "outsideHostRects": 0,
+      "peak": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "peakExample": [
+        969,
+        16,
+        [
+          16,
+          16,
+          18,
+          255
+        ],
+        [
+          15,
+          15,
+          17,
+          255
+        ]
+      ],
+      "sha256": [
+        "bffbf5424420161e377d3bd805e045cdbec231e9c2ee26e088e533ecf342ea33",
+        "10e6d1dafe7f9c3d704e0ea5ae1c390ecb31e4e44defbc20652bbb0c1646681b"
+      ],
+      "source": [
+        [
+          "16670313984",
+          "002-chalkboard-studio.png"
+        ],
+        [
+          "16670548379",
+          "002-chalkboard-studio.png"
+        ]
+      ]
+    }
+  ],
+  "earlierFailuresNotCounted": [
+    [
+      "16670880662",
+      "builder-optics-ray/parallel-glass-slab",
+      2560,
+      1440
+    ],
+    [
+      "16670880662",
+      "builder-optics-ray/parallel-glass-slab",
+      3840,
+      2160
+    ],
+    [
+      "16670747151",
+      "builder-optics-ray/parallel-glass-slab",
+      2560,
+      1440
+    ],
+    [
+      "16670747151",
+      "builder-optics-ray/parallel-glass-slab",
+      3840,
+      2160
+    ]
+  ],
+  "fullscreenExact": 78,
+  "maxDeltaRGBA": [
+    10,
+    8,
+    6,
+    0
+  ],
+  "outsideHostRects": 0,
+  "pairs": {
+    "fpEnd": 124,
+    "slabEnd": 36
+  },
+  "pixelsCompared": 268182140,
+  "rgbaExact": 141
+}
