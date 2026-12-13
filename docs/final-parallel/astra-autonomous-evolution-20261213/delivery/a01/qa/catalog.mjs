@@ -73,7 +73,22 @@ async function run(width,height){
    // The catalogue is a real focus/selection surface. Sample explicit swatches
    // (including the active entry) on the opened projector, not theme tokens.
    row.palette=await drawer.evaluate(node=>{
-     const rgb=css=>css.match(/[\d.]+/g).map(Number);
+     // Tailwind v4 emits oklch(), not just rgb(). Convert with the same
+     // browser's sRGB rasterizer before compositing alpha. Reject a parser
+     // that silently retains the previous fill instead of guessing.
+     const swatch=document.createElement('canvas');
+     swatch.width=swatch.height=1;
+     const g=swatch.getContext('2d',{willReadFrequently:true,colorSpace:'srgb'});
+     const rgb=css=>{
+       if(!CSS.supports('color',css))throw Error('invalid color '+css);
+       g.clearRect(0,0,1,1);g.fillStyle='#00ff00';g.fillStyle=css;
+       const first=g.fillStyle;g.fillStyle='#ff0000';g.fillStyle=css;
+       if(g.fillStyle!==first)throw Error('unsupported raster color '+css);
+       g.fillRect(0,0,1,1);
+       const [r,b,c,a]=g.getImageData(0,0,1,1).data;return [r,b,c,a/255];
+     };
+     if(rgb('oklch(100% 0 0)').slice(0,3).some(v=>v!==255)||
+        rgb('rgba(0,0,0,0.5)')[3]>.51||rgb('rgba(0,0,0,0.5)')[3]<.49)throw Error('sRGB controls');
      const blend=([a,b,c,o=1],d)=>[a,b,c].map((v,i)=>v*o+d[i]*(1-o));
      const lum=vs=>vs.map(v=>v/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
      const swatches=[];
