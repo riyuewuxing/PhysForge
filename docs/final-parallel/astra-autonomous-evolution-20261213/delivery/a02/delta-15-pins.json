@@ -1,0 +1,19 @@
+{
+  "product": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+  "build": "2577ab8d8476e9d2e28c17c63f34cfa71434c1a4",
+  "workflow": "32192327270eee3a92513672d8910db1a1cdd063",
+  "run": 49100974476,
+  "sourceWeb": 16671050065,
+  "artifacts": [
+    [
+      16670268910,
+      35101856,
+      "6ae0141e8c8c67a1e88b968e548ddc91369fc38a8fd5273e22a1ea3f2df79835"
+    ],
+    [
+      16669744760,
+      35008918,
+      "dd92ebce63c4a817cc06386f9e28e39472a6d2ca82b90901589c453abd7e3ce2"
+    ]
+  ]
+}

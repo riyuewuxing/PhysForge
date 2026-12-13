@@ -1,0 +1,351 @@
+{
+  "build": "2577ab8d8476e9d2e28c17c63f34cfa71434c1a4",
+  "clips": {
+    "builder-mechanics-lab/newtons-cradle-chain": {
+      "pages": [
+        16669744760,
+        0,
+        "LIVE_ARTIFACTS",
+        10,
+        17,
+        12,
+        "52ba9d693d055f6085f271617904040cb7724f5809dcf3084b786a684e068fbc"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "LIVE_ARTIFACTS",
+        13,
+        19,
+        12,
+        "9af14a3bcc3f303324e0bf98430138df177bab00c2a1afe4224042b3dbab3c73"
+      ]
+    },
+    "builder-optics-ray/parallel-glass-slab": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        89,
+        113,
+        1,
+        "5447d7bcaaa9deca94542e570744027830dc4a2ab6bc38aaecc373b7811ea20e"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        82,
+        108,
+        1,
+        "fe8177342867d06070bee8054bfe8c21f9968a2e0a16f4e184c1c37f16103017"
+      ]
+    },
+    "em-induction-double-rod/single-rod-battery-drive": {
+      "pages": [
+        16669744760,
+        0,
+        "LIVE_ARTIFACTS",
+        20,
+        27,
+        12,
+        "d0708d231af25ce137c0d85b9cbea3c7b17ae0fc4857a3886af418f2129e69a1"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "LIVE_ARTIFACTS",
+        21,
+        23,
+        12,
+        "346e98417d9179fa0c304205a7cb5b9e3d033b9d9f2235efb505313c6ef0e5a3"
+      ]
+    },
+    "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        90,
+        114,
+        1,
+        "ecc6e021d294c1229141a1bf6b35c59666875bb94136a5b675c4ed67aae3da12"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        86,
+        114,
+        1,
+        "931c91e8d07a0d5d35eff3415d2ff1230656e2f81ba99e9e8de1b79b0158621d"
+      ]
+    },
+    "optics-wave-interference/air-wedge-concave-defect": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        84,
+        112,
+        1,
+        "670733fde74b0bd21fa0d5bfac6f82c134729ac66d80fb0ea1331f5cdf391a00"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        94,
+        118,
+        1,
+        "85c3f918c528ee61a6e0e91e427f75fb33292d6ff700d989bfb05a909f8b808b"
+      ]
+    },
+    "optics-wave-interference/air-wedge-flat-fringes": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        85,
+        115,
+        1,
+        "285251b08bb75a6cb3ec5d734653dbc5b1c88c2967b918c89319a790f820507a"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        88,
+        116,
+        1,
+        "621e13b42c348755cb136ecaee99143f2b15d907d7864115da79d1aad1be6273"
+      ]
+    },
+    "optics-wave-interference/grating-missing-order-3": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        97,
+        113,
+        1,
+        "aacb4f94adafb321af972abbba3390794bf2a57bc957b9bc5cf8beec08be791b"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        85,
+        110,
+        1,
+        "c29c7b7d7ffec583d933b994f93f89495473e350a8c9da2931256cb378603654"
+      ]
+    },
+    "optics-wave-interference/grating-overlap-invalid": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        82,
+        115,
+        1,
+        "75c1263bd20a5c16d5f78eda2d27270d18160543987b3de1120183999b390fd6"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        84,
+        115,
+        1,
+        "78dbbea2f647a04c93872b3054fb4837908174b215096e7875618e98fe654101"
+      ]
+    },
+    "optics-wave-interference/grating-rational-missing": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        100,
+        119,
+        1,
+        "e5c6ae2414eb4023f87a1c482c5b35cfdc918412769f0d8f0e0edd069afeae23"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        89,
+        114,
+        1,
+        "7620b12c3677ec79f1e4682a33ab59db7f1805678dc5ae18569ff1b014b6f6ea"
+      ]
+    },
+    "optics-wave-interference/grating-single-slit": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        85,
+        113,
+        1,
+        "194de1c51e3ee6ad5393442ef6c9553458a6700ed7b115f2326451c89f373ba4"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        81,
+        111,
+        1,
+        "504db7743a8b07372ed01c009a8f4c96196929da0a44d771c2406515ec49fc35"
+      ]
+    },
+    "optics-wave-interference/newton-bright-center": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        89,
+        115,
+        1,
+        "a8d430ed686109b074100d1c00f7378270443e44db5b5a32338ded468452813c"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        90,
+        118,
+        1,
+        "38588497506608da374cd62caaeabade9fe89983c6b139aa55f5348c4b687bf3"
+      ]
+    },
+    "optics-wave-interference/newton-dense-outer-rings": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        87,
+        114,
+        1,
+        "1a92981856107bdd754da31a026dadf636c071728c543f057585e22d91bfa099"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        84,
+        105,
+        1,
+        "d68d279de5327db0c8e1438226aa59681243fc175b8aca0d8047b1f9b09da97c"
+      ]
+    },
+    "optics-wave-interference/newtons-rings-standard": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        89,
+        114,
+        1,
+        "56816f11c0ac829737ebf584ee612c7c8c6115060507abcd68975eab3324078a"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        83,
+        117,
+        1,
+        "58655fd34e473ae4d79d140d2198d80876e9a7afb79191d17605e4e06c7af972"
+      ]
+    },
+    "optics-wave-interference/wedge-convex-defect": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        87,
+        116,
+        1,
+        "ef2b7b4dfa941f4d137e641decafc4ff7aa112a891473e04840eb242f5086858"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        87,
+        115,
+        1,
+        "eb957b101e315e303969c486d8885fad0595c8d8950b6fc047eac7268520bd1d"
+      ]
+    },
+    "optics-wave-interference/wedge-zero-angle": {
+      "pages": [
+        16669744760,
+        0,
+        "HELD_ARTIFACTS",
+        84,
+        113,
+        1,
+        "77e6bac1653bd0d4a8879b34c1b23fdd9c68ff27eb8dbde9ed3bfd30b3669641"
+      ],
+      "root": [
+        16670268910,
+        0,
+        "HELD_ARTIFACTS",
+        83,
+        114,
+        1,
+        "65ceed7a99111d0554c69d853f1c9270936a83c2e7965d6aa89c26fbf8dbe85d"
+      ]
+    }
+  },
+  "differentSets": {
+    "permittedLive": [],
+    "playableHeld": []
+  },
+  "product": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+  "reports": {
+    "16669744760": [
+      "pages",
+      0,
+      "060568496222a58d491d8b18457deb998c3d9d2bc448edbb5ec45fdbef29bcc3",
+      15,
+      "158.0.8127.88",
+      "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers"
+    ],
+    "16670268910": [
+      "root",
+      0,
+      "d65374c2b84e133c89ce9396fac7f959dd86b8ce60c8b4fe5de272eacfe02ed1",
+      15,
+      "158.0.8127.88",
+      "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers"
+    ]
+  },
+  "run": 49100974476,
+  "summary": {
+    "browser": 2328,
+    "decoded": 3047,
+    "frameBytes": 40238177,
+    "live": 4,
+    "objectBytes": 49825951,
+    "objects": 180,
+    "paired": {
+      "diagram.svg": 15,
+      "end.png": 13,
+      "movie.webm": 0,
+      "preset.json": 15,
+      "print6x.png": 15,
+      "start.png": 15,
+      "strobe.png": 13,
+      "tikz.tex": 15
+    },
+    "sourceFrames": 60,
+    "still": 26,
+    "unchangedInitialAndPaper": 150
+  },
+  "workflow": "32192327270eee3a92513672d8910db1a1cdd063"
+}
