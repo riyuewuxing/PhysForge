@@ -21,7 +21,7 @@ assert.ok(entry.includes('root: __dirname')&&entry.includes('physforge-no-three-
 const web=[...app.matchAll(/(?:from |import\()['"]\.\.\/\.\.\/web\/src\/([^'"]+)['"]/g)].map(m=>m[1]);
 assert.deepEqual(web.sort(),['components/DirectScalarControls.js','components/IntervalLens.js','presentation/usePresentationSurface.js','stage/ViewportController.js','stage/directObservation.js'].sort());
 const keys=['em-3d-magnetic-fields/finite-solenoid-3d','em-transformer-grid/high-voltage-10x-vs-20x','thermo-cycles-kinetic-md/md-400-pollen'];
-assert.equal(manifest.source,process.env.GITHUB_SHA);assert.equal(manifest.product,product);
+assert.equal(manifest.source,process.env.PF_ART_SOURCE || process.env.GITHUB_SHA);assert.equal(manifest.product,product);
 assert.deepEqual(manifest.rows.map(a=>a.model+'/'+a.preset).sort(),keys);
 for(const row of manifest.rows){
  const id=row.model+'/'+row.preset;
@@ -29,6 +29,6 @@ for(const row of manifest.rows){
  assert.equal(body.length,row.bytes);assert.equal(createHash('sha256').update(body).digest('hex'),row.sha256);
  assert.deepEqual(tested.rows[id].slice(0,2),[row.sha256,row.bytes]);
 }
-const result={source:manifest.source,product,r18,changed,proof,keys,rechecked:manifest.rows,web,action:'REUSE_ONLY_BY_CLOSURE_AND_EXACT_REBUILT_COMPONENTS',untouchedNative:true};
+const result={validator:process.env.GITHUB_SHA,source:manifest.source,product,r18,changed,proof,keys,rechecked:manifest.rows,web,action:'REUSE_ONLY_BY_CLOSURE_AND_EXACT_REBUILT_COMPONENTS',untouchedNative:true};
 fs.writeFileSync('artifacts/native-probe.json',JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result));
