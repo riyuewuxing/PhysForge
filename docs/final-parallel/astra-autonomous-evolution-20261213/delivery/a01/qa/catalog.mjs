@@ -70,6 +70,31 @@ async function run(width,height){
    await drawer.getByLabel('收起模型目录',{exact:true}).click();await drawer.waitFor({state:'detached'});
    await open();assert.equal(await search.inputValue(),'无此目录-000');assert.equal(await filter.inputValue(),'基础新授');
    await filter.selectOption({label:'全部难度'});await search.fill('');assert.equal(await all.count(),42);await shot('drawer');
+   // The catalogue is a real focus/selection surface. Sample explicit swatches
+   // (including the active entry) on the opened projector, not theme tokens.
+   row.palette=await drawer.evaluate(node=>{
+     const rgb=css=>css.match(/[\d.]+/g).map(Number);
+     const blend=([a,b,c,o=1],d)=>[a,b,c].map((v,i)=>v*o+d[i]*(1-o));
+     const lum=vs=>vs.map(v=>v/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
+     const swatches=[];
+     function read(item,id,pseudo){
+       if(!item)throw Error('missing swatch: '+id);
+       const parents=[];for(let t=item;t;t=t.parentElement)parents.unshift(t);
+       const bg=parents.reduce((base,t)=>blend(rgb(getComputedStyle(t).backgroundColor),base),[255,255,255]);
+       const style=getComputedStyle(item,pseudo||null);
+       const color=rgb(style.color);color[3]=(color[3]??1)*Number(style.opacity);
+       const fg=blend(color,bg),a=lum(bg),b=lum(fg);
+       swatches.push({id,bg,fg,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)});
+     }
+     read(node.querySelector('input'),'entry');read(node.querySelector('input'),'placeholder','::placeholder');
+     node.querySelectorAll('select').forEach((el,i)=>read(el,'filter-'+i));
+     for(const [model,kind] of [['em-induction-double-rod','active'],['mech-kinematics-chase','unselected']]){
+       const card=node.querySelector('[data-testid="model-card-'+model+'"]');
+       read(card.children[0],kind+'-title');read(card.children[1],kind+'-book');
+       card.querySelectorAll('span').forEach((el,i)=>read(el,kind+'-tag-'+i));
+     }
+     return swatches;
+   });
    for(const [model,inspect] of catalog){
      row.phase=model;if(!(await drawer.isVisible()))await open();await choose(model);await showInspector();
      const read=b(inspect);await read.waitFor();const at=async()=>Number(await read.getAttribute('data-sample-time'));
@@ -77,7 +102,17 @@ async function run(width,height){
      await p.waitForFunction(k=>Number(document.querySelector('[data-testid="'+k+'"]')?.dataset.sampleTime)>0,inspect);
      const after=await at(),active=await shell.getAttribute('data-active-preset'),text=await read.innerText();
      assert.ok(active&&text.length>10&&!/NaN|Infinity/.test(text));
-     row.readings.push({model,active,before,after,text});await shot(model);
+     await shot(model);
+     const formulas=await b('right-control-panel').locator('[data-formula-id] .pf-katex-row').evaluateAll(rows=>rows.map(el=>{
+       const tex=el.querySelector('.katex-html');if(!tex)throw Error('missing KaTeX');
+       const wrap=el.getBoundingClientRect(), range=document.createRange();range.selectNodeContents(tex);
+       const box=range.getBoundingClientRect();
+       const left=wrap.left+el.clientLeft,right=left+el.clientWidth;
+       return {id:el.closest('[data-formula-id]').dataset.formulaId,font:parseFloat(getComputedStyle(tex).fontSize),
+         width:el.clientWidth,scroll:el.scrollWidth,height:el.clientHeight,dy:el.scrollHeight-el.clientHeight,
+         x:[left-box.left,box.right-right],ink:box.width};
+     }));
+     row.readings.push({model,active,before,after,text,formulas});
    }
    row.phase='sweep edit undo redo';
    await open();await choose('builder-optics-ray');await showInspector();
@@ -97,7 +132,13 @@ async function run(width,height){
    await field.check();await tick();assert.equal(await play.isEnabled(),true);await shot('resumed');
    assert.equal(row.readings.length,6);assert.ok(row.mods.some(m=>m.key.includes('CatalogPage-')&&m.cached));
    assert.ok(row.mods.some(m=>m.key.includes('MechanicsReadouts-')&&m.cached));
-   assert.deepEqual(row.errors,[]);row.status='PASS';row.phase='complete';
+   assert.deepEqual(row.errors,[]);
+   row.phase='palette and formula ink';
+   row.lowContrast=row.palette.filter(t=>t.ratio<4.5).map(t=>t.id);
+   assert.ok(row.readings.every(t=>t.formulas.length>0));
+   row.wide=row.readings.flatMap(t=>t.formulas.filter(f=>f.scroll>f.width+1||Math.max(...f.x)>1).map(f=>f.id));
+   assert.deepEqual(row.lowContrast,[]);assert.deepEqual(row.wide,[]);
+   row.status='PASS';row.phase='complete';
  }catch(e){row.why=String(e.stack||e).slice(0,1100);if(!p.isClosed())await shot('error').catch(()=>{});}
  finally{save();await ctx.close();console.log(JSON.stringify([row.width,row.status,row.phase,row.why?.slice(0,280),row.errors.slice(0,3)]));}
 }
