@@ -1,12 +1,11 @@
-name: 'A02: preserve every trace; augment six rigid histories and challenge all 194 laws'
+name: 'A02: independent direct, foreground debt, samples & 194 law controls'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a02-20261213']
     paths: ['.github/workflows/pf-a02-time-replay.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_SUBJECT: '5787487e507b4d90eee69584da9e314785fd68c2'
-  PF_RIGID_SUPPLEMENT: 'yes'
+  PF_SUBJECT: '74bd8dd995fab5c8b1c9b21bfaae86721d092a0a'
   KIT: docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02
 jobs:
   solver:
@@ -22,7 +21,6 @@ jobs:
           sparse-checkout: |
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/time-replay.test.mjs
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/observation-laws.py
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/merge-rigid.py
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.PF_SUBJECT }}
@@ -35,6 +33,7 @@ jobs:
             /pnpm-workspace.yaml
             /tsconfig.base.json
             /apps/web/src/lessons/lessonPlaybackCapabilities.ts
+            /apps/web/src/stage/clockPolicy.ts
             /packages/physics-core/
             /packages/sim-sdk/
             /packages/analysis-lab/
@@ -90,23 +89,17 @@ jobs:
           test ! -e subject/simulations/registry.ts
           mkdir -p subject/{scripts,evidence}
           cp "$KIT/time-replay.test.mjs" subject/scripts/
+          test "$(git hash-object "$KIT/observation-laws.py")" = 3c0fbee9a83255770d8a1f949b2900ac81e0a926
           cd subject
           python3 - <<'PY'
           import pathlib as p,subprocess as sp
-          allow=["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/apps/web/src/lessons/lessonPlaybackCapabilities.ts","/packages/physics-core/","/packages/sim-sdk/","/packages/analysis-lab/","/simulations/package.json","/simulations/tsconfig.json","/simulations/circuit-dc-capacitor-mna/","/simulations/builder-custom-ode-lab/","/simulations/mech-free-sandbox/","/simulations/optics-ray-studio/","/simulations/comp-chaos-normal-coriolis/","/simulations/comp-rigid-rolling-slip/","/simulations/em-ac-generator-rms/","/simulations/em-capacitor-millikan/","/simulations/em-electrostatic-field/","/simulations/em-induction-double-rod/","/simulations/em-lc-rlc-oscillation/","/simulations/em-transformer-grid/","/simulations/em-wireframe-rotation/","/simulations/exp-electrical-error-lab/","/simulations/exp-mechanics-error-lab/","/simulations/mech-block-conveyor/","/simulations/mech-conical-turntable/","/simulations/mech-constrained-velocity/","/simulations/mech-dynamic-equilibrium/","/simulations/mech-kinematics-chase/","/simulations/mech-shm-resonance/","/simulations/mech-spring-separation/","/simulations/mech-vertical-circular/","/simulations/optics-wave-interference/","/simulations/thermo-cycles-kinetic-md/","/simulations/thermo-piston-gas-laws/","/simulations/wave-2d-ripple-fdtd/","/simulations/wave-vibration-coupling/","/simulations/em-3d-magnetic-fields/","/simulations/em-eddy-vortex-field/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/simulations/**/*.test.ts","!/packages/**/*.test.ts"]
+          allow=["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/apps/web/src/lessons/lessonPlaybackCapabilities.ts","/apps/web/src/stage/clockPolicy.ts","/packages/physics-core/","/packages/sim-sdk/","/packages/analysis-lab/","/simulations/package.json","/simulations/tsconfig.json","/simulations/circuit-dc-capacitor-mna/","/simulations/builder-custom-ode-lab/","/simulations/mech-free-sandbox/","/simulations/optics-ray-studio/","/simulations/comp-chaos-normal-coriolis/","/simulations/comp-rigid-rolling-slip/","/simulations/em-ac-generator-rms/","/simulations/em-capacitor-millikan/","/simulations/em-electrostatic-field/","/simulations/em-induction-double-rod/","/simulations/em-lc-rlc-oscillation/","/simulations/em-transformer-grid/","/simulations/em-wireframe-rotation/","/simulations/exp-electrical-error-lab/","/simulations/exp-mechanics-error-lab/","/simulations/mech-block-conveyor/","/simulations/mech-conical-turntable/","/simulations/mech-constrained-velocity/","/simulations/mech-dynamic-equilibrium/","/simulations/mech-kinematics-chase/","/simulations/mech-shm-resonance/","/simulations/mech-spring-separation/","/simulations/mech-vertical-circular/","/simulations/optics-wave-interference/","/simulations/thermo-cycles-kinetic-md/","/simulations/thermo-piston-gas-laws/","/simulations/wave-2d-ripple-fdtd/","/simulations/wave-vibration-coupling/","/simulations/em-3d-magnetic-fields/","/simulations/em-eddy-vortex-field/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/simulations/**/*.test.ts","!/packages/**/*.test.ts"]
           assert sp.check_output(['git','sparse-checkout','list'],text=True).splitlines()==allow
           assert sorted(i.parent.name for i in p.Path('simulations').glob('*/plugin.ts'))==["builder-custom-ode-lab","circuit-dc-capacitor-mna","comp-chaos-normal-coriolis","comp-rigid-rolling-slip","em-3d-magnetic-fields","em-ac-generator-rms","em-capacitor-millikan","em-eddy-vortex-field","em-electrostatic-field","em-induction-double-rod","em-lc-rlc-oscillation","em-transformer-grid","em-wireframe-rotation","exp-electrical-error-lab","exp-mechanics-error-lab","mech-block-conveyor","mech-conical-turntable","mech-constrained-velocity","mech-dynamic-equilibrium","mech-free-sandbox","mech-kinematics-chase","mech-shm-resonance","mech-spring-separation","mech-vertical-circular","optics-ray-studio","optics-wave-interference","thermo-cycles-kinetic-md","thermo-piston-gas-laws","wave-2d-ripple-fdtd","wave-vibration-coupling"]
           assert not list(p.Path('simulations').rglob('*.test.ts'))
           PY
           git ls-files -t -z | sed -z -n 's/^H //p' | xargs -0 sha256sum > evidence/inputs.txt
           sha256sum scripts/time-replay.test.mjs >> evidence/inputs.txt
-      - uses: actions/download-artifact@v4
-        with:
-          name: a02-time-replay
-          repository: riyuewuxing/PhysForge
-          run-id: 49016078287
-          github-token: ${{ github.token }}
-          path: old
       - uses: pnpm/action-setup@v4
         with: {version: '10'}
       - uses: actions/setup-node@v4
@@ -123,7 +116,7 @@ jobs:
           const r=JSON.parse(fs.readFileSync('evidence/vitest.json'));
           assert.equal(r.testResults.length,1);
           assert.ok(r.testResults[0].name.endsWith('/scripts/time-replay.test.mjs'));
-          assert.equal(r.testResults[0].assertionResults.length,7);
+          assert.equal(r.testResults[0].assertionResults.length,196);
           assert.ok(r.testResults[0].assertionResults.every(a=>a.status==='passed'));
           JS
       - name: Independent measurement laws on the same observations, including retained failures
@@ -132,12 +125,11 @@ jobs:
           set -euo pipefail
           test "$(jq -r .source subject/evidence/time.json)" = "$GITHUB_SHA"
           test "$(jq -r .candidate subject/evidence/time.json)" = "$PF_SUBJECT"
-          python3 "$KIT/merge-rigid.py"
-          python3 "$KIT/observation-laws.py" subject/evidence/joined.json subject/evidence/laws.json
+          python3 "$KIT/observation-laws.py" subject/evidence/time.json subject/evidence/laws.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a02-rigid-law-supplement
+          name: a02-time-settled-v2
           path: subject/evidence/
           retention-days: 30
           if-no-files-found: error

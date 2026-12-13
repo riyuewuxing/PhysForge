@@ -6,7 +6,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { resolvePluginParams } from '../packages/sim-sdk/src/index.ts';
-import { advancePhysicalTime, budgetFrame, retainSample, withDisplayTail } from '../packages/sim-sdk/src/physicalTimeline.ts';
+import { advancePhysicalTime, budgetFrame, settleFrame, retainSample, withDisplayTail } from '../packages/sim-sdk/src/physicalTimeline.ts';
 import { lessonCanAdvanceTime } from '../apps/web/src/lessons/lessonPlaybackCapabilities.ts';
 import { ensureRapierLoaded } from '../simulations/mech-free-sandbox/rapierLoader.ts';
 const imports = import.meta.glob('../simulations/*/plugin.ts');
@@ -386,11 +386,10 @@ const units = [
   ]
  }
 ];
-const supplement=process.env.PF_RIGID_SUPPLEMENT==='yes';
-const selected=supplement?units.filter(x=>x.model==='builder-mechanics-lab'):units;
+const selected=units;
 const dir = 'evidence';
 mkdirSync(dir,{recursive:true});
-const result = {source:process.env.GITHUB_SHA, candidate:process.env.PF_SUBJECT, phase:'interval equivalence not physical signoff', rows:[]};
+const result = {source:process.env.GITHUB_SHA, candidate:process.env.PF_SUBJECT, phase:'independent direct vs foreground multi-batch & observation laws; not signoff', stress:[], rows:[]};
 const write = () => writeFileSync(dir+'/time.json',JSON.stringify(result));
 const H = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const values = x => Object.fromEntries(Object.entries(x).filter(([,v])=>typeof v==='number'||typeof v==='boolean'||typeof v==='string'&&v.length<64));
@@ -489,15 +488,22 @@ function trace(plugin, preset, row) {
         law(means===direct.screenAverageSamples&&means>0&&distance<5e-6,'independent mean-square profile',[means,direct.screenAverageSamples,distance]);
       }else law(n===0&&means===0,'invalid field advanced',[n,means]);
     }
-    let N=0,T=0,last=0,pause=null,runs=0, total=0,carry=0,wall=0,observedEvents=[], observedCount=0;
+
+    let N=0,T=0,last=0,pause=null,runs=0,carry=0,wall=0,observedEvents=[], observedCount=0;
+    // Bound the delivered wall interval at the full sample horizon. No
+    // truncation inside the callback; the SDK decides when to repay credit.
     const every=clock[units.findIndex(x=>x.model===plugin.meta.id)%2];
+    let callCount=0,heavy=0,maxBatches=0,backlog=0,prevResult=null;
     while(N<target&&!pause){
-      const delta=every[runs++%every.length], budget=budgetFrame(wall,wall+delta,1,carry);
-      wall+=delta;carry=budget.carry;total+=budget.quanta;
-      law(Math.abs(total+carry-wall*.24)<1e-8 && budget.quanta<=24,'lost interval credit',{wall,total,carry});
-      if(!budget.quanta)continue;
+      law(runs<target+30,'repayment stalled',[N,target,runs,carry]);
+      const delta=every[runs++%every.length];
+      const next=Math.min(target/.24,wall+delta);
+      let ticks=0,paid=0,calls=0,stopped=false;
+      const settled=settleFrame(wall,next,1,carry,quanta=>{
+        law(!stopped&&quanta<=24&&quanta>=1&&N+quanta<=target,'extra or unbounded step',[N,quanta,target]);
+        calls++;callCount++;
       const res=advancePhysicalTime({engine,params,state:batched,time:T,lastRecorded:last,
-        quanta:Math.min(target-N,budget.quanta),interval:record,
+        quanta,interval:record,
         emit:sample=>{
           const d=expected[observedCount];
           law(d&&Math.abs(sample.t-d.t)<=1e-10&&isDeepStrictEqual(d.obs,sample.observables),'archive not on same step',[observedCount,sample.t,d?.t,d&&different(sample.observables,d.obs)]);
@@ -511,7 +517,18 @@ function trace(plugin, preset, row) {
       law(d&&Math.abs(d.t-T)<1e-10&&isDeepStrictEqual(d.obs,actual),'tail diverges',[N,T,d?.t,d&&different(d.obs,actual)]);
       const displayed=withDisplayTail(durable,res.tail??{t:T,state:batched,observables:actual});
       law(displayed.at(-1)?.t===T && isDeepStrictEqual(displayed.at(-1)?.observables,actual),'display tail diverges',[N,T]);
+      prevResult=res;paid+=res.steps;stopped=!!res.reason;
+      return res;
+      },()=>{const value=ticks;ticks+=runs%3===1?7:1;return value;});
+      law(settled.batches===calls&&settled.steps===paid&&calls<=12,'batch accounting',[calls,paid,settled.batches,settled.steps]);
+      law(settled.result===(calls?prevResult:null),'stale group result',calls);
+      if(runs%3===1)law(calls<2,'CPU debt not bounded',calls);
+      carry=settled.carry; wall=next;
+      if(!pause)law(Math.abs(N+carry-wall*.24)<1e-7,'lost interval credit',{N,wall,carry});
+      else law(carry===0,'debt after event',carry);
+      if(calls>1)heavy++;maxBatches=Math.max(maxBatches,calls);backlog=Math.max(backlog,carry);
     }
+    row.delivery={runs,callCount,heavy,maxBatches,backlog,carry,wall};
     law(count===N&&reason===pause&&isDeepStrictEqual(events,observedEvents),'terminal/event mismatch',[N,count,reason,pause]);
     row.batches=runs;row.archive=durable.length;row.displayClock=T;
     row.emissions=observedCount;row.replacements=observedCount-old.size;
@@ -544,6 +561,35 @@ describe('A02 same-state observation contract',()=>{
       expect(Math.abs(w*.24*speed-n)).toBeLessThan(1+1e-9);
     }
   });
+
+  it('pays foreground work exactly under fractional rates and a forced 12-call cap; rejects incomplete and stale batches',()=>{
+    for(const fps of [2,5,15,24,30,50,59.94,60,90,120,144])for(const speed of [.25,.5,1,2]){
+      let w=0,c=0,n=0,debt=0,burst=0,repay=0;
+      for(let i=0;i<360||c>=1;i++){
+        law(i<1200,'stuck debt',{w,n,c});
+        const next=w+(i>=360?0:i===40?5200:1000/fps);
+        let tick=0,calls=0,paid=0;
+        const step=settleFrame(w,next,speed,c,q=>{
+          calls++;paid+=q;
+          law(Number.isInteger(q)&&q>0&&q<=24,'invalid callback',q);
+          return {steps:q,reason:null};
+        },()=>{let t=tick;tick+=i%7===1?6:0;return t;});
+        c=step.carry;w=next;n+=paid;
+        law(paid===step.steps&&calls===step.batches&&calls<=(i%7===1?1:12),'CPU limit',[fps,speed,i,calls]);
+        law(Math.abs(n+c-w*speed*.24)<1e-7,'foreground lost credit',[fps,speed,n,c,w]);
+        burst=Math.max(burst,calls);debt=Math.max(debt,c);
+        if(i>=360)repay++;
+      }
+      law(Math.abs(n-w*speed*.24)<1+1e-8&&burst===12,'failed to drain capped debt',[n,w,speed,burst]);
+      result.stress.push({fps,speed,w,n,c,burst,debt,repay});
+    }
+    expect(()=>settleFrame(0,250,1,0,()=>({steps:8,reason:null}),()=>0)).toThrow();
+    let stopped=0;
+    const tail=settleFrame(0,2000,2,0,q=>++stopped===3?{reason:'predicate',steps:5}:{reason:null,steps:q},()=>0);
+    expect(tail).toEqual({result:{reason:'predicate',steps:5},carry:0,steps:53,batches:3});
+    expect(settleFrame(0,500,1,0,()=>null,()=>0)).toEqual({result:null,steps:0,batches:0,carry:0});
+    for(const bad of [[0,1,1,-1],[0,NaN,1,0],[0,0,-1,0]])expect(()=>budgetFrame(...bad)).toThrow();
+  });
   for(const u of selected)for(const key of u.keys)it(u.model+'/'+key,async()=>{
     const row={id:u.model+'/'+key,verdict:'UNPROVEN'};
     result.rows.push(row);
@@ -563,4 +609,4 @@ describe('A02 same-state observation contract',()=>{
     }
   },120000);
 });
-afterAll(()=>{write();expect(result.rows.length).toBe(supplement?6:194);expect(new Set(result.rows.map(x=>x.id)).size).toBe(supplement?6:194);});
+afterAll(()=>{write();expect(result.rows.length).toBe(194);expect(new Set(result.rows.map(x=>x.id)).size).toBe(194);});
