@@ -1,0 +1,322 @@
+{
+  "independentChecks": 10695,
+  "native": {
+    "candidate": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "digest": "5b588d25d5231620a63cbc3406347a9ba1069878153f51ce80c64bfca139ade9",
+    "host": "native",
+    "runner": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e"
+  },
+  "recordsPerHost": 835,
+  "rows": {
+    "em-ac-field-oscilloscope/equivalent-gravity-tilted": {
+      "checks": 671,
+      "distinctTimes": 61,
+      "maxError": {
+        "eqOmega": 1.3943404764127365e-10,
+        "eqThetaDDot": 3.061324527209308e-10,
+        "eqThetaDeg": 1.6335945929313311e-9,
+        "eqTotalEnergy": 3.434585948980384e-11,
+        "eqX": 1.9233947767816062e-11,
+        "eqY": 3.2763292079351913e-11,
+        "gEffMag": 0,
+        "gEffX": 0,
+        "gEffY": 0,
+        "rodForceN": 6.219327275402975e-10,
+        "t": 2.3314683517128287e-15
+      },
+      "records": 61,
+      "rejectedPerturbation": "eqThetaDeg"
+    },
+    "em-ac-field-oscilloscope/equivalent-gravity-zero": {
+      "checks": 671,
+      "distinctTimes": 61,
+      "maxError": {
+        "eqOmega": 0,
+        "eqThetaDDot": 0,
+        "eqThetaDeg": 0,
+        "eqTotalEnergy": 0,
+        "eqX": 0,
+        "eqY": 0,
+        "gEffMag": 0,
+        "gEffX": 0,
+        "gEffY": 0,
+        "rodForceN": 0,
+        "t": 2.3314683517128287e-15
+      },
+      "records": 61,
+      "rejectedPerturbation": "eqThetaDeg"
+    },
+    "em-ac-field-oscilloscope/equivalent-rod-compression": {
+      "checks": 671,
+      "distinctTimes": 61,
+      "maxError": {
+        "eqOmega": 0,
+        "eqThetaDDot": 0,
+        "eqThetaDeg": 0,
+        "eqTotalEnergy": 8.881784197001252e-16,
+        "eqX": 0,
+        "eqY": 0,
+        "gEffMag": 8.881784197001252e-16,
+        "gEffX": 0,
+        "gEffY": 8.881784197001252e-16,
+        "rodForceN": 8.881784197001252e-16,
+        "t": 2.3314683517128287e-15
+      },
+      "records": 61,
+      "rejectedPerturbation": "eqThetaDeg"
+    },
+    "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1": {
+      "checks": 366,
+      "distinctTimes": 61,
+      "maxError": {
+        "screenXCm": 2.708944180085382e-14,
+        "screenYCm": 6.53576026911862e-14,
+        "signalUxV": 8.064660050877137e-13,
+        "signalUyV": 1.960728080735586e-12,
+        "t": 2.3314683517128287e-15,
+        "trailCount": 0
+      },
+      "records": 61,
+      "rejectedPerturbation": "signalUxV"
+    },
+    "em-ac-field-oscilloscope/sine-wave-acceleration": {
+      "checks": 796,
+      "distinctTimes": 61,
+      "maxError": {
+        "accelA0": 0,
+        "fieldAcceleration": 3.552713678800501e-14,
+        "periodT": 0,
+        "released0": 0,
+        "releasedEighth": 0,
+        "releasedQuarter": 0,
+        "releasedThreeEighths": 0,
+        "t": 2.3314683517128287e-15,
+        "v0": 5.329070518200751e-15,
+        "vEighth": 5.329070518200751e-15,
+        "vQuarter": 5.218048215738236e-15,
+        "vThreeEighths": 5.127842594987442e-15,
+        "x0": 7.327471962526033e-15,
+        "xEighth": 6.439293542825908e-15,
+        "xQuarter": 3.6637359812630166e-15,
+        "xThreeEighths": 1.0130785099704553e-15
+      },
+      "records": 61,
+      "rejectedPerturbation": "fieldAcceleration"
+    },
+    "em-ac-field-oscilloscope/square-wave-four-phases": {
+      "checks": 796,
+      "distinctTimes": 61,
+      "maxError": {
+        "accelA0": 0,
+        "fieldAcceleration": 0,
+        "periodT": 0,
+        "released0": 0,
+        "releasedEighth": 0,
+        "releasedQuarter": 0,
+        "releasedThreeEighths": 0,
+        "t": 2.3314683517128287e-15,
+        "v0": 9.325873406851315e-15,
+        "vEighth": 9.325873406851315e-15,
+        "vQuarter": 9.325873406851315e-15,
+        "vThreeEighths": 9.325873406851315e-15,
+        "x0": 9.325873406851315e-15,
+        "xEighth": 7.105427357601002e-15,
+        "xQuarter": 4.6629367034256575e-15,
+        "xThreeEighths": 2.3314683517128287e-15
+      },
+      "records": 61,
+      "rejectedPerturbation": "fieldAcceleration"
+    },
+    "mech-collision-recoil/boat-person-recoil": {
+      "checks": 671,
+      "distinctTimes": 61,
+      "maxError": {
+        "ek": 5.551115123125783e-15,
+        "px": 0,
+        "py": 0,
+        "t": 2.3314683517128287e-15,
+        "vx1": 3.3306690738754696e-15,
+        "vx2": 1.1102230246251565e-15,
+        "walkProgress": 1.4988010832439613e-15,
+        "x1": 2.9976021664879227e-15,
+        "x2": 1.0269562977782698e-15,
+        "xCm": 5.551115123125783e-17,
+        "yCm": 0
+      },
+      "records": 61,
+      "rejectedPerturbation": "walkProgress"
+    },
+    "mech-collision-recoil/boat-zero-speed": {
+      "checks": 671,
+      "distinctTimes": 61,
+      "maxError": {
+        "ek": 0,
+        "px": 0,
+        "py": 0,
+        "t": 2.3314683517128287e-15,
+        "vx1": 0,
+        "vx2": 0,
+        "walkProgress": 0,
+        "x1": 0,
+        "x2": 0,
+        "xCm": 0,
+        "yCm": 0
+      },
+      "records": 61,
+      "rejectedPerturbation": "walkProgress"
+    },
+    "mech-collision-recoil/elastic-1d-heavy-hits-light": {
+      "checks": 1121,
+      "distinctTimes": 61,
+      "maxError": {
+        "collided": 0,
+        "ek": 3.552713678800501e-15,
+        "gap": 2.824407374646398e-13,
+        "heatLostJ": 0,
+        "impactTime": 4.851674617611934e-14,
+        "normalAfter": 1.7763568394002505e-15,
+        "normalBefore": 4.440892098500626e-16,
+        "normalImpulse": 0,
+        "px": 0,
+        "py": 0,
+        "t": 2.3314683517128287e-15,
+        "vx1": 2.220446049250313e-16,
+        "vx2": 8.881784197001252e-16,
+        "vy1": 0,
+        "vy2": 0,
+        "x1": 5.4289905904170155e-14,
+        "x2": 2.2870594307278225e-13,
+        "xCm": 6.661338147750939e-15,
+        "y1": 0,
+        "y2": 0,
+        "yCm": 0
+      },
+      "records": 61,
+      "rejectedPerturbation": "py"
+    },
+    "mech-collision-recoil/oblique-equal-mass-elastic": {
+      "checks": 1153,
+      "distinctTimes": 61,
+      "maxError": {
+        "collided": 0,
+        "ek": 0,
+        "gap": 2.2004620348070603e-13,
+        "heatLostJ": 0,
+        "impactTime": 2.7977620220553945e-14,
+        "normalAfter": 2.7133850721838826e-13,
+        "normalBefore": 2.717825964282383e-13,
+        "normalImpulse": 5.435651928564766e-13,
+        "px": 0,
+        "py": 0,
+        "t": 2.3314683517128287e-15,
+        "vx1": 4.347633364432113e-13,
+        "vx2": 4.347633364432113e-13,
+        "vy1": 1.270095140171179e-13,
+        "vy2": 1.270095140171179e-13,
+        "x1": 2.7913782396638e-13,
+        "x2": 2.728928194528635e-13,
+        "xCm": 3.1086244689504383e-15,
+        "y1": 5.2013948703688584e-14,
+        "y2": 5.201481606542657e-14,
+        "yCm": 1.4432899320127035e-15
+      },
+      "records": 61,
+      "rejectedPerturbation": "py"
+    },
+    "mech-collision-recoil/oblique-grazing": {
+      "checks": 1037,
+      "distinctTimes": 61,
+      "maxError": {
+        "collided": 0,
+        "ek": 0,
+        "gap": 4.773959005888173e-15,
+        "heatLostJ": 0,
+        "px": 0,
+        "py": 0,
+        "t": 2.3314683517128287e-15,
+        "vx1": 0,
+        "vx2": 0,
+        "vy1": 0,
+        "vy2": 0,
+        "x1": 5.773159728050814e-15,
+        "x2": 0,
+        "xCm": 2.886579864025407e-15,
+        "y1": 0,
+        "y2": 0,
+        "yCm": 0
+      },
+      "records": 61,
+      "rejectedPerturbation": "py"
+    },
+    "mech-collision-recoil/oblique-miss": {
+      "checks": 1037,
+      "distinctTimes": 61,
+      "maxError": {
+        "collided": 0,
+        "ek": 0,
+        "gap": 4.773959005888173e-15,
+        "heatLostJ": 0,
+        "px": 0,
+        "py": 0,
+        "t": 2.3314683517128287e-15,
+        "vx1": 0,
+        "vx2": 0,
+        "vy1": 0,
+        "vy2": 0,
+        "x1": 5.773159728050814e-15,
+        "x2": 0,
+        "xCm": 2.886579864025407e-15,
+        "y1": 0,
+        "y2": 0,
+        "yCm": 0
+      },
+      "records": 61,
+      "rejectedPerturbation": "py"
+    },
+    "mech-projectile-coupling/flat-throw-onto-37deg": {
+      "checks": 582,
+      "distinctTimes": 57,
+      "maxError": {
+        "impactTime": 3.648845670056744e-10,
+        "kineticEnergy": 2.4158453015843406e-13,
+        "landed": 0,
+        "speed": 2.3092638912203256e-14,
+        "t": 3.648845670056744e-10,
+        "terminal": 0,
+        "totalMechanicalEnergy": 2.984279490192421e-13,
+        "vx": 0,
+        "vy": 2.6645352591003757e-14,
+        "x": 2.3092638912203256e-14,
+        "y": 5.329070518200751e-15
+      },
+      "records": 58,
+      "rejectedPerturbation": "x"
+    },
+    "mech-projectile-coupling/semicircle-trough-hit": {
+      "checks": 452,
+      "distinctTimes": 44,
+      "maxError": {
+        "impactTime": 4.2173564640535233e-10,
+        "kineticEnergy": 8.526512829121202e-14,
+        "landed": 0,
+        "speed": 1.1546319456101628e-14,
+        "t": 4.2173564640535233e-10,
+        "terminal": 0,
+        "totalMechanicalEnergy": 1.0302869668521453e-13,
+        "vx": 0,
+        "vy": 1.2434497875801753e-14,
+        "x": 0,
+        "y": 3.885780586188048e-15
+      },
+      "records": 45,
+      "rejectedPerturbation": "x"
+    }
+  },
+  "stepsPerHost": 821,
+  "web": {
+    "candidate": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "digest": "9206f70e53d5f6e5824ddd18ceecc6e0819c40b0493ddd205eb29098274d32f4",
+    "host": "root",
+    "runner": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e"
+  }
+}

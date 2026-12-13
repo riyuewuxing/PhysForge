@@ -42,3 +42,20 @@ python3 E10-analysis.py "$ARCHIVES/16667540834.zip" "$ARCHIVES/16667252990.zip"
 - [八组平面双端](https://github.com/riyuewuxing/PhysForge/actions/runs/49095951498)：185 键 × 2，起始、步后、运行、编辑、投影、退出和离线冷开。静止时不强行开钟。初次探针不能把 M02 半球与 E07 占空比的悬停目标当作不存在，已按真实空间 [点击拖动并比对平衡力和有效值](https://github.com/riyuewuxing/PhysForge/actions/runs/49097189165)。另 26 键 + 5 冷开 [初始授权范围](https://github.com/riyuewuxing/PhysForge/actions/runs/49095728042)。对应图像有真实遮挡，故各流程运行成功不计 A–G 全项。修复 78bfaa0e → 45b73004 后，原 E07 非标定 3 Hz 锯齿字号回归（原样 1223/1224，未改断言）；82ceb938 → adba8941 单独恢复标定域，复验中。
 - E10 [九个原生侧投影](https://github.com/riyuewuxing/PhysForge/actions/runs/49096112809) 用 b2ca0ffe 的原件，不冒称离线三维。[两种 Web 基址](https://github.com/riyuewuxing/PhysForge/actions/runs/49096234869) 九键测真实 GL、相机、射线。有限直导线首次触点转动后落在移走的目标外，原失败不抹除；[真实触摸稳定性复验](https://github.com/riyuewuxing/PhysForge/actions/runs/49097097048) 拒绝 24.17 px 外点，稳定后 0.146 px 中心点接收，不扩大 13 px 命中域。有限螺线管长程中粒子离画，已发 82ceb938 一次性平移，保持原时刻和轨迹，不作黏性追踪。adba 独立实测未写入结果前不计闭合。
 - [25 个源 ZIP，2716 内部成员](joint-archives.json)；所有者私库新增三个外包，合计 610866957 字节。含失败和补跑，另保留 CRC 与 SHA；不公开访问令牌或私有地址。取出原 ZIP、按索引核 SHA，再按各自 run/source 回看 workflow 的正向范围。对 8adf 可复核 `compare-traces.py <16667663754.zip> <16668675922.zip>` 和 `permitted-laws.py <16668208637.zip> <16668242970.zip>`。勿在本机全仓重跑。
+
+## 目录、物理与实物 RC（不是签字）
+
+底包 **c9d3aa500c6ac9c95e9a0b72168bef781cc1781b**，只读消费 [49099240395](https://github.com/riyuewuxing/PhysForge/actions/runs/49099240395) 11 件。见 [pins](pins-c9d3aa50.json)、[逐件指纹](gate-c9d3aa50.json)。双路 651+651 实物，入口 gzip 348996/348998 B。225 单页逐项核授权、字节、路径、SHA：481380863 B。B4 六件 2402041–2402048 B；非旧固定两件，历史标记仍红。原 209 文件 1224 断言按每一发现与实际结果判定；本轮定向另 13 / 163，E07 标定回归已闭合。5 packs、7 scenes；Vault 授权 7 件导入/恢复独立通过不冲销原 43 门实际 exit 1（catalog/registry 各 42）；旧保护混测原 exit 1 / 3 条保持，未运行，禁止用授权类型门替代。
+ 
+- [真实时钟及科学见证](clock-c9d3aa50.json)：49099333703 → 16669509624，194 键、2,894 测点、19,094 数值比较、194 校验器负对照、44 时钟情形。151 动课，43 课堂不推进；直接步、批处理、历史样本、事件与 8adf 逐键未变。[补充受限数值](permitted-c9d3aa50.json) 严格 14 校内演示键，每宿主 835 条 821 步，10,695 独立检查；没有擅推至另外 12 件或五被动键。
+- [边界与平台](platform-c9d3aa50.json)：重验 49099467010、49099458209 的 ZIP 内实物。两部署基址通过真实 worker 控制、隔离 IndexedDB、离线切换与导入后持久化九项，核五类真实导出头及字节、混合视角、路由与反基址拒绝；两窗、合成提供者与旧请求竞态仅限无真实密钥、无外发。未给真实服务背书。
+- [独立产品浏览器](https://github.com/riyuewuxing/PhysForge/actions/runs/49099646906) 14/14 个分片，两个宿主 225 键各自范围及额外子路径九个三维键。14 job 完成不作 225 正式通过计数。[原展示扫描](https://github.com/riyuewuxing/PhysForge/actions/runs/49099496137) 先出 1,538 / 1,540 帧；M09 公式 T=2S/v 被文本探针误作 t=2s，三课堂没有普通秒读数。未改公式或旧失败，另 [限定四键读取绘制时钟](https://github.com/riyuewuxing/PhysForge/actions/runs/49100502153)，5/5 分片。实际 O01、B3、Bohr 4K 三组排版缺陷提交 [022656a2](presentation-close.json)；9fc0228d 首轮差分只在 Web 尾部增加 3 规则，双基址 12 键 × 1024 / 1733 × 两主题两模式通过。加测传统尺寸代表外的玻璃砖，2560 与 3840 发现尾注仍受演示浮条遮挡，否决此版本的排版闭合，漂移范围见 [b976e498](slab-clearance.json)。[原失败与定位重验收据](rc-archives.json) 包含 adba 的真实浏览器 49098410742、定位初次 49098498218 和改以演示播放后回工作台步进的 49098691210。新增 39 个原 ZIP、4598 原成员，外包 1207667044 字节，不含访问凭据。所有者私库按包名取回，内部文件名 <artifactId>.zip。A01 的构件不重复归档。
+ 
+仅在已获准、单独存放的 ZIP 上读证据，不安装或运行 App：
+ 
+```sh
+python3 gate-rc.py "$ARCHIVES" pins-c9d3aa50.json rc-routes.json
+python3 compare-traces.py "$ARCHIVES/16668675922.zip" "$ARCHIVES/16669509624.zip"
+python3 permitted-laws.py "$ARCHIVES/16670646830.zip" "$ARCHIVES/16670114401.zip"
+python3 platverify.py "$ARCHIVES" gate-c9d3aa50.json platform-pins.json
+```

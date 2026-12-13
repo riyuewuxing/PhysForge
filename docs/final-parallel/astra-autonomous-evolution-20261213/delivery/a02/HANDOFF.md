@@ -44,3 +44,7 @@ A02 负责独立裁定，不代签。新 A01 尚无固定终验候选。下一�
 ## 联合底样与新增差分
 
 - [底样 8adfde5f 及其否决项](FINAL_REPORT.md)，[25 件追加归档索引](joint-archives.json)。E10 离线侧投影 eacd3af0 → b2ca0ffe；字形与直接操作 78bfaa0e → 45b73004；E10 离屏定位、锯齿兼容 82ceb938 → adba8941。目前准入结论见 [状态](FINAL_STATUS.json)，没有签收。后续先核 [影响组](https://github.com/riyuewuxing/PhysForge/actions/runs/49098410742) 与 [定位](https://github.com/riyuewuxing/PhysForge/actions/runs/49098498218)，不能把 45b7 误报作旧单测全绿。
+
+## 12-13 RC · 先看最新裁定，早表不覆盖新表
+
+补充权威入口：[状态](FINAL_STATUS.json)、[证据与复演](FINAL_REPORT.md)、[增量关键原件](rc-archives.json)。主体 c9d3aa50，首轮投影差分 9fc0228d；额外的大尺寸玻璃砖反例不在旧四档代表内，已由本线补出，待同源复验。严禁据原 176 / 258 或流程绿灯推导联合结论。

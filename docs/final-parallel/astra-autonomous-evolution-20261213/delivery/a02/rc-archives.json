@@ -1,0 +1,603 @@
+{
+  "runInventory": 39,
+  "zipMembers": 4598,
+  "aggregateBytes": 1207667044,
+  "bundles": [
+    {
+      "filename": "PhysForge-A02-real-camera-and-lanes-20261213.zip",
+      "sha256": "d1760742da648db0541390ec55036e8f6a0396f93d0bd7661c107eef1f850b40",
+      "bytes": 139061472,
+      "members": 566,
+      "records": [
+        {
+          "artifact": 16670110240,
+          "bytes": 4313837,
+          "sha256": "c84d538b43c0a477215a480cb99e18102ba95934ed0d22d0821ae52a74bdbdca",
+          "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+          "run": 49098410742,
+          "expires": "2027-01-12T10:29:37Z",
+          "name": "a02-lane-review-native-ohm",
+          "members": 34,
+          "reports": {
+            "sources.txt": "9632b63780a88b7cb00da8eb5b98924b681a273d37850eb3bda21a5060dc6949",
+            "views.json": "43b3fcd6cf50808c1a4e6f80d02c5ae732119cfdf671a953434a7d5cd3e78a4c"
+          }
+        },
+        {
+          "artifact": 16669433773,
+          "bytes": 12500667,
+          "sha256": "4e925232146a19666d1fe9c18711b1c999927006db8db5dbe589d14ddc84ccad",
+          "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+          "run": 49098410742,
+          "expires": "2027-01-12T10:31:01Z",
+          "name": "a02-lane-review-native-half1",
+          "members": 96,
+          "reports": {
+            "sources.txt": "9632b63780a88b7cb00da8eb5b98924b681a273d37850eb3bda21a5060dc6949",
+            "views.json": "965a9d61bebf8c58a9e9d801d449bff619be277763384a22c1ab8da816f8334e"
+          }
+        },
+        {
+          "artifact": 16670090663,
+          "bytes": 13477943,
+          "sha256": "ca2b0862174b71b4ccc0edf07c1e6bb181981902ee229171a300785391f579f6",
+          "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+          "run": 49098410742,
+          "expires": "2027-01-12T10:31:02Z",
+          "name": "a02-lane-review-native-half0",
+          "members": 103,
+          "reports": {
+            "sources.txt": "9632b63780a88b7cb00da8eb5b98924b681a273d37850eb3bda21a5060dc6949",
+            "views.json": "5dc964a638b7525f2985eb741df983214b3dbedaa8335603f41dda30178b7637"
+          }
+        },
+        {
+          "artifact": 16669817016,
+          "bytes": 42996974,
+          "sha256": "eaa7a255c48ba8196a1b28a84716e3c0723f74593fc206a1efe3e234d2027718",
+          "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+          "run": 49098410742,
+          "expires": "2027-01-12T10:32:38Z",
+          "name": "a02-lane-review-root-half1",
+          "members": 143,
+          "reports": {
+            "sources.txt": "9632b63780a88b7cb00da8eb5b98924b681a273d37850eb3bda21a5060dc6949",
+            "views.json": "ba52f714f679b5a211c11442cc6b0b42b4faf4f8ab2e3c2001bbb86760885feb"
+          }
+        },
+        {
+          "artifact": 16670156206,
+          "bytes": 46155537,
+          "sha256": "3127e9a98a664c15b4e150d6a05aa4c28904e17f9d8f3a7d96ff7e8484749543",
+          "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+          "run": 49098410742,
+          "expires": "2027-01-12T10:35:21Z",
+          "name": "a02-lane-review-root-half0",
+          "members": 150,
+          "reports": {
+            "sources.txt": "9632b63780a88b7cb00da8eb5b98924b681a273d37850eb3bda21a5060dc6949",
+            "views.json": "603f93715fafc154e07401323068c613ff80f7a811f40580acd4e96b814320b3"
+          }
+        },
+        {
+          "artifact": 16669856046,
+          "bytes": 3146035,
+          "sha256": "f16e42541349b59753c64087dc69627c0f13af3f0612c7a8e7eda735f54add94",
+          "source": "a553c1a74a6480728271291129e5031cc1f7c8c5",
+          "run": 49098498218,
+          "expires": "2027-01-12T10:30:39Z",
+          "name": "a02-return-pages-web-e10",
+          "members": 7,
+          "reports": {
+            "sources.txt": "ef3aff1c090cfab109b274b57fd29207222242ec89513fa0e6567b8382fa0afb",
+            "views.json": "86c5b076c3a8df73a6bb1dcfb291ea94948dc574dc74fdf0c40e6c70d02b14cd"
+          }
+        },
+        {
+          "artifact": 16669731910,
+          "bytes": 2748364,
+          "sha256": "53abe65bc2faa61927afc34d5d78338565a2c8e41d808b0580721a80ce6cbb4a",
+          "source": "a553c1a74a6480728271291129e5031cc1f7c8c5",
+          "run": 49098498218,
+          "expires": "2027-01-12T10:30:22Z",
+          "name": "a02-return-root-web-e10",
+          "members": 7,
+          "reports": {
+            "sources.txt": "ef3aff1c090cfab109b274b57fd29207222242ec89513fa0e6567b8382fa0afb",
+            "views.json": "91131b7f15bf1322740326f35ba6c796bfe9ba44946d471d4c404c1abbb050a8"
+          }
+        },
+        {
+          "artifact": 16670130810,
+          "bytes": 6292227,
+          "sha256": "701e0f9805f4f0c82df7a29259817877710e479c9b8ca734bdc6128937423bf0",
+          "source": "7d8c4ccbc236ab7e07b26b615c9983c47fba7b4c",
+          "run": 49098691210,
+          "expires": "2027-01-12T10:32:45Z",
+          "name": "a02-restore-root-web-e10",
+          "members": 13,
+          "reports": {
+            "sources.txt": "36f878c53a9d954435fbac6d472c28e467ff7cb8810818bf5a31ee2c1e6e035d",
+            "views.json": "07abd052fee0186dd42a4af81800550d4a264d6da00fff65a116e2328a8f872d"
+          }
+        },
+        {
+          "artifact": 16670215597,
+          "bytes": 7424099,
+          "sha256": "8558febf0a626f0f403161b2f93d26d2e49ad44611b02f5241686cc1b088253e",
+          "source": "7d8c4ccbc236ab7e07b26b615c9983c47fba7b4c",
+          "run": 49098691210,
+          "expires": "2027-01-12T10:32:47Z",
+          "name": "a02-restore-pages-web-e10",
+          "members": 13,
+          "reports": {
+            "sources.txt": "36f878c53a9d954435fbac6d472c28e467ff7cb8810818bf5a31ee2c1e6e035d",
+            "views.json": "91a1bc63228b1b9e70aafb99ab1ad718c10da462e3bad9829ddaebd6a0a47806"
+          }
+        }
+      ]
+    },
+    {
+      "filename": "PhysForge-A02-RC-atlas-stock-20261213.zip",
+      "sha256": "0db728919ee898b6bbfe5cb084c4d885f7149a0f5015f5682a4f70fd7feaa9e5",
+      "bytes": 199551188,
+      "members": 1022,
+      "records": [
+        {
+          "artifact": 16670441719,
+          "bytes": 34007824,
+          "sha256": "cfd2bac74a2bed12b147523cd69530682e60deedd8ae3c74b825bbc59af53c18",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:43:22Z",
+          "name": "a02-rc-atlas-pages-stock2",
+          "members": 170,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "8390a7122ac563b7cdff33e1f38461409377491f37ec5a756a884caf98d332f0"
+          }
+        },
+        {
+          "artifact": 16670072942,
+          "bytes": 32223433,
+          "sha256": "f4ffc9707f3303744ce386dcab815205b13d730d83c47bb4a7486ef6c90d9611",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:43:18Z",
+          "name": "a02-rc-atlas-pages-stock4",
+          "members": 166,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "87c3ea0bdc8ccb6c63b9d6c644fb0cdf1b577c79e3857d7aa187897079e86f41"
+          }
+        },
+        {
+          "artifact": 16670401152,
+          "bytes": 32510246,
+          "sha256": "02b9ec99345364dff156b3221644c03263fbbb3e09bc3617847aeefab70b69a6",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:43:52Z",
+          "name": "a02-rc-atlas-pages-stock3",
+          "members": 168,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "cf3978a429ee51bf2404f427e816c5ad7a9124bfee4aa6699cb09c5ce3463c3c"
+          }
+        },
+        {
+          "artifact": 16670196486,
+          "bytes": 33029742,
+          "sha256": "2ebdbb834a1f049d1e8a3a73f8a2223c7f7cdec65c75140db2c39f95e8c20ca1",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:44:00Z",
+          "name": "a02-rc-atlas-pages-stock1",
+          "members": 170,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "e8f88591909dc0bc577b1b04593b6467cc540a8a5e3e8bbee729c556089c77dd"
+          }
+        },
+        {
+          "artifact": 16669659654,
+          "bytes": 34743563,
+          "sha256": "6cb0f36dd4da626df3dc96c8f721959c5b723797baeb84053f6524de8a6122c8",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:44:07Z",
+          "name": "a02-rc-atlas-pages-stock0",
+          "members": 178,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "22b3f7528b0522708f12a62f26644ab38c0e00df640b43f1f7b977033f564eb8"
+          }
+        },
+        {
+          "artifact": 16670522096,
+          "bytes": 33032473,
+          "sha256": "3a866773e85232ae580b20b8b7096cf94c5491a5c4091b7117f075b126858784",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:46:56Z",
+          "name": "a02-rc-atlas-pages-stock5",
+          "members": 170,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "24522a51bc8f41c74c7ccca103fde50fe1e4ddedd4967e7faa64fdbbfc7cf51d"
+          }
+        }
+      ]
+    },
+    {
+      "filename": "PhysForge-A02-RC-atlas-sizes-20261213.zip",
+      "sha256": "89fbb25822457fc603ad3b2b47ce046f365c778bab35d8490aa2b998083cf242",
+      "bytes": 301231927,
+      "members": 607,
+      "records": [
+        {
+          "artifact": 16670138115,
+          "bytes": 33768547,
+          "sha256": "c6689dfca3824e6d6bfadf825eb4faa9d45701e77ffd97edc4f7b86e7e5ecedc",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:45:49Z",
+          "name": "a02-rc-atlas-pages-size0",
+          "members": 143,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "be2bbf51d037673cbfe1cadbadd9c1514b80ecd0785952e62e13b10687a6cbb3"
+          }
+        },
+        {
+          "artifact": 16670611821,
+          "bytes": 54656645,
+          "sha256": "7125cec16068f05d94a71e04ff6a443d8a6bcb9b2af2d60d53a1faf766dd2383",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:47:57Z",
+          "name": "a02-rc-atlas-pages-size1",
+          "members": 143,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "8547be8120e7a7a30a4826e579b8d990eaaab2c4ea629abdf10ee9cd2cdb7b9a"
+          }
+        },
+        {
+          "artifact": 16670397021,
+          "bytes": 76289366,
+          "sha256": "9be216df3ef713a93b2de1c421c7bac30ef9d7a5c199776200800125ab6066f6",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:50:20Z",
+          "name": "a02-rc-atlas-pages-size2",
+          "members": 143,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "439f18a4433641c1d4ea6f2a5b655f97a67a119c26ccf794ea65fea75e6b7d4a"
+          }
+        },
+        {
+          "artifact": 16670930196,
+          "bytes": 125283210,
+          "sha256": "3b0c7323ac540a7d8236db292c61b20d5508a6c3d8ae37dfd64c461e366d7f00",
+          "source": "5437440df97a3a9c0a7efe271552957513c8bcfe",
+          "run": 49099496137,
+          "expires": "2027-01-12T10:52:39Z",
+          "name": "a02-rc-atlas-pages-size3",
+          "members": 143,
+          "reports": {
+            "sources.txt": "11ea02ed895e9230f483e823f72817b5522d09325ac919fed4b8deb367d44a06",
+            "views.json": "a3a11f8909f62c169aff470c3784cdfd56bc367524c93e89a4a059d6bd020ae8"
+          }
+        },
+        {
+          "artifact": 16670523094,
+          "bytes": 2698769,
+          "sha256": "16bce7f997641715563b1e9daf417e1f4c09a7d1b3f049343af0f80fac5a8a27",
+          "source": "2be88a20752287248d0a5c3c6a2376cdf0dfb755",
+          "run": 49100502153,
+          "expires": "2027-01-12T10:52:27Z",
+          "name": "a02-rc-times-pages-size2",
+          "members": 6,
+          "reports": {
+            "sources.txt": "9b5cb40a4f2bdecaaf739aa4e01ead62e675c546d237a4cf92cc1b2fc33da70d",
+            "views.json": "b2ea375575d7d80ba3c6c7176fd40218816ccf88acbb6c23949e9d53ea7df259"
+          }
+        },
+        {
+          "artifact": 16670825634,
+          "bytes": 1904287,
+          "sha256": "bac33918daaae76935bfb3a44b2630a87de69fbe81d7a0f22019da0130ca858d",
+          "source": "2be88a20752287248d0a5c3c6a2376cdf0dfb755",
+          "run": 49100502153,
+          "expires": "2027-01-12T10:52:18Z",
+          "name": "a02-rc-times-pages-size1",
+          "members": 6,
+          "reports": {
+            "sources.txt": "9b5cb40a4f2bdecaaf739aa4e01ead62e675c546d237a4cf92cc1b2fc33da70d",
+            "views.json": "e3abad486edc37db2c7addaf9b36790b03354d598bcd7ba1d4694cd90953d363"
+          }
+        },
+        {
+          "artifact": 16670347304,
+          "bytes": 1132992,
+          "sha256": "87f6eaf0a8a4119e035c6a8376bcd706894e942901c0050f26386905e1e5ad2e",
+          "source": "2be88a20752287248d0a5c3c6a2376cdf0dfb755",
+          "run": 49100502153,
+          "expires": "2027-01-12T10:51:50Z",
+          "name": "a02-rc-times-pages-size0",
+          "members": 6,
+          "reports": {
+            "sources.txt": "9b5cb40a4f2bdecaaf739aa4e01ead62e675c546d237a4cf92cc1b2fc33da70d",
+            "views.json": "d3b566067e6a5ed06de4dd7e284196340ea04fe80262f94b26f83eea47477d8a"
+          }
+        },
+        {
+          "artifact": 16670402143,
+          "bytes": 684204,
+          "sha256": "75b071d0232d26b58274faec8ab9e480801469e4ac29b3748e4ec225c3473fa4",
+          "source": "2be88a20752287248d0a5c3c6a2376cdf0dfb755",
+          "run": 49100502153,
+          "expires": "2027-01-12T10:51:41Z",
+          "name": "a02-rc-times-pages-stock0",
+          "members": 7,
+          "reports": {
+            "sources.txt": "9b5cb40a4f2bdecaaf739aa4e01ead62e675c546d237a4cf92cc1b2fc33da70d",
+            "views.json": "21f67e9f8d7f0806857962d31ab4b196cecbfd32cae7361fbe776bebc92b9342"
+          }
+        },
+        {
+          "artifact": 16670692303,
+          "bytes": 4504080,
+          "sha256": "1027e8353272a30eeeb29781b15f7e54a67bab339ade29342c7f772e364f8ef4",
+          "source": "2be88a20752287248d0a5c3c6a2376cdf0dfb755",
+          "run": 49100502153,
+          "expires": "2027-01-12T10:53:07Z",
+          "name": "a02-rc-times-pages-size3",
+          "members": 6,
+          "reports": {
+            "sources.txt": "9b5cb40a4f2bdecaaf739aa4e01ead62e675c546d237a4cf92cc1b2fc33da70d",
+            "views.json": "36d54791ee36b749f711040f8c4238d07868d1835ef44917a7a70174705ab76f"
+          }
+        },
+        {
+          "artifact": 16669509624,
+          "bytes": 303263,
+          "sha256": "d2889233fbc97fe04c139a2b8f42bc653f2e905c2a5be78b1dc52036a28ee5d2",
+          "source": "136d2fcf47b3aaa20464962b800ab2f0f06063a6",
+          "run": 49099333703,
+          "expires": "2027-01-12T10:39:23Z",
+          "name": "a02-rc-timeline",
+          "members": 4,
+          "reports": {
+            "laws.json": "08c5ccfb66552cf50c3123bf897ee4db51492daaac1389a83d11f2390a898bb3",
+            "time.json": "2eafa6b418494225be7bbf1ad0422e0875b40e22daa58239880f7c62e9b1c558",
+            "inputs.txt": "689283e5abeb9cedc1b3f6d16881d2f7e195bac3630d0924ccc994d982263f29",
+            "vitest.json": "af3dcba7a41dc93d90f4b2e470d58b8e0721038d8b02966c705a5847d5185023"
+          }
+        }
+      ]
+    },
+    {
+      "filename": "PhysForge-A02-RC-native-20261213.zip",
+      "sha256": "1446dae279ba607ae8f33dfadc365a6a6e270bb47fdeba9e21259b5906aa38d5",
+      "bytes": 154168531,
+      "members": 1159,
+      "records": [
+        {
+          "artifact": 16669928855,
+          "bytes": 34167852,
+          "sha256": "6be7de94797a63f51e0ebb5c48b290a156b61ccc32ed5073a7749e167ac82e62",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:46:04Z",
+          "name": "a02-rc-dual-native-native-1",
+          "members": 257,
+          "reports": {
+            "sources.txt": "4ae2be5428c9b2540e0ee0dbcf5ab9805ace9f9fc33a0ee3539228d08411bd6d",
+            "views.json": "cc28cc0201fe244f3d9a63e6b396fa688ea561530ca7162334a18f38bc004b61"
+          }
+        },
+        {
+          "artifact": 16670357582,
+          "bytes": 35408783,
+          "sha256": "609ddcd92e3b0f556c7d9c1419fd68d4bcb06697f05eaba2e24ca08971b881f9",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:46:26Z",
+          "name": "a02-rc-dual-native-native-0",
+          "members": 262,
+          "reports": {
+            "sources.txt": "4ae2be5428c9b2540e0ee0dbcf5ab9805ace9f9fc33a0ee3539228d08411bd6d",
+            "views.json": "d78391b12d65fcd83aab110ee94b3e735cc780da163aca68b4c33a0a87f5b92d"
+          }
+        },
+        {
+          "artifact": 16670218622,
+          "bytes": 32046857,
+          "sha256": "905f2aea56a316a5d46a290f8d04861f1a2733e503d75a47c734ab229e47183f",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:49:32Z",
+          "name": "a02-rc-dual-native-native-2",
+          "members": 252,
+          "reports": {
+            "sources.txt": "4ae2be5428c9b2540e0ee0dbcf5ab9805ace9f9fc33a0ee3539228d08411bd6d",
+            "views.json": "11667c197c0d8512315b3cc56316018c365fce3f43b7edd8ab1e33bd4422b093"
+          }
+        },
+        {
+          "artifact": 16669564966,
+          "bytes": 36858686,
+          "sha256": "f13103a86b8d205703f7f9c583e5d60a14169a99eddc9359b3cb5a959461b037",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:51:27Z",
+          "name": "a02-rc-dual-native-native-3",
+          "members": 262,
+          "reports": {
+            "sources.txt": "4ae2be5428c9b2540e0ee0dbcf5ab9805ace9f9fc33a0ee3539228d08411bd6d",
+            "views.json": "113213d3ea780d26e6eb5cc35058606dffbe3c7b7a39ceb3e0a32296845ee65d"
+          }
+        },
+        {
+          "artifact": 16670730734,
+          "bytes": 859001,
+          "sha256": "7a7a3f2327e7d9c446289f9868d4eb472c19fccb98d83094eff5c06ee3b2c4a1",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:52:06Z",
+          "name": "a02-rc-dual-native-native-fixed",
+          "members": 7,
+          "reports": {
+            "sources.txt": "233dbd5613f8d9237b8173a87ac991a77c46e2d39f71ecc26462be058ca0a6ac",
+            "views.json": "ca55ae1a52b463e7dbe273831794ba38a162ee426509535c6d96774123d9ed44"
+          }
+        },
+        {
+          "artifact": 16670114401,
+          "bytes": 14823429,
+          "sha256": "825159078af51f7a70ed833d878fa19975de0aff3242777769e92964466f918c",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:52:35Z",
+          "name": "a02-rc-dual-native-native-limit",
+          "members": 119,
+          "reports": {
+            "sources.txt": "233dbd5613f8d9237b8173a87ac991a77c46e2d39f71ecc26462be058ca0a6ac",
+            "views.json": "5b588d25d5231620a63cbc3406347a9ba1069878153f51ce80c64bfca139ade9"
+          }
+        }
+      ]
+    },
+    {
+      "filename": "PhysForge-A02-RC-root-20261213.zip",
+      "sha256": "6c5c6e88857435d34bc4cf86cc8b23cefdfe5664f6bf80abdad4d7e9f510578a",
+      "bytes": 313128781,
+      "members": 1024,
+      "records": [
+        {
+          "artifact": 16670650957,
+          "bytes": 68325621,
+          "sha256": "5a5e299b5f8abe10141bbe194525851bc85f5c37231d7c94e9d93b57f2217f75",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:47:48Z",
+          "name": "a02-rc-dual-root-native-1",
+          "members": 227,
+          "reports": {
+            "sources.txt": "4ae2be5428c9b2540e0ee0dbcf5ab9805ace9f9fc33a0ee3539228d08411bd6d",
+            "views.json": "dbb4d17330f3d97c61399933168502e07dafea46599c93bb552e242464bf564c"
+          }
+        },
+        {
+          "artifact": 16669609043,
+          "bytes": 72145754,
+          "sha256": "f2c1c39989891a2c06e490237e127bfbad88e97bdc92e4466a939f5cddfdc815",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:49:36Z",
+          "name": "a02-rc-dual-root-native-0",
+          "members": 232,
+          "reports": {
+            "sources.txt": "4ae2be5428c9b2540e0ee0dbcf5ab9805ace9f9fc33a0ee3539228d08411bd6d",
+            "views.json": "71ad474db2cb07a24faf1d724b58b3335a6f15f4ed5cf8a015e76d56d149e669"
+          }
+        },
+        {
+          "artifact": 16670805539,
+          "bytes": 2375409,
+          "sha256": "81d964aca0ac0208420eff2b192ea464ef4bb35f161eb25766fd7f878efbbfa6",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:51:39Z",
+          "name": "a02-rc-dual-root-native-fixed",
+          "members": 7,
+          "reports": {
+            "sources.txt": "233dbd5613f8d9237b8173a87ac991a77c46e2d39f71ecc26462be058ca0a6ac",
+            "views.json": "0c3284ed074e76014916107c800c1b9051a37d5d5a8002c303e53aadc0f23035"
+          }
+        },
+        {
+          "artifact": 16670730560,
+          "bytes": 66900128,
+          "sha256": "37fc244c03fd682ffe99f6dc57188bcba7cf0611f012a66f22f6bc92c299f98d",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:50:47Z",
+          "name": "a02-rc-dual-root-native-2",
+          "members": 222,
+          "reports": {
+            "sources.txt": "4ae2be5428c9b2540e0ee0dbcf5ab9805ace9f9fc33a0ee3539228d08411bd6d",
+            "views.json": "74e263bc522b6dd3f89eb398a5b76fa588fc8ef25430ab67a499858bec96bae2"
+          }
+        },
+        {
+          "artifact": 16670591785,
+          "bytes": 67634404,
+          "sha256": "dd637348fc291e60c22ebf97b96395bb4773fded2f9cbd2c79a26b0a17bf1472",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:52:08Z",
+          "name": "a02-rc-dual-root-native-3",
+          "members": 217,
+          "reports": {
+            "sources.txt": "4ae2be5428c9b2540e0ee0dbcf5ab9805ace9f9fc33a0ee3539228d08411bd6d",
+            "views.json": "eb51b104b058115d2b3e8af1cbf1d6903cd5ab9bdbc1f306d428df1d7984524c"
+          }
+        },
+        {
+          "artifact": 16670646830,
+          "bytes": 35743553,
+          "sha256": "b6bd2c13ef84dcf36444c9d02a43cafe82ac4abfa9115c1f56ccf4a08de75d27",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:55:03Z",
+          "name": "a02-rc-dual-root-native-limit",
+          "members": 119,
+          "reports": {
+            "sources.txt": "233dbd5613f8d9237b8173a87ac991a77c46e2d39f71ecc26462be058ca0a6ac",
+            "views.json": "9206f70e53d5f6e5824ddd18ceecc6e0819c40b0493ddd205eb29098274d32f4"
+          }
+        }
+      ]
+    },
+    {
+      "filename": "PhysForge-A02-RC-spatial-20261213.zip",
+      "sha256": "e57a158810e366a5ca727161e067231e715a5b87c7c464e55038698d22de8636",
+      "bytes": 100525145,
+      "members": 220,
+      "records": [
+        {
+          "artifact": 16670577233,
+          "bytes": 28076793,
+          "sha256": "c34c787bbe205ec4283a235dcb8014f35c7951e9d1c821f417bac4cd725a4660",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:55:32Z",
+          "name": "a02-rc-dual-pages-web-e10",
+          "members": 65,
+          "reports": {
+            "sources.txt": "c6bdaf910871ad26dacaf32f92ee285a7700b394a821da6b51259724eb70f004",
+            "views.json": "191c4c8945f7a47d96d394fe056df51dda2ce0a13c309610864776d6ed1e5322"
+          }
+        },
+        {
+          "artifact": 16670721397,
+          "bytes": 72446967,
+          "sha256": "c9aedd54bee82e079b1ec10ec1077e1dd94bd617a210acdf42ecab1aa042ac56",
+          "source": "ff7ee1fb0e8a3f8aa4574f431af20e2290b5739e",
+          "run": 49099646906,
+          "expires": "2027-01-12T10:57:34Z",
+          "name": "a02-rc-dual-root-web-e10",
+          "members": 155,
+          "reports": {
+            "sources.txt": "c6bdaf910871ad26dacaf32f92ee285a7700b394a821da6b51259724eb70f004",
+            "views.json": "78434e4248a9a0f0127a591cb043f07a8f57f3a5eeed5b8590847cbbb2c501b4"
+          }
+        }
+      ]
+    }
+  ]
+}

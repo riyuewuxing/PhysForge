@@ -1,0 +1,217 @@
+{
+  "inputs": {
+    "boundary-pages": {
+      "digest": "1531f115aec167eeaee182faf47fde429a22f7d191fbb5f28ad1fe64038bcd91",
+      "id": 16670052572,
+      "run": 49099458209,
+      "source": "e920242b10cd999d4be82db18fa53de36d70bb82"
+    },
+    "boundary-root": {
+      "digest": "2457cedfd4215ce1fe2e7e10e6144da2b790f25bf6909f3b7f160a85cc2275d0",
+      "id": 16669901942,
+      "run": 49099458209,
+      "source": "e920242b10cd999d4be82db18fa53de36d70bb82"
+    },
+    "platform-pages": {
+      "digest": "1cc16dbdd7692124efa04e7c939c941cfdde68611ea13ffef63b035da6186d56",
+      "id": 16670386502,
+      "run": 49099467010,
+      "source": "28af4221f7d87103e790644426cbafa86c3de802"
+    },
+    "platform-root": {
+      "digest": "9079f18902d955d7121feadd0eec8b6a1260aaebd363d49102cff262f0162310",
+      "id": 16669274388,
+      "run": 49099467010,
+      "source": "28af4221f7d87103e790644426cbafa86c3de802"
+    }
+  },
+  "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+  "reports": {
+    "boundary-pages": {
+      "concurrent": {
+        "concurrentBusy": "PASS_CURRENT_READ_REMAINS_BUSY",
+        "external": "NO_REQUESTS",
+        "latestAndForget": "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+        "realByok": "NOT_RUN",
+        "staleImport": "PASS_OLD_RESULT_DISCARDED"
+      },
+      "files": {
+        "artifacts/p03-benign-presenter-pages/report.json": "45c81b7eaa8965432f7cee34f71b2a373f42451e650eb9e26c3ee2180e12b2b2",
+        "evidence/boundary/concurrent.json": "99f03f5b4c5a1064f74b0d8765e72082655b8b06ed2abe7e99ff2c13ef142827",
+        "evidence/boundary/provider.json": "d5a8c136ad3a74251b522db4d4556f6b75e0fc7df6c445c8290023f0b60967c5",
+        "evidence/boundary/vault.json": "b35ecaed685ca3e6f45566c59083cea3448e74dd84b85395156ecdb157863ebe"
+      },
+      "manifest": "b48f4509eaeaca5c5ca4a57e8af96126b1c919e804ea71bee5c09a02fbeb488a",
+      "presenter": [
+        "actual base and JS entry confirmed",
+        "real isolated presenter window contains no second simulation",
+        "approved actual E04 classroom notes from primary",
+        "actual playing time published by primary to second window",
+        "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+        "actual previous beat resets and pauses via approved authored deck",
+        "closed primary leaves stale snapshot without active presenter controls",
+        "zero page/HTTP/external errors"
+      ],
+      "provider": {
+        "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+        "deployment": "NOT_RUN",
+        "fixtureEndToEnd": "PASS",
+        "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+      },
+      "runner": "e920242b10cd999d4be82db18fa53de36d70bb82",
+      "snapshots": [
+        257699,
+        118798,
+        9976,
+        87632
+      ],
+      "vault": {
+        "cloudCiphertextFixture": "PASS",
+        "importUnlockSwitch": "PASS",
+        "offlineTool": "PASS",
+        "refreshAndForget": "PASS"
+      }
+    },
+    "boundary-root": {
+      "concurrent": {
+        "concurrentBusy": "PASS_CURRENT_READ_REMAINS_BUSY",
+        "external": "NO_REQUESTS",
+        "latestAndForget": "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+        "realByok": "NOT_RUN",
+        "staleImport": "PASS_OLD_RESULT_DISCARDED"
+      },
+      "files": {
+        "artifacts/p03-benign-presenter-root/report.json": "b5d2d2cae3aeb267230305cc1c6500703ffa8abaeb6b5c5918233c42f56f68ad",
+        "evidence/boundary/concurrent.json": "c41004b4bbeba056c9af24def450317fa30232b1fa2275e4d7039dda1e3fc201",
+        "evidence/boundary/provider.json": "73d2964e622bfb22a1308cc16aca31578918f6573d6edc42c109dc970db2ce27",
+        "evidence/boundary/vault.json": "2a4530386592bd331fcd895d7a64a3283646ddcc7f12cd29a00e6ffe4262fb85"
+      },
+      "manifest": "6e4e4060e749c7412063112fd62a1b67d2d34e79cff49e2a5854cbb5ea8b51c3",
+      "presenter": [
+        "actual base and JS entry confirmed",
+        "real isolated presenter window contains no second simulation",
+        "approved actual E04 classroom notes from primary",
+        "actual playing time published by primary to second window",
+        "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+        "actual previous beat resets and pauses via approved authored deck",
+        "closed primary leaves stale snapshot without active presenter controls",
+        "zero page/HTTP/external errors"
+      ],
+      "provider": {
+        "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+        "deployment": "NOT_RUN",
+        "fixtureEndToEnd": "PASS",
+        "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+      },
+      "runner": "e920242b10cd999d4be82db18fa53de36d70bb82",
+      "snapshots": [
+        257699,
+        118798,
+        9976,
+        87847
+      ],
+      "vault": {
+        "cloudCiphertextFixture": "PASS",
+        "importUnlockSwitch": "PASS",
+        "offlineTool": "PASS",
+        "refreshAndForget": "PASS"
+      }
+    },
+    "platform-pages": {
+      "files": {
+        "artifacts/p03-safe-export/report.json": "5d78dd50611062bb3ff96a25c4565a8938ff31aa3f76938c218451bff508ad92",
+        "artifacts/pwa-vault/report.json": "35f8c439ab0e8f1ad12cb7988f793b3c5b91b5a37f9c1a56e5dc976aecb1f933",
+        "artifacts/route/report.json": "248a8e85fdfbcaaf41f47347f1600fda53b839b63e232467d17189a8d33b5482"
+      },
+      "manifest": "b48f4509eaeaca5c5ca4a57e8af96126b1c919e804ea71bee5c09a02fbeb488a",
+      "mix": {
+        "em-3d-magnetic-fields": {
+          "flatten": 4,
+          "raise": 4
+        },
+        "em-induction-double-rod": {
+          "flatten": 9,
+          "raise": 8
+        }
+      },
+      "observedBytes": {
+        "annotation": 704295,
+        "diagram": 12303,
+        "recording": 57675,
+        "strobe": 120710,
+        "typeset": 3019
+      },
+      "pwa": [
+        "real service worker controls route and precache",
+        "real UI saves one IndexedDB record",
+        "offline reload still controlled",
+        "IndexedDB exact persisted record after offline reload",
+        "actual offline UI ZIP download",
+        "offline lazy model switch and new real record",
+        "fresh context actual ZIP import restores exact user record",
+        "import persisted after fresh reload",
+        "zero page/console/external/HTTP errors"
+      ],
+      "restored": [
+        6619,
+        263388,
+        498490,
+        258697
+      ],
+      "routes": [
+        447655,
+        347251,
+        403466
+      ],
+      "runner": "28af4221f7d87103e790644426cbafa86c3de802"
+    },
+    "platform-root": {
+      "files": {
+        "artifacts/p03-safe-export/report.json": "8eccc54b7c77ff7ef5dbf4926e5fd762b1073f4b7a5ff31e6b94cefd430ae45a",
+        "artifacts/pwa-vault/report.json": "fb3d7e4a6ccf011553f8067f1b6fd444b72c1a6adb1bc484bc446ea93b50e839",
+        "artifacts/route/report.json": "eba17bb31ba0a1ca04a81683fbdaaeffb64c874d56fec966392b2f1421451a36"
+      },
+      "manifest": "6e4e4060e749c7412063112fd62a1b67d2d34e79cff49e2a5854cbb5ea8b51c3",
+      "mix": {
+        "em-3d-magnetic-fields": {
+          "flatten": 4,
+          "raise": 4
+        },
+        "em-induction-double-rod": {
+          "flatten": 7,
+          "raise": 6
+        }
+      },
+      "observedBytes": {
+        "annotation": 704396,
+        "diagram": 12303,
+        "recording": 59069,
+        "strobe": 120710,
+        "typeset": 3019
+      },
+      "pwa": [
+        "real service worker controls route and precache",
+        "real UI saves one IndexedDB record",
+        "offline reload still controlled",
+        "IndexedDB exact persisted record after offline reload",
+        "actual offline UI ZIP download",
+        "offline lazy model switch and new real record",
+        "fresh context actual ZIP import restores exact user record",
+        "import persisted after fresh reload",
+        "zero page/console/external/HTTP errors"
+      ],
+      "restored": [
+        6617,
+        263354,
+        498490,
+        258669
+      ],
+      "routes": [
+        447655,
+        347251,
+        403466
+      ],
+      "runner": "28af4221f7d87103e790644426cbafa86c3de802"
+    }
+  }
+}
