@@ -1,0 +1,282 @@
+{
+  "baselineA-1280": {
+    "browser": "158.0.8127.88",
+    "cdpDelta": {
+      "JSHeapUsedSize": -1338408,
+      "LayoutDuration": 0.049481000000000004,
+      "Nodes": -75,
+      "ProcessTime": 2.75,
+      "ScriptDuration": 1.392977,
+      "TaskDuration": 19.015769,
+      "ThreadTime": 1.8337789999999998
+    },
+    "glDelta": {
+      "apiMs": 22.800000000017462,
+      "bufferUploads": 724,
+      "calls": 26494,
+      "heap": -3424758,
+      "inputs": 55712145,
+      "triangles": 18469174,
+      "uploadBytes": 15690528
+    },
+    "id": 16667540834,
+    "reportSHA256": "889b3754d51fe6155cdb84ef736146323c65aacc15fd0a768c171f056526ac24",
+    "telemetry": {
+      "active": null,
+      "bufferSize": [
+        1213,
+        641
+      ],
+      "dpr": 1,
+      "gcCount": "UNKNOWN: no forced garbage collection",
+      "gpuElapsed": "NOT_MEASURED",
+      "reactCommits": "UNKNOWN: no production profiler injection",
+      "timerExtensionOffered": false
+    }
+  },
+  "baselineA-1920": {
+    "browser": "158.0.8127.88",
+    "cdpDelta": {
+      "JSHeapUsedSize": 2649560,
+      "LayoutDuration": 0.064272,
+      "Nodes": -6,
+      "ProcessTime": 3.34,
+      "ScriptDuration": 1.513424,
+      "TaskDuration": 25.949582000000003,
+      "ThreadTime": 2.29976
+    },
+    "glDelta": {
+      "apiMs": 20.399999999674037,
+      "bufferUploads": 724,
+      "calls": 26442,
+      "heap": 7830100,
+      "inputs": 55693179,
+      "triangles": 18462852,
+      "uploadBytes": 15690528
+    },
+    "id": 16667252990,
+    "reportSHA256": "dab906ad52421099997fa5ce99f5a155339a1af47516487aec36cbd24e022e46",
+    "telemetry": {
+      "active": null,
+      "bufferSize": [
+        1821,
+        962
+      ],
+      "dpr": 1,
+      "gcCount": "UNKNOWN: no forced garbage collection",
+      "gpuElapsed": "NOT_MEASURED",
+      "reactCommits": "UNKNOWN: no production profiler injection",
+      "timerExtensionOffered": false
+    }
+  },
+  "baselineD-1280": {
+    "browser": "158.0.8127.88",
+    "cdpDelta": {
+      "JSHeapUsedSize": 1313408,
+      "LayoutDuration": 0.041695,
+      "Nodes": -79,
+      "ProcessTime": 2.56,
+      "ScriptDuration": 1.2847359999999999,
+      "TaskDuration": 15.973194,
+      "ThreadTime": 1.725971
+    },
+    "glDelta": {
+      "apiMs": 17.00000000008731,
+      "bufferUploads": 724,
+      "calls": 26526,
+      "heap": -1585780,
+      "inputs": 55639209,
+      "triangles": 18444862,
+      "uploadBytes": 15690528
+    },
+    "id": 16667540834,
+    "reportSHA256": "708e6c13031a81c188d32ba3dc1c79b2489aeb7f565d2e17924458b127b000c9",
+    "telemetry": {
+      "active": null,
+      "bufferSize": [
+        1213,
+        641
+      ],
+      "dpr": 1,
+      "gcCount": "UNKNOWN: no forced garbage collection",
+      "gpuElapsed": "NOT_MEASURED",
+      "reactCommits": "UNKNOWN: no production profiler injection",
+      "timerExtensionOffered": false
+    }
+  },
+  "baselineD-1920": {
+    "browser": "158.0.8127.88",
+    "cdpDelta": {
+      "JSHeapUsedSize": 11398088,
+      "LayoutDuration": 0.060756,
+      "Nodes": -6,
+      "ProcessTime": 3.2199999999999998,
+      "ScriptDuration": 1.425858,
+      "TaskDuration": 23.185142,
+      "ThreadTime": 2.18211
+    },
+    "glDelta": {
+      "apiMs": 16.099999999278225,
+      "bufferUploads": 724,
+      "calls": 26475,
+      "heap": 8434184,
+      "inputs": 55622379,
+      "triangles": 18439252,
+      "uploadBytes": 15690528
+    },
+    "id": 16667252990,
+    "reportSHA256": "cf1ec8941e034da079fe658f15872e1ed92bdff32044915f1f66cd8a4721c9f6",
+    "telemetry": {
+      "active": null,
+      "bufferSize": [
+        1821,
+        962
+      ],
+      "dpr": 1,
+      "gcCount": "UNKNOWN: no forced garbage collection",
+      "gpuElapsed": "NOT_MEASURED",
+      "reactCommits": "UNKNOWN: no production profiler injection",
+      "timerExtensionOffered": false
+    }
+  },
+  "candidateB-1280": {
+    "browser": "158.0.8127.88",
+    "cdpDelta": {
+      "JSHeapUsedSize": 10619384,
+      "LayoutDuration": 0.024401,
+      "Nodes": -79,
+      "ProcessTime": 2.09,
+      "ScriptDuration": 1.058914,
+      "TaskDuration": 9.872079,
+      "ThreadTime": 1.4374200000000001
+    },
+    "glDelta": {
+      "apiMs": 18.199999999953434,
+      "bufferUploads": 644,
+      "calls": 26251,
+      "heap": 6828612,
+      "inputs": 21450405,
+      "triangles": 7048594,
+      "uploadBytes": 13956768
+    },
+    "id": 16667540834,
+    "reportSHA256": "10eb57f16c64e11cb3b6253a6dd70da399d5a93abea9403eb3842e8f5a54ccfb",
+    "telemetry": {
+      "active": "finite-solenoid-3d",
+      "bufferSize": [
+        1213,
+        641
+      ],
+      "dpr": 1,
+      "gcCount": "UNKNOWN: no forced garbage collection",
+      "gpuElapsed": "NOT_MEASURED",
+      "reactCommits": "UNKNOWN: no production profiler injection",
+      "timerExtensionOffered": false
+    }
+  },
+  "candidateB-1920": {
+    "browser": "158.0.8127.88",
+    "cdpDelta": {
+      "JSHeapUsedSize": -1498200,
+      "LayoutDuration": 0.051241999999999996,
+      "Nodes": -6,
+      "ProcessTime": 2.95,
+      "ScriptDuration": 1.427389,
+      "TaskDuration": 21.077047,
+      "ThreadTime": 2.1337569999999997
+    },
+    "glDelta": {
+      "apiMs": 18.399999999441206,
+      "bufferUploads": 656,
+      "calls": 26105,
+      "heap": 18347957,
+      "inputs": 25430253,
+      "triangles": 8375210,
+      "uploadBytes": 14216832
+    },
+    "id": 16667252990,
+    "reportSHA256": "f4fdbc2aaa8792878eb0e27028879f4d88424212459e6b2f076871b6549227db",
+    "telemetry": {
+      "active": "finite-solenoid-3d",
+      "bufferSize": [
+        1821,
+        962
+      ],
+      "dpr": 1,
+      "gcCount": "UNKNOWN: no forced garbage collection",
+      "gpuElapsed": "NOT_MEASURED",
+      "reactCommits": "UNKNOWN: no production profiler injection",
+      "timerExtensionOffered": false
+    }
+  },
+  "candidateC-1280": {
+    "browser": "158.0.8127.88",
+    "cdpDelta": {
+      "JSHeapUsedSize": 8091552,
+      "LayoutDuration": 0.026112,
+      "Nodes": -79,
+      "ProcessTime": 2.1500000000000004,
+      "ScriptDuration": 1.088446,
+      "TaskDuration": 9.893367,
+      "ThreadTime": 1.438062
+    },
+    "glDelta": {
+      "apiMs": 16.300000000192085,
+      "bufferUploads": 636,
+      "calls": 26248,
+      "heap": 4498688,
+      "inputs": 20990853,
+      "triangles": 6895410,
+      "uploadBytes": 13783392
+    },
+    "id": 16667540834,
+    "reportSHA256": "18c651905e92c2dabacd5c11af4bd8dbf9ac545c2abe8c0c7151a40b583fb06c",
+    "telemetry": {
+      "active": "finite-solenoid-3d",
+      "bufferSize": [
+        1213,
+        641
+      ],
+      "dpr": 1,
+      "gcCount": "UNKNOWN: no forced garbage collection",
+      "gpuElapsed": "NOT_MEASURED",
+      "reactCommits": "UNKNOWN: no production profiler injection",
+      "timerExtensionOffered": false
+    }
+  },
+  "candidateC-1920": {
+    "browser": "158.0.8127.88",
+    "cdpDelta": {
+      "JSHeapUsedSize": 3475476,
+      "LayoutDuration": 0.046439,
+      "Nodes": -6,
+      "ProcessTime": 2.8199999999999994,
+      "ScriptDuration": 1.3156800000000002,
+      "TaskDuration": 18.959961,
+      "ThreadTime": 2.0207379999999997
+    },
+    "glDelta": {
+      "apiMs": 18.499999998952262,
+      "bufferUploads": 656,
+      "calls": 26101,
+      "heap": 7765486,
+      "inputs": 23652273,
+      "triangles": 7782550,
+      "uploadBytes": 14216832
+    },
+    "id": 16667252990,
+    "reportSHA256": "26afffe59b11a0ef11c278f23710dba905aed48478c50a919db831c067ce2cc3",
+    "telemetry": {
+      "active": "finite-solenoid-3d",
+      "bufferSize": [
+        1821,
+        962
+      ],
+      "dpr": 1,
+      "gcCount": "UNKNOWN: no forced garbage collection",
+      "gpuElapsed": "NOT_MEASURED",
+      "reactCommits": "UNKNOWN: no production profiler injection",
+      "timerExtensionOffered": false
+    }
+  }
+}

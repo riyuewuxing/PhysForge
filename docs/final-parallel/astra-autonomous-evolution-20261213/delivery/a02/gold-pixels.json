@@ -1,0 +1,250 @@
+{
+  "01_workbench_em": {
+    "actual": "7ae5db97977fcdc9a88a4653baec24d61ea1e70c2520786f177a616993128876",
+    "changedPixels": 547223,
+    "leftMismatch": 0,
+    "meanMaxChannelError": 21.577160409369526,
+    "oid": "88929efd294aa0e1029951b4d933190dc79b36ff",
+    "original": {
+      "panelMedian": [
+        49,
+        58,
+        66
+      ],
+      "stageMedian": [
+        13,
+        13,
+        15
+      ],
+      "titleInk": [
+        70,
+        20,
+        162,
+        17,
+        668
+      ],
+      "transportInk": [
+        424,
+        28,
+        175,
+        13,
+        279
+      ]
+    },
+    "pair": "e6c6af12897f67a6a807c9fa975761998e8dc612c101a8aed53a29c40e2f3efc",
+    "reference": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+    "rightMismatch": 0,
+    "shown": {
+      "panelMedian": [
+        58,
+        65,
+        73
+      ],
+      "stageMedian": [
+        12,
+        12,
+        14
+      ],
+      "titleInk": [
+        71,
+        17,
+        141,
+        18,
+        539
+      ],
+      "transportInk": [
+        416,
+        18,
+        191,
+        24,
+        490
+      ]
+    }
+  },
+  "02_optics_clean": {
+    "actual": "cf46f8237812cc952ab93021cbb1cf0a7b1fa2d5cc98bd9a07059ec7719e4779",
+    "changedPixels": 582191,
+    "leftMismatch": 0,
+    "meanMaxChannelError": 18.109352766528023,
+    "oid": "165aea1b156c3b2503caedbeba6192811f5b4fa9",
+    "original": {
+      "panelMedian": [
+        47,
+        56,
+        64
+      ],
+      "stageMedian": [
+        12,
+        13,
+        17
+      ],
+      "titleInk": [
+        69,
+        20,
+        201,
+        17,
+        616
+      ],
+      "transportInk": [
+        424,
+        28,
+        176,
+        12,
+        204
+      ]
+    },
+    "pair": "1baf3b9b6f2c3e290d9b50140c23f397931c4321ce59bfa03e851e03f486cfe5",
+    "reference": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+    "rightMismatch": 0,
+    "shown": {
+      "panelMedian": [
+        58,
+        64,
+        72
+      ],
+      "stageMedian": [
+        12,
+        12,
+        14
+      ],
+      "titleInk": [
+        69,
+        17,
+        179,
+        18,
+        608
+      ],
+      "transportInk": [
+        416,
+        18,
+        191,
+        24,
+        475
+      ]
+    }
+  },
+  "03_circuit_mna": {
+    "actual": "659c13d3c021a190911b2586ccd4c01ce9476ab1ca155b439e4c5c904f81eadf",
+    "changedPixels": 583925,
+    "leftMismatch": 0,
+    "meanMaxChannelError": 25.064967915389666,
+    "oid": "3ed31b497816feabd18167bdcc444fdabb7ba962",
+    "original": {
+      "panelMedian": [
+        48,
+        60,
+        66
+      ],
+      "stageMedian": [
+        10,
+        14,
+        17
+      ],
+      "titleInk": [
+        71,
+        20,
+        232,
+        17,
+        701
+      ],
+      "transportInk": [
+        424,
+        28,
+        176,
+        13,
+        155
+      ]
+    },
+    "pair": "aed367d14d2f89f38c227fbd3627f7ef34df536b89d94da16a721c9e9bf0bf6c",
+    "reference": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+    "rightMismatch": 0,
+    "shown": {
+      "panelMedian": [
+        58,
+        66,
+        74
+      ],
+      "stageMedian": [
+        12,
+        12,
+        14
+      ],
+      "titleInk": [
+        71,
+        17,
+        205,
+        18,
+        789
+      ],
+      "transportInk": [
+        461,
+        28,
+        146,
+        13,
+        329
+      ]
+    }
+  },
+  "04_fullscreen_3d": {
+    "actual": "a4c5789c6d3a00464ac0f68cba9f2a049bd8cbb6b0bfcae9e8f4008f42d4a661",
+    "changedPixels": 584527,
+    "leftMismatch": 0,
+    "meanMaxChannelError": 33.142985168563925,
+    "oid": "9968a3629d443faaa2f5a221fd12370a5cb17bcb",
+    "original": {
+      "panelMedian": [
+        56,
+        59,
+        67
+      ],
+      "stageMedian": [
+        8,
+        11,
+        18
+      ],
+      "titleInk": [
+        69,
+        19,
+        224,
+        18,
+        869
+      ],
+      "transportInk": [
+        408,
+        525,
+        218,
+        17,
+        529
+      ]
+    },
+    "pair": "d1a8f8ee480e42d6cc7d33bae3f868a3c483922c3df0ba0e941fb3b8455014bf",
+    "reference": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387",
+    "rightMismatch": 0,
+    "shown": {
+      "panelMedian": [
+        74,
+        77,
+        85
+      ],
+      "stageMedian": [
+        5,
+        8,
+        11
+      ],
+      "titleInk": [
+        69,
+        20,
+        186,
+        18,
+        919
+      ],
+      "transportInk": [
+        406,
+        508,
+        208,
+        29,
+        647
+      ]
+    }
+  }
+}
