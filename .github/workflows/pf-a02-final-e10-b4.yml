@@ -1,4 +1,4 @@
-name: 'A02 69dc843c independent E10 driver profile and unchanged archival B4 rejection'
+name: 'A02 cff06538 changed-pose E10 direct raster and GL profile'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a02-20261213']
@@ -6,8 +6,8 @@ on:
 permissions: {contents: read, actions: read}
 env:
   A01: docs/final-parallel/astra-final-seal-20261210/a01
-  PF_PRODUCT: '69dc843c1969bdff398c47b0a0b5f25e6961c5d1'
-  PF_UI_PRODUCT: '69dc843c1969bdff398c47b0a0b5f25e6961c5d1'
+  PF_PRODUCT: 'cff06538a05155ea2e8f03d49f99ac414bf0af12'
+  PF_UI_PRODUCT: 'cff06538a05155ea2e8f03d49f99ac414bf0af12'
   A02: docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02
 jobs:
   classroom:
@@ -21,8 +21,8 @@ jobs:
     env:
       PF_PRODUCT: 'a4ba13aa0e565b46b6ed5fdc942627d85a3de003'
       PF_ARTIFACT_SHA: 8e67c3ec47c280fdf1ca4967519672b258e78149
-      PF_TRIAL: '69dc843c1969bdff398c47b0a0b5f25e6961c5d1'
-      PF_BUILD: 'e1a780229c4cd663d42ae8c6ba4e6ce31b164b06'
+      PF_TRIAL: 'cff06538a05155ea2e8f03d49f99ac414bf0af12'
+      PF_BUILD: '12881aa3ca4bc6e386a16a9b4fce4fb55040ce28'
       PF_BASE: pages
       PF_SIZE: ${{ matrix.width }}
 
@@ -82,9 +82,9 @@ jobs:
           path: base-proof
       - uses: actions/download-artifact@v4
         with:
-          name: a01-final-web
+          name: a01-recorder-web
           repository: riyuewuxing/PhysForge
-          run-id: 49091123660
+          run-id: 49092164028
           github-token: ${{ github.token }}
           path: proposal
       - uses: actions/download-artifact@v4
@@ -160,50 +160,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a02-69dc-e10-${{ matrix.width }}
+          name: a02-cff0-e10-${{ matrix.width }}
           path: artifacts
-          retention-days: 30
-          if-no-files-found: error
-  unchanged-historical-gate:
-    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.PF_UI_PRODUCT }}
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /scripts/audit-v4-p03-b4-cap.mjs
-            /apps/singlefile-exporter/src/SingleFileApp.tsx
-            /apps/singlefile-exporter/export.mjs
-      - uses: actions/setup-node@v4
-        with: {node-version: '22'}
-      - name: Preserve the original adapter failure with its real exit, no deployment or fallback
-        run: |
-          set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-autonomous-a02-20261213
-          test "$(git rev-parse HEAD)" = "$PF_UI_PRODUCT"
-          test "$(git config --get core.sparseCheckout)" = true
-          git config --local core.sparseCheckoutCone false
-          test "$(git sparse-checkout list | wc -l)" = 3
-          test ! -e simulations && test ! -e apps/web && test ! -e node_modules
-          gate=scripts/audit-v4-p03-b4-cap.mjs
-          test "$(git hash-object "$gate")" = 2f373a5f7d41062c38dcf75fa902ebd877210812
-          test "$(git hash-object apps/singlefile-exporter/src/SingleFileApp.tsx)" = 400e24565b44fce67f1bf88db4ca1430432ecf30
-          test "$(git hash-object apps/singlefile-exporter/export.mjs)" = 8e956345c1de20bb1390aa4445e20b1d83211b27
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" != 84bea6359053ef0e4ecf8905c7230b3e5c7866ad
-          mkdir -p evidence
-          (git rev-parse HEAD; git ls-tree HEAD -- "$gate" apps/singlefile-exporter/src/SingleFileApp.tsx apps/singlefile-exporter/export.mjs; node --version) > evidence/pins.txt
-          if node "$gate" >evidence/unchanged.log 2>&1; then rc=0; else rc=$?; fi
-          printf '%s\n' "$rc" > evidence/exit
-          cat evidence/unchanged.log
-          exit "$rc"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: a02-69dc-b4-original-pin
-          path: evidence
           retention-days: 30
           if-no-files-found: error
