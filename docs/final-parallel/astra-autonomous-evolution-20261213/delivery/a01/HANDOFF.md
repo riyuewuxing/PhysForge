@@ -1,17 +1,21 @@
-# A01 · 集成入口 / IN PROGRESS / 2026-12-12 19:05 UTC
+# A01 · 集成入口 / IN_PROGRESS / 2026-12-13 17:35 北京
+
+**未封板。** 当前局部集成 [7ed4fd2c](https://github.com/riyuewuxing/PhysForge/commit/7ed4fd2cd66a3053d147741f89ce6b916bd07f9b)；全量 225 份独立页最近齐套于 [69dc843c](https://github.com/riyuewuxing/PhysForge/commit/69dc843c1969bdff398c47b0a0b5f25e6961c5d1)，二者不能混算。查看 [状态](FINAL_STATUS.json) → [产品、证据与未闭项](FINAL_REPORT.md) → [14 次公开运行共 47 个 ZIP 逐件绑定](ROUND_BINDINGS.json) → [225 独立页逐件索引](INTERMEDIATE_69dc843c_NATIVE_INDEX.json)。A02 交叉裁定在其独占分支同级 `delivery/a02`，非 A01 代签。原工作区中断后重新核 SHA 续工；无从证实中断时间内有任何工作。
+
+## 早期记录 / 2026-12-12 19:05 UTC
 
 - 产品集成仅在 `cloud/v4-astra-autonomous-a01-20261213`；A02 独立验收并保留否决权。禁止合并、部署、发布、代签。正式账仍 176/258、旗舰 0/4。
 - 固定任务源 [276e1154](https://github.com/riyuewuxing/PhysForge/commit/276e115444ce233d9ab921a6291164bb2697935c) 直属 7200d1c4。完整父图 3,243 个提交。旧产品 [a4ba13aa](https://github.com/riyuewuxing/PhysForge/commit/a4ba13aa0e565b46b6ed5fdc942627d85a3de003) → 固定源仅文档/工作流增量。旧工作区未保存项 UNKNOWN。旧账以原 FINAL_CLOSURE_LEDGER.json 的原键/准入和 G27K_CONFIRMED_WORKER_AND_ROUTES.json 产品身份为基，新终验不预转绿。A02 单独保全原件并进行独立逐项裁定。
 - 1048 个原 workflow 的事件头（Git tree `58d4d3cee6a8ba1be8e25b384aa4d7065718e160`）全核，1025 个 push，A01 当前分支零命中，无 create/workflow_run。仅授权公开标准 runner；非 cone 排除原模型与混合夹具、临时移除 registry/catalog，按逐项白名单运行。既有 31 限定、另两键仅计数、原正式类型/Vault/B4 红灯不变。
 
-## 第一批产品差异（运行结论待同源验证）
+### 第一批产品差异（运行结论待同源验证）
 
 1. 两宿主改为共用 `packages/sim-sdk/src/physicalTimeline.ts`，1/240 s 量子、手动四步、分镜逐步触发、终止事件局部步长、剩余时间分账。旧 Web 16 步硬截与两端 50 ms 截断会吃掉低刷倍速的物理时间；现有限批量偿还真实台前时间，切后台不补跑。保留独立历史采样频率与瞬时读数，HTML 不再把上一存档误作当前姿态。
 2. 工作台把时钟、检查器、演示实时数值订阅与台面/工具树拆开。移动参考系测量及三维 HUD 保留动态订阅。旧数值特判移至实际观测族，改变初始值不应丢同步；首用载入量具，保留操作端点，公式使用有界内存缓存。
 3. 独立 HTML 按已知模型、非用户参数在编译期选择 30 个完整获准课堂族。未加入的模型保留旧 schema 路径；B4 不通过删字、降清晰度或更改压缩器压线。单独使用旧匹配谓词与逐一显式导入实核，保留原 hash 门与现版本运行门区别。
 4. 后续：公开隔离验证、持久化红灯并处理；课堂实测/对照工具、双端批量验收、A02 有效增量集成、最终同源复核及本地交接。执行脚本与结果将在此路径更新。非验收、非发布、非终局。
 
-## 可核实的中间证据 · 2026-12-13 03:24 北京
+### 可核实的中间证据 · 2026-12-13 03:24 北京
 
 精确原件及接入表见 [INTERIM_BINDINGS.json](INTERIM_BINDINGS.json)。首两轮和 R2b 13 份 ZIP 全部重下，逐件 SHA256、路径、CRC、run/源/产品已核验；中间证据不是最终准入。
 

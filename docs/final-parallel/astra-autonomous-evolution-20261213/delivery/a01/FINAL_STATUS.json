@@ -3,7 +3,7 @@
   "status": "IN_PROGRESS",
   "baseline": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
   "mission": "276e115444ce233d9ab921a6291164bb2697935c",
-  "latest_verified_own_product": "8f6480257782370569f5bb404a2f344512e5ed2f",
+  "latest_verified_own_product": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
   "candidate": null,
   "formal": {
     "signed": 176,
@@ -21,15 +21,35 @@
   "global_gates": "PARTIAL",
   "device_gpu_ipad_projector_byok": "NOT_RUN",
   "remaining": [
-    "browser/visual/instrument evidence and repair",
-    "B4 and further integrations",
-    "sim and platform QA",
-    "independent legacy/whole-key decisions",
-    "same-product final gates",
-    "device handoff"
+    "Resolve observed issues before freezing product; visual, direct-control and lazy catalog real-host gates",
+    "Teacher tools: all actual allowed downloads, decoding and sampled science; no input on 5 fixed lessons",
+    "A02 historical and scientific acceptance, per-key and global ledgers, performance limits",
+    "Final origin and standalone proofs bound to one product",
+    "Local-only device and recovery instructions"
   ],
-  "latest_integration": "5787487e507b4d90eee69584da9e314785fd68c2",
-  "latest_verified_scope": "R2 interim web 2 bases, native 29, 209+5 tests; first typecheck failed, typed test repair + typecheck and current tests on b29512fd. Not a whole-product or whole-key status.",
-  "evidence": "INTERIM_BINDINGS.json",
-  "browserRun": 49015704209
+  "latest_integration": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
+  "latest_verified_scope": "B4 readiness: scoped types, all six B4 standalones, web 2 bases. Separate test path admission fix on same product: 10 files / 101 assertions. NOT full gates.",
+  "evidence": [
+    "INTERIM_BINDINGS.json",
+    "ROUND_BINDINGS.json",
+    "INTERMEDIATE_69dc843c_NATIVE_INDEX.json"
+  ],
+  "browserRun": null,
+  "as_of_utc": "2026-12-13T09:35:38.581Z",
+  "full_scope_intermediate": {
+    "product": "69dc843c1969bdff398c47b0a0b5f25e6961c5d1",
+    "run": 49091123660,
+    "jobs": "11/11",
+    "native": 225,
+    "neutral_or_limited_hosts": "194 full-family, 26 limited, 5 fixed first frame (no interactions)",
+    "browserRun": 49091510808,
+    "platformRun": 49091468089
+  },
+  "in_progress": [
+    {
+      "run": 49093429453,
+      "product": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
+      "scope": "198 keys x 2 paths teacher outputs; 22 prior scoped trials across different products not promoted"
+    }
+  ]
 }

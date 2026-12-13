@@ -1,0 +1,2033 @@
+{
+  "product": "69dc843c1969bdff398c47b0a0b5f25e6961c5d1",
+  "workflow": "e1a780229c4cd663d42ae8c6ba4e6ce31b164b06",
+  "run": 49091123660,
+  "purpose": "identity only, not classroom acceptance, superseded by later product changes",
+  "rows": [
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "binary-lagrange-roche",
+      "authorization": "AUTHORIZED_PAUSED_CLASSROOM_ONLY",
+      "file": "astro-orbital-mechanics/binary-lagrange-roche.html",
+      "sha256": "436f1f2e1da7306615bdb2d205715f533619887574309651cfdc13c9f4eeec96",
+      "bytes": 2205000,
+      "zip": 16666896015
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "minkowski-lorentz-twins",
+      "authorization": "AUTHORIZED_STATIC_EVENT_ONLY",
+      "file": "comp-relativity-quantum-tunneling/minkowski-lorentz-twins.html",
+      "sha256": "b82e4887e8eee675f5ddf4ec330e34482c426367425325747a7e5880a1781041",
+      "bytes": 2190413,
+      "zip": 16666896015
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "square-wave-four-phases",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-field-oscilloscope/square-wave-four-phases.html",
+      "sha256": "1ad28739aa37c904ffbf844d70e2c76ed5774722f6e6797bbf23975c824fb6e4",
+      "bytes": 2192609,
+      "zip": 16666896015
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "oscilloscope-lissajous-2to1",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1.html",
+      "sha256": "18013090bd2f4940a4d512f6acf5f3a0b7068be33abea1dae53bf6f18cca5b21",
+      "bytes": 2192613,
+      "zip": 16666896015
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-gravity-tilted",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-field-oscilloscope/equivalent-gravity-tilted.html",
+      "sha256": "69176db05e3ac3c3cf7bdb1ee32684f5702c654dbe81610a9fefd0284e1d337e",
+      "bytes": 2192611,
+      "zip": 16666896015
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "sine-wave-acceleration",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-field-oscilloscope/sine-wave-acceleration.html",
+      "sha256": "ce0ce5f7b1be5604f7421467cba919d4b1e41fca603cda82132c94315c198327",
+      "bytes": 2192608,
+      "zip": 16666896015
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-gravity-zero",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-field-oscilloscope/equivalent-gravity-zero.html",
+      "sha256": "5a93b57eb5a88aa8a72667d475ac4c2697c3a3f239e3860dade864f1f2ec674b",
+      "bytes": 2192609,
+      "zip": 16666896015
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-rod-compression",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-field-oscilloscope/equivalent-rod-compression.html",
+      "sha256": "3708dba8109d611ccba52e57f4013ab0811838b0a1a4582acad6dc78c16d1140",
+      "bytes": 2192612,
+      "zip": 16666896015
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-equal-mass-elastic",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "file": "mech-collision-recoil/oblique-equal-mass-elastic.html",
+      "sha256": "2ef322d2692024dc029e75fe912a0218b3c722bbfc20b67806bb5fb6ffe2a0aa",
+      "bytes": 2205357,
+      "zip": 16666896015
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "elastic-1d-heavy-hits-light",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "file": "mech-collision-recoil/elastic-1d-heavy-hits-light.html",
+      "sha256": "100cc3e9a4c5914bb73c6c2b9165fe355549339db8bfa6753577cc4a16401d78",
+      "bytes": 2205358,
+      "zip": 16666896015
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "boat-person-recoil",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "file": "mech-collision-recoil/boat-person-recoil.html",
+      "sha256": "cf70ab84f03a5efae3b5dd4e06f0b1af744ddabcf79c4853e1637f4e74b52275",
+      "bytes": 2205349,
+      "zip": 16666896015
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-miss",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "file": "mech-collision-recoil/oblique-miss.html",
+      "sha256": "57bc11f2b6bd5463384ff7b1ded11bf73551123ac75576acc313a66dd00e2360",
+      "bytes": 2205343,
+      "zip": 16666896015
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-grazing",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "file": "mech-collision-recoil/oblique-grazing.html",
+      "sha256": "df695d06356553aa4f4cee0899e284c3300070c1d561368d4500e3f159803a78",
+      "bytes": 2205346,
+      "zip": 16666896015
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "boat-zero-speed",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "file": "mech-collision-recoil/boat-zero-speed.html",
+      "sha256": "2fde4e2b90bda5f3dfabc500c4424b1319d04fbd0f96b498ae3814217436506e",
+      "bytes": 2205346,
+      "zip": 16666896015
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "flat-throw-onto-37deg",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "file": "mech-projectile-coupling/flat-throw-onto-37deg.html",
+      "sha256": "8c695d85580ce3211fcdb4c38b1d10fb5af17f4ae3c6204576b403fe6db6b0f0",
+      "bytes": 2185128,
+      "zip": 16666896015
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "semicircle-trough-hit",
+      "authorization": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY",
+      "file": "mech-projectile-coupling/semicircle-trough-hit.html",
+      "sha256": "276c365a3ebcf9aadc90f1851ece6a515649171b62b9a6a8904ebb2447e001ad",
+      "bytes": 2185128,
+      "zip": 16666896015
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "half-life-mc-ensemble",
+      "authorization": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY",
+      "file": "modern-nuclear-recoil-decay/half-life-mc-ensemble.html",
+      "sha256": "206e3034816bd3cc7491125312a19c34b5d7ffbb0cd5f0293e6ea2c93bb98cea",
+      "bytes": 2194801,
+      "zip": 16666896015
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-sodium-violet",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "modern-photoelectric-compton/photoelectric-sodium-violet.html",
+      "sha256": "5c05f4f3c5afbe86e3442f5a84aa1829572ee43bbb81ac5d4d7af4b63d1d98c3",
+      "bytes": 2194637,
+      "zip": 16666896015
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-red-below-cutoff",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "modern-photoelectric-compton/photoelectric-red-below-cutoff.html",
+      "sha256": "90e77dd47412f1a1e3e095f6ed18e764821838c20e936e773c38cb437be17be6",
+      "bytes": 2194640,
+      "zip": 16666896015
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-shutter-closed",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "modern-photoelectric-compton/photoelectric-shutter-closed.html",
+      "sha256": "5c83dec14e02c3cc65cc12015755bbcfba8937583bd1dae5526b76320389f1ef",
+      "bytes": 2194638,
+      "zip": 16666896015
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-same-frequency-bright",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "modern-photoelectric-compton/photoelectric-same-frequency-bright.html",
+      "sha256": "5ebba918eacb1e72809aa442ba22b485d5aec66db721f4af7f24c9e802eb08bb",
+      "bytes": 2194645,
+      "zip": 16666896015
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-balmer-ensemble-vs-single",
+      "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+      "file": "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single.html",
+      "sha256": "aa5423635f7b11a89ea0d2c8d2fc74cc10aea00ca62915d77e34361d4e00b536",
+      "bytes": 2198494,
+      "zip": 16666896015
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-photon-vs-electron-excitation",
+      "authorization": "AUTHORIZED_BOHR_CLASSROOM_ONLY",
+      "file": "modern-rutherford-bohr/bohr-photon-vs-electron-excitation.html",
+      "sha256": "9d55f792799a8106f0ae9021dd25ccd44817af3ca05c78e136801f4bda4e2dab",
+      "bytes": 2198498,
+      "zip": 16666896015
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "hall-electron-vs-hole",
+      "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+      "file": "stse-em-devices-suite/hall-electron-vs-hole.html",
+      "sha256": "5507503223c926073803a9c98d0a784b16cb297101ebe4d8be544138cf83e442",
+      "bytes": 2226777,
+      "zip": 16666896015
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "flowmeter-open-circuit",
+      "authorization": "APPROVED_CLASSROOM_HALL_FLOW_ONLY",
+      "file": "stse-em-devices-suite/flowmeter-open-circuit.html",
+      "sha256": "b96166d0544ada7af004fd457a95bba7293c79c009501e3adb595d8e1d8ada3d",
+      "bytes": 2226778,
+      "zip": 16666896015
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "rendezvous-prograde-paradox",
+      "authorization": "AUTHORIZED_PAUSED_CLASSROOM_ONLY",
+      "file": "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox.html",
+      "sha256": "f1e49d2bfd091a596e443c1affe50b6f71c64663e47e4e85f28059b04e0a6e37",
+      "bytes": 2184163,
+      "zip": 16666896015
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "misconception-lorentz-work",
+      "authorization": "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY",
+      "file": "builder-composite-em-field/misconception-lorentz-work.html",
+      "sha256": "89c0b4ebd5503d411e2cf82efc0382dbf8f59bcb8e741ae384395372e7a6dae7",
+      "bytes": 2200595,
+      "zip": 16666805413
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-plate-contact",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+      "file": "em-ac-field-oscilloscope/crt-plate-contact.html",
+      "sha256": "8872f752290490e7d04879a8cabb98679f436413fb81947b4ccf3fcf3ca431c3",
+      "bytes": 2192603,
+      "zip": 16666805413
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-screen-miss",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+      "file": "em-ac-field-oscilloscope/crt-screen-miss.html",
+      "sha256": "48dc567c47c3df77623396e20019151a9184d2c393971b3cdc2475116f146ea7",
+      "bytes": 2192601,
+      "zip": 16666805413
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-no-acceleration",
+      "authorization": "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT",
+      "file": "em-ac-field-oscilloscope/crt-no-acceleration.html",
+      "sha256": "c0eaebf8f0f762ba409dc03c403c25f7a53809ae56e65f629f9cf4c1db0b2227",
+      "bytes": 2192605,
+      "zip": 16666805413
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "authorization": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
+      "file": "stse-tokamak-magnetic-mirror/mirror-trapped-bounce.html",
+      "sha256": "fbfa77d85ad16d7d415754d11436478e81e2da616d773cdf30928bfffa2fca1e",
+      "bytes": 2190387,
+      "zip": 16666805413
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "rc-discharging-curve",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/rc-discharging-curve.html",
+      "sha256": "b0f246b1ded4814cea6b470d8428ee78abd5a9f03c1dbb87742d06c799476af1",
+      "bytes": 2128701,
+      "zip": 16666721587
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "closed-power-short-circuit",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/closed-power-short-circuit.html",
+      "sha256": "74d77270d7381c021798b2d11cc6bf3641dc4482297d29ea84375201d483a267",
+      "bytes": 2128707,
+      "zip": 16666721587
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "nonlinear-duffing-expr",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-custom-ode-lab/nonlinear-duffing-expr.html",
+      "sha256": "79e1b7ee41368f2cfa45f1e4e3b833e4b03a95f99f2e20fd87b3e16de7f1d7e8",
+      "bytes": 2106163,
+      "zip": 16666721587
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "inelastic-collision",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-mechanics-lab/inelastic-collision.html",
+      "sha256": "751f520374cea50fcf8e15dec8a406bd194fdbb70ef1253798441e94cc6a2c27",
+      "bytes": 2398188,
+      "zip": 16666721587
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "ideal-spring-oscillator",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-mechanics-lab/ideal-spring-oscillator.html",
+      "sha256": "e6e1b58909f1fb0b0d685a36d37eab7ba15d331051ba2ac643491d86cb4c76c0",
+      "bytes": 2398192,
+      "zip": 16666721587
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "optical-fiber",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-optics-ray/optical-fiber.html",
+      "sha256": "7923bb7a6c3fba284148cfc0c2c8bf73681bca142c56b20b472aa9718a5d6748",
+      "bytes": 2117615,
+      "zip": 16666721587
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "coupled-normal-modes-beat",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "comp-chaos-normal-coriolis/coupled-normal-modes-beat.html",
+      "sha256": "471fd3482115ff5f96d868d22a104e1bf2dc5dfc74df140ff2b3b78a5aa35b60",
+      "bytes": 2109250,
+      "zip": 16666721587
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "four-rigid-bodies-incline-race",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "comp-rigid-rolling-slip/four-rigid-bodies-incline-race.html",
+      "sha256": "4fdfab560c20da22eae6aff4e62d21e4aad1165c02a0e612ff4e3503ba2b407e",
+      "bytes": 2112391,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-3d-helical-pitch",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/uniform-3d-helical-pitch.html",
+      "sha256": "9e200fba6ace3b5d4979f2f89878142da65046f07291d823cdc1034ac7511fad",
+      "bytes": 2105554,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-parallel-only",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/uniform-parallel-only.html",
+      "sha256": "5602ea469896116b454bfc93b4981623d2ef38e7df3640db6be76f94fcde7b66",
+      "bytes": 2105551,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "duty-square-wave-rms",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-generator-rms/duty-square-wave-rms.html",
+      "sha256": "35c5c8bf40c3bb31920ee2ffe7a04b73ce269bd58a0b9f9d9482d1bb700c2805",
+      "bytes": 2110705,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "open-switch-distance-invariant",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-capacitor-millikan/open-switch-distance-invariant.html",
+      "sha256": "b8bc475edbf2d6a8e287ecc7a356f9d2e300e8041d12f282301bbf3f15e9b246",
+      "bytes": 2122110,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-free-fall",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-capacitor-millikan/millikan-free-fall.html",
+      "sha256": "e56df85dd5996d0e72767e29522947b4038a74552452710b6b6e9cec52709e40",
+      "bytes": 2122098,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "betatron-vortex-acceleration",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-eddy-vortex-field/betatron-vortex-acceleration.html",
+      "sha256": "3d3c7965c979bcc0c0fbe67ecfd16f4becd028f9f9246d32c3ee7bfde9ee334a",
+      "bytes": 2111416,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-neutral-crossing",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-eddy-vortex-field/vortex-neutral-crossing.html",
+      "sha256": "f6061409a2c3314a377ede5847f9b0f0639f5a2957569b369aed752cce00e644",
+      "bytes": 2111411,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "equal-same-sign-charges",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/equal-same-sign-charges.html",
+      "sha256": "f966ce70286d484bcd8f494cbd10ccb128b01ecbcaff160e31b4f36fb69d175a",
+      "bytes": 2130376,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-equal-potential",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/uniform-equal-potential.html",
+      "sha256": "1241798d1607dfbb6153fd2e21b817077d088d20594accb498021a73112831a6",
+      "bytes": 2130376,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-momentum-conservation",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-induction-double-rod/double-rod-momentum-conservation.html",
+      "sha256": "0e587e58b85277df67669e0127e617b7cd5bb7a7123cdc7ac958770599147844",
+      "bytes": 2138439,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "unequal-double-rod-momentum",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-induction-double-rod/unequal-double-rod-momentum.html",
+      "sha256": "e31bee57f7522a490ec8ae20ac8787c04daf85c6c9cd148fcf2cf41389b56159",
+      "bytes": 2138434,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-damped-decay",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/rlc-damped-decay.html",
+      "sha256": "2c0a4a5e04b412725e91b78955e44a0ca4b2aeb763b4a1cf2b11c9be5c80a7f7",
+      "bytes": 2123541,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-lossless-resonance",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/lc-lossless-resonance.html",
+      "sha256": "98a7f658dc7077b85a5b1fcf10601000824fd01bc3dbdac3a377144d8eae1ec2",
+      "bytes": 2123546,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "high-voltage-10x-vs-20x",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-transformer-grid/high-voltage-10x-vs-20x.html",
+      "sha256": "a788c55f8778ae7c5b966345001355457a597d559f96f4efcc2715402bc87a87",
+      "bytes": 2106497,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-zero-power",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-transformer-grid/grid-zero-power.html",
+      "sha256": "0f8f84ac10e93be60f23f1752e5aee6a4107c80f90e7e1994697fabdcf7370a7",
+      "bytes": 2106489,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "rotating-rod-cutting",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-wireframe-rotation/rotating-rod-cutting.html",
+      "sha256": "89eec4115f57106e10a83a85e763e2ce56480657c897eae0c7e41c66e5784fe6",
+      "bytes": 2122819,
+      "zip": 16666721587
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "disk-reverse-drive",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-wireframe-rotation/disk-reverse-drive.html",
+      "sha256": "d5067f40e57819b08da5ee87b2729571e42eea539d5daa2d7b3528185e6ca253",
+      "bytes": 2122817,
+      "zip": 16666721587
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "bulb-divider-vs-limit",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "exp-electrical-error-lab/bulb-divider-vs-limit.html",
+      "sha256": "2af2e2c28d577a4c7bae27980f74886d7d3b48024e9d1bd73fe22de0b27e9801",
+      "bytes": 2111514,
+      "zip": 16666721587
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-heavy-hanger-bend",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "exp-mechanics-error-lab/af-heavy-hanger-bend.html",
+      "sha256": "5380f2b025701a2cf4f1df20e1b90119fe8e1df07be6e1120d726e78f96f6b97",
+      "bytes": 2110671,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-misconception-positive-friction",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-block-conveyor/conveyor-misconception-positive-friction.html",
+      "sha256": "208a926a877afd29963a4f4e28ec19f9207c64e129fdc75373c95055b4a4eab2",
+      "bytes": 2115959,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "conical-pendulum-steady",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-conical-turntable/conical-pendulum-steady.html",
+      "sha256": "87aa44f65174230255a5c0b108831186ad47130c7990e02b08bbef506278ff2e",
+      "bytes": 2130062,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "boat-dock-winch",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-constrained-velocity/boat-dock-winch.html",
+      "sha256": "69f348f0502da58cdea6327b35e28f5dc3be6b859993e201c0a40ac23728375f",
+      "bytes": 2108907,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "dead-knot-triangle",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-dynamic-equilibrium/dead-knot-triangle.html",
+      "sha256": "3174575cd692864826cb4f50a13f80899a3c1baec0a7169260bae2c1b732beee",
+      "bytes": 2109646,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "hinged-rod-compression-tension",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-dynamic-equilibrium/hinged-rod-compression-tension.html",
+      "sha256": "baac16b5b4176dc3a61a1f2cff34df59824370218db7a01662cd06f886c6a976",
+      "bytes": 2110054,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "both-braking-lock",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-kinematics-chase/both-braking-lock.html",
+      "sha256": "e95cfff88035babd3e9ffc97f9881911927bd593baee671982be8fbe30fb901c",
+      "bytes": 2102934,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "forced-resonance-peak",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-shm-resonance/forced-resonance-peak.html",
+      "sha256": "91163a34d4f4f5bf4b350846e8249bda7982c76a65aa2b64474f271ede826fe6",
+      "bytes": 2117706,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "incline-spring-sep",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-spring-separation/incline-spring-sep.html",
+      "sha256": "130081b307c640c4d123e77c9ed46e0f26630a96c4cbe7c17dec3a71a624e4ed",
+      "bytes": 2120508,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-initial-release",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-spring-separation/spring-initial-release.html",
+      "sha256": "5c6bdd7ad636e9c57327b80387fde1b7223c21c0758936fba1458d31f0e8a170",
+      "bytes": 2120512,
+      "zip": 16666721587
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-critical",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-vertical-circular/inner-loop-critical.html",
+      "sha256": "036973341c07703a3033687a53385c4739bb56b8e92a3f8c4c6460b9794f0ed0",
+      "bytes": 2121269,
+      "zip": 16666721587
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-concave-defect",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/air-wedge-concave-defect.html",
+      "sha256": "d6c98605e1ccf4e6759956079b9557777d38b93c75d1554cb5ec35ff36727890",
+      "bytes": 2114444,
+      "zip": 16666721587
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "wedge-convex-defect",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/wedge-convex-defect.html",
+      "sha256": "3043b3c77fb8248225989ea648c0bb88c0b0622b7cae9b56a64b85613bc0d419",
+      "bytes": 2113987,
+      "zip": 16666721587
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-overlap-invalid",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/grating-overlap-invalid.html",
+      "sha256": "65134a7d54e9e116507f5856ef0828f277ef3371cc52e8e5585cf129dbae1e0b",
+      "bytes": 2114443,
+      "zip": 16666721587
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "rect-pv-thermo-cycle",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-cycles-kinetic-md/rect-pv-thermo-cycle.html",
+      "sha256": "c6ac75539005c21efb7318a40ce7ca4d7006951413a3e030fa9f71b4c5cd3a2a",
+      "bytes": 2108575,
+      "zip": 16666721587
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "rect-pv-wide",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-cycles-kinetic-md/rect-pv-wide.html",
+      "sha256": "a1dfd6911a058465c2f517a0e2bfa19adec1e5f3de4c17e2f8d78477aa36d507",
+      "bytes": 2108567,
+      "zip": 16666721587
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-cooling-hit-pin",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-piston-gas-laws/cylinder-cooling-hit-pin.html",
+      "sha256": "476a5dbab3f3b8b12f546afc80d1c9b85c83865788b71ea8fa22997656f77d07",
+      "bytes": 2106866,
+      "zip": 16666721587
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "pump-zero-stroke",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-piston-gas-laws/pump-zero-stroke.html",
+      "sha256": "67ba6f94ac8d1511dc5b89305894115cf88d3709d31f063ae3080053c98ac9cf",
+      "bytes": 2107392,
+      "zip": 16666721587
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-refraction-snell",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-2d-ripple-fdtd/fdtd-refraction-snell.html",
+      "sha256": "ad37575a57d0c88423166b82a72151efd55a2979ed88ce7a4a87a616ac4772f5",
+      "bytes": 2115589,
+      "zip": 16666721587
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "causal-wavefront-startup",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/causal-wavefront-startup.html",
+      "sha256": "8bb5746af11b4a12376f1d50647b1849c28511007bb8540d8c3aa0acf5aa0bd7",
+      "bytes": 2133525,
+      "zip": 16666721587
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "standing-wave-nodes",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/standing-wave-nodes.html",
+      "sha256": "4cabf4efba3965dd73d17d3c37e97fd376e09af8b19bea9e8a966291de3890e5",
+      "bytes": 2133520,
+      "zip": 16666721587
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-causal-two-arrivals",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/interference-causal-two-arrivals.html",
+      "sha256": "4407f5c8c500913b2624e63c3feb46e702a5e6a7a63c121642984f7f34d176f9",
+      "bytes": 2133533,
+      "zip": 16666721587
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "divider-lamp-measurement",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/divider-lamp-measurement.html",
+      "sha256": "a5885eb924772d1b71fcd240adb96949575b4cae5fa5639693624f4a4f65152f",
+      "bytes": 2128705,
+      "zip": 16666657037
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "bridge-capacitor-polarity",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/bridge-capacitor-polarity.html",
+      "sha256": "b8b5b0fc789f125b3a8eed957905e90da7642f91b09b60258863f9dac86f8b91",
+      "bytes": 2128706,
+      "zip": 16666657037
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "nonlinear-lamp-iv",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/nonlinear-lamp-iv.html",
+      "sha256": "4be217811bc2cec82a2df894a1280a94e6b7d05d0c147cc7fc24c1ab7e14c5d2",
+      "bytes": 2128698,
+      "zip": 16666657037
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "lagrangian-driven-pendulum",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-custom-ode-lab/lagrangian-driven-pendulum.html",
+      "sha256": "a2462f4233f3ccf44881c05054917511aafdfaa9fb8b62746bc84d0677782fd1",
+      "bytes": 2106167,
+      "zip": 16666657037
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "newtons-cradle-chain",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-mechanics-lab/newtons-cradle-chain.html",
+      "sha256": "8e59f9bba5e685819d5887c0b344a06438765c6a750a14b1634834693fba7d5f",
+      "bytes": 2398189,
+      "zip": 16666657037
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "parallel-glass-slab",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-optics-ray/parallel-glass-slab.html",
+      "sha256": "ad19473a1b2a4b4d084ec4750a26d1319fadc9b0772f0c8b239e55a3255117bc",
+      "bytes": 2117621,
+      "zip": 16666657037
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "thin-lens-real-image",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-optics-ray/thin-lens-real-image.html",
+      "sha256": "65c6e9a814294ef37728567b68b5c7b96a6aace03d5b95a98a8c90c87433d58d",
+      "bytes": 2117622,
+      "zip": 16666657037
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "solid-sphere-slip-to-roll",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "comp-rigid-rolling-slip/solid-sphere-slip-to-roll.html",
+      "sha256": "023ca86781e631a9364a8040e1f687b704f833cf17ad0fcc8215efad559e26ed",
+      "bytes": 2112386,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "single-loop-biot-savart",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/single-loop-biot-savart.html",
+      "sha256": "458d2cfaf8c8d8223128024a44fab1fe98d83e0a630549a215a436efa4195694",
+      "bytes": 2105553,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-negative-field",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/uniform-negative-field.html",
+      "sha256": "3f4bcbd20d8562f47303aab94f8d294f72b53bb4c08c23cfa28c8927e5f7de7f",
+      "bytes": 2105552,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sine-ac-neutral-plane",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-generator-rms/sine-ac-neutral-plane.html",
+      "sha256": "ca9ec7cb1e1bca9255f5db4989dadcf438f8f60f53daf917320b3eb799178c58",
+      "bytes": 2111038,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "full-wave-rectifier-rms",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-generator-rms/full-wave-rectifier-rms.html",
+      "sha256": "e69f78bf4dcdddab37dd1253fc8f7f507cdb0b0274b309ae22f4c53e207710c4",
+      "bytes": 2111040,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-oil-drop-balance",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-capacitor-millikan/millikan-oil-drop-balance.html",
+      "sha256": "6785303aed54aceb6c3fc8efd1c12c4b3c0f5fd01eeb04b71fa2ce242eaad2e3",
+      "bytes": 2122105,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "capacitor-reversed-polarity",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-capacitor-millikan/capacitor-reversed-polarity.html",
+      "sha256": "190dc8069984373f93e17a128b901bdfd79cebabb6153be60b6e692fd158e363",
+      "bytes": 2122107,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "outer-region-1overr-decay",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-eddy-vortex-field/outer-region-1overr-decay.html",
+      "sha256": "b246e3f312583e6b531ae36e3e5cf72dcfe890fc92a29d5562b8049c0680935a",
+      "bytes": 2111413,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-zero-damping",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-eddy-vortex-field/eddy-zero-damping.html",
+      "sha256": "4c722458815625942342ebaad1b1af5189a86ec7181a124ee1936cb5910fdad4",
+      "bytes": 2111405,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-capacitor-tube",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/deflection-capacitor-tube.html",
+      "sha256": "ba24a1ee9208ddd01bfb469527ff09a07abf8387ff2c1591e870783389b4cc41",
+      "bytes": 2130378,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-negative-charge",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/deflection-negative-charge.html",
+      "sha256": "ec5025d7deb71a646ca7e4ba303b3818ac01447e638b1c2805ede5b570a4e8cd",
+      "bytes": 2130379,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-capacitor",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-induction-double-rod/single-rod-capacitor.html",
+      "sha256": "14058bf5164ea82ed85bf2c235e980fd9faa1ae38c36bd38f9810d88b26a16c4",
+      "bytes": 2138427,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-free-energy-exchange",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/lc-free-energy-exchange.html",
+      "sha256": "ab223a09c978ea9dd5966f268deb7c69ee940ebaf4a5d300085a16a103306d2d",
+      "bytes": 2123548,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-overdamped-decay",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/rlc-overdamped-decay.html",
+      "sha256": "8eb5664763af52f73536980f8c4523d480c1acba0c90243a0f00aa012e39d99b",
+      "bytes": 2123545,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-zero-excitation",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/lc-zero-excitation.html",
+      "sha256": "64f08f79fbe900975184faf87b0ff896dcc5083cdf33efaf7bbfee4cf4e2bc5f",
+      "bytes": 2123543,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-10x-reference",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-transformer-grid/grid-10x-reference.html",
+      "sha256": "17191b2a0b76640ae6a6c4169840c4b79489efdda41560e94d95d9b33cd84557",
+      "bytes": 2106492,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "dual-opposite-field-2x-emf",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-wireframe-rotation/dual-opposite-field-2x-emf.html",
+      "sha256": "4eac55abe603e0eb21187a2263d637bee2b2bed39c29817bb7098d0083bc81bf",
+      "bytes": 2122825,
+      "zip": 16666657037
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "wireframe-offgrid-flux",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-wireframe-rotation/wireframe-offgrid-flux.html",
+      "sha256": "b1bcc5a0f9fb68915651f43998b6421c0490081428c40de88c9423230991614f",
+      "bytes": 2122821,
+      "zip": 16666657037
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "emf-voltmeter-across-source",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "exp-electrical-error-lab/emf-voltmeter-across-source.html",
+      "sha256": "9ab3aca01bce8b5f6bef749966d69159b02494b80b162f8e47327be0f1b68107",
+      "bytes": 2111520,
+      "zip": 16666657037
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-under-compensated-f-intercept",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "exp-mechanics-error-lab/af-under-compensated-f-intercept.html",
+      "sha256": "686d3aec461ba3da4437b5fe59f1f113ab7f0795b0012b51410b3eb802389807",
+      "bytes": 2110683,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-horizontal-startup",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-block-conveyor/conveyor-horizontal-startup.html",
+      "sha256": "a641cf2248923083bd4b92444f940b91dd3fcc30b3555e29352c289cbd22bfbd",
+      "bytes": 2115946,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-friction-flip",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-conical-turntable/turntable-friction-flip.html",
+      "sha256": "8d538996aee459511e1494709bd6ec598be35a2eb1e52ca5ec47ba7e6807e20e",
+      "bytes": 2130062,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-balanced",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-conical-turntable/turntable-balanced.html",
+      "sha256": "52456d4e285acb92fbffd8c5aae475c93fc3c415b6380e67031faacb66c21ba1",
+      "bytes": 2130057,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "wedge-vertical-rod",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-constrained-velocity/wedge-vertical-rod.html",
+      "sha256": "8ff6ff2605a62bc7f1fa2472e5f57f866343fcdc0e35a7ca8b851c809bea0d62",
+      "bytes": 2108910,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "similar-triangle-support",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-dynamic-equilibrium/similar-triangle-support.html",
+      "sha256": "70c2a4434d0c0e5e9a7140e967076f03453d64c68eb04d4b13f56a697a7e5c0e",
+      "bytes": 2110048,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "brake-safe-margin",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-kinematics-chase/brake-safe-margin.html",
+      "sha256": "65bb16005d14688ca92b353451ffe9ae1be272be7b59acb471a9e8d7b9e57a30",
+      "bytes": 2102934,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "large-angle-nonisochronous",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-shm-resonance/large-angle-nonisochronous.html",
+      "sha256": "8ffb53903ebbbc5b73ecb8d717add9f7c92abb71694153facb0a90bc763d7501",
+      "bytes": 2117711,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "undamped-resonance",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-shm-resonance/undamped-resonance.html",
+      "sha256": "1be32c52c7caca2cacd6a7ea822cc901617dfbf1ad570c921dfbdc5657ff2fad",
+      "bytes": 2117703,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-recontact",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-spring-separation/spring-recontact.html",
+      "sha256": "2e648ccee6dc16a35bab9bf92dd0944d8baef3b122edff8fd5cf74b999a8387b",
+      "bytes": 2120506,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-subcritical",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-vertical-circular/inner-loop-subcritical.html",
+      "sha256": "e441a240a8185222739c4a9fdd87944af354ee865b3c2440fdee34df71607ed6",
+      "bytes": 2121272,
+      "zip": 16666657037
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-side-turn",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-vertical-circular/inner-loop-side-turn.html",
+      "sha256": "0e586ab709a41891dade68a5abfb58e6528af278786879d5124da22b871843b0",
+      "bytes": 2121270,
+      "zip": 16666657037
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-missing-order-3",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/grating-missing-order-3.html",
+      "sha256": "796f6f2296fa7282ff7e5647d39e6971a1f050e94b4119bf4d90d2d16f5987b6",
+      "bytes": 2114443,
+      "zip": 16666657037
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-rational-missing",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/grating-rational-missing.html",
+      "sha256": "f2abccc12212a2b89e1c324c8ce05682e197aabb97ad026c74462bd9a99d505b",
+      "bytes": 2114444,
+      "zip": 16666657037
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "kinetic-md-300-maxwell",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-cycles-kinetic-md/kinetic-md-300-maxwell.html",
+      "sha256": "bccad1f939706e27c709c53f2eb756e4bd61fe5f0b0863f78d3f86202115d3ce",
+      "bytes": 2108577,
+      "zip": 16666657037
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-fast-sample",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-cycles-kinetic-md/md-fast-sample.html",
+      "sha256": "0f145aa980364679fea6936c2d1040ef4b911370f2188418e620c1847b3002a6",
+      "bytes": 2108569,
+      "zip": 16666657037
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-tube-inverted-spill",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-piston-gas-laws/mercury-tube-inverted-spill.html",
+      "sha256": "60c9165b00cc790ec22a542dfeacd5daaf6ad67cf4ad7272d9b9d207ae7f4160",
+      "bytes": 2107403,
+      "zip": 16666657037
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-horizontal-reference",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-piston-gas-laws/mercury-horizontal-reference.html",
+      "sha256": "2a9245a42840b482881ebbbeac9dd39821649028b00c16c7f23aebd318008d2d",
+      "bytes": 2107404,
+      "zip": 16666657037
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-single-slit-diffraction",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction.html",
+      "sha256": "e84e373c6ae883565c152605212764339c6b3762c4a81def507f3829f7786e47",
+      "bytes": 2115596,
+      "zip": 16666657037
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-overlap-invalid",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-2d-ripple-fdtd/fdtd-overlap-invalid.html",
+      "sha256": "b769bd524c51e20d3812f294085569dba80b4b5ddd454ffc2ccc3922d9fb4991",
+      "bytes": 2115588,
+      "zip": 16666657037
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-anti-phase-misconception",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/interference-anti-phase-misconception.html",
+      "sha256": "0971e504b630dcf50e31f1fdff8a8f9fb9fd25df6c7faa3e380ae392b08e1e9e",
+      "bytes": 2133538,
+      "zip": 16666657037
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "causal-wavefront-left",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/causal-wavefront-left.html",
+      "sha256": "b3ff1526da82f71e101bae6da3fdc3abf00d4e61fe25562e472e286c551bfe93",
+      "bytes": 2133522,
+      "zip": 16666657037
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-offaxis",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/doppler-offaxis.html",
+      "sha256": "92a0c185132a8ff059f1c667aab6c344e6ebf7531d88b370480cdab3c949f76b",
+      "bytes": 2133516,
+      "zip": 16666657037
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "closed-circuit-max-power",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/closed-circuit-max-power.html",
+      "sha256": "36aac945c8e7b99fc814c4eba0063beab1bea62bc8cf733f86bbc27135ad3d77",
+      "bytes": 2128705,
+      "zip": 16666337845
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "series-parallel-branches",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/series-parallel-branches.html",
+      "sha256": "7393c6723546e119a1e298bb946927d1feb32297a67e755e17d35b3365765b10",
+      "bytes": 2128705,
+      "zip": 16666337845
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "kepler-elliptical-orbit",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-custom-ode-lab/kepler-elliptical-orbit.html",
+      "sha256": "0de15e1734fb979658d7fd347d20f56bd6667dc54a9fa9f2554ff63346639cdd",
+      "bytes": 2106164,
+      "zip": 16666337845
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "incline-slide-impact",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-mechanics-lab/incline-slide-impact.html",
+      "sha256": "db6e3b5d3a0b53aa2562a4b495acdcc5c048c0da9b827c9e4e0be6e0877b4d1d",
+      "bytes": 2398189,
+      "zip": 16666337845
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "tir-water-air",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-optics-ray/tir-water-air.html",
+      "sha256": "60fe32cd73963b319609eec9a4cba64dc15fb1ed2a74c5c93e1d4c54af422e46",
+      "bytes": 2117615,
+      "zip": 16666337845
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "double-slit-interference",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-optics-ray/double-slit-interference.html",
+      "sha256": "2a2d8b236e2711cf8fa5b35e2696c597ddcce124e9a655622da56b4e20df855f",
+      "bytes": 2117626,
+      "zip": 16666337845
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "coriolis-rotating-disk",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "comp-chaos-normal-coriolis/coriolis-rotating-disk.html",
+      "sha256": "aec425d4801081ac672e976e477554ce635378e11ba76ff9bf21f7a0b5635ffb",
+      "bytes": 2109247,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "helmholtz-uniform-core-3d",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/helmholtz-uniform-core-3d.html",
+      "sha256": "5b3cf71b45cba5dad3851e81ae0057bf20136ecceb2734ef610793cd3649ec68",
+      "bytes": 2105555,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-negative-charge",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/uniform-negative-charge.html",
+      "sha256": "acd308f3fc52cb9b5b09463a84ee9d3889f38782fa08ac4c0c5424e253eed0b7",
+      "bytes": 2105553,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-wire-reverse",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/finite-wire-reverse.html",
+      "sha256": "d0ca9b616df66ffba8ccbb9f27e224927922eec76d34f01c965b58932b60c7a1",
+      "bytes": 2105549,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "dc-ac-superposition",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-generator-rms/dc-ac-superposition.html",
+      "sha256": "d92f4e5018ca4e8a5233666735f8f0f0a8bd475ac7c1a3cbafa041a688ee726d",
+      "bytes": 2111036,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "closed-switch-const-u",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-capacitor-millikan/closed-switch-const-u.html",
+      "sha256": "b4c24b5552dc262246395c93861d7588c19b1293d52a2186c6b9e3b4e79bbb1e",
+      "bytes": 2122101,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-rise-contact",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-capacitor-millikan/millikan-rise-contact.html",
+      "sha256": "09ee7eba82e2e99a8d3b38c5419d242ec57858874da9a387b075fd8a7889c236",
+      "bytes": 2122101,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-solid-vs-slotted-pendulum",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum.html",
+      "sha256": "018a389867399e0c52a5919eda7cf980cf4d73e0a5cb7d5db14030914be19f1c",
+      "bytes": 2111418,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-zero-ramp",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-eddy-vortex-field/vortex-zero-ramp.html",
+      "sha256": "c22c754678e83191ea30c59d5277738737b103059dd7642bc93de35d4baae9e9",
+      "bytes": 2111404,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-three-point-trisection",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/uniform-three-point-trisection.html",
+      "sha256": "eadb1de7aa96291c808b47d53f68967c02e1ecfb76de7c88adbf11040e5d2492",
+      "bytes": 2130383,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-plate-contact",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/deflection-plate-contact.html",
+      "sha256": "fa75ee5e39df0b5b5be100bd41d47a4e575544bcac7a55930f8760e581968e0f",
+      "bytes": 2130377,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-constant-force",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-induction-double-rod/double-rod-constant-force.html",
+      "sha256": "677348f30f7d69f3f29c17ca51ab4ff9ea980df73c69ab60fe9fe7f99a15fca9",
+      "bytes": 2138432,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-ideal-cap-constant-force",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-induction-double-rod/single-rod-ideal-cap-constant-force.html",
+      "sha256": "d8f13a18944df67edb942b4f67c41cbc7c6ac4bc3359a3436a15c65bd42904a5",
+      "bytes": 2138442,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-critical-decay",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/rlc-critical-decay.html",
+      "sha256": "538f5592db191b5756ef6add727e05a14896be106fca54d211591fd8b025e101",
+      "bytes": 2123543,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-lossless-detuned",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/lc-lossless-detuned.html",
+      "sha256": "1b48533e853cadfd2ef5c07db8f6e0bc31715c400e9bea63e4c2e15ce5edc567",
+      "bytes": 2123544,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "multi-tap-dual-secondary",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-transformer-grid/multi-tap-dual-secondary.html",
+      "sha256": "57af2156b47240e1cd93ca002c03aab89a7dc97c81036a9e4e614d123a83159e",
+      "bytes": 2106213,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "multi-tap-open-load",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-transformer-grid/multi-tap-open-load.html",
+      "sha256": "f4ba09b6907516b272d8511bf13067adf692ed62ce74344dbd92832303d43cc0",
+      "bytes": 2106208,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "faraday-copper-disk",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-wireframe-rotation/faraday-copper-disk.html",
+      "sha256": "116b6f59d5cf66612173d11d2e584b1b3694571a3b678425a162fece03f403ce",
+      "bytes": 2122818,
+      "zip": 16666337845
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "circle-gradient-flux",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-wireframe-rotation/circle-gradient-flux.html",
+      "sha256": "42904d075e6bf98e72beaeb8530988878eed24e4d924829c67c430a9f9075c84",
+      "bytes": 2122819,
+      "zip": 16666337845
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "caliper-micrometer-drill",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "exp-electrical-error-lab/caliper-micrometer-drill.html",
+      "sha256": "668fd39cf9d5dd22561dc857c74fc7de80582171bbc6921f5d007b6d567379ec",
+      "bytes": 2111517,
+      "zip": 16666337845
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-ideal-compensated-origin",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "exp-mechanics-error-lab/af-ideal-compensated-origin.html",
+      "sha256": "2b181854cf6a03f6ee5ac1cba8bec1f64135bf4b282d6170953ca29d599eb4c7",
+      "bytes": 2110893,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "plank-smooth-ground-momentum",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-block-conveyor/plank-smooth-ground-momentum.html",
+      "sha256": "d415ae57281d41c58c859e9cd0c7e24d57298ee135383c7801d2f912e7318fdf",
+      "bytes": 2115947,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-a-dominant",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-conical-turntable/turntable-a-dominant.html",
+      "sha256": "b96aab3f5ac116ec637eb136fcb9416f17e9246b537304f4881ab2804131333a",
+      "bytes": 2130059,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "ladder-sliding-wall",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-constrained-velocity/ladder-sliding-wall.html",
+      "sha256": "74ec0324eb46734b386365ca72cf17fa7f92ae96e470febd6ab3048e27ec3006",
+      "bytes": 2108911,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "active-pulley-symmetry",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-dynamic-equilibrium/active-pulley-symmetry.html",
+      "sha256": "6dad645fc1b540bd6a32f3a3c2b4a397693aa8ca404f4f0153db990b1f519f14",
+      "bytes": 2110046,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "fixed-rod-support-moment",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-dynamic-equilibrium/fixed-rod-support-moment.html",
+      "sha256": "d4d70a1d15ad535c1764d878f91f1ce9bafffe8a9114d4063cbfb7f1409d55f6",
+      "bytes": 2110048,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "small-angle-pendulum-reference",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-shm-resonance/small-angle-pendulum-reference.html",
+      "sha256": "5a4cf0fce54d9e76af03daa96656c0119794b8c1e29efce303e5e5a98bb018db",
+      "bytes": 2117715,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "zero-angle-equilibrium",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-shm-resonance/zero-angle-equilibrium.html",
+      "sha256": "91431dd95a9ea3bd2bf02fcc7dcda8ca88b3a0081644cd6303daa616be6b726e",
+      "bytes": 2117707,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "external-pull-early-sep",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-spring-separation/external-pull-early-sep.html",
+      "sha256": "7aa2c81fc0f9f0f650010e149c560b40f1f2da2ff11b5bef49b5d7138d6f401a",
+      "bytes": 2122334,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "smooth-dome-derail",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-vertical-circular/smooth-dome-derail.html",
+      "sha256": "7d5cd810987e78f0c4ef7c0736878bcd35de3276c84fb3816b57b24ee3905fcf",
+      "bytes": 2120987,
+      "zip": 16666337845
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "outer-launch-release",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-vertical-circular/outer-launch-release.html",
+      "sha256": "483ef9969b153b3d0d8ab5b1f5c2735e67573d6a87d46cd70d71d0b4f295c241",
+      "bytes": 2120989,
+      "zip": 16666337845
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newtons-rings-standard",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/newtons-rings-standard.html",
+      "sha256": "4cacc4f51fe2778b5288ff1f602d04e451757ff78d707a99f85c2a35950fb0c0",
+      "bytes": 2114442,
+      "zip": 16666337845
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newton-bright-center",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/newton-bright-center.html",
+      "sha256": "053b44e00d14efaaecf8676bf2ca5356b77f83109b13288d44cac2731adb31af",
+      "bytes": 2114440,
+      "zip": 16666337845
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newton-dense-outer-rings",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/newton-dense-outer-rings.html",
+      "sha256": "c91e82d2e5b42d595d3eaa554d667ded6d74138b6978758bfcc5086f3bdb71ba",
+      "bytes": 2114444,
+      "zip": 16666337845
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-400-pollen",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-cycles-kinetic-md/md-400-pollen.html",
+      "sha256": "ee65621e5b56a9abd3921be5e97c2d18240d08d9ede07c1607beded78061e84e",
+      "bytes": 2108568,
+      "zip": 16666337845
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-pin-detach",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-piston-gas-laws/cylinder-pin-detach.html",
+      "sha256": "ba80fc23d2bba105cc42ba7cfdb5620c86f0e0b560cbb97872fe4a87d69e4593",
+      "bytes": 2106861,
+      "zip": 16666337845
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-spill-conserved",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-piston-gas-laws/mercury-spill-conserved.html",
+      "sha256": "61b6b4e12d5cb19d8e538823f1e16d7112088e0203d48581fec9fe1f5c99b4fd",
+      "bytes": 2107399,
+      "zip": 16666337845
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-interference",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-2d-ripple-fdtd/fdtd-double-slit-interference.html",
+      "sha256": "9b41cfcc771b7ca38e0d8754dac8decc76bef8778db17eab29a0e2be25e3f3c2",
+      "bytes": 2115597,
+      "zip": 16666337845
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-fast",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-2d-ripple-fdtd/fdtd-double-slit-fast.html",
+      "sha256": "dd476883faec3676438dd9918e16e6bed2bddff74c37854bebdaf06a018b947c",
+      "bytes": 2115589,
+      "zip": 16666337845
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-in-phase",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/interference-in-phase.html",
+      "sha256": "461d26e42f3eebbe73178d38eeb603f00c9a88fc35113e9dc21584f906cbcd90",
+      "bytes": 2133522,
+      "zip": 16666337845
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "supersonic-mach-cone",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/supersonic-mach-cone.html",
+      "sha256": "cf60594b2f637cff6929d99963a0e9b6d94c328bb8c84304b497151ff77be05e",
+      "bytes": 2133521,
+      "zip": 16666337845
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-sonic-boundary",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/doppler-sonic-boundary.html",
+      "sha256": "101ab5f8407d9f12d500cf3c0506bb3dc6179a26fe9a2f8f4474bf5e8e2fed4c",
+      "bytes": 2133523,
+      "zip": 16666337845
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "rc-charging-curve",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/rc-charging-curve.html",
+      "sha256": "103b58aab4d96b489a3b21c694d1db97f7bd8b3d599190fea500277475ee39e1",
+      "bytes": 2128698,
+      "zip": 16666178612
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "nonlinear-diode-iv",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-circuit-mna/nonlinear-diode-iv.html",
+      "sha256": "02333b3d15be8f9b2bd5f7e81319bbb1a5466f63ef98e370cc0ff7e92dab9f48",
+      "bytes": 2128699,
+      "zip": 16666178612
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "harmonic-undamped",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-custom-ode-lab/harmonic-undamped.html",
+      "sha256": "0d74615f4bf453e85a818f15dab7dc48b865e161f8bea196134d394e7d32f6e4",
+      "bytes": 2106158,
+      "zip": 16666178612
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "elastic-equal-mass",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-mechanics-lab/elastic-equal-mass.html",
+      "sha256": "6770cc130bb186966360fbed612766e565e1564b4ae1500dde2183018f808e52",
+      "bytes": 2398187,
+      "zip": 16666178612
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "atwood-udwadia-analytical",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "builder-mechanics-lab/atwood-udwadia-analytical.html",
+      "sha256": "d1d292f2b284a0c6597f93dd68c083bfa3a8955e9710dca89b380256baaaee39",
+      "bytes": 2398194,
+      "zip": 16666178612
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "prism-dispersion",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "builder-optics-ray/prism-dispersion.html",
+      "sha256": "cba4505d953cf33bfa1551b5626476a42c25f2df617007cd26b2fe43020b6b3a",
+      "bytes": 2117618,
+      "zip": 16666178612
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "chaos-double-pendulum",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "comp-chaos-normal-coriolis/chaos-double-pendulum.html",
+      "sha256": "14d1da881402d08608e7eb3e30fbf3b18497fa12d92e52110e7fd0941bfdf705",
+      "bytes": 2109246,
+      "zip": 16666178612
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "bowling-backspin-return",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "comp-rigid-rolling-slip/bowling-backspin-return.html",
+      "sha256": "f6159d86ba5c8d73f0f36e15523e8b46b43e0ff388b7dd57ace9246f86655be4",
+      "bytes": 2112384,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-solenoid-3d",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/finite-solenoid-3d.html",
+      "sha256": "8d439207410a0dc4aaa8adfc04ca5e191a31cace19dc0c2448caa65eba257d0c",
+      "bytes": 2105548,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-zero-field",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-3d-magnetic-fields/uniform-zero-field.html",
+      "sha256": "1992f8578b7d8f9ef4dd91304bcd56e60fa0d30da3883520deb49f8bd81f184b",
+      "bytes": 2105548,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "half-wave-rectifier-rms",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-generator-rms/half-wave-rectifier-rms.html",
+      "sha256": "c9511a054466b839dcb083966fb6bddd5c3324bdfea5a1e84c63378b88c7dcad",
+      "bytes": 2111040,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sawtooth-wave-rms",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-ac-generator-rms/sawtooth-wave-rms.html",
+      "sha256": "1dc34966a188b8f378fbc99c8e4d009fa2bf50a8061878af1bf0ae7429c2bf99",
+      "bytes": 2110702,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "top-plate-grounded-potential",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-capacitor-millikan/top-plate-grounded-potential.html",
+      "sha256": "f92de0b9eb55c3fd4867d1e796e525dc3b6510e7c86ff0e98ff334cc113209c1",
+      "bytes": 2122108,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "capacitor-reference-double-gap",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-capacitor-millikan/capacitor-reference-double-gap.html",
+      "sha256": "cb167543f9ddbc966bf7d396c55409a5cbdc336403bec876430531911db11236",
+      "bytes": 2122110,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-negative-charge",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-eddy-vortex-field/vortex-negative-charge.html",
+      "sha256": "a2a1645301b5d03f35d6f4a1864dd507f21c10ce7f6c6f167f6b8c536eb09971",
+      "bytes": 2111410,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "dipole-opposite-charges",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/dipole-opposite-charges.html",
+      "sha256": "0131c353c3b8cfe6a024ff382b97d51c32b78c9ea20d1b5ccb1a9bab635b60b7",
+      "bytes": 2130376,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-reordered-potential",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/uniform-reordered-potential.html",
+      "sha256": "1185ef17ad470001e96686d4ff7def2d2fe5f449b62f418cc40a5c627ae2fdac",
+      "bytes": 2130380,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-neutral",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-electrostatic-field/deflection-neutral.html",
+      "sha256": "b312a0f980b20b819e0711e8bc1e4f9043c323f6777331761f4b73c365e8119f",
+      "bytes": 2130371,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-battery-drive",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-induction-double-rod/single-rod-battery-drive.html",
+      "sha256": "855e477c4db38004708ef221e41d1935f2bcdc5433154e78f1496d6f13ab7d5f",
+      "bytes": 2138431,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-series-resonance-peak",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/rlc-series-resonance-peak.html",
+      "sha256": "b1fd02b93a87b777394ddffe0c378e96fa10492a4675e0d0b13834802fa5b68e",
+      "bytes": 2123550,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-detuned-driven",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-lc-rlc-oscillation/rlc-detuned-driven.html",
+      "sha256": "8ca10d70eba4de7cdc3a630e9fef0acfe4cbf61989943e4b72d468e7d0ca66ce",
+      "bytes": 2123543,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "primary-resistor-parallel-users",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-transformer-grid/primary-resistor-parallel-users.html",
+      "sha256": "24c4f25751d5a1f1d4f41eafc67bc251fe0f5575e5de7112f7c17a94efc355fa",
+      "bytes": 2106220,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-infeasible-request",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-transformer-grid/grid-infeasible-request.html",
+      "sha256": "65ddea1e4908e352db04d3219da5ed48f02a856da73eda9f8ee2eacb327a2165",
+      "bytes": 2106497,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "triangle-loop-linear-emf",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-wireframe-rotation/triangle-loop-linear-emf.html",
+      "sha256": "79ce9c4155ca7830c88e38636960be73178bc926f9cdd2e3a050219360f8b476",
+      "bytes": 2122823,
+      "zip": 16666178612
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "disk-driven-power",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "em-wireframe-rotation/disk-driven-power.html",
+      "sha256": "f4108d586b5291b5f40a155b73dd3c91103a0204d9d5fa46d9264a0f685a7c78",
+      "bytes": 2122816,
+      "zip": 16666178612
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "half-bias-rg-bias",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "exp-electrical-error-lab/half-bias-rg-bias.html",
+      "sha256": "b0775395dff8965d0bf17fee33996c966e1e9e7f9f89e1fcb7882fd3b9569ff1",
+      "bytes": 2111510,
+      "zip": 16666178612
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-over-compensated-a-intercept",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "exp-mechanics-error-lab/af-over-compensated-a-intercept.html",
+      "sha256": "8bf72a9343fef00323a914f5726621d28375cc3a467528190a59ce8cb016150c",
+      "bytes": 2110682,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-inclined-downward-break",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-block-conveyor/conveyor-inclined-downward-break.html",
+      "sha256": "3957a2af47d7a2ffc25b76c8f7d9bf74ef0efaf33b6d44594d5a29b0f17b5b87",
+      "bytes": 2115370,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-breakout",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-conical-turntable/turntable-breakout.html",
+      "sha256": "9eb82faae43e8c7960a0665e989fd9a8ed53fa27e7b5fe43f66ace55db08a59c",
+      "bytes": 2130057,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "conical-pendulum-rest",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-conical-turntable/conical-pendulum-rest.html",
+      "sha256": "65b0e6c6f6b996f130e5f8a48a64ae6d7562619deada13c2019d90e5ca5d996f",
+      "bytes": 2130060,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "dual-rope-asymmetric",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-constrained-velocity/dual-rope-asymmetric.html",
+      "sha256": "eadba32087c18a1ffbe2a836ae4a3ea227c690a295e33460a39fc0bbaf2feaf2",
+      "bytes": 2108912,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "hemisphere-suspended-rope",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-dynamic-equilibrium/hemisphere-suspended-rope.html",
+      "sha256": "56ba3b51a474d5b57fb137de2ff9e609dfc3710d06dd97eacf49b15f13b68f67",
+      "bytes": 2110049,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "catchup-acceleration",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-kinematics-chase/catchup-acceleration.html",
+      "sha256": "8effb5b3240f91ac16a2e3c1208d2b3898ad760360df0ebfaf613be3fe9ba479",
+      "bytes": 2102937,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "damped-phase-spiral",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-shm-resonance/damped-phase-spiral.html",
+      "sha256": "b6315b79c6144646dd92b0a876d943eb468da2ef1f32d81c25f30f9099217272",
+      "bytes": 2117704,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "horizontal-natural-length-sep",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-spring-separation/horizontal-natural-length-sep.html",
+      "sha256": "5dcad5a88f2aa3f23164556dc4d1ed4444ace53ea1693ed3be572822fa980728",
+      "bytes": 2122340,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-zero-tangent",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-spring-separation/spring-zero-tangent.html",
+      "sha256": "2d0ee7ac89093847b6aacd850eaff52f5d2570397210edd6a9bad1e1ce4fca91",
+      "bytes": 2120509,
+      "zip": 16666178612
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "light-rod-full-loop",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "mech-vertical-circular/light-rod-full-loop.html",
+      "sha256": "cfc3a6f0ce7844cc727048c8974259a4b210e6e1efda17c47d19df492f205fca",
+      "bytes": 2120988,
+      "zip": 16666178612
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-flat-fringes",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/air-wedge-flat-fringes.html",
+      "sha256": "2bec971c4ffddc88862a3c7d7e74c474f27d4b4f4348938b8dd7debdc7135a2d",
+      "bytes": 2113990,
+      "zip": 16666178612
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "wedge-zero-angle",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/wedge-zero-angle.html",
+      "sha256": "ce6ae83c54af9189723af108dd53913dc1abd3301931af340dd7dcf6dad92c3a",
+      "bytes": 2114436,
+      "zip": 16666178612
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-single-slit",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "optics-wave-interference/grating-single-slit.html",
+      "sha256": "477108a2ae0273eed7cfb39b49ff4bffc4c0dc4c13dc482b050658d66b630d86",
+      "bytes": 2114439,
+      "zip": 16666178612
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "carnot-ideal-cycle",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-cycles-kinetic-md/carnot-ideal-cycle.html",
+      "sha256": "2961673b60d977795c8c5c39e025d3d0ef9f18dc15fe876f2a460e2b23f04d4c",
+      "bytes": 2108573,
+      "zip": 16666178612
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "carnot-crossed-reservoirs",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-cycles-kinetic-md/carnot-crossed-reservoirs.html",
+      "sha256": "4b6cd4c9cfc2f4300cdfa2f8c7970acccdf6535a203116dbdd0ab309a8979467",
+      "bytes": 2108580,
+      "zip": 16666178612
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "vacuum-pump-boyle-strokes",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-piston-gas-laws/vacuum-pump-boyle-strokes.html",
+      "sha256": "d26a7dc7b487cebad310d343bbb942fe3ee9dd83293fafbb0fd854c5556d885f",
+      "bytes": 2107401,
+      "zip": 16666178612
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "pump-injection-stages",
+      "authorization": "AUTHORIZED_ORIGINAL_CLASSROOM_STOCK",
+      "file": "thermo-piston-gas-laws/pump-injection-stages.html",
+      "sha256": "b23c99ac51950085f1907158ce420355fbe30a2ace9e2b74b5b092aad441198e",
+      "bytes": 2107397,
+      "zip": 16666178612
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-obstacle-shadow-bend",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend.html",
+      "sha256": "530ebe7c1bf70d753032fc54952ae52c6bfc80f9edf0c80f69106c22ebf4f9e3",
+      "bytes": 2115593,
+      "zip": 16666178612
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "transverse-slope-rule",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/transverse-slope-rule.html",
+      "sha256": "434274743d7130491dbd248a142bdae944aed291615e7adb9faae1bb586ec067",
+      "bytes": 2133522,
+      "zip": 16666178612
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-moving-source",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/doppler-moving-source.html",
+      "sha256": "852014f4b6ef617d58bfccbf515e331e7c902df2f951c3530b1c5f298b69779a",
+      "bytes": 2133522,
+      "zip": 16666178612
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "standing-wave-node",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/standing-wave-node.html",
+      "sha256": "a17ffa6ee51775552ed54583ce249fd82b69a84d23222c973234b75403de5cde",
+      "bytes": 2133519,
+      "zip": 16666178612
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-two-branches",
+      "authorization": "MODEL_LOCAL_CLASSROOM",
+      "file": "wave-vibration-coupling/doppler-two-branches.html",
+      "sha256": "a662852fbb151aa4d01e034867a72d3979461d6aae3b354ad98dadd794a67512",
+      "bytes": 2133521,
+      "zip": 16666178612
+    }
+  ]
+}
