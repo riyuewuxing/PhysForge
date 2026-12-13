@@ -3628,7 +3628,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             vp.width<=1300&&vp.height<=760&&latestRef.current.presentationMode;
           const e03CompactTiltedHover=p.meta.id==='em-ac-field-oscilloscope'&&pm.mode==='equivalent-gravity'&&
             h.id==='eq-bob'&&vp.width<=1240&&!latestRef.current.presentationMode&&Math.abs(Number(pm.eqFieldAccelX))>1e-9;
-          const labelOutsideLeft = bohrCompactHover || pendulumSecondLabel || compactFusionHandle || (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
+          // Keep the idle value by its true origin, but on the quiet side
+          // of the friction arrow / off the pressure-axis 100 kPa tick.
+          const compactCaption=vp.width<=1250&&vp.height<=700;
+          const stillBlock=compactCaption&&p.meta.id==='mech-block-conveyor'&&h.id==='block-initial-velocity'&&
+            pm.systemMode==='conveyor'&&Number(pm.blockInitialV)===0;
+          const levelTube=compactCaption&&p.meta.id==='thermo-piston-gas-laws'&&h.id==='tube-tilt'&&Number(pm.tubeTiltDeg)===0;
+          const labelOutsideLeft = stillBlock || bohrCompactHover || pendulumSecondLabel || compactFusionHandle || (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
@@ -3696,12 +3702,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const turntableLengthLabel=p.meta.id==='mech-conical-turntable'&&h.id==='length';
             const lengthCaption=turntableLengthLabel?turntableLengthCaption(sPos.x,sPos.y,vp.width,vp.height,textWidth,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):null;
             const odeInitialLabel=p.meta.id==='builder-custom-ode-lab'&&h.id==='initial-pos';
-            const labelX = odeInitialLabel?Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+10+textWidth<=vp.width-6?sPos.x+10:sPos.x-10-textWidth)):dampedAngleInk
+            const labelX = levelTube ? Math.max(6,sPos.x-textWidth-10*hm)
+              : stillBlock ? Math.max(6,sPos.x-textWidth-22*hm)
+              : odeInitialLabel?Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+10+textWidth<=vp.width-6?sPos.x+10:sPos.x-10-textWidth)):dampedAngleInk
               ? Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+angleClearance+textWidth<vp.width-6?sPos.x+angleClearance:sPos.x-angleClearance-textWidth))
               : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,compactFusionHandle?sPos.x-textWidth-10:sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
               labelOutsideLeft ? Math.max(6, sPos.x - (halfLifeControl||deviceFieldHandle?10*hm:10) - textWidth) : sPos.x + 10*hm;
-            const labelY = compactFusionHandle&&fusionModel&&fusionPoints
+            const labelY = levelTube ? Math.min(vp.height-6,sPos.y+36*hm)
+              : compactFusionHandle&&fusionModel&&fusionPoints
               ? Math.max(14,Math.min(vp.height-6,fusionModel.fusionFlatScreenBounds(fusionPoints,vp).bottom+16))
               : lengthCaption?lengthCaption.y:inductionForceReadout
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)

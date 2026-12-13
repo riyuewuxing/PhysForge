@@ -420,12 +420,20 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
     const x=(tickLeft+tickRight)/2;
     for(const t of axisTicks)ctx.fillText(t.text,x,t.y);
     const noteX=tickRight+profileWidth/2;
+    // The waiting line may wrap in a compact profile. Pack actual glyph boxes
+    // top to bottom rather than letting the upper half cover the status above.
+    let bottom=-Infinity;
     for(const note of compactProfileNotes){
       let px=11;ctx.font=`${px}px system-ui`;
       while(px>8&&ctx.measureText(note.text).width+8>profileWidth)ctx.font=`${--px}px system-ui`;
-      if(!note.unit&&note.text.startsWith('等待 ')&&ctx.measureText(note.text).width+8>profileWidth){
-        ctx.fillText('等待',noteX,note.y-5);ctx.fillText(note.text.slice(3),noteX,note.y+5);
-      }else ctx.fillText(note.text,noteX,note.y);
+      const wrap=!note.unit&&note.text.startsWith('等待 ')&&ctx.measureText(note.text).width+8>profileWidth;
+      const parts=wrap?['等待',note.text.slice(3)]:[note.text];
+      for(const [i,line] of parts.entries()){
+        const m=ctx.measureText(line);
+        const y=Math.max(note.y+(wrap?(i?6:-6):0),bottom+3+m.actualBoundingBoxAscent);
+        ctx.fillText(line,noteX,y);
+        bottom=y+m.actualBoundingBoxDescent;
+      }
     }
   }
   ctx.restore();
