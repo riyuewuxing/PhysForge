@@ -15,6 +15,14 @@ python3 -m http.server 8742 --bind 127.0.0.1 --directory pages
 ```
 浏览器分别访问 http://127.0.0.1:8741/ 和 http://127.0.0.1:8742/PhysForge/ ，末尾加 `?model=em-induction-double-rod&preset=single-rod-battery-drive`。独立页则在断网状态打开 `native/em-induction-double-rod/single-rod-battery-drive.html`，不加载同目录的其它文件。普通目录浏览器不能把 Web index.html 当成 file: 离线页。iPad 若无法从文件直接执行 HTML，应记录为主机限制，不以从网络加载成功冒充 file:。
 
+### Windows 上先查整包
+
+在下载目录开 PowerShell 运行下列只读命令，必须看到 True。否则不解压、不启动。在新目录解压后再按上节操作。SHA256SUMS 校验的是解压件，不含清单自身。
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\PhysForge-V4-dced19b9-Web-225.zip').Hash -eq '79b49993c22d1b80ba5bda80d80a9c1985b64c107e10321cb397fa94efbb94c8'
+```
+
 ## 二、以原物复核，必要时才重建
 
 从交接证据包仅取 PACKAGE_RECIPE.json 中的 8 个 ZIP 到新空目录，文件名为“工件 ID.zip”。包括当次最终 Web，c9d3aa50 的六个单课分片，及在该组件上测试的中文目录原件。核对每个 ZIP 字节和 sha256，不需要网络密钥。`qa/package.py` 按配方核八包、路径、许可数量、每件摘要、入口和 B4 尺寸，再把原件重排为可用目录。文件内容一致不代表归档时间戳一致。脚本只读输入、输出拒绝覆盖。
@@ -63,3 +71,18 @@ node apps/singlefile-exporter/export.mjs --model em-induction-double-rod --prese
 8. 演示态复核：水平屏幕至少 1000×500，1024、1733、2560、3840 四档，O01 课堂编辑器不能盖副标题，平行玻璃砖出射线结论不能被下方控制台盖住；大屏 3840×2160 玻尔可见光课只看核准首帧刻度，不更改探针。对每次退出复核原参数、可见交互和焦点。实际双窗用 E04 完成主屏/副屏分镜、黑屏、取消与断连回退。
 
 回退：停止本机服务、关闭临时浏览配置、保留失败原件、重新打开旧独立包或原站点。不要清旧站点数据、借用旧服务工作线程、回写用户正式课件、变动服务器或签署发布。
+
+## 四、原运行过期后仍可复核的部分
+
+[RECEIPT_JOIN.json](RECEIPT_JOIN.json) 与 [对账脚本](qa/reconcile.mjs) 固定 A01 `33baa98ace5e99eb5256100f0bc9dbde410cb27a` 和 A02 `bc465432cba6c33570007d1ecffbfb6f4bae7040`。校验两边 16 个 Git JSON 原件，并逐一比较 225 个身份、固定首帧的零命令、440 条录制路径中工件号／分片／状态／浏览器呈帧／完整解码／频闪曝光六字段、两套 Web 精确清单、平台来源、归档去重与 15 个重建文件。原 62 件 ZIP 的内容仍用原归档及各自索引核验，不能从本次对账推导图像、科学或正式通过。
+
+在上文新建、未挂接个人数据的稀疏仓库中，确认 origin 为 `https://github.com/riyuewuxing/PhysForge.git`。从交付 SHA 另存本页旁的 qa/reconcile.mjs 到本地复核目录，不要切到另一条线。按权限获取缺失对象时只能从原公开仓读取下列两条分支的 Git 元数据与脚本所列 JSON，不下载全仓包，不启动任何工作流。Node 22 和支持部分克隆的 Git：
+
+```sh
+git remote get-url origin
+# 未拥有只读的两个交接提交时才执行，不 checkout、不合并
+git fetch --no-tags --filter=blob:none origin cloud/v4-astra-autonomous-a01-20261213 cloud/v4-astra-autonomous-a02-20261213
+node /absolute/path/to/qa/reconcile.mjs
+```
+
+预期与 RECEIPT_JOIN.json 的 result、rejected 相同；脚本内 11 个只修改内存副本的反例均应被拒绝。原字节不匹配时直接停止，不改摘要、不换样本。若当前环境无法读取两份公开提交，记为无法重放，不用别的 HEAD 代替。

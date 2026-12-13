@@ -1,0 +1,92 @@
+{
+  "schema": "physforge/dual-receipt-join/v1",
+  "inputCommits": {
+    "A01": "33baa98ace5e99eb5256100f0bc9dbde410cb27a",
+    "A02": "bc465432cba6c33570007d1ecffbfb6f4bae7040"
+  },
+  "logic": "qa/reconcile.mjs",
+  "logicBlob": "2b063c515743e4aeb91f3c20401d7ba858d1ee7a",
+  "execution": "In-memory JavaScript analysis of the exact 16 pinned public JSON Git blobs. The optional Node/git reader is supplied for local replay, not claimed as an additional CI run. This check does not execute lessons, re-open media or substitute for the original public tests or A02 final decision.",
+  "extraByteNegativeControl": "A single additional trailing space on the A01 teacher index is rejected at the Git-blob boundary.",
+  "result": {
+    "final": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+    "previous": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "subjects": 225,
+    "preCssHosts": {
+      "root": 225,
+      "native": 225,
+      "pages": 9
+    },
+    "recordedPaths": 440,
+    "perOriginCrossTab": {
+      "restrictedOther": {
+        "HELD_ARTIFACTS": 11,
+        "LIVE_ARTIFACTS": 1
+      },
+      "canPlay": {
+        "LIVE_ARTIFACTS": 139,
+        "HELD_ARTIFACTS": 12
+      },
+      "classroomStatic": {
+        "HELD_ARTIFACTS": 43
+      },
+      "restrictedQuantitative": {
+        "LIVE_ARTIFACTS": 11,
+        "HELD_ARTIFACTS": 3
+      }
+    },
+    "presented": 16094,
+    "decoded": 21445,
+    "standaloneRebuilds": 15,
+    "distinctZips": 62,
+    "archiveBytes": 1452312278,
+    "finalWebArchive": 16670852346,
+    "formal": false
+  },
+  "rejected": [
+    {
+      "label": "product",
+      "reason": "finished identity"
+    },
+    {
+      "label": "manifest",
+      "reason": "final mount pages"
+    },
+    {
+      "label": "entry bytes",
+      "reason": "final mount root"
+    },
+    {
+      "label": "missing permitted page",
+      "reason": "subject join"
+    },
+    {
+      "label": "duplicate key",
+      "reason": "positive list"
+    },
+    {
+      "label": "passive input",
+      "reason": "passive-only builder-composite-em-field/misconception-lorentz-work"
+    },
+    {
+      "label": "missing host",
+      "reason": "missing host builder-circuit-mna/divider-lamp-measurement"
+    },
+    {
+      "label": "frame count",
+      "reason": "recording receipt builder-circuit-mna/divider-lamp-measurement pages"
+    },
+    {
+      "label": "rebuild byte identity",
+      "reason": "native rebuild builder-mechanics-lab/newtons-cradle-chain"
+    },
+    {
+      "label": "platform original",
+      "reason": "platform root"
+    },
+    {
+      "label": "conflicting evidence",
+      "reason": "conflicting original 16670222413"
+    }
+  ]
+}
