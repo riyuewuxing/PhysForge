@@ -88,7 +88,7 @@ async function session(id){
   const transport=p.locator('header [data-testid=btn-play-pause]:visible').first();
   const settle=()=>p.evaluate(()=>document.fonts.ready.then(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))));
   async function grab(label){
-    if(projectionAudit) {
+    { // Always assert workbench, viewport and presentation state for both captured endpoints.
       const bounds=await p.evaluate(()=>({w:innerWidth,h:innerHeight,full:!!document.fullscreenElement,stage:!!document.querySelector('[data-testid="presentation-stage-area"] > [data-testid="fullscreen-title"].absolute'),surface:document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-presentation-surface')}));
       assert.deepEqual(bounds,{w:1440,h:900,full:false,stage:false,surface:'off'});
       (row.modeAtFrame??={})[label]=bounds;
