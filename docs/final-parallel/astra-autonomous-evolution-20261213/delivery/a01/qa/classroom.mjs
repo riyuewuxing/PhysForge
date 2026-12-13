@@ -94,9 +94,11 @@ async function inspect(tag,id,fn,{width=1366,height=768,deny=false,offlineReload
    await p.goto(url,{waitUntil:'load',timeout:20000});
    const owned=p.locator('[data-testid="'+shell+'"][data-model-id="'+model+'"]');
    await owned.waitFor();await settle(p);
+   r.entryPreset=await owned.getAttribute('data-active-preset');assert.equal(r.entryPreset,preset);
    if(offlineReload){
      if(!native){await p.waitForFunction(()=>!!navigator.serviceWorker?.controller,null,{timeout:35000});await ctx.setOffline(true);}
      await p.reload({waitUntil:'load'});await owned.waitFor();await settle(p);
+     assert.equal(await owned.getAttribute('data-active-preset'),preset);
      r.offline=await p.evaluate(()=>!navigator.onLine);assert.ok(r.offline);
    }
    await fn(p,r);assert.deepEqual(r.outside,[]);assert.deepEqual(r.errors,[]);r.ok=true;
@@ -267,7 +269,7 @@ async function compareGold(p,r,label) {
    const U=(lo+hi)/2,I=.25*U/(U+1e-6)**.35;
    for(const [key,expected] of Object.entries({sourceTerminalVoltage:12-1.5*(I+U/10.6),lampVoltage:U,lampCurrent:I,outputPower:U*I})){
      const displayed=parseFloat(await p.getByTestId('b2-'+key).innerText());
-     r.divider.push([key,expected,displayed]);close(expected,displayed,.000501);
+     r.divider.push([key,expected,displayed]);assert.ok(Math.abs(displayed-expected)<=.000501);
    }
    await p.locator('.pf-parameter-scroll').evaluate(n=>n.scrollTo(0,0));
  }
@@ -286,6 +288,9 @@ async function compareGold(p,r,label) {
    await p.waitForTimeout(900);assert.ok(await p.evaluate(()=>document.fullscreenElement===document.documentElement));
  }
  await settle(p);r.layout=await boxes(p);
+ if(label.startsWith('03')){
+   r.bottomInset=await p.getByTestId('b2-outputPower').evaluate(el=>el.closest('.pf-parameter-scroll').getBoundingClientRect().bottom-el.getBoundingClientRect().bottom);
+ }
  const actual=await shot(p,r,'actual');
  const ref=fs.readFileSync('docs/ui-benchmark/'+label+'.png');
  r.reference={file:label+'.png',sha256:sha(ref)};
@@ -300,10 +305,32 @@ async function compareGold(p,r,label) {
  assert.equal(r.layout.dpr,1);assert.equal(r.layout.innerWidth,1024);assert.equal(r.layout.innerHeight,571);
  assert.ok(r.wide.scrollWidth<=1729);
  if(label.startsWith('01')||label.startsWith('02')){
-   close(r.wide['left-catalog-rail'].w,87.8,.2);
-   close(r.wide['right-control-panel'].w,337.7,.2);
-   close(r.wide['stage-tool-dock'].w,297.17,.2);
-   close(r.wide['stage-tool-dock'].h,102.77,.2);
+   assert.ok(Math.abs(r.wide['left-catalog-rail'].w-87.8)<=.2);
+   assert.ok(Math.abs(r.wide['right-control-panel'].w-337.7)<=.2);
+   assert.ok(Math.abs(r.wide['stage-tool-dock'].w-297.17)<=.2);
+   assert.ok(Math.abs(r.wide['stage-tool-dock'].h-102.77)<=.2);
+ }
+ if(label.startsWith('03'))assert.ok(r.bottomInset>=0,'power is cut: '+r.bottomInset);
+ if(label.startsWith('04')){
+   r.bearings=await p.getByTestId('three-stage-container').evaluate(el=>({
+     state:JSON.parse(el.dataset.magneticRendered),
+     angle:el.querySelector('[data-field-angle]').innerText,
+     shown:[...el.querySelectorAll('[data-bearing]')].map(i=>[i.dataset.bearing,i.getBoundingClientRect().width,
+        i.querySelector('path').getAttribute('transform'),i.querySelector('path').getAttribute('visibility')]),
+     axes:el.querySelector('[data-magnetic-axis-widget]').dataset.axisOrientation.split(';').map(v=>v.split(',').map(Number))
+   }));
+   const {state:{velocity:v,B,a},angle,shown,axes}=r.bearings;
+   const dot=(v,b)=>v.x*b.x+v.y*b.y+v.z*b.z;
+   const theta=Math.acos(dot(v,B)/Math.sqrt(dot(v,v)*dot(B,B)))*180/Math.PI;
+   assert.equal(angle,theta.toFixed(1)+'°');assert.equal(shown.length,3);
+   const byKey={v,B,a};
+   for(const [key,width,rotation,visibility] of shown){
+     const vec=byKey[key];
+     assert.ok(width>0);assert.equal(visibility,'visible');
+     const proj=d=>vec.x*axes[0][d]+vec.y*axes[1][d]+vec.z*axes[2][d];
+     const expected=-Math.atan2(proj(1),proj(0)),actual=Number(rotation.slice(7,-1))*Math.PI/180;
+     assert.ok(Math.cos(actual-expected)>.99995,'legend direction '+key);
+   }
  }
  if(r.interface)assert.ok(r.interface.head>=0&&r.interface.tail>=0&&r.interface.gap>=4,JSON.stringify(r.interface));
 }
