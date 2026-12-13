@@ -69,7 +69,10 @@ export function beginDirectCaptionPass(
     if(typeof __PF_NATIVE_FAMILY__==='string'&&__PF_NATIVE_FAMILY__)return;
     const id=root.closest('[data-active-preset]')?.getAttribute('data-active-preset');
     if(!((id==='square-wave-four-phases'||id==='sine-wave-acceleration')&&root.querySelector('[data-scalar-group="ac-classroom-wave"]')||
-       id==='flat-throw-onto-37deg'&&root.querySelector('[data-scalar-group="m04-incline-particle-inputs"]')))return;
+       id==='flat-throw-onto-37deg'&&root.querySelector('[data-scalar-group="m04-incline-particle-inputs"]')||
+       // On the static Bohr comparison reserve the painted eV scale, not
+       // a fixed pixel offset. This predicate cannot select another lesson.
+       id==='bohr-photon-vs-electron-excitation'&&root.querySelector('[data-scalar-group="n02-bohr-probe-kind"]')))return;
   }
   const {width,height}=surface.viewport;
   return reserveCaptionInk(ctx,width,height,boxes=>{
