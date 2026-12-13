@@ -337,10 +337,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               event.preventDefault();event.stopPropagation();
               onSelectModelPreset(entry.modelId,entry.kind==='preset'?entry.presetId:undefined);
               onClose();
-            }
+            }}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索模型、人教版章节、课标标签、磁聚焦预设或本地 Vault..."
+            placeholder="搜索模型、章节、预设或已保存资料"
             className="flex-1 bg-transparent outline-none text-sm"
             style={{ color: 'var(--pf-ref-text)' }}
           />
