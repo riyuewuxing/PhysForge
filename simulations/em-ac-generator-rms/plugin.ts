@@ -232,12 +232,15 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
     const layout=generatorLayout(p,v.width,v.height),m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#f472b6',labels:CanvasLabel[]=[];
     // Scale CSS ink for signed generator stock and exact synthetic classroom controls without changing graph geometry.
-    const stockSyntheticInk=isStockSyntheticClassroom(p);
-    const calculatedBoost=isGeneratorLoad(p)||stockSyntheticInk||p.waveform==='sawtooth'?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
+    // The new independent load does not alter the source calibration or
+    // waveform. Preserve classroom type across that drag only, not for
+    // an arbitrary user-defined frequency or phase calibration.
+    const stockSyntheticInk=isStockSyntheticClassroom(p.waveform==='sawtooth'?{...p,loadR:10}:p);
+    const calculatedBoost=isGeneratorLoad(p)||stockSyntheticInk?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
     // The inner canvas of the real UHD classroom is shorter than the screen.
     // Keep its last three synthetic axis marks at 20 CSS px while leaving
     // compact and all other modes at their measured base typography.
-    const classroomBoost=(stockSyntheticInk||p.waveform==='sawtooth')&&v.width>=3400&&v.height>=1500?Math.max(9,calculatedBoost):calculatedBoost;
+    const classroomBoost=stockSyntheticInk&&v.width>=3400&&v.height>=1500?Math.max(9,calculatedBoost):calculatedBoost;
     const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{
       const q=m.toScreen(x,y),readable=font.replace(/([0-9]+)px/,(_m,n)=>String(Number(n)+classroomBoost)+'px');
       if(layout.portrait){

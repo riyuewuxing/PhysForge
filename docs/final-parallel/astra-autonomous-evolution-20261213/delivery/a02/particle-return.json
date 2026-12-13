@@ -1,0 +1,49 @@
+{
+  "source": "45b7300422006e1baa1ceb67f8eadbb687bfa46d",
+  "oldBlob": "22da1e2ad580d050c3d8f2d5679ae8e2ee10c5c9",
+  "apply": [
+    [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "  const [e10Mode,setE10Mode]=useState<E10FrameMode>('body');",
+      "  const [e10Outside,setE10Outside]=useState(false);\n  const e10Locate=useRef({outside:false,requested:false});\n  const [e10Mode,setE10Mode]=useState<E10FrameMode>('body');"
+    ],
+    [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "    e10ModeRequest.current={mode,nonce:e10ModeRequest.current.nonce+1};",
+      "    e10Locate.current.requested=false;\n    e10ModeRequest.current={mode,nonce:e10ModeRequest.current.nonce+1};"
+    ],
+    [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "        const request=e10ModeRequest.current;",
+      "        if(e10Locate.current.requested)dirty=true;\n        const request=e10ModeRequest.current;"
+    ],
+    [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "      if(isTokamak3d)applyFusionPalette();",
+      "      if(isMag3d&&e10Locate.current.requested){\n        e10Locate.current.requested=false;\n        // A single manual pan in the existing world camera. Translate eye\n        // and orbit target together at the actual paint instant. Never take\n        // the camera from a story, a scrub or a morph; no tracking loop.\n        if(frameParams.geometryType==='finite-solenoid'&&marker.visible&&latestState&&b1Policy.allowed&&\n          morph&&!morph.isAnimating&&morph.getMorphT()===0&&controls.enabled&&e10Locate.current.outside){\n          const target=marker.position.clone(),eye=camera.position.clone().sub(controls.target).add(target);\n          if([target,eye].every(v=>Number.isFinite(v.x+v.y+v.z))){\n            b1AutoFit=false;\n            morph.syncFromOrbitPosition(eye,target,camera.fov);\n            transferOrbitFromMorph();\n            lastMagneticProjectionKey='';\n          }\n        }\n      }\n      if(isTokamak3d)applyFusionPalette();"
+    ],
+    [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "        container.dataset.e10ParticleProjection=JSON.stringify(p);",
+      "        container.dataset.e10ParticleProjection=JSON.stringify(p);\n        const outside=frameParams.geometryType==='finite-solenoid'&&marker.visible&&!p.visible&&\n          b1Policy.allowed&&!!morph&&!morph.isAnimating&&morph.getMorphT()===0;\n        if(outside!==e10Locate.current.outside){e10Locate.current.outside=outside;setE10Outside(outside);}"
+    ],
+    [
+      "apps/web/src/stage/ThreeStage.tsx",
+      "虚线环：粒子中心被导体遮挡\n      </div>}",
+      "虚线环：粒子中心被导体遮挡\n        {e10Solenoid&&e10Outside&&b1AutoFitAllowed&&morphTarget===0&&\n          <button type=\"button\" data-testid=\"e10-find-particle\" title=\"平移一次，保持方向与倍率；点全域磁场或线圈特写可重新取景\"\n            className=\"pointer-events-auto absolute left-0 top-full mt-1 rounded border border-sky-300/70 bg-slate-950 px-3 py-2 text-xs font-medium text-sky-100 hover:bg-sky-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300\"\n            onClick={()=>{e10Locate.current.requested=true;containerRef.current?.querySelector<HTMLButtonElement>('[data-testid=\"e10-frame-'+e10Mode+'\"]')?.focus({preventScroll:true});}}>\n            粒子已出画 · 定位一次\n          </button>}\n      </div>}"
+    ]
+  ],
+  "scope": "ThreeStage only: E10 / finite-solenoid, marker center off-screen, ground 3D, never while morphing, in story mode, or scrubbing. No simulation/history changes. Manual one-shot pan preserving zoom; compare visible scene, drag, body/domain return, reset, and counters. Offscreen GL is never evidence of visible particle frames.",
+  "regression": {
+    "waveform": "One source bandwidth: only the 15 legal load values within the existing calibrated sawtooth stay in classroom typography; unsupported frequency and all IR keep their exact historical rules.",
+    "failed": {
+      "candidate": "45b7300422006e1baa1ceb67f8eadbb687bfa46d",
+      "run": 49097908764,
+      "artifact": 16669740240,
+      "oldAssertions": 1224,
+      "passed": 1223,
+      "ref": "simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts:55"
+    },
+    "replay": "Run existing neutral-plane and complete approved gates unchanged. Verify direct load only through real shipped graph; no new control group, no apparatus."
+  }
+}
