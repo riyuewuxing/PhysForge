@@ -1,0 +1,112 @@
+[
+ {
+  "members": 43,
+  "id": 16634230650,
+  "artifact": "a02-tubes1-comparison-1280",
+  "run": 49013961900,
+  "source": "dbf9fa868c1fe817a3f8e48185482b1f5ba151c4",
+  "expires": "2027-01-11T19:11:30Z",
+  "bytes": 12912450,
+  "sha256": "58678ffe566f8cfe9a78fffdb1e2afdbfc5fbbb67472e90cab12f51fdcf73658"
+ },
+ {
+  "members": 9,
+  "id": 16633816271,
+  "artifact": "a02-tubes1-proposed-cert",
+  "run": 49013961900,
+  "source": "dbf9fa868c1fe817a3f8e48185482b1f5ba151c4",
+  "expires": "2027-01-11T19:07:14Z",
+  "bytes": 93652,
+  "sha256": "394e6022b61167b3e4b30ad9abaa983e2ba45f3bdd1223e6083d4ccaae307871"
+ },
+ {
+  "members": 1296,
+  "id": 16633786464,
+  "artifact": "a02-tubes1-proposed-bases",
+  "run": 49013961900,
+  "source": "dbf9fa868c1fe817a3f8e48185482b1f5ba151c4",
+  "expires": "2026-12-26T19:07:15Z",
+  "bytes": 41803611,
+  "sha256": "262f8250dc4c837611281e066ea1b94f32df4889415fce5d3e9d6209ed494373"
+ },
+ {
+  "members": 43,
+  "id": 16633439152,
+  "artifact": "a02-tubes1-comparison-1920",
+  "run": 49013961900,
+  "source": "dbf9fa868c1fe817a3f8e48185482b1f5ba151c4",
+  "expires": "2027-01-11T19:11:34Z",
+  "bytes": 25655820,
+  "sha256": "b1595e11d2d7e5c3de330fdd0272ebddb1447f83538c3947543597a963d9f97c"
+ },
+ {
+  "members": 3,
+  "id": 16633244376,
+  "artifact": "a02-time-replay",
+  "run": 49014374058,
+  "source": "843f5cc0b6a955642f9efa37553a8e6354f308c6",
+  "expires": "2027-01-11T19:10:06Z",
+  "bytes": 227593,
+  "sha256": "1f66072eb176b17c5fd2ccb8d5809570de14e34a539dc692a48dcdc087ef49b9"
+ },
+ {
+  "members": 4,
+  "id": 16634511437,
+  "artifact": "a02-b4-flight",
+  "run": 49015666530,
+  "source": "cefb8034eda9144c84785a5b15eb896a3d02dc45",
+  "expires": "2027-01-11T19:22:14Z",
+  "bytes": 7243,
+  "sha256": "073ff36dd6ce138a649eaf51b7311300362627b844d5186e76c2a8fff065ec32"
+ },
+ {
+  "members": 10,
+  "id": 16634387236,
+  "artifact": "a01-r2-classroom-pages",
+  "run": 49015704209,
+  "source": "ce9c413f9ca7c36692dfa3f3434f5aafea7dacc0",
+  "expires": "2027-01-06T19:24:15Z",
+  "bytes": 2387843,
+  "sha256": "b37e6b6d98538868acc682f244b7ab233ef91fc3593f8624576095e7d042fa78"
+ },
+ {
+  "members": 6,
+  "id": 16634293157,
+  "artifact": "a01-r2-classroom-native",
+  "run": 49015704209,
+  "source": "ce9c413f9ca7c36692dfa3f3434f5aafea7dacc0",
+  "expires": "2027-01-06T19:23:25Z",
+  "bytes": 616070,
+  "sha256": "d46c8e896d30c8385a10a280a29cd74d91bb6133bd4ea3d40ce8dab0b907106c"
+ },
+ {
+  "members": 22,
+  "id": 16633843434,
+  "artifact": "a01-r2-classroom-root",
+  "run": 49015704209,
+  "source": "ce9c413f9ca7c36692dfa3f3434f5aafea7dacc0",
+  "expires": "2027-01-06T19:24:55Z",
+  "bytes": 10234524,
+  "sha256": "857f39ceb369e804c2e4335f82ec00dbd75cc70d88e26d12eba05c2591a2cdf7"
+ },
+ {
+  "members": 4,
+  "id": 16634631646,
+  "artifact": "a02-time-replay",
+  "run": 49016078287,
+  "source": "1dd4d70b1d84be960a64f60dcfd84bfb6c244aaa",
+  "expires": "2027-01-11T19:26:47Z",
+  "bytes": 296111,
+  "sha256": "dba47d898698878621852d7a49b9cb783be20e0048568685558d82d591f02a53"
+ },
+ {
+  "members": 5,
+  "id": 16634352946,
+  "artifact": "a02-rigid-law-supplement",
+  "run": 49016302913,
+  "source": "d6dad10a73c0991ec05b61e0437426d1f8aceeaf",
+  "expires": "2027-01-11T19:28:34Z",
+  "bytes": 304657,
+  "sha256": "094ca6740916e2a7d2aa57f3e75329855b1493f2e25540a24d10cfa2ed4c17dc"
+ }
+]
