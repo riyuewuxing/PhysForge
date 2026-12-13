@@ -60,3 +60,17 @@ export function compactFormulaLines(source: string): string[] {
   const result=scan(source,'breaks');
   return result.safe?result.lines:[source];
 }
+
+/** Stage projector only. In E08 the two nonnegative powers are a single
+ * numerical sum with ONE unit. Keep the whole sum and its unit together;
+ * never convert it to two independently rounded or relabelled quantities.
+ * Other authored formulae and all export strings stay untouched. */
+export function stageReadoutLines(id:string, source:string, compact:boolean):string[] {
+  if(id==='grid-power'&&source.includes(String.raw`P_r+\Delta P=`)){
+    return compactFormulaLines(source).flatMap(row=>{
+      const match=/^(P_r\+\\Delta P=)(\d+\.\d+\+\d+\.\d+\\,\\mathrm W)$/.exec(row);
+      return match ? [match[1]!,match[2]!] : [row];
+    });
+  }
+  return compact?compactFormulaLines(source):[source];
+}

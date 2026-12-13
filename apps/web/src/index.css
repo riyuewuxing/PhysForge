@@ -2157,3 +2157,42 @@ input[type="range"].pf-slider::-moz-range-thumb {
     white-space:nowrap;
   }
 }
+
+/* A05. Keep the accepted widths and button footprints. On short T02
+   workbenches spend the spare header and inspector gutters on real canvas,
+   not an overlay. No change to story/fullscreen or flagship composition. */
+@media (min-width:601px) and (max-width:1100px) {
+  #root [data-model-id="thermo-cycles-kinetic-md"] > main > [data-testid="right-control-panel"] {
+    margin: 4px 4px 4px 3px; max-height: calc(100% - 8px);
+  }
+}
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"] {
+    --pf-shell-header: max(48px, calc(48 * var(--pf-ref-unit)));
+  }
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"] [data-testid="topbar"] > div:first-child { padding-top:0; }
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"] [data-testid="topbar-transport"] { top:50%; margin-top:calc(-22 * var(--pf-ref-unit)); }
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"] [data-testid="topbar-actions"] { margin-top:0; }
+  /* Do not place the sample editor on top of the gas disk population.
+     A real free lane remains between scope and inspector, even at 1000px. */
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"] [data-scalar-group] {
+    inset:auto max(6px, var(--pf-ref-edge)) calc(20 * var(--pf-ref-unit)) auto !important;
+    --pf-direct-local-rise: auto !important;
+    --pf-direct-local-fall: 100% !important;
+    --pf-direct-local-editor-left: calc(100% - var(--pf-direct-local-editor-width)) !important;
+  }
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"] [data-scalar-group] > button {
+    min-height:max(40px, calc(36 * var(--pf-ref-unit))) !important;
+  }
+}
+@media (min-width:1101px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-scalar-group] {
+    right:calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge)) !important;
+  }
+}
+/* The ledger should require one vertical page only, never a second vertical
+   scroll inside the first or a horizontal search for the power unit. */
+#root [data-model-id="em-transformer-grid"][data-app-mode="stage"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] {
+  max-height:none; overflow-y:visible;
+}
+#root [data-model-id="em-transformer-grid"][data-app-mode="stage"] [data-readout-id="grid-power"] .katex { white-space:normal; }

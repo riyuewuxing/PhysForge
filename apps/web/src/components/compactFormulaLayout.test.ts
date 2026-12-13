@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
-import { compactFormulaLines } from './compactFormulaLayout.js';
+import { compactFormulaLines, stageReadoutLines } from './compactFormulaLayout.js';
 
 describe('workbench-only formula reflow', () => {
   const r = String.raw;
@@ -31,5 +31,23 @@ describe('workbench-only formula reflow', () => {
   });
   it('preserves source order in gathered and nested gathered rows', () => {
     expect(valid(compactFormulaLines(r`\begin{gathered}x=0\\\begin{gathered}v=1\\a=0\end{gathered}\end{gathered}`))).toEqual(['x=0','v=1','a=0']);
+  });
+});
+
+describe('E08 projector power ledger',()=>{
+  it('keeps every digit, unit and operator in sequence, including zero-loss and high-load cases',()=>{
+    for(const [a,b] of [['92000.0','8000.0'],['100000.0','0.0'],['950000.0','50000.0']]){
+      const [lhs,rhs]=['P_r+\\Delta P=',a+'+'+b+'\\,\\mathrm W'];
+      const input='\\begin{gathered}P=100000.0\\,\\mathrm W\\\\'+lhs+rhs+'\\end{gathered}';
+      const out=stageReadoutLines('grid-power',input,false);
+      expect(out).toEqual(['P=100000.0\\,\\mathrm W',lhs,rhs]);
+      expect(out.join('')).toBe(compactFormulaLines(input).join(''));
+      for(const row of out)expect(()=>katex.renderToString(row,{throwOnError:true})).not.toThrow();
+      expect(stageReadoutLines('other',input,false)).toEqual([input]);
+    }
+  });
+  it('does not split the ideal transformer or nested equations',()=>{
+    const original='\\begin{gathered}P_0=1000\\,\\mathrm W\\\\P_1=950\\,\\mathrm W\\end{gathered}';
+    expect(stageReadoutLines('grid-power',original,false)).toEqual([original]);
   });
 });

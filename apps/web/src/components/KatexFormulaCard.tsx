@@ -1,7 +1,7 @@
 import React, { useMemo, useRef } from 'react';
 import { useReferenceFormulaFit } from './useReferenceFormulaFit.js';
 import katex from 'katex';
-import { compactFormulaLines } from './compactFormulaLayout.js';
+import { compactFormulaLines, stageReadoutLines } from './compactFormulaLayout.js';
 import type { FormulaDisplayItem } from '@physforge/sim-sdk';
 
 interface KatexFormulaCardProps {
@@ -33,12 +33,12 @@ function renderLatex(latex: string): string {
 
 /** Numeric values are a separate subtree. Updating telemetry cannot replace live scrub tokens. */
 const StageReadoutLine = React.memo(({ id, latex, compactReflow = false }: { id: string; latex: string; compactReflow?: boolean }) => {
-  const html = useMemo(() => (compactReflow ? compactFormulaLines(latex) : [latex]).map(renderLatex), [latex, compactReflow]);
+  const html = useMemo(() => stageReadoutLines(id, latex, compactReflow).map(renderLatex), [id, latex, compactReflow]);
   const row = useRef<HTMLDivElement>(null);
   useReferenceFormulaFit(row);
   // Keep the authored readout identity and original TeX. Only the selected
   // stage presentation rows gain independent visual break opportunities.
-  if (compactReflow) return <div ref={row} data-readout-id={id} data-source-substituted-latex={latex}>
+  if (compactReflow || html.length > 1) return <div ref={row} data-readout-id={id} data-source-substituted-latex={latex}>
     {html.map((markup, i) => <div key={i} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
       dangerouslySetInnerHTML={{ __html: markup }} />)}
   </div>;
