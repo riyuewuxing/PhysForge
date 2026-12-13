@@ -1,22 +1,339 @@
 {
+  "schema": "pf.v4.a04.stop.v1",
+  "snapshotUTC": "2026-12-13T17:59:00Z",
+  "state": "BLOCKED_EXTERNAL",
+  "waitingForUser": "WAITING_FOR_USER_PREVIEW_DECISION_ONLY",
+  "technicalSeal": false,
+  "productionReady": false,
+  "productionChanged": false,
+  "formalAcceptanceChanged": false,
+  "fullProductCompleted": false,
+  "overallPercentage": "UNKNOWN",
+  "scopedCandidateDelivered": true,
+  "adopted": false,
+  "productionAuthorization": false,
+  "decision": "Full closure is not granted by delivering an independent classroom preview candidate. See AUTHORITY.md for the three limited approvals. No new grant assumed.",
+  "repo": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-final-closure-a04-20261213",
+  "mission": {
+    "commit": "6fcc8c364f8958efa1bdb52eaa8faa3954535aa6",
+    "blob": "03157c0c27e77406babf8be52437d9ceb96bc000",
+    "inherited": "243ad0b3ff2b40c6de4c4f1e055283f40438ea66",
+    "priorProduct": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+    "previousWorkflow": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
+    "runs": [
+      49122727582,
+      49123319121
+    ]
+  },
   "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
-  "priorWeb": "48edbc795a257742db5f210468cba29acd8619d4",
-  "priorFile": "87a703a11e1a66922c37cb679a78ca746132e017",
-  "authority": "AUTHORITY.md",
-  "B4": "465538eb9fafb229af0cedaf04566d06e9a52065",
-  "b4Gate": 49138016166,
+  "workflow": "169841aae402cfc269276a394e0bd9d734af0c31",
+  "run": 49138301632,
+  "buildWorkflowPath": ".github/workflows/v4-a04-r18-freeze.yml",
+  "actualQA": {
+    "runner": "f12fd9d97657a59270ac2dc1ff21c77b1e2a4f69",
+    "runs": [
+      49138550549,
+      49138550604,
+      49138550570,
+      49138550529,
+      49138550536,
+      49138550685,
+      49138550537
+    ],
+    "supplement": [
+      49140581683,
+      49140878908,
+      49142757481
+    ]
+  },
+  "packaging": {
+    "source": "1da72803ed08e70b57b28369e4793e59f6234dba",
+    "run": 49139071123
+  },
+  "recovery": {
+    "source": "cac3470a437fca902ae2c979f264d0db4aabf52d",
+    "run": 49140088454,
+    "canonical": {
+      "name": "PhysForge-V4-465538eb-classroom.zip",
+      "bytes": 306817617,
+      "sha256": "104d965d5707ee977f21da99f1f9281ec297af5e3c34ea506f9019c7500364e2",
+      "members": 1551,
+      "native": 225,
+      "web": 1306
+    },
+    "manifest": "35902a7ea9033397921b2cf1e2f589f0048b5242bff0dc27698cdf3ed60999a6",
+    "mode": "RECOVER_EXISTING_BYTES_NO_NEW_BUILD"
+  },
+  "downloads": [
+    {
+      "id": 16686852203,
+      "name": "PhysForge-465538eb-four-classes",
+      "bytes": 4639851,
+      "sha256": "0b38761d81bc1fdfcf6b7652fd11535107b5b788e78da5450ceb7a5d84a38ec0",
+      "expiresUTC": "2027-03-13T17:23:16Z",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49140088454/artifacts/16686852203"
+    },
+    {
+      "id": 16686923065,
+      "name": "PhysForge-465538eb-single-rod",
+      "bytes": 1167249,
+      "sha256": "071de21f7773bb86d4f87560451e13f38fc922da926ced407d43e59412cb6ed8",
+      "expiresUTC": "2027-03-13T17:23:16Z",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49140088454/artifacts/16686923065"
+    },
+    {
+      "id": 16687090886,
+      "name": "PhysForge-V4-465538eb-classroom",
+      "bytes": 305517118,
+      "sha256": "6720fba6e1353ce2dc6e7823407c22abf90f47475c20776617e7b43fcbb8a1c0",
+      "expiresUTC": "2027-01-12T17:16:22Z",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49139071123/artifacts/16687090886"
+    },
+    {
+      "id": 16686852206,
+      "name": "PhysForge-465538eb-recovered",
+      "bytes": 43832334,
+      "sha256": "fc581dedb865fb0426f1f8ddc99395de53ec3e68977591a009d48685c879c81a",
+      "expiresUTC": "2027-03-13T17:23:16Z",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49140088454/artifacts/16686852206"
+    }
+  ],
+  "preview": {
+    "persistentSite": null,
+    "isolatedHTTP": [
+      "/",
+      "/PhysForge/"
+    ],
+    "isolatedPortLifetime": "Hosted test sessions terminated. HANDOFF.md contains optional local-only use URLs, not a deployed site.",
+    "offline": "unpack to a clean folder, open START.html or one allowed native/*.html",
+    "currentProduction": "https://riyuewuxing.github.io/PhysForge/",
+    "observedShell": "V3 not R18",
+    "oldProductionShellSha256": "ac37302ffe9d00bc0570959db14e13ee78a2eabb2d88863f5bb21dace671ad24",
+    "main": "30a8787454967049c373d80c4e18064dbbe1978e",
+    "oldDeploy": 45420910020,
+    "oldDeployArtifacts": 0,
+    "rollbackProduction": "UNAVAILABLE_NOT_AUTHORIZED",
+    "testRollback": "R11_INDEPENDENT_CLASSROOM_TO_R18_AND_BACK_SYNTHETIC_ONLY_2_BASES_7_PHASES"
+  },
   "formal": [
     176,
     258
   ],
+  "unsigned": 82,
   "flagships": [
     0,
     4
   ],
-  "state": "IN_PROGRESS",
-  "technicalSeal": false,
-  "productionReady": false,
-  "productionChanged": false,
-  "release": "NO_PERMISSION",
-  "purpose": "Fresh byte-for-byte rebuild required; a failed reproduction invalidates the corresponding browser handover."
+  "original": {
+    "models": [
+      42,
+      43
+    ],
+    "packs": [
+      5,
+      6
+    ],
+    "scenes": [
+      7,
+      10
+    ],
+    "views": [
+      296,
+      344
+    ],
+    "originalVaultExit": 1,
+    "mixedTypes": "HISTORICAL_TS2322_3_NOT_RERUN",
+    "priorB4": "MISMATCH_RETAINED",
+    "legacy": 220,
+    "intersection": 54,
+    "union": 248,
+    "unionWithProfile": 222,
+    "unsignedWithProfile": 56,
+    "unsignedWithoutProfile": 26,
+    "heldRows": 31,
+    "countOnly": 2,
+    "attemptedOperationsOnHeld": 0
+  },
+  "classroom": {
+    "modelCount": 42,
+    "profileCount": 225,
+    "profiles": {
+      "PAUSED_0": 2,
+      "FULL_ADVANCE": 142,
+      "FULL_FROZEN": 43,
+      "COLD_0": 5,
+      "RESTRICTED_OBSERVE": 10,
+      "FULL_SPATIAL": 9,
+      "RESTRICTED_STEP": 14
+    },
+    "packs": 6,
+    "scenes": 10,
+    "authorizedIndependentTypeWitness": true,
+    "nonzeroFiles": 227,
+    "tests": 1432,
+    "entryRows": 675,
+    "directPerHost": [
+      194,
+      194,
+      194
+    ],
+    "channelsCompared": 34116,
+    "viewRows": 455,
+    "canonicalImages": 1592,
+    "additionalPortableRows": 388,
+    "teacherDeliverables": 2640,
+    "heldClips": 138,
+    "movingClips": 302,
+    "web": [
+      {
+        "base": "/",
+        "gzip": 347135,
+        "files": 653,
+        "sameWeb": true,
+        "entry": "56b2517a8bd51526f3588fb7eaf0f799006a3771fc25915c54b1cbfd73321a3d",
+        "worker": "07a9e831959962e2f2dd6ca00037121ad3562bb7860c39380e1293c3b2f16751",
+        "manifest": "860a5daad151bef1548475bc53068988708c7b20e474bdde839252bde3cfe3cc"
+      },
+      {
+        "base": "/PhysForge/",
+        "gzip": 347160,
+        "files": 653,
+        "sameWeb": true,
+        "entry": "03f85511a451edb2436c08bbdffa21f036a40ea804a2bd1af845f7ddd86a0b38",
+        "worker": "8215e28269eddccb6370e288fd422960837d3cc81cf0c998ebc5e54f72ae585d",
+        "manifest": "b6b8249fecca4bdfc597719207b0a76f44878ffcafe9c4bb969c0757409c0a92"
+      }
+    ],
+    "native": {
+      "files": 225,
+      "totalBytes": 481391717,
+      "shaMatchR15": 225
+    },
+    "B4": {
+      "run": 49138016166,
+      "independentFingerprintOnly": true,
+      "inheritedScriptModified": false,
+      "sixRangeB": [
+        2402041,
+        2402048
+      ],
+      "capExclusive": 2500000,
+      "hostEntries": 18,
+      "comparisons": 1545
+    }
+  },
+  "cloudGates": 18,
+  "gateClassesIncludingExternal": {
+    "REPLAY_AND_MATCH": 9,
+    "DIRECT_SCOPED": 4,
+    "APPROVAL_HOLD": 2,
+    "SCOPE_HOLD": 2,
+    "BELOW_TARGET": 1,
+    "NOT_RUN": 1
+  },
+  "gateDetail": "GATE_MATRIX.json",
+  "gateCountNote": "Evidence methods are not a full pass tally. Original area target remains open in E and T02-R.",
+  "runs": {
+    "runs": 50,
+    "success": 47,
+    "jobs": 179,
+    "jobsSuccess": 174,
+    "artifacts": 309
+  },
+  "supplementalFindings": {
+    "areaLegacy": "NOT_CLEARED_72_85",
+    "thermal1024": {
+      "initialPercent": 65.81,
+      "withoutParameterPanel": 84.62,
+      "presetsRestored": 7,
+      "run": 49142757481
+    },
+    "software": {
+      "targetHz": 60,
+      "sustained": false,
+      "displaySignalHz": [
+        46.19924,
+        36.98678
+      ],
+      "physicalAndGLHz": [
+        57.45109,
+        50.94532
+      ],
+      "viewports": [
+        "1280x720",
+        "1920x1080"
+      ],
+      "rgbaComparisons": 66,
+      "backend": "Chromium SwiftShader not physical graphics"
+    }
+  },
+  "external": {
+    "physicalGPU": "NOT_RUN",
+    "iPad": "NOT_RUN",
+    "physicalProjector": "NOT_RUN",
+    "realBYOK": "NOT_RUN",
+    "realAccounts": "NOT_ACCESSED",
+    "realArchives": "NOT_ACCESSED",
+    "productionDeploy": "NOT_AUTHORIZED"
+  },
+  "blocks": [
+    [
+      "WAITING_FOR_USER",
+      "465538eb scoped classroom preview adoption only; append exact decision if received. Does not release, sign, open protected scope or change old gates."
+    ],
+    [
+      "SCOPE_HOLD",
+      "No reconstruction of protected originals. Only lawful original authority can dispose of those gates; independent alternatives already exercised."
+    ],
+    [
+      "LAYOUT_HOLD",
+      "Keep approved enlarged and obstruction-safe layout. Do not claim original static or narrow T02 area approval."
+    ],
+    [
+      "PERFORMANCE",
+      "Software 60 Hz still fails. Only equivalent-quality evidence can change it. Need authorized hardware for physical display facts; do not overwrite software results."
+    ],
+    [
+      "HARDWARE",
+      "Only unique hardware/real provider facts; no broad manual Web acceptance transferred to user."
+    ],
+    [
+      "RELEASE",
+      "No production authority or safe immutable production rollback. Exact prerequisites and staged verification in RELEASE_ROLLBACK.md."
+    ]
+  ],
+  "evidenceParent": "053b8b5e60061a6b1889a314c46f740b51e51469",
+  "index": [
+    "HANDOFF.md",
+    "FINAL_REPORT.md",
+    "AUTHORITY.md",
+    "AUTHORITY_TRACE.json",
+    "PRODUCT_HISTORY.json",
+    "COVERAGE.json",
+    "GATE_MATRIX.json",
+    "KEYS.json",
+    "ENTRIES.json",
+    "VIEWS.json",
+    "PORTABLE.json",
+    "TEACHER.json",
+    "RECEIPTS.json",
+    "RUN_INDEX.json",
+    "REUSE.md",
+    "L3_DISCOVERY.json",
+    "B4_FINGERPRINTS.json",
+    "FINAL_CLOCKS.json",
+    "MOTION_AND_LENS.json",
+    "E10_PROJECTOR.json",
+    "VISUAL_AUDIT.json",
+    "GEOMETRY.json",
+    "THERMAL_PANEL.json",
+    "FORMULA_PANEL.json",
+    "CLASSROOM_CHECKS.json",
+    "LC-RLC.md",
+    "DELIVERY_HASHES.json",
+    "RELEASE_ROLLBACK.md",
+    "PACKAGE_RECIPE.json",
+    "recovery/RECONSTRUCT.json"
+  ]
 }
