@@ -1,0 +1,18 @@
+{
+  "source": "8adfde5f487acb218f9c6805896faf5f2825148c",
+  "alias": "apps/singlefile-exporter/export.mjs",
+  "aliasOld": "8e956345c1de20bb1390aa4445e20b1d83211b27",
+  "aliasNew": "4bd56f007a2130fddc86f84c25bd67384a000368",
+  "old": "        '@physforge/target-plugin': pluginEntry",
+  "new": "        '@physforge/target-plugin': pluginDirName === 'em-3d-magnetic-fields'\n          ? path.resolve(repoRoot, 'simulations', pluginDirName, 'sideLesson.ts')\n          : pluginEntry",
+  "add": "simulations/em-3d-magnetic-fields/sideLesson.ts",
+  "addBlob": "9fbf18a4a76acf39a6b8f7eb1d24cd427677bfb9",
+  "commands": [
+    "python3 side-proof.py <isolated-root> before",
+    "place exact sideLesson.ts once on the permitted branch",
+    "python3 side-proof.py <isolated-root> apply",
+    "python3 side-proof.py <isolated-root> after"
+  ],
+  "governance": "No direct physical drag on direction-only 2D arrows; particle initial q/m and both velocity components, t=0 and unmasked only, owned by visible triad. No three runtime import. No changes to plugin or Web. No new template reference.",
+  "controls": "Compare pre/post HTML digests for unchanged whole and allowed limited key representatives. All nine affected offline pages require actual on-stage input, turn/reload and file fingerprint; Web 3D still requires real ray input. Source equivalence alone is not runtime acceptance. Original B4 historical pin still red."
+}
