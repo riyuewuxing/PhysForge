@@ -1,0 +1,297 @@
+{
+  "reference": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+  "legacyRun": 49114683139,
+  "sourceBlobs": {
+    "apps/singlefile-exporter/src/SingleFileApp.tsx": "1748b86cba76a53284782cd84ca77709b7e44ed6",
+    "apps/singlefile-exporter/export.mjs": "4bd56f007a2130fddc86f84c25bd67384a000368",
+    "scripts/audit-v4-p03-b4-cap.mjs": "2f373a5f7d41062c38dcf75fa902ebd877210812"
+  },
+  "approved": true,
+  "rows": [
+    [
+      "builder-mechanics-lab/inelastic-collision.html",
+      "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+      2402042
+    ],
+    [
+      "builder-mechanics-lab/ideal-spring-oscillator.html",
+      "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+      2402046
+    ],
+    [
+      "builder-mechanics-lab/elastic-equal-mass.html",
+      "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194",
+      2402041
+    ],
+    [
+      "builder-mechanics-lab/atwood-udwadia-analytical.html",
+      "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787",
+      2402048
+    ],
+    [
+      "builder-mechanics-lab/newtons-cradle-chain.html",
+      "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+      2402043
+    ],
+    [
+      "builder-mechanics-lab/incline-slide-impact.html",
+      "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+      2402043
+    ]
+  ],
+  "scope": "A04-classroom-v1",
+  "only": "Independent 42-model classroom branch. NOT the former cap gate; NOT historical sign-off or production.",
+  "authority": "AUTHORITY.md §2; 2026-12-14 00:39 UTC+8",
+  "legacy": {
+    "script": "scripts/audit-v4-p03-b4-cap.mjs",
+    "sha": "2f373a5f7d41062c38dcf75fa902ebd877210812",
+    "failure": 49114683139,
+    "result": "MISMATCH_PRESERVED"
+  },
+  "newGate": "scripts/audit-v4-a04-b4-classroom.mjs",
+  "cleanRebuild": [
+    49132656804,
+    49134269855,
+    49135445247
+  ],
+  "strictBelow": 2500000,
+  "proof": {
+    "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+    "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+    "unitRun": 49135445247,
+    "unitArtifact": 16685630167,
+    "unitFiles": "simulations/mech-free-sandbox/*.test.ts",
+    "unitFilesFound": 12,
+    "unitAssertions": 55,
+    "unitFailures": 0,
+    "web": 49135973557,
+    "file": 49135973562,
+    "scriptSource": "ec8cdc5c1c15d7853447c8971ba1bae8fbc218b8",
+    "reference": 49099333703,
+    "columns": [
+      "actual host",
+      "key",
+      "summary ZIP ID",
+      "views.json row",
+      "image stages",
+      "matched channels",
+      "trusted edit kind",
+      "animation observations",
+      "additional 15-step cradle samples"
+    ],
+    "rows": [
+      [
+        "pages",
+        "builder-mechanics-lab/incline-slide-impact",
+        16686565244,
+        3,
+        6,
+        55,
+        "trusted spatial",
+        6,
+        0
+      ],
+      [
+        "pages",
+        "builder-mechanics-lab/inelastic-collision",
+        16685971179,
+        3,
+        6,
+        45,
+        "trusted spatial",
+        7,
+        0
+      ],
+      [
+        "pages",
+        "builder-mechanics-lab/ideal-spring-oscillator",
+        16685971179,
+        4,
+        6,
+        50,
+        "trusted on-diagram number",
+        6,
+        0
+      ],
+      [
+        "root",
+        "builder-mechanics-lab/newtons-cradle-chain",
+        16685599067,
+        4,
+        11,
+        255,
+        "trusted on-diagram number",
+        6,
+        12
+      ],
+      [
+        "pages",
+        "builder-mechanics-lab/elastic-equal-mass",
+        16685532907,
+        3,
+        6,
+        45,
+        "trusted spatial",
+        8,
+        0
+      ],
+      [
+        "pages",
+        "builder-mechanics-lab/atwood-udwadia-analytical",
+        16685532907,
+        4,
+        6,
+        65,
+        "trusted on-diagram number",
+        7,
+        0
+      ],
+      [
+        "root",
+        "builder-mechanics-lab/elastic-equal-mass",
+        16685364348,
+        3,
+        6,
+        45,
+        "trusted spatial",
+        7,
+        0
+      ],
+      [
+        "root",
+        "builder-mechanics-lab/atwood-udwadia-analytical",
+        16685364348,
+        4,
+        6,
+        65,
+        "trusted on-diagram number",
+        6,
+        0
+      ],
+      [
+        "pages",
+        "builder-mechanics-lab/newtons-cradle-chain",
+        16684994907,
+        4,
+        11,
+        255,
+        "trusted on-diagram number",
+        6,
+        12
+      ],
+      [
+        "root",
+        "builder-mechanics-lab/inelastic-collision",
+        16684933961,
+        3,
+        6,
+        45,
+        "trusted spatial",
+        8,
+        0
+      ],
+      [
+        "root",
+        "builder-mechanics-lab/ideal-spring-oscillator",
+        16684933961,
+        4,
+        6,
+        50,
+        "trusted on-diagram number",
+        7,
+        0
+      ],
+      [
+        "native",
+        "builder-mechanics-lab/elastic-equal-mass",
+        16685657352,
+        3,
+        6,
+        45,
+        "trusted spatial",
+        17,
+        0
+      ],
+      [
+        "native",
+        "builder-mechanics-lab/atwood-udwadia-analytical",
+        16685657352,
+        4,
+        6,
+        65,
+        "trusted on-diagram number",
+        18,
+        0
+      ],
+      [
+        "native",
+        "builder-mechanics-lab/newtons-cradle-chain",
+        16685342234,
+        4,
+        11,
+        255,
+        "trusted on-diagram number",
+        21,
+        12
+      ],
+      [
+        "native",
+        "builder-mechanics-lab/inelastic-collision",
+        16685303539,
+        3,
+        6,
+        45,
+        "trusted spatial",
+        17,
+        0
+      ],
+      [
+        "native",
+        "builder-mechanics-lab/ideal-spring-oscillator",
+        16685303539,
+        4,
+        6,
+        50,
+        "trusted on-diagram number",
+        17,
+        0
+      ],
+      [
+        "native",
+        "builder-mechanics-lab/incline-slide-impact",
+        16685237557,
+        3,
+        6,
+        55,
+        "trusted on-diagram number",
+        15,
+        0
+      ],
+      [
+        "root",
+        "builder-mechanics-lab/incline-slide-impact",
+        16686177349,
+        3,
+        6,
+        55,
+        "trusted spatial",
+        6,
+        0
+      ]
+    ],
+    "sampledComparisons": 1545,
+    "endOfTrack": {
+      "actualStopS": 3.000000000000044,
+      "initialJ": 13.908,
+      "finalJ": 13.84790567273334,
+      "numericalDifferenceJ": -0.06009432726666,
+      "existingThresholdJ": 0.07,
+      "kineticJ": 65.72487467402652,
+      "potentialJ": -51.87696900129318,
+      "lastBallVy": -11.065701484680176,
+      "railClearanceM": 3.1895978546142576,
+      "note": "有限水平导轨，非摆绳。整球越端后进入自由运动。原点取导轨面，势能可负；接触及步长误差有界且非零，不能用动能增加声称碰撞增能。",
+      "manualSteps": 180
+    }
+  }
+}
