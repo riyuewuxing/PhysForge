@@ -54,7 +54,7 @@ try{
       const el=document.querySelector('[data-testid=three-stage-container]'),samples=[],started=performance.now();
       const take=()=>{
         const t=performance.now()-started,d=el.dataset,pose=JSON.parse(d.magneticRendered),pt=JSON.parse(d.e10ParticleProjection);
-        samples.push([t,pose.t,pt.visible,d.e10Raster,+d.e10RenderArea,...window.work]);
+        samples.push([t,pose.t,pt.visible,d.e10Raster,+d.e10RenderArea,...window.work,Number(d.e10MaskArea||0)]);
         if(t<14200)requestAnimationFrame(take);else resolve(samples);
       };
       requestAnimationFrame(take);
@@ -63,9 +63,9 @@ try{
     const groups={};
     for(let i=1;i<a.length;i++){
       const [u,t,inView,raster,pix]=a[i],prev=a[i-1],key=raster+':'+(inView?'center':'tail'),g=groups[key]??={intervals:0,advanceGL:0,wall:0,calls:0,triangles:0,pixels:0};
-      g.intervals++;g.advanceGL+=Number(t>prev[1]&&a[i][5]>prev[5]);g.wall+=u-prev[0];g.calls+=a[i][5]-prev[5];g.triangles+=(a[i][6]-prev[6])/3;g.pixels+=pix;
+      g.intervals++;g.advanceGL+=Number(t>prev[1]&&a[i][5]>prev[5]);g.wall+=u-prev[0];g.calls+=a[i][5]-prev[5];g.triangles+=(a[i][6]-prev[6])/3;g.pixels+=pix;g.maskedArea=(g.maskedArea||0)+a[i][10];
     }
-    for(const v of Object.values(groups)){v.Hz=v.advanceGL*1000/v.wall;for(const k of ['triangles','pixels','calls'])v[k]/=v.intervals;}
+    for(const v of Object.values(groups)){v.Hz=v.advanceGL*1000/v.wall;for(const k of ['triangles','pixels','calls','maskedArea'])v[k]/=v.intervals;}
     report.groups=groups;save();console.log(JSON.stringify({width,kind,screen,groups}));
     assert.ok(Object.values(groups).some(g=>g.advanceGL>2));
     await p.close();

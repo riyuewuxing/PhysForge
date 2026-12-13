@@ -1649,6 +1649,7 @@
   "apps/web/src/stage/dynamicTubeTrail.test.ts",
   "apps/web/src/stage/e10ComponentDamage.test.ts",
   "apps/web/src/stage/e10Exterior.test.ts",
+  "apps/web/src/stage/e10Footprint.test.ts",
   "apps/web/src/stage/e10FrameDamage.test.ts",
   "apps/web/src/stage/e10PoseClock.test.ts",
   "apps/web/src/stage/e10SceneFocus.test.ts",

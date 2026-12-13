@@ -1,0 +1,155 @@
+// MIT. Finite-solenoid screen coverage only. Compute a conservative union of
+// old and new moving primitive footprints; never approximate material, depth
+// order or sample count. The original scene draws complete pixels inside it.
+import * as THREE from 'three';
+
+type Rect={x:number;y:number;width:number;height:number};
+type ScreenBox={x0:number;y0:number;x1:number;y1:number};
+const STRIDE=16;
+const MAX_RECTS=256;
+
+export class E10Footprint {
+  private old:ScreenBox[]|null=null;
+  private readonly local=new THREE.Matrix4();
+  private readonly vp=new THREE.Matrix4();
+  private readonly p=new THREE.Vector4();
+  private readonly size=new THREE.Vector3();
+  private readonly maskScene=new THREE.Scene();
+  private readonly camera=new THREE.Camera();
+  private readonly data=new THREE.BufferAttribute(new Float32Array(MAX_RECTS*6*3),3).setUsage(THREE.DynamicDrawUsage);
+  private readonly geometry=new THREE.BufferGeometry();
+  private readonly material=new THREE.ShaderMaterial({
+    colorWrite:false,depthTest:false,depthWrite:false,stencilWrite:true,
+    stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp,
+    vertexShader:'void main(){ gl_Position=vec4(position,1.0); }',
+    fragmentShader:'void main(){ gl_FragColor=vec4(0.0); }'
+  });
+  private cells=new Uint8Array();
+  private nx=0;
+  private ny=0;
+  private live=false;
+  private w=0;
+  private h=0;
+  get fraction():number {
+    if (!this.live) return 1;
+    let k=0;for(const v of this.cells)k+=v;
+    return k/this.cells.length;
+  }
+  constructor(){
+    this.geometry.setAttribute('position',this.data);
+    const mesh=new THREE.Mesh(this.geometry,this.material);
+    mesh.frustumCulled=false;
+    this.maskScene.add(mesh);
+  }
+  dispose():void{this.geometry.dispose();this.material.dispose();this.invalidate();}
+  invalidate():void{this.live=false;this.old=null;}
+
+  // x and y are NDC (not CSS pixels), padded boxes for static tubes.
+  overlaps(left:number,right:number,bottom:number,top:number):boolean{
+    if(!this.live)return true;
+    const l=Math.max(0,Math.floor((1+left)*this.w/(2*STRIDE)));
+    const r=Math.min(this.nx-1,Math.floor((1+right)*this.w/(2*STRIDE)));
+    const b=Math.max(0,Math.floor((1-top)*this.h/(2*STRIDE)));
+    const t=Math.min(this.ny-1,Math.floor((1-bottom)*this.h/(2*STRIDE)));
+    for(let y=b;y<=t;y++)for(let x=l;x<=r;x++)if(this.cells[y*this.nx+x])return true;
+    return false;
+  }
+
+  prepare(camera:THREE.Camera,objects:readonly THREE.Object3D[],width:number,height:number,dpr:number,damage:Rect|null):boolean{
+    this.live=false;
+    if(!(width>0&&height>0&&dpr>0&&Number.isFinite(width+height+dpr))){this.invalidate();return false;}
+    const old=this.old,boxes:ScreenBox[]=[];
+    this.old=null;
+    const pad=Math.max(3,3/dpr);
+    this.vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+    let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity,valid=true;
+    const project=()=>{
+      const {x,y,z,w}=this.p;
+      if(!(w>.001&&Math.abs(z)<.999999*w&&Number.isFinite(x+y+z+w))){valid=false;return;}
+      const sx=(x/w+1)*width/2,sy=(1-y/w)*height/2;
+      x0=Math.min(x0,sx);x1=Math.max(x1,sx);y0=Math.min(y0,sy);y1=Math.max(y1,sy);
+    };
+    const flush=()=>{
+      const a=Math.max(0,Math.floor(x0-pad)),b=Math.max(0,Math.floor(y0-pad)),
+        c=Math.min(width,Math.ceil(x1+pad)),d=Math.min(height,Math.ceil(y1+pad));
+      if(c>a&&d>b)boxes.push({x0:a,y0:b,x1:c,y1:d});
+      x0=y0=Infinity;x1=y1=-Infinity;
+    };
+    for(const root of objects){
+      if(!root.visible)continue;
+      root.updateWorldMatrix(true,true);
+      root.traverseVisible(o=>{
+        if(!valid||o instanceof THREE.Group||o instanceof THREE.ArrowHelper)return;
+        if(o instanceof THREE.Sprite){
+          if(!o.material.sizeAttenuation||o.material.rotation!==0||o.center.x!==.5||o.center.y!==.5){valid=false;return;}
+          const center=this.size.setFromMatrixPosition(o.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+          const {x,y,z}=center;
+          this.size.setFromMatrixScale(o.matrixWorld);
+          for(const a of [-.5,.5])for(const b of [-.5,.5]){
+            this.p.set(x+a*this.size.x,y+b*this.size.y,z,1).applyMatrix4(camera.projectionMatrix);
+            project();
+          }
+          flush();return;
+        }
+        if(!(o instanceof THREE.Mesh)||o.morphTargetInfluences||o instanceof THREE.InstancedMesh||o instanceof THREE.SkinnedMesh){valid=false;return;}
+        const g=o.geometry,pos=g.getAttribute('position');
+        if(!(pos instanceof THREE.BufferAttribute)||g.drawRange.start!==0){valid=false;return;}
+        if(!g.drawRange.count)return;
+        this.local.multiplyMatrices(this.vp,o.matrixWorld);
+        const tail=o.name==='magnetic-particle-trail'||o.name==='magnetic-particle-trail-halo';
+        // Trail: six vertices/ring, 36 indices/link. Keep the connecting
+        // ring in BOTH adjacent blocks (not just the two disjoint AABBs).
+        const count=tail?6*(1+g.drawRange.count/36):pos.count;
+        if(!Number.isInteger(count)||count>pos.count||count<1){valid=false;return;}
+        for(let i=0;i<count;){
+          const end=tail?Math.min(i+9*6,count):count;
+          for(let j=i;j<end;j++){
+            this.p.set(pos.getX(j),pos.getY(j),pos.getZ(j),1).applyMatrix4(this.local);project();
+          }
+          flush();if(end===count)break;i=end-6;
+        }
+      });
+    }
+    if(!valid||boxes.length>MAX_RECTS/2)return false;
+    this.old=boxes;
+    if(!damage||!old)return false;
+    this.w=width;this.h=height;
+    this.nx=Math.ceil(width/STRIDE);this.ny=Math.ceil(height/STRIDE);
+    if(this.cells.length!==this.nx*this.ny)this.cells=new Uint8Array(this.nx*this.ny);
+    this.cells.fill(0);
+    let n=0;
+    for(const box of old.concat(boxes)){
+      const l=Math.max(box.x0,damage.x),r=Math.min(box.x1,damage.x+damage.width),
+        t=Math.max(box.y0,damage.y),b=Math.min(box.y1,damage.y+damage.height);
+      if(l>=r||t>=b)continue;
+      for(let y=Math.floor(t/STRIDE);y<Math.ceil(b/STRIDE);y++)
+        this.cells.fill(1,y*this.nx+Math.floor(l/STRIDE),y*this.nx+Math.ceil(r/STRIDE));
+      const u=2*l/width-1,v=2*r/width-1,s=1-2*t/height,q=1-2*b/height;
+      this.data.setXYZ(n++,u,q,0);this.data.setXYZ(n++,v,q,0);this.data.setXYZ(n++,v,s,0);
+      this.data.setXYZ(n++,u,q,0);this.data.setXYZ(n++,v,s,0);this.data.setXYZ(n++,u,s,0);
+    }
+    if(!n)return false;
+    this.geometry.setDrawRange(0,n);this.data.needsUpdate=true;
+    return this.live=true;
+  }
+
+  draw(renderer:THREE.WebGLRenderer,renderScene:()=>void):void{
+    if(!this.live){renderScene();return;}
+    const s=renderer.state.buffers.stencil,gl=renderer.getContext(),clear=renderer.autoClear;
+    try{
+      // Keep the existing color samples outside the stencil. The normal
+      // opaque texture backdrop is drawn first inside; depth is rebuilt.
+      renderer.autoClear=false;s.setMask(0xff);s.setClear(0);
+      renderer.state.buffers.depth.setMask(true);
+      renderer.clear(false,true,true);
+      renderer.render(this.maskScene,this.camera);
+      s.setTest(true);s.setMask(0);
+      s.setFunc(gl.EQUAL,1,0xff);s.setOp(gl.KEEP,gl.KEEP,gl.KEEP);
+      s.setLocked(true);
+      renderScene();
+    }finally{
+      s.setLocked(false);s.setTest(false);s.setMask(0xff);
+      renderer.autoClear=clear;
+    }
+  }
+}

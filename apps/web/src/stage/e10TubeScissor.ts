@@ -59,7 +59,8 @@ export class E10TubeScissor {
   }
 
   render(group: THREE.Group, camera: THREE.Camera, clip: Rect,
-    width: number, height: number, dpr: number, draw: () => void) {
+    width: number, height: number, dpr: number, draw: () => void,
+    coverage?:{overlaps:(l:number,r:number,b:number,t:number)=>boolean}) {
     if (!(width > 0 && height > 0 && dpr > 0 && clip.width > 0 && clip.height > 0) ||
         ![width,height,dpr,clip.x,clip.y,clip.width,clip.height].every(Number.isFinite)) {
       draw(); return;
@@ -98,6 +99,8 @@ export class E10TubeScissor {
         for (let k = 0; k < e.blocks.length; k += 4) {
           const v = e.blocks;
           if (v[k]! > r || v[k+1]! < l || v[k+2]! > t || v[k+3]! < b) continue;
+          if(coverage&&!coverage.overlaps(v[k]!-2*pad/width,v[k+1]!+2*pad/width,
+            v[k+2]!-2*pad/height,v[k+3]!+2*pad/height))continue;
           const first = k / 4 * STRIDE;
           // A single entry in the material array: Three sorts with the same
           // mesh identity, depth and material id. The stable order within it

@@ -7,6 +7,7 @@ import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRe
 import { getPixelsPerMeter, isSimulationPluginV3, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type ThreeSceneBridge, type Viewport } from '@physforge/sim-sdk';
 import { DynamicTubeTrail } from './dynamicTubeTrail.js';
 import { E10PoseClock } from './e10PoseClock.js';
+import { E10Footprint } from './e10Footprint.js';
 import { E10TubeScissor } from './e10TubeScissor.js';
 import { E10FrameDamage } from './e10FrameDamage.js';
 import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraDirection, separateScreenLabelBoxes } from './cameraMorphController.js';
@@ -441,7 +442,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let flatNotified = false;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: isMag3d });
+      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: isMag3d, stencil: isMag3d });
     } catch {
       morphPropsRef.current.onWebGLFallback?.();
       return;
@@ -644,6 +645,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     // Project spatially coherent bounds separately before taking ONE screen-space union.
     // A world-space AABB between widely separated depths can cover untouched pixels.
     // The lists/tube/quality, clear, depth, draw order and number of render passes stay unchanged.
+    const footprint=e10Damage&&renderer.getContext().getContextAttributes()?.stencil?new E10Footprint():null;
+    const e10Moving=[marker,velocityArrow,magneticFieldArrow,lorentzForceArrow,trailGroup];
     const e10Tubes = isMag3d ? new E10TubeScissor() : null;
     const e10PartBounds=isMag3d?Array.from({length:5+Math.ceil(301/24)},()=>new THREE.Box3()):[];
     const movingCenter=new THREE.Vector3(),movingScale=new THREE.Vector3();
@@ -659,7 +662,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     const onContextLost = (event: Event) => {
       event.preventDefault();
       contextLost = true;
-      e10Damage?.invalidate();
+      e10Damage?.invalidate();footprint?.invalidate();
       morphPropsRef.current.onWebGLFallback?.();
     };
     const onContextRestored = () => {
@@ -1145,6 +1148,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         sphereGeo.dispose();
         sphereMat.dispose();
         disposeObjectResources(grid);
+        footprint?.dispose();
         magneticBackdrop?.dispose();
         environmentTarget?.dispose();
         pmremGenerator?.dispose();
@@ -1639,16 +1643,25 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         delete container.dataset.e10RenderArea;
         delete container.dataset.e10Raster;
       }
+      const masked=!!(footprint&&e10Damage&&!e10Damage.canKeepStaticPixels&&
+        frameParams.geometryType==='finite-solenoid'&&scene.background===magneticBackdrop&&magneticBackdrop&&
+        footprint.prepare(renderCamera,e10Moving,rw,rh,renderer.getPixelRatio(),damage));
+      if(footprint){
+        if(!damage&&!masked)footprint.invalidate();
+        if(masked)container.dataset.e10MaskArea=String(footprint.fraction);
+        else delete container.dataset.e10MaskArea;
+      }
       if(damage){
         // Clear and redraw the SAME complete scene and ordering inside the union.
         // Keep the original viewport, antialiasing, samples, tone mapping and every layer.
         renderer.setScissor(damage.x,rh-damage.y-damage.height,damage.width,damage.height);
         renderer.setScissorTest(true);
         try {
-          if (e10Tubes) {
-            e10Tubes.render(staticGroup, renderCamera, damage, rw, rh, renderer.getPixelRatio(),
-              () => renderer.render(scene, renderCamera));
-          } else renderer.render(scene, renderCamera);
+          const region=damage;
+          const draw=()=>renderer.render(scene, renderCamera);
+          const compose=()=>e10Tubes?e10Tubes.render(staticGroup, renderCamera, region, rw, rh,
+            renderer.getPixelRatio(),draw,masked&&footprint?footprint:undefined):draw();
+          if(masked&&footprint)footprint.draw(renderer,compose);else compose();
         } finally { renderer.setScissorTest(false); }
       }else if(!e10Damage?.canKeepStaticPixels){
         renderer.render(scene,renderCamera);

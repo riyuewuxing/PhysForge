@@ -41,7 +41,7 @@ try{
  const load=s=>server.ssrLoadModule('/'+s);
  const {WorkspaceVaultStore,searchGlobalEntries}=await load('packages/workspace-vault/src/index.ts');
  const {normalizeToSceneDsl}=await load('packages/ai-copilot/src/index.ts');
- const {simulationCatalog}=await load('simulations/catalog.ts');
+ const {simulationCatalog,resolveCanonicalModelId}=await load('simulations/catalog.ts');
  const {simulationPlugins}=await load('simulations/registry.ts');
  for(const rows of [simulationCatalog,simulationPlugins]){
    assert.deepEqual(rows.map(r=>r.meta.id).sort(),scope.models);
@@ -59,8 +59,8 @@ try{
  const ids=new Set(scope.allowed.map(r=>r.id));
  for(const file of scope.packs){
   const p=JSON.parse(fs.readFileSync('content/teaching-packs/'+file));
-  for(const v of [...p.poeWorksheets,...p.variantQuestions])assert.ok(ids.has(v.modelId+'/'+v.presetId));
-  for(const v of p.misconceptions)assert.ok(ids.has(v.counterExampleModelId+'/'+v.counterExamplePresetId));
+  for(const v of [...p.poeWorksheets,...p.variantQuestions])assert.ok(ids.has(resolveCanonicalModelId(v.modelId)+'/'+v.presetId));
+  for(const v of p.misconceptions)assert.ok(ids.has(resolveCanonicalModelId(v.counterExampleModelId)+'/'+v.counterExamplePresetId));
  }
  report.vault={models:models.length,searchableModels:models.length,merged,restored:restored.length,searchablePresets:hits.length,sha256:hash(zip)};
  report.original={models:'42/43',packs:'5/6',scenes:'7/10',canonicalExit:1};
