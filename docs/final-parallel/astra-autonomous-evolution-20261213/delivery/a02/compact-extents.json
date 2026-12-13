@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "base": "9a62eaf1f02e285ffb5d4e5420836ab528d0bb4a",
+  "fdtd": {
+    "path": "simulations/wave-2d-ripple-fdtd/diagram.ts",
+    "baseBlob": "f51e8f17d381150f1f0ecdb0e235ceca730451ce",
+    "scope": "compact screen profile only; no engine/IR changes"
+  },
+  "apply": [
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "          const labelOutsideLeft = bohrCompactHover ||",
+      "          // Keep the idle value by its true origin, but on the quiet side\n          // of the friction arrow / off the pressure-axis 100 kPa tick.\n          const compactCaption=vp.width<=1250&&vp.height<=700;\n          const stillBlock=compactCaption&&p.meta.id==='mech-block-conveyor'&&h.id==='block-initial-velocity'&&\n            pm.systemMode==='conveyor'&&Number(pm.blockInitialV)===0;\n          const levelTube=compactCaption&&p.meta.id==='thermo-piston-gas-laws'&&h.id==='tube-tilt'&&Number(pm.tubeTiltDeg)===0;\n          const labelOutsideLeft = stillBlock || bohrCompactHover ||"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "            const labelX = odeInitialLabel?",
+      "            const labelX = levelTube ? Math.max(6,sPos.x-textWidth-10*hm)\n              : stillBlock ? Math.max(6,sPos.x-textWidth-22*hm)\n              : odeInitialLabel?"
+    ],
+    [
+      "apps/web/src/components/SimulationStage.tsx",
+      "            const labelY = compactFusionHandle&&fusionModel&&fusionPoints",
+      "            const labelY = levelTube ? Math.min(vp.height-6,sPos.y+36*hm)\n              : compactFusionHandle&&fusionModel&&fusionPoints"
+    ],
+    [
+      "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "${capacitorSlice||electroSlice?'overflow-y-auto':''}",
+      "${capacitorSlice||electroSlice||circuitSlice||waveSlice?'overflow-y-auto':''}"
+    ],
+    [
+      "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "            style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}",
+      "            style={{ minHeight:circuitSlice?414:waveSlice?340:undefined, borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}"
+    ]
+  ],
+  "checks": {
+    "before": [
+      16667932966,
+      16667689313
+    ],
+    "web": [
+      "mercury-horizontal-reference",
+      "conveyor-horizontal-startup",
+      "fdtd-double-slit-interference",
+      "fdtd-single-slit-diffraction"
+    ],
+    "native": [
+      "rc-charging-curve",
+      "rc-discharging-curve",
+      "bridge-capacitor-polarity",
+      "transverse-slope-rule",
+      "fdtd-double-slit-interference",
+      "fdtd-single-slit-diffraction"
+    ],
+    "bounds": [
+      [
+        1024,
+        571
+      ],
+      [
+        1729,
+        863
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "expected": "No omitted labels; same active controls and focused node; real gestures; scroll to entire trace then back; stage height >=414 B2 / >=340 W01 without hiding graph. Preserve approved 1729; inspect repeated waiting note and late trail."
+  }
+}
