@@ -212,6 +212,37 @@
    "em-ac-field-oscilloscope/crt-screen-miss",
    "em-ac-field-oscilloscope/crt-no-acceleration",
    "stse-tokamak-magnetic-mirror/mirror-trapped-bounce"
+  ],
+  "native-limit": [
+   "astro-orbital-mechanics/binary-lagrange-roche",
+   "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+   "em-ac-field-oscilloscope/square-wave-four-phases",
+   "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1",
+   "em-ac-field-oscilloscope/equivalent-gravity-tilted",
+   "em-ac-field-oscilloscope/sine-wave-acceleration",
+   "em-ac-field-oscilloscope/equivalent-gravity-zero",
+   "em-ac-field-oscilloscope/equivalent-rod-compression",
+   "mech-collision-recoil/oblique-equal-mass-elastic",
+   "mech-collision-recoil/elastic-1d-heavy-hits-light",
+   "mech-collision-recoil/boat-person-recoil",
+   "mech-collision-recoil/oblique-miss",
+   "mech-collision-recoil/oblique-grazing",
+   "mech-collision-recoil/boat-zero-speed",
+   "mech-projectile-coupling/flat-throw-onto-37deg",
+   "mech-projectile-coupling/semicircle-trough-hit",
+   "modern-nuclear-recoil-decay/half-life-mc-ensemble",
+   "modern-photoelectric-compton/photoelectric-sodium-violet",
+   "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+   "modern-photoelectric-compton/photoelectric-shutter-closed",
+   "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+   "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+   "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+   "stse-em-devices-suite/hall-electron-vs-hole",
+   "stse-em-devices-suite/flowmeter-open-circuit",
+   "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox"
+  ],
+  "fix3d": [
+   "stse-tokamak-magnetic-mirror/mirror-trapped-bounce"
   ]
  },
  "allow": {
@@ -1209,6 +1240,136 @@
    "kind": "fixed",
    "scope": "PASSIVE_APPROVED_STATIC_INITIAL_ONLY",
    "marker": null
+  },
+  "astro-orbital-mechanics/binary-lagrange-roche": {
+   "kind": "paused-binary",
+   "marker": null,
+   "scope": "AUTHORIZED_PAUSED_CLASSROOM_ONLY"
+  },
+  "comp-relativity-quantum-tunneling/minkowski-lorentz-twins": {
+   "kind": "event",
+   "marker": "relativityQuantumRendered",
+   "scope": "AUTHORIZED_STATIC_EVENT_ONLY"
+  },
+  "em-ac-field-oscilloscope/square-wave-four-phases": {
+   "kind": "classroom-ac",
+   "marker": "acRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1": {
+   "kind": "classroom-ac",
+   "marker": "acRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "em-ac-field-oscilloscope/equivalent-gravity-tilted": {
+   "kind": "classroom-ac",
+   "marker": "acRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "em-ac-field-oscilloscope/sine-wave-acceleration": {
+   "kind": "classroom-ac",
+   "marker": "acRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "em-ac-field-oscilloscope/equivalent-gravity-zero": {
+   "kind": "classroom-ac",
+   "marker": "acRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "em-ac-field-oscilloscope/equivalent-rod-compression": {
+   "kind": "classroom-ac",
+   "marker": "acRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "mech-collision-recoil/oblique-equal-mass-elastic": {
+   "kind": "collision",
+   "marker": "collisionRendered",
+   "scope": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  "mech-collision-recoil/elastic-1d-heavy-hits-light": {
+   "kind": "collision",
+   "marker": "collisionRendered",
+   "scope": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  "mech-collision-recoil/boat-person-recoil": {
+   "kind": "collision",
+   "marker": "collisionRendered",
+   "scope": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  "mech-collision-recoil/oblique-miss": {
+   "kind": "collision",
+   "marker": "collisionRendered",
+   "scope": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  "mech-collision-recoil/oblique-grazing": {
+   "kind": "collision",
+   "marker": "collisionRendered",
+   "scope": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  "mech-collision-recoil/boat-zero-speed": {
+   "kind": "collision",
+   "marker": "collisionRendered",
+   "scope": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  "mech-projectile-coupling/flat-throw-onto-37deg": {
+   "kind": "cart",
+   "marker": "projectileRendered",
+   "scope": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  "mech-projectile-coupling/semicircle-trough-hit": {
+   "kind": "cart",
+   "marker": "projectileRendered",
+   "scope": "AUTHORIZED_BENIGN_CLASSROOM_STOCK_ONLY"
+  },
+  "modern-nuclear-recoil-decay/half-life-mc-ensemble": {
+   "kind": "half",
+   "marker": "nuclearRendered",
+   "scope": "AUTHORIZED_SYNTHETIC_HALF_LIFE_ONLY"
+  },
+  "modern-photoelectric-compton/photoelectric-sodium-violet": {
+   "kind": "visible",
+   "marker": "quantumRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "modern-photoelectric-compton/photoelectric-red-below-cutoff": {
+   "kind": "visible",
+   "marker": "quantumRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "modern-photoelectric-compton/photoelectric-shutter-closed": {
+   "kind": "visible",
+   "marker": "quantumRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "modern-photoelectric-compton/photoelectric-same-frequency-bright": {
+   "kind": "visible",
+   "marker": "quantumRendered",
+   "scope": "MODEL_LOCAL_CLASSROOM"
+  },
+  "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single": {
+   "kind": "bohr",
+   "marker": "atomicRendered",
+   "scope": "AUTHORIZED_BOHR_CLASSROOM_ONLY"
+  },
+  "modern-rutherford-bohr/bohr-photon-vs-electron-excitation": {
+   "kind": "bohr",
+   "marker": "atomicRendered",
+   "scope": "AUTHORIZED_BOHR_CLASSROOM_ONLY"
+  },
+  "stse-em-devices-suite/hall-electron-vs-hole": {
+   "kind": "hall",
+   "marker": "deviceRendered",
+   "scope": "APPROVED_CLASSROOM_HALL_FLOW_ONLY"
+  },
+  "stse-em-devices-suite/flowmeter-open-circuit": {
+   "kind": "flow",
+   "marker": "deviceRendered",
+   "scope": "APPROVED_CLASSROOM_HALL_FLOW_ONLY"
+  },
+  "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox": {
+   "kind": "paused-comparison",
+   "marker": null,
+   "scope": "AUTHORIZED_PAUSED_CLASSROOM_ONLY"
   }
  }
 }

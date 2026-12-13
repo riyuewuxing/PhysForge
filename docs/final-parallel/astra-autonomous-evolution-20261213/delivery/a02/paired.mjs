@@ -280,9 +280,204 @@ async function open(p,r,d,url,reload){
  if(d.marker)await p.waitForFunction(({i,m})=>{const e=document.querySelector('[data-testid="'+i+'"]');return !!e?.dataset[m]},{i:cvId,m:d.marker},{timeout:3500}).catch(e=>reportIssue(r,'marker',d.marker));
  await nextFrame(p);if(file)A(await p.evaluate(()=>!navigator.onLine&&location.protocol==='file:'));
 }
+// Positive-only, scoped presentations. No preset switches; approved 'fixed'
+// rows never enter this path. Exposure derives only from this constant list.
+const LIMITED=[
+ "astro-orbital-mechanics/binary-lagrange-roche",
+ "comp-relativity-quantum-tunneling/minkowski-lorentz-twins",
+ "em-ac-field-oscilloscope/square-wave-four-phases",
+ "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1",
+ "em-ac-field-oscilloscope/equivalent-gravity-tilted",
+ "em-ac-field-oscilloscope/sine-wave-acceleration",
+ "em-ac-field-oscilloscope/equivalent-gravity-zero",
+ "em-ac-field-oscilloscope/equivalent-rod-compression",
+ "mech-collision-recoil/oblique-equal-mass-elastic",
+ "mech-collision-recoil/elastic-1d-heavy-hits-light",
+ "mech-collision-recoil/boat-person-recoil",
+ "mech-collision-recoil/oblique-miss",
+ "mech-collision-recoil/oblique-grazing",
+ "mech-collision-recoil/boat-zero-speed",
+ "mech-projectile-coupling/flat-throw-onto-37deg",
+ "mech-projectile-coupling/semicircle-trough-hit",
+ "modern-nuclear-recoil-decay/half-life-mc-ensemble",
+ "modern-photoelectric-compton/photoelectric-sodium-violet",
+ "modern-photoelectric-compton/photoelectric-red-below-cutoff",
+ "modern-photoelectric-compton/photoelectric-shutter-closed",
+ "modern-photoelectric-compton/photoelectric-same-frequency-bright",
+ "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+ "modern-rutherford-bohr/bohr-photon-vs-electron-excitation",
+ "stse-em-devices-suite/hall-electron-vs-hole",
+ "stse-em-devices-suite/flowmeter-open-circuit",
+ "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox"
+];
+const PHOTOS={
+ 'photoelectric-sodium-violet':[405,2.36,1.4,2],
+ 'photoelectric-red-below-cutoff':[650,4.31,2,2.5],
+ 'photoelectric-shutter-closed':[405,2.36,0,1],
+ 'photoelectric-same-frequency-bright':[405,2.36,3,2.5]
+};
+const near=(a,b,e=1e-8)=>A(Number.isFinite(a)&&Math.abs(a-b)<=e,String(a)+' != '+b+' ± '+e);
+const HC=6.62607015e-34*299792458/1.602176634e-19*1e9;
+async function atRest(p,r,kind,label,zero=true){
+ const v=await p.evaluate(({i,native,kind})=>{
+   const shell=document.querySelector('[data-testid="'+(native?'singlefile-shell':'app-shell')+'"]');
+   const real=shell.querySelector('[data-testid="'+i+'"]')??shell.querySelector('[data-testid="three-stage-container"] canvas');
+   if(!real)return null;
+   const txt=shell.innerText,clock=txt.match(/t\s*=\s*([-+]?\d+(?:\.\d+)?)\s*s/i);
+   let t=native?Number(shell.querySelector('[data-testid=sf-summary-clock]')?.dataset.sampleTime):clock?Number(clock[1]):null;
+   if(!native&&kind==='paused-binary'){
+     const d=txt.match(/演示时间\s*([\d.]+)\s*s/),tau=txt.match(/τ\s*=\s*([\d.]+)/),phys=txt.match(/物理\s*([\d.]+)\s*s/);
+     if(d&&tau&&phys&&Number(tau[1])===0&&Number(phys[1])===0)t=Number(d[1]);
+   }
+   const q=real.getBoundingClientRect();
+   return {t,size:[q.width,q.height,real.width,real.height],online:navigator.onLine,selected:shell.dataset.activePreset};
+ },{i:cvId,native:file,kind});
+ A(v&&v.size.every(n=>n>0));if(zero)A.equal(v.t,0);
+ if(file)A.equal(v.online,false);
+ r[label]=v;
+}
+async function readLimited(p,d){
+ return p.getByTestId(cvId).evaluate((e,d)=>{
+   const x=JSON.parse(e.dataset[d.marker]??'null');if(!x)return null;
+   const {kind}=d;
+   const only=keys=>Object.fromEntries(keys.split(' ').filter(k=>Object.hasOwn(x,k)).map(k=>[k,x[k]]));
+   if(kind==='event')return {mode:x.mode,t:x.t,beta:x.params.lorentzBeta,x:x.params.eventX,ct:x.params.eventCt,
+      gamma:x.lorentz.gamma,xPrime:x.lorentz.xPrime,ctPrime:x.lorentz.ctPrime,s2:x.lorentz.s2,err:x.lorentz.err};
+   if(kind==='bohr')return only('mode outerTime t excitedLevelN populationMode bohrLinesCount totalCombinationLines maxSingleAtomLines hAlphaNm reachedLevel ionized absorbedEnergyEv resonanceMismatchEv residualElectronEv');
+   if(kind==='visible')return only('mode outerTime t intensityRel wavelengthNm cathodeMetal workFunctionEv photonEnergyEv maxKineticEv currentMa stoppingVoltageV emissionActive');
+   if(kind==='half')return only('mode t outerTime nucleiCountN0 halfLifeS seed expectedRemainingCount remainingCount remainingFraction');
+   if(kind==='hall'||kind==='flow'){
+     const ink=window.__pfRead(e).words.map(w=>w[0]);
+     return {device:x.device,t:x.outerTime??x.demoTime,readout:ink.find(s=>s.includes('U=V下'))??null,hud:ink.filter(s=>/U=|Q=/.test(s)).slice(-5)};
+   }
+   if(['classroom-ac','cart','collision'].includes(kind)){
+     const safeEntries=Object.entries(x).filter(([k,v])=>(typeof v==='number'||k==='mode')&&!['blockLength','dragForceF'].includes(k));
+     return Object.fromEntries(safeEntries);
+   }
+   throw Error('unmapped observation');
+ },d);
+}
+async function revise(p,r,id,key,from,to){
+ const owner=p.getByTestId('direct-scalar-'+id),v=p.getByTestId('direct-scalar-value-'+key);
+ await owner.click();await v.waitFor({state:'visible'});
+ const old=await v.inputValue();let next=to;
+ if(key==='carrierType'){
+   A.equal(old,from);await v.selectOption(to);await v.locator('xpath=ancestor::form').getByRole('button',{name:'应用'}).click();
+ }else{
+   near(Number(old),from);
+   if(to==='next')next=await v.evaluate(el=>{const scratch=el.cloneNode(false);scratch.value=el.value;scratch.stepUp();if(!scratch.checkValidity())throw Error('invalid step');return scratch.valueAsNumber;});
+   await v.fill(String(next));await v.press('Enter');
+ }
+ await v.waitFor({state:'hidden'});await nextFrame(p);(r.actions??=[]).push([key,from,next]);return next;
+}
+async function lesson(p,r,d,url){
+ A(LIMITED.includes(r.id));A(!refs.has(r.id));
+ const [m,key]=r.id.split('/'),kind=d.kind;
+ if(kind.startsWith('paused-')){
+   for(const phase of ['initial','reload']){
+     if(phase==='initial')await p.goto(url,{waitUntil:'load'});else await p.reload({waitUntil:'load'});
+     const sh=p.locator('[data-testid="'+shellId+'"][data-model-id="'+m+'"][data-active-preset="'+key+'"]');
+     await sh.waitFor();
+     await sh.locator('[data-testid="'+cvId+'"]:visible,[data-testid="three-stage-container"] canvas:visible').first().waitFor();
+     await nextFrame(p);await atRest(p,r,kind,phase);
+     const fn=r.seq+'-'+phase+'.png',b=await p.screenshot({path:out+fn});
+     r.images[phase]={image:[fn,b.length,sha(b)]};
+   }
+   return;
+ }
+ const read=()=>readLimited(p,d),view=async name=>surface(p,r,name);
+ await open(p,r,d,url,false);r.initial=await read();A(r.initial);await view('start');
+ await open(p,r,d,url,true);r.reload=await read();A.deepEqual(r.initial,r.reload);
+ r.phases=[];
+ if(kind==='visible'){
+   const [lambda,w,on,next]=PHOTOS[key];
+   for(const [i,f] of [on,next,on].entries()){
+     if(i)await revise(p,r,'n01-photo-source','intensityRel',i===1?on:next,f);
+     const x=await read();r.phases.push(x);A.equal(x.mode,'photoelectric');A.equal(x.outerTime,0);
+     A.equal(x.wavelengthNm,lambda);near(x.photonEnergyEv,HC/lambda,2e-6);near(x.workFunctionEv,w);near(x.intensityRel,f);
+     if(f>0&&HC/lambda>w){near(x.stoppingVoltageV,HC/lambda-w,2e-6);near(x.maxKineticEv,HC/lambda-w,2e-6);A(x.currentMa>0)}
+     else{near(x.currentMa,0);A(x.stoppingVoltageV==null);}
+     if(i===1)await view('intensity');
+   }
+   if(on>0&&lambda===405)near(r.phases[1].currentMa/r.phases[0].currentMa,next/on,1e-6);
+ }else if(kind==='bohr'){
+   const ensemble=key==='bohr-balmer-ensemble-vs-single',n=ensemble?6:4;
+   for(const [i,k]of [n,n-1,n].entries()){
+     if(i)await revise(p,r,'n02-bohr-emission','excitedLevelN',i===1?n:n-1,k);
+     const x=await read();r.phases.push(x);A.equal(x.mode,'bohr');A.equal(x.t,0);A.equal(x.outerTime,0);
+     A.equal(x.excitedLevelN,k);A.equal(x.bohrLinesCount,ensemble?k*(k-1)/2:k-1);A.equal(x.maxSingleAtomLines,k-1);
+     A.equal(x.totalCombinationLines,k*(k-1)/2);near(x.hAlphaNm,HC/(13.6*(.25-1/9)),2e-7);
+     near(x.absorbedEnergyEv,13.6*8/9);A.equal(x.ionized,0);A.equal(x.reachedLevel,3);
+     near(ensemble?x.resonanceMismatchEv:x.residualElectronEv,(ensemble?12.09:12.5)-13.6*8/9);
+     if(i===1)await view('emission');
+   }
+ }else if(kind==='event'){
+   const origin=r.initial;A.equal(origin.mode,'minkowski-relativity');
+   for(const beta of [.4,.6]){
+     const prior=await read();await revise(p,r,'minkowski-boost-speed','lorentzBeta',prior.beta,beta);
+     const x=await read(),g=1/Math.sqrt(1-beta*beta);r.phases.push(x);
+     near(x.beta,beta);near(x.t,0);near(x.x,origin.x);near(x.ct,origin.ct);near(x.gamma,g);
+     near(x.xPrime,g*(x.x-beta*x.ct));near(x.ctPrime,g*(x.ct-beta*x.x));near(x.s2,16);
+     near(x.ctPrime*x.ctPrime-x.xPrime*x.xPrime,x.s2);near(x.err,0,1e-7);
+     await view('event-'+Math.round(beta*10));
+   }
+ }else if(kind==='hall'||kind==='flow'){
+   const hall=kind==='hall',group=hall?'hall-material-inputs':'flowmeter-inputs',field=hall?'hallThicknessM':'flowDiameterM';
+   const check=async(v,sign=-1)=>{
+      const x=await read();r.phases.push(x);A.equal(x.t,0);A.equal(x.device,hall?'hall-sensor':'em-flowmeter');
+      const text=x.hud.join(' ').replace(/−/g,'-'),volts=Number(text.match(/U=V下-V上=([+\-]?[\d.]+)/)?.[1]);
+      near(volts,hall?sign*1000*3*.8/(2e24*1.602176634e-19*v):100*v,hall?.000051:.00051);
+      if(!hall)near(Number(text.match(/Q=([+\-]?[\d.]+e[+\-]?\d+)/)?.[1]),Math.PI*25*v*v,.0005001);
+   };
+   const initial=hall?.0005:.2;await check(initial);const trial=await revise(p,r,group,field,initial,hall?.0006:'next');
+   await check(trial);await view('edit');await revise(p,r,group,field,trial,initial);await check(initial);
+   if(hall){await revise(p,r,group,'carrierType','electron','hole');await check(initial,1);await view('positive');
+      await revise(p,r,group,'carrierType','hole','electron');await check(initial);}
+ }else if(kind==='half'){
+   const x=r.initial;A.equal(x.mode,'half-life-mc');A.deepEqual([x.nucleiCountN0,x.halfLifeS,x.seed,x.t],[1600,2,20261122,0]);
+   let seed=x.seed;
+   const u=Array.from({length:1600},()=>{seed=seed+0x6d2b79f5|0;let t=Math.imul(seed^(seed>>>15),1|seed);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296});
+   const button=one(p);await button.focus();
+   for(let i=0;i<=480;i++){
+     if(i){await p.keyboard.press('Enter');await p.waitForFunction(({id,t})=>JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.nuclearRendered??'null')?.t>=t-1e-8,{id:cvId,t:i/60});}
+     const z=await read(),survive=2**(-z.t/2);
+     near(z.t,i/60);near(z.outerTime,z.t);near(z.expectedRemainingCount,1600*survive);near(z.remainingFraction,z.remainingCount/1600);
+     const exact=u.filter(v=>v>1-survive).length;A.equal(z.remainingCount,exact);
+     r.phases.push([z.t,z.remainingCount,z.expectedRemainingCount,exact]);
+     if(i>0&&i%120===0)await view('half-'+i);
+   }
+   A.deepEqual([0,120,240,360,480].map(i=>r.phases[i][1]),[1600,786,408,204,100]);
+   await reset(p).click();await nextFrame(p);A.deepEqual(await read(),x);
+ }else{
+   A(['classroom-ac','collision','cart'].includes(kind));A.equal(r.initial.t,0);
+   // Stock scenes only, no geometry, material, mode or selector changes.
+   const b=one(p);await b.focus();let last=0;
+   for(let i=1;i<=60;i++){
+     await p.keyboard.press('Enter');await nextFrame(p);const x=await read();
+     A.equal(x.mode,r.initial.mode);A(x.t+1e-9>=last&&x.t<=last+1/60+1e-8);r.phases.push(x);
+     if(i===15||i===60)await view('step-'+i);
+     if(x.t===last)break;last=x.t;
+   }
+   A(last>0);await reset(p).click();await nextFrame(p);r.restored=await read();A.deepEqual(r.initial,r.restored);
+ }
+ await open(p,r,d,url,true);await projector(p);await p.setViewportSize({width:1024,height:571});await nextFrame(p);
+ await view('small');await enter(p).click();await p.waitForTimeout(280);await nextFrame(p);await view('projector');await exit(p).click();await nextFrame(p);
+}
+
 async function collect(p,r,d){
  const id=r.id,[model,key]=id.split('/');const url=file?pathToFileURL(path.resolve(bound,id+'.html')).href:origin+originBase+'?model='+model+'&preset='+key;
  if(d.kind==='fixed'){
+  if(!file&&part==='fix3d'){
+    A.equal(r.id,'stse-tokamak-magnetic-mirror/mirror-trapped-bounce');A.equal(book.parts.fix3d.length,1);
+    await p.goto(url,{waitUntil:'load'});const shell=p.getByTestId('app-shell');
+    await p.locator('[data-testid="app-shell"][data-model-id="'+model+'"][data-active-preset="'+key+'"]').waitFor();
+    const cv=p.locator('[data-testid="three-stage-container"] canvas:visible').first();await cv.waitFor();await nextFrame(p);
+    const label=await play(p).getAttribute('aria-label');A.match(label,/运行|播放/);
+    const initial=(await shell.innerText()).match(/t\s*=\s*0\.00\s*s/i);A(initial);
+    const box=await cv.boundingBox();A(box&&box.width>120&&box.height>80);
+    const n=r.seq+'-fixed.png',bytes=await p.screenshot({path:out+n});r.images.fixed={image:[n,bytes.length,sha(bytes)],box};
+    r.active=[key];r.fixed=0;r.control=label;r.clock=initial[0];return;
+  }
   A.equal(part,'native-fixed');A.equal(book.parts[part].length,5);
   await open(p,r,d,url,false);
   const t=await p.getByTestId(cvId).evaluate((e,[webKey,isNative])=> {
@@ -294,6 +489,7 @@ async function collect(p,r,d){
   A(t!=null&&t!==''&&Number(t)===0);r.fixed=0;
   const v=await surface(p,r,'fixed');A.deepEqual(v.events,[]);return;
  }
+ if(part==='native-limit'){await lesson(p,r,d,url);return}
  const known=refs.get(id);A(known&&d.kind==='whole');
  await open(p,r,d,url,false);
  r.initial=await rendered(p,d);match(r,'initial',r.initial,known.samples[0]);
