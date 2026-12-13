@@ -25,7 +25,7 @@ const version=(name,folder,expected,source)=>{
  assert.equal(names.length,m.count);
  return {name,dir,m,sw:sha(read(dir+'/sw.js')),paths:new Set(names)};
 };
-const before=version('r11','previous','5f720045dc51382fac50f1a1a03026fb56bc3f5d','88f0487dd724b85ffcd8bb2c3ff70099b44d39c6'),next=version('candidate','bound',product,build);
+const before=version('r11','previous','5f720045dc51382fac50f1a1a03026fb56bc3f5d','9d92f50caa2c524b0ad82c77fbdb2f23e81d5022'),next=version('candidate','bound',product,build);
 assert.notEqual(before.sw,next.sw);assert.notEqual(before.m.entry,next.m.entry);
 let active=before;
 const report={runner,build,product,base,phases:[],failed:[],outside:[],errors:[],synthetic:true,productionTouched:false};
@@ -105,10 +105,25 @@ try{
  const seed=stage('R11 UI save and independent backup');await open(p);await checkLabel(p,seed);await palette(p);
  const first=await add(p);assert.equal(first.length,1);assert.equal(first[0].modelId,'em-induction-double-rod');
  await expectItem(p,first[0].id);seed.data=await readBack(p,first);seed.backup=await backup(p,'r11');
+ assert.equal(seed.data.builtins,7);
+ // Synthetic copy of a verified, allowed classroom scene. No history, no customer data.
+ const benign=(await records(p)).find(x=>x.source==='builtin');
+ const retired={...benign,id:'builtin:retired:sentinel',title:'Retired compatibility fixture'};
+ await p.evaluate(row=>new Promise((resolve,reject)=>{
+   const op=indexedDB.open('physforge-workspace-vault-v2');
+   op.onsuccess=()=>{const db=op.result,tx=db.transaction('records','readwrite');tx.objectStore('records').add(row);
+     tx.oncomplete=()=>{db.close();resolve(true)};tx.onabort=()=>reject(tx.error)};
+   op.onerror=()=>reject(op.error);
+ }),retired);
  await closePalette(p);finish(seed);
  const up=stage('R11 → candidate, existing origin and DB, no purge');
  await change(p,next);await checkLabel(p,up);await palette(p);await expectItem(p,first[0].id);
- up.data=await readBack(p,first);assert.equal(up.data.builtins,10);await closePalette(p);finish(up);
+ up.data=await readBack(p,first);assert.equal(up.data.builtins,11);
+ assert.deepEqual((await records(p)).find(x=>x.id===retired.id),retired);
+ await p.getByTestId('vault-inactive-builtins').filter({hasText:'1 条其他版本'}).waitFor();
+ await p.getByTestId('command-palette-input').fill(retired.id);
+ assert.equal(await p.getByTestId('palette-item-vault:'+retired.id).count(),0);
+ up.hiddenAndPreserved=true;await closePalette(p);finish(up);
  const fresh=stage('candidate offline save and new lesson search');
  await ctx.setOffline(true);await open(p,origin+base+'?model=em-lc-rlc-oscillation&preset=lc-free-energy-exchange');
  await checkLabel(p,fresh);assert.equal(await p.evaluate(()=>navigator.onLine),false);
@@ -127,11 +142,12 @@ try{
    await c.p.locator('input[type=file][accept=".zip"]').setInputFiles(from.backup.file);
    await c.p.getByTestId('vault-status').filter({hasText:'已从 ZIP 恢复'}).waitFor();
    await expectItem(c.p,expected[0].id);r.data=await readBack(c.p,expected);
+   assert.equal(r.data.builtins,10);assert.ok(!(await records(c.p)).some(v=>v.id===retired.id));
   }finally{await c.ctx.close()}finish(r);
  }
  const again=stage('second forward migration, offline after reload');
  await change(p,next);await ctx.setOffline(true);await open(p);await checkLabel(p,again);await palette(p);
- for(const r of two)await expectItem(p,r.id);again.data=await readBack(p,two);await ctx.close();finish(again);
+ for(const r of two)await expectItem(p,r.id);again.data=await readBack(p,two);assert.equal(again.data.builtins,11);assert.deepEqual((await records(p)).find(x=>x.id===retired.id),retired);await ctx.close();finish(again);
  assert.equal(report.phases.length,7);assert.deepEqual(report.errors,[]);assert.deepEqual(report.failed,[]);assert.deepEqual(report.outside,[]);
  report.status='VERIFIED_SYNTHETIC';
 }catch(e){report.error=String(e.stack);console.error(JSON.stringify({stage:report.phases.at(-1),failed:report.failed.slice(-6),errors:report.errors,outside:report.outside}));throw e;}
