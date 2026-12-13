@@ -69,7 +69,7 @@ if(mode==='web'){
     const args=['apps/singlefile-exporter/export.mjs','--model',r.model,'--preset',r.preset,'--out',dst];
     execFileSync(process.execPath,args,{stdio:'inherit'});
     const body=bytes(file);
-    const receipt={model:r.model,preset:r.preset,authorization:r.profile,file,sha256:sha(body),bytes:body.length};
+    const receipt={model:r.model,preset:r.preset,authorization:r.authorization,profile:r.profile,file,sha256:sha(body),bytes:body.length};
     results.push(receipt);console.log(receipt);save('native.json',{source,product,rows:results});
     assert.ok(body.length>0);
     if(r.model==='builder-mechanics-lab')assert.ok(body.length<2500000);
