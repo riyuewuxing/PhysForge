@@ -1,0 +1,1746 @@
+{
+  "counts": {
+    "teacherBase.captures": 440,
+    "teacherBase.objects": 2640,
+    "teacherBase.ffmpeg": 21341,
+    "teacherBase.browser": 16005,
+    "portable.open": 369,
+    "native.open": 225,
+    "native.images": 1341,
+    "native.channels": 11462,
+    "native.edits": 194,
+    "native.times": 2087,
+    "teacherFinal.captures": 32,
+    "teacherFinal.objects": 192,
+    "teacherFinal.ffmpeg": 1735,
+    "teacherFinal.browser": 1298,
+    "atlas.rows": 455,
+    "atlas.images": 1592,
+    "atlas.fullscreen": 758,
+    "atlas.passive": 76,
+    "root.open": 225,
+    "root.images": 1350,
+    "root.channels": 11327,
+    "root.edits": 194,
+    "root.times": 1064,
+    "cold.open": 49,
+    "magnetPortable.open": 18,
+    "pages.open": 35,
+    "pages.images": 180,
+    "pages.channels": 720,
+    "pages.edits": 9,
+    "pages.times": 91,
+    "teacherBohr.captures": 2,
+    "teacherBohr.objects": 12,
+    "teacherBohr.ffmpeg": 236,
+    "teacherBohr.browser": 174,
+    "magnetTeacher.captures": 18,
+    "magnetTeacher.objects": 108,
+    "magnetTeacher.ffmpeg": 345,
+    "magnetTeacher.browser": 289,
+    "chosen.live": 302,
+    "chosen.browser": 15976,
+    "chosen.ffmpeg": 21295,
+    "chosen.objects": 2640,
+    "chosen.held": 138
+  },
+  "timeouts": [
+    [
+      "builder-circuit-mna/divider-lamp-measurement",
+      16676683157,
+      0
+    ]
+  ],
+  "repeatedColdStarts": [
+    [
+      16676643951,
+      0,
+      5386,
+      4838
+    ],
+    [
+      16676643951,
+      1,
+      1129,
+      930
+    ],
+    [
+      16676643951,
+      2,
+      788,
+      592
+    ]
+  ],
+  "sourceR6E10": {
+    "pairs": {
+      "em-3d-magnetic-fields/single-loop-biot-savart": {
+        "native": [
+          16676024169,
+          8
+        ],
+        "pages": [
+          16676323892,
+          0
+        ],
+        "root": [
+          16677475236,
+          0
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-negative-field": {
+        "native": [
+          16676024169,
+          9
+        ],
+        "pages": [
+          16676323892,
+          1
+        ],
+        "root": [
+          16677475236,
+          1
+        ]
+      },
+      "em-3d-magnetic-fields/finite-solenoid-3d": {
+        "pages": [
+          16676323892,
+          2
+        ],
+        "native": [
+          16676398892,
+          8
+        ],
+        "root": [
+          16677475236,
+          2
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-zero-field": {
+        "pages": [
+          16676323892,
+          3
+        ],
+        "native": [
+          16676398892,
+          9
+        ],
+        "root": [
+          16677475236,
+          3
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-3d-helical-pitch": {
+        "pages": [
+          16676323892,
+          4
+        ],
+        "native": [
+          16676752583,
+          8
+        ],
+        "root": [
+          16677475236,
+          4
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-parallel-only": {
+        "pages": [
+          16676323892,
+          5
+        ],
+        "native": [
+          16676752583,
+          9
+        ],
+        "root": [
+          16677475236,
+          5
+        ]
+      },
+      "em-3d-magnetic-fields/helmholtz-uniform-core-3d": {
+        "pages": [
+          16676323892,
+          6
+        ],
+        "native": [
+          16676991499,
+          7
+        ],
+        "root": [
+          16677475236,
+          6
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-negative-charge": {
+        "pages": [
+          16676323892,
+          7
+        ],
+        "native": [
+          16676991499,
+          8
+        ],
+        "root": [
+          16677475236,
+          7
+        ]
+      },
+      "em-3d-magnetic-fields/finite-wire-reverse": {
+        "pages": [
+          16676323892,
+          8
+        ],
+        "native": [
+          16676991499,
+          9
+        ],
+        "root": [
+          16677475236,
+          8
+        ]
+      }
+    },
+    "atlas": {
+      "em-3d-magnetic-fields/helmholtz-uniform-core-3d": [
+        [
+          16676508711,
+          5,
+          1024,
+          571,
+          4,
+          2
+        ],
+        [
+          16676537673,
+          3,
+          1280,
+          720,
+          4,
+          2
+        ],
+        [
+          16676583074,
+          3,
+          1920,
+          1080,
+          4,
+          2
+        ],
+        [
+          16677580045,
+          3,
+          2560,
+          1440,
+          4,
+          2
+        ],
+        [
+          16678035274,
+          3,
+          3840,
+          2160,
+          4,
+          2
+        ]
+      ],
+      "em-3d-magnetic-fields/uniform-3d-helical-pitch": [
+        [
+          16676508711,
+          41,
+          1024,
+          571,
+          4,
+          2
+        ]
+      ],
+      "em-3d-magnetic-fields/single-loop-biot-savart": [
+        [
+          16676822393,
+          5,
+          1024,
+          571,
+          4,
+          2
+        ]
+      ],
+      "em-3d-magnetic-fields/uniform-parallel-only": [
+        [
+          16676822393,
+          39,
+          1024,
+          571,
+          4,
+          2
+        ]
+      ],
+      "em-3d-magnetic-fields/uniform-negative-field": [
+        [
+          16676901966,
+          38,
+          1024,
+          571,
+          4,
+          2
+        ]
+      ],
+      "em-3d-magnetic-fields/uniform-negative-charge": [
+        [
+          16676901966,
+          40,
+          1024,
+          571,
+          4,
+          2
+        ]
+      ],
+      "em-3d-magnetic-fields/finite-wire-reverse": [
+        [
+          16676976162,
+          5,
+          1024,
+          571,
+          4,
+          2
+        ]
+      ],
+      "em-3d-magnetic-fields/uniform-zero-field": [
+        [
+          16676976162,
+          39,
+          1024,
+          571,
+          4,
+          2
+        ]
+      ],
+      "em-3d-magnetic-fields/finite-solenoid-3d": [
+        [
+          16677011759,
+          5,
+          1024,
+          571,
+          4,
+          2
+        ]
+      ]
+    },
+    "portable": {
+      "em-3d-magnetic-fields/helmholtz-uniform-core-3d": {
+        "firefox": [
+          16675924896,
+          7
+        ],
+        "webkit": [
+          16676298490,
+          7
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-negative-charge": {
+        "firefox": [
+          16675924896,
+          8
+        ],
+        "webkit": [
+          16676298490,
+          8
+        ]
+      },
+      "em-3d-magnetic-fields/finite-wire-reverse": {
+        "firefox": [
+          16675924896,
+          9
+        ],
+        "webkit": [
+          16676298490,
+          9
+        ]
+      },
+      "em-3d-magnetic-fields/finite-solenoid-3d": {
+        "webkit": [
+          16676168783,
+          8
+        ],
+        "firefox": [
+          16676658451,
+          8
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-zero-field": {
+        "webkit": [
+          16676168783,
+          9
+        ],
+        "firefox": [
+          16676658451,
+          9
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-3d-helical-pitch": {
+        "webkit": [
+          16676248012,
+          8
+        ],
+        "firefox": [
+          16676603766,
+          8
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-parallel-only": {
+        "webkit": [
+          16676248012,
+          9
+        ],
+        "firefox": [
+          16676603766,
+          9
+        ]
+      },
+      "em-3d-magnetic-fields/single-loop-biot-savart": {
+        "webkit": [
+          16676683157,
+          8
+        ],
+        "firefox": [
+          16676663244,
+          8
+        ]
+      },
+      "em-3d-magnetic-fields/uniform-negative-field": {
+        "webkit": [
+          16676683157,
+          9
+        ],
+        "firefox": [
+          16676663244,
+          9
+        ]
+      }
+    }
+  },
+  "E10visible": {
+    "em-3d-magnetic-fields/single-loop-biot-savart": {
+      "root": [
+        7,
+        7,
+        7
+      ],
+      "pages": [
+        8,
+        8,
+        8
+      ]
+    },
+    "em-3d-magnetic-fields/uniform-negative-field": {
+      "root": [
+        9,
+        9,
+        9
+      ],
+      "pages": [
+        11,
+        11,
+        11
+      ]
+    },
+    "em-3d-magnetic-fields/finite-solenoid-3d": {
+      "root": [
+        8,
+        8,
+        8
+      ],
+      "pages": [
+        9,
+        9,
+        9
+      ]
+    },
+    "em-3d-magnetic-fields/uniform-zero-field": {
+      "root": [
+        11,
+        11,
+        11
+      ],
+      "pages": [
+        13,
+        13,
+        13
+      ]
+    },
+    "em-3d-magnetic-fields/uniform-3d-helical-pitch": {
+      "root": [
+        9,
+        9,
+        9
+      ],
+      "pages": [
+        10,
+        10,
+        10
+      ]
+    },
+    "em-3d-magnetic-fields/uniform-parallel-only": {
+      "root": [
+        11,
+        11,
+        11
+      ],
+      "pages": [
+        13,
+        13,
+        13
+      ]
+    },
+    "em-3d-magnetic-fields/helmholtz-uniform-core-3d": {
+      "root": [
+        8,
+        8,
+        8
+      ],
+      "pages": [
+        8,
+        8,
+        8
+      ]
+    },
+    "em-3d-magnetic-fields/uniform-negative-charge": {
+      "root": [
+        10,
+        10,
+        10
+      ],
+      "pages": [
+        10,
+        10,
+        10
+      ]
+    },
+    "em-3d-magnetic-fields/finite-wire-reverse": {
+      "root": [
+        9,
+        9,
+        9
+      ],
+      "pages": [
+        9,
+        9,
+        9
+      ]
+    }
+  },
+  "visualAdvisory": [
+    [
+      16677011759,
+      5,
+      "005-chalkboard-show.png",
+      [
+        [
+          "fullscreen-title",
+          187,
+          198
+        ]
+      ],
+      null
+    ],
+    [
+      16677011759,
+      5,
+      "005-projector-show.png",
+      [
+        [
+          "fullscreen-title",
+          187,
+          198
+        ]
+      ],
+      null
+    ],
+    [
+      16678179217,
+      1,
+      "001-chalkboard-show.png",
+      [
+        [
+          "fullscreen-title",
+          352,
+          362
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              127.484375,
+              37.5,
+              351.828125,
+              39.140625,
+              "33.75px"
+            ],
+            "ink": 351.828125,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 352,
+            "scroll": 352
+          },
+          {
+            "box": [
+              127.484375,
+              80.640625,
+              351.828125,
+              27.4375,
+              "22.5px"
+            ],
+            "ink": 184.515625,
+            "text": "全屏课堂演说模式",
+            "width": 352,
+            "scroll": 352
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 352,
+        "scroll": 362
+      }
+    ],
+    [
+      16678179217,
+      1,
+      "001-projector-show.png",
+      [
+        [
+          "fullscreen-title",
+          352,
+          362
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              127.484375,
+              37.5,
+              351.828125,
+              39.140625,
+              "33.75px"
+            ],
+            "ink": 351.828125,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 352,
+            "scroll": 352
+          },
+          {
+            "box": [
+              127.484375,
+              80.640625,
+              351.828125,
+              27.4375,
+              "22.5px"
+            ],
+            "ink": 184.515625,
+            "text": "全屏课堂演说模式",
+            "width": 352,
+            "scroll": 352
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 352,
+        "scroll": 362
+      }
+    ],
+    [
+      16678368826,
+      1,
+      "001-chalkboard-show.png",
+      [
+        [
+          "fullscreen-title",
+          235,
+          245
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              84.984375,
+              25,
+              234.546875,
+              26.09375,
+              "22.5px"
+            ],
+            "ink": 234.546875,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 235,
+            "scroll": 235
+          },
+          {
+            "box": [
+              84.984375,
+              55.09375,
+              234.546875,
+              18.296875,
+              "15px"
+            ],
+            "ink": 123.015625,
+            "text": "全屏课堂演说模式",
+            "width": 235,
+            "scroll": 235
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 235,
+        "scroll": 245
+      }
+    ],
+    [
+      16678368826,
+      1,
+      "001-projector-show.png",
+      [
+        [
+          "fullscreen-title",
+          235,
+          245
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              84.984375,
+              25,
+              234.546875,
+              26.09375,
+              "22.5px"
+            ],
+            "ink": 234.546875,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 235,
+            "scroll": 235
+          },
+          {
+            "box": [
+              84.984375,
+              55.09375,
+              234.546875,
+              18.296875,
+              "15px"
+            ],
+            "ink": 123.015625,
+            "text": "全屏课堂演说模式",
+            "width": 235,
+            "scroll": 235
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 235,
+        "scroll": 245
+      }
+    ],
+    [
+      16678544253,
+      1,
+      "001-chalkboard-show.png",
+      [
+        [
+          "fullscreen-title",
+          469,
+          479
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              169.96875,
+              50,
+              469.09375,
+              52.1875,
+              "45px"
+            ],
+            "ink": 469.09375,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 469,
+            "scroll": 469
+          },
+          {
+            "box": [
+              169.96875,
+              106.1875,
+              469.09375,
+              36.59375,
+              "30px"
+            ],
+            "ink": 246,
+            "text": "全屏课堂演说模式",
+            "width": 469,
+            "scroll": 469
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 469,
+        "scroll": 479
+      }
+    ],
+    [
+      16678544253,
+      1,
+      "001-projector-show.png",
+      [
+        [
+          "fullscreen-title",
+          469,
+          479
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              169.96875,
+              50,
+              469.09375,
+              52.1875,
+              "45px"
+            ],
+            "ink": 469.09375,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 469,
+            "scroll": 469
+          },
+          {
+            "box": [
+              169.96875,
+              106.1875,
+              469.09375,
+              36.59375,
+              "30px"
+            ],
+            "ink": 246,
+            "text": "全屏课堂演说模式",
+            "width": 469,
+            "scroll": 469
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 469,
+        "scroll": 479
+      }
+    ],
+    [
+      16678947397,
+      2,
+      "002-chalkboard-show.png",
+      [
+        [
+          "fullscreen-title",
+          187,
+          198
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              67.984375,
+              19.984375,
+              187.46875,
+              20.875,
+              "18px"
+            ],
+            "ink": 187.46875,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 187,
+            "scroll": 187
+          },
+          {
+            "box": [
+              67.984375,
+              44.859375,
+              187.46875,
+              14.625,
+              "12px"
+            ],
+            "ink": 98.28125,
+            "text": "全屏课堂演说模式",
+            "width": 187,
+            "scroll": 187
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 187,
+        "scroll": 198
+      }
+    ],
+    [
+      16678947397,
+      2,
+      "002-projector-show.png",
+      [
+        [
+          "fullscreen-title",
+          187,
+          198
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              67.984375,
+              19.984375,
+              187.46875,
+              20.875,
+              "18px"
+            ],
+            "ink": 187.46875,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 187,
+            "scroll": 187
+          },
+          {
+            "box": [
+              67.984375,
+              44.859375,
+              187.46875,
+              14.625,
+              "12px"
+            ],
+            "ink": 98.28125,
+            "text": "全屏课堂演说模式",
+            "width": 187,
+            "scroll": 187
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 187,
+        "scroll": 198
+      }
+    ],
+    [
+      16679320562,
+      1,
+      "001-chalkboard-show.png",
+      [
+        [
+          "fullscreen-title",
+          704,
+          714
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              254.96875,
+              75,
+              703.640625,
+              78.296875,
+              "67.5px"
+            ],
+            "ink": 703.640625,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 704,
+            "scroll": 704
+          },
+          {
+            "box": [
+              254.96875,
+              157.296875,
+              703.640625,
+              54.890625,
+              "45px"
+            ],
+            "ink": 369.015625,
+            "text": "全屏课堂演说模式",
+            "width": 704,
+            "scroll": 704
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 704,
+        "scroll": 714
+      }
+    ],
+    [
+      16679320562,
+      1,
+      "001-projector-show.png",
+      [
+        [
+          "fullscreen-title",
+          704,
+          714
+        ]
+      ],
+      {
+        "lines": [
+          {
+            "box": [
+              254.96875,
+              75,
+              703.640625,
+              78.296875,
+              "67.5px"
+            ],
+            "ink": 703.640625,
+            "text": "3D空间电磁场·螺旋轨迹",
+            "width": 704,
+            "scroll": 704
+          },
+          {
+            "box": [
+              254.96875,
+              157.296875,
+              703.640625,
+              54.890625,
+              "45px"
+            ],
+            "ink": 369.015625,
+            "text": "全屏课堂演说模式",
+            "width": 704,
+            "scroll": 704
+          }
+        ],
+        "glow": [
+          "\"\"",
+          "-10.4px",
+          "-10.4px"
+        ],
+        "width": 704,
+        "scroll": 714
+      }
+    ]
+  ],
+  "superseded": {
+    "astro-orbital-mechanics/binary-lagrange-roche": [
+      [
+        16676599436,
+        0
+      ],
+      [
+        16676837103,
+        0
+      ]
+    ],
+    "comp-relativity-quantum-tunneling/minkowski-lorentz-twins": [
+      [
+        16676599436,
+        1
+      ],
+      [
+        16676837103,
+        1
+      ]
+    ],
+    "em-ac-field-oscilloscope/square-wave-four-phases": [
+      [
+        16676599436,
+        2
+      ],
+      [
+        16676837103,
+        2
+      ]
+    ],
+    "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1": [
+      [
+        16676599436,
+        3
+      ],
+      [
+        16676837103,
+        3
+      ]
+    ],
+    "em-ac-field-oscilloscope/equivalent-gravity-tilted": [
+      [
+        16676599436,
+        4
+      ],
+      [
+        16676837103,
+        4
+      ]
+    ],
+    "em-ac-field-oscilloscope/sine-wave-acceleration": [
+      [
+        16676599436,
+        5
+      ],
+      [
+        16676837103,
+        5
+      ]
+    ],
+    "em-ac-field-oscilloscope/equivalent-gravity-zero": [
+      [
+        16676599436,
+        6
+      ],
+      [
+        16676837103,
+        6
+      ]
+    ],
+    "em-ac-field-oscilloscope/equivalent-rod-compression": [
+      [
+        16676599436,
+        7
+      ],
+      [
+        16676837103,
+        7
+      ]
+    ],
+    "mech-collision-recoil/oblique-equal-mass-elastic": [
+      [
+        16676599436,
+        8
+      ],
+      [
+        16676837103,
+        8
+      ]
+    ],
+    "mech-collision-recoil/elastic-1d-heavy-hits-light": [
+      [
+        16676599436,
+        9
+      ],
+      [
+        16676837103,
+        9
+      ]
+    ],
+    "mech-collision-recoil/boat-person-recoil": [
+      [
+        16676599436,
+        10
+      ],
+      [
+        16676837103,
+        10
+      ]
+    ],
+    "mech-collision-recoil/oblique-miss": [
+      [
+        16676599436,
+        11
+      ],
+      [
+        16676837103,
+        11
+      ]
+    ],
+    "mech-collision-recoil/oblique-grazing": [
+      [
+        16676599436,
+        12
+      ],
+      [
+        16676837103,
+        12
+      ]
+    ],
+    "mech-collision-recoil/boat-zero-speed": [
+      [
+        16676599436,
+        13
+      ],
+      [
+        16676837103,
+        13
+      ]
+    ],
+    "mech-projectile-coupling/flat-throw-onto-37deg": [
+      [
+        16676599436,
+        14
+      ],
+      [
+        16676837103,
+        14
+      ]
+    ],
+    "mech-projectile-coupling/semicircle-trough-hit": [
+      [
+        16676599436,
+        15
+      ],
+      [
+        16676837103,
+        15
+      ],
+      [
+        16677198765,
+        3
+      ],
+      [
+        16677334566,
+        3
+      ],
+      [
+        16677389410,
+        3
+      ],
+      [
+        16678101433,
+        3
+      ]
+    ],
+    "modern-nuclear-recoil-decay/half-life-mc-ensemble": [
+      [
+        16676599436,
+        16
+      ],
+      [
+        16676837103,
+        16
+      ]
+    ],
+    "modern-photoelectric-compton/photoelectric-sodium-violet": [
+      [
+        16676599436,
+        17
+      ],
+      [
+        16676837103,
+        17
+      ]
+    ],
+    "modern-photoelectric-compton/photoelectric-red-below-cutoff": [
+      [
+        16676599436,
+        18
+      ],
+      [
+        16676837103,
+        18
+      ],
+      [
+        16677198765,
+        4
+      ],
+      [
+        16677334566,
+        4
+      ],
+      [
+        16677389410,
+        4
+      ],
+      [
+        16678101433,
+        4
+      ]
+    ],
+    "modern-photoelectric-compton/photoelectric-shutter-closed": [
+      [
+        16676599436,
+        19
+      ],
+      [
+        16676837103,
+        19
+      ],
+      [
+        16677198765,
+        5
+      ],
+      [
+        16677334566,
+        5
+      ],
+      [
+        16677389410,
+        5
+      ],
+      [
+        16678101433,
+        5
+      ]
+    ],
+    "modern-photoelectric-compton/photoelectric-same-frequency-bright": [
+      [
+        16676599436,
+        20
+      ],
+      [
+        16676837103,
+        20
+      ],
+      [
+        16677198765,
+        6
+      ],
+      [
+        16677334566,
+        6
+      ],
+      [
+        16677389410,
+        6
+      ],
+      [
+        16678101433,
+        6
+      ]
+    ],
+    "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single": [
+      [
+        16676599436,
+        21
+      ],
+      [
+        16676837103,
+        21
+      ]
+    ],
+    "modern-rutherford-bohr/bohr-photon-vs-electron-excitation": [
+      [
+        16676599436,
+        22
+      ],
+      [
+        16676837103,
+        22
+      ],
+      [
+        16677198765,
+        7
+      ],
+      [
+        16677334566,
+        7
+      ],
+      [
+        16677389410,
+        7
+      ],
+      [
+        16678101433,
+        7
+      ]
+    ],
+    "stse-em-devices-suite/hall-electron-vs-hole": [
+      [
+        16676599436,
+        23
+      ],
+      [
+        16676837103,
+        23
+      ]
+    ],
+    "stse-em-devices-suite/flowmeter-open-circuit": [
+      [
+        16676599436,
+        24
+      ],
+      [
+        16676837103,
+        24
+      ],
+      [
+        16677198765,
+        8
+      ],
+      [
+        16677334566,
+        8
+      ],
+      [
+        16677389410,
+        8
+      ],
+      [
+        16678101433,
+        8
+      ]
+    ],
+    "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox": [
+      [
+        16676599436,
+        25
+      ],
+      [
+        16676837103,
+        25
+      ]
+    ],
+    "builder-composite-em-field/misconception-lorentz-work": [
+      [
+        16676612071,
+        0
+      ]
+    ],
+    "em-ac-field-oscilloscope/crt-plate-contact": [
+      [
+        16676612071,
+        1
+      ],
+      [
+        16677198765,
+        0
+      ],
+      [
+        16677334566,
+        0
+      ],
+      [
+        16677389410,
+        0
+      ],
+      [
+        16678101433,
+        0
+      ]
+    ],
+    "em-ac-field-oscilloscope/crt-screen-miss": [
+      [
+        16676612071,
+        2
+      ],
+      [
+        16677198765,
+        1
+      ],
+      [
+        16677334566,
+        1
+      ],
+      [
+        16677389410,
+        1
+      ],
+      [
+        16678101433,
+        1
+      ]
+    ],
+    "em-ac-field-oscilloscope/crt-no-acceleration": [
+      [
+        16676612071,
+        3
+      ],
+      [
+        16677198765,
+        2
+      ],
+      [
+        16677334566,
+        2
+      ],
+      [
+        16677389410,
+        2
+      ],
+      [
+        16678101433,
+        2
+      ]
+    ],
+    "stse-tokamak-magnetic-mirror/mirror-trapped-bounce": [
+      [
+        16676612071,
+        4
+      ]
+    ],
+    "em-3d-magnetic-fields/helmholtz-uniform-core-3d": [
+      [
+        16677238807,
+        0
+      ],
+      [
+        16677504806,
+        6
+      ],
+      [
+        16677507802,
+        0
+      ],
+      [
+        16677658192,
+        0
+      ],
+      [
+        16677708331,
+        6
+      ],
+      [
+        16677891779,
+        6
+      ],
+      [
+        16677991412,
+        0
+      ],
+      [
+        16678072061,
+        0
+      ],
+      [
+        16678430490,
+        6
+      ]
+    ],
+    "em-3d-magnetic-fields/finite-solenoid-3d": [
+      [
+        16677238807,
+        1
+      ],
+      [
+        16677504806,
+        2
+      ],
+      [
+        16677507802,
+        1
+      ],
+      [
+        16677658192,
+        1
+      ],
+      [
+        16677708331,
+        2
+      ],
+      [
+        16677891779,
+        2
+      ],
+      [
+        16677991412,
+        2
+      ],
+      [
+        16678072061,
+        1
+      ],
+      [
+        16678430490,
+        2
+      ]
+    ],
+    "em-3d-magnetic-fields/single-loop-biot-savart": [
+      [
+        16677504806,
+        0
+      ],
+      [
+        16677708331,
+        0
+      ],
+      [
+        16677891779,
+        0
+      ],
+      [
+        16677991412,
+        1
+      ],
+      [
+        16678430490,
+        0
+      ]
+    ],
+    "em-3d-magnetic-fields/uniform-negative-field": [
+      [
+        16677504806,
+        1
+      ],
+      [
+        16677708331,
+        1
+      ],
+      [
+        16677891779,
+        1
+      ],
+      [
+        16677991412,
+        4
+      ],
+      [
+        16678430490,
+        1
+      ]
+    ],
+    "em-3d-magnetic-fields/uniform-zero-field": [
+      [
+        16677504806,
+        3
+      ],
+      [
+        16677708331,
+        3
+      ],
+      [
+        16677891779,
+        3
+      ],
+      [
+        16677991412,
+        5
+      ],
+      [
+        16678430490,
+        3
+      ]
+    ],
+    "em-3d-magnetic-fields/uniform-3d-helical-pitch": [
+      [
+        16677504806,
+        4
+      ],
+      [
+        16677708331,
+        4
+      ],
+      [
+        16677891779,
+        4
+      ],
+      [
+        16677991412,
+        6
+      ],
+      [
+        16678430490,
+        4
+      ]
+    ],
+    "em-3d-magnetic-fields/uniform-parallel-only": [
+      [
+        16677504806,
+        5
+      ],
+      [
+        16677708331,
+        5
+      ],
+      [
+        16677891779,
+        5
+      ],
+      [
+        16677991412,
+        7
+      ],
+      [
+        16678430490,
+        5
+      ]
+    ],
+    "em-3d-magnetic-fields/uniform-negative-charge": [
+      [
+        16677504806,
+        7
+      ],
+      [
+        16677708331,
+        7
+      ],
+      [
+        16677891779,
+        7
+      ],
+      [
+        16677991412,
+        8
+      ],
+      [
+        16678430490,
+        7
+      ]
+    ],
+    "em-3d-magnetic-fields/finite-wire-reverse": [
+      [
+        16677504806,
+        8
+      ],
+      [
+        16677708331,
+        8
+      ],
+      [
+        16677891779,
+        8
+      ],
+      [
+        16677991412,
+        3
+      ],
+      [
+        16678430490,
+        8
+      ]
+    ]
+  },
+  "oldInkRegression": [
+    {
+      "aid": 16678101433,
+      "row": 7,
+      "image": [
+        "007-chalkboard-still.png",
+        1546824,
+        "cdfd3eda73aa6d66ca17fd12504074413ab8d16430a57f175c0f28ad66d584d8"
+      ],
+      "rect": [
+        "15 eV",
+        1934.8,
+        1570.99,
+        2029.6,
+        1600.99,
+        "#e2e8f0",
+        "40px sans-serif"
+      ],
+      "control": [
+        "direct-scalar-n02-bohr-probe-kind",
+        1957.484375,
+        1591.515625,
+        2045.5,
+        1621.515625
+      ],
+      "area": 683.25
+    }
+  ],
+  "terminal": {
+    "pages": 1.0333174456914243,
+    "root": 1.0333174456914243
+  }
+}
