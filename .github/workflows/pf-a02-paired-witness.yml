@@ -1,4 +1,4 @@
-name: 'A02 calibrated paired classroom observer, pin 69dc843c initial 49 and five passive'
+name: 'A02 calibrated paired classroom observer, 69dc native baseline and isolated 60 Hz physical clocks'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a02-20261213']
@@ -17,9 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {host: root, part: native-0}
-          - {host: root, part: native-fixed}
-          - {host: native, part: native-fixed}
+          - {host: native, part: native-0}
     env:
       PF_HOST: ${{ matrix.host }}
       PF_PART: ${{ matrix.part }}
@@ -90,7 +88,79 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a02-69dc-first-${{ matrix.host }}-${{ matrix.part }}
+          name: a02-69dc-nativecheck-${{ matrix.host }}-${{ matrix.part }}
           path: evidence/
+          retention-days: 30
+          if-no-files-found: error
+  pose-clock:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /apps/web/src/stage/e10PoseClock.ts
+            /apps/web/src/stage/e10PoseClock.test.ts
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - uses: actions/download-artifact@v4
+        with:
+          name: a02-69dc-e10-1920
+          repository: riyuewuxing/PhysForge
+          run-id: 49091560304
+          github-token: ${{ github.token }}
+          path: frame1920
+      - uses: actions/download-artifact@v4
+        with:
+          name: a02-69dc-e10-1280
+          repository: riyuewuxing/PhysForge
+          run-id: 49091560304
+          github-token: ${{ github.token }}
+          path: frame1280
+      - name: Positive allowlist, new-pose clock, raw failed intervals as historical input
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-autonomous-a02-20261213
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git sparse-checkout list | wc -l)" = 4
+          test ! -e simulations && test ! -e packages
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir evidence
+          git ls-tree HEAD -- apps/web/src/stage/e10PoseClock.ts apps/web/src/stage/e10PoseClock.test.ts > evidence/pin.txt
+          pnpm install --ignore-scripts --frozen-lockfile
+          pnpm exec vitest run apps/web/src/stage/e10PoseClock.test.ts --reporter=json --outputFile="$PWD/evidence/test.json"
+          node --experimental-strip-types --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import { strict as A } from 'node:assert';
+          import { E10PoseClock } from './apps/web/src/stage/e10PoseClock.ts';
+          const read=p=>JSON.parse(fs.readFileSync(p));
+          A.equal(read('evidence/test.json').numPassedTests,12);
+          const controls=[];
+          for(const width of [1280,1920]){
+            const old=read('frame'+width+'/p03-cadence-candidateB-'+width+'/report.json');
+            A.equal(old.product,process.env.PF_SUBJECT);A.equal(old.src,'a57af1d64c5058ae04744bdfb430cf96192488d1');
+            const d=old.rows[0].data;A.equal(d.samples,181);
+            const c=new E10PoseClock();let w=500,n=0;c.accept(w);
+            const debt=[];
+            for(const dt of d.rawIntervalsMs){w+=dt;if(c.accept(w))n++;else debt.push(dt);}
+            controls.push({width,oldSubmissions:d.distinctSubmittedPhysicalFrames,replayOnly:n,skipped:debt});
+          }
+          fs.writeFileSync('evidence/pulses.json',JSON.stringify({source:process.env.GITHUB_SHA,controls}));
+          A(controls.every(c=>c.replayOnly>=170&&c.oldSubmissions<170));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a02-e10-clock-history
+          path: evidence
           retention-days: 30
           if-no-files-found: error

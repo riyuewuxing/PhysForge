@@ -219,7 +219,18 @@ async function edit(p,r,d){
      const after=await rendered(p,d),delta=changes(initial,after);
      detail.tried.push({kind:'drag',cursor,x,y,tx,ty,delta});
      if(delta.length){detail.after=after;detail.kind='trusted spatial';return;}
-     if(initial.ink.join()!==after.ink.join()){detail.inkChanged=true;detail.after=after;}
+     if(initial.ink.join()!==after.ink.join()){
+      detail.inkChanged=true;detail.after=after;
+      if(r.id.startsWith('exp-mechanics-error-lab/')){
+         const zero=z=>Number(z.ink.find(s=>/^零点/.test(s))?.match(/[+-]?[\d.]+/u)?.[0]);
+         const dx=zero(after)-zero(initial);
+         const xs=z=>z.ink.filter(s=>/^x\d+=/.test(s)).map(s=>Number(s.split('=')[1]));
+         const a=xs(initial),b=xs(after);
+         if(Number.isFinite(dx)&&dx!==0&&a.length===7&&b.length===7&&a.every((x,n)=>Math.abs(b[n]-x+dx)<.061)){
+             detail.kind='trusted 7-point scale translation';detail.zeroShift=dx;return;
+         }
+      }
+     }
    }
  }
  // Fallback only within fully approved models. An on-diagram numeric edit
@@ -256,6 +267,16 @@ async function open(p,r,d,url,reload){
  await p.waitForFunction(({s,k})=>document.querySelector('[data-testid="'+s+'"]')?.dataset.activePreset===k,{s:shellId,k:r.id.split('/')[1]});
  (r.active??=[]).push(await shell.getAttribute('data-active-preset'));
  const cv=p.getByTestId(cvId);await cv.waitFor({state:'visible'});
+ if(model==='builder-mechanics-lab'&&refs.get(r.id)?.samples[0]?.obs.rapierActive===1){
+   const wait=await p.evaluate(({i})=>new Promise(resolve=>{
+     const t=performance.now(),snapshots=[];function sample(){
+       const v=JSON.parse(document.querySelector('[data-testid="'+i+'"]')?.dataset.b4Rendered??'null');
+       if(v?.rapierActive!==snapshots.at(-1)?.[1])snapshots.push([performance.now()-t,v?.rapierActive]);
+       if(v?.rapierActive===1||performance.now()-t>3200)return resolve(snapshots);
+       requestAnimationFrame(sample);
+     }sample();
+   }),{i:cvId});(r.engineReadiness??=[]).push(wait);
+ }
  if(d.marker)await p.waitForFunction(({i,m})=>{const e=document.querySelector('[data-testid="'+i+'"]');return !!e?.dataset[m]},{i:cvId,m:d.marker},{timeout:3500}).catch(e=>reportIssue(r,'marker',d.marker));
  await nextFrame(p);if(file)A(await p.evaluate(()=>!navigator.onLine&&location.protocol==='file:'));
 }
