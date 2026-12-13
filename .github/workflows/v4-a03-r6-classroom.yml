@@ -1,0 +1,113 @@
+name: 'PhysForge A03 · r6-classroom'
+on:
+  push:
+    branches: ['cloud/v4-astra-cloud-final-acceptance-a03-20261213']
+    paths: ['.github/workflows/v4-a03-r6-classroom.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: '91ab8109f808f411ce72b7e3bb45c4643d6291a6'
+  PF_UI_PRODUCT: 'a1e75ec14eeaf81ff472e0ce04358ca958241666'
+  PF_ART_SOURCE: '358ab155c558652b64c52914ed1f2ad6359d48d3'
+  PF_QA: 'docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa'
+  PF_PHASE: 'r6-classroom'
+jobs:
+  browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: [{"browser":"chromium","host":"root","lane":0},{"browser":"chromium","host":"pages","lane":0}]
+    env:
+      PF_HOST: '${{ matrix.host }}'
+      PF_BROWSER: '${{ matrix.browser }}'
+      PF_LANE: '${{ matrix.lane }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/server.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/mount.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/classroom.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/catalog.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/railExport.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/shards.json
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+      - name: Positive scripts only; verify original build and referenced parent
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-cloud-final-acceptance-a03-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 12
+          for p in package.json pnpm-lock.yaml docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/server.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/mount.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/classroom.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/catalog.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/railExport.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/shards.json docs/ui-benchmark/01_workbench_em.png docs/ui-benchmark/02_optics_clean.png docs/ui-benchmark/03_circuit_mna.png docs/ui-benchmark/04_fullscreen_3d.png; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$PF_INPUT:$p")"
+          done
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json vitest.config.ts; do
+            test "$(git rev-parse "$PF_ART_SOURCE:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"
+          done
+          mkdir evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Isolated browser test runtime
+        run: |
+          set -euo pipefail
+          pnpm install --ignore-scripts --frozen-lockfile
+          if [ "$PF_BROWSER" != chromium ]; then pnpm exec playwright install --with-deps "$PF_BROWSER"; fi
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a03-r6-freeze-web
+          repository: riyuewuxing/PhysForge
+          run-id: 49114540513
+          github-token: ${{ github.token }}
+          path: bound
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+
+      - name: Isolated HTTP, true UI and visible per-entry failures
+        run: |
+          set -euo pipefail
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a03/NotoSansCJK-Regular.ttc"; fc-cache "$HOME/.local/share/fonts/a03"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+          node "$PF_QA/mount.mjs" link
+
+          export PF_PHASE=complete PF_KEYS='["builder-circuit-mna/divider-lamp-measurement","builder-custom-ode-lab/harmonic-undamped","builder-mechanics-lab/elastic-equal-mass","builder-mechanics-lab/inelastic-collision","builder-mechanics-lab/incline-slide-impact","builder-mechanics-lab/newtons-cradle-chain","builder-mechanics-lab/atwood-udwadia-analytical","builder-mechanics-lab/ideal-spring-oscillator","builder-optics-ray/tir-water-air","em-3d-magnetic-fields/finite-solenoid-3d","em-induction-double-rod/single-rod-battery-drive","mech-shm-resonance/small-angle-pendulum-reference","thermo-cycles-kinetic-md/kinetic-md-300-maxwell","wave-2d-ripple-fdtd/fdtd-double-slit-interference","wave-vibration-coupling/transverse-slope-rule","em-induction-double-rod/double-rod-momentum-conservation","mech-kinematics-chase/brake-safe-margin","mech-block-conveyor/conveyor-horizontal-startup","mech-conical-turntable/turntable-friction-flip","mech-spring-separation/horizontal-natural-length-sep","mech-vertical-circular/smooth-dome-derail","comp-rigid-rolling-slip/solid-sphere-slip-to-roll","em-ac-generator-rms/sine-ac-neutral-plane","em-lc-rlc-oscillation/lc-free-energy-exchange","em-wireframe-rotation/dual-opposite-field-2x-emf","em-transformer-grid/grid-10x-reference","optics-wave-interference/newtons-rings-standard","thermo-cycles-kinetic-md/rect-pv-wide","thermo-piston-gas-laws/mercury-horizontal-reference","em-3d-magnetic-fields/uniform-parallel-only","em-3d-magnetic-fields/uniform-zero-field","em-3d-magnetic-fields/helmholtz-uniform-core-3d","em-3d-magnetic-fields/uniform-negative-charge","em-3d-magnetic-fields/finite-wire-reverse","em-3d-magnetic-fields/single-loop-biot-savart","em-3d-magnetic-fields/uniform-negative-field","em-3d-magnetic-fields/uniform-3d-helical-pitch"]'
+          faults=0
+          for s in classroom catalog railExport; do node "$PF_QA/$s.mjs" || faults=$((faults+1)); done
+          test "$faults" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a03-r6-classroom-${{ matrix.browser }}-${{ matrix.host }}-${{ matrix.lane }}
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error
