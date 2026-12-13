@@ -1,0 +1,74 @@
+{
+  "source": "adba8941d289746dd051cefd2b47e899b405e39a",
+  "files": {
+    "simulations/wave-vibration-coupling/diagram.ts": {
+      "oldBlob": "9ec685892bde6a69799cb91f463cbdf47b8bcb67",
+      "apply": [
+        [
+          "          if(Math.abs(x-b.x)<(w+b.width)/2&&y<top+b.height&&y+px>top&&top>v.height*.55)\n            y=Math.min(y,top-px);",
+          "          if(Math.abs(x-b.x)>=(w+b.width)/2||y>=top+b.height||top<=v.height*.55)continue;\n          // The generic resolver clears a 22 px box by a 27 px hop.\n          // Use the narrow real gap above the scope before it jumps through it.\n          const measure=labels.find(l=>l.text.startsWith('r₂−r₁='));\n          const lower=measure?measure.y+((measure.height??22)+22)/2+1:-Infinity;\n          const upper=top-px-2;\n          if(measure&&y<lower&&y+27+px>top){\n            if(lower<=upper)y=lower;\n            else{\n              ctx.font=measure.font??font;\n              const left=measure.x-(ctx.measureText(measure.text).width+w)/2-16;\n              ctx.font=font;\n              if(left>w/2+14)x=left;\n            }\n          }\n          y=Math.min(y,upper);"
+        ]
+      ]
+    },
+    "simulations/exp-electrical-error-lab/geometry.ts": {
+      "oldBlob": "e7fb4da5436eb80a293072808bed5248ba381a4a",
+      "apply": [
+        [
+          "    text(.65,-.09+zoomShift,'局部放大','muted','start','detail');text(.65,compact?-.40:-.26,'第 '+j+' 格对齐','selected','start','detail');",
+          "    // The 684 px true-file stage lies between the narrow layout and the desktop.\n    // Preserve the local magnification's vertical budget and the thimble frame.\n    const middle=viewportWidth!==undefined&&viewportWidth>600&&viewportWidth<1000;\n    text(.65,-.09+zoomShift,'局部放大','muted','start','detail');text(.65,compact?-.40:middle?-.32:-.26,'第 '+j+' 格对齐','selected','start','detail');"
+        ],
+        [
+          "    text(0,-.65,compact?'测微器",
+          "    text(0,middle?-.594:-.65,compact?'测微器"
+        ]
+      ]
+    },
+    "simulations/em-ac-generator-rms/plugin.ts": {
+      "oldBlob": "bb50ea9fc11cb4844b3e561b97c49c24d3cd78a8",
+      "apply": [
+        [
+          "      label('duty-rail',x,layout.railY+(layout.portrait?.24:.1),'D='+Math.round(100*p.dutyCycleD)+'%',gold);",
+          "      // The host opens a pointer tooltip immediately to the right of the\n      // actual knob. Reserve its leading edge without moving the hit target.\n      const railLabelX=x-14*classroomMarkScale(v.width,v.height)/Math.max(1,m.len(1));\n      label('duty-rail',railLabelX,layout.railY+(layout.portrait?.24:.1),'D='+Math.round(100*p.dutyCycleD)+'%',gold);"
+        ]
+      ]
+    }
+  },
+  "scope": "X02 600<w<1000 caliper-micrometer labels only; W01 interference only with measured Web instruments 3 keys; E07 duty rail label only, preserve position and exact hit area. No print IR, solver, input or scale/size change.",
+  "drivers": [
+    {
+      "id": 16670110240,
+      "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+      "run": 49098410742,
+      "sha256": "c84d538b43c0a477215a480cb99e18102ba95934ed0d22d0821ae52a74bdbdca"
+    },
+    {
+      "id": 16669433773,
+      "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+      "run": 49098410742,
+      "sha256": "4e925232146a19666d1fe9c18711b1c999927006db8db5dbe589d14ddc84ccad"
+    },
+    {
+      "id": 16670090663,
+      "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+      "run": 49098410742,
+      "sha256": "ca2b0862174b71b4ccc0edf07c1e6bb181981902ee229171a300785391f579f6"
+    },
+    {
+      "id": 16669817016,
+      "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+      "run": 49098410742,
+      "sha256": "eaa7a255c48ba8196a1b28a84716e3c0723f74593fc206a1efe3e234d2027718"
+    },
+    {
+      "id": 16670156206,
+      "source": "4aa3b3a95fc335a44522b10c8f2ab43dc9ef8bdb",
+      "run": 49098410742,
+      "sha256": "3127e9a98a664c15b4e150d6a05aa4c28904e17f9d8f3a7d96ff7e8484749543"
+    }
+  ],
+  "witnesses": [
+    "16670090663 007-small.png zoom captions cross 0.66 px at 684x438, title touching instrument frame",
+    "16669817016 018-small.png heat legend x=209..352 y=353..366 vs floating scope top=363; reserve 22 px prior resolver before its 27 px collision step",
+    "16670156206 002-hover.png and 16670110240 002-hover.png host D=25% overlaps rail caption. Move persistent label only."
+  ]
+}
