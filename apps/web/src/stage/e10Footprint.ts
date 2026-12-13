@@ -232,6 +232,44 @@ export class E10Footprint {
     }finally{for(const o of off)o.visible=true;}
   }
 
+
+  private readonly topology=new WeakMap<THREE.BufferAttribute,{revision:number;local:boolean}>();
+  private localIndex(index:THREE.BufferAttribute):boolean {
+    // A dynamic link comprises 36 indices referencing its two adjacent
+    // six-vertex rings. Validate topology, rather than trust the mesh name.
+    const record=this.topology.get(index);
+    if(record&&record.revision===index.version)return record.local;
+    let local=index.count%36===0&&index.itemSize===1&&!index.normalized;
+    for(let j=0;j<index.count&&local;j++){
+      const offset=index.getX(j)-6*Math.floor(j/36);
+      if(!Number.isInteger(offset)||offset<0||offset>=12)local=false;
+    }
+    this.topology.set(index,{revision:index.version,local});return local;
+  }
+  /** Keep the original triangle strip data and transparent ordering. Only
+   * omit a prefix or suffix when no padded screen cell overlaps any
+   * rewrite, including the old and new marker, halo and force arrows. */
+  paintTrails(draw:()=>void):void {
+    if(!this.live||!this.old){draw();return;}
+    const runs=new Map<THREE.BufferGeometry,{start:number;end:number;count:number}>();
+    for(const box of this.old){
+      if(!box.link)continue;
+      const {strip,start,end}=box.link,g=strip.mesh.geometry;
+      if(g.index!==strip.index||g.groups.length||!this.localIndex(strip.index))continue;
+      let range=runs.get(g);
+      if(!range){range={start:g.drawRange.count,end:0,count:g.drawRange.count};runs.set(g,range);}
+      const l=Math.floor(box.x0/STRIDE),r=Math.ceil(box.x1/STRIDE);
+      let keep=false;
+      for(let y=Math.floor(box.y0/STRIDE);!keep&&y<Math.ceil(box.y1/STRIDE);y++)
+        for(let x=l;x<r;x++)if(this.cells[y*this.nx+x]){keep=true;break;}
+      if(keep){range.start=Math.min(range.start,start*6);range.end=Math.max(range.end,(end-6)*6);}
+    }
+    try{
+      for(const [g,range] of runs)g.setDrawRange(range.start,Math.max(0,range.end-range.start));
+      draw();
+    }finally{for(const [g,range] of runs)g.setDrawRange(0,range.count);}
+  }
+
   draw(renderer:THREE.WebGLRenderer,renderScene:()=>void):void{
     if(!this.live){renderScene();return;}
     const s=renderer.state.buffers.stencil,gl=renderer.getContext(),clear=renderer.autoClear;
@@ -245,7 +283,7 @@ export class E10Footprint {
       s.setTest(true);s.setMask(0);
       s.setFunc(gl.EQUAL,1,0xff);s.setOp(gl.KEEP,gl.KEEP,gl.KEEP);
       s.setLocked(true);
-      renderScene();
+      this.paintTrails(renderScene);
     }finally{
       s.setLocked(false);s.setTest(false);s.setMask(0xff);
       renderer.autoClear=clear;

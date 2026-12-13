@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {describe,it,expect} from 'vitest';
+import {DynamicTubeTrail} from './dynamicTubeTrail.js';
 import {E10Footprint} from './e10Footprint.js';
 const full={x:0,y:0,width:800,height:600};
 function fixture(){
@@ -56,6 +57,27 @@ describe('E10 moving primitive coverage (no texture substitution)',()=>{
     g.position.y=0;
   }
   mask.dispose();
+ });
+ it('submits only complete trail links touching a rewrite and restores the full picking range',()=>{
+  const {c,mask,mesh}=fixture(),tube=new DynamicTubeTrail(61,.01,6);
+  const points=Array.from({length:61},(_,i)=>({x:-3+i*.1,y:0,z:0}));
+  tube.update(points,p=>p);
+  const g=tube.geometry,trail=new T.Mesh(g,new T.MeshBasicMaterial());
+  trail.name='magnetic-particle-trail';
+  const go=()=>mask.prepare(c,[mesh,trail],800,600,1,full);
+  expect(go()).toBe(false);mesh.position.x=.05;expect(go()).toBe(true);
+  const total=g.drawRange.count;
+  expect(()=>mask.paintTrails(()=>{
+   const {start,count}=g.drawRange;
+   expect(start%36).toBe(0);expect(count%36).toBe(0);
+   expect(start).toBeGreaterThan(0);expect(start+count).toBeLessThan(total);
+   expect(start).toBeLessThan(29*36);expect(start+count).toBeGreaterThan(31*36);
+   throw new Error('context-lost');
+  })).toThrow('context-lost');
+  expect(g.drawRange).toEqual({start:0,count:total});
+  const index=g.getIndex()!;index.setX(0,55);index.needsUpdate=true;
+  expect(go()).toBe(true);mask.paintTrails(()=>expect(g.drawRange.count).toBe(total));
+  mask.dispose();g.dispose();trail.material.dispose();
  });
  it('bounds a moving inclined arrow including both end rings while dropping empty corners',()=>{
    const {c,mask}=fixture(),shaft=new T.Mesh(new T.CylinderGeometry(.012,.012,1,10));
