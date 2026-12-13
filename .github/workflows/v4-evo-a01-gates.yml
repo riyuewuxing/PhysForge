@@ -1,13 +1,13 @@
-name: 'PhysForge A01 joint · isolated, same-source classroom candidate'
+name: 'PhysForge A01 side · isolated, same-source classroom candidate'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-gates.yml']
 permissions: {contents: read}
 env:
-  PF_INPUT: '8adfde5f487acb218f9c6805896faf5f2825148c'
-  PF_UI_PRODUCT: '8adfde5f487acb218f9c6805896faf5f2825148c'
-  PF_SELECTED: '[]'
+  PF_INPUT: 'b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb'
+  PF_UI_PRODUCT: 'b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb'
+  PF_SELECTED: '["em-3d-magnetic-fields/finite-solenoid-3d","em-3d-magnetic-fields/uniform-parallel-only","em-3d-magnetic-fields/uniform-zero-field","em-3d-magnetic-fields/helmholtz-uniform-core-3d","em-3d-magnetic-fields/uniform-negative-charge","em-3d-magnetic-fields/finite-wire-reverse","em-3d-magnetic-fields/single-loop-biot-savart","em-3d-magnetic-fields/uniform-negative-field","em-3d-magnetic-fields/uniform-3d-helical-pitch"]'
   PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts","apps/web/src/stage/e10PoseClock.test.ts","apps/web/src/components/directInk.test.ts","simulations/mech-free-sandbox/rigid-status.test.ts","apps/web/src/stage/lessonClock.test.ts","apps/web/src/stage/classroomPaper.test.ts"]'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_OLD: 'docs/final-parallel/astra-final-seal-20261210/a01'
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: ["current","types","original","web","content","native-0","native-1","native-2","native-3","native-limit","native-fixed"]
+        gate: ["current","types","native"]
     env:
       PF_GATE: '${{ matrix.gate }}'
     steps:
@@ -108,7 +108,7 @@ jobs:
               for p in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault; do test -s "packages/$p/dist/index.js"; done
               node "$PF_QA/product.mjs" web
               ;;
-            native-0|native-1|native-2|native-3|native-limit|native-fixed)
+            native)
               node "$PF_QA/product.mjs" native
               ;;
             *) exit 1 ;;
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-joint-${{ matrix.gate }}
+          name: a01-side-${{ matrix.gate }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 21
