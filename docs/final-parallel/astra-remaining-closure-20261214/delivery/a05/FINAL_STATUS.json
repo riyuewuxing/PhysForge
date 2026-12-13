@@ -1,0 +1,423 @@
+{
+  "schema": "pf.v4.a05.stop.v1",
+  "snapshotUTC": "2026-12-13T19:39:59.813Z",
+  "repo": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-remaining-closure-a05-20261214",
+  "mission": {
+    "commit": "19bc02150bbd2368461d840770cb93edb22f751e",
+    "blob": "41a0b261a9ecdf2e0919f485f8afa2c209317f85",
+    "beganAt": "19bc02150bbd2368461d840770cb93edb22f751e",
+    "previousDelivery": "712f9e928f6a299cc98846e72b23cdb00977b09b"
+  },
+  "state": "BLOCKED_EXTERNAL",
+  "stop": "Verified and delivered the currently executable classroom delta. Original area and software-rendering gates are below target, not waived. No authorized production operation, unrestricted inventory or physical endpoint. Not an assertion that no future improvement is possible.",
+  "technicalSeal": false,
+  "fullProductCompleted": false,
+  "productionReady": false,
+  "productionChanged": false,
+  "productionAuthorization": false,
+  "formalAcceptanceChanged": false,
+  "originalPassed": false,
+  "scopedCandidateDelivered": true,
+  "scopedCandidateMeetsOriginalTechnicalGates": false,
+  "adopted": false,
+  "overallPercentage": "UNKNOWN",
+  "main": "30a8787454967049c373d80c4e18064dbbe1978e",
+  "protectedScopeChanged": false,
+  "addedPaidResources": 0,
+  "deployments": 0,
+  "releaseOrTags": 0,
+  "permanentHostedPreview": false,
+  "independentPreviewAdopted": {
+    "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+    "decision": "采纳为独立课堂预览，不上线",
+    "at": "2026-12-14T02:17:32+08:00",
+    "commit": "8400e72660d48ad222c529d112b3e6b9bd399387",
+    "appliesToProductBelow": false
+  },
+  "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+  "revision": "R22",
+  "webProduct": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+  "evidenceHead": "7c8b046d3a05e6caffa591d47731755711366c8e",
+  "cut": "This evidence commit contains all technical results. Only this status and HANDOFF.md follow. Reference the latest delivery commit for report links; it is not the product build SHA.",
+  "evidence": {
+    "measurements": "d5bd01ad4c607bee6bc53703bcc6fcebc45c012c",
+    "images": "d76ada85905d4a4bd705310cc05efe70d59f2a87",
+    "mappingAndRollback": "3c5f482ce4e14b5fda2865aa3cfd327b8740c364",
+    "artifactsAndDecisions": "2019860164735a10c8f6f19990900ea85bcce5f4",
+    "gateAndReport": "7c8b046d3a05e6caffa591d47731755711366c8e",
+    "preflight": {
+      "when": "2026-12-13T19:39:29.221Z",
+      "commit": "7c8b046d3a05e6caffa591d47731755711366c8e",
+      "commits": 57,
+      "distinctPaths": 95,
+      "filesInA05": 54,
+      "links": 68,
+      "missing": [],
+      "artifacts": 127,
+      "areas": 132,
+      "records": 225,
+      "tests": 1438,
+      "main": "30a8787454967049c373d80c4e18064dbbe1978e",
+      "a04": "712f9e928f6a299cc98846e72b23cdb00977b09b",
+      "mission": "19bc02150bbd2368461d840770cb93edb22f751e"
+    }
+  },
+  "runs": {
+    "runs": 29,
+    "greenRuns": 24,
+    "redRuns": 5,
+    "jobs": 71,
+    "jobStates": {
+      "success": 58,
+      "failure": 13
+    },
+    "artifacts": 127,
+    "receiptDigestRechecked": 65,
+    "runnerReadback": 2,
+    "details": "RUN_INDEX.json",
+    "key": [
+      {
+        "phase": "r21-orthogonal",
+        "workflow": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+        "run": 49149126006,
+        "conclusion": "success"
+      },
+      {
+        "phase": "r21-rebuild",
+        "workflow": "3190527fa0a5148d6fdc0131998c5f72648a7d9c",
+        "run": 49151128039,
+        "conclusion": "success"
+      },
+      {
+        "phase": "r21-restore",
+        "workflow": "bf974957cb0996403213fb03d9882cdc770a9a7d",
+        "run": 49151763886,
+        "conclusion": "success"
+      },
+      {
+        "phase": "r22-thermal",
+        "workflow": "afa89cb9b17bfbb3f7ec113eb37d05160a1159a3",
+        "run": 49152676666,
+        "conclusion": "success"
+      },
+      {
+        "phase": "r22-isolated",
+        "workflow": "cc11fb0ab4280322d4cd57c047c9a7e23908b388",
+        "run": 49152966856,
+        "conclusion": "success"
+      },
+      {
+        "phase": "r22-slice",
+        "workflow": "c6e6b9e8fb886b424c263b329389533b8f3828e7",
+        "run": 49152845820,
+        "conclusion": "success"
+      },
+      {
+        "phase": "r22-bundle",
+        "workflow": "3fa5e0bb1726aae6a06d255c0b6b6bdbecaa724e",
+        "run": 49153325146,
+        "conclusion": "success"
+      },
+      {
+        "phase": "r22-restore",
+        "workflow": "13aa5588aad1179dd6d511226eadf4e824c227d0",
+        "run": 49153697763,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "name": "PhysForge-V4-45516977-classroom",
+      "id": 16692950734,
+      "run": 49153325146,
+      "size": 305524337,
+      "digest": "sha256:dc4741a76452140570959ad47627554e1e9c95303330e957fe803688c7f24aca",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153325146/artifacts/16692950734",
+      "expires_at": "2027-03-13T19:27:36Z"
+    },
+    {
+      "name": "a05-r22-bundle-lossless-downloads",
+      "id": 16692781454,
+      "run": 49153325146,
+      "size": 46161351,
+      "digest": "sha256:cf982b5260e7a072fa5db6cf3b26db447bd0971413d29f51520fa3713d2a1e2f",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153325146/artifacts/16692781454",
+      "expires_at": "2027-03-13T19:27:36Z"
+    },
+    {
+      "name": "PhysForge-45516977-recovered",
+      "id": 16693285652,
+      "run": 49153697763,
+      "size": 42673374,
+      "digest": "sha256:7fc2bd03afb9d33484d5607b9cc86013bd7ae4c3766ffdee78fcdda211b6ed9c",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153697763/artifacts/16693285652",
+      "expires_at": "2027-03-13T19:31:04Z"
+    },
+    {
+      "name": "PhysForge-45516977-canonical",
+      "id": 16692579280,
+      "run": 49153697763,
+      "size": 306824124,
+      "digest": "sha256:9fd6a55f982067481c8e5c4192dfc30c4bb7b9cd98bdf2a29e61bc71505a684c",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153697763/artifacts/16692579280",
+      "expires_at": "2027-03-13T19:31:04Z"
+    },
+    {
+      "name": "PhysForge-45516977-three-thermal-lessons",
+      "id": 16692444376,
+      "run": 49153697763,
+      "size": 3469522,
+      "digest": "sha256:2bd1e850d0c599752f5f4c7c8b14086da4e107e501bc3e7bd19a6da0c8f5a00f",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49153697763/artifacts/16692444376",
+      "expires_at": "2027-03-13T19:31:04Z"
+    }
+  ],
+  "canonical": {
+    "zip": "ad5f052d6e55ec87c296b04a02b49e79643195305e73581e5ea8c1c55fc9d8cb",
+    "manifest": "85ed74ed23f9bc63320253bca124da3f755e1f10d1546bbc04ac43f265b53d17",
+    "index": "5f60142da4386603de59266401515899541d41c8f45993a41fa49618ad0a15ec",
+    "zlib": "1.3.1",
+    "files": 1551,
+    "fromIndependentInputsEqual": true,
+    "hostedReadback": [
+      1551,
+      2
+    ]
+  },
+  "classroom": {
+    "models": 42,
+    "entries": 225,
+    "full": 194,
+    "limited": 26,
+    "firstFrame": 5,
+    "packs": 6,
+    "scenes": 10,
+    "provenance": "COORDINATES.json and REUSE.md; mixed validated sources, not a 675-row replay",
+    "web": {
+      "root": {
+        "source": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+        "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+        "base": "/",
+        "entry": "/assets/index-COUFVoQ6.js",
+        "gzip": 347255,
+        "count": 653,
+        "manifestSha256": "636c824d1da43f6ee508e3e21bbbc5683b9b745362d3dcb5201012e7ad65b3cd",
+        "ruler": [
+          "assets/RulerToolboxOverlay-BMuqdQy9.js"
+        ],
+        "initialScripts": [
+          "/assets/index-COUFVoQ6.js",
+          "/registerSW.js"
+        ],
+        "folder": "root-dist/"
+      },
+      "pages": {
+        "source": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+        "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-CuduCj86.js",
+        "gzip": 347267,
+        "count": 653,
+        "manifestSha256": "55850c1bae75fe88e76d5be2928fdf7001b7841cf6510a6104abafe1e6ad0528",
+        "ruler": [
+          "assets/RulerToolboxOverlay-CPEj_ZPB.js"
+        ],
+        "initialScripts": [
+          "/PhysForge/assets/index-CuduCj86.js",
+          "/PhysForge/registerSW.js"
+        ],
+        "folder": "pages/PhysForge/"
+      }
+    },
+    "nonzeroSuites": 227,
+    "tests": 1438,
+    "unitScope": "Authorized only. Not original full-repo CI.",
+    "nativeUnchangedR18": 218,
+    "nativeReplacedTwiceBuilt": 7,
+    "thermal": {
+      "rows": 35,
+      "dynamic": 19,
+      "touch": 25,
+      "samples": 133,
+      "minEdge": 5.999999999999943,
+      "minClearance": 4,
+      "flags": {
+        "fullscreen": 28,
+        "edge-no-projection": 7
+      }
+    },
+    "activeWalks": 6,
+    "teacher2D": {
+      "new": {
+        "rows": 30,
+        "files": 180,
+        "live": 8,
+        "held": 22,
+        "browser": 1919,
+        "ffmpeg": 2520,
+        "distinctSum": 1315,
+        "bytes": 48743113
+      },
+      "retained": {
+        "rows": 410,
+        "files": 2460,
+        "live": 294,
+        "held": 116,
+        "browser": 14191,
+        "ffmpeg": 18860,
+        "distinctSum": 12025,
+        "bytes": 460351361
+      },
+      "total": {
+        "rows": 440,
+        "files": 2640,
+        "live": 302,
+        "held": 138,
+        "browser": 16110,
+        "ffmpeg": 21380,
+        "distinctSum": 13340,
+        "bytes": 509094474
+      }
+    },
+    "b4": {
+      "retainedIndependent": 6,
+      "range": [
+        2402041,
+        2402048
+      ],
+      "oldPinFailureRetained": true
+    }
+  },
+  "original": {
+    "inventory": [
+      42,
+      43
+    ],
+    "historicalInventoryExit": 1,
+    "packs": [
+      5,
+      6
+    ],
+    "scenes": [
+      7,
+      10
+    ],
+    "planes": [
+      296,
+      344
+    ],
+    "unavailablePlanes": [
+      40,
+      8
+    ],
+    "held": 31,
+    "countOnly": 2,
+    "mixedTypes": "HISTORICAL_TS2322_X3_NOT_RERUN",
+    "ordinarySignatures": [
+      176,
+      258
+    ],
+    "newSignatures": 0,
+    "flagships": [
+      0,
+      4
+    ],
+    "unsigned": 82,
+    "licensedUnsigned": 56,
+    "heldUnsigned": 24,
+    "countOnlyUnsigned": 2,
+    "classification": {
+      "FIRST_FRAME_ONLY": 2,
+      "OTHER_PROFILE_REVIEW": 30,
+      "LIMITED_PROFILE_ONLY": 16,
+      "FINITE_AREA_AND_60HZ": 1,
+      "THERMAL_AREA": 7,
+      "OPAQUE_LEGACY_IDS": 24,
+      "COUNT_ONLY": 2
+    },
+    "intersectionWithLegacy220": 54,
+    "union": 248,
+    "inUnionWithProfiles": 222
+  },
+  "gates": {
+    "cloud": 18,
+    "external": 1,
+    "path": "GATE_MATRIX.json",
+    "priorEvidenceMethods": {
+      "REPLAY_AND_MATCH": 9,
+      "DIRECT_SCOPED": 4,
+      "APPROVAL_HOLD": 2,
+      "SCOPE_HOLD": 2,
+      "BELOW_TARGET": 1,
+      "NOT_RUN": 1
+    },
+    "aggregatePassCount": "NOT_APPLICABLE"
+  },
+  "technical": {
+    "E10": {
+      "target": 60,
+      "status": "BELOW_TARGET",
+      "software": "Chromium SwiftShader, trace Display::FrameDisplayed != physical GPU",
+      "widths": [
+        1280,
+        1920
+      ],
+      "pairedR18": [
+        35.37640012,
+        37.88021647
+      ],
+      "pairedR21": [
+        37.8374961,
+        36.5633339
+      ],
+      "pairedRGBA": [
+        66,
+        10
+      ],
+      "evidence": "CLOCKS.json"
+    },
+    "area": {
+      "oldCleared": false,
+      "target": [
+        0.72,
+        0.85
+      ],
+      "T02_1024_571_panelOpen": {
+        "gross": 0.684269305,
+        "netStatic": 0.653385516,
+        "netDynamic": 0.569310203
+      },
+      "desktopSample": {
+        "rows": 43,
+        "min": 0.4874560845503665,
+        "max": 0.6821774744104456,
+        "distribution": {
+          "1024x571": 4,
+          "1729x863": 4,
+          "1280x720": 7,
+          "1733x864": 7,
+          "1920x1080": 7,
+          "2560x1440": 7,
+          "3840x2160": 7
+        }
+      },
+      "observedBelow72": 18,
+      "evidence": "AREA.json"
+    }
+  },
+  "authority": {
+    "pending": "Only previously relayed 1024×571 seven T02 Web independent-classroom layout exception; no decision observed, not a waiver. Report is not waiting on it. R18 adoption does not require confirmation.",
+    "noNewApprovalsAssumed": true,
+    "originalScope": "NO_EXPANSION; no request to lift protection",
+    "R22": "NOT_ADOPTED",
+    "historicalAcceptance": "UNCHANGED"
+  },
+  "external": {
+    "hardwareAndRealAccounts": "NOT_RUN",
+    "productionRollback": "UNAVAILABLE; 45420910020 / 45420909500 zero artifacts. Synthetic R18 / R21 classroom upgrade and restore on both bases only.",
+    "release": "NOT_AUTHORIZED_NOT_RUN",
+    "handoff": "No delegated local general engineering or testing. See DECISIONS.md and RELEASE_ROLLBACK.md."
+  }
+}
