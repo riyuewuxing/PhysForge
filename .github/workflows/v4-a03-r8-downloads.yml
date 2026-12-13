@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/v4-a03-r8-downloads.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: 'd270a72451e5a6588d6a21325929cf761110eb5f'
+  PF_INPUT: '7272baeb5f4315ee026cba2510e10ebb42d48654'
   PF_UI_PRODUCT: 'b7c843ea10411a3474b7f87e457414d0b81beeae'
   PF_KIT: 'docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03'
 jobs:
