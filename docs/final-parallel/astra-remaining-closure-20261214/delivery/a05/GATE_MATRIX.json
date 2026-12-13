@@ -1,0 +1,484 @@
+{
+  "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+  "base": "19bc02150bbd2368461d840770cb93edb22f751e",
+  "priorProduct": "465538eb9fafb229af0cedaf04566d06e9a52065",
+  "prior": "../../../astra-final-closure-20261213/delivery/a04/GATE_MATRIX.json",
+  "priorMethods": {
+    "REPLAY_AND_MATCH": 9,
+    "DIRECT_SCOPED": 4,
+    "APPROVAL_HOLD": 2,
+    "SCOPE_HOLD": 2,
+    "BELOW_TARGET": 1,
+    "NOT_RUN": 1
+  },
+  "cloud": 18,
+  "external": 1,
+  "rule": "Independent classroom evidence, original dispositions and historical methods are separate. Runs include negative evidence. Older rows cannot count as new executions or formal signatures.",
+  "gates": {
+    "A": {
+      "name": "全预设原始责任及适用 Web/HTML 入口",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "VERIFIED_PER_PROFILE",
+      "priorEvidence": "ENTRIES.json",
+      "priorRuns": [
+        49135973557,
+        49135973562,
+        49138550537,
+        49138301632
+      ],
+      "classroom": "PROFILE_JOIN_WITH_DELTA",
+      "original": "ORIGINAL_33_NOT_EXECUTED",
+      "result": "225 键，194 整族、26 限定、5 首帧。R18 675 行为旧基线；R22 替换七课，双 Web 影响域和断网目录实际复测。",
+      "runs": [
+        49149346208,
+        49150136276,
+        49150236599,
+        49152845820,
+        49153325146
+      ],
+      "ref": "COORDINATES.json"
+    },
+    "B": {
+      "name": "四尺度及课堂视口/投影样式",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "VERIFIED_PER_PROFILE",
+      "priorEvidence": "VIEWS.json",
+      "priorRuns": [
+        49136389963,
+        49136389992,
+        49138550536
+      ],
+      "classroom": "PROFILE_JOIN_WITH_DELTA",
+      "original": "296_OF_344_ORIGINAL",
+      "result": "32×8+10×4=296；40 禁止切换、8 仅计数。按风险补测工具、公式、七课和多尺寸；不将 1,592 图作为 R22 全量实拍。",
+      "runs": [
+        49149346208,
+        49150136276,
+        49150492034,
+        49150873137,
+        49152845820
+      ],
+      "ref": "AREA.json"
+    },
+    "C": {
+      "name": "物理事件与实时读数一致",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "VERIFIED_PER_PROFILE",
+      "priorEvidence": "FINAL_CLOCKS.json",
+      "priorRuns": [
+        49099333703,
+        49117725385,
+        49135973557,
+        49135973562,
+        49136281795,
+        49138550537
+      ],
+      "classroom": "UNCHANGED_SOLVERS_AND_DIRECT_RECHECK",
+      "original": "PROFILE_ONLY",
+      "result": "继承 A02/A03/A04 物理与静态证据，E10 九课两站、T02 七课实参读回，E08 仅变台上折行。未改物理解算器或事件。",
+      "runs": [
+        49150236599,
+        49149346208,
+        49150136276,
+        49152676666,
+        49152845820
+      ],
+      "ref": "THERMAL.json"
+    },
+    "D": {
+      "name": "连续动画/混合相机/图表及复位",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "VERIFIED_PER_PROFILE",
+      "priorEvidence": "MOTION_AND_LENS.json",
+      "priorRuns": [
+        49136281752,
+        49136281795,
+        49138016192,
+        49138550529,
+        49138550537
+      ],
+      "classroom": "REAL_MOTION_AND_REPLAY",
+      "original": "NO_RATE_CLEARANCE",
+      "result": "真实运行、整绘、静态、重开和档案切换；出框保持无新增 GL 不记帧。运行正确性与帧率分判。",
+      "runs": [
+        49149285810,
+        49150236599,
+        49149298164,
+        49149896403,
+        49152845820
+      ],
+      "ref": "CLOCKS.json"
+    },
+    "E": {
+      "name": "主体比例、组合布局、图例与四金图",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "R19_GEOMETRY_VERIFIED_ORIGINAL_AREA_NOT_CLEARED",
+      "priorEvidence": "VISUAL_AUDIT.json",
+      "priorRuns": [
+        49136389963,
+        49138550536,
+        49138550570,
+        49140581683,
+        49140878908,
+        49142757481
+      ],
+      "classroom": "SCIENTIFIC_LAYOUT_RETAINED",
+      "original": "AREA_BELOW_ORIGINAL_AND_GOLD_OPEN",
+      "result": "原 72/85 未达。E08 末单位、工具避让和 T02 裁切已改善。四图已复核，不是逐像素相同。",
+      "runs": [
+        49148253640,
+        49148537412,
+        49149346208,
+        49150136276,
+        49150355283,
+        49150492034,
+        49150873137,
+        49152845820
+      ],
+      "ref": "AREA.json"
+    },
+    "F": {
+      "name": "真实双端本地交互和公共功能",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "VERIFIED_PER_PROFILE",
+      "priorEvidence": "TEACHER.json",
+      "priorRuns": [
+        49112703993,
+        49114762268,
+        49119184235,
+        49136281804,
+        49138550529,
+        49138550537
+      ],
+      "classroom": "SCOPED_INTERACTION_AND_EXPORT",
+      "original": "PROFILE_ONLY",
+      "result": "Web 2D 实物增量 180，保留未变 2,460；受影响单课 35 路 file 冷开、回读、再开。不是 2,640 件重导。",
+      "runs": [
+        49150337856,
+        49150236599,
+        49149346208,
+        49150136276,
+        49152845820,
+        49153325146
+      ],
+      "ref": "EXPORTS.json"
+    },
+    "G": {
+      "name": "独立物理原则、禁止降门禁",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "VERIFIED_PER_PROFILE",
+      "priorEvidence": "REUSE.md",
+      "priorRuns": [
+        49099333703,
+        49117725385,
+        49136281795,
+        49136281752,
+        49138016192,
+        49138016156,
+        49138301632,
+        49138550549
+      ],
+      "classroom": "UNCHANGED_SCIENCE_AND_NEW_COUNTERFACTUALS",
+      "original": "NO_NEW_SCIENCE_SIGNATURE",
+      "result": "旧独立科学反例和 B4 逐件身份仍有效。R21 66+10 全幅对照、镜头不确定时原路径、R22 320 例边界。",
+      "runs": [
+        49149126006,
+        49149285810,
+        49150236599,
+        49152676666,
+        49152966856
+      ],
+      "ref": "REUSE.md"
+    },
+    "T02-R": {
+      "name": "R19 及真实工作台多视口",
+      "cloud": true,
+      "A04Method": "DIRECT_SCOPED",
+      "A04Scope": "VERIFIED_SCOPED",
+      "priorEvidence": "CLASSROOM_CHECKS.json",
+      "priorRuns": [
+        49138550570,
+        49138550685,
+        49142757481
+      ],
+      "classroom": "LARGER_ANCHORS_RETAINED",
+      "original": "AREA_BELOW_ORIGINAL",
+      "result": "保留最新参考比例；1024×571 窗参数常开 68.43% 毛、静态 65.34% / 动态 56.93% 净。面积例外未获准。",
+      "runs": [
+        49148253640,
+        49148537412,
+        49149346208,
+        49150136276,
+        49150355283,
+        49150492034,
+        49150873137
+      ],
+      "ref": "DECISIONS.md"
+    },
+    "T03": {
+      "name": "公共 UI、镜头、动力阶段和 P0",
+      "cloud": true,
+      "A04Method": "DIRECT_SCOPED",
+      "A04Scope": "VERIFIED_SCOPED",
+      "priorEvidence": "CLASSROOM_CHECKS.json",
+      "priorRuns": [
+        49138550685,
+        49138550529,
+        49138550537,
+        49138550604
+      ],
+      "classroom": "TARGETED_REAL_CROSS_BROWSER",
+      "original": "PROFILE_ONLY",
+      "result": "双站根和子路径、Chromium / Firefox / WebKit 各自实际边界，热学纸面投影与演说返回，双窗等无改路径按依赖复用。",
+      "runs": [
+        49149346208,
+        49150136276,
+        49150236599,
+        49150492034,
+        49150873137,
+        49152845820,
+        49153325146
+      ],
+      "ref": "THERMAL.json"
+    },
+    "T04–T07": {
+      "name": "模型族、原台账每个剩余项目",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "VERIFIED_PER_PROFILE",
+      "priorEvidence": "KEYS.json",
+      "priorRuns": [
+        49135973557,
+        49135973562,
+        49135973587,
+        49136281804,
+        49138550537
+      ],
+      "classroom": "ROW_MAPPED_NOT_SIGNED",
+      "original": "176_OF_258",
+      "result": "220∩82=54，220∪82=248，其中 222 有画像。未签 56 有画像、24 禁验、2 仅计数。普通签字与旗舰签字分离。",
+      "runs": [
+        49149346208,
+        49150136276,
+        49150236599,
+        49150337856,
+        49150355283,
+        49152845820
+      ],
+      "ref": "COORDINATES.json"
+    },
+    "T08": {
+      "name": "固定 SHA 及发布准备",
+      "cloud": true,
+      "A04Method": "APPROVAL_HOLD",
+      "A04Scope": "CANDIDATE_VERIFIED_NOT_ADOPTED",
+      "priorEvidence": "RELEASE_ROLLBACK.md",
+      "priorRuns": [
+        49138301632,
+        49138550604,
+        49139071123,
+        49140088454,
+        45420910020
+      ],
+      "classroom": "R18_ACCEPTED_R22_NOT_ADOPTED",
+      "original": "NO_RELEASE_AUTHORITY_OR_PRODUCTION_ROLLBACK",
+      "result": "R18 独立预览决定已追加；R22 两套来源恢复且已核实际下载。旧生产不可变回退未取得，不申请发布。",
+      "runs": [
+        49149896403,
+        49151036968,
+        49151763886,
+        49153325146,
+        49153697763
+      ],
+      "ref": "DELIVERY.json"
+    },
+    "L3.unit": {
+      "name": "类型、单测、发现性",
+      "cloud": true,
+      "A04Method": "SCOPE_HOLD",
+      "A04Scope": "AUTHORIZED_ALTERNATIVE_VERIFIED",
+      "priorEvidence": "L3_DISCOVERY.json",
+      "priorRuns": [
+        48539119545,
+        49132656804,
+        49133084462,
+        49138301632
+      ],
+      "classroom": "SCOPED_TYPES_227_FILES_1438_TESTS",
+      "original": "ORIGINAL_MIXED_TS2322_NOT_RERUN",
+      "result": "最终 227 个非零文件、1,438 例。旧混合三处保留，独立类型正负控在 A04，不再复造。",
+      "runs": [
+        49149126006,
+        49152676666
+      ],
+      "ref": "DISCOVERY.json"
+    },
+    "L3.pack": {
+      "name": "verify:packs / scenes / vault",
+      "cloud": true,
+      "A04Method": "SCOPE_HOLD",
+      "A04Scope": "AUTHORIZED_ALTERNATIVE_VERIFIED",
+      "priorEvidence": "L3_DISCOVERY.json",
+      "priorRuns": [
+        49138301632,
+        49138550549,
+        49138550604
+      ],
+      "classroom": "APPROVED_SCOPE_42_6_10",
+      "original": "42_OF_43_EXIT_1_ORIGINAL_5_OF_6_AND_7_OF_10",
+      "result": "独立教研、场景、档案域 R21 验证，R22 不改变。原库存 exit 1 保留。",
+      "runs": [
+        49149126006,
+        49149896403
+      ],
+      "ref": "REUSE.md"
+    },
+    "L3.web": {
+      "name": "实际双部署基址构建及包体",
+      "cloud": true,
+      "A04Method": "DIRECT_SCOPED",
+      "A04Scope": "VERIFIED_SCOPED",
+      "priorEvidence": "DELIVERY_HASHES.json",
+      "priorRuns": [
+        49138301632,
+        49138550529,
+        49138550685,
+        49138550604
+      ],
+      "classroom": "DUAL_BUILD_BYTE_MATCH",
+      "original": "SCOPED_NOT_DEPLOYED",
+      "result": "两次构建独立根、子路径各 653，347255 / 347267 B gzip。R22 保留原始双树；应用实操与装包逐件身份分开。",
+      "runs": [
+        49149126006,
+        49150136276,
+        49149346208,
+        49151128039,
+        49151763886,
+        49153697763
+      ],
+      "ref": "DELIVERY.json"
+    },
+    "L3.file": {
+      "name": "真断网 HTML 冷开与重载",
+      "cloud": true,
+      "A04Method": "REPLAY_AND_MATCH",
+      "A04Scope": "VERIFIED_PER_PROFILE",
+      "priorEvidence": "B4_FINGERPRINTS.json",
+      "priorRuns": [
+        49114683139,
+        49135445247,
+        49135973562,
+        49135973587,
+        49138016166,
+        49138301632,
+        49139071123,
+        49140088454
+      ],
+      "classroom": "218_RETAINED_SEVEN_REPLACED",
+      "original": "HISTORIC_PIN_FAILURE_RETAINED",
+      "result": "225 个文件实际核对，218 不变，7 复建与实测。B4 六个获准指纹未变；旧比较不改判。",
+      "runs": [
+        49149984765,
+        49151763886,
+        49152676666,
+        49152966856,
+        49152845820,
+        49153325146,
+        49153697763
+      ],
+      "ref": "ADAPTER_CLOSURE.json"
+    },
+    "L3.platform": {
+      "name": "精确最终 PWA/Vault/双窗/BYOK 隔离",
+      "cloud": true,
+      "A04Method": "DIRECT_SCOPED",
+      "A04Scope": "VERIFIED_SCOPED",
+      "priorEvidence": "CLASSROOM_CHECKS.json",
+      "priorRuns": [
+        49135009007,
+        49135523008,
+        49136046018,
+        49138550529,
+        49138550604
+      ],
+      "classroom": "DUAL_ORIGIN_SYNTHETIC_ONLY",
+      "original": "PRODUCTION_MIGRATION_NOT_RUN",
+      "result": "同源各 7 阶段、正常 SW 更新、反向、异上下文导入、离线重载；A04 双窗、合成密钥等未改。",
+      "runs": [
+        49149896403,
+        49151036968
+      ],
+      "ref": "ROLLBACK.json"
+    },
+    "L3.gold": {
+      "name": "四旗舰逐像素审批",
+      "cloud": true,
+      "A04Method": "APPROVAL_HOLD",
+      "A04Scope": "R14_TRADEOFF_APPROVED_R18_COMPARED",
+      "priorEvidence": "VISUAL_AUDIT.json",
+      "priorRuns": [
+        49134429643,
+        49136045933,
+        49138550570
+      ],
+      "classroom": "R14_TRADEOFF_CURRENT_PAIRS_REVIEWED",
+      "original": "0_OF_4_NOT_SIGNED",
+      "result": "四对实图逐项审读。差距与原行 96、30、6、47 见报告。",
+      "runs": [
+        49150355283,
+        49150492034,
+        49150873137
+      ],
+      "ref": "FINAL_REPORT.md"
+    },
+    "L3.performance": {
+      "name": "软件与实际显示性能",
+      "cloud": true,
+      "A04Method": "BELOW_TARGET",
+      "A04Scope": "BELOW_TARGET",
+      "priorEvidence": "FINAL_CLOCKS.json",
+      "priorRuns": [
+        49132000059,
+        49133905560,
+        49136390017,
+        49136958560,
+        49137410078,
+        49137764921,
+        49138016192,
+        49138016156,
+        49138301632
+      ],
+      "classroom": "BELOW_TARGET",
+      "original": "SOFTWARE_60_NOT_MET",
+      "result": "R21 同机控制：显示信号 37.84 / 36.56 Hz；像素、提交与计时不同。1080p 并非每项获益。",
+      "runs": [
+        49147597831,
+        49149298164,
+        49149285810,
+        49150236599,
+        49150492034
+      ],
+      "ref": "CLOCKS.json"
+    },
+    "L3.hardware_release": {
+      "name": "真实 iPad/GPU/投影/在线 BYOK 与发布",
+      "cloud": false,
+      "A04Method": "NOT_RUN",
+      "A04Scope": "NOT_RUN",
+      "priorEvidence": "RELEASE_ROLLBACK.md",
+      "priorRuns": [],
+      "classroom": "NOT_RUN",
+      "original": "EXTERNAL_ONLY",
+      "result": "实体 GPU、iPad、投影、真实账户/密钥、生产档案及生产路径没有执行。无设备或生产访问授权。",
+      "runs": [],
+      "ref": "RELEASE_ROLLBACK.md"
+    }
+  }
+}
