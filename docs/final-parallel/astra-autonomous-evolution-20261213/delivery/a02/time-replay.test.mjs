@@ -396,6 +396,7 @@ const values = x => Object.fromEntries(Object.entries(x).filter(([,v])=>typeof v
 const different = (x,y)=>[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!Object.is(x[k],y[k])).map(k=>[k,x[k],y[k]]);
 const h=1/240;
 const staticRows=new Set([
+  ...["divider-lamp-measurement","nonlinear-lamp-iv","thin-lens-real-image","half-bias-rg-bias","caliper-micrometer-drill","closed-circuit-max-power","nonlinear-diode-iv","closed-power-short-circuit","series-parallel-branches","parallel-glass-slab","prism-dispersion","optical-fiber","double-slit-interference","emf-voltmeter-across-source","bulb-divider-vs-limit"],
   ...units.find(u=>u.model==='em-transformer-grid').keys,...units.find(u=>u.model==='optics-wave-interference').keys,
   'carnot-ideal-cycle','rect-pv-thermo-cycle','carnot-crossed-reservoirs','rect-pv-wide',
   'mercury-tube-inverted-spill','mercury-spill-conserved','mercury-horizontal-reference',

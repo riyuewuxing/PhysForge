@@ -179,6 +179,11 @@ async function collect(p,r,d){
  await p.goto(url,{waitUntil:'load'});const shell=p.locator('[data-testid="'+shellId+'"][data-model-id="'+m+'"][data-active-preset="'+key+'"]');
  await shell.waitFor();await p.getByTestId(cvId).waitFor();await nextFrame(p);
  const start=await surface(p,r,'start');
+ if(['builder-circuit-mna','builder-optics-ray','exp-electrical-error-lab','mech-dynamic-equilibrium'].includes(m)){
+   const frozen=["divider-lamp-measurement","nonlinear-lamp-iv","thin-lens-real-image","half-bias-rg-bias","caliper-micrometer-drill","closed-circuit-max-power","nonlinear-diode-iv","closed-power-short-circuit","series-parallel-branches","parallel-glass-slab","prism-dispersion","optical-fiber","double-slit-interference","emf-voltmeter-across-source","bulb-divider-vs-limit"].includes(key);
+   r.control={frozen,pauseDisabled:await play(p).isDisabled(),stepDisabled:await one(p).isDisabled()};
+   if(r.control.pauseDisabled!==frozen||r.control.stepDisabled!==frozen)reportIssue(r,'inaccurate clock semantics',r.id);
+ }
  const chip=p.locator('button[data-testid^="direct-scalar-"]:visible').first();
  if(await chip.count()){
    const id=await chip.getAttribute('data-testid');r.focus={id};
