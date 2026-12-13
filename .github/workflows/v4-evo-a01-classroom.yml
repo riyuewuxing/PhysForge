@@ -1,13 +1,13 @@
-name: 'PhysForge A01 flight-paper · browser on bound distributions only'
+name: 'PhysForge A01 rc-teacher · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '709c1d0cba3328b01c26c6b995be034b8827a211'
-  PF_UI_PRODUCT: 'adba8941d289746dd051cefd2b47e899b405e39a'
-  PF_ART_SOURCE: 'e29f45311e365dd5d779f09e720bf82e36c8a876'
+  PF_INPUT: 'e17085fa99c5ebeab235cf9f0efd468679b67fd0'
+  PF_UI_PRODUCT: 'c9d3aa500c6ac9c95e9a0b72168bef781cc1781b'
+  PF_ART_SOURCE: '2b58f5e2d1ad78e64e3954b42507839e87fb589f'
   PF_PHASE: 'complete'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_KEYS: '[]'
@@ -15,12 +15,13 @@ jobs:
   classroom:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
         host: ["root","pages"]
+        part: [0,1,2,3,4,5,6,7,8,9,10]
     env:
       PF_HOST: '${{ matrix.host }}'
     steps:
@@ -36,7 +37,8 @@ jobs:
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/railExport.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs
       - name: Verify explicit sparse list, public revision, product and evidence inputs
         run: |
           set -euo pipefail
@@ -47,7 +49,7 @@ jobs:
           git config --local core.sparseCheckoutCone false
           test "$(git config --get core.sparseCheckout)" = true
           test "$(git config --get core.sparseCheckoutCone)" = false
-          test "$(git sparse-checkout list|wc -l)" = 6
+          test "$(git sparse-checkout list|wc -l)" = 7
           test ! -e apps && test ! -e packages && test ! -e content
           test ! -e simulations/stse-em-launch-regen-brake
           test ! -e simulations/stse-em-devices-suite
@@ -62,8 +64,10 @@ jobs:
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json)" = "d44a9efd90e67290fff0ba5a133d33991ada296b"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/railExport.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/railExport.mjs)" = "46b95385a41715f107de60ff165ce2575ffb9439"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json)" = "60dd260d7c670ac70e5ea5a078d0e8f6a77b629e"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs)" = "6b08d066a5770ede5acc9b51c4b4142a8f42b8b4"
           test ! -e simulations
           mkdir -p evidence
       - uses: actions/setup-node@v4
@@ -77,9 +81,9 @@ jobs:
           google-chrome --version
       - uses: actions/download-artifact@v4
         with:
-          name: a01-locate-web
+          name: a01-rc-web
           repository: riyuewuxing/PhysForge
-          run-id: 49098174966
+          run-id: 49099240395
           github-token: ${{ github.token }}
           path: bound
       - uses: actions/download-artifact@v4
@@ -99,11 +103,16 @@ jobs:
           mkdir -p scripts
           cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
           if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
-          node "$PF_QA/railExport.mjs"
+          export PF_PART='${{ matrix.part }}'
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get -qq update
+            sudo apt-get install -qq -y --no-install-recommends ffmpeg
+          fi
+          node "$PF_QA/teacher.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-flight-paper-${{ matrix.host }}
+          name: a01-rc-teacher-${{ matrix.host }}-${{ matrix.part }}
           path: |
             evidence/
             artifacts/
