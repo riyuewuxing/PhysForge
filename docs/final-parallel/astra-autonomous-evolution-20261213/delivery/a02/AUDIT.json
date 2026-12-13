@@ -1,0 +1,33 @@
+{
+  "gates": 19,
+  "issues": {
+    "escalated": [],
+    "mismatch": [],
+    "missingEvidence": [],
+    "needsWork": [],
+    "nonterminal": [],
+    "staleWaiting": [],
+    "unattributedRed": [],
+    "unresolvedLegacy": []
+  },
+  "meaning": "Cross-index integrity only, not a product approval. All declared scope/device, performance, original gate and release holds remain.",
+  "perturbationsRejected": [
+    "stale",
+    "dropped",
+    "changedApproval",
+    "missingProof",
+    "hiddenRed",
+    "scopeBroadened",
+    "wrongDomain",
+    "retiredGate",
+    "missingZero"
+  ],
+  "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+  "records": 256,
+  "sha256": {
+    "EVIDENCE_INDEX.json": "8505daad6b585943ff4cab1b31b48380fa51dce12d6aaaed713af756b615c387",
+    "FINAL_CLOSURE_LEDGER.json": "006e7ee5d5277c61323c070ffdeb34d30e406b658c21016bb3cb51edc83c9686",
+    "FINAL_GATE_MATRIX.json": "978658080328f80f413291f734bb8878e5b3c4c932fb191a4acf2ffb45ea1d7c",
+    "historical-map.json": "7fe88edd9738640e5815044390f476065743269045087fc690b6038dbe2be445"
+  }
+}

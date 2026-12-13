@@ -1,0 +1,8118 @@
+{
+ "schema": "pf.a02.independent-coverage.v3",
+ "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+ "line": "cloud/v4-astra-autonomous-a02-20261213",
+ "mission": "276e115444ce233d9ab921a6291164bb2697935c",
+ "historicalInputs": "historical-map.json",
+ "historicalBlob": "cb31e5169984e8b498cd87cde736882f8ff4d430",
+ "match": "Exact stable model/preset key. line is the original P03 line. See historicalInputs.cases[key] for immutable original authority, old status and older G26c incl prior failures. Approval never changed. Historical only, not a runnable list.",
+ "counts": {
+  "cloudGateTypes": 18,
+  "eligible": 225,
+  "eligibleSigned": 169,
+  "eligibleUnsigned": 56,
+  "external": 1,
+  "fixed": 5,
+  "formal": 258,
+  "held": 31,
+  "intersection": 54,
+  "legacy": 220,
+  "models": 42,
+  "previousLegacyPending": 180,
+  "previousPending": 185,
+  "previousTechnical": 40,
+  "represented": 256,
+  "signed": 176,
+  "union": 248,
+  "unsigned": 82
+ },
+ "summary": {
+  "pausedOnly": 2,
+  "legacyArbitrated": 220,
+  "adjudicatedPermitted": 225,
+  "PAUSED_0": 2,
+  "noAccess": 31,
+  "whole": 194,
+  "FULL_ADVANCE": 142,
+  "FULL_FROZEN": 43,
+  "firstFrameOnly": 5,
+  "eligibleUnsigned": 56,
+  "COLD_0": 5,
+  "changedWeb": 13,
+  "restrictedObserve": 10,
+  "RESTRICTED_OBSERVE": 10,
+  "FULL_SPATIAL": 9,
+  "restrictedStep": 14,
+  "RESTRICTED_STEP": 14
+ },
+ "countOnly": {
+  "authorization": "NO_ACCESS",
+  "checks": 0,
+  "formalUnsigned": 2
+ },
+ "semantics": {
+  "decision": "Only the specifically authorized evidence profile. No blanket all-model or formal pass. Base evidence transfers by source-domains and compiled graph only; current additions replace every impacted presentation domain. Each L3 name below is a hold, not a positive test. All other applicable gates are joined from FINAL_GATE_MATRIX.json by product, including historical global red gates.",
+  "AG": "A B C D E F G in order. Read row.AG as profile name in profiles. Every literal observation is limited to its exact inputs. Visual slot count is not a visual signoff. Shared four-size and platform checks are representative, not duplicated to other keys.",
+  "zip": "browser-225.json/clips/{stable key} host arrays start [artifact,seq,...]; source <id>.zip/views.json, images named seq-phase.png. zip order root, native, and extra pages for 3D. Media export order [live-or-held,root id,pages id], exportDelta [root,pages] for exact 15. offline: id.zip/products/model/preset.html. All artifact SHA, run, YAML and trigger context via EVIDENCE_INDEX.json.",
+  "numerical": "Whole profiles: [sampleCount,lawChecks] in sampled-laws.json/ledger plus clock-c9d3aa50.json/rows and trace ZIP. Step: [recordsPerHost,lawChecks] permitted-c9d3aa50.json/rows. Observe: [scope,count] sampled-laws.json/restricted. No numbers represent clinical, device or formal confirmation.",
+  "visual": "geometry-1540.json/keys. If zero no historic size slot: see keyed real browser images at both hosts instead. No additional authorized-size claim.",
+  "formal": "signed is frozen history only. old82 and old220 are booleans for membership including overlap. 2 unrepresented unsigned count only. No synthetic key."
+ },
+ "profiles": {
+  "FULL_ADVANCE": [
+   "real-pair",
+   "matrix",
+   "trace-laws",
+   "evolving-or-terminal",
+   "ink-and-photo",
+   "trusted-plus-exports",
+   "negative-and-pair"
+  ],
+  "FULL_FROZEN": [
+   "real-pair",
+   "matrix",
+   "trace-laws",
+   "no-class-clock",
+   "ink-and-photo",
+   "trusted-plus-exports",
+   "negative-and-pair"
+  ],
+  "FULL_SPATIAL": [
+   "pair-and-3D-pages",
+   "matrix",
+   "trace-laws",
+   "GL-pose-plus-projection",
+   "ink-photo-camera",
+   "web-ray/native-side-plus-exports",
+   "negative-and-pair"
+  ],
+  "RESTRICTED_STEP": [
+   "real-pair",
+   "assigned-only",
+   "scope-numerical",
+   "prescribed-steps-only",
+   "paired-images",
+   "approved-input-plus-exports",
+   "negative-and-pair"
+  ],
+  "RESTRICTED_OBSERVE": [
+   "real-pair",
+   "assigned-only",
+   "scope-observation",
+   "named-contrast-or-fixed-clock",
+   "paired-images",
+   "approved-input-plus-exports",
+   "separate-readback"
+  ],
+  "PAUSED_0": [
+   "real-pair",
+   "assigned-only",
+   "initial-identity-only",
+   "no-motion-allowed",
+   "paired-images",
+   "passive-reload-and-held-export",
+   "zero-time-pair"
+  ],
+  "COLD_0": [
+   "first-frame-pair",
+   "assigned-only",
+   "first-frame-only",
+   "motion-blocked",
+   "paired-images",
+   "input-and-export-blocked",
+   "non-intervention-verified"
+  ],
+  "NO_ACCESS": [
+   "blocked",
+   "blocked",
+   "blocked",
+   "blocked",
+   "blocked",
+   "blocked",
+   "blocked"
+  ]
+ },
+ "domains": {
+  "BASE": "c9d3aa50 Web input, CSS selectors unmatched; c9d3aa50 native dependency closure. All eligible keys retain independent identity at dced19b9.",
+  "B3_DCED": "Final two-base slab test 49101568715 overrides both prior presentation states; other evidence as BASE and 9fc 15-key delta.",
+  "O01_9FC": "49100969274 stock, wide and applicable size slots under same exact O01 selector; dced changed slab media only. 9fc rebuilt object checks.",
+  "N02_9FC": "49100969274 unchanged event-free 4K classroom position only; no new action. 9fc rebuilt object checks."
+ },
+ "shared": [
+  "FINAL_GATE_MATRIX.json",
+  "EVIDENCE_INDEX.json",
+  "source-domains.json",
+  "graph-dced19b9.json",
+  "gate-c9d3aa50.json",
+  "gate-9fc0228d.json",
+  "rc-routes.json",
+  "browser-225.json",
+  "sampled-laws.json",
+  "clock-c9d3aa50.json",
+  "permitted-c9d3aa50.json",
+  "geometry-1540.json",
+  "exports-220.json",
+  "delta-15.json",
+  "classroom-gold.json",
+  "platform-dced19b9.json"
+ ],
+ "keys": {
+  "astro-orbital-mechanics/binary-lagrange-roche": {
+   "line": 5,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_STATIONARY_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "paused-binary",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "PAUSED_0",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "paused-binary",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670227204,
+    16670074734
+   ]
+  },
+  "astro-orbital-mechanics/hohmann-geo-transfer": {
+   "line": 3,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "NO_ACCESS",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "astro-orbital-mechanics/kepler-ellipse-second-law": {
+   "line": 2,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "NO_ACCESS",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "astro-orbital-mechanics/solar-escape-velocity": {
+   "line": 4,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "NO_ACCESS",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "builder-circuit-mna/bridge-capacitor-polarity": {
+   "line": 10,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-circuit-mna/closed-circuit-max-power": {
+   "line": 9,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-circuit-mna/closed-power-short-circuit": {
+   "line": 12,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    28
+   ]
+  },
+  "builder-circuit-mna/divider-lamp-measurement": {
+   "line": 6,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "GOLD"
+   ],
+   "gold": "03_circuit_mna",
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    98
+   ]
+  },
+  "builder-circuit-mna/nonlinear-diode-iv": {
+   "line": 11,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-circuit-mna/nonlinear-lamp-iv": {
+   "line": 14,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-circuit-mna/rc-charging-curve": {
+   "line": 7,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-circuit-mna/rc-discharging-curve": {
+   "line": 8,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-circuit-mna/series-parallel-branches": {
+   "line": 13,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-composite-em-field/circle-magnetic-focusing": {
+   "line": 15,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OUTSIDE_STATIONARY_CLASSROOM",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "builder-composite-em-field/circle-scaling-circles": {
+   "line": 17,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OUTSIDE_STATIONARY_CLASSROOM",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "builder-composite-em-field/crossed-eb-cycloid": {
+   "line": 18,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OUTSIDE_STATIONARY_CLASSROOM",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "builder-composite-em-field/halfspace-rotating-circles": {
+   "line": 16,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OUTSIDE_STATIONARY_CLASSROOM",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "builder-composite-em-field/misconception-lorentz-work": {
+   "line": 19,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "NO_INPUT_FIXED_FRAME",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "mode": "fixed",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "COLD_0",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16670091942,
+   "zip": [
+    16670805539,
+    16670730734
+   ],
+   "probe": "fixed"
+  },
+  "builder-custom-ode-lab/harmonic-undamped": {
+   "line": 20,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-custom-ode-lab/kepler-elliptical-orbit": {
+   "line": 22,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-custom-ode-lab/lagrangian-driven-pendulum": {
+   "line": 23,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "builder-custom-ode-lab/nonlinear-duffing-expr": {
+   "line": 21,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "builder-mechanics-lab/atwood-udwadia-analytical": {
+   "line": 28,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    5,
+    55
+   ]
+  },
+  "builder-mechanics-lab/elastic-equal-mass": {
+   "line": 24,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "B4_PIN"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    107
+   ]
+  },
+  "builder-mechanics-lab/ideal-spring-oscillator": {
+   "line": 29,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    29,
+    232
+   ]
+  },
+  "builder-mechanics-lab/incline-slide-impact": {
+   "line": 26,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    96
+   ]
+  },
+  "builder-mechanics-lab/inelastic-collision": {
+   "line": 25,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "B4_PIN"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    107
+   ]
+  },
+  "builder-mechanics-lab/newtons-cradle-chain": {
+   "line": 27,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    167
+   ]
+  },
+  "builder-optics-ray/double-slit-interference": {
+   "line": 34,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    14
+   ]
+  },
+  "builder-optics-ray/optical-fiber": {
+   "line": 33,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "builder-optics-ray/parallel-glass-slab": {
+   "line": 31,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "B3_DCED",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "builder-optics-ray/prism-dispersion": {
+   "line": 32,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    14
+   ]
+  },
+  "builder-optics-ray/thin-lens-real-image": {
+   "line": 35,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    28
+   ]
+  },
+  "builder-optics-ray/tir-water-air": {
+   "line": 30,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "GOLD"
+   ],
+   "gold": "02_optics_clean",
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    15,
+    48
+   ]
+  },
+  "comp-chaos-normal-coriolis/chaos-double-pendulum": {
+   "line": 36,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial + detached preset and changed diagram",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    55,
+    110
+   ]
+  },
+  "comp-chaos-normal-coriolis/coriolis-rotating-disk": {
+   "line": 38,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "comp-chaos-normal-coriolis/coupled-normal-modes-beat": {
+   "line": 37,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "comp-relativity-quantum-tunneling/minkowski-lorentz-twins": {
+   "line": 41,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_STATIONARY_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "event",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "event",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "observation": [
+    "event",
+    2
+   ]
+  },
+  "comp-relativity-quantum-tunneling/tdse-double-barrier-resonance": {
+   "line": 40,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "comp-relativity-quantum-tunneling/tdse-sub-barrier-tunneling": {
+   "line": 39,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "comp-rigid-rolling-slip/bowling-backspin-return": {
+   "line": 43,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    15,
+    75
+   ]
+  },
+  "comp-rigid-rolling-slip/four-rigid-bodies-incline-race": {
+   "line": 44,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "comp-rigid-rolling-slip/solid-sphere-slip-to-roll": {
+   "line": 42,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    15,
+    75
+   ]
+  },
+  "em-3d-magnetic-fields/finite-solenoid-3d": {
+   "line": 47,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60",
+    "GOLD"
+   ],
+   "gold": "04_fullscreen_3d",
+   "offline": 16670495496,
+   "zip": [
+    16670721397,
+    16669928855,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    140
+   ]
+  },
+  "em-3d-magnetic-fields/finite-wire-reverse": {
+   "line": 53,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670721397,
+    16669564966,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    140
+   ]
+  },
+  "em-3d-magnetic-fields/helmholtz-uniform-core-3d": {
+   "line": 45,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670721397,
+    16669564966,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    140
+   ]
+  },
+  "em-3d-magnetic-fields/single-loop-biot-savart": {
+   "line": 46,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16670721397,
+    16670357582,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    140
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-3d-helical-pitch": {
+   "line": 48,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670721397,
+    16670218622,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    224
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-negative-charge": {
+   "line": 49,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670721397,
+    16669564966,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    224
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-negative-field": {
+   "line": 50,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16670721397,
+    16670357582,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    224
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-parallel-only": {
+   "line": 52,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670721397,
+    16670218622,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    224
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-zero-field": {
+   "line": 51,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_SPATIAL",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670721397,
+    16669928855,
+    16670577233
+   ],
+   "probe": "trusted 3D particle ray",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    224
+   ]
+  },
+  "em-ac-field-oscilloscope/crt-no-acceleration": {
+   "line": 60,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "NO_INPUT_FIXED_FRAME",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "mode": "fixed",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "COLD_0",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16670091942,
+   "zip": [
+    16670805539,
+    16670730734
+   ],
+   "probe": "fixed"
+  },
+  "em-ac-field-oscilloscope/crt-plate-contact": {
+   "line": 58,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "NO_INPUT_FIXED_FRAME",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "mode": "fixed",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "COLD_0",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16670091942,
+   "zip": [
+    16670805539,
+    16670730734
+   ],
+   "probe": "fixed"
+  },
+  "em-ac-field-oscilloscope/crt-screen-miss": {
+   "line": 59,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "NO_INPUT_FIXED_FRAME",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "mode": "fixed",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "COLD_0",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16670091942,
+   "zip": [
+    16670805539,
+    16670730734
+   ],
+   "probe": "fixed"
+  },
+  "em-ac-field-oscilloscope/equivalent-gravity-tilted": {
+   "line": 56,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "classroom-ac",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "classroom-ac",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    61,
+    671
+   ]
+  },
+  "em-ac-field-oscilloscope/equivalent-gravity-zero": {
+   "line": 61,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "classroom-ac",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "classroom-ac",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    61,
+    671
+   ]
+  },
+  "em-ac-field-oscilloscope/equivalent-rod-compression": {
+   "line": 62,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "classroom-ac",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "classroom-ac",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    61,
+    671
+   ]
+  },
+  "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1": {
+   "line": 55,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "classroom-ac",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "classroom-ac",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    61,
+    366
+   ]
+  },
+  "em-ac-field-oscilloscope/sine-wave-acceleration": {
+   "line": 57,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "classroom-ac",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "classroom-ac",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    61,
+    796
+   ]
+  },
+  "em-ac-field-oscilloscope/square-wave-four-phases": {
+   "line": 54,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "classroom-ac",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "classroom-ac",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    61,
+    796
+   ]
+  },
+  "em-ac-generator-rms/dc-ac-superposition": {
+   "line": 66,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "em-ac-generator-rms/duty-square-wave-rms": {
+   "line": 65,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    105
+   ]
+  },
+  "em-ac-generator-rms/full-wave-rectifier-rms": {
+   "line": 67,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "em-ac-generator-rms/half-wave-rectifier-rms": {
+   "line": 64,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "em-ac-generator-rms/sawtooth-wave-rms": {
+   "line": 68,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial + resistance ruler",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    99
+   ]
+  },
+  "em-ac-generator-rms/sine-ac-neutral-plane": {
+   "line": 63,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "em-capacitor-millikan/capacitor-reference-double-gap": {
+   "line": 76,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "em-capacitor-millikan/capacitor-reversed-polarity": {
+   "line": 75,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "em-capacitor-millikan/closed-switch-const-u": {
+   "line": 70,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "em-capacitor-millikan/millikan-free-fall": {
+   "line": 73,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    3,
+    40
+   ]
+  },
+  "em-capacitor-millikan/millikan-oil-drop-balance": {
+   "line": 71,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    182
+   ]
+  },
+  "em-capacitor-millikan/millikan-rise-contact": {
+   "line": 74,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    3,
+    40
+   ]
+  },
+  "em-capacitor-millikan/open-switch-distance-invariant": {
+   "line": 69,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "em-capacitor-millikan/top-plate-grounded-potential": {
+   "line": 72,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "em-eddy-vortex-field/betatron-vortex-acceleration": {
+   "line": 77,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum": {
+   "line": 78,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 24,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-eddy-vortex-field/eddy-zero-damping": {
+   "line": 83,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "em-eddy-vortex-field/outer-region-1overr-decay": {
+   "line": 79,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "em-eddy-vortex-field/vortex-negative-charge": {
+   "line": 80,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "em-eddy-vortex-field/vortex-neutral-crossing": {
+   "line": 81,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    15,
+    150
+   ]
+  },
+  "em-eddy-vortex-field/vortex-zero-ramp": {
+   "line": 82,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    140
+   ]
+  },
+  "em-electrostatic-field/deflection-capacitor-tube": {
+   "line": 87,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    16,
+    96
+   ]
+  },
+  "em-electrostatic-field/deflection-negative-charge": {
+   "line": 91,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    16,
+    96
+   ]
+  },
+  "em-electrostatic-field/deflection-neutral": {
+   "line": 92,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-electrostatic-field/deflection-plate-contact": {
+   "line": 90,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    5,
+    31
+   ]
+  },
+  "em-electrostatic-field/dipole-opposite-charges": {
+   "line": 84,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 24,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "em-electrostatic-field/equal-same-sign-charges": {
+   "line": 85,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "em-electrostatic-field/uniform-equal-potential": {
+   "line": 89,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    98
+   ]
+  },
+  "em-electrostatic-field/uniform-reordered-potential": {
+   "line": 88,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "em-electrostatic-field/uniform-three-point-trisection": {
+   "line": 86,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "em-induction-double-rod/double-rod-constant-force": {
+   "line": 94,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "em-induction-double-rod/double-rod-momentum-conservation": {
+   "line": 93,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 24,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "em-induction-double-rod/single-rod-battery-drive": {
+   "line": 96,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SOFT60",
+    "GOLD"
+   ],
+   "gold": "01_workbench_em",
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "em-induction-double-rod/single-rod-capacitor": {
+   "line": 95,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "em-induction-double-rod/single-rod-ideal-cap-constant-force": {
+   "line": 98,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "em-induction-double-rod/unequal-double-rod-momentum": {
+   "line": 97,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "em-lc-rlc-oscillation/lc-free-energy-exchange": {
+   "line": 99,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 24,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-lc-rlc-oscillation/lc-lossless-detuned": {
+   "line": 106,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-lc-rlc-oscillation/lc-lossless-resonance": {
+   "line": 105,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-lc-rlc-oscillation/lc-zero-excitation": {
+   "line": 107,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-critical-decay": {
+   "line": 102,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-damped-decay": {
+   "line": 101,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-detuned-driven": {
+   "line": 104,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-overdamped-decay": {
+   "line": 103,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-series-resonance-peak": {
+   "line": 100,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-transformer-grid/grid-10x-reference": {
+   "line": 111,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    154
+   ]
+  },
+  "em-transformer-grid/grid-infeasible-request": {
+   "line": 112,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-transformer-grid/grid-zero-power": {
+   "line": 113,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    154
+   ]
+  },
+  "em-transformer-grid/high-voltage-10x-vs-20x": {
+   "line": 109,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    154
+   ]
+  },
+  "em-transformer-grid/multi-tap-dual-secondary": {
+   "line": 110,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    140
+   ]
+  },
+  "em-transformer-grid/multi-tap-open-load": {
+   "line": 114,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    140
+   ]
+  },
+  "em-transformer-grid/primary-resistor-parallel-users": {
+   "line": 108,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    140
+   ]
+  },
+  "em-wireframe-rotation/circle-gradient-flux": {
+   "line": 122,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    18,
+    90
+   ]
+  },
+  "em-wireframe-rotation/disk-driven-power": {
+   "line": 120,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-wireframe-rotation/disk-reverse-drive": {
+   "line": 121,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-wireframe-rotation/dual-opposite-field-2x-emf": {
+   "line": 115,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 24,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    20,
+    100
+   ]
+  },
+  "em-wireframe-rotation/faraday-copper-disk": {
+   "line": 118,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "em-wireframe-rotation/rotating-rod-cutting": {
+   "line": 117,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "em-wireframe-rotation/triangle-loop-linear-emf": {
+   "line": 116,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    18,
+    90
+   ]
+  },
+  "em-wireframe-rotation/wireframe-offgrid-flux": {
+   "line": 119,
+   "owner": "P01",
+   "task": "T05",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    15,
+    75
+   ]
+  },
+  "exp-electrical-error-lab/bulb-divider-vs-limit": {
+   "line": 125,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial + detached preset and changed diagram",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "exp-electrical-error-lab/caliper-micrometer-drill": {
+   "line": 126,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial + detached preset and changed diagram",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "exp-electrical-error-lab/emf-voltmeter-across-source": {
+   "line": 123,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "exp-electrical-error-lab/half-bias-rg-bias": {
+   "line": 124,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "exp-mechanics-error-lab/af-heavy-hanger-bend": {
+   "line": 129,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted 7-point scale translation",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    5,
+    25
+   ]
+  },
+  "exp-mechanics-error-lab/af-ideal-compensated-origin": {
+   "line": 130,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted 7-point scale translation",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    5,
+    25
+   ]
+  },
+  "exp-mechanics-error-lab/af-over-compensated-a-intercept": {
+   "line": 128,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted 7-point scale translation",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    5,
+    10
+   ]
+  },
+  "exp-mechanics-error-lab/af-under-compensated-f-intercept": {
+   "line": 127,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted 7-point scale translation",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    5,
+    25
+   ]
+  },
+  "mech-block-conveyor/conveyor-horizontal-startup": {
+   "line": 131,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    15,
+    75
+   ]
+  },
+  "mech-block-conveyor/conveyor-inclined-downward-break": {
+   "line": 132,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    15,
+    90
+   ]
+  },
+  "mech-block-conveyor/conveyor-misconception-positive-friction": {
+   "line": 133,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    15,
+    75
+   ]
+  },
+  "mech-block-conveyor/plank-smooth-ground-momentum": {
+   "line": 134,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    15,
+    90
+   ]
+  },
+  "mech-collision-recoil/block-force-pair": {
+   "line": 142,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "mech-collision-recoil/boat-person-recoil": {
+   "line": 138,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "collision",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "collision",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    61,
+    671
+   ]
+  },
+  "mech-collision-recoil/boat-zero-speed": {
+   "line": 143,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "collision",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "collision",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    61,
+    671
+   ]
+  },
+  "mech-collision-recoil/bullet-exit": {
+   "line": 141,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "mech-collision-recoil/bullet-hits-block": {
+   "line": 137,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "mech-collision-recoil/elastic-1d-heavy-hits-light": {
+   "line": 136,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "collision",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "collision",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    61,
+    1121
+   ]
+  },
+  "mech-collision-recoil/oblique-equal-mass-elastic": {
+   "line": 135,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "collision",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "collision",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    61,
+    1153
+   ]
+  },
+  "mech-collision-recoil/oblique-grazing": {
+   "line": 140,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "collision",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "collision",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    61,
+    1037
+   ]
+  },
+  "mech-collision-recoil/oblique-miss": {
+   "line": 139,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "collision",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "collision",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    61,
+    1037
+   ]
+  },
+  "mech-conical-turntable/conical-pendulum-rest": {
+   "line": 149,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "mech-conical-turntable/conical-pendulum-steady": {
+   "line": 146,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "mech-conical-turntable/turntable-a-dominant": {
+   "line": 147,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "mech-conical-turntable/turntable-balanced": {
+   "line": 148,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "mech-conical-turntable/turntable-breakout": {
+   "line": 145,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    7,
+    35
+   ]
+  },
+  "mech-conical-turntable/turntable-friction-flip": {
+   "line": 144,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "mech-constrained-velocity/boat-dock-winch": {
+   "line": 150,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    9,
+    28
+   ]
+  },
+  "mech-constrained-velocity/dual-rope-asymmetric": {
+   "line": 153,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    4,
+    25
+   ]
+  },
+  "mech-constrained-velocity/ladder-sliding-wall": {
+   "line": 151,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    12,
+    49
+   ]
+  },
+  "mech-constrained-velocity/wedge-vertical-rod": {
+   "line": 152,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    6,
+    31
+   ]
+  },
+  "mech-dynamic-equilibrium/active-pulley-symmetry": {
+   "line": 155,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "mech-dynamic-equilibrium/dead-knot-triangle": {
+   "line": 154,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "mech-dynamic-equilibrium/fixed-rod-support-moment": {
+   "line": 159,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "mech-dynamic-equilibrium/hemisphere-suspended-rope": {
+   "line": 157,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "mech-dynamic-equilibrium/hinged-rod-compression-tension": {
+   "line": 158,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "mech-dynamic-equilibrium/similar-triangle-support": {
+   "line": 156,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "mech-kinematics-chase/both-braking-lock": {
+   "line": 162,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    51,
+    357
+   ]
+  },
+  "mech-kinematics-chase/brake-safe-margin": {
+   "line": 160,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    52,
+    364
+   ]
+  },
+  "mech-kinematics-chase/catchup-acceleration": {
+   "line": 161,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    51,
+    357
+   ]
+  },
+  "mech-projectile-coupling/flat-throw-onto-37deg": {
+   "line": 163,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "cart",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "cart",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    58,
+    582
+   ]
+  },
+  "mech-projectile-coupling/oblique-escape-rim": {
+   "line": 166,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "NO_ACCESS",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "mech-projectile-coupling/oblique-safety-envelope": {
+   "line": 165,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "NO_ACCESS",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "mech-projectile-coupling/semicircle-trough-hit": {
+   "line": 164,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "cart",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_STEP",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "cart",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    45,
+    452
+   ]
+  },
+  "mech-shm-resonance/damped-phase-spiral": {
+   "line": 169,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "mech-shm-resonance/forced-resonance-peak": {
+   "line": 170,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    98
+   ]
+  },
+  "mech-shm-resonance/large-angle-nonisochronous": {
+   "line": 168,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    28,
+    224
+   ]
+  },
+  "mech-shm-resonance/small-angle-pendulum-reference": {
+   "line": 167,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    29,
+    234
+   ]
+  },
+  "mech-shm-resonance/undamped-resonance": {
+   "line": 172,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    98
+   ]
+  },
+  "mech-shm-resonance/zero-angle-equilibrium": {
+   "line": 171,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    98
+   ]
+  },
+  "mech-spring-separation/external-pull-early-sep": {
+   "line": 175,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    15,
+    111
+   ]
+  },
+  "mech-spring-separation/horizontal-natural-length-sep": {
+   "line": 173,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    103
+   ]
+  },
+  "mech-spring-separation/incline-spring-sep": {
+   "line": 174,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    10,
+    69
+   ]
+  },
+  "mech-spring-separation/spring-initial-release": {
+   "line": 178,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "mech-spring-separation/spring-recontact": {
+   "line": 176,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    10,
+    69
+   ]
+  },
+  "mech-spring-separation/spring-zero-tangent": {
+   "line": 177,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "mech-vertical-circular/inner-loop-critical": {
+   "line": 182,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "mech-vertical-circular/inner-loop-side-turn": {
+   "line": 184,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "mech-vertical-circular/inner-loop-subcritical": {
+   "line": 180,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    15,
+    86
+   ]
+  },
+  "mech-vertical-circular/light-rod-full-loop": {
+   "line": 181,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    56
+   ]
+  },
+  "mech-vertical-circular/outer-launch-release": {
+   "line": 183,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "mech-vertical-circular/smooth-dome-derail": {
+   "line": 179,
+   "owner": "P02",
+   "task": "T04",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    15,
+    80
+   ]
+  },
+  "modern-nuclear-recoil-decay/chain-fission-control-rod": {
+   "line": 188,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "ORIGINAL_HOLD_EXPLICIT_EXCLUSION",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "modern-nuclear-recoil-decay/cloud-chamber-alpha-external": {
+   "line": 185,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "modern-nuclear-recoil-decay/cloud-chamber-beta-internal": {
+   "line": 186,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "modern-nuclear-recoil-decay/half-life-mc-ensemble": {
+   "line": 187,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "half",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "half",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "observation": [
+    "half",
+    481
+   ]
+  },
+  "modern-photoelectric-compton/compton-backscatter": {
+   "line": 196,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_NONVISIBLE_OR_OTHER_UNAPPROVED",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "modern-photoelectric-compton/compton-forward-zero": {
+   "line": 195,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_NONVISIBLE_OR_OTHER_UNAPPROVED",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "modern-photoelectric-compton/compton-molybdenum-90deg": {
+   "line": 191,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_NONVISIBLE_OR_OTHER_UNAPPROVED",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "modern-photoelectric-compton/compton-short-xray": {
+   "line": 197,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_NONVISIBLE_OR_OTHER_UNAPPROVED",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-high-energy-stopped": {
+   "line": 194,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_NONVISIBLE_OR_OTHER_UNAPPROVED",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-red-below-cutoff": {
+   "line": 190,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "visible",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "visible",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "observation": [
+    "visible",
+    3
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-same-frequency-bright": {
+   "line": 193,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "visible",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "visible",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "observation": [
+    "visible",
+    3
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-shutter-closed": {
+   "line": 192,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "visible",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "visible",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "observation": [
+    "visible",
+    3
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-sodium-violet": {
+   "line": 189,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "visible",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "visible",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "observation": [
+    "visible",
+    3
+   ]
+  },
+  "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single": {
+   "line": 199,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "bohr",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "N02_9FC",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "bohr",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "observation": [
+    "bohr",
+    3
+   ]
+  },
+  "modern-rutherford-bohr/bohr-photon-vs-electron-excitation": {
+   "line": 200,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "bohr",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "bohr",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "observation": [
+    "bohr",
+    3
+   ]
+  },
+  "modern-rutherford-bohr/rutherford-gold-foil-scatter": {
+   "line": 198,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "optics-wave-interference/air-wedge-concave-defect": {
+   "line": 202,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "optics-wave-interference/air-wedge-flat-fringes": {
+   "line": 201,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 24,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "optics-wave-interference/grating-missing-order-3": {
+   "line": 204,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    98
+   ]
+  },
+  "optics-wave-interference/grating-overlap-invalid": {
+   "line": 210,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "optics-wave-interference/grating-rational-missing": {
+   "line": 208,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    98
+   ]
+  },
+  "optics-wave-interference/grating-single-slit": {
+   "line": 209,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "optics-wave-interference/newton-bright-center": {
+   "line": 207,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "optics-wave-interference/newton-dense-outer-rings": {
+   "line": 211,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "optics-wave-interference/newtons-rings-standard": {
+   "line": 203,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "optics-wave-interference/wedge-convex-defect": {
+   "line": 206,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "optics-wave-interference/wedge-zero-angle": {
+   "line": 205,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "O01_9FC",
+   "AG": "FULL_FROZEN",
+   "visual": 8,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "exportDelta": [
+    16670268910,
+    16669744760
+   ],
+   "numerical": [
+    14,
+    42
+   ]
+  },
+  "stse-em-devices-suite/cyclotron-classic-vs-rel": {
+   "line": 212,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OTHER_MODE",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "stse-em-devices-suite/cyclotron-gap-classroom": {
+   "line": 216,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OTHER_MODE",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "stse-em-devices-suite/flowmeter-open-circuit": {
+   "line": 217,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "flow",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 0,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "flow",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670162497,
+    16669678776
+   ],
+   "observation": [
+    "flow",
+    3
+   ]
+  },
+  "stse-em-devices-suite/hall-electron-vs-hole": {
+   "line": 213,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "APPROVED_SUBMODE_ONLY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "hall",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "RESTRICTED_OBSERVE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "hall",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "observation": [
+    "hall",
+    5
+   ]
+  },
+  "stse-em-devices-suite/mhd-peak-power": {
+   "line": 214,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OTHER_MODE",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "stse-em-devices-suite/velocity-selector-spectrometer": {
+   "line": 215,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OTHER_MODE",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox": {
+   "line": 220,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "APPROVED_STATIONARY_ONLY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "paused-comparison",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "PAUSED_0",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16669772025,
+   "zip": [
+    16670646830,
+    16670114401
+   ],
+   "probe": "paused-comparison",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670605541,
+    16670642160
+   ]
+  },
+  "stse-gravity-assist-rendezvous/slingshot-leading-braking": {
+   "line": 219,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "stse-gravity-assist-rendezvous/slingshot-trailing-speedup": {
+   "line": 218,
+   "owner": "P02",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": true,
+   "old220": false,
+   "old82": false,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "NOT_AUTHORIZED_FOR_THIS_ROUND",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "stse-tokamak-magnetic-mirror/mirror-loss-cone-escape": {
+   "line": 222,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OTHER_MODE",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "stse-tokamak-magnetic-mirror/mirror-trapped-bounce": {
+   "line": 221,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_INPUT_FIXED_FRAME",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "mode": "fixed",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "COLD_0",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION",
+    "SCOPE"
+   ],
+   "offline": 16670091942,
+   "zip": [
+    16670805539,
+    16670730734
+   ],
+   "probe": "fixed"
+  },
+  "stse-tokamak-magnetic-mirror/tokamak-helical-confinement": {
+   "line": 223,
+   "owner": "P01",
+   "task": "T07",
+   "scope": "NO_ACCESS",
+   "signed": false,
+   "old220": false,
+   "old82": true,
+   "decision": "BLOCKED_SCOPE",
+   "reason": "DEFERRED_OTHER_MODE",
+   "AG": "NO_ACCESS",
+   "L3": [
+    "SCOPE"
+   ]
+  },
+  "thermo-cycles-kinetic-md/carnot-crossed-reservoirs": {
+   "line": 229,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    28
+   ]
+  },
+  "thermo-cycles-kinetic-md/carnot-ideal-cycle": {
+   "line": 225,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "thermo-cycles-kinetic-md/kinetic-md-300-maxwell": {
+   "line": 224,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "thermo-cycles-kinetic-md/md-400-pollen": {
+   "line": 227,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "thermo-cycles-kinetic-md/md-fast-sample": {
+   "line": 228,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    84
+   ]
+  },
+  "thermo-cycles-kinetic-md/rect-pv-thermo-cycle": {
+   "line": 226,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "thermo-cycles-kinetic-md/rect-pv-wide": {
+   "line": 230,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": false,
+   "old220": true,
+   "old82": true,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "thermo-piston-gas-laws/cylinder-cooling-hit-pin": {
+   "line": 234,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    23,
+    128
+   ]
+  },
+  "thermo-piston-gas-laws/cylinder-pin-detach": {
+   "line": 231,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    15,
+    86
+   ]
+  },
+  "thermo-piston-gas-laws/mercury-horizontal-reference": {
+   "line": 236,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "thermo-piston-gas-laws/mercury-spill-conserved": {
+   "line": 235,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "thermo-piston-gas-laws/mercury-tube-inverted-spill": {
+   "line": 232,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    112
+   ]
+  },
+  "thermo-piston-gas-laws/pump-injection-stages": {
+   "line": 237,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "thermo-piston-gas-laws/pump-zero-stroke": {
+   "line": 238,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "thermo-piston-gas-laws/vacuum-pump-boyle-strokes": {
+   "line": 233,
+   "owner": "P02",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_FROZEN",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "HELD_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-double-slit-fast": {
+   "line": 243,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    27,
+    262
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-double-slit-interference": {
+   "line": 239,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    27,
+    256
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend": {
+   "line": 241,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    27,
+    256
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-overlap-invalid": {
+   "line": 244,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "HELD_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    2,
+    8
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-refraction-snell": {
+   "line": 242,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted on-diagram number",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669344376,
+    16670765127
+   ],
+   "numerical": [
+    27,
+    302
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction": {
+   "line": 240,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    27,
+    256
+   ]
+  },
+  "wave-vibration-coupling/causal-wavefront-left": {
+   "line": 252,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    15,
+    105
+   ]
+  },
+  "wave-vibration-coupling/causal-wavefront-startup": {
+   "line": 246,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670282077,
+    16670392694
+   ],
+   "numerical": [
+    15,
+    105
+   ]
+  },
+  "wave-vibration-coupling/doppler-moving-source": {
+   "line": 249,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670501345,
+    16669963897
+   ],
+   "numerical": [
+    14,
+    116
+   ]
+  },
+  "wave-vibration-coupling/doppler-offaxis": {
+   "line": 256,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670417322,
+    16670319269
+   ],
+   "numerical": [
+    14,
+    120
+   ]
+  },
+  "wave-vibration-coupling/doppler-sonic-boundary": {
+   "line": 255,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    122
+   ]
+  },
+  "wave-vibration-coupling/doppler-two-branches": {
+   "line": 257,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670561275,
+    16670093961
+   ],
+   "numerical": [
+    14,
+    122
+   ]
+  },
+  "wave-vibration-coupling/interference-anti-phase-misconception": {
+   "line": 248,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670117335,
+   "zip": [
+    16669609043,
+    16670357582
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "wave-vibration-coupling/interference-causal-two-arrivals": {
+   "line": 254,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670367489,
+    16670259127
+   ],
+   "numerical": [
+    16,
+    141
+   ]
+  },
+  "wave-vibration-coupling/interference-in-phase": {
+   "line": 247,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16669683198,
+    16670254231
+   ],
+   "numerical": [
+    14,
+    126
+   ]
+  },
+  "wave-vibration-coupling/standing-wave-node": {
+   "line": 253,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "wave-vibration-coupling/standing-wave-nodes": {
+   "line": 250,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670585322,
+   "zip": [
+    16670730560,
+    16670218622
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670605541,
+    16670642160
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  },
+  "wave-vibration-coupling/supersonic-mach-cone": {
+   "line": 251,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 4,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670306542,
+   "zip": [
+    16670591785,
+    16669564966
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670147640,
+    16670089626
+   ],
+   "numerical": [
+    14,
+    116
+   ]
+  },
+  "wave-vibration-coupling/transverse-slope-rule": {
+   "line": 245,
+   "owner": "P01",
+   "task": "T06",
+   "scope": "APPROVED_FAMILY",
+   "signed": true,
+   "old220": true,
+   "old82": false,
+   "mode": "whole",
+   "decision": "VERIFIED_EQUIVALENT",
+   "domain": "BASE",
+   "AG": "FULL_ADVANCE",
+   "visual": 20,
+   "L3": [
+    "DEVICE",
+    "DECISION"
+   ],
+   "offline": 16670495496,
+   "zip": [
+    16670650957,
+    16669928855
+   ],
+   "probe": "trusted spatial",
+   "export": [
+    "LIVE_ARTIFACTS",
+    16670227204,
+    16670074734
+   ],
+   "numerical": [
+    14,
+    70
+   ]
+  }
+ }
+}

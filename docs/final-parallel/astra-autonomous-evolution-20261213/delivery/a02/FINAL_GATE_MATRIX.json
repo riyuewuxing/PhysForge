@@ -1,0 +1,454 @@
+{
+ "schema": "pf.a02.gate-domains.v2",
+ "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+ "historical": {
+  "cloudOpenAtIntake": 18,
+  "externalAtIntake": 1,
+  "totalRows": 19,
+  "external": "L3.hardware_release",
+  "oldInputBlob": "0242d55546d8ad80abeb8ab19a86d07a516e2d1b"
+ },
+ "rule": "States refer to the named subclaim, not the whole release; each nested hold remains binding even when the narrower claim has evidence. Exact cohort starts c9d3aa50; rules and fingerprints in graph-dced19b9.json, source-domains.json and FINAL_CLOSURE_LEDGER.json. Runs map to EVIDENCE_INDEX.json/runs and archives. Technical verification never changes permission or approval.",
+ "holds": {
+  "SCOPE": [
+   "BLOCKED_SCOPE",
+   "Positive lists only: 31 excluded stable records, two unaddressable counts; all limited/fixed settings and 40+8 unavailable size cells preserved.",
+   "Only independent lawful clearance and disjoint safe coverage review. No protected access or generic script."
+  ],
+  "MIXED": [
+   "BLOCKED_SCOPE",
+   "Original mixed contract historical red; three TS2322 diagnostics, not re-executed.",
+   "Owner-reviewed independent legal separation of input fixture and finite-number narrowing; keep every original requirement and verify original gate separately."
+  ],
+  "VAULT": [
+   "BLOCKED_SCOPE",
+   "Isolated approved catalog and registry are both 42; original verifier demands 43.",
+   "Separate authorized inventory reconciliation. Never reinsert excluded content or change the number."
+  ],
+  "B4_PIN": [
+   "BLOCKED_APPROVAL",
+   "Unmodified legacy pin script rejected changed source; exact final adapter/exporter IDs and two original output digests differ; six-file size gate passed separately.",
+   "Owner examines named code, old hashes and new outputs; preserve old failure, approve a versioned new origin only if accepted."
+  ],
+  "SOFT60": [
+   "BLOCKED_ENV",
+   "Software rendering measured below 60 Hz. CPU-visible GL call issue is not display.",
+   "Authorized hardware trial under full quality, actual new states, on-screen submissions and presentation telemetry. If it fails, performance obligation remains."
+  ],
+  "GOLD": [
+   "BLOCKED_APPROVAL",
+   "Technical comparison is not visual approval; four differences disclosed.",
+   "Owner decides each paired case independently, with corrected science and real display review."
+  ],
+  "DEVICE": [
+   "BLOCKED_DEVICE",
+   "No authorized hardware, rear-seat display or physical touch.",
+   "Authorized isolated local diagnostic on actual target."
+  ],
+  "SERVICE": [
+   "BLOCKED_CREDENTIAL",
+   "Synthetic only; real BYOK, CORS and online services not run.",
+   "User separately authorizes and enters any own credential privately; no logs, screenshots, token sharing or paid operation."
+  ],
+  "DECISION": [
+   "BLOCKED_APPROVAL",
+   "Frozen approval 176/258 and 0/4 unchanged.",
+   "Owner reviews actual rows and exact provenance, records any approval separately."
+  ],
+  "RELEASE": [
+   "BLOCKED_APPROVAL",
+   "No main, broad CI, tag, deployment or release.",
+   "Explicit new authorization and independent safety and rollback review; not entailed by this delivery."
+  ]
+ },
+ "gates": {
+  "A": {
+   "name": "全预设原始责任及适用 Web/HTML 入口",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "225 exact root and file entry pairs plus 9 additional Pages spatial entries. 194 full, 26 named limited (2 paused), 5 initial passive. 31 blocked and two only counted. No inherited entry passes.",
+   "runs": [
+    49099646906,
+    49099240395
+   ],
+   "proof": [
+    "browser-225.json",
+    "gate-c9d3aa50.json",
+    "rc-routes.json"
+   ],
+   "blocked": [
+    "SCOPE"
+   ],
+   "cloud": true
+  },
+  "B": {
+   "name": "四尺度及课堂视口/投影样式",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "1,224 historic slots including 296/344 authorized size slots; +316 non-substituting views. Actual matrix 1,540, including 750 true fullscreen / 40 untouched. Four clock cases and real layout failures addressed without dropping earlier raw rows. 48 original forbidden surfaces not exercised.",
+   "runs": [
+    49099496137,
+    49100502153,
+    49100969274,
+    49101568715
+   ],
+   "proof": [
+    "geometry-1540.json",
+    "VISUAL_MATRIX.md",
+    "rc-visual-axes.json"
+   ],
+   "blocked": [
+    "SCOPE",
+    "DEVICE"
+   ],
+   "cloud": true
+  },
+  "C": {
+   "name": "物理事件与实时读数一致",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "194 exact keys: fixed/direct, 44 schedules, 2,894 samples and 19,094 observation checks. 14 restricted keys: 835 records per host, 10,695 checks. 10 named classroom controls checked separately; no quantitative conclusion for two paused and five passive. 23,715 rendered comparisons.",
+   "runs": [
+    49099333703,
+    49099646906
+   ],
+   "proof": [
+    "clock-c9d3aa50.json",
+    "sampled-laws.json",
+    "permitted-c9d3aa50.json",
+    "browser-225.json"
+   ],
+   "blocked": [
+    "SCOPE"
+   ],
+   "cloud": true
+  },
+  "D": {
+   "name": "连续动画/混合相机/图表及复位",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "151 moving-capable, 43 frozen classes; event boundaries, emissions, storage, 3,622 distinct host motion instants by trace, 11 key sets use visible labels. E10 dual camera and ray plus offline side; regime changes and resets. Timing contract != 60 Hz.",
+   "runs": [
+    49099333703,
+    49099646906,
+    49101517506,
+    49099611224
+   ],
+   "proof": [
+    "browser-225.json",
+    "clock-c9d3aa50.json",
+    "classroom-gold.json",
+    "platform-dced19b9.json"
+   ],
+   "blocked": [
+    "SOFT60",
+    "SCOPE"
+   ],
+   "cloud": true
+  },
+  "E": {
+   "name": "主体比例、组合布局、图例与四金图",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "1,540 assigned coverage slots scrutinized via contact sheets, geometry and targeted full resolution review. Both origins 36 final slab pairs and 124 comparable at prior overlay-specific run. Formal individual/full-resolution inspection not imputed.",
+   "runs": [
+    49099496137,
+    49100502153,
+    49100969274,
+    49101568715,
+    49099611224,
+    49100980655
+   ],
+   "proof": [
+    "geometry-1540.json",
+    "gold-pixels.json",
+    "FOUR_GOLD_REVIEW.md"
+   ],
+   "blocked": [
+    "GOLD",
+    "DEVICE"
+   ],
+   "cloud": true
+  },
+  "F": {
+   "name": "真实双端本地交互和公共功能",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "Actual edits on 194 full × 2 plus 9 extra WebGL, limited conditions separately. 220×2 teacher objects, cameras, PWA, two-window, lesson measurement, recoveries and exact physical samples. Latest affected paper and startup witnesses separately checked.",
+   "runs": [
+    49099646906,
+    49099451843,
+    49100974476,
+    49101568715,
+    49101517506,
+    49100987644
+   ],
+   "proof": [
+    "browser-225.json",
+    "classroom-gold.json",
+    "platform-dced19b9.json",
+    "exports-220.json",
+    "delta-15.json"
+   ],
+   "blocked": [
+    "SCOPE",
+    "SERVICE",
+    "DEVICE"
+   ],
+   "cloud": true
+  },
+  "G": {
+   "name": "独立物理原则、禁止降门禁",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "Solver-free observation laws with signed tolerances; 194/194 and 14/14 single-channel challenge failures correctly rejected. Independent contrast extraction for ten more. No expert signoff or transfer of a product-independent assertion to every scenario.",
+   "runs": [
+    49099333703,
+    49099646906
+   ],
+   "proof": [
+    "sampled-laws.json",
+    "permitted-c9d3aa50.json",
+    "clock-c9d3aa50.json"
+   ],
+   "blocked": [
+    "SCOPE",
+    "DECISION"
+   ],
+   "cloud": true
+  },
+  "T02-R": {
+   "name": "R19 及真实工作台多视口",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "DPR 1 at 1024×571 and 1729×863 plus 1733×864 sensitivity and size axes. Original four captured and measured, enlarged rails retained, both themes. Classroom not visually interchangeable with poster.",
+   "runs": [
+    49099611224,
+    49100980655,
+    49101568715
+   ],
+   "proof": [
+    "classroom-gold.json",
+    "gold-pixels.json",
+    "geometry-1540.json"
+   ],
+   "blocked": [
+    "DEVICE",
+    "GOLD"
+   ],
+   "cloud": true
+  },
+  "T03": {
+   "name": "公共 UI、镜头、动力阶段和 P0",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "Shared clocks, delayed active state, projection/3D, 12 interval tools, full screen and rejection restoration, actual offline switch and inspector resolution verified. 179 additional bound classroom files. No full device claim.",
+   "runs": [
+    49099611224,
+    49100980655,
+    49099646906,
+    49101517506
+   ],
+   "proof": [
+    "classroom-gold.json",
+    "browser-225.json",
+    "platform-dced19b9.json"
+   ],
+   "blocked": [
+    "DEVICE",
+    "SOFT60"
+   ],
+   "cloud": true
+  },
+  "T04–T07": {
+   "name": "模型族、原台账每个剩余项目",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "Map exact P01/P02 and T04/T05/T06/T07 against old 130+87+3, 15+16 and 2+3. No reassignment or revival of inactive agents. Five late label and six native fixes assessed via complete c9 replay at their authorized breadth rather than inherited implementation coverage.",
+   "runs": [
+    49099240395,
+    49099646906,
+    49099451843
+   ],
+   "proof": [
+    "historical-map.json",
+    "gate-c9d3aa50.json",
+    "browser-225.json",
+    "exports-220.json"
+   ],
+   "blocked": [
+    "SCOPE",
+    "DECISION"
+   ],
+   "cloud": true
+  },
+  "T08": {
+   "name": "固定 SHA 及发布准备",
+   "state": "BLOCKED_APPROVAL",
+   "result": "Frozen product and technical handoff supplied, but adoption, device evidence, merge, deployment, main PR and release are not authorized. This package is not a joint unconditional approval.",
+   "runs": [
+    49101350843,
+    49101517506,
+    49101568715
+   ],
+   "proof": [
+    "source-domains.json",
+    "graph-dced19b9.json",
+    "EVIDENCE_INDEX.json"
+   ],
+   "blocked": [
+    "DECISION",
+    "RELEASE"
+   ],
+   "cloud": true
+  },
+  "L3.unit": {
+   "name": "类型、单测、发现性",
+   "state": "BLOCKED_SCOPE",
+   "result": "Authorized non-cone type checks, unique discovery 209 files / 1,224 assertions plus 13 files / 163 isolated additions; strict subtype rejection analog. Canonical fixture historical exit 1 / 3 TS2322; protected and not rerun.",
+   "runs": [
+    49093527854,
+    49099240395,
+    49100776641
+   ],
+   "proof": [
+    "gate-c9d3aa50.json",
+    "gate-9fc0228d.json",
+    "EVIDENCE_INDEX.json"
+   ],
+   "blocked": [
+    "MIXED"
+   ],
+   "cloud": true
+  },
+  "L3.pack": {
+   "name": "verify:packs / scenes / vault",
+   "state": "BLOCKED_SCOPE",
+   "result": "Approved 5/6 packs and 7/10 scenes; seven ZIP assets merged then restored. Original Vault verifier required 43, got catalog=registry=42 and exited 1 on isolated product. Job completion does not override command result.",
+   "runs": [
+    49099240395,
+    49100776641
+   ],
+   "proof": [
+    "gate-c9d3aa50.json",
+    "gate-9fc0228d.json"
+   ],
+   "blocked": [
+    "VAULT",
+    "SCOPE"
+   ],
+   "cloud": true
+  },
+  "L3.web": {
+   "name": "实际双部署基址构建及包体",
+   "state": "VERIFIED_CURRENT",
+   "result": "Exact candidate root and Pages manifests: 651 files apiece including 610 worker entries. gzip gate on Node 348,980 and 349,002 bytes. 473 unchanged, 175 JS equivalent after exact filename substitutions; CSS insertion 823 bytes, index references and SW inventory checked on both. No live deployment.",
+   "runs": [
+    49099240395,
+    49100776641,
+    49101350843,
+    49101517506
+   ],
+   "proof": [
+    "source-domains.json",
+    "graph-dced19b9.json",
+    "platform-dced19b9.json"
+   ],
+   "blocked": [],
+   "cloud": true
+  },
+  "L3.file": {
+   "name": "真断网 HTML 冷开与重载",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "225 original files; six B4 files strictly below 2,500,000 B, cold offline I/O and reentry where permitted. 15 byte-equal rebuilds and no native dependencies changed. Original two archival source pins and output identities remain red; no permission to replace them.",
+   "runs": [
+    49091560304,
+    49099240395,
+    49099646906,
+    49100776641
+   ],
+   "proof": [
+    "gate-c9d3aa50.json",
+    "gate-9fc0228d.json",
+    "browser-225.json",
+    "source-domains.json"
+   ],
+   "blocked": [
+    "B4_PIN",
+    "SCOPE"
+   ],
+   "cloud": true
+  },
+  "L3.platform": {
+   "name": "精确最终 PWA/Vault/双窗/BYOK 隔离",
+   "state": "VERIFIED_EQUIVALENT",
+   "result": "Current root + Pages: real service worker, saved isolated IndexedDB record, offline reload and ZIP, route and mixed cameras. Unaffected two windows and synthetic-only key locking/import/concurrency/no external calls at 9fc (also c9). No authenticated endpoint, deployment, real-class data or device credentials.",
+   "runs": [
+    49099458209,
+    49099467010,
+    49100987644,
+    49101517506,
+    49099451843,
+    49100974476
+   ],
+   "proof": [
+    "platform-dced19b9.json",
+    "exports-220.json",
+    "delta-15.json",
+    "classroom-gold.json"
+   ],
+   "blocked": [
+    "SERVICE",
+    "DEVICE"
+   ],
+   "cloud": true
+  },
+  "L3.gold": {
+   "name": "四旗舰逐像素审批",
+   "state": "BLOCKED_APPROVAL",
+   "result": "Four technical comparisons, each fixed original and actual verified pixel-for-pixel against its own half of paired image. They differ from one another. 0/4 approved, scientific corrections and style differences explicit.",
+   "runs": [
+    49099611224,
+    49100980655
+   ],
+   "proof": [
+    "gold-pixels.json",
+    "FOUR_GOLD_REVIEW.md",
+    "classroom-gold.json"
+   ],
+   "blocked": [
+    "GOLD"
+   ],
+   "cloud": true
+  },
+  "L3.performance": {
+   "name": "软件与实际显示性能",
+   "state": "BLOCKED_ENV",
+   "result": "Observed below 60 Hz in software; ABBA and BAAB, angular/temporal and pixel controls; full E10 8.14 / 9.56 Hz with ~0.995 physical clock ratio. Distinct normal E04 result does not approve E10. Real displays not available.",
+   "runs": [
+    49010964590,
+    49013961900,
+    49092520961,
+    49099646906,
+    49100309722,
+    49100573042
+   ],
+   "proof": [
+    "PERFORMANCE_E10.md",
+    "classroom-gold.json",
+    "E10-heat.json"
+   ],
+   "blocked": [
+    "SOFT60",
+    "DEVICE"
+   ],
+   "cloud": true
+  },
+  "L3.hardware_release": {
+   "name": "真实 iPad/GPU/投影/在线 BYOK 与发布",
+   "state": "BLOCKED_DEVICE",
+   "result": "External item counted separately; no real iPad, GPU, physical projection, credentials, account/device data, release, approval or automatic reclassification.",
+   "runs": [],
+   "proof": [
+    "EVIDENCE_INDEX.json"
+   ],
+   "blocked": [
+    "DEVICE",
+    "SERVICE",
+    "RELEASE",
+    "DECISION"
+   ],
+   "cloud": false
+  }
+ }
+}
