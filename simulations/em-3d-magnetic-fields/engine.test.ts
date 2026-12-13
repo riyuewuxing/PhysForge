@@ -333,3 +333,68 @@ it('exports actual conductors, field lines, signed vector projections and a sepa
   expect(em3dMagneticFieldsPlugin.getTelemetryChannels!(getPreset(3))[0]!.key).toBe('vx');
   expect(em3dMagneticFieldsPlugin.getTelemetryChannels!(p)[1]!.key).toBe('bMagMicroT');
 });
+
+// Deliberately independent direct trig evaluation, including the existing
+// finite-radius sampling exclusion. It must agree *exactly* across changes
+// of winding count, current sign, radius and geometry, including cache hits.
+describe('circular line integral binary64 reference', () => {
+  const baseline = function uncached(
+  pos: {x:number;y:number;z:number},
+  zCenter: number,
+  radius: number,
+  turns = 1,
+  numPts = 128
+): { bx: number; by: number; bz: number } {
+  const dTh = (2 * Math.PI) / numPts;
+  let bx = 0;
+  let by = 0;
+  let bz = 0;
+  for (let i = 0; i < numPts; i++) {
+    const th = i * dTh;
+    const cTh = Math.cos(th);
+    const sTh = Math.sin(th);
+    const px = radius * cTh;
+    const py = radius * sTh;
+    const rx = pos.x - px;
+    const ry = pos.y - py;
+    const rz = pos.z - zCenter;
+    const r2 = rx * rx + ry * ry + rz * rz;
+    if (r2 < 1e-8) continue;
+    const invR3 = turns / (r2 * Math.sqrt(r2));
+    // dl = (-R * sin(th) * dTh, R * cos(th) * dTh, 0)
+    const dlx = -radius * sTh * dTh;
+    const dly = radius * cTh * dTh;
+    bx += (dly * rz) * invR3;
+    by += (-dlx * rz) * invR3;
+    bz += (dlx * ry - dly * rx) * invR3;
+  }
+  return { bx, by, bz };
+};
+  for (const n of [64,96,128]) it('preserves every component at '+n+' samples in the original summation order', () => {
+    let visits=0;
+    for (const radius of [1,0.2,2.75,1,1,0.35,0.125]) {
+      for (const currentI of [1.3,0,-3.7]) {
+        const R=Math.max(.2,radius);
+        const turns=n===64 ? (radius===2.75?16:radius===1?10:4) : (n===96?2:1);
+        const p:Magnetic3dParams={...getPreset(0),radiusR:radius,currentI,solenoidTurns:turns,
+          geometryType:n===64?'finite-solenoid':n===96?'helmholtz-coil':'single-loop'};
+        const prefactor=MU_0*currentI/(4*Math.PI);
+        const length=2.4*R;
+        const centers=n===64?Array.from({length:turns},(_,k)=>-.5*length+(k/(turns-1))*length):n===96?[-.5*R,.5*R]:[0];
+        for(let j=0;j<41;j++){
+          const pos=j===0?{x:R+1e-6,y:0,z:centers[0]!}:j===1?{x:0,y:0,z:0}:
+           {x:R*Math.sin(j*.26),y:R*Math.cos(j*.7),z:R*(j/7-2)};
+          let ref=baseline(pos,centers[0]!,R,1,n);
+          for (const z of centers.slice(1)){
+            const part=baseline(pos,z,R,1,n);
+            ref={bx:ref.bx+part.bx,by:ref.by+part.by,bz:ref.bz+part.bz};
+          }
+          const actual=evalBiotSavartB(pos,p);
+          expect(actual).toStrictEqual({x:ref.bx*prefactor,y:ref.by*prefactor,z:ref.bz*prefactor});
+          visits++;
+        }
+      }
+    }
+    expect(visits).toBe(861);
+  });
+});

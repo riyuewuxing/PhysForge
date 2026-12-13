@@ -116,6 +116,28 @@ export function buildConductorSegments(params: Magnetic3dParams): WireSegment3D[
   }
 }
 
+// Fixed quadrature abscissae, not a field cache. A ten-turn lesson evaluates
+// 3 × 10 × 64 samples per 1/240 s quantum. The same ring in all turns and
+// Boris probes shares (px,py,dlx,dly); rz, distance, singularity checks and
+// every ordered sum still depend on the evaluation point. Retain exactly one
+// radius/count pair, in binary64 and with the original operation order.
+let activeRing: { radius:number; n:number; data:Float64Array } | undefined;
+function ringQuadrature(radius:number, n:number):Float64Array {
+  if (activeRing && activeRing.radius === radius && activeRing.n === n) return activeRing.data;
+  const data = new Float64Array(n * 4);
+  const dTh = (2 * Math.PI) / n;
+  for (let i = 0; i < n; i++) {
+    const th = i * dTh;
+    const cTh = Math.cos(th), sTh = Math.sin(th);
+    data[4*i] = radius * cTh;
+    data[4*i+1] = radius * sTh;
+    data[4*i+2] = -radius * sTh * dTh;
+    data[4*i+3] = radius * cTh * dTh;
+  }
+  activeRing = {radius, n, data};
+  return data;
+}
+
 function accumulateCircularArcB(
   pos: Vec3,
   zCenter: number,
@@ -123,25 +145,18 @@ function accumulateCircularArcB(
   turns = 1,
   numPts = 128
 ): { bx: number; by: number; bz: number } {
-  const dTh = (2 * Math.PI) / numPts;
+  const ring = ringQuadrature(radius, numPts);
   let bx = 0;
   let by = 0;
   let bz = 0;
-  for (let i = 0; i < numPts; i++) {
-    const th = i * dTh;
-    const cTh = Math.cos(th);
-    const sTh = Math.sin(th);
-    const px = radius * cTh;
-    const py = radius * sTh;
-    const rx = pos.x - px;
-    const ry = pos.y - py;
-    const rz = pos.z - zCenter;
+  const rz = pos.z - zCenter;
+  for (let i = 0; i < numPts * 4; i += 4) {
+    const rx = pos.x - ring[i]!;
+    const ry = pos.y - ring[i+1]!;
     const r2 = rx * rx + ry * ry + rz * rz;
     if (r2 < 1e-8) continue;
     const invR3 = turns / (r2 * Math.sqrt(r2));
-    // dl = (-R * sin(th) * dTh, R * cos(th) * dTh, 0)
-    const dlx = -radius * sTh * dTh;
-    const dly = radius * cTh * dTh;
+    const dlx = ring[i+2]!, dly = ring[i+3]!;
     bx += (dly * rz) * invR3;
     by += (-dlx * rz) * invR3;
     bz += (dlx * ry - dly * rx) * invR3;
