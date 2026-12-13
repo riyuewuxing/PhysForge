@@ -1,0 +1,108 @@
+{
+ "base": "6fcc8c364f8958efa1bdb52eaa8faa3954535aa6",
+ "A03": "243ad0b3ff2b40c6de4c4f1e055283f40438ea66",
+ "priorProduct": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+ "branch": "cloud/v4-astra-final-closure-a04-20261213",
+ "finalProduct": "465538eb9fafb229af0cedaf04566d06e9a52065",
+ "meaning": "Product, model specifications and release comparator only. Test scripts under delivery/qa and public workflow-only commits are referenced by RUN_INDEX. No integration into main.",
+ "changes": [
+  {
+   "sha": "a513fc3fe74d49155415a964dd1bccb8ab921e58",
+   "parent": "c71cb43f815ab7d917054bbf258deea32b255f66",
+   "subject": "A04 | Add a verified-by-contract LC/RLC lesson, three independent SceneDSL investigations and isolated L3 witnesses",
+   "affected": [
+    "content/teaching-packs/em-lc-rlc-oscillation.json",
+    "content/presets/lc-period-quadruple-c.scene.json",
+    "content/presets/rlc-return-no-crossing.scene.json",
+    "content/presets/rlc-sign-flip.scene.json",
+    "apps/web/src/components/TeachingPackDrawer.tsx",
+    "packages/sim-sdk/src/scalarWitness.test.ts"
+   ]
+  },
+  {
+   "sha": "5923f63fa2a63683a9b448f9019da82f72c5e4ef",
+   "parent": "cd3b1b288675f4208e11364bd2805c4924a5f1e0",
+   "subject": "E10 | Restrict preserved redraw to actual moving geometry footprints; include connecting trail rings, strict fallbacks and alias-safe pack verification",
+   "affected": [
+    "apps/web/src/stage/e10Footprint.ts",
+    "apps/web/src/stage/e10TubeScissor.ts",
+    "apps/web/src/stage/ThreeStage.tsx",
+    "apps/web/src/stage/e10Footprint.test.ts",
+    "simulations/em-3d-magnetic-fields/PHYSICS_SPEC.md"
+   ]
+  },
+  {
+   "sha": "fe65c78898068dbfe8e9588844a6eee9e9655fa2",
+   "parent": "316b0521221b69138b783260cd77029a318109b8",
+   "subject": "A04 | Specify live diagram and classroom projection invariants before the four material passes",
+   "affected": [
+    "simulations/em-induction-double-rod/PHYSICS_SPEC.md",
+    "simulations/optics-ray-studio/PHYSICS_SPEC.md",
+    "simulations/circuit-dc-capacitor-mna/PHYSICS_SPEC.md",
+    "simulations/em-3d-magnetic-fields/PHYSICS_SPEC.md"
+   ]
+  },
+  {
+   "sha": "1481ce555da7afb56ba8ebb46dbf7c8567accb05",
+   "parent": "fe65c78898068dbfe8e9588844a6eee9e9655fa2",
+   "subject": "A04 | Restore optical angle sectors and Snell line, polished live rails & circuit instruments, true solenoid title, copper light and projected shaft masks",
+   "affected": [
+    "simulations/em-induction-double-rod/visualStyle.ts",
+    "simulations/optics-ray-studio/visualStyle.ts",
+    "simulations/optics-ray-studio/plugin.ts",
+    "simulations/circuit-dc-capacitor-mna/dividerView.ts",
+    "apps/web/src/components/KatexFormulaCard.tsx",
+    "apps/web/src/App.tsx",
+    "apps/web/src/stage/ThreeStage.tsx",
+    "apps/web/src/stage/spatialMaterials.ts",
+    "apps/web/src/index.css",
+    "apps/web/src/stage/e10Footprint.ts",
+    "apps/web/src/stage/e10Footprint.test.ts"
+   ]
+  },
+  {
+   "sha": "87a703a11e1a66922c37cb679a78ca746132e017",
+   "parent": "642759bc3cbaea717f7778493ba94420538d6223",
+   "subject": "A04 | Preserve trail pixels only for byte-identical projected strips; protect built-ins across release changes and user ZIP restores",
+   "affected": [
+    "apps/web/src/stage/e10Footprint.ts",
+    "apps/web/src/stage/e10Footprint.test.ts",
+    "apps/web/src/index.css",
+    "packages/workspace-vault/src/vaultStore.ts",
+    "apps/web/src/components/CommandPalette.tsx",
+    "apps/web/src/lessons/workspaceVault.ts",
+    "packages/workspace-vault/src/vault.test.ts"
+   ]
+  },
+  {
+   "sha": "0c1cecb5faa2c138ebb8587c29d530f12a5430c0",
+   "parent": "84010f12b074a7ad7c5044eb7323dda9fb373f09",
+   "subject": "E10: reject entire out-of-mask grid strips and bound tube cells by one original field link",
+   "affected": [
+    "apps/web/src/stage/e10Footprint.ts",
+    "apps/web/src/stage/e10TubeScissor.ts",
+    "apps/web/src/stage/ThreeStage.tsx",
+    "apps/web/src/stage/e10Footprint.test.ts",
+    "simulations/em-3d-magnetic-fields/PHYSICS_SPEC.md"
+   ]
+  },
+  {
+   "sha": "48edbc795a257742db5f210468cba29acd8619d4",
+   "parent": "840872d360c5526ca83be65c24328596c3da3df3",
+   "subject": "E10: submit only proven in-mask dynamic strip ranges, restoring all links for picking and exception paths",
+   "affected": [
+    "apps/web/src/stage/e10Footprint.ts",
+    "apps/web/src/stage/e10Footprint.test.ts",
+    "simulations/em-3d-magnetic-fields/PHYSICS_SPEC.md"
+   ]
+  },
+  {
+   "sha": "465538eb9fafb229af0cedaf04566d06e9a52065",
+   "parent": "b7b370d795d2b3174fdcc56bf67655544030ef68",
+   "subject": "Admit a separate six-file B4 classroom fingerprint after 18 functional, trajectory, size and identity receipts (leave historical check intact)",
+   "affected": [
+    "scripts/audit-v4-a04-b4-classroom.mjs"
+   ]
+  }
+ ]
+}

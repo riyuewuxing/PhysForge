@@ -1,0 +1,330 @@
+{
+ "version": "pf.a04.coordinate.v1",
+ "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+ "sourceOfFormalFlags": {
+  "commit": "55488ed4b27a35c299cb7d528f3394cc8a441050",
+  "path": "docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_CLOSURE_LEDGER.json",
+  "originalMapBlob": "cb31e5169984e8b498cd87cde736882f8ff4d430"
+ },
+ "formalLedgerNotChanged": true,
+ "replayOnHeldOrCountOnly": 0,
+ "counts": {
+  "cloudGateTypes": 18,
+  "eligible": 225,
+  "eligibleSigned": 169,
+  "eligibleUnsigned": 56,
+  "external": 1,
+  "fixed": 5,
+  "formal": 258,
+  "held": 31,
+  "intersection": 54,
+  "legacy": 220,
+  "models": 42,
+  "previousLegacyPending": 180,
+  "previousPending": 185,
+  "previousTechnical": 40,
+  "represented": 256,
+  "signed": 176,
+  "union": 248,
+  "unsigned": 82,
+  "legacyUnsignedUnionEligible": 222,
+  "originalNotEligibleUnsigned": 26
+ },
+ "priorCountsNotice": "previousTechnical, previousLegacyPending and previousPending are historical counters, not A04 credits or outstanding checks.",
+ "profiles": {
+  "PAUSED_0": {
+   "count": 2,
+   "signed": 2,
+   "legacy220": 2,
+   "unsigned": 0,
+   "intersection": 0
+  },
+  "NO_ACCESS": {
+   "count": 31,
+   "signed": 7,
+   "legacy220": 0,
+   "unsigned": 24,
+   "intersection": 0
+  },
+  "FULL_ADVANCE": {
+   "count": 142,
+   "signed": 121,
+   "legacy220": 142,
+   "unsigned": 21,
+   "intersection": 21
+  },
+  "FULL_FROZEN": {
+   "count": 43,
+   "signed": 35,
+   "legacy220": 43,
+   "unsigned": 8,
+   "intersection": 8
+  },
+  "COLD_0": {
+   "count": 5,
+   "signed": 3,
+   "legacy220": 0,
+   "unsigned": 2,
+   "intersection": 0
+  },
+  "RESTRICTED_OBSERVE": {
+   "count": 10,
+   "signed": 0,
+   "legacy220": 10,
+   "unsigned": 10,
+   "intersection": 10
+  },
+  "FULL_SPATIAL": {
+   "count": 9,
+   "signed": 0,
+   "legacy220": 9,
+   "unsigned": 9,
+   "intersection": 9
+  },
+  "RESTRICTED_STEP": {
+   "count": 14,
+   "signed": 8,
+   "legacy220": 14,
+   "unsigned": 6,
+   "intersection": 6
+  }
+ },
+ "heldLineAndHistoricalSignature": [
+  [
+   3,
+   true
+  ],
+  [
+   2,
+   true
+  ],
+  [
+   4,
+   true
+  ],
+  [
+   15,
+   false
+  ],
+  [
+   17,
+   false
+  ],
+  [
+   18,
+   false
+  ],
+  [
+   16,
+   false
+  ],
+  [
+   40,
+   false
+  ],
+  [
+   39,
+   false
+  ],
+  [
+   142,
+   false
+  ],
+  [
+   141,
+   false
+  ],
+  [
+   137,
+   false
+  ],
+  [
+   166,
+   true
+  ],
+  [
+   165,
+   true
+  ],
+  [
+   188,
+   false
+  ],
+  [
+   185,
+   false
+  ],
+  [
+   186,
+   false
+  ],
+  [
+   196,
+   false
+  ],
+  [
+   195,
+   false
+  ],
+  [
+   191,
+   false
+  ],
+  [
+   197,
+   false
+  ],
+  [
+   194,
+   false
+  ],
+  [
+   198,
+   false
+  ],
+  [
+   212,
+   false
+  ],
+  [
+   216,
+   false
+  ],
+  [
+   214,
+   false
+  ],
+  [
+   215,
+   false
+  ],
+  [
+   219,
+   true
+  ],
+  [
+   218,
+   true
+  ],
+  [
+   222,
+   false
+  ],
+  [
+   223,
+   false
+  ]
+ ],
+ "countOnly": {
+  "authorization": "NO_ACCESS",
+  "checks": 0,
+  "formalUnsigned": 2
+ },
+ "flags": "Historical signatures do not transfer to a new build. 0/4 flagship formal; 176/258 historical, 82 unsigned. Authorization descriptions at original line granularity are in KEYS. Lines without access are opaque IDs only. Two more are outside line mapping. No names or reconstructions.",
+ "classroom": {
+  "authorizedModels": 42,
+  "independentProfiles": 225,
+  "entryRows": 675,
+  "portableRows": 388,
+  "viewRows": 455,
+  "images": 1592,
+  "teacherRows": 440,
+  "direct": [
+   194,
+   194,
+   194
+  ],
+  "legacyViews": {
+   "observed": 296,
+   "denominator": 344,
+   "reason": "32×8+10×4; excluded 10×4 style changes and 1×8 count-only. 1,592 captures ≠ 344-slot clearance."
+  },
+  "inventory": {
+   "prior": [
+    42,
+    43
+   ],
+   "originalPacks": [
+    5,
+    6
+   ],
+   "originalScenes": [
+    7,
+    10
+   ],
+   "newPacks": 1,
+   "newScenes": 3,
+   "independentTotal": [
+    42,
+    6,
+    10
+   ]
+  }
+ },
+ "joins": "Rows 9..12 of each key (0-based column numbers) index the four evidence registers separately. Every join matches the stable key. An empty join is not performed, not a pass.",
+ "coordinates": {
+  "KEYS.json": [
+   "originalLine",
+   "stableKey",
+   "priorOwner",
+   "priorTask",
+   "profile",
+   "authority",
+   "signed176",
+   "original220",
+   "unsigned82",
+   "entries",
+   "views",
+   "portable",
+   "teacher"
+  ],
+  "ENTRIES.json": [
+   "run",
+   "zip",
+   "host",
+   "key",
+   "row",
+   "shots",
+   "trustedEdit",
+   "comparedChannels",
+   "motionRecords",
+   "actions",
+   "fixed",
+   "checks"
+  ],
+  "VIEWS.json": [
+   "run",
+   "zip",
+   "key",
+   "row",
+   "width",
+   "height",
+   "actualImages",
+   "browserFullscreen",
+   "passive",
+   "totalContactSheetsInZip"
+  ],
+  "PORTABLE.json": [
+   "engine",
+   "key",
+   "htmlSha256",
+   "zip",
+   "row",
+   "bytes",
+   "pictures"
+  ],
+  "TEACHER.json": [
+   "key",
+   "host",
+   "run",
+   "zip",
+   "row",
+   "mode",
+   "browserFrames",
+   "ffmpegFrames",
+   "distinctDecodedFrames",
+   "bytes"
+  ]
+ },
+ "provenance": "RECEIPTS.json maps summary IDs to SHA and raw IDs. RUN_INDEX.json includes all A04 runs plus jobs and expirations. Prior missions have separate registers; see REUSE.md. No limited key is treated as a full lesson."
+}

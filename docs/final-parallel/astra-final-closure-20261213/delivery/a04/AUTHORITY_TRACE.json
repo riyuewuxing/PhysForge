@@ -1,0 +1,267 @@
+{
+ "source": "465538eb9fafb229af0cedaf04566d06e9a52065",
+ "bindings": "The role and time below are the earliest directly documented in these safe source snapshots, not an identity claim about whoever first made the rule. Git timestamp is UTC. Older uncited decisions, original human author and private rationales are UNKNOWN; inferring them would require crossing exclusions.",
+ "sourceColumns": [
+  "path",
+  "gitBlob",
+  "records [sha,UTC,repo author]",
+  "ref when separate"
+ ],
+ "sources": [
+  [
+   "docs/final-parallel/sol-closure-20261210/DOT_FIXED_FULL_CLOSURE_MISSION.md",
+   "b4ccab4f9203a1db674d9b650302faea96d2fe2d",
+   [
+    [
+     "ad13423c20ce18ea26355630297c97ffd2312ba5",
+     "2026-12-10T10:49:48Z",
+     "riyuewuxing"
+    ],
+    [
+     "5faca772b05800da3736f45e0fb82278b4ad2f75",
+     "2026-12-10T10:49:36Z",
+     "riyuewuxing"
+    ]
+   ],
+   "cloud/v4-sol-final-mission-20261210"
+  ],
+  [
+   "docs/final-parallel/astra-final-seal-20261210/DOT_FIXED_ASTRA_FINAL_SEAL_MISSION.md",
+   "23212b7216db00379a22cc554297be85700bd436",
+   [
+    [
+     "9bad934c6d5e0866b08879adef45918ff6f87cee",
+     "2026-12-10T15:43:17Z",
+     "riyuewuxing"
+    ]
+   ],
+   "cloud/v4-astra-final-seal-mission-20261210"
+  ],
+  [
+   "docs/final-parallel/astra-autonomous-evolution-20261213/DOT_FIXED_ASTRA_DUAL_AUTONOMOUS_MISSION_20261213.md",
+   "4cadebe5d4007dae1d5ec5a49ac049ce7c9ca1c7",
+   [
+    [
+     "276e115444ce233d9ab921a6291164bb2697935c",
+     "2026-12-12T18:51:45Z",
+     "riyuewuxing"
+    ]
+   ]
+  ],
+  [
+   "docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/BLOCKERS_AND_LOCAL_ACCEPTANCE.md",
+   "76249333208d01bffc3b7e53c8474d6fc0688e7c",
+   [
+    [
+     "55488ed4b27a35c299cb7d528f3394cc8a441050",
+     "2026-12-13T11:47:02Z",
+     "riyuewuxing"
+    ]
+   ],
+   "55488ed4b27a35c299cb7d528f3394cc8a441050"
+  ],
+  [
+   "docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/VISUAL_MATRIX.md",
+   "5cb8a8f1b798543b3d72845256370f5927787986",
+   [
+    [
+     "c77b9b11d935deb5fa29093d30007a338a6fc4d0",
+     "2026-12-13T11:19:16Z",
+     "riyuewuxing"
+    ]
+   ],
+   "55488ed4b27a35c299cb7d528f3394cc8a441050"
+  ],
+  [
+   "docs/final-parallel/astra-cloud-final-acceptance-20261213/DOT_FIXED_ASTRA_CLOUD_FINAL_ACCEPTANCE_MISSION_20261213.md",
+   "94b47b7c9a59b223b85e0549ff02cfe12a17780c",
+   [
+    [
+     "f9a6a4dd46fdf6b71ee77cdf55171f6034ce39bd",
+     "2026-12-13T12:05:59Z",
+     "riyuewuxing"
+    ]
+   ]
+  ],
+  [
+   "docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/KEYS.json",
+   "d3735079d344ce4ddd3f55ac04d0e952e5d58559",
+   [
+    [
+     "5c444d10e46d602db3888517b76cdace1187ee76",
+     "2026-12-13T14:27:06Z",
+     "riyuewuxing"
+    ]
+   ]
+  ],
+  [
+   "docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/COVERAGE.json",
+   "588ef74b4e316d8e140ef874333c4e52f7b20b0f",
+   [
+    [
+     "20845a3dd50a8ec3e51da03da8b5d45fc4c048ee",
+     "2026-12-13T14:52:07Z",
+     "riyuewuxing"
+    ],
+    [
+     "5c444d10e46d602db3888517b76cdace1187ee76",
+     "2026-12-13T14:27:06Z",
+     "riyuewuxing"
+    ]
+   ]
+  ],
+  [
+   "docs/final-parallel/astra-final-closure-20261213/DOT_FIXED_ASTRA_FINAL_CLOSURE_MISSION_20261213.md",
+   "03157c0c27e77406babf8be52437d9ceb96bc000",
+   [
+    [
+     "6fcc8c364f8958efa1bdb52eaa8faa3954535aa6",
+     "2026-12-13T15:59:27Z",
+     "riyuewuxing"
+    ]
+   ]
+  ],
+  [
+   "AGENTS.md",
+   "cfd2c004040b43912083fa8cba7821ec5b0942c4",
+   [
+    [
+     "63deeaa14275ea3a55c879de8693bfe95d2b00e0",
+     "2026-12-05T09:58:52Z",
+     "riyuewuxing"
+    ],
+    [
+     "885f93bda6af1ea21a578a0334a3ba8d8229e14c",
+     "2026-12-05T08:30:01Z",
+     "riyuewuxing"
+    ],
+    [
+     "0a628ff6d77af2932ca03f690239b72a0e15a7ca",
+     "2026-12-05T08:25:34Z",
+     "riyuewuxing"
+    ],
+    [
+     "3643ef07741becef50c4660eb976284aabe9e2ee",
+     "2026-12-04T10:16:57Z",
+     "riyuewuxing"
+    ],
+    [
+     "a7e1bdb21dc0f2065626812ca85fbd756d0c41f5",
+     "2026-11-30T10:07:05Z",
+     "riyuewuxing"
+    ],
+    [
+     "4a60d0e81750832079e548ac4bae42daa3d69836",
+     "2026-11-29T14:57:56Z",
+     "riyuewuxing"
+    ]
+   ]
+  ],
+  [
+   "scripts/audit-v4-p03-b4-cap.mjs",
+   "2f373a5f7d41062c38dcf75fa902ebd877210812",
+   [
+    [
+     "20b37f919166829e2908963c9e81713c5e3af83d",
+     "2026-12-11T10:11:17Z",
+     "riyuewuxing"
+    ],
+    [
+     "fb5542558debd156d15a77881deb31f5420acde4",
+     "2026-12-11T05:21:42Z",
+     "riyuewuxing"
+    ],
+    [
+     "b83fbf0440ed0924f1501dd131747a61e9929dd9",
+     "2026-12-10T11:23:24Z",
+     "riyuewuxing"
+    ],
+    [
+     "bd9e1de756691db4f0117c68f1e0d2b6092ab589",
+     "2026-12-10T11:17:08Z",
+     "riyuewuxing"
+    ],
+    [
+     "666d5bbef85d92f3c316616fa2a8540cf31da7fd",
+     "2026-12-09T14:42:40Z",
+     "riyuewuxing"
+    ],
+    [
+     "75b64864ec21e911cddbacaaf4a68827173882bb",
+     "2026-12-09T14:37:16Z",
+     "riyuewuxing"
+    ]
+   ],
+   "6fcc8c364f8958efa1bdb52eaa8faa3954535aa6"
+  ]
+ ],
+ "decisions": [
+  {
+   "source": [
+    0,
+    1
+   ],
+   "date": "2026-12-10",
+   "actor": "Chat 制定、用户授权的 Sol 固定任务与 Astra 续令",
+   "impact": "42 模型、256 行有归属，另 2 仅计数。P01 原 20/150、P02 原 22/106 是责任划界，不是 256 行全部开放。原 225 入口、32 整模、296/344 已在当时记载为观察值。混合类型夹具不可借独立校验接触。"
+  },
+  {
+   "source": [
+    2,
+    3,
+    4
+   ],
+   "date": "2026-12-12/13",
+   "actor": "用户固定双线任务；A02 分级审查与矩阵记录",
+   "impact": "保留 31 键禁验、另 2 键仅计数与 26 限定、5 首帧。32 个模型可切换双主题×4；10 个代表只看获准首帧×4，不能切换其额外 40 面；另 8 个仅计数面。代表只看不是把所有 10 模型下的课都降为首帧。精确历史行、限制码及签过与否见 KEYS 和 COVERAGE。"
+  },
+  {
+   "source": [
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "date": "2026-12-13",
+   "actor": "A02/A03 证据和用户指定 A04 任务",
+   "impact": "可核原资源为 5 包、7 场景、42 模型。缺额与隔离或混合输入有关，未检出、未推测具体资源。早期资产和非公开授权细节 UNKNOWN，不借旧产物还原。A03 明确保留，A04 再次冻结，未因实现层可以调整而解除。"
+  },
+  {
+   "source": [
+    1,
+    5,
+    8,
+    9
+   ],
+   "actor": "原混合类型命令及后续授权规则",
+   "impact": "48539119545/16403257740 的 TS2322×3 仅保留历史位置 31:25、34:23、88:62。修复允许域 SDK；A04 另以 3 个独立数值接收点逐一和联合负控。独立版允许，原混合门无重跑，不等价到原文件。"
+  },
+  {
+   "source": [
+    0,
+    5,
+    8,
+    10
+   ],
+   "actor": "工程脚本历史，2026-12-09 至 12-11；用户 12-14 00:39 北京时间授权新基准",
+   "impact": "旧 P03 pin 用于阻止单件近上限时宿主与产物证据混版，不是取消 2500000 B 红线。保留 48760056894 冻结两件、49114683139 身份失败和原检查。新增 6 件独立指纹，见 B4_FINGERPRINTS 和 49138016166、49138301632。"
+  },
+  {
+   "source": [
+    8,
+    9
+   ],
+   "actor": "AGENTS §6/§7/§8、当前任务和用户 12-14 00:39 北京时间决定",
+   "impact": "保持用户认可的放大布局与物理优先。参考尺寸与旧固定 48/272 发生冲突时按新取舍；不冒称 1:1 或降低 60 Hz、视觉、离线、体积、证据要求。"
+  },
+  {
+   "source": [
+    8
+   ],
+   "actor": "用户 12-14 00:39 北京时间决定，见 AUTHORITY.md",
+   "impact": "独立版只批准 42 模型 / 225 个分级入口、1 套原创 LC/RLC 与 3 个独立场景及中性夹具，不改变原 43；新增课堂基准不覆盖旧失败，认可视觉取舍不是采纳产品或上线。"
+  }
+ ],
+ "scopeByLine": "KEYS.json contains all 225 authorized rows; COVERAGE.json retains only historical line number and signature bit of 31 out-of-scope rows plus count only for the final two. No reconstruction. Authorizations do not authorize a third party's protected material or production."
+}

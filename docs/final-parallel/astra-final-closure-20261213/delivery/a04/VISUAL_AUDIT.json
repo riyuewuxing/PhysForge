@@ -1,0 +1,390 @@
+{
+ "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+ "review": "按原图、并排图、拼板和浏览器几何分级复核。45 张拼板逐板查看并复算 SHA；共 1644 个原格，其中 52 个旧 E10 图经最终版替换，去重后 1592。四旗舰均实际查看最终 1024×571 原金图对照；另检查异常点原大图、目录与长式滚动。不把缩略图当成每格的原分辨率逐像素验收，不代签用户。",
+ "camera": "E10 Web 是动态 3D，课件是独立二维投影。真实 GPU、实体投影不在此证明中。",
+ "gold": {
+  "run": 49138550570,
+  "summary": 16685679483,
+  "artifact": 16685439954,
+  "reviewed": [
+   {
+    "id": "em-induction-double-rod/single-rod-battery-drive",
+    "reference": {
+     "file": "01_workbench_em.png",
+     "sha256": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f"
+    },
+    "paired": {
+     "file": "01_workbench_em-paired.png",
+     "sha256": "e99f05d89af4f704db77e4b8a7702bfd790a7a10219a1e581697f04dc1c7e815"
+    }
+   },
+   {
+    "id": "builder-optics-ray/tir-water-air",
+    "reference": {
+     "file": "02_optics_clean.png",
+     "sha256": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc"
+    },
+    "paired": {
+     "file": "02_optics_clean-paired.png",
+     "sha256": "59cd8ea1d3d8a5afec57bf76a9965861be2597478804829baf334ecbe6fa75ec"
+    }
+   },
+   {
+    "id": "builder-circuit-mna/divider-lamp-measurement",
+    "reference": {
+     "file": "03_circuit_mna.png",
+     "sha256": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf"
+    },
+    "paired": {
+     "file": "03_circuit_mna-paired.png",
+     "sha256": "1fdb0fef9c7a3e7050ee10e53f5aabed367b16ce60b3a410acfc90ef8bbf1991"
+    }
+   },
+   {
+    "id": "em-3d-magnetic-fields/finite-solenoid-3d",
+    "reference": {
+     "file": "04_fullscreen_3d.png",
+     "sha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387"
+    },
+    "paired": {
+     "file": "04_fullscreen_3d-paired.png",
+     "sha256": "069567155232e0f7800fb2b3da4f192000e2dae858beb8cfdc5b948c249b0ae1"
+    }
+   }
+  ],
+  "geometry": "CLASSROOM_CHECKS.json · summary 16685679483/report.json",
+  "status": "R14 取舍已认可。R18 产品复核≠逐像素相同，正式 0/4 不变。"
+ },
+ "boards": {
+  "columns": [
+   "summaryZip",
+   "member",
+   "sha256",
+   "cellsBeforeReplacement"
+  ],
+  "rows": [
+   [
+    16686527767,
+    "board-0.png",
+    "ed82d6db60b0915309bc683cb2a68c34f434965d2f95bb5600714359333be833",
+    48
+   ],
+   [
+    16686527767,
+    "board-1.png",
+    "0ea0a8332eb508e9403b7d5cbadbe712ae230bf596800400c98e9cb09b7a6ca4",
+    48
+   ],
+   [
+    16686527767,
+    "board-2.png",
+    "93ff6a1553606ecd9ac6cd0d2f57de67be1e27b6da474430d35f9aec6e4bfb4b",
+    42
+   ],
+   [
+    16687030388,
+    "board-0.png",
+    "406597649f4b1cd11e9c1f6a69342329cf32e73393447d932e6ca2219ad35957",
+    8
+   ],
+   [
+    16686131113,
+    "board-0.png",
+    "2c90b4adb3271f46625276ecbdba82f67c442684fe0dbbdb1c6ad8b496abdaa3",
+    48
+   ],
+   [
+    16686131113,
+    "board-1.png",
+    "e4a8147e67c86a9bcc3e48cef74e1dde14f36dc07bcb883eaddb5171698ed64e",
+    48
+   ],
+   [
+    16686131113,
+    "board-2.png",
+    "6b568c93fae4753e46d6a6b5865ed99d8e2cadff917632e67e3c5d9bc833e8cb",
+    42
+   ],
+   [
+    16685784782,
+    "board-0.png",
+    "2afc35d4e99c60f65fa880db50175d2478fe14321a9b6d716cfe17f63da49401",
+    8
+   ],
+   [
+    16686111485,
+    "board-0.png",
+    "4951262b7395f87dd95859283bea810abcceec5bf884e890732db73aac543775",
+    48
+   ],
+   [
+    16686111485,
+    "board-1.png",
+    "e58bbd56650aa3d0a655cb48042e0816dc0f7af796a8d276017b41676feac947",
+    48
+   ],
+   [
+    16686111485,
+    "board-2.png",
+    "3952c194c733a360035cf4d30e0d632140442de10203a9da1234e194c9681cdf",
+    48
+   ],
+   [
+    16686111485,
+    "board-3.png",
+    "cb66aa572b3d425b7afe9930dfbf578befbe865a362248b628b2ba107997de94",
+    20
+   ],
+   [
+    16686990123,
+    "board-0.png",
+    "9a86aa8a3722e0d60e2f8f99e43069e145796b275a2e5bceb2100b47191616a0",
+    36
+   ],
+   [
+    16686022625,
+    "board-0.png",
+    "df6c5ddf97eca4f7bb3c1dfbcc5509fd9a7fd8ef92b2c1fe920281a650523cbe",
+    48
+   ],
+   [
+    16686022625,
+    "board-1.png",
+    "0fe910a362e49df1dc66666137bd58ade350611dcbbc031d4342bf40dd5c9be9",
+    48
+   ],
+   [
+    16686022625,
+    "board-2.png",
+    "636e74ee8eada65b111eaaf19b51c61f40772f779c6332007bf099c02ecae6e1",
+    42
+   ],
+   [
+    16686557499,
+    "board-0.png",
+    "62dda39d5016c99369e6281b46003192d537d04dc2dca884df04424e204ecbb4",
+    8
+   ],
+   [
+    16685812946,
+    "board-0.png",
+    "96c4f2ba677d634a25cbbd680e596653ddfff8fc50c1485592261ab61de69c50",
+    48
+   ],
+   [
+    16685812946,
+    "board-1.png",
+    "b6f7998cf17b5ce311986578a5a6f3e34bc3b7407171f21f673af628d60076a5",
+    48
+   ],
+   [
+    16685812946,
+    "board-2.png",
+    "e017669e05581166b7f97b3e61b847f0eefc9db1b02b511d80585b5406c4933a",
+    42
+   ],
+   [
+    16685944824,
+    "board-0.png",
+    "fc8439fbbc6faa2bd4530ca18602b114a2e007e8c8b189415a118b9a7556c1f5",
+    8
+   ],
+   [
+    16685542853,
+    "board-0.png",
+    "05cc9fcb50a9f414649d5b8d8d8e2f0be6802b3588613bb9f38fbc1f9bb51547",
+    48
+   ],
+   [
+    16685542853,
+    "board-1.png",
+    "26f4fb99f5778864722878dc9d6fa8ae3e68fdcdbcd6ecc04532bef54af8558e",
+    48
+   ],
+   [
+    16685542853,
+    "board-2.png",
+    "9882d4e7688206eb0b81f0df575fee97052a899dc3a8e0eae6bf51f6e01ac34b",
+    48
+   ],
+   [
+    16685542853,
+    "board-3.png",
+    "b3d00fa2d859f8fe84766556b0a121c411af37f45caea694214ebe984b70821b",
+    16
+   ],
+   [
+    16685538870,
+    "board-0.png",
+    "5b1297a18ef939ac64a657a2f11cd6e18ec672a34a13003cfa261106246bc4b5",
+    48
+   ],
+   [
+    16685538870,
+    "board-1.png",
+    "302feefb18f35d413b518550742d3069d0fdab019ba56cb449c3782d85dc8016",
+    48
+   ],
+   [
+    16685538870,
+    "board-2.png",
+    "bd35be73761a7780caef7e316a8a097f58b3d7b7cfa22941d73418a74df9043c",
+    48
+   ],
+   [
+    16685538870,
+    "board-3.png",
+    "494853580930d3212f7f5134060c93f0091039cf89b2d0bedf9421f11f26ccf2",
+    20
+   ],
+   [
+    16685427591,
+    "board-0.png",
+    "34197f6a2a9e1082bbb86974efa03e3fbb28e4b432ababfdffa2af1c199b4a30",
+    48
+   ],
+   [
+    16685427591,
+    "board-1.png",
+    "33a502b527556b2bbc46332307cf25ac866e1aedfbf81d20ef7b961665a74315",
+    48
+   ],
+   [
+    16685427591,
+    "board-2.png",
+    "46865c5661217f845ea5dc677e88fd77c75bb36ebab30f42c48355363542f780",
+    48
+   ],
+   [
+    16685427591,
+    "board-3.png",
+    "7e113ab0c93127068a74cd49386ca73770e5102e1fa4467bebeceb305eaaed83",
+    28
+   ],
+   [
+    16685372642,
+    "board-0.png",
+    "030ad02a71c25cd783d231464033423048a32f3d0b032c75cd07de1ad0f98c98",
+    48
+   ],
+   [
+    16685372642,
+    "board-1.png",
+    "75192ff3f5ec897748f9bb621817a333d65c4da4e5cc3533254005837c86d31b",
+    48
+   ],
+   [
+    16685372642,
+    "board-2.png",
+    "49b209ab05b76c01dfe405f1a3e9030c74d0c5d282dd54962c376ff1adcc7414",
+    48
+   ],
+   [
+    16685372642,
+    "board-3.png",
+    "1f8e42fe0f69f52aaf71841ebc9e81bb64e04316135cd503cb80f2683d8884f9",
+    20
+   ],
+   [
+    16684834604,
+    "board-0.png",
+    "a706f89c36ec7c3ac35c7beeedb87fdbb84700d41d1eed47588362303a824dfd",
+    48
+   ],
+   [
+    16684834604,
+    "board-1.png",
+    "ef2a5afd110868ce188b2694ba467702a682af3acd74dc5e981596cfb2a85f9a",
+    48
+   ],
+   [
+    16684834604,
+    "board-2.png",
+    "fae0b8cf2e4c89cfe11203d1fe524bbbf3ceef88e3afe62a1db820cdf0b0f875",
+    48
+   ],
+   [
+    16684834604,
+    "board-3.png",
+    "3e6f1bc7bf6e6fc3a21a78975eb2d07fa52506c3ba4dddf93121502a1c5530d0",
+    20
+   ],
+   [
+    16686180164,
+    "board-0.png",
+    "91d4663b6bc2834e894332e2b6a5a96ff18e35eeeef0de0826d512ea706f4f84",
+    9
+   ],
+   [
+    16685786081,
+    "board-0.png",
+    "10609c6d1b14f36bcaeddc2403c3a6d688677c21ad5bd6b5d52116e1ba9d8103",
+    9
+   ],
+   [
+    16685608291,
+    "board-0.png",
+    "0edaba7efd4981abbbf87fbfaaa8725fc733938f8b3074b8459e840183d141a3",
+    9
+   ],
+   [
+    16685124209,
+    "board-0.png",
+    "33f65c7e31b490f4ff20c14726d482ec5e0d226022759630022fdc1181ecfaf7",
+    9
+   ]
+  ]
+ },
+ "exceptions": [
+  {
+   "id": "E08",
+   "note": "长算式首屏末位不能同时露出。实际滚轮与触屏均能露出尾部 W；滚动可达不同于无需滚动。",
+   "evidence": "FORMULA_PANEL.json"
+  },
+  {
+   "id": "grating-overlap-invalid",
+   "note": "两尺寸稀疏视图是无效光栅的诊断输出，不绘制不存在的频谱。",
+   "summary": 16686111485,
+   "row": [
+    31,
+    32
+   ]
+  },
+  {
+   "id": "E10",
+   "note": "10 个保留视图、另 2 个被替代画面出现标题容器宽度差。负 10.4 CSS px 的外发光不等于文本被裁剪，逐行检查实际文字。",
+   "evidence": "E10_PROJECTOR.json"
+  }
+ ],
+ "spotChecks": [
+  [
+   "16685624712",
+   "001-projector-studio.png",
+   "8b9d8662013b991c3bf1e505ec9f62496ba6da6a411371b17aac63f2cc252a33"
+  ],
+  [
+   "16686171206",
+   "015-projector-show.png",
+   "63cb8ea1a179bac064d9e648b78d388c276e3bccd54cf1fc7fcf4f52f95e3a0e"
+  ],
+  [
+   "16686437246",
+   "001-projector-studio.png",
+   "9a200ec4babfe4be6112b7c2f76713cd0078cdec899397c2ef96f9babddbb490"
+  ],
+  [
+   "16686152822",
+   "002-projector-show.png",
+   "ddee567a070489b445aa598a0af667a0517dd5cd4001156e9e22badad24c4ff8"
+  ]
+ ],
+ "more": {
+  "menu": [
+   16686767494,
+   "menu-390.png",
+   "menu-1024.png"
+  ],
+  "formula": "FORMULA_PANEL.json"
+ },
+ "matrix": "VIEWS.json"
+}
