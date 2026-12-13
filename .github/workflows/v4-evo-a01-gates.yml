@@ -1,13 +1,13 @@
-name: 'PhysForge A01 rc · isolated, same-source classroom candidate'
+name: 'PhysForge A01 projector-rc · isolated, same-source classroom candidate'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-gates.yml']
 permissions: {contents: read}
 env:
-  PF_INPUT: 'c9d3aa500c6ac9c95e9a0b72168bef781cc1781b'
-  PF_UI_PRODUCT: 'c9d3aa500c6ac9c95e9a0b72168bef781cc1781b'
-  PF_SELECTED: '[]'
+  PF_INPUT: '9fc0228d09edae8ebee97abfc1fd1c7c80f04803'
+  PF_UI_PRODUCT: '9fc0228d09edae8ebee97abfc1fd1c7c80f04803'
+  PF_SELECTED: '["builder-mechanics-lab/newtons-cradle-chain","builder-optics-ray/parallel-glass-slab","em-induction-double-rod/single-rod-battery-drive","modern-rutherford-bohr/bohr-balmer-ensemble-vs-single","optics-wave-interference/air-wedge-flat-fringes","optics-wave-interference/air-wedge-concave-defect","optics-wave-interference/newtons-rings-standard","optics-wave-interference/grating-missing-order-3","optics-wave-interference/wedge-zero-angle","optics-wave-interference/wedge-convex-defect","optics-wave-interference/newton-bright-center","optics-wave-interference/grating-rational-missing","optics-wave-interference/grating-single-slit","optics-wave-interference/grating-overlap-invalid","optics-wave-interference/newton-dense-outer-rings"]'
   PF_NEW_TESTS: '["apps/singlefile-exporter/src/nativeFamily.test.ts","packages/sim-sdk/src/physicalTimeline.test.ts","packages/sim-sdk/src/intervalMeasure.test.ts","apps/web/src/stage/clockPolicy.test.ts","apps/web/src/stage/e10TubeScissor.test.ts","simulations/mech-free-sandbox/cradleFlight.test.ts","apps/web/src/stage/dividerResolution.test.ts","apps/web/src/stage/e10PoseClock.test.ts","apps/web/src/components/directInk.test.ts","simulations/mech-free-sandbox/rigid-status.test.ts","apps/web/src/stage/lessonClock.test.ts","apps/web/src/stage/classroomPaper.test.ts","simulations/em-ac-generator-rms/resistive-load.test.ts"]'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_OLD: 'docs/final-parallel/astra-final-seal-20261210/a01'
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: ["current","types","original","web","content","native-0","native-1","native-2","native-3","native-limit","native-fixed"]
+        gate: ["types","current","original","web","content","native"]
     env:
       PF_GATE: '${{ matrix.gate }}'
     steps:
@@ -108,7 +108,7 @@ jobs:
               for p in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault; do test -s "packages/$p/dist/index.js"; done
               node "$PF_QA/product.mjs" web
               ;;
-            native-0|native-1|native-2|native-3|native-limit|native-fixed)
+            native)
               node "$PF_QA/product.mjs" native
               ;;
             *) exit 1 ;;
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-rc-${{ matrix.gate }}
+          name: a01-projector-rc-${{ matrix.gate }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 21
