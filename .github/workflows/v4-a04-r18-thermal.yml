@@ -1,0 +1,114 @@
+name: 'PhysForge A04 · r18-thermal'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-closure-a04-20261213']
+    paths: ['.github/workflows/v4-a04-r18-thermal.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: 'd7703abe2d0c162b9c48cf64036a9f9e7ef0acc3'
+  PF_UI_PRODUCT: '465538eb9fafb229af0cedaf04566d06e9a52065'
+  PF_ART_SOURCE: '169841aae402cfc269276a394e0bd9d734af0c31'
+  PF_QA: 'docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa'
+  PF_PHASE: 'r18-thermal'
+jobs:
+  browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: [{"host":"pages","browser":"chromium","lane":0}]
+    env:
+      PF_HOST: '${{ matrix.host }}'
+      PF_BROWSER: '${{ matrix.browser }}'
+      PF_LANE: '${{ matrix.lane }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/mount.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/server.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/thermal-area.mjs
+      - name: Positive scripts only; verify original build and referenced parent
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-closure-a04-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 5
+          for p in package.json pnpm-lock.yaml docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/mount.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/server.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/thermal-area.mjs; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$PF_INPUT:$p")"
+          done
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json vitest.config.ts; do
+            test "$(git rev-parse "$PF_ART_SOURCE:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"
+          done
+          mkdir evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Isolated browser test runtime
+        run: |
+          set -euo pipefail
+          pnpm install --ignore-scripts --frozen-lockfile
+          if [ "$PF_BROWSER" = firefox ] || [ "$PF_BROWSER" = webkit ]; then pnpm exec playwright install --with-deps "$PF_BROWSER"; fi
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a04-r18-freeze-web
+          repository: riyuewuxing/PhysForge
+          run-id: 49138301632
+          github-token: ${{ github.token }}
+          path: bound
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+
+      - name: Isolated HTTP, true UI and visible per-entry failures
+        run: |
+          set -euo pipefail
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a03/NotoSansCJK-Regular.ttc"; fc-cache "$HOME/.local/share/fonts/a03"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+          node "$PF_QA/mount.mjs" link
+
+          export PF_SIZE="$PF_LANE" PF_MM_ARM=R PF_MM_PHASE=candidate PF_SHELL_EXPECTED_ENTRY=$(jq -er .entry evidence/mount.json)
+          node "$PF_QA/thermal-area.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a04-r18-thermal-${{ matrix.browser }}-${{ matrix.host }}-${{ matrix.lane }}
+          path: |
+            evidence/
+            artifacts/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: summary-r18-thermal-${{ matrix.browser }}-${{ matrix.host }}-${{ matrix.lane }}
+          path: |
+            artifacts/**/report.json
+          retention-days: 30
+          if-no-files-found: error
