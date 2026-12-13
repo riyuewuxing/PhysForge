@@ -1,0 +1,164 @@
+name: 'PhysForge A03 · e10-full'
+on:
+  push:
+    branches: ['cloud/v4-astra-cloud-final-acceptance-a03-20261213']
+    paths: ['.github/workflows/v4-a03-e10-full.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: '4668b7d53fbd20fc29f6354b99ba56b8635e26b8'
+  PF_UI_PRODUCT: '769264d6ff1fd8e99f7615c09d5d4cc9e206b638'
+  PF_ART_SOURCE: 'd2f29fbf2ee32c78e10b5fd13373fefb300b8732'
+  PF_QA: 'docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa'
+  PF_PHASE: 'e10-full'
+jobs:
+  browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: [{"browser":"chromium","host":"pages","lane":1280},{"browser":"chromium","host":"pages","lane":1920}]
+    env:
+      PF_HOST: '${{ matrix.host }}'
+      PF_BROWSER: '${{ matrix.browser }}'
+      PF_LANE: '${{ matrix.lane }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/mount.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/g29_browser.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/trueparity.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/measure.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/linked.mjs
+            /docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/display.mjs
+      - name: Positive scripts only; verify original build and referenced parent
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-cloud-final-acceptance-a03-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 8
+          for p in package.json pnpm-lock.yaml docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/mount.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/g29_browser.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/trueparity.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/measure.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/linked.mjs docs/final-parallel/astra-cloud-final-acceptance-20261213/delivery/a03/qa/display.mjs; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$PF_INPUT:$p")"
+          done
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json vitest.config.ts; do
+            test "$(git rev-parse "$PF_ART_SOURCE:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"
+          done
+          mkdir evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Isolated browser test runtime
+        run: |
+          set -euo pipefail
+          pnpm install --ignore-scripts --frozen-lockfile
+          if [ "$PF_BROWSER" != chromium ]; then pnpm exec playwright install --with-deps "$PF_BROWSER"; fi
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a03-r3-trial-web
+          repository: riyuewuxing/PhysForge
+          run-id: 49111140808
+          github-token: ${{ github.token }}
+          path: bound
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - uses: actions/download-artifact@v4
+        with:
+          name: a03-r2a-web-web
+          repository: riyuewuxing/PhysForge
+          run-id: 49111016320
+          github-token: ${{ github.token }}
+          path: before
+      - uses: actions/download-artifact@v4
+        with:
+          name: a03-e10-abba-chromium-pages-${{ matrix.lane }}
+          repository: riyuewuxing/PhysForge
+          run-id: 49111356933
+          github-token: ${{ github.token }}
+          path: original
+      - name: Isolated HTTP, true UI and visible per-entry failures
+        run: |
+          set -euo pipefail
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a03/NotoSansCJK-Regular.ttc"; fc-cache "$HOME/.local/share/fonts/a03"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+
+
+
+          export PF_SIZE="$PF_LANE" PF_PRODUCT=4d0463419a3f263f22f68f58991e56456448b888 PF_TRIAL=769264d6ff1fd8e99f7615c09d5d4cc9e206b638
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json vitest.config.ts; do
+            test "$(git rev-parse "89f96ba63a822f62e14a0be8bd5225ccae99e5ae:$p")" = "$(git rev-parse "$PF_PRODUCT:$p")"
+          done
+          test "$(git diff --name-only "$PF_PRODUCT" "$PF_TRIAL" -- apps packages simulations content scripts|paste -sd , -)" = "apps/web/src/stage/e10TubeScissor.test.ts,apps/web/src/stage/e10TubeScissor.ts"
+          export PF_UI_PRODUCT="$PF_PRODUCT" PF_ART_SOURCE=89f96ba63a822f62e14a0be8bd5225ccae99e5ae
+          mv bound after; mv before bound
+          node "$PF_QA/mount.mjs"
+          mv evidence/mount.json evidence/baseline.json; mv bound before
+          export PF_UI_PRODUCT="$PF_TRIAL" PF_ART_SOURCE=d2f29fbf2ee32c78e10b5fd13373fefb300b8732
+          mv after bound
+          node "$PF_QA/mount.mjs"
+          mv evidence/mount.json evidence/candidate.json; mv bound after
+          mkdir -p apps/web artifacts
+          bind(){
+            export PF_MM_PHASE="$1"
+            if [ "$1" = baseline ]; then
+              export PF_UI_PRODUCT="$PF_PRODUCT"; src=before
+            else
+              export PF_UI_PRODUCT="$PF_TRIAL"; src=after
+            fi
+            export PF_SHELL_EXPECTED_ENTRY=$(jq -er .entry "evidence/$1.json")
+            ln -sfn "$GITHUB_WORKSPACE/$src/products/pages-dist" apps/web/dist
+          }
+          cp -a original/artifacts/p03-cadence-* artifacts/
+          test "$(find artifacts -name report.json|wc -l)" = 8
+          faults=0
+          for phase in baseline candidate; do
+            bind "$phase"
+            node "$PF_QA/trueparity.mjs" || faults=$((faults+1))
+            node "$PF_QA/display.mjs" || faults=$((faults+1))
+          done
+          node "$PF_QA/linked.mjs" || faults=$((faults+1))
+          test "$faults" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a03-e10-full-${{ matrix.browser }}-${{ matrix.host }}-${{ matrix.lane }}
+          path: |
+            evidence/
+            artifacts/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: summary-e10-full-${{ matrix.lane }}
+          path: |
+            artifacts/paired.json
+            artifacts/**/report.json
+          retention-days: 30
+          if-no-files-found: error
