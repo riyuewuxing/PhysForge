@@ -220,7 +220,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     }),
     importScene: (dsl) => dsl.params as Partial<SandboxParams>
   },
-  exportDiagramIR: (state, params) => {
+  exportDiagramIR: (state, params, options) => {
     const primitives: DiagramPrimitive[] = [];
     const detachedInclineLabels=b4StockInclineSlide(params)?b4InclinePrintLabels(state.bodies):[];
     for (const b of state.bodies) {
@@ -260,15 +260,31 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
         primitives.push({ kind: 'line', x1: 0.28, y1: 1.4, x2: right.x, y2: right.y + right.halfH });
       }
     }
-    return {
-      width: 720,
-      height: 440,
-      viewBox: params.scenario==='newtons-cradle' ? {
+    const viewBox = params.scenario==='newtons-cradle' ? {
         minX:Math.min(-5.2,...state.bodies.map(b=>b.x-b.halfW-.2)),
         minY:Math.min(-1.8,...state.bodies.map(b=>b.y-b.halfH-.2)),
         maxX:Math.max(5.2,...state.bodies.map(b=>b.x+b.halfW+.2)),
         maxY:Math.max(2.2,...state.bodies.map(b=>b.y+b.halfH+.2)),
-      } : { minX:params.scenario==='atwood-constrained'?-1.6:-5.2, minY:-1.8, maxX:params.scenario==='atwood-constrained'?1.6:5.2, maxY:2.2 },
+      } : { minX:params.scenario==='atwood-constrained'?-1.6:-5.2, minY:-1.8, maxX:params.scenario==='atwood-constrained'?1.6:5.2, maxY:2.2 };
+    if(options?.monochrome && params.scenario==='newtons-cradle'){
+      // The camera follows a ball if it leaves the rail. Keep the two print
+      // lanes in paper units above the bodies, even after a long fall.
+      const x=(viewBox.minX+viewBox.maxX)/2;
+      const scale=Math.min(664/(viewBox.maxX-viewBox.minX),384/(viewBox.maxY-viewBox.minY));
+      const ys=state.bodies.filter(b=>b.shape==='ball').map(b=>b.y+b.halfH);
+      const cap=Math.max(...ys);
+      viewBox.maxY=Math.max(viewBox.maxY,cap+78/scale);
+      const span=viewBox.maxY-viewBox.minY;
+      const s=cradleReadings(state),phase=s.railClearanceM>0?'末球已越过轨端':
+        s.railOffsetM>0?'末球中心已过轨端':'末球中心未过轨端';
+      const line=(y:number,text:string)=>primitives.push({kind:'mathLabel',x,y,text,fontSize:16,align:'middle'});
+      line(viewBox.maxY-.035*span,'四球传递 · t = '+state.t.toFixed(3)+' s · '+phase);
+      line(viewBox.maxY-.12*span,'末球速度 (m/s) · vx = '+s.lastBallVx.toFixed(2)+'   vy = '+s.lastBallVy.toFixed(2)+' · 向右、向上为正');
+    }
+    return {
+      width: 720,
+      height: 440,
+      viewBox,
       title: '自由力学刚体与解析约束试卷配图',
       primitives
     };

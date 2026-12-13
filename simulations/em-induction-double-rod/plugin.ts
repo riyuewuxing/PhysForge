@@ -672,7 +672,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     }),
     importScene: (dsl) => dsl.params as Partial<InductionParams>
   },
-  exportDiagramIR: (state, params) => {
+  exportDiagramIR: (state, params, options) => {
     const g=inductionDiagramGeometry(state,params),current=inductionDiagramCurrent(state,params).current;
     const currentStock=isStockConstantForceTwoRod(params);
     const primitives:DiagramPrimitive[]=g.rails.map(seg=>({kind:'line',x1:seg.start.x,y1:seg.start.y,x2:seg.end.x,y2:seg.end.y,strokeWidth:2}));
@@ -686,9 +686,25 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       primitives.push({kind:'circuitElement',element:battery?'battery':params.circuitLoad==='capacitor'?'capacitor':'resistor',
         x1:g.x2,y1:firstTerminalY,x2:g.x2,y2:-firstTerminalY,label:battery?'E':params.circuitLoad==='capacitor'?'C':'R'});
     }
-    // DiagramIR fieldMarker radius is an SVG/output size, not a world length.
-    const printFieldRadius=(currentStock||isPassiveUnequalResistiveRods(params))?6.5:0.035;
-    for(const p of inductionFieldPoints(params))primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:params.magneticB>=0?'cross':'dot',radius:printFieldRadius});
+    // Preserve raw IR for legacy consumers. The monochrome paper request
+    // uses output pixels (0.035 px collapsed both field signs into dots).
+    const paper=options?.monochrome===true;
+    const printFieldRadius=(paper||currentStock||isPassiveUnequalResistiveRods(params))?6.5:0.035;
+    const halfHeight=Math.max(g.l1,g.l2)/2+0.65;
+    const px=Math.min(664/(g.maxX-g.minX+.6),324/(2*halfHeight));
+    for(const p of inductionFieldPoints(params)){
+      // Samples in a uniform field are not point sources. If a moving rod
+      // falls on a symbol, shift the glyph, never the apparatus or the wave.
+      let x=p.x;
+      if(paper){
+        const margin=11/px;
+        const rods=[g.x1,g.x2];
+        const possible=[p.x,...rods.flatMap(r=>[r-margin,r+margin])]
+          .filter(v=>v>g.minX&&v<g.maxX&&rods.every(r=>Math.abs(v-r)>=margin-1e-10));
+        x=possible.sort((a,b)=>Math.abs(a-p.x)-Math.abs(b-p.x))[0]??p.x;
+      }
+      primitives.push({kind:'fieldMarker',x,y:p.y,symbol:params.magneticB>=0?'cross':'dot',radius:printFieldRadius});
+    }
     if(Math.abs(current)>0.02)for(const [index,seg] of g.currentGuides.entries()){
       if(index===1&&!g.double)continue;
       const dx=seg.end.x-seg.start.x,dy=seg.end.y-seg.start.y,length=Math.hypot(dx,dy);
@@ -702,7 +718,15 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       const tags=[{x:g.x1,y:.73,text:'杆 1 · 恒力向右 6.0 N'},{x:g.x2,y:.73,text:'杆 2'},{x:(g.minX+g.maxX)/2,y:-.80,text:'× 磁场垂直纸面向里；箭头为实际电流方向'}];
       for(const tag of tags)primitives.push({kind:'mathLabel',...tag,align:'middle',fontSize:15});
     }
-    const halfHeight=Math.max(g.l1,g.l2)/2+0.65;
+    if(paper&&!currentStock){
+      const middle=(g.minX+g.maxX)/2;
+      const field=Math.abs(params.magneticB)<1e-9?'B = 0':('B = '+Math.abs(params.magneticB).toFixed(2)+' T · '+(params.magneticB>0?'垂直纸面向里':'垂直纸面向外'));
+      const v='v1 = '+state.v1.toFixed(2)+(g.double?'   v2 = '+state.v2.toFixed(2):'')+' m/s';
+      if(!g.schematicStep)primitives.push({kind:'mathLabel',x:middle,y:halfHeight-.25,
+        text:(g.double?(g.x1<g.x2?'左杆 1 · 右杆 2':g.x1>g.x2?'左杆 2 · 右杆 1':'两杆投影重合'):'单杆')+' · '+field,align:'middle',fontSize:16});
+      primitives.push({kind:'mathLabel',x:middle,y:-halfHeight+.17,
+        text:'t = '+state.t.toFixed(3)+' s · '+v+(g.schematicStep?' · '+field:''),align:'middle',fontSize:15});
+    }
     return {width:720,height:380,viewBox:{minX:g.minX-0.3,minY:-halfHeight,maxX:g.maxX+0.3,maxY:halfHeight},
       title:'电磁感应单杆双杆切割配图',primitives};
   },
