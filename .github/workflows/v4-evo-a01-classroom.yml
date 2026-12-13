@@ -1,13 +1,13 @@
-name: 'PhysForge A01 srgb-before · browser on bound distributions only'
+name: 'PhysForge A01 palette-after · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '08268cb5ae05a9667683159dc177e51e86f34896'
-  PF_UI_PRODUCT: 'b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb'
-  PF_ART_SOURCE: 'c2c42c1d927cabf67a4816aeadf1b4e0d8a7a69f'
+  PF_INPUT: 'f844d2d29293a05be55e740258f234db1b741723'
+  PF_UI_PRODUCT: '61c2ddfbac76fbd6b71549b434cdba7ac66ee852'
+  PF_ART_SOURCE: '4a17eb656ec505146fbbc7d3c5b43a28724ccd4e'
   PF_PHASE: 'complete'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_KEYS: '[]'
@@ -60,7 +60,7 @@ jobs:
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs)" = "dd1b43a3af709295cb0b960ca712147dd9f0ac9a"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs)" = "92b0c8093f162bd655d994c48f459c53ea768a54"
           test ! -e simulations
           mkdir -p evidence
       - uses: actions/setup-node@v4
@@ -74,9 +74,9 @@ jobs:
           google-chrome --version
       - uses: actions/download-artifact@v4
         with:
-          name: a01-close-web
+          name: a01-palette-web
           repository: riyuewuxing/PhysForge
-          run-id: 49096430540
+          run-id: 49097465123
           github-token: ${{ github.token }}
           path: bound
       - uses: actions/download-artifact@v4
@@ -100,7 +100,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-srgb-before-${{ matrix.host }}
+          name: a01-palette-after-${{ matrix.host }}
           path: |
             evidence/
             artifacts/
