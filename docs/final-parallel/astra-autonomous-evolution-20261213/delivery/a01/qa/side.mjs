@@ -11,7 +11,15 @@ const allowed=["em-3d-magnetic-fields/finite-solenoid-3d","em-3d-magnetic-fields
 const {PF_HOST:host,PF_ART_SOURCE:source,PF_UI_PRODUCT:product,GITHUB_SHA:runner}=process.env;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 assert.equal(host,'native');assert.equal(allowed.length,9);
-const root='native/products/',receipt=JSON.parse(fs.readFileSync(root+'native.json'));
+const canonical=process.env.PF_SIDE_SHARDS==='1';
+const root=canonical?'bound/products/':'native/products/';
+const manifest=JSON.parse(fs.readFileSync(root+'native.json'));
+if(canonical){
+ const selected=JSON.parse(process.env.PF_KEYS);
+ assert.equal(selected.length,new Set(selected).size);
+ assert.deepEqual(manifest.rows.map(x=>x.model+'/'+x.preset).sort(),selected.slice().sort());
+}
+const receipt=canonical?{...manifest,rows:manifest.rows.filter(x=>x.model==='em-3d-magnetic-fields')}:manifest;
 assert.equal(receipt.source,source);assert.equal(receipt.product,product);
 assert.deepEqual(receipt.rows.map(x=>x.file).sort(),allowed.map(x=>x+'.html').sort());
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,headless:true});

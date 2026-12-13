@@ -3,7 +3,7 @@
   "status": "IN_PROGRESS",
   "baseline": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
   "mission": "276e115444ce233d9ab921a6291164bb2697935c",
-  "latest_verified_own_product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+  "latest_verified_own_product": "adba8941d289746dd051cefd2b47e899b405e39a",
   "candidate": null,
   "formal": {
     "signed": 176,
@@ -25,18 +25,19 @@
     "A02 independent scientific and operational verdicts, residual legacy evidence, performance wall.",
     "Joint product binding and local handoff incl. missing GPU/device measurements."
   ],
-  "latest_integration": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
-  "latest_verified_scope": "Scoped gates on b2ca; byte-verified joint Web and exact native closure. More compact-layout fixes due.",
+  "latest_integration": "adba8941d289746dd051cefd2b47e899b405e39a",
+  "latest_verified_scope": "Focused integration only: original 1224 and 163 targeted assertions, exact two Web builds, six E07 files, flight paper. 225-page candidate and independent disposition outstanding.",
   "evidence": [
     "INTERIM_BINDINGS.json",
     "ROUND_BINDINGS.json",
     "INTERMEDIATE_69dc843c_NATIVE_INDEX.json",
     "JOINT_BINDINGS.json",
     "JOINT_NATIVE_INDEX.json",
-    "JOINT_TEACHER_INDEX.json"
+    "JOINT_TEACHER_INDEX.json",
+    "FOCUS_BINDINGS.json"
   ],
   "browserRun": null,
-  "as_of_utc": "2026-12-13T10:17:06.597Z",
+  "as_of_utc": "2026-12-13T10:32:54.769Z",
   "full_scope_intermediate": {
     "product": "69dc843c1969bdff398c47b0a0b5f25e6961c5d1",
     "run": 49091123660,
@@ -48,8 +49,7 @@
   },
   "in_progress": [
     {
-      "kind": "visual follow-up",
-      "reason": "A02 independent review and A01 projector catalogue review; no joint pass or frozen product yet."
+      "kind": "A02 visual and camera review; final package origin"
     }
   ],
   "jointCheckpoint": {
@@ -126,5 +126,18 @@
     "newAssertions": 160,
     "canonicalVault43": "RED",
     "mixedDiagnostics": "RED__ORIGINAL_3_TS2322"
+  },
+  "focus": {
+    "product": "adba8941d289746dd051cefd2b47e899b405e39a",
+    "workflow": "e29f45311e365dd5d779f09e720bf82e36c8a876",
+    "run": 49098174966,
+    "gzip": [
+      348983,
+      348994
+    ],
+    "scoped_original": 1224,
+    "scoped_targeted": 163,
+    "print": 49098445945,
+    "candidate_approval": false
   }
 }

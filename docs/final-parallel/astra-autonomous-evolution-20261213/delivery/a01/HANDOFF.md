@@ -1,6 +1,6 @@
-# A01 · 集成入口 / IN_PROGRESS / 2026-12-13 18:16 北京
+# A01 · 集成入口 / IN_PROGRESS / 2026-12-13 18:32 北京
 
-**未封板。** 本次 [b2ca0ffe](https://github.com/riyuewuxing/PhysForge/commit/b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb) 是联合核查中的中间候选，尚非最终签收。查看 [状态](FINAL_STATUS.json) → [实作、证据与未闭项](FINAL_REPORT.md) → [后续原件绑定](JOINT_BINDINGS.json) → [225 页闭包与来源](JOINT_NATIVE_INDEX.json)、[220×2 教师实物](JOINT_TEACHER_INDEX.json)。两条路径独立真实导出已核，另 5 个首帧不互动。紧凑画面、目录投影与 A02 独立裁决未完。早期原件与旧红灯见报告。A02 位于自己分支的同级 delivery/a02，不由 A01 代签。工作区中断后重新核 SHA 续工，不假定中断期间做过其他工作。
+**未封板。** 后续 [adba8941](https://github.com/riyuewuxing/PhysForge/commit/adba8941d289746dd051cefd2b47e899b405e39a) 已复验两 Web、工程门、E07 拖尺、打印；[17 个原 ZIP](FOCUS_BINDINGS.json)。尚未把它冒作完整交付。 本次 [b2ca0ffe](https://github.com/riyuewuxing/PhysForge/commit/b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb) 是联合核查中的中间候选，尚非最终签收。查看 [状态](FINAL_STATUS.json) → [实作、证据与未闭项](FINAL_REPORT.md) → [后续原件绑定](JOINT_BINDINGS.json) → [225 页闭包与来源](JOINT_NATIVE_INDEX.json)、[220×2 教师实物](JOINT_TEACHER_INDEX.json)。两条路径独立真实导出已核，另 5 个首帧不互动。目录对比度已实修，紧凑画面复查与 A02 独立裁决未完。早期原件与旧红灯见报告。A02 位于自己分支的同级 delivery/a02，不由 A01 代签。工作区中断后重新核 SHA 续工，不假定中断期间做过其他工作。
 
 ## 早期记录 / 2026-12-12 19:05 UTC
 

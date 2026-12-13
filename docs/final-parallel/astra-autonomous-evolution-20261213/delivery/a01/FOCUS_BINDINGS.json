@@ -1,0 +1,310 @@
+{
+  "schema": "physforge.public-artifacts/1",
+  "asOf": "2026-12-13T10:32:54.767Z",
+  "branch": "cloud/v4-astra-autonomous-a01-20261213",
+  "repository": "riyuewuxing/PhysForge",
+  "formal": false,
+  "meaning": "Exact public originals, including failed jobs. Workflow SHA ≠ product SHA. A digest verifies bytes; job status is not acceptance.",
+  "entries": [
+    {
+      "label": "palette-before",
+      "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+      "workflow": "d510e05941d2dc53131b319389886d2330f954ba",
+      "run": 49097054402,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49097054402",
+      "jobs": [
+        [
+          151026381165,
+          "classroom (root)",
+          "failure"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668538283,
+          "name": "a01-palette-before-root",
+          "bytes": 2694450,
+          "sha256": "d10b9bda2ccf5c2a7234cc6ec26a631a47ab047e0d57d00a5c9a7238e9c9426b",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:14:51.582Z",
+          "expires": "2027-01-07T10:14:32Z"
+        }
+      ]
+    },
+    {
+      "label": "srgb-before",
+      "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+      "workflow": "854ac6e95cc08533dcf727e3c75b64f561703b15",
+      "run": 49097221122,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49097221122",
+      "jobs": [
+        [
+          151026895687,
+          "classroom (root)",
+          "failure"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668749200,
+          "name": "a01-srgb-before-root",
+          "bytes": 2694538,
+          "sha256": "0666c3857c9cae8c90df242264fd3d38a906361a8fb43eccacbdc33392f5f918",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:17:26.419Z",
+          "expires": "2027-01-07T10:16:37Z"
+        }
+      ]
+    },
+    {
+      "label": "palette",
+      "product": "61c2ddfbac76fbd6b71549b434cdba7ac66ee852",
+      "workflow": "4a17eb656ec505146fbbc7d3c5b43a28724ccd4e",
+      "run": 49097465123,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49097465123",
+      "jobs": [
+        [
+          151027671114,
+          "verify (types)",
+          "success"
+        ],
+        [
+          151027671329,
+          "verify (web)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16669247684,
+          "name": "a01-palette-types",
+          "bytes": 1014,
+          "sha256": "4271f35d4f44b05c55476a3ad275dbb74b6308952c922ee8777dbc66e16327c8",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:20:22.392Z",
+          "expires": "2027-01-03T10:18:58Z"
+        },
+        {
+          "id": 16669098507,
+          "name": "a01-palette-web",
+          "bytes": 41951061,
+          "sha256": "447068c8cb8ab838db2024946e05c4567de7c1bb6e84e4a5bd0822dc34e0b3fa",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:20:38.130Z",
+          "expires": "2027-01-03T10:19:53Z"
+        }
+      ]
+    },
+    {
+      "label": "palette-after",
+      "product": "61c2ddfbac76fbd6b71549b434cdba7ac66ee852",
+      "workflow": "691ed6bef049de66dc08c253f178719930310e55",
+      "run": 49097627637,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49097627637",
+      "jobs": [
+        [
+          151028186985,
+          "classroom (root)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16668624024,
+          "name": "a01-palette-after-root",
+          "bytes": 3308695,
+          "sha256": "49df3135acb8e173f72058ccb8fd9c19fe883f402428651b16e6d75419fde1ab",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:21:46.438Z",
+          "expires": "2027-01-07T10:20:49Z"
+        }
+      ]
+    },
+    {
+      "label": "lanes",
+      "product": "45b7300422006e1baa1ceb67f8eadbb687bfa46d",
+      "workflow": "76634df4bbfb26483efa174db349387dce88c6b9",
+      "run": 49097908764,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49097908764",
+      "jobs": [
+        [
+          151029062843,
+          "verify (original)",
+          "failure"
+        ],
+        [
+          151029063037,
+          "verify (current)",
+          "success"
+        ],
+        [
+          151029063071,
+          "verify (native)",
+          "success"
+        ],
+        [
+          151029063082,
+          "verify (web)",
+          "success"
+        ],
+        [
+          151029063176,
+          "verify (types)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16669740240,
+          "name": "a01-lanes-original",
+          "bytes": 84356,
+          "sha256": "b2379770afff888dcf22878bafa9dd37f831e00c24f5c6b923f446fb5c269d88",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:24:27.335Z",
+          "expires": "2027-01-03T10:23:52Z"
+        },
+        {
+          "id": 16669403427,
+          "name": "a01-lanes-native",
+          "bytes": 54562388,
+          "sha256": "6af0423d7f27033f36d48cbc925d191e60edf5e628bec57a8d4631846a66806d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:27:37.515Z",
+          "expires": "2027-01-03T10:27:13Z"
+        },
+        {
+          "id": 16669182656,
+          "name": "a01-lanes-web",
+          "bytes": 41955319,
+          "sha256": "2600291244e422e17733185f1c8e8c81342637d28fcee859d377574c23cc6867",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:25:07.028Z",
+          "expires": "2027-01-03T10:24:22Z"
+        },
+        {
+          "id": 16668698714,
+          "name": "a01-lanes-types",
+          "bytes": 1013,
+          "sha256": "3af4e952c23e84b30c2f0fae4ae7a52b5b9384d989e0ec6e9441a6de97f47516",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:24:30.925Z",
+          "expires": "2027-01-03T10:23:35Z"
+        },
+        {
+          "id": 16668644291,
+          "name": "a01-lanes-current",
+          "bytes": 8063,
+          "sha256": "3bf21b9572e6b2892130e05a4cf4a2e3a3258c208549e5e3dab51de5f5f71a87",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:24:34.691Z",
+          "expires": "2027-01-03T10:23:32Z"
+        }
+      ]
+    },
+    {
+      "label": "locate",
+      "product": "adba8941d289746dd051cefd2b47e899b405e39a",
+      "workflow": "e29f45311e365dd5d779f09e720bf82e36c8a876",
+      "run": 49098174966,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49098174966",
+      "jobs": [
+        [
+          151029913923,
+          "verify (web)",
+          "success"
+        ],
+        [
+          151029914154,
+          "verify (current)",
+          "success"
+        ],
+        [
+          151029914175,
+          "verify (native)",
+          "success"
+        ],
+        [
+          151029914255,
+          "verify (types)",
+          "success"
+        ],
+        [
+          151029914301,
+          "verify (original)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670040145,
+          "name": "a01-locate-web",
+          "bytes": 41956062,
+          "sha256": "f233e145cb3611b6eb24bd8bf57c8472c66b39d257a639bd28ed81957bd340e4",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:28:17.522Z",
+          "expires": "2027-01-03T10:27:28Z"
+        },
+        {
+          "id": 16669766110,
+          "name": "a01-locate-native",
+          "bytes": 6942271,
+          "sha256": "87a6f5c3a8287c9d921fad22eef216dcdf4b0eebd2121500f3dd11a69fa1706c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:27:07.117Z",
+          "expires": "2027-01-03T10:26:42Z"
+        },
+        {
+          "id": 16669766091,
+          "name": "a01-locate-types",
+          "bytes": 1013,
+          "sha256": "d66221dd18cc0eb747a8dcbb965f4d255797f04a68fa40771ef8c7bd4a9ae2e1",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:27:10.589Z",
+          "expires": "2027-01-03T10:26:36Z"
+        },
+        {
+          "id": 16669467791,
+          "name": "a01-locate-current",
+          "bytes": 8094,
+          "sha256": "2d5e0882e55136dca39b252b642c8b982c3810bb94ca1abea7186b2e9b92ec7e",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:27:21.148Z",
+          "expires": "2027-01-03T10:26:23Z"
+        },
+        {
+          "id": 16669122985,
+          "name": "a01-locate-original",
+          "bytes": 83999,
+          "sha256": "d87d8e158c4cbcbce8e2fa135c748e664cfddb78a905f6bd4b8c5591e84b4fd4",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:27:25.282Z",
+          "expires": "2027-01-03T10:26:41Z"
+        }
+      ]
+    },
+    {
+      "label": "flight-paper",
+      "product": "adba8941d289746dd051cefd2b47e899b405e39a",
+      "workflow": "4648e897b722f9f40d124645a720fc61ad50a3a3",
+      "run": 49098445945,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49098445945",
+      "jobs": [
+        [
+          151030795238,
+          "classroom (root)",
+          "success"
+        ],
+        [
+          151030795533,
+          "classroom (pages)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16669711006,
+          "name": "a01-flight-paper-root",
+          "bytes": 1532376,
+          "sha256": "3700c3474f1c088f799d6add4c7c023526d8f974608b0c9f042fe80ac4c6ce24",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:29:56.898Z",
+          "expires": "2027-01-07T10:29:32Z"
+        },
+        {
+          "id": 16669443370,
+          "name": "a01-flight-paper-pages",
+          "bytes": 1532399,
+          "sha256": "71309499dca5ef7a73ca2b238917d2fb8fe0787413c1c79226a456b58a630982",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:30:01.371Z",
+          "expires": "2027-01-07T10:29:37Z"
+        }
+      ]
+    }
+  ],
+  "count": 17,
+  "bytes": 199317111
+}
