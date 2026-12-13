@@ -1,11 +1,11 @@
-name: 'PhysForge A01 rc-finder · browser on bound distributions only'
+name: 'PhysForge A01 rc-pacing · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: 'd8041ea1f36fe2d22d7cbda6f76f07b689a4ee64'
+  PF_INPUT: '434fb86da94e241812af4698cedf3ed0dd36c617'
   PF_UI_PRODUCT: 'c9d3aa500c6ac9c95e9a0b72168bef781cc1781b'
   PF_ART_SOURCE: '2b58f5e2d1ad78e64e3954b42507839e87fb589f'
   PF_PHASE: 'complete'
@@ -15,12 +15,12 @@ jobs:
   classroom:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 14
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
-        host: ["native"]
+        host: ["root","pages"]
     env:
       PF_HOST: '${{ matrix.host }}'
     steps:
@@ -34,10 +34,8 @@ jobs:
             /package.json
             /pnpm-lock.yaml
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/isolatedServer.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/stocks.json
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/lessonFinder.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/realClock.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs
       - name: Verify explicit sparse list, public revision, product and evidence inputs
         run: |
           set -euo pipefail
@@ -48,7 +46,7 @@ jobs:
           git config --local core.sparseCheckoutCone false
           test "$(git config --get core.sparseCheckout)" = true
           test "$(git config --get core.sparseCheckoutCone)" = false
-          test "$(git sparse-checkout list|wc -l)" = 7
+          test "$(git sparse-checkout list|wc -l)" = 5
           test ! -e apps && test ! -e packages && test ! -e content
           test ! -e simulations/stse-em-launch-regen-brake
           test ! -e simulations/stse-em-devices-suite
@@ -59,16 +57,19 @@ jobs:
           test "$(git hash-object pnpm-lock.yaml)" = "$(git rev-parse "$PF_UI_PRODUCT:pnpm-lock.yaml")"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs)" = "42595cf83ef654ca418fdc2ba42a31828030c8a9"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/isolatedServer.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/isolatedServer.mjs)" = "e97875c08fea37edde920f5ae5cd5678254ab780"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json)" = "d44a9efd90e67290fff0ba5a133d33991ada296b"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/stocks.json"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/stocks.json)" = "70d20a3261990eeb3d000780686d023934a2ddc1"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/lessonFinder.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/lessonFinder.mjs)" = "d998c5e81d07ca1df632c6c8a439362f67df738a"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/realClock.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/realClock.mjs)" = "b52d8422010048c681cb3368a9f3d3cfa324ed46"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
           test ! -e simulations
           mkdir -p evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-g27k-production-bases
+          repository: riyuewuxing/PhysForge
+          run-id: 49010505616
+          github-token: ${{ github.token }}
+          path: before
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - uses: pnpm/action-setup@v4
@@ -80,11 +81,11 @@ jobs:
           google-chrome --version
       - uses: actions/download-artifact@v4
         with:
-          name: a01-rc-native-1
+          name: a01-rc-web
           repository: riyuewuxing/PhysForge
           run-id: 49099240395
           github-token: ${{ github.token }}
-          path: native
+          path: bound
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
@@ -98,11 +99,15 @@ jobs:
           (cd fonts;sha256sum -c SHA256SUMS)
           install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
-          node "$PF_QA/lessonFinder.mjs"
+          node "$PF_QA/mount.mjs"
+          mkdir -p scripts apps/web
+          cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
+          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+          node "$PF_QA/realClock.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-rc-finder-${{ matrix.host }}
+          name: a01-rc-pacing-${{ matrix.host }}
           path: |
             evidence/
             artifacts/
