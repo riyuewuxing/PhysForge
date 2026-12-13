@@ -1,0 +1,144 @@
+name: 'PhysForge A04 · r11-positive'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-closure-a04-20261213']
+    paths: ['.github/workflows/v4-a04-r11-positive.yml']
+permissions: {contents: read}
+env:
+  PF_INPUT: 'ff3760a95d41c04b1565b34707f8f7a6970738d1'
+  PF_UI_PRODUCT: '5f720045dc51382fac50f1a1a03026fb56bc3f5d'
+  PF_SELECTED: '[]'
+  PF_QA: 'docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa'
+jobs:
+  verify:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        gate: ["web"]
+    env:
+      PF_GATE: '${{ matrix.gate }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 80
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/previous.mjs
+      - name: Check the exact controller and non-cone script
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-closure-a04-20261213
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git sparse-checkout list)" = "/docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/previous.mjs"
+          test "$(git hash-object docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/previous.mjs)" = "$(git rev-parse "$PF_INPUT:docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/previous.mjs")"
+      - uses: actions/checkout@v4
+        with:
+          path: baseline
+          ref: '5f720045dc51382fac50f1a1a03026fb56bc3f5d'
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /pnpm-workspace.yaml
+            /tsconfig.base.json
+            /vitest.config.ts
+            /LICENSE
+            /THIRD_PARTY_NOTICES.md
+            /apps/
+            /packages/
+            /simulations/
+            !/simulations/stse-em-launch-regen-brake/
+            !/simulations/stse-em-devices-suite/*.test.ts
+            !/apps/**/*.test.ts
+            !/packages/**/*.test.ts
+            !/simulations/**/*.test.ts
+            /content/teaching-packs/circuit-dc-capacitor-mna.json
+            /content/teaching-packs/em-induction-double-rod.json
+            /content/teaching-packs/mech-block-conveyor.json
+            /content/teaching-packs/optics-ray-studio.json
+            /content/teaching-packs/wave-vibration-coupling.json
+            /content/presets/gaokao-b2-nonlinear-bulb.json
+            /content/presets/gaokao-e04-rod-capacitor.json
+            /content/presets/gaokao-m06-vertical-derail.json
+            /content/presets/gaokao-n01-photoelectric-stopping-voltage.json
+            /content/presets/gaokao-o01-newton-rings.json
+            /content/presets/gaokao-x02-half-deflection.json
+            /content/presets/mech-block-conveyor.inclined.json
+      - name: Verify a second isolated positive R11 checkout (7 scenes and 5 packs)
+        working-directory: baseline
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PF_UI_PRODUCT"
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const paths=["/package.json","/pnpm-lock.yaml","/pnpm-workspace.yaml","/tsconfig.base.json","/vitest.config.ts","/LICENSE","/THIRD_PARTY_NOTICES.md","/apps/","/packages/","/simulations/","!/simulations/stse-em-launch-regen-brake/","!/simulations/stse-em-devices-suite/*.test.ts","!/apps/**/*.test.ts","!/packages/**/*.test.ts","!/simulations/**/*.test.ts","/content/teaching-packs/circuit-dc-capacitor-mna.json","/content/teaching-packs/em-induction-double-rod.json","/content/teaching-packs/mech-block-conveyor.json","/content/teaching-packs/optics-ray-studio.json","/content/teaching-packs/wave-vibration-coupling.json","/content/presets/gaokao-b2-nonlinear-bulb.json","/content/presets/gaokao-e04-rod-capacitor.json","/content/presets/gaokao-m06-vertical-derail.json","/content/presets/gaokao-n01-photoelectric-stopping-voltage.json","/content/presets/gaokao-o01-newton-rings.json","/content/presets/gaokao-x02-half-deflection.json","/content/presets/mech-block-conveyor.inclined.json"];
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),paths);
+          for(const [folder,n] of [['content/teaching-packs',5],['content/presets',7]]){
+            const actual=fs.readdirSync(folder).sort();assert.equal(actual.length,n);
+            assert.deepEqual(actual,paths.filter(p=>p.startsWith('/'+folder+'/')).map(p=>p.split('/').at(-1)).sort());
+          }
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          printf '%s\n' "$GITHUB_SHA" "$PF_UI_PRODUCT" > artifacts/premerge/source.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          package_json_file: baseline/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: baseline/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: baseline
+      - name: Build R11 scoped compatibility reference only
+        working-directory: baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/p03-closure-static artifacts/products
+              VITE_BASE_PATH=/ pnpm --filter @physforge/web build > artifacts/root.log 2>&1 || { tail -60 artifacts/root.log; exit 1; }
+              mv apps/web/dist artifacts/products/root-dist
+              VITE_BASE_PATH=/PhysForge/ pnpm -r --filter '!@physforge/singlefile-exporter' --if-present build > artifacts/pages.log 2>&1 || { tail -60 artifacts/pages.log; exit 1; }
+              mv apps/web/dist artifacts/products/pages-dist
+              for p in ai-copilot analysis-lab export-studio pedagogy-schema physics-core sim-sdk workspace-vault; do test -s "packages/$p/dist/index.js"; done
+              node "../$PF_QA/previous.mjs" web
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a04-r11-positive-${{ matrix.gate }}
+          path: baseline/artifacts/
+          if-no-files-found: error
+          retention-days: 30
