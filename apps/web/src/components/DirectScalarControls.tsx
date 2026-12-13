@@ -16,7 +16,12 @@ export type DirectScalarSurface = {
   layoutContext?: DirectScalarLayoutContext;
 };
 
-const inkOwners=new Set([
+// The exporter already binds the exact authorized family at build time.
+// Do not put the other 29 model identifiers inside a pupil's one-model page.
+declare const __PF_NATIVE_FAMILY__: string;
+const inkOwners = typeof __PF_NATIVE_FAMILY__ === 'string'
+  ? {has: (_id:string) => __PF_NATIVE_FAMILY__.length > 0}
+  : new Set([
   "builder-circuit-mna",
   "builder-custom-ode-lab",
   "builder-mechanics-lab",
