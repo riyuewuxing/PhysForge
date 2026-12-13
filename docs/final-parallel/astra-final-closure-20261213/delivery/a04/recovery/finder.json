@@ -1,0 +1,86 @@
+{
+  "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+  "source": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+  "runner": "7748972ab921f05391851ade8009cec8dab5f3d2",
+  "index": "34e920c7a5075d6ee73ac962d232093671332837d55d8bfa97c05d237fdc5313",
+  "lesson": "f5a2b4ca6c6863679688c64483a06b25c508b1e1d974d7178ae2d4d07417b52d",
+  "rows": [
+    {
+      "width": 390,
+      "height": 844,
+      "colorScheme": "light",
+      "counts": {
+        "full": 194,
+        "limit": 23,
+        "fixed": 5,
+        "paused": 3
+      },
+      "geometry": {
+        "wide": false,
+        "wrap": 0
+      },
+      "topicCounts": [
+        58,
+        57,
+        34,
+        51,
+        10,
+        15
+      ],
+      "opened": "em-induction-double-rod/single-rod-battery-drive",
+      "returned": true
+    },
+    {
+      "width": 1024,
+      "height": 571,
+      "colorScheme": "dark",
+      "counts": {
+        "full": 194,
+        "limit": 23,
+        "fixed": 5,
+        "paused": 3
+      },
+      "geometry": {
+        "wide": false,
+        "wrap": 0
+      },
+      "topicCounts": [
+        58,
+        57,
+        34,
+        51,
+        10,
+        15
+      ],
+      "opened": "em-induction-double-rod/single-rod-battery-drive",
+      "returned": true
+    },
+    {
+      "width": 1729,
+      "height": 863,
+      "colorScheme": "light",
+      "counts": {
+        "full": 194,
+        "limit": 23,
+        "fixed": 5,
+        "paused": 3
+      },
+      "geometry": {
+        "wide": false,
+        "wrap": 0
+      },
+      "topicCounts": [
+        58,
+        57,
+        34,
+        51,
+        10,
+        15
+      ],
+      "opened": "em-induction-double-rod/single-rod-battery-drive",
+      "returned": true
+    }
+  ],
+  "errors": [],
+  "external": []
+}

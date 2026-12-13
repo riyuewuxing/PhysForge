@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ai7CbsltKbzAx4Pvj+Z/9QgW6/cq+MNLNsCpFNCPe4A='; script-src 'sha256-XgvFe/T6DlG4E8QiZDS9nYYnSw/ayHvV+CaxiT6I250='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>PhysForge · 离线课堂</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#112e38;--mute:#445e68;--water:#006359;--line:#cbd9d4;--paper:#f5f7f2;--card:#fff;--act:#def4e9}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+header,nav,main,footer{width:min(100% - 2rem,1180px);margin:auto}
+header{padding:1.5rem 0 .7rem}h1,h2,p{margin:.15rem 0}h1{font-size:clamp(1.9rem,4vw,2.75rem);line-height:1.35}
+header strong{font:700 14px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--water)}
+p,footer{color:var(--mute)}header p{margin-top:.35rem}
+#bar{border-bottom:1px solid var(--line);background:var(--paper)}
+nav{padding:.6rem 0 .85rem}form{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+input,button{font:inherit;color:inherit;background:var(--card);border:1px solid #829a96;border-radius:9px;padding:.55rem .95rem;min-height:44px}
+input{min-width:0;flex:1}input::placeholder{color:var(--mute)}
+button{cursor:pointer}button[aria-pressed=true],button:hover{background:var(--water);color:white;border-color:var(--water)}
+#tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 0}
+#counter{color:var(--water);font-weight:700;white-space:nowrap}
+h2{display:flex;align-items:center;gap:.6em;font-size:1.3rem;margin:1.45rem 0 .75rem}
+h2 small{font-size:1rem;font-weight:400;color:var(--mute)}
+h2:after{content:"";border-top:1px solid var(--line);flex:1}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+li>a{display:block;border:1px solid var(--line);border-radius:12px;padding:1rem;background:var(--card);color:inherit;text-decoration:none;height:100%;overflow-wrap:anywhere}
+li>a:hover{border-color:var(--water);box-shadow:0 2px 8px #16382f15}
+:focus-visible{outline:3px solid #236ebc;outline-offset:3px}
+li span{display:flex;align-items:flex-start;flex-wrap:wrap;gap:.35rem;justify-content:space-between;font-weight:600;font-size:.87rem;color:var(--water)}
+em{font-style:normal;letter-spacing:.02em;font-weight:600;padding:.1em .5em;background:var(--act);border-radius:5px}
+[data-kind=limit] em,[data-kind=paused] em{color:#74410b;background:#fff1d7}
+[data-kind=fixed] em{color:#8c2c32;background:#ffe7e6}
+b{display:block;font-size:1.1rem;line-height:1.5;margin:.45rem 0 .25rem}
+li small{color:var(--mute);display:block;font-size:.87rem}
+footer{padding:2rem 0 2.5rem}footer a{color:var(--water)}[hidden]{display:none!important}
+#empty{margin:3.5rem 0}
+@media(min-height:780px) and (min-width:800px){#bar{position:sticky;top:0;z-index:1}}
+@media(max-width:620px){form label{display:none}#counter{width:100%;font-size:.93rem}button{padding:.5rem .72rem}header{padding-top:1rem}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e6f5f4;--mute:#b0c7c6;--water:#90ead0;--line:#365754;--paper:#102323;--card:#172f2d;--act:#204b40}
+button[aria-pressed=true],button:hover{color:#102323}}
+@media print{#bar,footer a{display:none}li{break-inside:avoid}body{background:white;color:black}}</style></head>
+<body id="top">
+<header><strong>PHYSFORGE &nbsp; / &nbsp; V4 · 离线备课</strong>
+<h1>选一节物理课</h1><p>解压整包后使用。下列链接直接打开独立课件，浏览器返回即可换课。</p>
+<p>194 节独立课 · 26 节限定课（含静态示例） · 5 节仅首帧。按每张卡片的提示使用。</p></header>
+<div id="bar"><nav aria-label="课堂检索">
+<form><label for="search">查找课件</label><input id="search" type="search" autocomplete="off" aria-label="查找课件" placeholder="试试：单杆、全反射、RC">
+<button id="clear" type="button">清空</button><output id="counter" aria-live="polite">225 / 225 课</output></form>
+<div id="tabs"><button type="button" value="all" aria-pressed="true">全部</button><button type="button" value="group-0" aria-pressed="false">运动与力</button><button type="button" value="group-1" aria-pressed="false">电场与电路</button><button type="button" value="group-2" aria-pressed="false">磁场与感应</button><button type="button" value="group-3" aria-pressed="false">热、波与光</button><button type="button" value="group-4" aria-pressed="false">天体与近代</button><button type="button" value="group-5" aria-pressed="false">探究与测量</button></div></nav></div><main>
+<p id="empty" hidden>没有匹配的课件。清空后可换个关键词，或选择“全部”再搜索。</p>
+<noscript>当前浏览器不支持筛选。可直接浏览下列目录，或使用页面查找。</noscript><section id="group-0"><h2>运动与力 <small>58 课</small></h2><ul><li data-kind="full"><a href="native/mech-dynamic-equilibrium/dead-knot-triangle.html"><span>静力平衡<em>独立课</em></span><b>死结旋转拉起：矢量三角形与极小拉力 (F₂⊥F₁)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-dynamic-equilibrium/active-pulley-symmetry.html"><span>静力平衡<em>独立课</em></span><b>活结轻滑轮等张力律 (T₁ ≡ T₂)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-dynamic-equilibrium/similar-triangle-support.html"><span>静力平衡<em>独立课</em></span><b>光滑斜面与水平拉力</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-dynamic-equilibrium/hemisphere-suspended-rope.html"><span>静力平衡<em>独立课</em></span><b>光滑半球悬绳：相似三角形</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-dynamic-equilibrium/hinged-rod-compression-tension.html"><span>静力平衡<em>独立课</em></span><b>动杆：二力杆受压与受拉</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-dynamic-equilibrium/fixed-rod-support-moment.html"><span>静力平衡<em>独立课</em></span><b>定杆：任意方向支承力与力矩</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-kinematics-chase/brake-safe-margin.html"><span>运动与追及<em>独立课</em></span><b>反应后制动追及匀速车（安全间距）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-kinematics-chase/catchup-acceleration.html"><span>运动与追及<em>独立课</em></span><b>静止加速追及匀速目标 (Δx极大值与相遇)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-kinematics-chase/both-braking-lock.html"><span>运动与追及<em>独立课</em></span><b>同向双车紧急刹车（单向零速锁止）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-constrained-velocity/boat-dock-winch.html"><span>关联速度<em>独立课</em></span><b>河岸定滑轮收绳拉船（变加速靠岸）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-constrained-velocity/ladder-sliding-wall.html"><span>关联速度<em>独立课</em></span><b>靠墙直杆两端关联下滑</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-constrained-velocity/wedge-vertical-rod.html"><span>关联速度<em>独立课</em></span><b>倾斜劈面推竖直轻杆（法向速度相等）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-constrained-velocity/dual-rope-asymmetric.html"><span>关联速度<em>独立课</em></span><b>双绳不等速收绳拉物</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-block-conveyor/conveyor-horizontal-startup.html"><span>滑块与传送带<em>独立课</em></span><b>水平传送带从静止加速至共速</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-block-conveyor/conveyor-inclined-downward-break.html"><span>滑块与传送带<em>独立课</em></span><b>倾斜向下传送带共速摩擦力突变</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-block-conveyor/conveyor-misconception-positive-friction.html"><span>滑块与传送带<em>独立课</em></span><b>易错反例：滑动摩擦力也可以做正功</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-block-conveyor/plank-smooth-ground-momentum.html"><span>滑块与传送带<em>独立课</em></span><b>光滑地面板块滑行至共速</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-vertical-circular/smooth-dome-derail.html"><span>竖直面圆周运动<em>独立课</em></span><b>光滑半球面微扰下滑（近似 cosθd=2/3）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-vertical-circular/inner-loop-subcritical.html"><span>竖直面圆周运动<em>独立课</em></span><b>竖直内圆轨道脱离（√2gR &lt; v₀ &lt; √5gR）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-vertical-circular/light-rod-full-loop.html"><span>竖直面圆周运动<em>独立课</em></span><b>双边轻杆完整圆周（可压可拉）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-vertical-circular/inner-loop-critical.html"><span>竖直面圆周运动<em>独立课</em></span><b>内轨临界完整圆周（最高点 N=0）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-vertical-circular/outer-launch-release.html"><span>竖直面圆周运动<em>独立课</em></span><b>外凸起始接触不成立（t=0 脱离）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-vertical-circular/inner-loop-side-turn.html"><span>竖直面圆周运动<em>独立课</em></span><b>内轨侧点零力折返（v=0）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-conical-turntable/turntable-friction-flip.html"><span>圆锥摆与转台<em>独立课</em></span><b>圆盘 A 静摩擦反向（仍共转）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-conical-turntable/turntable-breakout.html"><span>圆锥摆与转台<em>独立课</em></span><b>超过极限角速度 ω₃：真实二维滑移</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-conical-turntable/conical-pendulum-steady.html"><span>圆锥摆与转台<em>独立课</em></span><b>圆锥摆定态张力与周期关系 (ω = √(g / (L cosθ)))</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-conical-turntable/turntable-a-dominant.html"><span>圆锥摆与转台<em>独立课</em></span><b>A 质量半径乘积主导（B 反向）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-conical-turntable/turntable-balanced.html"><span>圆锥摆与转台<em>独立课</em></span><b>mA rA=mB rB：无有限滑移临界</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-conical-turntable/conical-pendulum-rest.html"><span>圆锥摆与转台<em>独立课</em></span><b>圆锥摆竖直静止支</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-spring-separation/horizontal-natural-length-sep.html"><span>弹簧与分离<em>独立课</em></span><b>水平弹簧双物块无外力分离（原长处 F_N = 0）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-spring-separation/incline-spring-sep.html"><span>弹簧与分离<em>独立课</em></span><b>30° 光滑斜面上并排接触双块</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-spring-separation/external-pull-early-sep.html"><span>弹簧与分离<em>独立课</em></span><b>施加恒定拉力提前分离（压缩区尚未回原长即脱开）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-spring-separation/spring-recontact.html"><span>弹簧与分离<em>独立课</em></span><b>斜面分离后首次再接触</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-spring-separation/spring-zero-tangent.html"><span>弹簧与分离<em>独立课</em></span><b>原长处零力转折（不分离）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-spring-separation/spring-initial-release.html"><span>弹簧与分离<em>独立课</em></span><b>初始接触不可行（立即分离）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-shm-resonance/large-angle-nonisochronous.html"><span>简谐运动与共振<em>独立课</em></span><b>大角度非线性摆 vs 谐振幽灵摆 (60°)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-shm-resonance/zero-angle-equilibrium.html"><span>简谐运动与共振<em>独立课</em></span><b>零初角 · 稳定平衡</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-shm-resonance/forced-resonance-peak.html"><span>简谐运动与共振<em>独立课</em></span><b>受迫振动与线性理论幅频峰</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-shm-resonance/undamped-resonance.html"><span>简谐运动与共振<em>独立课</em></span><b>无阻尼 · 线性共振奇点</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-shm-resonance/small-angle-pendulum-reference.html"><span>简谐运动与共振<em>独立课</em></span><b>小角单摆等时性与参考圆对照 (2°)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/mech-shm-resonance/damped-phase-spiral.html"><span>简谐运动与共振<em>独立课</em></span><b>阻尼单摆与相空间螺线收敛</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="limit"><a href="native/mech-projectile-coupling/flat-throw-onto-37deg.html"><span>课堂平抛<em>限定课</em></span><b>平抛落 37° 斜面（飞行时间 t=2v₀tanθ/g）</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/mech-projectile-coupling/semicircle-trough-hit.html"><span>课堂平抛<em>限定课</em></span><b>水平抛射进入半圆弧槽</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/mech-collision-recoil/oblique-equal-mass-elastic.html"><span>碰撞与人船<em>限定课</em></span><b>等质量二维弹性斜碰（垂直分离 90°）</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/mech-collision-recoil/oblique-grazing.html"><span>碰撞与人船<em>限定课</em></span><b>精确擦边：b 等于两球半径和</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/mech-collision-recoil/boat-person-recoil.html"><span>碰撞与人船<em>限定课</em></span><b>人船反冲（质心位置严格恒定）</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/mech-collision-recoil/boat-zero-speed.html"><span>碰撞与人船<em>限定课</em></span><b>人船零速度静止</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/mech-collision-recoil/oblique-miss.html"><span>碰撞与人船<em>限定课</em></span><b>未命中：b 大于两球半径和</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/mech-collision-recoil/elastic-1d-heavy-hits-light.html"><span>碰撞与人船<em>限定课</em></span><b>一维大碰小 / 动碰静恢复系数 e</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="full"><a href="native/comp-rigid-rolling-slip/bowling-backspin-return.html"><span>滚动与滑动<em>独立课</em></span><b>“回旋保龄球”强倒旋抛投：减速止步后逆向滚回起点</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/comp-rigid-rolling-slip/solid-sphere-slip-to-roll.html"><span>滚动与滑动<em>独立课</em></span><b>水平实心球平动打滑转纯滚（t_c = 2v₀/7μg, v_c = 5v₀/7）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/comp-rigid-rolling-slip/four-rigid-bodies-incline-race.html"><span>滚动与滑动<em>独立课</em></span><b>四刚体同斜面纯滚动竞速：实心球最快 vs 薄圆环最慢</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-mechanics-lab/elastic-equal-mass.html"><span>力学实验台<em>独立课</em></span><b>等质量完全弹性碰撞（速度交换）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-mechanics-lab/inelastic-collision.html"><span>力学实验台<em>独立课</em></span><b>完全非弹性碰撞（动能损失最大）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-mechanics-lab/incline-slide-impact.html"><span>力学实验台<em>独立课</em></span><b>斜面滑块加速下滑撞击</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-mechanics-lab/newtons-cradle-chain.html"><span>力学实验台<em>独立课</em></span><b>多球连锁动量传递（牛顿摆原型）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-mechanics-lab/atwood-udwadia-analytical.html"><span>力学实验台<em>独立课</em></span><b>阿特伍德机精确约束与张力求解 (Udwadia-Kalaba)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-mechanics-lab/ideal-spring-oscillator.html"><span>力学实验台<em>独立课</em></span><b>理想气垫导轨弹簧振子</b><small>可断网打开 · 以课内可用操作为准</small></a></li></ul></section><section id="group-1"><h2>电场与电路 <small>57 课</small></h2><ul><li data-kind="full"><a href="native/em-electrostatic-field/deflection-capacitor-tube.html"><span>静电场<em>独立课</em></span><b>带电粒子先经 U₁ 加速后在 U₂ 偏转极板偏转</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-electrostatic-field/equal-same-sign-charges.html"><span>静电场<em>独立课</em></span><b>等量同种正电荷（中心对称零场强点）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-electrostatic-field/dipole-opposite-charges.html"><span>静电场<em>独立课</em></span><b>等量异种点电荷电场线与等势面</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-electrostatic-field/deflection-negative-charge.html"><span>静电场<em>独立课</em></span><b>负电荷 · 反向偏转</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-electrostatic-field/deflection-neutral.html"><span>静电场<em>独立课</em></span><b>零荷质比 · 不产生加速初速</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-electrostatic-field/deflection-plate-contact.html"><span>静电场<em>独立课</em></span><b>偏转过大 · 首次触板停止</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-electrostatic-field/uniform-equal-potential.html"><span>静电场<em>独立课</em></span><b>三点等势 · E=0</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-electrostatic-field/uniform-reordered-potential.html"><span>静电场<em>独立课</em></span><b>三点电势换序 · 中值点不再是 B</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-electrostatic-field/uniform-three-point-trisection.html"><span>静电场<em>独立课</em></span><b>匀强电场“三点等分法”电势定方向</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-capacitor-millikan/closed-switch-const-u.html"><span>电容与油滴<em>独立课</em></span><b>闭合开关接恒压电源（调 d、S、εr）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-capacitor-millikan/open-switch-distance-invariant.html"><span>电容与油滴<em>独立课</em></span><b>断开开关改变极板间距 d（场强 E 严格不变）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-capacitor-millikan/capacitor-reversed-polarity.html"><span>电容与油滴<em>独立课</em></span><b>反向电压 · 正对区域与电场反向</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-capacitor-millikan/capacitor-reference-double-gap.html"><span>电容与油滴<em>独立课</em></span><b>恒荷 · 板距加倍</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-capacitor-millikan/millikan-free-fall.html"><span>电容与油滴<em>独立课</em></span><b>零电压 · 油滴自由落体触板</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-capacitor-millikan/millikan-oil-drop-balance.html"><span>电容与油滴<em>独立课</em></span><b>密立根油滴静悬平衡态 (qE = mg)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-capacitor-millikan/top-plate-grounded-potential.html"><span>电容与油滴<em>独立课</em></span><b>上极板接地 · 电势零点对照</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-capacitor-millikan/millikan-rise-contact.html"><span>电容与油滴<em>独立课</em></span><b>增大电压 · 油滴向上触板</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/divider-lamp-measurement.html"><span>直流电路<em>独立课</em></span><b>分压电路测小灯泡伏安特性</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/rc-charging-curve.html"><span>直流电路<em>独立课</em></span><b>RC 含容电路指数充电瞬态</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/rc-discharging-curve.html"><span>直流电路<em>独立课</em></span><b>断开电源电容经 R₁ 指数放电</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/closed-circuit-max-power.html"><span>直流电路<em>独立课</em></span><b>闭合电路输出功率极值 (R = r)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/bridge-capacitor-polarity.html"><span>直流电路<em>独立课</em></span><b>直流电桥含容支路电荷与极性反转</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/nonlinear-diode-iv.html"><span>直流电路<em>独立课</em></span><b>非线性肖克利二极管 / 小灯泡导通特性</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/closed-power-short-circuit.html"><span>直流电路<em>独立课</em></span><b>理想电源零欧姆短路（无有限解）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/series-parallel-branches.html"><span>直流电路<em>独立课</em></span><b>混联分流与支路电流</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-circuit-mna/nonlinear-lamp-iv.html"><span>直流电路<em>独立课</em></span><b>串联非线性小灯泡</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/rlc-overdamped-decay.html"><span>电磁振荡<em>独立课</em></span><b>过阻尼 · 非振荡衰减</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/lc-free-energy-exchange.html"><span>电磁振荡<em>独立课</em></span><b>理想 LC 无阻尼电磁振荡（E_E 与 E_B 互补转化）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/rlc-critical-decay.html"><span>电磁振荡<em>独立课</em></span><b>临界阻尼 · 非振荡衰减</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/lc-zero-excitation.html"><span>电磁振荡<em>独立课</em></span><b>零初态零驱动 · 无激发</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/lc-lossless-resonance.html"><span>电磁振荡<em>独立课</em></span><b>零电阻精确谐振 · 无有限周期稳态</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/lc-lossless-detuned.html"><span>电磁振荡<em>独立课</em></span><b>零电阻失谐 · 非吸引特解</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/rlc-damped-decay.html"><span>电磁振荡<em>独立课</em></span><b>有电阻 R 阻尼衰减电磁振荡</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/rlc-detuned-driven.html"><span>电磁振荡<em>独立课</em></span><b>有阻受迫 · 失谐响应</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-lc-rlc-oscillation/rlc-series-resonance-peak.html"><span>电磁振荡<em>独立课</em></span><b>RLC 串联交流电谐振峰 (XL = XC, I=Um/R)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-transformer-grid/multi-tap-open-load.html"><span>变压与输电<em>独立课</em></span><b>副路全部断开 · 有电压无电流</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-transformer-grid/grid-infeasible-request.html"><span>变压与输电<em>独立课</em></span><b>过载请求 · 无有效工作点</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-transformer-grid/primary-resistor-parallel-users.html"><span>变压与输电<em>独立课</em></span><b>含原线圈串联电阻 R₀ 动态并入多用户（电表↑/↓实时标定）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-transformer-grid/grid-zero-power.html"><span>变压与输电<em>独立课</em></span><b>零功率 · 效率未定义</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-transformer-grid/multi-tap-dual-secondary.html"><span>变压与输电<em>独立课</em></span><b>双副线圈独立变压输出功率耦合</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-transformer-grid/grid-10x-reference.html"><span>变压与输电<em>独立课</em></span><b>同功率 · 十倍升压基准</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-transformer-grid/high-voltage-10x-vs-20x.html"><span>变压与输电<em>独立课</em></span><b>远距离高压输电（升压比翻倍 → 线损降为 1/4）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-ac-generator-rms/sine-ac-neutral-plane.html"><span>交流与有效值<em>独立课</em></span><b>标准正弦交流发电机与削峰填谷 P=U²/R</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-ac-generator-rms/half-wave-rectifier-rms.html"><span>交流与有效值<em>独立课</em></span><b>二极管半波整流波形有效值 (Urms = Um/2)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-ac-generator-rms/sawtooth-wave-rms.html"><span>交流与有效值<em>独立课</em></span><b>锯齿波 · 周期端点跳变</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-ac-generator-rms/full-wave-rectifier-rms.html"><span>交流与有效值<em>独立课</em></span><b>理想全波整流 · 负载电压非负</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-ac-generator-rms/duty-square-wave-rms.html"><span>交流与有效值<em>独立课</em></span><b>占空比可调方波有效值 (Urms = Um√D)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-ac-generator-rms/dc-ac-superposition.html"><span>交流与有效值<em>独立课</em></span><b>直流偏置叠加正弦波有效值 (√(Udc² + Um²/2))</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="limit"><a href="native/em-ac-field-oscilloscope/equivalent-gravity-tilted.html"><span>交变场与示波图形<em>限定课</em></span><b>等效重力场刚性杆摆（45° 等效高低点）</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/em-ac-field-oscilloscope/equivalent-rod-compression.html"><span>交变场与示波图形<em>限定课</em></span><b>等效重力向上 · 刚性杆受压</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="fixed"><a href="native/em-ac-field-oscilloscope/crt-plate-contact.html"><span>交变场与示波图形<em>仅首帧</em></span><b>低加速电压 · 偏转触板断光</b><small>只看初始画面，不播放、不改参、不导出</small></a></li>
+<li data-kind="limit"><a href="native/em-ac-field-oscilloscope/equivalent-gravity-zero.html"><span>交变场与示波图形<em>限定课</em></span><b>电场力抵消重力 · 无等效高低点</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/em-ac-field-oscilloscope/square-wave-four-phases.html"><span>交变场与示波图形<em>限定课</em></span><b>方波交变电场四相位粒子群对比 (t₀=0, T/8, T/4, 3T/8)</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="fixed"><a href="native/em-ac-field-oscilloscope/crt-screen-miss.html"><span>交变场与示波图形<em>仅首帧</em></span><b>两轴均出板 · 超出圆形屏幕</b><small>只看初始画面，不播放、不改参、不导出</small></a></li>
+<li data-kind="fixed"><a href="native/em-ac-field-oscilloscope/crt-no-acceleration.html"><span>交变场与示波图形<em>仅首帧</em></span><b>零加速电压 · 无电子束</b><small>只看初始画面，不播放、不改参、不导出</small></a></li>
+<li data-kind="limit"><a href="native/em-ac-field-oscilloscope/oscilloscope-lissajous-2to1.html"><span>交变场与示波图形<em>限定课</em></span><b>示波管余辉扫描与 2:1 李萨如图形</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/em-ac-field-oscilloscope/sine-wave-acceleration.html"><span>交变场与示波图形<em>限定课</em></span><b>正弦交变电场同步对比</b><small>仅限当前核准课，不扩展到其他模式</small></a></li></ul></section><section id="group-2"><h2>磁场与感应 <small>34 课</small></h2><ul><li data-kind="full"><a href="native/em-induction-double-rod/double-rod-momentum-conservation.html"><span>导体棒与感应<em>独立课</em></span><b>光滑双杆无外力切割（动量守恒）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-induction-double-rod/double-rod-constant-force.html"><span>导体棒与感应<em>独立课</em></span><b>恒力拉动双杆（等加速度稳定差）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-induction-double-rod/single-rod-capacitor.html"><span>导体棒与感应<em>独立课</em></span><b>单杆接电容器（电荷与动能分配）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-induction-double-rod/single-rod-battery-drive.html"><span>导体棒与感应<em>独立课</em></span><b>单杆接恒定电源（电磁驱动/反电动势）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-induction-double-rod/unequal-double-rod-momentum.html"><span>导体棒与感应<em>独立课</em></span><b>不等距双杆切割（L₁≠L₂ 广义动量守恒）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-induction-double-rod/single-rod-ideal-cap-constant-force.html"><span>导体棒与感应<em>独立课</em></span><b>零阻单杆接电容器恒力驱动（a=F/(m+CB²L²)）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/uniform-3d-helical-pitch.html"><span>磁场侧投影<em>独立课</em></span><b>3D 匀强磁场斜射等距螺旋线（螺距 p=v∥·T）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/single-loop-biot-savart.html"><span>磁场侧投影<em>独立课</em></span><b>单匝环形电流安培定则（右手螺旋 3D 磁感线）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/uniform-negative-field.html"><span>磁场侧投影<em>独立课</em></span><b>反向磁场 · 正电荷</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/uniform-negative-charge.html"><span>磁场侧投影<em>独立课</em></span><b>负电荷 · 反向回旋</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/helmholtz-uniform-core-3d.html"><span>磁场侧投影<em>独立课</em></span><b>亥姆霍兹双线圈 3D 磁感线与匀强中心区</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/uniform-zero-field.html"><span>磁场侧投影<em>独立课</em></span><b>零磁场 · 匀速直线</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/uniform-parallel-only.html"><span>磁场侧投影<em>独立课</em></span><b>沿轴向入射 · 无洛伦兹力</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/finite-solenoid-3d.html"><span>磁场侧投影<em>独立课</em></span><b>有限长通电螺线管空间 3D 磁感应线</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-3d-magnetic-fields/finite-wire-reverse.html"><span>磁场侧投影<em>独立课</em></span><b>有限直导线 · 反向电流</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum.html"><span>涡旋场<em>独立课</em></span><b>电磁阻尼双摆对照（整块铜板 vs 开槽铜板）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-eddy-vortex-field/vortex-negative-charge.html"><span>涡旋场<em>独立课</em></span><b>负荷质比 · 感生功与运动方向</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-eddy-vortex-field/eddy-zero-damping.html"><span>涡旋场<em>独立课</em></span><b>零阻尼 · 两摆完全重合的能量对照</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-eddy-vortex-field/vortex-neutral-crossing.html"><span>涡旋场<em>独立课</em></span><b>中性粒子 · 精确磁区几何出界</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-eddy-vortex-field/betatron-vortex-acceleration.html"><span>涡旋场<em>独立课</em></span><b>柱对称涡旋电场与带正电试探粒子</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-eddy-vortex-field/outer-region-1overr-decay.html"><span>涡旋场<em>独立课</em></span><b>柱外 r &gt; R 区域涡旋电场 1/r 衰减检验</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-eddy-vortex-field/vortex-zero-ramp.html"><span>涡旋场<em>独立课</em></span><b>B 不变 · 只有磁力的回旋</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-wireframe-rotation/triangle-loop-linear-emf.html"><span>线框与圆盘<em>独立课</em></span><b>底边向下三角形线框落入匀强磁场</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-wireframe-rotation/faraday-copper-disk.html"><span>线框与圆盘<em>独立课</em></span><b>法拉第铜盘发电机（径向恒定电动势）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-wireframe-rotation/dual-opposite-field-2x-emf.html"><span>线框与圆盘<em>独立课</em></span><b>反向双区域磁场穿越（同速切割因子 2 倍）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-wireframe-rotation/disk-reverse-drive.html"><span>线框与圆盘<em>独立课</em></span><b>反向转动 · 电动势与力矩反向</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-wireframe-rotation/rotating-rod-cutting.html"><span>线框与圆盘<em>独立课</em></span><b>金属杆绕端点 OA 匀速转动切割磁感线</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-wireframe-rotation/wireframe-offgrid-flux.html"><span>线框与圆盘<em>独立课</em></span><b>矩形线框 · 精确部分重叠磁通</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-wireframe-rotation/disk-driven-power.html"><span>线框与圆盘<em>独立课</em></span><b>圆盘恒速驱动 · 功率与力矩</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/em-wireframe-rotation/circle-gradient-flux.html"><span>线框与圆盘<em>独立课</em></span><b>圆形线框 · 梯度磁场</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="limit"><a href="native/stse-em-devices-suite/flowmeter-open-circuit.html"><span>霍尔与流量<em>限定课</em></span><b>电磁流量计：开路电压与体积流量</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/stse-em-devices-suite/hall-electron-vs-hole.html"><span>霍尔与流量<em>限定课</em></span><b>霍尔元件载流子极性翻转（N 型电子 vs P 型空穴）</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="fixed"><a href="native/builder-composite-em-field/misconception-lorentz-work.html"><span>复合场<em>仅首帧</em></span><b>易错反例：洛伦兹力永不做功</b><small>只看初始画面，不播放、不改参、不导出</small></a></li>
+<li data-kind="fixed"><a href="native/stse-tokamak-magnetic-mirror/mirror-trapped-bounce.html"><span>磁镜示意<em>仅首帧</em></span><b>磁瓶往复反射约束（θ = 52° &gt; 逃逸锥角 38.7°）</b><small>只看初始画面，不播放、不改参、不导出</small></a></li></ul></section><section id="group-3"><h2>热、波与光 <small>51 课</small></h2><ul><li data-kind="full"><a href="native/thermo-cycles-kinetic-md/md-fast-sample.html"><span>热循环与微观统计<em>独立课</em></span><b>200 圆盘 · 初速 2 倍</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-cycles-kinetic-md/kinetic-md-300-maxwell.html"><span>热循环与微观统计<em>独立课</em></span><b>300 分子二维硬盘 MD（麦克斯韦速率分布与器壁压强）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-cycles-kinetic-md/md-400-pollen.html"><span>热循环与微观统计<em>独立课</em></span><b>400 气体圆盘 + 重花粉</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-cycles-kinetic-md/rect-pv-wide.html"><span>热循环与微观统计<em>独立课</em></span><b>矩形循环 · 实际高温由 PV 决定</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-cycles-kinetic-md/carnot-crossed-reservoirs.html"><span>热循环与微观统计<em>独立课</em></span><b>卡诺非法边界 · T_H≤T_C</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-cycles-kinetic-md/carnot-ideal-cycle.html"><span>热循环与微观统计<em>独立课</em></span><b>卡诺理想热机循环（η_C = 1 - T_C/T_H）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-cycles-kinetic-md/rect-pv-thermo-cycle.html"><span>热循环与微观统计<em>独立课</em></span><b>P-V 矩形热力学循环（四段功热账本拆解）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-piston-gas-laws/vacuum-pump-boyle-strokes.html"><span>气体与活塞<em>独立课</em></span><b>变质量抽气机连续抽气 k 次（P_k = P₀(V/(V+ΔV))^k）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-piston-gas-laws/pump-injection-stages.html"><span>气体与活塞<em>独立课</em></span><b>打气 · 五次等温操作</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-piston-gas-laws/pump-zero-stroke.html"><span>气体与活塞<em>独立课</em></span><b>零次操作 · 大气压初态</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-piston-gas-laws/mercury-tube-inverted-spill.html"><span>气体与活塞<em>独立课</em></span><b>倾转水银柱玻璃管（开口向上/水平/倒置溢出判别）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-piston-gas-laws/cylinder-cooling-hit-pin.html"><span>气体与活塞<em>独立课</em></span><b>热汽缸降温 · 触及下卡口</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-piston-gas-laws/mercury-spill-conserved.html"><span>气体与活塞<em>独立课</em></span><b>竖直倒置 · 溢出后守恒</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-piston-gas-laws/mercury-horizontal-reference.html"><span>气体与活塞<em>独立课</em></span><b>水平管 · 原始参考状态</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/thermo-piston-gas-laws/cylinder-pin-detach.html"><span>气体与活塞<em>独立课</em></span><b>下卡口 · 等容升温后等压膨胀</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/transverse-slope-rule.html"><span>振动与波<em>独立课</em></span><b>波形传播与上下坡法判振向</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/causal-wavefront-startup.html"><span>振动与波<em>独立课</em></span><b>波源起振因果波前传播</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/interference-in-phase.html"><span>振动与波<em>独立课</em></span><b>双波源同相水波干涉</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/interference-anti-phase-misconception.html"><span>振动与波<em>独立课</em></span><b>反例辨析：反相波源中垂线相消</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/doppler-moving-source.html"><span>振动与波<em>独立课</em></span><b>运动波源多普勒效应（波前挤压）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/standing-wave-nodes.html"><span>振动与波<em>独立课</em></span><b>等幅相向行波叠加形成驻波（固定波节与波腹）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/supersonic-mach-cone.html"><span>振动与波<em>独立课</em></span><b>超音速波源与马赫锥 (vs = 1.15 v波)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/causal-wavefront-left.html"><span>振动与波<em>独立课</em></span><b>向左起振 · 左侧质点延迟</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/standing-wave-node.html"><span>振动与波<em>独立课</em></span><b>驻波波节 · 始终静止</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/interference-causal-two-arrivals.html"><span>振动与波<em>独立课</em></span><b>因果干涉 · 两次抵达</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/doppler-sonic-boundary.html"><span>振动与波<em>独立课</em></span><b>声速边界 · 前方周期接收无定义</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/doppler-offaxis.html"><span>振动与波<em>独立课</em></span><b>斜向接收 · 延迟相位</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-vibration-coupling/doppler-two-branches.html"><span>振动与波<em>独立课</em></span><b>超声速 · 双传播分支</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-2d-ripple-fdtd/fdtd-double-slit-interference.html"><span>二维水波<em>独立课</em></span><b>2D FDTD 双缝干涉（近轴条纹间距 Δy≈Lλ/d）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-2d-ripple-fdtd/fdtd-refraction-snell.html"><span>二维水波<em>独立课</em></span><b>波速梯度斜界面折射（c₂ = c₁ / n，波长缩短偏折）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-2d-ripple-fdtd/fdtd-single-slit-diffraction.html"><span>二维水波<em>独立课</em></span><b>单缝显性衍射（狭缝宽度 a ≈ λ）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-2d-ripple-fdtd/fdtd-overlap-invalid.html"><span>二维水波<em>独立课</em></span><b>反例 · 重叠双缝请求</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-2d-ripple-fdtd/fdtd-double-slit-fast.html"><span>二维水波<em>独立课</em></span><b>高速双缝 · 实测屏面</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend.html"><span>二维水波<em>独立课</em></span><b>小障碍物绕射与波后填补对比</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-optics-ray/tir-water-air.html"><span>几何光学<em>独立课</em></span><b>全反射与临界角扫描（光密→光疏）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-optics-ray/parallel-glass-slab.html"><span>几何光学<em>独立课</em></span><b>平行玻璃砖侧移测折射率</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-optics-ray/prism-dispersion.html"><span>几何光学<em>独立课</em></span><b>三棱镜对复色光的色散</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-optics-ray/optical-fiber.html"><span>几何光学<em>独立课</em></span><b>光导纤维内部全反射传导</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-optics-ray/double-slit-interference.html"><span>几何光学<em>独立课</em></span><b>双缝干涉条纹与波长测量</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-optics-ray/thin-lens-real-image.html"><span>几何光学<em>独立课</em></span><b>薄凸透镜成倒立实像 (u &gt; 2f)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/grating-single-slit.html"><span>波动光学<em>独立课</em></span><b>单缝衍射 · 无光栅级次</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/grating-missing-order-3.html"><span>波动光学<em>独立课</em></span><b>夫琅禾费光栅缺级现象（d/a = 3 → 第 3、6 级严格消光）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/air-wedge-concave-defect.html"><span>波动光学<em>独立课</em></span><b>工件表面凹坑缺陷检测（条纹向薄端弯曲）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/grating-rational-missing.html"><span>波动光学<em>独立课</em></span><b>光栅 d/a=2.5 · 缺级 5、10</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/air-wedge-flat-fringes.html"><span>波动光学<em>独立课</em></span><b>空气劈尖等厚干涉条纹（Δx = λ/(2n tanα)）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/wedge-zero-angle.html"><span>波动光学<em>独立课</em></span><b>零夹角 · 无周期条纹</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/newton-dense-outer-rings.html"><span>波动光学<em>独立课</em></span><b>牛顿环 · 外圈密集的分辨率边界</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/newton-bright-center.html"><span>波动光学<em>独立课</em></span><b>牛顿环 · 无相对半波损失</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/newtons-rings-standard.html"><span>波动光学<em>独立课</em></span><b>牛顿环（中心暗斑 + 内疏外密 r_k ≈ √(kRλ)）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/wedge-convex-defect.html"><span>波动光学<em>独立课</em></span><b>微凸起 · 等厚点向厚端移动</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/optics-wave-interference/grating-overlap-invalid.html"><span>波动光学<em>独立课</em></span><b>重叠狭缝 · 无效几何</b><small>可断网打开 · 以课内可用操作为准</small></a></li></ul></section><section id="group-4"><h2>天体与近代 <small>10 课</small></h2><ul><li data-kind="paused"><a href="native/astro-orbital-mechanics/binary-lagrange-roche.html"><span>天体与等势面<em>静态示例</em></span><b>限制性三体洛希等势面与 L₁–L₅ 拉格朗日点</b><small>只读当前状态，保持暂停</small></a></li>
+<li data-kind="paused"><a href="native/stse-gravity-assist-rendezvous/rendezvous-prograde-paradox.html"><span>理想相位比较<em>静态示例</em></span><b>圆轨相位比较：初始切向增速</b><small>只读当前状态，保持暂停</small></a></li>
+<li data-kind="limit"><a href="native/modern-photoelectric-compton/photoelectric-red-below-cutoff.html"><span>可见光与光电流<em>限定课</em></span><b>红光 650 nm 照射锌板：低于截止频率不产生光电流</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/modern-photoelectric-compton/photoelectric-shutter-closed.html"><span>可见光与光电流<em>限定课</em></span><b>钠阴极 · 405 nm 关光</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/modern-photoelectric-compton/photoelectric-same-frequency-bright.html"><span>可见光与光电流<em>限定课</em></span><b>钠阴极 · 同频率强光与弱光</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/modern-photoelectric-compton/photoelectric-sodium-violet.html"><span>可见光与光电流<em>限定课</em></span><b>钠阴极光电效应：405 nm 紫光遏止电压 U_c 与 E_km-ν 直线</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/modern-rutherford-bohr/bohr-balmer-ensemble-vs-single.html"><span>玻尔能级<em>限定课</em></span><b>玻尔氢原子 n=6 能级跃迁：巴耳末四条可见光谱线与单/多原子对比</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/modern-rutherford-bohr/bohr-photon-vs-electron-excitation.html"><span>玻尔能级<em>限定课</em></span><b>实物电子 vs 光子激发对照（12.5 eV 探针入射基态氢原子）</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="limit"><a href="native/modern-nuclear-recoil-decay/half-life-mc-ensemble.html"><span>半衰期统计<em>限定课</em></span><b>半衰期蒙特卡洛统计规律（N₀=1600 可重复确定性 PRNG）</b><small>仅限当前核准课，不扩展到其他模式</small></a></li>
+<li data-kind="paused"><a href="native/comp-relativity-quantum-tunneling/minkowski-lorentz-twins.html"><span>时空事件<em>静态示例</em></span><b>狭义相对论闵可夫斯基时空图：同时线偏转、光锥与双生子佯谬</b><small>只读当前状态，保持暂停</small></a></li></ul></section><section id="group-5"><h2>探究与测量 <small>15 课</small></h2><ul><li data-kind="full"><a href="native/exp-electrical-error-lab/half-bias-rg-bias.html"><span>电学与量具<em>独立课</em></span><b>半偏法测电流表内阻 R_g（严格偏小且随电源电压 E 增大趋近真值）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/exp-electrical-error-lab/emf-voltmeter-across-source.html"><span>电学与量具<em>独立课</em></span><b>测电源 E,r 电压表直接并接电源（E_测 &lt; E, r_测 &lt; r）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/exp-electrical-error-lab/bulb-divider-vs-limit.html"><span>电学与量具<em>独立课</em></span><b>小灯泡非线性伏安特性：分压接法（0 伏起调）vs 限流接法</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/exp-electrical-error-lab/caliper-micrometer-drill.html"><span>电学与量具<em>独立课</em></span><b>游标卡尺（50 分度）与螺旋测微器：分度和读数</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/exp-mechanics-error-lab/af-ideal-compensated-origin.html"><span>力学实验<em>独立课</em></span><b>恰当平衡阻力（小钩码近似过原点）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/exp-mechanics-error-lab/af-over-compensated-a-intercept.html"><span>力学实验<em>独立课</em></span><b>倾角过大过度平衡（纵轴正截距 a₀ = g sinθ - f/M）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/exp-mechanics-error-lab/af-heavy-hanger-bend.html"><span>力学实验<em>独立课</em></span><b>未满足 m ≪ M 导致 a-F 图像末端明显向下弯曲</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/exp-mechanics-error-lab/af-under-compensated-f-intercept.html"><span>力学实验<em>独立课</em></span><b>未平衡摩擦力（横轴正截距 F₀ = f - Mgsinθ）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-custom-ode-lab/harmonic-undamped.html"><span>自定义方程<em>独立课</em></span><b>无阻尼简谐振子 (RK4 守恒验证)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-custom-ode-lab/nonlinear-duffing-expr.html"><span>自定义方程<em>独立课</em></span><b>自定义 Duffing 非线性恢复力方程 (Safe AST)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-custom-ode-lab/kepler-elliptical-orbit.html"><span>自定义方程<em>独立课</em></span><b>开普勒二维中心引力椭圆轨道 (VelocityVerlet)</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/builder-custom-ode-lab/lagrangian-driven-pendulum.html"><span>自定义方程<em>独立课</em></span><b>拉格朗日受驱非线性单摆</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/comp-chaos-normal-coriolis/chaos-double-pendulum.html"><span>拓展力学<em>独立课</em></span><b>混沌双摆双初值分离（δθ₀ = 1e-4 rad 蝴蝶效应 + RK45）</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/comp-chaos-normal-coriolis/coupled-normal-modes-beat.html"><span>拓展力学<em>独立课</em></span><b>耦合双振子简正模与单振子激振拍频迁移</b><small>可断网打开 · 以课内可用操作为准</small></a></li>
+<li data-kind="full"><a href="native/comp-chaos-normal-coriolis/coriolis-rotating-disk.html"><span>拓展力学<em>独立课</em></span><b>旋转圆盘非惯性科里奥利力双视口实证对照</b><small>可断网打开 · 以课内可用操作为准</small></a></li></ul></section></main>
+<footer><a href="#top">返回检索</a>　课堂版本 · 465538eb　目录来源 · c9d3aa50　完整身份与使用范围见包内 INDEX.json 和 START.txt。</footer>
+<script>'use strict';
+const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s);
+const search=one('#search'),tabs=all('#tabs button'),sections=all('section');
+let current='all';
+const normalize=s=>s.normalize('NFKC').trim().toLowerCase();
+function update(){
+  const words=normalize(search.value).split(/\s+/);let total=0;
+  for(const section of sections){
+    let count=0;
+    for(const row of section.querySelectorAll('li')){
+      const value=normalize(row.textContent+' '+row.querySelector('a').getAttribute('href'));
+      row.hidden=(current!=='all'&&current!==section.id)||!words.every(w=>value.includes(w));
+      if(!row.hidden)count++;
+    }
+    section.hidden=count===0;section.querySelector('h2 small').textContent=count+' 课';total+=count;
+  }
+  for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.value===current));
+  one('#counter').textContent=total+' / 225 课';one('#empty').hidden=total!==0;
+}
+search.addEventListener('input',update);
+for(const tab of tabs)tab.addEventListener('click',()=>{current=tab.value;update();window.scrollTo(0,0);});
+one('form').addEventListener('submit',e=>e.preventDefault());
+one('#clear').addEventListener('click',()=>{search.value='';current='all';update();search.focus();window.scrollTo(0,0);});
+update();</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "source": "169841aae402cfc269276a394e0bd9d734af0c31",
+  "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+  "base": "/PhysForge/",
+  "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+  "gzip": 347160,
+  "count": 653,
+  "manifestSha256": "b6b8249fecca4bdfc597719207b0a76f44878ffcafe9c4bb969c0757409c0a92",
+  "ruler": [
+    "assets/RulerToolboxOverlay-BkLPArU_.js"
+  ],
+  "initialScripts": [
+    "/PhysForge/assets/index-C4-ceRxQ.js",
+    "/PhysForge/registerSW.js"
+  ]
+}

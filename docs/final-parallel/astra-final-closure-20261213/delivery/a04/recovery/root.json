@@ -1,0 +1,16 @@
+{
+  "source": "169841aae402cfc269276a394e0bd9d734af0c31",
+  "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+  "base": "/",
+  "entry": "/assets/index-Bh1uVL8r.js",
+  "gzip": 347135,
+  "count": 653,
+  "manifestSha256": "860a5daad151bef1548475bc53068988708c7b20e474bdde839252bde3cfe3cc",
+  "ruler": [
+    "assets/RulerToolboxOverlay-CIgHgzPe.js"
+  ],
+  "initialScripts": [
+    "/assets/index-Bh1uVL8r.js",
+    "/registerSW.js"
+  ]
+}

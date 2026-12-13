@@ -1,0 +1,111 @@
+{
+  "schema": "pf.classroom.restore.v1",
+  "note": "A historical archive, not a new signing ceremony. Validate input identities separately. Never replace source metadata with that of the restore job.",
+  "repo": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-final-closure-a04-20261213",
+  "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+  "workflow": "169841aae402cfc269276a394e0bd9d734af0c31",
+  "run": 49138301632,
+  "packaging": "1da72803ed08e70b57b28369e4793e59f6234dba",
+  "packageRun": 49139071123,
+  "canonical": {
+    "name": "PhysForge-V4-465538eb-classroom.zip",
+    "bytes": 306817617,
+    "sha256": "104d965d5707ee977f21da99f1f9281ec297af5e3c34ea506f9019c7500364e2",
+    "members": 1551,
+    "native": 225,
+    "web": 1306
+  },
+  "manifest": "35902a7ea9033397921b2cf1e2f589f0048b5242bff0dc27698cdf3ed60999a6",
+  "documents": {
+    "START.html": {
+      "stored": "START.html.txt",
+      "sha": "5f8d23dbf448d875785d65861d2715c50f63d51cb5f198c856f054f352074952"
+    },
+    "LESSONS.md": {
+      "stored": "LESSONS.md.txt",
+      "sha": "0cf6d7a673c7033728435e19ce84595cf67262e70c99fad9be3ab3fc783988fb"
+    },
+    "INDEX.json": {
+      "stored": "INDEX.json",
+      "sha": "2374b6403260c34e1cc50f5201cb9c3d9c73746b157f2ae008661fb3704dd83a"
+    },
+    "proof/pages.json": {
+      "stored": "pages.json",
+      "sha": "079316f0d351e0ba51d9c8f70a77a4a27914832efa6dc1058515d01f99b65b64"
+    },
+    "proof/root.json": {
+      "stored": "root.json",
+      "sha": "e8ac02638c376e94317fbbcc776c7ff386d4079752d09e93f98f1b5ecd5e931f"
+    },
+    "proof/finder.json": {
+      "stored": "finder.json",
+      "sha": "dd8193fe3dee1b1cf79b1c384e08c47c7b13d4357827b00bbdfa6a0a1972ef5b"
+    }
+  },
+  "inputs": {
+    "web": {
+      "id": 16685714948,
+      "name": "a04-r17-raster-web",
+      "product": "48edbc795a257742db5f210468cba29acd8619d4",
+      "workflow": "b7b370d795d2b3174fdcc56bf67655544030ef68",
+      "run": 49137764921,
+      "sha256": "843f37b0fd0ccf9c96b9e1f1a22bbf97649f56bb76e1bc256d51be275eb64b23",
+      "bytes": 42001314
+    },
+    "native-0": {
+      "id": 16684823006,
+      "name": "a04-r15-complete-native-0",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "6dfc160410a06d2c3cd9dbed0db9edbdaaa84770f69a307318f55ea460e4b154",
+      "bytes": 57124318
+    },
+    "native-1": {
+      "id": 16685271483,
+      "name": "a04-r15-complete-native-1",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "72275e57fa93b1c7cb207ee9a032c519a096a1e193abf0e0826cd03061eeb5c8",
+      "bytes": 57470887
+    },
+    "native-2": {
+      "id": 16684868008,
+      "name": "a04-r15-complete-native-2",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "b237006ef118b9a49aa056ac300edf19a17da35b13af5b20c0510872231105fb",
+      "bytes": 56300881
+    },
+    "native-3": {
+      "id": 16685780283,
+      "name": "a04-r15-complete-native-3",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "4575abbb9280c999291c2c835c72f9bdc85f76f03beb1e4161749f7c677a36da",
+      "bytes": 55959699
+    },
+    "native-limit": {
+      "id": 16685555787,
+      "name": "a04-r15-complete-native-limit",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "1935283bdfc841b967ad6ac435f739dea8993112be905cb1bbfe4179965f1886",
+      "bytes": 30671601
+    },
+    "native-fixed": {
+      "id": 16684728229,
+      "name": "a04-r15-complete-native-fixed",
+      "product": "87a703a11e1a66922c37cb679a78ca746132e017",
+      "workflow": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
+      "run": 49135445247,
+      "sha256": "8cbd7ad2d39da50a835b16e546e45ef919064b75ab2864dbda4feeaa06ff740f",
+      "bytes": 5891269
+    }
+  }
+}
