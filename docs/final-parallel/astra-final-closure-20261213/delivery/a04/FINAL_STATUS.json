@@ -1,13 +1,22 @@
 {
+  "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+  "priorWeb": "48edbc795a257742db5f210468cba29acd8619d4",
+  "priorFile": "87a703a11e1a66922c37cb679a78ca746132e017",
+  "authority": "AUTHORITY.md",
+  "B4": "465538eb9fafb229af0cedaf04566d06e9a52065",
+  "b4Gate": 49138016166,
+  "formal": [
+    176,
+    258
+  ],
+  "flagships": [
+    0,
+    4
+  ],
   "state": "IN_PROGRESS",
-  "product": "87a703a11e1a66922c37cb679a78ca746132e017",
-  "build": "ff3760a95d41c04b1565b34707f8f7a6970738d1",
-  "run": 49135445247,
   "technicalSeal": false,
   "productionReady": false,
   "productionChanged": false,
-  "formalSigned": 176,
-  "formalTotal": 258,
-  "flagshipSigned": 0,
-  "classroomScope": 225
+  "release": "NO_PERMISSION",
+  "purpose": "Fresh byte-for-byte rebuild required; a failed reproduction invalidates the corresponding browser handover."
 }
