@@ -3,7 +3,7 @@ import { IntervalLens } from '../../web/src/components/IntervalLens.js';
 import type { ReadingContext } from '@physforge/sim-sdk';
 import { advancePhysicalTime, settleFrame, retainSample, SINGLE_STEP_QUANTA, withDisplayTail } from '@physforge/sim-sdk';
 import { isDirectObservationPatch } from '../../web/src/stage/directObservation.js';
-import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
+import { beginDirectCaptionPass, DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
 import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
 import { classroomCompressionStep } from '../../../simulations/mech-spring-separation/classroomCompression.js';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -661,6 +661,8 @@ export const SingleFileApp: React.FC = () => {
         layerSet.delete('vibrationGraph');
         layerSet.delete('eventPins');
       }
+      const finishCaptionPass = beginDirectCaptionPass(ctx, directScalarRoot.current, directScalarSurface.current);
+      try {
       if(orbitCompareSlice){
         const obs=targetPlugin.engine.computeObservables(drawState,pm);
         const relative=pm.mode==='gravity-assist'&&latestRef.current.orbitFrame==='planet-frame';
@@ -682,6 +684,7 @@ export const SingleFileApp: React.FC = () => {
             ? { ...vp, theme: th } : vp;
         targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);
       }
+      } finally { finishCaptionPass?.(); }
       // The explicitly opted-in standalone slices use the same physical handles
       // and coordinate mapper as the workbench.
       if(directCanvasSlice){

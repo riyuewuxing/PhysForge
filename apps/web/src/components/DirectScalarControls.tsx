@@ -1,6 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactElement, type ReactNode } from 'react';
 import { worldToScreen, type ControlHandle, type DirectScalarLayoutContext, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 
+import { placeByInk, reserveCaptionInk, type InkBox } from './directInk.js';
+
 declare const __PHYSFORGE_E02_OWNER_VIEWPORT__: boolean;
 
 export type DirectScalarSurface = {
@@ -14,9 +16,65 @@ export type DirectScalarSurface = {
   layoutContext?: DirectScalarLayoutContext;
 };
 
+const inkOwners=new Set([
+  "builder-circuit-mna",
+  "builder-custom-ode-lab",
+  "builder-mechanics-lab",
+  "builder-optics-ray",
+  "comp-chaos-normal-coriolis",
+  "comp-rigid-rolling-slip",
+  "em-3d-magnetic-fields",
+  "em-ac-generator-rms",
+  "em-capacitor-millikan",
+  "em-eddy-vortex-field",
+  "em-electrostatic-field",
+  "em-induction-double-rod",
+  "em-lc-rlc-oscillation",
+  "em-transformer-grid",
+  "em-wireframe-rotation",
+  "exp-electrical-error-lab",
+  "exp-mechanics-error-lab",
+  "mech-block-conveyor",
+  "mech-conical-turntable",
+  "mech-constrained-velocity",
+  "mech-dynamic-equilibrium",
+  "mech-kinematics-chase",
+  "mech-shm-resonance",
+  "mech-spring-separation",
+  "mech-vertical-circular",
+  "optics-wave-interference",
+  "thermo-cycles-kinetic-md",
+  "thermo-piston-gas-laws",
+  "wave-2d-ripple-fdtd",
+  "wave-vibration-coupling"
+]);
+const diagramInk=new WeakMap<DirectScalarSurface,readonly InkBox[]>();
+
+/** Enclose a product's existing drawing call in try/finally; never defer
+ * physical application or require a second frame to measure the diagram. */
+export function beginDirectCaptionPass(
+  ctx:CanvasRenderingContext2D,
+  root:HTMLDivElement|null,
+  surface:DirectScalarSurface|null
+){
+  if(!root||!surface?.editable||!root.children.length||!inkOwners.has(surface.source.meta.id))return;
+  const {width,height}=surface.viewport;
+  return reserveCaptionInk(ctx,width,height,boxes=>{
+    const r=ctx.canvas.getBoundingClientRect();
+    const shell=root.closest('[data-testid="app-shell"],[data-testid="singlefile-shell"]');
+    if(shell)for(const e of shell.querySelectorAll<HTMLElement>('[data-testid="stage-tool-dock"],[data-testid="floating-scope-dock"],[data-testid="b2-component-toolbar"]')){
+      const v=e.getBoundingClientRect();
+      if(v.width>0&&v.height>0)boxes.push({l:v.left-r.left-3,r:v.right-r.left+3,t:v.top-r.top-3,b:v.bottom-r.top+3});
+    }
+    diagramInk.set(surface,boxes);
+    positionDirectScalarControls(root,surface);
+  });
+}
+
 export function positionDirectScalarControls(root: HTMLDivElement | null, surface: DirectScalarSurface | null) {
   if (!root) return;
   const groups = surface?.editable ? surface.source.getDirectScalarGroups?.(surface.params,surface.viewport,surface.layoutContext) ?? [] : [];
+  const taken=surface?diagramInk.get(surface)?.slice():undefined;
   for (const child of root.children) {
     if (!(child instanceof HTMLElement)) continue;
     const group = groups.find(item => item.id === child.dataset.scalarGroup);
@@ -43,9 +101,10 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
     });
     const candidates=[[x+12,y-15],[x-bw-12,y-15],[x+12,y-bh-32],[x-bw-12,y-bh-32],[x+12,y+32],[x-bw-12,y+32]]
       .map(([l=0,t=0])=>({l:Math.max(5,Math.min(right-bw-5,l)),t:Math.max(5,Math.min(viewport.height-bh-5,t))}));
-    const place=candidates.find(({l,t})=>!obstacles.some(o=>l<o.r&&l+bw>o.l&&t<o.b&&t+bh>o.t));
+    const place=placeByInk(candidates,compactLane?[]:taken??[],obstacles,bw,bh,right,viewport.height);
     // If no safe lane exists, don't steal a real geometry gesture. The inspector stays available.
     if(!place){child.hidden=true;continue;}
+    taken?.push({l:place.l-3,t:place.t-3,r:place.l+bw+3,b:place.t+bh+3});
     const left=place.l;
     const editorWidth = Math.min(compactLane?.editorWidth ?? 218, right - 10);
     child.style.left = left + 'px';
