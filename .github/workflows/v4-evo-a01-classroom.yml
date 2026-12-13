@@ -1,13 +1,13 @@
-name: 'PhysForge A01 teacher-set · browser on bound distributions only'
+name: 'PhysForge A01 teacher-repairs · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '6b0b6aea13e5a39b21b62030e8cc56dee214c408'
-  PF_UI_PRODUCT: '7ed4fd2cd66a3053d147741f89ce6b916bd07f9b'
-  PF_ART_SOURCE: '2b30faf3ee1c3794fe30b5274b9f387beec1f8d0'
+  PF_INPUT: 'adf8850ca70fe3ad3806f20567e22b31763ceb3a'
+  PF_UI_PRODUCT: '8adfde5f487acb218f9c6805896faf5f2825148c'
+  PF_ART_SOURCE: '536be2f299b7441939cbe619f315487301ec4d67'
   PF_PHASE: 'complete'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_KEYS: '[]'
@@ -21,7 +21,7 @@ jobs:
       max-parallel: 5
       matrix:
         host: ["root","pages"]
-        part: [2,3,4,5,6,7,8,9,10]
+        part: [0]
     env:
       PF_HOST: '${{ matrix.host }}'
     steps:
@@ -59,15 +59,15 @@ jobs:
           git sparse-checkout list | grep -Fxq "/pnpm-lock.yaml"
           test "$(git hash-object pnpm-lock.yaml)" = "$(git rev-parse "$PF_UI_PRODUCT:pnpm-lock.yaml")"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs)" = "497022be659a71a8bbd3319beb13e022e96aeec2"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs)" = "42595cf83ef654ca418fdc2ba42a31828030c8a9"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json)" = "d44a9efd90e67290fff0ba5a133d33991ada296b"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json)" = "a8b0a14e5a34c02032488dc08aeeb36368a1664b"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json)" = "60dd260d7c670ac70e5ea5a078d0e8f6a77b629e"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs)" = "b9a8615c517b910aca2ec5fa9e1046b5c1b7a4a4"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs)" = "6b08d066a5770ede5acc9b51c4b4142a8f42b8b4"
           test ! -e simulations
           mkdir -p evidence
       - uses: actions/setup-node@v4
@@ -81,9 +81,9 @@ jobs:
           google-chrome --version
       - uses: actions/download-artifact@v4
         with:
-          name: a01-ready-web
+          name: a01-joint-web
           repository: riyuewuxing/PhysForge
-          run-id: 49093213964
+          run-id: 49095329726
           github-token: ${{ github.token }}
           path: bound
       - uses: actions/download-artifact@v4
@@ -112,7 +112,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-teacher-set-${{ matrix.host }}-${{ matrix.part }}
+          name: a01-teacher-repairs-${{ matrix.host }}-${{ matrix.part }}
           path: |
             evidence/
             artifacts/
