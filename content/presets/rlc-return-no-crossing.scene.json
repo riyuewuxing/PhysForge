@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "em-lc-rlc-oscillation",
+  "presetId": "rlc-return-no-crossing",
+  "title": "回零竞赛：不反向的最快衰减",
+  "params": {
+    "mode": "rlc-damped",
+    "inductanceH": 0.2,
+    "capacitanceF": 0.2,
+    "resistanceR": 2,
+    "initialChargeC": 0.5,
+    "driveVoltAmpUm": 0,
+    "driveOmega": 5
+  },
+  "visibleLayers": [
+    "circuit",
+    "energyBars",
+    "phasorPlot"
+  ],
+  "notes": "L=0.2 H、C=0.2 F，R=2 Ω 是临界阻尼。先猜测是否会出现反向充电，再把 R 分别改为 1 Ω 和 3 Ω，比较第一次过零和首次回落到 10% 初值的时间。较大电阻不一定更快。"
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "em-lc-rlc-oscillation",
+  "presetId": "lc-period-quadruple-c",
+  "title": "周期探究：电容变为四倍，频率怎样变？",
+  "params": {
+    "mode": "lc-undamped",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.4,
+    "resistanceR": 0,
+    "initialChargeC": 0.5,
+    "driveVoltAmpUm": 0,
+    "driveOmega": 4
+  },
+  "visibleLayers": [
+    "circuit",
+    "energyBars",
+    "phasorPlot"
+  ],
+  "notes": "保持 L=0.25 H 和 q₀=0.5 C，将 C 从 0.1 F 调到 0.4 F。比较电荷两次同向过零的时间差。周期变为两倍，而相同初始电荷下的总能量只有原来的四分之一。"
+}

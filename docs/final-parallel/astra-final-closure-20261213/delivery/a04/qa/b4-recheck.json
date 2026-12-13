@@ -1,0 +1,42 @@
+{
+  "reference": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+  "legacyRun": 49114683139,
+  "sourceBlobs": {
+    "apps/singlefile-exporter/src/SingleFileApp.tsx": "1748b86cba76a53284782cd84ca77709b7e44ed6",
+    "apps/singlefile-exporter/export.mjs": "4bd56f007a2130fddc86f84c25bd67384a000368",
+    "scripts/audit-v4-p03-b4-cap.mjs": "2f373a5f7d41062c38dcf75fa902ebd877210812"
+  },
+  "approved": false,
+  "rows": [
+    [
+      "builder-mechanics-lab/inelastic-collision.html",
+      "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+      2402042
+    ],
+    [
+      "builder-mechanics-lab/ideal-spring-oscillator.html",
+      "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+      2402046
+    ],
+    [
+      "builder-mechanics-lab/elastic-equal-mass.html",
+      "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194",
+      2402041
+    ],
+    [
+      "builder-mechanics-lab/atwood-udwadia-analytical.html",
+      "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787",
+      2402048
+    ],
+    [
+      "builder-mechanics-lab/newtons-cradle-chain.html",
+      "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+      2402043
+    ],
+    [
+      "builder-mechanics-lab/incline-slide-impact.html",
+      "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+      2402043
+    ]
+  ]
+}

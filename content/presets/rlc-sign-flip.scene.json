@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "em-lc-rlc-oscillation",
+  "presetId": "rlc-sign-flip",
+  "title": "驱动探究：同一电流幅值，不同相位",
+  "params": {
+    "mode": "rlc-ac-resonance",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.1,
+    "resistanceR": 2,
+    "initialChargeC": 0,
+    "driveVoltAmpUm": 10,
+    "driveOmega": 4
+  },
+  "visibleLayers": [
+    "circuit",
+    "energyBars",
+    "phasorPlot"
+  ],
+  "notes": "L=0.25 H、C=0.1 F、R=2 Ω。先用 ω=4 rad/s，再改为 10 rad/s。两次感抗与容抗之差分别为 −1.5 Ω 和 +1.5 Ω，稳态电流幅值都为 4 A，方向相反的是相位差，不是整个瞬时电流。"
+}

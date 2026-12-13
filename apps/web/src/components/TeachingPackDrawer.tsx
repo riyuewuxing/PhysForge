@@ -49,7 +49,7 @@ function buildHandoutMarkdown(pack: TeachingPack): string {
     );
   }
 
-  lines.push('## 三、母题与分层变式训练（物理内核验算无误）');
+  lines.push('## 三、母题与分层变式训练');
   for (const q of pack.variantQuestions) {
     lines.push(`### [${q.tier}] ${q.stem}`);
     if (q.options) {
@@ -65,6 +65,7 @@ function buildHandoutMarkdown(pack: TeachingPack): string {
     lines.push(
       `### ${mis.title}`,
       `- **常见直觉误区**：${mis.misconception}`,
+      ...(mis.diagnosticQuestion ? [`- **辨析问题**：${mis.diagnosticQuestion}`] : []),
       `- **科学物理图景**：${mis.scientificConcept}`,
       ''
     );
@@ -160,7 +161,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
 
         {!activePack ? (
           <div className="p-6 text-center text-sm" style={{ color: 'var(--pf-ref-text-muted)' }}>
-            当前沙箱模型为开放探究模式，可结合任意力学积木参数自主开展探究实验。
+            本课暂无配套导学案。可在工作台观察读数、对照公式，或切换到含导学案的课程。
           </div>
         ) : (
           <>
@@ -224,6 +225,10 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                     <strong style={{ color: 'var(--pf-ref-emerald)' }}>Explain 归纳：</strong>
                     {poe.explainPrompt}
                   </div>
+                  <details className="text-xs leading-relaxed">
+                    <summary className="cursor-pointer py-1">查看探究结论</summary>
+                    <p>{poe.conclusionSummary}</p>
+                  </details>
                 </div>
               ))}
             </section>
@@ -231,7 +236,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
             {/* 母题与三层变式 */}
             <section className="space-y-2.5">
               <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--pf-ref-cyan)' }}>
-                母题与分层变式题组（零幻觉物理内核验算）
+                母题与分层变式题组
               </div>
               {activePack.variantQuestions.map((q) => {
                 const shown = Boolean(revealedAnswers[q.id]);
@@ -246,7 +251,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--pf-ref-emerald)' }}>
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>{q.verification.verifier} 已验算</span>
+                        <span>{q.verification.verified ? '指定物理量已核验' : '物理量待核验'}</span>
                       </span>
                     </div>
                     <p className="text-sm leading-relaxed">{q.stem}</p>
@@ -270,7 +275,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                         className="pf-touch-target pf-sec-btn-primary px-3 py-1 text-xs"
                       >
                         <FileText className="w-3.5 h-3.5" />
-                        <span>运行本题仿真 Preset</span>
+                        <span>载入本题预设</span>
                       </button>
                       <button
                         type="button"
@@ -327,6 +332,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                     <strong style={{ color: 'var(--pf-ref-coral)' }}>误区直觉：</strong>
                     {mis.misconception}
                   </div>
+                  {mis.diagnosticQuestion && <p className="text-xs">{mis.diagnosticQuestion}</p>}
                   <div className="text-xs">
                     <strong style={{ color: 'var(--pf-ref-emerald)' }}>科学图景：</strong>
                     {mis.scientificConcept}

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {spawnSync,execFileSync} from 'node:child_process';
+const {tests}=JSON.parse(fs.readFileSync(new URL('./scope.json',import.meta.url)));
+const dir='artifacts/units';fs.mkdirSync(dir,{recursive:true});
+const r=spawnSync('pnpm',['test','--reporter=json','--outputFile='+dir+'/raw.json'],{stdio:'inherit'});
+const v=JSON.parse(fs.readFileSync(dir+'/raw.json'));
+const results=v.testResults.map(t=>({file:t.name.replace(process.cwd()+'/',''),status:t.status,count:t.assertionResults.length,passed:t.assertionResults.filter(a=>a.status==='passed').length}));
+for(const row of results)row.blob=execFileSync('git',['rev-parse','HEAD:'+row.file],{encoding:'utf8'}).trim();
+const report={source:process.env.GITHUB_SHA,product:process.env.PF_UI_PRODUCT,expected:tests.length,found:results.length,tests:results.reduce((m,r)=>m+r.count,0),exit:r.status,results};
+fs.writeFileSync(dir+'/report.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify({expected:tests.length,found:results.length,tests:report.tests,missing:tests.filter(f=>!results.some(t=>t.file===f)),extra:results.filter(t=>!tests.includes(t.file)),failed:results.filter(t=>t.status!=='passed'||t.passed!==t.count||!t.count)}));
+assert.deepEqual(results.map(t=>t.file).sort(),tests);assert.ok(results.every(t=>t.status==='passed'&&t.passed===t.count&&t.count>0));
+assert.equal(r.status,0);assert.ok(report.tests>=1423);
