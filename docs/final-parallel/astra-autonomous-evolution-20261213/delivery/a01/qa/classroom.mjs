@@ -251,6 +251,33 @@ async function compareGold(p,r,label) {
    const rendered=await p.locator('canvas[data-induction-rendered]').first().evaluate(e=>JSON.parse(e.dataset.inductionRendered));
    r.rendered=rendered;close(rendered.t,85/60);close(rendered.v1,4*(1-Math.exp(-rendered.t/4)),1e-10);close(rendered.current,3*Math.exp(-rendered.t/4),1e-10);
  }
+ if(label.startsWith('03')){
+   const inputs=[['internalR',1,1.5,5],['sliderR',10,10.6,6]];r.divider=[];
+   for(const [key,initial,expected,ticks] of inputs){
+     const range=p.getByTestId('param-slider-'+key);assert.equal(Number(await range.inputValue()),initial);
+     for(let i=0;i<ticks;i++)await range.press('ArrowRight');
+     r.divider.push([key,initial,Number(await range.inputValue())]);assert.equal(r.divider.at(-1)[2],expected);
+   }
+   await settle(p);
+   let lo=0,hi=12;
+   for(let i=0;i<70;i++){
+     const u=(lo+hi)/2, imbalance=(12-u)/10.9-u/10.6-.25*u/(u+1e-6)**.35;
+     if(imbalance>0)lo=u;else hi=u;
+   }
+   const U=(lo+hi)/2,I=.25*U/(U+1e-6)**.35;
+   for(const [key,expected] of Object.entries({sourceTerminalVoltage:12-1.5*(I+U/10.6),lampVoltage:U,lampCurrent:I,outputPower:U*I})){
+     const displayed=parseFloat(await p.getByTestId('b2-'+key).innerText());
+     r.divider.push([key,expected,displayed]);close(expected,displayed,.000501);
+   }
+   await p.locator('.pf-parameter-scroll').evaluate(n=>n.scrollTo(0,0));
+ }
+ if(label.startsWith('02')){
+   r.interface=await p.getByTestId('b3-interface-T').evaluate(n=>{
+     const b=n.getBoundingClientRect(),s=n.closest('.pf-parameter-scroll').getBoundingClientRect();
+     return {value:n.innerText,head:b.top-s.top,tail:s.bottom-b.bottom,
+       gap:b.left-n.previousElementSibling.getBoundingClientRect().right};
+   });
+ }
  if(label.startsWith('04')){
    await enter(p).click();await p.getByTestId('btn-view-3d-fullscreen').waitFor();
    if(!(await p.getByTestId('three-stage-container').isVisible())&&(await p.getByTestId('btn-view-3d-fullscreen').innerText()).includes('3D'))
@@ -272,6 +299,13 @@ async function compareGold(p,r,label) {
  await p.setViewportSize({width:1729,height:863});await settle(p);r.wide=await boxes(p);await shot(p,r,'wide');
  assert.equal(r.layout.dpr,1);assert.equal(r.layout.innerWidth,1024);assert.equal(r.layout.innerHeight,571);
  assert.ok(r.wide.scrollWidth<=1729);
+ if(label.startsWith('01')||label.startsWith('02')){
+   close(r.wide['left-catalog-rail'].w,87.8,.2);
+   close(r.wide['right-control-panel'].w,337.7,.2);
+   close(r.wide['stage-tool-dock'].w,297.17,.2);
+   close(r.wide['stage-tool-dock'].h,102.77,.2);
+ }
+ if(r.interface)assert.ok(r.interface.head>=0&&r.interface.tail>=0&&r.interface.gap>=4,JSON.stringify(r.interface));
 }
 const phase=process.env.PF_PHASE??'complete';assert.ok(['complete','static'].includes(phase));report.phase=phase;
 try {
