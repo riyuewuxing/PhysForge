@@ -1,0 +1,23 @@
+{
+  "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+  "registry": 104,
+  "finalJobs": 33,
+  "selected": 101,
+  "historical": {
+    "signed": 176,
+    "old": 220,
+    "intersection": 54,
+    "union": 248
+  },
+  "profiles": 225,
+  "editsPerHost": 194,
+  "pages": 35,
+  "images": 1592,
+  "fullscreen": 758,
+  "encoded": 440,
+  "decoded": 15999,
+  "ffmpeg": 21347,
+  "formalApproval": false,
+  "technicalSeal": false,
+  "live": false
+}

@@ -1,0 +1,290 @@
+{
+  "schema": "pf.a03.scope.v1",
+  "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+  "workflow": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
+  "build": 49122727582,
+  "packaging": 49123319121,
+  "packagingRevision": "ef0b8ce4434b16ca1ac8e04fcce51e536a0d3dca",
+  "repo": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-cloud-final-acceptance-a03-20261213",
+  "mission": "f9a6a4dd46fdf6b71ee77cdf55171f6034ce39bd",
+  "start": "2026-12-13",
+  "classification": "SCOPED_CLOUD_CANDIDATE_DELIVERED__FULL_TECHNICAL_SEAL_BLOCKED",
+  "signed": false,
+  "technicalSeal": false,
+  "productionReady": false,
+  "productionChanged": false,
+  "requiresLocalEngineering": false,
+  "noFormalPromotion": true,
+  "formal": {
+    "signed": 176,
+    "total": 258,
+    "unsigned": 82,
+    "flagships": 0,
+    "targets": 4,
+    "legacy": 220,
+    "overlap": 54,
+    "union": 248,
+    "authorizer": "NOT_A03"
+  },
+  "scope": {
+    "models": 42,
+    "formalModels": 43,
+    "totalAllowed": 225,
+    "whole": 194,
+    "limited": 26,
+    "passive": 5,
+    "prohibited": 31,
+    "countOnly": 2,
+    "coveredUnsigned": 56,
+    "blockedUnsigned": 26,
+    "slots": 296,
+    "formalSlots": 344,
+    "profileBreakdown": {
+      "PAUSED_0": {
+        "count": 2,
+        "signed": 2,
+        "legacy220": 2,
+        "unsigned": 0,
+        "intersection": 0
+      },
+      "NO_ACCESS": {
+        "count": 31,
+        "signed": 7,
+        "legacy220": 0,
+        "unsigned": 24,
+        "intersection": 0
+      },
+      "FULL_ADVANCE": {
+        "count": 142,
+        "signed": 121,
+        "legacy220": 142,
+        "unsigned": 21,
+        "intersection": 21
+      },
+      "FULL_FROZEN": {
+        "count": 43,
+        "signed": 35,
+        "legacy220": 43,
+        "unsigned": 8,
+        "intersection": 8
+      },
+      "COLD_0": {
+        "count": 5,
+        "signed": 3,
+        "legacy220": 0,
+        "unsigned": 2,
+        "intersection": 0
+      },
+      "RESTRICTED_OBSERVE": {
+        "count": 10,
+        "signed": 0,
+        "legacy220": 10,
+        "unsigned": 10,
+        "intersection": 10
+      },
+      "FULL_SPATIAL": {
+        "count": 9,
+        "signed": 0,
+        "legacy220": 9,
+        "unsigned": 9,
+        "intersection": 9
+      },
+      "RESTRICTED_STEP": {
+        "count": 14,
+        "signed": 8,
+        "legacy220": 14,
+        "unsigned": 6,
+        "intersection": 6
+      }
+    }
+  },
+  "basis": {
+    "takeover": "TAKEOVER.json",
+    "independentHead": "55488ed4b27a35c299cb7d528f3394cc8a441050",
+    "independentDecision": "2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6",
+    "prior": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+    "signedOnCurrentByA02": false,
+    "sourceEdits": "PRODUCT_HISTORY.json",
+    "observations": "OBSERVATIONS.json",
+    "coverage": "COVERAGE.json",
+    "inputArchives": 101,
+    "privateCopySummaryCount": 101,
+    "privateCopySummarySet": {
+      "base": {
+        "sha256": "b66c38c40f8c98bf07026af953333afd293ab22463038dd2ddb704286415483d",
+        "members": 101,
+        "used": 92
+      },
+      "update": {
+        "sha256": "31d595b13c6491c1cf545c0372affc38c33756f0e59396aa3e25dd2386c2984f",
+        "bytes": 2062038,
+        "members": 9,
+        "used": 9
+      },
+      "join": "Use only OBSERVATIONS.json from the update as the current input list. Five old extra galleries are contrast controls only."
+    },
+    "priorCandidateWebSuperseded": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+    "changeClassification": "PROJECTOR_CONTRAST_AND_PICKER_ONLY__ALL_FINAL_WEB_BASES_REBUILT__225_NATIVE_HASH_EQUIVALENT"
+  },
+  "gates": {
+    "REPLAY_AND_MATCH": 9,
+    "DIRECT_SCOPED": 4,
+    "APPROVAL_HOLD": 2,
+    "SCOPE_HOLD": 2,
+    "BELOW_TARGET": 1,
+    "NOT_RUN": 1
+  },
+  "technicalEvidence": {
+    "latestRuns": [
+      49122934271,
+      49122919880,
+      49122914720,
+      49122906996,
+      49122727582,
+      49123019245,
+      49123012473,
+      49123003639,
+      49122998345,
+      49123319121
+    ],
+    "finalOrchestrationJobs": 33,
+    "web": [
+      {
+        "source": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
+        "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+        "base": "/",
+        "entry": "/assets/index-B16xpBmg.js",
+        "gzip": 346923,
+        "count": 653,
+        "manifestSha256": "b0424c04d4ed88039f983b25d23d8d18550f9c65883a63b5319e88518d81186b",
+        "ruler": [
+          "assets/RulerToolboxOverlay-B5NSICG2.js"
+        ],
+        "initialScripts": [
+          "/assets/index-B16xpBmg.js",
+          "/registerSW.js"
+        ]
+      },
+      {
+        "source": "88f0487dd724b85ffcd8bb2c3ff70099b44d39c6",
+        "product": "5f720045dc51382fac50f1a1a03026fb56bc3f5d",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-B5O8CTw-.js",
+        "gzip": 346944,
+        "count": 653,
+        "manifestSha256": "183675fe9ef6a0cf2208ca3397e734c92c8c1fcdfb060453fa293443f88d3974",
+        "ruler": [
+          "assets/RulerToolboxOverlay-bPKTe_qp.js"
+        ],
+        "initialScripts": [
+          "/PhysForge/assets/index-B5O8CTw-.js",
+          "/PhysForge/registerSW.js"
+        ]
+      }
+    ],
+    "native": "NATIVE_CLOSURE_R11.json",
+    "actualBrowserProfiles": "Chromium 158.0.8127.88 / Firefox 159.0 / WebKit 27.2; isolated HTTP at / and /PhysForge/, actual offline file controls, synthetic-only BYOK",
+    "wholeClassEditsPerBrowserHost": [
+      194,
+      194
+    ],
+    "observations": {
+      "teacherBase.captures": 440,
+      "teacherBase.objects": 2640,
+      "teacherBase.ffmpeg": 21341,
+      "teacherBase.browser": 16005,
+      "portable.open": 369,
+      "native.open": 225,
+      "native.images": 1341,
+      "native.channels": 11462,
+      "native.edits": 194,
+      "native.times": 2087,
+      "teacherFinal.captures": 32,
+      "teacherFinal.objects": 192,
+      "teacherFinal.ffmpeg": 1735,
+      "teacherFinal.browser": 1298,
+      "atlas.rows": 455,
+      "atlas.images": 1592,
+      "atlas.fullscreen": 758,
+      "atlas.passive": 76,
+      "root.open": 225,
+      "root.images": 1350,
+      "root.channels": 11327,
+      "root.edits": 194,
+      "root.times": 1054,
+      "cold.open": 49,
+      "magnetPortable.open": 18,
+      "pages.open": 35,
+      "pages.images": 180,
+      "pages.channels": 720,
+      "pages.edits": 9,
+      "pages.times": 112,
+      "teacherBohr.captures": 2,
+      "teacherBohr.objects": 12,
+      "teacherBohr.ffmpeg": 236,
+      "teacherBohr.browser": 174,
+      "magnetTeacher.captures": 18,
+      "magnetTeacher.objects": 108,
+      "magnetTeacher.ffmpeg": 397,
+      "magnetTeacher.browser": 312,
+      "chosen.live": 302,
+      "chosen.browser": 15999,
+      "chosen.ffmpeg": 21347,
+      "chosen.objects": 2640,
+      "chosen.held": 138
+    },
+    "effortPercent": "UNKNOWN",
+    "selectedUnitFiles": [
+      209,
+      16
+    ],
+    "selectedUnitTests": [
+      1224,
+      193
+    ],
+    "originalVaultExit": 1,
+    "negativeTyping": 3,
+    "liveSite": "PRODUCTION_IS_OTHER_VERSION",
+    "releaseEvidence": "CANDIDATE_FILES.json",
+    "deliveryMirrors": [
+      {
+        "name": "PhysForge-V4-5f720045-classroom.tar.xz",
+        "bytes": 42654448,
+        "sha256": "b4d68f0d7c3716e910d7bc86102475213e0d45fb4e7a2e1fe554f6f50989d02c"
+      },
+      {
+        "name": "PhysForge-V4-5f720045-4-lessons.zip",
+        "bytes": 4664337,
+        "sha256": "1e921cc0dd8644855f72bf6028d5611797205542611d8588079074db25dfb6ed"
+      }
+    ],
+    "projection": "E10_PROJECTOR.json",
+    "clocks": "FINAL_CLOCKS.json"
+  },
+  "unresolved": {
+    "originalScope": [
+      "43 inventory",
+      "protected mixed TS2322 x3",
+      "43x8 full matrix",
+      "31 hard holds + two count-only",
+      "not unrestricted all-model acceptance"
+    ],
+    "approval": [
+      "B4 reference replacement",
+      "formal signatures and visual target decision",
+      "production adoption, protected scope review, separate formal release authorization"
+    ],
+    "performance": "BELOW_60_SOFTWARE_GL; device untested",
+    "hardware": "NOT_RUN: physical iPad, display, projector, GPU, real credentials, user archive migration"
+  },
+  "notClaimed": [
+    "exact stylistic identity",
+    "every parameter combination",
+    "native E10 3D",
+    "device timing",
+    "real BYOK",
+    "production deployment",
+    "formal certification"
+  ]
+}

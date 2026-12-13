@@ -1,6 +1,6 @@
 {
   "purpose": "User-authorized isolated cloud product verification. No main, deployment, credentials or formal approvals.",
-  "status": "ACTIVE",
+  "status": "HISTORICAL_INTAKE__SEE_FINAL_STATUS",
   "mission": "f9a6a4dd46fdf6b71ee77cdf55171f6034ce39bd",
   "actualParent": "07c403fcd8ce7ba279f842904cf4e9d77e5bdbd3",
   "independent": "55488ed4b27a35c299cb7d528f3394cc8a441050",
@@ -25,5 +25,6 @@
     "B4 archival pin is not current identity",
     "prior software GPU target missed",
     "0/4 original graphic approvals; 176/258 formal entries"
-  ]
+  ],
+  "intakeStatus": "ACTIVE"
 }
