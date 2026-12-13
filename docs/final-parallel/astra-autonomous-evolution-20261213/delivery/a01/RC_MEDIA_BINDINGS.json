@@ -1,0 +1,383 @@
+{
+  "schema": "physforge.public-artifacts/1",
+  "asOf": "2026-12-13T10:57:49.816Z",
+  "branch": "cloud/v4-astra-autonomous-a01-20261213",
+  "repository": "riyuewuxing/PhysForge",
+  "formal": false,
+  "meaning": "Exact public originals, including failed jobs. Workflow SHA ≠ product SHA. A digest verifies bytes; job status is not acceptance.",
+  "entries": [
+    {
+      "label": "rc-teacher",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "8c084c7b21344dc1188b03bda648f056a4c43579",
+      "run": 49099451843,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099451843",
+      "jobs": [
+        [
+          151033985564,
+          "classroom (root, 10)",
+          "success"
+        ],
+        [
+          151033985689,
+          "classroom (pages, 3)",
+          "success"
+        ],
+        [
+          151033985694,
+          "classroom (root, 1)",
+          "success"
+        ],
+        [
+          151033985710,
+          "classroom (root, 6)",
+          "success"
+        ],
+        [
+          151033985726,
+          "classroom (pages, 1)",
+          "success"
+        ],
+        [
+          151033985750,
+          "classroom (pages, 2)",
+          "success"
+        ],
+        [
+          151033985753,
+          "classroom (pages, 0)",
+          "success"
+        ],
+        [
+          151033985756,
+          "classroom (root, 2)",
+          "success"
+        ],
+        [
+          151033985757,
+          "classroom (root, 7)",
+          "success"
+        ],
+        [
+          151033985768,
+          "classroom (root, 5)",
+          "success"
+        ],
+        [
+          151033985774,
+          "classroom (root, 3)",
+          "success"
+        ],
+        [
+          151033985786,
+          "classroom (root, 4)",
+          "success"
+        ],
+        [
+          151033985832,
+          "classroom (root, 8)",
+          "success"
+        ],
+        [
+          151033985841,
+          "classroom (root, 9)",
+          "success"
+        ],
+        [
+          151033985903,
+          "classroom (root, 0)",
+          "success"
+        ],
+        [
+          151033987013,
+          "classroom (pages, 5)",
+          "success"
+        ],
+        [
+          151033987034,
+          "classroom (pages, 4)",
+          "success"
+        ],
+        [
+          151033987037,
+          "classroom (pages, 9)",
+          "success"
+        ],
+        [
+          151033987049,
+          "classroom (pages, 7)",
+          "success"
+        ],
+        [
+          151033987053,
+          "classroom (pages, 6)",
+          "success"
+        ],
+        [
+          151033987077,
+          "classroom (pages, 8)",
+          "success"
+        ],
+        [
+          151033987086,
+          "classroom (pages, 10)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670765127,
+          "name": "a01-rc-teacher-pages-1",
+          "bytes": 40698269,
+          "sha256": "f17ea3f1b254b0cadb22bff74a0ef0920ef99893d09f4364daeb52344566ccb2",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:50:42.001Z",
+          "expires": "2027-01-07T10:49:45Z"
+        },
+        {
+          "id": 16670642160,
+          "name": "a01-rc-teacher-pages-3",
+          "bytes": 40070571,
+          "sha256": "2d88c6df212f4a6e55487014746c769706f872e6ef30172056574468cddd284c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:52:13.530Z",
+          "expires": "2027-01-07T10:50:31Z"
+        },
+        {
+          "id": 16670605541,
+          "name": "a01-rc-teacher-root-3",
+          "bytes": 40415193,
+          "sha256": "8a303204bbf7b92081e6eb611a227976b56e965c7ca0e40c9a4a085d0f4980b6",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:43:34.648Z",
+          "expires": "2027-01-07T10:43:06Z"
+        },
+        {
+          "id": 16670561275,
+          "name": "a01-rc-teacher-root-2",
+          "bytes": 40902162,
+          "sha256": "cf26d788b2fe9db60341701cf7b787eff136b95591e6d8ec5a291b2468b08af1",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:43:41.175Z",
+          "expires": "2027-01-07T10:42:55Z"
+        },
+        {
+          "id": 16670501345,
+          "name": "a01-rc-teacher-root-7",
+          "bytes": 44000257,
+          "sha256": "00613ddfff46421a1346ce357f4ccea00527f3d78c621df70fe7202ba1361156",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:49:20.872Z",
+          "expires": "2027-01-07T10:46:59Z"
+        },
+        {
+          "id": 16670417322,
+          "name": "a01-rc-teacher-root-9",
+          "bytes": 37103717,
+          "sha256": "2135813044b6e653ba7f7b40bf6ec466fec49510ef17f17e6bd0f930f8763818",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:46:50.826Z",
+          "expires": "2027-01-07T10:46:22Z"
+        },
+        {
+          "id": 16670392694,
+          "name": "a01-rc-teacher-pages-10",
+          "bytes": 37432758,
+          "sha256": "2d039fee4ea2d2d3a5c594862bf5c1bd005a5b07dd367711b6ba02dcd8cda92c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:55:59.689Z",
+          "expires": "2027-01-07T10:55:46Z"
+        },
+        {
+          "id": 16670367489,
+          "name": "a01-rc-teacher-root-5",
+          "bytes": 39085491,
+          "sha256": "3f8d4c9aa566406dd41d4705209c3005fb2546f5a0f54c168068295adefb55b0",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:46:56.951Z",
+          "expires": "2027-01-07T10:46:02Z"
+        },
+        {
+          "id": 16670319269,
+          "name": "a01-rc-teacher-pages-9",
+          "bytes": 37089439,
+          "sha256": "3f9abddaf6d62a204d9389f70453c0c1316ae7acee02b22d3fe8447da8af7c21",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:56:07.003Z",
+          "expires": "2027-01-07T10:55:15Z"
+        },
+        {
+          "id": 16670282077,
+          "name": "a01-rc-teacher-root-10",
+          "bytes": 37337143,
+          "sha256": "d59cb4a89efea4e2ccaee577e3047e9ce7c5bdff2bdaad27527d512eef8952b1",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:50:48.342Z",
+          "expires": "2027-01-07T10:49:22Z"
+        },
+        {
+          "id": 16670259127,
+          "name": "a01-rc-teacher-pages-5",
+          "bytes": 40748127,
+          "sha256": "565908699e0e4042e307b89652247ce80a35c1290dd9393363ec8fb8292daa05",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:53:39.829Z",
+          "expires": "2027-01-07T10:52:35Z"
+        },
+        {
+          "id": 16670254231,
+          "name": "a01-rc-teacher-pages-8",
+          "bytes": 36581105,
+          "sha256": "fbdb37a375a0d11dbe4e03ef78481f09797d468a8401677f0b7bebbd7261787c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:56:20.525Z",
+          "expires": "2027-01-07T10:53:40Z"
+        },
+        {
+          "id": 16670227204,
+          "name": "a01-rc-teacher-root-6",
+          "bytes": 43880823,
+          "sha256": "cfdd965e3eb2ca4846175bfa212e00baef25ba304943621a34bc6124725d9cb5",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:47:04.329Z",
+          "expires": "2027-01-07T10:46:18Z"
+        },
+        {
+          "id": 16670162497,
+          "name": "a01-rc-teacher-root-0",
+          "bytes": 44441966,
+          "sha256": "bbea8faee776834c8209019343913e2c66b7e459e9b8b5702400a78634aae77a",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:45:39.439Z",
+          "expires": "2027-01-07T10:43:17Z"
+        },
+        {
+          "id": 16670147640,
+          "name": "a01-rc-teacher-root-4",
+          "bytes": 38581002,
+          "sha256": "dd53d61303e8224f0af9c34a48748206780541f204f11575ff57b7a511c97eb2",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:45:51.628Z",
+          "expires": "2027-01-07T10:43:20Z"
+        },
+        {
+          "id": 16670093961,
+          "name": "a01-rc-teacher-pages-2",
+          "bytes": 41122082,
+          "sha256": "786c83f776374ba7744bfb76f1fa807f754c1510281997c2b83a2ca12b3e5a13",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:50:58.841Z",
+          "expires": "2027-01-07T10:49:25Z"
+        },
+        {
+          "id": 16670089626,
+          "name": "a01-rc-teacher-pages-4",
+          "bytes": 38699330,
+          "sha256": "0808df00439037091eb7373b7ec1be3afa0fab7a8cc74720841b54882fa14e38",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:53:52.884Z",
+          "expires": "2027-01-07T10:52:34Z"
+        },
+        {
+          "id": 16670074734,
+          "name": "a01-rc-teacher-pages-6",
+          "bytes": 44759742,
+          "sha256": "64594a20acc14ecf61d0d82fa06406fbcb29dea6cd9cb21d4db5b377770dfdc1",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:53:59.213Z",
+          "expires": "2027-01-07T10:52:57Z"
+        },
+        {
+          "id": 16669963897,
+          "name": "a01-rc-teacher-pages-7",
+          "bytes": 43860056,
+          "sha256": "0dde1d00323d623aaf171ce456971ef99eec63b6576053d36c7e6681f350ff29",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:56:28.497Z",
+          "expires": "2027-01-07T10:53:30Z"
+        },
+        {
+          "id": 16669683198,
+          "name": "a01-rc-teacher-root-8",
+          "bytes": 36597280,
+          "sha256": "f39df18afdc7d1b5402a38a05e366b69379baae4b1b0fdac8d113c5e1923f39a",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:47:17.636Z",
+          "expires": "2027-01-07T10:46:17Z"
+        },
+        {
+          "id": 16669678776,
+          "name": "a01-rc-teacher-pages-0",
+          "bytes": 44084027,
+          "sha256": "2b0e6291b82f57961cdf57c945e813911b49066d3e4a9c5e3c077ffa3e02b99b",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:51:05.531Z",
+          "expires": "2027-01-07T10:50:09Z"
+        },
+        {
+          "id": 16669344376,
+          "name": "a01-rc-teacher-root-1",
+          "bytes": 40651724,
+          "sha256": "ad8d1f01eaa58d89a1fbba583f97be74180d4ea304cb5f9ce2edf1c6478a6c4a",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:45:58.450Z",
+          "expires": "2027-01-07T10:43:20Z"
+        }
+      ]
+    },
+    {
+      "label": "rc-pacing",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "6f9087657708f2a1323d44acb123b1fabf04a613",
+      "run": 49100309722,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100309722",
+      "jobs": [
+        [
+          151036673175,
+          "classroom (root)",
+          "success"
+        ],
+        [
+          151036673347,
+          "classroom (pages)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670222413,
+          "name": "a01-rc-pacing-pages",
+          "bytes": 13101,
+          "sha256": "2bcb35d8dee402a44702fa89e080d2d7e86b35e577f02dc149c7e7b3fc7298cf",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:51:21.465Z",
+          "expires": "2027-01-07T10:50:50Z"
+        },
+        {
+          "id": 16670074359,
+          "name": "a01-rc-pacing-root",
+          "bytes": 20810,
+          "sha256": "2d3a55dde2319eb4e3659904c02e2414cd5e34c4daaa0420b6be7840cc8e893a",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:51:32.673Z",
+          "expires": "2027-01-07T10:51:03Z"
+        }
+      ]
+    },
+    {
+      "label": "final-pacing",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "6c99f441498c53042d3a722de66b335fdc67cbfb",
+      "run": 49100573042,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49100573042",
+      "jobs": [
+        [
+          151037489727,
+          "classroom (root)",
+          "success"
+        ],
+        [
+          151037489991,
+          "classroom (pages)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670870642,
+          "name": "a01-final-pacing-root",
+          "bytes": 127351,
+          "sha256": "dfd2c0e8acc7b144706a831ca2b69d3856245e98791da6f2994bba45e1174945",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:54:31.898Z",
+          "expires": "2027-01-07T10:53:30Z"
+        },
+        {
+          "id": 16669894084,
+          "name": "a01-final-pacing-pages",
+          "bytes": 128025,
+          "sha256": "cef77e3ddad95384ce1411194825bc27ef2c6760ac69662ea97b6a3b9b8f07a4",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:54:41.703Z",
+          "expires": "2027-01-07T10:53:52Z"
+        }
+      ]
+    }
+  ],
+  "count": 26,
+  "bytes": 888431551
+}

@@ -1,0 +1,4002 @@
+{
+ "schema": "physforge/rc/teacher/v1",
+ "origin": {
+  "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+  "build": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+  "workflow": "8c084c7b21344dc1188b03bda648f056a4c43579",
+  "run": 49099451843,
+  "sourceWeb": 16670430492
+ },
+ "audit": "Every listed key at / and /PhysForge/ had six actual downloads and two retained source frames decompressed. ZIP CRC/path, exact member SHA and byte count rechecked. Files and metadata under evidence/teacher/<model>/<preset>/ and evidence/teacher/report.json. Passive first 5: no commands and no exports. Camera switch E10: actual Web 2D selection, not 3D video.",
+ "artifacts": "RC_MEDIA_BINDINGS.json",
+ "columns": [
+  "artifactId",
+  "part",
+  "state",
+  "browserPresentedFrames",
+  "ffmpegDecodedFrames",
+  "exposures"
+ ],
+ "summary": {
+  "objects": 2640,
+  "objectsBytes": 507771060,
+  "sourceFrames": 880,
+  "sourceFramesBytes": 580684458,
+  "HELD_ARTIFACTS": 138,
+  "presented": 16094,
+  "decoded": 21445,
+  "LIVE_ARTIFACTS": 302
+ },
+ "pairedExact": {
+  "diagram.svg": 220,
+  "print6x.png": 220,
+  "tikz.tex": 220,
+  "preset.json": 220,
+  "movie.webm": 0,
+  "strobe.png": 86,
+  "start.png": 208,
+  "end.png": 88
+ },
+ "rows": {
+  "builder-circuit-mna/divider-lamp-measurement": {
+   "pages": [
+    16670765127,
+    1,
+    "HELD_ARTIFACTS",
+    83,
+    117,
+    1
+   ],
+   "root": [
+    16669344376,
+    1,
+    "HELD_ARTIFACTS",
+    79,
+    113,
+    1
+   ]
+  },
+  "stse-em-devices-suite/hall-electron-vs-hole": {
+   "pages": [
+    16670765127,
+    1,
+    "HELD_ARTIFACTS",
+    98,
+    116,
+    1
+   ],
+   "root": [
+    16669344376,
+    1,
+    "HELD_ARTIFACTS",
+    15,
+    23,
+    1
+   ]
+  },
+  "builder-circuit-mna/bridge-capacitor-polarity": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ]
+  },
+  "mech-conical-turntable/turntable-a-dominant": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    22,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ]
+  },
+  "em-lc-rlc-oscillation/lc-lossless-resonance": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    17,
+    12
+   ]
+  },
+  "mech-shm-resonance/damped-phase-spiral": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    15,
+    20,
+    12
+   ]
+  },
+  "em-transformer-grid/grid-10x-reference": {
+   "pages": [
+    16670765127,
+    1,
+    "HELD_ARTIFACTS",
+    76,
+    107,
+    1
+   ],
+   "root": [
+    16669344376,
+    1,
+    "HELD_ARTIFACTS",
+    88,
+    114,
+    1
+   ]
+  },
+  "em-ac-field-oscilloscope/square-wave-four-phases": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    9,
+    16,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    9,
+    15,
+    12
+   ]
+  },
+  "em-capacitor-millikan/millikan-oil-drop-balance": {
+   "pages": [
+    16670765127,
+    1,
+    "HELD_ARTIFACTS",
+    75,
+    113,
+    1
+   ],
+   "root": [
+    16669344376,
+    1,
+    "HELD_ARTIFACTS",
+    92,
+    109,
+    1
+   ]
+  },
+  "mech-collision-recoil/oblique-grazing": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    7,
+    13,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    9,
+    15,
+    12
+   ]
+  },
+  "builder-custom-ode-lab/kepler-elliptical-orbit": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "em-electrostatic-field/deflection-capacitor-tube": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    15,
+    16,
+    12
+   ]
+  },
+  "em-transformer-grid/multi-tap-open-load": {
+   "pages": [
+    16670765127,
+    1,
+    "HELD_ARTIFACTS",
+    84,
+    115,
+    1
+   ],
+   "root": [
+    16669344376,
+    1,
+    "HELD_ARTIFACTS",
+    79,
+    112,
+    1
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-refraction-snell": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    19,
+    20,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ]
+  },
+  "em-wireframe-rotation/faraday-copper-disk": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ]
+  },
+  "mech-spring-separation/spring-initial-release": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    17,
+    19,
+    12
+   ]
+  },
+  "comp-rigid-rolling-slip/bowling-backspin-return": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    18,
+    20,
+    12
+   ]
+  },
+  "mech-conical-turntable/turntable-friction-flip": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    18,
+    20,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ]
+  },
+  "mech-spring-separation/spring-recontact": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ]
+  },
+  "thermo-cycles-kinetic-md/kinetic-md-300-maxwell": {
+   "pages": [
+    16670765127,
+    1,
+    "LIVE_ARTIFACTS",
+    14,
+    17,
+    12
+   ],
+   "root": [
+    16669344376,
+    1,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ]
+  },
+  "mech-kinematics-chase/brake-safe-margin": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    19,
+    24,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    19,
+    23,
+    12
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-parallel-only": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    20,
+    24,
+    12
+   ]
+  },
+  "mech-conical-turntable/conical-pendulum-rest": {
+   "pages": [
+    16670642160,
+    3,
+    "HELD_ARTIFACTS",
+    13,
+    21,
+    1
+   ],
+   "root": [
+    16670605541,
+    3,
+    "HELD_ARTIFACTS",
+    85,
+    110,
+    1
+   ]
+  },
+  "wave-vibration-coupling/standing-wave-nodes": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    16,
+    17,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ]
+  },
+  "optics-wave-interference/grating-single-slit": {
+   "pages": [
+    16670642160,
+    3,
+    "HELD_ARTIFACTS",
+    81,
+    115,
+    1
+   ],
+   "root": [
+    16670605541,
+    3,
+    "HELD_ARTIFACTS",
+    89,
+    116,
+    1
+   ]
+  },
+  "em-capacitor-millikan/capacitor-reference-double-gap": {
+   "pages": [
+    16670642160,
+    3,
+    "HELD_ARTIFACTS",
+    76,
+    114,
+    1
+   ],
+   "root": [
+    16670605541,
+    3,
+    "HELD_ARTIFACTS",
+    86,
+    115,
+    1
+   ]
+  },
+  "builder-circuit-mna/rc-discharging-curve": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    17,
+    22,
+    12
+   ]
+  },
+  "mech-constrained-velocity/ladder-sliding-wall": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    21,
+    25,
+    12
+   ]
+  },
+  "mech-collision-recoil/oblique-equal-mass-elastic": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    12,
+    15,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    10,
+    15,
+    12
+   ]
+  },
+  "thermo-cycles-kinetic-md/md-400-pollen": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    19,
+    20,
+    12
+   ]
+  },
+  "em-transformer-grid/high-voltage-10x-vs-20x": {
+   "pages": [
+    16670642160,
+    3,
+    "HELD_ARTIFACTS",
+    92,
+    109,
+    1
+   ],
+   "root": [
+    16670605541,
+    3,
+    "HELD_ARTIFACTS",
+    73,
+    102,
+    1
+   ]
+  },
+  "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox": {
+   "pages": [
+    16670642160,
+    3,
+    "HELD_ARTIFACTS",
+    92,
+    110,
+    1
+   ],
+   "root": [
+    16670605541,
+    3,
+    "HELD_ARTIFACTS",
+    84,
+    112,
+    1
+   ]
+  },
+  "mech-shm-resonance/undamped-resonance": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    14,
+    17,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    17,
+    19,
+    12
+   ]
+  },
+  "comp-rigid-rolling-slip/solid-sphere-slip-to-roll": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "thermo-cycles-kinetic-md/rect-pv-wide": {
+   "pages": [
+    16670642160,
+    3,
+    "HELD_ARTIFACTS",
+    84,
+    115,
+    1
+   ],
+   "root": [
+    16670605541,
+    3,
+    "HELD_ARTIFACTS",
+    91,
+    115,
+    1
+   ]
+  },
+  "em-electrostatic-field/uniform-equal-potential": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    15,
+    21,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "em-wireframe-rotation/wireframe-offgrid-flux": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    15,
+    17,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ]
+  },
+  "mech-block-conveyor/conveyor-misconception-positive-friction": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    12,
+    16,
+    12
+   ]
+  },
+  "em-eddy-vortex-field/outer-region-1overr-decay": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ]
+  },
+  "mech-constrained-velocity/wedge-vertical-rod": {
+   "pages": [
+    16670642160,
+    3,
+    "LIVE_ARTIFACTS",
+    15,
+    20,
+    12
+   ],
+   "root": [
+    16670605541,
+    3,
+    "LIVE_ARTIFACTS",
+    14,
+    16,
+    12
+   ]
+  },
+  "em-lc-rlc-oscillation/lc-free-energy-exchange": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    9,
+    13,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    8,
+    18,
+    12
+   ]
+  },
+  "em-3d-magnetic-fields/finite-solenoid-3d": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    11,
+    14,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    23,
+    26,
+    12
+   ]
+  },
+  "wave-vibration-coupling/doppler-two-branches": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    14,
+    19,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    13,
+    15,
+    12
+   ]
+  },
+  "builder-circuit-mna/rc-charging-curve": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    22,
+    27,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    21,
+    23,
+    12
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-red-below-cutoff": {
+   "root": [
+    16670561275,
+    2,
+    "HELD_ARTIFACTS",
+    88,
+    117,
+    1
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "HELD_ARTIFACTS",
+    91,
+    118,
+    1
+   ]
+  },
+  "optics-wave-interference/newton-dense-outer-rings": {
+   "root": [
+    16670561275,
+    2,
+    "HELD_ARTIFACTS",
+    86,
+    110,
+    1
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "HELD_ARTIFACTS",
+    94,
+    113,
+    1
+   ]
+  },
+  "mech-dynamic-equilibrium/dead-knot-triangle": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    23,
+    28,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    16,
+    21,
+    12
+   ]
+  },
+  "em-wireframe-rotation/disk-driven-power": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    14,
+    18,
+    12
+   ]
+  },
+  "em-ac-generator-rms/duty-square-wave-rms": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    19,
+    24,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    22,
+    26,
+    12
+   ]
+  },
+  "mech-spring-separation/horizontal-natural-length-sep": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    20,
+    23,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    15,
+    21,
+    12
+   ]
+  },
+  "em-wireframe-rotation/dual-opposite-field-2x-emf": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    16,
+    21,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    16,
+    21,
+    12
+   ]
+  },
+  "em-electrostatic-field/equal-same-sign-charges": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    12,
+    15,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    19,
+    25,
+    12
+   ]
+  },
+  "em-eddy-vortex-field/eddy-solid-vs-slotted-pendulum": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    19,
+    20,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    20,
+    24,
+    12
+   ]
+  },
+  "mech-block-conveyor/conveyor-horizontal-startup": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    14,
+    22,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    21,
+    25,
+    12
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-single-slit-diffraction": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    18,
+    23,
+    12
+   ]
+  },
+  "em-electrostatic-field/deflection-negative-charge": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    19,
+    25,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    23,
+    27,
+    12
+   ]
+  },
+  "builder-mechanics-lab/incline-slide-impact": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    19,
+    21,
+    12
+   ]
+  },
+  "exp-mechanics-error-lab/af-heavy-hanger-bend": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    30,
+    45,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    26,
+    43,
+    12
+   ]
+  },
+  "thermo-piston-gas-laws/cylinder-cooling-hit-pin": {
+   "root": [
+    16670561275,
+    2,
+    "LIVE_ARTIFACTS",
+    15,
+    21,
+    12
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "LIVE_ARTIFACTS",
+    20,
+    24,
+    12
+   ]
+  },
+  "optics-wave-interference/air-wedge-concave-defect": {
+   "root": [
+    16670561275,
+    2,
+    "HELD_ARTIFACTS",
+    92,
+    117,
+    1
+   ],
+   "pages": [
+    16670093961,
+    2,
+    "HELD_ARTIFACTS",
+    98,
+    117,
+    1
+   ]
+  },
+  "optics-wave-interference/newtons-rings-standard": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    90,
+    126,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    86,
+    119,
+    1
+   ]
+  },
+  "em-3d-magnetic-fields/finite-wire-reverse": {
+   "root": [
+    16670501345,
+    7,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ]
+  },
+  "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    11,
+    18,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    21,
+    44,
+    1
+   ]
+  },
+  "optics-wave-interference/wedge-convex-defect": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    34,
+    52,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    16,
+    24,
+    1
+   ]
+  },
+  "mech-vertical-circular/inner-loop-subcritical": {
+   "root": [
+    16670501345,
+    7,
+    "LIVE_ARTIFACTS",
+    22,
+    27,
+    12
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ]
+  },
+  "builder-custom-ode-lab/harmonic-undamped": {
+   "root": [
+    16670501345,
+    7,
+    "LIVE_ARTIFACTS",
+    22,
+    29,
+    12
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "LIVE_ARTIFACTS",
+    20,
+    24,
+    12
+   ]
+  },
+  "thermo-piston-gas-laws/pump-zero-stroke": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    75,
+    115,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    72,
+    113,
+    1
+   ]
+  },
+  "thermo-piston-gas-laws/mercury-tube-inverted-spill": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    85,
+    118,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    82,
+    115,
+    1
+   ]
+  },
+  "comp-chaos-normal-coriolis/coriolis-rotating-disk": {
+   "root": [
+    16670501345,
+    7,
+    "LIVE_ARTIFACTS",
+    22,
+    26,
+    12
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "LIVE_ARTIFACTS",
+    14,
+    18,
+    12
+   ]
+  },
+  "em-transformer-grid/multi-tap-dual-secondary": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    81,
+    113,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    80,
+    117,
+    1
+   ]
+  },
+  "em-transformer-grid/primary-resistor-parallel-users": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    89,
+    120,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    78,
+    108,
+    1
+   ]
+  },
+  "thermo-piston-gas-laws/mercury-spill-conserved": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    79,
+    113,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    76,
+    115,
+    1
+   ]
+  },
+  "mech-collision-recoil/elastic-1d-heavy-hits-light": {
+   "root": [
+    16670501345,
+    7,
+    "LIVE_ARTIFACTS",
+    8,
+    15,
+    12
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "LIVE_ARTIFACTS",
+    6,
+    12,
+    12
+   ]
+  },
+  "wave-vibration-coupling/doppler-moving-source": {
+   "root": [
+    16670501345,
+    7,
+    "LIVE_ARTIFACTS",
+    21,
+    26,
+    12
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "LIVE_ARTIFACTS",
+    19,
+    22,
+    12
+   ]
+  },
+  "thermo-cycles-kinetic-md/carnot-crossed-reservoirs": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    89,
+    113,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    84,
+    116,
+    1
+   ]
+  },
+  "optics-wave-interference/air-wedge-flat-fringes": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    87,
+    114,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    79,
+    114,
+    1
+   ]
+  },
+  "em-transformer-grid/grid-infeasible-request": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    77,
+    114,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    79,
+    116,
+    1
+   ]
+  },
+  "optics-wave-interference/wedge-zero-angle": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    83,
+    118,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    78,
+    117,
+    1
+   ]
+  },
+  "optics-wave-interference/newton-bright-center": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    85,
+    119,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    77,
+    112,
+    1
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-sodium-violet": {
+   "root": [
+    16670501345,
+    7,
+    "HELD_ARTIFACTS",
+    87,
+    117,
+    1
+   ],
+   "pages": [
+    16669963897,
+    7,
+    "HELD_ARTIFACTS",
+    78,
+    113,
+    1
+   ]
+  },
+  "modern-nuclear-recoil-decay/half-life-mc-ensemble": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    13,
+    21,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    8,
+    15,
+    12
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-negative-field": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    13,
+    16,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    18,
+    24,
+    12
+   ]
+  },
+  "comp-relativity-quantum-tunneling/minkowski-lorentz-twins": {
+   "root": [
+    16670417322,
+    9,
+    "HELD_ARTIFACTS",
+    96,
+    116,
+    1
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "HELD_ARTIFACTS",
+    48,
+    71,
+    1
+   ]
+  },
+  "mech-constrained-velocity/boat-dock-winch": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    13,
+    18,
+    12
+   ]
+  },
+  "builder-mechanics-lab/inelastic-collision": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    13,
+    17,
+    12
+   ]
+  },
+  "mech-dynamic-equilibrium/similar-triangle-support": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    12,
+    19,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    20,
+    25,
+    12
+   ]
+  },
+  "em-eddy-vortex-field/vortex-neutral-crossing": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    24,
+    30,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ]
+  },
+  "mech-shm-resonance/large-angle-nonisochronous": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    17,
+    19,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ]
+  },
+  "em-wireframe-rotation/disk-reverse-drive": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    10,
+    17,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    13,
+    19,
+    12
+   ]
+  },
+  "em-capacitor-millikan/millikan-rise-contact": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    44,
+    65,
+    4
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    41,
+    60,
+    4
+   ]
+  },
+  "mech-vertical-circular/inner-loop-side-turn": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    11,
+    14,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    20,
+    25,
+    12
+   ]
+  },
+  "mech-dynamic-equilibrium/fixed-rod-support-moment": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    14,
+    18,
+    12
+   ]
+  },
+  "exp-mechanics-error-lab/af-ideal-compensated-origin": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    28,
+    43,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    25,
+    44,
+    12
+   ]
+  },
+  "mech-block-conveyor/conveyor-inclined-downward-break": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    19,
+    21,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    13,
+    18,
+    12
+   ]
+  },
+  "em-ac-generator-rms/sawtooth-wave-rms": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    22,
+    26,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ]
+  },
+  "mech-conical-turntable/turntable-breakout": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    15,
+    22,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    17,
+    23,
+    12
+   ]
+  },
+  "wave-vibration-coupling/doppler-offaxis": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    16,
+    21,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-series-resonance-peak": {
+   "root": [
+    16670417322,
+    9,
+    "LIVE_ARTIFACTS",
+    11,
+    17,
+    12
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "optics-wave-interference/grating-rational-missing": {
+   "root": [
+    16670417322,
+    9,
+    "HELD_ARTIFACTS",
+    83,
+    115,
+    1
+   ],
+   "pages": [
+    16670319269,
+    9,
+    "HELD_ARTIFACTS",
+    97,
+    117,
+    1
+   ]
+  },
+  "modern-rutherford-bohr/bohr-photon-vs-electron-excitation": {
+   "pages": [
+    16670392694,
+    10,
+    "HELD_ARTIFACTS",
+    83,
+    120,
+    1
+   ],
+   "root": [
+    16670282077,
+    10,
+    "HELD_ARTIFACTS",
+    75,
+    112,
+    1
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-3d-helical-pitch": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    20,
+    26,
+    12
+   ]
+  },
+  "em-wireframe-rotation/triangle-loop-linear-emf": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    13,
+    17,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    10,
+    12,
+    12
+   ]
+  },
+  "em-ac-generator-rms/full-wave-rectifier-rms": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    16,
+    17,
+    12
+   ]
+  },
+  "mech-collision-recoil/oblique-miss": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    9,
+    17,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    8,
+    16,
+    12
+   ]
+  },
+  "optics-wave-interference/grating-overlap-invalid": {
+   "pages": [
+    16670392694,
+    10,
+    "HELD_ARTIFACTS",
+    82,
+    114,
+    1
+   ],
+   "root": [
+    16670282077,
+    10,
+    "HELD_ARTIFACTS",
+    85,
+    112,
+    1
+   ]
+  },
+  "thermo-piston-gas-laws/pump-injection-stages": {
+   "pages": [
+    16670392694,
+    10,
+    "HELD_ARTIFACTS",
+    84,
+    118,
+    1
+   ],
+   "root": [
+    16670282077,
+    10,
+    "HELD_ARTIFACTS",
+    87,
+    116,
+    1
+   ]
+  },
+  "thermo-cycles-kinetic-md/rect-pv-thermo-cycle": {
+   "pages": [
+    16670392694,
+    10,
+    "HELD_ARTIFACTS",
+    79,
+    113,
+    1
+   ],
+   "root": [
+    16670282077,
+    10,
+    "HELD_ARTIFACTS",
+    77,
+    107,
+    1
+   ]
+  },
+  "builder-mechanics-lab/ideal-spring-oscillator": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ]
+  },
+  "thermo-piston-gas-laws/mercury-horizontal-reference": {
+   "pages": [
+    16670392694,
+    10,
+    "HELD_ARTIFACTS",
+    82,
+    115,
+    1
+   ],
+   "root": [
+    16670282077,
+    10,
+    "HELD_ARTIFACTS",
+    83,
+    112,
+    1
+   ]
+  },
+  "mech-spring-separation/incline-spring-sep": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    18,
+    20,
+    12
+   ]
+  },
+  "em-electrostatic-field/uniform-reordered-potential": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ]
+  },
+  "wave-vibration-coupling/causal-wavefront-left": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    19,
+    21,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    14,
+    19,
+    12
+   ]
+  },
+  "mech-shm-resonance/small-angle-pendulum-reference": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ]
+  },
+  "optics-wave-interference/grating-missing-order-3": {
+   "pages": [
+    16670392694,
+    10,
+    "HELD_ARTIFACTS",
+    78,
+    112,
+    1
+   ],
+   "root": [
+    16670282077,
+    10,
+    "HELD_ARTIFACTS",
+    83,
+    113,
+    1
+   ]
+  },
+  "mech-shm-resonance/zero-angle-equilibrium": {
+   "pages": [
+    16670392694,
+    10,
+    "HELD_ARTIFACTS",
+    82,
+    114,
+    1
+   ],
+   "root": [
+    16670282077,
+    10,
+    "HELD_ARTIFACTS",
+    83,
+    113,
+    1
+   ]
+  },
+  "wave-vibration-coupling/causal-wavefront-startup": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    19,
+    23,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ]
+  },
+  "em-eddy-vortex-field/vortex-zero-ramp": {
+   "pages": [
+    16670392694,
+    10,
+    "HELD_ARTIFACTS",
+    78,
+    108,
+    1
+   ],
+   "root": [
+    16670282077,
+    10,
+    "HELD_ARTIFACTS",
+    85,
+    116,
+    1
+   ]
+  },
+  "mech-vertical-circular/inner-loop-critical": {
+   "pages": [
+    16670392694,
+    10,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ],
+   "root": [
+    16670282077,
+    10,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ]
+  },
+  "comp-chaos-normal-coriolis/chaos-double-pendulum": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    25,
+    31,
+    12
+   ]
+  },
+  "em-3d-magnetic-fields/helmholtz-uniform-core-3d": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    13,
+    17,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    11,
+    15,
+    12
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-overlap-invalid": {
+   "root": [
+    16670367489,
+    5,
+    "HELD_ARTIFACTS",
+    17,
+    23,
+    1
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "HELD_ARTIFACTS",
+    95,
+    114,
+    1
+   ]
+  },
+  "wave-vibration-coupling/interference-causal-two-arrivals": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    16,
+    22,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-detuned-driven": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    19,
+    26,
+    12
+   ]
+  },
+  "em-eddy-vortex-field/vortex-negative-charge": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    14,
+    17,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    15,
+    22,
+    12
+   ]
+  },
+  "mech-constrained-velocity/dual-rope-asymmetric": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    19,
+    30,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    26,
+    36,
+    12
+   ]
+  },
+  "em-electrostatic-field/dipole-opposite-charges": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    22,
+    24,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    14,
+    18,
+    12
+   ]
+  },
+  "mech-vertical-circular/smooth-dome-derail": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    21,
+    24,
+    12
+   ]
+  },
+  "mech-dynamic-equilibrium/active-pulley-symmetry": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    19,
+    23,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    21,
+    26,
+    12
+   ]
+  },
+  "builder-circuit-mna/closed-power-short-circuit": {
+   "root": [
+    16670367489,
+    5,
+    "HELD_ARTIFACTS",
+    71,
+    109,
+    1
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "HELD_ARTIFACTS",
+    85,
+    115,
+    1
+   ]
+  },
+  "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    10,
+    16,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    11,
+    15,
+    12
+   ]
+  },
+  "builder-custom-ode-lab/lagrangian-driven-pendulum": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ]
+  },
+  "comp-chaos-normal-coriolis/coupled-normal-modes-beat": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    19,
+    21,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ]
+  },
+  "em-transformer-grid/grid-zero-power": {
+   "root": [
+    16670367489,
+    5,
+    "HELD_ARTIFACTS",
+    72,
+    105,
+    1
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "HELD_ARTIFACTS",
+    83,
+    115,
+    1
+   ]
+  },
+  "comp-rigid-rolling-slip/four-rigid-bodies-incline-race": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    17,
+    19,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ]
+  },
+  "builder-custom-ode-lab/nonlinear-duffing-expr": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    19,
+    21,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    23,
+    27,
+    12
+   ]
+  },
+  "mech-projectile-coupling/semicircle-trough-hit": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    20,
+    22,
+    12
+   ]
+  },
+  "mech-collision-recoil/boat-person-recoil": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    10,
+    16,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    8,
+    11,
+    12
+   ]
+  },
+  "em-ac-generator-rms/sine-ac-neutral-plane": {
+   "root": [
+    16670367489,
+    5,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ],
+   "pages": [
+    16670259127,
+    5,
+    "LIVE_ARTIFACTS",
+    22,
+    26,
+    12
+   ]
+  },
+  "thermo-piston-gas-laws/cylinder-pin-detach": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    25,
+    34,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    17,
+    23,
+    12
+   ]
+  },
+  "em-3d-magnetic-fields/single-loop-biot-savart": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    11,
+    14,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ]
+  },
+  "thermo-piston-gas-laws/vacuum-pump-boyle-strokes": {
+   "pages": [
+    16670254231,
+    8,
+    "HELD_ARTIFACTS",
+    92,
+    118,
+    1
+   ],
+   "root": [
+    16669683198,
+    8,
+    "HELD_ARTIFACTS",
+    88,
+    118,
+    1
+   ]
+  },
+  "em-lc-rlc-oscillation/lc-zero-excitation": {
+   "pages": [
+    16670254231,
+    8,
+    "HELD_ARTIFACTS",
+    87,
+    120,
+    1
+   ],
+   "root": [
+    16669683198,
+    8,
+    "HELD_ARTIFACTS",
+    90,
+    114,
+    1
+   ]
+  },
+  "mech-shm-resonance/forced-resonance-peak": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    21,
+    25,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    22,
+    25,
+    12
+   ]
+  },
+  "builder-circuit-mna/closed-circuit-max-power": {
+   "pages": [
+    16670254231,
+    8,
+    "HELD_ARTIFACTS",
+    84,
+    111,
+    1
+   ],
+   "root": [
+    16669683198,
+    8,
+    "HELD_ARTIFACTS",
+    85,
+    115,
+    1
+   ]
+  },
+  "em-eddy-vortex-field/eddy-zero-damping": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    21,
+    25,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    18,
+    23,
+    12
+   ]
+  },
+  "builder-circuit-mna/series-parallel-branches": {
+   "pages": [
+    16670254231,
+    8,
+    "HELD_ARTIFACTS",
+    87,
+    115,
+    1
+   ],
+   "root": [
+    16669683198,
+    8,
+    "HELD_ARTIFACTS",
+    74,
+    103,
+    1
+   ]
+  },
+  "exp-mechanics-error-lab/af-under-compensated-f-intercept": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    27,
+    38,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    24,
+    39,
+    12
+   ]
+  },
+  "builder-mechanics-lab/atwood-udwadia-analytical": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    21,
+    29,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    20,
+    30,
+    12
+   ]
+  },
+  "em-electrostatic-field/deflection-plate-contact": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    24,
+    39,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    25,
+    36,
+    12
+   ]
+  },
+  "mech-vertical-circular/light-rod-full-loop": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    23,
+    28,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    19,
+    24,
+    12
+   ]
+  },
+  "mech-dynamic-equilibrium/hemisphere-suspended-rope": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    14,
+    20,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    20,
+    25,
+    12
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-double-slit-interference": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    14,
+    18,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ]
+  },
+  "mech-vertical-circular/outer-launch-release": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    18,
+    23,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    20,
+    26,
+    12
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-double-slit-fast": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ]
+  },
+  "mech-block-conveyor/plank-smooth-ground-momentum": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    20,
+    23,
+    12
+   ]
+  },
+  "wave-vibration-coupling/interference-in-phase": {
+   "pages": [
+    16670254231,
+    8,
+    "LIVE_ARTIFACTS",
+    11,
+    16,
+    12
+   ],
+   "root": [
+    16669683198,
+    8,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ]
+  },
+  "em-capacitor-millikan/top-plate-grounded-potential": {
+   "pages": [
+    16670254231,
+    8,
+    "HELD_ARTIFACTS",
+    90,
+    117,
+    1
+   ],
+   "root": [
+    16669683198,
+    8,
+    "HELD_ARTIFACTS",
+    74,
+    114,
+    1
+   ]
+  },
+  "em-capacitor-millikan/millikan-free-fall": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    36,
+    56,
+    4
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    44,
+    68,
+    4
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-negative-charge": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    19,
+    23,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    9,
+    15,
+    12
+   ]
+  },
+  "em-wireframe-rotation/rotating-rod-cutting": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    11,
+    15,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "thermo-cycles-kinetic-md/md-fast-sample": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "em-electrostatic-field/uniform-three-point-trisection": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    19,
+    22,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ]
+  },
+  "em-ac-generator-rms/dc-ac-superposition": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ]
+  },
+  "wave-vibration-coupling/interference-anti-phase-misconception": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    16,
+    19,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    22,
+    26,
+    12
+   ]
+  },
+  "em-capacitor-millikan/closed-switch-const-u": {
+   "root": [
+    16670227204,
+    6,
+    "HELD_ARTIFACTS",
+    83,
+    109,
+    1
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "HELD_ARTIFACTS",
+    83,
+    113,
+    1
+   ]
+  },
+  "em-ac-generator-rms/half-wave-rectifier-rms": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    13,
+    17,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    18,
+    22,
+    12
+   ]
+  },
+  "exp-mechanics-error-lab/af-over-compensated-a-intercept": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    20,
+    30,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    24,
+    35,
+    12
+   ]
+  },
+  "wave-vibration-coupling/doppler-sonic-boundary": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    19,
+    24,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    19,
+    24,
+    12
+   ]
+  },
+  "wave-vibration-coupling/transverse-slope-rule": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    11,
+    15,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    21,
+    26,
+    12
+   ]
+  },
+  "em-capacitor-millikan/open-switch-distance-invariant": {
+   "root": [
+    16670227204,
+    6,
+    "HELD_ARTIFACTS",
+    81,
+    111,
+    1
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "HELD_ARTIFACTS",
+    88,
+    117,
+    1
+   ]
+  },
+  "em-ac-field-oscilloscope/equivalent-gravity-tilted": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    9,
+    14,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    7,
+    13,
+    12
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-same-frequency-bright": {
+   "root": [
+    16670227204,
+    6,
+    "HELD_ARTIFACTS",
+    88,
+    115,
+    1
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "HELD_ARTIFACTS",
+    85,
+    117,
+    1
+   ]
+  },
+  "em-ac-field-oscilloscope/sine-wave-acceleration": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    7,
+    14,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    16,
+    21,
+    12
+   ]
+  },
+  "astro-orbital-mechanics/binary-lagrange-roche": {
+   "root": [
+    16670227204,
+    6,
+    "HELD_ARTIFACTS",
+    81,
+    105,
+    1
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "HELD_ARTIFACTS",
+    83,
+    114,
+    1
+   ]
+  },
+  "wave-vibration-coupling/standing-wave-node": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    20,
+    24,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    16,
+    22,
+    12
+   ]
+  },
+  "mech-kinematics-chase/catchup-acceleration": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    13,
+    19,
+    12
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-damped-decay": {
+   "root": [
+    16670227204,
+    6,
+    "LIVE_ARTIFACTS",
+    15,
+    17,
+    12
+   ],
+   "pages": [
+    16670074734,
+    6,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ]
+  },
+  "em-induction-double-rod/single-rod-battery-drive": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    11,
+    19,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    16,
+    21,
+    12
+   ]
+  },
+  "builder-optics-ray/tir-water-air": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    22,
+    27,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    17,
+    19,
+    12
+   ]
+  },
+  "em-ac-field-oscilloscope/equivalent-rod-compression": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    94,
+    118,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    69,
+    99,
+    1
+   ]
+  },
+  "builder-optics-ray/double-slit-interference": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    84,
+    118,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    76,
+    112,
+    1
+   ]
+  },
+  "exp-electrical-error-lab/emf-voltmeter-across-source": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    83,
+    114,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    10,
+    17,
+    1
+   ]
+  },
+  "builder-optics-ray/parallel-glass-slab": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    85,
+    113,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    71,
+    102,
+    1
+   ]
+  },
+  "builder-circuit-mna/nonlinear-lamp-iv": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    84,
+    113,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    85,
+    105,
+    1
+   ]
+  },
+  "exp-electrical-error-lab/caliper-micrometer-drill": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    81,
+    116,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    79,
+    116,
+    1
+   ]
+  },
+  "stse-em-devices-suite/flowmeter-open-circuit": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    82,
+    111,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    79,
+    106,
+    1
+   ]
+  },
+  "exp-electrical-error-lab/half-bias-rg-bias": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    83,
+    117,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    80,
+    113,
+    1
+   ]
+  },
+  "builder-optics-ray/thin-lens-real-image": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    82,
+    113,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    81,
+    112,
+    1
+   ]
+  },
+  "builder-optics-ray/prism-dispersion": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    86,
+    118,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    78,
+    115,
+    1
+   ]
+  },
+  "exp-electrical-error-lab/bulb-divider-vs-limit": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    96,
+    117,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    83,
+    115,
+    1
+   ]
+  },
+  "builder-optics-ray/optical-fiber": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    88,
+    115,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    74,
+    105,
+    1
+   ]
+  },
+  "em-electrostatic-field/deflection-neutral": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    79,
+    114,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    72,
+    105,
+    1
+   ]
+  },
+  "em-induction-double-rod/double-rod-constant-force": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    17,
+    19,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    18,
+    20,
+    12
+   ]
+  },
+  "em-induction-double-rod/single-rod-capacitor": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    13,
+    16,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    17,
+    22,
+    12
+   ]
+  },
+  "em-induction-double-rod/double-rod-momentum-conservation": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    14,
+    19,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    14,
+    17,
+    12
+   ]
+  },
+  "builder-mechanics-lab/newtons-cradle-chain": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    13,
+    17,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    13,
+    16,
+    12
+   ]
+  },
+  "mech-conical-turntable/turntable-balanced": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    19,
+    25,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    15,
+    17,
+    12
+   ]
+  },
+  "em-induction-double-rod/unequal-double-rod-momentum": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    10,
+    13,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    17,
+    20,
+    12
+   ]
+  },
+  "em-ac-field-oscilloscope/equivalent-gravity-zero": {
+   "root": [
+    16670162497,
+    0,
+    "HELD_ARTIFACTS",
+    91,
+    116,
+    1
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "HELD_ARTIFACTS",
+    80,
+    107,
+    1
+   ]
+  },
+  "em-induction-double-rod/single-rod-ideal-cap-constant-force": {
+   "root": [
+    16670162497,
+    0,
+    "LIVE_ARTIFACTS",
+    14,
+    20,
+    12
+   ],
+   "pages": [
+    16669678776,
+    0,
+    "LIVE_ARTIFACTS",
+    17,
+    18,
+    12
+   ]
+  },
+  "builder-mechanics-lab/elastic-equal-mass": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    9,
+    17,
+    12
+   ]
+  },
+  "em-3d-magnetic-fields/uniform-zero-field": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    11,
+    16,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    16,
+    18,
+    12
+   ]
+  },
+  "em-wireframe-rotation/circle-gradient-flux": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    13,
+    18,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    14,
+    18,
+    12
+   ]
+  },
+  "builder-circuit-mna/nonlinear-diode-iv": {
+   "root": [
+    16670147640,
+    4,
+    "HELD_ARTIFACTS",
+    94,
+    113,
+    1
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "HELD_ARTIFACTS",
+    91,
+    115,
+    1
+   ]
+  },
+  "mech-spring-separation/external-pull-early-sep": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    10,
+    15,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    15,
+    20,
+    12
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-critical-decay": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    21,
+    25,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ]
+  },
+  "wave-vibration-coupling/supersonic-mach-cone": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    23,
+    28,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    16,
+    21,
+    12
+   ]
+  },
+  "em-lc-rlc-oscillation/lc-lossless-detuned": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    19,
+    23,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    16,
+    20,
+    12
+   ]
+  },
+  "thermo-cycles-kinetic-md/carnot-ideal-cycle": {
+   "root": [
+    16670147640,
+    4,
+    "HELD_ARTIFACTS",
+    91,
+    113,
+    1
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "HELD_ARTIFACTS",
+    94,
+    116,
+    1
+   ]
+  },
+  "mech-spring-separation/spring-zero-tangent": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    14,
+    20,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ]
+  },
+  "modern-photoelectric-compton/photoelectric-shutter-closed": {
+   "root": [
+    16670147640,
+    4,
+    "HELD_ARTIFACTS",
+    87,
+    116,
+    1
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "HELD_ARTIFACTS",
+    91,
+    113,
+    1
+   ]
+  },
+  "wave-2d-ripple-fdtd/fdtd-obstacle-shadow-bend": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    17,
+    21,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ]
+  },
+  "mech-dynamic-equilibrium/hinged-rod-compression-tension": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    20,
+    23,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ]
+  },
+  "mech-collision-recoil/boat-zero-speed": {
+   "root": [
+    16670147640,
+    4,
+    "HELD_ARTIFACTS",
+    85,
+    117,
+    1
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "HELD_ARTIFACTS",
+    95,
+    118,
+    1
+   ]
+  },
+  "em-capacitor-millikan/capacitor-reversed-polarity": {
+   "root": [
+    16670147640,
+    4,
+    "HELD_ARTIFACTS",
+    91,
+    112,
+    1
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "HELD_ARTIFACTS",
+    93,
+    112,
+    1
+   ]
+  },
+  "mech-projectile-coupling/flat-throw-onto-37deg": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    15,
+    19,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    11,
+    14,
+    12
+   ]
+  },
+  "mech-kinematics-chase/both-braking-lock": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    15,
+    20,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ]
+  },
+  "em-lc-rlc-oscillation/rlc-overdamped-decay": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    14,
+    19,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ]
+  },
+  "em-eddy-vortex-field/betatron-vortex-acceleration": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    15,
+    18,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    18,
+    21,
+    12
+   ]
+  },
+  "mech-conical-turntable/conical-pendulum-steady": {
+   "root": [
+    16670147640,
+    4,
+    "LIVE_ARTIFACTS",
+    22,
+    24,
+    12
+   ],
+   "pages": [
+    16670089626,
+    4,
+    "LIVE_ARTIFACTS",
+    17,
+    23,
+    12
+   ]
+  }
+ }
+}
