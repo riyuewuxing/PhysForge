@@ -1,0 +1,149 @@
+name: 'PhysForge A04 · r15-platform'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-closure-a04-20261213']
+    paths: ['.github/workflows/v4-a04-r15-platform.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: 'c18f0e5bf56a51951c3934189d1f393c5c1a6fc6'
+  PF_UI_PRODUCT: '87a703a11e1a66922c37cb679a78ca746132e017'
+  PF_ART_SOURCE: 'ff3760a95d41c04b1565b34707f8f7a6970738d1'
+  PF_QA: 'docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa'
+  PF_PHASE: 'r15-platform'
+jobs:
+  browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: [{"browser":"chromium","host":"root","lane":0},{"browser":"chromium","host":"pages","lane":0}]
+    env:
+      PF_HOST: '${{ matrix.host }}'
+      PF_BROWSER: '${{ matrix.browser }}'
+      PF_LANE: '${{ matrix.lane }}'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/server.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/mount.mjs
+            /scripts/e2e-base-route-smoke.mjs
+            /scripts/audit-v4-p03-safe-pwa.mjs
+            /scripts/audit-v4-p03-safe-export.mjs
+            /simulations/registry.ts
+            /simulations/catalog.ts
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/vaultServer.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/routeServer.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/concurrent.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/provider.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/presenter.mjs
+      - name: Positive scripts only; verify original build and referenced parent
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-closure-a04-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(find simulations -type f|wc -l)" = 2 && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 14
+          for p in package.json pnpm-lock.yaml docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/server.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/mount.mjs scripts/e2e-base-route-smoke.mjs scripts/audit-v4-p03-safe-pwa.mjs scripts/audit-v4-p03-safe-export.mjs simulations/registry.ts simulations/catalog.ts docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/vaultServer.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/routeServer.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/concurrent.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/provider.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/presenter.mjs; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$PF_INPUT:$p")"
+          done
+          for p in apps packages simulations content scripts docs/ui-benchmark pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json vitest.config.ts; do
+            test "$(git rev-parse "$PF_ART_SOURCE:$p")" = "$(git rev-parse "$PF_UI_PRODUCT:$p")"
+          done
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir evidence
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Isolated browser test runtime
+        run: |
+          set -euo pipefail
+          pnpm install --ignore-scripts --frozen-lockfile
+          if [ "$PF_BROWSER" != chromium ]; then pnpm exec playwright install --with-deps "$PF_BROWSER"; fi
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a04-r15-complete-web
+          repository: riyuewuxing/PhysForge
+          run-id: 49135445247
+          github-token: ${{ github.token }}
+          path: bound
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+
+      - name: Isolated HTTP, true UI and visible per-entry failures
+        run: |
+          set -euo pipefail
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a03/NotoSansCJK-Regular.ttc"; fc-cache "$HOME/.local/share/fonts/a03"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+          node "$PF_QA/mount.mjs" link
+
+          cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
+          cp "$PF_QA/vaultServer.mjs" scripts/visual-audit.mjs
+          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+          export VITE_BASE_PATH="$PF_E2E_BASE_PATH" PF_ROUTE_PREFLIGHT_OUT=artifacts/route
+          for s in concurrent provider presenter; do cp "$PF_QA/$s.mjs" scripts/; done
+          export PF_SHELL_EXPECTED_ENTRY=$(node -p 'require("./evidence/mount.json").entry') PF_VAULT_VARIANT="candidate-$PF_HOST" PF_TARGET_PRODUCT="$PF_UI_PRODUCT"
+          failures=0
+          for script in e2e-base-route-smoke audit-v4-p03-safe-pwa audit-v4-p03-safe-export concurrent provider presenter; do
+            if node "scripts/$script.mjs" > "evidence/$script.log" 2>&1; then
+              echo "$script passed"
+            else
+              tail -50 "evidence/$script.log"
+              failures=$((failures+1))
+            fi
+          done
+          test "$failures" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a04-r15-platform-${{ matrix.browser }}-${{ matrix.host }}-${{ matrix.lane }}
+          path: |
+            evidence/
+            artifacts/
+            synthetic/
+          retention-days: 30
+          if-no-files-found: error
