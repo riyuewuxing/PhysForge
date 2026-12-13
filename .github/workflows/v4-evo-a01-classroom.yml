@@ -1,11 +1,11 @@
-name: 'PhysForge A01 rc-pacing · browser on bound distributions only'
+name: 'PhysForge A01 final-pacing · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '434fb86da94e241812af4698cedf3ed0dd36c617'
+  PF_INPUT: '7693d59d377e292d146c076e259c2c5c00da4e16'
   PF_UI_PRODUCT: 'c9d3aa500c6ac9c95e9a0b72168bef781cc1781b'
   PF_ART_SOURCE: '2b58f5e2d1ad78e64e3954b42507839e87fb589f'
   PF_PHASE: 'complete'
@@ -58,7 +58,7 @@ jobs:
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs)" = "42595cf83ef654ca418fdc2ba42a31828030c8a9"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/realClock.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/realClock.mjs)" = "b52d8422010048c681cb3368a9f3d3cfa324ed46"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/realClock.mjs)" = "44fb512cab322bce3fa2e623190ca31a465e61f6"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
           test ! -e simulations
@@ -103,11 +103,11 @@ jobs:
           mkdir -p scripts apps/web
           cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
           if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
-          node "$PF_QA/realClock.mjs"
+          PF_CLOCK_BROWSER=default node "$PF_QA/realClock.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-rc-pacing-${{ matrix.host }}
+          name: a01-final-pacing-${{ matrix.host }}
           path: |
             evidence/
             artifacts/
