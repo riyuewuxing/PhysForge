@@ -1,0 +1,150 @@
+{
+  "root": {
+    "id": 16671300932,
+    "workflow": "53765d059531e6053d968c2b52d7cc7c50e3e9bc",
+    "run": 49101517506,
+    "mount": {
+      "source": "ab5ffe4dc0e3265323c84117b2a833563e3239c0",
+      "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+      "base": "/",
+      "entry": "/assets/index-CHJhkwdA.js",
+      "gzip": 348980,
+      "count": 651,
+      "manifestSha256": "70b73843ff939492ea25512a78c19a3b3930aa608f71651c881e041c80dc004d",
+      "ruler": [
+        "assets/RulerToolboxOverlay-wiZjD-2A.js"
+      ],
+      "initialScripts": [
+        "/assets/index-CHJhkwdA.js",
+        "/registerSW.js"
+      ]
+    },
+    "checks": [
+      "real service worker controls route and precache",
+      "real UI saves one IndexedDB record",
+      "offline reload still controlled",
+      "IndexedDB exact persisted record after offline reload",
+      "actual offline UI ZIP download",
+      "offline lazy model switch and new real record",
+      "fresh context actual ZIP import restores exact user record",
+      "import persisted after fresh reload",
+      "zero page/console/external/HTTP errors"
+    ],
+    "objects": [
+      {
+        "key": "strobe",
+        "name": "strobe-em-induction-double-rod-strobe.png",
+        "bytes": 120655,
+        "sha256": "f6d5fee799e3b09eca3e68ec16f8e021ea1d0c41738b05a36773e7b2b7fa34b0"
+      },
+      {
+        "key": "recording",
+        "name": "recording-em-induction-double-rod-recording.webm",
+        "bytes": 98858,
+        "sha256": "b533b85226eae6ccd167f605a133606dd2f26e5a552c172c97fc2d2c3107c495"
+      },
+      {
+        "key": "diagram",
+        "name": "diagram-em-induction-double-rod-diagram.svg",
+        "bytes": 12303,
+        "sha256": "b36d25e59b59a04036d8a286c173eb4a0e2dbc687ef2a47c954f38927a81773b"
+      },
+      {
+        "key": "typeset",
+        "name": "typeset-em-induction-double-rod.tex",
+        "bytes": 3019,
+        "sha256": "6bddccc1479acf5c7f0cd334343015f6813795e7f006218a961c903ecfda0aba"
+      },
+      {
+        "key": "annotation",
+        "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+        "bytes": 704572,
+        "sha256": "90b9c05e2aa4e730ebc07c1fbb47ee9ebbc017a3e3681c41eabaa5045f9642d0"
+      }
+    ],
+    "morph": [
+      "em-3d-magnetic-fields",
+      "em-induction-double-rod"
+    ],
+    "routes": [
+      "default-e04",
+      "p04-double-pendulum",
+      "p04-minkowski"
+    ],
+    "crossOrigin": 404
+  },
+  "pages": {
+    "id": 16671236088,
+    "workflow": "53765d059531e6053d968c2b52d7cc7c50e3e9bc",
+    "run": 49101517506,
+    "mount": {
+      "source": "ab5ffe4dc0e3265323c84117b2a833563e3239c0",
+      "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-BoaBEBNo.js",
+      "gzip": 349002,
+      "count": 651,
+      "manifestSha256": "9797d455c2391c9fc3d4ef7ab274208b922f9b2551f20eb46c64e5b1c1bc86d9",
+      "ruler": [
+        "assets/RulerToolboxOverlay-CNxhqQJ-.js"
+      ],
+      "initialScripts": [
+        "/PhysForge/assets/index-BoaBEBNo.js",
+        "/PhysForge/registerSW.js"
+      ]
+    },
+    "checks": [
+      "real service worker controls route and precache",
+      "real UI saves one IndexedDB record",
+      "offline reload still controlled",
+      "IndexedDB exact persisted record after offline reload",
+      "actual offline UI ZIP download",
+      "offline lazy model switch and new real record",
+      "fresh context actual ZIP import restores exact user record",
+      "import persisted after fresh reload",
+      "zero page/console/external/HTTP errors"
+    ],
+    "objects": [
+      {
+        "key": "strobe",
+        "name": "strobe-em-induction-double-rod-strobe.png",
+        "bytes": 121292,
+        "sha256": "8f750cd18ddceb2ad0be7b66b8e01a959d624fe4c59b90f09966d738cc40c7cc"
+      },
+      {
+        "key": "recording",
+        "name": "recording-em-induction-double-rod-recording.webm",
+        "bytes": 75882,
+        "sha256": "6f7bc0deccd95e32da5d6b19bec57b607a6934aed03ecb76411feaffacfc8e1d"
+      },
+      {
+        "key": "diagram",
+        "name": "diagram-em-induction-double-rod-diagram.svg",
+        "bytes": 12303,
+        "sha256": "e278a794a6567c718edbf44c07a025fb25da7e8ee623e0c6e2dcbb19d00e4a0c"
+      },
+      {
+        "key": "typeset",
+        "name": "typeset-em-induction-double-rod.tex",
+        "bytes": 3019,
+        "sha256": "84ed13b9c9eb28ccd5f51466c5620f7345353652351a25d5010e410461e7f76c"
+      },
+      {
+        "key": "annotation",
+        "name": "annotation-physforge-em-induction-double-rod-annotated.png",
+        "bytes": 704542,
+        "sha256": "c9477235094ed76a6e68a3a96e03e041e58b6a13be2b02b9a2427ab17121169e"
+      }
+    ],
+    "morph": [
+      "em-3d-magnetic-fields",
+      "em-induction-double-rod"
+    ],
+    "routes": [
+      "default-e04",
+      "p04-double-pendulum",
+      "p04-minkowski"
+    ],
+    "crossOrigin": 404
+  }
+}

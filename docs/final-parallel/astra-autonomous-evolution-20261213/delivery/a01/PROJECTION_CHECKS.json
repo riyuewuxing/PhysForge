@@ -1,0 +1,836 @@
+{
+ "scope": "Additional control pass on the expanded 13+2 origins, not a second denominator of complete lessons. Controls remain on / and /PhysForge/, camera 2D teacher mode only, Web 1440x900. O01 and B3 target presentation mode only. Bohr 4K desktop is not active in this export path. All outputs retained.",
+ "product": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+ "browser": {
+  "product": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+  "source": "2577ab8d8476e9d2e28c17c63f34cfa71434c1a4",
+  "hosts": {
+   "root": {
+    "classroom": {
+     "id": 16670920660,
+     "runner": "c81c84f6e4f6451ca19d99f345750d0a27e6e49d",
+     "engine": "158.0.8127.88",
+     "tests": 24,
+     "tags": [
+      "measure-0",
+      "measure-1",
+      "measure-2",
+      "measure-3",
+      "measure-4",
+      "measure-5",
+      "measure-6",
+      "measure-7",
+      "measure-8",
+      "measure-9",
+      "measure-10",
+      "measure-11",
+      "static-0",
+      "static-1",
+      "static-2",
+      "static-3",
+      "real-motion",
+      "offline-reload",
+      "presentation",
+      "limited",
+      "01_workbench_em",
+      "02_optics_clean",
+      "03_circuit_mna",
+      "04_fullscreen_3d"
+     ],
+     "measurement": {
+      "ratio": 2.0884187686466196,
+      "paintSamples": 9,
+      "span": 1229
+     }
+    },
+    "catalog": [
+     {
+      "w": 1024,
+      "h": 571,
+      "clockFamilies": 6,
+      "palettes": [
+       [
+        17,
+        6.272571620292543
+       ],
+       [
+        17,
+        5.130727239232387
+       ]
+      ]
+     },
+     {
+      "w": 1729,
+      "h": 863,
+      "clockFamilies": 6,
+      "palettes": [
+       [
+        17,
+        6.272571620292543
+       ],
+       [
+        17,
+        5.130727239232387
+       ]
+      ]
+     }
+    ],
+    "rail": [
+     {
+      "t": 0.9999999999999977,
+      "x": 2.429351568222046,
+      "ySpeed": 0,
+      "energy": 13.905363514423644
+     },
+     {
+      "t": 3.000000000000044,
+      "x": 8.429597854614258,
+      "ySpeed": -11.065701484680176,
+      "energy": 13.84790567273334
+     }
+    ],
+    "presenter": {
+     "id": 16671195240,
+     "runner": "1eedbb687dce9532b56627c92a5834db47152809",
+     "checks": 8,
+     "shots": 4
+    },
+    "synthetic": {
+     "provider": {
+      "checks": {
+       "deployment": "NOT_RUN",
+       "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+       "fixtureEndToEnd": "PASS",
+       "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+      },
+      "network": {
+       "gets": 2,
+       "posts": 2,
+       "unexpected": 0
+      }
+     },
+     "vault": {
+      "checks": {
+       "offlineTool": "PASS",
+       "importUnlockSwitch": "PASS",
+       "refreshAndForget": "PASS",
+       "cloudCiphertextFixture": "PASS"
+      },
+      "network": {
+       "requests": 0,
+       "paidCalls": 0,
+       "blocked": 0
+      }
+     },
+     "concurrent": {
+      "checks": {
+       "staleImport": "PASS_OLD_RESULT_DISCARDED",
+       "concurrentBusy": "PASS_CURRENT_READ_REMAINS_BUSY",
+       "latestAndForget": "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+       "external": "NO_REQUESTS",
+       "realByok": "NOT_RUN"
+      }
+     }
+    },
+    "platform": {
+     "id": 16670384635,
+     "runner": "7364b8a4c6950f3046c3ae7ef4a9f9093a0ec843",
+     "entry": "/assets/index-4ZmcBH3G.js",
+     "gzip": 348986,
+     "route": 3,
+     "pwa": [
+      "real service worker controls route and precache",
+      "real UI saves one IndexedDB record",
+      "offline reload still controlled",
+      "IndexedDB exact persisted record after offline reload",
+      "actual offline UI ZIP download",
+      "offline lazy model switch and new real record",
+      "fresh context actual ZIP import restores exact user record",
+      "import persisted after fresh reload",
+      "zero page/console/external/HTTP errors"
+     ],
+     "realObjects": 5,
+     "hybridMorph": [
+      "em-3d-magnetic-fields",
+      "em-induction-double-rod"
+     ]
+    }
+   },
+   "pages": {
+    "classroom": {
+     "id": 16670268887,
+     "runner": "c81c84f6e4f6451ca19d99f345750d0a27e6e49d",
+     "engine": "158.0.8127.88",
+     "tests": 20,
+     "tags": [
+      "measure-0",
+      "measure-1",
+      "measure-2",
+      "measure-3",
+      "measure-4",
+      "measure-5",
+      "measure-6",
+      "measure-7",
+      "measure-8",
+      "measure-9",
+      "measure-10",
+      "measure-11",
+      "static-0",
+      "static-1",
+      "static-2",
+      "static-3",
+      "real-motion",
+      "offline-reload",
+      "presentation",
+      "limited"
+     ],
+     "measurement": {
+      "ratio": 2.0062086199346,
+      "paintSamples": 9,
+      "span": 1293.8999999999942
+     }
+    },
+    "catalog": [
+     {
+      "w": 1024,
+      "h": 571,
+      "clockFamilies": 6,
+      "palettes": [
+       [
+        17,
+        6.272571620292543
+       ],
+       [
+        17,
+        5.130727239232387
+       ]
+      ]
+     },
+     {
+      "w": 1729,
+      "h": 863,
+      "clockFamilies": 6,
+      "palettes": [
+       [
+        17,
+        6.272571620292543
+       ],
+       [
+        17,
+        5.130727239232387
+       ]
+      ]
+     }
+    ],
+    "rail": [
+     {
+      "t": 0.9999999999999977,
+      "x": 2.429351568222046,
+      "ySpeed": 0,
+      "energy": 13.905363514423644
+     },
+     {
+      "t": 3.000000000000044,
+      "x": 8.429597854614258,
+      "ySpeed": -11.065701484680176,
+      "energy": 13.84790567273334
+     }
+    ],
+    "presenter": {
+     "id": 16671135504,
+     "runner": "1eedbb687dce9532b56627c92a5834db47152809",
+     "checks": 8,
+     "shots": 4
+    },
+    "synthetic": {
+     "provider": {
+      "checks": {
+       "deployment": "NOT_RUN",
+       "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+       "fixtureEndToEnd": "PASS",
+       "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+      },
+      "network": {
+       "gets": 2,
+       "posts": 2,
+       "unexpected": 0
+      }
+     },
+     "vault": {
+      "checks": {
+       "offlineTool": "PASS",
+       "importUnlockSwitch": "PASS",
+       "refreshAndForget": "PASS",
+       "cloudCiphertextFixture": "PASS"
+      },
+      "network": {
+       "requests": 0,
+       "paidCalls": 0,
+       "blocked": 0
+      }
+     },
+     "concurrent": {
+      "checks": {
+       "staleImport": "PASS_OLD_RESULT_DISCARDED",
+       "concurrentBusy": "PASS_CURRENT_READ_REMAINS_BUSY",
+       "latestAndForget": "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+       "external": "NO_REQUESTS",
+       "realByok": "NOT_RUN"
+      }
+     }
+    },
+    "platform": {
+     "id": 16670238816,
+     "runner": "7364b8a4c6950f3046c3ae7ef4a9f9093a0ec843",
+     "entry": "/PhysForge/assets/index-DZDgrQLg.js",
+     "gzip": 348987,
+     "route": 3,
+     "pwa": [
+      "real service worker controls route and precache",
+      "real UI saves one IndexedDB record",
+      "offline reload still controlled",
+      "IndexedDB exact persisted record after offline reload",
+      "actual offline UI ZIP download",
+      "offline lazy model switch and new real record",
+      "fresh context actual ZIP import restores exact user record",
+      "import persisted after fresh reload",
+      "zero page/console/external/HTTP errors"
+     ],
+     "realObjects": 5,
+     "hybridMorph": [
+      "em-3d-magnetic-fields",
+      "em-induction-double-rod"
+     ]
+    }
+   }
+  }
+ },
+ "photos": {
+  "records": [
+   {
+    "zip": 16669844088,
+    "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "workflow": "35cdc47b2d5c1339fec5e6d405c409a007c27a84",
+    "files": {
+     "01_workbench_em-actual.png": [
+      "7ae5db97977fcdc9a88a4653baec24d61ea1e70c2520786f177a616993128876",
+      256235
+     ],
+     "01_workbench_em-paired.png": [
+      "e6c6af12897f67a6a807c9fa975761998e8dc612c101a8aed53a29c40e2f3efc",
+      934127
+     ],
+     "01_workbench_em-wide.png": [
+      "f791b3f9d5b7783d687e0a16e7e3ec4f7ae3724d74f8873b35d9bd2a34880d1c",
+      497203
+     ],
+     "02_optics_clean-actual.png": [
+      "cf46f8237812cc952ab93021cbb1cf0a7b1fa2d5cc98bd9a07059ec7719e4779",
+      287417
+     ],
+     "02_optics_clean-paired.png": [
+      "1baf3b9b6f2c3e290d9b50140c23f397931c4321ce59bfa03e851e03f486cfe5",
+      1008563
+     ],
+     "02_optics_clean-wide.png": [
+      "69bd7c2c196e73132fa547dcc261892b6a222c1b18103a2ec462dbc43f5849d3",
+      589041
+     ],
+     "03_circuit_mna-actual.png": [
+      "659c13d3c021a190911b2586ccd4c01ce9476ab1ca155b439e4c5c904f81eadf",
+      297287
+     ],
+     "03_circuit_mna-paired.png": [
+      "aed367d14d2f89f38c227fbd3627f7ef34df536b89d94da16a721c9e9bf0bf6c",
+      1032481
+     ],
+     "03_circuit_mna-wide.png": [
+      "f9b501ef3c882c81644c777e7d7992b360440438d64b018acf7b0be4615db376",
+      591977
+     ],
+     "04_fullscreen_3d-actual.png": [
+      "a4c5789c6d3a00464ac0f68cba9f2a049bd8cbb6b0bfcae9e8f4008f42d4a661",
+      345518
+     ],
+     "04_fullscreen_3d-paired.png": [
+      "d1a8f8ee480e42d6cc7d33bae3f868a3c483922c3df0ba0e941fb3b8455014bf",
+      1342303
+     ],
+     "04_fullscreen_3d-wide.png": [
+      "38040282be6a3a95a2c2a76fcdbcf764bca34bc77895066e5102f3387bfbbefa",
+      707727
+     ]
+    }
+   },
+   {
+    "zip": 16670920660,
+    "product": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+    "workflow": "c81c84f6e4f6451ca19d99f345750d0a27e6e49d",
+    "files": {
+     "01_workbench_em-actual.png": [
+      "7ae5db97977fcdc9a88a4653baec24d61ea1e70c2520786f177a616993128876",
+      256235
+     ],
+     "01_workbench_em-paired.png": [
+      "e6c6af12897f67a6a807c9fa975761998e8dc612c101a8aed53a29c40e2f3efc",
+      934127
+     ],
+     "01_workbench_em-wide.png": [
+      "f791b3f9d5b7783d687e0a16e7e3ec4f7ae3724d74f8873b35d9bd2a34880d1c",
+      497203
+     ],
+     "02_optics_clean-actual.png": [
+      "cf46f8237812cc952ab93021cbb1cf0a7b1fa2d5cc98bd9a07059ec7719e4779",
+      287417
+     ],
+     "02_optics_clean-paired.png": [
+      "1baf3b9b6f2c3e290d9b50140c23f397931c4321ce59bfa03e851e03f486cfe5",
+      1008563
+     ],
+     "02_optics_clean-wide.png": [
+      "69bd7c2c196e73132fa547dcc261892b6a222c1b18103a2ec462dbc43f5849d3",
+      589041
+     ],
+     "03_circuit_mna-actual.png": [
+      "659c13d3c021a190911b2586ccd4c01ce9476ab1ca155b439e4c5c904f81eadf",
+      297287
+     ],
+     "03_circuit_mna-paired.png": [
+      "aed367d14d2f89f38c227fbd3627f7ef34df536b89d94da16a721c9e9bf0bf6c",
+      1032481
+     ],
+     "03_circuit_mna-wide.png": [
+      "f9b501ef3c882c81644c777e7d7992b360440438d64b018acf7b0be4615db376",
+      591977
+     ],
+     "04_fullscreen_3d-actual.png": [
+      "a4c5789c6d3a00464ac0f68cba9f2a049bd8cbb6b0bfcae9e8f4008f42d4a661",
+      345518
+     ],
+     "04_fullscreen_3d-paired.png": [
+      "d1a8f8ee480e42d6cc7d33bae3f868a3c483922c3df0ba0e941fb3b8455014bf",
+      1342303
+     ],
+     "04_fullscreen_3d-wide.png": [
+      "38040282be6a3a95a2c2a76fcdbcf764bca34bc77895066e5102f3387bfbbefa",
+      707727
+     ]
+    }
+   }
+  ],
+  "matching": [
+   "01_workbench_em-actual.png",
+   "01_workbench_em-paired.png",
+   "01_workbench_em-wide.png",
+   "02_optics_clean-actual.png",
+   "02_optics_clean-paired.png",
+   "02_optics_clean-wide.png",
+   "03_circuit_mna-actual.png",
+   "03_circuit_mna-paired.png",
+   "03_circuit_mna-wide.png",
+   "04_fullscreen_3d-actual.png",
+   "04_fullscreen_3d-paired.png",
+   "04_fullscreen_3d-wide.png"
+  ],
+  "formal": false
+ },
+ "cssGraph": [
+  {
+   "all": 651,
+   "css": [
+    [
+     "assets/index-DFnrcQz0.css",
+     "assets/index-DV2hHlnI.css",
+     915,
+     "1aa91faf22f45d9e5840276048219108133dacff80a0e08b67170cb9bc22db7e"
+    ]
+   ],
+   "document": "EXACT_AFTER_REFERENCES",
+   "host": "root",
+   "precache": 610,
+   "renamedJs": 175,
+   "same": 473,
+   "worker": "EXACT_CODE_AND_VERIFIED_PRECACHE_MEMBERSHIP"
+  },
+  {
+   "all": 651,
+   "css": [
+    [
+     "assets/index-BgiEPnWm.css",
+     "assets/index-O7IhrBfZ.css",
+     915,
+     "1aa91faf22f45d9e5840276048219108133dacff80a0e08b67170cb9bc22db7e"
+    ]
+   ],
+   "document": "EXACT_AFTER_REFERENCES",
+   "host": "pages",
+   "precache": 610,
+   "renamedJs": 175,
+   "same": 473,
+   "worker": "SAME_LOADER_AFTER_LOCAL_TABLE_RENAME_AND_VERIFIED_PRECACHE_MEMBERSHIP"
+  }
+ ],
+ "exportWorkflow": "32192327270eee3a92513672d8910db1a1cdd063",
+ "exportRun": 49100974476,
+ "exportAudit": {
+  "summary": {
+   "objects": 180,
+   "objectsBytes": 49825951,
+   "sourceFrames": 60,
+   "sourceFramesBytes": 40238177,
+   "LIVE_ARTIFACTS": 4,
+   "presented": 2328,
+   "decoded": 3047,
+   "HELD_ARTIFACTS": 26
+  },
+  "pairedExact": {
+   "diagram.svg": 15,
+   "print6x.png": 15,
+   "tikz.tex": 15,
+   "preset.json": 15,
+   "movie.webm": 0,
+   "strobe.png": 13,
+   "start.png": 15,
+   "end.png": 13
+  },
+  "rows": {
+   "builder-mechanics-lab/newtons-cradle-chain": {
+    "root": [
+     16670268910,
+     0,
+     "LIVE_ARTIFACTS",
+     13,
+     19,
+     12
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "LIVE_ARTIFACTS",
+     10,
+     17,
+     12
+    ]
+   },
+   "builder-optics-ray/parallel-glass-slab": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     82,
+     108,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     89,
+     113,
+     1
+    ]
+   },
+   "em-induction-double-rod/single-rod-battery-drive": {
+    "root": [
+     16670268910,
+     0,
+     "LIVE_ARTIFACTS",
+     21,
+     23,
+     12
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "LIVE_ARTIFACTS",
+     20,
+     27,
+     12
+    ]
+   },
+   "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     86,
+     114,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     90,
+     114,
+     1
+    ]
+   },
+   "optics-wave-interference/air-wedge-flat-fringes": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     88,
+     116,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     85,
+     115,
+     1
+    ]
+   },
+   "optics-wave-interference/air-wedge-concave-defect": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     94,
+     118,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     84,
+     112,
+     1
+    ]
+   },
+   "optics-wave-interference/newtons-rings-standard": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     83,
+     117,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     89,
+     114,
+     1
+    ]
+   },
+   "optics-wave-interference/grating-missing-order-3": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     85,
+     110,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     97,
+     113,
+     1
+    ]
+   },
+   "optics-wave-interference/wedge-zero-angle": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     83,
+     114,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     84,
+     113,
+     1
+    ]
+   },
+   "optics-wave-interference/wedge-convex-defect": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     87,
+     115,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     87,
+     116,
+     1
+    ]
+   },
+   "optics-wave-interference/newton-bright-center": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     90,
+     118,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     89,
+     115,
+     1
+    ]
+   },
+   "optics-wave-interference/grating-rational-missing": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     89,
+     114,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     100,
+     119,
+     1
+    ]
+   },
+   "optics-wave-interference/grating-single-slit": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     81,
+     111,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     85,
+     113,
+     1
+    ]
+   },
+   "optics-wave-interference/grating-overlap-invalid": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     84,
+     115,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     82,
+     115,
+     1
+    ]
+   },
+   "optics-wave-interference/newton-dense-outer-rings": {
+    "root": [
+     16670268910,
+     0,
+     "HELD_ARTIFACTS",
+     84,
+     105,
+     1
+    ],
+    "pages": [
+     16669744760,
+     0,
+     "HELD_ARTIFACTS",
+     87,
+     114,
+     1
+    ]
+   }
+  }
+ },
+ "samePathsAsFullSet": {
+  "summary": {
+   "diagram.svg": 30,
+   "print6x.png": 30,
+   "tikz.tex": 30,
+   "preset.json": 30,
+   "start.png": 30,
+   "strobe.png": 26,
+   "end.png": 26
+  },
+  "different": {
+   "movie.webm": [
+    "root:builder-mechanics-lab/newtons-cradle-chain",
+    "pages:builder-mechanics-lab/newtons-cradle-chain",
+    "root:builder-optics-ray/parallel-glass-slab",
+    "pages:builder-optics-ray/parallel-glass-slab",
+    "root:em-induction-double-rod/single-rod-battery-drive",
+    "pages:em-induction-double-rod/single-rod-battery-drive",
+    "root:modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+    "pages:modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+    "root:optics-wave-interference/air-wedge-flat-fringes",
+    "pages:optics-wave-interference/air-wedge-flat-fringes",
+    "root:optics-wave-interference/air-wedge-concave-defect",
+    "pages:optics-wave-interference/air-wedge-concave-defect",
+    "root:optics-wave-interference/newtons-rings-standard",
+    "pages:optics-wave-interference/newtons-rings-standard",
+    "root:optics-wave-interference/grating-missing-order-3",
+    "pages:optics-wave-interference/grating-missing-order-3",
+    "root:optics-wave-interference/wedge-zero-angle",
+    "pages:optics-wave-interference/wedge-zero-angle",
+    "root:optics-wave-interference/wedge-convex-defect",
+    "pages:optics-wave-interference/wedge-convex-defect",
+    "root:optics-wave-interference/newton-bright-center",
+    "pages:optics-wave-interference/newton-bright-center",
+    "root:optics-wave-interference/grating-rational-missing",
+    "pages:optics-wave-interference/grating-rational-missing",
+    "root:optics-wave-interference/grating-single-slit",
+    "pages:optics-wave-interference/grating-single-slit",
+    "root:optics-wave-interference/grating-overlap-invalid",
+    "pages:optics-wave-interference/grating-overlap-invalid",
+    "root:optics-wave-interference/newton-dense-outer-rings",
+    "pages:optics-wave-interference/newton-dense-outer-rings"
+   ],
+   "strobe.png": [
+    "root:builder-mechanics-lab/newtons-cradle-chain",
+    "pages:builder-mechanics-lab/newtons-cradle-chain",
+    "root:em-induction-double-rod/single-rod-battery-drive",
+    "pages:em-induction-double-rod/single-rod-battery-drive"
+   ],
+   "end.png": [
+    "root:builder-mechanics-lab/newtons-cradle-chain",
+    "pages:builder-mechanics-lab/newtons-cradle-chain",
+    "root:em-induction-double-rod/single-rod-battery-drive",
+    "pages:em-induction-double-rod/single-rod-battery-drive"
+   ]
+  }
+ },
+ "earlierPaperSameAcross8adfAndC9d3aa50": {
+  "same": {
+   "diagram.svg": 440,
+   "print6x.png": 440,
+   "tikz.tex": 440,
+   "preset.json": 440
+  },
+  "diff": {},
+  "miss": []
+ }
+}

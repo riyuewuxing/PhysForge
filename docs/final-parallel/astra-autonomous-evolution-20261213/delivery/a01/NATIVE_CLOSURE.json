@@ -1,0 +1,96 @@
+{
+ "schema": "physforge/native-closure/v1",
+ "result": "EQUIVALENT_NATIVE_NO_PRODUCT_CHANGE",
+ "before": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+ "after": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+ "uniqueProductDelta": {
+  "path": "apps/web/src/index.css",
+  "change": "append only",
+  "lines": 20,
+  "deletions": 0
+ },
+ "affectedWebFiles": [
+  "apps/web/src/index.css"
+ ],
+ "commits": 22,
+ "entries": {
+  "apps/singlefile-exporter/export.mjs": [
+   "4bd56f007a2130fddc86f84c25bd67384a000368",
+   "4bd56f007a2130fddc86f84c25bd67384a000368"
+  ],
+  "apps/singlefile-exporter/src/main.tsx": [
+   "28c2e6f341d21d73aa852711f106c76f1882785a",
+   "28c2e6f341d21d73aa852711f106c76f1882785a"
+  ],
+  "apps/singlefile-exporter/src/index.css": [
+   "e041d0aba7e087961e44e78303fe550ab79f7b16",
+   "e041d0aba7e087961e44e78303fe550ab79f7b16"
+  ],
+  "apps/singlefile-exporter/src/SingleFileApp.tsx": [
+   "d6606ea726601028ec73d1a64ea1c4e0fd8138a2",
+   "d6606ea726601028ec73d1a64ea1c4e0fd8138a2"
+  ],
+  "apps/web/src/main.tsx": [
+   "2ced7084077594f0f6b0d9e4fe53c34b221efc79",
+   "2ced7084077594f0f6b0d9e4fe53c34b221efc79"
+  ],
+  "apps/web/src/index.css": [
+   "1598f9e400feb2708a08c2b0ca800a9ab0f3ab05",
+   "2d5a4a0b091f0f4dd3263bd0e23f436ee3f354cf"
+  ]
+ },
+ "componentProof": {
+  "rebuiltProduct": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+  "source": "2577ab8d8476e9d2e28c17c63f34cfa71434c1a4",
+  "controlZip": 16670243113,
+  "controlZipSHA256": "4922a4014ca71b74ea499bd92b4a0bef88c211c4657c9f39d42da6f52bddb6ff",
+  "count": 15,
+  "comparison": "Three domains including all 13 presentation/label stocks plus E04 and B4. All original candidate pages authenticated by RC_NATIVE_INDEX.json and RC_BINDINGS.json. No use of unapproved inputs."
+ },
+ "rechecked": [
+  "builder-mechanics-lab/newtons-cradle-chain",
+  "builder-optics-ray/parallel-glass-slab",
+  "em-induction-double-rod/single-rod-battery-drive",
+  "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single",
+  "optics-wave-interference/air-wedge-flat-fringes",
+  "optics-wave-interference/air-wedge-concave-defect",
+  "optics-wave-interference/newtons-rings-standard",
+  "optics-wave-interference/grating-missing-order-3",
+  "optics-wave-interference/wedge-zero-angle",
+  "optics-wave-interference/wedge-convex-defect",
+  "optics-wave-interference/newton-bright-center",
+  "optics-wave-interference/grating-rational-missing",
+  "optics-wave-interference/grating-single-slit",
+  "optics-wave-interference/grating-overlap-invalid",
+  "optics-wave-interference/newton-dense-outer-rings"
+ ],
+ "exactBytes": {
+  "builder-mechanics-lab/newtons-cradle-chain.html": "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+  "builder-optics-ray/parallel-glass-slab.html": "51bb0ab40aa4963c6498a51b893f6bce78794d7140470e1f1bee9007c75a0f70",
+  "em-induction-double-rod/single-rod-battery-drive.html": "f5a2b4ca6c6863679688c64483a06b25c508b1e1d974d7178ae2d4d07417b52d",
+  "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single.html": "bff9e8bd75375777c56bca9248e52d7cac47b860458a5d59e1f7cf428ad08b52",
+  "optics-wave-interference/air-wedge-flat-fringes.html": "f7beaf768ce0efef9c71ebb0fcb198c32ec9be467d518b11bbd1803e7ca5dbb6",
+  "optics-wave-interference/air-wedge-concave-defect.html": "02265f9bd49231106105adccf93ce4f870791ef6233306080d9beecbd6b5fec7",
+  "optics-wave-interference/newtons-rings-standard.html": "f83c63281081ba775f5ac42a67426fa8e0ed86ac6e2c23c13f5d66687df9c11b",
+  "optics-wave-interference/grating-missing-order-3.html": "46942c1b5f7222493afab333de66c08be88351d476e502ba3028e88860fdc1dd",
+  "optics-wave-interference/wedge-zero-angle.html": "4eecc4462691719f26c16aaeeae769471bd45063a23f382441844aaa4e4b0fe0",
+  "optics-wave-interference/wedge-convex-defect.html": "c2c1db05a5697d8af90fa5e9f4bb46c0639ec30ce4a2fe936fd37389576bddae",
+  "optics-wave-interference/newton-bright-center.html": "ef8e6e43b5a40a52922722d19dd5eb0fc3b8e8bf5edf7cde6d88798163bba46b",
+  "optics-wave-interference/grating-rational-missing.html": "1f762f3c8913381b378350587509d069801d55ff5b0585c2118dab5a18c786e4",
+  "optics-wave-interference/grating-single-slit.html": "52b45b6b265974421f59ff66b93873ad88f3c6f838f2d806ff296bdce0e52270",
+  "optics-wave-interference/grating-overlap-invalid.html": "ef096ec0acb295843fa9df3d272ca2ab1c95bbcda579145fb426ab78eec87921",
+  "optics-wave-interference/newton-dense-outer-rings.html": "313ba775f511d6532757079497f3e8a5e9258c974c5c7b56ffa617c2cdf34328"
+ },
+ "basis": "Only Web index.css was appended to. The Web and single-file entry points each import their own sibling index.css. Single-file Vite builds use the exporter's own root with configFile:false. Neither entry nor the exporter nor the SDK, plugins, dependency lock, fonts or data changed between these products. No new import or scanner. Only delivery evidence and the two allowlisted workflows excluded from product diff. Rebuilding 15 controls produced exactly the same standalone bytes. No claim the other 210 were rebuilt.",
+ "further": {
+  "base": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+  "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+  "files": [
+   [
+    "apps/web/src/index.css",
+    2,
+    2
+   ]
+  ]
+ }
+}
