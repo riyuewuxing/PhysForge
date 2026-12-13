@@ -1,0 +1,143 @@
+name: 'PhysForge A05 · R21 independent reconstruction and hosted ZIP readback'
+on:
+  push:
+    branches: ['cloud/v4-astra-remaining-closure-a05-20261214']
+    paths: ['.github/workflows/v4-a05-r21-restore.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: 'daeaf04197b19ad9fe4b1f130e13eeb30b7250fb'
+  PF_UI_PRODUCT: '25cdf59d34d96a1b3c184cc2164509fab17027c6'
+  PF_KIT: 'docs/final-parallel/astra-remaining-closure-20261214/delivery/a05'
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/PACKAGE_RECIPE.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/LC-RLC.md
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/repack.py
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/RECONSTRUCT.json
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/reconstruct.py
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/START.html.txt
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/LESSONS.md.txt
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/INDEX.json
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/pages.json
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/root.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/finder.json
+      - name: Only tooling and the audited delivery recipe; no product checkout
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-remaining-closure-a05-20261214
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 11
+          for p in docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/PACKAGE_RECIPE.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/LC-RLC.md docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/repack.py docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/RECONSTRUCT.json docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/reconstruct.py docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/START.html.txt docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/LESSONS.md.txt docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/INDEX.json docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/pages.json docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/recovery/root.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/finder.json; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$PF_INPUT:$p")"
+          done
+          mkdir evidence inputs assembly
+      - name: Only second Web and equivalent six shards; no packaging or primary inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/riyuewuxing/PhysForge --jq .visibility)" = public
+          python3 - <<'PY'
+          import json,subprocess,pathlib,hashlib,os
+          recipe=json.loads((pathlib.Path(os.environ['PF_KIT'])/'recovery/RECONSTRUCT.json').read_text())
+          assert recipe['repo']==os.environ['GITHUB_REPOSITORY'] and recipe['product']==os.environ['PF_UI_PRODUCT']
+          ids={16692255836,16684823006,16685271483,16684868008,16685780283,16685555787,16684728229}
+          assert len(ids)==len(recipe['inputs'])==7 and {a['id'] for a in recipe['inputs'].values()}==ids
+          for key,data in recipe['inputs'].items():
+              aid=data['id'];url=f"repos/riyuewuxing/PhysForge/actions/artifacts/{aid}"
+              obj=json.loads(subprocess.check_output(['gh','api',url]))
+              assert not obj['expired'] and obj['id']==aid and obj['name']==data['name']
+              assert obj['digest']=='sha256:'+data['sha256'] and obj['size_in_bytes']==data['bytes']
+              run=obj['workflow_run'];expected=data['workflow']
+              assert run['id']==data['run'] and run['head_sha']==expected and run['repository_id']==run['head_repository_id']==1467289841
+              buf=subprocess.check_output(['gh','api',url+'/zip'])
+              assert len(buf)==data['bytes'] and hashlib.sha256(buf).hexdigest()==data['sha256']
+              (pathlib.Path('inputs')/(str(aid)+'.zip')).write_bytes(buf)
+              print(key,aid,expected,data['sha256'])
+          PY
+      - name: Recover 1551 members and both mirrors independently, verify bytes before fetching downloads
+        run: |
+          set -euo pipefail
+          file=assembly/PhysForge-V4-25cdf59d-classroom.zip
+          python3 "$PF_KIT/recovery/reconstruct.py" inputs "$file" | tee evidence/recovery.json
+          echo 'e15c34f9111d665d930dc6ea6301557563996debf9e9d9faa5c2383365f1413b  assembly/PhysForge-V4-25cdf59d-classroom.zip' | sha256sum -c -
+          python3 "$PF_KIT/qa/repack.py" "$file" "$(jq -r .sha256 evidence/recovery.json)" | tee evidence/mirrors.json
+          echo '0c31ced2b2409ce92212ddf1fe91727470e8741394e6b901eaef6c14c655bf18  assembly/PhysForge-V4-25cdf59d-classroom.tar.xz' | sha256sum -c -
+          echo '1240235906aae57f4ed3537e6440cbd0eda5f71d0ea04133aab3792f62a5ab78  assembly/PhysForge-V4-465538eb-three-native-lessons.zip' | sha256sum -c -
+          sha256sum assembly/* | tee evidence/manifest.sha256
+          wc -c assembly/* | tee evidence/bytes.txt
+      - name: Now independently fetch the public user downloads and compare every archived member
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/riyuewuxing/PhysForge --jq .visibility)" = public
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, subprocess, zipfile, io
+          answers=[]
+          with zipfile.ZipFile('assembly/PhysForge-V4-25cdf59d-classroom.zip') as frozen:
+              for expected in [{"id":16692126235,"size":305522756,"name":"PhysForge-V4-25cdf59d-classroom","digest":"sha256:60e5be428c4753f81f533a471543cae334f6aee31835c353e13e77c852be9f16"},{"id":16692066317,"size":46155466,"name":"a05-r21-classroom-lossless-downloads","digest":"sha256:7e26cff403d5835b05c1f2ef88e09acebb1162d8742553776829fa9d39e1b0a3"}]:
+                  aid=expected['id']
+                  url=f'repos/riyuewuxing/PhysForge/actions/artifacts/{aid}'
+                  meta=json.loads(subprocess.check_output(['gh','api',url]))
+                  assert not meta['expired'] and meta['name']==expected['name'] and meta['id']==aid
+                  assert meta['workflow_run']['id']==49151085588 and meta['workflow_run']['head_sha']=='712f5e7ca2ea2d42256596c76e110778eab9f6c1'
+                  assert meta['workflow_run']['repository_id']==meta['workflow_run']['head_repository_id']==1467289841
+                  raw=subprocess.check_output(['gh','api',url+'/zip'])
+                  assert len(raw)==meta['size_in_bytes']==expected['size']
+                  assert 'sha256:'+hashlib.sha256(raw).hexdigest()==meta['digest']==expected['digest']
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      names=z.namelist()
+                      assert len(names)==len(set(names)) and z.testzip() is None
+                      if aid==16692126235:
+                          assert len(names)==1551 and set(names)==set(frozen.namelist())
+                          assert all(z.read(n)==frozen.read(n) for n in names)
+                      else:
+                          assert aid==16692066317 and set(names)==set(["PhysForge-V4-25cdf59d-classroom.tar.xz","PhysForge-V4-465538eb-three-native-lessons.zip"])
+                          assert all(z.read(n)==(Path('assembly')/n).read_bytes() for n in names)
+                      answers.append(dict(**expected, membersCompared=len(names), crc='verified'))
+          assert sum(a['membersCompared'] for a in answers)==1553
+          data=json.dumps(dict(origin='712f5e7ca2ea2d42256596c76e110778eab9f6c1',run=49151085588,downloads=answers),indent=2)
+          print(data);Path('evidence/hosted-readback.json').write_text(data+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a05-r21-restore-receipt
+          path: evidence/
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhysForge-25cdf59d-recovered
+          path: assembly/PhysForge-V4-25cdf59d-classroom.tar.xz
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhysForge-25cdf59d-canonical
+          path: assembly/PhysForge-V4-25cdf59d-classroom.zip
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
