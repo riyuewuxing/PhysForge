@@ -94,8 +94,9 @@ try{
     const rect=await input.boundingBox();const target=rect.width*(Number(v)>4?.22:.82);
     await (touch?p.touchscreen.tap(rect.x+target,rect.y+rect.height/2):p.mouse.click(rect.x+target,rect.y+rect.height/2));await next(p);
     r.facts.slider=[v,await input.inputValue(),await b('app-shell').getAttribute('data-active-preset')];check(v!==r.facts.slider[1],'parameter tap did not update');
-    await go(ray);r.facts.ray=await shape(p);await photo('ray');check(await b('btn-play-pause').isDisabled(),'static clock');
+    await go(ray);r.facts.ray=await shape(p);await photo('ray');check(await b('btn-play-pause').isEnabled(),'actual optical sweep locked');
     await go(circuit);r.facts.circuit=await shape(p);await photo('circuit');
+    check(await b('btn-play-pause').isDisabled()&&await b('btn-step').isDisabled(),'static divider clock not locked');
     if(await b('btn-fullscreen-speech').isVisible()){await press(b('btn-fullscreen-speech'));await b('btn-exit-fullscreen-speech').waitFor();await photo('stage');r.facts.full=await p.evaluate(()=>!!document.fullscreenElement);await press(b('btn-exit-fullscreen-speech'));await b('topbar').waitFor();}
     await press(b('btn-tools-menu'));await b('tools-menu').waitFor();await photo('tools');
   });

@@ -2078,3 +2078,26 @@ input[type="range"].pf-slider::-moz-range-thumb {
     translate:3vw 0;
   }
 }
+
+/* Keyboard and touch affordance. No change to the enlarged classroom rails. */
+.pf-lesson-warning {
+  position:fixed; inset:clamp(78px,14vh,150px) auto auto 50%; z-index:55;
+  transform:translateX(-50%); width:max-content; max-width:94vw; padding:.65rem .9rem;
+  background:var(--pf-surface-elevated); color:var(--pf-text); border:1px solid var(--pf-border);
+  border-radius:14px; box-shadow:0 6px 32px #0005;
+}
+.pf-lesson-warning button {margin-left:1em;text-decoration:underline;min-height:44px;cursor:pointer}
+#root [data-testid="topbar"] :is([data-testid="btn-step"],[data-testid="menu-btn-step"],select,[data-testid="btn-strobe"]):disabled {
+  opacity:.48; cursor:not-allowed;
+}
+#root [data-testid="topbar"] button:disabled:hover {background-color:transparent}
+#root [data-testid="right-control-panel"] #preset-select:focus-visible {outline:2px solid var(--pf-accent);outline-offset:1px}
+@media (any-pointer:coarse) {
+  #root [data-testid="right-control-panel"] #preset-select,
+  #root [data-testid="btn-close-parameter-panel"] {min-height:44px}
+}
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-model-id="builder-circuit-mna"] [data-testid="b2-divider-readouts"]>*+* {
+    margin-top:0;
+  }
+}

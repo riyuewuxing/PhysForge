@@ -10,7 +10,7 @@ interface LeftCatalogSidebarProps {
   bigScreenMode: boolean;
   rightSidebarOpen: boolean;
   onToggleRightSidebar: () => void;
-  onSelectPlugin: (id: string) => void;
+  onSelectPlugin: (id: string,preset?:string) => void;
   onOpen: () => void;
   onClose: () => void;
   onOpenCommandPalette: () => void;
@@ -47,6 +47,22 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
   const [tagFilter, setTagFilter] = useState<'全部素养' | CurriculumTag>('全部素养');
   const [diffFilter, setDiffFilter] = useState<'全部难度' | DifficultyLevel>('全部难度');
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  const settings=React.useRef<HTMLDivElement>(null);
+  React.useEffect(()=>{
+    if(!settingsOpen&&!isOpen)return;
+    const dismiss=(ev:KeyboardEvent)=>{
+      if(ev.key!=='Escape'||ev.isComposing||ev.defaultPrevented)return;
+      ev.preventDefault();
+      if(settingsOpen){setSettingsOpen(false);settings.current?.querySelector('button')?.focus();}
+      else {onClose();document.querySelector<HTMLButtonElement>('[data-testid="rail-btn-catalog"]')?.focus();}
+    };
+    const outside=(ev:PointerEvent)=>{
+      if(settingsOpen&&ev.target instanceof Node&&!settings.current?.contains(ev.target))setSettingsOpen(false);
+    };
+    document.addEventListener('keydown',dismiss);document.addEventListener('pointerdown',outside,true);
+    return ()=>{document.removeEventListener('keydown',dismiss);document.removeEventListener('pointerdown',outside,true);};
+  },[settingsOpen,isOpen,onClose]);
 
   const railButton = (
     testId: string,
@@ -97,7 +113,7 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
           </div>
         </div>
 
-        <div className="relative shrink-0">
+        <div ref={settings} className="relative shrink-0">
           {railButton('btn-rail-settings', '显示与主题设置', <Settings className="h-4 w-4" />, () => setSettingsOpen((open) => !open), settingsOpen)}
           {settingsOpen && (
             <div className="pf-floating-glass absolute bottom-1 left-14 z-50 w-48 space-y-1.5 rounded-xl border border-white/10 p-2 shadow-2xl">

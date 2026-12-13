@@ -113,6 +113,20 @@ const ClassroomApp: React.FC = () => {
   const [aiEvidenceText,setAiEvidenceText]=useState<string|null>(null);
   const [aiEvidenceRevision,setAiEvidenceRevision]=useState(0);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsMenu = useRef<HTMLDivElement>(null);
+  const lastRoute = useRef([store.selectedPluginId, store.activePresetId] as const);
+  useEffect(()=>{
+    // Follow committed built-in lessons only, never serialize parameter overrides,
+    // imported scene contents, presentation beats, or private lesson identifiers.
+    if(store.appMode!=='studio'||store.isLessonTransitioning||store.lessonPresentation||!store.activePresetId)return;
+    const [model,preset]=lastRoute.current;
+    if(model===store.selectedPluginId&&preset===store.activePresetId)return;
+    const next=new URL(window.location.href);
+    next.searchParams.set('model',store.selectedPluginId);
+    next.searchParams.set('preset',store.activePresetId);
+    window.history.replaceState(window.history.state,'',next);
+    lastRoute.current=[store.selectedPluginId,store.activePresetId];
+  },[store.selectedPluginId,store.activePresetId,store.appMode,store.lessonPresentation,store.isLessonTransitioning]);
   // A compact workbench opens on the experiment, not on a covering inspector.
   // This is an initial layout choice only; subsequent rotation and model changes
   // must not override the teacher's explicit panel preference.
@@ -371,6 +385,23 @@ const ClassroomApp: React.FC = () => {
     if (store.isBlackout || store.isLessonTransitioning || store.appMode === 'studio') setLaserPointer(null);
   }, [store.isBlackout, store.isLessonTransitioning, store.appMode, plugin.meta.id]);
 
+  useEffect(()=>{
+    if(!toolsOpen)return;
+    if(store.appMode!=='studio'||commandPaletteOpen||teachingPackOpen||exportStudioOpen||analysisLabOpen||aiCopilotOpen){
+      setToolsOpen(false);return;
+    }
+    const outside=(ev:PointerEvent)=>{
+      if(ev.target instanceof Node&&!toolsMenu.current?.contains(ev.target)&&!toolsHomeRef.current?.contains(ev.target))setToolsOpen(false);
+    };
+    const dismiss=(ev:KeyboardEvent)=>{
+      if(ev.key!=='Escape'||ev.isComposing||ev.defaultPrevented)return;
+      ev.preventDefault();setToolsOpen(false);toolsHomeRef.current?.focus({preventScroll:true});
+    };
+    document.addEventListener('pointerdown',outside,true);
+    document.addEventListener('keydown',dismiss);
+    return ()=>{document.removeEventListener('pointerdown',outside,true);document.removeEventListener('keydown',dismiss);};
+  },[toolsOpen,store.appMode,commandPaletteOpen,teachingPackOpen,exportStudioOpen,analysisLabOpen,aiCopilotOpen]);
+
   // 同步文档主题属性
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', store.theme);
@@ -427,7 +458,7 @@ const ClassroomApp: React.FC = () => {
         return;
       }
 
-      if (store.appMode !== 'studio') return;
+      if (store.appMode !== 'studio'||e.ctrlKey||e.metaKey||e.altKey||e.repeat) return;
 
       if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) {
         if (!e.repeat) { surface.request(); store.toggleFullscreenPresentation(); }
@@ -517,7 +548,7 @@ const ClassroomApp: React.FC = () => {
           >
             {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
           </button>
-          <button type="button" data-testid="btn-step" disabled={clockLocked||projectileHalted} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">前移</button>
+          <button type="button" data-testid="btn-step" disabled={clockLocked||projectileHalted} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer" title={clockLocked?"静态课堂：请调参比较":"单步推进 (S)"}>单步</button>
           <button type="button" data-testid="btn-reset" onClick={store.triggerReset} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">重置</button>
           <select aria-label="播放倍速" disabled={clockLocked} value={store.playbackSpeed}
             style={{ flexGrow: 1.5, paddingInline: 0 }}
@@ -539,7 +570,7 @@ const ClassroomApp: React.FC = () => {
         </div>
 
         {toolsOpen && (
-          <div data-testid="tools-menu" className="pf-floating-glass absolute right-3 top-11 z-50 max-h-[calc(100vh-64px)] w-80 space-y-1 overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-2 shadow-2xl backdrop-blur-2xl">
+          <div ref={toolsMenu} data-testid="tools-menu" className="pf-floating-glass absolute right-3 top-11 z-50 max-h-[calc(100vh-64px)] w-80 space-y-1 overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-2 shadow-2xl backdrop-blur-2xl">
             <div className="px-2 pb-1 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">课堂工具</div>
             <div className="grid grid-cols-2 gap-1.5">
           <button
@@ -869,6 +900,13 @@ const ClassroomApp: React.FC = () => {
         )}
       </header>
 
+      {store.selectionFailure&&!store.fullscreenPresentation&&(
+        <div role="alert" className="pf-lesson-warning">
+          {store.selectionFailure.kind==='unavailable'?'实验未载入，请检查网络。':store.selectionFailure.kind==='missing'?'找不到所选实验。':'此预设已不可用。'}当前课堂已保留。
+          {store.selectionFailure.kind==='unavailable'&&<button type="button" data-testid="lesson-retry" onClick={store.selectionFailure.retry}>重试</button>}
+          <button type="button" onClick={store.dismissSelectionFailure}>留在当前课堂</button>
+        </div>
+      )}
       {/* 主三栏工作区 */}
       <main className="relative flex min-h-0 flex-1 overflow-hidden">
         {!store.fullscreenPresentation && (
@@ -879,7 +917,7 @@ const ClassroomApp: React.FC = () => {
             bigScreenMode={store.bigScreenMode}
             rightSidebarOpen={store.rightSidebarOpen}
             onToggleRightSidebar={toggleWorkbenchInspector}
-            onSelectPlugin={store.selectPlugin}
+            onSelectPlugin={(model,preset)=>void store.applyExternalState(model,preset)}
             onOpen={() => store.setLeftSidebarOpen(true)}
             onClose={() => store.setLeftSidebarOpen(false)}
             onOpenCommandPalette={() => setCommandPaletteOpen(true)}
@@ -1210,13 +1248,26 @@ function RequestedClassroom({model,preset}:{model:string; preset:string|undefine
   useEffect(()=>{
     let mounted=true;
     void Promise.resolve(useClassroomStore.getState().applyExternalState(model,preset)).then(
-      ()=>{if(mounted)setReadiness(useClassroomStore.getState().loadedPlugin.meta.id===resolveCanonicalModelId(model)?1:2);},
+      ()=>{if(mounted){
+        const current=useClassroomStore.getState();
+        setReadiness(!current.selectionFailure&&current.loadedPlugin.meta.id===resolveCanonicalModelId(model)&&
+          (preset===undefined||current.activePresetId===preset)?1:2);
+      }},
       ()=>{if(mounted)setReadiness(2);}
     );
     return ()=>{mounted=false;};
   },[model,preset]);
   if(readiness===1)return <ClassroomApp />;
-  return <div role={readiness===2?'alert':'status'} className="grid h-screen place-items-center">{readiness===2?<span>实验加载失败。<a href={location.pathname}>返回工作台</a></span>:'正在打开所选实验…'}</div>;
+  const issue=useClassroomStore.getState().selectionFailure?.kind;
+  return <div role={readiness===2?'alert':'status'} className="grid h-screen place-items-center">{readiness===2?
+    <div className="space-y-4 p-6 text-center">
+      <p>{issue==='stale'?'链接中的课堂预设不存在，未打开其他预设。':issue==='missing'?'链接中的实验不存在。':'实验未载入，请检查网络后重试。'}</p>
+      <div className="flex justify-center gap-5 underline">
+        {issue==='stale'&&<a href={location.pathname+'?model='+encodeURIComponent(model)}>打开该模型的默认预设</a>}
+        {issue==='unavailable'&&<button type="button" onClick={()=>location.reload()}>重新载入</button>}
+        <a href={location.pathname}>返回工作台</a>
+      </div>
+    </div>:'正在打开所选实验…'}</div>;
 }
 
 export const App: React.FC = () => {
@@ -1227,6 +1278,7 @@ export const App: React.FC = () => {
     </Suspense>;
   }
   const model=query.get('model'),preset=query.get('preset')??undefined;
+  if(!model&&(query.has('model')||query.has('preset')))return <div role="alert" className="grid h-screen place-items-center"><p>课堂链接缺少模型。<a href={location.pathname}>返回工作台</a></p></div>;
   return model?<RequestedClassroom key={model+'|'+(preset??'')} model={model} preset={preset}/>:<ClassroomApp />;
 };
 

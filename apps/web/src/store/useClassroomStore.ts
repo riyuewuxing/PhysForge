@@ -84,6 +84,8 @@ interface ClassroomStore {
   selectedPluginId: string;
   loadedPlugin: AnySimulationPlugin;
   isLoadingPlugin: boolean;
+  selectionFailure: {kind:'unavailable'|'missing'|'stale'; retry:()=>void} | null;
+  dismissSelectionFailure: () => void;
   lessonPresentation: LessonPresentation | null;
   isLessonTransitioning: boolean;
   lessonError: string | null;
@@ -239,6 +241,7 @@ function applyLoadedPluginState(
     selectedPluginId: plugin.meta.id,
     loadedPlugin: plugin,
     isLoadingPlugin: false,
+    selectionFailure: null,
     lessonPresentation: null,
     isLessonTransitioning: false,
     lessonError: null,
@@ -310,6 +313,8 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
   selectedPluginId: initialPlugin.meta.id,
   loadedPlugin: initialPlugin,
   isLoadingPlugin: false,
+  selectionFailure: null,
+  dismissSelectionFailure: () => set({selectionFailure:null}),
   lessonPresentation: null,
   isLessonTransitioning: false,
   lessonError: null,
@@ -389,25 +394,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     }
   },
 
-  selectPlugin: async (pluginId) => {
-    const canonical = resolveCanonicalModelId(pluginId);
-    const seq = ++pluginSelectionSeq;
-    if (get().isLessonTransitioning || get().lessonPresentation) set({ lessonPresentation: null, isLessonTransitioning: false, lessonError: null, activeDeckId: null, appMode: get().fullscreenPresentation ? 'stage' : 'studio', isPlaying: false });
-    const cached = pluginCache.get(canonical);
-    if (cached) {
-      applyLoadedPluginState(set, cached);
-      return;
-    }
-    set({ isLoadingPlugin: true });
-    const loaded = await loadSimulationById(canonical);
-    if (!loaded) {
-      if (seq === pluginSelectionSeq) set({ isLoadingPlugin: false });
-      return;
-    }
-    pluginCache.set(loaded.meta.id, loaded);
-    if (seq !== pluginSelectionSeq) return;
-    applyLoadedPluginState(set, loaded);
-  },
+  selectPlugin: pluginId => get().applyExternalState(pluginId),
 
   applyPreset: (presetId) => {
     const cur = get();
@@ -443,18 +430,30 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     const canonical = resolveCanonicalModelId(pluginId);
     const seq = ++pluginSelectionSeq;
     if (get().isLessonTransitioning || get().lessonPresentation) set({ lessonPresentation: null, isLessonTransitioning: false, lessonError: null, activeDeckId: null, appMode: get().fullscreenPresentation ? 'stage' : 'studio', isPlaying: false });
+    // A failed import is not a successful switch. Leave the current simulation,
+    // measurements and edits in place; an obsolete request cannot own the alert.
+    const fail=(kind:'unavailable'|'missing'|'stale')=>{
+      if(seq!==pluginSelectionSeq)return;
+      set({isLoadingPlugin:false,leftSidebarOpen:false,selectionFailure:{kind,
+        retry:()=>{if(seq===pluginSelectionSeq)void get().applyExternalState(pluginId,presetId,overrideParams);}
+      }});
+    };
     let plugin = pluginCache.get(canonical);
     if (!plugin) {
-      set({ isLoadingPlugin: true });
-      const loaded = await loadSimulationById(canonical);
-      if (!loaded) {
-        if (seq === pluginSelectionSeq) set({ isLoadingPlugin: false });
-        return;
-      }
+      set({isLoadingPlugin:true,selectionFailure:null});
+      let loaded;
+      try { loaded=await loadSimulationById(canonical); }
+      catch { fail('unavailable');return; }
+      if(!loaded||loaded.meta.id!==canonical){fail('missing');return;}
       pluginCache.set(loaded.meta.id, loaded);
       plugin = loaded;
     }
     if (seq !== pluginSelectionSeq) return;
+    // A custom saved scene can have its own asset id and explicit parameters.
+    // An unresolved direct link must not substitute generic schema defaults.
+    if(presetId!==undefined && !overrideParams && !plugin.presets.some(p=>p.id===presetId)){
+      fail('stale'); return;
+    }
     applyLoadedPluginState(set, plugin, presetId, overrideParams);
   },
 
@@ -581,7 +580,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
       const next = !s.bigScreenMode;
       return {
         bigScreenMode: next,
-        leftSidebarOpen: next ? false : true,
+        leftSidebarOpen: false,
         rightSidebarOpen: true
       };
     }),

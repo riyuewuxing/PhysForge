@@ -1,3 +1,4 @@
+import { lessonIndex } from './classroomIndex.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Archive, FolderSync, Plus, Search, Upload, X } from 'lucide-react';
 import { validateLessonForUse } from '../lessons/lessonValidation.js';
@@ -130,6 +131,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         subtitle: `${p.meta.textbookRef} · ${p.meta.difficulty}`,
         keywords: [...p.meta.curriculumTags, p.meta.id]
       });
+    }
+    for (const [modelId,presetId,title] of lessonIndex) {
+      list.push({kind:'preset',id:'preset:'+modelId+'/'+presetId,modelId,presetId,title,
+        subtitle:'课堂预设 · '+(simulationCatalog.find(p=>p.meta.id===modelId)?.meta.title??modelId),
+        keywords:[presetId]});
     }
     for (const rec of vaultRecords) {
       list.push({

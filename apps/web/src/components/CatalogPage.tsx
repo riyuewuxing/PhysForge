@@ -1,3 +1,4 @@
+import { matchLesson } from './classroomIndex.js';
 import { useMemo } from 'react';
 import { X } from 'lucide-react';
 import { simulationCatalog, type SimulationCatalogEntry } from '@physforge/simulations/catalog';
@@ -29,7 +30,7 @@ const DIFFICULTIES: readonly ('全部难度' | DifficultyLevel)[] = [
 
 interface CatalogPageProps {
   selectedPluginId: string;
-  onSelectPlugin(id:string):void;
+  onSelectPlugin(id:string,preset?:string):void;
   onClose():void;
   search:string;
   setSearch(value:string):void;
@@ -45,20 +46,17 @@ export default function CatalogPage({
   selectedPluginId,onSelectPlugin,onClose,search,setSearch,
   textbookFilter,setTextbookFilter,tagFilter,setTagFilter,diffFilter,setDiffFilter
 }:CatalogPageProps){
-  const filtered = useMemo<readonly SimulationCatalogEntry[]>(() => {
-    const q = search.trim().toLowerCase();
-    return simulationCatalog.filter((plugin) => {
-      if (textbookFilter !== '全部教材' && !plugin.meta.textbookRef.includes(textbookFilter)) return false;
-      if (tagFilter !== '全部素养' && !plugin.meta.curriculumTags.includes(tagFilter)) return false;
-      if (diffFilter !== '全部难度' && plugin.meta.difficulty !== diffFilter) return false;
-      if (
-        q &&
-        !plugin.meta.title.toLowerCase().includes(q) &&
-        !plugin.meta.id.toLowerCase().includes(q) &&
-        !plugin.meta.textbookRef.toLowerCase().includes(q)
-      ) return false;
-      return true;
-    });
+  const filtered = useMemo(() => {
+    const rows: {plugin: SimulationCatalogEntry; preset?:string; title?:string}[]=[];
+    for (const plugin of simulationCatalog) {
+      const m=plugin.meta;
+      if (textbookFilter !== '全部教材' && !m.textbookRef.includes(textbookFilter)) continue;
+      if (tagFilter !== '全部素养' && !m.curriculumTags.includes(tagFilter)) continue;
+      if (diffFilter !== '全部难度' && m.difficulty !== diffFilter) continue;
+      const result=matchLesson(m.id,[m.title,m.id,m.textbookRef,m.difficulty,...m.curriculumTags].join(' '),search);
+      if (result.match) rows.push({plugin,...result});
+    }
+    return rows;
   }, [search, textbookFilter, tagFilter, diffFilter]);
 
 
@@ -94,7 +92,7 @@ export default function CatalogPage({
           <input
             type="search"
             aria-label="搜索物理模型"
-            placeholder="搜索模型名称或章节..."
+            placeholder="模型、章节或预设，如：单杆 反电动势"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="h-10 w-full rounded-xl border border-white/10 bg-slate-950/55 px-3 text-sm text-slate-100 outline-none placeholder:text-slate-600 focus:border-sky-400/70"
@@ -113,7 +111,7 @@ export default function CatalogPage({
         </div>
 
         <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5">
-          {filtered.map((plugin) => {
+          {filtered.map(({plugin,preset,title}) => {
             const active = plugin.meta.id === selectedPluginId;
             return (
               <button
@@ -121,10 +119,11 @@ export default function CatalogPage({
                 type="button"
                 data-testid={`model-card-${plugin.meta.id}`}
                 aria-current={active ? "true" : undefined}
-                onClick={() => onSelectPlugin(plugin.meta.id)}
+                onClick={() => onSelectPlugin(plugin.meta.id,preset)}
                 className={`w-full rounded-xl border p-3 text-left transition ${active ? 'border-sky-400/70 bg-sky-400/10' : 'border-white/10 bg-slate-950/25 hover:border-white/20 hover:bg-white/5'}`}
               >
                 <div className="mb-1 text-sm font-semibold leading-snug">{plugin.meta.title}</div>
+                {title&&<div className="mb-2 text-xs leading-relaxed" data-testid="matched-lesson">直接打开：{title}</div>}
                 <div className="mb-2 text-[10px] text-slate-500">{plugin.meta.textbookRef}</div>
                 <div className="flex flex-wrap gap-1">
                   <span className="rounded bg-sky-400/10 px-1.5 py-0.5 text-[10px] text-sky-200">{plugin.meta.difficulty}</span>
@@ -135,7 +134,7 @@ export default function CatalogPage({
               </button>
             );
           })}
-          {filtered.length === 0 && <div className="p-4 text-center text-xs text-slate-500">当前筛选条件下暂无匹配模型</div>}
+          {filtered.length === 0 && <div className="p-4 text-center text-xs text-slate-500">暂无匹配模型。<button type="button" className="underline" onClick={()=>{setSearch('');setTagFilter('全部素养');setTextbookFilter('全部教材');setDiffFilter('全部难度');}}>清除筛选</button></div>}
         </div>
       </aside>
     </>

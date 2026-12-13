@@ -10,6 +10,21 @@ import { KatexFormulaCard } from './KatexFormulaCard.js';
 import { EnergyBarChart } from './EnergyBarChart.js';
 
 const MechanicsReadouts = React.lazy(()=>import('./MechanicsReadouts.js'));
+const FieldReadouts=React.lazy(()=>import('./FieldReadouts.js'));
+const fieldInstruments=new Set(["thermo-cycles-kinetic-md","thermo-piston-gas-laws","optics-wave-interference","em-transformer-grid","wave-2d-ripple-fdtd","wave-vibration-coupling"]);
+const compactPicker=new Map<string,string>([
+  ['single-rod-battery-drive','单杆接电源'],['single-rod-capacitor','单杆接电容'],
+  ['double-rod-constant-force','恒力拉双杆'],['double-rod-momentum-conservation','光滑双杆'],
+  ['unequal-double-rod-momentum','异距双杆'],['single-rod-ideal-cap-constant-force','零阻接电容'],
+  ['tir-water-air','临界角扫描'],['parallel-glass-slab','平行玻璃砖'],['optical-fiber','光导纤维'],
+  ['prism-dispersion','棱镜色散'],['double-slit-interference','双缝干涉'],['thin-lens-real-image','凸透镜实像'],
+  ['divider-lamp-measurement','分压测灯泡'],['nonlinear-lamp-iv','串联灯泡'],['rc-charging-curve','电容充电'],
+  ['rc-discharging-curve','电容放电'],['series-parallel-branches','混联分流'],['bridge-capacitor-polarity','电桥极性'],
+  ['closed-circuit-max-power','最大功率'],['closed-power-short-circuit','理想短路'],['nonlinear-diode-iv','二极管导通'],
+  ['finite-solenoid-3d','有限螺线管'],['finite-wire-reverse','反向直导线'],['uniform-3d-helical-pitch','螺距与周期'],
+  ['uniform-negative-charge','负电荷回旋'],['uniform-negative-field','反向磁场'],['uniform-parallel-only','平行磁场'],
+  ['uniform-zero-field','零场直线'],['helmholtz-uniform-core-3d','亥姆霍兹'],['single-loop-biot-savart','单匝圆环']
+]);
 const measuredMechanics=new Set(["mech-dynamic-equilibrium","mech-kinematics-chase","mech-block-conveyor","mech-vertical-circular","mech-conical-turntable","mech-spring-separation"]);
 
 interface RightControlPanelProps {
@@ -280,11 +295,11 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           >
             {!activePresetId && <option value="" className="bg-slate-900">自定义参数</option>}
             {plugin.presets.map((preset, index) => {
-              const shortLabel = compactB4Picker ? B4_COMPACT_PRESET_LABELS.get(preset.id) : undefined;
-              const label = shortLabel ? `${index + 1}. ${shortLabel}`
+              const shortLabel = compactPicker.get(preset.id) ?? (compactB4Picker ? B4_COMPACT_PRESET_LABELS.get(preset.id) : undefined);
+              const label = shortLabel ? `${preset.name.match(/^([0-9]+)\s*[.、]/)?.[1] ?? index + 1}. ${shortLabel}`
                 : /^[0-9]+\s*[.、]/.test(preset.name) ? preset.name : `${index + 1}. ${preset.name}`;
               return (
-                <option key={preset.id} value={preset.id} data-testid={`preset-btn-${preset.id}`} className="bg-slate-900 text-slate-100">
+                <option title={preset.name} key={preset.id} value={preset.id} data-testid={`preset-btn-${preset.id}`} className="bg-slate-900 text-slate-100">
                   {label}
                 </option>
               );
@@ -406,49 +421,10 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   {((params.mode==='compton'?[['incidentWavelengthNm','入射 λ','nm'],['scatteredWavelengthNm','散射 λ′','nm'],['deltaLambdaPm','波长偏移 Δλ','pm'],['incidentEnergyKev','入射光子能量','keV'],['scatteredEnergyKev','散射光子能量','keV'],['electronKineticKev','电子动能','keV'],['recoilAngleDeg','电子反冲角 φ','°'],['pElectron','电子动量大小','kg·m/s'],['pElectronX','电子动量 pₓ','kg·m/s'],['pElectronY','电子动量 pᵧ','kg·m/s'],['momentumResidualRel','相对动量残差',''],['massShellResidualRel','相对质壳残差','']]:[['photonEnergyEv','单光子能量 hν','eV'],['workFunctionEv','逸出功 W₀','eV'],['cutoffFreqHz','阈频 ν₀','Hz'],['cutoffWavelengthNm','阈波长 λ₀','nm'],['maxKineticEv','许可最大初动能','eV'],['anodeVoltageV','实际电压 U_AK','V'],['stoppingVoltageV','遏止电压幅值','V'],['currentMa','实际经验光电流','mA'],['saturationCurrentMa','饱和渐近电流','mA']]) as readonly (readonly string[])[]).map(([key,label,unit])=>{const v=telemetry.observables[key!];return <div key={key} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'f03-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(key==='cutoffFreqHz'||key==='pElectron'||key==='pElectronX'||key==='pElectronY'||key?.endsWith('ResidualRel')?v.toExponential(5):v.toFixed(6))+(unit?' '+unit:''):key==='recoilAngleDeg'?'未定义':key==='stoppingVoltageV'?'未测得':'不适用'}</span></div>;})}
   <div className="text-[10px]">{params.mode==='compton'?'能量、动量为解析单次散射结果，不含束缚电子、截面或散射概率；箭长按共同动量标尺。':'I–U 为经验响应；虚线为同材料参考，强度只改变固定频率的电流尺度；无光时不测得遏止电压。装置电子符号为示意。'}</div>
 </section>
-        ) : plugin.meta.id==='thermo-cycles-kinetic-md' ? (
-          <section data-testid="f02-readouts" className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
-  <div data-testid="f02-status" className="font-semibold">{params.mode==='kinetic-md-box'?'二维硬盘 · 约化单位 · 无热浴':telemetry.observables.cycleValid===0?'无有效热机循环 · 保留输入':telemetry.observables.cycleValid===1?'单原子理想气体 · 静态解析路径':'等待状态'}</div>
-  {((params.mode==='kinetic-md-box'?[['gasCount','实际气体分子数',''],['particleCount','含花粉总数',''],['kineticEnergy','总动能 E*',''],['wallPressure','累计平均壁压 P*',''],['wallImpulseTotal','累计壁冲量 I*',''],['rmsSpeed','方均根速率 v*',''],['temperatureProxy','温度代理 kBT*',''],['maxwellKs','拟合 CDF 距离 D',''],['energyRelativeError','相对能量漂移',''],['maxPenetration','最大残余重叠（约化）',''],['collisions','圆盘碰撞计数','']]:telemetry.observables.cycleValid===1?[['sumWJ','净功 W','J'],['qInJ','吸热 Qᵢₙ','J'],['qOutJ','放热量 Qₒᵤₜ','J'],['sumDuJ','循环 ΔU','J'],['efficiencyPct','效率 η','%'],['carnotEfficiencyPct','实际温区上限','%'],['minTemperatureK','实际最低温','K'],['maxTemperatureK','实际最高温','K']]:[]) as readonly (readonly string[])[]).map(([key,label,unit])=>{const v=telemetry.observables[key!];return <div key={key} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'f02-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{key==='wallPressure'&&telemetry.observables.pressureMeasured!==1?'尚未测量':typeof v==='number'&&Number.isFinite(v)?(['gasCount','particleCount','collisions'].includes(key!)?v.toFixed(0):key==='energyRelativeError'||key==='maxPenetration'?v.toExponential(3):v.toFixed(5))+(unit?' '+unit:''):'—'}</span></div>;})}
-  <div className="text-[10px]">{params.mode==='kinetic-md-box'?'二维压强为累计壁冲量 / 周长 / 约化时间；不是 Pa。拟合偏差不是显著性检验。有限步长残余重叠可测，不宣称精确多体事件。':params.mode==='cycle-rect-pv'?'矩形最高温由实际角点决定；η 上限为同温区比较，非两热源可逆机。':'W>0 气体对外做功，Q>0 吸热；不为无效热源参数伪造效率。'}</div>
-</section>
-        ) : plugin.meta.id==='thermo-piston-gas-laws' ? (
-          <section data-testid="f01-readouts" className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
-  <div data-testid="f01-status" className="font-semibold">{params.mode==='stop-pin-cylinder'?telemetry.observables.floating===1?'浮起 · 等压过程':'限位 · 等容过程':params.mode==='mercury-tube-tilt'?telemetry.observables.overflowed===1?'溢出平衡 · 独立等温比较':'无溢出 · 独立等温比较':'定容储气罐 · 离散操作级次'}</div>
-  {([['pressureKPa','实际压强 P','kPa'],['volumeL','体积 V','L'],['temperatureK','温度 T','K'],['molesN','物质的量 n','mol'],...(params.mode==='stop-pin-cylinder'?[['criticalTempK','临界温度 Tc','K'],['pinReactionN','卡口支持力','N'],['workByGasJ','气体对外做功 W','J'],['lastEventTime','最近临界事件时刻','s']]:params.mode==='mercury-tube-tilt'?[['referenceAirCm','水平参考气柱 l₀','cm'],['airColumnCm','现气柱 l','cm'],['mercuryColumnCm','剩余水银柱 h','cm'],['spilledMercuryCm','溢出长度','cm']]:[['completedStrokes','已完成次数 k',''],['initialMolesN','初始物质的量 n₀','mol'],['transferredMolesN','净转移物质的量 Δn','mol']])] as readonly (readonly string[])[]).map(([key,label,unit])=>{const v=telemetry.observables[key!];return <div key={key} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'f01-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(key==='completedStrokes'?0:5)+(unit?' '+unit:''):'—'}</span></div>;})}
-  <div className="text-[10px]">{params.mode==='stop-pin-cylinder'?'W>0 为气体膨胀对外做功；未指定热容，不推断热量。':params.mode==='mercury-tube-tilt'?'每个角度均从相同水平参考独立比较，不是溢出后可逆回流。':'理想等温、无死体积；不是封闭系统的功或真实时间动画。'}</div>
-</section>
-        ) : plugin.meta.id==='optics-wave-interference' ? (
-          <section data-testid="o01-readouts" className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
-  <div data-testid="o01-status" className="font-semibold">{params.mode==='single-slit-grating'?telemetry.observables.gratingValid===0?'无效几何：d<a':params.slitCountN===1?'单缝远场 · 无光栅级次':'多缝远场 · 归一化光强':params.mode==='thin-film-wedge'?'薄膜 · 近法线等幅双束':'牛顿环 · 球面精确弓高'}</div>
-  {((params.mode==='thin-film-wedge'?[['wedgeFringeSpacingMm','理想条纹间距 Δx','mm'],['centerIntensity','中心截面 I/I₀','']]:params.mode==='newtons-rings'?[['newtonFirstDarkMm','第一正暗环 r₁','mm'],['centerIntensity','中心 I/I₀','']]:telemetry.observables.gratingValid===0?[]:params.slitCountN===1?[['centerIntensity','中心 I/I₀','']]:[['missingOrderRatio','d/a',''],['gratingMaxOrder','最大可传播级',''],['missingOrderCount','正缺级数',''],['firstMissingOrder','首个正缺级',''],['centerIntensity','中心 I/I₀','']]) as readonly (readonly string[])[]).map(([k,label,unit])=>{const v=telemetry.observables[k!];return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'o01-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(['gratingMaxOrder','missingOrderCount','firstMissingOrder'].includes(k!)?0:5)+(unit?' '+unit:''):'—'}</span></div>;})}
-  <div className="text-[10px]">{params.mode==='single-slit-grating'?'横坐标 sin θ，非屏距；光强为相对值，未建模绝对照度。':'相对反射相移由开关设定；无吸收、近法线、等幅双束近似。颜色仅示意。'}</div>
-</section>
-        ) : plugin.meta.id==='em-transformer-grid' ? (
-          <section data-testid="transformer-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
-  <div className="font-semibold" data-testid="transformer-status">{telemetry.observables.operatingPointValid===0?'请求无有效工作点':telemetry.observables.operatingPointValid===1?'稳态有效值 · 功率因数 1':'等待工作点'}</div>
-  {(telemetry.observables.operatingPointValid===0?
-    [['requestedPowerW','请求送端功率','W'],['maxPowerW','无源受端上限','W'],['requestedCurrentA','请求对应电流','A'],['requestedLossW','请求对应 I²R（非实测）','W']]:
-    params.mode==='long-distance-grid'?
-    [['lineVoltageV','送端电压','V'],['lineCurrentA','线路电流','A'],['voltageDropV','线路压降','V'],['u2','受端电压','V'],['u3','用户端电压','V'],['pInW','发电机输出','W'],['pLineLossW','线损','W'],['pUserW','用户功率','W'],['efficiencyPct','效率','%']]:
-    [['uSourceV','电源电压 U₀','V'],['u1','原边电压 U₁','V'],['i1','原边电流 I₁','A'],['u2','副路2电压 U₂','V'],['i2','副路2总电流 I₂','A'],['u3','副路3电压 U₃','V'],['i3','副路3电流 I₃','A'],['pInW','电源总功率 P₀','W'],['pTransformerInW','理想原边 P₁','W'],['pLineLossW','R₀损耗','W'],['pUserW','副边总功率','W'],['efficiencyPct','系统效率','%']]).map(([key,label,unit])=>{const v=telemetry.observables[key!];return <div key={key} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'transformer-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)&&(key!=='efficiencyPct'||telemetry.observables.efficiencyDefined===1)?v.toFixed(2)+' '+unit:'—'}</span></div>;})}
-  <div className="text-[10px]">{params.mode==='long-distance-grid'?'固定送端功率；受端可调匝比。零输入效率未定义；无解时只列请求，不列伪造测量值。':'理想一原双副；基准为指定户数、S 断开。R₀损耗不属于理想变压器。'}</div>
-
-  </section>
-        ) : plugin.meta.id==='wave-2d-ripple-fdtd' ? (
-          <section data-testid="ripple-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
-  <div data-testid="ripple-status" className="font-semibold">{telemetry.observables.geometryValid===0?'无有效几何 · 请求未执行':(telemetry.observables.screenAverageSamples??0)===0?'传播/等待 · 均方测量尚未开始':'实际屏幕均方采样中'}</div>
-  {([['fieldTime','实际场时刻','s'],['fieldLag','未积分余量','s'],['solverDt','内部步长','s'],['stepsRun','内部步数',''],['courantNumber','实际 CFL',''],['incidentWavelength','入射波长','m'],['frequency','源频率','Hz'],['widthMeters','实际开口/障碍宽','m'],['separationMeters','实际双缝中心距','m'],['transmittedWavelength','低速介质波长（理论）','m'],['transmittedSpeed','低速介质波速','m/s'],['maxAmplitude','实际全场峰值','u'],['screenDistance','壁至屏距离','m'],['averageStartTime','计划测量窗起点','s'],['screenAverageSamples','实际平均样本数',''],['screenAverageDuration','实际平均时长','s'],['centerScreenDisplacement','屏中心瞬时位移','u'],['centerScreenIntensity','屏中心均方位移','u²'],['peakScreenIntensity','屏上峰值均方位移','u²']] as const).filter(([k])=>['fieldTime','solverDt','courantNumber','screenAverageSamples','centerScreenIntensity'].includes(k)||telemetry.observables[k]!==undefined).map(([k,label,unit])=>{const value=telemetry.observables[k];return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'ripple-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof value==='number'&&Number.isFinite(value)?(['stepsRun','screenAverageSamples'].includes(k)?value.toFixed(0):['solverDt','fieldLag','centerScreenIntensity','peakScreenIntensity'].includes(k)?value.toFixed(5):value.toFixed(3))+(unit?' '+unit:''):'—'}</span></div>;})}
-  <div className="text-[10px]">u 为归一化标量位移；⟨u²⟩ 为有限测量窗均方值，并非能流或稳态证明。固定物理色标；海绵边界非无反射 PML。</div>
-
-</section>
-        ) : plugin.meta.id==='wave-vibration-coupling' ? (
-          <section data-testid="wave-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
-  <div data-testid="wave-status" className="font-semibold">{params.mode==='doppler'?(telemetry.observables.probeSampleDefined===0?'源点/焦散 · 无定义':(telemetry.observables.arrivalCount??0)===0?'波尚未到达固定接收点':(telemetry.observables.arrivalCount??0)>1?'双分支叠加 · 无单一接收频率':'单支延迟接收'):params.mode==='interference'?'已到达波源 '+(telemetry.observables.activeCount??0)+'/2':params.mode==='standing'?'驻波 · 固定空间包络':'行波 · 固定质点'}</div>
-  {([['waveSpeed','波速 c','m/s'],['probeY','实际位移 yP','m'],['probeVy','实际振动速度 vy','m/s'],['probeAy','实际振动加速度 ay','m/s²'],['analyticalAmplitude','局部振幅','m'],['spatialSlope','有符号空间斜率',''],['arrivalTime','首次到达时间','s'],['signedPathDifference','有符号波程差 r₂−r₁','m'],['phaseAtProbeDeg','两源到齐后的相差','°'],['sourceSpeed','波源速度','m/s'],['localFrequencyHz','单支接收频率','Hz'],['machAngleDeg','马赫半顶角','°'],['emittedCount','累计发射标记数','']] as const).filter(([k])=>['waveSpeed','probeY','probeVy','probeAy'].includes(k)||k==='localFrequencyHz'&&params.mode==='doppler'||telemetry.observables[k]!==undefined).map(([k,label,unit])=>{const v=telemetry.observables[k];return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'wave-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(k==='emittedCount'?0:3)+(unit?' '+unit:''):'—'}</span></div>;})}
-  <div className="text-[10px]">{params.mode==='doppler'?'等幅标量信号；不含声压、扩散衰减或真实激波强度。':params.mode==='interference'?'瞬时位移颜色不等于稳定振幅。只有两波到达处有稳定条纹。':params.mode==='standing'?'包络为 ±2A|sin(kx)|，横坐标 x 与时间 t 不可混用。':'传播方向不是质点振动方向；起振前静止。'}</div>
-
-</section>
+        ) : fieldInstruments.has(plugin.meta.id) ? (
+          <React.Suspense fallback={<div role="status">正在载入课堂读数…</div>}>
+            <FieldReadouts modelId={plugin.meta.id} params={params} telemetry={telemetry} />
+          </React.Suspense>
         ) : plugin.meta.id==='em-3d-magnetic-fields' ? (
           <section data-testid="magnetic-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
   <div className="font-semibold" data-testid="magnetic-status">{telemetry.observables.domainHalted===1?'理想丝线奇异域 · 已暂停':params.geometryType==='uniform-helix'?'匀强场 · 有向轨迹':'有限稳恒电流 · 试探粒子'}</div>
@@ -506,6 +482,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
         {(extraFields.length > 0 || telemetry.invariants.length > 0 || visibleLayers.length > 0) && (
           <details className="rounded-xl border border-white/10 bg-slate-950/35 px-2.5">
             <summary className="cursor-pointer list-none py-2 text-[11px] font-medium text-slate-400 hover:text-slate-200">更多参数与图层 <span className="float-right">⌄</span></summary>
+            {activePreset&&compactPicker.has(activePreset.id)&&<p data-testid="preset-full-name" className="mb-2 text-xs leading-relaxed">{activePreset.name}</p>}
             <div className="space-y-2.5 pb-3">
               {extraFields.map(renderField)}
               {x01?<section data-testid="x01-diagnostics" data-mode={x01Synthetic?'synthetic-tape':x01ZeroNoise?'zero-noise':'noisy'} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
