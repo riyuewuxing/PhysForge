@@ -1,0 +1,303 @@
+{
+  "source": "b7c843ea10411a3474b7f87e457414d0b81beeae",
+  "prior": "f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed",
+  "runner": "798801738170d55d487e5a6c2c30142e330fd430",
+  "shards": {
+    "native-2": {
+      "id": 16678780541,
+      "rows": 48,
+      "manifest": "67e4e6aa925467ca335513b559ca29706f45913776e14a9b6ca8ee6be672e163"
+    },
+    "native-1": {
+      "id": 16678745728,
+      "rows": 49,
+      "manifest": "f2780727e750ab5e4e2dd6e89d1e43e996710617a21302e1d279a81a8caa329f"
+    },
+    "native-0": {
+      "id": 16678336995,
+      "rows": 49,
+      "manifest": "bb4d5ed55e96edda300dbd3dc2bcbf0e7dad34c3e77dc7104e4493facef37163"
+    },
+    "native-3": {
+      "id": 16678088481,
+      "rows": 48,
+      "manifest": "42d5bc8053a65b62edafeb6d7a3dec9ff75baff7b13f44f3a2efe626789a7f8f"
+    },
+    "native-limit": {
+      "id": 16678052769,
+      "rows": 26,
+      "manifest": "3de124732da7016ea8bb63336865d63b8b9232722467969942f0898df0f75b83"
+    },
+    "native-fixed": {
+      "id": 16678052733,
+      "rows": 5,
+      "manifest": "c0d569f490c0d00bfe904eba9dce19e65ad72d296a3c1b1ac5654491540ef9f4"
+    }
+  },
+  "count": 225,
+  "total": 481386068,
+  "mismatch": [],
+  "missing": [],
+  "B4": [
+    [
+      "builder-mechanics-lab/inelastic-collision.html",
+      "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+      2402042
+    ],
+    [
+      "builder-mechanics-lab/ideal-spring-oscillator.html",
+      "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+      2402046
+    ],
+    [
+      "builder-mechanics-lab/elastic-equal-mass.html",
+      "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194",
+      2402041
+    ],
+    [
+      "builder-mechanics-lab/atwood-udwadia-analytical.html",
+      "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787",
+      2402048
+    ],
+    [
+      "builder-mechanics-lab/newtons-cradle-chain.html",
+      "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+      2402043
+    ],
+    [
+      "builder-mechanics-lab/incline-slide-impact.html",
+      "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+      2402043
+    ]
+  ],
+  "controls": [
+    [
+      "astro-orbital-mechanics/binary-lagrange-roche.html",
+      "76a49c0a97530a598f2d529118c5fdc024403d7b56621b10ed2fe2d0147183ed",
+      "fec80a940541a4c7bc62d9baed16441b2fec46d1ab7c4885fc40f93e9f915b52",
+      2208300,
+      2208404
+    ],
+    [
+      "comp-relativity-quantum-tunneling/minkowski-lorentz-twins.html",
+      "3341fdb7b4462ebcea035134a0ea7089c1a422d6f2c10568d52aeb291c781743",
+      "1a90c8912238ac39b6c91f41f355ab79a3638bde4e9be1e00037c952d205f439",
+      2193746,
+      2193850
+    ],
+    [
+      "em-ac-field-oscilloscope/square-wave-four-phases.html",
+      "7edabb0a249a720852746e419da20b9955625d617e9b2bba435bde0cd5310d68",
+      "bdc19a23f739555823c82c6e36cc2cf1a4af225bb3a9ddb570d4dc899c772933",
+      2195920,
+      2196024
+    ],
+    [
+      "em-ac-field-oscilloscope/oscilloscope-lissajous-2to1.html",
+      "0a390d1a9f87d4c1cffa026de23fc091ba86d3ec3cf14993508e694d4bb07e95",
+      "1e3bc0ebffeebc69542baabd280e013e3ad500ae145b698fea684cc77f86032c",
+      2195924,
+      2196028
+    ],
+    [
+      "em-ac-field-oscilloscope/equivalent-gravity-tilted.html",
+      "2d62f7d009940a5abe131c08c7dd52e9a85d0dcb6b334218d7e00b4d1584c2c5",
+      "d0e6f737a062e3b71b00bef85aebc92c3092f678990084e23bcdfd7acfd2ef73",
+      2195922,
+      2196026
+    ],
+    [
+      "em-ac-field-oscilloscope/sine-wave-acceleration.html",
+      "5e1354bc95147ec54c1d364f51d82bdc946d125bde691f664dbc527761d96654",
+      "9ad7e3718f677fef59d07d0b9b32b58321aab555f99ddb73d83fc6ad84af8473",
+      2195919,
+      2196023
+    ],
+    [
+      "em-ac-field-oscilloscope/equivalent-gravity-zero.html",
+      "958e747a13bfa0b83bfe59b364b4c86eac74a5a50a6892b284fe6d7dc4904ce6",
+      "8e7543fea51a16a5e79f4589d4f37a5fed2482ae87841d4bf53b9e64b58d7294",
+      2195920,
+      2196024
+    ],
+    [
+      "em-ac-field-oscilloscope/equivalent-rod-compression.html",
+      "880b1a1bbec1f731fd394cff95983672e58cb76a4e772c7170b03fbdb65a17e5",
+      "e31c72d40aa0895f4de95a9529fc851f50960055db4743e0a158975e76b39152",
+      2195923,
+      2196027
+    ],
+    [
+      "mech-collision-recoil/oblique-equal-mass-elastic.html",
+      "071e442eb1b4c755de3c6739121eec0e4d184544a5cb6c2412c5623ba8ff91b8",
+      "0ce1900eb4670b63b6d302a24f2082800e2cdc11787ce373b7a32c685ecf52e1",
+      2208607,
+      2208711
+    ],
+    [
+      "mech-collision-recoil/elastic-1d-heavy-hits-light.html",
+      "e23770ac2b1758690d8840e7413e147c1b858634ad4b842e086d9aa5bf7adf94",
+      "16c5497de0caf017a1ad532807be07cadb28fc6cb41b8ef689d86ddff5b2c21b",
+      2208608,
+      2208712
+    ],
+    [
+      "mech-collision-recoil/boat-person-recoil.html",
+      "7e678484ec7d9750eab4c5a72ca4d404b3244193a0f340d43af081612d9ab4c1",
+      "de980d8aca1b95ae02f1a3c4095738fdaf2314ebd3085fe8ce9b47fa007fbdb5",
+      2208599,
+      2208703
+    ],
+    [
+      "mech-collision-recoil/oblique-miss.html",
+      "c2f81d816bade6112891cffe6f4a5a0389a30a82e11cf8b31a5812c3fcc4bd6a",
+      "1a2ec095b770f6b95d75748ae94e442a6d8138b2410ee98de6baf6f777840f90",
+      2208593,
+      2208697
+    ],
+    [
+      "mech-collision-recoil/oblique-grazing.html",
+      "b1e8f34ac627ecd740a65a8f9526fbe43ec6c0f23e9f197c5af0117c36573146",
+      "b1d190fd4fb24ae8187f56bb31e58207084c1cd85b47cf55693b6425f39b533d",
+      2208596,
+      2208700
+    ],
+    [
+      "mech-collision-recoil/boat-zero-speed.html",
+      "91c6f585b80106905b54f229ace7a3ed45d0b702a096fa4a63d49e8ad7dee4b5",
+      "579383b7a0fe435303ac9683acbe1f1760742fc3ad6cc0b9c12d0d3bd9a7c74a",
+      2208596,
+      2208700
+    ],
+    [
+      "mech-projectile-coupling/flat-throw-onto-37deg.html",
+      "4987e22d0f1b7fa7007b92e5b3a40a47a3564b9bb0630e06f89c89ab0ae0ee92",
+      "7c58991c8d3ae1cd1ca2e0e04cebf28fb2e52e1cf894e1c386d8a898f89d4099",
+      2188440,
+      2188544
+    ],
+    [
+      "mech-projectile-coupling/semicircle-trough-hit.html",
+      "adad558dc3950185c4f1fdbf379de41c79a22ac02b9d44a14eb157e269e14e82",
+      "3e7470e824155ef4f86ac937bf11d20049bafd02724e701bbc30bbded32ca91a",
+      2188440,
+      2188544
+    ],
+    [
+      "modern-nuclear-recoil-decay/half-life-mc-ensemble.html",
+      "fcceca315bcb1323a96f46582d20ecf0a360bd9e1dd9f238bfabb7d80f369d93",
+      "e620d6b19243ed496759e03a2782e99a589359038b3bc8061ba4ce013842b1aa",
+      2198141,
+      2198245
+    ],
+    [
+      "modern-photoelectric-compton/photoelectric-sodium-violet.html",
+      "61f767417d6f143eb771001f8cd2ce4880c5461ebf1c599db1430688dde18e28",
+      "891d23000058d4599025decd262d07c4e7b7641648cf534a71169461643d3cde",
+      2197971,
+      2198075
+    ],
+    [
+      "modern-photoelectric-compton/photoelectric-red-below-cutoff.html",
+      "a7531db9fac2783682480f4cc56222d2ee4c317c2d016990afef8115f0336eb7",
+      "c435affa25a2e3c205fb4b1e5c90b3baf30f1b9358273f0ce7f6ddf5dbf6964d",
+      2197974,
+      2198078
+    ],
+    [
+      "modern-photoelectric-compton/photoelectric-shutter-closed.html",
+      "b44c97480ddf028c8ce7d3adfbb8ba73e01b3ff6471c76ad70dfb88cbf981d1e",
+      "d48da533ee2d206c1c9c1570fb1d011c1b9f5017a2f49d6984b5a85b11eb9d61",
+      2197972,
+      2198076
+    ],
+    [
+      "modern-photoelectric-compton/photoelectric-same-frequency-bright.html",
+      "b0a0b7628133b42ed052d0296e2804ee18a69679c13d330eb2694d759ce34950",
+      "e55e13ae48c8e9477fae54d8d607adbb7ef4d0d907e4bb9039d7a793dc52f49a",
+      2197979,
+      2198083
+    ],
+    [
+      "modern-rutherford-bohr/bohr-balmer-ensemble-vs-single.html",
+      "0e330e6561783587cdf37e6386f130b647b6517107233764f12f6f1b63e6bfab",
+      "60be80008c7a0c76b1e73bad75d38b5716b4b9f6e94989028678793321b900ca",
+      2201823,
+      2201927
+    ],
+    [
+      "modern-rutherford-bohr/bohr-photon-vs-electron-excitation.html",
+      "fc9cd7e31c414cd007a4ae3f74cad57b7f5cd6baf438a4b5733cb60f0865c605",
+      "b117e5113aa7d2ee7ff28ea84985020d78b4d6d34e0a8bbd4320b39d4c59e018",
+      2201827,
+      2201931
+    ],
+    [
+      "stse-em-devices-suite/hall-electron-vs-hole.html",
+      "a5112a869fb621f1d78a47e2c07798c258ccb228285f4f6e5198437076030058",
+      "e1a2486df6fe651c13fad11f4a40cd51e5c8e0857e16731049b0e771e39831ab",
+      2230121,
+      2230225
+    ],
+    [
+      "stse-em-devices-suite/flowmeter-open-circuit.html",
+      "171f2809d46fde9f3cdb7f6ad759fe820660a6415a1ff26d84c6e628b073c272",
+      "513c50a2b781abe7ee1d08c3dcaba33a346e2b201cc58ae7965f4810ada06035",
+      2230122,
+      2230226
+    ],
+    [
+      "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox.html",
+      "77a4ace27e102412f037fbe5218cdd28d1acdc7335193019d01d66ae2e097aab",
+      "abb2a6f6d07d94b800e8ce86c63c9d9e506784cb992aa65ed77c8f5a355b906f",
+      2187479,
+      2187583
+    ],
+    [
+      "builder-composite-em-field/misconception-lorentz-work.html",
+      "5b69a795f37c3771d0cd814fade73a4932cb45c16a24e27f6132cf01ffe47bf2",
+      "c2a6f4e22683d24469e698f48581e7b4abf803d23b5e94e5706c2e8af9c6f289",
+      2203918,
+      2204022
+    ],
+    [
+      "em-ac-field-oscilloscope/crt-plate-contact.html",
+      "a046dd427d50f0be941624f44c0d9b4373becf31216b6a6ceb886ece880e3864",
+      "77f455870ed20be259ce4a2dc58ba307655035f0c65693d42f71702c7ae207c1",
+      2195914,
+      2196018
+    ],
+    [
+      "em-ac-field-oscilloscope/crt-screen-miss.html",
+      "837a7d316eab42c5ba87d73061a3d4fb2761025360230fdd96a6594db2653b45",
+      "bb69b31bc83aee7b4b47aa85a0cf1c373301a69e315fef07cb747b4acdb115d1",
+      2195912,
+      2196016
+    ],
+    [
+      "em-ac-field-oscilloscope/crt-no-acceleration.html",
+      "b8cf594c3b5469c40a31f4a1ae920c0d4f664cc53d2991f394f27cd93114bacb",
+      "4e40893ed7067fbcaa07ac70f7f7df634a293ce9fe9f41b1f81eba56fe4b8550",
+      2195916,
+      2196020
+    ],
+    [
+      "stse-tokamak-magnetic-mirror/mirror-trapped-bounce.html",
+      "5f42b6b2322610d4a4967a773840ff2a2ffedc28a36001ab7c7129d25da02996",
+      "2d8a377569055b0905a55902051cae6c02f904ff02c66fe5c7b13a27710d7ef6",
+      2193690,
+      2193794
+    ]
+  ],
+  "unchanged": 194,
+  "compiledDifferenceBeyondGuard": [
+    "mech-collision-recoil/oblique-equal-mass-elastic.html",
+    "mech-collision-recoil/elastic-1d-heavy-hits-light.html",
+    "mech-collision-recoil/boat-person-recoil.html",
+    "mech-collision-recoil/oblique-miss.html",
+    "mech-collision-recoil/oblique-grazing.html",
+    "mech-collision-recoil/boat-zero-speed.html",
+    "stse-gravity-assist-rendezvous/rendezvous-prograde-paradox.html",
+    "stse-tokamak-magnetic-mirror/mirror-trapped-bounce.html"
+  ]
+}

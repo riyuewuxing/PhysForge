@@ -4,15 +4,15 @@ import io,tarfile,zipfile,hashlib,sys,json
 from datetime import datetime, timezone
 def sha(b):return hashlib.sha256(b).hexdigest()
 p=Path(sys.argv[1])
-assert p.name=='PhysForge-V4-f2b4cba5-classroom.zip' and len(sys.argv)==3 and sha(p.read_bytes())==sys.argv[2]
+assert p.name=='PhysForge-V4-b7c843ea-classroom.zip' and len(sys.argv)==3 and sha(p.read_bytes())==sys.argv[2]
 q=p.with_suffix('.tar.xz')
-r=p.parent/'PhysForge-V4-f2b4cba5-4-lessons.zip'
+r=p.parent/'PhysForge-V4-b7c843ea-4-lessons.zip'
 base=p.stem+'/'
 keys=['em-induction-double-rod/single-rod-battery-drive','builder-optics-ray/tir-water-air','builder-circuit-mna/divider-lamp-measurement','em-3d-magnetic-fields/finite-solenoid-3d']
 with zipfile.ZipFile(p) as z:
  assert z.testzip() is None and len(z.namelist())==1549
- assert sha(z.read('START.html'))=='73df457c85bd948c744023c0da346b0018c1fefe73686fc188282437dd07c5c0'
- assert json.loads(z.read('INDEX.json'))['product']=='f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed'
+ assert sha(z.read('START.html'))=='a5e8633ca8f0ff49429edf08b99498ddfd042bd9715d5254c3f6e38acdeed772'
+ assert json.loads(z.read('INDEX.json'))['product']=='b7c843ea10411a3474b7f87e457414d0b81beeae'
  assert all(sha(z.read(path))==sig for sig,path in (s.split('  ',1) for s in z.read('SHA256SUMS').decode().splitlines()))
  with tarfile.open(q,mode='x:xz',preset=4,format=tarfile.GNU_FORMAT) as tar:
   for name in sorted(z.namelist()):
