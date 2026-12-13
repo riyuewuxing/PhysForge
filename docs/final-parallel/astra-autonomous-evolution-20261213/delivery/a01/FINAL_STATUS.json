@@ -1,10 +1,21 @@
 {
-  "schema": "physforge.evolution.v1",
-  "status": "IN_PROGRESS",
-  "baseline": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+  "schema": "physforge.evolution.v2",
+  "status": "CANDIDATE_READY_PENDING_INDEPENDENT_DISPOSITION",
+  "as_of_utc": "2026-12-13T11:14:04.129Z",
+  "repository": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-autonomous-a01-20261213",
   "mission": "276e115444ce233d9ab921a6291164bb2697935c",
-  "latest_verified_own_product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
-  "candidate": null,
+  "baseline": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+  "legacy_checkpoint": "7200d1c485b5b904775f983cb1b97acecabf2072",
+  "prior_worktree": "UNKNOWN__NO_ASSUMPTION_OF_SAVED_UNCOMMITTED_CHANGES",
+  "candidate": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+  "latest_verified_own_product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+  "delivery_evidence": "0b5412cdb31d76eae9bc26fc4e355e4951916e77",
+  "authority": {
+    "A01": "Sole product integration and handoff. Not formal authority.",
+    "A02": "Independent science, engineering and historical obligation disposition on its own branch.",
+    "formal_admission": "User or locally authorized owner only. No merge, deployment, tag, release, credential or personal data operation."
+  },
   "formal": {
     "signed": 176,
     "total": 258,
@@ -15,18 +26,308 @@
     "source": "docs/final-parallel/astra-final-seal-20261210/a01/FINAL_CLOSURE_LEDGER.json",
     "eligible": 225,
     "limited": 31,
-    "count_only": 2
+    "count_only": 2,
+    "sourceRef": "276e115444ce233d9ab921a6291164bb2697935c",
+    "meaning": "225 usable subjects in 42 represented models under original conditions; 31 held, 2 count only; no uplift from old 40/225.",
+    "families": 30,
+    "unrestrictedFamilyStocks": 194,
+    "conditional": 26,
+    "firstFrameOnly": 5,
+    "priorTechnicalNotCarried": 40,
+    "positiveList": "qa/shards.json"
   },
-  "independent": "PENDING_A02",
-  "global_gates": "PARTIAL",
+  "historical": {
+    "legacy": 220,
+    "unsigned": 82,
+    "intersection": 54,
+    "union": 248,
+    "cloudGateTypes": 18,
+    "external": 1,
+    "dispositionSource": "https://github.com/riyuewuxing/PhysForge/blob/39bd92689f71d17314b37f729534f0d035743c19/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/historical-map.json"
+  },
+  "independent": {
+    "status": "PENDING_A02",
+    "lastObserved": "39bd92689f71d17314b37f729534f0d035743c19",
+    "source": "https://github.com/riyuewuxing/PhysForge/blob/39bd92689f71d17314b37f729534f0d035743c19/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_STATUS.json",
+    "subject": "Awaiting A02 file on dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+    "technicalWholeKeyFinal": null,
+    "reportedSpecificCheck": {
+      "subject": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+      "evidenceRun": 49101568715,
+      "script": "39bd92689f71d17314b37f729534f0d035743c19",
+      "scope": "B3 parallel slab only, 2 origins, 9 layouts, 2 themes, workbench and actual fullscreen, 18 post-preset edits.",
+      "observedViews": 72,
+      "minimumClearancePixels": 22.57,
+      "notWholeScope": true,
+      "publicArtifacts": [
+        {
+          "id": 16670548379,
+          "digest": "sha256:ccc90f4b6c87312cdfb6d2f6558dc3c706af727ab8907884f259334896506104"
+        },
+        {
+          "id": 16670313984,
+          "digest": "sha256:28e173345192e2fafb4cd5a6226330e9f7a8e679f4f18f2148637375d7d92783"
+        }
+      ]
+    }
+  },
+  "delivery": {
+    "name": "PhysForge-V4-dced19b9-Web-225.zip",
+    "bytes": 306766568,
+    "sha256": "79b49993c22d1b80ba5bda80d80a9c1985b64c107e10321cb397fa94efbb94c8",
+    "members": 1545,
+    "native": 225,
+    "web": 1302,
+    "guide": "Extract into a new directory and open START.html. START.txt explains isolated loopback Web use. Do not browse modes outside the approved list.",
+    "recipe": "PACKAGE_RECIPE.json",
+    "compiledComparison": "COMPILED_GRAPH.json",
+    "sourceChanges": "PRODUCT_DELTA.json",
+    "rollback": "LOCAL_ACCEPTANCE.md",
+    "archiveReferences": 66,
+    "distinctZips": 62,
+    "unmodifiedZipBytes": 1452312278
+  },
+  "verification": {
+    "web": {
+      "state": "CURRENT",
+      "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+      "workflow": "ab5ffe4dc0e3265323c84117b2a833563e3239c0",
+      "run": 49101350843,
+      "artifactId": 16670852346,
+      "artifactSHA256": "74861e6a5e9d364671a55f72caddd5e3b09808651def0a3bcb976de8e27e4001",
+      "root": {
+        "source": "ab5ffe4dc0e3265323c84117b2a833563e3239c0",
+        "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+        "base": "/",
+        "entry": "/assets/index-CHJhkwdA.js",
+        "gzip": 348980,
+        "count": 651,
+        "manifestSha256": "70b73843ff939492ea25512a78c19a3b3930aa608f71651c881e041c80dc004d",
+        "ruler": [
+          "assets/RulerToolboxOverlay-wiZjD-2A.js"
+        ],
+        "initialScripts": [
+          "/assets/index-CHJhkwdA.js",
+          "/registerSW.js"
+        ]
+      },
+      "pages": {
+        "source": "ab5ffe4dc0e3265323c84117b2a833563e3239c0",
+        "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-BoaBEBNo.js",
+        "gzip": 349002,
+        "count": 651,
+        "manifestSha256": "9797d455c2391c9fc3d4ef7ab274208b922f9b2551f20eb46c64e5b1c1bc86d9",
+        "ruler": [
+          "assets/RulerToolboxOverlay-CNxhqQJ-.js"
+        ],
+        "initialScripts": [
+          "/PhysForge/assets/index-BoaBEBNo.js",
+          "/PhysForge/registerSW.js"
+        ]
+      },
+      "limitExclusive": 350000,
+      "originRun": 49101517506,
+      "actualOrigins": [
+        "root",
+        "pages"
+      ],
+      "perOrigin": {
+        "routes": 3,
+        "crossBaseExpectedHttp": 404,
+        "pwaAndVaultChecks": 9,
+        "downloads": 5,
+        "hybridTransitions": 2,
+        "precacheMembers": 610
+      },
+      "binding": "ORIGIN.json"
+    },
+    "standalone": {
+      "state": "COMPONENT_EQUIVALENT",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+      "run": 49099240395,
+      "files": 225,
+      "uniqueSHA256": 225,
+      "bytes": 481380863,
+      "b4Range": [
+        2402041,
+        2402048
+      ],
+      "b4LimitExclusive": 2500000,
+      "reason": "Only Web index.css changed. Standalone has a separate entry, stylesheet and bundler. 15 real standalone rebuilds on the intermediate Web-only change match c9d exactly; no later standalone input changed.",
+      "entries": "RC_NATIVE_INDEX.json",
+      "proof": "NATIVE_CLOSURE.json",
+      "finderRun": 49099964300,
+      "finderViewports": [
+        [
+          390,
+          844
+        ],
+        [
+          1024,
+          571
+        ],
+        [
+          1729,
+          863
+        ]
+      ]
+    },
+    "engineering": {
+      "state": "EQUIVALENT_EXCEPT_LISTED_BLOCKERS",
+      "product": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+      "workflow": "2577ab8d8476e9d2e28c17c63f34cfa71434c1a4",
+      "run": 49100776641,
+      "reason": "Post-run application delta is one Web CSS media condition and a comment. No type, TypeScript logic, test or catalog source changed.",
+      "types": "AUTHORIZED_SCOPE_PASS",
+      "original": {
+        "files": 209,
+        "tests": 1224
+      },
+      "added": {
+        "files": 13,
+        "tests": 163,
+        "exactFinalBlobMatches": 13
+      },
+      "content": {
+        "scenes": 7,
+        "packs": 5,
+        "syntheticArchiveRestores": 7
+      },
+      "formalVault43": "RED_EXIT_1",
+      "formalMixedDiagnostics": "HISTORICAL_RED_3_TS2322__PROTECTED_NOT_RUN"
+    },
+    "teacher": {
+      "state": "EQUIVALENT_WORKBENCH_ONLY",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "build": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+      "workflow": "8c084c7b21344dc1188b03bda648f056a4c43579",
+      "run": 49099451843,
+      "sourceWeb": 16670430492,
+      "keys": 220,
+      "origins": 2,
+      "paths": 440,
+      "excludedPassiveKeys": 5,
+      "perOrigin": {
+        "fullFamilyLive": 139,
+        "fullFamilyHeld": 55,
+        "conditionalLive": 12,
+        "conditionalHeld": 14
+      },
+      "objects": 2640,
+      "objectsBytes": 507771060,
+      "sourceFrames": 880,
+      "sourceFramesBytes": 580684458,
+      "HELD_ARTIFACTS": 138,
+      "presented": 16094,
+      "decoded": 21445,
+      "LIVE_ARTIFACTS": 302,
+      "pairedExact": {
+        "diagram.svg": 220,
+        "print6x.png": 220,
+        "tikz.tex": 220,
+        "preset.json": 220,
+        "movie.webm": 0,
+        "strobe.png": 86,
+        "start.png": 208,
+        "end.png": 88
+      },
+      "extraReplay": {
+        "product": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+        "run": 49100974476,
+        "keys": 15,
+        "paths": 30,
+        "realDownloads": 180,
+        "sourceFrames": 60,
+        "identicalPerFormat": 30,
+        "verifiedFormats": [
+          "diagram.svg",
+          "print6x.png",
+          "tikz.tex",
+          "preset.json",
+          "start.png"
+        ]
+      },
+      "reason": "At 1440x900 in the workbench none of the three CSS insertions applies. Tested recordings are Web classroom 2D paths. Session-specific recordings are not identical or transferable as pixel hashes; stationary and live are different claims.",
+      "entries": "RC_TEACHER_INDEX.json",
+      "proof": "PROJECTION_CHECKS.json"
+    },
+    "classroom": {
+      "state": "UNCHANGED_PATHS_ONLY",
+      "nativeAndWebOriginal": 49099611224,
+      "updatedWeb": 49100980655,
+      "webBaseChecks": [
+        24,
+        20
+      ],
+      "nativeChecks": 20,
+      "presenterMockProviderAndVault": 49100987644,
+      "physicalSecondDisplay": "NOT_RUN",
+      "flagshipImages": 12,
+      "formalFlagships": 0,
+      "proof": [
+        "RC_BROWSER.json",
+        "PROJECTION_CHECKS.json"
+      ]
+    },
+    "clock": {
+      "state": "MEASURED_NOT_HARDWARE_ACCEPTED",
+      "model": "E04",
+      "runs": [
+        49100573042,
+        49100309722
+      ],
+      "old": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+      "subject": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "enteredPlaybackTimesDefaultChrome": 2978,
+      "steadyHz": [
+        59.9974,
+        60.0123
+      ],
+      "forcedSoftwareHz": [
+        3.5072,
+        6.9684
+      ],
+      "scope": "Equivalent workbench. Count only fresh submitted physical times. Slow software E10 remains below 60. No universal throughput approval.",
+      "proof": "CLOCK_COMPARISON.json"
+    }
+  },
+  "blockers": [
+    {
+      "gate": "Vault 43",
+      "status": "RED",
+      "reason": "The authorized isolated product contains 42 models. The full inventory must not be restored inside this boundary.",
+      "resolution": "Only after a formally approved, independently compliant inventory/disposition."
+    },
+    {
+      "gate": "Historical mixed fixture",
+      "status": "PROTECTED_NOT_RUN",
+      "reason": "Three pre-existing TS2322 diagnostics. Isolated types and approved cases are not the original gate.",
+      "resolution": "A separately authorized and genuinely disjoint legal fixture plus original-gate review. Do not restore or run mixed inputs."
+    },
+    {
+      "gate": "60 Hz",
+      "status": "SOFTWARE_SHORTFALL_HARDWARE_NOT_RUN",
+      "reason": "Software rendering below target in forced or expensive scenes. Correct physical pace is not display throughput.",
+      "resolution": "Use isolated, authorized real GPU captures with physical time, actual GL/Canvas submission and visibility recorded separately."
+    },
+    {
+      "gate": "Real device, iPad, projector, BYOK and real user data",
+      "status": "NOT_RUN",
+      "resolution": "Separate user authority and suitable isolated hardware. No collection of credentials or access to personal data."
+    },
+    {
+      "gate": "Formal decision and release",
+      "status": "UNAUTHORIZED",
+      "resolution": "User decision only, independent of technical evidence."
+    }
+  ],
   "device_gpu_ipad_projector_byok": "NOT_RUN",
   "remaining": [
-    "Fix newly reproduced classroom overlap, test affected paths; retain raw observations.",
-    "Complete both-base export and dynamic audit, preserve raw archives and verify package.",
-    "Obtain A02 machine-readable disposition on precise integration candidate; do not impersonate acceptance."
+    "A02 final machine-readable assessment tied to dced19b9, plus integration of any eligible defect it reports."
   ],
-  "latest_integration": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
-  "latest_verified_scope": "All 225 native file bytes, Web build and technical, privacy and classroom tests. Not a full visual claim or final acceptance. Presentation overrides pending.",
   "evidence": [
     "INTERIM_BINDINGS.json",
     "ROUND_BINDINGS.json",
@@ -37,127 +338,16 @@
     "FOCUS_BINDINGS.json",
     "RC_BINDINGS.json",
     "RC_NATIVE_INDEX.json",
-    "RC_BROWSER.json"
-  ],
-  "browserRun": 49099611224,
-  "as_of_utc": "2026-12-13T10:53:18.406Z",
-  "full_scope_intermediate": {
-    "product": "69dc843c1969bdff398c47b0a0b5f25e6961c5d1",
-    "run": 49091123660,
-    "jobs": "11/11",
-    "native": 225,
-    "neutral_or_limited_hosts": "194 full-family, 26 limited, 5 fixed first frame (no interactions)",
-    "browserRun": 49091510808,
-    "platformRun": 49091468089
-  },
-  "in_progress": [
-    {
-      "kind": "O01 and B3 Web presentation overlays, teacher output rebind, independent scientific/engineering verdict and handoff."
-    }
-  ],
-  "jointCheckpoint": {
-    "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
-    "web": {
-      "root": {
-        "source": "c2c42c1d927cabf67a4816aeadf1b4e0d8a7a69f",
-        "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
-        "base": "/",
-        "entry": "/assets/index-BoQWTDrR.js",
-        "gzip": 348320,
-        "count": 651,
-        "manifestSha256": "281e5aebcb1a0d1534a8b2aef38393cacb24c4e970f14f5f3f5888ad0aa62ee5",
-        "ruler": [
-          "assets/RulerToolboxOverlay-_Oxo3rIZ.js"
-        ],
-        "initialScripts": [
-          "/assets/index-BoQWTDrR.js",
-          "/registerSW.js"
-        ]
-      },
-      "pages": {
-        "source": "c2c42c1d927cabf67a4816aeadf1b4e0d8a7a69f",
-        "product": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
-        "base": "/PhysForge/",
-        "entry": "/PhysForge/assets/index-B7w_miHk.js",
-        "gzip": 348325,
-        "count": 651,
-        "manifestSha256": "6c6ea2cd3f99a78662e19e4f750d9e89ed8e94621949559a23a0bc26697fa309",
-        "ruler": [
-          "assets/RulerToolboxOverlay-Q2FyZXTm.js"
-        ],
-        "initialScripts": [
-          "/PhysForge/assets/index-B7w_miHk.js",
-          "/PhysForge/registerSW.js"
-        ]
-      },
-      "equalAgainst": "8adfde5f487acb218f9c6805896faf5f2825148c",
-      "memberCount": 1302
-    },
-    "standalone": {
-      "loadedFrom": "JOINT_NATIVE_INDEX.json",
-      "counts": {
-        "REBUILT_E10_SIDE": 9,
-        "REBUILT_IDENTICAL": 8,
-        "EQUIVALENT_UNCHANGED_CLOSURE": 208
-      },
-      "total": 225,
-      "bytes": 481347650
-    },
-    "teacher": {
-      "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
-      "equivalent": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
-      "keys": 220,
-      "paths": 440,
-      "excludedPassive": 5,
-      "source": "JOINT_TEACHER_INDEX.json",
-      "objects": 2640,
-      "objectsBytes": 506932195,
-      "sourceFrames": 880,
-      "sourceFramesBytes": 580662122,
-      "LIVE_ARTIFACTS": 302,
-      "presented": 16198,
-      "decoded": 21374,
-      "HELD_ARTIFACTS": 138
-    },
-    "classroom": [
-      24,
-      20,
-      20
-    ],
-    "standaloneSideChanges": 27,
-    "priorAssertions": 1224,
-    "newAssertions": 160,
-    "canonicalVault43": "RED",
-    "mixedDiagnostics": "RED__ORIGINAL_3_TS2322"
-  },
-  "focus": {
-    "product": "adba8941d289746dd051cefd2b47e899b405e39a",
-    "workflow": "e29f45311e365dd5d779f09e720bf82e36c8a876",
-    "run": 49098174966,
-    "gzip": [
-      348983,
-      348994
-    ],
-    "scoped_original": 1224,
-    "scoped_targeted": 163,
-    "print": 49098445945,
-    "candidate_approval": false
-  },
-  "rc": {
-    "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
-    "workflow": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
-    "run": 49099240395,
-    "native": "RC_NATIVE_INDEX.json",
-    "browser": "RC_BROWSER.json",
-    "platform": 49099467010,
-    "privacy": 49099458209,
-    "finder": 49099964300,
-    "initialPacing": 49100309722,
-    "evidenceArchive": {
-      "name": "PhysForge-A01-c9d3aa50-lessons-and-platform-20261213.zip",
-      "bytes": 343736258,
-      "sha256": "bab6c5c5a568d5900a4c0fc26f0bccd2b54db8368fa7d6f2f10ff58a1859b28b"
-    },
-    "technicalOnly": true
-  }
+    "RC_BROWSER.json",
+    "RC_MEDIA_BINDINGS.json",
+    "RC_TEACHER_INDEX.json",
+    "FINAL_BINDINGS.json",
+    "CLOCK_COMPARISON.json",
+    "ORIGIN.json",
+    "NATIVE_CLOSURE.json",
+    "PROJECTION_CHECKS.json",
+    "COMPILED_GRAPH.json",
+    "PACKAGE_RECIPE.json",
+    "PRODUCT_DELTA.json"
+  ]
 }

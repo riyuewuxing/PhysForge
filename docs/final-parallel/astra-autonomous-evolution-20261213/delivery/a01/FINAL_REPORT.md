@@ -1,6 +1,43 @@
-# PhysForge 演进实作 · A01 中间报告（2026-12-13）
+# PhysForge V4 · A01 集成交付
 
-**候选尚未固定。** [状态机](FINAL_STATUS.json) 中 candidate=null。阶段性“final”是公开验证包内部标签，不是最终签收。所有数字有适用对象与 SHA，不能相加冒充整体通过。冻结历史正式 176/258、四旗舰 0/4。该分支未合 main、未部署、未发布。
+[集成产品 dced19b9](https://github.com/riyuewuxing/PhysForge/commit/dced19b9e5da29dda8fda5b8b4cf30eb2d828784) · [机器状态](FINAL_STATUS.json) · [入口与回退](LOCAL_ACCEPTANCE.md) · [原件身份](FINAL_BINDINGS.json)。下列是技术证据，不是全库签收。正式 176/258、四旗舰 0/4 不变；无发布、合并、部署或正式授权。
+
+## 先用哪个版本
+
+| 用途 | 精确身份 | 实际覆盖 |
+| --- | --- | --- |
+| 最终 Web 与产品源码 | [dced19b9](https://github.com/riyuewuxing/PhysForge/actions/runs/49101350843)，构建 `ab5ffe4dc0e3265323c84117b2a833563e3239c0` | 两套原件各 651 文件。入口 gzip 348980 与 349002 B（距上限 1020 与 998 B）。[实装双址](https://github.com/riyuewuxing/PhysForge/actions/runs/49101517506) 各 3 路由、9 项 PWA/教研库、5 真实下载对象、2 组平面/空间双向切换；相反基址为 404。见 [ORIGIN](ORIGIN.json)。 |
+| 应用静态类型、工程和可见性 | [9fc0228d](https://github.com/riyuewuxing/PhysForge/actions/runs/49100776641)，构建 `2577ab8d8476e9d2e28c17c63f34cfa71434c1a4` | 原 209 文件 1224 项、定向 13 文件 163 项、有边界类型均通过；7 场景、5 包、7 合成档恢复。相对最终产品只有一个 Web CSS 媒体条件及说明改变，类型、模拟、内容、测试未变。43 库门 exit 1，历史 3 条混合夹具诊断保留。 |
+| 225 个原生单课 | [c9d3aa50](https://github.com/riyuewuxing/PhysForge/actions/runs/49099240395)，构建 `2b58f5e2d1ad78e64e3954b42507839e87fb589f` | 各文件由该修订真实产出，42 模型，194 + 26 + 5，五个仅被动初帧。由独立入口、差分及 9fc 重建 15 件摘要全同共同证明对最终产品等价，**未声称在 dced 重新生成 225 件**。见 [履历](RC_NATIVE_INDEX.json) 与 [闭包](NATIVE_CLOSURE.json)。 |
+| 教师直接使用 | `PhysForge-V4-dced19b9-Web-225.zip` | 解压后打开 **START.html** 选课，不联网；双 Web 用 START.txt。共 1545 个成员，306766568 B。打包脚本拒绝覆盖和错误身份，完成后逐文件回读 CRC 与 SHA256。仅作使用候选，不是部署指令。[配方](PACKAGE_RECIPE.json) 与 [脚本](qa/package.py)。 |
+| 交接文件版本 | [0b5412cd](https://github.com/riyuewuxing/PhysForge/commit/0b5412cdb31d76eae9bc26fc4e355e4951916e77) | 产品以外的编译图、回退步骤、终端环境、启动命令和证据链；后续仅更新交接状态。 |
+
+交接整包 SHA256：`79b49993c22d1b80ba5bda80d80a9c1985b64c107e10321cb397fa94efbb94c8`。原始工件按运行留存，组装顺序与收据在 PACKAGE_RECIPE.json，复装时文件字节应逐项相同，压缩时间戳不作产品身份。不要把原生与 Web 的产品号改成假同一构建。
+
+## 真实变化、收益与边界
+
+1. **恢复物理时钟，不假造画面。** 新旧两套实际产物，E04 同一电源单杆、1366×768、1× 的 ABBA 与 2× 的 BAAB，双 base 各 8 臂。只按画布已提交且 t 递增的采样，逐帧对照位移、速度和电流解析式。[正常 Chrome](https://github.com/riyuewuxing/PhysForge/actions/runs/49100573042) 新版 2,978 个不同时刻，稳态 59.997–60.012 Hz，p95 16.9–17 ms，含启动的全窗 59.665–59.994 Hz；旧版稳态 59.791–60.006 Hz，p95 18.4–19 ms，不能声称普遍提帧。冷启首个正时刻在该比较中略慢。 [强制 ANGLE SwiftShader](https://github.com/riyuewuxing/PhysForge/actions/runs/49100309722) 下 1× 实效从 0.171–0.356 提至 0.997–0.999，2× 从 0.288–0.472 提至 1.995–2.000；其画面仍只有 3.51–6.97 Hz，**真实流畅目标未达**。两次为各自软件环境，不能相减推定硬件收益。指标、原始运行和臂序见 [CLOCK_COMPARISON](CLOCK_COMPARISON.json)。
+2. **保留真实教师产物。** [c9d 双址 22 分片](https://github.com/riyuewuxing/PhysForge/actions/runs/49099451843)，[220×2 逐键 index](RC_TEACHER_INDEX.json)，[工件 SHA 和过期时间](RC_MEDIA_BINDINGS.json)。取出并重哈希 2,640 件真实下载、880 张源帧。动态 302 路、原状态保持 138 路，5 个只读首帧无录制。WebM 浏览器 16,094 呈帧、FFmpeg 21,445 解码帧，观测方式不同；两列不可相加。SVG、6× PNG、TikZ、参数每类 220 对完全同字节；8adf→c9d 同路径每类 440 件亦相同。实际频闪 86 对同字节、视频 0 对同字节，按真实录制轨与源帧核，不伪造同步。E10 录制是主动切 2D 后的教师路径，非原生 3D 录制。
+3. **追加控件未替代输出。** A02 [022656a2](https://github.com/riyuewuxing/PhysForge/commit/022656a2c83240a9253c5bf64e0bf498a42caf75) 只在横屏演示移动 O01 标题、短屏让开玻璃砖末行、4K 特定玻尔静态可见光课避开刻度。[9fc 精确对照](https://github.com/riyuewuxing/PhysForge/actions/runs/49100974476) 全 13 个直接相关键 + E04、B4 各 1，双址 30 路，真实 180 个产物与 60 源帧。各自 1440×900 工作台始末均未进入演示，且与 c9d 四项静态产物及起始画面各 30/30 同字节。另 [Web 课堂](https://github.com/riyuewuxing/PhysForge/actions/runs/49100980655) 两路 24/20、[双窗和纯合成边界](https://github.com/riyuewuxing/PhysForge/actions/runs/49100987644) 各 8 项双窗及三组合成流程、[平台](https://github.com/riyuewuxing/PhysForge/actions/runs/49100998162) 均通过；四旗舰 12 张与原已审阅实屏哈希相同。[逐项核查](PROJECTION_CHECKS.json)。A02 增测 2560 和 3840 发现平行玻璃砖仍被压，原不通过留在 [49100969274](https://github.com/riyuewuxing/PhysForge/actions/runs/49100969274)；采纳 [b976e498](https://github.com/riyuewuxing/PhysForge/commit/b976e49858ddfe58dc3f961fbacd774719a1b23b) 仅延展对应元素到横屏 ≥1000×500，未改其触发键或手势。
+4. **证明继承范围。** [可重算比较器](qa/compiled_graph.py) 与 [完整清单](COMPILED_GRAPH.json) 对照 c9d 和 dced 两套 ZIP。每个 base 651 文件：473 原路径同字节，175 个 JS 由真实改名建立一一映射，逐个只替换完整资源名后还原，拒绝别的正文差异；HTML 仅重指向，单个 CSS 精确插入 823 B，媒体组合并后仍是三条规则。SW 的 610 条预缓存成员映射一致，核验新首页 revision；根路径 worker 逻辑字节相同，子路径只另有加载器局部表 c→n 同步改名。比较器最初把这次局部符号变动视为失败，保留精确匹配再判断，没有删除所有变量、统一去哈希或只验主入口。只在实际媒体条件和状态不命中上述规则时，继承 220×2 工作台证据；演示、命中的 4K 首帧另由 A02 终查，不把普通工作台当替代。最终产物重新验证两基址离线缓存与关键输出。相对机械再做两次完整回归，首轮只重建 15 而非 225 个单课，重复实录 30 而非 440 路；末次 CSS 只复建双 Web、重核编译图、缓存、受影响尺度，不让旧工件冒充新 SHA。
+5. **兼容/风险。** 不更改模型身份、原档案或真实用户浏览器。原始记录不得从标签数反推物理通过。原生单课侧投影、三维 Web、遮挡纠正、真全屏与拒绝回退、科学公式纠错及目录实测见下方按时间保留的实作记录。未授权 31 项与计数两项没有转入行为验收。旧 43 门、混合夹具、硬件性能、真实端与正式签收仍分列。遇到正式资料、账号或真实密钥均停止；本地只按单独授权启用。
+
+
+## 产品增量与交付可追溯性
+
+[PRODUCT_DELTA.json](PRODUCT_DELTA.json) 逐项列出固定源到产品的 58 个文件及其最终 Git blob：Web 27、单页 7、共享 SDK 5、模型 19，含新增测试与物理说明，不含构建及报告。新增 13 份测试与 [9fc 真实测试原件 #16670228352](https://github.com/riyuewuxing/PhysForge/actions/runs/49100776641) 的逐文件 blob、发现次数和 163 个断言相符。13 组 A02 来源与本线实际移植落点逐一列明；后续适配以最终 blob 为准，不把早期单独提交当作最终产品。
+
+[平行玻璃砖最后复验](https://github.com/riyuewuxing/PhysForge/actions/runs/49101568715) 由 A02 对 dced 实物执行，双基址各 9 尺寸 × 双主题 × 工作台与全屏，共 72 画面、18 次真实改参；最小净距 22.57 px。50° 入射，折射率 1.50→1.51 时折射角 30.71022°→30.48510°，侧移 0.384230→0.387639 m。这一项只说明已复现的问题闭合，不是全库签字。
+
+**不要误读 151。** 每个基址实际教师录制包括整族 139 条动态和 55 条初态保持、限定 12 条动态和 14 条初态保持；另 5 条被动首帧完全不录。与 A02 的 194 整族时钟能力检查比对后，43 个课堂静态均未录成动态；另 12 个有求解时钟但初值为平衡、零激励、暂停对照或无效边界的课保持初始画面。两套指标恰好都出现 151，但不能混用。目录键、物理时间、被动图像、教师纸面和课堂互动不是同一判据。
+
+[RC_BINDINGS](RC_BINDINGS.json)、[RC_MEDIA_BINDINGS](RC_MEDIA_BINDINGS.json)、[FINAL_BINDINGS](FINAL_BINDINGS.json) 合计 66 次引用，4 个时钟工件交叉引用；按 artifact ID 与摘要去重为 **62 个原 ZIP，1,452,312,278 B**。全部重下并核对身份、SHA、路径与 CRC，分四份保全，容器名及摘要见 PRODUCT_DELTA。单个 GitHub 工件有过期时间，不以临时链接充当长期交付。产品使用包与原件保全包不是同一份。
+
+**当前状态：** 终端产品与来源已固定。A02 定向复验已回传，逐键总裁定仍待其落库，不宣告联合验收。
+
+## 以下为阶段历史
+
+各段中「未固定」「未收齐」「待验证」只描述该次修订。当前结论见上方和 [唯一集成状态](FINAL_STATUS.json)，不把中间结果累计为最终签收。
 
 ## 怎样用、改变了什么
 

@@ -1,0 +1,449 @@
+{
+  "schema": "physforge/integrated-product-delta/v1",
+  "repository": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-astra-autonomous-a01-20261213",
+  "history": {
+    "legacyCheckpoint": "7200d1c485b5b904775f983cb1b97acecabf2072",
+    "legacyProduct": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
+    "base": "276e115444ce233d9ab921a6291164bb2697935c",
+    "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+    "relation": "108 first-parent commits, no merges since base. Compare old product/source to mission separately from mission to product. Count is a provenance check, not progress.",
+    "comparison": "https://github.com/riyuewuxing/PhysForge/compare/276e115444ce233d9ab921a6291164bb2697935c...dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+    "changed": 97,
+    "deliveryScriptsAndDocs": 37,
+    "workflowDefinitions": 2,
+    "sourceAndTests": 58,
+    "sourceByPath": {
+      "standalone": 7,
+      "web": 27,
+      "sdk": 5,
+      "modules": 19
+    },
+    "removed": 0
+  },
+  "definition": "Final Git blobs for every changed apps/, packages/, simulations/ path, including tests and science notes. No workflow, CI evidence or report content is counted as a product change. lastChange is on the integration branch. Check with git ls-tree <product> -- <path> in an approved sparse workspace. Delta links are not a second qualification ledger.",
+  "paths": {
+    "apps/singlefile-exporter/export.mjs": {
+      "blob": "4bd56f007a2130fddc86f84c25bd67384a000368",
+      "status": "modified",
+      "lastChange": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb"
+    },
+    "apps/singlefile-exporter/nativeFamily.d.mts": {
+      "blob": "b33ccf4082a5b91d9841e9c1678720881bdbf17e",
+      "status": "added",
+      "lastChange": "a562799f0fc45b9cadc6cc30948f6327af8e4d92"
+    },
+    "apps/singlefile-exporter/nativeFamily.mjs": {
+      "blob": "a870e31b6458071f4245373078695fdbecf4009b",
+      "status": "added",
+      "lastChange": "a562799f0fc45b9cadc6cc30948f6327af8e4d92"
+    },
+    "apps/singlefile-exporter/src/SingleFileApp.tsx": {
+      "blob": "d6606ea726601028ec73d1a64ea1c4e0fd8138a2",
+      "status": "modified",
+      "lastChange": "45b7300422006e1baa1ceb67f8eadbb687bfa46d"
+    },
+    "apps/singlefile-exporter/src/licensedPupilProjection.ts": {
+      "blob": "691431bf9a3c391e3c93536b3a9899df0d780e13",
+      "status": "modified",
+      "lastChange": "8f6480257782370569f5bb404a2f344512e5ed2f"
+    },
+    "apps/singlefile-exporter/src/nativeFamily.test.ts": {
+      "blob": "811c8757d1493a3a3f5a570e1c5dd49a472be76b",
+      "status": "added",
+      "lastChange": "a562799f0fc45b9cadc6cc30948f6327af8e4d92",
+      "passed": 31
+    },
+    "apps/singlefile-exporter/src/wavePupilProjection.ts": {
+      "blob": "75c5487b10ba70cc3494117ebabf6fd5c5b603c4",
+      "status": "modified",
+      "lastChange": "8f6480257782370569f5bb404a2f344512e5ed2f"
+    },
+    "apps/web/src/App.tsx": {
+      "blob": "750b20a48dc6643c8c3136038d6700319952c12c",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "apps/web/src/components/AnalysisLabDrawer.tsx": {
+      "blob": "d2adb2a1f20ad7988afdc22414e195d3fbf526de",
+      "status": "modified",
+      "lastChange": "74bd8dd995fab5c8b1c9b21bfaae86721d092a0a"
+    },
+    "apps/web/src/components/CatalogPage.tsx": {
+      "blob": "1a2755f01a72bbe7a79a94269c0e11722c0dc429",
+      "status": "added",
+      "lastChange": "61c2ddfbac76fbd6b71549b434cdba7ac66ee852"
+    },
+    "apps/web/src/components/DirectScalarControls.tsx": {
+      "blob": "8c1a6c1743edbf4095013f8012623389402bed6f",
+      "status": "modified",
+      "lastChange": "45b7300422006e1baa1ceb67f8eadbb687bfa46d"
+    },
+    "apps/web/src/components/ExportStudioDrawer.tsx": {
+      "blob": "10bcbcd8993cf875ff7c55741c703333db7f363f",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "apps/web/src/components/IntervalLens.tsx": {
+      "blob": "51eaef6c32b8c9e3a1e80d18ada6334780367443",
+      "status": "added",
+      "lastChange": "74bd8dd995fab5c8b1c9b21bfaae86721d092a0a"
+    },
+    "apps/web/src/components/KatexFormulaCard.tsx": {
+      "blob": "a35383c225a0780164b2e5e7a475b87eafd84a35",
+      "status": "modified",
+      "lastChange": "a562799f0fc45b9cadc6cc30948f6327af8e4d92"
+    },
+    "apps/web/src/components/LeftCatalogSidebar.tsx": {
+      "blob": "71c0054eb0c6145f29e9c81ee81ac287da004e7e",
+      "status": "modified",
+      "lastChange": "5ac8439d7778f56ff88195da31001fe59e90f994"
+    },
+    "apps/web/src/components/MechanicsReadouts.tsx": {
+      "blob": "1aba236e824e9400c8954effcb2cb09da22517e7",
+      "status": "added",
+      "lastChange": "8adfde5f487acb218f9c6805896faf5f2825148c"
+    },
+    "apps/web/src/components/RightControlPanel.tsx": {
+      "blob": "a502254e338e09fa65ee2b68907c5397cfa4d7b9",
+      "status": "modified",
+      "lastChange": "8adfde5f487acb218f9c6805896faf5f2825148c"
+    },
+    "apps/web/src/components/SimulationStage.tsx": {
+      "blob": "e02666a9966a5a7bdd8c60b1ba5438257d330456",
+      "status": "modified",
+      "lastChange": "45b7300422006e1baa1ceb67f8eadbb687bfa46d"
+    },
+    "apps/web/src/components/directInk.test.ts": {
+      "blob": "e7e1bd207190dc50500da3d79f3ccd809258a9ab",
+      "status": "added",
+      "lastChange": "5ac8439d7778f56ff88195da31001fe59e90f994",
+      "passed": 5
+    },
+    "apps/web/src/components/directInk.ts": {
+      "blob": "48e30a9e2b63eda6d307d8b4a731ab7013e96243",
+      "status": "added",
+      "lastChange": "5ac8439d7778f56ff88195da31001fe59e90f994"
+    },
+    "apps/web/src/index.css": {
+      "blob": "2d5a4a0b091f0f4dd3263bd0e23f436ee3f354cf",
+      "status": "modified",
+      "lastChange": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784"
+    },
+    "apps/web/src/lessons/lessonPlaybackCapabilities.ts": {
+      "blob": "dadd1b27bb0cd107b4a896a97347e0f3175761d0",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "apps/web/src/presentation/usePresentationSurface.ts": {
+      "blob": "70c81333c139a433cf619a47e900e32e94ae1db2",
+      "status": "added",
+      "lastChange": "8f6480257782370569f5bb404a2f344512e5ed2f"
+    },
+    "apps/web/src/stage/ThreeStage.tsx": {
+      "blob": "8a3bfae6e0b1cd4c341e801c2ff14aa3fa1e4b8c",
+      "status": "modified",
+      "lastChange": "adba8941d289746dd051cefd2b47e899b405e39a"
+    },
+    "apps/web/src/stage/classroomPaper.test.ts": {
+      "blob": "f3bc4ae25777f92f0470c81b6a1fe9e88ff0a296",
+      "status": "added",
+      "lastChange": "9a62eaf1f02e285ffb5d4e5420836ab528d0bb4a",
+      "passed": 8
+    },
+    "apps/web/src/stage/clockPolicy.test.ts": {
+      "blob": "958176fcff4593ae68edb217f4712800e3fdd627",
+      "status": "added",
+      "lastChange": "4aa285ca148839bbfa0594f7236a7e5ecefc8183",
+      "passed": 12
+    },
+    "apps/web/src/stage/clockPolicy.ts": {
+      "blob": "b2312972e8939a2adf6680c1ba17f609b43420fb",
+      "status": "added",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "apps/web/src/stage/dividerResolution.test.ts": {
+      "blob": "8bd34bbafd45d3da3266b52b63fa5817c1eedbd1",
+      "status": "added",
+      "lastChange": "f3d566928027062e1dda4340bbf9c60ab5bf87a4",
+      "passed": 2
+    },
+    "apps/web/src/stage/e10PoseClock.test.ts": {
+      "blob": "1c763654dc3df3686c38afac73dc1011d65bd58a",
+      "status": "added",
+      "lastChange": "cff06538a05155ea2e8f03d49f99ac414bf0af12",
+      "passed": 12
+    },
+    "apps/web/src/stage/e10PoseClock.ts": {
+      "blob": "0c51fa3d1a6454318ab93a1b3f90e82d555ee050",
+      "status": "added",
+      "lastChange": "cff06538a05155ea2e8f03d49f99ac414bf0af12"
+    },
+    "apps/web/src/stage/e10TubeScissor.test.ts": {
+      "blob": "395551127a236412176a6a33f752f77e6b144601",
+      "status": "added",
+      "lastChange": "d944e0c9522a5a092b366d36f6e8cd2f11a63cd7",
+      "passed": 4
+    },
+    "apps/web/src/stage/e10TubeScissor.ts": {
+      "blob": "29bc650f666ecd3d72579ede55223495bf05b64f",
+      "status": "added",
+      "lastChange": "d944e0c9522a5a092b366d36f6e8cd2f11a63cd7"
+    },
+    "apps/web/src/stage/lessonClock.test.ts": {
+      "blob": "2d102107648e83729fe9a7e153eed6b66cb91cc2",
+      "status": "added",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0",
+      "passed": 51
+    },
+    "apps/web/src/store/useClassroomStore.ts": {
+      "blob": "6ec4d6f549830efdf788ad86dc6da69e7da2b876",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "packages/sim-sdk/src/index.ts": {
+      "blob": "99133cbaea59f7288de23568b42f09c9d21dc545",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "packages/sim-sdk/src/intervalMeasure.test.ts": {
+      "blob": "dfd5d4ecc0b83623dfd0ce7929528bf1fa088011",
+      "status": "added",
+      "lastChange": "b29512fd324422c3f9870a0e142b9544ddfd9ac6",
+      "passed": 4
+    },
+    "packages/sim-sdk/src/intervalMeasure.ts": {
+      "blob": "20c522b39fd978af2e0e9a756f3f0c5a59df579d",
+      "status": "added",
+      "lastChange": "8f6480257782370569f5bb404a2f344512e5ed2f"
+    },
+    "packages/sim-sdk/src/physicalTimeline.test.ts": {
+      "blob": "2749e17fbb60bd1b35d2a479c8e0fc6c1c7d9fda",
+      "status": "added",
+      "lastChange": "4aa285ca148839bbfa0594f7236a7e5ecefc8183",
+      "passed": 26
+    },
+    "packages/sim-sdk/src/physicalTimeline.ts": {
+      "blob": "85017e8e37c5d88905259ada05bc4a0117bf8d74",
+      "status": "added",
+      "lastChange": "4aa285ca148839bbfa0594f7236a7e5ecefc8183"
+    },
+    "simulations/circuit-dc-capacitor-mna/dividerView.ts": {
+      "blob": "182fc5a32693abdc58ae4f860b39799c2b65638d",
+      "status": "modified",
+      "lastChange": "74bd8dd995fab5c8b1c9b21bfaae86721d092a0a"
+    },
+    "simulations/circuit-dc-capacitor-mna/plugin.ts": {
+      "blob": "4c24fda70509d8dfbca533d85d8fac9ebbb1eff5",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "simulations/em-3d-magnetic-fields/sideLesson.ts": {
+      "blob": "9fbf18a4a76acf39a6b8f7eb1d24cd427677bfb9",
+      "status": "added",
+      "lastChange": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb"
+    },
+    "simulations/em-ac-generator-rms/plugin.ts": {
+      "blob": "b398bfeaa6461df4bc4aa00941d248a9ef05fbd4",
+      "status": "modified",
+      "lastChange": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b"
+    },
+    "simulations/em-ac-generator-rms/resistive-load.test.ts": {
+      "blob": "63e963e238c2003ad8c8a882c845eca81b2676e6",
+      "status": "added",
+      "lastChange": "adba8941d289746dd051cefd2b47e899b405e39a",
+      "passed": 3
+    },
+    "simulations/em-induction-double-rod/plugin.ts": {
+      "blob": "8c36b6bf6f6803cdf92f0a751c517b9270bde8f0",
+      "status": "modified",
+      "lastChange": "9a62eaf1f02e285ffb5d4e5420836ab528d0bb4a"
+    },
+    "simulations/exp-electrical-error-lab/geometry.ts": {
+      "blob": "23860757cc524e56f8ae9f4eb4087f66e770f7a5",
+      "status": "modified",
+      "lastChange": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b"
+    },
+    "simulations/exp-electrical-error-lab/plugin.ts": {
+      "blob": "a8198ffd77fe79bf96ce5fa051d9a392131f7ecc",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "simulations/mech-block-conveyor/plugin.ts": {
+      "blob": "5c266861e497a34d3aa40ff36ccf69cf35886cb1",
+      "status": "modified",
+      "lastChange": "45b7300422006e1baa1ceb67f8eadbb687bfa46d"
+    },
+    "simulations/mech-dynamic-equilibrium/plugin.ts": {
+      "blob": "547b0264787b5a271cd268a7e2a4b87f627c671d",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "simulations/mech-free-sandbox/PHYSICS_SPEC.md": {
+      "blob": "f86504cd59ad61cc45a6ebe1ff9d3d64d05405e9",
+      "status": "modified",
+      "lastChange": "5787487e507b4d90eee69584da9e314785fd68c2"
+    },
+    "simulations/mech-free-sandbox/cradleFlight.test.ts": {
+      "blob": "a999f4d74b09e2c0fac49d748eb4bc2927ff5853",
+      "status": "added",
+      "lastChange": "5787487e507b4d90eee69584da9e314785fd68c2",
+      "passed": 3
+    },
+    "simulations/mech-free-sandbox/engine.ts": {
+      "blob": "c3ceb0017af8d859f64ab9b2cb4c9dfd47eaacc0",
+      "status": "modified",
+      "lastChange": "5787487e507b4d90eee69584da9e314785fd68c2"
+    },
+    "simulations/mech-free-sandbox/plugin.ts": {
+      "blob": "bb29b22c84611a3d478e20668a638b3c45f2116c",
+      "status": "modified",
+      "lastChange": "9a62eaf1f02e285ffb5d4e5420836ab528d0bb4a"
+    },
+    "simulations/mech-free-sandbox/rapierLoader.ts": {
+      "blob": "57cdfef1f4c8e3bece87366107efbcfbb471f9a0",
+      "status": "modified",
+      "lastChange": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b"
+    },
+    "simulations/mech-free-sandbox/rigid-status.test.ts": {
+      "blob": "c4a8004b14491aeffb9d03026185cbf50ecfcad2",
+      "status": "added",
+      "lastChange": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
+      "passed": 2
+    },
+    "simulations/optics-ray-studio/plugin.ts": {
+      "blob": "fe91a661b368d341ca57bb861679818ad37a4f2a",
+      "status": "modified",
+      "lastChange": "e7e43a0e0bf2121c7899c5384b14f74526ffcbc0"
+    },
+    "simulations/wave-2d-ripple-fdtd/diagram.ts": {
+      "blob": "f5bb5a1e6d5eb1fe38906e438c0a9603031fd723",
+      "status": "modified",
+      "lastChange": "8adfde5f487acb218f9c6805896faf5f2825148c"
+    },
+    "simulations/wave-vibration-coupling/diagram.ts": {
+      "blob": "16c53c0637bb8a7e77e2fd6bbe7cf5c3bb3cfd55",
+      "status": "modified",
+      "lastChange": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b"
+    }
+  },
+  "unitBinding": {
+    "source": "2577ab8d8476e9d2e28c17c63f34cfa71434c1a4",
+    "subject": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+    "origin": "16670228352/targeted-index.json",
+    "run": 49100776641,
+    "files": 13,
+    "assertions": 163,
+    "comparison": "All 13 added test blobs are enumerated in the actual green run, one discovered suite per file with positive assertions, no failures, and unchanged in the final product; the final product changed Web CSS only after this run. Original 209 files / 1224 assertions are separate."
+  },
+  "A02": {
+    "sourceBranch": "cloud/v4-astra-autonomous-a02-20261213",
+    "ancestryCheckedThrough": "39bd92689f71d17314b37f729534f0d035743c19",
+    "interpretation": "Validated portable groups as integrated, not wholesale branch merges or acceptance. Some exact blobs in early commits changed later to support new behavior. Final identity is always in paths.",
+    "groups": [
+      {
+        "origin": "6720126f3a861af2096587f5875c56da4659de06",
+        "integration": "d944e0c9522a5a092b366d36f6e8cd2f11a63cd7",
+        "effect": "E10: geometrically reversible draw range; preserve mesh, depth and pixel identity"
+      },
+      {
+        "origin": "92189d99af8329928c3d3af1cb42c3abe98e4765",
+        "integration": "5787487e507b4d90eee69584da9e314785fd68c2",
+        "effect": "B4: separate centre exit, ball clearance and free flight; signed vertical velocity and full mechanical energy"
+      },
+      {
+        "origin": "e10ae695e9acd81d971c3e64591c8bc64799550b",
+        "integration": "cff06538a05155ea2e8f03d49f99ac414bf0af12",
+        "effect": "E10: 60 Hz phase budget on fresh poses only; port delta since a57af1d6, not first unconstrained attempt"
+      },
+      {
+        "origin": "27be5d8e031a5e7d682ac34b77d9b9387145da1a",
+        "integration": "5ac8439d7778f56ff88195da31001fe59e90f994",
+        "effect": "Measure current local ink and avoid direct-control text on editable approved initial states. Standalone eligibility corrected at ff48b113."
+      },
+      {
+        "origin": "186e2f5e00cab11b760f33d91651020c2df00e69",
+        "integration": "7ed4fd2cd66a3053d147741f89ce6b916bd07f9b",
+        "effect": "B4: explicit pre-step readiness and cold asynchronous refresh. Listener moved out of extracted region at b0676258."
+      },
+      {
+        "origin": "07198b2baa3e6c5ed5175febb7d9b4a71c70f183",
+        "integration": "aa738bd8a6585b8de04e8bd30cb21446ca365ee2",
+        "effect": "Use actual wrapped button heights and include later handle captions."
+      },
+      {
+        "origin": "c024e338db042f42ab0135c9e0149c5e22790866",
+        "integration": "8adfde5f487acb218f9c6805896faf5f2825148c",
+        "effect": "Compact conveyor, tube and FDTD text; maintain scroll area on standalone B2 and W01."
+      },
+      {
+        "origin": "eacd3af0908134580509033415406e5805211a19",
+        "integration": "b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb",
+        "effect": "E10 standalone side-projection edit and a single scoped build alias; not fake in-plane steering."
+      },
+      {
+        "origin": "78bfaa0e07c7443ae1785cdbb7c5b20bc4f4a0cf",
+        "integration": "45b7300422006e1baa1ceb67f8eadbb687bfa46d",
+        "effect": "Combined compact host adjustments, instrument clearance and E07 real load ruler incl. targeted tests."
+      },
+      {
+        "origin": "82ceb938090a0ca37fad8e4235c03642e1951447",
+        "integration": "adba8941d289746dd051cefd2b47e899b405e39a",
+        "effect": "Off-calibration E07 fix and E10 true out-of-frame one-shot manual re-centering."
+      },
+      {
+        "origin": "b23c3907f96a17545bc9d7e19c77dd9786952c93",
+        "integration": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+        "effect": "One coupled W01, X02 and E07 label clearance patch before full replay."
+      },
+      {
+        "origin": "022656a2c83240a9253c5bf64e0bf498a42caf75",
+        "integration": "9fc0228d09edae8ebee97abfc1fd1c7c80f04803",
+        "effect": "Web presentation overlay O01, B3 and one 4K passive visible-light classroom label; no standalone input."
+      },
+      {
+        "origin": "b976e49858ddfe58dc3f961fbacd774719a1b23b",
+        "integration": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+        "effect": "After additional 2560 and 3840 failure, remove upper size bound of only the same B3 landscape rule."
+      }
+    ]
+  },
+  "rawDeliveryReceipts": {
+    "inputs": [
+      "RC_BINDINGS.json",
+      "RC_MEDIA_BINDINGS.json",
+      "FINAL_BINDINGS.json"
+    ],
+    "references": 66,
+    "distinctZips": 62,
+    "unmodifiedZipBytes": 1452312278,
+    "earliestOriginalExpiration": "2027-01-03T10:37:53Z",
+    "note": "Four playback-comparison ZIPs are cross-referenced in two indexes. Count by artifact ID, not by row. Containers retain downloaded ZIPs. No private links, identifiers or credentials included.",
+    "groups": [
+      {
+        "name": "PhysForge-A01-c9d3aa50-lessons-and-platform-20261213.zip",
+        "bytes": 343736258,
+        "sha256": "bab6c5c5a568d5900a4c0fc26f0bccd2b54db8368fa7d6f2f10ff58a1859b28b",
+        "originals": 19
+      },
+      {
+        "name": "PhysForge-A01-teacher-c9d3aa50-root-20261213.zip",
+        "bytes": 443004898,
+        "sha256": "eeee8dc978db39af749ab2cbd6ed1cd0ad83ba870a1a717a9475ecb102329511",
+        "originals": 11
+      },
+      {
+        "name": "PhysForge-A01-teacher-c9d3aa50-pages-20261213.zip",
+        "bytes": 445153658,
+        "sha256": "4eed89ba28bc438fe24b9fa4cf5760ad2c67d1b5f73b5b34d0eca2125a4fab85",
+        "originals": 11
+      },
+      {
+        "name": "PhysForge-A01-dced19b9-final-origins-20261213.zip",
+        "bytes": 220461655,
+        "sha256": "21ccb5b0c238ec44d7ae4a4e9696816769bc03d56be3b3a38719790d81e43a60",
+        "originals": 21
+      }
+    ]
+  }
+}
