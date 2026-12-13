@@ -1,11 +1,11 @@
-name: 'PhysForge A01 palette-before · browser on bound distributions only'
+name: 'PhysForge A01 srgb-before · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: '3de0f9f7e63f3386f361eab84e4457b686e33e32'
+  PF_INPUT: '08268cb5ae05a9667683159dc177e51e86f34896'
   PF_UI_PRODUCT: 'b2ca0ffe3acbed08e5b9c3be5ecaade980fbd6fb'
   PF_ART_SOURCE: 'c2c42c1d927cabf67a4816aeadf1b4e0d8a7a69f'
   PF_PHASE: 'complete'
@@ -60,7 +60,7 @@ jobs:
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs)" = "0955f60baeecebca6bcf1f5c893b1ed5c77b19b2"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/catalog.mjs)" = "dd1b43a3af709295cb0b960ca712147dd9f0ac9a"
           test ! -e simulations
           mkdir -p evidence
       - uses: actions/setup-node@v4
@@ -100,7 +100,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-palette-before-${{ matrix.host }}
+          name: a01-srgb-before-${{ matrix.host }}
           path: |
             evidence/
             artifacts/
