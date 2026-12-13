@@ -109,11 +109,10 @@ def assemble(info,folder,outpath):
         require(g['product']==anchor['product'] and g['source']==anchor['workflow'] and anchor['count']==225,'wrong finder reference')
         rev=info['closure']['revision']
         require(rev['source']==product and rev['runner']==source and rev['count']==225 and not rev['mismatch'] and not rev['missing'] and rev['total']==sum(r['bytes'] for r in rows),'incomplete provenance')
-        require(rev['unchanged']==194 and len(rev['controls'])==31 and len(rev['compiledDifferenceBeyondGuard'])==8 and len(rev['B4'])==6,'unexpected change set')
-        expected={r['file'] for r in rows if r['shard'] in ('native-fixed','native-limit')}
-        require(len(expected)==31 and {r[0] for r in rev['controls']}==expected and set(rev['compiledDifferenceBeyondGuard'])<=expected,'wrong scope of compiled delta')
-        for file,old,new,old_size,new_size in rev['controls']:
-            require(old!=new and new_size-old_size==104 and checks['native/'+file]==new,'changed lesson missing')
+        require(rev['unchanged']==225 and not rev['rings'] and len(rev['B4'])==6,'all native files must match the prior candidate')
+        require({r[0] for r in rev['B4']}=={r['file'] for r in rows if r['model']=='builder-mechanics-lab'},'unexpected B4 paths')
+        for file,dig,size in rev['B4']:
+            require(checks['native/'+file]==dig and size<2500000,'B4 fingerprint or cap')
         require(g['runner']==info['finderWorkflow'] and g['errors']==g['external']==[] and len(g['rows'])==3,'finder result')
         require(all(q['returned'] and q['geometry']=={'wide':False,'wrap':0} and sum(q['topicCounts'])==225 for q in g['rows']),'finder smoke')
         require(g['lesson']==checks['native/em-induction-double-rod/single-rod-battery-drive.html'],'native finder target')

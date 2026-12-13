@@ -1,0 +1,783 @@
+{
+  "comparison": {
+    "1280": {
+      "zip": 16677839789,
+      "order": {
+        "A": {
+          "full": {
+            "samples": 420,
+            "seconds": 26.0656,
+            "ratio": 0.9998810693023558,
+            "visible": 68,
+            "real": 420,
+            "realHz": 16.11319133263765,
+            "holds": 0,
+            "draws": 46375,
+            "triangles": 18445826,
+            "p95": 166.60000000000218
+          },
+          "onCamera": {
+            "samples": 68,
+            "seconds": 3.7163999999999997,
+            "ratio": 0.9989505973522587,
+            "visible": 68,
+            "real": 68,
+            "realHz": 18.29727693466796,
+            "holds": 0,
+            "draws": 10764,
+            "triangles": 2795530,
+            "p95": 66.70000000000073
+          },
+          "late": {
+            "samples": 87,
+            "seconds": 12.2329,
+            "ratio": 1.0000354235987752,
+            "visible": 0,
+            "real": 87,
+            "realHz": 7.111968543844877,
+            "holds": 0,
+            "draws": 12441,
+            "triangles": 9088194,
+            "p95": 166.70000000000073
+          },
+          "pixel": "88d74baae57ea1cc9259f0af1ab74f2337ec706ae4041b4176e1774db50d1cf3",
+          "recenter": {
+            "visible": true,
+            "occluded": false,
+            "x": 606.5000000000006,
+            "y": 320.4999999999994,
+            "radiusPx": 12,
+            "centerDistance": 4.965981680585104,
+            "hitDistance": null
+          },
+          "legacy170": true,
+          "initial": 27.84583333334201,
+          "single": 27.86250000000869,
+          "script": 1.3489669999999998
+        },
+        "D": {
+          "full": {
+            "samples": 447,
+            "seconds": 26.099,
+            "ratio": 0.9998786671267411,
+            "visible": 72,
+            "real": 447,
+            "realHz": 17.12709299206866,
+            "holds": 0,
+            "draws": 49817,
+            "triangles": 19975114,
+            "p95": 133.40000000000146
+          },
+          "onCamera": {
+            "samples": 72,
+            "seconds": 3.7832,
+            "ratio": 0.9989338831324273,
+            "visible": 72,
+            "real": 72,
+            "realHz": 19.031507718333685,
+            "holds": 0,
+            "draws": 11334,
+            "triangles": 2944924,
+            "p95": 66.69999999999982
+          },
+          "late": {
+            "samples": 93,
+            "seconds": 12.3162,
+            "ratio": 1.0000378904755352,
+            "visible": 0,
+            "real": 93,
+            "realHz": 7.551030350270375,
+            "holds": 0,
+            "draws": 13299,
+            "triangles": 9714966,
+            "p95": 133.40000000000146
+          },
+          "pixel": "88d74baae57ea1cc9259f0af1ab74f2337ec706ae4041b4176e1774db50d1cf3",
+          "recenter": {
+            "visible": true,
+            "occluded": false,
+            "x": 606.5,
+            "y": 320.5,
+            "radiusPx": 12,
+            "centerDistance": 4.965981680585104,
+            "hitDistance": null
+          },
+          "legacy170": true,
+          "initial": 27.86250000000869,
+          "single": 27.87916666667537,
+          "script": 1.344381
+        },
+        "B": {
+          "full": {
+            "samples": 1202,
+            "seconds": 26.0156,
+            "ratio": 1.0000410010406877,
+            "visible": 72,
+            "real": 338,
+            "realHz": 12.992204677193683,
+            "holds": 864,
+            "draws": 34197,
+            "triangles": 8505260,
+            "p95": 50
+          },
+          "onCamera": {
+            "samples": 72,
+            "seconds": 3.7332,
+            "ratio": 1.000035715561252,
+            "visible": 72,
+            "real": 72,
+            "realHz": 19.286403085824492,
+            "holds": 0,
+            "draws": 11345,
+            "triangles": 2942210,
+            "p95": 66.69999999999982
+          },
+          "late": {
+            "samples": 737,
+            "seconds": 12.282900000000001,
+            "ratio": 1.0000352793999308,
+            "visible": 0,
+            "real": 0,
+            "realHz": 0,
+            "holds": 737,
+            "draws": 0,
+            "triangles": 0,
+            "p95": 16.799999999999272
+          },
+          "pixel": "88d74baae57ea1cc9259f0af1ab74f2337ec706ae4041b4176e1774db50d1cf3",
+          "recenter": {
+            "visible": true,
+            "occluded": false,
+            "x": 606.5000000000006,
+            "y": 320.50000000000057,
+            "radiusPx": 12,
+            "centerDistance": 4.965981680585104,
+            "hitDistance": null
+          },
+          "legacy170": true,
+          "initial": 26.395833333340857,
+          "single": 26.412500000007537,
+          "script": 1.639888
+        },
+        "C": {
+          "full": {
+            "samples": 1198,
+            "seconds": 26.0156,
+            "ratio": 1.0000410010406877,
+            "visible": 71,
+            "real": 335,
+            "realHz": 12.876889251064746,
+            "holds": 863,
+            "draws": 33788,
+            "triangles": 8418292,
+            "p95": 50
+          },
+          "onCamera": {
+            "samples": 71,
+            "seconds": 3.7331999999999996,
+            "ratio": 1.0000357155612523,
+            "visible": 71,
+            "real": 71,
+            "realHz": 19.018536376299156,
+            "holds": 0,
+            "draws": 11143,
+            "triangles": 2905762,
+            "p95": 66.69999999999982
+          },
+          "late": {
+            "samples": 737,
+            "seconds": 12.2828,
+            "ratio": 1.0000434211532723,
+            "visible": 0,
+            "real": 0,
+            "realHz": 0,
+            "holds": 737,
+            "draws": 0,
+            "triangles": 0,
+            "p95": 16.799999999999272
+          },
+          "pixel": "88d74baae57ea1cc9259f0af1ab74f2337ec706ae4041b4176e1774db50d1cf3",
+          "recenter": {
+            "visible": true,
+            "occluded": false,
+            "x": 606.5,
+            "y": 320.5,
+            "radiusPx": 12,
+            "centerDistance": 4.965981680585104,
+            "hitDistance": null
+          },
+          "legacy170": true,
+          "initial": 26.412500000007537,
+          "single": 26.429166666674217,
+          "script": 1.696122
+        }
+      }
+    },
+    "1920": {
+      "zip": 16679175276,
+      "order": {
+        "A": {
+          "full": {
+            "samples": 280,
+            "seconds": 26.1489,
+            "ratio": 0.9998827229191627,
+            "visible": 47,
+            "real": 280,
+            "realHz": 10.707907407194948,
+            "holds": 0,
+            "draws": 32300,
+            "triangles": 13376848,
+            "p95": 233.29999999999927
+          },
+          "onCamera": {
+            "samples": 47,
+            "seconds": 3.3665000000000003,
+            "ratio": 0.9988118223674298,
+            "visible": 47,
+            "real": 47,
+            "realHz": 13.961087182533788,
+            "holds": 0,
+            "draws": 7434,
+            "triangles": 1897972,
+            "p95": 83.39999999999964
+          },
+          "late": {
+            "samples": 64,
+            "seconds": 12.2828,
+            "ratio": 1.0000434211532827,
+            "visible": 0,
+            "real": 64,
+            "realHz": 5.210538313739538,
+            "holds": 0,
+            "draws": 9152,
+            "triangles": 6685568,
+            "p95": 233.29999999999927
+          },
+          "pixel": "9d930871864fe4ac35593c06c6e1e41fb9e7f510fc21c77cd78ffb10051c18d4",
+          "recenter": {
+            "visible": true,
+            "occluded": false,
+            "x": 910.500000000001,
+            "y": 481,
+            "radiusPx": 13.780751634517934,
+            "centerDistance": 4.47485884843763,
+            "hitDistance": null
+          },
+          "legacy170": true,
+          "initial": 28.529166666675888,
+          "single": 28.545833333342568,
+          "script": 0.964499
+        },
+        "D": {
+          "full": {
+            "samples": 307,
+            "seconds": 26.0156,
+            "ratio": 0.9998808407266201,
+            "visible": 47,
+            "real": 307,
+            "realHz": 11.800611940527991,
+            "holds": 0,
+            "draws": 35140,
+            "triangles": 14428290,
+            "p95": 199.90000000000146
+          },
+          "onCamera": {
+            "samples": 47,
+            "seconds": 3.3664999999999994,
+            "ratio": 0.99881182236743,
+            "visible": 47,
+            "real": 47,
+            "realHz": 13.961087182533792,
+            "holds": 0,
+            "draws": 7439,
+            "triangles": 1891294,
+            "p95": 83.39999999999964
+          },
+          "late": {
+            "samples": 65,
+            "seconds": 12.1328,
+            "ratio": 1.0000439579768425,
+            "visible": 0,
+            "real": 65,
+            "realHz": 5.357378346300936,
+            "holds": 0,
+            "draws": 9295,
+            "triangles": 6790030,
+            "p95": 200
+          },
+          "pixel": "9d930871864fe4ac35593c06c6e1e41fb9e7f510fc21c77cd78ffb10051c18d4",
+          "recenter": {
+            "visible": true,
+            "occluded": false,
+            "x": 910.500000000001,
+            "y": 481,
+            "radiusPx": 13.780751634517935,
+            "centerDistance": 4.47485884843763,
+            "hitDistance": null
+          },
+          "legacy170": true,
+          "initial": 28.39583333334245,
+          "single": 28.41250000000913,
+          "script": 0.9885469999999998
+        },
+        "B": {
+          "full": {
+            "samples": 1107,
+            "seconds": 26.015700000000002,
+            "ratio": 1.0000371570503241,
+            "visible": 47,
+            "real": 230,
+            "realHz": 8.840815353805585,
+            "holds": 877,
+            "draws": 24074,
+            "triangles": 6245164,
+            "p95": 66.70000000000073
+          },
+          "onCamera": {
+            "samples": 47,
+            "seconds": 3.3665999999999996,
+            "ratio": 1.0000198023723101,
+            "visible": 47,
+            "real": 47,
+            "realHz": 13.960672488564132,
+            "holds": 0,
+            "draws": 7442,
+            "triangles": 1900812,
+            "p95": 83.39999999999964
+          },
+          "late": {
+            "samples": 738,
+            "seconds": 12.2995,
+            "ratio": 1.0000406520596847,
+            "visible": 0,
+            "real": 0,
+            "realHz": 0,
+            "holds": 738,
+            "draws": 0,
+            "triangles": 0,
+            "p95": 16.799999999999272
+          },
+          "pixel": "9d930871864fe4ac35593c06c6e1e41fb9e7f510fc21c77cd78ffb10051c18d4",
+          "recenter": {
+            "visible": true,
+            "occluded": false,
+            "x": 910.5,
+            "y": 481,
+            "radiusPx": 13.780751634517943,
+            "centerDistance": 4.47485884843763,
+            "hitDistance": null
+          },
+          "legacy170": true,
+          "initial": 26.412500000007537,
+          "single": 26.429166666674217,
+          "script": 1.296465
+        },
+        "C": {
+          "full": {
+            "samples": 1106,
+            "seconds": 26.0156,
+            "ratio": 0.9998808407266201,
+            "visible": 47,
+            "real": 229,
+            "realHz": 8.802410861175602,
+            "holds": 877,
+            "draws": 23874,
+            "triangles": 6177726,
+            "p95": 66.70000000000073
+          },
+          "onCamera": {
+            "samples": 47,
+            "seconds": 3.4165,
+            "ratio": 0.9988292111810185,
+            "visible": 47,
+            "real": 47,
+            "realHz": 13.756768622859651,
+            "holds": 0,
+            "draws": 7431,
+            "triangles": 1898482,
+            "p95": 83.39999999999964
+          },
+          "late": {
+            "samples": 738,
+            "seconds": 12.2995,
+            "ratio": 1.0000406520596847,
+            "visible": 0,
+            "real": 0,
+            "realHz": 0,
+            "holds": 738,
+            "draws": 0,
+            "triangles": 0,
+            "p95": 16.700000000000728
+          },
+          "pixel": "9d930871864fe4ac35593c06c6e1e41fb9e7f510fc21c77cd78ffb10051c18d4",
+          "recenter": {
+            "visible": true,
+            "occluded": false,
+            "x": 910.5,
+            "y": 481,
+            "radiusPx": 13.780751634517943,
+            "centerDistance": 4.47485884843763,
+            "hitDistance": null
+          },
+          "legacy170": true,
+          "initial": 26.412500000007537,
+          "single": 26.429166666674217,
+          "script": 1.349529
+        }
+      }
+    }
+  },
+  "bitIdenticalWeb": {
+    "root": {
+      "pair": [
+        {
+          "source": "77dbc39f8a5c37073ad5a8532d29e7aea32ad305",
+          "product": "1e8c49a7a355ff654ff0aa7e49bb8d407aadd27a",
+          "base": "/",
+          "entry": "/assets/index-Df-o8_bU.js",
+          "gzip": 346938,
+          "count": 653,
+          "manifestSha256": "1e7888bef38dd3b18571e3328748309cf19e667647d862f6dac3ead15ba96a23",
+          "ruler": [
+            "assets/RulerToolboxOverlay-Vl6QUUK2.js"
+          ],
+          "initialScripts": [
+            "/assets/index-Df-o8_bU.js",
+            "/registerSW.js"
+          ]
+        },
+        {
+          "source": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+          "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+          "base": "/",
+          "entry": "/assets/index-Df-o8_bU.js",
+          "gzip": 346938,
+          "count": 653,
+          "manifestSha256": "1e7888bef38dd3b18571e3328748309cf19e667647d862f6dac3ead15ba96a23",
+          "ruler": [
+            "assets/RulerToolboxOverlay-Vl6QUUK2.js"
+          ],
+          "initialScripts": [
+            "/assets/index-Df-o8_bU.js",
+            "/registerSW.js"
+          ]
+        }
+      ],
+      "files": 653,
+      "exact": true
+    },
+    "pages": {
+      "pair": [
+        {
+          "source": "77dbc39f8a5c37073ad5a8532d29e7aea32ad305",
+          "product": "1e8c49a7a355ff654ff0aa7e49bb8d407aadd27a",
+          "base": "/PhysForge/",
+          "entry": "/PhysForge/assets/index-BzTo3eyx.js",
+          "gzip": 346942,
+          "count": 653,
+          "manifestSha256": "41431a6318c5f6d5e1bb57b8547610af0512fc455749c0817602d0ba442c8b1e",
+          "ruler": [
+            "assets/RulerToolboxOverlay-C4a5uzGd.js"
+          ],
+          "initialScripts": [
+            "/PhysForge/assets/index-BzTo3eyx.js",
+            "/PhysForge/registerSW.js"
+          ]
+        },
+        {
+          "source": "2d653bdf183b20c40fbd5c94c8c9739d901f6fc8",
+          "product": "66d31cc9cb2e833b44f31e1c6bdb775050236443",
+          "base": "/PhysForge/",
+          "entry": "/PhysForge/assets/index-BzTo3eyx.js",
+          "gzip": 346942,
+          "count": 653,
+          "manifestSha256": "41431a6318c5f6d5e1bb57b8547610af0512fc455749c0817602d0ba442c8b1e",
+          "ruler": [
+            "assets/RulerToolboxOverlay-C4a5uzGd.js"
+          ],
+          "initialScripts": [
+            "/PhysForge/assets/index-BzTo3eyx.js",
+            "/PhysForge/registerSW.js"
+          ]
+        }
+      ],
+      "files": 653,
+      "exact": true
+    }
+  },
+  "oldABA": {
+    "run": 49118304673,
+    "summary": 16677557980,
+    "order": {
+      "A": {
+        "sha": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+        "scene": "E10",
+        "start": 0.33333333333333276,
+        "last": 26.345833333340817,
+        "all": {
+          "n": 254,
+          "elapsed": 26.0156,
+          "simulated": 26.012500000007485,
+          "ratio": 0.9998808407266212,
+          "submittedHz": 9.76337274558342,
+          "p95": 216.70000000000073
+        },
+        "t11plus": {
+          "n": 69,
+          "elapsed": 14.9995,
+          "simulated": 15.150000000007958,
+          "ratio": 1.010033667789457,
+          "submittedHz": 4.600153338444615,
+          "p95": 233.40000000000146
+        }
+      },
+      "D": {
+        "sha": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+        "scene": "E10",
+        "start": 0.2791666666666663,
+        "last": 26.295833333340777,
+        "all": {
+          "n": 285,
+          "elapsed": 26.0156,
+          "simulated": 26.016666666674112,
+          "ratio": 1.0000410010406877,
+          "submittedHz": 10.954965482249113,
+          "p95": 216.70000000000073
+        },
+        "t11plus": {
+          "n": 70,
+          "elapsed": 15.0827,
+          "simulated": 15.083333333341253,
+          "ratio": 1.0000419907139473,
+          "submittedHz": 4.641078851929694,
+          "p95": 216.70000000000073
+        }
+      },
+      "B": {
+        "sha": "f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed",
+        "scene": "E10",
+        "start": 0.3291666666666661,
+        "last": 26.579166666674336,
+        "all": {
+          "n": 290,
+          "elapsed": 26.249,
+          "simulated": 26.25000000000767,
+          "ratio": 1.00003809668969,
+          "submittedHz": 11.048039925330489,
+          "p95": 216.70000000000073
+        },
+        "t11plus": {
+          "n": 73,
+          "elapsed": 15.3661,
+          "simulated": 15.366666666674812,
+          "ratio": 1.0000368777161943,
+          "submittedHz": 4.750717488497407,
+          "p95": 216.70000000000073
+        }
+      },
+      "C": {
+        "sha": "f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed",
+        "scene": "E10",
+        "start": 0.3124999999999995,
+        "last": 26.529166666674296,
+        "all": {
+          "n": 291,
+          "elapsed": 26.2156,
+          "simulated": 26.216666666674296,
+          "ratio": 1.000040688241898,
+          "submittedHz": 11.100260913349304,
+          "p95": 216.70000000000073
+        },
+        "t11plus": {
+          "n": 73,
+          "elapsed": 15.315999999999999,
+          "simulated": 15.316666666674772,
+          "ratio": 1.0000435274663602,
+          "submittedHz": 4.766257508487856,
+          "p95": 216.70000000000073
+        }
+      }
+    }
+  },
+  "cpu": {
+    "product": "f2b4cba5f4c0ab7a2e8864e10fd691ef110d0eed",
+    "prior": "a1e75ec14eeaf81ff472e0ce04358ca958241666",
+    "source": "cb392cf6edb5dacc92925abe791b47a3edf9e8de",
+    "rows": [
+      {
+        "id": "helmholtz-uniform-core-3d",
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "visibleFieldLines": 7,
+        "maxSpeedError": 5.995204332975845e-15,
+        "digest": "4103cd3f6ed5cc50190515329f852be680ec183ab17932c6695cd46a8ad1b520"
+      },
+      {
+        "id": "single-loop-biot-savart",
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "visibleFieldLines": 7,
+        "maxSpeedError": 3.774758283725532e-15,
+        "digest": "50cd34e2cc482625c2fe081b1690672a4bf348197bdccd5b4833b5aadc0cd9b3"
+      },
+      {
+        "id": "finite-solenoid-3d",
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "visibleFieldLines": 33,
+        "maxSpeedError": 5.551115123125783e-15,
+        "digest": "be9866b910cfdf5717fba41ed1901490b767e5ef147cc95114be530d5a8ed2c5"
+      },
+      {
+        "id": "uniform-3d-helical-pitch",
+        "quanta": 7200,
+        "t": 29.999999999980837,
+        "visibleFieldLines": 5,
+        "maxSpeedError": 7.771561172376096e-15,
+        "digest": "b19aaca10f91b4428cc81916f6ecda9fe98435ba59fd620161bb27e24c766773"
+      },
+      {
+        "id": "uniform-negative-charge",
+        "quanta": 7200,
+        "t": 29.999999999975433,
+        "visibleFieldLines": 5,
+        "maxSpeedError": 3.8191672047105385e-14,
+        "digest": "27efc573956ef466ac90212049a65d7e8be72919d1b26c7ec44e574bd0c4aef5"
+      },
+      {
+        "id": "uniform-negative-field",
+        "quanta": 7200,
+        "t": 29.999999999975433,
+        "visibleFieldLines": 5,
+        "maxSpeedError": 3.8191672047105385e-14,
+        "digest": "1c1aa5b7f15309af75bd30e36f67072fa60225bf72ea81a1623f6cd4e12dc343"
+      },
+      {
+        "id": "uniform-zero-field",
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "visibleFieldLines": 0,
+        "maxSpeedError": 0,
+        "digest": "5148aa2fa1e41868503e2e08d9630d92fe157af75d262b5604dc8386a2b8251b"
+      },
+      {
+        "id": "uniform-parallel-only",
+        "quanta": 7200,
+        "t": 29.999999999980837,
+        "visibleFieldLines": 5,
+        "maxSpeedError": 0,
+        "digest": "42d0ae06049ab10e24c32777105cd9417e763031949579e354d03adc71811e07"
+      },
+      {
+        "id": "finite-wire-reverse",
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "visibleFieldLines": 9,
+        "maxSpeedError": 1.3766765505351941e-14,
+        "digest": "6293503ae26f80b901923f25b30e8fb395d63942b6835fab46583de9c18cae3d"
+      }
+    ],
+    "cpu": [
+      {
+        "which": "before",
+        "ms": 340.35747999999967,
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "position": {
+          "x": 5.68765678044121,
+          "y": 20.52641426957542,
+          "z": 27.644263570327645
+        }
+      },
+      {
+        "which": "now",
+        "ms": 73.55042799999956,
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "position": {
+          "x": 5.68765678044121,
+          "y": 20.52641426957542,
+          "z": 27.644263570327645
+        }
+      },
+      {
+        "which": "now",
+        "ms": 67.22069300000021,
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "position": {
+          "x": 5.68765678044121,
+          "y": 20.52641426957542,
+          "z": 27.644263570327645
+        }
+      },
+      {
+        "which": "before",
+        "ms": 336.3353130000005,
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "position": {
+          "x": 5.68765678044121,
+          "y": 20.52641426957542,
+          "z": 27.644263570327645
+        }
+      },
+      {
+        "which": "now",
+        "ms": 67.1762060000001,
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "position": {
+          "x": 5.68765678044121,
+          "y": 20.52641426957542,
+          "z": 27.644263570327645
+        }
+      },
+      {
+        "which": "before",
+        "ms": 334.96141799999987,
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "position": {
+          "x": 5.68765678044121,
+          "y": 20.52641426957542,
+          "z": 27.644263570327645
+        }
+      },
+      {
+        "which": "before",
+        "ms": 334.9097899999997,
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "position": {
+          "x": 5.68765678044121,
+          "y": 20.52641426957542,
+          "z": 27.644263570327645
+        }
+      },
+      {
+        "which": "now",
+        "ms": 67.09612600000037,
+        "quanta": 7200,
+        "t": 30.00000000001039,
+        "position": {
+          "x": 5.68765678044121,
+          "y": 20.52641426957542,
+          "z": 27.644263570327645
+        }
+      }
+    ],
+    "assertions": {
+      "direct3dTargets.test.ts": 4,
+      "engine.test.ts": 26,
+      "native-initial-grid.test.ts": 2,
+      "native-worksheet.test.ts": 10,
+      "plugin.test.ts": 10,
+      "r7-exact.test.ts": 1
+    },
+    "timing": {
+      "before": 335.6483655000002,
+      "now": 67.19844950000015
+    }
+  }
+}
