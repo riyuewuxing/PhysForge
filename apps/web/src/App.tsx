@@ -519,8 +519,10 @@ const ClassroomApp: React.FC = () => {
           </button>
           <button type="button" data-testid="btn-step" disabled={clockLocked||projectileHalted} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">前移</button>
           <button type="button" data-testid="btn-reset" onClick={store.triggerReset} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">重置</button>
-          <select aria-label="播放倍速" disabled={clockLocked} value={store.playbackSpeed} onChange={(e) => store.setPlaybackSpeed(Number(e.target.value))} className="h-7 rounded-full bg-transparent px-1.5 font-mono text-[11px] text-slate-300 outline-none cursor-pointer">
-            {SPEED_OPTIONS.map((speed) => <option key={speed} value={speed}>{speed.toFixed(1)}x</option>)}
+          <select aria-label="播放倍速" disabled={clockLocked} value={store.playbackSpeed}
+            style={{ flexGrow: 1.5, paddingInline: 0 }}
+            onChange={(e) => store.setPlaybackSpeed(Number(e.target.value))} className="h-7 rounded-full bg-transparent px-1.5 font-mono text-[11px] text-slate-300 outline-none cursor-pointer">
+            {SPEED_OPTIONS.map((speed) => <option key={speed} value={speed}>{speed.toFixed(speed === 0.25 ? 2 : 1)}x</option>)}
           </select>
         </div>
 
