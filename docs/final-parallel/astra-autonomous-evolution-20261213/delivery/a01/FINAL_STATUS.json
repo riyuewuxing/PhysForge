@@ -3,7 +3,7 @@
   "status": "IN_PROGRESS",
   "baseline": "a4ba13aa0e565b46b6ed5fdc942627d85a3de003",
   "mission": "276e115444ce233d9ab921a6291164bb2697935c",
-  "latest_verified_own_product": "adba8941d289746dd051cefd2b47e899b405e39a",
+  "latest_verified_own_product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
   "candidate": null,
   "formal": {
     "signed": 176,
@@ -21,12 +21,12 @@
   "global_gates": "PARTIAL",
   "device_gpu_ipad_projector_byok": "NOT_RUN",
   "remaining": [
-    "Origin and file-page compact geometry + projected palette. Rebuild and retest according to real impact.",
-    "A02 independent scientific and operational verdicts, residual legacy evidence, performance wall.",
-    "Joint product binding and local handoff incl. missing GPU/device measurements."
+    "Fix newly reproduced classroom overlap, test affected paths; retain raw observations.",
+    "Complete both-base export and dynamic audit, preserve raw archives and verify package.",
+    "Obtain A02 machine-readable disposition on precise integration candidate; do not impersonate acceptance."
   ],
-  "latest_integration": "adba8941d289746dd051cefd2b47e899b405e39a",
-  "latest_verified_scope": "Focused integration only: original 1224 and 163 targeted assertions, exact two Web builds, six E07 files, flight paper. 225-page candidate and independent disposition outstanding.",
+  "latest_integration": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+  "latest_verified_scope": "All 225 native file bytes, Web build and technical, privacy and classroom tests. Not a full visual claim or final acceptance. Presentation overrides pending.",
   "evidence": [
     "INTERIM_BINDINGS.json",
     "ROUND_BINDINGS.json",
@@ -34,10 +34,13 @@
     "JOINT_BINDINGS.json",
     "JOINT_NATIVE_INDEX.json",
     "JOINT_TEACHER_INDEX.json",
-    "FOCUS_BINDINGS.json"
+    "FOCUS_BINDINGS.json",
+    "RC_BINDINGS.json",
+    "RC_NATIVE_INDEX.json",
+    "RC_BROWSER.json"
   ],
-  "browserRun": null,
-  "as_of_utc": "2026-12-13T10:32:54.769Z",
+  "browserRun": 49099611224,
+  "as_of_utc": "2026-12-13T10:53:18.406Z",
   "full_scope_intermediate": {
     "product": "69dc843c1969bdff398c47b0a0b5f25e6961c5d1",
     "run": 49091123660,
@@ -49,7 +52,7 @@
   },
   "in_progress": [
     {
-      "kind": "A02 visual and camera review; final package origin"
+      "kind": "O01 and B3 Web presentation overlays, teacher output rebind, independent scientific/engineering verdict and handoff."
     }
   ],
   "jointCheckpoint": {
@@ -139,5 +142,22 @@
     "scoped_targeted": 163,
     "print": 49098445945,
     "candidate_approval": false
+  },
+  "rc": {
+    "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+    "workflow": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+    "run": 49099240395,
+    "native": "RC_NATIVE_INDEX.json",
+    "browser": "RC_BROWSER.json",
+    "platform": 49099467010,
+    "privacy": 49099458209,
+    "finder": 49099964300,
+    "initialPacing": 49100309722,
+    "evidenceArchive": {
+      "name": "PhysForge-A01-c9d3aa50-lessons-and-platform-20261213.zip",
+      "bytes": 343736258,
+      "sha256": "bab6c5c5a568d5900a4c0fc26f0bccd2b54db8368fa7d6f2f10ff58a1859b28b"
+    },
+    "technicalOnly": true
   }
 }

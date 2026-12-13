@@ -1,0 +1,314 @@
+{
+  "schema": "physforge.public-artifacts/1",
+  "asOf": "2026-12-13T10:53:18.403Z",
+  "branch": "cloud/v4-astra-autonomous-a01-20261213",
+  "repository": "riyuewuxing/PhysForge",
+  "formal": false,
+  "meaning": "Exact public originals, including failed jobs. Workflow SHA ≠ product SHA. A digest verifies bytes; job status is not acceptance.",
+  "entries": [
+    {
+      "label": "rc",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+      "run": 49099240395,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099240395",
+      "jobs": [
+        [
+          151033309738,
+          "verify (current)",
+          "success"
+        ],
+        [
+          151033309922,
+          "verify (original)",
+          "success"
+        ],
+        [
+          151033309924,
+          "verify (types)",
+          "success"
+        ],
+        [
+          151033309932,
+          "verify (content)",
+          "success"
+        ],
+        [
+          151033309942,
+          "verify (native-2)",
+          "success"
+        ],
+        [
+          151033309955,
+          "verify (web)",
+          "success"
+        ],
+        [
+          151033309963,
+          "verify (native-limit)",
+          "success"
+        ],
+        [
+          151033309982,
+          "verify (native-3)",
+          "success"
+        ],
+        [
+          151033309994,
+          "verify (native-1)",
+          "success"
+        ],
+        [
+          151033310009,
+          "verify (native-fixed)",
+          "success"
+        ],
+        [
+          151033310028,
+          "verify (native-0)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670595171,
+          "name": "a01-rc-types",
+          "bytes": 1014,
+          "sha256": "5480d9e36804f347cdad6356222da9d4333546e46d59754d4e88d7230b0b072d",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:38:58.870Z",
+          "expires": "2027-01-03T10:38:00Z"
+        },
+        {
+          "id": 16670585322,
+          "name": "a01-rc-native-2",
+          "bytes": 56300140,
+          "sha256": "4b79ce41cf28ef5ed1114bfffcce942630dd37980465c93936cdf4acc4c78fa7",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:41:41.154Z",
+          "expires": "2027-01-03T10:41:04Z"
+        },
+        {
+          "id": 16670495496,
+          "name": "a01-rc-native-1",
+          "bytes": 57470218,
+          "sha256": "0af0ec79f69c359126d38a7a47bbbecb3982f2c051e2d2817cceade530044020",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:41:07.602Z",
+          "expires": "2027-01-03T10:40:41Z"
+        },
+        {
+          "id": 16670430492,
+          "name": "a01-rc-web",
+          "bytes": 41957305,
+          "sha256": "94a37b0f87dcd80463b4a0846cca4760fb7de92d5cc516c71253ab9785f5ecf0",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:39:34.956Z",
+          "expires": "2027-01-03T10:39:07Z"
+        },
+        {
+          "id": 16670306542,
+          "name": "a01-rc-native-3",
+          "bytes": 55958675,
+          "sha256": "939f8bc185935828aef2c34a1ec072255edbfa83970c42ba3fd5008fc7aa52a1",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:41:20.394Z",
+          "expires": "2027-01-03T10:39:40Z"
+        },
+        {
+          "id": 16670117335,
+          "name": "a01-rc-native-0",
+          "bytes": 57123401,
+          "sha256": "0367523e6306da9b463458c5f9120e76258f103c013dbb31ac20a5e78f700c6c",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:41:48.430Z",
+          "expires": "2027-01-03T10:40:59Z"
+        },
+        {
+          "id": 16670091942,
+          "name": "a01-rc-native-fixed",
+          "bytes": 5891143,
+          "sha256": "e16afc4949e4842b9322a59dee86c3cbb4c7e70986954cb291ef4d84912b4f14",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:39:03.969Z",
+          "expires": "2027-01-03T10:38:11Z"
+        },
+        {
+          "id": 16670022148,
+          "name": "a01-rc-current",
+          "bytes": 8076,
+          "sha256": "872414c661331b910358d8a4dceeccb79b1ab8967a540185f4df5b7ea12f7cf7",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:39:07.114Z",
+          "expires": "2027-01-03T10:37:53Z"
+        },
+        {
+          "id": 16669916545,
+          "name": "a01-rc-content",
+          "bytes": 8392,
+          "sha256": "f65477f7b273981f5df1362720c92087240f45dfc6c5ac037f230cde985c4a4e",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:39:10.532Z",
+          "expires": "2027-01-03T10:38:12Z"
+        },
+        {
+          "id": 16669772025,
+          "name": "a01-rc-native-limit",
+          "bytes": 30670868,
+          "sha256": "d526853f281b127e71711d3eec84f6c8e2be7554550c9ccd9dd11e01fbe2addd",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:39:41.262Z",
+          "expires": "2027-01-03T10:39:10Z"
+        },
+        {
+          "id": 16669697587,
+          "name": "a01-rc-original",
+          "bytes": 84169,
+          "sha256": "0293c45c60b625800c83deed91406907d0c103b7e2ede71cc63f1d2b624baae7",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:39:14.601Z",
+          "expires": "2027-01-03T10:38:28Z"
+        }
+      ]
+    },
+    {
+      "label": "rc-classroom",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "35cdc47b2d5c1339fec5e6d405c409a007c27a84",
+      "run": 49099611224,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099611224",
+      "jobs": [
+        [
+          151034476713,
+          "classroom (pages)",
+          "success"
+        ],
+        [
+          151034476997,
+          "classroom (native)",
+          "success"
+        ],
+        [
+          151034477065,
+          "classroom (root)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670337114,
+          "name": "a01-rc-classroom-native",
+          "bytes": 3077696,
+          "sha256": "0573fc080f4271c1727e5f2d812d69f9de0bfb3e01a7d9c0bd3a5385b0da1692",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:45:08.136Z",
+          "expires": "2027-01-07T10:43:01Z"
+        },
+        {
+          "id": 16669844088,
+          "name": "a01-rc-classroom-root",
+          "bytes": 13864081,
+          "sha256": "ccc61cf572fac77edc98bf2b209a77e54e74f58e80b83191c619971cd79d6bc7",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:45:21.642Z",
+          "expires": "2027-01-07T10:44:07Z"
+        },
+        {
+          "id": 16669623609,
+          "name": "a01-rc-classroom-pages",
+          "bytes": 6014288,
+          "sha256": "838ffb6cc686949dd3b96f3bb8a5067663bbd2d4d4abee9b38f0218af65ea0b5",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:45:30.274Z",
+          "expires": "2027-01-07T10:43:33Z"
+        }
+      ]
+    },
+    {
+      "label": "rc-boundary",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "e920242b10cd999d4be82db18fa53de36d70bb82",
+      "run": 49099458209,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099458209",
+      "jobs": [
+        [
+          151034005654,
+          "classroom (root)",
+          "success"
+        ],
+        [
+          151034005882,
+          "classroom (pages)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670052572,
+          "name": "a01-rc-boundary-pages",
+          "bytes": 460138,
+          "sha256": "1531f115aec167eeaee182faf47fde429a22f7d191fbb5f28ad1fe64038bcd91",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:41:46.976Z",
+          "expires": "2027-01-07T10:41:17Z"
+        },
+        {
+          "id": 16669901942,
+          "name": "a01-rc-boundary-root",
+          "bytes": 460498,
+          "sha256": "2457cedfd4215ce1fe2e7e10e6144da2b790f25bf6909f3b7f160a85cc2275d0",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:41:56.924Z",
+          "expires": "2027-01-07T10:41:14Z"
+        }
+      ]
+    },
+    {
+      "label": "rc-platform",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "28af4221f7d87103e790644426cbafa86c3de802",
+      "run": 49099467010,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099467010",
+      "jobs": [
+        [
+          151034032388,
+          "classroom (pages)",
+          "success"
+        ],
+        [
+          151034032660,
+          "classroom (root)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670386502,
+          "name": "a01-rc-platform-pages",
+          "bytes": 6870531,
+          "sha256": "1cc16dbdd7692124efa04e7c939c941cfdde68611ea13ffef63b035da6186d56",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:42:05.925Z",
+          "expires": "2027-01-07T10:41:10Z"
+        },
+        {
+          "id": 16669274388,
+          "name": "a01-rc-platform-root",
+          "bytes": 6850411,
+          "sha256": "9079f18902d955d7121feadd0eec8b6a1260aaebd363d49102cff262f0162310",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:42:11.465Z",
+          "expires": "2027-01-07T10:41:24Z"
+        }
+      ]
+    },
+    {
+      "label": "rc-finder",
+      "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "workflow": "7748972ab921f05391851ade8009cec8dab5f3d2",
+      "run": 49099964300,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49099964300",
+      "jobs": [
+        [
+          151035585280,
+          "classroom (native)",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        {
+          "id": 16670471111,
+          "name": "a01-rc-finder-native",
+          "bytes": 652544,
+          "sha256": "d7d35f887bdbf4c35e442045f686ab664e373d743c9117dbc19a4d2c982d4d5e",
+          "downloaded_sha256_crc_paths_verified": "2026-12-13T10:46:31.149Z",
+          "expires": "2027-01-07T10:45:49Z"
+        }
+      ]
+    }
+  ],
+  "count": 19,
+  "bytes": 343723588
+}

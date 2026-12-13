@@ -1,0 +1,469 @@
+{
+  "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+  "source": "2b58f5e2d1ad78e64e3954b42507839e87fb589f",
+  "hosts": {
+    "native": {
+      "classroom": {
+        "id": 16670337114,
+        "runner": "35cdc47b2d5c1339fec5e6d405c409a007c27a84",
+        "engine": "158.0.8127.88",
+        "tests": 20,
+        "tags": [
+          "measure-0",
+          "measure-1",
+          "measure-2",
+          "measure-3",
+          "measure-4",
+          "measure-5",
+          "measure-6",
+          "measure-7",
+          "measure-8",
+          "measure-9",
+          "measure-10",
+          "measure-11",
+          "static-0",
+          "static-1",
+          "static-2",
+          "static-3",
+          "real-motion",
+          "offline-reload",
+          "presentation",
+          "limited"
+        ],
+        "measurement": {
+          "ratio": 2.004657235278103,
+          "paintSamples": 21,
+          "span": 1710.6000000000058
+        }
+      },
+      "sideChanges": 27
+    },
+    "root": {
+      "classroom": {
+        "id": 16669844088,
+        "runner": "35cdc47b2d5c1339fec5e6d405c409a007c27a84",
+        "engine": "158.0.8127.88",
+        "tests": 24,
+        "tags": [
+          "measure-0",
+          "measure-1",
+          "measure-2",
+          "measure-3",
+          "measure-4",
+          "measure-5",
+          "measure-6",
+          "measure-7",
+          "measure-8",
+          "measure-9",
+          "measure-10",
+          "measure-11",
+          "static-0",
+          "static-1",
+          "static-2",
+          "static-3",
+          "real-motion",
+          "offline-reload",
+          "presentation",
+          "limited",
+          "01_workbench_em",
+          "02_optics_clean",
+          "03_circuit_mna",
+          "04_fullscreen_3d"
+        ],
+        "measurement": {
+          "ratio": 2.010130348540703,
+          "paintSamples": 11,
+          "span": 1411.5999999999913
+        }
+      },
+      "catalog": [
+        {
+          "w": 1024,
+          "h": 571,
+          "clockFamilies": 6,
+          "palettes": [
+            [
+              17,
+              6.272571620292543
+            ],
+            [
+              17,
+              5.130727239232387
+            ]
+          ]
+        },
+        {
+          "w": 1729,
+          "h": 863,
+          "clockFamilies": 6,
+          "palettes": [
+            [
+              17,
+              6.272571620292543
+            ],
+            [
+              17,
+              5.130727239232387
+            ]
+          ]
+        }
+      ],
+      "rail": [
+        {
+          "t": 0.9999999999999977,
+          "x": 2.429351568222046,
+          "ySpeed": 0,
+          "energy": 13.905363514423644
+        },
+        {
+          "t": 3.000000000000044,
+          "x": 8.429597854614258,
+          "ySpeed": -11.065701484680176,
+          "energy": 13.84790567273334
+        }
+      ],
+      "presenter": {
+        "id": 16669901942,
+        "runner": "e920242b10cd999d4be82db18fa53de36d70bb82",
+        "checks": 8,
+        "shots": 4
+      },
+      "synthetic": {
+        "provider": {
+          "checks": {
+            "deployment": "NOT_RUN",
+            "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+            "fixtureEndToEnd": "PASS",
+            "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+          },
+          "network": {
+            "gets": 2,
+            "posts": 2,
+            "unexpected": 0
+          }
+        },
+        "vault": {
+          "checks": {
+            "offlineTool": "PASS",
+            "importUnlockSwitch": "PASS",
+            "refreshAndForget": "PASS",
+            "cloudCiphertextFixture": "PASS"
+          },
+          "network": {
+            "requests": 0,
+            "paidCalls": 0,
+            "blocked": 0
+          }
+        },
+        "concurrent": {
+          "checks": {
+            "staleImport": "PASS_OLD_RESULT_DISCARDED",
+            "concurrentBusy": "PASS_CURRENT_READ_REMAINS_BUSY",
+            "latestAndForget": "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+            "external": "NO_REQUESTS",
+            "realByok": "NOT_RUN"
+          }
+        }
+      },
+      "platform": {
+        "id": 16669274388,
+        "runner": "28af4221f7d87103e790644426cbafa86c3de802",
+        "entry": "/assets/index-B4wWsfdY.js",
+        "gzip": 348996,
+        "route": 3,
+        "pwa": [
+          "real service worker controls route and precache",
+          "real UI saves one IndexedDB record",
+          "offline reload still controlled",
+          "IndexedDB exact persisted record after offline reload",
+          "actual offline UI ZIP download",
+          "offline lazy model switch and new real record",
+          "fresh context actual ZIP import restores exact user record",
+          "import persisted after fresh reload",
+          "zero page/console/external/HTTP errors"
+        ],
+        "realObjects": 5,
+        "hybridMorph": [
+          "em-3d-magnetic-fields",
+          "em-induction-double-rod"
+        ]
+      }
+    },
+    "pages": {
+      "classroom": {
+        "id": 16669623609,
+        "runner": "35cdc47b2d5c1339fec5e6d405c409a007c27a84",
+        "engine": "158.0.8127.88",
+        "tests": 20,
+        "tags": [
+          "measure-0",
+          "measure-1",
+          "measure-2",
+          "measure-3",
+          "measure-4",
+          "measure-5",
+          "measure-6",
+          "measure-7",
+          "measure-8",
+          "measure-9",
+          "measure-10",
+          "measure-11",
+          "static-0",
+          "static-1",
+          "static-2",
+          "static-3",
+          "real-motion",
+          "offline-reload",
+          "presentation",
+          "limited"
+        ],
+        "measurement": {
+          "ratio": 2.020346073398019,
+          "paintSamples": 11,
+          "span": 1402.3999999999942
+        }
+      },
+      "catalog": [
+        {
+          "w": 1024,
+          "h": 571,
+          "clockFamilies": 6,
+          "palettes": [
+            [
+              17,
+              6.272571620292543
+            ],
+            [
+              17,
+              5.130727239232387
+            ]
+          ]
+        },
+        {
+          "w": 1729,
+          "h": 863,
+          "clockFamilies": 6,
+          "palettes": [
+            [
+              17,
+              6.272571620292543
+            ],
+            [
+              17,
+              5.130727239232387
+            ]
+          ]
+        }
+      ],
+      "rail": [
+        {
+          "t": 0.9999999999999977,
+          "x": 2.429351568222046,
+          "ySpeed": 0,
+          "energy": 13.905363514423644
+        },
+        {
+          "t": 3.000000000000044,
+          "x": 8.429597854614258,
+          "ySpeed": -11.065701484680176,
+          "energy": 13.84790567273334
+        }
+      ],
+      "presenter": {
+        "id": 16670052572,
+        "runner": "e920242b10cd999d4be82db18fa53de36d70bb82",
+        "checks": 8,
+        "shots": 4
+      },
+      "synthetic": {
+        "provider": {
+          "checks": {
+            "deployment": "NOT_RUN",
+            "cors": "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+            "fixtureEndToEnd": "PASS",
+            "realAuthenticatedProvider": "NOT_RUN: user must enter own key"
+          },
+          "network": {
+            "gets": 2,
+            "posts": 2,
+            "unexpected": 0
+          }
+        },
+        "vault": {
+          "checks": {
+            "offlineTool": "PASS",
+            "importUnlockSwitch": "PASS",
+            "refreshAndForget": "PASS",
+            "cloudCiphertextFixture": "PASS"
+          },
+          "network": {
+            "requests": 0,
+            "paidCalls": 0,
+            "blocked": 0
+          }
+        },
+        "concurrent": {
+          "checks": {
+            "staleImport": "PASS_OLD_RESULT_DISCARDED",
+            "concurrentBusy": "PASS_CURRENT_READ_REMAINS_BUSY",
+            "latestAndForget": "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+            "external": "NO_REQUESTS",
+            "realByok": "NOT_RUN"
+          }
+        }
+      },
+      "platform": {
+        "id": 16670386502,
+        "runner": "28af4221f7d87103e790644426cbafa86c3de802",
+        "entry": "/PhysForge/assets/index-CWVJJJRC.js",
+        "gzip": 348998,
+        "route": 3,
+        "pwa": [
+          "real service worker controls route and precache",
+          "real UI saves one IndexedDB record",
+          "offline reload still controlled",
+          "IndexedDB exact persisted record after offline reload",
+          "actual offline UI ZIP download",
+          "offline lazy model switch and new real record",
+          "fresh context actual ZIP import restores exact user record",
+          "import persisted after fresh reload",
+          "zero page/console/external/HTTP errors"
+        ],
+        "realObjects": 5,
+        "hybridMorph": [
+          "em-3d-magnetic-fields",
+          "em-induction-double-rod"
+        ]
+      }
+    }
+  },
+  "goldRead": {
+    "records": [
+      {
+        "zip": 16668875560,
+        "product": "8adfde5f487acb218f9c6805896faf5f2825148c",
+        "workflow": "10b032531a0349f7dfa0a601abfa64ad59067cac",
+        "files": {
+          "01_workbench_em-actual.png": [
+            "7ae5db97977fcdc9a88a4653baec24d61ea1e70c2520786f177a616993128876",
+            256235
+          ],
+          "01_workbench_em-paired.png": [
+            "e6c6af12897f67a6a807c9fa975761998e8dc612c101a8aed53a29c40e2f3efc",
+            934127
+          ],
+          "01_workbench_em-wide.png": [
+            "f791b3f9d5b7783d687e0a16e7e3ec4f7ae3724d74f8873b35d9bd2a34880d1c",
+            497203
+          ],
+          "02_optics_clean-actual.png": [
+            "cf46f8237812cc952ab93021cbb1cf0a7b1fa2d5cc98bd9a07059ec7719e4779",
+            287417
+          ],
+          "02_optics_clean-paired.png": [
+            "1baf3b9b6f2c3e290d9b50140c23f397931c4321ce59bfa03e851e03f486cfe5",
+            1008563
+          ],
+          "02_optics_clean-wide.png": [
+            "69bd7c2c196e73132fa547dcc261892b6a222c1b18103a2ec462dbc43f5849d3",
+            589041
+          ],
+          "03_circuit_mna-actual.png": [
+            "659c13d3c021a190911b2586ccd4c01ce9476ab1ca155b439e4c5c904f81eadf",
+            297287
+          ],
+          "03_circuit_mna-paired.png": [
+            "aed367d14d2f89f38c227fbd3627f7ef34df536b89d94da16a721c9e9bf0bf6c",
+            1032481
+          ],
+          "03_circuit_mna-wide.png": [
+            "f9b501ef3c882c81644c777e7d7992b360440438d64b018acf7b0be4615db376",
+            591977
+          ],
+          "04_fullscreen_3d-actual.png": [
+            "a4c5789c6d3a00464ac0f68cba9f2a049bd8cbb6b0bfcae9e8f4008f42d4a661",
+            345518
+          ],
+          "04_fullscreen_3d-paired.png": [
+            "d1a8f8ee480e42d6cc7d33bae3f868a3c483922c3df0ba0e941fb3b8455014bf",
+            1342303
+          ],
+          "04_fullscreen_3d-wide.png": [
+            "38040282be6a3a95a2c2a76fcdbcf764bca34bc77895066e5102f3387bfbbefa",
+            707727
+          ]
+        }
+      },
+      {
+        "zip": 16669844088,
+        "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+        "workflow": "35cdc47b2d5c1339fec5e6d405c409a007c27a84",
+        "files": {
+          "01_workbench_em-actual.png": [
+            "7ae5db97977fcdc9a88a4653baec24d61ea1e70c2520786f177a616993128876",
+            256235
+          ],
+          "01_workbench_em-paired.png": [
+            "e6c6af12897f67a6a807c9fa975761998e8dc612c101a8aed53a29c40e2f3efc",
+            934127
+          ],
+          "01_workbench_em-wide.png": [
+            "f791b3f9d5b7783d687e0a16e7e3ec4f7ae3724d74f8873b35d9bd2a34880d1c",
+            497203
+          ],
+          "02_optics_clean-actual.png": [
+            "cf46f8237812cc952ab93021cbb1cf0a7b1fa2d5cc98bd9a07059ec7719e4779",
+            287417
+          ],
+          "02_optics_clean-paired.png": [
+            "1baf3b9b6f2c3e290d9b50140c23f397931c4321ce59bfa03e851e03f486cfe5",
+            1008563
+          ],
+          "02_optics_clean-wide.png": [
+            "69bd7c2c196e73132fa547dcc261892b6a222c1b18103a2ec462dbc43f5849d3",
+            589041
+          ],
+          "03_circuit_mna-actual.png": [
+            "659c13d3c021a190911b2586ccd4c01ce9476ab1ca155b439e4c5c904f81eadf",
+            297287
+          ],
+          "03_circuit_mna-paired.png": [
+            "aed367d14d2f89f38c227fbd3627f7ef34df536b89d94da16a721c9e9bf0bf6c",
+            1032481
+          ],
+          "03_circuit_mna-wide.png": [
+            "f9b501ef3c882c81644c777e7d7992b360440438d64b018acf7b0be4615db376",
+            591977
+          ],
+          "04_fullscreen_3d-actual.png": [
+            "a4c5789c6d3a00464ac0f68cba9f2a049bd8cbb6b0bfcae9e8f4008f42d4a661",
+            345518
+          ],
+          "04_fullscreen_3d-paired.png": [
+            "d1a8f8ee480e42d6cc7d33bae3f868a3c483922c3df0ba0e941fb3b8455014bf",
+            1342303
+          ],
+          "04_fullscreen_3d-wide.png": [
+            "38040282be6a3a95a2c2a76fcdbcf764bca34bc77895066e5102f3387bfbbefa",
+            707727
+          ]
+        }
+      }
+    ],
+    "matching": [
+      "01_workbench_em-actual.png",
+      "01_workbench_em-paired.png",
+      "01_workbench_em-wide.png",
+      "02_optics_clean-actual.png",
+      "02_optics_clean-paired.png",
+      "02_optics_clean-wide.png",
+      "03_circuit_mna-actual.png",
+      "03_circuit_mna-paired.png",
+      "03_circuit_mna-wide.png",
+      "04_fullscreen_3d-actual.png",
+      "04_fullscreen_3d-paired.png",
+      "04_fullscreen_3d-wide.png"
+    ],
+    "formal": false
+  }
+}
