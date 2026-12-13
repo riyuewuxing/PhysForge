@@ -106,6 +106,44 @@ const magneticAxisColors = [
   { name: 'Z', color: '#38bdf8', direction: { x: 0, y: 0, z: 1 } }
 ] as const;
 
+// An interior arrow may be hidden by copper. Keep the depth test and the
+// actual world arrow; repeat its view-plane direction in a separate key.
+// In particular, two nearly collinear projections do not imply v ∥ B.
+function ViewBearing({kind,swatch}:{kind:'v'|'a'|'B';swatch:string}) {
+  return <>
+    <i className={'h-2 w-2 rounded-full '+swatch} />
+    <svg className="pf-view-bearing" data-bearing={kind} viewBox="-10 -10 20 20" aria-hidden="true">
+      <path fill="currentColor" d="M-9,-1.4H2V-5L10,0 2,5V1.4H-9Z" visibility="hidden" />
+      <text x="0" y="5" fontSize="15" fontWeight="bold" textAnchor="middle" fill="currentColor">·</text>
+    </svg>
+  </>;
+}
+
+function updateViewBearings(legend:HTMLElement,state:Magnetic3dState,camera:THREE.Camera):void {
+  const v=mapMagneticPoint(state.velocity),a=mapMagneticPoint(state.lorentzForce),b=mapMagneticPoint(state.bAtParticle);
+  const caption=legend.querySelector<HTMLElement>('[data-field-angle]');
+  if(caption) {
+    const enabled=state.fieldDefined&&v.length()>1e-10&&b.length()>1e-10;
+    const value=enabled?(v.angleTo(b)*180/Math.PI).toFixed(1)+'°':'—';
+    if(caption.textContent!==value)caption.textContent=value;
+  }
+  for(const [key,world] of [['v',v],['a',a],['B',b]] as const){
+    const icon=legend.querySelector<SVGElement>('[data-bearing="'+key+'"]');
+    if(!icon)continue;
+    const n=projectCameraDirection(world,camera);
+    const glyph=key!=='v'&&!state.fieldDefined?'—':world.length()<=1e-10?'0':
+      Math.hypot(n.x,n.y)<1e-6?(n.z>0?'⊙':'⊗'):'';
+    const arrow=icon.querySelector('path')!,text=icon.querySelector('text')!;
+    if(text.textContent!==glyph)text.textContent=glyph;
+    const visible=glyph?'hidden':'visible';
+    if(arrow.getAttribute('visibility')!==visible)arrow.setAttribute('visibility',visible);
+    if(!glyph) {
+      const transform='rotate('+(-Math.atan2(n.y,n.x)*180/Math.PI).toFixed(3)+')';
+      if(arrow.getAttribute('transform')!==transform)arrow.setAttribute('transform',transform);
+    }
+  }
+}
+
 function updateMagneticAxisWidget(widget:SVGSVGElement,camera:THREE.Camera,directPhysicalAxes=false,fusionMode?:TokamakMirrorParams['mode'],deviceAxes=false):void{
   const directions = magneticAxisColors.map(axis => projectCameraDirection(fusionMode?new THREE.Vector3(...Object.values(fusionDisplayPoint(axis.direction,fusionMode)) as [number,number,number]):deviceAxes?new THREE.Vector3(axis.direction.x,axis.direction.z,-axis.direction.y):directPhysicalAxes?new THREE.Vector3(axis.direction.x,axis.direction.y,axis.direction.z):mapMagneticPoint(axis.direction), camera));
   // S01's displayed axis uses three decimals; signed rounded zero is the same
@@ -1516,6 +1554,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         container.dataset.s01ParticleProjection=JSON.stringify(mirrorProjection.read(marker.position,marker.scale.x,renderCamera,fusionOpaqueGeometry,rw,rh));
       }else if(mirrorProjection)delete container.dataset.s01ParticleProjection;
       if(isMag3d&&e10Ring&&e10Projection&&latestState){
+        if(frameParams.geometryType==='finite-solenoid'&&b1Policy.presentation&&frameLayers.has('handednessTriad')){
+          const key=container.querySelector<HTMLElement>('[data-testid="three-vector-legend"]');
+          if(key)updateViewBearings(key,latestState as Magnetic3dState,renderCamera);
+        }
         const p=e10Projection.read(marker.position,marker.scale.x,renderCamera,magneticOccluders,rw,rh);
         const show=p.visible&&p.occluded&&(morph?.getMorphT()??0)<.999;
         e10Ring.style.display=show?'block':'none';
@@ -1770,10 +1812,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       <div data-testid={e10Solenoid?'e10-legend-stack':undefined} className={e10Solenoid?`pointer-events-none absolute left-3 ${presentationMode?'top-[80px] [@media(min-height:440px)]:w-max [@media(min-height:440px)]:max-w-[calc(100%_-_24px)] [@media(min-height:440px)]:flex-row [@media(min-height:440px)]:flex-wrap':'top-3'} z-10 flex max-w-[360px] flex-col items-start gap-1`:'contents'}>
       {vectorsVisible && (
         <div data-testid="three-vector-legend" className={`pointer-events-none ${e10Solenoid?'relative':`absolute ${presentationMode?(plugin.meta.id==='em-3d-magnetic-fields'?'top-[80px] left-3':'bottom-3 left-3'):'left-3 top-3'} z-10`} ${e10Solenoid?'flex flex-wrap items-center gap-x-2 gap-y-1 bg-slate-950/60 px-2 py-1':'flex items-center gap-3 bg-slate-950/75 px-3 py-2'} rounded-lg border border-white/10 text-[11px] text-slate-200 shadow-lg backdrop-blur`}>
-          <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-amber-300" />v 速度</span>
-          <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-rose-400" />aₗ 洛伦兹加速度</span>
-          <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-sky-400" />B 磁场</span>
-          <span className="text-slate-400">方向示意 · 非比例</span>
+          <span className="inline-flex items-center gap-1.5">{e10Solenoid&&presentationMode?<ViewBearing kind="v" swatch="bg-amber-300" />:<i className="h-2 w-2 rounded-full bg-amber-300" />}v 速度</span>
+          <span className="inline-flex items-center gap-1.5">{e10Solenoid&&presentationMode?<ViewBearing kind="a" swatch="bg-rose-400" />:<i className="h-2 w-2 rounded-full bg-rose-400" />}aₗ 洛伦兹加速度</span>
+          <span className="inline-flex items-center gap-1.5">{e10Solenoid&&presentationMode?<ViewBearing kind="B" swatch="bg-sky-400" />:<i className="h-2 w-2 rounded-full bg-sky-400" />}B 磁场</span>
+          <span className="text-slate-400">方向示意 · 非比例{e10Solenoid&&presentationMode&&<span className="pf-field-angle" title="箭头为相机平面方向，符号 ⊙ 向外、⊗ 向里。下列为实际三维夹角，零矢量或磁场未定义时不计算。">　∠(v,B) <span data-field-angle="">—</span></span>}</span>
         </div>
       )}
       {plugin.meta.id==='em-3d-magnetic-fields'&&<div data-testid="e10-focus-legend" className={`pointer-events-none ${e10Solenoid?'relative':`absolute ${presentationMode?'top-[124px] left-3':'left-3 top-[46px]'} z-10`} max-w-[360px] rounded-md border border-white/10 ${e10Solenoid&&presentationMode?'bg-slate-950/65':'bg-slate-950/85'} px-2 py-1 text-[11px] font-medium leading-relaxed text-slate-200`}>

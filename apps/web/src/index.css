@@ -1968,6 +1968,12 @@ input[type="range"].pf-slider::-moz-range-thumb {
     gap:calc(6 * var(--pf-ref-unit));
   }
   #root [data-testid="b2-divider-readouts"] > div {margin-block:0;line-height:1.3;}
+  #root [data-model-id="builder-circuit-mna"]:has([data-testid="b2-divider-readouts"]) [data-testid="formula-card"] [data-formula-id] + [data-formula-id] {
+    margin-block-start:0;
+  }
+  #root [data-model-id="builder-circuit-mna"]:has([data-testid="b2-divider-readouts"]) [data-testid="formula-card"] .pf-katex-row {
+    padding-block-start:1px;
+  }
   #root [data-e10-compact-hero="true"] [data-testid="fullscreen-title"] {
     isolation:isolate;
   }
@@ -2005,3 +2011,17 @@ input[type="range"].pf-slider::-moz-range-thumb {
     color:#334155;
   }
 }
+
+.pf-view-bearing, .pf-field-angle { display:none; }
+#root [data-e10-compact-hero="true"] .pf-view-bearing {
+  display:inline-block; width:1.25em; height:1.25em; flex-shrink:0;
+}
+#root [data-e10-compact-hero="true"] [data-testid="three-vector-legend"] i { display:none; }
+#root [data-e10-compact-hero="true"] .pf-field-angle { display:inline; font-variant-numeric:tabular-nums; }
+#root [data-e10-compact-hero="true"] [data-field-angle] { display:inline-block; min-width:3.8em; text-align:start; }
+.pf-view-bearing[data-bearing="v"] { color:#ffd36b; }
+.pf-view-bearing[data-bearing="a"] { color:#fb7185; }
+.pf-view-bearing[data-bearing="B"] { color:#54d7ed; }
+[data-theme="projector"] .pf-view-bearing[data-bearing="v"] { color:#92400e; }
+[data-theme="projector"] .pf-view-bearing[data-bearing="a"] { color:#be123c; }
+[data-theme="projector"] .pf-view-bearing[data-bearing="B"] { color:#0369a1; }
