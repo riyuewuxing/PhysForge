@@ -1,7 +1,7 @@
 {
   "schema": "physforge.evolution.v2",
   "status": "CLOUD_DELIVERED_WITH_BLOCKERS",
-  "as_of_utc": "2026-12-13T11:44:46.916Z",
+  "as_of_utc": "2026-12-13T11:48:44.478Z",
   "repository": "riyuewuxing/PhysForge",
   "branch": "cloud/v4-astra-autonomous-a01-20261213",
   "mission": "276e115444ce233d9ab921a6291164bb2697935c",
@@ -140,6 +140,40 @@
           "digest": "sha256:28e173345192e2fafb4cd5a6226330e9f7a8e679f4f18f2148637375d7d92783"
         }
       ]
+    },
+    "terminal": {
+      "reference": "55488ed4b27a35c299cb7d528f3394cc8a441050",
+      "unchangedAdjudication": {
+        "FINAL_CLOSURE_LEDGER.json": "2feb66e9b7232d1ff44c24c0e8ec0e0d79935b03",
+        "FINAL_GATE_MATRIX.json": "420ff769b757ea61ac8466f705f99c9553ef4257",
+        "AUDIT.json": "02e10a6b178a29384df439c1d18c7b7287619c41",
+        "EVIDENCE_INDEX.json": "64418005b6dc1e563ac42665684c323c64beb19e",
+        "historical-map.json": "cb31e5169984e8b498cd87cde736882f8ff4d430"
+      },
+      "terminalFiles": {
+        "FINAL_STATUS.json": {
+          "gitBlob": "4fd97641de4556ac6e62f71e9e101c3916b632d5",
+          "sha256": "fb21f35cfb35d5165cb6bac4e4f9bc8f335d6e6952c73368dab3aa37be04b384"
+        },
+        "HANDOFF.md": {
+          "gitBlob": "70ac6233f6ba42b07f1ebe4d57376a281c4f7224",
+          "sha256": "b0bf68292dd514016ae26cdde1b155ecae37168fc69f390a30ef45139fdbc4ef"
+        },
+        "FINAL_REPORT.md": {
+          "gitBlob": "df3b189ba826ef4bad4f0895a1a872d8685a5d7b",
+          "sha256": "699f8a72dabcd2bdbbf7107daf37beaa51536b05ebdffce9a0aa55ff46e1eaed"
+        },
+        "BLOCKERS_AND_LOCAL_ACCEPTANCE.md": {
+          "gitBlob": "76249333208d01bffc3b7e53c8474d6fc0688e7c",
+          "sha256": "0eefc258f7d9b7ee2561ce630624b27697e18227468c9f785b1e6f49a9e77664"
+        }
+      },
+      "phase": "CLOUD_DELIVERED_WITH_BLOCKERS",
+      "disposition": "SCOPED_TECHNICAL_DELIVERY_ONLY__FULL_ACCEPTANCE_WITHHELD",
+      "unrestrictedAllGatePass": null,
+      "decision": "https://github.com/riyuewuxing/PhysForge/blob/55488ed4b27a35c299cb7d528f3394cc8a441050/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_STATUS.json",
+      "report": "https://github.com/riyuewuxing/PhysForge/blob/55488ed4b27a35c299cb7d528f3394cc8a441050/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_REPORT.md",
+      "deviceAndAuthorizationGates": "https://github.com/riyuewuxing/PhysForge/blob/55488ed4b27a35c299cb7d528f3394cc8a441050/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/BLOCKERS_AND_LOCAL_ACCEPTANCE.md"
     }
   },
   "delivery": {
@@ -908,5 +942,51 @@
   },
   "outstanding_external": "See blockers and the original A02 gate matrix. No unresolved authorized in-cloud item identified; an unavailable global gate is not a PASS.",
   "raw_evidence_freeze": "8f38a9bed4256cb3ce2c07c77bff185622aec4b0",
-  "delivery_receipt_note": "This earlier product-receipt commit remained pending independent scope adjudication. Its product and artifact identities are immutable. Consult the current independent verdict and the current handoff, not the prior status page."
+  "delivery_receipt_note": "This earlier product-receipt commit remained pending independent scope adjudication. Its product and artifact identities are immutable. Consult the current independent verdict and the current handoff, not the prior status page.",
+  "deliverySha": "f0d5dabf78702420ca5c6fa81cd866c82ad33864",
+  "deliveryPayload": {
+    "product": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+    "delivery": "f0d5dabf78702420ca5c6fa81cd866c82ad33864",
+    "digestScope": "Files at the exact delivery commit, before the two final receipt pointers. The later receipt is metadata only. Verification of all 51 Git entries covers files in delivery/a01 including qa/.",
+    "verifiedFiles": 51,
+    "verifiedBytes": 1098097,
+    "documentation": {
+      "HANDOFF.md": {
+        "gitBlob": "91e4accc228c99e854643c7a82dac1cc6c597265",
+        "sha256": "cdd7c4fab627cec29720f031e84cf05edee45acff67f7ed41c8652579c4c694e"
+      },
+      "FINAL_STATUS.json": {
+        "gitBlob": "b3da97e6a6a0bcaf00bbb5028688ce4b01ef5361",
+        "sha256": "b95408dca1c7e1e49796ffc25848fc1564e6c0b3ca3f67ff05ddaf11b742ef07"
+      },
+      "FINAL_REPORT.md": {
+        "gitBlob": "bc765d912565fccdee8f5bc1791019cd2d5e80d9",
+        "sha256": "e496fffae45c60885138898a73c7243dfe51190da5f0670d26cb5ef2285acac7"
+      },
+      "LOCAL_ACCEPTANCE.md": {
+        "gitBlob": "d32dd6190dbca0ccd36ffe69db5505b9c77a9633",
+        "sha256": "7a00d46c2e40ab0803c26e6630717e77dd8d114b8709a82374d6ebdbfdc3828e"
+      },
+      "PRODUCT_DELTA.json": {
+        "gitBlob": "962f672974e728b2675a5ced1ac74fe06edbe4fb",
+        "sha256": "bc01c4d2d3ed0e1f6045250cb59e97a792b293e6959c9185994640a1ccc9de04"
+      },
+      "RECEIPT_JOIN.json": {
+        "gitBlob": "dbd11d0cf2c0554fc77fe318635922a15e89611b",
+        "sha256": "09d2e1b7d7b862e547ef8018885ba155964ae3815e37829f2485df93b71872a9"
+      },
+      "HOST_PIXELS.json": {
+        "gitBlob": "5581afde04e02b2288924abe3ee617527fbd4e39",
+        "sha256": "865a245784bbec87ce3558328549e0ec756be897833afd5b47336a1ca6334975"
+      },
+      "PACKAGE_RECIPE.json": {
+        "gitBlob": "b97f3cbd083a8ea082e8b3615fdbab2f3864f732",
+        "sha256": "a1627fb75f890dde08e2ca867d29375e211c4029eda707aca39dd088f901866b"
+      }
+    }
+  },
+  "joint": "SCOPED_TECHNICAL_DELIVERY_ONLY__FULL_ACCEPTANCE_WITHHELD",
+  "fullJointPass": false,
+  "formalSeal": false,
+  "release": false
 }

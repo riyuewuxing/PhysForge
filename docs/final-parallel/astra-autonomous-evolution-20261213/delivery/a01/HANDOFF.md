@@ -10,6 +10,10 @@
 
 [精确产品交付清单](https://github.com/riyuewuxing/PhysForge/commit/33baa98ace5e99eb5256100f0bc9dbde410cb27a) · [原件对账及本地回退说明](https://github.com/riyuewuxing/PhysForge/commit/a08152421b2e98426655d0f140600e3518f01001) · [逐项对账结果](RECEIPT_JOIN.json)。整包解压约 550 MB，请用新的短目录。所有名称忽略大小写仍唯一。Windows 上只读核验整包见 [本地步骤](LOCAL_ACCEPTANCE.md)。
 
+## 交付版本
+
+[集成完整快照](https://github.com/riyuewuxing/PhysForge/commit/f0d5dabf78702420ca5c6fa81cd866c82ad33864) `f0d5dabf78702420ca5c6fa81cd866c82ad33864`，含交付正文、组装、原件证据与回退步骤。[A02 终审](https://github.com/riyuewuxing/PhysForge/blob/55488ed4b27a35c299cb7d528f3394cc8a441050/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_STATUS.json) `55488ed4b27a35c299cb7d528f3394cc8a441050` 与该快照的候选 SHA、门数、范围、批准状态相符。正式签署、设备、服务及旧门解除条件见 [A02 清单](https://github.com/riyuewuxing/PhysForge/blob/55488ed4b27a35c299cb7d528f3394cc8a441050/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/BLOCKERS_AND_LOCAL_ACCEPTANCE.md)。本次只为两个入口追加确切版本，不改产品、账本或裁定。
+
 ## 独立裁定与硬边界
 
 [逐键](https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_CLOSURE_LEDGER.json) · [分门](https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_GATE_MATRIX.json) · [校验](https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/AUDIT.json)。按原 256 键逐条核对，另 2 个只计数。225 是针对**各自许可范围**的技术证据，不是无条件通过数：194 个整族（142 个可推进或有终态、43 个静态、9 个三维对应）、14 个指定步进、10 个指定观察、2 个停表、5 个只看初帧。旧 220 项逐项仲裁，不抬升正式账。
