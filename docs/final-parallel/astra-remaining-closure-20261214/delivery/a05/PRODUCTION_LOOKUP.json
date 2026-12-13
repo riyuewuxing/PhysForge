@@ -1,0 +1,78 @@
+{
+  "checkedUTC": "2026-12-13T18:50:31.439Z",
+  "main": "30a8787454967049c373d80c4e18064dbbe1978e",
+  "actions/runs/45420910020": [
+    45420910020,
+    "push",
+    ".github/workflows/deploy-pages.yml",
+    "30a8787454967049c373d80c4e18064dbbe1978e",
+    "main",
+    "2026-11-24T15:02:47Z",
+    "completed",
+    "success"
+  ],
+  "actions/runs/45420910020/artifacts": [
+    0,
+    []
+  ],
+  "actions/runs?head_sha=30a8787454967049c373d80c4e18064dbbe1978e&per_page=50": [
+    2,
+    [
+      [
+        45420909500,
+        "PhysForge CI",
+        "main",
+        "push",
+        "success"
+      ],
+      [
+        45420910020,
+        "Deploy PhysForge to GitHub Pages",
+        "main",
+        "push",
+        "success"
+      ]
+    ]
+  ],
+  "commits/30a8787454967049c373d80c4e18064dbbe1978e/check-runs": [
+    5,
+    [
+      [
+        "Playwright Subpath (/PhysForge/) & Export Smoke",
+        "success"
+      ],
+      [
+        "Verify deployed build and BYOK browser flow",
+        "success"
+      ],
+      [
+        "deploy",
+        "success"
+      ],
+      [
+        "verify",
+        "success"
+      ],
+      [
+        "build",
+        "success"
+      ]
+    ]
+  ],
+  "deployments?sha=30a8787454967049c373d80c4e18064dbbe1978e&per_page=5": "UNKNOWN connector",
+  "releases?per_page=20": [],
+  "actions/artifacts?name=github-pages&per_page=100": [
+    0,
+    []
+  ],
+  "actions/caches?ref=refs%2Fheads%2Fmain&per_page=10": "UNKNOWN connector",
+  "actions/runs/45420909500/artifacts": [
+    0,
+    []
+  ],
+  "tags?per_page=50": "UNKNOWN connector",
+  "actions/artifacts?name=physforge-pages&per_page=100": [
+    0,
+    []
+  ]
+}
