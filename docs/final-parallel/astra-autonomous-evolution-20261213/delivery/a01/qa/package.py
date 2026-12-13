@@ -31,7 +31,13 @@ def assemble(info,folder,outpath):
     require([len(x) for x in shards.values()]==[49,49,48,48,26,5], 'scope')
     allowed=set().union(*shards.values())
     require(len(allowed)==225 and all(re.fullmatch('[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+',i) for i in allowed),'permission register')
-    require(set(info['artifacts'])==set(shards)|{'web'},'archive set')
+    require(set(info['artifacts'])==set(shards)|{'web','finder'},'archive set')
+    native=info['nativeComponent']
+    require(all(re.fullmatch('[a-f0-9]{40}',x) for x in (native['product'],native['workflow'],info['finderWorkflow'])), 'component identity')
+    if native['product']!=product:
+        proof=info['closure']
+        require(proof['before']==native['product'] and proof['after']==product and proof['result']=='EQUIVALENT_NATIVE_NO_PRODUCT_CHANGE','native proof')
+        require(bool(proof.get('affectedWebFiles')) and len(proof.get('rechecked',[]))>=1,'insufficient native proof')
     with ExitStack() as stack:
         sources={}
         for task,data in info['artifacts'].items():
@@ -52,8 +58,9 @@ def assemble(info,folder,outpath):
             if expected is not None:require(sha==expected,'member mismatch: '+path)
             checks[path]=sha
             output.writestr(path,b)
-        def match(m):
-            require(m['product']==product and m['source']==source,'different checkout')
+        def match(m,is_native=False):
+            p,s=(native['product'],native['workflow']) if is_native else (product,source)
+            require(m['product']==p and m['source']==s,'different checkout')
         def dump(x):
             return json.dumps(x,indent=2,ensure_ascii=False)+'\n'
         web={}
@@ -80,7 +87,7 @@ def assemble(info,folder,outpath):
         for shard,keys in shards.items():
             z=sources[shard]
             raw=z.read('products/native.json')
-            m=json.loads(raw);match(m)
+            m=json.loads(raw);match(m,True)
             require(sorted(r['model']+'/'+r['preset'] for r in m['rows'])==sorted(keys),'shard keys')
             put('proof/'+shard+'.json',raw)
             for r in m['rows']:
@@ -94,8 +101,20 @@ def assemble(info,folder,outpath):
                 rows.append(dict(r,shard=shard,artifact=info['artifacts'][shard]['id']))
         require(pages==allowed and len({r['sha256'] for r in rows})==225,'missing or dupe')
         require(all(r['authorization'].startswith(('PASSIVE_', 'STATIC_FIXED'))==(r['shard']=='native-fixed') for r in rows),'first-frame scope')
+        guide=sources['finder']
+        raw=guide.read('evidence/guide.json')
+        g=json.loads(raw);match(g,True)
+        require(g['runner']==info['finderWorkflow'] and g['errors']==g['external']==[] and len(g['rows'])==3,'finder result')
+        require(all(q['returned'] and q['geometry']=={'wide':False,'wrap':0} and sum(q['topicCounts'])==225 for q in g['rows']),'finder smoke')
+        require(g['lesson']==checks['native/em-induction-double-rod/single-rod-battery-drive.html'],'native finder target')
+        menu=guide.read('evidence/START.html')
+        links=re.findall('href="([^"]+)"',menu.decode('utf-8'))
+        require(sorted(links)==sorted(['#top']+['native/'+x+'.html' for x in pages]),'finder relative links')
+        require(digest(menu)==g['index']==info['finderSha256'],'finder digest')
+        put('START.html',menu,g['index'])
+        put('proof/finder.json',raw)
         put('proof/origin.json',dump({k:v for k,v in info.items() if k not in ['license','start']}))
-        put('INDEX.json',dump(dict(product=product,workflow=source,run=info['run'],web=web,native=rows,formal=False)))
+        put('INDEX.json',dump(dict(product=product,workflow=source,run=info['run'],nativeComponent=native,guide=g['index'],web=web,native=rows,formal=False)))
         put('LICENSE',info['license'])
         put('START.txt','\ufeff'+info['start'])
         lines=['# PhysForge V4 · 单课入口','','只使用下列许可键，受限页不切换、扩展到其他实验。路径相对于解压后的本目录。','']

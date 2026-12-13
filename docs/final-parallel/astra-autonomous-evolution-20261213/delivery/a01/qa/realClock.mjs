@@ -22,8 +22,11 @@ const rows=[],errors=[],external=[],report={host,product,source,runner,prior,row
  measured:'E04, real 1366x768 CSS/DPR 1. 1x and 2x, no frame injection. Tag is written by paint path. No physical GPU/display or scan-out claim.'};
 const save=()=>fs.writeFileSync('evidence/clock.json',JSON.stringify(report,null,2)+'\n');
 const model='em-induction-double-rod',preset='single-rod-battery-drive';
+const forced=process.env.PF_CLOCK_BROWSER==='swiftshader';
+assert.ok(forced||process.env.PF_CLOCK_BROWSER==='default');
+report.renderEnvironment=forced?'explicit ANGLE SwiftShader':'unmodified Chrome default, public cloud, not a hardware claim';
 const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
- args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']});
+ args:[...(forced?['--enable-unsafe-swiftshader','--use-angle=swiftshader']:[]),'--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']});
 report.browser=browser.version();
 try{
  for(const speed of [1,2])for(const arm of (speed===1?'ABBA':'BAAB')){
