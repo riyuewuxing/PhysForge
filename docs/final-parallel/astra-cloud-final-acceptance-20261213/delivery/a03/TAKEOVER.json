@@ -1,0 +1,29 @@
+{
+  "purpose": "User-authorized isolated cloud product verification. No main, deployment, credentials or formal approvals.",
+  "status": "ACTIVE",
+  "mission": "f9a6a4dd46fdf6b71ee77cdf55171f6034ce39bd",
+  "actualParent": "07c403fcd8ce7ba279f842904cf4e9d77e5bdbd3",
+  "independent": "55488ed4b27a35c299cb7d528f3394cc8a441050",
+  "baseline": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+  "workflowTree": "11c4e62e71f22bbcdc773cb9d1a5bb444d386079",
+  "examinedHeaderCount": 1050,
+  "pushCount": 1027,
+  "matchedExisting": 0,
+  "create": 0,
+  "workflowRun": 0,
+  "allowlist": "qa/full.json = A02 rc-routes.json / kind=whole joined to FINAL_CLOSURE_LEDGER.json / AG=FULL_*. Separate limited, paused, passive & no-access lines not part of exploratory changes.",
+  "projectEvidencePackageSHA256": "79b49993c22d1b80ba5bda80d80a9c1985b64c107e10321cb397fa94efbb94c8",
+  "origin": {
+    "main": "30a8787454967049c373d80c4e18064dbbe1978e",
+    "lastPagesWorkflow": 45420910020,
+    "authenticatedPagesQuery": false
+  },
+  "permission": "public-only, isolated HTTP and file origins, explicit authorized training subsets",
+  "initialRed": [
+    "43 model full inventory unavailable; 42 in eligible build",
+    "protected mixed input; legacy TS2322 not retestable",
+    "B4 archival pin is not current identity",
+    "prior software GPU target missed",
+    "0/4 original graphic approvals; 176/258 formal entries"
+  ]
+}
