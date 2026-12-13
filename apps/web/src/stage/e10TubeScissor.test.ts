@@ -73,3 +73,45 @@ describe('E10 restored index intervals on preserved scissored renders',()=>{
     });
   });
 });
+
+describe('ordered E10 disjoint projection runs',()=>{
+  it('retains every potentially covering triangle on separated arcs and restores the mesh on throw',()=>{
+    const {group,camera,mesh,scissor} = fixture();
+    const points=Array.from({length:64},(_,i)=>new THREE.Vector3(
+      2*Math.cos(i*Math.PI/32), 1.4*Math.sin(i*Math.PI/32),0));
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points,true),256,.04,6,true);
+    mesh.geometry=g;
+    const old=mesh.material;
+    group.updateMatrixWorld(true);
+    const index=g.index!, pos=g.getAttribute('position');
+    let runs=0, rejected=0, matches=0, missing=0;
+    expect(()=>scissor.render(group,camera,{x:378,y:0,width:44,height:600},800,600,1,()=>{
+      runs=g.groups.length;
+      for(let i=0;i<index.count;i+=3) {
+        const xx=[0,1,2].map(j=>(new THREE.Vector3().fromBufferAttribute(pos,index.getX(i+j)).project(camera).x+1)*400);
+        const keep=g.groups.some(h=>i>=h.start&&i+3<=h.start+h.count);
+        if(!keep)rejected++;
+        if(Math.max(...xx)<376||Math.min(...xx)>424)continue;
+        matches++; if(!keep)missing++;
+      }
+      throw Error('restoration');
+    })).toThrow('restoration');
+    expect(runs).toBeGreaterThan(1);expect(rejected).toBeGreaterThan(1000);
+    expect(matches).toBeGreaterThan(40);expect(missing).toBe(0);
+    expect(mesh.material).toBe(old);expect(g.groups).toEqual([]);
+    expect(g.drawRange).toEqual({start:0,count:Infinity});
+    old.side=THREE.DoubleSide;
+    scissor.render(group,camera,{x:378,y:0,width:44,height:600},800,600,1,()=>{
+      expect(mesh.material).toBe(old);expect(g.groups).toEqual([]);
+    });
+  });
+  it('only masks an already disjoint visible cone during draw and does not mask children',()=>{
+    const {group,camera,scissor}=fixture();
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(.02,.04,8),new THREE.MeshBasicMaterial());
+    cone.position.set(-2,0,0);group.add(cone);group.updateMatrixWorld(true);
+    scissor.render(group,camera,clip,800,600,1,()=>expect(cone.visible).toBe(false));
+    expect(cone.visible).toBe(true);
+    cone.add(new THREE.Object3D());
+    scissor.render(group,camera,clip,800,600,1,()=>expect(cone.visible).toBe(true));
+  });
+});

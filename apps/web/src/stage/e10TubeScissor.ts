@@ -13,14 +13,14 @@ const STRIDE = 96; // 32 consecutive triangles, always aligned to primitives
 
 /**
  * Finite-solenoid static tubes only. Ordinary WebGL scissoring still owns the
- * exact pixel boundary. Reject only a prefix and suffix of triangles whose
- * expanded projected boxes are disjoint; keep all interior triangles in the
- * original order. No substitute geometry, render targets, or index uploads.
+ * exact pixel boundary. Disjoint intervals are omitted only when their padded
+ * projections miss the scissor, preserving every surviving triangle in order.
+ * No substitute geometry, render targets, index uploads or double-sided splits.
  *
  * For w>0 the perspective projection of each point inside a triangle is a
  * convex combination of the projected vertices (weights proportional to w).
  * A clipped or ill-conditioned tube takes the original full-range path.
- * This proof is specific to ordinary TubeGeometry with no vertex displacement.
+ * Only applies to ordinary static tubes and cones without vertex displacement.
  */
 export class E10TubeScissor {
   private readonly memo = new WeakMap<THREE.Mesh, Projection>();
@@ -28,6 +28,8 @@ export class E10TubeScissor {
   private readonly local = new THREE.Matrix4();
   private readonly point = new THREE.Vector4();
   private readonly changed: THREE.BufferGeometry[] = [];
+  private readonly hidden: THREE.Mesh[] = [];
+  private readonly divided: {mesh:THREE.Mesh; material:THREE.Material}[] = [];
 
   private compile(position: THREE.BufferAttribute, index: THREE.BufferAttribute) {
     const xy = new Float64Array(2 * position.count);
@@ -70,15 +72,17 @@ export class E10TubeScissor {
       // The E10 static group exclusively owns these immutable geometries. No
       // changes to sibling views, picking, model state or transparent sorting.
       for (const mesh of group.children) {
-        if (!(mesh instanceof THREE.Mesh) || !(mesh.geometry instanceof THREE.TubeGeometry)) continue;
-        const g = mesh.geometry;
-        if (g.drawRange.start !== 0 || g.drawRange.count !== Infinity || g.groups.length ||
+        if (!(mesh instanceof THREE.Mesh) || !mesh.visible || mesh.children.length) continue;
+        const cone = mesh.geometry instanceof THREE.ConeGeometry;
+        if (!cone && !(mesh.geometry instanceof THREE.TubeGeometry)) continue;
+        const g = mesh.geometry, material = mesh.material;
+        if (g.drawRange.start !== 0 || g.drawRange.count !== Infinity || (!cone && g.groups.length) ||
             mesh.morphTargetInfluences || Array.isArray(mesh.material) ||
             !(mesh.material instanceof THREE.MeshBasicMaterial || mesh.material instanceof THREE.MeshStandardMaterial) ||
             ('displacementMap' in mesh.material && mesh.material.displacementMap)) continue;
         const position = g.getAttribute('position'), index = g.index;
         if (!(position instanceof THREE.BufferAttribute) || !index ||
-            index.count % 3 || index.count <= STRIDE) continue;
+            index.count % 3 || (!cone && index.count <= STRIDE)) continue;
         this.local.multiplyMatrices(this.vp, mesh.matrixWorld);
         let e = this.memo.get(mesh);
         if (!e || e.position !== position || e.index !== index ||
@@ -89,14 +93,33 @@ export class E10TubeScissor {
           this.memo.set(mesh, e);
         }
         if (!e.blocks) continue;
-        let start = index.count, end = 0;
+        let start = index.count, end = 0, from = -1;
+        const splittable = !cone && material.side !== THREE.DoubleSide && !material.wireframe;
         for (let k = 0; k < e.blocks.length; k += 4) {
           const v = e.blocks;
           if (v[k]! > r || v[k+1]! < l || v[k+2]! > t || v[k+3]! < b) continue;
-          start = Math.min(start, k / 4 * STRIDE);
-          end = Math.min(index.count, (k / 4 + 1) * STRIDE);
+          const first = k / 4 * STRIDE;
+          // A single entry in the material array: Three sorts with the same
+          // mesh identity, depth and material id. The stable order within it
+          // remains ascending. Avoid an extra draw for short gaps or wireframes.
+          if (end && splittable && first - end >= 6 * STRIDE && g.groups.length < 3) {
+            if (from < 0) {
+              this.divided.push({mesh,material});
+              mesh.material = [material];
+              from = start;
+            }
+            g.addGroup(from,end-from,0);
+            from = first;
+          }
+          start = Math.min(start, first);
+          end = Math.min(index.count, first + STRIDE);
         }
-        if (start === 0 && end === index.count) continue;
+        if (from >= 0) g.addGroup(from,end-from,0);
+        if (end === 0) {
+          this.hidden.push(mesh);
+          mesh.visible=false; // strictly off-clip; no children, no shadow map
+        }
+        if (cone || (start === 0 && end === index.count)) continue;
         this.changed.push(g);
         g.setDrawRange(start, Math.max(0, end - start));
       }
@@ -104,6 +127,13 @@ export class E10TubeScissor {
     } finally {
       for (const geometry of this.changed) geometry.setDrawRange(0, Infinity);
       this.changed.length = 0;
+      for (const mesh of this.hidden) mesh.visible=true;
+      this.hidden.length=0;
+      for (const {mesh,material} of this.divided) {
+        mesh.material=material;
+        mesh.geometry.clearGroups();
+      }
+      this.divided.length=0;
     }
   }
 }
