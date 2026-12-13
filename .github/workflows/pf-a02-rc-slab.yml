@@ -1,0 +1,96 @@
+name: 'A02 dced19b9 parallel translation, projection clearance and true edit'
+on:
+  push:
+    branches: ['cloud/v4-astra-autonomous-a02-20261213']
+    paths: ['.github/workflows/pf-a02-rc-slab.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_SUBJECT: 'dced19b9e5da29dda8fda5b8b4cf30eb2d828784'
+  PF_BUILD: 'ab5ffe4dc0e3265323c84117b2a833563e3239c0'
+  KIT: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02'
+jobs:
+  pair:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 36
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        host: [root, pages]
+        part: [stock0]
+    env:
+      PF_HOST: ${{ matrix.host }}
+      PF_PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/rc-slab.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/rc-routes.json
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/rc-visual-axes.json
+      - name: Positive path and runner fences; no model or product checkout
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-autonomous-a02-20261213
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git config --get core.sparseCheckout)" = true
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list | wc -l)" = 5
+          test "$(git hash-object package.json)" = 5a081f64af07ef1e07b9082db3aae743daece39e
+          for p in apps simulations scripts content packages; do test ! -e "$p"; done
+          mkdir evidence
+          sha256sum "$KIT"/rc-slab.mjs "$KIT"/rc-routes.json "$KIT"/rc-visual-axes.json pnpm-lock.yaml package.json > evidence/sources.txt
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '10'}
+      - name: Lockfile-only tools without lifecycle code
+        run: |
+          set -euo pipefail
+          node --check "$KIT/rc-slab.mjs"
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          name: a01-landscape-web
+          repository: riyuewuxing/PhysForge
+          run-id: 49101350843
+          github-token: ${{ github.token }}
+          path: bound
+      - uses: actions/download-artifact@v4
+        with:
+          name: a02-rc-timeline
+          repository: riyuewuxing/PhysForge
+          run-id: 49099333703
+          github-token: ${{ github.token }}
+          path: observed
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: fonts
+      - name: Real cold compositions, stock themes, presentation, initial passive surfaces
+        run: |
+          set -euo pipefail
+          (cd fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a02/NotoSansCJK-Regular.ttc"; fc-cache "$HOME/.local/share/fonts/a02"
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          node "$KIT/rc-slab.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a02-rc-slab-${{ matrix.host }}-${{ matrix.part }}
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error
