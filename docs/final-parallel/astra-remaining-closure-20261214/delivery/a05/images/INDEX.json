@@ -1,0 +1,45 @@
+{
+  "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+  "web": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+  "realSource": "Screenshots from the verified original archive, bytes unchanged. Blobs verified against remote tree and sizes. No comparative image has been stretched or cropped.",
+  "samples": [
+    {
+      "id": 16690781439,
+      "name": "artifacts/baseline-pages-T02/4-1024-open.png",
+      "out": "web-before.png",
+      "blob": "3cfd98b021228944d2a321dcfaa1319a1bdc6a13",
+      "sha256": "7fb59e6c6ff5b2dfeda8b3b11f81cd4d312a99a3e07a35610d8a504878e87fc6",
+      "bytes": 153797
+    },
+    {
+      "id": 16691405991,
+      "name": "artifacts/candidate-pages-T02/4-1024-open.png",
+      "out": "web-after.png",
+      "blob": "768962e379cb7ca629b1a8637059e6ec826f99ff",
+      "sha256": "c4275795d933ba686e25f8c1140085dca82bb1939ccdf2211e58b5c3124d997c",
+      "bytes": 156362
+    },
+    {
+      "id": 16692181196,
+      "name": "open-820.png",
+      "out": "file-before.png",
+      "blob": "ee511dbcfbf2a37dd866010d53bb750772bbec37",
+      "sha256": "b16ffd5f1e5464b0fc6de2e13160a4f1c523e2d305b1e0eb45ab5a351df7d98c",
+      "bytes": 213324
+    },
+    {
+      "id": 16691879512,
+      "name": "artifacts/chromium-tablet/04-cold.png",
+      "out": "file-after.png",
+      "blob": "0689601f8eee4eed2326408dac7a427c4f580780",
+      "sha256": "0b9fcd99442d5dd1d27d5e28fe080e68dfe69fbe1b0ac8d02fb801f73af082a8",
+      "bytes": 169879
+    }
+  ],
+  "repeat": {
+    "id": 16692359216,
+    "name": "open-820.png",
+    "sha256": "0b9fcd99442d5dd1d27d5e28fe080e68dfe69fbe1b0ac8d02fb801f73af082a8"
+  },
+  "negativeCheck": "UTF-8-only raw blob call rejected PNG; verified binary Git object identity and size through Git tree instead."
+}

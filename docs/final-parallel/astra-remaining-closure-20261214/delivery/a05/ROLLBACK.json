@@ -1,0 +1,304 @@
+{
+  "product": "45516977ec4119618ca80d38d509d0b55b942c45",
+  "web": {
+    "root": {
+      "source": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "base": "/",
+      "entry": "/assets/index-COUFVoQ6.js",
+      "gzip": 347255,
+      "count": 653,
+      "manifestSha256": "636c824d1da43f6ee508e3e21bbbc5683b9b745362d3dcb5201012e7ad65b3cd",
+      "ruler": [
+        "assets/RulerToolboxOverlay-BMuqdQy9.js"
+      ],
+      "initialScripts": [
+        "/assets/index-COUFVoQ6.js",
+        "/registerSW.js"
+      ],
+      "folder": "root-dist/"
+    },
+    "pages": {
+      "source": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-CuduCj86.js",
+      "gzip": 347267,
+      "count": 653,
+      "manifestSha256": "55850c1bae75fe88e76d5be2928fdf7001b7841cf6510a6104abafe1e6ad0528",
+      "ruler": [
+        "assets/RulerToolboxOverlay-CPEj_ZPB.js"
+      ],
+      "initialScripts": [
+        "/PhysForge/assets/index-CuduCj86.js",
+        "/PhysForge/registerSW.js"
+      ],
+      "folder": "pages/PhysForge/"
+    }
+  },
+  "synthetic": true,
+  "productionRollback": false,
+  "custody": {
+    "run": 49151036968,
+    "job": 151197725925,
+    "runner": "bd2ce8b2f6472b967b59524e44a649ae02cd577e",
+    "time": "2026-12-13T19:06:29.203999+00:00",
+    "main": "30a8787454967049c373d80c4e18064dbbe1978e",
+    "productFilesRead": 0,
+    "deploymentsChanged": 0,
+    "available:45420910020": 0,
+    "available:45420909500": 0,
+    "deployment": [
+      {
+        "id": 8031716995,
+        "created": "2026-11-24T15:03:36Z",
+        "state": "success"
+      }
+    ],
+    "releases": {
+      "listed": 0,
+      "atExactSHA": 0,
+      "assetCount": 0
+    },
+    "tags": {
+      "listed": 2,
+      "atExactSHA": 0
+    },
+    "caches": 0,
+    "pagesArtifacts": 0
+  },
+  "tests": {
+    "run": 49149896403,
+    "root": {
+      "receipt": 16691257396,
+      "runner": "476471499e24843f6ffe793228e77661bd987b51",
+      "build": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "base": "/",
+      "phases": [
+        {
+          "tag": "R18 UI save and independent backup",
+          "entry": "/assets/index-Bh1uVL8r.js",
+          "scope": "/",
+          "cached": 611,
+          "data": {
+            "user": 1,
+            "userHash": "411f20c80cb57b53874d0a79b7a35a2ef49835014ee0696acf376968d7e174f1",
+            "builtins": 10
+          },
+          "backup": {
+            "file": "artifacts/rollback/r18.zip",
+            "bytes": 6913,
+            "sha256": "39a002f61ca8bc9be0d3b362c6f79fd63aedfd6c89380c9220792eecfc3a2be6"
+          },
+          "ok": true
+        },
+        {
+          "tag": "R18 → candidate, existing origin and DB, no purge",
+          "entry": "/assets/index-COUFVoQ6.js",
+          "scope": "/",
+          "cached": 611,
+          "data": {
+            "user": 1,
+            "userHash": "411f20c80cb57b53874d0a79b7a35a2ef49835014ee0696acf376968d7e174f1",
+            "builtins": 11
+          },
+          "hiddenAndPreserved": true,
+          "ok": true
+        },
+        {
+          "tag": "candidate offline save and new lesson search",
+          "entry": "/assets/index-COUFVoQ6.js",
+          "scope": "/",
+          "cached": 611,
+          "data": {
+            "user": 2,
+            "userHash": "5644671405cdf38caaa5b60856eb94d3c4650a058aa4b6b88e2fd1582227716e",
+            "builtins": 11
+          },
+          "backup": {
+            "file": "artifacts/rollback/new.zip",
+            "bytes": 7442,
+            "sha256": "b9dd7f51ed8b6f00f3349e9c3856089917d33bf3355de6c3fb56a376fd3f12ab"
+          },
+          "ok": true
+        },
+        {
+          "tag": "candidate → R18, same cache scope and same DB",
+          "entry": "/assets/index-Bh1uVL8r.js",
+          "scope": "/",
+          "cached": 611,
+          "data": {
+            "user": 2,
+            "userHash": "5644671405cdf38caaa5b60856eb94d3c4650a058aa4b6b88e2fd1582227716e",
+            "builtins": 11
+          },
+          "ok": true
+        },
+        {
+          "tag": "fresh ZIP restore into r18",
+          "entry": "/assets/index-Bh1uVL8r.js",
+          "scope": "/",
+          "cached": 611,
+          "data": {
+            "user": 2,
+            "userHash": "5644671405cdf38caaa5b60856eb94d3c4650a058aa4b6b88e2fd1582227716e",
+            "builtins": 10
+          },
+          "ok": true
+        },
+        {
+          "tag": "fresh ZIP restore into candidate",
+          "entry": "/assets/index-COUFVoQ6.js",
+          "scope": "/",
+          "cached": 611,
+          "data": {
+            "user": 1,
+            "userHash": "411f20c80cb57b53874d0a79b7a35a2ef49835014ee0696acf376968d7e174f1",
+            "builtins": 10
+          },
+          "ok": true
+        },
+        {
+          "tag": "second forward migration, offline after reload",
+          "entry": "/assets/index-COUFVoQ6.js",
+          "scope": "/",
+          "cached": 611,
+          "data": {
+            "user": 2,
+            "userHash": "5644671405cdf38caaa5b60856eb94d3c4650a058aa4b6b88e2fd1582227716e",
+            "builtins": 11
+          },
+          "ok": true
+        }
+      ],
+      "failed": [],
+      "outside": [],
+      "errors": [],
+      "synthetic": true,
+      "productionTouched": false,
+      "browser": "158.0.8127.88",
+      "status": "VERIFIED_SYNTHETIC"
+    },
+    "pages": {
+      "receipt": 16691725437,
+      "runner": "476471499e24843f6ffe793228e77661bd987b51",
+      "build": "53bfe3210b7cfe44b0b63906bf07a994414b9f97",
+      "product": "25cdf59d34d96a1b3c184cc2164509fab17027c6",
+      "base": "/PhysForge/",
+      "phases": [
+        {
+          "tag": "R18 UI save and independent backup",
+          "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+          "scope": "/PhysForge/",
+          "cached": 611,
+          "data": {
+            "user": 1,
+            "userHash": "c6bc829956cf5c88959b12a2ac49ecd24499b0a2418c9e8654f3fb03d825b279",
+            "builtins": 10
+          },
+          "backup": {
+            "file": "artifacts/rollback/r18.zip",
+            "bytes": 6914,
+            "sha256": "908dffe29330ae2ee8df8f686b6994555278dc42425fb7517b62aab2da75b24d"
+          },
+          "ok": true
+        },
+        {
+          "tag": "R18 → candidate, existing origin and DB, no purge",
+          "entry": "/PhysForge/assets/index-CuduCj86.js",
+          "scope": "/PhysForge/",
+          "cached": 611,
+          "data": {
+            "user": 1,
+            "userHash": "c6bc829956cf5c88959b12a2ac49ecd24499b0a2418c9e8654f3fb03d825b279",
+            "builtins": 11
+          },
+          "hiddenAndPreserved": true,
+          "ok": true
+        },
+        {
+          "tag": "candidate offline save and new lesson search",
+          "entry": "/PhysForge/assets/index-CuduCj86.js",
+          "scope": "/PhysForge/",
+          "cached": 611,
+          "data": {
+            "user": 2,
+            "userHash": "f0ce5103f620f4f146cdd4799b0ad82e1f04c95dcee89d7214f017691310e66d",
+            "builtins": 11
+          },
+          "backup": {
+            "file": "artifacts/rollback/new.zip",
+            "bytes": 7443,
+            "sha256": "c9e5076f30344e7a0691c31916cefab6fa23d9684935c72481d75d3661cc22bf"
+          },
+          "ok": true
+        },
+        {
+          "tag": "candidate → R18, same cache scope and same DB",
+          "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+          "scope": "/PhysForge/",
+          "cached": 611,
+          "data": {
+            "user": 2,
+            "userHash": "f0ce5103f620f4f146cdd4799b0ad82e1f04c95dcee89d7214f017691310e66d",
+            "builtins": 11
+          },
+          "ok": true
+        },
+        {
+          "tag": "fresh ZIP restore into r18",
+          "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+          "scope": "/PhysForge/",
+          "cached": 611,
+          "data": {
+            "user": 2,
+            "userHash": "f0ce5103f620f4f146cdd4799b0ad82e1f04c95dcee89d7214f017691310e66d",
+            "builtins": 10
+          },
+          "ok": true
+        },
+        {
+          "tag": "fresh ZIP restore into candidate",
+          "entry": "/PhysForge/assets/index-CuduCj86.js",
+          "scope": "/PhysForge/",
+          "cached": 611,
+          "data": {
+            "user": 1,
+            "userHash": "c6bc829956cf5c88959b12a2ac49ecd24499b0a2418c9e8654f3fb03d825b279",
+            "builtins": 10
+          },
+          "ok": true
+        },
+        {
+          "tag": "second forward migration, offline after reload",
+          "entry": "/PhysForge/assets/index-CuduCj86.js",
+          "scope": "/PhysForge/",
+          "cached": 611,
+          "data": {
+            "user": 2,
+            "userHash": "f0ce5103f620f4f146cdd4799b0ad82e1f04c95dcee89d7214f017691310e66d",
+            "builtins": 11
+          },
+          "ok": true
+        }
+      ],
+      "failed": [],
+      "outside": [],
+      "errors": [],
+      "synthetic": true,
+      "productionTouched": false,
+      "browser": "158.0.8127.88",
+      "status": "VERIFIED_SYNTHETIC"
+    }
+  },
+  "files": {
+    "pages/PhysForge/index.html": "4f9992af7680a42c7f20cc5da6af44dc0bbc5ae93ddee0be66d9d398d61dc481",
+    "pages/PhysForge/manifest.webmanifest": "d84033000ca3b99f4a8e5e67e3ec98b33498b5b634d8c62c34c8f51bed0898d2",
+    "pages/PhysForge/sw.js": "deb53a1d89f6451001b2285a749bc64d37e61087faef6d963d197885efde512a",
+    "root-dist/index.html": "a66af20acfb9ca5a8703dcbe64656078d4a5e2bb923ef5c8c44033a26240a0e1",
+    "root-dist/manifest.webmanifest": "6ef3109adf7cd745b859d9fc7dce148486d2a3db9166ce9855b67f56aa095766",
+    "root-dist/sw.js": "d229c06f36cdbe192cf0f3cc7a6c25f2fa9fde6cc2ff7a7a8e40ab02cc3f02a3"
+  },
+  "note": "One extra synthetic retired built-in is physically retained (11) on the old origin and not listed in the 10 current entries. Not a production deploy or recovery."
+}
