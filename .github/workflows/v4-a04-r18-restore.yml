@@ -1,0 +1,133 @@
+name: 'PhysForge A04 · R18 restore drill and compact offline samples'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-closure-a04-20261213']
+    paths: ['.github/workflows/v4-a04-r18-restore.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_INPUT: '8ccdd9175b55f0919f1dc3092f288ccb8d64d9cf'
+  PF_UI_PRODUCT: '465538eb9fafb229af0cedaf04566d06e9a52065'
+  PF_KIT: 'docs/final-parallel/astra-final-closure-20261213/delivery/a04'
+jobs:
+  classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/PACKAGE_RECIPE.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/LC-RLC.md
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/repack.py
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/RECONSTRUCT.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/reconstruct.py
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/START.html.txt
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/LESSONS.md.txt
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/INDEX.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/pages.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/root.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/finder.json
+      - name: Only tooling and the audited delivery recipe; no product checkout
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-closure-a04-20261213
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list|wc -l)" = 11
+          for p in docs/final-parallel/astra-final-closure-20261213/delivery/a04/PACKAGE_RECIPE.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/LC-RLC.md docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/repack.py docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/RECONSTRUCT.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/reconstruct.py docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/START.html.txt docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/LESSONS.md.txt docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/INDEX.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/pages.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/root.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/recovery/finder.json; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$PF_INPUT:$p")"
+          done
+          mkdir evidence inputs assembly quick sample
+      - name: Separate pre-freeze equivalents only; no R18 media, no finder and no production resources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/riyuewuxing/PhysForge --jq .visibility)" = public
+          python3 - <<'PY'
+          import json,subprocess,pathlib,hashlib,os
+          recipe=json.loads((pathlib.Path(os.environ['PF_KIT'])/'recovery/RECONSTRUCT.json').read_text())
+          assert recipe['repo']==os.environ['GITHUB_REPOSITORY'] and recipe['product']==os.environ['PF_UI_PRODUCT']
+          ids={16685714948,16684823006,16685271483,16684868008,16685780283,16685555787,16684728229}
+          assert len(ids)==len(recipe['inputs'])==7 and {a['id'] for a in recipe['inputs'].values()}==ids
+          for key,data in recipe['inputs'].items():
+              aid=data['id'];url=f"repos/riyuewuxing/PhysForge/actions/artifacts/{aid}"
+              obj=json.loads(subprocess.check_output(['gh','api',url]))
+              assert not obj['expired'] and obj['id']==aid and obj['name']==data['name']
+              assert obj['digest']=='sha256:'+data['sha256'] and obj['size_in_bytes']==data['bytes']
+              run=obj['workflow_run'];expected=data['workflow']
+              assert run['id']==data['run'] and run['head_sha']==expected and run['repository_id']==run['head_repository_id']==1467289841
+              buf=subprocess.check_output(['gh','api',url+'/zip'])
+              assert len(buf)==data['bytes'] and hashlib.sha256(buf).hexdigest()==data['sha256']
+              (pathlib.Path('inputs')/(str(aid)+'.zip')).write_bytes(buf)
+              print(key,aid,expected,data['sha256'])
+          PY
+      - name: Recreate all 1,551 canonical members and compare the exact original ZIP and both mirrors
+        run: |
+          set -euo pipefail
+          file=assembly/PhysForge-V4-465538eb-classroom.zip
+          python3 "$PF_KIT/recovery/reconstruct.py" inputs "$file" | tee evidence/recovery.json
+          echo '104d965d5707ee977f21da99f1f9281ec297af5e3c34ea506f9019c7500364e2  assembly/PhysForge-V4-465538eb-classroom.zip' | sha256sum -c -
+          python3 "$PF_KIT/qa/repack.py" "$file" "$(jq -r .sha256 evidence/recovery.json)" | tee evidence/mirrors.json
+          echo '8ecc20bbc85637d37b09de851e7b3c220adfc6b984067fe3e60507b894ab072b  assembly/PhysForge-V4-465538eb-classroom.tar.xz' | sha256sum -c -
+          echo '759d8aec26ede427b92c9c033453625a2aa85e56280d6f4c0b0374739582a2b4  assembly/PhysForge-V4-465538eb-4-lessons.zip' | sha256sum -c -
+          unzip -q assembly/PhysForge-V4-465538eb-4-lessons.zip -d quick
+          test "$(find quick -type f | wc -l)" = 6
+          cp quick/01-single-rod-battery-drive.html quick/LICENSE quick/THIRD_PARTY_NOTICES.md sample/
+          echo '6f0f1d602f2e7aa5b040185c94590f59669fe9b118ba2b6b0745dcbc12c3a990  sample/01-single-rod-battery-drive.html' | sha256sum -c -
+          # This compact delivery is the exact same six public files with a
+          # solid compression wrapper for storage-capped offline readers.
+          tar --sort=name --mtime='@1797120000' --owner=0 --group=0 --numeric-owner -cJf assembly/PhysForge-V4-465538eb-4-lessons.tar.xz -C quick .
+          python3 - <<'PY'
+          import tarfile,pathlib
+          with tarfile.open('assembly/PhysForge-V4-465538eb-4-lessons.tar.xz') as arc:
+              seen=set()
+              for item in arc:
+                  if item.isdir() and item.name=='.':continue
+                  assert item.isfile() and item.name.startswith('./') and '/' not in item.name[2:]
+                  assert item.name not in seen and arc.extractfile(item).read()==(pathlib.Path('quick')/item.name[2:]).read_bytes()
+                  seen.add(item.name)
+              assert len(seen)==6
+          PY
+          sha256sum assembly/* quick/* | tee evidence/manifest.sha256
+          wc -c assembly/* | tee evidence/bytes.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a04-r18-restore-receipt
+          path: evidence/
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhysForge-465538eb-four-classes
+          path: quick/
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhysForge-465538eb-single-rod
+          path: sample/
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhysForge-465538eb-recovered
+          path: |
+            assembly/PhysForge-V4-465538eb-classroom.tar.xz
+            assembly/PhysForge-V4-465538eb-4-lessons.tar.xz
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
