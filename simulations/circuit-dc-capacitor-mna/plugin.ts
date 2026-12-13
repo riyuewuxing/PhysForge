@@ -489,7 +489,10 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
           ? (dividerLamp ? dividerRFromY(worldPos.y) : ((worldPos.y - minY) / (maxY-minY)) * 20)
           : params.sliderR;
         const nextR = Math.max(0, Math.min(20, value));
-        return { sliderR: Math.round(nextR * 2) / 2 };
+        // Divider ruler: 0.1 Ω = half a percentage point of its 20 Ω travel.
+        // Preserve other topologies' historical half-ohm drag stops.
+        const ratio = dividerLamp ? 10 : 2;
+        return { sliderR: Math.round(nextR * ratio) / ratio };
       }
     }];
   },
@@ -533,6 +536,7 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
     const active=new Set<string>(activeCircuitParamKeys(p));
     return paramSchema.filter(f=>active.has(f.key)).map(f=>{
       if(f.kind!=='number')return f;
+      if(f.key==='sliderR' && p.topology==='divider-lamp')return {...f,step:0.1};
       if(f.key==='internalR')return {...f,max:p.internalR<=5?5:10000,step:p.internalR<=5?.1:1};
       if(f.key==='r1')return {...f,max:p.r1<=20?20:10000};
       if(f.key==='capacitance')return p.capacitance<.01?{...f,min:1e-6,max:.01,step:.000001}:{...f,min:.01};

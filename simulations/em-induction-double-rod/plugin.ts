@@ -793,12 +793,15 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
         ctx.beginPath();
         if(params.magneticB>=0){
           ctx.moveTo(q.x-4,q.y-4);ctx.lineTo(q.x+4,q.y+4);ctx.moveTo(q.x+4,q.y-4);ctx.lineTo(q.x-4,q.y+4);ctx.stroke();
-          // Avoid projected crosses in the Ampère text only; do not move
-          // the physical arrow or erase any field marks.
+          // The current and field are real drawing marks. Find open
+          // space for text, never move an arrow or delete a field point.
           if(isSingleBattery||compactIdealCapForceLabel||avoidDoubleAmpereCrosses)
             ampereFieldMarkObstacles.push(inductionSegmentBox(q.x-4,q.y-4,q.x+4,q.y+4,
               (unequalAmpereLabels||drivenDoubleAmpereLabels)?(viewport.height>=1500?6:5):stockDoubleAmpereLabels&&viewport.height>=1500?5:2));
-        }else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
+        }else{
+          ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();
+          if(isSingleBattery)ampereFieldMarkObstacles.push(inductionSegmentBox(q.x,q.y,q.x,q.y,4.2));
+        }
       }
       ctx.restore();
       labels.push({id:'magnetic-field-label',x:center.x,y:capacitorWindow?.fieldY??m.toY(Math.max(g.l1,g.l2)/2)-(g.schematicStep?76:44),text:inductionFieldLabel(params.magneticB),color:palette.note,font:'600 '+fixedLabelSizes.field+'px system-ui, sans-serif'});
@@ -855,7 +858,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           ctx.save(); ctx.font=velocityFont;
           const labelWidth=ctx.measureText(velocityText).width; ctx.restore();
           labels.push({id:'velocity-label',x:annotationWidth<600?x1+velocityLength/2:x1+velocityLength+Math.sign(velocityLength)*(labelWidth/2+12),y:railMidY+(annotationWidth<600?44:18),text:velocityText,color:palette.velocity,font:velocityFont,
-            ...(inductionViewport.inductionIdealForceConnector?{localObstacles:inductionViewport.inductionIdealForceConnector}:{})});
+            localObstacles:isSingleBattery ? [...ampereFieldMarkObstacles,...(inductionViewport.inductionIdealForceConnector??[])]
+              : inductionViewport.inductionIdealForceConnector});
         }
       }
     }

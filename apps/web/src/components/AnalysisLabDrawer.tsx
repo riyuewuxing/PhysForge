@@ -360,6 +360,10 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   useEffect(()=>{
     if(initialExperimentId)void openSaved(initialExperimentId);
   },[initialExperimentId]);
+  const concise:Record<LabTab,string> = {
+    interval:'两点测量',phase:'相图与面积',csv:'CSV 拟合',
+    fft:'FFT 频谱',sweep:'参数扫描',saved:'实验资产库'
+  };
   const selectTab=(next:LabTab)=>{
     if(assetBusy)return;
     if (next==='interval' && measurable && !poeMasked) setIntervalFrames(captureInterval());
@@ -405,13 +409,13 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
           ).filter(t=>t.id!=='interval'||measurable).map((t) => (
             <button
               key={t.id}
-              type="button"
+              type="button" title={t.label} aria-label={t.label} aria-pressed={tab===t.id}
               data-testid={`tab-lab-${t.id}`}
               disabled={assetBusy}
               onClick={() => selectTab(t.id)}
               className={`pf-sec-tab ${tab === t.id ? 'pf-sec-tab-active' : ''}`}
             >
-              {t.label}
+              {concise[t.id]}
             </button>
           ))}
         </div>

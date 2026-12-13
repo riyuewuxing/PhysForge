@@ -21,10 +21,10 @@ const style = `
 .pf-interval :is(button,select){border:1px solid var(--pf-border);background:var(--pf-bg);color:var(--pf-text);border-radius:8px;min-height:40px;padding:6px 10px;max-width:100%;cursor:pointer}
 .pf-interval :is(button,input,select):focus-visible{outline:2px solid var(--pf-accent);outline-offset:2px}
 .pf-interval .lens-chart{background:var(--pf-bg);border-radius:10px;padding:10px 12px;margin:12px 0}
-.pf-interval .lens-track{display:block;width:100%;height:clamp(100px,20cqw,205px);touch-action:pan-y;cursor:crosshair}
+.pf-interval .lens-track{display:block;width:100%;height:clamp(100px,16cqw,155px);touch-action:pan-y;cursor:crosshair}
 .pf-interval .lens-axis{display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--pf-text-muted);font-size:12px}
 .pf-interval .lens-cursor{margin-top:8px}
-.pf-interval .lens-cursor input{flex:1;min-width:90px;width:90px;height:36px;cursor:pointer}
+.pf-interval .lens-cursor input{flex:1;min-width:90px;width:90px;height:36px;cursor:pointer;accent-color:var(--pf-accent)}
 .pf-interval .lens-cursor output{min-width:12em}
 .pf-interval .lens-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
 .pf-interval .lens-metrics>div{background:var(--pf-bg);padding:10px;border-radius:8px}
@@ -93,6 +93,8 @@ export function IntervalLens({ frames, channels, modelId, version, params, maske
         aria-label={chosen.label+' 对时间的采样折线，点按移动最近的游标'} onPointerDown={place}>
         <rect x={x(a)} y={2} width={x(b)-x(a)} height={156} fill="var(--pf-accent)" opacity=".105"/>
         {[12,46,80,114,148].map(v=><line key={v} x1={10} x2={610} y1={v} y2={v} stroke="var(--pf-border)" strokeDasharray="3 5"/>)}
+        {lo<0&&hi>0&&<line x1={10} x2={610} y1={148+136*lo/(hi-lo)} y2={148+136*lo/(hi-lo)}
+          stroke="var(--pf-text-muted)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />}
         <polyline points={path} fill="none" stroke="var(--pf-accent)" strokeWidth={2} vectorEffect="non-scaling-stroke"/>
         {[a,b].map((i,n)=><g key={n} className={'lens-pin-'+(n?'b':'a')} stroke="currentColor">
           <line x1={x(i)} x2={x(i)} y1={2} y2={158} vectorEffect="non-scaling-stroke" strokeWidth={2}/>
@@ -105,7 +107,7 @@ export function IntervalLens({ frames, channels, modelId, version, params, maske
       return <div className="lens-cursor" key={k}><strong className={'lens-pin-'+k.toLowerCase()}>{k}</strong>
         <input type="range" aria-label={'移动游标 '+k} data-testid={'interval-'+k} step={1}
           min={n?a+1:0} max={n?last:b-1} value={i} onChange={e=>(n?setEnd:setStart)(Number(e.target.value))}/>
-        <output data-testid={'interval-sample-'+k} data-t={p.t} data-y={p.y}>{fmt(p.t)} s · {fmt(p.y)} {unit}</output>
+        <output className="tabular-nums" data-testid={'interval-sample-'+k} data-t={p.t} data-y={p.y}>{fmt(p.t)} s · {fmt(p.y)} {unit}</output>
         <button type="button" data-testid={'interval-locate-'+k} onClick={()=>setNotice(onLocate(i)?'':'课堂已改变，请重新采样。')}>回看 {k}</button>
       </div>;
     })}

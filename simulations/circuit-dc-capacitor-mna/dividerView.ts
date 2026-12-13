@@ -193,7 +193,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   label(pt(-.96,.73),'R下 '+dividerLowerResistance(params.sliderR).toFixed(1)+' Ω');
   label(pt(-.96,-.25),'I总 = '+state.totalCurrent.toFixed(2)+' A',mid);
   label(pt(-.96,-.48),'I下 = '+state.branchCurrent1.toFixed(2)+' A',tap);
-  label(dividerWiperLabelAnchor(params.sliderR),'滑片 '+(dividerLowerResistance(params.sliderR)*5).toFixed(0)+'%',warm,Math.max(9,f*.84));
+  label(dividerWiperLabelAnchor(params.sliderR),'滑片 '+Number((dividerLowerResistance(params.sliderR)*5).toFixed(1))+'%',warm,Math.max(9,f*.84));
   label(pt(X_LAMP,Y_LAMP-.29),'P灯 = '+state.outputPower.toFixed(2)+' W',warm,Math.max(10,f*.88));
   if(layers.has('potential-labels')){
     // Real label ink has a fixed minimum CSS size, even when the schematic is

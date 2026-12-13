@@ -150,11 +150,14 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       const showForcedDriveFrequency=plugin.meta.id==='mech-shm-resonance'&&params.mode==='forced-resonance'&&field.key==='driveOmega';
       const showHallThicknessMm = plugin.meta.id === 'stse-em-devices-suite' &&
         params.device === 'hall-sensor' && field.key === 'hallThicknessM';
-      const shortLabel = plugin.meta.id==='builder-circuit-mna' && params.topology==='divider-lamp' && field.key==='sliderR' ? '滑片下段 Rₚ' : field.label.replace(/（[^）]*）/g, '');
+      const interfaceIndex=plugin.meta.id==='builder-optics-ray'&&params.sceneMode==='tir-interface'&&
+        (field.key==='n1' || field.key==='n2');
+      const shortLabel = interfaceIndex ? (field.key==='n1'?'折射率 n₁':'折射率 n₂') :
+        plugin.meta.id==='builder-circuit-mna' && params.topology==='divider-lamp' && field.key==='sliderR' ? '滑片下段 Rₚ' : field.label.replace(/（[^）]*）/g, '');
       return (
         <div key={field.key} className="space-y-0.5">
           <div className="flex items-baseline justify-between gap-2 text-[11px] font-medium">
-            <label htmlFor={`param-${field.key}`} className="min-w-0 truncate text-slate-300">{shortLabel}</label>
+            <label htmlFor={`param-${field.key}`} title={field.label} className="min-w-0 truncate text-slate-300">{shortLabel}</label>
             <span data-testid={`param-value-${field.key}`} className="shrink-0 font-mono tabular-nums text-slate-100">
               {showHallThicknessMm
                 ? `${mToMm(numberValue).toFixed(2)} mm`
@@ -265,7 +268,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           <label htmlFor="preset-select" className="shrink-0 text-[11px] font-medium text-slate-400">预设</label>
           <select
             id="preset-select"
-            data-testid="preset-select"
+            data-testid="preset-select" title={activePreset?.name}
             aria-label="课堂预设"
             aria-describedby={fullB4PresetName ? 'b4-preset-full-name' : undefined}
             value={activePresetId ?? ''}
@@ -370,7 +373,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
               const value=telemetry.observables[key],valid=typeof value==='number'&&Number.isFinite(value);
               const percent=valid?Math.max(0,Math.min(100,value*100)):0;
               return <div key={key}>
-                <div className="mb-1 flex justify-between text-xs"><span>{label}</span><span data-testid={key==='interfaceReflectance'?'b3-interface-R':'b3-interface-T'} className="tabular-nums" style={{color:'var(--pf-text)'}}>{valid?percent.toFixed(1)+'%':'—'}</span></div>
+                <div className="mb-1 flex justify-between text-xs"><span title={label} aria-label={label}>{key==='interfaceReflectance'?'反射':'透射'}</span><span data-testid={key==='interfaceReflectance'?'b3-interface-R':'b3-interface-T'} className="tabular-nums" style={{color:'var(--pf-text)'}}>{valid?percent.toFixed(1)+'%':'—'}</span></div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full" style={{background:'var(--pf-border)'}}><div className="h-full rounded-full" style={{width:percent+'%',background:color}}/></div>
               </div>;
             })}
