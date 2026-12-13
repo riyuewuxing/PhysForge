@@ -647,6 +647,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     // The lists/tube/quality, clear, depth, draw order and number of render passes stay unchanged.
     const footprint=e10Damage&&renderer.getContext().getContextAttributes()?.stencil?new E10Footprint():null;
     const e10Moving=[marker,velocityArrow,magneticFieldArrow,lorentzForceArrow,trailGroup];
+    const e10GL=footprint?renderer.getContext():null;
+    const e10Front=!!e10GL&&renderer.capabilities.precision==='highp'&&
+      (e10GL.getShaderPrecisionFormat(e10GL.VERTEX_SHADER,e10GL.HIGH_FLOAT)?.precision??0)>=23&&
+      e10GL.getParameter(e10GL.SUBPIXEL_BITS)>=4;
+    const screenCoverage={overlaps:(l:number,r:number,b:number,t:number)=>r>=-1&&l<=1&&t>=-1&&b<=1};
     const e10Tubes = isMag3d ? new E10TubeScissor() : null;
     const e10PartBounds=isMag3d?Array.from({length:5+Math.ceil(301/24)},()=>new THREE.Box3()):[];
     const movingCenter=new THREE.Vector3(),movingScale=new THREE.Vector3();
@@ -1664,11 +1669,19 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           const region=damage;
           const draw=()=>renderer.render(scene, renderCamera);
           const compose=()=>e10Tubes?e10Tubes.render(staticGroup, renderCamera, region, rw, rh,
-            renderer.getPixelRatio(),draw,masked&&footprint?footprint:undefined):draw();
+            renderer.getPixelRatio(),draw,masked&&footprint?footprint:undefined,e10Front):draw();
           if(masked&&footprint)footprint.paintGrid(grid,()=>footprint.draw(renderer,compose));else compose();
         } finally { renderer.setScissorTest(false); }
       }else if(!e10Damage?.canKeepStaticPixels){
-        renderer.render(scene,renderCamera);
+        // Camera motion invalidates ALL retained pixels. The complete
+        // framebuffer, depth and stencil are still cleared. Cull only
+        // provably non-rasterizing triangles, never freeze or throttle.
+        if(e10Front&&footprint&&e10Tubes&&frameParams.geometryType==='finite-solenoid'&&!morph?.isAnimating&&
+          e10RenderSize.x===rw&&e10RenderSize.y===rh){
+          renderCamera.updateMatrixWorld(true);
+          e10Tubes.render(staticGroup,renderCamera,{x:0,y:0,width:rw,height:rh},rw,rh,
+            renderer.getPixelRatio(),()=>renderer.render(scene,renderCamera),screenCoverage,true);
+        }else renderer.render(scene,renderCamera);
         e10Damage?.confirmFullPaint();
       }
       // Physical time, visible readings and the out-of-view locator remain

@@ -7,7 +7,7 @@ type Projection = {
   index: THREE.BufferAttribute;
   positionVersion: number;
   indexVersion: number;
-  screen: {blocks:Float64Array;xy:Float64Array} | null;
+  screen: {blocks:Float64Array;xy:Float64Array;minW:number;maxP:number;zGuard:number} | null;
 };
 const STRIDE = 30; // 10 triangles: one complete five-sided field-line link
 
@@ -47,13 +47,18 @@ export class E10TubeScissor {
     return stream;
   }
 
+  private scratch=new Uint32Array();
+  private readonly eye=new THREE.Matrix4();
   private compile(position: THREE.BufferAttribute, index: THREE.BufferAttribute) {
+    let minW=Infinity,maxP=1,zGuard=Infinity;
     const xy = new Float64Array(2 * position.count);
     for (let i = 0; i < position.count; ++i) {
       const p = this.point.set(position.getX(i), position.getY(i), position.getZ(i), 1)
         .applyMatrix4(this.local);
       if (!(p.w > 1e-3 && Math.abs(p.z) < .999999 * p.w &&
         Math.abs(p.x) < 8 * p.w && Math.abs(p.y) < 8 * p.w && Number.isFinite(p.w))) return null;
+      minW=Math.min(minW,p.w);zGuard=Math.min(zGuard,p.w-Math.abs(p.z));
+      maxP=Math.max(maxP,Math.abs(position.getX(i)),Math.abs(position.getY(i)),Math.abs(position.getZ(i)));
       xy[2*i] = p.x / p.w;
       xy[2*i + 1] = p.y / p.w;
     }
@@ -71,12 +76,23 @@ export class E10TubeScissor {
       boxes[k] = left; boxes[k+1] = right;
       boxes[k+2] = bottom; boxes[k+3] = top;
     }
-    return {blocks:boxes,xy};
+    return {blocks:boxes,xy,minW,maxP,zGuard};
+  }
+
+  // A bound for the highp matrix-vector products rather than a heuristic
+  // angle threshold. For |x|<=M, |P V x|<=||P||inf ||V||inf M. Allow
+  // 64 single-precision roundoff units through conversion and both dot
+  // products. If either the clip depths or homogeneous divide is uncertain,
+  // keep the original winding decision entirely on the GPU.
+  private infinityNorm(m:THREE.Matrix4){
+    const a=m.elements;let n=0;
+    for(let i=0;i<4;i++)n=Math.max(n,Math.abs(a[i]!)+Math.abs(a[i+4]!)+Math.abs(a[i+8]!)+Math.abs(a[i+12]!));
+    return n;
   }
 
   render(group: THREE.Group, camera: THREE.Camera, clip: Rect,
     width: number, height: number, dpr: number, draw: () => void,
-    coverage?:{overlaps:(l:number,r:number,b:number,t:number)=>boolean}) {
+    coverage?:{overlaps:(l:number,r:number,b:number,t:number)=>boolean},highpFront=false) {
     if (!(width > 0 && height > 0 && dpr > 0 && clip.width > 0 && clip.height > 0) ||
         ![width,height,dpr,clip.x,clip.y,clip.width,clip.height].every(Number.isFinite)) {
       draw(); return;
@@ -118,6 +134,17 @@ export class E10TubeScissor {
         const compact=target&&target.count===index.count&&
           target.array.constructor===index.array.constructor&&index.itemSize===1&&!index.normalized;
         let count=0;
+        let uncertainty=Infinity;
+        if(compact&&highpFront&&material.side===THREE.FrontSide&&mesh.matrixWorld.determinant()>0){
+          const {minW,maxP,zGuard}=e.screen;
+          this.eye.multiplyMatrices(camera.matrixWorldInverse,mesh.matrixWorld);
+          const envelope=this.infinityNorm(camera.projectionMatrix)*this.infinityNorm(this.eye)*maxP;
+          const eps=64*2**-23*envelope;
+          if(minW>eps&&zGuard>2*eps)uncertainty=1/16+Math.max(width,height)*dpr*eps/(minW-eps);
+        }
+        if(compact&&this.scratch.length<index.count)this.scratch=new Uint32Array(index.count);
+        const scratch=this.scratch;
+        let firstKept=-1,lastKept=-1;
         const dx=2*pad/width,dy=2*pad/height;
         for (let k = 0; k < v.length; k += 4) {
           if (v[k]! > r || v[k+1]! < l || v[k+2]! > t || v[k+3]! < b) continue;
@@ -126,7 +153,8 @@ export class E10TubeScissor {
           const first = k / 4 * STRIDE;
           if(compact&&target&&coverage){
             // Refine only surviving blocks. AABB of a triangle with positive
-            // clip w encloses every covered sample. Never back-face cull in JS.
+            // clip w encloses every covered sample. Only reject a back face
+            // when the original GPU side test provably rejects it too.
             const last=Math.min(first+STRIDE,index.count);
             for(let j=first;j<last;j+=3){
               const a=index.getX(j),d=index.getX(j+1),c=index.getX(j+2);
@@ -134,7 +162,17 @@ export class E10TubeScissor {
               const ay=xy[2*a+1]!,by=xy[2*d+1]!,cy=xy[2*c+1]!;
               if(!coverage.overlaps(Math.min(ax,bx,cx)-dx,Math.max(ax,bx,cx)+dx,
                 Math.min(ay,by,cy)-dy,Math.max(ay,by,cy)+dy))continue;
-              target.setX(count++,a);target.setX(count++,d);target.setX(count++,c);
+              if(uncertainty<.5&&Math.max(Math.abs(ax),Math.abs(ay),Math.abs(bx),Math.abs(by),Math.abs(cx),Math.abs(cy))<.99){
+                const ux=(bx-ax)*width*dpr/2,uy=(by-ay)*height*dpr/2;
+                const vx=(cx-ax)*width*dpr/2,vy=(cy-ay)*height*dpr/2;
+                // Each edge coordinate changes by at most 2δ including
+                // subpixel snapping. Bound both linear and quadratic terms.
+                const err=2*uncertainty*(Math.abs(ux)+Math.abs(uy)+Math.abs(vx)+Math.abs(vy)+4*uncertainty);
+                if(ux*vy-uy*vx < -err)continue;
+              }
+              if(firstKept<0)firstKept=j;
+              lastKept=j+3;
+              scratch[count++]=a;scratch[count++]=d;scratch[count++]=c;
             }
             continue;
           }
@@ -155,8 +193,20 @@ export class E10TubeScissor {
         }
         if(compact&&stream&&target){
           if(count===0){this.hidden.push(mesh);mesh.visible=false;}
+          else if(count<index.count&&lastKept-firstKept===count){
+            this.changed.push(g);
+            g.setDrawRange(firstKept,count);
+          }
           else if(count<index.count){
-            target.clearUpdateRanges();target.addUpdateRange(0,count);target.needsUpdate=true;
+            // Contiguous draws cost no stream upload. Repeated sparse
+            // intervals keep their GPU data; a changed prefix is fully
+            // refreshed, even after a previously shorter stream.
+            let different=false;
+            for(let i=0;i<count;i++)if(target.array[i]!==scratch[i]){different=true;break;}
+            if(different){
+              target.array.set(scratch.subarray(0,count));
+              target.clearUpdateRanges();target.addUpdateRange(0,count);target.needsUpdate=true;
+            }
             stream.setDrawRange(0,count);
             stream.attributes=g.attributes;
             if(!g.boundingSphere)g.computeBoundingSphere();

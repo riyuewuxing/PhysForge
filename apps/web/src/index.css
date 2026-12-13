@@ -2195,4 +2195,71 @@ input[type="range"].pf-slider::-moz-range-thumb {
 #root [data-model-id="em-transformer-grid"][data-app-mode="stage"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] {
   max-height:none; overflow-y:visible;
 }
-#root [data-model-id="em-transformer-grid"][data-app-mode="stage"] [data-readout-id="grid-power"] .katex { white-space:normal; }
+#root [data-model-id="em-transformer-grid"][data-app-mode="stage"] [data-readout-id="grid-power"] .katex { white-space:nowrap; }
+
+/* The inspector's dismiss button occupies the top right. Place expanded local
+   inputs at the other end, with a separate scroll port on very short screens. */
+#root #pf-thermal-direct-editor-dock { order:2; }
+#root #pf-thermal-direct-editor-dock:not(:empty) { max-height: min(168px, 33dvh); }
+#root #pf-thermal-direct-editor-dock :is(input[type="number"],button) { min-height:32px; }
+@media (any-pointer:coarse) {
+  #root #pf-thermal-direct-editor-dock :is(input[type="number"],button) { min-height:44px; }
+}
+@media (max-width:999px), (max-height:499px), (orientation:portrait) {
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="studio"] [data-scalar-group] {
+    inset:8px auto auto 9px !important;
+    --pf-direct-local-rise: 100% !important;
+    --pf-direct-local-fall: auto !important;
+    --pf-direct-local-editor-left: 0px !important;
+  }
+  #root [data-model-id="thermo-cycles-kinetic-md"] [data-scalar-group] > button {min-height:40px !important}
+  #root [data-model-id="thermo-cycles-kinetic-md"] [data-testid="btn-expand-oscilloscope"] {
+    left:auto; right:12px; translate:none; transform:none; --tw-translate-x:0px;
+  }
+}
+@media (min-width:601px) and (max-width:999px) and (orientation:portrait) {
+  #root [data-model-id="thermo-cycles-kinetic-md"] [data-testid="floating-scope-dock"] {
+    bottom:76px; right:12px; left:auto; translate:none; transform:none; --tw-translate-x:0px;
+  }
+}
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  /* Two genuine free side lanes in the automatic E08 composition. Keep
+     each bank on its own side of the transformer, never on its winding or
+     on the power ledger. The same input anchors remain in manual zoom. */
+  #root [data-model-id="em-transformer-grid"] [data-viewport-zoom-percent="100"] {
+    --pf-e08-lane: 10px;
+  }
+  #root [data-model-id="em-transformer-grid"]:has([data-testid="right-control-panel"]) [data-viewport-zoom-percent="100"] {
+    --pf-e08-lane: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+  }
+  #root [data-model-id="em-transformer-grid"]:has([data-testid="fullscreen-formula"][data-layout="overlay"]) [data-viewport-zoom-percent="100"] {
+    --pf-e08-lane: calc(19.53125vw + var(--pf-ref-edge));
+  }
+  #root [data-model-id="em-transformer-grid"] [data-viewport-zoom-percent="100"] [data-scalar-group^="e08-"] {
+    top:calc(14% + var(--pf-owner-step, 2) * 11%) !important;
+    left:12px !important;
+    --pf-direct-local-editor-left:0px !important;
+    --pf-direct-local-rise:100% !important;
+    --pf-direct-local-fall:auto !important;
+  }
+  #root [data-model-id="em-transformer-grid"] [data-viewport-zoom-percent="100"] :is([data-scalar-group^="e08-secondary"],[data-scalar-group="e08-grid-line-resistor"]) {
+    left:auto !important;right:var(--pf-e08-lane);text-align:right;
+    --pf-direct-local-editor-left: calc(100% - var(--pf-direct-local-editor-width)) !important;
+  }
+  #root [data-model-id="em-transformer-grid"] [data-scalar-group^="e08-"] > button {min-height:40px !important}
+  #root :is([data-scalar-group="e08-primary-resistor"],[data-scalar-group="e08-secondary2-coil"]) {--pf-owner-step:0}
+  #root :is([data-scalar-group="e08-primary-source"],[data-scalar-group="e08-secondary2-load"]) {--pf-owner-step:1}
+  #root :is([data-scalar-group="e08-secondary3-coil"],[data-scalar-group="e08-primary-coil"]) {--pf-owner-step:3}
+  #root [data-scalar-group="e08-secondary3-load"] {--pf-owner-step:4}
+  #root [data-model-id="em-transformer-grid"] [data-viewport-zoom-percent="100"] :is([data-scalar-group="e08-secondary3-load"],[data-scalar-group="e08-secondary3-coil"],[data-scalar-group="e08-primary-coil"]) {
+    --pf-direct-local-rise:auto !important;
+    --pf-direct-local-fall:100% !important;
+  }
+  #root [data-model-id="em-transformer-grid"] [data-scalar-group] > div {text-align:start}
+  #root [data-model-id="thermo-cycles-kinetic-md"][data-app-mode="stage"] [data-scalar-group="md-ensemble-inputs"] {
+    inset:6px auto auto 9px !important;
+    --pf-direct-local-rise:100% !important;
+    --pf-direct-local-fall:auto !important;
+    --pf-direct-local-editor-left:0px !important;
+  }
+}

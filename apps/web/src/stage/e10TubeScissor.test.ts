@@ -160,3 +160,54 @@ describe('E10 sparse static render stream',()=>{
     mesh.material.side=THREE.FrontSide;tube.translate(0,0,5.91);run();
   });
 });
+
+describe('E10 conservative projected winding and upload reuse',()=>{
+  it('does not remove a possible front face or thin silhouette and reuses unchanged GPU prefixes',()=>{
+    const {mesh,tube,group,camera,scissor}=fixture();
+    const index=tube.index!,pos=tube.getAttribute('position');
+    const viewport={x:0,y:0,width:800,height:600},all={overlaps:()=>true};
+    const restore=()=>expect(mesh.geometry).toBe(tube);
+    const run=(f:()=>void)=>scissor.render(group,camera,viewport,800,600,1,f,all,true);
+    let initialSize=0,revision=0;
+    run(()=>{
+      const g=mesh.geometry;
+      expect(g).not.toBe(tube);
+      initialSize=g.drawRange.count;revision=g.index!.version;
+      expect(initialSize).toBeGreaterThan(0);
+      expect(initialSize).toBeLessThan(index.count);
+      const kept=new Set<string>();
+      for(let j=0;j<initialSize;j+=3)kept.add(Array.from(g.index!.array.slice(j,j+3)).join(':'));
+      let missed=0,omitted=0;
+      for(let j=0;j<index.count;j+=3){
+        const ids=Array.from(index.array.slice(j,j+3));
+        if(kept.has(ids.join(':')))continue;
+        const p=ids.map(v=>new THREE.Vector3().fromBufferAttribute(pos,v).project(camera));
+        const u=p[1]!.sub(p[0]!),v=p[2]!.sub(p[0]!);
+        if(u.x*v.y-u.y*v.x>=0)missed++;
+        omitted++;
+      }
+      expect(missed).toBe(0);expect(omitted).toBeGreaterThan(20);
+    });
+    restore();run(()=>expect(mesh.geometry.index!.version).toBe(revision));restore();
+    mesh.scale.x=-1;group.updateMatrixWorld(true);run(restore);
+    mesh.scale.x=1;group.updateMatrixWorld(true);mesh.material.side=THREE.BackSide;run(restore);
+    mesh.material.side=THREE.FrontSide;
+    scissor.render(group,camera,viewport,800,600,1,restore,all,false);
+    tube.translate(0,0,5.9);run(restore);
+  });
+  it('takes the original immutable index for one contiguous projected interval',()=>{
+    const {mesh,tube,group,camera,scissor}=fixture();
+    const pos=tube.getAttribute('position'),idx=tube.index!;
+    // A deliberately wide equal-height test strip intersects complete rings.
+    const keep={overlaps:(l:number,r:number)=>l<=.04&&r>=-.04};
+    const ortho=new THREE.OrthographicCamera(-3,3,2.25,-2.25,.01,50);
+    ortho.position.copy(camera.position);ortho.updateMatrixWorld(true);
+    scissor.render(group,ortho,{x:0,y:0,width:800,height:600},800,600,1,()=>{
+      expect(mesh.geometry).toBe(tube);expect(mesh.geometry.index).toBe(idx);
+      expect(tube.drawRange.count).toBeGreaterThan(0);
+      expect(tube.drawRange.count).toBeLessThan(idx.count);
+      expect(tube.getAttribute('position')).toBe(pos);
+    },keep);
+    expect(tube.drawRange.count).toBe(Infinity);
+  });
+});
