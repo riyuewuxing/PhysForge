@@ -1,7 +1,7 @@
 {
   "schema": "physforge.evolution.v2",
-  "status": "CANDIDATE_READY_PENDING_INDEPENDENT_DISPOSITION",
-  "as_of_utc": "2026-12-13T11:14:04.129Z",
+  "status": "CLOUD_DELIVERED_WITH_BLOCKERS",
+  "as_of_utc": "2026-12-13T11:44:46.916Z",
   "repository": "riyuewuxing/PhysForge",
   "branch": "cloud/v4-astra-autonomous-a01-20261213",
   "mission": "276e115444ce233d9ab921a6291164bb2697935c",
@@ -14,7 +14,8 @@
   "authority": {
     "A01": "Sole product integration and handoff. Not formal authority.",
     "A02": "Independent science, engineering and historical obligation disposition on its own branch.",
-    "formal_admission": "User or locally authorized owner only. No merge, deployment, tag, release, credential or personal data operation."
+    "formal_admission": "User or locally authorized owner only. No merge, deployment, tag, release, credential or personal data operation.",
+    "explicitExclusions": "No unrestricted joint acceptance, device claim, formal signature, change in denominator, release or deployment. SHA of the handoff commit is communicated separately from the immutable source and evidence payloads."
   },
   "formal": {
     "signed": 176,
@@ -43,14 +44,84 @@
     "union": 248,
     "cloudGateTypes": 18,
     "external": 1,
-    "dispositionSource": "https://github.com/riyuewuxing/PhysForge/blob/39bd92689f71d17314b37f729534f0d035743c19/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/historical-map.json"
+    "dispositionSource": "https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/historical-map.json",
+    "representedRows": 256,
+    "countOnly": 2,
+    "previousLegacyPending": 180,
+    "previousTechnicalNotInherited": 40,
+    "arbitrated": 220
   },
   "independent": {
-    "status": "PENDING_A02",
-    "lastObserved": "39bd92689f71d17314b37f729534f0d035743c19",
-    "source": "https://github.com/riyuewuxing/PhysForge/blob/39bd92689f71d17314b37f729534f0d035743c19/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_STATUS.json",
-    "subject": "Awaiting A02 file on dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
-    "technicalWholeKeyFinal": null,
+    "status": "CANDIDATE_SCOPE_ADJUDICATED_WITH_HOLDS",
+    "subject": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
+    "source": "https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_CLOSURE_LEDGER.json",
+    "verdictCommit": "2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6",
+    "publicGateFile": "https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_GATE_MATRIX.json",
+    "audit": "https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/AUDIT.json",
+    "disposition": "The independent line permits limited cloud delivery subject to all listed holds. Not a full technical, formal or release pass. Do not convert an evidence profile into an all-purpose approval.",
+    "grant": "Only evidence applicable to each specific profile and the exact named implementation domain",
+    "rows": 225,
+    "eligible": 225,
+    "profiles": {
+      "PAUSED_0": 2,
+      "NO_ACCESS": 31,
+      "FULL_ADVANCE": 142,
+      "FULL_FROZEN": 43,
+      "COLD_0": 5,
+      "RESTRICTED_OBSERVE": 10,
+      "FULL_SPATIAL": 9,
+      "RESTRICTED_STEP": 14
+    },
+    "domains": {
+      "BASE": 212,
+      "B3_DCED": 1,
+      "N02_9FC": 1,
+      "O01_9FC": 11
+    },
+    "notAnUnconditional225": true,
+    "signedDelta": 0,
+    "referencedArchives": "https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/EVIDENCE_INDEX.json",
+    "checkedCrossReferences": {
+      "native": 225,
+      "browser": 459,
+      "export": 440,
+      "delta": 30,
+      "visual": 1540,
+      "numerical": 208,
+      "observed": 10,
+      "locked": 31,
+      "old220": 220,
+      "old82": 82,
+      "overlap": 54,
+      "formal": 176
+    },
+    "independentLedgerNegativeControls": [
+      "stale",
+      "dropped",
+      "changedApproval",
+      "missingProof",
+      "hiddenRed",
+      "scopeBroadened",
+      "wrongDomain",
+      "retiredGate",
+      "missingZero"
+    ],
+    "ledgerIssues": {
+      "escalated": [],
+      "mismatch": [],
+      "missingEvidence": [],
+      "needsWork": [],
+      "nonterminal": [],
+      "staleWaiting": [],
+      "unattributedRed": [],
+      "unresolvedLegacy": []
+    },
+    "ledgerInputSHA256Recomputed": {
+      "EVIDENCE_INDEX.json": "8505daad6b585943ff4cab1b31b48380fa51dce12d6aaaed713af756b615c387",
+      "FINAL_CLOSURE_LEDGER.json": "006e7ee5d5277c61323c070ffdeb34d30e406b658c21016bb3cb51edc83c9686",
+      "FINAL_GATE_MATRIX.json": "978658080328f80f413291f734bb8878e5b3c4c932fb191a4acf2ffb45ea1d7c",
+      "historical-map.json": "7fe88edd9738640e5815044390f476065743269045087fc690b6038dbe2be445"
+    },
     "reportedSpecificCheck": {
       "subject": "dced19b9e5da29dda8fda5b8b4cf30eb2d828784",
       "evidenceRun": 49101568715,
@@ -85,7 +156,18 @@
     "rollback": "LOCAL_ACCEPTANCE.md",
     "archiveReferences": 66,
     "distinctZips": 62,
-    "unmodifiedZipBytes": 1452312278
+    "unmodifiedZipBytes": 1452312278,
+    "zipLayout": {
+      "bytesUncompressed": 549945678,
+      "caseInsensitiveUniquePaths": 1545,
+      "allDeflate": true,
+      "allAsciiNames": true,
+      "longestRelativePathUtf16": 116,
+      "symlinkEntries": 0,
+      "encryptedEntries": 0,
+      "windowsReservedOrInvalidNames": 0,
+      "scope": "Central-directory check of the exact distributable; not a Windows or iPad test."
+    }
   },
   "verification": {
     "web": {
@@ -173,7 +255,25 @@
           1729,
           863
         ]
-      ]
+      ],
+      "b4FrozenComparators": {
+        "elastic-equal-mass": {
+          "delta": -97879,
+          "identical": false,
+          "original": [
+            2499920,
+            "2bd2eca71eae0e88689429a0af13e15f7d7bc2b89d2ffbc6785f3ddf10a1e3c1"
+          ]
+        },
+        "inelastic-collision": {
+          "delta": -97879,
+          "identical": false,
+          "original": [
+            2499921,
+            "64f88b5b4f0f72a3546353d092d144de15557b2c86c68b6e32a5e98aaa0e97f9"
+          ]
+        }
+      }
     },
     "engineering": {
       "state": "EQUIVALENT_EXCEPT_LISTED_BLOCKERS",
@@ -194,7 +294,11 @@
       "content": {
         "scenes": 7,
         "packs": 5,
-        "syntheticArchiveRestores": 7
+        "syntheticArchiveRestores": 7,
+        "knownTotals": {
+          "scenes": 10,
+          "packs": 6
+        }
       },
       "formalVault43": "RED_EXIT_1",
       "formalMixedDiagnostics": "HISTORICAL_RED_3_TS2322__PROTECTED_NOT_RUN"
@@ -248,7 +352,12 @@
           "tikz.tex",
           "preset.json",
           "start.png"
-        ]
+        ],
+        "secondReading": {
+          "ref": "664bdcd303059446a220bb8a6db1bb65b26b81ad",
+          "report": "https://github.com/riyuewuxing/PhysForge/blob/664bdcd303059446a220bb8a6db1bb65b26b81ad/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/delta-15.json",
+          "pairedTuplesCompared": 30
+        }
       },
       "reason": "At 1440x900 in the workbench none of the three CSS insertions applies. Tested recordings are Web classroom 2D paths. Session-specific recordings are not identical or transferable as pixel hashes; stationary and live are different claims.",
       "entries": "RC_TEACHER_INDEX.json",
@@ -270,7 +379,8 @@
       "proof": [
         "RC_BROWSER.json",
         "PROJECTION_CHECKS.json"
-      ]
+      ],
+      "independentGold": "https://github.com/riyuewuxing/PhysForge/blob/50939e236f7cb16a8bce0f5088989b0bca7364f6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FOUR_GOLD_REVIEW.md"
     },
     "clock": {
       "state": "MEASURED_NOT_HARDWARE_ACCEPTED",
@@ -291,10 +401,368 @@
         6.9684
       ],
       "scope": "Equivalent workbench. Count only fresh submitted physical times. Slow software E10 remains below 60. No universal throughput approval.",
-      "proof": "CLOCK_COMPARISON.json"
+      "proof": "CLOCK_COMPARISON.json",
+      "independentRecalculation": {
+        "ref": "664bdcd303059446a220bb8a6db1bb65b26b81ad",
+        "report": "https://github.com/riyuewuxing/PhysForge/blob/664bdcd303059446a220bb8a6db1bb65b26b81ad/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/classroom-gold.json",
+        "rodScope": "All A/B arms and additional classroom snapshots, not a count of candidate-only or unique physical times.",
+        "rodStates": 6580,
+        "absoluteResidualsSpeedCurrentPosition": [
+          4.4853010194856324e-14,
+          3.352873534367973e-14,
+          1.6839862837514374e-12
+        ],
+        "stableLensKeys": 12,
+        "twoPoint": 65,
+        "display60": "NOT_MET_IN_E10_SOFTWARE",
+        "E10": {
+          "product": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+          "workload": "Finite solenoid, long trace at 1920x1080, fullscreen, SwiftShader. A counted interval requires wall-clock, physical time, GL call count and submitted draw count all increasing. Visible means the in-view flag at the interval endpoint; not all poses were on screen.",
+          "root": {
+            "calls": 9218,
+            "hz": 8.140328764245574,
+            "max": 216.70000000000073,
+            "p50": 133.29999999999927,
+            "p95": 216.60000000000218,
+            "ratio": 0.995111426220576,
+            "records": 63,
+            "sec": 7.616400000000001,
+            "steps": 62,
+            "sumDrawCountArgs": 10664790,
+            "visibleIntervals": 42
+          },
+          "pages": {
+            "calls": 10705,
+            "hz": 9.55807192449123,
+            "max": 183.40000000000055,
+            "p50": 100,
+            "p95": 183.29999999999927,
+            "ratio": 0.995079362972171,
+            "records": 73,
+            "sec": 7.532900000000001,
+            "steps": 72,
+            "sumDrawCountArgs": 12299376,
+            "visibleIntervals": 48
+          }
+        },
+        "performanceBoundary": "https://github.com/riyuewuxing/PhysForge/blob/50939e236f7cb16a8bce0f5088989b0bca7364f6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/PERFORMANCE_E10.md"
+      }
+    },
+    "receiptJoin": {
+      "independentSource": "bc465432cba6c33570007d1ecffbfb6f4bae7040",
+      "files": [
+        "browser-225.json",
+        "exports-220.json",
+        "graph-dced19b9.json",
+        "media-scope.json",
+        "clock-c9d3aa50.json",
+        "permitted-c9d3aa50.json"
+      ],
+      "allCatalogIdentities": 225,
+      "preCssHostRows": {
+        "root": 225,
+        "native": 225,
+        "pages": 9
+      },
+      "perOriginCrossTab": {
+        "classroomStatic": {
+          "HELD_ARTIFACTS": 43
+        },
+        "canPlay": {
+          "LIVE_ARTIFACTS": 139,
+          "HELD_ARTIFACTS": 12
+        },
+        "restrictedOther": {
+          "HELD_ARTIFACTS": 11,
+          "LIVE_ARTIFACTS": 1
+        },
+        "restrictedQuantitative": {
+          "LIVE_ARTIFACTS": 11,
+          "HELD_ARTIFACTS": 3
+        }
+      },
+      "comparedFields": [
+        "artifactId",
+        "part",
+        "state",
+        "browserPresentedFrames",
+        "ffmpegDecodedFrames",
+        "exposures"
+      ],
+      "allExportRowsExact": 440,
+      "exactFinalWebManifestEntryAndNodeGzipBothOrigins": true,
+      "fivePassiveSubjectsWithZeroRecordedCommandsAndNoExports": true,
+      "note": "A01 compared A02 source tables against product-origin and teacher manifests. Quantitative rows are a subset of the 26 permitted classroom subjects, not substitutions for their UI controls. This cross-check is not a joint signature.",
+      "source": "RECEIPT_JOIN.json",
+      "analysis": "a08152421b2e98426655d0f140600e3518f01001",
+      "negativeControlsRejected": 11,
+      "rawByteCorruptionRejected": true
+    },
+    "directInput": {
+      "report": "bc465432cba6c33570007d1ecffbfb6f4bae7040",
+      "browser": 49099646906,
+      "authorizedFamily": {
+        "root": {
+          "diagramNumber": 96,
+          "spatial2D": 89,
+          "real3D": 9
+        },
+        "native": {
+          "diagramNumber": 94,
+          "spatial2D": 91,
+          "sideProjectionNumber": 9
+        },
+        "positiveClockReadPerHost": 151,
+        "multipleTimesPerHost": 150,
+        "oneTerminalOnly": "wave-2d-ripple-fdtd/fdtd-overlap-invalid"
+      },
+      "physicalReadbackTerms": 23715,
+      "distinctTraceTimesSummedAcrossIndependentSessions": 3622,
+      "meaning": "Per 194 fully permitted classroom identities: pointer/position controls and on-diagram fields distinguished. Native E10 is a direct side projection scalar editor, not 3D. Positive time means a recorded advanced instant, not necessarily ongoing motion."
+    },
+    "classroomMatrix": {
+      "review": "c77b9b11d935deb5fa29093d30007a338a6fc4d0",
+      "receipt": "https://github.com/riyuewuxing/PhysForge/blob/c77b9b11d935deb5fa29093d30007a338a6fc4d0/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/geometry-1540.json",
+      "interpreted": "https://github.com/riyuewuxing/PhysForge/blob/c77b9b11d935deb5fa29093d30007a338a6fc4d0/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/VISUAL_MATRIX.md",
+      "distinctSlots": 1540,
+      "presets": 216,
+      "excludedFromThisMatrix": {
+        "limited": 6,
+        "passive": 3
+      },
+      "phases": {
+        "chalkboard-still": 40,
+        "chalkboard-show": 375,
+        "chalkboard-studio": 375,
+        "projector-show": 375,
+        "projector-studio": 375
+      },
+      "perWidth": {
+        "1024": 824,
+        "1280": 138,
+        "1733": 164,
+        "1920": 138,
+        "2560": 138,
+        "3840": 138
+      },
+      "bySource": {
+        "atlasEnd": 1416,
+        "slabEnd": 4,
+        "timefixEnd": 12,
+        "fpEnd": 108
+      },
+      "paired": {
+        "views": 160,
+        "exactPng": 141,
+        "exactFullscreenPng": 78,
+        "retainedOtherPngDifferences": 19
+      },
+      "scope": "Disjoint dimensions, phases, host permissions and compile-equivalent observations. 1540 slots include 1224 historical slots under the same authorization; these are not 1540 signed approvals. No implication of all 225 subjects at every scale.",
+      "pixelCheck": {
+        "ref": "8f38a9bed4256cb3ce2c07c77bff185622aec4b0",
+        "file": "HOST_PIXELS.json",
+        "byRegion": {
+          "left-catalog-rail": 479,
+          "right-control-panel": 53,
+          "stage-tool-dock": 22,
+          "topbar": 950
+        },
+        "byteExact": 141,
+        "changedPixels": 1504,
+        "earlierFailuresNotCounted": [
+          [
+            "16670880662",
+            "builder-optics-ray/parallel-glass-slab",
+            2560,
+            1440
+          ],
+          [
+            "16670880662",
+            "builder-optics-ray/parallel-glass-slab",
+            3840,
+            2160
+          ],
+          [
+            "16670747151",
+            "builder-optics-ray/parallel-glass-slab",
+            2560,
+            1440
+          ],
+          [
+            "16670747151",
+            "builder-optics-ray/parallel-glass-slab",
+            3840,
+            2160
+          ]
+        ],
+        "fullscreenExact": 78,
+        "maxDeltaRGBA": [
+          10,
+          8,
+          6,
+          0
+        ],
+        "outsideHostRects": 0,
+        "pairs": {
+          "fpEnd": 124,
+          "slabEnd": 36
+        },
+        "pixelsCompared": 268182140,
+        "rgbaExact": 141
+      }
+    },
+    "lessonExample": {
+      "subject": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "run": 49099611224,
+      "sources": {
+        "native": 16670337114,
+        "root": 16669844088,
+        "pages": 16669623609
+      },
+      "file": "evidence/report.json",
+      "tag": "measure-0",
+      "sampleId": "em-induction-double-rod/single-rod-battery-drive",
+      "channel": "杆 1 速度 v₁ · m/s",
+      "browserReportsExactAcrossThree": true,
+      "points": [
+        {
+          "t": 0,
+          "y": 0
+        },
+        {
+          "t": 0.016666666666666666,
+          "y": 0.01663199261956006
+        },
+        {
+          "t": 0.03333333333333333,
+          "y": 0.033194829444495845
+        },
+        {
+          "t": 0.049999999999999996,
+          "y": 0.049688798024473804
+        },
+        {
+          "t": 0.06666666666666667,
+          "y": 0.06611418471352941
+        },
+        {
+          "t": 0.08333333333333333,
+          "y": 0.08247127467503856
+        },
+        {
+          "t": 0.09999999999999999,
+          "y": 0.09876035188666839
+        },
+        {
+          "t": 0.11666666666666665,
+          "y": 0.1149816991453074
+        },
+        {
+          "t": 0.13333333333333333,
+          "y": 0.13113559807197517
+        }
+      ],
+      "values": [
+        0.13333333333333333,
+        0.13113559807197517,
+        0.9835169855398138,
+        0.00879018215908435
+      ],
+      "SIOrder": [
+        "duration",
+        "velocityChange",
+        "secantAcceleration",
+        "trapezoidalDisplacement"
+      ],
+      "analytic": "With v(t)=4(1-exp(-t/4)), x(t)-x(0)=4t-16(1-exp(-t/4)). SI units.",
+      "analyticDisplacement": 0.00879094104542777,
+      "continuousMinusSampledMeters": 7.588863434188076e-7
+    },
+    "slabExample": {
+      "run": 49101568715,
+      "incidenceDeg": 50,
+      "thicknessMeters": 1,
+      "analyticValues": [
+        {
+          "n": 1.5,
+          "r": 30.710220766102182,
+          "d": 0.38422998459504026,
+          "T": 0.8909568988826047
+        },
+        {
+          "n": 1.51,
+          "r": 30.485095020127428,
+          "d": 0.3876388053070925,
+          "T": 0.8883327979363429
+        }
+      ],
+      "notation": "n=index inside slab, r=refracted angle (degrees), d=ray displacement (m), T=direct unpolarized two-interface power transmittance (no reflected return paths). T averages the squared per-interface s and p transmittances separately; it does not square the unpolarized average."
+    },
+    "independentScienceJoin": {
+      "source": "af0f047c77603e2f6e0c81892aaf0961695e55fb",
+      "evidence": "https://github.com/riyuewuxing/PhysForge/blob/af0f047c77603e2f6e0c81892aaf0961695e55fb/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/sampled-laws.json",
+      "reference": "https://github.com/riyuewuxing/PhysForge/blob/af0f047c77603e2f6e0c81892aaf0961695e55fb/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/EVIDENCE_INDEX.json",
+      "subject": "c9d3aa500c6ac9c95e9a0b72168bef781cc1781b",
+      "unchangedRawBinding": "2eafa6b418494225be7bbf1ad0422e0875b40e22daa58239880f7c62e9b1c558",
+      "metrics": {
+        "archive": 38533,
+        "checks": 19094,
+        "emissions": 38534,
+        "quanta": 168903,
+        "rejected": 194,
+        "replacements": 1,
+        "samples": 2894
+      },
+      "identityRows": 194,
+      "recomputedWorstNormalizedErrors": 194,
+      "ratioMismatches": 0,
+      "aboveOrEqualTo90pct": 2,
+      "largestNormalized": [
+        0.9610034452679871,
+        "em-3d-magnetic-fields/uniform-negative-field",
+        "vy"
+      ],
+      "conditional": {
+        "directQuantitative": 14,
+        "separateScoped": 10,
+        "pausedOnly": 2
+      },
+      "scope": "Cross-read 194 maximum-error tuples and the archive identity, not a replacement independent oracle or a global physical accuracy claim. The 14 independently quantitative cases are a strict subset of the 26 controlled items.",
+      "tiedMaxima": [
+        {
+          "subject": "em-3d-magnetic-fields/uniform-negative-charge",
+          "field": "vy",
+          "normalized": 0.9610034452679871,
+          "t": 2.7500000000000315
+        },
+        {
+          "subject": "em-3d-magnetic-fields/uniform-negative-field",
+          "field": "vy",
+          "normalized": 0.9610034452679871,
+          "t": 2.7500000000000315
+        }
+      ]
+    },
+    "evidenceBundleJoin": {
+      "source": "https://github.com/riyuewuxing/PhysForge/blob/af0f047c77603e2f6e0c81892aaf0961695e55fb/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/EVIDENCE_INDEX.json",
+      "total": 190,
+      "indexedRuns": 56,
+      "exactA01": 62,
+      "distinctA02": 128,
+      "unmatched": 0,
+      "pairedPortGroups": 13,
+      "retainedA01Archives": 4,
+      "retainedA02Archives": 14,
+      "note": "The two origin indexes share no artifact ID. All A01 entries matched A02's public run ID / workflow SHA / name / digest. No assertion that A01 independently downloaded all of the 128 A02 originals."
     }
   },
   "blockers": [
+    {
+      "gate": "Scope and size axes",
+      "status": "BLOCKED_SCOPE",
+      "reason": "31 held subjects, two count-only and all per-mode conditions remain excluded from unauthorized use. The historical 344 scale cells comprise 296 permitted and 40+8 unavailable. Additional samples never offset the missing cells.",
+      "resolution": "Keep the negative boundary. Only a fresh, lawful, separately scoped owner review may consider any change."
+    },
     {
       "gate": "Vault 43",
       "status": "RED",
@@ -306,6 +774,25 @@
       "status": "PROTECTED_NOT_RUN",
       "reason": "Three pre-existing TS2322 diagnostics. Isolated types and approved cases are not the original gate.",
       "resolution": "A separately authorized and genuinely disjoint legal fixture plus original-gate review. Do not restore or run mixed inputs."
+    },
+    {
+      "gate": "Historical B4 frozen outputs",
+      "status": "RED_PINS_NOT_REPLACED",
+      "reason": "Legacy source and two output identities differ. This is not a budget breach: both selected HTML files are 97,879 B smaller than their frozen predecessors. The original script red is preserved separately from current physical and size controls.",
+      "legacyFailureRun": 49091560304,
+      "currentData": "https://github.com/riyuewuxing/PhysForge/blob/664bdcd303059446a220bb8a6db1bb65b26b81ad/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/gate-c9d3aa50.json",
+      "resolution": "Owner must decide the historic identity gate. Do not rewrite old pins to make the new candidate appear identical.",
+      "finalAttempt": "NOT_RUN: immutable current source inputs both provably differ from unchanged exact pins; output checks both differ. Separate strict size/envelope verification.",
+      "readback": [
+        [
+          "apps/singlefile-exporter/src/SingleFileApp.tsx",
+          "d6606ea726601028ec73d1a64ea1c4e0fd8138a2"
+        ],
+        [
+          "apps/singlefile-exporter/export.mjs",
+          "4bd56f007a2130fddc86f84c25bd67384a000368"
+        ]
+      ]
     },
     {
       "gate": "60 Hz",
@@ -322,12 +809,16 @@
       "gate": "Formal decision and release",
       "status": "UNAUTHORIZED",
       "resolution": "User decision only, independent of technical evidence."
+    },
+    {
+      "gate": "User-approved reference imagery",
+      "status": "NO_FORMAL_APPROVAL_0_OF_4",
+      "reason": "Current product comparisons and independent checks are technical evidence only. No pixel or pedagogical approval is assumed.",
+      "resolution": "Review the four actual reference pairs under real display conditions with the user retaining signoff."
     }
   ],
   "device_gpu_ipad_projector_byok": "NOT_RUN",
-  "remaining": [
-    "A02 final machine-readable assessment tied to dced19b9, plus integration of any eligible defect it reports."
-  ],
+  "remaining": [],
   "evidence": [
     "INTERIM_BINDINGS.json",
     "ROUND_BINDINGS.json",
@@ -348,6 +839,74 @@
     "PROJECTION_CHECKS.json",
     "COMPILED_GRAPH.json",
     "PACKAGE_RECIPE.json",
-    "PRODUCT_DELTA.json"
-  ]
+    "PRODUCT_DELTA.json",
+    "RECEIPT_JOIN.json",
+    "HOST_PIXELS.json"
+  ],
+  "delivery_receipt": "33baa98ace5e99eb5256100f0bc9dbde410cb27a",
+  "receipt_verification": "a08152421b2e98426655d0f140600e3518f01001",
+  "qualification": "LIMITED_CLOUD_CANDIDATE_ONLY",
+  "global_gates": {
+    "source": "https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_GATE_MATRIX.json",
+    "authority": "A02. Inventory below is a checked projection. The source defines every applicability limit and nested hold.",
+    "cloud": {
+      "total": 18,
+      "verifiedCurrent": 1,
+      "verifiedEquivalent": 12,
+      "blocked": 5,
+      "byState": {
+        "VERIFIED_EQUIVALENT": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "T02-R",
+          "T03",
+          "T04–T07",
+          "L3.file",
+          "L3.platform"
+        ],
+        "BLOCKED_APPROVAL": [
+          "T08",
+          "L3.gold"
+        ],
+        "BLOCKED_SCOPE": [
+          "L3.unit",
+          "L3.pack"
+        ],
+        "VERIFIED_CURRENT": [
+          "L3.web"
+        ],
+        "BLOCKED_ENV": [
+          "L3.performance"
+        ]
+      }
+    },
+    "outside": {
+      "total": 1,
+      "byState": {
+        "BLOCKED_DEVICE": [
+          "L3.hardware_release"
+        ]
+      }
+    },
+    "remainingHoldNames": [
+      "SCOPE",
+      "MIXED",
+      "VAULT",
+      "B4_PIN",
+      "SOFT60",
+      "GOLD",
+      "DEVICE",
+      "SERVICE",
+      "DECISION",
+      "RELEASE"
+    ]
+  },
+  "outstanding_external": "See blockers and the original A02 gate matrix. No unresolved authorized in-cloud item identified; an unavailable global gate is not a PASS.",
+  "raw_evidence_freeze": "8f38a9bed4256cb3ce2c07c77bff185622aec4b0",
+  "delivery_receipt_note": "This earlier product-receipt commit remained pending independent scope adjudication. Its product and artifact identities are immutable. Consult the current independent verdict and the current handoff, not the prior status page."
 }

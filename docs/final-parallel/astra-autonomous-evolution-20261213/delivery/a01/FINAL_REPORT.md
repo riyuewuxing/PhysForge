@@ -2,17 +2,36 @@
 
 [集成产品 dced19b9](https://github.com/riyuewuxing/PhysForge/commit/dced19b9e5da29dda8fda5b8b4cf30eb2d828784) · [机器状态](FINAL_STATUS.json) · [入口与回退](LOCAL_ACCEPTANCE.md) · [原件身份](FINAL_BINDINGS.json)。下列是技术证据，不是全库签收。正式 176/258、四旗舰 0/4 不变；无发布、合并、部署或正式授权。
 
+## 截止候选的独立裁定
+
+A02 在 [2e54cfff 的逐键账](https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_CLOSURE_LEDGER.json)、[全局门](https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FINAL_GATE_MATRIX.json) 和 [九个反例审计](https://github.com/riyuewuxing/PhysForge/blob/2e54cfff5b0b49a1d5ec9817474ee238cffc8cc6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/AUDIT.json) 明确绑定精确产品 `dced19b9e5da29dda8fda5b8b4cf30eb2d828784`。**限定云端候选已交付，保留阻塞；不是联合无条件通过，也没有正式封板。** 原有 220 个责任项均有归属，原 82 未签范围与之重叠 54。合并只算 248，不把上一代 40/225 自动计入通过。
+
+| 许可画像 | 已核范围 | 不得据此推得 |
+| --- | --- | --- |
+| 194 整族 | 142 可推进或终态、43 课堂静态、9 三维与原生投影对应 | 绝非 194 个都要播放，或 194 个都有三维 |
+| 26 限定 | 14 指定步进、10 指定观察、2 停表 | 不授权同族其他模式 |
+| 5 只读 | 两宿主只验初态 | 不授权输入、开始、导出 |
+| 范围外 | 31 条原键保留锁定，另 2 个只计数 | 未进运行或行为通过分母 |
+
+共 256 条稳定键与 2 个计数项。225 个原键是**对各自授权画像的等价核验**，不代表 225 个完整模型或 225 份正式签字。A01 逐条重连 225 件 HTML、459 组浏览器入口、440 条工作台录制与 30 条追加、1,540 个视图、208 个定量序列及 10 个指定观察，原始历史归属与签字未变；四个审计输入的 SHA256 已独立重算。逐键详情只以 A02 原账为准。
+
+原 18 项云端义务按各自子命题分列：**1 项终版直验**（双 Web），**12 项有依据的等价核验**（A–G、T02-R、T03、T04–T07、独立页、平台），**5 项阻塞**（T08 采用与批准、原混合类型门、原库门、金图审批、软件性能）。真实设备与发布另计 1 项外部条件，不合并为 19 项云端工作。每门中的范围与旧固定件等附带红灯仍有约束力。授权命中 5/6 包、7/10 场景，原四档轴只测 296/344；40 个不可切换和 8 个计数隔离格不能靠新格补数。正式账 176/258、旗舰 0/4。未发现仍需本轮合法云端施工的未处置项；解除条件见 [本地步骤](LOCAL_ACCEPTANCE.md) 及 A02 各门原始限制。
+
 ## 先用哪个版本
 
 | 用途 | 精确身份 | 实际覆盖 |
 | --- | --- | --- |
 | 最终 Web 与产品源码 | [dced19b9](https://github.com/riyuewuxing/PhysForge/actions/runs/49101350843)，构建 `ab5ffe4dc0e3265323c84117b2a833563e3239c0` | 两套原件各 651 文件。入口 gzip 348980 与 349002 B（距上限 1020 与 998 B）。[实装双址](https://github.com/riyuewuxing/PhysForge/actions/runs/49101517506) 各 3 路由、9 项 PWA/教研库、5 真实下载对象、2 组平面/空间双向切换；相反基址为 404。见 [ORIGIN](ORIGIN.json)。 |
-| 应用静态类型、工程和可见性 | [9fc0228d](https://github.com/riyuewuxing/PhysForge/actions/runs/49100776641)，构建 `2577ab8d8476e9d2e28c17c63f34cfa71434c1a4` | 原 209 文件 1224 项、定向 13 文件 163 项、有边界类型均通过；7 场景、5 包、7 合成档恢复。相对最终产品只有一个 Web CSS 媒体条件及说明改变，类型、模拟、内容、测试未变。43 库门 exit 1，历史 3 条混合夹具诊断保留。 |
+| 应用静态类型、工程和可见性 | [9fc0228d](https://github.com/riyuewuxing/PhysForge/actions/runs/49100776641)，构建 `2577ab8d8476e9d2e28c17c63f34cfa71434c1a4` | 原 209 文件 1224 项、定向 13 文件 163 项及限定范围类型检查通过；7 场景、5 包、7 合成档恢复。相对最终产品只有一个 Web CSS 媒体条件及说明改变，类型、模拟、内容、测试未变。43 库门 exit 1，历史 3 条混合夹具诊断保留。 |
 | 225 个原生单课 | [c9d3aa50](https://github.com/riyuewuxing/PhysForge/actions/runs/49099240395)，构建 `2b58f5e2d1ad78e64e3954b42507839e87fb589f` | 各文件由该修订真实产出，42 模型，194 + 26 + 5，五个仅被动初帧。由独立入口、差分及 9fc 重建 15 件摘要全同共同证明对最终产品等价，**未声称在 dced 重新生成 225 件**。见 [履历](RC_NATIVE_INDEX.json) 与 [闭包](NATIVE_CLOSURE.json)。 |
 | 教师直接使用 | `PhysForge-V4-dced19b9-Web-225.zip` | 解压后打开 **START.html** 选课，不联网；双 Web 用 START.txt。共 1545 个成员，306766568 B。打包脚本拒绝覆盖和错误身份，完成后逐文件回读 CRC 与 SHA256。仅作使用候选，不是部署指令。[配方](PACKAGE_RECIPE.json) 与 [脚本](qa/package.py)。 |
 | 交接文件版本 | [0b5412cd](https://github.com/riyuewuxing/PhysForge/commit/0b5412cdb31d76eae9bc26fc4e355e4951916e77) | 产品以外的编译图、回退步骤、终端环境、启动命令和证据链；后续仅更新交接状态。 |
 
 交接整包 SHA256：`79b49993c22d1b80ba5bda80d80a9c1985b64c107e10321cb397fa94efbb94c8`。原始工件按运行留存，组装顺序与收据在 PACKAGE_RECIPE.json，复装时文件字节应逐项相同，压缩时间戳不作产品身份。不要把原生与 Web 的产品号改成假同一构建。
+
+## 改变了什么
+
+两个宿主改用同一个物理时间轴，慢帧下分批推进并保留未算完的前台时间。瞬时仪表、历史采样和课堂图层不再争用同一更新频率。课堂可在真实样本上做两点测量，能从开录状态启动短实验，演说支持真正全屏与拒绝回退。独立 HTML 按所选课堂族确定编译入口；额外提供可脱网检索的中文选课页。原生侧投影与 Web 真三维的操作明确分开。保留求解器步长、原有 ID、采样格式及可恢复的工作区，未导入真实资料。
 
 ## 真实变化、收益与边界
 
@@ -33,7 +52,36 @@
 
 [RC_BINDINGS](RC_BINDINGS.json)、[RC_MEDIA_BINDINGS](RC_MEDIA_BINDINGS.json)、[FINAL_BINDINGS](FINAL_BINDINGS.json) 合计 66 次引用，4 个时钟工件交叉引用；按 artifact ID 与摘要去重为 **62 个原 ZIP，1,452,312,278 B**。全部重下并核对身份、SHA、路径与 CRC，分四份保全，容器名及摘要见 PRODUCT_DELTA。单个 GitHub 工件有过期时间，不以临时链接充当长期交付。产品使用包与原件保全包不是同一份。
 
-**当前状态：** 终端产品与来源已固定。A02 定向复验已回传，逐键总裁定仍待其落库，不宣告联合验收。
+## 课堂上能直接做什么
+
+按 [独立逐键操作原件](https://github.com/riyuewuxing/PhysForge/blob/bc465432cba6c33570007d1ecffbfb6f4bae7040/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/browser-225.json) 与本线正清单逐键连接。授权整族 194 课中，主 Web 有 89 次二维空间类操作、9 次三维真实射线选取、96 次图上数值编辑；独立页有 91 次二维空间类、94 次图上数值、9 次侧投影粒子初值编辑。按每键主要验证方式分类，不把右栏设置说成图上拖动。两端各 151 个键采到推进后时刻，其中 150 个有多个时刻，重叠无效的 FDTD 对照仅一次终止，不能称连续动态。其余 26 个受限课按原条件单列，另 5 个只读首帧。
+
+[视图重建](https://github.com/riyuewuxing/PhysForge/blob/c77b9b11d935deb5fa29093d30007a338a6fc4d0/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/VISUAL_MATRIX.md) 的 [原坐标](https://github.com/riyuewuxing/PhysForge/blob/c77b9b11d935deb5fa29093d30007a338a6fc4d0/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/geometry-1540.json) 在最终产品影响域重算为 1,540 个互异的键×尺寸×状态：216 个键、两主题工作台各 375、两主题真全屏各 375、被动首帧 40。包含原有同口径 1,224 格，不是额外增加 1,540 格，更不冲抵原授权之外项目。另 6 个限定课和 3 个被动课只有其许可证据，未进入该矩阵。增量可比较的双址 160 对中 141 对 PNG 同字节（含全部 78 对全屏），19 对工作台或初帧图保留字节差异，不作跨主题或全图像素等价承诺。
+
+对这 19 对差异另用 [只读逐像素复核](qa/host_pixels.py)，[完整坐标和通道差](HOST_PIXELS.json) 绑定六个经核的 A02 ZIP。160 对共 268,182,140 个像素位置。逐字节相同的 141 对直接相等，其余 19 对按未缩放 RGBA 解码后确有差异，不是编码不同。1,504 个变动像素全部落在各自实测的顶栏 950、左目录 479、右面板 53、舞台工具条 22 的矩形并集；矩形外 0。1,485 个像素最大通道差仅 1，所有像素的逐通道绝对差上界为 (10,8,6,0)。未去噪、裁切或忽略边缘，未断言具体成因。原先 4 个玻璃砖失败样本保留，未当作成功配对。
+
+## 独立物理量复核的适用范围
+
+[逐键残差记录](https://github.com/riyuewuxing/PhysForge/blob/af0f047c77603e2f6e0c81892aaf0961695e55fb/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/sampled-laws.json) 与时序原件引用同一摘要。A01 对每键最大误差项用 |实测−参考| ÷ 该项容许误差重算，194 项均吻合。2 个键在 0.90 以上但未过界，并列最大约 0.9610（E10 负电荷、反向磁场两个对照在 2.75 s 的 vᵧ），不能写成“毫无误差”。本组 168,903 个物理量子、38,534 次发出、同刻覆盖 1 次后留存 38,533 个记录，2,894 处采样、19,094 次比较和 194 个拒绝反例。26 个限定项中，14 项定量序列合计 10,695 次核对，另 10 项有各自的限定检查，2 项只在暂停状态检查。5 个被动首帧没有追加输入。
+
+[两路末段原件总索引](https://github.com/riyuewuxing/PhysForge/blob/af0f047c77603e2f6e0c81892aaf0961695e55fb/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/EVIDENCE_INDEX.json) 收录 56 次运行下 190 个不同工件 ID。本线 62 个全部按运行号、工作流提交、工件名、摘要对齐；另 128 个由 A02 负责保全，未把它们算成本线新下载。13 组移植、4 个本线保全容器的 SHA 和产品差分表均对齐。保全是避免过期的措施，不是按件数计分。
+
+[独立实屏与物理复算](https://github.com/riyuewuxing/PhysForge/blob/664bdcd303059446a220bb8a6db1bb65b26b81ad/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/classroom-gold.json) 含 65 组两点读数。新旧两组时钟与课堂抽查合计 6,580 组单杆状态，速度、电流、位置对解析解最大绝对误差分别约 4.49×10⁻¹⁴ m/s、3.35×10⁻¹⁴ A、1.68×10⁻¹² m。此数混合对照组，不能算作候选独有帧。另与 [A02 十五课复核](https://github.com/riyuewuxing/PhysForge/blob/664bdcd303059446a220bb8a6db1bb65b26b81ad/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/delta-15.json) 对齐两基址全部 30 条增量记录的六个字段。
+
+**三维仍有明确性能缺口。** E10 有限螺线管，1920×1080 全屏 SwiftShader 实轨，主/子基址分别 62/72 个时刻与 GL 同时推进的间隔，约 8.14/9.56 Hz，p95 为 216.6/183.3 ms；仿真时间比各约 0.995，但只有 42/48 个间隔末端粒子在画面范围内。不能把出画期间仍在绘制场景说成粒子可见，也不能把 0.995 倍速说成流畅。保留一次手动找回而非强制相机跟随。该长轨与早期 cff 的短窗基准不互换，真实 GPU 仍须单测。
+
+[四幅参考的取样、科学纠错与待确认项](https://github.com/riyuewuxing/PhysForge/blob/50939e236f7cb16a8bce0f5088989b0bca7364f6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/FOUR_GOLD_REVIEW.md) 保留实物差异。B2 窄屏底部功率实测仍有一次仅剩约 0.86 CSS px，换字体与投影必须重看。E10 前匝真实遮挡、侧投影与真实 3D 不可混称。[软件实测限制](https://github.com/riyuewuxing/PhysForge/blob/50939e236f7cb16a8bce0f5088989b0bca7364f6/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/PERFORMANCE_E10.md) 包括视域、真实性、尾帧及不可归因项。
+
+**两件 B4 旧固定版不等于本次单页。** [旧门实跑](https://github.com/riyuewuxing/PhysForge/actions/runs/49091560304) #16666491857 exit 1，保留适配器与导出器原指纹。最终 [六件独立单页对照](https://github.com/riyuewuxing/PhysForge/blob/664bdcd303059446a220bb8a6db1bb65b26b81ad/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/gate-c9d3aa50.json) 逐件均小于 2,500,000 B；等质量弹性与非弹性两件现在分别为 2,402,041 / 2,402,042 B，比各自旧件都少 97,879 B，SHA256 也不同。实测字节、冷启、刚体接管、时间推进与越端图纸均不能抹掉旧身份不匹配。能否另行批准新基线应由原验收方决定，不能改旧 pin 造绿。
+
+## 交叉复核和离线留存
+
+[固定交付单 33baa98a](https://github.com/riyuewuxing/PhysForge/commit/33baa98ace5e99eb5256100f0bc9dbde410cb27a) 与 [A02 bc465432 原件](https://github.com/riyuewuxing/PhysForge/commit/bc465432cba6c33570007d1ecffbfb6f4bae7040) 用 [同一段核对逻辑](qa/reconcile.mjs) 比较 16 个准确 Git 原件。A01 已用内存中的 Git 原件重算，另给本地 Node 读取入口，不称为另一次 CI。[结果](RECEIPT_JOIN.json)：
+
+- [双宿主记录](https://github.com/riyuewuxing/PhysForge/blob/bc465432cba6c33570007d1ecffbfb6f4bae7040/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/browser-225.json) 各 225 条，对齐 225 个原生文件；子路径另验 9 条 E10，不能写成 225 条子路径互动。5 个仅静态首帧的身份在两个主宿主均为零命令、教师录制中无记录。上游对照来自 c9d，后续 Web 只在明确的三条样式选择器作用域追加实测。
+- [A02 的下载检查](https://github.com/riyuewuxing/PhysForge/blob/bc465432cba6c33570007d1ecffbfb6f4bae7040/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/exports-220.json) 和本线工作台 440 条路径逐条相符，包括工件 ID、分片、状态、浏览器呈帧、完整解码与曝光数。每条路径属于哪个初态以原索引为准。只有 [14 个定量限定课](https://github.com/riyuewuxing/PhysForge/blob/bc465432cba6c33570007d1ecffbfb6f4bae7040/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/permitted-c9d3aa50.json)，不是所有 26 个限定课堂均可自由演算。
+- [独立 Web 编译图](https://github.com/riyuewuxing/PhysForge/blob/bc465432cba6c33570007d1ecffbfb6f4bae7040/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a02/graph-dced19b9.json) 与本线最终压缩包、实装入口、Node gzip 及清单逐址相同。11 个内存反例（错源、掉课、复制键、被动课出现操作、帧数错误等）均被拒绝；另在原 JSON 后加一个空格也不能通过开头的 Git blob 校验。重放只读收据，不能替代图片、验收、发布签字。
+- 整包最终复读 SHA256 相同。未压缩为 **549,945,678 B**，1,545 个路径均为 ASCII、忽略大小写仍唯一，最长相对路径 116 字符。只有 Deflate，未见加密、符号链接、保留设备名或 Windows 非法路径字符。建议解压到短的新目录。此为压缩包目录检查，并非 Windows/iPad 实机测试。
 
 ## 以下为阶段历史
 
