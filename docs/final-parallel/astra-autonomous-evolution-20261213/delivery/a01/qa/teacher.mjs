@@ -13,6 +13,12 @@ const writable=Object.entries(permits).filter(([k])=>k!=='native-fixed').flatMap
 assert.equal(new Set(writable).size,220);assert.equal(groups.length,11);
 assert.deepEqual(groups.flat().sort(),writable.slice().sort());
 assert.ok(Number.isInteger(part)&&part>=0&&part<groups.length);
+const projectionAudit=process.env.PF_PROJECTION_AUDIT==='1';
+const selection=projectionAudit?["builder-mechanics-lab/newtons-cradle-chain","builder-optics-ray/parallel-glass-slab","em-induction-double-rod/single-rod-battery-drive","modern-rutherford-bohr/bohr-balmer-ensemble-vs-single","optics-wave-interference/air-wedge-flat-fringes","optics-wave-interference/air-wedge-concave-defect","optics-wave-interference/newtons-rings-standard","optics-wave-interference/grating-missing-order-3","optics-wave-interference/wedge-zero-angle","optics-wave-interference/wedge-convex-defect","optics-wave-interference/newton-bright-center","optics-wave-interference/grating-rational-missing","optics-wave-interference/grating-single-slit","optics-wave-interference/grating-overlap-invalid","optics-wave-interference/newton-dense-outer-rings"]:groups[part];
+if(projectionAudit){
+  assert.equal(part,0);assert.equal(new Set(selection).size,15);
+  assert.deepEqual(selection.slice().sort(),writable.filter(k=>k.startsWith('optics-wave-interference/')||['bohr-balmer-ensemble-vs-single','parallel-glass-slab','newtons-cradle-chain','single-rod-battery-drive'].includes(k.split('/')[1])).sort());
+}
 assert.match(host,/^(root|pages)$/);assert.equal(basePrefix,host==='root'?'/':'/PhysForge/');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const out='evidence/teacher';fs.mkdirSync(out,{recursive:true});
@@ -83,6 +89,11 @@ async function session(id){
   const transport=p.locator('header [data-testid=btn-play-pause]:visible').first();
   const settle=()=>p.evaluate(()=>document.fonts.ready.then(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))));
   async function grab(label){
+    if(projectionAudit) {
+      const bounds=await p.evaluate(()=>({w:innerWidth,h:innerHeight,full:!!document.fullscreenElement,stage:!!document.querySelector('[data-testid="presentation-stage-area"] > [data-testid="fullscreen-title"].absolute'),surface:document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-presentation-surface')}));
+      assert.deepEqual(bounds,{w:1440,h:900,full:false,stage:false,surface:'off'});
+      (row.modeAtFrame??={})[label]=bounds;
+    }
     const frame=await scene.evaluate(el=>({
       w:el.width,h:el.height,src:el.toDataURL('image/png').split(',')[1],
       clock:document.querySelector('header .tabular-nums')?.textContent??'',
@@ -230,6 +241,6 @@ async function session(id){
     await p.screenshot({path:d+'/hold.png'}).catch(()=>{});
   }finally{await ctx.close();save();console.log(id,row.status,row.phase,row.detail?.slice(0,180));}
 }
-try{for(const id of groups[part])await session(id);}
+try{for(const id of selection)await session(id);}
 finally{await browser.close();server.close();save();}
-assert.equal(report.rows.length,groups[part].length);assert.ok(report.rows.every(r=>r.status!=='HOLD'));
+assert.equal(report.rows.length,selection.length);assert.ok(report.rows.every(r=>r.status!=='HOLD'));
