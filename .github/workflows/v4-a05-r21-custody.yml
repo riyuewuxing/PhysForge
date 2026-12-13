@@ -1,0 +1,76 @@
+name: 'PhysForge A05 · custody lookup (metadata only)'
+on:
+  push:
+    branches: ['cloud/v4-astra-remaining-closure-a05-20261214']
+    paths: ['.github/workflows/v4-a05-r21-custody.yml']
+permissions: {contents: read, actions: read, deployments: read}
+env:
+  PF_INPUT: '42b86f26b6c9ecf87b03c366af476fdfd6b5e3fe'
+  PF_PRODUCTION: '30a8787454967049c373d80c4e18064dbbe1978e'
+jobs:
+  metadata-only:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/PRODUCTION_LOOKUP.json
+      - name: Only the prior public metadata receipt
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-remaining-closure-a05-20261214
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$PF_INPUT"
+          test ! -e simulations && test ! -e apps && test ! -e content && test ! -e .github && test ! -e packages
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list)" = "/docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/PRODUCTION_LOOKUP.json"
+          test "$(git hash-object 'docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/PRODUCTION_LOOKUP.json')" = 'e6e5f684ff77e515e048e2ca3875759c471b2e05'
+          test "$(jq -r .main 'docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/PRODUCTION_LOOKUP.json')" = "$PF_PRODUCTION"
+      - name: Verify retention, release availability and deployment metadata without payloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,subprocess,datetime
+          repo='repos/riyuewuxing/PhysForge/'
+          def read(endpoint):
+              assert '..' not in endpoint and ':' not in endpoint and not endpoint.startswith('/')
+              result=subprocess.run(['gh','api',repo+endpoint],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+              return None if result.returncode else json.loads(result.stdout)
+          main=os.environ['PF_PRODUCTION']
+          report={'runner':os.environ['GITHUB_SHA'],'time':datetime.datetime.now(datetime.timezone.utc).isoformat(),'main':main,'productFilesRead':0,'deploymentsChanged':0}
+          assert read('git/ref/heads/main')['object']['sha']==main
+          for id in [45420910020,45420909500]:
+              run=read('actions/runs/'+str(id))
+              assert run['id']==id and run['head_sha']==main and run['conclusion']=='success'
+              report['available:'+str(id)]=read('actions/runs/'+str(id)+'/artifacts')['total_count']
+          for key,endpoint in [('deployment','deployments?sha='+main+'&environment=github-pages&per_page=100'),('releases','releases?per_page=100'),('tags','tags?per_page=100'),('caches','actions/caches?ref=refs%2Fheads%2Fmain&per_page=100'),('pagesArtifacts','actions/artifacts?name=github-pages&per_page=100')]:
+              v=read(endpoint)
+              if v is None: report[key]='UNKNOWN';continue
+              if key=='deployment':
+                  out=[]
+                  for d in v:
+                      assert d['sha']==main
+                      status=read('deployments/'+str(d['id'])+'/statuses?per_page=1')
+                      out.append(dict(id=d['id'],created=d['created_at'],state=status[0]['state'] if status else 'UNKNOWN'))
+                  report[key]=out
+              elif key=='releases': report[key]={'listed':len(v),'atExactSHA':sum(r['target_commitish']==main for r in v),'assetCount':sum(len(r['assets']) for r in v)}
+              elif key=='tags': report[key]={'listed':len(v),'atExactSHA':sum(r['commit']['sha']==main for r in v)}
+              else: report[key]=v['total_count']
+          print(json.dumps(report));open('custody.json','w').write(json.dumps(report,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a05-r21-custody
+          path: custody.json
+          if-no-files-found: error
