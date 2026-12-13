@@ -1,15 +1,13 @@
-name: 'PhysForge A01 transport-delta · browser on bound distributions only'
+name: 'PhysForge A01 teacher-coils · browser on bound distributions only'
 on:
   push:
     branches: ['cloud/v4-astra-autonomous-a01-20261213']
     paths: ['.github/workflows/v4-evo-a01-classroom.yml']
 permissions: {contents: read, actions: read}
 env:
-  PF_INPUT: 'b8db1766b29e1dfb8de23f08354b267472ee7ba3'
-  PF_UI_PRODUCT: 'cff06538a05155ea2e8f03d49f99ac414bf0af12'
-  PF_PRIOR_PRODUCT: '69dc843c1969bdff398c47b0a0b5f25e6961c5d1'
-  PF_PRIOR_SOURCE: 'e1a780229c4cd663d42ae8c6ba4e6ce31b164b06'
-  PF_ART_SOURCE: '12881aa3ca4bc6e386a16a9b4fce4fb55040ce28'
+  PF_INPUT: '2e34c79850c289348b391356d4deff315c2a38ad'
+  PF_UI_PRODUCT: '5ac8439d7778f56ff88195da31001fe59e90f994'
+  PF_ART_SOURCE: 'f7863ff4796d412ba16222d7270e0dcc94b63c73'
   PF_PHASE: 'complete'
   PF_QA: 'docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa'
   PF_KEYS: '[]'
@@ -17,12 +15,13 @@ jobs:
   classroom:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
         host: ["root","pages"]
+        part: [1]
     env:
       PF_HOST: '${{ matrix.host }}'
     steps:
@@ -36,7 +35,10 @@ jobs:
             /package.json
             /pnpm-lock.yaml
             /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs
-            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/compare.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json
+            /docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs
       - name: Verify explicit sparse list, public revision, product and evidence inputs
         run: |
           set -euo pipefail
@@ -47,7 +49,7 @@ jobs:
           git config --local core.sparseCheckoutCone false
           test "$(git config --get core.sparseCheckout)" = true
           test "$(git config --get core.sparseCheckoutCone)" = false
-          test "$(git sparse-checkout list|wc -l)" = 4
+          test "$(git sparse-checkout list|wc -l)" = 7
           test ! -e apps && test ! -e packages && test ! -e content
           test ! -e simulations/stse-em-launch-regen-brake
           test ! -e simulations/stse-em-devices-suite
@@ -58,17 +60,16 @@ jobs:
           test "$(git hash-object pnpm-lock.yaml)" = "$(git rev-parse "$PF_UI_PRODUCT:pnpm-lock.yaml")"
           git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs"
           test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/mount.mjs)" = "497022be659a71a8bbd3319beb13e022e96aeec2"
-          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/compare.mjs"
-          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/compare.mjs)" = "a5b0073057513d341524ffc72859c5ec8b631135"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/routeServer.mjs)" = "ce80ba59dd175d0a505843972b884b4de9595f4d"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/shards.json)" = "d44a9efd90e67290fff0ba5a133d33991ada296b"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.json)" = "a8b0a14e5a34c02032488dc08aeeb36368a1664b"
+          git sparse-checkout list | grep -Fxq "/docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs"
+          test "$(git hash-object docs/final-parallel/astra-autonomous-evolution-20261213/delivery/a01/qa/teacher.mjs)" = "b9a8615c517b910aca2ec5fa9e1046b5c1b7a4a4"
           test ! -e simulations
           mkdir -p evidence
-      - uses: actions/download-artifact@v4
-        with:
-          name: a01-final-web
-          repository: riyuewuxing/PhysForge
-          run-id: 49091123660
-          github-token: ${{ github.token }}
-          path: before
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - uses: pnpm/action-setup@v4
@@ -80,9 +81,9 @@ jobs:
           google-chrome --version
       - uses: actions/download-artifact@v4
         with:
-          name: a01-recorder-web
+          name: a01-ink-web
           repository: riyuewuxing/PhysForge
-          run-id: 49092164028
+          run-id: 49092694954
           github-token: ${{ github.token }}
           path: bound
       - uses: actions/download-artifact@v4
@@ -98,12 +99,20 @@ jobs:
           (cd fonts;sha256sum -c SHA256SUMS)
           install -D -m 0644 fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/a01/NotoSansCJK-Regular.ttc";fc-cache "$HOME/.local/share/fonts/a01"
           export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
-          node "$PF_QA/mount.mjs"
-          node "$PF_QA/compare.mjs"
+          node "$PF_QA/mount.mjs" link
+          mkdir -p scripts
+          cp "$PF_QA/routeServer.mjs" scripts/e2e-subpath-and-export.mjs
+          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+          export PF_PART='${{ matrix.part }}'
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get -qq update
+            sudo apt-get install -qq -y --no-install-recommends ffmpeg
+          fi
+          node "$PF_QA/teacher.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: a01-transport-delta-${{ matrix.host }}
+          name: a01-teacher-coils-${{ matrix.host }}-${{ matrix.part }}
           path: |
             evidence/
             artifacts/
