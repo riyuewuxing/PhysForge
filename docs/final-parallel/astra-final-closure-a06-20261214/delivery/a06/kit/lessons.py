@@ -56,6 +56,11 @@ def main():
     check(set(keys)=={r['file'][:-5] for r in baseline['native']},'missing or duplicate')
     target=Path('classroom/native').resolve()
     target.mkdir(parents=True,exist_ok=False)
+    # Native builds share Vite/Tailwind roots even with per-model outputs.
+    # A noncanonical file is NEVER a template or a product. End all writer
+    # contention, retain its fingerprint, and retry only that member, twice
+    # in serial. BOTH isolated compiler outputs must exactly equal the pin.
+    rejected=[]
     def build(rows):
         start=time.monotonic()
         templates=[]
@@ -76,6 +81,9 @@ def main():
                 cmd=['node','apps/singlefile-exporter/export.mjs','--model',row['model'],'--preset',row['preset'],'--out',str(p)]
                 subprocess.run(cmd,check=True,timeout=240)
                 data=p.read_bytes()
+                if len(data)!=row['bytes'] or digest(data)!=row['sha256']:
+                    rejected.append((row,cmd,p,dict(file=row['file'],bytes=len(data),sha256=digest(data))))
+                    continue
                 templates.append((row['preset'],data))
                 via=None
             check(len(data)==row['bytes'] and digest(data)==row['sha256'],'new bytes require independent scientific & browser requalification: '+row['file'])
@@ -85,12 +93,33 @@ def main():
     workers=min(2,os.cpu_count() or 1)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results=[item.result() for item in as_completed([pool.submit(build,g) for g in sorted(groups.values(),key=len,reverse=True)])]
+    diagnostics=[]
+    for row,cmd,p,first in rejected:
+        check(p.is_file() and not p.is_symlink() and digest(p.read_bytes())==first['sha256'],'unexpected native writer')
+        check(p.parent.parent==target and row['file']==p.relative_to(target).as_posix(),'output boundary')
+        record={'rejected':first,'isolated':[]}
+        diagnostics.append(record)
+        save('evidence/compiler-drift.json',diagnostics)
+        print('PF_REJECTED_MEMBER',json.dumps(first),flush=True)
+        started=time.monotonic()
+        for i in range(2):
+            p.unlink()
+            subprocess.run(cmd,check=True,timeout=240)
+            check(p.is_file() and not p.is_symlink(),'missing isolated native output')
+            data=p.read_bytes()
+            record['isolated'].append(dict(bytes=len(data),sha256=digest(data)))
+            save('evidence/compiler-drift.json',diagnostics)
+            check(len(data)==row['bytes'] and digest(data)==row['sha256'],'persistent native change: '+row['file'])
+            check(row['model']!='builder-mechanics-lab' or len(data)<2500000,'B4 cap')
+        saved=next(g for g in results if g['model']==row['model'])
+        saved['members'].append([row['file'],None,row['bytes'],row['sha256']])
+        saved['elapsed']+=round(time.monotonic()-started,3)
     results.sort(key=lambda x:x['model'])
     totals=[r for g in results for r in g['members']]
     check(len(totals)==225 and len(list(target.rglob('*.html')))==225,'incomplete directory')
     summary=dict(product=os.environ['PF_UI_PRODUCT'],sourceIndex=baseline['product'],members=len(totals),
                  bytes=sum(r[2] for r in totals),fullBuilds=sum(r[1] is None for r in totals),
-                 verifiedBindings=sum(r[1] is not None for r in totals),workers=workers,seconds=round(time.monotonic()-t,3))
+                 verifiedBindings=sum(r[1] is not None for r in totals),rejectedOutputs=len(rejected),extraCompilations=2*len(rejected),workers=workers,seconds=round(time.monotonic()-t,3))
     print(summary,flush=True)
     save('evidence/lessons.json',dict(summary=summary,groups=results))
 
