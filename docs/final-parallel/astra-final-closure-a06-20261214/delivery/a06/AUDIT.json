@@ -1,0 +1,353 @@
+{
+  "source": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+  "pairedHashes": {
+    "compared": "R27 pages gold checked against R28 root; actual, side-by-side and wide SHA-256 each equal; left original, right classroom. Not a signature.",
+    "images": [
+      [
+        "em-induction-double-rod/single-rod-battery-drive",
+        3,
+        "ad7d55286ac6c5135f3c4a940584eb110bf303290e70a5dc16096129b1ac811e"
+      ],
+      [
+        "builder-optics-ray/tir-water-air",
+        3,
+        "6af68b1460518b3bfc61c814bdf7b75ee5792b051145d09665ddd23eed0f6ff2"
+      ],
+      [
+        "builder-circuit-mna/divider-lamp-measurement",
+        3,
+        "4858d5d21eef49c2aa17e6a326941fa87e15cbbae3cd5250fedec385a6a2e11d"
+      ],
+      [
+        "em-3d-magnetic-fields/finite-solenoid-3d",
+        3,
+        "3c24d8024527a3eaf2b7cea0c11709ed15ff3974efab641c9a0867946ce834a2"
+      ]
+    ],
+    "runs": [
+      49223361354,
+      49224562117
+    ]
+  },
+  "scope": {
+    "matched": 225,
+    "oldReviewIndex": [
+      20,
+      21,
+      22,
+      23,
+      36,
+      37,
+      38,
+      42,
+      43,
+      44,
+      45,
+      46,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      123,
+      124,
+      125,
+      126
+    ],
+    "existingNamedSignatures": 169,
+    "satisfiedOriginalAreaAt1024": 0,
+    "desktopStrict": [
+      0.51511066,
+      0.72082422
+    ],
+    "tabletStrict": [
+      0.4129459063212077,
+      0.6960776646931967
+    ],
+    "tabletTargets": 2445,
+    "hitsChecked": 544,
+    "touchCycles": 126,
+    "inkLabels": 935,
+    "inkCases": 63
+  },
+  "spatial": {
+    "version": "8d5e854789c52169ac99803bd30bf20b24990de6",
+    "rows": 18,
+    "shotsByHost": [
+      153,
+      63
+    ],
+    "maxAbsoluteKEChange": 6.661338147750939e-15,
+    "maxSampleAbsVDotF": 9.159339953157541e-16,
+    "rgbaCompared": 76
+  },
+  "exports": {
+    "increment": 180,
+    "newBytes": 48495678,
+    "timed": 8,
+    "static": 22,
+    "script": "EXPORTS.json"
+  },
+  "storage": {
+    "qualifier": "Logical sizes are byte sums; allocated sizes count unique regular-file inodes at the named phase. Host availability is sampled; process-group RSS can double-count shared pages. Phases exclude checkout and separate control tasks; neither an exclusive OS maximum nor a wall-clock SLA. No old A05 runner peak inferred.",
+    "R18": {
+      "source": "465538eb9fafb229af0cedaf04566d06e9a52065",
+      "verifiedZIP": 306817617,
+      "sampled": {
+        "sampledProcessGroupMaxRSS": 3410010112,
+        "volumeHighWaterRelativeToPreinstall": 1453555712,
+        "timedPhasesSeconds": 173.463,
+        "minAvailable": 12245233664
+      }
+    },
+    "historicalR22": {
+      "canonicalZIP": 306823940,
+      "mirrorXZ": 42673184,
+      "source": "A05 RELEASE_ROLLBACK.md; different metadata from A06 regeneration"
+    },
+    "rebuiltR22": {
+      "source": "45516977ec4119618ca80d38d509d0b55b942c45",
+      "run": 49216654770,
+      "physicalAndLogical": {
+        "files": 1551,
+        "logical": 550082318,
+        "allocated": 553594880,
+        "inodeFiles": 1551
+      },
+      "metadata": {
+        "raw": 639466,
+        "files": 20,
+        "deflate": 227212
+      },
+      "lessons": {
+        "raw": 481392088,
+        "files": 225,
+        "deflate": 264717321
+      },
+      "root": {
+        "raw": 34024982,
+        "files": 653,
+        "deflate": 20777688
+      },
+      "subpath": {
+        "raw": 34025782,
+        "files": 653,
+        "deflate": 20777547
+      },
+      "staging": {
+        "files": 1551,
+        "logical": 550082318,
+        "allocated": 529321984,
+        "inodeFiles": 1074
+      },
+      "expanded": {
+        "files": 1551,
+        "logical": 550082318,
+        "allocated": 553594880,
+        "inodeFiles": 1551
+      },
+      "stream": {
+        "streaming": 306838786,
+        "streamingDigest": "2a6aff31c5a0429f729c4b3f028898298016a0db064eef870fab7bd9f69130ac",
+        "equivalentSeekable": 306813970
+      },
+      "delivery": 22406672,
+      "packageSec": 82.125,
+      "restoreSec": 2.651,
+      "compiled": 53,
+      "extra": null,
+      "bound": 172,
+      "sampled": {
+        "sampledProcessGroupMaxRSS": 3379879936,
+        "volumeHighWaterRelativeToPreinstall": 1697259520,
+        "timedPhasesSeconds": 376.06,
+        "minAvailable": 12319956992
+      }
+    },
+    "rebuiltR28": {
+      "source": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+      "run": 49225008552,
+      "physicalAndLogical": {
+        "files": 1551,
+        "logical": 550095104,
+        "allocated": 553598976,
+        "inodeFiles": 1551
+      },
+      "metadata": {
+        "raw": 639466,
+        "files": 20,
+        "deflate": 227276
+      },
+      "lessons": {
+        "raw": 481392088,
+        "files": 225,
+        "deflate": 264717321
+      },
+      "root": {
+        "raw": 34031375,
+        "files": 653,
+        "deflate": 20779087
+      },
+      "subpath": {
+        "raw": 34032175,
+        "files": 653,
+        "deflate": 20779102
+      },
+      "staging": {
+        "files": 1551,
+        "logical": 550095104,
+        "allocated": 529326080,
+        "inodeFiles": 1074
+      },
+      "expanded": {
+        "files": 1551,
+        "logical": 550095104,
+        "allocated": 553603072,
+        "inodeFiles": 1551
+      },
+      "stream": {
+        "streaming": 306841804,
+        "streamingDigest": "506efde21b2b73e1f29eddf1a3ebbe66bc9776e72ec007f7baf03728ff392f70",
+        "equivalentSeekable": 306816988
+      },
+      "delivery": 22407756,
+      "packageSec": 71.299,
+      "restoreSec": 2.133,
+      "compiled": 54,
+      "extra": 2,
+      "bound": 171,
+      "sampled": {
+        "sampledProcessGroupMaxRSS": 3402534912,
+        "volumeHighWaterRelativeToPreinstall": 1697292288,
+        "timedPhasesSeconds": 319.679,
+        "minAvailable": 12251537408
+      }
+    },
+    "secondR28": {
+      "source": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+      "run": 49226004829,
+      "physicalAndLogical": {
+        "files": 1551,
+        "logical": 550095104,
+        "allocated": 553598976,
+        "inodeFiles": 1551
+      },
+      "metadata": {
+        "raw": 639466,
+        "files": 20
+      },
+      "lessons": {
+        "raw": 481392088,
+        "files": 225
+      },
+      "root": {
+        "raw": 34031375,
+        "files": 653
+      },
+      "subpath": {
+        "raw": 34032175,
+        "files": 653
+      },
+      "staging": {
+        "files": 1551,
+        "logical": 550095104,
+        "allocated": 529326080,
+        "inodeFiles": 1074
+      },
+      "expanded": {
+        "files": 1551,
+        "logical": 550095104,
+        "allocated": 553598976,
+        "inodeFiles": 1551
+      },
+      "delivery": 22407756,
+      "packageSec": 87.492,
+      "restoreSec": 3.096,
+      "compiled": 53,
+      "extra": 0,
+      "bound": 172,
+      "sampled": {
+        "sampledProcessGroupMaxRSS": 3362750464,
+        "volumeHighWaterRelativeToPreinstall": 1697214464,
+        "timedPhasesSeconds": 319.156,
+        "minAvailable": 12302487552
+      }
+    },
+    "retention": {
+      "artifacts": 106,
+      "bytes": 950731836,
+      "byExpiry": {
+        "2026-12-21": {
+          "count": 8,
+          "bytes": 210042975
+        },
+        "2027-01-13": {
+          "count": 96,
+          "bytes": 695872417
+        },
+        "2027-03-14": {
+          "count": 2,
+          "bytes": 44816444
+        }
+      },
+      "principal": 16723267747,
+      "superseded": 16721492183
+    },
+    "spaceOrLibraryUploads": 0,
+    "contribution": {
+      "origin": "317ac8504de327df4183807019df0d3b940e5758",
+      "through": "41671e53eef52136158be914b5776c03511cb965",
+      "distance": 59,
+      "changed": 121,
+      "groups": {
+        "workflow": {
+          "files": 54,
+          "bytes": 1004456,
+          "before": 0,
+          "largest": 71881
+        },
+        "web": {
+          "files": 10,
+          "bytes": 728189,
+          "before": 708285,
+          "largest": 413336
+        },
+        "delivery": {
+          "files": 20,
+          "bytes": 425802,
+          "before": 0,
+          "largest": 68714
+        },
+        "kit": {
+          "files": 36,
+          "bytes": 185906,
+          "before": 0,
+          "largest": 18769
+        },
+        "science": {
+          "files": 1,
+          "bytes": 13338,
+          "before": 12500,
+          "largest": 13338
+        }
+      },
+      "uniqueBlobs": 121,
+      "previous": 720785,
+      "after": 2357691,
+      "digest": "9c3f96d1cd68b442aa9b0a32cf253068b6eef657",
+      "additionalUniquePredecessorBlobBytes": 588011,
+      "uniqueBlobBytesIncludingPredecessors": 2945702,
+      "uniqueBlobCountIncludingPredecessors": 128,
+      "method": "Read remote UTF-8 blobs at every A06 changed path and all superseded versions. Validate Git object hash; no historical rewrite. digest=git-blob SHA-1 on UTF-8 sorted hash, two spaces, path, LF. Unique source bytes ≠ Git pack, tree objects, runner disk, transferred artifacts or pre-existing repo size. Subsequent handoff text not included."
+    }
+  }
+}
