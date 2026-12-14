@@ -1,0 +1,86 @@
+name: 'PhysForge A07 · resolve measured B2 image differences without building'
+on:
+  push:
+    branches: ['cloud/v4-astra-cloud-completion-a07-20261214']
+    paths: ['.github/workflows/v4-a07-b2-image.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  compare:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json
+      - name: Require public scope, classroom identity, and exact A06/A07 transports
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF_NAME" = 'cloud/v4-astra-cloud-completion-a07-20261214'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config --local core.sparseCheckoutCone false
+          test "$(git sparse-checkout list)" = '/docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json'
+          test "$(git hash-object docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json)" = 1738db196810a2bcba080cfaa2dace8e915c48fe
+          test "$(jq -er .product docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json)" = 22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7
+          if ! python3 -c 'import PIL'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq python3-pil
+          fi
+      - name: Download only two public classroom evidence ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 16720994984 16748729918; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$id.zip"
+          done
+      - name: Compare identical B2 test states in decoded pixels
+        run: |
+          python3 - <<'PY'
+          import hashlib,io,json,zipfile,base64
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          receipts={"before":{"id":16720994984,"bytes":8301073,"sha":"c99c0299c5bb78fcb2f789cf5bb97614856f41bbe918fa4ec8164b20cfaf0175","files":[{"file":"03_circuit_mna-actual.png","bytes":332164,"sha256":"5aa2792f0fc2118a748dfeeb291563b589ad9536c9366bd3d4a08f3d9cf1ccc2"},{"file":"03_circuit_mna-paired.png","sha256":"4858d5d21eef49c2aa17e6a326941fa87e15cbbae3cd5250fedec385a6a2e11d"},{"file":"03_circuit_mna-wide.png","bytes":658242,"sha256":"dec82fda723090519920a44033bc9be4bda8a5fdf43333ca5bf77e7ab817ca8d"}]},"after":{"id":16748729918,"name":"a07-r29-recovered-four","bytes":12460760,"sha":"2714b2f3150e24961d1b12cf58ad5f523909119cf2fceee2e94673823bf20da0","expires":"2027-01-13T12:17:41Z","files":[{"file":"03_circuit_mna-actual.png","bytes":332164,"sha256":"e871a6e7b6db472239fe9f060d01d0a416e2918a97dc22e744f222a47bca237d"},{"file":"03_circuit_mna-paired.png","sha256":"ca420e6372eed24f1fff7b15b572ac7c8201e757c982ab42c9de5735c642102a"},{"file":"03_circuit_mna-wide.png","bytes":658242,"sha256":"dec82fda723090519920a44033bc9be4bda8a5fdf43333ca5bf77e7ab817ca8d"}]}}
+          images=[]
+          for side,entry in receipts.items():
+              data=Path(str(entry['id'])+'.zip').read_bytes()
+              assert len(data)==entry['bytes'] and sha(data)==entry['sha']
+              opened={}
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  for target in entry['files']:
+                      names=[n for n in z.namelist() if n=='evidence/'+target['file'] or n==target['file']]
+                      assert len(names)==1
+                      n=names[0]
+                      assert 0<z.getinfo(n).file_size<5_000_000
+                      b=z.read(n)
+                      assert sha(b)==target['sha256']
+                      opened[target['file']]=Image.open(io.BytesIO(b)).convert('RGB')
+              images.append(opened)
+          for name,x in images[0].items():
+              y=images[1][name]
+              assert x.size==y.size
+              diff=ImageChops.difference(x,y)
+              box=diff.getbbox()
+              mask=diff.convert('L')
+              d=max(max(pair) for pair in diff.getextrema())
+              n=sum(1 for p in diff.getdata() if any(p))
+              fields=dict(name=name,size=x.size,pixelsChanged=n,bounds=box,maxDelta=d,pixelSHA=[sha(i.tobytes()) for i in (x,y)])
+              print('A07_DELTA',json.dumps(fields))
+              if box and 'actual' in name:
+                  r=(max(0,box[0]-36),max(0,box[1]-32),min(x.width,box[2]+36),min(x.height,box[3]+32))
+                  w,h=x.crop(r).size
+                  frame=Image.new('RGB',(3*w,h))
+                  for i,out in enumerate([x,y,diff.point(lambda k:min(255,k*8))]):
+                      frame.paste(out.crop(r),(i*w,0))
+                  frame.thumbnail((1800,600))
+                  buf=io.BytesIO();frame.save(buf,'JPEG',quality=96)
+                  for i,off in enumerate(range(0,len(buf.getvalue()),6000)):
+                      print('PF_VIEW','delta.jpg',i,base64.b64encode(buf.getvalue()[off:off+6000]).decode())
+          PY
