@@ -1,0 +1,236 @@
+{
+  "schema": "PhysForge.v4.A06.1",
+  "status": "BLOCKED_EXTERNAL",
+  "productName": "Independent classroom R28, candidate only",
+  "projectPercentage": "UNKNOWN",
+  "frozenProduct": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+  "mission": "317ac8504de327df4183807019df0d3b940e5758",
+  "branch": "cloud/v4-astra-final-closure-a06-20261214",
+  "inherits": "efaa21dae3c6b301ba84c0e55b26c87e48f0a4ba",
+  "adoption": {
+    "only": "R18",
+    "product": "465538eb9fafb229af0cedaf04566d06e9a52065",
+    "decision": "采纳为独立课堂预览，不上线",
+    "newCandidateAccepted": false,
+    "deploy": false,
+    "mergeMain": false,
+    "release": false,
+    "tag": false
+  },
+  "immutable": {
+    "sourceWorkflow": "486080f2541bd45a79fc17d212618e84a68d84b2",
+    "distributionWorkflow": "179e36a37fbc2c200be572a4411a86d5b286bb1f",
+    "recipe": "ce0ed5e6213606f6ebdf5b400731a954c7e88443",
+    "readBack": "09bf3f0238a082057da189bf643af90388bf064b",
+    "select": "cf5d0816ed0460ff9aa1c0dd691fc2ae2649890b",
+    "gateLedger": "41671e53eef52136158be914b5776c03511cb965",
+    "handOff": "cfa11ba4bb8d0f4683513546d2993e15bc25be41"
+  },
+  "package": {
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/49226004829/artifacts/16723267747",
+    "transport": {
+      "id": 16723267747,
+      "name": "PhysForge-independent-80cece2224de",
+      "run": 49226004829,
+      "workflow": "179e36a37fbc2c200be572a4411a86d5b286bb1f",
+      "bytes": 22407958,
+      "sha": "9d06870809402bc76c0f4a13945fc6dead7db37938b10f936923b17daeade173",
+      "expires": "2027-03-14T06:18:54Z",
+      "file": "PhysForge-V4-independent-80cece2224de.tar.xz"
+    },
+    "payload": {
+      "name": "PhysForge-V4-independent-80cece2224de.tar.xz",
+      "bytes": 22407756,
+      "sha256": "be44d34261ec4c42260190707bce299fc31d2cebd439aac5b5b09a8e86a62c41",
+      "filter": "LZMA2 preset=6 dict_size=33554432 CRC64",
+      "version": "xz (XZ Utils) 5.8.3\nliblzma 5.8.3"
+    },
+    "sha256sums": "fc4302b00afa166a04ca6f35ac79835e87f66b638d184d2d944a1b19b69536a5",
+    "index": "567a0c2d46193b8a03149634f0af4257dc50ace08ed22bb72e63fe7e637b9724",
+    "logicalBytes": 550095104,
+    "files": 1551,
+    "restoredFromGit": [
+      49225008552,
+      49226004829
+    ],
+    "fullTransportReadback": 49274696010,
+    "partialRecovery": 49275722849,
+    "priorApprovedGitRestore": 49214821300,
+    "historicalInputArtifacts": 0,
+    "lock": "kit/TARGET_R28.json",
+    "guide": "HANDOFF.md"
+  },
+  "original": {
+    "formal": 176,
+    "goal": 258,
+    "added": 0,
+    "pending": 82,
+    "flagship": 0,
+    "flagshipGoal": 4,
+    "addedFlagship": 0,
+    "unionWithLegacy": 248,
+    "legacyIntersection": 54,
+    "legallyAddressableUnion": 222,
+    "models": "42/43",
+    "packs": "5/6",
+    "scenes": "7/10",
+    "scale": "296/344",
+    "vaultExit": 1,
+    "priorB4Pin": "NOT_CLEARED",
+    "mixedTS2322": "3 PRIOR; NOT_RERUN",
+    "notAccepted": "No change of denominator, substitute signatures or expanded permissions"
+  },
+  "independent": {
+    "models": 42,
+    "entries": 225,
+    "profiles": {
+      "full": 194,
+      "limited": 26,
+      "initial": 5
+    },
+    "signedWithin": 169,
+    "review": {
+      "PRIOR": 169,
+      "DISPLAY_ONLY": 2,
+      "REVIEW_FULL_EVIDENCE": 30,
+      "LIMITED_ONLY": 16,
+      "FINITE_RATE_OPEN": 1,
+      "THERMAL_DESKTOP_EXCEPTION": 7
+    },
+    "packs": 6,
+    "scenes": 10,
+    "filesDiscovered": 227,
+    "tests": 1444,
+    "failures": 0,
+    "webGzipBytes": [
+      347533,
+      347569
+    ],
+    "webRootSHA": "07591955e3a39ad926bfdc90fe5bba0d6d289f8edbc1d02d530ebb8f9fd610b9",
+    "webSubpathSHA": "dd75f8ab4b7bced8afa26a19a9267ee9d8a8d419292f91d0270ed4d9a461f92e",
+    "standaloneNative": 225,
+    "nativeTotalBytes": 481392088,
+    "B4six": true,
+    "syntheticRoundTrips": [
+      [
+        "/",
+        7,
+        "VERIFIED_SYNTHETIC"
+      ],
+      [
+        "/PhysForge/",
+        7,
+        "VERIFIED_SYNTHETIC"
+      ]
+    ],
+    "realBYOK": "NOT_RUN",
+    "actualDevices": "NOT_RUN",
+    "hardwareGpu": "NOT_RUN",
+    "projector": "NOT_RUN",
+    "productionRollback": "NOT_RUN",
+    "productionReadOnlyMetadataRun": 49220137354
+  },
+  "layout": {
+    "original": "NOT_MET",
+    "strictDesktop": [
+      0.51511066,
+      0.72082422
+    ],
+    "strictTablet": [
+      0.4129459063212077,
+      0.6960776646931967
+    ],
+    "exceptions": [
+      "DESKTOP_DECISION.json",
+      "TABLET_DECISION.json"
+    ],
+    "coverage": "No implicit extension to phones / other sizes / offline / changed geometry."
+  },
+  "performance": {
+    "contractHz": 60,
+    "meets": false,
+    "renderer": "ANGLE SwiftShader, not a physical GPU",
+    "R28": [
+      {
+        "width": 1280,
+        "displayHz": 41.741494595298136,
+        "displayP95ms": 39.817,
+        "visibleROIChangesHz": 11.696406698992506,
+        "tailGLHz": 45.566314268646835,
+        "angularInputHz": 6.1358791900639424
+      },
+      {
+        "width": 1920,
+        "displayHz": 36.66377864724345,
+        "displayP95ms": 47.133,
+        "visibleROIChangesHz": 10.939575272009822,
+        "tailGLHz": 35.242962849950416,
+        "angularInputHz": 4.920375083977554
+      }
+    ],
+    "directComparisons": "CLOCKS.json"
+  },
+  "storage": {
+    "beforeR22Zip": 306823940,
+    "beforeR22Xz": 42673184,
+    "afterR28Xz": 22407756,
+    "afterR28Extracted": 550095104,
+    "minimalLessonExampleBytes": 2118229,
+    "R28PeakSample": {
+      "sampledProcessGroupMaxRSS": 3402534912,
+      "volumeHighWaterRelativeToPreinstall": 1697292288,
+      "timedPhasesSeconds": 319.679,
+      "minAvailable": 12251537408
+    },
+    "sourceOnly": "GitHub",
+    "spaceLibraryFilesCreated": 0,
+    "spaceLibraryBytesCreated": 0,
+    "priorGlobalSpaceSize": "UNKNOWN",
+    "temporaryActions": {
+      "artifacts": 106,
+      "bytes": 950731836,
+      "byExpiry": {
+        "2026-12-21": {
+          "count": 8,
+          "bytes": 210042975
+        },
+        "2027-01-13": {
+          "count": 96,
+          "bytes": 695872417
+        },
+        "2027-03-14": {
+          "count": 2,
+          "bytes": 44816444
+        }
+      },
+      "principal": 16723267747,
+      "superseded": 16721492183
+    },
+    "cloudWorkspace": "Disposable. No subsequent recovery or test depends on it."
+  },
+  "checks": {
+    "operator": "RUN_INDEX.json",
+    "executionSummary": {
+      "total": 53,
+      "success": 46,
+      "other": 7
+    },
+    "jobs": {
+      "total": 114,
+      "success": 90,
+      "other": 24
+    },
+    "scope": "SCOPE.json",
+    "gates": "GATE_MATRIX.json",
+    "audit": "AUDIT.json",
+    "report": "FINAL_REPORT.md",
+    "disposition": "Engineering and recovery delivered, NOT signed or released."
+  },
+  "stop": [
+    "Measured software below 60 Hz after bounded, fidelity-preserving trials. Not a theoretical limit.",
+    "Original area conflicts with retained plates. Only two named independent Web layouts have decisions.",
+    "Original adjudication, reference, authority and isolation conditions remain.",
+    "Hardware and true-service validation require available authorized environments. Old production rollback lacks a legitimate matching image and archive.",
+    "No trigger or approval for publication; only R18 preview was adopted."
+  ]
+}
