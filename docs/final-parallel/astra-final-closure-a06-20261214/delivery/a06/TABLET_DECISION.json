@@ -1,0 +1,27 @@
+{
+  "stamp": "2026-12-14T14:06:01+08:00",
+  "decision": "仅批准 768×1024 竖屏面积例外",
+  "scope": "仅独立课堂 Web 768×1024 默认竖屏工作台，保留展开参数栏、仪表和触控布局。净面积记作此布局的例外。",
+  "exclusion": "原全库门仍未达，不含手机、其他尺寸、离线、性能、正式签收、新版采纳或上线。",
+  "requestedUsing": {
+    "commit": "2098e0492c6eef5b423b65b62fc83092fa5b9915",
+    "source": "1fe43e9b3d25bb55c1d6b7aca92a2d5159b103b9",
+    "evidence": "R27_COMPACT.json#/portrait",
+    "observed": [
+      0.4129459063212077,
+      0.6960776646931967
+    ],
+    "entries": 225,
+    "targets": 2445,
+    "missing": 0
+  },
+  "other": "DESKTOP_DECISION.json is independent. A narrow default aperture is not a free exception.",
+  "candidate": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+  "proof": {
+    "diff": [
+      "apps/web/src/compact-workbench.css",
+      "apps/web/src/components/SimulationStage.tsx"
+    ],
+    "nonTabletChange": "R27 → R28: only <=680 portrait/<=600 status rules and E08 camera with <=500 CSS pixel canvas. Tablet E08 canvas 720×976, same expanded portrait meeting the two named conditions; no exception transferred to mobile."
+  }
+}
