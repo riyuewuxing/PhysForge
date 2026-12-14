@@ -1,0 +1,2476 @@
+{
+  "schema": "A07.IncrementalTests.v1",
+  "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+  "principle": "Real browser / simulated storage faults and synthetic classroom records. No production data or real external service. Keys and mock counts are not service clearance.",
+  "test": {
+    "expected": 227,
+    "found": 227,
+    "tests": 1447,
+    "missing": [],
+    "extra": [],
+    "failed": []
+  },
+  "discovery": {
+    "expected": 227,
+    "found": 227,
+    "tests": 1447,
+    "failed": [],
+    "vault": [
+      {
+        "file": "packages/workspace-vault/src/experimentDocument.test.ts",
+        "status": "passed",
+        "count": 7,
+        "passed": 7,
+        "blob": "0eb4bec9806aeb73b54693aa0b942fd79de6bc52"
+      },
+      {
+        "file": "packages/workspace-vault/src/intentEvidenceDocument.test.ts",
+        "status": "passed",
+        "count": 3,
+        "passed": 3,
+        "blob": "9467b4f65ff45219b45dc731d01d6e44d2a08308"
+      },
+      {
+        "file": "packages/workspace-vault/src/lessonDocument.test.ts",
+        "status": "passed",
+        "count": 8,
+        "passed": 8,
+        "blob": "cc7d2f7cc99d4757e5d32abb5f30e4af4b6219ca"
+      },
+      {
+        "file": "packages/workspace-vault/src/lessonExchange.test.ts",
+        "status": "passed",
+        "count": 3,
+        "passed": 3,
+        "blob": "5317c8f2e51a67fcde903e8acf4847283fd0d29e"
+      },
+      {
+        "file": "packages/workspace-vault/src/vault.test.ts",
+        "status": "passed",
+        "count": 7,
+        "passed": 7,
+        "blob": "510d3c90fa918ff7a5ae7cd53e53758c1215f1b0"
+      }
+    ]
+  },
+  "education": {
+    "source": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+    "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+    "checks": [
+      {
+        "name": "packs",
+        "exit": 0,
+        "sha256": "36dc6f4e9fd98a16e571a2e94acd9cf5a1c264e8a10ccd4da0000a5ae8e98d92"
+      },
+      {
+        "name": "scenes",
+        "exit": 0,
+        "sha256": "446fe8f49fae8cd364eeed7c5b0369f73ba358ddf09f7c243f9440fc536da84f"
+      },
+      {
+        "name": "vault",
+        "exit": 1,
+        "sha256": "bf091dcb986d8b792f8ac89df780727d0bf17c958edc37ef20c3f4a7889f1c62"
+      }
+    ],
+    "formal": false,
+    "vault": {
+      "models": 42,
+      "searchableModels": 42,
+      "merged": 10,
+      "restored": 10,
+      "searchablePresets": 10,
+      "sha256": "9f721d6fa467c7b6ccf0342fcbd784bc991e9435422185cced83f545a0928026"
+    },
+    "original": {
+      "models": "42/43",
+      "packs": "5/6",
+      "scenes": "7/10",
+      "canonicalExit": 1
+    },
+    "additional": {
+      "independentPack": 1,
+      "independentScenes": 3,
+      "authority": "NOT_HISTORICAL"
+    }
+  },
+  "b4": {
+    "source": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+    "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+    "files": [
+      {
+        "name": "builder-mechanics-lab/inelastic-collision.html",
+        "sha256": "c99002e55d37bd989e89f0b73ab88a8d16c377bf3f0acd084cb5086055ede6d3",
+        "bytes": 2402042,
+        "same": true
+      },
+      {
+        "name": "builder-mechanics-lab/ideal-spring-oscillator.html",
+        "sha256": "2ad2a17f0969a1d5de14dfefc9f5ffe1e87ef0f47ca4d9415d5a71d0c99bdc50",
+        "bytes": 2402046,
+        "same": true
+      },
+      {
+        "name": "builder-mechanics-lab/elastic-equal-mass.html",
+        "sha256": "d599969d715b4b13de923561720c8698b160ffc5c063bca20fcbc9ea6154d194",
+        "bytes": 2402041,
+        "same": true
+      },
+      {
+        "name": "builder-mechanics-lab/atwood-udwadia-analytical.html",
+        "sha256": "4338e0304af9fd085b61eaf5a3f24cb639baaf47619cf72f150f9c0e4752a787",
+        "bytes": 2402048,
+        "same": true
+      },
+      {
+        "name": "builder-mechanics-lab/newtons-cradle-chain.html",
+        "sha256": "0268a6d6d60e00d39cee6d09904fcc0867f917bbd2d5abfbf3e7f5620f8b1a46",
+        "bytes": 2402043,
+        "same": true
+      },
+      {
+        "name": "builder-mechanics-lab/incline-slide-impact.html",
+        "sha256": "ae8479be038f80e61d23efbe3b05dcff81ece17bdf9e0641586f748285140799",
+        "bytes": 2402043,
+        "same": true
+      }
+    ],
+    "same": true
+  },
+  "sites": [
+    {
+      "source": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "base": "/",
+      "entry": "/assets/index-xB5phNAL.js",
+      "gzip": 347534,
+      "count": 653,
+      "manifestSha256": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+      "ruler": [
+        "assets/RulerToolboxOverlay-D5nNQDGx.js"
+      ],
+      "initialScripts": [
+        "/assets/index-xB5phNAL.js",
+        "/registerSW.js"
+      ]
+    },
+    {
+      "source": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "base": "/PhysForge/",
+      "entry": "/PhysForge/assets/index-DiateJax.js",
+      "gzip": 347549,
+      "count": 653,
+      "manifestSha256": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+      "ruler": [
+        "assets/RulerToolboxOverlay-qMKFGjY5.js"
+      ],
+      "initialScripts": [
+        "/PhysForge/assets/index-DiateJax.js",
+        "/PhysForge/registerSW.js"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "phase": "install",
+      "status": 0,
+      "seconds": 5.038,
+      "samples": 15,
+      "groupRSSMax": 727330816,
+      "diskStart": 93062578176,
+      "diskEnd": 92481146880,
+      "diskDelta": 581431296,
+      "diskPeakDelta": 581431296,
+      "ramStart": 15579586560,
+      "ramFloor": 15063478272
+    },
+    {
+      "phase": "root",
+      "status": 0,
+      "seconds": 32.779,
+      "samples": 98,
+      "groupRSSMax": 2929610752,
+      "diskStart": 92481105920,
+      "diskEnd": 92437835776,
+      "diskDelta": 43270144,
+      "diskPeakDelta": 43270144,
+      "ramStart": 15292178432,
+      "ramFloor": 12787265536
+    },
+    {
+      "phase": "pages",
+      "status": 0,
+      "seconds": 35.191,
+      "samples": 105,
+      "groupRSSMax": 3315642368,
+      "diskStart": 92437835776,
+      "diskEnd": 92400541696,
+      "diskDelta": 37294080,
+      "diskPeakDelta": 37294080,
+      "ramStart": 15381770240,
+      "ramFloor": 12253532160
+    }
+  ],
+  "diagnostic": {
+    "host": "pages",
+    "product": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+    "engine": "chromium",
+    "event": "80b60192ec973bec7d0ec3bd4b97275a8fea96f9",
+    "run": "49280540894",
+    "baseline": true,
+    "entry": "/PhysForge/assets/index-BDXhetQV.js",
+    "tree": "dd75f8ab4b7bced8afa26a19a9267ee9d8a8d419292f91d0270ed4d9a461f92e",
+    "profiles": [
+      {
+        "label": "start-memory",
+        "width": 1280,
+        "height": 720,
+        "down": true,
+        "exports": [
+          {
+            "tag": "before",
+            "total": 11,
+            "user": 1,
+            "digest": "886ce278ac9097ca04b9b5922337461f901a58e9fd53242de5ed64fb00149d2a"
+          },
+          {
+            "tag": "after-access-back",
+            "total": 0,
+            "user": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "captures": [
+          {
+            "name": "pages-chromium-initial.png",
+            "sha256": "125969e1593dbf6648206e6e45a20f7698f0af5cb5e05fac760b46b61a0f95d4",
+            "geometry": {
+              "viewport": [
+                1280,
+                720
+              ],
+              "scroll": 838,
+              "width": 838,
+              "on": [
+                {
+                  "id": "btn-vault-save",
+                  "w": 150,
+                  "h": 48,
+                  "contained": true
+                },
+                {
+                  "id": "btn-lesson-new",
+                  "w": 92,
+                  "h": 48,
+                  "contained": true
+                },
+                {
+                  "id": "btn-vault-export-zip",
+                  "w": 186,
+                  "h": 48,
+                  "contained": true
+                },
+                {
+                  "id": "sync",
+                  "w": 117,
+                  "h": 48,
+                  "contained": true
+                }
+              ]
+            }
+          }
+        ],
+        "msg": "已收藏当前参数场景至 Vault",
+        "warning": 0,
+        "lost": true,
+        "denials": 7
+      },
+      {
+        "label": "start-persistent",
+        "width": 1280,
+        "height": 720,
+        "down": false,
+        "exports": [
+          {
+            "tag": "saved",
+            "total": 11,
+            "user": 1,
+            "digest": "cb6b60b4c64d961eac8513d824bbfb5944736190b7be8e81eedc52bfd692ce35"
+          },
+          {
+            "tag": "during-interruption",
+            "total": 12,
+            "user": 2,
+            "digest": "93ba435525e2223af33e4b57b800bf40938cea91ce1183f8576ac2c549ec1759"
+          },
+          {
+            "tag": "after-return",
+            "total": 11,
+            "user": 1,
+            "digest": "cb6b60b4c64d961eac8513d824bbfb5944736190b7be8e81eedc52bfd692ce35"
+          }
+        ],
+        "captures": [
+          {
+            "name": "pages-chromium-interruption.png",
+            "sha256": "1f09bafc9bcda4eec8408b7840aebb597bd94701f5687d32062b471ad23d8f76",
+            "geometry": {
+              "viewport": [
+                1280,
+                720
+              ],
+              "scroll": 838,
+              "width": 838,
+              "on": [
+                {
+                  "id": "btn-vault-save",
+                  "w": 150,
+                  "h": 48,
+                  "contained": true
+                },
+                {
+                  "id": "btn-lesson-new",
+                  "w": 92,
+                  "h": 48,
+                  "contained": true
+                },
+                {
+                  "id": "btn-vault-export-zip",
+                  "w": 186,
+                  "h": 48,
+                  "contained": true
+                },
+                {
+                  "id": "sync",
+                  "w": 117,
+                  "h": 48,
+                  "contained": true
+                }
+              ]
+            }
+          }
+        ],
+        "report": "已收藏当前参数场景至 Vault",
+        "declined": false,
+        "denials": 4
+      },
+      {
+        "label": "restore-memory",
+        "width": 390,
+        "height": 844,
+        "down": true,
+        "exports": [
+          {
+            "tag": "before",
+            "total": 11,
+            "user": 1,
+            "digest": "886ce278ac9097ca04b9b5922337461f901a58e9fd53242de5ed64fb00149d2a"
+          },
+          {
+            "tag": "after-access-back",
+            "total": 0,
+            "user": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "captures": [
+          {
+            "name": "pages-chromium-import.png",
+            "sha256": "4178d04e3873a43e2505fa7764f8e63928442328e370c3c85dbf78ab45c158dd",
+            "geometry": {
+              "viewport": [
+                390,
+                844
+              ],
+              "scroll": 356,
+              "width": 356,
+              "on": [
+                {
+                  "id": "btn-vault-save",
+                  "w": 114,
+                  "h": 26,
+                  "contained": true
+                },
+                {
+                  "id": "btn-lesson-new",
+                  "w": 70,
+                  "h": 26,
+                  "contained": true
+                },
+                {
+                  "id": "btn-vault-export-zip",
+                  "w": 141,
+                  "h": 26,
+                  "contained": true
+                },
+                {
+                  "id": "sync",
+                  "w": 90,
+                  "h": 26,
+                  "contained": true
+                }
+              ]
+            }
+          }
+        ],
+        "msg": "已从 ZIP 恢复 11 条 Vault 记录",
+        "warning": 0,
+        "lost": true,
+        "denials": 7
+      },
+      {
+        "label": "restore-persistent",
+        "width": 1280,
+        "height": 720,
+        "down": false,
+        "exports": [
+          {
+            "tag": "reopened",
+            "total": 11,
+            "user": 1,
+            "digest": "886ce278ac9097ca04b9b5922337461f901a58e9fd53242de5ed64fb00149d2a"
+          },
+          {
+            "tag": "after-refusal",
+            "total": 11,
+            "user": 1,
+            "digest": "886ce278ac9097ca04b9b5922337461f901a58e9fd53242de5ed64fb00149d2a"
+          }
+        ],
+        "captures": [],
+        "badZip": "refused",
+        "denials": 0
+      }
+    ],
+    "errors": [],
+    "browser": "158.0.8127.88",
+    "status": "REPRODUCED_DATA_MISSING_FROM_R28_EXPORT"
+  },
+  "verified": [
+    {
+      "host": "root",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "engine": "chromium",
+      "event": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "run": "49281265864",
+      "baseline": false,
+      "entry": "/assets/index-xB5phNAL.js",
+      "tree": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+      "profiles": [
+        {
+          "label": "start-memory",
+          "width": 1280,
+          "height": 720,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "efd7bcf1adb621188c543e349bb56b1fecab1608e9e1d9cd5f5f7f0da2a11b1c"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "efd7bcf1adb621188c543e349bb56b1fecab1608e9e1d9cd5f5f7f0da2a11b1c"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-chromium-initial.png",
+              "sha256": "9b2fb4fcc6e2e075a6ba9a49d0deca48106d7a60c2813541f4895549b434e9bc",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 148,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 434,
+                    "h": 24,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已收藏到本页临时资料",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "start-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "saved",
+              "total": 11,
+              "user": 1,
+              "digest": "2265b7e05c2920fde334a4f0fb8aca943750879ec1a8fce2575fe9ea1afe9656"
+            },
+            {
+              "tag": "after-return",
+              "total": 11,
+              "user": 1,
+              "digest": "2265b7e05c2920fde334a4f0fb8aca943750879ec1a8fce2575fe9ea1afe9656"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-chromium-interruption.png",
+              "sha256": "d1c2d989259f6e86292c3eda7ea5989a573c82d57969879865489578f1920324",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 186,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "report": "暂时无法访问已连接的本地资料库。请恢复浏览器存储权限后重试，不要关闭页面。",
+          "declined": true,
+          "denials": 2
+        },
+        {
+          "label": "restore-memory",
+          "width": 390,
+          "height": 844,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "efd7bcf1adb621188c543e349bb56b1fecab1608e9e1d9cd5f5f7f0da2a11b1c"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "efd7bcf1adb621188c543e349bb56b1fecab1608e9e1d9cd5f5f7f0da2a11b1c"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-chromium-import.png",
+              "sha256": "685643751b0373cfaf32558671da2d1da90f2320e3159abfb4c217dd54ff9464",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": 356,
+                "width": 356,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 114,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 70,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 113,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 90,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 324,
+                    "h": 39,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已从 ZIP 恢复 11 条本页临时记录",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "restore-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "reopened",
+              "total": 11,
+              "user": 1,
+              "digest": "efd7bcf1adb621188c543e349bb56b1fecab1608e9e1d9cd5f5f7f0da2a11b1c"
+            },
+            {
+              "tag": "after-refusal",
+              "total": 11,
+              "user": 1,
+              "digest": "efd7bcf1adb621188c543e349bb56b1fecab1608e9e1d9cd5f5f7f0da2a11b1c"
+            }
+          ],
+          "captures": [],
+          "badZip": "refused",
+          "denials": 0
+        }
+      ],
+      "errors": [],
+      "browser": "158.0.8127.88",
+      "status": "SCOPED_RECOVERY_PASS"
+    },
+    {
+      "host": "root",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "engine": "firefox",
+      "event": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "run": "49281265864",
+      "baseline": false,
+      "entry": "/assets/index-xB5phNAL.js",
+      "tree": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+      "profiles": [
+        {
+          "label": "start-memory",
+          "width": 1280,
+          "height": 720,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "e7a2701af4adb8361f8d11a89b1a4979b2037118e35d0044a35e315c4a6b2217"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "e7a2701af4adb8361f8d11a89b1a4979b2037118e35d0044a35e315c4a6b2217"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-firefox-initial.png",
+              "sha256": "e79eb36e9f866688eca37f19eb866eaeb33ed24379971cbf66f80a2724ad7322",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 145,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 431,
+                    "h": 24,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已收藏到本页临时资料",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "start-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "saved",
+              "total": 11,
+              "user": 1,
+              "digest": "d25ddd16d909ae5291332d4b529147c0f7b9b9f905b75f031d5943ff024c56eb"
+            },
+            {
+              "tag": "after-return",
+              "total": 11,
+              "user": 1,
+              "digest": "d25ddd16d909ae5291332d4b529147c0f7b9b9f905b75f031d5943ff024c56eb"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-firefox-interruption.png",
+              "sha256": "1f9b5148092064a7039dd066a4728b511cdd33a967ddc690ba191afd7cb528f2",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 182,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "report": "暂时无法访问已连接的本地资料库。请恢复浏览器存储权限后重试，不要关闭页面。",
+          "declined": true,
+          "denials": 2
+        },
+        {
+          "label": "restore-memory",
+          "width": 390,
+          "height": 844,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "e7a2701af4adb8361f8d11a89b1a4979b2037118e35d0044a35e315c4a6b2217"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "e7a2701af4adb8361f8d11a89b1a4979b2037118e35d0044a35e315c4a6b2217"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-firefox-import.png",
+              "sha256": "323c977d772cebc99c729a20bfbea4897f85626cfe4cc248a0da0f3a51f05f47",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": 356,
+                "width": 356,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 114,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 70,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 111,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 90,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 324,
+                    "h": 39,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已从 ZIP 恢复 11 条本页临时记录",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "restore-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "reopened",
+              "total": 11,
+              "user": 1,
+              "digest": "e7a2701af4adb8361f8d11a89b1a4979b2037118e35d0044a35e315c4a6b2217"
+            },
+            {
+              "tag": "after-refusal",
+              "total": 11,
+              "user": 1,
+              "digest": "e7a2701af4adb8361f8d11a89b1a4979b2037118e35d0044a35e315c4a6b2217"
+            }
+          ],
+          "captures": [],
+          "badZip": "refused",
+          "denials": 0
+        }
+      ],
+      "errors": [],
+      "browser": "159.0",
+      "status": "SCOPED_RECOVERY_PASS"
+    },
+    {
+      "host": "root",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "engine": "webkit",
+      "event": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "run": "49281265864",
+      "baseline": false,
+      "entry": "/assets/index-xB5phNAL.js",
+      "tree": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+      "profiles": [
+        {
+          "label": "start-memory",
+          "width": 1280,
+          "height": 720,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "dc17cd8b9c549aa829ad8ca3532d0d21277bd9ed0cef41cca8daaf2d10999beb"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "dc17cd8b9c549aa829ad8ca3532d0d21277bd9ed0cef41cca8daaf2d10999beb"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-webkit-initial.png",
+              "sha256": "dc57447256c1e9e9ddcead5db35500e49cbb98b8ad757763b7cca99d7614d8e2",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 148,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 434,
+                    "h": 24,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已收藏到本页临时资料",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "start-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "saved",
+              "total": 11,
+              "user": 1,
+              "digest": "c1779bc80efe9f7b0be4b99b0b1cfe9da9071ace033d799f562bbba33d974bf5"
+            },
+            {
+              "tag": "after-return",
+              "total": 11,
+              "user": 1,
+              "digest": "c1779bc80efe9f7b0be4b99b0b1cfe9da9071ace033d799f562bbba33d974bf5"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-webkit-interruption.png",
+              "sha256": "c8b05ea61b32d1c9989b50eb00968bab393831956b032747943bd0fe431ecfb5",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 186,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "report": "暂时无法访问已连接的本地资料库。请恢复浏览器存储权限后重试，不要关闭页面。",
+          "declined": true,
+          "denials": 2
+        },
+        {
+          "label": "restore-memory",
+          "width": 390,
+          "height": 844,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "dc17cd8b9c549aa829ad8ca3532d0d21277bd9ed0cef41cca8daaf2d10999beb"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "dc17cd8b9c549aa829ad8ca3532d0d21277bd9ed0cef41cca8daaf2d10999beb"
+            }
+          ],
+          "captures": [
+            {
+              "name": "root-webkit-import.png",
+              "sha256": "68537ceac125022d13e2bda81440939cd8440bbbd900f08a0188ae9d85b3b771",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": 356,
+                "width": 356,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 114,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 70,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 113,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 90,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 324,
+                    "h": 39,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已从 ZIP 恢复 11 条本页临时记录",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "restore-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "reopened",
+              "total": 11,
+              "user": 1,
+              "digest": "dc17cd8b9c549aa829ad8ca3532d0d21277bd9ed0cef41cca8daaf2d10999beb"
+            },
+            {
+              "tag": "after-refusal",
+              "total": 11,
+              "user": 1,
+              "digest": "dc17cd8b9c549aa829ad8ca3532d0d21277bd9ed0cef41cca8daaf2d10999beb"
+            }
+          ],
+          "captures": [],
+          "badZip": "refused",
+          "denials": 0
+        }
+      ],
+      "errors": [],
+      "browser": "27.2",
+      "status": "SCOPED_RECOVERY_PASS"
+    },
+    {
+      "host": "pages",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "engine": "chromium",
+      "event": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "run": "49281265864",
+      "baseline": false,
+      "entry": "/PhysForge/assets/index-DiateJax.js",
+      "tree": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+      "profiles": [
+        {
+          "label": "start-memory",
+          "width": 1280,
+          "height": 720,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "abd1fc60854e535a6d92c63c120994e0e2468aa4641b6ee541bbfe01d51ae445"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "abd1fc60854e535a6d92c63c120994e0e2468aa4641b6ee541bbfe01d51ae445"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-chromium-initial.png",
+              "sha256": "9b2fb4fcc6e2e075a6ba9a49d0deca48106d7a60c2813541f4895549b434e9bc",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 148,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 434,
+                    "h": 24,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已收藏到本页临时资料",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "start-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "saved",
+              "total": 11,
+              "user": 1,
+              "digest": "fb0a4363c7e8f14b73d9306b4e61181cd3b14c5a7bbefe179c34b58a1a497698"
+            },
+            {
+              "tag": "after-return",
+              "total": 11,
+              "user": 1,
+              "digest": "fb0a4363c7e8f14b73d9306b4e61181cd3b14c5a7bbefe179c34b58a1a497698"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-chromium-interruption.png",
+              "sha256": "d1c2d989259f6e86292c3eda7ea5989a573c82d57969879865489578f1920324",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 186,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "report": "暂时无法访问已连接的本地资料库。请恢复浏览器存储权限后重试，不要关闭页面。",
+          "declined": true,
+          "denials": 2
+        },
+        {
+          "label": "restore-memory",
+          "width": 390,
+          "height": 844,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "abd1fc60854e535a6d92c63c120994e0e2468aa4641b6ee541bbfe01d51ae445"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "abd1fc60854e535a6d92c63c120994e0e2468aa4641b6ee541bbfe01d51ae445"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-chromium-import.png",
+              "sha256": "685643751b0373cfaf32558671da2d1da90f2320e3159abfb4c217dd54ff9464",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": 356,
+                "width": 356,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 114,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 70,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 113,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 90,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 324,
+                    "h": 39,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已从 ZIP 恢复 11 条本页临时记录",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "restore-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "reopened",
+              "total": 11,
+              "user": 1,
+              "digest": "abd1fc60854e535a6d92c63c120994e0e2468aa4641b6ee541bbfe01d51ae445"
+            },
+            {
+              "tag": "after-refusal",
+              "total": 11,
+              "user": 1,
+              "digest": "abd1fc60854e535a6d92c63c120994e0e2468aa4641b6ee541bbfe01d51ae445"
+            }
+          ],
+          "captures": [],
+          "badZip": "refused",
+          "denials": 0
+        }
+      ],
+      "errors": [],
+      "browser": "158.0.8127.88",
+      "status": "SCOPED_RECOVERY_PASS"
+    },
+    {
+      "host": "pages",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "engine": "firefox",
+      "event": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "run": "49281265864",
+      "baseline": false,
+      "entry": "/PhysForge/assets/index-DiateJax.js",
+      "tree": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+      "profiles": [
+        {
+          "label": "start-memory",
+          "width": 1280,
+          "height": 720,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "43f2ca31272d53e272bfb1584ac95a189faae916fcc751e55a44e06ab8314f96"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "43f2ca31272d53e272bfb1584ac95a189faae916fcc751e55a44e06ab8314f96"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-firefox-initial.png",
+              "sha256": "e79eb36e9f866688eca37f19eb866eaeb33ed24379971cbf66f80a2724ad7322",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 145,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 431,
+                    "h": 24,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已收藏到本页临时资料",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "start-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "saved",
+              "total": 11,
+              "user": 1,
+              "digest": "8ae0ad9f466c4b4a10bb8136e115d1ade052996161477b8aa63c47da765e906c"
+            },
+            {
+              "tag": "after-return",
+              "total": 11,
+              "user": 1,
+              "digest": "8ae0ad9f466c4b4a10bb8136e115d1ade052996161477b8aa63c47da765e906c"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-firefox-interruption.png",
+              "sha256": "1f9b5148092064a7039dd066a4728b511cdd33a967ddc690ba191afd7cb528f2",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 182,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "report": "暂时无法访问已连接的本地资料库。请恢复浏览器存储权限后重试，不要关闭页面。",
+          "declined": true,
+          "denials": 2
+        },
+        {
+          "label": "restore-memory",
+          "width": 390,
+          "height": 844,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "43f2ca31272d53e272bfb1584ac95a189faae916fcc751e55a44e06ab8314f96"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "43f2ca31272d53e272bfb1584ac95a189faae916fcc751e55a44e06ab8314f96"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-firefox-import.png",
+              "sha256": "323c977d772cebc99c729a20bfbea4897f85626cfe4cc248a0da0f3a51f05f47",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": 356,
+                "width": 356,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 114,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 70,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 111,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 90,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 324,
+                    "h": 39,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已从 ZIP 恢复 11 条本页临时记录",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "restore-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "reopened",
+              "total": 11,
+              "user": 1,
+              "digest": "43f2ca31272d53e272bfb1584ac95a189faae916fcc751e55a44e06ab8314f96"
+            },
+            {
+              "tag": "after-refusal",
+              "total": 11,
+              "user": 1,
+              "digest": "43f2ca31272d53e272bfb1584ac95a189faae916fcc751e55a44e06ab8314f96"
+            }
+          ],
+          "captures": [],
+          "badZip": "refused",
+          "denials": 0
+        }
+      ],
+      "errors": [],
+      "browser": "159.0",
+      "status": "SCOPED_RECOVERY_PASS"
+    },
+    {
+      "host": "pages",
+      "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+      "engine": "webkit",
+      "event": "b5b0ff5a4da109340b6cafd70b11613cc2855fd9",
+      "run": "49281265864",
+      "baseline": false,
+      "entry": "/PhysForge/assets/index-DiateJax.js",
+      "tree": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+      "profiles": [
+        {
+          "label": "start-memory",
+          "width": 1280,
+          "height": 720,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "32f176cd87e63f8b244b4731b892be0491fedfdf1ee554837f0f5f00ea7dd927"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "32f176cd87e63f8b244b4731b892be0491fedfdf1ee554837f0f5f00ea7dd927"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-webkit-initial.png",
+              "sha256": "dc57447256c1e9e9ddcead5db35500e49cbb98b8ad757763b7cca99d7614d8e2",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 148,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 434,
+                    "h": 24,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已收藏到本页临时资料",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "start-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "saved",
+              "total": 11,
+              "user": 1,
+              "digest": "c73fc5fec729d9f42e4b56a054dafb5a194de178bca6b33b246c6ea952fa7394"
+            },
+            {
+              "tag": "after-return",
+              "total": 11,
+              "user": 1,
+              "digest": "c73fc5fec729d9f42e4b56a054dafb5a194de178bca6b33b246c6ea952fa7394"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-webkit-interruption.png",
+              "sha256": "c8b05ea61b32d1c9989b50eb00968bab393831956b032747943bd0fe431ecfb5",
+              "geometry": {
+                "viewport": [
+                  1280,
+                  720
+                ],
+                "scroll": 838,
+                "width": 838,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 150,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 92,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 186,
+                    "h": 48,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 117,
+                    "h": 48,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "report": "暂时无法访问已连接的本地资料库。请恢复浏览器存储权限后重试，不要关闭页面。",
+          "declined": true,
+          "denials": 2
+        },
+        {
+          "label": "restore-memory",
+          "width": 390,
+          "height": 844,
+          "down": true,
+          "exports": [
+            {
+              "tag": "before",
+              "total": 11,
+              "user": 1,
+              "digest": "32f176cd87e63f8b244b4731b892be0491fedfdf1ee554837f0f5f00ea7dd927"
+            },
+            {
+              "tag": "after-access-back",
+              "total": 11,
+              "user": 1,
+              "digest": "32f176cd87e63f8b244b4731b892be0491fedfdf1ee554837f0f5f00ea7dd927"
+            }
+          ],
+          "captures": [
+            {
+              "name": "pages-webkit-import.png",
+              "sha256": "68537ceac125022d13e2bda81440939cd8440bbbd900f08a0188ae9d85b3b771",
+              "geometry": {
+                "viewport": [
+                  390,
+                  844
+                ],
+                "scroll": 356,
+                "width": 356,
+                "on": [
+                  {
+                    "id": "btn-vault-save",
+                    "w": 114,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-lesson-new",
+                    "w": 70,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "btn-vault-export-zip",
+                    "w": 113,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "sync",
+                    "w": 90,
+                    "h": 26,
+                    "contained": true
+                  },
+                  {
+                    "id": "vault-memory-only",
+                    "w": 324,
+                    "h": 39,
+                    "contained": true
+                  }
+                ]
+              }
+            }
+          ],
+          "msg": "已从 ZIP 恢复 11 条本页临时记录",
+          "warning": 1,
+          "lost": false,
+          "denials": 1
+        },
+        {
+          "label": "restore-persistent",
+          "width": 1280,
+          "height": 720,
+          "down": false,
+          "exports": [
+            {
+              "tag": "reopened",
+              "total": 11,
+              "user": 1,
+              "digest": "32f176cd87e63f8b244b4731b892be0491fedfdf1ee554837f0f5f00ea7dd927"
+            },
+            {
+              "tag": "after-refusal",
+              "total": 11,
+              "user": 1,
+              "digest": "32f176cd87e63f8b244b4731b892be0491fedfdf1ee554837f0f5f00ea7dd927"
+            }
+          ],
+          "captures": [],
+          "badZip": "refused",
+          "denials": 0
+        }
+      ],
+      "errors": [],
+      "browser": "27.2",
+      "status": "SCOPED_RECOVERY_PASS"
+    }
+  ],
+  "platform": [
+    {
+      "job": 151624416308,
+      "reports": [
+        {
+          "file": "artifacts/p03-benign-presenter-root/report.json",
+          "status": "PASS_SCOPED_REAL_DUAL_WINDOW",
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "base": null,
+          "checks": [
+            [
+              "actual base and JS entry confirmed",
+              true
+            ],
+            [
+              "real isolated presenter window contains no second simulation",
+              true
+            ],
+            [
+              "approved actual E04 classroom notes from primary",
+              true
+            ],
+            [
+              "actual playing time published by primary to second window",
+              true
+            ],
+            [
+              "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+              true
+            ],
+            [
+              "actual previous beat resets and pauses via approved authored deck",
+              true
+            ],
+            [
+              "closed primary leaves stale snapshot without active presenter controls",
+              true
+            ],
+            [
+              "zero page/HTTP/external errors",
+              true
+            ]
+          ],
+          "directRecorderCheck": null,
+          "pngCheck": null,
+          "webmCheck": null,
+          "mock": null
+        },
+        {
+          "file": "artifacts/p03-safe-export/report.json",
+          "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "base": null,
+          "checks": [],
+          "directRecorderCheck": {
+            "size": 14932,
+            "mimeType": "video/webm",
+            "isEbml": true,
+            "dataEvents": 7,
+            "track": {
+              "kind": "video",
+              "readyState": "ended",
+              "muted": false,
+              "supportsRequestFrame": true
+            },
+            "canvas": {
+              "width": 1366,
+              "height": 832,
+              "pixels": 967622
+            }
+          },
+          "pngCheck": {
+            "found": true,
+            "size": 121629,
+            "signature": [
+              137,
+              80,
+              78,
+              71
+            ]
+          },
+          "webmCheck": {
+            "found": true,
+            "size": 61895,
+            "type": "video/webm",
+            "isEbml": true
+          },
+          "mock": null
+        },
+        {
+          "file": "artifacts/pwa-vault/report.json",
+          "status": null,
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "base": "/",
+          "checks": [
+            [
+              "real service worker controls route and precache",
+              true
+            ],
+            [
+              "real UI saves one IndexedDB record",
+              true
+            ],
+            [
+              "offline reload still controlled",
+              true
+            ],
+            [
+              "IndexedDB exact persisted record after offline reload",
+              true
+            ],
+            [
+              "actual offline UI ZIP download",
+              true
+            ],
+            [
+              "offline lazy model switch and new real record",
+              true
+            ],
+            [
+              "fresh context actual ZIP import restores exact user record",
+              true
+            ],
+            [
+              "import persisted after fresh reload",
+              true
+            ],
+            [
+              "zero page/console/external/HTTP errors",
+              true
+            ]
+          ],
+          "directRecorderCheck": null,
+          "pngCheck": null,
+          "webmCheck": null,
+          "mock": null
+        },
+        {
+          "file": "synthetic/byok-audit/report.json",
+          "status": null,
+          "product": null,
+          "base": null,
+          "checks": [
+            "NOT_RUN",
+            "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+            "PASS",
+            "NOT_RUN: user must enter own key"
+          ],
+          "directRecorderCheck": null,
+          "pngCheck": null,
+          "webmCheck": null,
+          "mock": {
+            "gets": 2,
+            "posts": 2,
+            "unexpected": 0
+          }
+        },
+        {
+          "file": "synthetic/p03-vault-async/report.json",
+          "status": null,
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "base": "/",
+          "checks": [
+            "PASS_OLD_RESULT_DISCARDED",
+            "PASS_CURRENT_READ_REMAINS_BUSY",
+            "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+            "NO_REQUESTS",
+            "NOT_RUN"
+          ],
+          "directRecorderCheck": null,
+          "pngCheck": null,
+          "webmCheck": null,
+          "mock": null
+        }
+      ],
+      "site": {
+        "source": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "base": "/",
+        "entry": "/assets/index-xB5phNAL.js",
+        "gzip": 347534,
+        "count": 653,
+        "manifestSha256": "7b70ffefac0240861884c07d488ce0d6f61ca8901f430bf4a5c996d16c9b0816",
+        "ruler": [
+          "assets/RulerToolboxOverlay-D5nNQDGx.js"
+        ],
+        "initialScripts": [
+          "/assets/index-xB5phNAL.js",
+          "/registerSW.js"
+        ]
+      },
+      "roundTrip": {
+        "base": "/",
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "status": "VERIFIED_SYNTHETIC",
+        "failed": [],
+        "outside": [],
+        "errors": [],
+        "synthetic": true,
+        "productionTouched": false,
+        "phases": [
+          {
+            "tag": "R18 UI save and independent backup",
+            "ok": true,
+            "entry": "/assets/index-Bh1uVL8r.js",
+            "data": {
+              "user": 1,
+              "userHash": "1802e831f1d569ae2bbe0f25f584e9523fafb39e0dc1d2147769edd160689f6a",
+              "builtins": 10
+            },
+            "backup": "d2fbfb2df0a18d2b6734fc0e8f73489ec7761020fbf5b6b24b386d843492d2b9"
+          },
+          {
+            "tag": "R18 → candidate, existing origin and DB, no purge",
+            "ok": true,
+            "entry": "/assets/index-xB5phNAL.js",
+            "data": {
+              "user": 1,
+              "userHash": "1802e831f1d569ae2bbe0f25f584e9523fafb39e0dc1d2147769edd160689f6a",
+              "builtins": 11
+            },
+            "backup": null
+          },
+          {
+            "tag": "candidate offline save and new lesson search",
+            "ok": true,
+            "entry": "/assets/index-xB5phNAL.js",
+            "data": {
+              "user": 2,
+              "userHash": "36126b9f821e9f17bb9a9a39ef730a49c5ef50e3443c8fac5a369d07021f4478",
+              "builtins": 11
+            },
+            "backup": "c53c63bccf487543463ebae4445f83cf5d0f6fd59c8149541c441112c2baaeeb"
+          },
+          {
+            "tag": "candidate → R18, same cache scope and same DB",
+            "ok": true,
+            "entry": "/assets/index-Bh1uVL8r.js",
+            "data": {
+              "user": 2,
+              "userHash": "36126b9f821e9f17bb9a9a39ef730a49c5ef50e3443c8fac5a369d07021f4478",
+              "builtins": 11
+            },
+            "backup": null
+          },
+          {
+            "tag": "fresh ZIP restore into r18",
+            "ok": true,
+            "entry": "/assets/index-Bh1uVL8r.js",
+            "data": {
+              "user": 2,
+              "userHash": "36126b9f821e9f17bb9a9a39ef730a49c5ef50e3443c8fac5a369d07021f4478",
+              "builtins": 10
+            },
+            "backup": null
+          },
+          {
+            "tag": "fresh ZIP restore into candidate",
+            "ok": true,
+            "entry": "/assets/index-xB5phNAL.js",
+            "data": {
+              "user": 1,
+              "userHash": "1802e831f1d569ae2bbe0f25f584e9523fafb39e0dc1d2147769edd160689f6a",
+              "builtins": 10
+            },
+            "backup": null
+          },
+          {
+            "tag": "second forward migration, offline after reload",
+            "ok": true,
+            "entry": "/assets/index-xB5phNAL.js",
+            "data": {
+              "user": 2,
+              "userHash": "36126b9f821e9f17bb9a9a39ef730a49c5ef50e3443c8fac5a369d07021f4478",
+              "builtins": 11
+            },
+            "backup": null
+          }
+        ]
+      }
+    },
+    {
+      "job": 151624415894,
+      "reports": [
+        {
+          "file": "artifacts/p03-benign-presenter-pages/report.json",
+          "status": "PASS_SCOPED_REAL_DUAL_WINDOW",
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "base": null,
+          "checks": [
+            [
+              "actual base and JS entry confirmed",
+              true
+            ],
+            [
+              "real isolated presenter window contains no second simulation",
+              true
+            ],
+            [
+              "approved actual E04 classroom notes from primary",
+              true
+            ],
+            [
+              "actual playing time published by primary to second window",
+              true
+            ],
+            [
+              "real blackout toggles on/off in primary, synchronizes disabling laser affordance",
+              true
+            ],
+            [
+              "actual previous beat resets and pauses via approved authored deck",
+              true
+            ],
+            [
+              "closed primary leaves stale snapshot without active presenter controls",
+              true
+            ],
+            [
+              "zero page/HTTP/external errors",
+              true
+            ]
+          ],
+          "directRecorderCheck": null,
+          "pngCheck": null,
+          "webmCheck": null,
+          "mock": null
+        },
+        {
+          "file": "artifacts/p03-safe-export/report.json",
+          "status": "PASS_SCOPED_REAL_EXPORTS_AND_HYBRID_CAMERA",
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "base": null,
+          "checks": [],
+          "directRecorderCheck": {
+            "size": 12223,
+            "mimeType": "video/webm",
+            "isEbml": true,
+            "dataEvents": 6,
+            "track": {
+              "kind": "video",
+              "readyState": "ended",
+              "muted": false,
+              "supportsRequestFrame": true
+            },
+            "canvas": {
+              "width": 1366,
+              "height": 832,
+              "pixels": 967622
+            }
+          },
+          "pngCheck": {
+            "found": true,
+            "size": 120288,
+            "signature": [
+              137,
+              80,
+              78,
+              71
+            ]
+          },
+          "webmCheck": {
+            "found": true,
+            "size": 78968,
+            "type": "video/webm",
+            "isEbml": true
+          },
+          "mock": null
+        },
+        {
+          "file": "artifacts/pwa-vault/report.json",
+          "status": null,
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "base": "/PhysForge/",
+          "checks": [
+            [
+              "real service worker controls route and precache",
+              true
+            ],
+            [
+              "real UI saves one IndexedDB record",
+              true
+            ],
+            [
+              "offline reload still controlled",
+              true
+            ],
+            [
+              "IndexedDB exact persisted record after offline reload",
+              true
+            ],
+            [
+              "actual offline UI ZIP download",
+              true
+            ],
+            [
+              "offline lazy model switch and new real record",
+              true
+            ],
+            [
+              "fresh context actual ZIP import restores exact user record",
+              true
+            ],
+            [
+              "import persisted after fresh reload",
+              true
+            ],
+            [
+              "zero page/console/external/HTTP errors",
+              true
+            ]
+          ],
+          "directRecorderCheck": null,
+          "pngCheck": null,
+          "webmCheck": null,
+          "mock": null
+        },
+        {
+          "file": "synthetic/byok-audit/report.json",
+          "status": null,
+          "product": null,
+          "base": null,
+          "checks": [
+            "NOT_RUN",
+            "NOT_RUN_REAL_NETWORK_FORBIDDEN",
+            "PASS",
+            "NOT_RUN: user must enter own key"
+          ],
+          "directRecorderCheck": null,
+          "pngCheck": null,
+          "webmCheck": null,
+          "mock": {
+            "gets": 2,
+            "posts": 2,
+            "unexpected": 0
+          }
+        },
+        {
+          "file": "synthetic/p03-vault-async/report.json",
+          "status": null,
+          "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+          "base": "/PhysForge/",
+          "checks": [
+            "PASS_OLD_RESULT_DISCARDED",
+            "PASS_CURRENT_READ_REMAINS_BUSY",
+            "PASS_LATEST_CIPHERTEXT_WINS_AND_REMOVAL_REMAINS_LOCKED",
+            "NO_REQUESTS",
+            "NOT_RUN"
+          ],
+          "directRecorderCheck": null,
+          "pngCheck": null,
+          "webmCheck": null,
+          "mock": null
+        }
+      ],
+      "site": {
+        "source": "e47e52f0b781c2a47c97b93ed25fdf32440b6c83",
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-DiateJax.js",
+        "gzip": 347549,
+        "count": 653,
+        "manifestSha256": "72158347596cf81a9969e2e4dbb4c6b51cbd930548f24ec332111387aad643cc",
+        "ruler": [
+          "assets/RulerToolboxOverlay-qMKFGjY5.js"
+        ],
+        "initialScripts": [
+          "/PhysForge/assets/index-DiateJax.js",
+          "/PhysForge/registerSW.js"
+        ]
+      },
+      "roundTrip": {
+        "base": "/PhysForge/",
+        "product": "22d4fe86e2fc77743ea318e8f4ac005b49fc6ad7",
+        "status": "VERIFIED_SYNTHETIC",
+        "failed": [],
+        "outside": [],
+        "errors": [],
+        "synthetic": true,
+        "productionTouched": false,
+        "phases": [
+          {
+            "tag": "R18 UI save and independent backup",
+            "ok": true,
+            "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+            "data": {
+              "user": 1,
+              "userHash": "7e87f1cde66a86be9f26d7e5e60d53784e6db8dc3c4a373657a4b110fa310e70",
+              "builtins": 10
+            },
+            "backup": "9b5874c22c6824732f79651f81687c7ea341c93839b903e76b2e0649db050723"
+          },
+          {
+            "tag": "R18 → candidate, existing origin and DB, no purge",
+            "ok": true,
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "data": {
+              "user": 1,
+              "userHash": "7e87f1cde66a86be9f26d7e5e60d53784e6db8dc3c4a373657a4b110fa310e70",
+              "builtins": 11
+            },
+            "backup": null
+          },
+          {
+            "tag": "candidate offline save and new lesson search",
+            "ok": true,
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "data": {
+              "user": 2,
+              "userHash": "4d26d8bb7454c26a976930214778ae52b533873ed5a70600280d7a6c291489ed",
+              "builtins": 11
+            },
+            "backup": "c5e100baa848fdeb57f7bf1a3794c743dea782512c220fa0095fae1abf6bbaf6"
+          },
+          {
+            "tag": "candidate → R18, same cache scope and same DB",
+            "ok": true,
+            "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+            "data": {
+              "user": 2,
+              "userHash": "4d26d8bb7454c26a976930214778ae52b533873ed5a70600280d7a6c291489ed",
+              "builtins": 11
+            },
+            "backup": null
+          },
+          {
+            "tag": "fresh ZIP restore into r18",
+            "ok": true,
+            "entry": "/PhysForge/assets/index-C4-ceRxQ.js",
+            "data": {
+              "user": 2,
+              "userHash": "4d26d8bb7454c26a976930214778ae52b533873ed5a70600280d7a6c291489ed",
+              "builtins": 10
+            },
+            "backup": null
+          },
+          {
+            "tag": "fresh ZIP restore into candidate",
+            "ok": true,
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "data": {
+              "user": 1,
+              "userHash": "7e87f1cde66a86be9f26d7e5e60d53784e6db8dc3c4a373657a4b110fa310e70",
+              "builtins": 10
+            },
+            "backup": null
+          },
+          {
+            "tag": "second forward migration, offline after reload",
+            "ok": true,
+            "entry": "/PhysForge/assets/index-DiateJax.js",
+            "data": {
+              "user": 2,
+              "userHash": "4d26d8bb7454c26a976930214778ae52b533873ed5a70600280d7a6c291489ed",
+              "builtins": 11
+            },
+            "backup": null
+          }
+        ]
+      }
+    }
+  ],
+  "runs": {
+    "diagnostic": 49280540894,
+    "unitsAndWeb": 49280951271,
+    "verified": 49281265864,
+    "platform": 49281265814
+  },
+  "interpretation": "On initial unavailability the store is intentionally memory-only until page teardown: restore via downloaded ZIP in a fresh working context. An already persistent session now refuses false-success writes/empty backups on temporary denial. Digests cover the serialized records, not the transport ZIP. Errors are simulated access conditions; actual UI, browser databases, ZIPs, navigation and downloads.",
+  "verifiedAssertions": {
+    "scenarios": 24,
+    "byBaseAndEngine": 4,
+    "errorSetEmpty": true,
+    "retainedSameDigest": 24,
+    "restoredZIP": true,
+    "syntheticMigrationPhases": 14,
+    "realUserData": false
+  }
+}
