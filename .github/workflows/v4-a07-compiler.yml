@@ -406,7 +406,7 @@ jobs:
           python3 "$PF_KIT/meter.py" install pnpm install --frozen-lockfile
           node -v; pnpm -v; python3 -V
           git diff --exit-code -- package.json pnpm-lock.yaml pnpm-workspace.yaml
-      - name: Compare clean, adjacent approved output, and isolated temporary tree
+      - name: Hold the verified classroom peer just before temp cleanup; compare exact output with and without exclusion
         working-directory: code
         run: |
           set -euo pipefail
@@ -433,7 +433,8 @@ jobs:
           def build(row,label,must_match):
               path=(folder/(label+'.html')).resolve()
               assert not path.exists()
-              subprocess.run(['node',str(root/'export.mjs'),'--model',row['model'],'--preset',row['preset'],'--out',str(path)],timeout=150,check=True)
+              entry=root/('capture.mjs' if label=='neighbor' else 'export.mjs')
+              subprocess.run(['node',str(entry),'--model',row['model'],'--preset',row['preset'],'--out',str(path)],timeout=150,check=True)
               data=path.read_bytes()
               parts={}
               for tag in [b'style',b'script']:
@@ -447,15 +448,29 @@ jobs:
               if must_match:assert same
               return data
           first=build(test,'clean',True)
-          neighbor=build(peer,'neighbor',True)
+          # The first control used the final compressed classroom lesson. The actual
+          # neighbour is seen before its final transport wrapping. Keep just that one
+          # generated file in place by omitting only final temp cleanup in a throwaway copy.
+          entry=root/'capture.mjs'
+          assert not entry.exists() and not entry.is_symlink()
+          source=(root/'export.mjs').read_text()
+          remove='  fs.rmSync(tempOutDir, { recursive: true, force: true });'
+          assert source.count(remove)==2
+          pre,sep,post=source.rpartition(remove)
+          assert 'let builtHtml = fs.readFileSync(builtHtmlPath' in pre and sep
+          entry.write_text(pre+post)
+          try:neighbor=build(peer,'neighbor',True)
+          finally:entry.unlink()
           ghost=root/'.tmp-build'/'mech-free-sandbox'/'index.html'
-          ghost.parent.mkdir(exist_ok=False,parents=True)
-          ghost.write_bytes(neighbor)
+          assert ghost.is_file() and not ghost.is_symlink()
+          raw=ghost.read_bytes()
+          print('A07_BEFORE_WRAP',json.dumps(dict(bytes=len(raw),sha256=sha(raw))))
+          assert raw!=neighbor
           drift=build(test,'visible-neighbor',False)
-          assert sha(ghost.read_bytes())==peer['sha256']
+          assert ghost.read_bytes()==raw
           ignored.write_text('/.tmp-build/\n')
           isolated=build(test,'ignore-generated-only',True)
-          assert sha(ghost.read_bytes())==peer['sha256']
+          assert ghost.read_bytes()==raw
           ignored.unlink()
           again=build(test,'control-again',False)
           assert again==drift and first==isolated
