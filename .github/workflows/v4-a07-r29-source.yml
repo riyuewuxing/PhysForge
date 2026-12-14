@@ -35,6 +35,7 @@ jobs:
           git -C pin config --local core.sparseCheckoutCone false
           test "$(git -C pin sparse-checkout list)" = '/docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json'
           test "$(git -C pin hash-object docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json)" = "$(git -C pin rev-parse HEAD:docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json)"
+          test "$(git -C pin rev-parse HEAD:docs/final-parallel/astra-cloud-completion-a07-20261214/delivery/a07/kit/TARGET_R29.json)" = 1738db196810a2bcba080cfaa2dace8e915c48fe
           test "$(df --output=avail -B1 . | tail -1)" -gt 5368709120
           test "$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)" -gt 4194304
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -432,7 +433,19 @@ jobs:
           test "$(jq -r .gzip evidence/pages.json)" = 347549
       - name: Rebuild native lessons against 225 immutable per-file checks
         working-directory: code
-        run: python3 "$PF_KIT/meter.py" native python3 "$PF_KIT/verified-lessons.py"
+        run: |
+          set -euo pipefail
+          # One compiler's short-lived output is not a source for the other.
+          # Restrict only the generated folder in this fresh working tree.
+          exporter=apps/singlefile-exporter
+          test ! -e "$exporter/.gitignore" && test ! -L "$exporter/.gitignore"
+          test ! -e "$exporter/.tmp-build" && test ! -L "$exporter/.tmp-build"
+          test -z "$(git ls-files -- "$exporter/.gitignore" "$exporter/.tmp-build")"
+          printf '%s\n' '/.tmp-build/' > "$exporter/.gitignore"
+          git check-ignore -q "$exporter/.tmp-build/example/index.html"
+          test "$(cat "$exporter/.gitignore")" = '/.tmp-build/'
+          python3 "$PF_KIT/meter.py" native python3 "$PF_KIT/verified-lessons.py"
+          git diff --exit-code -- "$exporter"
       - name: Exact tree, source metadata and deterministic assembly
         working-directory: code
         run: python3 "$PF_KIT/meter.py" assembly python3 "$PF_KIT/assemble.py"
@@ -467,16 +480,10 @@ jobs:
           pin=dict(product=a['source'],root=a['web']['root']['manifestSha256'],pages=a['web']['pages']['manifestSha256'],
             xz=v['xz']['sha256'],xzBytes=v['xz']['bytes'],bytes=v['unpacked']['logical'],members=a['members'],
             pnpm=a['lock'],manifest=a['manifest'],largest=16000000,index=a['index'])
-          if target=={'calibrate':a['source']}:
-              print('A07_OBSERVATION_ONLY: bind this first run before creating a transport')
-              publish=False
-          else:
-              assert pin==target, 'independent source reproduction differs, no upload'
-              print('A07_INDEPENDENT_MATCH')
-              publish=True
+          assert pin==target, 'independent source reproduction differs, no upload'
+          print('A07_INDEPENDENT_MATCH')
           P('evidence/lock.json').write_text(json.dumps(pin,indent=2)+'\n')
           print('A07_LOCK',json.dumps(pin))
-          with open(os.environ['GITHUB_ENV'],'a') as f: print('A07_PUBLISH_ARTIFACT='+('yes' if publish else 'no'),file=f)
           PY
           python3 "$PF_KIT/verify.py" --lock evidence/lock.json distribution/*.tar.xz classroom
           # Exercise false-positive guards on disposable one-member fixtures.
@@ -502,7 +509,9 @@ jobs:
               else: raise ValueError('unexpected acceptance')
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: env.A07_PUBLISH_ARTIFACT == 'yes'
+        # Recipe verification is not another request to store the 90-day package.
+        if: >-
+          success() && github.event.head_commit.message == 'A07: recover the pinned R29 distribution'
         with:
           name: PhysForge-independent-22d4fe86e2fc
           path: code/distribution/PhysForge-V4-independent-22d4fe86e2fc.tar.xz
