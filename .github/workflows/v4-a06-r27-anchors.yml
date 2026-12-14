@@ -1,0 +1,149 @@
+name: 'PhysForge A06 · r27-anchors'
+on:
+  push:
+    branches: ['cloud/v4-astra-final-closure-a06-20261214']
+    paths: ['.github/workflows/v4-a06-r27-anchors.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: '1fe43e9b3d25bb55c1d6b7aca92a2d5159b103b9'
+  PF_ART_SOURCE: '011154c9a2f385334e522d54b44fe1ca6f1977e9'
+  PF_QA: 'docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa'
+  PF_PREVIOUS: 'docs/final-parallel/astra-remaining-closure-20261214/delivery/a05'
+  PF_KIT: 'docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit'
+  PF_PHASE: 'r27-anchors'
+  PF_MM_PHASE: candidate
+  PF_HOST: pages
+  PF_BROWSER: chromium
+  CI: 'true'
+jobs:
+  browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 36
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane: ["anchors","gold-pages","gold-root","sizes","E08","firefox","webkit"]
+    env:
+      PF_LANE: '${{ matrix.lane }}'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/scope.json
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/server.mjs
+            /docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/g29_browser.mjs
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/mount.mjs
+            /docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/stage.mjs
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/boundaries.mjs
+            /docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/four.mjs
+            /docs/ui-benchmark/01_workbench_em.png
+            /docs/ui-benchmark/02_optics_clean.png
+            /docs/ui-benchmark/03_circuit_mna.png
+            /docs/ui-benchmark/04_fullscreen_3d.png
+      - name: Reject unexpected scope or repository before installing test dependencies
+        run: |
+          set -euo pipefail
+          trap 'echo "preflight failed at line $LINENO"' ERR
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-astra-final-closure-a06-20261214
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:pnpm-lock.yaml)" = 6dddf59a57557fb66e040ae4a11099a5794f7b9b
+          test ! -e simulations && test ! -e apps && test ! -e packages && test ! -e content
+          git config --local core.sparseCheckoutCone false
+          test "$(git config --get core.sparseCheckout)" = true
+          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git sparse-checkout list | wc -l)" = 13
+          for p in package.json pnpm-lock.yaml docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/scope.json docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/server.mjs docs/final-parallel/astra-final-closure-20261213/delivery/a04/qa/g29_browser.mjs docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/mount.mjs docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/qa/stage.mjs docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/boundaries.mjs docs/final-parallel/astra-final-closure-a06-20261214/delivery/a06/kit/four.mjs docs/ui-benchmark/01_workbench_em.png docs/ui-benchmark/02_optics_clean.png docs/ui-benchmark/03_circuit_mna.png docs/ui-benchmark/04_fullscreen_3d.png; do
+            git sparse-checkout list | grep -Fxq "/$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
+          done
+          mkdir -p evidence artifacts
+          printf '%s\n' "$GITHUB_SHA" "$PF_UI_PRODUCT" "$PF_ART_SOURCE" > evidence/source
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
+        with: {version: '10.34.10'}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Locked browser test runtime
+        run: |
+          set -euo pipefail
+          pnpm install --ignore-scripts --frozen-lockfile
+          node -p 'require("playwright/package.json").version'
+          google-chrome --version
+      - name: Pin the exact public artifact; reject partial extraction before mount
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pkg="$RUNNER_TEMP/16721348427.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16721348427/zip" >"$pkg"
+          test "$(stat -c %s "$pkg")" = 41989305
+          printf '%s  %s\n' 'c365a2dedbba83165b84ac0fa08043898c78e191c52a24eef3bf7f31ef762411' "$pkg" | sha256sum -c -
+          unzip -tq "$pkg"
+          unzip -q "$pkg" -d bound
+          test -s bound/products/pages.json
+          test -s bound/products/root.json
+      - name: Verify every mounted byte and run the selected real-browser controls
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq; sudo apt-get install -y -qq fonts-noto-cjk python3-pil > fonts.log
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)
+          fc-match 'Noto Sans CJK SC'
+          if [[ "$PF_LANE" = *-root ]]; then export PF_HOST=root; fi
+          if [ "$PF_HOST" = pages ]; then export PF_E2E_BASE_PATH=/PhysForge/; else export PF_E2E_BASE_PATH=/; fi
+          node "$PF_KIT/mount.mjs" link
+          export PF_SHELL_EXPECTED_ENTRY=$(jq -er .entry evidence/mount.json)
+          case "$PF_LANE" in
+            gold-*)
+              export PF_KEYS='["em-induction-double-rod/single-rod-battery-drive","builder-optics-ray/tir-water-air","builder-circuit-mna/divider-lamp-measurement","em-3d-magnetic-fields/finite-solenoid-3d"]'
+              node "$PF_KIT/four.mjs"
+              jq -c '.rows[]|{id,ok,reference,images,interface,divider,bearings}' evidence/report.json
+              if [ "$PF_HOST" = pages ]; then
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import io,base64
+          for p in sorted(Path('evidence').glob('*-paired.png')):
+            im=Image.open(p).convert('RGB')
+            im.thumbnail((1650,524))
+            stream=io.BytesIO(); im.save(stream,'JPEG',quality=84)
+            for i,s in enumerate(range(0,len(stream.getvalue()),6000)):
+                print('PF_VIEW',p.name,i,base64.b64encode(stream.getvalue()[s:s+6000]).decode())
+          PY
+          fi
+              ;;
+            firefox|webkit)
+              export PF_BROWSER="$PF_LANE" PF_LANE=cross
+              pnpm exec playwright install --with-deps "$PF_BROWSER"
+              xvfb-run -a -s '-screen 0 1920x1200x24' node "$PF_KIT/boundaries.mjs"
+              ;;
+            desktop|short)
+              node "$PF_KIT/boundaries.mjs"
+              ;;
+            *)
+              node "$PF_PREVIOUS/qa/stage.mjs"
+              ;;
+          esac
+          for report in artifacts/*/report.json; do
+            if test -f "$report"; then
+              jq -c '.rows[]|{key,width,height,status,preset:.images[0].preset,raw:.images[0].raw,net:.images[0].net,sha:.images[0].sha256,clock,direct,slider}' "$report"
+            fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a06-r27-anchors-${{ matrix.lane }}
+          path: |
+            evidence/
+            artifacts/
+          retention-days: 30
+          if-no-files-found: error
