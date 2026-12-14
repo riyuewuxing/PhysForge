@@ -1,0 +1,102 @@
+{
+  "source": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+  "runner": "cf5d0816ed0460ff9aa1c0dd691fc2ae2649890b",
+  "run": 49275722849,
+  "job": 151605254499,
+  "fixture": "Canonical inner archive generated from GitHub source. Recovery test consumed this output, not a build dependency. The command needs any byte-identical copy, including one freshly regenerated; no previous Web artifact, account, or source worktree.",
+  "summary": {
+    "tests": [
+      {
+        "product": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+        "checked": 1551,
+        "selected": 4,
+        "bytes": 2118229,
+        "course": "thermo-cycles-kinetic-md/md-400-pollen",
+        "site": null,
+        "profile": "FULL_ADVANCE",
+        "seconds": 2.669,
+        "use": "only after success; independent classroom candidate, no release",
+        "sha256": "1ef49bea9e4f3074684ab0cae92b2d0028fe39b63acc6fc25498418a829ef15c",
+        "allocated": 2129920
+      },
+      {
+        "product": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+        "checked": 1551,
+        "selected": 656,
+        "bytes": 34038100,
+        "course": null,
+        "site": "root",
+        "profile": null,
+        "seconds": 2.877,
+        "use": "only after success; independent classroom candidate, no release",
+        "sha256": "07591955e3a39ad926bfdc90fe5bba0d6d289f8edbc1d02d530ebb8f9fd610b9",
+        "allocated": 35381248
+      },
+      {
+        "product": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+        "checked": 1551,
+        "selected": 656,
+        "bytes": 34038900,
+        "course": null,
+        "site": "pages",
+        "profile": null,
+        "seconds": 2.845,
+        "use": "only after success; independent classroom candidate, no release",
+        "sha256": "dd75f8ab4b7bced8afa26a19a9267ee9d8a8d419292f91d0270ed4d9a461f92e",
+        "allocated": 35385344
+      },
+      {
+        "product": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+        "checked": 1551,
+        "selected": 1313,
+        "bytes": 68229297,
+        "course": null,
+        "site": "qa",
+        "profile": null,
+        "seconds": 2.979,
+        "use": "only after success; independent classroom candidate, no release",
+        "sha256": {
+          "root": "07591955e3a39ad926bfdc90fe5bba0d6d289f8edbc1d02d530ebb8f9fd610b9",
+          "pages": "dd75f8ab4b7bced8afa26a19a9267ee9d8a8d419292f91d0270ed4d9a461f92e"
+        },
+        "allocated": 70922240
+      }
+    ],
+    "refused": [
+      [
+        "occupied",
+        "choose a new output folder under an existing directory"
+      ],
+      [
+        "link",
+        "choose a new output folder under an existing directory"
+      ],
+      [
+        "unlisted",
+        "unlisted course"
+      ],
+      [
+        "tamper",
+        "envelope SHA-256"
+      ]
+    ],
+    "tool": "0a82e96ff68c87dde590de1d9e1d10e7699d392aed070acd4635c6cd47095e0c",
+    "rssMaxKiB": 128672
+  },
+  "remount": [
+    {
+      "product": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+      "manifestSha256": "07591955e3a39ad926bfdc90fe5bba0d6d289f8edbc1d02d530ebb8f9fd610b9",
+      "entry": "/assets/index-B6YCgLu9.js",
+      "count": 653,
+      "gzip": 347533
+    },
+    {
+      "product": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+      "manifestSha256": "dd75f8ab4b7bced8afa26a19a9267ee9d8a8d419292f91d0270ed4d9a461f92e",
+      "entry": "/PhysForge/assets/index-BDXhetQV.js",
+      "count": 653,
+      "gzip": 347569
+    }
+  ]
+}

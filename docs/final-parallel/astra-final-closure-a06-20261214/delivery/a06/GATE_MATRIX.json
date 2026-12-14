@@ -1,0 +1,263 @@
+{
+  "source": "80cece2224deafba2aeb2c10df3757ddfe8b5f67",
+  "webBuildEvent": "486080f2541bd45a79fc17d212618e84a68d84b2",
+  "prior": "docs/final-parallel/astra-remaining-closure-20261214/delivery/a05/GATE_MATRIX.json",
+  "binding": "Inherit named prior methods and only evidence on unchanged dependency sets. Run IDs are incremental observations; failures and controls are not passes. RUN_INDEX.json resolves run→commit/job/artifact; products and workflow events are different SHAs.",
+  "cloud": 18,
+  "external": 1,
+  "formal": false,
+  "gates": {
+    "A": {
+      "name": "全预设原始责任及适用 Web/HTML 入口",
+      "cloud": true,
+      "original": "ORIGINAL_33_NOT_EXECUTED",
+      "classroom": "PROFILE_ONLY",
+      "description": "194 整族、26 限定、5 首帧。225 个允许项独立文件与 R22 SHA 相同；225 个桌面默认、225 个平板默认有分版本适用域约束。真实冷开并非重新签收 675。",
+      "evidence": "SCOPE.json",
+      "runs": [
+        49216994412,
+        49223361286,
+        49225008552,
+        49226004829,
+        49274696010
+      ]
+    },
+    "B": {
+      "name": "四尺度及课堂视口/投影样式",
+      "cloud": true,
+      "original": "296_OF_344_ORIGINAL",
+      "classroom": "SCOPED_GEOMETRY_EXCEPTIONS",
+      "description": "桌面 1024×571 全量净面积 + 平板竖屏全量默认 + 3840 等边界实测；不改变历史尺度、手机或离线要求。",
+      "evidence": "R24_SURFACE.json; R27_COMPACT.json; R28_VALIDATION.json",
+      "runs": [
+        49216994412,
+        49223361286,
+        49224562117,
+        49224562076
+      ]
+    },
+    "C": {
+      "name": "物理事件与实时读数一致",
+      "cloud": true,
+      "original": "PROFILE_ONLY",
+      "classroom": "PROFILE_ONLY",
+      "description": "原事件、热学取样和物理验证继续有效。补空间场 9 项 × 双基址、能量、正交与解析界及反例；没有扩大许可或自动给出新科学签字。",
+      "evidence": "SPATIAL.json; R28_VALIDATION.json",
+      "runs": [
+        49220052978,
+        49221794255,
+        49224562117
+      ]
+    },
+    "D": {
+      "name": "连续动画/混合相机/图表及复位",
+      "cloud": true,
+      "original": "NO_RATE_CLEARANCE",
+      "classroom": "RATE_OPEN",
+      "description": "30 项附加复查；空间场全拖尾与指针实测，独立像素/显示/引擎时钟不可混计。",
+      "evidence": "R24_SURFACE.json; CLOCKS.json; R28_VALIDATION.json",
+      "runs": [
+        49216994412,
+        49219475202,
+        49220633533,
+        49224562070
+      ]
+    },
+    "E": {
+      "name": "主体比例、组合布局、图例与四金图",
+      "cloud": true,
+      "original": "AREA_BELOW_ORIGINAL_AND_GOLD_OPEN",
+      "classroom": "ORIGINAL_RED_TWO_NARROW_DECISIONS",
+      "description": "仅在两份决定的精确范围标为例外；原分母、阈值、四图均不改动。小屏可达和免裁切不代表面积达标。",
+      "evidence": "DESKTOP_DECISION.json; TABLET_DECISION.json; R28_VALIDATION.json",
+      "runs": [
+        49215955759,
+        49221241624,
+        49224310186,
+        49224562117
+      ]
+    },
+    "F": {
+      "name": "真实双端本地交互和公共功能",
+      "cloud": true,
+      "original": "PROFILE_ONLY",
+      "classroom": "PROFILE_ONLY",
+      "description": "原 2640 件与独立证据只按未变闭包复用；R25 追加 180 件输出取证（非新增课数）；最终版做双基址平台动作、断网及恢复。",
+      "evidence": "EXPORTS.json; R28_VALIDATION.json; R28_RESTORE.json",
+      "runs": [
+        49218366014,
+        49224310184,
+        49225008552,
+        49226004829,
+        49274696010
+      ]
+    },
+    "G": {
+      "name": "独立物理原则、禁止降门禁",
+      "cloud": true,
+      "original": "NO_NEW_SCIENCE_SIGNATURE",
+      "classroom": "PROTECTED_BOUNDS",
+      "description": "严格按身份 + 许可 + 哈希关联；30 项只补审查材料，不签名。拒绝越权夹具与不可执行条目。",
+      "evidence": "SCOPE.json; SPATIAL.json",
+      "runs": [
+        49216994412,
+        49221794255
+      ]
+    },
+    "T02-R": {
+      "name": "R19 及真实工作台多视口",
+      "cloud": true,
+      "original": "AREA_BELOW_ORIGINAL",
+      "classroom": "ORIGINAL_RED_DESKTOP_AND_TABLET_EXCEPTIONS",
+      "description": "热学七课文件逐件比对；可操纵性和仪表保留。静/动面积未达到原 85%/72%。",
+      "evidence": "R24_SURFACE.json; R27_COMPACT.json; R28_VALIDATION.json",
+      "runs": [
+        49216994412,
+        49223361286,
+        49224562117
+      ]
+    },
+    "T03": {
+      "name": "公共 UI、镜头、动力阶段和 P0",
+      "cloud": true,
+      "original": "PROFILE_ONLY",
+      "classroom": "SCOPED_FIXES_VALIDATED",
+      "description": "紧凑相机、三维视角检查、触控面板及纵向可达性已修正；保留未证外设。",
+      "evidence": "R27_COMPACT.json; R28_VALIDATION.json",
+      "runs": [
+        49223063245,
+        49224310218,
+        49224310186,
+        49224562076
+      ]
+    },
+    "T04–T07": {
+      "name": "模型族、原台账每个剩余项目",
+      "cloud": true,
+      "original": "176_OF_258",
+      "classroom": "REVIEW_SET_NOT_SIGNED",
+      "description": "82 的 56 行可实名绑定；另 26 仅保留汇总。原 220 与 82 并 248 中 222 有许可。",
+      "evidence": "SCOPE.json",
+      "runs": [
+        49216994412,
+        49223361286
+      ]
+    },
+    "T08": {
+      "name": "固定 SHA 及发布准备",
+      "cloud": true,
+      "original": "NO_RELEASE_AUTHORITY_OR_PRODUCTION_ROLLBACK",
+      "classroom": "CANDIDATE_ONLY",
+      "description": "R18 课堂预览恢复；R28 仅候选。旧混合生产原件、授权和真实档案不足，不推送生产。",
+      "evidence": "R18_RESTORE.json; R28_RESTORE.json; HANDOFF.md; R28_SELECT.json",
+      "runs": [
+        49214821300,
+        49220137354,
+        49225008552,
+        49226004829,
+        49274696010,
+        49275722849
+      ]
+    },
+    "L3.unit": {
+      "name": "类型、单测、发现性",
+      "cloud": true,
+      "original": "ORIGINAL_MIXED_TS2322_NOT_RERUN",
+      "classroom": "SCOPED_PASS",
+      "description": "授权类型与 227 文件发现性一致、1444/1444；原 3 处 TS2322 未作替换声明。",
+      "evidence": "R28_VALIDATION.json",
+      "runs": [
+        49224127419
+      ]
+    },
+    "L3.pack": {
+      "name": "verify:packs / scenes / vault",
+      "cloud": true,
+      "original": "42_OF_43_EXIT_1_ORIGINAL_5_OF_6_AND_7_OF_10",
+      "classroom": "SCOPED_PASS_ORIGINAL_EXIT_1",
+      "description": "独立 6 包 10 场景 + 42 可搜索、10 合并恢复。原库存退出 1 保留。",
+      "evidence": "R28_VALIDATION.json",
+      "runs": [
+        49224127419
+      ]
+    },
+    "L3.web": {
+      "name": "实际双部署基址构建及包体",
+      "cloud": true,
+      "original": "SCOPED_NOT_DEPLOYED",
+      "classroom": "SCOPED_PASS",
+      "description": "根及子路径真实构建；入口 gzip 各小于 350000 B；最终归档双站点复验。",
+      "evidence": "R28_VALIDATION.json; R28_COST.json; R28_RESTORE.json; R28_SELECT.json",
+      "runs": [
+        49224127419,
+        49224310184,
+        49225008552,
+        49226004829,
+        49274696010,
+        49275722849
+      ]
+    },
+    "L3.file": {
+      "name": "真断网 HTML 冷开与重载",
+      "cloud": true,
+      "original": "HISTORIC_PIN_FAILURE_RETAINED",
+      "classroom": "SCOPED_PASS",
+      "description": "真实断网 file: 入口及冷开，225 原生哈希锁、独立 B4 六指纹保持。历史 pin 不冲销。",
+      "evidence": "R28_COST.json; R28_RESTORE.json; SCOPE.json; R28_SELECT.json",
+      "runs": [
+        49224127419,
+        49225008552,
+        49226004829,
+        49274696010,
+        49275722849
+      ]
+    },
+    "L3.platform": {
+      "name": "精确最终 PWA/Vault/双窗/BYOK 隔离",
+      "cloud": true,
+      "original": "PRODUCTION_MIGRATION_NOT_RUN",
+      "classroom": "SCOPED_PASS_SYNTHETIC_ONLY",
+      "description": "双窗、档案、恢复、PWA 与合成提供者；合成双向迁移，不是旧站真实回滚或真密钥。",
+      "evidence": "R28_VALIDATION.json; R28_RESTORE.json",
+      "runs": [
+        49224310184,
+        49225008552
+      ]
+    },
+    "L3.gold": {
+      "name": "四旗舰逐像素审批",
+      "cloud": true,
+      "original": "0_OF_4_NOT_SIGNED",
+      "classroom": "REVIEW_EVIDENCE_ONLY",
+      "description": "保留科学优先取舍和人工观察；四图不是原图逐像素签署。",
+      "evidence": "FINAL_REPORT.md; R28_VALIDATION.json",
+      "runs": [
+        49216920009,
+        49223361354,
+        49224562117
+      ]
+    },
+    "L3.performance": {
+      "name": "软件与实际显示性能",
+      "cloud": true,
+      "original": "SOFTWARE_60_NOT_MET",
+      "classroom": "RED",
+      "description": "同机对照有改善和退化；R28 最终软件显示仍不足 60 Hz。不能外推硬件或以不同环境结果抵消。",
+      "evidence": "CLOCKS.json; R28_VALIDATION.json",
+      "runs": [
+        49219475202,
+        49220633533,
+        49224562070
+      ]
+    },
+    "L3.hardware_release": {
+      "name": "真实 iPad/GPU/投影/在线 BYOK 与发布",
+      "cloud": false,
+      "original": "EXTERNAL_ONLY",
+      "classroom": "NOT_RUN",
+      "description": "需实体设备、真实服务合法授权；用户明确不上线。",
+      "evidence": "HANDOFF.md",
+      "runs": []
+    }
+  }
+}
