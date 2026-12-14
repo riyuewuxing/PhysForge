@@ -2522,10 +2522,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
       const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
       const portraitDock=cur.presentationMode&&v.width<=500&&!!panel&&panel.top>=box.bottom-2;
-      const right=portraitDock?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
+      // The inspector is a separate row on narrow touch hosts. Its *left*
+      // edge is not an obstacle in the circuit. Reserve the four control rows
+      // above the winding and ledger, with the full diagram still inside fit.
+      const shelf=!cur.presentationMode&&matchMedia('(max-width:999px) and (orientation:portrait)').matches;
+      const below=shelf&&panel&&panel.top>=box.bottom-2;
+      const right=portraitDock||below?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
       const bottom=portraitDock?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-      const top=portraitDock?18:cur.presentationMode?90:28;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,transformerStockStory,portraitDock,portraitDock?[right,top,bottom].map(Math.round):null]);
+      const top=shelf?184:portraitDock?18:cur.presentationMode?90:28;
+      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,transformerStockStory,shelf,!!below,portraitDock,portraitDock?[right,top,bottom].map(Math.round):null]);
       const fresh=transformerSafeRef.current?.key!==key;
       if(fresh)transformerSafeRef.current={key,safe:{left:portraitDock?26:30,right,top,bottom}};
       const safe=transformerSafeRef.current!.safe;

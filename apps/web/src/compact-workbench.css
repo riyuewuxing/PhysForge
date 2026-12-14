@@ -1,0 +1,51 @@
+/* Standalone compact-host rules; inactive on the adopted desktop layout. */
+@media (min-width:601px) and (max-width:999px) {
+  /* Half the 188px playback strip, title offset 68px and a real gap.
+     Leave extra room for full action labels just after the 760px breakpoint. */
+  #root [data-testid=topbar]>div:first-child { max-width:calc(50vw - 181px) }
+  #root [data-testid=topbar]>div:first-child>div { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+}
+@media (min-width:761px) and (max-width:799px) {
+  #root [data-testid=topbar-transport] { margin-inline-start:-15px }
+  #root [data-testid=topbar]>div:first-child { max-width:calc(50vw - 188px) }
+}
+/* An open parameter panel must never cover the actuation target after
+   rotation. The same inspector remains scrollable and owns a physical row. */
+@media (max-width:680px) and (orientation:portrait) {
+  #root :is([data-model-id="em-transformer-grid"],[data-model-id="em-3d-magnetic-fields"])[data-app-mode=studio] > main:has(> [data-testid=right-control-panel]) {
+    --pf-narrow-dock:clamp(128px,26dvh,192px);
+  }
+  #root :is([data-model-id="em-transformer-grid"],[data-model-id="em-3d-magnetic-fields"])[data-app-mode=studio] > main:has(> [data-testid=right-control-panel]) > section {
+    margin-bottom:calc(var(--pf-narrow-dock) + 8px);
+  }
+  #root :is([data-model-id="em-transformer-grid"],[data-model-id="em-3d-magnetic-fields"])[data-app-mode=studio] > main > [data-testid=right-control-panel] {
+    position:absolute; inset:auto 6px 4px 52px; width:auto; min-width:0; max-width:none;
+    height:var(--pf-narrow-dock); max-height:var(--pf-narrow-dock);
+  }
+}
+
+/* Reserve a reachable shelf above the transformer in automatic portrait mode.
+   A short screen scrolls between rows instead of discarding scalar fields.
+   Neither user zoom nor the full-screen lesson uses the shelf. */
+@media (max-width:680px) and (orientation:portrait) {
+  #root [data-model-id=em-transformer-grid][data-app-mode=studio] > main {overflow-y:auto}
+  #root [data-model-id=em-transformer-grid][data-app-mode=studio] > main > section {min-height:572px}
+  #root [data-model-id=em-transformer-grid][data-app-mode=studio] > main > [data-testid=right-control-panel] {
+    top:max(calc(100% - var(--pf-narrow-dock) - 4px),576px); bottom:auto
+  }
+}
+@media (max-width:999px) and (orientation:portrait) {
+  #root [data-model-id=em-transformer-grid][data-app-mode=studio] [data-viewport-zoom-percent="100"] [data-scalar-group^=e08-] {
+    top:calc(8px + var(--row,0) * 44px) !important; left:12px !important;
+    --pf-direct-local-editor-left:0px !important;
+    --pf-direct-local-rise:100% !important;
+    --pf-direct-local-fall:auto !important;
+  }
+  #root [data-model-id=em-transformer-grid][data-app-mode=studio] [data-viewport-zoom-percent="100"] [data-scalar-group^=e08-]:nth-child(even) {
+    left:138px !important; --pf-direct-local-editor-left:-110px !important;
+  }
+  #root [data-scalar-group^=e08-]:nth-child(n+3) {--row:1}
+  #root [data-scalar-group^=e08-]:nth-child(n+5) {--row:2}
+  #root [data-scalar-group^=e08-]:nth-child(n+7) {--row:3}
+  #root [data-scalar-group^=e08-] > button {min-height:40px !important;min-width:100px}
+}
